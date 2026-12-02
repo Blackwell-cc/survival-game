@@ -1,0 +1,29 @@
+# เกมออนไลน์ (ชื่อยังไม่ตั้ง)
+
+เกมเอาตัวรอดแนว survivors บนเว็บ ผสมระบบเปลี่ยนคลาสแบบ RPG · สถานะ: เฟส 0–1 (คอนเซปต์ / ต้นแบบ)
+
+## เริ่มใช้งาน
+ต้องมี Node.js 20 ขึ้นไป
+
+```
+npm install
+npm run dev
+```
+
+แล้วเปิด http://localhost:5173
+
+## เอกสาร
+| ไฟล์ | เนื้อหา |
+|---|---|
+| [docs/00-concept.md](docs/00-concept.md) | เกมนี้คืออะไร เสาหลัก ขอบเขต เรื่องที่ยังต้องตัดสินใจ |
+| [docs/01-art-bible.md](docs/01-art-bible.md) | กติกาอาร์ต ขนาด สี เส้นขอบ การตั้งชื่อไฟล์ |
+| [docs/02-classes.md](docs/02-classes.md) | ระบบคลาสและเลเวล |
+| [docs/03-stages-monsters.md](docs/03-stages-monsters.md) | ด่านและมอนสเตอร์ |
+| [docs/04-gacha.md](docs/04-gacha.md) | กาชาสกินและรายได้ |
+| [docs/05-tech.md](docs/05-tech.md) | เครื่องมือ สถาปัตยกรรม คำสั่ง |
+| [docs/tasks.md](docs/tasks.md) | รายการงาน ใครทำอะไร |
+
+## ทำงานร่วมกับ AI
+- **Codex:** เปิดโฟลเดอร์นี้ใน Codex แล้วมันจะอ่าน `AGENTS.md` เอง งานแรกของ Codex คือ `art/prompts/01-art-test.md`
+- **Claude Code:** อ่าน `CLAUDE.md` (ซึ่งดึง `AGENTS.md` มาด้วย)
+- **รายการงาน:** อยู่ใน `docs/tasks.md` อัปเดตทุกครั้งที่เริ่มหรือจบงาน
