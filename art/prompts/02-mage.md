@@ -16,7 +16,7 @@
 3. Items 2 and 3 must match the Novice and Warrior sheets exactly in format: 64×64 cells, frames left to right, no upscaling, the same body and head size, the lowest foot pixel on row 54 (counting from 0), facing right. The game uses these files as they are, without the pixelate script.
 4. Save each result to `art/incoming/` with the exact file name in the heading.
 5. If you cannot make the images, stop and tell the owner. Don't use stock images or anything from another game.
-6. Update row X1 in `docs/tasks.md`: status, and which files you produced. Add a side-by-side preview of Novice, Warrior and Mage to `docs/art-previews/` like the earlier ones.
+6. Update row X1 in `docs/tasks.md`: status, and which files you produced. Add a side-by-side preview of Warrior and Mage to `docs/art-previews/` like the earlier ones.
 7. Work on your own branch and open a pull request to `main` titled "Art: Mage". List anything that came out off-spec.
 
 ## บล็อกสไตล์กลาง (วางก่อนทุกข้อ)
@@ -32,7 +32,7 @@ The same young adventurer as the Novice (same short messy chestnut-brown hair, s
 ## ข้อ 1 · Mage ภาพโชว์ → `hero_mage_default_showcase.png`
 ```
 Draw it on a 192x192 pixel grid and upscale each pixel to an exact 5x5 block (960x960 output). One character only, centered, full body, nothing cropped, about 176 pixels tall on the 192-pixel grid.
-Calm, clever, confident pose, a few tiny pale-blue sparkles floating around the crystal. Slender anime proportions, about 5 heads tall.
+Calm, clever, confident pose, a few tiny pale-blue sparkles floating around the crystal. Compact proportions, about 3 heads tall, with the distinctive ivory forelock from the owner-approved male reference.
 ```
 ภาพนี้ผ่านสคริปต์ `npm run art` ตามปกติ
 
