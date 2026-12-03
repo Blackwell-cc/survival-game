@@ -22,7 +22,7 @@
 
 ## บล็อกสไตล์ไอคอนสกิล (ข้อ 5–18)
 ```
-Create a square full-bleed fantasy RPG skill illustration. Show the instant the skill takes effect. Use a strong silhouette, a readable direction of movement, contrasting dark and light shapes, and a colored environment extending into all four corners. Match Broad Slash for the set’s lighting and painterly pixel texture. Preserve a detailed square source for cards, then check the full composition at 32×32 with at most 12 colors. No frame, text, numbers, or watermark. The game supplies its own frame and cooldown overlay.
+Create an original square full-bleed hand-painted fantasy RPG skill icon. Use a large graphic silhouette, rounded flowing brushwork, three broad light/shadow planes, saturated jewel colors, deep corner shadows and a concentrated magical glow. Show the skill's force and direction with one dominant gesture. Keep the subject heroic and weighty, with simplified believable forms. Reduce scenery and tiny details. Match Broad Slash for lighting, finish and amount of detail. Preserve a detailed square source for cards, then check the full composition at 32×32 with at most 12 colors. No gritty texture, photorealistic chrome, dense particles, pastel toy styling, letters, watermark or frame. The game supplies its own frame and cooldown overlay.
 ```
 
 ## บล็อกสไตล์ไอคอนความสามารถติดตัวและของในรอบ (ข้อ 19–29)
