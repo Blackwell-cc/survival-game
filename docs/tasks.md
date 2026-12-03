@@ -49,7 +49,7 @@
 **Codex: ภาพ** เริ่มได้ทันที ไม่ต้องรอโค้ด · ลำดับแนะนำ X1 → X2 → X4 → X3
 | # | งาน | ขนาด | สถานะ | หมายเหตุ |
 |---|---|---|---|---|
-| X1 | อาร์ต Mage: showcase + ตัวในเกม | M | รอ | `art/prompts/02-mage.md` · ตอนนี้ Mage ใช้ภาพ Novice ย้อมสีฟ้าแทน |
+| X1 | อาร์ต Mage: showcase + ตัวในเกม | M | เสร็จ | ใน `art/incoming/` มี `hero_mage_default_showcase.png`, `hero_mage_default_idle_2f.png` และ `hero_mage_default_run_4f.png` · [เทียบ Novice / Warrior / Mage](art-previews/mage-class-comparison.gif) · รอนำเข้าเกมใน C8/C9 |
 | X2 | ไอคอนสกิล 18 อัน (Novice 4 · Warrior 7 · Mage 7) | L | รอ | `art/prompts/03-icons.md` ข้อ 1–18 |
 | X3 | ไอคอนความสามารถติดตัว 7 อัน + ของในรอบ 4 อัน | M | รอ | `art/prompts/03-icons.md` ข้อ 19–29 |
 | X4 | ของประกอบฉากทุ่งสไลม์ 21 ชิ้น (ต้นไม้ หิน ลัง หีบ บ่อน้ำ กังหันลม ฯลฯ) | L | รอ | `art/prompts/04-slime-field-props.md` |
