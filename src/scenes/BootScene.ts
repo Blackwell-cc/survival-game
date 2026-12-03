@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { SPRITES } from '../render/assets';
+import { HERO_SHEETS, SPRITES } from '../render/assets';
 
 const FONT_TIMEOUT_MS = 2500;
 
@@ -10,6 +10,7 @@ export class BootScene extends Phaser.Scene {
   }
 
   preload(): void {
+    for (const [key, url] of Object.entries(HERO_SHEETS)) this.load.spritesheet(key, url, { frameWidth: 64, frameHeight: 64 });
     for (const [key, url] of Object.entries(SPRITES)) this.load.image(key, url);
   }
 

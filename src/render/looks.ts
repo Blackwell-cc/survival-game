@@ -4,15 +4,10 @@ import type { SkillId } from '../data/skills';
 import type { SpriteKey } from './assets';
 import type { SoundId } from './sfx';
 
-/**
- * How game things look on screen. Kept out of src/data so the rules stay drawing-free.
- * The Mage has no art yet, so it borrows the Novice sprite with a blue tint until Codex delivers.
- */
-export const CLASS_LOOK: Record<ClassId, { texture: SpriteKey; tint: number | null }> = {
-  novice: { texture: 'heroNovice', tint: null },
-  warrior: { texture: 'heroWarrior', tint: null },
-  mage: { texture: 'heroNovice', tint: 0x9fb4ff },
-};
+export const CLASS_LOOK = {
+  warrior: { idle: 'warriorIdle', run: 'warriorRun' },
+  mage: { idle: 'mageIdle', run: 'mageRun' },
+} as const satisfies Record<ClassId, { idle: keyof typeof import('./assets').HERO_SHEETS; run: keyof typeof import('./assets').HERO_SHEETS }>;
 
 export const MONSTER_LOOK: Record<MonsterId, SpriteKey> = {
   slimeGreen: 'slimeGreen',
