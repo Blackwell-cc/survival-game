@@ -32,9 +32,10 @@ npm run dev
 | [docs/00-concept.md](docs/00-concept.md) | เกมนี้คืออะไร เสาหลัก ขอบเขต เรื่องที่ยังต้องตัดสินใจ |
 | [docs/01-art-bible.md](docs/01-art-bible.md) | กติกาอาร์ต ขนาด สี เส้นขอบ การตั้งชื่อไฟล์ |
 | [docs/02-classes.md](docs/02-classes.md) | ระบบคลาสและเลเวล |
-| [docs/03-stages-monsters.md](docs/03-stages-monsters.md) | ด่านและมอนสเตอร์ |
+| [docs/03-stages-monsters.md](docs/03-stages-monsters.md) | หมู่บ้านกลาง แผนที่โลก แมป และมอนสเตอร์ |
 | [docs/04-gacha.md](docs/04-gacha.md) | กาชาสกินและรายได้ |
 | [docs/05-tech.md](docs/05-tech.md) | เครื่องมือ สถาปัตยกรรม คำสั่ง |
+| [docs/06-items-economy.md](docs/06-items-economy.md) | ของสวมใส่ ดรอป ตีบวก ตลาดกลาง |
 | [docs/tasks.md](docs/tasks.md) | รายการงาน ใครทำอะไร |
 
 ## ทำงานร่วมกับ AI

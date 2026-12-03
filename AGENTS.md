@@ -3,15 +3,16 @@
 The owner communicates in Thai. Reply in Thai unless asked otherwise, and keep explanations simple: the owner codes a little and relies on AI for most code.
 
 ## Project
-Web survivors-like game (working title TBD) with a job/class ladder in the spirit of classic online RPGs: Novice -> 5 first classes (Warrior, Mage, Archer, Assassin, Cleric) -> two 2nd-class branches each -> ultimate classes in later updates. Pixel art, cute-but-cool, all ages. Cosmetic-only gacha. Solo first, online co-op later. Thai + English UI. Budget: free tiers only.
+Web survivors-like game (working title TBD) with a job/class ladder in the spirit of classic online RPGs: Novice -> 5 first classes (Warrior, Mage, Archer, Assassin, Cleric) -> two 2nd-class branches each -> ultimate classes in later updates. Pixel art, cute-but-cool, all ages. A hub village plus a world map of level-gated maps, each with a boss. Equipment (7 slots) drops from monsters and can be enhanced; a player market comes later. Cosmetic-only gacha. Solo first, online co-op later. Thai + English UI. Budget: free tiers only.
 
 ## Source of truth — read the relevant doc before working
 - `docs/00-concept.md` — what the game is, pillars, scope, open decisions
 - `docs/01-art-bible.md` — art rules: sizes, outline, palette, naming, pipeline
 - `docs/02-classes.md` — classes, branches, level rules
-- `docs/03-stages-monsters.md` — stages, monsters, run structure
+- `docs/03-stages-monsters.md` — hub village, world map, maps, monsters, run structure
 - `docs/04-gacha.md` — cosmetic gacha and monetization guardrails
 - `docs/05-tech.md` — stack, architecture rules, commands
+- `docs/06-items-economy.md` — equipment slots, drops, enhancement, player market
 - `docs/tasks.md` — who does what; update the status when you start or finish a task
 
 If a request conflicts with these docs, ask the owner before changing a decision. When a decision changes, update the doc in the same change.
