@@ -1,32 +1,41 @@
-import { CLASSES } from '../data/classes';
 import { PASSIVES, PASSIVE_IDS } from '../data/passives';
 import { MAX_SKILL_LEVEL } from '../data/skills';
 import type { Rng } from './rng';
 import type { Choice, Player } from './types';
 
-/** Skill and passive slots a hero can fill in one run. */
-export const MAX_SKILLS = 5;
+/** In-run levels that open skill slots 1–4 (docs/02-classes.md). */
+export const SLOT_LEVELS: readonly number[] = [2, 5, 10, 15];
 export const MAX_PASSIVES = 4;
 const CHOICES_PER_LEVEL = 3;
+/** While a slot is free, at least this many cards offer a new skill (if the skill set has that many left). */
+const MIN_NEW_SKILL_CARDS = 2;
 
 /** EXP needed to go from `level` to the next one. */
 export function xpToNext(level: number): number {
   return Math.floor(5 + level * 4 + level * level * 0.3);
 }
 
+/** Skill slots open at this in-run level. */
+export function slotsAt(level: number): number {
+  return SLOT_LEVELS.filter((at) => level >= at).length;
+}
+
 /**
- * Up to three different upgrades: level up something owned, or learn something new while slots are
- * free. New class skills are weighted up so a fresh class quickly feels different.
+ * Three different cards: a new skill for a free slot, a level for the basic attack or an owned skill,
+ * or a passive. While a slot is free at least two cards are new skills, so a fresh slot fills fast but
+ * the player may still take an upgrade instead.
  */
 export function rollChoices(player: Player, rng: Rng): Choice[] {
-  const pool: { choice: Choice; weight: number }[] = [];
-  for (const skill of player.skills) {
-    if (skill.level < MAX_SKILL_LEVEL) pool.push({ choice: { kind: 'skill', id: skill.id, level: skill.level + 1 }, weight: 1 });
-  }
-  if (player.skills.length < MAX_SKILLS) {
-    for (const id of CLASSES[player.classId].pool) {
-      if (!player.skills.some((s) => s.id === id)) pool.push({ choice: { kind: 'skill', id, level: 1 }, weight: 1.4 });
+  const fresh: Choice[] = [];
+  if (player.skills.length < player.slots) {
+    for (const id of player.skillSet) {
+      if (!player.skills.some((s) => s.id === id)) fresh.push({ kind: 'skill', id, level: 1 });
     }
+  }
+
+  const pool: { choice: Choice; weight: number }[] = [];
+  for (const skill of [player.basic, ...player.skills]) {
+    if (skill.level < MAX_SKILL_LEVEL) pool.push({ choice: { kind: 'skill', id: skill.id, level: skill.level + 1 }, weight: 1 });
   }
   for (const passive of player.passives) {
     if (passive.level < PASSIVES[passive.id].maxLevel) {
@@ -39,7 +48,10 @@ export function rollChoices(player: Player, rng: Rng): Choice[] {
     }
   }
 
-  const picked: Choice[] = [];
+  const picked: Choice[] = rng.shuffle(fresh).slice(0, MIN_NEW_SKILL_CARDS);
+  // Any new skills not used above join the weighted pool, so the third card may be one too.
+  for (const choice of fresh) if (!picked.includes(choice)) pool.push({ choice, weight: 1.2 });
+
   while (picked.length < CHOICES_PER_LEVEL && pool.length > 0) {
     const total = pool.reduce((sum, item) => sum + item.weight, 0);
     let roll = rng.next() * total;
@@ -51,5 +63,7 @@ export function rollChoices(player: Player, rng: Rng): Choice[] {
     picked.push(pool[index].choice);
     pool.splice(index, 1);
   }
-  return picked.length > 0 ? picked : [{ kind: 'heal' }];
+  // Nothing left to learn or level: a heal for now (task C4 turns this into a potion).
+  return picked.length > 0 ? rng.shuffle(picked) : [{ kind: 'heal' }];
 }
+

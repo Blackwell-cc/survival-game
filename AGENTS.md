@@ -40,6 +40,7 @@ If a request conflicts with these docs, ask the owner before changing a decision
 - `art/references/` exists only on the owner's main computer. If it's missing, use the text descriptions in `docs/01-art-bible.md` ("ภาพอ้างอิงแบบคำบรรยาย") instead.
 
 ## Art workflow
+For every playable character, use the owner-approved Master Plan in `docs/01-art-bible.md` for head/body proportions and scale before following the class-specific prompt.
 1. Prompts live in `art/prompts/`. Generate images to the spec written there.
 2. Save raw outputs to `art/incoming/` using the naming rule in `docs/01-art-bible.md` (e.g. `hero_warrior_default_showcase.png`).
 3. A script in `tools/` converts raw images into clean pixel art in `public/assets/`. Don't hand-edit files in `public/assets/`.

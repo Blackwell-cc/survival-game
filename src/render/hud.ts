@@ -1,16 +1,19 @@
 import type Phaser from 'phaser';
-import { classDescKey, classNameKey, type ClassId } from '../data/classes';
+import { classNameKey } from '../data/classes';
 import { monsterNameKey } from '../data/monsters';
 import { PASSIVES, passiveDescKey, passiveNameKey, type PassiveId } from '../data/passives';
 import { skillDescKey, skillNameKey } from '../data/skills';
+import { monsterArrivals, swarmAt, type StageDef } from '../data/stages';
 import { t } from '../i18n';
 import type { SaveData } from '../save';
 import type { Choice } from '../sim/types';
 import type { RunSummary, World } from '../sim/world';
-import { CLASS_LOOK } from './looks';
+import { skillIconKey } from './assets';
+import { ELITE_TINT, MONSTER_ICON } from './looks';
+import { SkillBar, type SkillBarActions } from './skillbar';
 import { COLOR, textStyle, wrapText } from './ui';
 
-export interface HudActions {
+export interface HudActions extends SkillBarActions {
   pick(index: number): void;
   pause(): void;
   resume(): void;
@@ -21,10 +24,27 @@ export interface HudActions {
 }
 
 const DEPTH = { hud: 1000, banner: 1500, overlay: 2000 };
+/** Progress bar colors: elapsed fill, swarms ahead, swarms already survived. */
+const PROGRESS = { fill: 0x4fd1e8, track: 0x2b2440, swarm: 0xff4d4d, swarmPast: 0x7a2a33, check: 0x47c463 };
+/** Pixel icons on the progress bar are this many pixels wide before scaling. */
+const ICON_PX = 11;
+/** Below this screen width the progress bar gets its own row under the level and kill counter. */
+const NARROW = 760;
+
+/** Something worth seeing coming on the progress bar: a new monster, an elite, or the boss at the end. */
+interface ProgressMarker {
+  at: number;
+  texture: string;
+  tint: number | null;
+  edge: number;
+  boss: boolean;
+  image?: Phaser.GameObjects.Image;
+}
 
 /**
- * Everything drawn on top of the field in screen space: bars, timer, banners, the level-up cards and
- * the pause and result panels. The scene gives it a function that hides objects from the world camera.
+ * Everything drawn on top of the field in screen space: bars, the run progress bar, banners, the
+ * level-up cards and the pause and result panels. The scene gives it a function that hides objects
+ * from the world camera.
  */
 export class RunHud {
   private width = 0;
@@ -33,28 +53,35 @@ export class RunHud {
   private bars!: Phaser.GameObjects.Graphics;
   private joystick!: Phaser.GameObjects.Graphics;
   private levelText!: Phaser.GameObjects.Text;
-  private timerText!: Phaser.GameObjects.Text;
   private killsText!: Phaser.GameObjects.Text;
+  private progress!: Phaser.GameObjects.Graphics;
+  private progressLabel!: Phaser.GameObjects.Text;
+  private markers: ProgressMarker[] = [];
+  private bar = { x: 0, y: 0, w: 0, h: 0, badge: 0, scale: 2 };
   private bossText!: Phaser.GameObjects.Text;
   private pauseButton: Phaser.GameObjects.GameObject[] = [];
   private overlay: Phaser.GameObjects.GameObject[] = [];
   private rebuildOverlay: (() => void) | null = null;
-  private shown = { level: '', time: -1, kills: -1 };
+  private shown = { level: '', kills: -1, label: '' };
+  private skillBar: SkillBar;
 
   constructor(
     private readonly scene: Phaser.Scene,
     private readonly hideFromWorld: (object: Phaser.GameObjects.GameObject) => void,
     private readonly actions: HudActions,
+    private readonly stage: StageDef,
   ) {
     this.bars = this.add(scene.add.graphics()).setDepth(DEPTH.hud);
+    this.progress = this.add(scene.add.graphics()).setDepth(DEPTH.hud);
     this.joystick = this.add(scene.add.graphics()).setDepth(DEPTH.hud);
     this.levelText = this.add(scene.add.text(0, 0, '', textStyle(16, COLOR.text, '600'))).setOrigin(0, 0).setDepth(DEPTH.hud);
-    this.timerText = this.add(scene.add.text(0, 0, '', textStyle(24, COLOR.text, '600'))).setOrigin(0.5, 0).setDepth(DEPTH.hud);
+    this.progressLabel = this.add(scene.add.text(0, 0, '', textStyle(14, COLOR.danger, '600'))).setOrigin(0.5, 0).setDepth(DEPTH.hud);
     this.killsText = this.add(scene.add.text(0, 0, '', textStyle(16, COLOR.text))).setOrigin(1, 0).setDepth(DEPTH.hud);
     this.bossText = this.add(scene.add.text(0, 0, t(monsterNameKey('kingSlime')), textStyle(15, COLOR.text, '600')))
       .setOrigin(0.5, 1)
       .setDepth(DEPTH.hud)
       .setVisible(false);
+    this.skillBar = new SkillBar(scene, (object) => this.add(object), actions, DEPTH.hud);
   }
 
   layout(width: number, height: number): void {
@@ -64,10 +91,12 @@ export class RunHud {
     const small = this.fontSize(0.03, 13, 20);
     const top = this.barHeight() + 6;
     this.levelText.setStyle(textStyle(small, COLOR.text, '600')).setPosition(10, top);
-    this.timerText.setStyle(textStyle(this.fontSize(0.05, 20, 34), COLOR.text, '600')).setPosition(width / 2, top - 2);
     this.killsText.setStyle(textStyle(small, COLOR.text)).setPosition(width - 58, top);
     this.bossText.setStyle(textStyle(small, COLOR.text, '600'));
-    this.shown = { level: '', time: -1, kills: -1 };
+    this.progressLabel.setStyle(textStyle(small, COLOR.danger, '600', { stroke: '#14111c', strokeThickness: 3 }));
+    this.shown = { level: '', kills: -1, label: '' };
+    this.layoutProgress(top, small);
+    this.skillBar.layout(width, height);
     this.makePauseButton();
     if (this.rebuildOverlay) this.rebuildOverlay();
   }
@@ -77,10 +106,9 @@ export class RunHud {
     const p = world.player;
     const level = `${t('hud.level', { n: p.level })} · ${t(classNameKey(p.classId))}`;
     if (level !== this.shown.level) this.levelText.setText((this.shown.level = level));
-    const seconds = Math.floor(world.time);
-    if (seconds !== this.shown.time) this.timerText.setText(formatTime((this.shown.time = seconds)));
     if (world.kills !== this.shown.kills) this.killsText.setText(t('hud.kills', { n: (this.shown.kills = world.kills) }));
 
+    this.skillBar.update(world);
     const g = this.bars;
     g.clear();
     const barH = this.barHeight();
@@ -91,13 +119,113 @@ export class RunHud {
     const showBoss = !!boss && boss.alive;
     this.bossText.setVisible(showBoss);
     if (boss && showBoss) {
-      const w = Math.min(this.width * 0.6, 520);
-      const h = Math.max(8, Math.round(this.unit * 0.016));
-      const x = (this.width - w) / 2;
-      const y = this.timerText.y + this.timerText.height + this.bossText.height + 6;
-      this.bossText.setPosition(this.width / 2, y - 2);
-      g.fillStyle(COLOR.barBack, 0.9).fillRect(x - 2, y - 2, w + 4, h + 4);
+      // The boss is here: its health bar takes the progress bar's place.
+      this.drawProgress(world, false);
+      const { x, y, w, h } = this.bar;
+      this.bossText.setPosition(this.width / 2, y - 4);
+      g.fillStyle(COLOR.barBack, 0.9).fillRect(x - 3, y - 3, w + 6, h + 6);
       g.fillStyle(COLOR.boss, 1).fillRect(x, y, w * Math.max(0, boss.hp / boss.maxHp), h);
+    } else {
+      this.drawProgress(world, true);
+    }
+  }
+
+  // ---------------------------------------------------------------- run progress bar
+
+  /**
+   * Lays out the progress bar that replaces the clock: it fills toward the boss, red stretches are
+   * swarms, and badges above it show what is coming (new monsters, elites). The boss sits at the end.
+   */
+  private layoutProgress(top: number, small: number): void {
+    const narrow = this.width < NARROW;
+    const scale = Math.max(2, Math.floor(this.unit / 400));
+    const badge = ICON_PX * scale + 8;
+    const bossBadge = ICON_PX * (scale + 1) + 10;
+    const h = Math.max(8, Math.round(this.unit * 0.014));
+    const fullW = narrow ? this.width - 24 : Math.min(this.width * 0.46, 600);
+    const w = Math.round(fullW - bossBadge - 6);
+    const rowTop = narrow ? top + small * 1.5 + 6 : top;
+    const y = Math.round(rowTop + badge + 8);
+    const x = Math.round((this.width - fullW) / 2);
+    this.bar = { x, y, w, h, badge, scale };
+    this.progressLabel.setPosition(this.width / 2, y + h + 6);
+
+    for (const m of this.markers) m.image?.destroy();
+    const stage = this.stage;
+    this.markers = [
+      ...monsterArrivals(stage).map((a) => ({ at: a.at, texture: MONSTER_ICON[a.monster], tint: null, edge: 0xc9c2e0, boss: false })),
+      ...stage.events.flatMap((e) =>
+        e.kind === 'elite' ? [{ at: e.at, texture: MONSTER_ICON[e.monster], tint: ELITE_TINT, edge: 0xffd166, boss: false }] : [],
+      ),
+      { at: stage.bossAt, texture: MONSTER_ICON[stage.boss], tint: null, edge: COLOR.boss, boss: true },
+    ];
+    for (const m of this.markers) {
+      const image = this.add(this.scene.add.image(0, 0, m.texture)).setScale(m.boss ? scale + 1 : scale).setDepth(DEPTH.hud + 1);
+      if (m.tint !== null) image.setTint(m.tint);
+      const [mx, my] = this.markerCenter(m);
+      m.image = image.setPosition(Math.round(mx), Math.round(my));
+    }
+  }
+
+  /** Where a marker's badge is centered: above the bar at its time, or past the end for the boss. */
+  private markerCenter(m: ProgressMarker): [number, number] {
+    const { x, y, w, h, badge, scale } = this.bar;
+    if (m.boss) return [x + w + 6 + (ICON_PX * (scale + 1) + 10) / 2, y + h / 2];
+    return [x + (w * m.at) / this.stage.bossAt, y - 8 - badge / 2];
+  }
+
+  private drawProgress(world: World, visible: boolean): void {
+    const g = this.progress;
+    g.clear();
+    for (const m of this.markers) m.image?.setVisible(visible);
+    this.progressLabel.setVisible(visible);
+    if (!visible) return;
+
+    const { x, y, w, h, badge, scale } = this.bar;
+    const total = this.stage.bossAt;
+    const time = world.time;
+    const at = (seconds: number) => x + (w * Math.min(seconds, total)) / total;
+    g.fillStyle(COLOR.barBack, 0.9).fillRoundedRect(x - 3, y - 3, w + 6, h + 6, Math.min(6, (h + 6) / 2));
+    g.fillStyle(PROGRESS.track, 1).fillRect(x, y, w, h);
+    g.fillStyle(PROGRESS.fill, 1).fillRect(x, y, at(time) - x, h);
+    const now = swarmAt(this.stage, time);
+    for (const swarm of this.stage.swarms) {
+      const past = time >= swarm.to;
+      const pulse = swarm === now ? 0.7 + 0.3 * Math.sin(time * 10) : 1;
+      g.fillStyle(past ? PROGRESS.swarmPast : PROGRESS.swarm, pulse).fillRect(at(swarm.from), y, at(swarm.to) - at(swarm.from), h);
+    }
+    g.fillStyle(0xffffff, 1).fillRect(Math.round(at(time)) - 1, y - 4, 3, h + 8);
+
+    for (const m of this.markers) {
+      const [cx, cy] = this.markerCenter(m);
+      const size = m.boss ? ICON_PX * (scale + 1) + 10 : badge;
+      const left = Math.round(cx - size / 2);
+      const topY = Math.round(cy - size / 2);
+      const reached = time >= m.at;
+      g.fillStyle(COLOR.barBack, 0.92).fillRoundedRect(left, topY, size, size, 5);
+      g.lineStyle(2, m.edge, reached && !m.boss ? 0.45 : 1).strokeRoundedRect(left, topY, size, size, 5);
+      if (!m.boss) g.fillStyle(m.edge, reached ? 0.45 : 1).fillTriangle(cx - 4, topY + size, cx + 4, topY + size, cx, topY + size + 5);
+      m.image?.setAlpha(reached && !m.boss ? 0.45 : 1);
+      if (reached && !m.boss) {
+        // Passed: a green tick in the corner, like a checklist.
+        const r = Math.max(5, scale * 3);
+        const bx = left + size - 2;
+        const by = topY + size - 2;
+        g.fillStyle(PROGRESS.check, 1).fillCircle(bx, by, r);
+        g.lineStyle(2, 0xffffff, 1);
+        g.beginPath();
+        g.moveTo(bx - r * 0.5, by);
+        g.lineTo(bx - r * 0.1, by + r * 0.4);
+        g.lineTo(bx + r * 0.55, by - r * 0.45);
+        g.strokePath();
+      }
+    }
+
+    const label = now ? 'swarm' : total - time <= 30 && time < total ? 'boss' : '';
+    if (label !== this.shown.label) {
+      this.shown.label = label;
+      this.progressLabel.setText(label === 'swarm' ? t('hud.swarm') : label === 'boss' ? t('hud.bossSoon') : '');
+      this.progressLabel.setColor(label === 'swarm' ? COLOR.danger : COLOR.accent);
     }
   }
 
@@ -111,10 +239,13 @@ export class RunHud {
     g.fillStyle(0xffffff, 0.45).fillCircle(knobX, knobY, radius * 0.42);
   }
 
+  private bigBanner: Phaser.GameObjects.Text | null = null;
+  private zoomText: Phaser.GameObjects.Text | null = null;
+
   showBanner(text: string, color: string = COLOR.accent, small = false): void {
     const size = small ? this.fontSize(0.035, 15, 24) : this.fontSize(0.06, 24, 44);
     const banner = this.add(
-      this.scene.add.text(this.width / 2, this.height * (small ? 0.84 : 0.3), wrapText(text, size, '600', this.width - 32), textStyle(size, color, '600', {
+      this.scene.add.text(this.width / 2, small ? Math.min(this.height * 0.84, this.skillBar.top - size * 2) : this.height * 0.3, wrapText(text, size, '600', this.width - 32), textStyle(size, color, '600', {
         stroke: '#14111c',
         strokeThickness: Math.max(3, Math.round(size / 7)),
       })),
@@ -123,6 +254,15 @@ export class RunHud {
       .setDepth(DEPTH.banner)
       .setScale(0.6)
       .setAlpha(0);
+    if (!small) {
+      // A new big message pushes the old one away instead of printing on top of it.
+      const old = this.bigBanner;
+      if (old?.active) {
+        this.scene.tweens.killTweensOf(old);
+        this.scene.tweens.add({ targets: old, alpha: 0, y: old.y - size, duration: 160, onComplete: () => old.destroy() });
+      }
+      this.bigBanner = banner;
+    }
     this.scene.tweens.add({ targets: banner, scale: 1, alpha: 1, duration: 220, ease: 'Back.easeOut' });
     this.scene.tweens.add({
       targets: banner,
@@ -131,6 +271,21 @@ export class RunHud {
       duration: 500,
       onComplete: () => banner.destroy(),
     });
+  }
+
+  /** A short "Zoom 1.5×" note after the player changes the camera zoom. */
+  showZoom(zoom: number): void {
+    const size = this.fontSize(0.032, 14, 22);
+    if (!this.zoomText) {
+      this.zoomText = this.add(this.scene.add.text(0, 0, '', textStyle(size, COLOR.text, '600', { stroke: '#14111c', strokeThickness: 4 })))
+        .setOrigin(0.5)
+        .setDepth(DEPTH.banner);
+    }
+    const note = this.zoomText;
+    this.scene.tweens.killTweensOf(note);
+    note.setStyle(textStyle(size, COLOR.text, '600', { stroke: '#14111c', strokeThickness: 4 }));
+    note.setText(t('hud.zoom', { v: String(zoom) })).setPosition(this.width / 2, this.height * 0.62).setAlpha(1);
+    this.scene.tweens.add({ targets: note, alpha: 0, delay: 700, duration: 300 });
   }
 
   showChoices(world: World): void {
@@ -166,13 +321,12 @@ export class RunHud {
   }
 
   private buildChoices(world: World): void {
-    const classChange = world.choiceKind === 'classChange';
     this.dim(0.55);
     const titleSize = this.fontSize(0.05, 20, 36);
     const title = this.overlayText(
       this.width / 2,
       this.height * 0.13,
-      t(classChange ? 'choice.classChange' : 'choice.levelUp'),
+      t('choice.levelUp'),
       titleSize,
       COLOR.accent,
       '600',
@@ -183,15 +337,17 @@ export class RunHud {
     const gap = 14;
     const row = this.width >= 640 && this.width > this.height * 1.05;
     const areaTop = title.y + title.height / 2 + 16;
-    const areaBottom = this.height * 0.88;
+    // Keep the cards and the hint above the skill bar.
+    const hintSize = this.fontSize(0.026, 12, 16);
+    const areaBottom = Math.min(this.height * 0.88, this.skillBar.top - hintSize * 2.4);
     let cardW: number;
     let cardH: number;
     if (row) {
       cardW = Math.min(260, (this.width - 40 - gap * (count - 1)) / count);
-      cardH = Math.min(classChange ? 300 : 240, areaBottom - areaTop);
+      cardH = Math.min(240, areaBottom - areaTop);
     } else {
       cardW = Math.min(460, this.width - 32);
-      cardH = Math.min(classChange ? 170 : 130, (areaBottom - areaTop - gap * (count - 1)) / count);
+      cardH = Math.min(130, (areaBottom - areaTop - gap * (count - 1)) / count);
     }
     world.choices.forEach((choice, index) => {
       const x = row ? this.width / 2 + (index - (count - 1) / 2) * (cardW + gap) : this.width / 2;
@@ -199,7 +355,7 @@ export class RunHud {
       this.card(choice, index, x, y, cardW, cardH, row);
     });
 
-    this.overlayText(this.width / 2, this.height - 12, t('choice.hint'), this.fontSize(0.026, 12, 16), COLOR.muted).setOrigin(0.5, 1);
+    this.overlayText(this.width / 2, this.skillBar.top - 8, t('choice.hint'), hintSize, COLOR.muted).setOrigin(0.5, 1);
   }
 
   private card(choice: Choice, index: number, x: number, y: number, w: number, h: number, tall: boolean): void {
@@ -215,25 +371,23 @@ export class RunHud {
     const pad = 12;
     const titleSize = this.fontSize(0.038, 16, 24);
     const descSize = this.fontSize(0.028, 13, 17);
-    const left = x - w / 2 + pad;
-    let textLeft = left;
+    let textLeft = x - w / 2 + pad;
     let cursorY = y - h / 2 + pad;
 
-    this.overlayText(x + w / 2 - 8, y - h / 2 + 6, String(index + 1), descSize, COLOR.muted).setOrigin(1, 0);
-
-    if (info.classId) {
-      const look = CLASS_LOOK[info.classId];
-      const scale = tall ? 2 : 1;
-      const image = this.track(this.scene.add.image(0, 0, look.texture)).setScale(scale).setDepth(DEPTH.overlay + 2);
-      if (look.tint !== null) image.setTint(look.tint);
+    // Skill cards show the skill's icon: on top in tall cards, on the left in wide ones.
+    if (choice.kind === 'skill') {
+      const icon = Math.round(tall ? Math.min(72, h * 0.3) : Math.min(72, h - pad * 2));
+      const image = this.track(this.scene.add.image(0, 0, skillIconKey(choice.id))).setDisplaySize(icon, icon).setDepth(DEPTH.overlay + 2);
       if (tall) {
-        image.setOrigin(0.5, 0).setPosition(x, cursorY - 6);
-        cursorY += image.displayHeight - 4;
+        image.setPosition(x, cursorY + icon / 2);
+        cursorY += icon + 6;
       } else {
-        image.setOrigin(0, 0.5).setPosition(left - 6, y);
-        textLeft = left + image.displayWidth - 4;
+        image.setPosition(textLeft + icon / 2, y);
+        textLeft += icon + pad;
       }
     }
+
+    this.overlayText(x + w / 2 - 8, y - h / 2 + 6, String(index + 1), descSize, COLOR.muted).setOrigin(1, 0);
 
     const textWidth = x + w / 2 - pad - textLeft;
     const align = tall ? 'center' : 'left';
@@ -261,7 +415,7 @@ export class RunHud {
     y += body * 1.6;
     const p = world.player;
     const lines = [
-      ...p.skills.map((s) => `${t(skillNameKey(s.id))}  Lv ${s.level}`),
+      ...[p.basic, ...p.skills].map((s) => `${t(skillNameKey(s.id))}  Lv ${s.level}`),
       ...p.passives.map((s) => `${t(passiveNameKey(s.id))}  Lv ${s.level}`),
     ];
     this.overlayText(cx, y, lines.join('\n'), body, COLOR.muted).setOrigin(0.5, 0).setLineSpacing(2);
@@ -385,7 +539,6 @@ interface ChoiceInfo {
   tagColor: string;
   desc: string;
   edge: number;
-  classId?: ClassId;
 }
 
 function describeChoice(choice: Choice): ChoiceInfo {
@@ -405,15 +558,6 @@ function describeChoice(choice: Choice): ChoiceInfo {
         tagColor: choice.level === 1 ? COLOR.accent : '#8fe3a0',
         desc: t(passiveDescKey(choice.id), { v: passiveValue(choice.id) }),
         edge: 0x7cc7ff,
-      };
-    case 'class':
-      return {
-        title: t(classNameKey(choice.id)),
-        tag: t('choice.firstClass'),
-        tagColor: COLOR.accent,
-        desc: t(classDescKey(choice.id)),
-        edge: 0xff9f6b,
-        classId: choice.id,
       };
     case 'heal':
       return { title: t('choice.heal.name'), tag: '', tagColor: COLOR.muted, desc: t('choice.heal.desc'), edge: 0x5ad16a };

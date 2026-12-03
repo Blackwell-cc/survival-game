@@ -13,10 +13,36 @@ export const TEX = {
   gemMid: 'tex-gem-mid',
   gemBig: 'tex-gem-big',
   heart: 'tex-heart',
-  stone: 'tex-stone',
+  bolt: 'tex-bolt',
   fireball: 'tex-fireball',
   wave: 'tex-wave',
+  iconSlimeGreen: 'tex-icon-slime-green',
+  iconSlimePoison: 'tex-icon-slime-poison',
+  iconCrown: 'tex-icon-crown',
 } as const;
+
+/** Small faces for the run progress bar (drawn at 2x or 3x). */
+const SLIME_ICON = [
+  '....ooo....',
+  '..oobbaoo..',
+  '.obbaaaaao.',
+  '.oaaaaaaao.',
+  'oaaeaaaeaao',
+  'oaaeaaaeaao',
+  'oaaaaaaaaao',
+  'oaaaaaaaaco',
+  '.ooooooooo.',
+];
+const CROWN_ICON = [
+  '.o...o...o.',
+  'oho.oho.oho',
+  'oyyoyyyoyyo',
+  'oyyyyyyyyyo',
+  'ohyyyyyyyyo',
+  'oyryyryyryo',
+  'oyyyyyyyyyo',
+  'ooooooooooo',
+];
 
 const GEM_ROWS = [
   '...o...',
@@ -42,12 +68,15 @@ export function makeRunTextures(scene: Phaser.Scene): void {
     ['.oo.oo.', 'oaaobbo', 'oabbbbo', 'obbbbbo', '.obbbo.', '..obo..', '...o...'],
     { o: '#4a1020', a: '#ffd0d8', b: '#ff4d6d' },
   );
-  makePixelTexture(
-    scene,
-    TEX.stone,
-    ['.oooo.', 'oaabbo', 'oabbbo', 'obbbco', 'obccco', '.oooo.'],
-    { o: '#2a2433', a: '#d9d4cf', b: '#a49e98', c: '#6f6a66' },
-  );
+  makeRadial(scene, TEX.bolt, 9, [
+    [4.6, '#3a3f8f'],
+    [3.6, '#7f8fff'],
+    [2.4, '#c9d3ff'],
+    [1.2, '#ffffff'],
+  ]);
+  makePixelTexture(scene, TEX.iconSlimeGreen, SLIME_ICON, { o: '#173a1c', a: '#5ed36a', b: '#c8f7b0', c: '#2f8f3c', e: '#173a1c' });
+  makePixelTexture(scene, TEX.iconSlimePoison, SLIME_ICON, { o: '#2a1238', a: '#a35ad6', b: '#e3c2ff', c: '#6a2f94', e: '#2a1238' });
+  makePixelTexture(scene, TEX.iconCrown, CROWN_ICON, { o: '#4a2a08', y: '#ffc93d', h: '#fff1a8', r: '#e0504b' });
   makeRadial(scene, TEX.fireball, 11, [
     [5.6, '#7a2410'],
     [4.6, '#ff7a2f'],

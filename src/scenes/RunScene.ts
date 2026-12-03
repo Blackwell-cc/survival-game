@@ -1,14 +1,16 @@
 import Phaser from 'phaser';
-import { classNameKey } from '../data/classes';
+import { isClassId, type ClassId } from '../data/classes';
 import { monsterNameKey } from '../data/monsters';
 import { SLIME_FIELD } from '../data/stages';
 import { t } from '../i18n';
+import { SHEET_ORIGIN_Y } from '../render/assets';
 import { RunHud } from '../render/hud';
 import { CLASS_LOOK, ELITE_TINT, MONSTER_LOOK, SKILL_COLOR, SKILL_SOUND } from '../render/looks';
 import * as sfx from '../render/sfx';
 import { TEX, makeRunTextures } from '../render/textures';
 import { COLOR, textStyle } from '../render/ui';
 import { recordRun } from '../save';
+import { DEFAULT_SETTINGS, loadSettings, saveSettings } from '../settings';
 import { DT } from '../sim/constants';
 import type { Phase, SimEvent } from '../sim/types';
 import { World } from '../sim/world';
@@ -26,6 +28,24 @@ const RIM_OFFSETS = [
   [0, 1],
 ] as const;
 const RIM_COLOR = 0xfff6d8;
+const CRIT_COLOR = '#ffd84a';
+/**
+ * Camera zoom steps. The player scrolls the mouse wheel (or presses + and -) to move between them; the
+ * choice is saved as "how many world pixels across the short side", so it feels the same on any screen.
+ * Quarter steps keep the pixel grid fairly even.
+ */
+const ZOOM_STEPS = [1, 1.25, 1.5, 1.75, 2, 2.5, 3, 3.5, 4] as const;
+/** The closest and farthest the camera may get, in world pixels across the short side of the screen. */
+const MIN_VIEW = 260;
+const MAX_VIEW = 1000;
+/** Wheel distance that counts as one zoom step (one mouse notch is about 100). */
+const WHEEL_STEP = 60;
+
+/** What the title (later: character select) passes when it starts a run. */
+export interface RunData {
+  classId?: ClassId;
+  charLevel?: number;
+}
 
 interface FloatingNumber {
   text: Phaser.GameObjects.Text;
@@ -53,10 +73,10 @@ export class RunScene extends Phaser.Scene {
   private groundFx!: Phaser.GameObjects.Graphics;
   private topFx!: Phaser.GameObjects.Graphics;
   private bars!: Phaser.GameObjects.Graphics;
-  private hero!: Phaser.GameObjects.Image;
-  private heroRim: Phaser.GameObjects.Image[] = [];
+  private hero!: Phaser.GameObjects.Sprite;
+  private heroRim: Phaser.GameObjects.Sprite[] = [];
   private heroShadow!: Phaser.GameObjects.Image;
-  private heroClass = '';
+  private runData: Required<RunData> = { classId: 'warrior', charLevel: 1 };
   private enemySprites: Phaser.GameObjects.Image[] = [];
   private enemyShadows: Phaser.GameObjects.Image[] = [];
   private shotSprites: Phaser.GameObjects.Image[] = [];
@@ -71,12 +91,17 @@ export class RunScene extends Phaser.Scene {
   private shownPhase: Phase = 'playing';
   private clock = 0;
   private zoom = 1;
+  /** Testing override from ?zoom=N, to compare hero sizes. */
+  private forcedZoom = 0;
+  /** The player's chosen view size (see ZOOM_STEPS). */
+  private viewSize = DEFAULT_SETTINGS.viewSize;
+  private wheelAccum = 0;
 
   constructor() {
     super('Run');
   }
 
-  create(): void {
+  create(data: RunData = {}): void {
     // The scene object is reused on restart, so reset every field here rather than in initialisers.
     this.heroRim = [];
     this.enemySprites = [];
@@ -91,12 +116,22 @@ export class RunScene extends Phaser.Scene {
     this.paused = false;
     this.shownPhase = 'playing';
     this.clock = 0;
-    this.heroClass = '';
 
     makeRunTextures(this);
     const params = new URLSearchParams(window.location.search);
     const seed = Number(params.get('seed')) || Math.floor(Math.random() * 2 ** 31);
-    this.world = new World({ stage: SLIME_FIELD, seed, spawnRadius: 600 });
+    // Character level comes from the save once task C2 lands; until then ?cl=6 tries the full skill set.
+    this.forcedZoom = Math.max(0, Number(params.get('zoom')) || 0);
+    const settings = loadSettings();
+    this.viewSize = settings.viewSize;
+    this.wheelAccum = 0;
+    const urlCharLevel = Number(params.get('cl'));
+    this.runData = {
+      classId: isClassId(data.classId) ? data.classId : 'warrior',
+      charLevel: urlCharLevel >= 1 ? urlCharLevel : (data.charLevel ?? 1),
+    };
+    this.world = new World({ stage: SLIME_FIELD, seed, spawnRadius: 600, ...this.runData });
+    this.world.autoCast = settings.autoCast;
     // Testing shortcuts, e.g. ?t=520&lv=20 to practise the boss.
     const skip = Number(params.get('t'));
     if (skip > 0) this.world.skipTo(skip);
@@ -112,26 +147,30 @@ export class RunScene extends Phaser.Scene {
     this.topFx = this.inWorld(this.add.graphics()).setDepth(DEPTH.topFx);
     this.bars = this.inWorld(this.add.graphics()).setDepth(DEPTH.bars);
     this.heroShadow = this.inWorld(this.add.image(0, 0, TEX.shadow)).setDepth(DEPTH.shadow).setScale(34 / 24, 1.2);
-    const look = CLASS_LOOK.novice;
+    const look = CLASS_LOOK[this.runData.classId];
     for (let i = 0; i < RIM_OFFSETS.length; i++) {
       this.heroRim.push(
-        this.inWorld(this.add.image(0, 0, look.texture))
-          .setOrigin(0.5, 1)
+        this.inWorld(this.add.sprite(0, 0, look.idle, 0))
+          .setOrigin(0.5, SHEET_ORIGIN_Y)
           .setTint(RIM_COLOR)
           .setTintMode(Phaser.TintModes.FILL),
       );
     }
-    this.hero = this.inWorld(this.add.image(0, 0, look.texture)).setOrigin(0.5, 1);
+    this.hero = this.inWorld(this.add.sprite(0, 0, look.idle, 0)).setOrigin(0.5, SHEET_ORIGIN_Y);
+    this.hero.play(look.idle);
 
     this.hud = new RunHud(this, (object) => this.cameras.main.ignore(object), {
       pick: (index) => this.pick(index),
+      cast: (slot) => this.castSlot(slot),
+      toggleAuto: () => this.toggleAuto(),
+      autoCast: () => this.world.autoCast,
       pause: () => this.setPaused(true),
       resume: () => this.setPaused(false),
-      retry: () => this.scene.restart(),
+      retry: () => this.scene.restart(this.runData),
       home: () => this.scene.start('Title'),
       toggleSound: () => sfx.setMuted(!sfx.isMuted()),
       soundOn: () => !sfx.isMuted(),
-    });
+    }, this.world.stage);
 
     this.setupInput();
     this.applySize();
@@ -179,8 +218,7 @@ export class RunScene extends Phaser.Scene {
 
   private applySize(): void {
     const { width, height } = this.scale;
-    // Whole-number zoom keeps pixels crisp; big screens get 2x so the hero isn't tiny.
-    this.zoom = Math.max(1, Math.floor(Math.min(height, width * 0.9) / 640));
+    this.zoom = this.forcedZoom || this.zoomFor(this.viewSize);
     this.cameras.main.setSize(width, height).setZoom(this.zoom);
     this.hudCam.setSize(width, height);
     this.world.spawnRadius = Math.hypot(width, height) / 2 / this.zoom + 60;
@@ -188,6 +226,38 @@ export class RunScene extends Phaser.Scene {
     this.joy.radius = Math.max(44, Math.min(72, Math.min(width, height) * 0.1));
     for (const n of this.numbers) n.text.setResolution(this.numberResolution());
     this.hud.layout(width, height);
+  }
+
+  /** Phones in portrait are limited by their width instead of their height. */
+  private shortSide(): number {
+    return Math.min(this.scale.height, this.scale.width * 1.2);
+  }
+
+  /** The zoom steps this screen allows: never below 1, and within MIN_VIEW..MAX_VIEW where possible. */
+  private allowedZooms(): number[] {
+    const side = this.shortSide();
+    const fit = ZOOM_STEPS.filter((z) => side / z >= MIN_VIEW && side / z <= MAX_VIEW);
+    return fit.length > 0 ? fit : [side / MIN_VIEW < 1 ? 1 : ZOOM_STEPS[ZOOM_STEPS.length - 1]];
+  }
+
+  /** The allowed zoom step closest to showing `view` world pixels across the short side. */
+  private zoomFor(view: number): number {
+    const want = this.shortSide() / view;
+    const off = (z: number) => Math.abs(Math.log(z / want));
+    return this.allowedZooms().reduce((best, z) => (off(z) < off(best) ? z : best));
+  }
+
+  /** One zoom step in (+1) or out (-1); saved for next time. */
+  private stepZoom(direction: number): void {
+    if (this.forcedZoom) return;
+    const zooms = this.allowedZooms();
+    const index = zooms.indexOf(this.zoom);
+    const next = zooms[Math.max(0, Math.min(zooms.length - 1, (index < 0 ? 0 : index) + direction))];
+    if (next === this.zoom) return;
+    this.viewSize = this.shortSide() / next;
+    saveSettings({ viewSize: this.viewSize });
+    this.applySize();
+    this.hud.showZoom(next);
   }
 
   private setupInput(): void {
@@ -201,13 +271,24 @@ export class RunScene extends Phaser.Scene {
       keyboard.on('keydown-ESC', () => this.togglePause());
       keyboard.on('keydown-P', () => this.togglePause());
       keyboard.on('keydown-M', () => sfx.setMuted(!sfx.isMuted()));
-      keyboard.on('keydown-ONE', () => this.pickByKey(0));
-      keyboard.on('keydown-TWO', () => this.pickByKey(1));
-      keyboard.on('keydown-THREE', () => this.pickByKey(2));
+      for (const key of ['PLUS', 'NUMPAD_ADD']) keyboard.on(`keydown-${key}`, () => this.stepZoom(1));
+      for (const key of ['MINUS', 'NUMPAD_SUBTRACT']) keyboard.on(`keydown-${key}`, () => this.stepZoom(-1));
+      // 1–4: pick a level-up card while choosing, otherwise use that skill slot (manual mode).
+      ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((key, index) => keyboard.on(`keydown-${key}`, () => this.numberKey(index)));
+      keyboard.on('keydown-T', () => this.toggleAuto());
       keyboard.on('keydown-ENTER', () => {
-        if (this.world.phase === 'won' || this.world.phase === 'lost') this.scene.restart();
+        if (this.world.phase === 'won' || this.world.phase === 'lost') this.scene.restart(this.runData);
       });
     }
+    // Mouse wheel zooms the camera: up = closer, down = farther.
+    this.input.on('wheel', (_pointer: Phaser.Input.Pointer, _over: unknown, _dx: number, dy: number) => {
+      if (this.paused || this.world.phase === 'choosing') return;
+      if (Math.sign(dy) !== Math.sign(this.wheelAccum)) this.wheelAccum = 0;
+      this.wheelAccum += dy;
+      if (Math.abs(this.wheelAccum) < WHEEL_STEP) return;
+      this.stepZoom(this.wheelAccum < 0 ? 1 : -1);
+      this.wheelAccum = 0;
+    });
     this.input.addPointer(1);
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer, over: Phaser.GameObjects.GameObject[]) => {
       sfx.unlock();
@@ -275,8 +356,26 @@ export class RunScene extends Phaser.Scene {
     if (this.world.phase === 'choosing') this.hud.showChoices(this.world);
   }
 
-  private pickByKey(index: number): void {
-    if (this.world.phase === 'choosing' && index < this.world.choices.length) this.pick(index);
+  private numberKey(index: number): void {
+    if (this.world.phase === 'choosing') {
+      if (index < this.world.choices.length) this.pick(index);
+    } else {
+      this.castSlot(index);
+    }
+  }
+
+  /** Manual mode: fire the skill in slot 0–3 if it is ready. In auto mode the skills fire themselves. */
+  private castSlot(slot: number): void {
+    if (this.paused || this.world.phase !== 'playing' || this.world.autoCast) return;
+    this.world.requestCast(slot);
+  }
+
+  /** Switches between automatic and manual skills; remembered for the next run. */
+  private toggleAuto(): void {
+    if (this.paused || this.world.phase !== 'playing') return;
+    this.world.autoCast = !this.world.autoCast;
+    saveSettings({ autoCast: this.world.autoCast });
+    this.hud.showBanner(t(this.world.autoCast ? 'skillbar.autoOn' : 'skillbar.manualOn'), COLOR.text, true);
   }
 
   private togglePause(): void {
@@ -302,7 +401,7 @@ export class RunScene extends Phaser.Scene {
     this.shownPhase = phase;
     this.joy.id = -1;
     if (phase === 'choosing') {
-      sfx.play(this.world.choiceKind === 'classChange' ? 'fanfare' : 'levelUp');
+      sfx.play('levelUp');
       this.hud.showChoices(this.world);
     } else if (phase === 'playing') {
       this.hud.clearOverlay();
@@ -323,7 +422,8 @@ export class RunScene extends Phaser.Scene {
             this.spawnNumber(event.x, event.y, event.amount, true);
             sfx.play('hurt');
           } else {
-            if (numbers++ < MAX_NUMBERS_PER_FRAME) this.spawnNumber(event.x, event.y, event.amount, false);
+            // Criticals always show, so a lucky big hit is never hidden by the per-frame cap.
+            if (event.crit || numbers++ < MAX_NUMBERS_PER_FRAME) this.spawnNumber(event.x, event.y, event.amount, false, event.crit);
             sfx.play('hit');
           }
           break;
@@ -347,12 +447,16 @@ export class RunScene extends Phaser.Scene {
           this.cameras.main.shake(600, 0.006);
           sfx.play('boss');
           break;
+        case 'swarm':
+          this.hud.showBanner(t('banner.swarm'), COLOR.danger);
+          sfx.play('alarm');
+          break;
+        case 'monsterArrive':
+          this.hud.showBanner(t('banner.newMonster', { name: t(monsterNameKey(event.monster)) }));
+          break;
         case 'bossDown':
           this.hud.showBanner(t('banner.bossDown'));
           sfx.play('slam');
-          break;
-        case 'classChange':
-          this.hud.showBanner(t('banner.class', { name: t(classNameKey(event.classId)) }));
           break;
         case 'pickup':
           sfx.play(event.kind === 'heart' ? 'heal' : 'gem');
@@ -392,27 +496,27 @@ export class RunScene extends Phaser.Scene {
   private drawHero(hx: number, hy: number): void {
     const p = this.world.player;
     const look = CLASS_LOOK[p.classId];
-    if (this.heroClass !== p.classId) {
-      this.heroClass = p.classId;
-      this.hero.setTexture(look.texture);
-      for (const rim of this.heroRim) rim.setTexture(look.texture);
-    }
-    const bob = p.moving ? -Math.abs(Math.sin(this.clock * 11)) * 3 : 0;
-    const breathe = p.moving ? 1 : 1 + Math.sin(this.clock * 3) * 0.02;
+    // The sheets carry the breathing and the run bob, so the sprite only switches animation and flips.
+    const anim = p.moving && this.world.phase === 'playing' ? look.run : look.idle;
+    if (this.hero.anims.currentAnim?.key !== anim) this.hero.play(anim);
+    if (this.world.phase === 'playing' && !this.paused) this.hero.anims.resume();
+    else this.hero.anims.pause();
     if (p.faceX < -0.1) this.hero.setFlipX(true);
     else if (p.faceX > 0.1) this.hero.setFlipX(false);
     const x = Math.round(hx);
-    const y = Math.round(hy + 6 + bob);
-    this.hero.setPosition(x, y).setDepth(hy).setScale(1, breathe);
+    const y = Math.round(hy + 6);
+    this.hero.setPosition(x, y).setDepth(hy);
     const justHit = p.invulnerable > 0.38;
     if (justHit) this.hero.setTint(0xff6b6b).setTintMode(Phaser.TintModes.FILL);
     else if (look.tint !== null) this.hero.setTint(look.tint).setTintMode(Phaser.TintModes.MULTIPLY);
     else this.hero.clearTint().setTintMode(Phaser.TintModes.MULTIPLY);
     const blink = p.invulnerable > 0 && Math.sin(this.clock * 50) > 0 ? 0.45 : 1;
     this.hero.setAlpha(blink);
+    const frame = this.hero.frame;
     this.heroRim.forEach((rim, i) => {
       const [ox, oy] = RIM_OFFSETS[i];
-      rim.setPosition(x + ox, y + oy).setDepth(hy - 0.5).setScale(1, breathe).setFlipX(this.hero.flipX).setAlpha(blink * 0.9);
+      if (rim.frame !== frame) rim.setTexture(frame.texture.key, frame.name);
+      rim.setPosition(x + ox, y + oy).setDepth(hy - 0.5).setFlipX(this.hero.flipX).setAlpha(blink * 0.9);
     });
     this.heroShadow.setPosition(x, Math.round(hy + 5));
   }
@@ -469,8 +573,8 @@ export class RunScene extends Phaser.Scene {
     const shots = this.world.projectiles;
     for (let i = 0; i < shots.length; i++) {
       const b = shots[i];
-      const sprite = this.shotSprites[i] ?? (this.shotSprites[i] = this.inWorld(this.add.image(0, 0, TEX.stone)));
-      const key = b.kind === 'fireball' ? TEX.fireball : b.kind === 'wave' ? TEX.wave : TEX.stone;
+      const sprite = this.shotSprites[i] ?? (this.shotSprites[i] = this.inWorld(this.add.image(0, 0, TEX.bolt)));
+      const key = b.kind === 'fireball' ? TEX.fireball : b.kind === 'wave' ? TEX.wave : TEX.bolt;
       if (sprite.texture.key !== key) sprite.setTexture(key);
       const x = lerp(b.prevX, b.x, alpha);
       const y = lerp(b.prevY, b.y, alpha);
@@ -480,7 +584,7 @@ export class RunScene extends Phaser.Scene {
         .setVisible(true)
         .setPosition(x, y - LIFT)
         .setDepth(y + 20)
-        .setRotation(b.kind === 'stone' ? this.clock * 14 : angle)
+        .setRotation(angle)
         .setScale(size);
     }
     for (let i = shots.length; i < this.shotSprites.length; i++) this.shotSprites[i].setVisible(false);
@@ -543,6 +647,22 @@ export class RunScene extends Phaser.Scene {
     if (p.buffTime > 0) {
       g.lineStyle(2, SKILL_COLOR.warCry, 0.35 + 0.2 * Math.sin(this.clock * 12)).strokeCircle(hx, hy - 20, 26);
     }
+    if (p.shield > 0) {
+      // Mana Shield bubble: fades as it soaks up damage, flickers in its last second.
+      const strength = 0.4 + 0.6 * (p.shield / Math.max(1, p.shieldMax));
+      const flicker = p.shieldTime < 1 && Math.sin(this.clock * 30) > 0 ? 0.4 : 1;
+      g.fillStyle(SKILL_COLOR.manaShield, 0.14 * strength * flicker).fillCircle(hx, hy - 18, 27);
+      g.lineStyle(2, 0xdfeaff, 0.75 * strength * flicker).strokeCircle(hx, hy - 18, 27);
+    }
+    for (const e of this.world.enemies) {
+      if (e.stunTime <= 0) continue;
+      // Dazed: little stars circling above the head.
+      const top = e.y - e.radius * e.scale * 1.5 - e.z;
+      for (let k = 0; k < 3; k++) {
+        const a = this.clock * 6 + (k / 3) * Math.PI * 2;
+        g.fillStyle(0xffe27a, 0.95).fillRect(Math.round(e.x + Math.cos(a) * 9) - 1, Math.round(top + Math.sin(a) * 3) - 1, 3, 3);
+      }
+    }
     for (const fx of this.world.effects) {
       const fade = fx.life / fx.maxLife;
       const progress = 1 - fade;
@@ -591,8 +711,16 @@ export class RunScene extends Phaser.Scene {
           }
           break;
         }
+        case 'dash': {
+          const color = SKILL_COLOR[fx.skill];
+          g.lineStyle(14 * fade, color, 0.35 * fade);
+          g.lineBetween(fx.x1, fx.y1 - LIFT, fx.x2, fx.y2 - LIFT);
+          g.lineStyle(4 * fade, 0xffffff, 0.8 * fade);
+          g.lineBetween(fx.x1, fx.y1 - LIFT, fx.x2, fx.y2 - LIFT);
+          break;
+        }
         case 'blast': {
-          const color = fx.color === 'fire' ? 0xff8a3d : 0x8ee04a;
+          const color = fx.color === 'fire' ? 0xff8a3d : fx.color === 'frost' ? 0x9fe3ff : 0x8ee04a;
           const r = fx.radius * (0.55 + 0.45 * progress);
           g.fillStyle(color, 0.5 * fade).fillCircle(fx.x, fx.y - 4, r);
           g.fillStyle(0xfff4c2, 0.6 * fade).fillCircle(fx.x, fx.y - 4, r * 0.45);
@@ -632,7 +760,7 @@ export class RunScene extends Phaser.Scene {
     g.fillStyle(ratio < 0.3 ? COLOR.hpLow : COLOR.hp, 1).fillRect(x, y, Math.round(w * ratio), 4);
   }
 
-  private spawnNumber(x: number, y: number, amount: number, isPlayer: boolean): void {
+  private spawnNumber(x: number, y: number, amount: number, isPlayer: boolean, crit = false): void {
     let entry = this.numbers[this.numberCursor];
     if (!entry) {
       const text = this.inWorld(
@@ -644,10 +772,11 @@ export class RunScene extends Phaser.Scene {
       this.numbers[this.numberCursor] = entry;
     }
     this.numberCursor = (this.numberCursor + 1) % NUMBER_POOL;
-    entry.life = 0.6;
+    entry.life = crit ? 0.8 : 0.6;
     entry.text
-      .setText(String(Math.max(1, Math.round(amount))))
-      .setColor(isPlayer ? COLOR.danger : '#ffffff')
+      .setText(String(Math.max(1, Math.round(amount))) + (crit ? '!' : ''))
+      .setColor(isPlayer ? COLOR.danger : crit ? CRIT_COLOR : '#ffffff')
+      .setScale(crit ? 1.35 : 1)
       .setPosition(x + jitter(6), y)
       .setVisible(true)
       .setAlpha(1);

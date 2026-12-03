@@ -1,5 +1,5 @@
 import type { ClassId } from '../data/classes';
-import type { MonsterDef } from '../data/monsters';
+import type { MonsterDef, MonsterId } from '../data/monsters';
 import type { PassiveId } from '../data/passives';
 import type { SkillId } from '../data/skills';
 
@@ -14,8 +14,10 @@ export interface Moving {
 export interface OwnedSkill {
   id: SkillId;
   level: number;
-  /** Seconds until it fires again. */
+  /** Seconds until it fires again (0 = ready). */
   timer: number;
+  /** Length of the last cooldown it started, in seconds, so the HUD can draw how far along it is. */
+  cooldown: number;
 }
 
 export interface OwnedPassive {
@@ -23,18 +25,34 @@ export interface OwnedPassive {
   level: number;
 }
 
+/** A dash in progress (Charge): the hero slides and hits everything on the way once. */
+export interface Dash {
+  time: number;
+  vx: number;
+  vy: number;
+  damage: number;
+  radius: number;
+  knockback: number;
+  hitIds: number[];
+}
+
 export interface Player extends Moving {
   classId: ClassId;
+  /** Permanent character level (from the save); unlocks skills and adds base stats. */
+  charLevel: number;
+  /** In-run level. */
   level: number;
   xp: number;
   xpNext: number;
   hp: number;
   maxHp: number;
   speed: number;
-  armor: number;
-  damageMul: number;
+  atk: number;
+  def: number;
+  crit: number;
   cooldownMul: number;
   areaMul: number;
+  knockbackMul: number;
   pickupRadius: number;
   regen: number;
   radius: number;
@@ -48,7 +66,19 @@ export interface Player extends Moving {
   buffTime: number;
   buffDamage: number;
   buffSpeed: number;
+  /** Mana Shield: damage it can still soak up, its starting size, and seconds left. */
+  shield: number;
+  shieldMax: number;
+  shieldTime: number;
+  dash: Dash | null;
+  /** Basic attack: always on, not in a slot. */
+  basic: OwnedSkill;
+  /** Skills in slots. */
   skills: OwnedSkill[];
+  /** Skill slots open at the current in-run level. */
+  slots: number;
+  /** Class skills this character has unlocked (the pool for new-skill cards). */
+  skillSet: SkillId[];
   passives: OwnedPassive[];
 }
 
@@ -77,9 +107,11 @@ export interface Enemy extends Moving {
   /** Speed lost to frost, and for how long. */
   slow: number;
   slowTime: number;
+  /** Seconds left standing dazed (Ground Slam). */
+  stunTime: number;
 }
 
-export type ProjectileKind = 'stone' | 'fireball' | 'wave';
+export type ProjectileKind = 'bolt' | 'fireball' | 'wave';
 
 export interface Projectile extends Moving {
   alive: boolean;
@@ -134,25 +166,28 @@ export type Effect =
   | { kind: 'arc'; skill: SkillId; x: number; y: number; angle: number; spread: number; radius: number; life: number; maxLife: number }
   | { kind: 'ring'; skill: SkillId; x: number; y: number; radius: number; life: number; maxLife: number }
   | { kind: 'chain'; points: number[]; life: number; maxLife: number }
-  | { kind: 'blast'; x: number; y: number; radius: number; color: 'fire' | 'slime'; life: number; maxLife: number }
+  | { kind: 'blast'; x: number; y: number; radius: number; color: 'fire' | 'slime' | 'frost'; life: number; maxLife: number }
+  | { kind: 'dash'; skill: SkillId; x1: number; y1: number; x2: number; y2: number; life: number; maxLife: number }
   | { kind: 'telegraph'; x: number; y: number; radius: number; life: number; maxLife: number };
 
 export type Choice =
   | { kind: 'skill'; id: SkillId; level: number }
   | { kind: 'passive'; id: PassiveId; level: number }
-  | { kind: 'class'; id: ClassId }
   | { kind: 'heal' };
 
 export type Phase = 'playing' | 'choosing' | 'won' | 'lost';
 
 /** One-off happenings the renderer reacts to (numbers, shakes, banners). Drained every frame. */
 export type SimEvent =
-  | { type: 'damage'; x: number; y: number; amount: number; target: 'enemy' | 'player' }
+  | { type: 'damage'; x: number; y: number; amount: number; target: 'enemy' | 'player'; crit?: boolean }
   | { type: 'kill'; x: number; y: number; scale: number }
   | { type: 'shake'; strength: number; duration: number }
   | { type: 'bossSpawn' }
+  /** A swarm (red stretch of the progress bar) begins. */
+  | { type: 'swarm' }
+  /** A new kind of monster starts to appear. */
+  | { type: 'monsterArrive'; monster: MonsterId }
   | { type: 'bossDown' }
-  | { type: 'classChange'; classId: ClassId }
   | { type: 'pickup'; kind: PickupKind }
   /** A skill went off (the renderer picks a sound for it). */
   | { type: 'cast'; skill: SkillId }

@@ -1,9 +1,9 @@
 import Phaser from 'phaser';
-import { SPRITES } from '../render/assets';
+import { SHEETS, SHEET_FRAME, SKILL_ICON_IDS, SPRITES, skillIconKey, skillIconUrl, type SheetKey } from '../render/assets';
 
 const FONT_TIMEOUT_MS = 2500;
 
-/** Loads the sprites, then waits briefly for the Thai web font so the first text renders with it. */
+/** Loads the sprites and sheets, then waits briefly for the Thai web font so the first text renders with it. */
 export class BootScene extends Phaser.Scene {
   constructor() {
     super('Boot');
@@ -11,12 +11,27 @@ export class BootScene extends Phaser.Scene {
 
   preload(): void {
     for (const [key, url] of Object.entries(SPRITES)) this.load.image(key, url);
+    for (const [key, sheet] of Object.entries(SHEETS)) {
+      this.load.spritesheet(key, sheet.url, { frameWidth: SHEET_FRAME, frameHeight: SHEET_FRAME });
+    }
+    for (const id of SKILL_ICON_IDS) this.load.image(skillIconKey(id), skillIconUrl(id));
   }
 
   create(): void {
+    // Skill icons are painted, not pixel art: smooth filtering keeps them clean when scaled.
+    for (const id of SKILL_ICON_IDS) this.textures.get(skillIconKey(id)).setFilter(Phaser.Textures.FilterMode.LINEAR);
+    for (const key of Object.keys(SHEETS) as SheetKey[]) {
+      const sheet = SHEETS[key];
+      this.anims.create({
+        key,
+        frames: this.anims.generateFrameNumbers(key, { start: 0, end: sheet.frames - 1 }),
+        frameRate: sheet.fps,
+        repeat: -1,
+      });
+    }
     const fontsReady = Promise.all([
-      document.fonts.load('400 24px Kanit', 'กขค Aa'),
-      document.fonts.load('600 24px Kanit', 'กขค Aa'),
+      document.fonts.load('400 24px Prompt', 'กขค Aa'),
+      document.fonts.load('600 24px Prompt', 'กขค Aa'),
     ]).catch(() => undefined);
     const timeout = new Promise((resolve) => setTimeout(resolve, FONT_TIMEOUT_MS));
     void Promise.race([fontsReady, timeout]).then(() => this.scene.start('Title'));

@@ -6,6 +6,13 @@ export type StageEvent =
   /** One big, tough version of a monster. */
   | { at: number; kind: 'elite'; monster: MonsterId };
 
+/** A rush: monsters spawn rateMul times faster between `from` and `to` (drawn red on the progress bar). */
+export interface StageSwarm {
+  from: number;
+  to: number;
+  rateMul: number;
+}
+
 export interface StageDef {
   id: string;
   /** Seconds into the run when the boss arrives. */
@@ -18,6 +25,7 @@ export interface StageDef {
   /** Monster HP grows by this fraction every minute. */
   hpPerMinute: number;
   events: readonly StageEvent[];
+  swarms: readonly StageSwarm[];
   maxMonsters: number;
 }
 
@@ -37,16 +45,44 @@ export const SLIME_FIELD: StageDef = {
   ],
   mix: [
     { from: 0, weights: { slimeGreen: 1 } },
-    { from: 150, weights: { slimeGreen: 3, slimePoison: 1 } },
-    { from: 300, weights: { slimeGreen: 1, slimePoison: 1 } },
+    { from: 180, weights: { slimeGreen: 3, slimePoison: 1 } },
+    { from: 330, weights: { slimeGreen: 1, slimePoison: 1 } },
   ],
   hpPerMinute: 0.18,
+  // v0.2.0 timeline (docs/03-stages-monsters.md): each swarm opens with a ring closing in.
   events: [
-    { at: 120, kind: 'ring', monster: 'slimeGreen', count: 22 },
-    { at: 240, kind: 'ring', monster: 'slimePoison', count: 20 },
-    { at: 390, kind: 'elite', monster: 'slimeGreen' },
-    { at: 420, kind: 'ring', monster: 'slimeGreen', count: 36 },
-    { at: 470, kind: 'elite', monster: 'slimePoison' },
+    { at: 90, kind: 'ring', monster: 'slimeGreen', count: 20 },
+    { at: 120, kind: 'elite', monster: 'slimeGreen' },
+    { at: 210, kind: 'ring', monster: 'slimePoison', count: 20 },
+    { at: 270, kind: 'elite', monster: 'slimePoison' },
+    { at: 360, kind: 'ring', monster: 'slimeGreen', count: 32 },
+    { at: 420, kind: 'elite', monster: 'slimeGreen' },
+    { at: 480, kind: 'ring', monster: 'slimePoison', count: 36 },
+  ],
+  swarms: [
+    { from: 90, to: 110, rateMul: 2 },
+    { from: 210, to: 235, rateMul: 2 },
+    { from: 360, to: 390, rateMul: 2.2 },
+    { from: 480, to: 510, rateMul: 2.2 },
   ],
   maxMonsters: 400,
 };
+
+/** Monsters that first show up partway through the run, and when (for banners and the progress bar). */
+export function monsterArrivals(stage: StageDef): { at: number; monster: MonsterId }[] {
+  const seen = new Set<MonsterId>();
+  const arrivals: { at: number; monster: MonsterId }[] = [];
+  for (const entry of stage.mix) {
+    for (const [id, weight] of Object.entries(entry.weights) as [MonsterId, number][]) {
+      if (!weight || seen.has(id)) continue;
+      seen.add(id);
+      if (entry.from > 0) arrivals.push({ at: entry.from, monster: id });
+    }
+  }
+  return arrivals;
+}
+
+/** The swarm going on at this second, if any. */
+export function swarmAt(stage: StageDef, seconds: number): StageSwarm | null {
+  return stage.swarms.find((s) => seconds >= s.from && seconds < s.to) ?? null;
+}

@@ -1,20 +1,22 @@
-import { CLASSES, CLASS_CHANGE_LEVEL, type ClassId } from '../data/classes';
+import { ATK_PER_CHAR_LEVEL, CLASSES, CRIT_MULTIPLIER, HP_PER_CHAR_LEVEL, unlockedSkills, type ClassId } from '../data/classes';
 import { ELITE, MONSTERS, type MonsterId } from '../data/monsters';
 import { PASSIVES, type PassiveId } from '../data/passives';
 import { SKILLS, skillStats } from '../data/skills';
-import type { StageDef, StageEvent } from '../data/stages';
+import { monsterArrivals, swarmAt, type StageDef, type StageEvent } from '../data/stages';
 import { createBossBrain, updateBoss, type BossBrain } from './boss';
 import { DT } from './constants';
 import { SpatialGrid } from './grid';
-import { rollChoices, xpToNext } from './progression';
+import { rollChoices, slotsAt, xpToNext } from './progression';
 import { Rng } from './rng';
-import { fireSkill, updateStrikes } from './skills';
-import type { Choice, Effect, Enemy, Hazard, Phase, Pickup, PickupKind, Player, Projectile, SimEvent, Strike } from './types';
+import { RETRY, fireSkill, updateStrikes } from './skills';
+import type { Choice, Effect, Enemy, Hazard, OwnedSkill, Phase, Pickup, PickupKind, Player, Projectile, SimEvent, Strike } from './types';
 
 const PLAYER_RADIUS = 13;
 const BASE_PICKUP_RADIUS = 44;
 /** Seconds the hero can't be hurt by touch after a hit. */
 const HIT_SAFETY = 0.5;
+/** Seconds a manual skill press waits for its cooldown to end before it is dropped. */
+const CAST_BUFFER = 0.3;
 /** Above this many gems on the ground, new EXP is added to existing gems instead. */
 const MAX_PICKUPS = 350;
 const HEART_CHANCE = 0.005;
@@ -28,6 +30,9 @@ export interface WorldOptions {
   seed: number;
   /** Distance from the hero where monsters appear: just outside the visible screen. */
   spawnRadius: number;
+  classId: ClassId;
+  /** Permanent character level from the save. */
+  charLevel: number;
 }
 
 export interface RunSummary {
@@ -36,6 +41,8 @@ export interface RunSummary {
   kills: number;
   level: number;
   classId: ClassId;
+  /** Every point of EXP picked up this run (goes to the character level after the run). */
+  xpCollected: number;
 }
 
 /**
@@ -56,11 +63,15 @@ export class World {
   phase: Phase = 'playing';
   kills = 0;
   choices: Choice[] = [];
-  choiceKind: 'levelUp' | 'classChange' = 'levelUp';
+  xpCollected = 0;
   boss: BossBrain | null = null;
   spawnRadius: number;
   /** Movement wish from keyboard or joystick, length 0..1. */
   readonly input = { x: 0, y: 0 };
+  /** true: slot skills fire on their own. false: they wait for requestCast (keys 1–4 / skill buttons). */
+  autoCast = true;
+  /** Manual presses waiting for their skill: a press just before the cooldown ends still counts. */
+  private castQueue: { slot: number; wait: number }[] = [];
 
   private events: SimEvent[] = [];
   private readonly grid = new SpatialGrid(64, 40, 512);
@@ -69,26 +80,34 @@ export class World {
   private searchDepth = 0;
   private spawnCarry = 0;
   private nextStageEvent = 0;
+  private nextSwarm = 0;
+  private nextArrival = 0;
+  private readonly arrivals: { at: number; monster: MonsterId }[];
   private nextEnemyId = 1;
   private enemyCount = 0;
   private bossSpawned = false;
   private winTimer = -1;
   private pendingLevels: number[] = [];
-  private mergeCursor = 0;
   private puddleCarry = 0;
 
   constructor(options: WorldOptions) {
     this.stage = options.stage;
     this.rng = new Rng(options.seed);
     this.spawnRadius = options.spawnRadius;
+    this.arrivals = monsterArrivals(options.stage);
+    const charLevel = Math.max(1, Math.floor(options.charLevel));
     this.player = {
       x: 0, y: 0, prevX: 0, prevY: 0,
-      classId: 'novice', level: 1, xp: 0, xpNext: xpToNext(1),
-      hp: 0, maxHp: 0, speed: 0, armor: 0, damageMul: 1, cooldownMul: 1, areaMul: 1,
+      classId: options.classId, charLevel, level: 1, xp: 0, xpNext: xpToNext(1),
+      hp: 0, maxHp: 0, speed: 0, atk: 0, def: 0, crit: 0, cooldownMul: 1, areaMul: 1, knockbackMul: 1,
       pickupRadius: BASE_PICKUP_RADIUS, regen: 0, radius: PLAYER_RADIUS,
       faceX: 1, faceY: 0, moving: false, invulnerable: 0,
       buffTime: 0, buffDamage: 0, buffSpeed: 0,
-      skills: [{ id: CLASSES.novice.starter, level: 1, timer: 0.5 }],
+      shield: 0, shieldMax: 0, shieldTime: 0, dash: null,
+      basic: { id: CLASSES[options.classId].basic, level: 1, timer: 0.5, cooldown: 0 },
+      skills: [],
+      slots: slotsAt(1),
+      skillSet: unlockedSkills(options.classId, charLevel),
       passives: [],
     };
     this.recomputeStats();
@@ -102,6 +121,7 @@ export class World {
     this.rememberPositions();
     this.movePlayer();
     this.rebuildGrid();
+    this.dashHits();
     this.spawnMonsters();
     if (this.boss) updateBoss(this, this.boss);
     this.moveEnemies();
@@ -135,7 +155,7 @@ export class World {
 
   summary(): RunSummary {
     const p = this.player;
-    return { won: this.phase === 'won', time: this.time, kills: this.kills, level: p.level, classId: p.classId };
+    return { won: this.phase === 'won', time: this.time, kills: this.kills, level: p.level, classId: p.classId, xpCollected: this.xpCollected };
   }
 
   /** Radius of the frost aura around the hero, or 0 without it (the renderer draws it). */
@@ -150,6 +170,8 @@ export class World {
     while (this.nextStageEvent < this.stage.events.length && this.stage.events[this.nextStageEvent].at < seconds) {
       this.nextStageEvent++;
     }
+    while (this.nextSwarm < this.stage.swarms.length && this.stage.swarms[this.nextSwarm].from < seconds) this.nextSwarm++;
+    while (this.nextArrival < this.arrivals.length && this.arrivals[this.nextArrival].at < seconds) this.nextArrival++;
   }
 
   /** Testing shortcut: level up at once, taking random choices. */
@@ -207,12 +229,16 @@ export class World {
     return this.rng.shuffle(found).slice(0, count);
   }
 
+  /** The hero hits a monster: rolls a critical and applies the class's knockback perk. */
   damageEnemy(e: Enemy, amount: number, fromX: number, fromY: number, knockback: number): void {
     if (!e.alive) return;
-    e.hp -= amount;
+    const p = this.player;
+    const crit = this.rng.chance(p.crit);
+    const damage = crit ? amount * CRIT_MULTIPLIER : amount;
+    e.hp -= damage;
     e.flash = 0.12;
-    this.emit({ type: 'damage', x: e.x, y: e.y - e.radius * e.scale * 1.6 - e.z, amount, target: 'enemy' });
-    if (knockback > 0) this.pushEnemy(e, fromX, fromY, knockback);
+    this.emit({ type: 'damage', x: e.x, y: e.y - e.radius * e.scale * 1.6 - e.z, amount: damage, target: 'enemy', crit });
+    if (knockback > 0) this.pushEnemy(e, fromX, fromY, knockback * p.knockbackMul);
     if (e.hp <= 0) this.killEnemy(e);
   }
 
@@ -227,12 +253,31 @@ export class World {
 
   hurtPlayer(amount: number): void {
     const p = this.player;
-    if (p.invulnerable > 0 || this.phase !== 'playing' || this.winTimer >= 0) return;
-    const damage = Math.max(1, amount - p.armor);
-    p.hp -= damage;
+    if (p.invulnerable > 0 || p.dash || this.phase !== 'playing' || this.winTimer >= 0) return;
+    const damage = this.takeDamage(Math.max(1, amount * this.defenseFactor()));
     p.invulnerable = HIT_SAFETY;
-    this.emit({ type: 'damage', x: p.x, y: p.y - 60, amount: damage, target: 'player' });
-    this.emit({ type: 'shake', strength: 0.004, duration: 100 });
+    if (damage > 0) {
+      this.emit({ type: 'damage', x: p.x, y: p.y - 60, amount: damage, target: 'player' });
+      this.emit({ type: 'shake', strength: 0.004, duration: 100 });
+    }
+  }
+
+  /** Share of damage that gets through DEF: DEF 20 lets 83% through. */
+  private defenseFactor(): number {
+    const def = Math.max(0, this.player.def);
+    return 100 / (def + 100);
+  }
+
+  /** Takes damage from the shield first, then HP. Returns what reached HP. */
+  private takeDamage(amount: number): number {
+    const p = this.player;
+    if (p.shield > 0) {
+      const soaked = Math.min(p.shield, amount);
+      p.shield -= soaked;
+      amount -= soaked;
+    }
+    p.hp -= amount;
+    return amount;
   }
 
   spawnEnemy(id: MonsterId, x: number, y: number, elite = false): Enemy {
@@ -253,7 +298,7 @@ export class World {
       xp: def.xp * (elite ? ELITE.xp : 1),
       knockResist: elite ? Math.max(def.knockResist, ELITE.knockResist) : def.knockResist,
       scale,
-      vx: 0, vy: 0, z: 0, flash: 0, slow: 0, slowTime: 0,
+      vx: 0, vy: 0, z: 0, flash: 0, slow: 0, slowTime: 0, stunTime: 0,
     };
     this.enemies.push(enemy);
     this.enemyCount++;
@@ -282,6 +327,13 @@ export class World {
 
   private movePlayer(): void {
     const p = this.player;
+    if (p.dash) {
+      // Charge: slide along; dashHits() does the hits once the monster grid is rebuilt.
+      p.moving = true;
+      p.x += p.dash.vx * DT;
+      p.y += p.dash.vy * DT;
+      return;
+    }
     let ix = this.input.x;
     let iy = this.input.y;
     const length = Math.hypot(ix, iy);
@@ -300,6 +352,20 @@ export class World {
     p.y += iy * speed * DT;
   }
 
+  /** Charge: hits each monster on the way once, then counts the dash down. */
+  private dashHits(): void {
+    const p = this.player;
+    const dash = p.dash;
+    if (!dash) return;
+    this.forEachEnemyNear(p.x, p.y, dash.radius, (e) => {
+      if (e.z > 10 || dash.hitIds.includes(e.id)) return;
+      dash.hitIds.push(e.id);
+      this.damageEnemy(e, dash.damage, p.x - dash.vx, p.y - dash.vy, dash.knockback);
+    });
+    dash.time -= DT;
+    if (dash.time <= 0) p.dash = null;
+  }
+
   private rebuildGrid(): void {
     this.grid.reset(this.player.x, this.player.y, this.enemies.length);
     for (let i = 0; i < this.enemies.length; i++) {
@@ -314,6 +380,13 @@ export class World {
       this.runStageEvent(stage.events[this.nextStageEvent++]);
     }
     if (this.winTimer >= 0) return;
+    while (this.nextSwarm < stage.swarms.length && stage.swarms[this.nextSwarm].from <= this.time) {
+      this.nextSwarm++;
+      this.emit({ type: 'swarm' });
+    }
+    while (this.nextArrival < this.arrivals.length && this.arrivals[this.nextArrival].at <= this.time) {
+      this.emit({ type: 'monsterArrive', monster: this.arrivals[this.nextArrival++].monster });
+    }
     if (!this.bossSpawned && this.time >= stage.bossAt) this.spawnBoss();
 
     this.spawnCarry += this.spawnRate() * DT;
@@ -327,6 +400,10 @@ export class World {
   }
 
   private spawnRate(): number {
+    return this.baseSpawnRate() * (swarmAt(this.stage, this.time)?.rateMul ?? 1);
+  }
+
+  private baseSpawnRate(): number {
     const keys = this.stage.spawnRate;
     if (this.time <= keys[0][0]) return keys[0][1];
     for (let i = 1; i < keys.length; i++) {
@@ -387,6 +464,15 @@ export class World {
         if (e.slowTime <= 0) e.slow = 0;
       }
       if (e === boss && bossBusy) continue;
+      if (e.stunTime > 0) {
+        // Dazed: no chasing, but knockback still slides it.
+        e.stunTime -= DT;
+        e.x += e.vx * DT;
+        e.y += e.vy * DT;
+        e.vx *= 0.82;
+        e.vy *= 0.82;
+        continue;
+      }
 
       const dx = p.x - e.x;
       const dy = p.y - e.y;
@@ -453,11 +539,53 @@ export class World {
   }
 
   private useSkills(): void {
-    for (const skill of this.player.skills) {
-      skill.timer -= DT;
-      if (skill.timer > 0) continue;
-      skill.timer = Math.max(0.05, skill.timer + fireSkill(this, skill));
+    const p = this.player;
+    this.tickSkill(p.basic, true);
+    // Auras (Frost Ring) work all the time, so they stay automatic in manual mode too.
+    for (const skill of p.skills) this.tickSkill(skill, this.autoCast || SKILLS[skill.id].kind === 'aura');
+    if (this.autoCast) {
+      this.castQueue.length = 0;
+      return;
     }
+    let write = 0;
+    for (const press of this.castQueue) {
+      const skill = p.skills[press.slot];
+      if (skill && skill.timer <= 0) {
+        const cooldown = fireSkill(this, skill, true);
+        if (cooldown !== null) {
+          skill.timer = skill.cooldown = cooldown;
+          continue;
+        }
+      }
+      press.wait -= DT;
+      if (skill && press.wait > 0) this.castQueue[write++] = press;
+    }
+    this.castQueue.length = write;
+  }
+
+  /** Counts a skill down; automatic ones fire when ready, manual ones wait at 0 for the button. */
+  private tickSkill(skill: OwnedSkill, auto: boolean): void {
+    skill.timer -= DT;
+    if (skill.timer > 0) return;
+    if (!auto) {
+      skill.timer = 0;
+      return;
+    }
+    const cooldown = fireSkill(this, skill);
+    if (cooldown === null) {
+      skill.timer = RETRY;
+      return;
+    }
+    skill.cooldown = cooldown;
+    skill.timer = Math.max(0.05, skill.timer + cooldown);
+  }
+
+  /** Manual mode: asks for the skill in slot 0–3 to fire on the next tick, if it is ready. */
+  requestCast(slot: number): void {
+    if (slot < 0 || slot >= 4) return;
+    const waiting = this.castQueue.find((press) => press.slot === slot);
+    if (waiting) waiting.wait = CAST_BUFFER;
+    else this.castQueue.push({ slot, wait: CAST_BUFFER });
   }
 
   private moveProjectiles(): void {
@@ -494,9 +622,8 @@ export class World {
         h.alive = false;
         continue;
       }
-      if (this.winTimer >= 0 || Math.hypot(p.x - h.x, p.y - h.y) > h.radius + p.radius * 0.5) continue;
-      p.hp -= h.dps * DT;
-      this.puddleCarry += h.dps * DT;
+      if (this.winTimer >= 0 || p.dash || Math.hypot(p.x - h.x, p.y - h.y) > h.radius + p.radius * 0.5) continue;
+      this.puddleCarry += this.takeDamage(h.dps * DT * this.defenseFactor());
     }
     if (this.puddleCarry >= 3) {
       const amount = Math.floor(this.puddleCarry);
@@ -507,7 +634,7 @@ export class World {
 
   private touchPlayer(): void {
     const p = this.player;
-    if (p.invulnerable > 0) return;
+    if (p.invulnerable > 0 || p.dash) return;
     let hitBy: Enemy | null = null;
     this.forEachEnemyNear(p.x, p.y, p.radius, (e) => {
       if (!hitBy && e.z < 10) hitBy = e;
@@ -543,6 +670,10 @@ export class World {
     const p = this.player;
     if (p.invulnerable > 0) p.invulnerable -= DT;
     if (p.buffTime > 0) p.buffTime -= DT;
+    if (p.shieldTime > 0) {
+      p.shieldTime -= DT;
+      if (p.shieldTime <= 0) p.shield = 0;
+    }
     if (p.regen > 0 && p.hp > 0) p.hp = Math.min(p.maxHp, p.hp + p.regen * DT);
     let write = 0;
     for (const effect of this.effects) {
@@ -602,12 +733,21 @@ export class World {
 
   private dropPickup(kind: PickupKind, x: number, y: number, value: number): void {
     if (kind === 'gem' && this.pickups.length >= MAX_PICKUPS) {
-      for (let tries = 0; tries < this.pickups.length; tries++) {
-        const g = this.pickups[this.mergeCursor++ % this.pickups.length];
-        if (g.alive && g.kind === 'gem') {
-          g.value += value;
-          return;
-        }
+      // Too many gems: move the gem farthest from the hero to this spot and add the new EXP to it,
+      // so EXP keeps appearing where the fighting is instead of piling onto gems the hero left behind.
+      const p = this.player;
+      let far: Pickup | null = null;
+      let farDist = -1;
+      for (const g of this.pickups) {
+        if (!g.alive || g.pulled || g.kind !== 'gem') continue;
+        const d2 = (g.x - p.x) ** 2 + (g.y - p.y) ** 2;
+        if (d2 > farDist) { farDist = d2; far = g; }
+      }
+      if (far) {
+        far.value += value;
+        far.x = far.prevX = x;
+        far.y = far.prevY = y;
+        return;
       }
     }
     this.pickups.push({ alive: true, kind, value, x, y, prevX: x, prevY: y, pulled: this.winTimer >= 0, pullSpeed: 0 });
@@ -616,7 +756,10 @@ export class World {
   private collect(g: Pickup): void {
     const p = this.player;
     if (g.kind === 'heart') p.hp = Math.min(p.maxHp, p.hp + g.value);
-    else this.gainXp(g.value);
+    else {
+      this.xpCollected += g.value;
+      this.gainXp(g.value);
+    }
     this.emit({ type: 'pickup', kind: g.kind });
   }
 
@@ -635,14 +778,8 @@ export class World {
     const level = this.pendingLevels.shift();
     if (level === undefined) return;
     const p = this.player;
-    const next = CLASSES[p.classId].next;
-    if (level >= CLASS_CHANGE_LEVEL && next.length > 0) {
-      this.choiceKind = 'classChange';
-      this.choices = next.map((id) => ({ kind: 'class', id }));
-    } else {
-      this.choiceKind = 'levelUp';
-      this.choices = rollChoices(p, this.rng);
-    }
+    p.slots = Math.max(p.slots, slotsAt(level));
+    this.choices = rollChoices(p, this.rng);
     this.phase = 'choosing';
   }
 
@@ -650,9 +787,9 @@ export class World {
     const p = this.player;
     switch (choice.kind) {
       case 'skill': {
-        const owned = p.skills.find((s) => s.id === choice.id);
+        const owned = p.basic.id === choice.id ? p.basic : p.skills.find((s) => s.id === choice.id);
         if (owned) owned.level = choice.level;
-        else p.skills.push({ id: choice.id, level: 1, timer: 0.3 });
+        else if (p.skills.length < p.slots) p.skills.push({ id: choice.id, level: 1, timer: 0.3, cooldown: 0 });
         break;
       }
       case 'passive': {
@@ -660,15 +797,6 @@ export class World {
         if (owned) owned.level = choice.level;
         else p.passives.push({ id: choice.id, level: 1 });
         this.recomputeStats();
-        break;
-      }
-      case 'class': {
-        p.classId = choice.id;
-        const starter = CLASSES[choice.id].starter;
-        if (!p.skills.some((s) => s.id === starter)) p.skills.push({ id: starter, level: 1, timer: 0.3 });
-        this.recomputeStats();
-        p.hp = p.maxHp; // a class change is a big moment: start it fresh
-        this.emit({ type: 'classChange', classId: choice.id });
         break;
       }
       case 'heal':
@@ -681,13 +809,16 @@ export class World {
     const p = this.player;
     const c = CLASSES[p.classId];
     const bonus = (id: PassiveId) => (p.passives.find((s) => s.id === id)?.level ?? 0) * PASSIVES[id].perLevel;
+    const grow = p.charLevel - 1;
     const oldMax = p.maxHp;
-    p.maxHp = c.maxHp + bonus('vitality');
+    p.maxHp = Math.round(c.maxHp * (1 + HP_PER_CHAR_LEVEL * grow)) + bonus('vitality');
     p.speed = c.speed * (1 + bonus('swift'));
-    p.armor = c.armor;
-    p.damageMul = c.damageMul * (1 + bonus('power'));
-    p.cooldownMul = c.cooldownMul * (1 - bonus('haste'));
+    p.atk = c.atk * (1 + ATK_PER_CHAR_LEVEL * grow) * (1 + bonus('power'));
+    p.def = c.def;
+    p.crit = c.crit;
+    p.cooldownMul = (1 - c.cdr) * (1 - bonus('haste'));
     p.areaMul = c.areaMul * (1 + bonus('reach'));
+    p.knockbackMul = c.knockbackMul;
     p.pickupRadius = BASE_PICKUP_RADIUS * (1 + bonus('magnet'));
     p.regen = bonus('regen');
     if (p.maxHp > oldMax) p.hp += p.maxHp - oldMax;

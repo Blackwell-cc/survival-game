@@ -12,6 +12,16 @@
  *   5. cuts the palette down to a few colors (median cut),
  *   6. places the sprite bottom-centered (feet on the ground) on a fixed square canvas.
  *
+ * Sprite sheets (names ending in _2f.png, _4f.png ...) are already pixel-exact 64×64 frames drawn to
+ * docs/01-art-bible.md, so they are checked for size and copied as they are.
+ *
+ * Images that are an exact whole-number blow-up of a pixel grid (e.g. a 128×128 prop drawn at ×8 as
+ * 1024×1024, or a 192×192 showcase at ×5) are shrunk back to their grid without any other change.
+ * Props (prop_*) must be exact grids; their grid size is the prop's canvas (art/prompts/04-*.md).
+ *
+ * Skill icons (icon_skill_*) are painted, not pixel art, and already include their rounded frame. They
+ * are shrunk smoothly to ICON_SKILL_SIZE px and the game draws them with smooth filtering.
+ *
  * Plain Node 20+ with no dependencies, so it runs the same on every machine and in Codex.
  *
  * Usage:
@@ -33,7 +43,17 @@ const RULES = [
   { test: /_ingame\.png$/i, canvas: 80, fit: 'height', size: 64, colors: 24 },
   { test: /^boss_/i, canvas: 160, fit: 'longest', size: 144, colors: 24 },
   { test: /^mon_/i, canvas: 48, fit: 'longest', size: 36, colors: 16 },
+  // Passive and in-run item icons (X3): one pixel symbol, no frame.
+  { test: /^icon_/i, canvas: 32, fit: 'longest', size: 28, colors: 16 },
 ];
+/** Painted skill icons: shrunk smoothly to this many px square (the HUD shows them at about 40–80 px). */
+const ICON_SKILL = /^icon_skill_/i;
+const ICON_SKILL_SIZE = 96;
+/** Exact pixel grids are detected down to this many px on the short side. */
+const MIN_GRID = 16;
+/** Sprite sheets: frame count in the name, frames are SHEET_CELL px squares in one row. */
+const SHEET = /_(\d+)f\.png$/i;
+const SHEET_CELL = 64;
 const ALPHA_CUTOFF = 128; // below this a pixel counts as transparent (removes faint halo specks)
 const KEY_TOLERANCE = 60; // how far from the background color a pixel may be and still be keyed out
 const MIN_SPECK_SHARE = 0.0005; // solid areas smaller than this share of the main body are specks
@@ -65,6 +85,25 @@ function main() {
   for (const file of files) {
     const name = path.basename(file);
     try {
+      const sheet = name.match(SHEET);
+      if (sheet) {
+        console.log(`COPY ${name}: ${copySheet(file, path.join(opts.out, name), Number(sheet[1]))}`);
+        continue;
+      }
+      if (ICON_SKILL.test(name)) {
+        const icon = smoothIcon(readPng(file), ICON_SKILL_SIZE);
+        writePng(path.join(opts.out, name), icon.width, icon.height, icon.rgba);
+        console.log(`OK   ${name}: ${icon.report}`);
+        continue;
+      }
+      const img = readPng(file);
+      const grid = opts.size || opts.canvas ? null : exactGrid(img);
+      if (grid) {
+        writePng(path.join(opts.out, name), grid.width, grid.height, grid.rgba);
+        console.log(`OK   ${name}: ${img.width}x${img.height} is an exact x${grid.factor} pixel grid -> ${grid.width}x${grid.height}, unchanged otherwise`);
+        continue;
+      }
+      if (/^prop_/i.test(name)) throw new Error('props must be an exact whole-number blow-up of their pixel grid (see art/prompts/04-slime-field-props.md)');
       const base = RULES.find((r) => r.test.test(name)) ?? {};
       const rule = {
         canvas: opts.canvas || base.canvas,
@@ -73,7 +112,7 @@ function main() {
         colors: opts.colors || base.colors || 16,
       };
       if (!rule.canvas || !rule.size) throw new Error('no size rule matches this file name; pass --canvas=N --size=N');
-      const result = convert(readPng(file), rule);
+      const result = convert(img, rule);
       writePng(path.join(opts.out, name), result.size, result.size, result.rgba);
       console.log(`OK   ${name}: ${result.report}`);
       for (const warning of result.warnings) console.log(`     warning: ${warning}`);
@@ -84,6 +123,19 @@ function main() {
   }
   console.log(`\n${files.length - failed} converted, ${failed} failed -> ${opts.out}`);
   process.exitCode = failed ? 1 : 0;
+}
+
+/** Copies a sprite sheet unchanged after checking it is one row of 64×64 frames. */
+function copySheet(file, outFile, frames) {
+  const buf = fs.readFileSync(file);
+  if (buf.length < 24 || buf.readUInt32BE(0) !== 0x89504e47) throw new Error('not a PNG file');
+  const width = buf.readUInt32BE(16);
+  const height = buf.readUInt32BE(20);
+  if (height !== SHEET_CELL || width !== frames * SHEET_CELL) {
+    throw new Error(`sheet must be ${frames * SHEET_CELL}x${SHEET_CELL} (${frames} frames of ${SHEET_CELL}x${SHEET_CELL}), got ${width}x${height}`);
+  }
+  fs.copyFileSync(file, outFile);
+  return `${frames} frames of ${SHEET_CELL}x${SHEET_CELL}, copied unchanged`;
 }
 
 function fail(message) {
@@ -393,6 +445,76 @@ function placeOnCanvas(cells, canvas) {
   const dy = size - margin - h;
   for (let y = 0; y < h; y++) out.set(rgba.subarray(y * w * 4, (y + 1) * w * 4), ((y + dy) * size + dx) * 4);
   return { box: { w, h }, size, rgba: out };
+}
+
+// ---------------------------------------------------------------- exact grids and painted icons
+
+/**
+ * If the image is a pixel grid blown up by a whole number (every k×k block one color), returns the grid
+ * at 1:1. Tries the biggest block size first, so a ×8 image is not mistaken for a ×4 one.
+ */
+function exactGrid(img) {
+  const { width: w, height: h, rgba } = img;
+  const px = new Uint32Array(rgba.buffer, rgba.byteOffset, w * h);
+  const same = (a, b) => px[a] === px[b] || (rgba[a * 4 + 3] === 0 && rgba[b * 4 + 3] === 0);
+  for (let k = Math.floor(Math.min(w, h) / MIN_GRID); k >= 2; k--) {
+    if (w % k || h % k) continue;
+    let uniform = true;
+    for (let y = 0; y < h && uniform; y++) {
+      const top = (y - (y % k)) * w;
+      for (let x = 0; x < w; x++) {
+        if (!same(y * w + x, top + x - (x % k))) { uniform = false; break; }
+      }
+    }
+    if (!uniform) continue;
+    const gw = w / k, gh = h / k;
+    const out = new Uint8Array(gw * gh * 4);
+    for (let y = 0; y < gh; y++) {
+      for (let x = 0; x < gw; x++) out.set(rgba.subarray((y * k * w + x * k) * 4, (y * k * w + x * k) * 4 + 4), (y * gw + x) * 4);
+    }
+    return { factor: k, width: gw, height: gh, rgba: out };
+  }
+  return null;
+}
+
+/** Shrinks a painted image to size×size by averaging the area under each new pixel (alpha-weighted). */
+function smoothIcon(img, size) {
+  const { width: w, height: h, rgba } = img;
+  if (w !== h) throw new Error(`skill icons must be square, got ${w}x${h}`);
+  const scale = w / size;
+  // Premultiplied sums, then one pass per axis with fractional edge coverage.
+  const horiz = new Float64Array(size * h * 4);
+  for (let y = 0; y < h; y++) {
+    for (let ox = 0; ox < size; ox++) {
+      const x0 = ox * scale, x1 = x0 + scale;
+      let r = 0, g = 0, b = 0, a = 0;
+      for (let x = Math.floor(x0); x < Math.ceil(x1); x++) {
+        const cover = Math.min(x + 1, x1) - Math.max(x, x0);
+        const i = (y * w + x) * 4;
+        const al = (rgba[i + 3] / 255) * cover;
+        r += rgba[i] * al; g += rgba[i + 1] * al; b += rgba[i + 2] * al; a += al;
+      }
+      const o = (y * size + ox) * 4;
+      horiz[o] = r; horiz[o + 1] = g; horiz[o + 2] = b; horiz[o + 3] = a;
+    }
+  }
+  const out = new Uint8Array(size * size * 4);
+  for (let oy = 0; oy < size; oy++) {
+    const y0 = oy * scale, y1 = y0 + scale;
+    for (let ox = 0; ox < size; ox++) {
+      let r = 0, g = 0, b = 0, a = 0;
+      for (let y = Math.floor(y0); y < Math.ceil(y1); y++) {
+        const cover = Math.min(y + 1, y1) - Math.max(y, y0);
+        const i = (y * size + ox) * 4;
+        r += horiz[i] * cover; g += horiz[i + 1] * cover; b += horiz[i + 2] * cover; a += horiz[i + 3] * cover;
+      }
+      const o = (oy * size + ox) * 4;
+      const area = scale * scale;
+      out[o + 3] = Math.round((a / area) * 255);
+      if (a > 0) { out[o] = Math.round(r / a); out[o + 1] = Math.round(g / a); out[o + 2] = Math.round(b / a); }
+    }
+  }
+  return { width: size, height: size, rgba: out, report: `painted ${w}x${h} -> ${size}x${size}, smooth` };
 }
 
 // ---------------------------------------------------------------- PNG reading and writing

@@ -23,7 +23,12 @@ export type SoundId =
   | 'throw'
   | 'whoosh'
   | 'zap'
-  | 'wave';
+  | 'wave'
+  | 'bolt'
+  | 'dash'
+  | 'shield'
+  | 'blink'
+  | 'alarm';
 
 const MUTE_KEY = 'upclass.muted';
 const MASTER_VOLUME = 0.32;
@@ -37,6 +42,7 @@ const MIN_GAP: Partial<Record<SoundId, number>> = {
   whoosh: 70,
   zap: 70,
   wave: 70,
+  bolt: 70,
   bash: 90,
   hurt: 120,
   boom: 60,
@@ -154,6 +160,20 @@ const RECIPES: Record<SoundId, Recipe> = {
   wave: (c) => {
     hiss(c, { filter: 'bandpass', from: 2500, to: 900, duration: 0.15, volume: 0.08 });
     tone(c, { type: 'sine', from: 900, to: 500, duration: 0.12, volume: 0.04 });
+  },
+  bolt: (c) => tone(c, { type: 'triangle', from: 1100 * vary(), to: 700, duration: 0.06, volume: 0.04 }),
+  dash: (c) => {
+    hiss(c, { filter: 'bandpass', from: 400, to: 1200, duration: 0.22, volume: 0.14, q: 0.9 });
+    tone(c, { type: 'square', from: 120, to: 200, duration: 0.15, volume: 0.05 });
+  },
+  shield: (c) => {
+    tone(c, { type: 'sine', from: 440, to: 880, duration: 0.3, volume: 0.09 });
+    tone(c, { type: 'triangle', from: 660, to: 1320, duration: 0.3, volume: 0.05, start: 0.05 });
+  },
+  alarm: (c) => notes(c, [440, 330, 440, 330], 'square', 0.09, 0.08, 0.08),
+  blink: (c) => {
+    tone(c, { type: 'sine', from: 1600, to: 400, duration: 0.12, volume: 0.07 });
+    hiss(c, { filter: 'highpass', from: 4000, duration: 0.1, volume: 0.05 });
   },
 };
 

@@ -1,6 +1,6 @@
 import type Phaser from 'phaser';
 
-export const FONT = 'Kanit, sans-serif';
+export const FONT = 'Prompt, sans-serif';
 /**
  * Phaser measures font height from this string. The default ('|MÉqgy') is shorter than stacked Thai
  * marks, which clips tone marks above vowels (ชื่อ, ตั้ง, เริ่ม), so include the tallest Thai stacks.
