@@ -20,7 +20,12 @@
 5. Update the matching row (X2 or X3) in `docs/tasks.md`: status and the files you produced. Add one preview image with all icons of the round in a grid to `docs/art-previews/`.
 6. Work on your own branch and open a pull request to `main` with the title given above. List anything that came out off-spec.
 
-## บล็อกสไตล์ไอคอน (วางก่อนทุกข้อ)
+## บล็อกสไตล์ไอคอนสกิล (ข้อ 5–18)
+```
+Create a square full-bleed fantasy RPG skill illustration. Show the instant the skill takes effect. Use a strong silhouette, a readable direction of movement, contrasting dark and light shapes, and a colored environment extending into all four corners. Match Broad Slash for the set’s lighting and painterly pixel texture. Preserve a detailed square source for cards, then check the full composition at 32×32 with at most 12 colors. No frame, text, numbers, or watermark. The game supplies its own frame and cooldown overlay.
+```
+
+## บล็อกสไตล์ไอคอนความสามารถติดตัวและของในรอบ (ข้อ 19–29)
 ```
 Pixel art game icon. Crisp hard-edged square pixels on a uniform grid, no anti-aliasing, no blur, no soft gradients, no noisy dithering. Draw it on a 32x32 pixel grid and upscale each pixel to an exact 32x32 block (1024x1024 output). One bold, simple symbol, centered, filling about 28 of the 32 pixels, easy to read at small size. A 1-pixel dark outline around the symbol, using a dark shade of its main color (not pure black). Light from the top-left. At most 12 colors. Cute but cool, all-ages. Transparent background; if transparency is not possible, use a flat solid #FF00FF magenta background. No frame, no border, no circle behind the symbol, no text, no letters, no numbers, no watermark.
 ```
@@ -38,7 +43,7 @@ Pixel art game icon. Crisp hard-edged square pixels on a uniform grid, no anti-a
 |---|---|---|
 | 5 | `icon_skill_broad_slash.png` | A large silver broadsword with a red hilt, swinging, with a wide white slash arc. |
 | 6 | `icon_skill_whirl_slash.png` | A silver sword in the center surrounded by a full-circle white and red whirlwind of slashes. |
-| 7 | `icon_skill_shield_bash.png` | A round red-and-silver shield with a simple golden sun emblem (a circle with 8 short rays), with short impact lines on the right. |
+| 7 | `icon_skill_shield_bash.png` | An angular red-and-silver shield with beveled corners and a pointed base, bearing a golden sun with eight short rays. Its leading edge strikes to the right in a burst of golden light. |
 | 8 | `icon_skill_war_cry.png` | A silver warrior helmet with orange curved shout waves bursting out from it to both sides. |
 | 9 | `icon_skill_sword_wave.png` | A pale-blue crescent-shaped energy wave flying to the right, with a small silver sword tip behind it. |
 | 10 | `icon_skill_charge.png` | A red-and-silver shoulder guard rushing to the right, with speed lines and a dust trail behind it. |
@@ -77,4 +82,4 @@ Pixel art game icon. Crisp hard-edged square pixels on a uniform grid, no anti-a
 แม่เหล็กที่ได้จากหีบใช้ภาพข้อ 24 ร่วมกัน
 
 ## หลังได้ภาพ (Claude ทำ)
-รัน `npm run art` (หลังงาน C8 สคริปต์จะย่อไฟล์ `icon_` เป็น 32×32) แล้วผูกไอคอนกับสกิลใน `src/render/looks.ts`
+รัน `npm run art` (หลังงาน C8 สคริปต์จะย่อไฟล์ `icon_` เป็น 32×32) สำหรับ `icon_skill_` ย่อทั้งช่องโดยคงพื้นสีถึงขอบ ห้ามลบสีมุมหรือเติมขอบแบบสไปรต์ แล้วผูกไอคอนกับสกิลใน `src/render/looks.ts`
