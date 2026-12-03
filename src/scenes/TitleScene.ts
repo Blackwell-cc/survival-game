@@ -1,130 +1,180 @@
 import Phaser from 'phaser';
-import { CLASS_IDS, classNameKey, type ClassId } from '../data/classes';
-import { getLang, onLangChange, setLang, t, type Lang } from '../i18n';
-import { SHEET_ORIGIN_Y, type SpriteKey } from '../render/assets';
+import type { Character } from '../characters';
+import { charLevel, setActiveCharacter } from '../characters';
+import { registerHeroLook, setSheetSource } from '../render/heroTextures';
 import { CLASS_LOOK } from '../render/looks';
-import { COLOR, textStyle } from '../render/ui';
+import * as sfx from '../render/sfx';
+import { TEX, makeRunTextures } from '../render/textures';
+import { Rng } from '../sim/rng';
+import { Menu, type Screen } from '../ui/menu';
 import type { RunData } from './RunScene';
 
-const VERSION = 'v0.1.0';
+/** Field props drawn behind the menus (made by `npm run art` from art/incoming/prop_*.png). */
+const PROPS = {
+  treePineA: 'prop_tree_pine_a',
+  treePineB: 'prop_tree_pine_b',
+  treeRound: 'prop_tree_round',
+  bush: 'prop_bush',
+  rockBig: 'prop_rock_big',
+  rockSmall: 'prop_rock_small',
+  flowers: 'prop_flowers',
+  grassTuft: 'prop_grass_tuft',
+  tent: 'prop_camp_tent',
+  campfire: 'prop_campfire',
+  barrel: 'prop_barrel',
+  crate: 'prop_crate',
+  fence: 'prop_fence',
+  pond: 'prop_pond',
+  stone: 'prop_standing_stone',
+  windmill: 'prop_windmill',
+  sails: 'prop_windmill_sails',
+} as const;
+type PropKey = keyof typeof PROPS;
+
+/** Where the sails' hub sits on the windmill picture. */
+const WINDMILL_HUB = { x: 89, y: 88 };
 
 /**
- * Title screen: the Warrior and the Mage between two slimes, the game name, one play button per class,
- * and the Thai/English switch. The class buttons stand in for character select until task C2.
+ * The screen before a run: a lively slime field drawn by Phaser, with the HTML menus (sign-in,
+ * character select, character creation, settings) on top. Starting a run hands the chosen character
+ * to the Run scene.
  */
 export class TitleScene extends Phaser.Scene {
+  private menu: Menu | null = null;
+  /** The warrior resting at the camp; only shown behind the sign-in screen, so it isn't mistaken for the hero being looked at. */
+  private campHero: Phaser.GameObjects.Sprite | null = null;
+  private screen: Screen = 'login';
+
   constructor() {
     super('Title');
   }
 
+  preload(): void {
+    for (const [key, file] of Object.entries(PROPS)) {
+      if (!this.textures.exists(`menu-${key}`)) this.load.image(`menu-${key}`, `assets/${file}.png`);
+    }
+  }
+
   create(): void {
-    this.build();
-    this.scale.on(Phaser.Scale.Events.RESIZE, this.build, this);
-    const stopListening = onLangChange(() => this.build());
+    makeRunTextures(this);
+    setSheetSource((key) => this.textures.get(key).getSourceImage() as HTMLImageElement);
+    this.drawField();
+    this.scale.on(Phaser.Scale.Events.RESIZE, this.drawField, this);
+    this.menu = new Menu({
+      play: (account, character) => this.play(account, character),
+      click: () => {
+        sfx.unlock();
+        sfx.play('select');
+      },
+      screenShown: (screen) => {
+        this.screen = screen;
+        this.campHero?.setVisible(screen === 'login');
+      },
+    });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      stopListening();
-      this.scale.off(Phaser.Scale.Events.RESIZE, this.build, this);
+      this.scale.off(Phaser.Scale.Events.RESIZE, this.drawField, this);
+      this.menu?.destroy();
+      this.menu = null;
     });
   }
 
-  /** Rebuilds the whole screen; cheap enough for a title screen and keeps resize/language handling trivial. */
-  private build(): void {
+  private play(account: string, character: Character): void {
+    sfx.unlock();
+    sfx.play('select');
+    setActiveCharacter(account, character.id);
+    const look = registerHeroLook(this, character.classId, character.look);
+    const data: RunData = { classId: character.classId, charLevel: charLevel(character), look };
+    this.scene.start('Run', data);
+  }
+
+  /** Rebuilds the field to fill the screen: grass, a ring of trees, a camp, a windmill, a pond and a few slimes. */
+  private drawField(): void {
     this.tweens.killAll();
     this.children.removeAll(true);
-
     const { width, height } = this.scale;
-    const cx = width / 2;
-    const unit = Math.min(width, height);
-    const scale = Math.max(2, Math.floor(unit / 250)); // whole numbers keep the pixels crisp
-    const groundY = Math.round(height * 0.4);
-    const spread = Math.round(Math.min(56 * scale, (width - 40) / 4));
-    this.addSprite('slimeGreen', cx - spread * 1.5, groundY, scale, { flip: false, delay: 0 });
-    this.addHero('warrior', cx - spread * 0.5, groundY, scale, true); // back to back, each facing a slime
-    this.addHero('mage', cx + spread * 0.5, groundY, scale, false);
-    this.addSprite('slimePoison', cx + spread * 1.5, groundY, scale, { flip: true, delay: 260 });
+    const zoom = Math.max(2, Math.round(Math.min(width, height) / 330));
+    const cam = this.cameras.main;
+    cam.setZoom(zoom);
+    const w = Math.ceil(width / zoom);
+    const h = Math.ceil(height / zoom);
+    cam.centerOn(w / 2, h / 2);
 
-    this.add.text(cx, height * 0.5, t('title.name'), this.style(unit * 0.075, COLOR.text, '600')).setOrigin(0.5);
-    this.add
-      .text(cx, height * 0.5 + unit * 0.08, t('title.tagline'), this.style(unit * 0.035, COLOR.muted))
-      .setOrigin(0.5);
+    this.add.tileSprite(0, 0, w, h, TEX.grass).setOrigin(0, 0).setDepth(-10000);
+    const rng = new Rng(11);
+    const prop = (key: PropKey, x: number, y: number, flip = false) => {
+      const image = this.add.image(Math.round(x), Math.round(y), `menu-${key}`).setOrigin(0.5, 1).setFlipX(flip);
+      image.setDepth(image.y);
+      return image;
+    };
+    const shadow = (x: number, y: number, rx: number) => this.add.ellipse(Math.round(x), Math.round(y) - 2, rx * 2, rx * 0.55, 0x1c3a14, 0.28).setDepth(-5000);
 
-    // Side by side on wide screens, stacked on narrow ones; Warrior first, like the heroes above.
-    const wide = width >= 560;
-    CLASS_IDS.forEach((classId, i) => {
-      const x = wide ? cx + (i - 0.5) * Math.min(width * 0.36, unit * 0.62) : cx;
-      const y = wide ? height * 0.72 : height * (0.68 + i * 0.11);
-      const data: RunData = { classId };
-      this.makeButton(x, y, t('title.playAs', { class: t(classNameKey(classId)) }), unit, () => this.scene.start('Run', data));
-    });
-    this.makeLanguageToggle(width, unit);
-
-    this.add
-      .text(12, height - 10, `${VERSION} · ${t('title.build')}`, this.style(Math.max(12, unit * 0.022), COLOR.muted))
-      .setOrigin(0, 1);
-  }
-
-  /** Stands a slime on the ground with a soft shadow, squashing and stretching. Sprites face right, so `flip` turns one toward the heroes. */
-  private addSprite(key: SpriteKey, x: number, groundY: number, scale: number, hop: { flip: boolean; delay: number }): void {
-    const sprite = this.add.image(x, groundY, key).setOrigin(0.5, 1).setScale(scale);
-    const frame = sprite.frame;
-    this.add
-      .ellipse(x, groundY - scale, frame.width * 0.45 * scale, 6 * scale, 0x000000, 0.28)
-      .setDepth(-1);
-    sprite.setFlipX(hop.flip);
-    this.tweens.add({
-      targets: sprite,
-      scaleX: scale * 1.12,
-      scaleY: scale * 0.86,
-      duration: 420,
-      delay: hop.delay,
-      yoyo: true,
-      repeat: -1,
-      ease: 'Sine.easeInOut',
-    });
-  }
-
-  /** A hero from its idle sheet, standing with its feet on the ground line. */
-  private addHero(classId: ClassId, x: number, groundY: number, scale: number, flip: boolean): void {
-    const look = CLASS_LOOK[classId];
-    const hero = this.add.sprite(Math.round(x), groundY, look.idle, 0).setOrigin(0.5, SHEET_ORIGIN_Y).setScale(scale).setFlipX(flip);
-    if (look.tint !== null) hero.setTint(look.tint);
-    hero.play({ key: look.idle, startFrame: flip ? 1 : 0 });
-    this.add.ellipse(hero.x, groundY - scale, 30 * scale, 6 * scale, 0x000000, 0.28).setDepth(-1);
-  }
-
-  private style(size: number, color: string, weight = 'normal'): Phaser.Types.GameObjects.Text.TextStyle {
-    return textStyle(size, color, weight);
-  }
-
-  private makeButton(x: number, y: number, label: string, unit: number, onPress: () => void): void {
-    const fontSize = unit * 0.045;
-    const text = this.add.text(x, y, label, this.style(fontSize, COLOR.text, '600')).setOrigin(0.5).setDepth(1);
-    const bg = this.add
-      .rectangle(x, y, text.width + fontSize * 2.8, text.height + fontSize * 1.2, COLOR.button)
-      .setStrokeStyle(Math.max(2, Math.round(unit / 200)), COLOR.buttonEdge);
-    bg.setInteractive({ useHandCursor: true })
-      .on('pointerover', () => bg.setFillStyle(COLOR.buttonHover))
-      .on('pointerout', () => bg.setFillStyle(COLOR.button))
-      .on('pointerdown', onPress);
-  }
-
-  private makeLanguageToggle(width: number, unit: number): void {
-    const size = Math.max(14, unit * 0.03);
-    const order: Lang[] = ['en', 'th']; // laid out right-to-left, so TH appears first
-    let x = width - 16;
-    for (const lang of order) {
-      const active = getLang() === lang;
-      const label = this.add
-        .text(x, 16, lang.toUpperCase(), this.style(size, active ? COLOR.accent : COLOR.muted, '600'))
-        .setOrigin(1, 0);
-      if (!active) {
-        // Defer so the screen isn't rebuilt (and this label destroyed) inside its own input event.
-        label.setInteractive({ useHandCursor: true }).on('pointerdown', () => {
-          this.time.delayedCall(0, () => setLang(lang));
-        });
-      }
-      x -= label.width + size * 0.8;
+    // Ground details first so everything stands on them.
+    for (let i = 0; i < Math.round((w * h) / 2600); i++) {
+      const key: PropKey = rng.next() < 0.55 ? 'grassTuft' : 'flowers';
+      prop(key, rng.next() * w, rng.next() * h).setDepth(-6000);
     }
-    this.add.text(x, 16, t('settings.language'), this.style(size, COLOR.muted)).setOrigin(1, 0);
+
+    // A ring of trees: thick along the top, thinner down the sides.
+    const trees: PropKey[] = ['treePineA', 'treePineB', 'treeRound'];
+    for (let x = -30; x < w + 60; x += 34 + rng.int(18)) {
+      const y = 40 + rng.int(36);
+      shadow(x, y, 26);
+      prop(trees[rng.int(3)], x, y, rng.next() < 0.5);
+    }
+    for (let x = -10; x < w + 40; x += 58 + rng.int(30)) prop(trees[rng.int(3)], x, 92 + rng.int(28), rng.next() < 0.5);
+    for (const side of [0, 1]) {
+      for (let y = 150; y < h + 90; y += 46 + rng.int(26)) {
+        const x = side === 0 ? -6 + rng.int(36) : w + 6 - rng.int(36);
+        shadow(x, y, 24);
+        prop(rng.next() < 0.3 ? 'bush' : trees[rng.int(3)], x, y, side === 1);
+      }
+    }
+
+    // Windmill on the right with turning sails.
+    const mx = w * 0.8;
+    const my = h * 0.42;
+    shadow(mx, my, 50);
+    const mill = prop('windmill', mx, my);
+    const sails = this.add.image(mill.x - 96 + WINDMILL_HUB.x, mill.y - 192 + WINDMILL_HUB.y, 'menu-sails').setDepth(mill.depth + 1);
+    this.tweens.add({ targets: sails, angle: 360, duration: 14000, repeat: -1 });
+    prop('fence', mx - 70, my + 18);
+    prop('fence', mx + 66, my + 20, true);
+
+    // Camp on the left: tent, campfire, crates.
+    const cx = w * 0.17;
+    const cy = h * 0.6;
+    shadow(cx, cy, 44);
+    prop('tent', cx, cy);
+    const fire = prop('campfire', cx + 56, cy + 22);
+    this.tweens.add({ targets: fire, scaleY: 1.06, duration: 260, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    prop('crate', cx - 54, cy + 10);
+    prop('barrel', cx - 40, cy + 26);
+
+    // Pond and stones at the bottom.
+    prop('pond', w * 0.78, h * 0.98).setDepth(-5500);
+    prop('rockBig', w * 0.36, h * 0.93);
+    prop('rockSmall', w * 0.42, h * 0.95);
+    prop('stone', w * 0.6, h * 0.72);
+    prop('rockSmall', w * 0.28, h * 0.36);
+    prop('bush', w * 0.62, h * 0.3);
+
+    // A few slimes hopping about.
+    const slimes: { key: string; x: number; y: number }[] = [
+      { key: 'slimeGreen', x: w * 0.3, y: h * 0.78 },
+      { key: 'slimeGreen', x: w * 0.68, y: h * 0.62 },
+      { key: 'slimePoison', x: w * 0.9, y: h * 0.82 },
+    ];
+    slimes.forEach((s, i) => {
+      const slime = this.add.image(Math.round(s.x), Math.round(s.y), s.key).setOrigin(0.5, 1).setDepth(s.y);
+      shadow(s.x, s.y, 11);
+      this.tweens.add({ targets: slime, scaleX: 1.12, scaleY: 0.88, duration: 420, delay: i * 170, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      this.tweens.add({ targets: slime, x: slime.x + (i % 2 === 0 ? 26 : -22), duration: 3200 + i * 500, yoyo: true, repeat: -1, ease: 'Sine.easeInOut', onYoyo: () => slime.toggleFlipX(), onRepeat: () => slime.toggleFlipX() });
+    });
+
+    // A warrior resting by the camp fire, so the field feels lived in.
+    const hero = this.add.sprite(Math.round(cx + 96), Math.round(cy + 30), CLASS_LOOK.warrior.idle, 0).setOrigin(0.5, 55 / 64).setFlipX(true).setDepth(cy + 30);
+    hero.play(CLASS_LOOK.warrior.idle);
+    hero.setVisible(this.screen === 'login');
+    this.campHero = hero;
   }
 }

@@ -5,7 +5,7 @@ import { SLIME_FIELD } from '../data/stages';
 import { t } from '../i18n';
 import { SHEET_ORIGIN_Y } from '../render/assets';
 import { RunHud } from '../render/hud';
-import { CLASS_LOOK, ELITE_TINT, MONSTER_LOOK, SKILL_COLOR, SKILL_SOUND } from '../render/looks';
+import { CLASS_LOOK, ELITE_TINT, MONSTER_LOOK, SKILL_COLOR, SKILL_SOUND, type HeroLook } from '../render/looks';
 import * as sfx from '../render/sfx';
 import { TEX, makeRunTextures } from '../render/textures';
 import { COLOR, textStyle } from '../render/ui';
@@ -45,6 +45,8 @@ const WHEEL_STEP = 60;
 export interface RunData {
   classId?: ClassId;
   charLevel?: number;
+  /** Sprites drawn with the character's looks; the class art when left out. */
+  look?: HeroLook;
 }
 
 interface FloatingNumber {
@@ -76,7 +78,8 @@ export class RunScene extends Phaser.Scene {
   private hero!: Phaser.GameObjects.Sprite;
   private heroRim: Phaser.GameObjects.Sprite[] = [];
   private heroShadow!: Phaser.GameObjects.Image;
-  private runData: Required<RunData> = { classId: 'warrior', charLevel: 1 };
+  private runData: Required<Omit<RunData, 'look'>> = { classId: 'warrior', charLevel: 1 };
+  private heroLook: HeroLook = CLASS_LOOK.warrior;
   private enemySprites: Phaser.GameObjects.Image[] = [];
   private enemyShadows: Phaser.GameObjects.Image[] = [];
   private shotSprites: Phaser.GameObjects.Image[] = [];
@@ -147,7 +150,9 @@ export class RunScene extends Phaser.Scene {
     this.topFx = this.inWorld(this.add.graphics()).setDepth(DEPTH.topFx);
     this.bars = this.inWorld(this.add.graphics()).setDepth(DEPTH.bars);
     this.heroShadow = this.inWorld(this.add.image(0, 0, TEX.shadow)).setDepth(DEPTH.shadow).setScale(34 / 24, 1.2);
-    const look = CLASS_LOOK[this.runData.classId];
+    // The character's own sprites from character creation (src/render/heroTextures.ts), else the class art.
+    this.heroLook = data.look ?? CLASS_LOOK[this.runData.classId];
+    const look = this.heroLook;
     for (let i = 0; i < RIM_OFFSETS.length; i++) {
       this.heroRim.push(
         this.inWorld(this.add.sprite(0, 0, look.idle, 0))
@@ -166,7 +171,7 @@ export class RunScene extends Phaser.Scene {
       autoCast: () => this.world.autoCast,
       pause: () => this.setPaused(true),
       resume: () => this.setPaused(false),
-      retry: () => this.scene.restart(this.runData),
+      retry: () => this.scene.restart({ ...this.runData, look: this.heroLook }),
       home: () => this.scene.start('Title'),
       toggleSound: () => sfx.setMuted(!sfx.isMuted()),
       soundOn: () => !sfx.isMuted(),
@@ -495,7 +500,7 @@ export class RunScene extends Phaser.Scene {
 
   private drawHero(hx: number, hy: number): void {
     const p = this.world.player;
-    const look = CLASS_LOOK[p.classId];
+    const look = this.heroLook;
     // The sheets carry the breathing and the run bob, so the sprite only switches animation and flips.
     const anim = p.moving && this.world.phase === 'playing' ? look.run : look.idle;
     if (this.hero.anims.currentAnim?.key !== anim) this.hero.play(anim);
