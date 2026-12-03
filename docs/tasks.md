@@ -16,7 +16,7 @@
 ## เฟส 1: ต้นแบบ
 | งาน | ใคร | สถานะ | หมายเหตุ |
 |---|---|---|---|
-| ทดสอบอาร์ตชุดแรก | Codex | รอ | พร้อมเริ่ม: ข้อความสำหรับวางใน Codex อยู่บนสุดของ art/prompts/01-art-test.md |
+| ทดสอบอาร์ตชุดแรก | Codex | เสร็จ | ภาพดิบ 7 ไฟล์ใน `art/incoming/` ได้แก่ `hero_novice_default_showcase.png`, `hero_novice_default_ingame.png`, `hero_warrior_default_showcase.png`, `hero_warrior_default_ingame.png`, `mon_slime_green.png`, `mon_slime_poison.png`, `boss_slime_king.png` รอปรับกริด ขนาด และสีด้วยสคริปต์ |
 | สคริปต์แปลงภาพ AI เป็นพิกเซลจริง | Claude | รอ | tools/ |
 | ต้นแบบกล่องเทา: Novice → Warrior/Mage ด่านทุ่งสไลม์ 10 นาที | Claude | รอ | |
 | รีวิวโค้ดต้นแบบ | Codex | รอ | หลังต้นแบบเสร็จ |
