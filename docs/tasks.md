@@ -20,7 +20,7 @@
 | งาน | ใคร | สถานะ | หมายเหตุ |
 |---|---|---|---|
 | ทดสอบอาร์ตชุดแรก | Codex | รอ | พร้อมเริ่ม: ข้อความสำหรับวางใน Codex อยู่บนสุดของ art/prompts/01-art-test.md |
-| แผ่นเฟรมหันขวาของ Novice และ Warrior | Codex | เสร็จ | ใน `art/incoming/` มี `hero_novice_default_idle_2f.png`, `hero_novice_default_run_4f.png`, `hero_warrior_default_idle_2f.png` และ `hero_warrior_default_run_4f.png` · ช่องละ 64×64 เรียงซ้ายไปขวา กลับภาพเมื่อตัวละครเดินซ้าย |
+| แผ่นเฟรมหันขวาของ Novice และ Warrior | Codex | เสร็จ | ใน `art/incoming/` มี `hero_novice_default_idle_2f.png`, `hero_novice_default_run_4f.png`, `hero_warrior_default_idle_2f.png` และ `hero_warrior_default_run_4f.png` · ช่องละ 64×64 เรียงซ้ายไปขวา กลับภาพเมื่อตัวละครเดินซ้าย · [ดูฉบับวาดใหม่เทียบกับชุดแรก](art-previews/idle-run-comparison.gif) |
 | สคริปต์แปลงภาพ AI เป็นพิกเซลจริง | Claude | รอ | tools/ |
 | ต้นแบบกล่องเทา: Novice → Warrior/Mage ด่านทุ่งสไลม์ 10 นาที | Claude | รอ | |
 | รีวิวโค้ดต้นแบบ | Codex | รอ | หลังต้นแบบเสร็จ |
