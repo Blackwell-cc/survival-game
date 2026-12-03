@@ -49,7 +49,7 @@
 **Codex: ภาพ** เริ่มได้ทันที ไม่ต้องรอโค้ด · ลำดับแนะนำ X1 → X2 → X4 → X3
 | # | งาน | ขนาด | สถานะ | หมายเหตุ |
 |---|---|---|---|---|
-| X1 | อาร์ต Mage: showcase + ตัวในเกม | M | เสร็จ | ใน `art/incoming/` มี `hero_mage_default_showcase.png`, `hero_mage_default_idle_2f.png` และ `hero_mage_default_run_4f.png` · [เทียบ Warrior กับ Mage ผมเขียวอมฟ้าและท่าเดินใหม่](art-previews/mage-class-comparison.gif) |
+| X1 | อาร์ต Mage: showcase + ตัวในเกม | M | เสร็จ | ใน `art/incoming/` มี `hero_mage_default_showcase.png`, `hero_mage_default_idle_2f.png` และ `hero_mage_default_run_4f.png` · [เทียบ Warrior กับ Mage คลาสแรก ท่ายันเท้าร่ายเวท](art-previews/mage-class-comparison.gif) |
 | X2 | ไอคอนสกิล 14 อัน (Warrior 7 · Mage 7) | L | รอ | `art/prompts/03-icons.md` ข้อ 5–18 · ข้อ 1–4 (Novice) ยกเลิกแล้ว |
 | X3 | ไอคอนความสามารถติดตัว 7 อัน + ของในรอบ 4 อัน | M | รอ | `art/prompts/03-icons.md` ข้อ 19–29 |
 | X4 | ของประกอบฉากทุ่งสไลม์ 21 ชิ้น (ต้นไม้ หิน ลัง หีบ บ่อน้ำ กังหันลม ฯลฯ) | L | รอ | `art/prompts/04-slime-field-props.md` |
