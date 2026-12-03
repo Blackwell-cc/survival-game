@@ -22,7 +22,7 @@
 
 ## บล็อกสไตล์ไอคอนสกิล (ข้อ 5–18)
 ```
-Create an original square full-bleed hand-painted fantasy RPG skill icon. Use a large graphic silhouette, rounded flowing brushwork, three broad light/shadow planes, saturated jewel colors, deep corner shadows and a concentrated magical glow. Show the skill's force and direction with one dominant gesture. Keep the subject heroic and weighty, with simplified believable forms. Reduce scenery and tiny details. Match Broad Slash for lighting, finish and amount of detail. Preserve a detailed square source for cards, then check the full composition at 32×32 with at most 12 colors. No gritty texture, photorealistic chrome, dense particles, pastel toy styling, letters, watermark or frame. The game supplies its own frame and cooldown overlay.
+Create an original square hand-painted fantasy RPG skill icon. Use a large graphic silhouette, rounded flowing brushwork, three broad light/shadow planes, saturated jewel colors, deep corner shadows and a concentrated magical glow. Show the skill's force and direction with one dominant gesture. Keep the subject heroic and weighty, with simplified believable forms. Reduce scenery and tiny details. Match Broad Slash for lighting, finish and amount of detail. Preserve a detailed square source for cards, then check the full composition at 32×32 with at most 12 colors. Add one pale-cyan rounded-square frame with a subtle light upper-left rim, slate-blue lower-right edge and dark inner hairline. Keep the complete artwork within the frame, fill the interior with color and preserve transparent corners outside the rounded silhouette. Match the framed Broad Slash template. No gritty texture, photorealistic chrome, dense particles, pastel toy styling, letters or watermark. The frame is included in the skill artwork; the game adds only the cooldown overlay.
 ```
 
 ## บล็อกสไตล์ไอคอนความสามารถติดตัวและของในรอบ (ข้อ 19–29)
@@ -82,4 +82,4 @@ Pixel art game icon. Crisp hard-edged square pixels on a uniform grid, no anti-a
 แม่เหล็กที่ได้จากหีบใช้ภาพข้อ 24 ร่วมกัน
 
 ## หลังได้ภาพ (Claude ทำ)
-รัน `npm run art` (หลังงาน C8 สคริปต์จะย่อไฟล์ `icon_` เป็น 32×32) สำหรับ `icon_skill_` ย่อทั้งช่องโดยคงพื้นสีถึงขอบ ห้ามลบสีมุมหรือเติมขอบแบบสไปรต์ แล้วผูกไอคอนกับสกิลใน `src/render/looks.ts`
+รัน `npm run art` (หลังงาน C8 สคริปต์จะย่อไฟล์ `icon_` เป็น 32×32) สำหรับ `icon_skill_` ย่อทั้งช่องพร้อมกรอบฟ้ามุมมน คงความโปร่งใสเฉพาะมุมนอกกรอบ ห้ามลบสีฉากภายในกรอบ เติมขอบแบบสไปรต์ หรือวาดกรอบเกมซ้ำ แล้วผูกไอคอนกับสกิลใน `src/render/looks.ts`
