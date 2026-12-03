@@ -1,6 +1,6 @@
 # อาร์ต Mage (สำหรับ Codex หรือ ChatGPT)
 
-> งาน X1 ใน docs/tasks.md · สถานะ: รอ · ขนาดตาม docs/01-art-bible.md · ตัวในเกมต้องเข้าชุดกับแผ่นเฟรม Shorter ของ Novice และ Warrior ที่เจ้าของอนุมัติแล้ว (PR #2)
+> งาน X1 ใน docs/tasks.md · สถานะ: รอ · ขนาดตาม docs/01-art-bible.md · ตัวในเกมต้องเข้าชุดกับแผ่นเฟรม Shorter ที่เจ้าของอนุมัติแล้ว (PR #2) · เกมไม่มีคลาส Novice แล้ว แต่ภาพ Novice ยังใช้เป็นแบบหน้าตาตัวละคร
 
 ## ข้อความสำหรับวางใน Codex (เจ้าของคัดลอกไปวางได้เลย)
 ```
@@ -12,7 +12,7 @@
 
 ## ขั้นตอนสำหรับ Codex
 1. Read `AGENTS.md`, then `docs/01-art-bible.md`, including "ภาพอ้างอิงแบบคำบรรยาย", "สีประจำคลาส" and the Shorter note under "แอนิเมชัน".
-2. The Mage is the same person as the Novice. Use these files on `main` as references for the face, hair, proportions and pixel style: `art/incoming/hero_novice_default_idle_2f.png`, `art/incoming/hero_novice_default_run_4f.png`, `docs/art-previews/novice-poses.png`. If `public/assets/hero_novice_default_showcase.png` exists, use it for item 1 too.
+2. The Mage has the same hero face and body as the earlier Novice and Warrior sprites (Novice is no longer a playable class, but its art is the face reference). Use these files on `main` as references for the face, hair, proportions and pixel style: `art/incoming/hero_novice_default_idle_2f.png`, `art/incoming/hero_novice_default_run_4f.png`, `docs/art-previews/novice-poses.png`. If `public/assets/hero_novice_default_showcase.png` exists, use it for item 1 too.
 3. Items 2 and 3 must match the Novice and Warrior sheets exactly in format: 64×64 cells, frames left to right, no upscaling, the same body and head size, the lowest foot pixel on row 54 (counting from 0), facing right. The game uses these files as they are, without the pixelate script.
 4. Save each result to `art/incoming/` with the exact file name in the heading.
 5. If you cannot make the images, stop and tell the owner. Don't use stock images or anything from another game.
@@ -26,7 +26,7 @@ Pixel art game sprite. Crisp hard-edged square pixels on a uniform grid, no anti
 
 ## ลักษณะ Mage (ใช้ทุกข้อ)
 ```
-The same young adventurer as the Novice (same short messy chestnut-brown hair, same big bright eyes and face), now promoted to the Mage class: a long blue robe with purple trim and small gold accents, a wide-brimmed deep-blue hat, a short purple cape, brown boots, a small spellbook on the belt, and a wooden staff topped with a glowing pale-blue crystal. Modest robe that covers arms and legs. Main colors: blue and purple.
+The same young adventurer as the reference Novice and Warrior (same short messy chestnut-brown hair, same big bright eyes and face), dressed as a Mage: a long blue robe with purple trim and small gold accents, a wide-brimmed deep-blue hat, a short purple cape, brown boots, a small spellbook on the belt, and a wooden staff topped with a glowing pale-blue crystal. Modest robe that covers arms and legs. Main colors: blue and purple.
 ```
 
 ## ข้อ 1 · Mage ภาพโชว์ → `hero_mage_default_showcase.png`
