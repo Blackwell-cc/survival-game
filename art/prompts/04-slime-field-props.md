@@ -13,11 +13,11 @@
 
 ## ขั้นตอนสำหรับ Codex
 1. Read `AGENTS.md`, then `docs/01-art-bible.md` ("ภาพอ้างอิงแบบคำบรรยาย" for the stage look, and "ไอคอนและของประกอบฉาก"), then `docs/03-stages-monsters.md` ("หน้าตาแมป").
-2. Size reference: the player character is 46 pixels tall (see `art/incoming/hero_novice_default_idle_2f.png`). Keep every prop in scale with that, using the "ขนาดเป้าหมาย" column below.
+2. Size reference: the player character is 46 pixels tall (see `art/incoming/hero_warrior_default_idle_2f.png`). Keep every prop in scale with that, using the "ขนาดเป้าหมาย" column below.
 3. Make item 1 first and use it as the style reference for the rest, so the whole set looks like one place.
 4. For items marked "แนบภาพข้อ …", attach your earlier result so the pair matches in size, shape and colors.
 5. Save each result to `art/incoming/` with the exact file name. If you cannot make the images, stop and tell the owner. Don't use stock art or anything from another game.
-6. Update row X4 in `docs/tasks.md`: status and the files you produced. Add a preview to `docs/art-previews/` that shows the props together with the Novice at true scale on a green background.
+6. Update row X4 in `docs/tasks.md`: status and the files you produced. Add a preview to `docs/art-previews/` that shows the props together with the Warrior at true scale on a green background.
 7. Work on your own branch and open a pull request to `main` titled "Art: slime field props". List anything that came out off-spec.
 
 ## บล็อกสไตล์ของประกอบฉาก (วางก่อนทุกข้อ)
