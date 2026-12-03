@@ -1,6 +1,22 @@
 # ทดสอบอาร์ตชุดแรก (สำหรับ Codex หรือ ChatGPT)
 
-## วิธีใช้
+## ข้อความสำหรับวางใน Codex (เจ้าของคัดลอกไปวางได้เลย)
+```
+อ่าน AGENTS.md และ docs/01-art-bible.md ก่อน แล้วทำงานตาม art/prompts/01-art-test.md ข้อ 1–7
+สร้างภาพทีละข้อ บันทึกลง art/incoming/ ด้วยชื่อไฟล์ที่กำหนด อัปเดตแถว "ทดสอบอาร์ตชุดแรก" ใน docs/tasks.md
+แล้วเปิด Pull Request ชื่อ "Art test: Novice, Warrior, slimes"
+ถ้าสร้างภาพเองไม่ได้ ให้บอกผมตรงๆ ห้ามวาดภาพด้วยโค้ดหรือใช้ภาพจากที่อื่นแทน
+```
+
+## ขั้นตอนสำหรับ Codex
+1. Read `AGENTS.md`, then `docs/01-art-bible.md`, including "ภาพอ้างอิงแบบคำบรรยาย", because `art/references/` is not in the repo.
+2. Generate items 1–7 below in order. For items that say "แนบภาพข้อก่อน", use your own output from that item as the reference so the character stays the same person.
+3. Save each result to `art/incoming/` with the exact file name in the heading.
+4. If you cannot generate images yourself, stop and tell the owner. Don't substitute code-drawn sprites, stock images or anything from another game.
+5. Update the "ทดสอบอาร์ตชุดแรก" row in `docs/tasks.md`: status, and which files you produced.
+6. Open a pull request to `main` titled "Art test: Novice, Warrior, slimes", and list anything that came out off-spec.
+
+## วิธีใช้ (ถ้าสร้างภาพเองใน ChatGPT)
 1. เปิด Codex (หรือ ChatGPT) แล้วส่งคำสั่งทีละข้อ โดยวาง **บล็อกสไตล์กลาง** ไว้ก่อนคำสั่งของแต่ละข้อเสมอ
 2. แนบภาพจาก `art/references/` ได้ เพื่อให้เห็นความรู้สึก (ใช้เป็นแรงบันดาลใจเท่านั้น)
 3. ข้อที่บอกว่า "แนบภาพข้อก่อน" ให้แนบผลลัพธ์ของข้อนั้น เพื่อให้เป็นตัวละครคนเดียวกัน

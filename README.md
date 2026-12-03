@@ -12,6 +12,20 @@ npm run dev
 
 แล้วเปิด http://localhost:5173
 
+## ใช้บนคอมเครื่องอื่น
+ติดตั้ง Node.js และ git ก่อน แล้วรัน:
+
+```
+git clone https://github.com/Blackwell-cc/survival-game.git
+cd survival-game
+npm install
+npm run dev
+```
+
+กติกาเวลาใช้หลายเครื่อง: **ก่อนเริ่มทำงานให้ `git pull` ทุกครั้ง** และเมื่อทำเสร็จให้ commit แล้ว push ขึ้น GitHub เครื่องอื่นกับ Codex จะได้เห็นงานล่าสุด
+
+ภาพอ้างอิงใน `art/references/` ไม่ขึ้น GitHub (เป็นงานของคนอื่น) เครื่องอื่นจะเห็นแค่ไฟล์ README ในโฟลเดอร์นั้น
+
 ## เอกสาร
 | ไฟล์ | เนื้อหา |
 |---|---|

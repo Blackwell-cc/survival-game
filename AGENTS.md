@@ -31,6 +31,13 @@ If a request conflicts with these docs, ask the owner before changing a decision
 - Don't add paid services or dependencies that cost money.
 - Don't commit or push unless the owner asks.
 
+## Git and GitHub
+- The shared repo is https://github.com/Blackwell-cc/survival-game (branch `main`). The owner works from more than one computer, and Codex works from GitHub, so GitHub is the meeting point.
+- Start every session by getting the latest `main` (`git pull`). When the owner asks you to save work, commit and push it so the other machines and agents see it.
+- Codex cloud tasks: work on your own branch and open a pull request to `main`; the owner reviews and merges. Opening that pull request is part of the task the owner gave you.
+- Never force-push `main`, and never commit secrets (`.env`, API keys, tokens): treat everything in the repo as visible to others.
+- `art/references/` exists only on the owner's main computer. If it's missing, use the text descriptions in `docs/01-art-bible.md` ("ภาพอ้างอิงแบบคำบรรยาย") instead.
+
 ## Art workflow
 1. Prompts live in `art/prompts/`. Generate images to the spec written there.
 2. Save raw outputs to `art/incoming/` using the naming rule in `docs/01-art-bible.md` (e.g. `hero_warrior_default_showcase.png`).
