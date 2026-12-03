@@ -1,5 +1,5 @@
 import type Phaser from 'phaser';
-import { classDescKey, classNameKey, type ClassId } from '../data/classes';
+import { classNameKey } from '../data/classes';
 import { monsterNameKey } from '../data/monsters';
 import { PASSIVES, passiveDescKey, passiveNameKey, type PassiveId } from '../data/passives';
 import { skillDescKey, skillNameKey } from '../data/skills';
@@ -7,7 +7,6 @@ import { t } from '../i18n';
 import type { SaveData } from '../save';
 import type { Choice } from '../sim/types';
 import type { RunSummary, World } from '../sim/world';
-import { CLASS_LOOK } from './looks';
 import { COLOR, textStyle, wrapText } from './ui';
 
 export interface HudActions {
@@ -166,13 +165,12 @@ export class RunHud {
   }
 
   private buildChoices(world: World): void {
-    const classChange = world.choiceKind === 'classChange';
     this.dim(0.55);
     const titleSize = this.fontSize(0.05, 20, 36);
     const title = this.overlayText(
       this.width / 2,
       this.height * 0.13,
-      t(classChange ? 'choice.classChange' : 'choice.levelUp'),
+      t('choice.levelUp'),
       titleSize,
       COLOR.accent,
       '600',
@@ -188,10 +186,10 @@ export class RunHud {
     let cardH: number;
     if (row) {
       cardW = Math.min(260, (this.width - 40 - gap * (count - 1)) / count);
-      cardH = Math.min(classChange ? 300 : 240, areaBottom - areaTop);
+      cardH = Math.min(240, areaBottom - areaTop);
     } else {
       cardW = Math.min(460, this.width - 32);
-      cardH = Math.min(classChange ? 170 : 130, (areaBottom - areaTop - gap * (count - 1)) / count);
+      cardH = Math.min(130, (areaBottom - areaTop - gap * (count - 1)) / count);
     }
     world.choices.forEach((choice, index) => {
       const x = row ? this.width / 2 + (index - (count - 1) / 2) * (cardW + gap) : this.width / 2;
@@ -216,24 +214,11 @@ export class RunHud {
     const titleSize = this.fontSize(0.038, 16, 24);
     const descSize = this.fontSize(0.028, 13, 17);
     const left = x - w / 2 + pad;
-    let textLeft = left;
+    const textLeft = left;
     let cursorY = y - h / 2 + pad;
 
     this.overlayText(x + w / 2 - 8, y - h / 2 + 6, String(index + 1), descSize, COLOR.muted).setOrigin(1, 0);
 
-    if (info.classId) {
-      const look = CLASS_LOOK[info.classId];
-      const scale = tall ? 2 : 1;
-      const image = this.track(this.scene.add.image(0, 0, look.texture)).setScale(scale).setDepth(DEPTH.overlay + 2);
-      if (look.tint !== null) image.setTint(look.tint);
-      if (tall) {
-        image.setOrigin(0.5, 0).setPosition(x, cursorY - 6);
-        cursorY += image.displayHeight - 4;
-      } else {
-        image.setOrigin(0, 0.5).setPosition(left - 6, y);
-        textLeft = left + image.displayWidth - 4;
-      }
-    }
 
     const textWidth = x + w / 2 - pad - textLeft;
     const align = tall ? 'center' : 'left';
@@ -385,7 +370,6 @@ interface ChoiceInfo {
   tagColor: string;
   desc: string;
   edge: number;
-  classId?: ClassId;
 }
 
 function describeChoice(choice: Choice): ChoiceInfo {
@@ -405,15 +389,6 @@ function describeChoice(choice: Choice): ChoiceInfo {
         tagColor: choice.level === 1 ? COLOR.accent : '#8fe3a0',
         desc: t(passiveDescKey(choice.id), { v: passiveValue(choice.id) }),
         edge: 0x7cc7ff,
-      };
-    case 'class':
-      return {
-        title: t(classNameKey(choice.id)),
-        tag: t('choice.firstClass'),
-        tagColor: COLOR.accent,
-        desc: t(classDescKey(choice.id)),
-        edge: 0xff9f6b,
-        classId: choice.id,
       };
     case 'heal':
       return { title: t('choice.heal.name'), tag: '', tagColor: COLOR.muted, desc: t('choice.heal.desc'), edge: 0x5ad16a };

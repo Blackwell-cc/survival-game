@@ -140,7 +140,6 @@ export type Effect =
 export type Choice =
   | { kind: 'skill'; id: SkillId; level: number }
   | { kind: 'passive'; id: PassiveId; level: number }
-  | { kind: 'class'; id: ClassId }
   | { kind: 'heal' };
 
 export type Phase = 'playing' | 'choosing' | 'won' | 'lost';
@@ -152,7 +151,6 @@ export type SimEvent =
   | { type: 'shake'; strength: number; duration: number }
   | { type: 'bossSpawn' }
   | { type: 'bossDown' }
-  | { type: 'classChange'; classId: ClassId }
   | { type: 'pickup'; kind: PickupKind }
   /** A skill went off (the renderer picks a sound for it). */
   | { type: 'cast'; skill: SkillId }

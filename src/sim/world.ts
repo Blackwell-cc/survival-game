@@ -1,4 +1,4 @@
-import { CLASSES, CLASS_CHANGE_LEVEL, type ClassId } from '../data/classes';
+import { CLASSES, type ClassId } from '../data/classes';
 import { ELITE, MONSTERS, type MonsterId } from '../data/monsters';
 import { PASSIVES, type PassiveId } from '../data/passives';
 import { SKILLS, skillStats } from '../data/skills';
@@ -24,6 +24,7 @@ const MAX_ENEMY_RADIUS = 52;
 const WIN_DELAY = 2;
 
 export interface WorldOptions {
+  classId: ClassId;
   stage: StageDef;
   seed: number;
   /** Distance from the hero where monsters appear: just outside the visible screen. */
@@ -56,7 +57,6 @@ export class World {
   phase: Phase = 'playing';
   kills = 0;
   choices: Choice[] = [];
-  choiceKind: 'levelUp' | 'classChange' = 'levelUp';
   boss: BossBrain | null = null;
   spawnRadius: number;
   /** Movement wish from keyboard or joystick, length 0..1. */
@@ -83,12 +83,12 @@ export class World {
     this.spawnRadius = options.spawnRadius;
     this.player = {
       x: 0, y: 0, prevX: 0, prevY: 0,
-      classId: 'novice', level: 1, xp: 0, xpNext: xpToNext(1),
+      classId: options.classId, level: 1, xp: 0, xpNext: xpToNext(1),
       hp: 0, maxHp: 0, speed: 0, armor: 0, damageMul: 1, cooldownMul: 1, areaMul: 1,
       pickupRadius: BASE_PICKUP_RADIUS, regen: 0, radius: PLAYER_RADIUS,
       faceX: 1, faceY: 0, moving: false, invulnerable: 0,
       buffTime: 0, buffDamage: 0, buffSpeed: 0,
-      skills: [{ id: CLASSES.novice.starter, level: 1, timer: 0.5 }],
+      skills: [{ id: CLASSES[options.classId].starter, level: 1, timer: 0.5 }],
       passives: [],
     };
     this.recomputeStats();
@@ -635,14 +635,7 @@ export class World {
     const level = this.pendingLevels.shift();
     if (level === undefined) return;
     const p = this.player;
-    const next = CLASSES[p.classId].next;
-    if (level >= CLASS_CHANGE_LEVEL && next.length > 0) {
-      this.choiceKind = 'classChange';
-      this.choices = next.map((id) => ({ kind: 'class', id }));
-    } else {
-      this.choiceKind = 'levelUp';
-      this.choices = rollChoices(p, this.rng);
-    }
+    this.choices = rollChoices(p, this.rng);
     this.phase = 'choosing';
   }
 
@@ -660,15 +653,6 @@ export class World {
         if (owned) owned.level = choice.level;
         else p.passives.push({ id: choice.id, level: 1 });
         this.recomputeStats();
-        break;
-      }
-      case 'class': {
-        p.classId = choice.id;
-        const starter = CLASSES[choice.id].starter;
-        if (!p.skills.some((s) => s.id === starter)) p.skills.push({ id: starter, level: 1, timer: 0.3 });
-        this.recomputeStats();
-        p.hp = p.maxHp; // a class change is a big moment: start it fresh
-        this.emit({ type: 'classChange', classId: choice.id });
         break;
       }
       case 'heal':

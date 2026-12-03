@@ -4,11 +4,17 @@
  * Sprites sit bottom-centered on their canvas, so use origin (0.5, 1) to stand them on the ground.
  */
 export const SPRITES = {
-  heroNovice: 'assets/hero_novice_default_ingame.png',
-  heroWarrior: 'assets/hero_warrior_default_ingame.png',
   slimeGreen: 'assets/mon_slime_green.png',
   slimePoison: 'assets/mon_slime_poison.png',
   bossSlimeKing: 'assets/boss_slime_king.png',
+} as const;
+
+// Keep the approved sheets byte-for-byte. Vite emits versioned asset URLs.
+export const HERO_SHEETS = {
+  warriorIdle: new URL('../../art/incoming/hero_warrior_default_idle_2f.png', import.meta.url).href,
+  warriorRun: new URL('../../art/incoming/hero_warrior_default_run_4f.png', import.meta.url).href,
+  mageIdle: new URL('../../art/incoming/hero_mage_default_idle_2f.png', import.meta.url).href,
+  mageRun: new URL('../../art/incoming/hero_mage_default_run_4f.png', import.meta.url).href,
 } as const;
 
 export type SpriteKey = keyof typeof SPRITES;

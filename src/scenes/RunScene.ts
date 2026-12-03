@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { classNameKey } from '../data/classes';
+import type { ClassId } from '../data/classes';
 import { monsterNameKey } from '../data/monsters';
 import { SLIME_FIELD } from '../data/stages';
 import { t } from '../i18n';
@@ -56,7 +56,6 @@ export class RunScene extends Phaser.Scene {
   private hero!: Phaser.GameObjects.Image;
   private heroRim: Phaser.GameObjects.Image[] = [];
   private heroShadow!: Phaser.GameObjects.Image;
-  private heroClass = '';
   private enemySprites: Phaser.GameObjects.Image[] = [];
   private enemyShadows: Phaser.GameObjects.Image[] = [];
   private shotSprites: Phaser.GameObjects.Image[] = [];
@@ -76,7 +75,9 @@ export class RunScene extends Phaser.Scene {
     super('Run');
   }
 
-  create(): void {
+  create(data: { classId?: ClassId } = {}): void {
+    const classId = data.classId;
+    if (classId !== 'warrior' && classId !== 'mage') { this.scene.start('Title'); return; }
     // The scene object is reused on restart, so reset every field here rather than in initialisers.
     this.heroRim = [];
     this.enemySprites = [];
@@ -91,12 +92,11 @@ export class RunScene extends Phaser.Scene {
     this.paused = false;
     this.shownPhase = 'playing';
     this.clock = 0;
-    this.heroClass = '';
 
     makeRunTextures(this);
     const params = new URLSearchParams(window.location.search);
     const seed = Number(params.get('seed')) || Math.floor(Math.random() * 2 ** 31);
-    this.world = new World({ stage: SLIME_FIELD, seed, spawnRadius: 600 });
+    this.world = new World({ classId, stage: SLIME_FIELD, seed, spawnRadius: 600 });
     // Testing shortcuts, e.g. ?t=520&lv=20 to practise the boss.
     const skip = Number(params.get('t'));
     if (skip > 0) this.world.skipTo(skip);
@@ -112,22 +112,22 @@ export class RunScene extends Phaser.Scene {
     this.topFx = this.inWorld(this.add.graphics()).setDepth(DEPTH.topFx);
     this.bars = this.inWorld(this.add.graphics()).setDepth(DEPTH.bars);
     this.heroShadow = this.inWorld(this.add.image(0, 0, TEX.shadow)).setDepth(DEPTH.shadow).setScale(34 / 24, 1.2);
-    const look = CLASS_LOOK.novice;
+    const look = CLASS_LOOK[classId];
     for (let i = 0; i < RIM_OFFSETS.length; i++) {
       this.heroRim.push(
-        this.inWorld(this.add.image(0, 0, look.texture))
+        this.inWorld(this.add.image(0, 0, look.idle, 0))
           .setOrigin(0.5, 1)
           .setTint(RIM_COLOR)
           .setTintMode(Phaser.TintModes.FILL),
       );
     }
-    this.hero = this.inWorld(this.add.image(0, 0, look.texture)).setOrigin(0.5, 1);
+    this.hero = this.inWorld(this.add.image(0, 0, look.idle, 0)).setOrigin(0.5, 1);
 
     this.hud = new RunHud(this, (object) => this.cameras.main.ignore(object), {
       pick: (index) => this.pick(index),
       pause: () => this.setPaused(true),
       resume: () => this.setPaused(false),
-      retry: () => this.scene.restart(),
+      retry: () => this.scene.restart({ classId: this.world.player.classId }),
       home: () => this.scene.start('Title'),
       toggleSound: () => sfx.setMuted(!sfx.isMuted()),
       soundOn: () => !sfx.isMuted(),
@@ -205,7 +205,7 @@ export class RunScene extends Phaser.Scene {
       keyboard.on('keydown-TWO', () => this.pickByKey(1));
       keyboard.on('keydown-THREE', () => this.pickByKey(2));
       keyboard.on('keydown-ENTER', () => {
-        if (this.world.phase === 'won' || this.world.phase === 'lost') this.scene.restart();
+        if (this.world.phase === 'won' || this.world.phase === 'lost') this.scene.restart({ classId: this.world.player.classId });
       });
     }
     this.input.addPointer(1);
@@ -302,7 +302,7 @@ export class RunScene extends Phaser.Scene {
     this.shownPhase = phase;
     this.joy.id = -1;
     if (phase === 'choosing') {
-      sfx.play(this.world.choiceKind === 'classChange' ? 'fanfare' : 'levelUp');
+      sfx.play('levelUp');
       this.hud.showChoices(this.world);
     } else if (phase === 'playing') {
       this.hud.clearOverlay();
@@ -351,9 +351,6 @@ export class RunScene extends Phaser.Scene {
           this.hud.showBanner(t('banner.bossDown'));
           sfx.play('slam');
           break;
-        case 'classChange':
-          this.hud.showBanner(t('banner.class', { name: t(classNameKey(event.classId)) }));
-          break;
         case 'pickup':
           sfx.play(event.kind === 'heart' ? 'heal' : 'gem');
           break;
@@ -392,27 +389,25 @@ export class RunScene extends Phaser.Scene {
   private drawHero(hx: number, hy: number): void {
     const p = this.world.player;
     const look = CLASS_LOOK[p.classId];
-    if (this.heroClass !== p.classId) {
-      this.heroClass = p.classId;
-      this.hero.setTexture(look.texture);
-      for (const rim of this.heroRim) rim.setTexture(look.texture);
+    const texture = p.moving ? look.run : look.idle;
+    const frame = Math.floor(this.clock * (p.moving ? 8 : 2)) % (p.moving ? 4 : 2);
+    if (this.hero.texture.key !== texture || Number(this.hero.frame.name) !== frame) {
+      this.hero.setTexture(texture, frame);
+      for (const rim of this.heroRim) rim.setTexture(texture, frame);
     }
-    const bob = p.moving ? -Math.abs(Math.sin(this.clock * 11)) * 3 : 0;
-    const breathe = p.moving ? 1 : 1 + Math.sin(this.clock * 3) * 0.02;
     if (p.faceX < -0.1) this.hero.setFlipX(true);
     else if (p.faceX > 0.1) this.hero.setFlipX(false);
     const x = Math.round(hx);
-    const y = Math.round(hy + 6 + bob);
-    this.hero.setPosition(x, y).setDepth(hy).setScale(1, breathe);
+    const y = Math.round(hy + 9);
+    this.hero.setPosition(x, y).setDepth(hy);
     const justHit = p.invulnerable > 0.38;
     if (justHit) this.hero.setTint(0xff6b6b).setTintMode(Phaser.TintModes.FILL);
-    else if (look.tint !== null) this.hero.setTint(look.tint).setTintMode(Phaser.TintModes.MULTIPLY);
     else this.hero.clearTint().setTintMode(Phaser.TintModes.MULTIPLY);
     const blink = p.invulnerable > 0 && Math.sin(this.clock * 50) > 0 ? 0.45 : 1;
     this.hero.setAlpha(blink);
     this.heroRim.forEach((rim, i) => {
       const [ox, oy] = RIM_OFFSETS[i];
-      rim.setPosition(x + ox, y + oy).setDepth(hy - 0.5).setScale(1, breathe).setFlipX(this.hero.flipX).setAlpha(blink * 0.9);
+      rim.setPosition(x + ox, y + oy).setDepth(hy - 0.5).setFlipX(this.hero.flipX).setAlpha(blink * 0.9);
     });
     this.heroShadow.setPosition(x, Math.round(hy + 5));
   }

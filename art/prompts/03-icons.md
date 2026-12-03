@@ -1,11 +1,11 @@
 # ไอคอนสกิล ความสามารถติดตัว และของในรอบ (สำหรับ Codex หรือ ChatGPT)
 
-> งาน X2 (ข้อ 1–18) และ X3 (ข้อ 19–29) ใน docs/tasks.md · สถานะ: รอ · ใช้บนแถบสกิล การ์ดเลเวลอัป และของที่ตกบนพื้น
+> งาน X2 (ข้อ 5–18) และ X3 (ข้อ 19–29) ใน docs/tasks.md · สถานะ: รอ · ใช้บนแถบสกิล การ์ดเลเวลอัป และของที่ตกบนพื้น
 
 ## ข้อความสำหรับวางใน Codex (เจ้าของคัดลอกไปวางได้เลย)
 รอบแรก (X2):
 ```
-อ่าน AGENTS.md และ docs/01-art-bible.md ก่อน แล้วทำงานตาม art/prompts/03-icons.md ข้อ 1–18
+อ่าน AGENTS.md และ docs/01-art-bible.md ก่อน แล้วทำงานตาม art/prompts/03-icons.md ข้อ 5–18
 บันทึกลง art/incoming/ ด้วยชื่อไฟล์ที่กำหนด อัปเดตแถว X2 ใน docs/tasks.md
 แล้วเปิด Pull Request ชื่อ "Art: skill icons"
 ถ้าสร้างภาพเองไม่ได้ ให้บอกผมตรงๆ ห้ามใช้ภาพจากที่อื่นแทน
@@ -25,7 +25,7 @@
 Pixel art game icon. Crisp hard-edged square pixels on a uniform grid, no anti-aliasing, no blur, no soft gradients, no noisy dithering. Draw it on a 32x32 pixel grid and upscale each pixel to an exact 32x32 block (1024x1024 output). One bold, simple symbol, centered, filling about 28 of the 32 pixels, easy to read at small size. A 1-pixel dark outline around the symbol, using a dark shade of its main color (not pure black). Light from the top-left. At most 12 colors. Cute but cool, all-ages. Transparent background; if transparency is not possible, use a flat solid #FF00FF magenta background. No frame, no border, no circle behind the symbol, no text, no letters, no numbers, no watermark.
 ```
 
-## สกิล Novice (สีน้ำตาล ครีม)
+## ข้อ 1–4 เก็บอ้างอิงจากต้นแบบเดิม ไม่ต้องสร้างไอคอน Novice
 | ข้อ | ไฟล์ | คำบรรยาย (วางต่อท้ายบล็อกสไตล์) |
 |---|---|---|
 | 1 | `icon_skill_wood_sword.png` | A wooden practice sword pointing diagonally up-right, light brown wood with a cream cloth wrap on the handle. |
