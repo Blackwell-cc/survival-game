@@ -25,6 +25,8 @@ const RIM_OFFSETS = [
   [0, -1],
   [0, 1],
 ] as const;
+// Ground distance between successive contact and passing poses in the Mage walk sheet.
+const MAGE_STEP_FRAME_PX = 12;
 const RIM_COLOR = 0xfff6d8;
 
 interface FloatingNumber {
@@ -69,6 +71,7 @@ export class RunScene extends Phaser.Scene {
   private paused = false;
   private shownPhase: Phase = 'playing';
   private clock = 0;
+  private mageWalkDistance = 0;
   private zoom = 1;
 
   constructor() {
@@ -92,6 +95,7 @@ export class RunScene extends Phaser.Scene {
     this.paused = false;
     this.shownPhase = 'playing';
     this.clock = 0;
+    this.mageWalkDistance = 0;
 
     makeRunTextures(this);
     const params = new URLSearchParams(window.location.search);
@@ -157,6 +161,12 @@ export class RunScene extends Phaser.Scene {
       let steps = 0;
       while (this.accumulator >= DT && steps < 4 && world.phase === 'playing') {
         world.step();
+        const p = world.player;
+        if (p.classId === 'mage') {
+          this.mageWalkDistance = p.moving
+            ? (this.mageWalkDistance + Math.hypot(p.x - p.prevX, p.y - p.prevY)) % (4 * MAGE_STEP_FRAME_PX)
+            : 0;
+        }
         this.accumulator -= DT;
         steps++;
       }
@@ -390,7 +400,9 @@ export class RunScene extends Phaser.Scene {
     const p = this.world.player;
     const look = CLASS_LOOK[p.classId];
     const texture = p.moving ? look.run : look.idle;
-    const frame = Math.floor(this.clock * (p.moving ? 8 : 2)) % (p.moving ? 4 : 2);
+    const frame = p.moving && p.classId === 'mage'
+      ? Math.floor(this.mageWalkDistance / MAGE_STEP_FRAME_PX)
+      : Math.floor(this.clock * (p.moving ? 8 : 2)) % (p.moving ? 4 : 2);
     if (this.hero.texture.key !== texture || Number(this.hero.frame.name) !== frame) {
       this.hero.setTexture(texture, frame);
       for (const rim of this.heroRim) rim.setTexture(texture, frame);
