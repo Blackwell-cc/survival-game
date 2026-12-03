@@ -1,11 +1,16 @@
 import Phaser from 'phaser';
+import { SPRITES } from '../render/assets';
 
 const FONT_TIMEOUT_MS = 2500;
 
-/** Waits briefly for the Thai web font (both weights, Thai subset) so the first text renders with it. */
+/** Loads the sprites, then waits briefly for the Thai web font so the first text renders with it. */
 export class BootScene extends Phaser.Scene {
   constructor() {
     super('Boot');
+  }
+
+  preload(): void {
+    for (const [key, url] of Object.entries(SPRITES)) this.load.image(key, url);
   }
 
   create(): void {

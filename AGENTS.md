@@ -3,7 +3,7 @@
 The owner communicates in Thai. Reply in Thai unless asked otherwise, and keep explanations simple: the owner codes a little and relies on AI for most code.
 
 ## Project
-Web survivors-like game (working title TBD) with a job/class ladder in the spirit of classic online RPGs: Novice -> 5 first classes (Warrior, Mage, Archer, Assassin, Cleric) -> two 2nd-class branches each -> ultimate classes in later updates. Pixel art, cute-but-cool, all ages. A hub village plus a world map of level-gated maps, each with a boss. Equipment (7 slots) drops from monsters and can be enhanced; a player market comes later. Cosmetic-only gacha. Solo first, online co-op later. Thai + English UI. Budget: free tiers only.
+Web survivors-like game named **UP Class Online** ("UP Class" for short) with a job/class ladder in the spirit of classic online RPGs: Novice -> 5 first classes (Warrior, Mage, Archer, Assassin, Cleric) -> two 2nd-class branches each -> ultimate classes in later updates. Pixel art, cute-but-cool, all ages. A hub village plus a world map of level-gated maps, each with a boss. Equipment (7 slots) drops from monsters and can be enhanced; a player market comes later. Cosmetic-only gacha. Solo first, online co-op later. Thai + English UI. Budget: free tiers only.
 
 ## Source of truth — read the relevant doc before working
 - `docs/00-concept.md` — what the game is, pillars, scope, open decisions
@@ -49,4 +49,5 @@ If a request conflicts with these docs, ask the owner before changing a decision
 - `npm install` — install dependencies
 - `npm run dev` — dev server at http://localhost:5173
 - `npm run typecheck` — TypeScript check
+- `npm run art` — convert raw images in `art/incoming/` into pixel art in `public/assets/` (tools/pixelate.mjs)
 - `npm run build` — typecheck + production build into `dist/`

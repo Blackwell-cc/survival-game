@@ -1,0 +1,160 @@
+import type Phaser from 'phaser';
+import { Rng } from '../sim/rng';
+import { makePixelTexture } from './pixelTexture';
+
+/**
+ * Small textures drawn in code for things that have no art yet: the grass, gems, hearts, shots and
+ * shadows. Swap any of them for real art later by loading an image under the same key.
+ */
+export const TEX = {
+  grass: 'tex-grass',
+  shadow: 'tex-shadow',
+  gemSmall: 'tex-gem-small',
+  gemMid: 'tex-gem-mid',
+  gemBig: 'tex-gem-big',
+  heart: 'tex-heart',
+  stone: 'tex-stone',
+  fireball: 'tex-fireball',
+  wave: 'tex-wave',
+} as const;
+
+const GEM_ROWS = [
+  '...o...',
+  '..oao..',
+  '.oabbo.',
+  'oabbbco',
+  'oabbbco',
+  'oabbbco',
+  '.obcco.',
+  '..oco..',
+  '...o...',
+];
+
+export function makeRunTextures(scene: Phaser.Scene): void {
+  makeGrass(scene);
+  makeShadow(scene);
+  makePixelTexture(scene, TEX.gemSmall, GEM_ROWS, { o: '#1b2a4a', a: '#d8f4ff', b: '#56c8ff', c: '#2f7fd0' });
+  makePixelTexture(scene, TEX.gemMid, GEM_ROWS, { o: '#123a22', a: '#dcffd8', b: '#5ee06a', c: '#2c9a44' });
+  makePixelTexture(scene, TEX.gemBig, GEM_ROWS, { o: '#3a1446', a: '#ffe0ff', b: '#d77cff', c: '#8e3ec4' });
+  makePixelTexture(
+    scene,
+    TEX.heart,
+    ['.oo.oo.', 'oaaobbo', 'oabbbbo', 'obbbbbo', '.obbbo.', '..obo..', '...o...'],
+    { o: '#4a1020', a: '#ffd0d8', b: '#ff4d6d' },
+  );
+  makePixelTexture(
+    scene,
+    TEX.stone,
+    ['.oooo.', 'oaabbo', 'oabbbo', 'obbbco', 'obccco', '.oooo.'],
+    { o: '#2a2433', a: '#d9d4cf', b: '#a49e98', c: '#6f6a66' },
+  );
+  makeRadial(scene, TEX.fireball, 11, [
+    [5.6, '#7a2410'],
+    [4.6, '#ff7a2f'],
+    [3.2, '#ffc94a'],
+    [1.6, '#fff4c2'],
+  ]);
+  makeWave(scene);
+}
+
+/** A seamless grass tile with darker and lighter tufts and a few flowers. */
+function makeGrass(scene: Phaser.Scene): void {
+  if (scene.textures.exists(TEX.grass)) return;
+  const size = 128;
+  const texture = scene.textures.createCanvas(TEX.grass, size, size);
+  if (!texture) return;
+  const ctx = texture.getContext();
+  ctx.fillStyle = '#4c8a3c';
+  ctx.fillRect(0, 0, size, size);
+  const rng = new Rng(7);
+  const dot = (x: number, y: number, w: number, h: number, color: string) => {
+    ctx.fillStyle = color;
+    ctx.fillRect(((x % size) + size) % size, ((y % size) + size) % size, w, h);
+  };
+  for (let i = 0; i < 26; i++) {
+    // soft patches
+    const x = rng.int(size);
+    const y = rng.int(size);
+    dot(x, y, 6, 3, '#477f37');
+    dot(x + 2, y + 3, 5, 2, '#477f37');
+  }
+  for (let i = 0; i < 70; i++) {
+    // little tufts: a dark blade with a light tip
+    const x = rng.int(size);
+    const y = rng.int(size);
+    dot(x, y, 1, 2, '#3b7030');
+    dot(x + 2, y + 1, 1, 2, '#3b7030');
+    dot(x + 1, y - 1, 1, 1, '#67a44f');
+  }
+  const flowers = ['#f6e27f', '#f2a0b8', '#ffffff'];
+  for (let i = 0; i < 7; i++) {
+    const x = rng.int(size);
+    const y = rng.int(size);
+    const color = rng.pick(flowers);
+    dot(x, y - 1, 1, 1, color);
+    dot(x - 1, y, 3, 1, color);
+    dot(x, y + 1, 1, 1, color);
+    dot(x, y, 1, 1, '#c98a2e');
+  }
+  texture.refresh();
+}
+
+function makeShadow(scene: Phaser.Scene): void {
+  if (scene.textures.exists(TEX.shadow)) return;
+  const w = 24;
+  const h = 8;
+  const texture = scene.textures.createCanvas(TEX.shadow, w, h);
+  if (!texture) return;
+  const ctx = texture.getContext();
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const nx = (x + 0.5 - w / 2) / (w / 2);
+      const ny = (y + 0.5 - h / 2) / (h / 2);
+      if (nx * nx + ny * ny <= 1) {
+        ctx.fillStyle = 'rgba(0,0,0,0.3)';
+        ctx.fillRect(x, y, 1, 1);
+      }
+    }
+  }
+  texture.refresh();
+}
+
+/** A round, pixelated blob made of colour rings (outermost first). */
+function makeRadial(scene: Phaser.Scene, key: string, size: number, rings: [radius: number, color: string][]): void {
+  if (scene.textures.exists(key)) return;
+  const texture = scene.textures.createCanvas(key, size, size);
+  if (!texture) return;
+  const ctx = texture.getContext();
+  const c = size / 2;
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const d = Math.hypot(x + 0.5 - c, y + 0.5 - c);
+      let color: string | null = null;
+      for (const [radius, ringColor] of rings) if (d <= radius) color = ringColor;
+      if (color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(x, y, 1, 1);
+      }
+    }
+  }
+  texture.refresh();
+}
+
+/** A crescent blade pointing right; the game rotates it to the flight direction. */
+function makeWave(scene: Phaser.Scene): void {
+  if (scene.textures.exists(TEX.wave)) return;
+  const w = 10;
+  const h = 20;
+  const texture = scene.textures.createCanvas(TEX.wave, w, h);
+  if (!texture) return;
+  const ctx = texture.getContext();
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const d = Math.hypot(x + 0.5, y + 0.5 - h / 2);
+      if (d > 9.6 || d < 5.4) continue;
+      ctx.fillStyle = d > 8.4 ? '#ffffff' : d > 6.6 ? '#bfe9ff' : '#6fb6e6';
+      ctx.fillRect(x, y, 1, 1);
+    }
+  }
+  texture.refresh();
+}
