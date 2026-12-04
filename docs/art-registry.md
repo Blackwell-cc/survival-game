@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 202 ไฟล์ใน 21 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-05 (Asia/Bangkok) · 204 ไฟล์ใน 21 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -28,7 +28,7 @@
 | N12 ไอคอนสกิลเลเวล8และ10 | 4 | 1 | 4 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n12-skill-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N6 ท่าโจมตีและโดนตี Warrior Mage | 4 | 1 | 4 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n6-hero-action-frames.png) · [GIF](art-previews/n6-hero-action-frames.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N13 แผนที่โซนป่าเห็ดและสัญลักษณ์ด่านใหม่ | 4 | 2 | 4 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n13-zone-mushroom.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N14 รูปหน้า NPC หมู่บ้านสำหรับกล่องคุย | 6 | 2 | 6 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n14-npc-portraits.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N14 รูปหน้า NPC หมู่บ้านสำหรับกล่องคุย | 8 | 2 | 8 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n14-npc-portraits.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -39,7 +39,7 @@
 - ทะเบียนเริ่มจาก X3/X6/X7/X8/X9 และเพิ่มชุด N* ที่สร้าง/เลือกในงานกลางคืน 2026-12-05; ไม่เปลี่ยนการเลือกอาร์ตชุดก่อนหน้าหรือ Archer ใน PR7
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 202 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 204 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -394,6 +394,8 @@
 | [portrait_npc_blacksmith.png](../art/incoming/portrait_npc_blacksmith.png) | 48×48 | `b7915f1d57b1` | พร้อมให้ Claude นำเข้า |
 | [portrait_npc_stylist.png](../art/incoming/portrait_npc_stylist.png) | 48×48 | `b12b04e821a7` | พร้อมให้ Claude นำเข้า |
 | [portrait_npc_merchant.png](../art/incoming/portrait_npc_merchant.png) | 48×48 | `e045c12985d9` | พร้อมให้ Claude นำเข้า |
+| [portrait_npc_elder.png](../art/incoming/portrait_npc_elder.png) | 48×48 | `7871cfd54172` | พร้อมให้ Claude นำเข้า |
+| [portrait_npc_innkeeper.png](../art/incoming/portrait_npc_innkeeper.png) | 48×48 | `54423c5cac58` | พร้อมให้ Claude นำเข้า |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 
