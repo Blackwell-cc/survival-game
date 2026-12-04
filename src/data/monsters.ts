@@ -68,17 +68,17 @@ export const MONSTERS: Record<MonsterId, MonsterDef> = {
   // ---- map 2: Mushroom Forest (a level 10+ hero: about 5× the HP and 1.7× the damage of a slime)
   // Slow and tanky; bursts into a spore cloud that drags the hero down for a few seconds.
   mushroom: {
-    id: 'mushroom', hp: 62, speed: 29, damage: 12, radius: 16, xp: 4, knockResist: 0.45,
+    id: 'mushroom', hp: 30, speed: 29, damage: 6, radius: 16, xp: 4, knockResist: 0.45,
     puddle: { radius: 54, dps: 0, life: 3.5, slow: 0.45, kind: 'spore' },
   },
   // Small, fast, flies over trees and rocks, never in a straight line.
   bat: {
-    id: 'bat', hp: 20, speed: 104, damage: 9, radius: 10, xp: 3, knockResist: 0.1,
+    id: 'bat', hp: 16, speed: 104, damage: 5, radius: 10, xp: 3, knockResist: 0.1,
     ai: { kind: 'bat', wobble: 0.95, rate: 0.9 },
   },
   // Comes in packs of 3–5; each one crouches and lunges along a telegraphed lane.
   wolf: {
-    id: 'wolf', hp: 46, speed: 62, damage: 14, radius: 18, xp: 5, knockResist: 0.3,
+    id: 'wolf', hp: 30, speed: 62, damage: 8, radius: 18, xp: 5, knockResist: 0.3,
     ai: { kind: 'wolf', range: 250, windup: 0.6, lungeSpeed: 400, lungeTime: 0.42, recover: 0.7, cooldown: 3.4 },
     pack: { min: 3, max: 5, spread: 90 },
   },
@@ -87,7 +87,7 @@ export const MONSTERS: Record<MonsterId, MonsterDef> = {
     id: 'bandit', hp: 30, speed: 76, damage: 8, radius: 13, xp: 3, knockResist: 0.1,
     ai: { kind: 'raider', fleeSpeed: 1.0 },
   },
-  mushroomQueen: { id: 'mushroomQueen', hp: 9500, speed: 34, damage: 22, radius: 52, xp: 220, knockResist: 1, boss: true },
+  mushroomQueen: { id: 'mushroomQueen', hp: 6000, speed: 34, damage: 22, radius: 52, xp: 220, knockResist: 1, boss: true },
 };
 
 /** How an elite differs from the normal monster it is built from. */

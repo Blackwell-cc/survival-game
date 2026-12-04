@@ -76,8 +76,3 @@ export const FOREST_MONSTER_VIEW: Partial<Record<MonsterId, MonsterView>> = {
   wolf: { key: 'mon_wolf_move_2f', frames: 2, fps: 6 },
   mushroomQueen: { key: 'boss_mushroom_queen_move_2f', frames: 2, fps: 2.5, castKey: 'boss_mushroom_queen_cast_2f' },
 };
-
-/** File names in public/assets that BootScene may load when present (the key is the file name without ".png"). */
-export function forestArtKeys(): string[] {
-  return [...FOREST_SHEETS.map((s) => s.key), ...Object.values(FOREST_PROPS).map((p) => p.key)];
-}
