@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 204,
+  "totalSelectedFiles": 206,
   "tasks": [
     {
       "id": "X3",
@@ -285,6 +285,20 @@
       "notes": "docs/art-previews/n14-npc-portraits.md",
       "usageCounts": {
         "ready-to-integrate": 8
+      }
+    },
+    {
+      "id": "N15",
+      "title": "บอสหมาป่าจ่าฝูง ท่าวิ่งและหอน",
+      "phase": 2,
+      "count": 2,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "37df3e3683e8931485e925eefcd314deb110fbc7",
+      "preview": "docs/art-previews/n15-wolf-alpha.png",
+      "animation": "docs/art-previews/n15-wolf-alpha.gif",
+      "notes": "docs/art-previews/n15-wolf-alpha.md",
+      "usageCounts": {
+        "ready-to-integrate": 2
       }
     }
   ],
@@ -6095,6 +6109,50 @@
       "mode": "exact-grid",
       "upscaleFactor": 16,
       "runtimeTarget": "public/assets/portrait_npc_innkeeper.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N15",
+      "file": "art/incoming/boss_wolf_alpha_move_2f.png",
+      "sha256": "1b68db72edf0bee03921bd6c1da73683acd3dc98aad79058a3cd942f51d9a8c0",
+      "sourceSize": [
+        320,
+        160
+      ],
+      "nativeGrid": [
+        320,
+        160
+      ],
+      "mode": "native-sheet",
+      "cellSize": 160,
+      "frames": 2,
+      "runtimeTarget": "public/assets/boss_wolf_alpha_move_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N15",
+      "file": "art/incoming/boss_wolf_alpha_howl_2f.png",
+      "sha256": "26568c6deab5c7be3feb2c138c9cbd9fe5a2d49e2d240c1b584eb3eafa5ad2e9",
+      "sourceSize": [
+        320,
+        160
+      ],
+      "nativeGrid": [
+        320,
+        160
+      ],
+      "mode": "native-sheet",
+      "cellSize": 160,
+      "frames": 2,
+      "runtimeTarget": "public/assets/boss_wolf_alpha_howl_2f.png",
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",

@@ -58,3 +58,5 @@
 - 2026-12-05 04:57 · N15 · เริ่ม · รับหลังN14ตามลำดับคิวและทำคู่ขนานคนละไฟล์ตามสิทธิ์คืนนี้: บอสหมาป่าจ่าฝูง move/howl ผู้ช่วยเจ้าของN3 ไม่มีไฟล์พึ่งพารูปหน้าNPC
 
 - 2026-12-05 05:05 · N14 · เสร็จ · commit ea8ba61 · ไฟล์: portrait_npc_*8คน source preview/manifest/notes · pipeline8/8 exact48x48x16 ใบหน้า26px bust47 สี12–16 alpha0/255 ตรงN1cเดิม; N1c8ไฟล์และพอร์ตเทรต6checkpointhashไม่เปลี่ยน ไม่มีoffspecที่ทราบ ยังไม่ยืนยันเข้าเกม
+
+- 2026-12-05 05:15 · N15 · เสร็จ · commit 37df3e3 · ไฟล์: boss_wolf_alpha_move_2f/howl_2f source/4guides prompts PNG/GIFpreview manifest/notes · native320x160/2cells160 สี24/23 alpha0/255 baseline154ทุก4ท่า COPY2/2 fullpixelผ่าน หน้าตรงN3family มีscar/หูแหว่ง; ขนาดร่าง150x110/137x112/150x110/102x114ตามท่า ไม่มีoffspecอื่นที่ทราบ ยังไม่ยืนยันเข้าเกม
