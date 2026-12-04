@@ -621,6 +621,36 @@
         "icon_mat_bandit_badge.png",
         "icon_mat_wagon_part.png"
       ]
+    },
+    {
+      "id": "N1b",
+      "title": "รั้วเมืองและของตกแต่งหมู่บ้าน",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n1b-hub-props.png",
+      "notes": "docs/art-previews/n1b-hub-props.md",
+      "manifest": "docs/art-previews/n1b-hub-props.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/10-hub-village.md",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      },
+      "initialDeliveryCommit": "14d274720f0c8d6e369b126c47f6920836c78af0",
+      "files": [
+        "prop_hub_wall.png",
+        "prop_hub_wall_post.png",
+        "prop_hub_lamp.png",
+        "prop_hub_bench.png",
+        "prop_hub_planter.png",
+        "prop_hub_dummy.png"
+      ],
+      "usageOverrides": {
+        "prop_hub_wall_post.png": {
+          "status": "deferred-phase-2",
+          "description": "เลือกภาพดิบ14x56 x16ถูกต้องแล้ว แต่ importer MIN_GRID16 คืน28x112 ต้องให้Claudeแก้toolsก่อนนำเข้า ห้ามใช้outputขนาดผิด"
+        }
+      }
     }
   ]
 }
