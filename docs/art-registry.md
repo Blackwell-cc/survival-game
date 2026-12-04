@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 188 ไฟล์ใน 18 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-05 (Asia/Bangkok) · 192 ไฟล์ใน 19 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -17,15 +17,16 @@
 | N7 พื้นหลังหน้าแรกยามรุ่งอรุณ | 1 | 1 | 1 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n7-title-background.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N2 แผนที่โลก | 1 | 2 | 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n2-world-map.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N1a หมู่บ้าน: ตึก ร้าน บอร์ดและน้ำพุ | 14 | 2 | 7 โค้ดโหลด/อ้างอิงแล้ว / 7 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n1a-hub-buildings.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N3 มอนป่าเห็ดและบอสราชินีเห็ด | 5 | 2 | 5 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n3-mushroom-forest-monsters.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N3 มอนป่าเห็ดและบอสราชินีเห็ด | 5 | 2 | 5 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n3-mushroom-forest-monsters.png) · [GIF](art-previews/n3-mushroom-forest-monsters.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N4 ของประกอบฉากป่าเห็ด | 15 | 2 | 15 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n4-mushroom-props.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N1c NPC หมู่บ้าน 8 ตัว | 8 | 2 | 5 โค้ดโหลด/อ้างอิงแล้ว / 3 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n1c-hub-npcs.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N9 ชิ้นส่วน UI กระเป๋า ไอเทมและหีบรางวัล | 19 | 2 | 19 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n9-item-ui.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N8 แผนที่โซนทุ่งหญ้า หมุดและสัญลักษณ์ด่าน | 12 | 2 | 12 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n8-zone-meadow.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N10 โจร หัวหน้าโจรและเกวียนคุ้มกัน | 6 | 2 | 6 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n10-bandits-caravan.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N10 โจร หัวหน้าโจรและเกวียนคุ้มกัน | 6 | 2 | 6 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n10-bandits-caravan.png) · [GIF](art-previews/n10-bandits-caravan.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N11 ของชุดเซต ของแรร์และวัตถุดิบโซน1 | 16 | 2 | 16 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n11-set-gear-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N1b รั้วเมืองและของตกแต่งหมู่บ้าน | 11 | 2 | 11 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n1b-hub-props.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N12 ไอคอนสกิลเลเวล8และ10 | 4 | 1 | 4 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n12-skill-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N6 ท่าโจมตีและโดนตี Warrior Mage | 4 | 1 | 4 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n6-hero-action-frames.png) · [GIF](art-previews/n6-hero-action-frames.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -36,7 +37,7 @@
 - ขอบเขตทะเบียนครั้งนี้คือ X3/X6/X7/X8/X9 ในแชทนี้ ไม่เปลี่ยนการเลือกอาร์ตชุดก่อนหน้าหรือ Archer ใน PR7
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 188 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 192 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -298,9 +299,9 @@
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [mon_bandit_move_2f.png](../art/incoming/mon_bandit_move_2f.png) | 128×64 | `1988530b042c` | พร้อมให้ Claude นำเข้า |
+| [mon_bandit_move_2f.png](../art/incoming/mon_bandit_move_2f.png) | 128×64 | `25ffadc13346` | พร้อมให้ Claude นำเข้า |
 | [mon_bandit_archer_move_2f.png](../art/incoming/mon_bandit_archer_move_2f.png) | 128×64 | `5f1c54089f79` | พร้อมให้ Claude นำเข้า |
-| [boss_bandit_chief_move_2f.png](../art/incoming/boss_bandit_chief_move_2f.png) | 320×160 | `e20ce9d35687` | พร้อมให้ Claude นำเข้า |
+| [boss_bandit_chief_move_2f.png](../art/incoming/boss_bandit_chief_move_2f.png) | 320×160 | `d1cdd65c670f` | พร้อมให้ Claude นำเข้า |
 | [boss_bandit_chief_attack_2f.png](../art/incoming/boss_bandit_chief_attack_2f.png) | 320×160 | `1475a5a6c570` | พร้อมให้ Claude นำเข้า |
 | [prop_caravan_wagon_move_2f.png](../art/incoming/prop_caravan_wagon_move_2f.png) | 192×96 | `e4c5e75f39ee` | พร้อมให้ Claude นำเข้า |
 | [prop_caravan_wagon_broken.png](../art/incoming/prop_caravan_wagon_broken.png) | 96×96 | `e98eca049994` | พร้อมให้ Claude นำเข้า |
@@ -356,6 +357,17 @@
 | [icon_skill_sky_blades.png](../art/incoming/icon_skill_sky_blades.png) | 96×96 | `1cb2acbdaa1f` | พร้อมให้ Claude นำเข้า |
 | [icon_skill_ice_lance.png](../art/incoming/icon_skill_ice_lance.png) | 96×96 | `d12f531f1972` | พร้อมให้ Claude นำเข้า |
 | [icon_skill_thunder_storm.png](../art/incoming/icon_skill_thunder_storm.png) | 96×96 | `a754d11b8b1b` | พร้อมให้ Claude นำเข้า |
+
+### N6 — ท่าโจมตีและโดนตี Warrior Mage
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/n6-hero-actions.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [hero_warrior_default_attack_3f.png](../art/incoming/hero_warrior_default_attack_3f.png) | 192×64 | `f711a1a5e626` | พร้อมให้ Claude นำเข้า |
+| [hero_warrior_default_hurt_1f.png](../art/incoming/hero_warrior_default_hurt_1f.png) | 64×64 | `0d6094f8b27b` | พร้อมให้ Claude นำเข้า |
+| [hero_mage_default_attack_3f.png](../art/incoming/hero_mage_default_attack_3f.png) | 192×64 | `65850691d2ea` | พร้อมให้ Claude นำเข้า |
+| [hero_mage_default_hurt_1f.png](../art/incoming/hero_mage_default_hurt_1f.png) | 64×64 | `37d56d2ec41b` | พร้อมให้ Claude นำเข้า |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 
