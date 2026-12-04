@@ -359,7 +359,7 @@ export interface WorldMapEntry {
 
 export const WORLD_MAPS: readonly WorldMapEntry[] = [
   { id: 'slimeField', level: 1, ready: true },
-  { id: 'mushroomForest', level: 10, ready: false },
+  { id: 'mushroomForest', level: 10, ready: true },
   { id: 'graveyard', level: 20, ready: false },
   { id: 'rockValley', level: 35, ready: false },
   { id: 'brigandFort', level: 50, ready: false },

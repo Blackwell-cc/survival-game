@@ -10,11 +10,13 @@ import {
   HUB_W,
   HUB_WALKERS,
   TOWN,
+  WORLD_MAPS,
   type HubArrival,
   type HubPieceKind,
   type HubSpot,
   type NpcLook,
 } from '../data/hub';
+import { isStageId } from '../data/stages';
 import { t } from '../i18n';
 import { PROP_ORIGIN_Y, SHEET_ORIGIN_Y } from '../render/assets';
 import { registerHeroLook, setSheetSource } from '../render/heroTextures';
@@ -26,6 +28,7 @@ import { TEX, makeRunTextures } from '../render/textures';
 import { textStyle } from '../render/ui';
 import { DT } from '../sim/constants';
 import { HubWorld, buildHub, type HubLayout } from '../sim/hub';
+import { adminAllowed } from '../ui/adminPanel';
 import { HubUi } from '../ui/hubUi';
 import type { RunData } from './RunScene';
 
@@ -673,11 +676,14 @@ export class HubScene extends Phaser.Scene {
   }
 
   private depart(mapId: string): void {
-    if (mapId !== 'slimeField') return;
+    // Only maps that exist and that the character's level allows (the testing admin panel may enter any ready map).
+    const entry = WORLD_MAPS.find((m) => m.id === mapId);
+    if (!entry || !entry.ready || !isStageId(mapId)) return;
+    if (charLevel(this.character) < entry.level && !adminAllowed()) return;
     sfx.play('select');
     setActiveCharacter(this.account, this.character.id);
     const look = registerHeroLook(this, this.character.classId, this.character.look);
-    const data: RunData = { classId: this.character.classId, charLevel: charLevel(this.character), look };
+    const data: RunData = { classId: this.character.classId, charLevel: charLevel(this.character), look, mapId };
     this.cameras.main.fadeOut(260, 20, 17, 28);
     this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.start('Run', data));
   }

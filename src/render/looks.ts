@@ -2,6 +2,7 @@ import type { ClassId } from '../data/classes';
 import type { MonsterId } from '../data/monsters';
 import type { SkillId } from '../data/skills';
 import type { MonsterSheetKey, SheetKey, SpriteKey } from './assets';
+import { FOREST_MONSTER_VIEW } from './forestAssets';
 import type { SoundId } from './sfx';
 
 /**
@@ -20,10 +21,11 @@ export const CLASS_LOOK: Record<ClassId, HeroLook> = {
 
 /**
  * A monster's sprite sheet: `key` loops its `frames` at `fps` while it moves. Bosses with a jump use
- * `jump` (frame 0 crouch, frame 1 in the air) during their windup and leap.
+ * `jump` (frame 0 crouch, frame 1 in the air) during their windup and leap. Map 2's monsters are further
+ * described in forestAssets.ts (FOREST_MONSTER_VIEW: hover height, the Queen's casting sheet).
  */
 export interface MonsterLook {
-  key: MonsterSheetKey | SpriteKey;
+  key: MonsterSheetKey | SpriteKey | (string & {});
   frames: number;
   fps: number;
   /** Origin Y that stands the body's lowest pixel ("แถวพื้น" in the art prompt) on the ground. */
@@ -31,10 +33,21 @@ export interface MonsterLook {
   jump?: MonsterSheetKey;
 }
 
+/** Look of a map-2 monster, taken from its FOREST_MONSTER_VIEW entry (feet at the bottom of the cell). */
+function forestLook(id: MonsterId): MonsterLook {
+  const v = FOREST_MONSTER_VIEW[id];
+  if (!v) throw new Error(`No forest view for ${id}`);
+  return { key: v.key, frames: v.frames, fps: v.fps, originY: 1 };
+}
+
 export const MONSTER_LOOK: Record<MonsterId, MonsterLook> = {
   slimeGreen: { key: 'slimeGreenMove', frames: 2, fps: 4, originY: 46 / 48 },
   slimePoison: { key: 'slimePoisonMove', frames: 2, fps: 4, originY: 46 / 48 },
   kingSlime: { key: 'bossSlimeKingMove', frames: 2, fps: 2.5, originY: 155 / 160, jump: 'bossSlimeKingJump' },
+  mushroom: forestLook('mushroom'),
+  bat: forestLook('bat'),
+  wolf: forestLook('wolf'),
+  mushroomQueen: forestLook('mushroomQueen'),
 };
 
 /** Icon on the run progress bar (code-drawn in textures.ts). The boss shows a crown. */
@@ -42,6 +55,10 @@ export const MONSTER_ICON: Record<MonsterId, string> = {
   slimeGreen: 'tex-icon-slime-green',
   slimePoison: 'tex-icon-slime-poison',
   kingSlime: 'tex-icon-crown',
+  mushroom: 'tex-icon-mushroom',
+  bat: 'tex-icon-bat',
+  wolf: 'tex-icon-wolf',
+  mushroomQueen: 'tex-icon-crown',
 };
 
 /** Droplet colours when a monster pops (first one also tints its flash). */
@@ -49,6 +66,10 @@ export const MONSTER_SPLASH: Record<MonsterId, number[]> = {
   slimeGreen: [0x7ee05a, 0x4fbf3a, 0xc8f7b0],
   slimePoison: [0xb070e0, 0x8040b0, 0xe3c2ff],
   kingSlime: [0x7ee05a, 0xffd34d, 0xffffff],
+  mushroom: [0xd8534a, 0xf5e6c8, 0x9a3a3a],
+  bat: [0x6a4a8a, 0x3a2a5a, 0xb59ad6],
+  wolf: [0x9a9aa8, 0x6a6a78, 0xd8d8e0],
+  mushroomQueen: [0xe05a9a, 0xffd34d, 0xb48cff],
 };
 
 /** Multiply tint that marks an elite. */

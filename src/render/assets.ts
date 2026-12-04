@@ -1,4 +1,5 @@
 import type { ItemId } from '../data/items';
+import { FOREST_DECOR_LOOK } from './forestAssets';
 import type { DecorKind } from '../data/maps';
 import { PASSIVE_IDS, type PassiveId } from '../data/passives';
 import { SKILLS, type SkillId } from '../data/skills';
@@ -54,7 +55,7 @@ export type SpriteKey = keyof typeof SPRITES;
  * Map scenery (src/data/maps.ts): the sprite for each piece and the origin Y that stands its lowest pixel
  * on the piece's foot point (measured from the files). Flat pieces (pond, flowers, grass) are centred.
  */
-export const DECOR_LOOK: Record<DecorKind, { key: SpriteKey; originY: number }> = {
+export const DECOR_LOOK: Record<DecorKind, { key: string; originY: number }> = {
   pineA: { key: 'pineA', originY: 120 / 128 },
   pineB: { key: 'pineB', originY: 112 / 128 },
   treeRound: { key: 'treeRound', originY: 114 / 128 },
@@ -69,6 +70,8 @@ export const DECOR_LOOK: Record<DecorKind, { key: SpriteKey; originY: number }> 
   tent: { key: 'tent', originY: 82 / 96 },
   campfire: { key: 'campfire', originY: 37 / 48 },
   grassTuft: { key: 'grassTuft', originY: 0.5 },
+  // Map 2 (texture keys are file names: see forestAssets.ts)
+  ...FOREST_DECOR_LOOK,
 };
 
 /** The windmill's sail hub sits this many px above its foot point (measured from prop_windmill.png). */
