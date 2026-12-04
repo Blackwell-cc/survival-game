@@ -29,7 +29,7 @@
  *   npm run art                                      every PNG in art/incoming/
  *   npm run art -- art/incoming/mon_slime_green.png  one file
  *   npm run art -- --size=48 --canvas=64 file.png    override the size rules below
- *   other options: --fit=height|longest  --colors=N  --in=DIR  --out=DIR
+ *   other options: --fit=height|longest  --colors=N  --in=DIR  --out=DIR  --min-grid=N (thin exact grids)
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -52,6 +52,14 @@ const ICON_SKILL = /^icon_skill_/i;
 const ICON_SKILL_SIZE = 96;
 /** Exact pixel grids are detected down to this many px on the short side. */
 const MIN_GRID = 16;
+/**
+ * Thin pieces whose short side is under MIN_GRID: with the usual minimum the script would find a block
+ * half the real size and return a grid twice too big. `--min-grid=N` does the same for any file.
+ */
+const THIN_GRIDS = {
+  'ui_bar_frame.png': 8, // X9's bar is 48×8
+  'prop_hub_wall_post.png': 14, // N1b's wall post is 14×56
+};
 /** Sprite sheets: frame count in the name, frames are squares of one of SHEET_CELLS px in one row. */
 const SHEET = /_(\d+)f\.png$/i;
 const SHEET_CELLS = [48, 64, 96, 160];
@@ -64,7 +72,7 @@ const DETAIL_MAX_LUMA = 90; // pixels darker than this are "details" (eyes, outl
 const DETAIL_SHARE = 0.25; // a block keeps its dark detail if at least this share of it is dark
 
 function main() {
-  const opts = { in: 'art/incoming', out: 'public/assets', canvas: 0, size: 0, fit: '', colors: 0 };
+  const opts = { in: 'art/incoming', out: 'public/assets', canvas: 0, size: 0, fit: '', colors: 0, 'min-grid': 0 };
   let files = [];
   for (const arg of process.argv.slice(2)) {
     const flag = arg.match(/^--([\w-]+)=(.*)$/);
@@ -98,9 +106,8 @@ function main() {
         continue;
       }
       const img = readPng(file);
-      // X9's bar is only 8 px tall; the usual 16 px minimum would detect a half-sized
-      // block and incorrectly return 96x16 instead of its original 48x8 grid.
-      const grid = opts.size || opts.canvas ? null : exactGrid(img, name === 'ui_bar_frame.png' ? 8 : MIN_GRID);
+      const minGrid = opts['min-grid'] || THIN_GRIDS[name] || MIN_GRID;
+      const grid = opts.size || opts.canvas ? null : exactGrid(img, minGrid);
       if (grid) {
         writePng(path.join(opts.out, name), grid.width, grid.height, grid.rgba);
         console.log(`OK   ${name}: ${img.width}x${img.height} is an exact x${grid.factor} pixel grid -> ${grid.width}x${grid.height}, unchanged otherwise`);
