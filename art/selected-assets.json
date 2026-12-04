@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 85,
+  "totalSelectedFiles": 90,
   "tasks": [
     {
       "id": "X3",
@@ -124,6 +124,19 @@
       "notes": "docs/art-previews/n1a-hub-buildings.md",
       "usageCounts": {
         "ready-to-integrate": 7
+      }
+    },
+    {
+      "id": "N3",
+      "title": "มอนป่าเห็ดและบอสราชินีเห็ด",
+      "phase": 2,
+      "count": 5,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "a15033353161db96ce6763598f3f3ff4bd648850",
+      "preview": "docs/art-previews/n3-mushroom-forest-monsters.png",
+      "notes": "docs/art-previews/n3-mushroom-monsters.md",
+      "usageCounts": {
+        "ready-to-integrate": 5
       }
     }
   ],
@@ -2250,6 +2263,116 @@
       "mode": "exact-grid",
       "upscaleFactor": 4,
       "runtimeTarget": "public/assets/prop_hub_gate.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N3",
+      "file": "art/incoming/mon_mushroom_move_2f.png",
+      "sha256": "5e506747b7e957b71ce7d1e8b7e216b745c35710f3881f626362d7dea282bffb",
+      "sourceSize": [
+        96,
+        48
+      ],
+      "nativeGrid": [
+        96,
+        48
+      ],
+      "mode": "native-sheet",
+      "cellSize": 48,
+      "frames": 2,
+      "runtimeTarget": "public/assets/mon_mushroom_move_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N3",
+      "file": "art/incoming/mon_bat_move_2f.png",
+      "sha256": "94b01632f39ab544dc0212487a82102eb2f3931f549f5ed2b0a098c4f5acdf65",
+      "sourceSize": [
+        96,
+        48
+      ],
+      "nativeGrid": [
+        96,
+        48
+      ],
+      "mode": "native-sheet",
+      "cellSize": 48,
+      "frames": 2,
+      "runtimeTarget": "public/assets/mon_bat_move_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N3",
+      "file": "art/incoming/mon_wolf_move_2f.png",
+      "sha256": "43a720240ba451cfd8b6948a21a855a6061aada3f9c54d0faa74e7e46b85f4d4",
+      "sourceSize": [
+        128,
+        64
+      ],
+      "nativeGrid": [
+        128,
+        64
+      ],
+      "mode": "native-sheet",
+      "cellSize": 64,
+      "frames": 2,
+      "runtimeTarget": "public/assets/mon_wolf_move_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N3",
+      "file": "art/incoming/boss_mushroom_queen_move_2f.png",
+      "sha256": "2e0a2293f3d005ad3a228b6309ed59c3bd95a97ede2a6674889f083f6f3a1d5f",
+      "sourceSize": [
+        320,
+        160
+      ],
+      "nativeGrid": [
+        320,
+        160
+      ],
+      "mode": "native-sheet",
+      "cellSize": 160,
+      "frames": 2,
+      "runtimeTarget": "public/assets/boss_mushroom_queen_move_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N3",
+      "file": "art/incoming/boss_mushroom_queen_cast_2f.png",
+      "sha256": "b7dca474d87bf53017e48bf80254047a67e4925619ec9ed8e19cbad99d4a78e2",
+      "sourceSize": [
+        320,
+        160
+      ],
+      "nativeGrid": [
+        320,
+        160
+      ],
+      "mode": "native-sheet",
+      "cellSize": 160,
+      "frames": 2,
+      "runtimeTarget": "public/assets/boss_mushroom_queen_cast_2f.png",
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
