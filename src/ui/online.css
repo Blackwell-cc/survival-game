@@ -1,0 +1,47 @@
+/* The online tag under the village's character card (src/ui/onlineBadge.ts). */
+#hub-online {
+  position: fixed;
+  top: 82px;
+  left: 12px;
+  /* under the village panels (#hub-ui is 10), over the game canvas */
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 11px 3px 9px;
+  border: 2px solid #6b4426;
+  border-radius: 999px;
+  background: linear-gradient(#fbf3e2, #f3e3c3);
+  box-shadow: inset 0 1px 0 #fff, 0 2px 0 #4a2c16, 0 4px 8px rgba(40, 20, 5, 0.3);
+  color: #3b2414;
+  font-family: Prompt, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  pointer-events: none;
+  user-select: none;
+}
+.hub-online-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #9a8b7a;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7);
+}
+#hub-online.online .hub-online-dot {
+  background: #3fae3a;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7), 0 0 6px #5fdc55;
+}
+#hub-online.connecting .hub-online-dot {
+  background: #e0a526;
+  animation: hub-online-blink 1s ease-in-out infinite;
+}
+#hub-online.off,
+#hub-online.offline {
+  color: #7a5a3e;
+}
+@keyframes hub-online-blink {
+  50% {
+    opacity: 0.3;
+  }
+}
