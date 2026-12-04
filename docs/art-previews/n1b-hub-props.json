@@ -2,7 +2,7 @@
   "date": "2026-12-05",
   "task": "N1b",
   "selected": true,
-  "partial": true,
+  "partial": false,
   "method": "Original code-authored native pixel props, warm N1a house/gate palette family; no external artwork or fonts",
   "assets": [
     {
@@ -34,12 +34,18 @@
       "colors": 5,
       "groundRow": 55,
       "pipelineObservedGrid": [
-        28,
-        112
+        14,
+        56
       ],
-      "pipelineObservedScale": 8,
-      "integration": "blocked until pipeline supports the 14px-wide native grid",
-      "pipelineLimitation": "Correct 14x56 native grid, exact x16 raw. On 2026-12-05 MIN_GRID=16 detects 28x112 x8; retain raw spec and let Claude repair pipeline before integration."
+      "pipelineObservedScale": 16,
+      "integration": "Correct native grid after Claude e4a1ee1 pipeline repair; runtime integration is separately recorded",
+      "pipelineHistory": {
+        "previousObservedGrid": [
+          28,
+          112
+        ],
+        "fixedBy": "Claude tools/pixelate.mjs THIN_GRIDS, e4a1ee1"
+      }
     },
     {
       "file": "prop_hub_lamp.png",
@@ -103,6 +109,76 @@
       ],
       "colors": 10,
       "groundRow": 49
+    },
+    {
+      "file": "prop_hub_anvil.png",
+      "grid": [
+        34,
+        24
+      ],
+      "scale": 25,
+      "output": [
+        850,
+        600
+      ],
+      "colors": 8,
+      "groundRow": 23
+    },
+    {
+      "file": "prop_hub_weapon_rack.png",
+      "grid": [
+        46,
+        44
+      ],
+      "scale": 20,
+      "output": [
+        920,
+        880
+      ],
+      "colors": 7,
+      "groundRow": 43
+    },
+    {
+      "file": "prop_hub_well.png",
+      "grid": [
+        62,
+        78
+      ],
+      "scale": 12,
+      "output": [
+        744,
+        936
+      ],
+      "colors": 12,
+      "groundRow": 77
+    },
+    {
+      "file": "prop_hub_signpost.png",
+      "grid": [
+        38,
+        54
+      ],
+      "scale": 17,
+      "output": [
+        646,
+        918
+      ],
+      "colors": 7,
+      "groundRow": 53
+    },
+    {
+      "file": "prop_hub_hay.png",
+      "grid": [
+        36,
+        28
+      ],
+      "scale": 25,
+      "output": [
+        900,
+        700
+      ],
+      "colors": 8,
+      "groundRow": 27
     }
   ],
   "preview": {
@@ -115,18 +191,11 @@
     "wallRepeat2xCopies": 3,
     "postRepeatDistance": 10
   },
-  "limitations": [
-    {
-      "file": "prop_hub_wall_post.png",
-      "expectedNative": [
-        14,
-        56
-      ],
-      "observedNative": [
-        28,
-        112
-      ],
-      "reason": "Current pipeline MIN_GRID=16 returns a 2x oversized native post. Correct raw is 14x56 x16; integration blocked until Claude repairs pipeline support."
-    }
-  ]
+  "limitations": [],
+  "pipelineFix": {
+    "commit": "e4a1ee1",
+    "by": "Claude",
+    "file": "tools/pixelate.mjs",
+    "note": "N1b 14px-wide post is now detected as exact x16 ->14x56"
+  }
 }
