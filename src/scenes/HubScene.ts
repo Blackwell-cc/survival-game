@@ -69,6 +69,11 @@ const PAINTED: Partial<Record<HubPieceKind, string>> = {
   bench: 'prop_hub_bench',
   planter: 'prop_hub_planter',
   dummy: 'prop_hub_dummy',
+  anvil: 'prop_hub_anvil',
+  hay: 'prop_hub_hay',
+  signpost: 'prop_hub_signpost',
+  weaponRack: 'prop_hub_weapon_rack',
+  well: 'prop_hub_well',
 };
 
 /** Codex's NPC idle sheets (night task N1c, 2 frames of 64×64, same feet row as the heroes). All eight village keepers have one. */

@@ -7,7 +7,7 @@ import { SKILL_COLOR } from './looks';
  * draws a simple stand-in under the same texture key, so nothing else changes when the art lands:
  * delete the id here and the file `public/assets/icon_skill_<name>.png` loads like the others.
  */
-export const PENDING_SKILL_ICONS: readonly SkillId[] = ['bladeOrbit', 'skyBlades', 'iceLance', 'thunderStorm'];
+export const PENDING_SKILL_ICONS: readonly SkillId[] = [];
 
 const SIZE = 96;
 
