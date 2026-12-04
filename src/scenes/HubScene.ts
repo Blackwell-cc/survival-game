@@ -10,13 +10,12 @@ import {
   HUB_W,
   HUB_WALKERS,
   TOWN,
-  WORLD_MAPS,
   type HubArrival,
   type HubPieceKind,
   type HubSpot,
   type NpcLook,
 } from '../data/hub';
-import { isStageId } from '../data/stages';
+import type { ZoneId, ZoneStage, ZoneStageId } from '../data/zones';
 import { t } from '../i18n';
 import { PROP_ORIGIN_Y, SHEET_ORIGIN_Y } from '../render/assets';
 import { registerHeroLook, setSheetSource } from '../render/heroTextures';
@@ -28,7 +27,6 @@ import { TEX, makeRunTextures } from '../render/textures';
 import { textStyle } from '../render/ui';
 import { DT } from '../sim/constants';
 import { HubWorld, buildHub, type HubLayout } from '../sim/hub';
-import { adminAllowed } from '../ui/adminPanel';
 import { HubUi } from '../ui/hubUi';
 import type { RunData } from './RunScene';
 
@@ -126,6 +124,9 @@ export function setHubCharacter(account: string, characterId: string): void {
 export interface HubData {
   /** Where the hero appears; by default the forest camp on the first visit, then the fountain. */
   arrival?: HubArrival;
+  /** Open this zone's map at once (back from a run), with the stage to try next glowing. */
+  openZone?: ZoneId;
+  focusStage?: ZoneStageId;
 }
 
 const visitedKey = (id: string) => `upclass.hub.v1.visited.${id}`;
@@ -242,7 +243,8 @@ export class HubScene extends Phaser.Scene {
     this.ui = new HubUi({
       interact: () => this.interact(),
       leave: () => this.leave(),
-      depart: (mapId) => this.depart(mapId),
+      enterStage: (stage) => this.enterStage(stage),
+      account: () => this.account,
       closed: () => this.panelClosed(),
       soundOn: () => !sfx.isMuted(),
       toggleSound: () => sfx.setMuted(!sfx.isMuted()),
@@ -259,6 +261,8 @@ export class HubScene extends Phaser.Scene {
     });
 
     this.greet(arrival);
+    // Back from a stage: the zone map opens at once with the next stage glowing.
+    if (data.openZone) this.ui.openWorldMap(character, { zone: data.openZone, stage: data.focusStage });
     sfx.unlock();
     duckMusic(false);
     playMusic('title');
@@ -666,7 +670,7 @@ export class HubScene extends Phaser.Scene {
 
   private openWorldMap(): void {
     sfx.play('select');
-    this.ui.openWorldMap(charLevel(this.character));
+    this.ui.openWorldMap(this.character);
   }
 
   private panelClosed(): void {
@@ -675,15 +679,12 @@ export class HubScene extends Phaser.Scene {
     this.spot = null;
   }
 
-  private depart(mapId: string): void {
-    // Only maps that exist and that the character's level allows (the testing admin panel may enter any ready map).
-    const entry = WORLD_MAPS.find((m) => m.id === mapId);
-    if (!entry || !entry.ready || !isStageId(mapId)) return;
-    if (charLevel(this.character) < entry.level && !adminAllowed()) return;
+  /** Enter on a stage's info panel: the character's level and the stage's unlock are checked by the map; this starts the run. */
+  private enterStage(stage: ZoneStage): void {
     sfx.play('select');
     setActiveCharacter(this.account, this.character.id);
     const look = registerHeroLook(this, this.character.classId, this.character.look);
-    const data: RunData = { classId: this.character.classId, charLevel: charLevel(this.character), look, mapId };
+    const data: RunData = { classId: this.character.classId, charLevel: charLevel(this.character), look, mapId: stage.def.id, zoneStageId: stage.id };
     this.cameras.main.fadeOut(260, 20, 17, 28);
     this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.start('Run', data));
   }
