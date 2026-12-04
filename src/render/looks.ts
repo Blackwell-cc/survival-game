@@ -62,6 +62,8 @@ export const SKILL_COLOR: Record<SkillId, number> = {
   warCry: 0xff8a5c,
   charge: 0xffb36b,
   groundSlam: 0xd9a86c,
+  bladeOrbit: 0xdfe8f2,
+  skyBlades: 0xffe9a8,
   magicBolt: 0xb9c8ff,
   fireball: 0xff8a3d,
   frostRing: 0x9fe3ff,
@@ -69,6 +71,8 @@ export const SKILL_COLOR: Record<SkillId, number> = {
   meteor: 0xff6a3d,
   manaShield: 0x8fb8ff,
   blink: 0xc9b6ff,
+  iceLance: 0xbff0ff,
+  thunderStorm: 0xfff27a,
 };
 
 /** Sound when a skill goes off (null: silent, e.g. meteors and Ground Slam sound when they land). */
@@ -80,6 +84,8 @@ export const SKILL_SOUND: Record<SkillId, SoundId | null> = {
   warCry: 'shout',
   charge: 'dash',
   groundSlam: null,
+  bladeOrbit: null,
+  skyBlades: null,
   magicBolt: 'bolt',
   fireball: 'whoosh',
   frostRing: null,
@@ -87,4 +93,6 @@ export const SKILL_SOUND: Record<SkillId, SoundId | null> = {
   meteor: null,
   manaShield: 'shield',
   blink: 'blink',
+  iceLance: 'wave',
+  thunderStorm: null,
 };

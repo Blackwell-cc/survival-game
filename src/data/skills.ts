@@ -3,7 +3,7 @@
  * Damage is the hero's ATK × `power` (power 1.2 = 120% of ATK), so class stats and gear scale every skill.
  * Numbers are prototype values: tune them from playtests, not from theory.
  */
-export type SkillKind = 'arc' | 'nova' | 'projectile' | 'aura' | 'chain' | 'meteor' | 'buff' | 'dash' | 'shield' | 'blink';
+export type SkillKind = 'arc' | 'nova' | 'projectile' | 'aura' | 'orbit' | 'chain' | 'meteor' | 'buff' | 'dash' | 'shield' | 'blink';
 
 export type SkillId =
   // Warrior
@@ -14,6 +14,8 @@ export type SkillId =
   | 'warCry'
   | 'charge'
   | 'groundSlam'
+  | 'bladeOrbit'
+  | 'skyBlades'
   // Mage
   | 'magicBolt'
   | 'fireball'
@@ -21,7 +23,9 @@ export type SkillId =
   | 'chainLightning'
   | 'meteor'
   | 'manaShield'
-  | 'blink';
+  | 'blink'
+  | 'iceLance'
+  | 'thunderStorm';
 
 export interface SkillDef {
   id: SkillId;
@@ -30,7 +34,7 @@ export interface SkillDef {
   cooldown: number;
   /** Damage as a multiple of ATK. */
   power: number;
-  /** Reach in world pixels: arc/nova/aura radius, projectile hit radius, first-target range for chains, dash hit radius, blink blast radius. */
+  /** Reach in world pixels: arc/nova/aura radius, orbit distance from the hero, projectile hit radius, first-target range for chains, dash hit radius, blink blast radius. */
   radius: number;
   /** Starting number of arcs, projectiles, chain jumps or meteors. */
   count?: number;
@@ -48,7 +52,7 @@ export interface SkillDef {
   /** Explosion radius when a projectile hits. */
   splash?: number;
   knockback?: number;
-  /** Fraction of speed monsters lose (frost aura, blink blast). */
+  /** Fraction of speed monsters lose (frost aura, blink blast, ice lance). */
   slow?: number;
   /** Seconds monsters stand stunned. */
   stun?: number;
@@ -87,6 +91,9 @@ export const SKILLS: Record<SkillId, SkillDef> = {
     id: 'charge', kind: 'dash', cooldown: 6, power: 1.6, radius: 26, distance: 150, duration: 0.22, knockback: 320, mobility: true,
   },
   groundSlam: { id: 'groundSlam', kind: 'nova', cooldown: 5.5, power: 2.0, radius: 84, knockback: 60, stun: 1.0 },
+  // Swords circle the hero all the time; `cooldown` is the time between hits (like an aura).
+  bladeOrbit: { id: 'bladeOrbit', kind: 'orbit', cooldown: 0.3, power: 0.55, radius: 58, count: 2, countEvery: 2, knockback: 60 },
+  skyBlades: { id: 'skyBlades', kind: 'meteor', cooldown: 4.2, power: 2.6, radius: 46, count: 2, countEvery: 1, delay: 0.6, knockback: 120 },
   // Mage
   magicBolt: {
     id: 'magicBolt', kind: 'projectile', cooldown: 0.75, power: 0.8, radius: 6, aim: 'nearest',
@@ -101,6 +108,11 @@ export const SKILLS: Record<SkillId, SkillDef> = {
   meteor: { id: 'meteor', kind: 'meteor', cooldown: 3.6, power: 3.3, radius: 58, count: 1, countEvery: 2, delay: 0.7, knockback: 160 },
   manaShield: { id: 'manaShield', kind: 'shield', cooldown: 12, power: 0, radius: 70, duration: 5, shield: 0.3 },
   blink: { id: 'blink', kind: 'blink', cooldown: 7, power: 1.4, radius: 70, distance: 160, slow: 0.5, mobility: true },
+  iceLance: {
+    id: 'iceLance', kind: 'projectile', cooldown: 1.6, power: 1.5, radius: 10, aim: 'nearest',
+    speed: 420, life: 1.1, pierce: 99, count: 1, countEvery: 2, knockback: 40, slow: 0.5,
+  },
+  thunderStorm: { id: 'thunderStorm', kind: 'meteor', cooldown: 3.0, power: 1.7, radius: 36, count: 3, countEvery: 1, delay: 0.35, knockback: 40 },
 };
 
 /** Numbers that change with skill level, so every system reads them the same way. */
