@@ -12,6 +12,10 @@ const profiles={
  N4:{title:'ของประกอบฉากป่าเห็ด',phase:2,stem:'n4-mushroom-props',mode:'exact-grid',prompt:'art/prompts/13-mushroom-forest-props.md'},
  N1b:{title:'รั้วเมืองและของตกแต่งหมู่บ้าน',phase:2,stem:'n1b-hub-props',mode:'exact-grid',prompt:'art/prompts/10-hub-village.md'},
  N6:{title:'ท่าโจมตีและโดนตี Warrior Mage',phase:1,stem:'n6-hero-actions',mode:'native-sheet',prompt:'art/prompts/15-hero-action-frames.md'},
+ N8:{title:'แผนที่โซนทุ่งหญ้า หมุดและสัญลักษณ์ด่าน',phase:2,stem:'n8-zone-meadow',mode:'exact-grid',prompt:'art/prompts/17-zone-map-meadow.md'},
+ N9:{title:'ชิ้นส่วน UI กระเป๋า ไอเทมและหีบรางวัล',phase:2,stem:'n9-item-ui',mode:'exact-grid',prompt:'art/prompts/18-item-ui.md'},
+ N10:{title:'โจร หัวหน้าโจรและเกวียนคุ้มกัน',phase:2,stem:'n10-bandits-caravan',mode:'exact-grid',prompt:'art/prompts/19-zone1-bandits-caravan.md'},
+ N11:{title:'ของชุดเซต ของแรร์และวัตถุดิบโซน1',phase:2,stem:'n11-set-gear-icons',mode:'exact-grid',prompt:'art/prompts/20-set-gear-icons.md'},
 };
 const config=JSON.parse(fs.readFileSync('art/asset-selection.json','utf8'));
 const revision=cp.execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
