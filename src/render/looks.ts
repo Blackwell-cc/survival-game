@@ -1,7 +1,7 @@
 import type { ClassId } from '../data/classes';
 import type { MonsterId } from '../data/monsters';
 import type { SkillId } from '../data/skills';
-import type { MonsterSheetKey, SheetKey, SpriteKey } from './assets';
+import type { MonsterSheetKey, SheetKey } from './assets';
 import type { SoundId } from './sfx';
 
 /**
@@ -21,20 +21,31 @@ export const CLASS_LOOK: Record<ClassId, HeroLook> = {
 /**
  * A monster's sprite sheet: `key` loops its `frames` at `fps` while it moves. Bosses with a jump use
  * `jump` (frame 0 crouch, frame 1 in the air) during their windup and leap.
+ * Map 2's sheets (Codex N3, public/assets/mon_*_2f.png) are plain string keys loaded by BootScene from
+ * FOREST_SHEETS (src/render/forestAssets.ts); `cast` and `hover` are only used by them.
  */
 export interface MonsterLook {
-  key: MonsterSheetKey | SpriteKey;
+  key: MonsterSheetKey | string;
   frames: number;
   fps: number;
   /** Origin Y that stands the body's lowest pixel ("แถวพื้น" in the art prompt) on the ground. */
   originY: number;
   jump?: MonsterSheetKey;
+  /** Sheet shown while the boss casts a spell (the Mushroom Queen). */
+  cast?: string;
+  /** Drawn this many px above the foot point: bats fly, the shadow stays on the ground. */
+  hover?: number;
 }
 
 export const MONSTER_LOOK: Record<MonsterId, MonsterLook> = {
   slimeGreen: { key: 'slimeGreenMove', frames: 2, fps: 4, originY: 46 / 48 },
   slimePoison: { key: 'slimePoisonMove', frames: 2, fps: 4, originY: 46 / 48 },
   kingSlime: { key: 'bossSlimeKingMove', frames: 2, fps: 2.5, originY: 155 / 160, jump: 'bossSlimeKingJump' },
+  // Map 2. originY = (lowest painted row + 1) / cell: mushroom 45/48, bat 40/48, wolf 58/64, queen 154/160.
+  mushroom: { key: 'mon_mushroom_move_2f', frames: 2, fps: 3.5, originY: 46 / 48 },
+  bat: { key: 'mon_bat_move_2f', frames: 2, fps: 9, originY: 41 / 48, hover: 16 },
+  wolf: { key: 'mon_wolf_move_2f', frames: 2, fps: 6, originY: 59 / 64 },
+  mushroomQueen: { key: 'boss_mushroom_queen_move_2f', frames: 2, fps: 2.5, originY: 155 / 160, cast: 'boss_mushroom_queen_cast_2f' },
 };
 
 /** Icon on the run progress bar (code-drawn in textures.ts). The boss shows a crown. */
@@ -42,6 +53,10 @@ export const MONSTER_ICON: Record<MonsterId, string> = {
   slimeGreen: 'tex-icon-slime-green',
   slimePoison: 'tex-icon-slime-poison',
   kingSlime: 'tex-icon-crown',
+  mushroom: 'tex-icon-mushroom',
+  bat: 'tex-icon-bat',
+  wolf: 'tex-icon-wolf',
+  mushroomQueen: 'tex-icon-crown',
 };
 
 /** Droplet colours when a monster pops (first one also tints its flash). */
@@ -49,6 +64,10 @@ export const MONSTER_SPLASH: Record<MonsterId, number[]> = {
   slimeGreen: [0x7ee05a, 0x4fbf3a, 0xc8f7b0],
   slimePoison: [0xb070e0, 0x8040b0, 0xe3c2ff],
   kingSlime: [0x7ee05a, 0xffd34d, 0xffffff],
+  mushroom: [0xd8534a, 0xf5e6c8, 0x9a3a3a],
+  bat: [0x6a4a8a, 0x3a2a5a, 0xb59ad6],
+  wolf: [0x9a9aa8, 0x6a6a78, 0xd8d8e0],
+  mushroomQueen: [0xe05a9a, 0xffd34d, 0xb48cff],
 };
 
 /** Multiply tint that marks an elite. */

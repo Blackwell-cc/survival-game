@@ -10,12 +10,14 @@ import {
   HUB_W,
   HUB_WALKERS,
   TOWN,
+  WORLD_MAPS,
   type HubArrival,
   type HubPieceKind,
   type HubSpot,
   type HubSpotId,
   type NpcLook,
 } from '../data/hub';
+import { isStageId } from '../data/stages';
 import { t } from '../i18n';
 import { PROP_ORIGIN_Y, SHEET_ORIGIN_Y } from '../render/assets';
 import { registerHeroLook, setSheetSource } from '../render/heroTextures';
@@ -27,6 +29,7 @@ import { TEX, makeRunTextures } from '../render/textures';
 import { textStyle } from '../render/ui';
 import { DT } from '../sim/constants';
 import { HubWorld, buildHub, type HubLayout } from '../sim/hub';
+import { adminAllowed } from '../ui/adminPanel';
 import { HubUi } from '../ui/hubUi';
 import type { RunData } from './RunScene';
 
@@ -69,6 +72,11 @@ const PAINTED: Partial<Record<HubPieceKind, string>> = {
   bench: 'prop_hub_bench',
   planter: 'prop_hub_planter',
   dummy: 'prop_hub_dummy',
+  anvil: 'prop_hub_anvil',
+  hay: 'prop_hub_hay',
+  signpost: 'prop_hub_signpost',
+  weaponRack: 'prop_hub_weapon_rack',
+  well: 'prop_hub_well',
 };
 
 /** Codex's NPC idle sheets (night task N1c, 2 frames of 64×64, same feet row as the heroes). All eight village keepers have one. */
@@ -290,15 +298,18 @@ export class HubScene extends Phaser.Scene {
     this.bubble = this.add.image(0, 0, hubKey('bubble')).setDepth(DEPTH.marks).setVisible(false);
     if (arrival === 'forest') this.arrow = this.add.image(0, 0, hubKey('arrow')).setDepth(DEPTH.marks).setAlpha(0.9);
 
-    this.ui = new HubUi({
-      interact: () => this.interact(),
-      leave: () => this.leave(),
-      depart: (mapId) => this.depart(mapId),
-      closed: () => this.panelClosed(),
-      soundOn: () => !sfx.isMuted(),
-      toggleSound: () => sfx.setMuted(!sfx.isMuted()),
-      click: () => sfx.play('select'),
-    });
+    this.ui = new HubUi(
+      {
+        interact: () => this.interact(),
+        leave: () => this.leave(),
+        depart: (mapId) => this.depart(mapId),
+        closed: () => this.panelClosed(),
+        soundOn: () => !sfx.isMuted(),
+        toggleSound: () => sfx.setMuted(!sfx.isMuted()),
+        click: () => sfx.play('select'),
+      },
+      { account: this.account, characterId: character.id },
+    );
     this.ui.setHeader(character.name, t(`class.${character.classId}.name`), charLevel(character));
 
     this.setupInput();
@@ -518,6 +529,7 @@ export class HubScene extends Phaser.Scene {
       keyboard.on('keydown-ESC', () => {
         if (this.ui.isOpen) this.ui.close();
       });
+      keyboard.on('keydown-I', () => this.ui.toggleBag());
       keyboard.on('keydown-M', () => {
         sfx.setMuted(!sfx.isMuted());
         this.ui.refreshSound();
@@ -703,6 +715,9 @@ export class HubScene extends Phaser.Scene {
       const sub = last.levelAfter > last.levelBefore ? t('menu.lobby.levelUp', { from: last.levelBefore, to: last.levelAfter }) : undefined;
       this.ui.banner(t('menu.lobby.gotExp', { n: last.exp }), sub);
       markLastRunSeen(this.account, this.character.id);
+      // What the run dropped (docs/06-items-economy.md): shown once, over the village.
+      const loot = last.loot;
+      if (loot && (loot.coins > 0 || loot.items.length > 0 || Object.keys(loot.mats).length > 0)) this.ui.openLoot(loot);
       return;
     }
     if (arrival === 'forest') this.ui.banner(t('hub.banner.wake'), t('hub.banner.wakeSub'));
@@ -728,11 +743,14 @@ export class HubScene extends Phaser.Scene {
   }
 
   private depart(mapId: string): void {
-    if (mapId !== 'slimeField') return;
+    // Only maps that exist and that the character's level allows (the testing admin panel may enter any ready map).
+    const entry = WORLD_MAPS.find((m) => m.id === mapId);
+    if (!entry || !entry.ready || !isStageId(mapId)) return;
+    if (charLevel(this.character) < entry.level && !adminAllowed()) return;
     sfx.play('select');
     setActiveCharacter(this.account, this.character.id);
     const look = registerHeroLook(this, this.character.classId, this.character.look);
-    const data: RunData = { classId: this.character.classId, charLevel: charLevel(this.character), look };
+    const data: RunData = { classId: this.character.classId, charLevel: charLevel(this.character), look, mapId };
     this.cameras.main.fadeOut(260, 20, 17, 28);
     this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.start('Run', data));
   }

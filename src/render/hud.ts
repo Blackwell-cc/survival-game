@@ -7,10 +7,12 @@ import { MAX_SKILL_LEVEL, skillDescKey, skillNameKey, type SkillId } from '../da
 import { monsterArrivals, swarmAt, type StageDef } from '../data/stages';
 import { t } from '../i18n';
 import type { SaveData } from '../save';
+import type { AppliedRewards } from '../sim/bag';
 import type { Choice } from '../sim/types';
 import type { RunSummary, World } from '../sim/world';
 import { PIXEL_ICON_SIZE, itemIconKey, passiveIconKey, skillIconKey } from './assets';
 import { ELITE_TINT, MONSTER_ICON } from './looks';
+import { buildRewardBlock, stageTitle, type RewardHost } from './rewardPanel';
 import * as sfx from './sfx';
 import { SkillBar, type SkillBarActions } from './skillbar';
 import { COLOR, textStyle, wrapText } from './ui';
@@ -147,7 +149,7 @@ export class RunHud {
     this.levelText = this.add(scene.add.text(0, 0, '', textStyle(16, COLOR.text, '600'))).setOrigin(0, 0).setDepth(DEPTH.hud);
     this.progressLabel = this.add(scene.add.text(0, 0, '', textStyle(14, COLOR.danger, '600'))).setOrigin(0.5, 0).setDepth(DEPTH.hud);
     this.killsText = this.add(scene.add.text(0, 0, '', textStyle(16, COLOR.text))).setOrigin(1, 0).setDepth(DEPTH.hud);
-    this.bossText = this.add(scene.add.text(0, 0, t(monsterNameKey('kingSlime')), textStyle(15, COLOR.text, '600')))
+    this.bossText = this.add(scene.add.text(0, 0, t(monsterNameKey(stage.boss)), textStyle(15, COLOR.text, '600')))
       .setOrigin(0.5, 1)
       .setDepth(DEPTH.hud)
       .setVisible(false);
@@ -448,8 +450,8 @@ export class RunHud {
     this.setOverlay(() => this.buildPause(world));
   }
 
-  showResults(summary: RunSummary, save: SaveData, newBest: boolean, gain: CharGain | null = null): void {
-    this.setOverlay(() => this.buildResults(summary, save, newBest, gain));
+  showResults(summary: RunSummary, save: SaveData, newBest: boolean, gain: CharGain | null = null, loot: AppliedRewards | null = null): void {
+    this.setOverlay(() => this.buildResults(summary, save, newBest, gain, loot));
   }
 
   clearOverlay(): void {
@@ -860,7 +862,7 @@ export class RunHud {
     if (name.width > room) name.setScale(Math.max(0.6, room / name.width), 1);
   }
 
-  private buildResults(summary: RunSummary, save: SaveData, newBest: boolean, gain: CharGain | null): void {
+  private buildResults(summary: RunSummary, save: SaveData, newBest: boolean, gain: CharGain | null, loot: AppliedRewards | null): void {
     this.dim(0.75);
     const cx = this.width / 2;
     const short = this.height < 520;
@@ -871,7 +873,7 @@ export class RunHud {
     const ribbonH = KIT_HEIGHT.ui_ribbon * this.ribbonPx();
     const start = this.overlay.length;
     // Content is laid out from y = 0, then moved under the ribbon once its height is known.
-    let y = 0;
+    let y = stageTitle(this.rewardHost(), cx, 0, summary.mapId);
     const stats = [
       t('result.time', { v: formatTime(Math.floor(summary.time)) }),
       t('result.kills', { n: summary.kills }),
@@ -886,15 +888,20 @@ export class RunHud {
       y += best.height + body * 0.3;
     }
     if (gain) y = this.resultGain(gain, cx, y, innerW, body);
+    const labels = [t('result.retry'), t('result.home')];
+    const btn = this.buttonSize(labels);
+    const gap = 12;
+    const inRow = btn.w * 2 + gap <= innerW;
+    if (loot) {
+      // The reward slots shrink to the room left under the stats and above the buttons.
+      const maxH = this.height - 16 - (ribbonH / 2 + 10) - pad - y - 8 - (inRow ? btn.h : btn.h * 2 + gap) - (short ? 0 : body * 2);
+      y = buildRewardBlock(this.rewardHost(), cx, y, innerW, loot, { won: summary.won, mapId: summary.mapId, compact: short, maxH }) + 4;
+    }
     if (!short) {
       const best = t('result.best', { kills: save.bestKills, wins: save.wins });
       const bestObj = this.overlayText(cx, y, wrapText(best, body * 0.85, 'normal', innerW), body * 0.85, COLOR.muted).setOrigin(0.5, 0);
       y += bestObj.height + body * 0.4;
     }
-    const labels = [t('result.retry'), t('result.home')];
-    const btn = this.buttonSize(labels);
-    const gap = 12;
-    const inRow = btn.w * 2 + gap <= innerW;
     y += 8;
     this.button(inRow ? cx - (btn.w + gap) / 2 : cx, y + btn.h / 2, labels[0], () => this.actions.retry(), true, btn.w);
     this.button(inRow ? cx + (btn.w + gap) / 2 : cx, inRow ? y + btn.h / 2 : y + btn.h * 1.5 + gap, labels[1], () => this.actions.home(), false, btn.w);
@@ -906,6 +913,11 @@ export class RunHud {
     for (const object of this.overlay.slice(start)) (object as unknown as { y: number }).y += shift;
     this.panel(cx, top, panelW, panelH, t(summary.won ? 'result.won' : 'result.lost'));
     if (summary.won) this.burst(cx, top);
+  }
+
+  /** What the reward block (src/render/rewardPanel.ts) needs from the HUD. */
+  private rewardHost(): RewardHost {
+    return { scene: this.scene, px: this.px, unit: this.unit, depth: DEPTH.overlay + 2, body: this.fontSize(0.03, 13, 20), track: (object) => this.track(object) };
   }
 
   /**

@@ -62,7 +62,7 @@ export function buildMap(def: MapDef, seed: number): MapLayout {
         if (Math.abs(x) > d + 1 && Math.abs(y) > d + 1) continue;
         const jx = rng.range(-12, 12);
         const jy = rng.range(-10, 10);
-        decor.push({ kind: rng.chance(0.5) ? 'pineA' : 'pineB', x: Math.round(x + jx), y: Math.round(y + jy), flip: rng.chance(0.5) });
+        decor.push({ kind: rng.chance(0.5) ? def.edgeTrees[0] : def.edgeTrees[1], x: Math.round(x + jx), y: Math.round(y + jy), flip: rng.chance(0.5) });
       }
     }
   }
