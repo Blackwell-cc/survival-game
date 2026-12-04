@@ -234,7 +234,7 @@ const MEADOW_SPECS: readonly StageSpec[] = [
     mix: [[0, { slimeGreen: 1 }], [0.4, { slimeGreen: 2, wolf: 1 }]],
     rings: [[0.5, 'slimeGreen', 12]], elites: [[0.7, 'slimeGreen']], rate: 0.5,
     hpMulBy: { wolf: 0.45 }, dmgMulBy: { wolf: 0.6 },
-    objective: { kind: 'raid', camp: [0, -110], crates: 10, needed: 4, firstAt: 14, every: 24, groupMin: 1, groupMax: 2 },
+    objective: { kind: 'raid', camp: [0, -110], crates: 10, needed: 3, firstAt: 14, every: 26, groupMin: 1, groupMax: 2 },
   },
   // 8 North Wagon Road: escort again, with bandits and wolves in the way.
   {
