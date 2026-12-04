@@ -75,7 +75,9 @@
 /* ---------- the picture the stages stand on ---------- */
 .wm-canvas {
   position: relative;
-  width: min(100%, calc((100dvh - 210px) * 1.6));
+  /* Content box = the 320×200 painted map: with whole-number sizes below the pixels stay square. */
+  box-sizing: content-box;
+  width: min(100% - 8px, calc((100dvh - 218px) * 1.6));
   margin: 0 auto;
   border: 4px solid var(--edge);
   border-radius: 12px;
@@ -83,6 +85,14 @@
   background: #6fae58;
   box-shadow: 0 3px 0 var(--edge-dark);
   container-type: inline-size;
+}
+/* Roomy screens: the painted map (320×200 art pixels) is shown at a whole-number scale, so no pixel row is thicker than its neighbour. */
+@media (min-width: 480px) and (min-height: 520px) {
+  @supports (width: round(down, 100px, 10px)) {
+    .wm-canvas {
+      width: round(down, min(100% - 8px, (100dvh - 218px) * 1.6), 320px);
+    }
+  }
 }
 .wm-canvas.world.wm-noart {
   background: radial-gradient(circle at 50% 60%, #8cc66a, #5c9a48 55%, #3f7a3a);
@@ -130,7 +140,8 @@
 .wm-node {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: 8%;
+  /* The medallion art is 24 px (boss 32 px) on the map's 320 px grid. */
+  width: 7.5%;
   aspect-ratio: 1;
   padding: 0;
   border: 0;
@@ -140,7 +151,7 @@
   touch-action: manipulation;
 }
 .wm-node.boss {
-  width: 10.6%;
+  width: 10%;
 }
 .wm-node:focus-visible {
   outline: 3px solid #fff;
@@ -181,11 +192,22 @@
   width: 100%;
   height: 100%;
 }
+/* The painted symbol fills its medallion (art/prompts/17: the 32 px icon is shown whole over the 24 px medal). */
 .wm-node .wm-symbol {
   position: absolute;
-  inset: 19%;
+  inset: 0;
   width: auto;
   height: auto;
+}
+.wm-node .wm-symbol .wm-symbol {
+  position: static;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+}
+/* The drawn stand-in is smaller so it sits inside the ring. */
+.wm-node .wm-symbol:has(.wm-icon-fallback) {
+  inset: 19%;
 }
 .wm-node.locked {
   filter: grayscale(0.9) brightness(0.72);
@@ -300,7 +322,7 @@
 .wm-pin {
   display: grid;
   place-items: center;
-  width: clamp(34px, 6.8cqw, 58px);
+  width: clamp(34px, 6.25cqw, 72px);
   aspect-ratio: 1;
   border-radius: 50%;
   border: 3px solid #e0b040;
@@ -553,6 +575,6 @@
     font-size: 19px;
   }
   .wm-canvas {
-    width: 100%;
+    width: calc(100% - 8px);
   }
 }
