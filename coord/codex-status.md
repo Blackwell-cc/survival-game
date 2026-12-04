@@ -36,3 +36,5 @@
 
 
 - 2026-12-05 04:22 · N10 · เสร็จ · commit 5d6282a · ไฟล์: bandit/archer/chief move+attack/wagon move+broken6ไฟล์ source/guides PNG/GIF preview/manifest · pipelineCOPY5/5+exact96x96x8 สี16/24 alpha/baseline/fullpixel/GIF2framesผ่าน; ขนาดตัวโจร38vsประมาณ40 บอส128vsประมาณ130 เกวียน88vsประมาณ90 คลาดค่าประมาณ2px ยังไม่ยืนยันเข้าเกม
+
+- 2026-12-05 04:22 · N11 · เสร็จ · commit 3ce0527 · ไฟล์: ไอคอนของเซต/แรร์/วัตถุดิบ16ชิ้น source preview/manifest/notes · pipeline16/16 exact32x32x32 สี4–12 alpha0/255 fullpixelผ่าน ไม่มีoffspecที่ทราบ ยังไม่ยืนยันเข้าเกม
