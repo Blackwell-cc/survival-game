@@ -652,10 +652,32 @@
       ],
       "usageOverrides": {
         "prop_hub_wall_post.png": {
-          "status": "deferred-phase-2",
-          "description": "เลือกภาพดิบ14x56 x16ถูกต้องแล้ว แต่ importer MIN_GRID16 คืน28x112 ต้องให้Claudeแก้toolsก่อนนำเข้า ห้ามใช้outputขนาดผิด"
+          "status": "ready-to-integrate",
+          "description": "Claude e4a1ee1 แก้THIN_GRIDSแล้ว Codexตรวจซ้ำ npm art คืน14x56จากx16ถูกต้อง ภาพดิบเดิมไม่เปลี่ยน"
         }
       }
+    },
+    {
+      "id": "N12",
+      "title": "ไอคอนสกิลเลเวล8และ10",
+      "phase": 1,
+      "pr": 16,
+      "preview": "docs/art-previews/n12-skill-icons.png",
+      "notes": "docs/art-previews/n12-skill-icons.md",
+      "manifest": "docs/art-previews/n12-skill-icons.json",
+      "mode": "painted-skill-icon",
+      "prompt": "art/prompts/21-skill-icons-lv8-10.md",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      },
+      "initialDeliveryCommit": "fe7b628122c708d517d706b715df9aca9bc2862d",
+      "files": [
+        "icon_skill_blade_orbit.png",
+        "icon_skill_sky_blades.png",
+        "icon_skill_ice_lance.png",
+        "icon_skill_thunder_storm.png"
+      ]
     }
   ]
 }
