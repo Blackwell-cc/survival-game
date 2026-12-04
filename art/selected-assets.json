@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 151,
+  "totalSelectedFiles": 173,
   "tasks": [
     {
       "id": "X3",
@@ -191,6 +191,32 @@
       "notes": "docs/art-previews/n8-zone-meadow.md",
       "usageCounts": {
         "ready-to-integrate": 12
+      }
+    },
+    {
+      "id": "N10",
+      "title": "โจร หัวหน้าโจรและเกวียนคุ้มกัน",
+      "phase": 2,
+      "count": 6,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "5d6282afb9585d4c8f3ac0f5c4db1b866d97d58f",
+      "preview": "docs/art-previews/n10-bandits-caravan.png",
+      "notes": "docs/art-previews/n10-bandits-caravan.md",
+      "usageCounts": {
+        "ready-to-integrate": 6
+      }
+    },
+    {
+      "id": "N11",
+      "title": "ของชุดเซต ของแรร์และวัตถุดิบโซน1",
+      "phase": 2,
+      "count": 16,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "5d6282afb9585d4c8f3ac0f5c4db1b866d97d58f",
+      "preview": "docs/art-previews/n11-set-gear-icons.png",
+      "notes": "docs/art-previews/n11-set-gear-icons.md",
+      "usageCounts": {
+        "ready-to-integrate": 16
       }
     }
   ],
@@ -3966,6 +3992,480 @@
       "mode": "exact-grid",
       "upscaleFactor": 32,
       "runtimeTarget": "public/assets/icon_stage_cleared.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N10",
+      "file": "art/incoming/mon_bandit_move_2f.png",
+      "sha256": "1988530b042c45fee5f9a97652482149cf35e7dbb3c9f2096191955431c7fd55",
+      "sourceSize": [
+        128,
+        64
+      ],
+      "nativeGrid": [
+        128,
+        64
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 64,
+      "frames": 2,
+      "runtimeTarget": "public/assets/mon_bandit_move_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N10",
+      "file": "art/incoming/mon_bandit_archer_move_2f.png",
+      "sha256": "5f1c54089f7955472dda843c2a9eabd47a329a1cb46cf39ec0018dc74a0c5871",
+      "sourceSize": [
+        128,
+        64
+      ],
+      "nativeGrid": [
+        128,
+        64
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 64,
+      "frames": 2,
+      "runtimeTarget": "public/assets/mon_bandit_archer_move_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N10",
+      "file": "art/incoming/boss_bandit_chief_move_2f.png",
+      "sha256": "e20ce9d3568728f9028da16e1f05a50e0445ce66a39583dc7936cff4f4b00b8c",
+      "sourceSize": [
+        320,
+        160
+      ],
+      "nativeGrid": [
+        320,
+        160
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 160,
+      "frames": 2,
+      "runtimeTarget": "public/assets/boss_bandit_chief_move_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N10",
+      "file": "art/incoming/boss_bandit_chief_attack_2f.png",
+      "sha256": "1475a5a6c570c031f706ed8ceaee7900cbdc42897229bb4dfc6ee2f39c7bf704",
+      "sourceSize": [
+        320,
+        160
+      ],
+      "nativeGrid": [
+        320,
+        160
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 160,
+      "frames": 2,
+      "runtimeTarget": "public/assets/boss_bandit_chief_attack_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N10",
+      "file": "art/incoming/prop_caravan_wagon_move_2f.png",
+      "sha256": "e4c5e75f39eeb7e0bd28877a044535d8481a42cf9098839ea9b187c5f1386272",
+      "sourceSize": [
+        192,
+        96
+      ],
+      "nativeGrid": [
+        192,
+        96
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 96,
+      "frames": 2,
+      "runtimeTarget": "public/assets/prop_caravan_wagon_move_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N10",
+      "file": "art/incoming/prop_caravan_wagon_broken.png",
+      "sha256": "e98eca049994a2f862feb146d9cb9ac1d3b32c03b9738bc83b864fe44a2059a1",
+      "sourceSize": [
+        768,
+        768
+      ],
+      "nativeGrid": [
+        96,
+        96
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 8,
+      "cellSize": 96,
+      "frames": 1,
+      "runtimeTarget": "public/assets/prop_caravan_wagon_broken.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N11",
+      "file": "art/incoming/icon_gear_helm_caravan.png",
+      "sha256": "80863eab10a942103eab86c8fd65fc65aeeafe41b363767a97eb6874137d74f0",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_helm_caravan.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N11",
+      "file": "art/incoming/icon_gear_armor_caravan.png",
+      "sha256": "6b273c4729e161d213a2cfc7bc8ebd7b1c4ac1c94225da6447f33a16df648e98",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_armor_caravan.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N11",
+      "file": "art/incoming/icon_gear_boots_caravan.png",
+      "sha256": "dc6d0905dc5598b523f88df90c458fa475a080e38a45d2ce9f87f5b8dd351ed1",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_boots_caravan.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N11",
+      "file": "art/incoming/icon_gear_dagger_bandit.png",
+      "sha256": "05e744622ae9e0a0b205e1c9d5df32e9d2df9750a2206681782da5c93b06ddd0",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_dagger_bandit.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N11",
+      "file": "art/incoming/icon_gear_headband_bandit.png",
+      "sha256": "ebed5783656f26c752e3f071d632fa64c0a64a7026bd0b85c1f979f286ca3b95",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_headband_bandit.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N11",
+      "file": "art/incoming/icon_gear_ring_bandit.png",
+      "sha256": "d038e1df0931679c6cbc9fee032e8c43d8e1e762d2c4ff3a5d9bb7b9b41729da",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_ring_bandit.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N11",
+      "file": "art/incoming/icon_gear_sword_slime.png",
+      "sha256": "88a7f9a939854c277c6b5f5143ca2efb1d748dff82410612d45ba0d0466e0ba0",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_sword_slime.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N11",
+      "file": "art/incoming/icon_gear_staff_slime.png",
+      "sha256": "0844308e0b38bd28bd29fae8e0ff5855be70de344fe2d2dc16a0c57c63423cac",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_staff_slime.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N11",
+      "file": "art/incoming/icon_gear_ring_wolf.png",
+      "sha256": "008b405059b6ec14e209958d48d5ea9a7a28e3a1852e38c7fd39a1f9363dbe67",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_ring_wolf.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N11",
+      "file": "art/incoming/icon_gear_cloak_wagon.png",
+      "sha256": "26d39d66ddfff46d1c7bce3355a885615d36ba4e323d921f0434ce36ce951b9f",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_cloak_wagon.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N11",
+      "file": "art/incoming/icon_gear_club_chief.png",
+      "sha256": "5bdc010262408d8ec6a8767eb3615c28c6401db6303c4bbbd5e1dbfcb4136e6a",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_club_chief.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N11",
+      "file": "art/incoming/icon_gear_hat_chief.png",
+      "sha256": "8cc895bc2b3a210cc4e92eee7129321cee2b909a02dc2150b0d884f0709143f5",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_hat_chief.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N11",
+      "file": "art/incoming/icon_mat_slime_gel.png",
+      "sha256": "b34453d801e99541fdd059c35732835b987a3ba9059be80b64a377ff12f8ad4e",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_mat_slime_gel.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N11",
+      "file": "art/incoming/icon_mat_wolf_pelt.png",
+      "sha256": "481d10daa140f99522d2983871bc88add53a422624627b1c0ae0b677f7b4f7a3",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_mat_wolf_pelt.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N11",
+      "file": "art/incoming/icon_mat_bandit_badge.png",
+      "sha256": "d8e6ecafff3dd942c877a804e481ef5ff029c68be6ad78f3b7d06428aebb8b98",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_mat_bandit_badge.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N11",
+      "file": "art/incoming/icon_mat_wagon_part.png",
+      "sha256": "95cccdceaf551b16abccbac1f8c445b8a5414b875da7e3e7aae460132571e51a",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_mat_wagon_part.png",
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
