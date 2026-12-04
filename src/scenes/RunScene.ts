@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { isClassId, type ClassId } from '../data/classes';
+import { CLASSES, isClassId, type ClassId } from '../data/classes';
 import { itemGotKey, type ChestKind } from '../data/items';
 import { DECOR } from '../data/maps';
 import { monsterNameKey } from '../data/monsters';
@@ -7,7 +7,7 @@ import { MAX_SKILL_LEVEL, skillNameKey, type SkillId } from '../data/skills';
 import { SLIME_FIELD } from '../data/stages';
 import { t } from '../i18n';
 import { DECOR_LOOK, PROP_ORIGIN_Y, SHEET_ORIGIN_Y, WINDMILL_HUB, itemTexture, type SpriteKey } from '../render/assets';
-import { RunHud } from '../render/hud';
+import { RunHud, type CharGain } from '../render/hud';
 import { CLASS_LOOK, ELITE_TINT, MONSTER_LOOK, SKILL_SOUND, type HeroLook } from '../render/looks';
 import { duckMusic, playMusic, stopMusic } from '../render/music';
 import * as sfx from '../render/sfx';
@@ -16,6 +16,7 @@ import { COLOR, textStyle } from '../render/ui';
 import { LIFT, Vfx } from '../render/vfx';
 import { recordRun } from '../save';
 import { loadSettings, saveSettings } from '../settings';
+import { charLevelFromExp, runCharExp } from '../sim/charLevel';
 import { DT } from '../sim/constants';
 import type { Phase, Prop, SimEvent } from '../sim/types';
 import { World } from '../sim/world';
@@ -481,11 +482,22 @@ export class RunScene extends Phaser.Scene {
       this.hud.clearOverlay();
     } else {
       const summary = this.world.summary();
+      const before = activeCharacter();
+      const levelBefore = before ? charLevel(before) : 0;
       const { save, newBest } = recordRun(summary);
       stopMusic(1200);
       sfx.play(summary.won ? 'victory' : 'defeat');
-      this.hud.showResults(summary, save, newBest);
+      this.hud.showResults(summary, save, newBest, this.charGain(summary, levelBefore));
     }
+  }
+
+  /** What the finished run did for the saved character (null when playing without one, e.g. a test URL). */
+  private charGain(summary: ReturnType<World['summary']>, levelBefore: number): CharGain | null {
+    const after = activeCharacter();
+    if (!after || after.classId !== summary.classId) return null;
+    const { level, into, need } = charLevelFromExp(after.exp);
+    const unlocked = CLASSES[summary.classId].skills.filter((s) => s.unlock > levelBefore && s.unlock <= level).map((s) => s.id);
+    return { exp: runCharExp(summary), won: summary.won, levelBefore, levelAfter: level, into, need, unlocked };
   }
 
   private handleEvents(events: SimEvent[]): void {
