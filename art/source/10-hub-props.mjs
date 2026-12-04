@@ -111,4 +111,13 @@ function text(s,x,y,f=1){for(const ch of s){const bits=font[ch];if(bits)for(let 
 x=550;for(const[n,kind,p]of native){text(String(n),x+2,244,2);x+=p.width+18;}x=12;for(const[n,kind,p]of native){text(String(n),x+2,474,2);x+=p.width*2+18;}text('1X',18,568,2);text('2X',324,508,2);
 writePng('docs/art-previews/n1b-hub-props.png',preview.width,preview.height,preview.rgba);
 fs.writeFileSync('docs/art-previews/n1b-hub-props.json',JSON.stringify({date:'2026-12-05',task:'N1b',selected:true,partial:assets.length!==11,method:'Original code-authored native pixel props, warm N1a house/gate palette family; no external artwork or fonts',assets,preview:{file:'docs/art-previews/n1b-hub-props.png',grass:'#4a8c3a',nativeScaleRow:true,enlargedScaleRow:2,heroBodyHeight:46,wallRepeatNativeCopies:4,wallRepeat2xCopies:3,postRepeatDistance:10},limitations:[{file:'prop_hub_wall_post.png',expectedNative:[14,56],observedNative:[28,112],reason:'Current pipeline MIN_GRID=16 returns a 2x oversized native post. Correct raw is 14x56 x16; integration blocked until Claude repairs pipeline support.'}]},null,2)+'\n');
+// Claude repaired THIN_GRIDS in e4a1ee1. Keep the observed old limitation in
+// history, but do not regenerate stale blocked metadata once the fix is present.
+if(/['"]prop_hub_wall_post\.png['"]:\s*14/.test(library)){
+ const manifestPath='docs/art-previews/n1b-hub-props.json',manifest=JSON.parse(fs.readFileSync(manifestPath,'utf8'));
+ const postAsset=manifest.assets.find(a=>a.file==='prop_hub_wall_post.png');
+ if(postAsset){delete postAsset.pipelineLimitation;postAsset.pipelineObservedGrid=[14,56];postAsset.pipelineObservedScale=16;postAsset.integration='Correct native grid after Claude e4a1ee1 pipeline repair; runtime integration is separately recorded';postAsset.pipelineHistory={previousObservedGrid:[28,112],fixedBy:'Claude tools/pixelate.mjs THIN_GRIDS, e4a1ee1'};}
+ manifest.limitations=[];manifest.pipelineFix={commit:'e4a1ee1',by:'Claude',file:'tools/pixelate.mjs',note:'N1b 14px-wide post is now detected as exact x16 ->14x56'};
+ fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,2)+'\n');
+}
 console.log('N1b: '+assets.length+' native props, <=24 colors, binary alpha, bottom-row anchors and wall seams passed.');
