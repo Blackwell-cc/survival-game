@@ -19,21 +19,28 @@ import type { World } from './world';
  */
 
 /** Damage per second one monster does to the wagon or farm, as a share of its touch damage. */
-const CHEW = 0.8;
-/** Monsters this close to the wagon or farm go for it (a third of them keep chasing the hero). */
-const AGGRO = 520;
+const CHEW_DEFAULT = 0.2;
+/**
+ * Monsters this close to the wagon or farm turn to it (a third of them keep chasing the hero). Kept small on purpose:
+ * a big pull draws the swarm away from the hero, who then neither levels nor protects it (tested with a bot).
+ */
+const AGGRO_DEFAULT = 24;
 /** Seconds between extra monsters that appear round the wagon or farm, so it is never safe to ignore. */
-const PRESSURE_EVERY = 6.5;
+const PRESSURE_DEFAULT = 9;
 /** The wagon drives at this share of its speed while two or more monsters hold it up. */
-const BLOCKED_SPEED = 0.3;
+const BLOCKED_DEFAULT = 0.5;
+/** A bandit carrying a crate has escaped this far from the camp. */
+const FLEE_DEFAULT = 1000;
+
+/** The balance knobs of escort, defend and raid stages (a plain object so a test console can try other values). */
+export const TUNE = { chew: CHEW_DEFAULT, aggro: AGGRO_DEFAULT, pressureEvery: PRESSURE_DEFAULT, blockedSpeed: BLOCKED_DEFAULT, fleeDistance: FLEE_DEFAULT, raidGrowth: 8 };
+
 /** A bandit grabs a crate when this close. */
 const GRAB_RANGE = 26;
-/** A bandit carrying a crate has escaped this far from the camp. */
-const FLEE_DISTANCE = 1000;
 /** Bandits appear this far from the camp. */
 const RAID_SPAWN_DISTANCE = 660;
 const WAGON_RADIUS = 46;
-const FARM_RADIUS = 78;
+const FARM_RADIUS = 40;
 
 /** The wagon or the farm: something with HP that monsters attack. */
 export interface ObjectiveTarget {
@@ -154,7 +161,7 @@ export class Objective {
     if (!t || this.result !== 'running' || e.def.boss || e.id % 3 === 0) return null;
     const dx = t.x - e.x;
     const dy = t.y - e.y;
-    return dx * dx + dy * dy <= AGGRO * AGGRO ? t : null;
+    return dx * dx + dy * dy <= TUNE.aggro * TUNE.aggro ? t : null;
   }
 
   /** A bandit's heading in a raid, or null to walk at the hero like anyone else (outside a raid they are plain chasers). */
@@ -213,7 +220,7 @@ export class Objective {
     world.forEachEnemyNear(t.x, t.y, t.radius, (e) => {
       if (e.z > 10 || e.def.ai?.kind === 'raider') return;
       near++;
-      dps += e.damage * CHEW;
+      dps += e.damage * TUNE.chew;
     });
     if (dps > 0) {
       t.hp -= dps * DT;
@@ -230,7 +237,7 @@ export class Objective {
 
     this.pressure -= DT;
     if (this.pressure <= 0) {
-      this.pressure = PRESSURE_EVERY;
+      this.pressure = TUNE.pressureEvery;
       world.spawnMixAround(t.x, t.y, world.spawnRadius + 40, 1 + Math.floor(world.time / 100));
     }
   }
@@ -238,7 +245,7 @@ export class Objective {
   private drive(world: World, near: number): void {
     const t = this.target;
     if (!t) return;
-    let move = this.speed * (near >= 2 ? BLOCKED_SPEED : 1) * DT;
+    let move = this.speed * (near >= 2 ? TUNE.blockedSpeed : 1) * DT;
     t.moving = move > 0 && near < 2;
     while (move > 0 && this.segment < this.path.length - 1) {
       const [tx, ty] = this.path[this.segment + 1];
@@ -298,7 +305,7 @@ export class Objective {
       }
       c.x = bandit.x;
       c.y = bandit.y - 12;
-      if (Math.hypot(bandit.x - def.camp[0], bandit.y - def.camp[1]) >= FLEE_DISTANCE) {
+      if (Math.hypot(bandit.x - def.camp[0], bandit.y - def.camp[1]) >= TUNE.fleeDistance) {
         c.alive = false;
         c.carrier = 0;
         this.stolen++;
@@ -313,7 +320,7 @@ export class Objective {
     }
     // Raid waves: more bandits, a little faster, as the clock runs.
     if (world.time >= this.nextRaid) {
-      const count = def.groupMin + world.rng.int(def.groupMax - def.groupMin + 1) + Math.floor(this.raids / 3);
+      const count = def.groupMin + world.rng.int(def.groupMax - def.groupMin + 1) + Math.floor(this.raids / TUNE.raidGrowth);
       for (let k = 0; k < count; k++) {
         const angle = world.rng.range(0, Math.PI * 2);
         const at = world.clearSpot(def.camp[0] + Math.cos(angle) * RAID_SPAWN_DISTANCE, def.camp[1] + Math.sin(angle) * RAID_SPAWN_DISTANCE);

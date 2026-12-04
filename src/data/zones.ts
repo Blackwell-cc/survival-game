@@ -191,27 +191,27 @@ const MEADOW_SPECS: readonly StageSpec[] = [
   {
     theme: 'survive', icon: 'slime', node: [44, 168], duration: 240,
     mix: [[0, { slimeGreen: 1 }]],
-    rings: [[0.35, 'slimeGreen', 16]], elites: [[0.6, 'slimeGreen']], swarms: [[0.35, 0.42, 2]],
+    rings: [[0.35, 'slimeGreen', 16]], elites: [[0.6, 'slimeGreen']], swarms: [[0.35, 0.42, 2]], rate: 0.45,
   },
   // 2 Flower Field: poison slimes join.
   {
     theme: 'survive', icon: 'slime', node: [88, 146], duration: 300,
     mix: [[0, { slimeGreen: 1 }], [0.3, { slimeGreen: 3, slimePoison: 1 }]],
-    rings: [[0.3, 'slimeGreen', 18], [0.65, 'slimePoison', 20]], elites: [[0.5, 'slimePoison']], swarms: [[0.3, 0.37, 2], [0.65, 0.72, 2]],
+    rings: [[0.3, 'slimeGreen', 14], [0.65, 'slimePoison', 14]], elites: [[0.5, 'slimePoison']], swarms: [[0.3, 0.37, 2], [0.65, 0.72, 2]], rate: 0.4,
   },
   // 3 Wagon Road: escort.
   {
     theme: 'escort', icon: 'escort', node: [132, 168], duration: 270,
     mix: [[0, { slimeGreen: 3, slimePoison: 1 }]],
-    rings: [[0.4, 'slimeGreen', 14]], elites: [[0.65, 'slimeGreen']], swarms: [[0.5, 0.58, 1.8]], rate: 0.75,
-    objective: { kind: 'escort', path: ROAD_EAST, hp: 520, seconds: 270 },
+    rings: [[0.4, 'slimeGreen', 14]], elites: [[0.65, 'slimeGreen']], swarms: [[0.5, 0.58, 1.8]], rate: 0.42,
+    objective: { kind: 'escort', path: ROAD_EAST, hp: 780, seconds: 270 },
   },
   // 4 Windmill Farm: defend.
   {
     theme: 'defend', icon: 'defend', node: [172, 142], duration: 300,
     mix: [[0, { slimeGreen: 2, slimePoison: 1 }]],
-    rings: [[0.3, 'slimeGreen', 18], [0.7, 'slimePoison', 22]], elites: [[0.45, 'slimeGreen'], [0.8, 'slimePoison']], swarms: [[0.3, 0.37, 2], [0.7, 0.78, 2]], rate: 0.75,
-    objective: { kind: 'defend', at: [0, -250], hp: 720 },
+    rings: [[0.3, 'slimeGreen', 18], [0.7, 'slimePoison', 22]], elites: [[0.45, 'slimeGreen'], [0.8, 'slimePoison']], swarms: [[0.3, 0.37, 2], [0.7, 0.78, 2]], rate: 0.42,
+    objective: { kind: 'defend', at: [0, -250], hp: 2160 },
   },
   // 5 King Slime's Lair: a short wave, then the boss.
   {
@@ -234,15 +234,15 @@ const MEADOW_SPECS: readonly StageSpec[] = [
     mix: [[0, { slimeGreen: 1 }], [0.4, { slimeGreen: 2, wolf: 1 }]],
     rings: [[0.5, 'slimeGreen', 12]], elites: [[0.7, 'slimeGreen']], rate: 0.5,
     hpMulBy: { wolf: 0.45 }, dmgMulBy: { wolf: 0.6 },
-    objective: { kind: 'raid', camp: [0, -110], crates: 8, needed: 5, firstAt: 14, every: 17, groupMin: 1, groupMax: 2 },
+    objective: { kind: 'raid', camp: [0, -110], crates: 10, needed: 4, firstAt: 14, every: 24, groupMin: 1, groupMax: 2 },
   },
   // 8 North Wagon Road: escort again, with bandits and wolves in the way.
   {
     theme: 'escort', icon: 'escort', node: [170, 86], duration: 330,
     mix: [[0, { bandit: 2, slimeGreen: 1 }], [0.4, { bandit: 2, wolf: 2 }]],
-    rings: [[0.35, 'bandit', 10], [0.7, 'wolf', 8]], elites: [[0.55, 'bandit']], swarms: [[0.35, 0.42, 1.8], [0.7, 0.77, 2]], rate: 0.7,
+    rings: [[0.35, 'bandit', 10], [0.7, 'wolf', 8]], elites: [[0.55, 'bandit']], swarms: [[0.35, 0.42, 1.8], [0.7, 0.77, 2]], rate: 0.5,
     hpMulBy: { wolf: 0.45 }, dmgMulBy: { wolf: 0.6 },
-    objective: { kind: 'escort', path: ROAD_NORTH, hp: 620, seconds: 330 },
+    objective: { kind: 'escort', path: ROAD_NORTH, hp: 930, seconds: 330 },
   },
   // 9 Bandit Camp: plain survival against bandits. TODO: bandit archers (art/prompts/19-zone1-bandits-caravan.md item 2) once art and AI exist.
   {
@@ -291,15 +291,15 @@ const MUSHROOM_SPECS: readonly StageSpec[] = [
   {
     theme: 'escort', icon: 'escort', node: [128, 150], duration: 300,
     mix: [[0, { mushroom: 3, bat: 2 }]],
-    rings: [[0.4, 'mushroom', 14]], elites: [[0.65, 'mushroom']], swarms: [[0.5, 0.58, 1.8]], rate: 0.75,
-    objective: { kind: 'escort', path: FOREST_ROAD_A, hp: 640, seconds: 300 },
+    rings: [[0.4, 'mushroom', 14]], elites: [[0.65, 'mushroom']], swarms: [[0.5, 0.58, 1.8]], rate: 0.42,
+    objective: { kind: 'escort', path: FOREST_ROAD_A, hp: 1600, seconds: 300 },
   },
   // 4 Glow Garden: defend
   {
     theme: 'defend', icon: 'defend', node: [84, 118], duration: 300,
     mix: [[0, { mushroom: 3, bat: 2 }]],
-    rings: [[0.3, 'mushroom', 16], [0.7, 'bat', 22]], elites: [[0.45, 'mushroom'], [0.8, 'bat']], swarms: [[0.3, 0.37, 2], [0.7, 0.78, 2]], rate: 0.75,
-    objective: { kind: 'defend', at: [0, -260], hp: 840 },
+    rings: [[0.3, 'mushroom', 16], [0.7, 'bat', 22]], elites: [[0.45, 'mushroom'], [0.8, 'bat']], swarms: [[0.3, 0.37, 2], [0.7, 0.78, 2]], rate: 0.42,
+    objective: { kind: 'defend', at: [0, -260], hp: 3600 },
   },
   // 5 Elder Slime Pit: mid-zone boss.
   // TODO: a boss of its own (a wolf alpha or a giant mushroom); until then the tougher, bigger King Slime returns.
@@ -321,14 +321,14 @@ const MUSHROOM_SPECS: readonly StageSpec[] = [
     theme: 'raid', icon: 'raid', node: [246, 150], duration: 320,
     mix: [[0, { mushroom: 2, bat: 1 }], [0.4, { mushroom: 2, bat: 1, wolf: 1 }]],
     rings: [[0.5, 'mushroom', 12]], elites: [[0.7, 'mushroom']], rate: 0.5,
-    objective: { kind: 'raid', camp: [0, -110], crates: 8, needed: 5, firstAt: 14, every: 16, groupMin: 2, groupMax: 3 },
+    objective: { kind: 'raid', camp: [0, -110], crates: 10, needed: 3, firstAt: 14, every: 28, groupMin: 1, groupMax: 2 },
   },
   // 8 Dark Cart Track: escort with wolves
   {
     theme: 'escort', icon: 'escort', node: [270, 100], duration: 340,
     mix: [[0, { wolf: 2, bat: 2 }], [0.4, { wolf: 3, bat: 2, mushroom: 1 }]],
-    rings: [[0.35, 'wolf', 8], [0.7, 'bat', 22]], elites: [[0.55, 'wolf']], swarms: [[0.35, 0.42, 1.8], [0.7, 0.77, 2]], rate: 0.7,
-    objective: { kind: 'escort', path: FOREST_ROAD_B, hp: 720, seconds: 340 },
+    rings: [[0.35, 'wolf', 8], [0.7, 'bat', 22]], elites: [[0.55, 'wolf']], swarms: [[0.35, 0.42, 1.8], [0.7, 0.77, 2]], rate: 0.5,
+    objective: { kind: 'escort', path: FOREST_ROAD_B, hp: 2000, seconds: 340 },
   },
   // 9 Giant Mushroom Glade
   {

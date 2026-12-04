@@ -258,7 +258,6 @@ export class RunScene extends Phaser.Scene {
     });
 
     this.hud.showBanner(this.startBanner(stage));
-    if (this.zoneStage && stage.theme) this.hud.showBanner(this.zoneStage.index + '. ' + t(`theme.${stage.theme}`), COLOR.muted, true);
     this.hud.showBanner(t('hud.controls'), COLOR.muted, true);
     sfx.unlock();
     duckMusic(false);
@@ -459,7 +458,8 @@ export class RunScene extends Phaser.Scene {
   /** The big banner when a run starts: a stage's name and what to do. */
   private startBanner(stage: World['stage']): string {
     const name = t(stageTitleKey(stage));
-    if (this.zoneStage && stage.noBoss) return name;
+    // A stage without a boss: its number, name and what to do (the theme's name, e.g. "Escort the wagon").
+    if (this.zoneStage && stage.noBoss) return `${this.zoneStage.index}. ${name} · ${t(`theme.${this.zoneStage.theme}`)}`;
     return t('banner.startMap', { stage: name, boss: t(monsterNameKey(stage.boss)) });
   }
 

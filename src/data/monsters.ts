@@ -85,7 +85,7 @@ export const MONSTERS: Record<MonsterId, MonsterDef> = {
   // ---- zone 1: bandits (a level 1–10 hero). Raiders run for the camp's crates; in other stages they chase like slimes.
   bandit: {
     id: 'bandit', hp: 30, speed: 76, damage: 8, radius: 13, xp: 3, knockResist: 0.1,
-    ai: { kind: 'raider', fleeSpeed: 1.25 },
+    ai: { kind: 'raider', fleeSpeed: 1.0 },
   },
   mushroomQueen: { id: 'mushroomQueen', hp: 9500, speed: 34, damage: 22, radius: 52, xp: 220, knockResist: 1, boss: true },
 };
