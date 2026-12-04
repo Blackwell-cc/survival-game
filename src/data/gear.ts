@@ -189,8 +189,10 @@ export const STAT_CAPS: Partial<Record<StatId, number>> = { crit: 0.6, cdr: 0.5,
 
 // ---------------------------------------------------------------- materials and coins
 
-export type MaterialId = 'jellyGreen' | 'jellyPurple' | 'crownShard' | 'enhanceStone' | 'wolfPelt' | 'banditBadge' | 'wagonPart';
-export const MATERIAL_IDS: readonly MaterialId[] = ['enhanceStone', 'jellyGreen', 'jellyPurple', 'wolfPelt', 'banditBadge', 'wagonPart', 'crownShard'];
+export type MaterialId =
+  | 'jellyGreen' | 'jellyPurple' | 'crownShard' | 'enhanceStone'
+  | 'wolfPelt' | 'banditBadge' | 'wagonPart' | 'mushroomCap' | 'batWing' | 'queenSpore';
+export const MATERIAL_IDS: readonly MaterialId[] = ['enhanceStone', 'jellyGreen', 'jellyPurple', 'mushroomCap', 'batWing', 'wolfPelt', 'banditBadge', 'wagonPart', 'queenSpore', 'crownShard'];
 
 export const MATERIALS: Record<MaterialId, { icon: string; /** Merchant price each; 0 = not for sale. */ sell: number }> = {
   jellyGreen: { icon: 'icon_mat_jelly_green', sell: 1 },
@@ -201,6 +203,10 @@ export const MATERIALS: Record<MaterialId, { icon: string; /** Merchant price ea
   wolfPelt: { icon: 'icon_mat_wolf_pelt', sell: 3 },
   banditBadge: { icon: 'icon_mat_bandit_badge', sell: 3 },
   wagonPart: { icon: 'icon_mat_wagon_part', sell: 5 },
+  // Mushroom forest materials (Codex N16 icons).
+  mushroomCap: { icon: 'icon_mat_mushroom_cap', sell: 2 },
+  batWing: { icon: 'icon_mat_bat_wing', sell: 2 },
+  queenSpore: { icon: 'icon_mat_queen_spore', sell: 30 },
 };
 
 export function materialNameKey(id: MaterialId): string {

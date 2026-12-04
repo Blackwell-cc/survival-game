@@ -47,5 +47,8 @@ export const MATERIAL_RARITY: Record<MaterialId, RarityId> = {
   wolfPelt: 'common',
   banditBadge: 'common',
   wagonPart: 'good',
+  mushroomCap: 'common',
+  batWing: 'common',
+  queenSpore: 'rare',
 };
 export const COIN_RARITY: RarityId = 'common';

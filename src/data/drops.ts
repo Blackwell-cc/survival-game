@@ -180,12 +180,18 @@ const MUSHROOM_FOREST_DROPS: DropTable = {
   tier: 2,
   coins: { kill: 0.05, elite: 22, chest: 14, boss: 220 },
   killMats: {
-    byMonster: { wolf: { wolfPelt: 0.025, enhanceStone: 0.0012 } },
+    // Each forest monster drops its own material (N11/N16 icons) on top of the jellies, which enhancing still needs.
+    byMonster: {
+      mushroom: { mushroomCap: 0.015, jellyGreen: 0.006, jellyPurple: 0.01, enhanceStone: 0.0012 },
+      bat: { batWing: 0.018, jellyGreen: 0.006, jellyPurple: 0.01, enhanceStone: 0.0012 },
+      wolf: { wolfPelt: 0.025, jellyGreen: 0.006, jellyPurple: 0.01, enhanceStone: 0.0012 },
+    },
     other: { jellyGreen: 0.006, jellyPurple: 0.01, enhanceStone: 0.0012 },
   },
   eliteMats: { enhanceStone: 0.55, jellyPurple: 0.5 },
   chestMats: { enhanceStone: 0.22 },
-  bossMats: { enhanceStone: [3, 4], crownShard: [1, 2] },
+  // The Mushroom Queen's spore crystal; the crown shard stays because +8 and above still need it.
+  bossMats: { enhanceStone: [3, 4], queenSpore: [1, 2], crownShard: [1, 2] },
   gear: { kill: 0.0005, elite: 0.6, chest: 0.3, bossRolls: 3 },
   rarity: {
     kill: { common: 48, good: 38, rare: 12, epic: 2 },
@@ -198,10 +204,10 @@ const MUSHROOM_FOREST_DROPS: DropTable = {
   typical: { killsBy: { other: 4000 }, elites: 4, chests: 3 },
 };
 
-/** The Wolf Alpha's den (mushroom zone stage 5): the forest's boss table, but pelts instead of the slime crown shard, and his own ring. */
+/** The Wolf Alpha's den (mushroom zone stage 5): the forest's boss table, with pelts instead of the queen's spores, and his own ring. */
 const MUSHROOM_ALPHA_DROPS: DropTable = {
   ...MUSHROOM_FOREST_DROPS,
-  bossMats: { enhanceStone: [3, 4], wolfPelt: [3, 5] },
+  bossMats: { enhanceStone: [3, 4], wolfPelt: [3, 5], crownShard: [1, 1] },
   exclusive: { items: [{ base: 'ringWolf', weight: 1 }], chance: 0.25, rarity: { rare: 80, epic: 20 } },
 };
 
