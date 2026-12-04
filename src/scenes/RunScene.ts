@@ -632,6 +632,8 @@ export class RunScene extends Phaser.Scene {
       const frame = view ? Math.floor(this.clock * view.fps + e.id) % view.frames : undefined;
       if (sprite.texture.key !== key) sprite.setTexture(key, frame);
       else if (frame !== undefined && String(sprite.frame.name) !== String(frame)) sprite.setFrame(frame);
+      // The painted feet sit on the foot point (the sheets leave a few empty rows under them).
+      if (view) sprite.setOrigin(0.5, (view.bottom + 1) / view.cell);
       const x = lerp(e.prevX, e.x, alpha);
       const y = lerp(e.prevY, e.y, alpha);
       const wobble = Math.sin(this.clock * 7 + e.id * 1.7) * 0.07;
