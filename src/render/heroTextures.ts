@@ -10,7 +10,8 @@ import { CLASS_LOOK, type HeroLook } from './looks';
  * preview) and Phaser textures with animations (for the run). Results are cached per class and look.
  */
 
-type Anim = 'idle' | 'run';
+type Anim = 'idle' | 'run' | 'attack' | 'hurt';
+const ANIMS: readonly Anim[] = ['idle', 'run', 'attack', 'hurt'];
 
 /** Where the loaded sheet images come from (Phaser's texture manager once the Boot scene is done). */
 export type SheetSource = (key: SheetKey) => CanvasImageSource & { width: number; height: number };
@@ -44,15 +45,11 @@ function classData(classId: ClassId): ClassCache {
   if (cached) return cached;
   if (!source) throw new Error('setSheetSource() must run before hero looks are drawn');
   const look = CLASS_LOOK[classId];
-  const idle = readPixels(source(look.idle));
-  const run = readPixels(source(look.run));
-  cached = {
-    sheets: { idle, run },
-    maps: {
-      idle: buildPartMap(classId, idle, findShifts(classId, idle, idle)),
-      run: buildPartMap(classId, run, findShifts(classId, idle, run)),
-    },
-  };
+  const read = source;
+  const sheets = Object.fromEntries(ANIMS.map((anim) => [anim, readPixels(read(look[anim]))])) as Record<Anim, SheetPixels>;
+  // Every frame's head is found by matching it against idle frame 0, so the looks follow the head in every pose.
+  const maps = Object.fromEntries(ANIMS.map((anim) => [anim, buildPartMap(classId, sheets[anim], findShifts(classId, sheets.idle, sheets[anim]))])) as Record<Anim, PartMap>;
+  cached = { sheets, maps };
   classCache.set(classId, cached);
   return cached;
 }
@@ -72,18 +69,15 @@ export function heroSheets(classId: ClassId, look: Appearance): Record<Anim, HTM
   let sheets = lookCache.get(key);
   if (!sheets) {
     const data = classData(classId);
-    sheets = {
-      idle: toCanvas(paintLook(classId, data.sheets.idle, data.maps.idle, look)),
-      run: toCanvas(paintLook(classId, data.sheets.run, data.maps.run, look)),
-    };
+    sheets = Object.fromEntries(ANIMS.map((anim) => [anim, toCanvas(paintLook(classId, data.sheets[anim], data.maps[anim], look))])) as Record<Anim, HTMLCanvasElement>;
     lookCache.set(key, sheets);
   }
   return sheets;
 }
 
-export function sheetInfo(classId: ClassId, anim: Anim): { frames: number; fps: number } {
-  const sheet = SHEETS[anim === 'idle' ? CLASS_LOOK[classId].idle : CLASS_LOOK[classId].run];
-  return { frames: sheet.frames, fps: sheet.fps };
+export function sheetInfo(classId: ClassId, anim: Anim): { frames: number; fps: number; once: boolean } {
+  const sheet = SHEETS[CLASS_LOOK[classId][anim]];
+  return { frames: sheet.frames, fps: sheet.fps, once: sheet.once ?? false };
 }
 
 /**
@@ -93,17 +87,17 @@ export function sheetInfo(classId: ClassId, anim: Anim): { frames: number; fps: 
 export function registerHeroLook(scene: Phaser.Scene, classId: ClassId, look: Appearance): HeroLook {
   const sheets = heroSheets(classId, look);
   const keys = {} as Record<Anim, string>;
-  for (const anim of ['idle', 'run'] as const) {
+  for (const anim of ANIMS) {
     const key = `hero-${classId}-${appearanceId(look)}-${anim}`;
     keys[anim] = key;
     if (scene.textures.exists(key)) continue;
     const texture = scene.textures.addCanvas(key, sheets[anim]);
     if (!texture) continue;
-    const { frames, fps } = sheetInfo(classId, anim);
+    const { frames, fps, once } = sheetInfo(classId, anim);
     for (let i = 0; i < frames; i++) texture.add(i, 0, i * 64, 0, 64, 64);
     if (!scene.anims.exists(key)) {
-      scene.anims.create({ key, frames: scene.anims.generateFrameNumbers(key, { start: 0, end: frames - 1 }), frameRate: fps, repeat: -1 });
+      scene.anims.create({ key, frames: scene.anims.generateFrameNumbers(key, { start: 0, end: frames - 1 }), frameRate: fps, repeat: once ? 0 : -1 });
     }
   }
-  return { idle: keys.idle as SheetKey, run: keys.run as SheetKey, tint: null };
+  return { idle: keys.idle as SheetKey, run: keys.run as SheetKey, attack: keys.attack as SheetKey, hurt: keys.hurt as SheetKey, tint: null };
 }

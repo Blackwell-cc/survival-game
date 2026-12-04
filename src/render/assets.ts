@@ -80,16 +80,24 @@ export const WINDMILL_HUB = 85;
 
 /**
  * Animated sprite sheets: one row of SHEET_FRAME-px square frames, facing right (flip for left).
- * Each sheet is one looping animation, registered under the same key. Copied unchanged by `npm run art`.
+ * Each sheet is one animation, registered under the same key; it loops unless `once` is set (the attack
+ * and hurt poses from Codex's N6 play once). Copied unchanged by `npm run art`.
  */
-export const SHEETS = {
+export const SHEETS: Record<string, { url: string; frames: number; fps: number; once?: boolean }> & Record<
+  'heroWarriorIdle' | 'heroWarriorRun' | 'heroWarriorAttack' | 'heroWarriorHurt' | 'heroMageIdle' | 'heroMageRun' | 'heroMageAttack' | 'heroMageHurt',
+  { url: string; frames: number; fps: number; once?: boolean }
+> = {
   heroWarriorIdle: { url: 'assets/hero_warrior_default_idle_2f.png', frames: 2, fps: 2 },
   heroWarriorRun: { url: 'assets/hero_warrior_default_run_4f.png', frames: 4, fps: 10 },
+  heroWarriorAttack: { url: 'assets/hero_warrior_default_attack_3f.png', frames: 3, fps: 16, once: true },
+  heroWarriorHurt: { url: 'assets/hero_warrior_default_hurt_1f.png', frames: 1, fps: 1, once: true },
   heroMageIdle: { url: 'assets/hero_mage_default_idle_2f.png', frames: 2, fps: 2 },
   heroMageRun: { url: 'assets/hero_mage_default_run_4f.png', frames: 4, fps: 10 },
-} as const;
+  heroMageAttack: { url: 'assets/hero_mage_default_attack_3f.png', frames: 3, fps: 16, once: true },
+  heroMageHurt: { url: 'assets/hero_mage_default_hurt_1f.png', frames: 1, fps: 1, once: true },
+};
 
-export type SheetKey = keyof typeof SHEETS;
+export type SheetKey = 'heroWarriorIdle' | 'heroWarriorRun' | 'heroWarriorAttack' | 'heroWarriorHurt' | 'heroMageIdle' | 'heroMageRun' | 'heroMageAttack' | 'heroMageHurt';
 
 /**
  * Monster and boss sheets (art task X6 and later maps): one row of square frames of `frame` px. The run
