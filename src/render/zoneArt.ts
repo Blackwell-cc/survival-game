@@ -18,6 +18,8 @@ export interface ZoneSheet {
 
 export const ZONE_SHEETS: readonly ZoneSheet[] = [
   { key: 'mon_bandit_move_2f', cell: 64, frames: 2 },
+  // The bandit archer: frame 0 bow lowered, frame 1 bow raised. The painted file is in public/assets/; the stand-in reuses the bandit.
+  { key: 'mon_bandit_archer_move_2f', cell: 64, frames: 2 },
   { key: 'prop_caravan_wagon_move_2f', cell: 96, frames: 2 },
   // The Bandit Chief: walking and attacking sheets, 160 px cells (no stand-in: the files are in public/assets/).
   { key: 'boss_bandit_chief_move_2f', cell: 160, frames: 2 },
@@ -247,6 +249,7 @@ export function makeWolfAlphaArt(scene: Phaser.Scene): void {
 export function makeZoneArt(scene: Phaser.Scene): void {
   const textures = scene.textures;
   if (!textures.exists('mon_bandit_move_2f')) toSheet(scene, 'mon_bandit_move_2f', 64, [paintBandit(0), paintBandit(1)]);
+  if (!textures.exists('mon_bandit_archer_move_2f')) toSheet(scene, 'mon_bandit_archer_move_2f', 64, [paintBandit(0), paintBandit(1)]);
   if (!textures.exists(ZONE_TEX.wagon)) toSheet(scene, ZONE_TEX.wagon, WAGON_CELL, [paintWagon(0), paintWagon(1)]);
   if (!textures.exists(ZONE_TEX.wagonBroken)) toTexture(scene, ZONE_TEX.wagonBroken, paintWagon(0, true));
   makePixelTexture(scene, ZONE_TEX.iconBandit, BANDIT_ICON, { o: '#2a1810', b: '#7a5232', a: '#e8c49a', e: '#2a1a24', g: '#4c9a4a' });

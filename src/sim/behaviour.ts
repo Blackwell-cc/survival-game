@@ -1,3 +1,4 @@
+import { steerArcher } from './archer';
 import { DT } from './constants';
 import { raiderOr } from './objectives';
 import type { Enemy } from './types';
@@ -48,6 +49,7 @@ export function steerEnemy(world: World, e: Enemy, dx: number, dy: number, dist:
   }
 
   if (ai.kind === 'raider') return raiderOr(world, e);
+  if (ai.kind === 'archer') return steerArcher(world, e, dx, dy, dist, STEER);
 
   // Wolf: prowl (act 0) → crouch (1) → lunge (2) → catch breath (3) → prowl.
   STEER.fly = false;

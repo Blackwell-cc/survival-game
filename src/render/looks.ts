@@ -54,6 +54,8 @@ export const MONSTER_LOOK: Record<MonsterId, MonsterLook> = {
   mushroomQueen: { key: 'boss_mushroom_queen_move_2f', frames: 2, fps: 2.5, originY: 155 / 160, cast: 'boss_mushroom_queen_cast_2f' },
   // Zone 1 bandit: 64 px cells, feet on row 56 (art/prompts/19-zone1-bandits-caravan.md); a code-drawn stand-in until the PNG lands (src/render/zoneArt.ts).
   bandit: { key: 'mon_bandit_move_2f', frames: 2, fps: 7, originY: 57 / 64 },
+  // The bandit archer: same cells as the bandit; frame 0 walks with the bow lowered, frame 1 has it raised (shown while aiming, see RunScene.drawEnemies).
+  banditArcher: { key: 'mon_bandit_archer_move_2f', frames: 1, fps: 7, originY: 57 / 64 },
   // The Bandit Chief: 160 px cells, feet on row 154; his club-up / club-down sheet is `cast` (frame 0 winding up, frame 1 after the slam).
   banditChief: { key: 'boss_bandit_chief_move_2f', frames: 2, fps: 3, originY: 155 / 160, cast: 'boss_bandit_chief_attack_2f' },
   // The Wolf Alpha: 160 px cells, feet on row 154; the howl sheet is `cast` (frame 0 crouched, frame 1 howling) and the entrance shows the howl. Stand-in drawn from the wolf until Codex's N15 files land (src/render/zoneArt.ts).
@@ -70,6 +72,7 @@ export const MONSTER_ICON: Record<MonsterId, string> = {
   wolf: 'tex-icon-wolf',
   mushroomQueen: 'tex-icon-crown',
   bandit: 'tex-icon-bandit',
+  banditArcher: 'tex-icon-bandit',
   banditChief: 'tex-icon-crown',
   wolfAlpha: 'tex-icon-crown',
 };
@@ -84,6 +87,7 @@ export const MONSTER_SPLASH: Record<MonsterId, number[]> = {
   wolf: [0x9a9aa8, 0x6a6a78, 0xd8d8e0],
   mushroomQueen: [0xe05a9a, 0xffd34d, 0xb48cff],
   bandit: [0x6a8a4a, 0xc9a06a, 0x8a5a3a],
+  banditArcher: [0xc9a06a, 0xd8534a, 0x8a5a3a],
   banditChief: [0xb8503a, 0xffd34d, 0x8a5a3a],
   wolfAlpha: [0x9a9aa8, 0xffd23a, 0xd8d8e0],
 };

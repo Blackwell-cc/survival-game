@@ -127,7 +127,7 @@ const MEADOW_BANDIT_DROPS: DropTable = {
   bossMats: { enhanceStone: [1, 1] },
   gear: { kill: 0.0004, elite: 0.5, chest: 0.25, bossRolls: 1 },
   rarity: { ...SLIME_FIELD_DROPS.rarity, boss: { common: 20, good: 50, rare: 25, epic: 5 } },
-  killMats: { ...SLIME_FIELD_DROPS.killMats, byMonster: { ...SLIME_FIELD_DROPS.killMats.byMonster, bandit: { banditBadge: 0.03, enhanceStone: 0.0007 } } },
+  killMats: { ...SLIME_FIELD_DROPS.killMats, byMonster: { ...SLIME_FIELD_DROPS.killMats.byMonster, bandit: { banditBadge: 0.03, enhanceStone: 0.0007 }, banditArcher: { banditBadge: 0.03, enhanceStone: 0.0007 } } },
   items: [...STARTER_ITEMS, { base: 'daggerBandit', weight: 9 }, { base: 'headbandBandit', weight: 9 }, { base: 'ringBandit', weight: 9 }],
   exclusive: undefined,
   boss: false,
