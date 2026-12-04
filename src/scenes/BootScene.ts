@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { PIXEL_ICONS, SHEETS, SHEET_FRAME, SKILL_ICON_IDS, SPRITES, skillIconKey, skillIconUrl, type SheetKey } from '../render/assets';
+import { MONSTER_SHEETS, PIXEL_ICONS, SHEETS, SHEET_FRAME, SKILL_ICON_IDS, SPRITES, skillIconKey, skillIconUrl, type SheetKey } from '../render/assets';
 
 const FONT_TIMEOUT_MS = 2500;
 
@@ -13,6 +13,9 @@ export class BootScene extends Phaser.Scene {
     for (const [key, url] of Object.entries(SPRITES)) this.load.image(key, url);
     for (const [key, sheet] of Object.entries(SHEETS)) {
       this.load.spritesheet(key, sheet.url, { frameWidth: SHEET_FRAME, frameHeight: SHEET_FRAME });
+    }
+    for (const [key, sheet] of Object.entries(MONSTER_SHEETS)) {
+      this.load.spritesheet(key, sheet.url, { frameWidth: sheet.frame, frameHeight: sheet.frame });
     }
     for (const id of SKILL_ICON_IDS) this.load.image(skillIconKey(id), skillIconUrl(id));
     for (const [key, url] of Object.entries(PIXEL_ICONS)) this.load.image(key, url);

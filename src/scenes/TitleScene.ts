@@ -3,6 +3,7 @@ import type { Character } from '../characters';
 import { setActiveCharacter } from '../characters';
 import { setSheetSource } from '../render/heroTextures';
 import { CLASS_LOOK } from '../render/looks';
+import { playMusic } from '../render/music';
 import * as sfx from '../render/sfx';
 import { TEX, makeRunTextures } from '../render/textures';
 import { Rng } from '../sim/rng';
@@ -76,6 +77,8 @@ export class TitleScene extends Phaser.Scene {
       this.menu?.destroy();
       this.menu = null;
     });
+    // Starts on the first tap or key if the browser still blocks sound.
+    playMusic('title');
   }
 
   /** "Play" takes the character into the hub village; runs start from its north gate. */

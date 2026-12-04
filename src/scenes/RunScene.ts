@@ -9,6 +9,7 @@ import { t } from '../i18n';
 import { DECOR_LOOK, PROP_ORIGIN_Y, SHEET_ORIGIN_Y, WINDMILL_HUB, itemTexture, type SpriteKey } from '../render/assets';
 import { RunHud } from '../render/hud';
 import { CLASS_LOOK, ELITE_TINT, MONSTER_LOOK, SKILL_SOUND, type HeroLook } from '../render/looks';
+import { duckMusic, playMusic, stopMusic } from '../render/music';
 import * as sfx from '../render/sfx';
 import { TEX, makeRunTextures } from '../render/textures';
 import { COLOR, textStyle } from '../render/ui';
@@ -223,6 +224,8 @@ export class RunScene extends Phaser.Scene {
     this.hud.showBanner(t('banner.start', { stage: t('stage.slimeField') }));
     this.hud.showBanner(t('hud.controls'), COLOR.muted, true);
     sfx.unlock();
+    duckMusic(false);
+    playMusic('field');
   }
 
   update(_time: number, delta: number): void {
@@ -456,6 +459,7 @@ export class RunScene extends Phaser.Scene {
     this.joy.id = -1;
     if (paused) this.hud.showPause(this.world);
     else this.hud.clearOverlay();
+    duckMusic(paused);
     sfx.play('select');
   }
 
@@ -470,12 +474,15 @@ export class RunScene extends Phaser.Scene {
     this.joy.id = -1;
     if (phase === 'choosing') {
       sfx.play('levelUp');
+      duckMusic(true);
       this.hud.showChoices(this.world, this.spinCards);
     } else if (phase === 'playing') {
+      duckMusic(this.paused);
       this.hud.clearOverlay();
     } else {
       const summary = this.world.summary();
       const { save, newBest } = recordRun(summary);
+      stopMusic(1200);
       sfx.play(summary.won ? 'victory' : 'defeat');
       this.hud.showResults(summary, save, newBest);
     }
@@ -515,6 +522,7 @@ export class RunScene extends Phaser.Scene {
           this.hud.showBanner(t('banner.boss', { name: t(monsterNameKey('kingSlime')) }), COLOR.danger);
           this.cameras.main.shake(600, 0.006);
           sfx.play('boss');
+          playMusic('boss');
           break;
         case 'swarm':
           this.hud.showBanner(t('banner.swarm'), COLOR.danger);
@@ -625,28 +633,38 @@ export class RunScene extends Phaser.Scene {
       const e = enemies[i];
       let sprite = this.enemySprites[i];
       let shadow = this.enemyShadows[i];
+      const look = MONSTER_LOOK[e.def.id];
       if (!sprite) {
         shadow = this.inWorld(this.add.image(0, 0, TEX.shadow)).setDepth(DEPTH.shadow);
-        sprite = this.inWorld(this.add.image(0, 0, MONSTER_LOOK[e.def.id])).setOrigin(0.5, 1);
+        sprite = this.inWorld(this.add.image(0, 0, look.key, 0));
         this.enemySprites[i] = sprite;
         this.enemyShadows[i] = shadow;
       }
-      const key = MONSTER_LOOK[e.def.id];
-      if (sprite.texture.key !== key) sprite.setTexture(key);
+      // The sheets carry the hop; each monster runs out of step with the others.
+      let key: string = look.key;
+      let frame = Math.floor(this.clock * look.fps + e.id * 0.37) % look.frames;
       const x = lerp(e.prevX, e.x, alpha);
       const y = lerp(e.prevY, e.y, alpha);
-      const wobble = Math.sin(this.clock * 7 + e.id * 1.7) * 0.07;
+      const wobble = Math.sin(this.clock * 7 + e.id * 1.7) * 0.035;
       let sx = e.scale * (1 + wobble);
       let sy = e.scale * (1 - wobble);
-      if (boss && boss.enemy === e) {
-        if (boss.state === 'windup') {
+      if (boss && boss.enemy === e && (boss.state === 'windup' || boss.state === 'jump')) {
+        if (look.jump) {
+          // Crouch frame while winding up, stretched frame in the air.
+          key = look.jump;
+          frame = boss.state === 'windup' ? 0 : 1;
+          sx = sy = e.scale;
+        } else if (boss.state === 'windup') {
           sx *= 1.15;
           sy *= 0.78;
-        } else if (boss.state === 'jump') {
+        } else {
           sx *= 0.9;
           sy *= 1.12;
         }
       }
+      if (sprite.texture.key !== key) sprite.setTexture(key, frame);
+      else if (sprite.frame.name !== String(frame)) sprite.setFrame(frame);
+      if (sprite.originY !== look.originY) sprite.setOrigin(0.5, look.originY);
       sprite
         .setVisible(true)
         .setPosition(x, y + e.radius * 0.7 - e.z)

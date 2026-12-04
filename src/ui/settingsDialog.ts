@@ -1,4 +1,5 @@
 import { getLang, setLang, t, type Lang } from '../i18n';
+import { getMusicVolume, setMusicVolume } from '../render/music';
 import * as sfx from '../render/sfx';
 import { loadSettings, saveSettings } from '../settings';
 import { h, iconEl } from './dom';
@@ -37,6 +38,26 @@ export function settingsDialog(menu: MenuApi, close: () => void): HTMLElement {
     return box;
   };
 
+  /** Music volume 0–100%, applied while dragging and remembered (src/render/music.ts). */
+  const musicSlider = () => {
+    const value = h('span', { class: 'm-small m-muted', style: 'min-width:3em;text-align:right' }, `${Math.round(getMusicVolume() * 100)}%`);
+    const input = h('input', {
+      type: 'range',
+      min: '0',
+      max: '100',
+      step: '5',
+      value: String(Math.round(getMusicVolume() * 100)),
+      'aria-label': t('menu.set.music'),
+      style: 'width:140px;accent-color:#e8b64a',
+      oninput: (e: Event) => {
+        const v = Number((e.target as HTMLInputElement).value) / 100;
+        setMusicVolume(v);
+        value.textContent = `${Math.round(v * 100)}%`;
+      },
+    });
+    return h('div', { style: 'display:flex;align-items:center;gap:8px' }, input, value);
+  };
+
   const row = (label: string, note: string | null, control: HTMLElement) => h('div', { class: 'm-setting' }, h('div', {}, label, note ? h('small', {}, note) : null), control);
 
   const dim = h(
@@ -62,6 +83,7 @@ export function settingsDialog(menu: MenuApi, close: () => void): HTMLElement {
         null,
         segmented<'on' | 'off'>([{ id: 'on', label: t('menu.on') }, { id: 'off', label: t('menu.off') }], () => (sfx.isMuted() ? 'off' : 'on'), (id) => sfx.setMuted(id === 'off')),
       ),
+      row(t('menu.set.music'), null, musicSlider()),
       row(
         t('menu.set.skills'),
         t('menu.set.skillsNote'),

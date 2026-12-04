@@ -1,7 +1,7 @@
 import type { ClassId } from '../data/classes';
 import type { MonsterId } from '../data/monsters';
 import type { SkillId } from '../data/skills';
-import type { SheetKey, SpriteKey } from './assets';
+import type { MonsterSheetKey, SheetKey, SpriteKey } from './assets';
 import type { SoundId } from './sfx';
 
 /**
@@ -18,10 +18,23 @@ export const CLASS_LOOK: Record<ClassId, HeroLook> = {
   mage: { idle: 'heroMageIdle', run: 'heroMageRun', tint: null },
 };
 
-export const MONSTER_LOOK: Record<MonsterId, SpriteKey> = {
-  slimeGreen: 'slimeGreen',
-  slimePoison: 'slimePoison',
-  kingSlime: 'bossSlimeKing',
+/**
+ * A monster's sprite sheet: `key` loops its `frames` at `fps` while it moves. Bosses with a jump use
+ * `jump` (frame 0 crouch, frame 1 in the air) during their windup and leap.
+ */
+export interface MonsterLook {
+  key: MonsterSheetKey | SpriteKey;
+  frames: number;
+  fps: number;
+  /** Origin Y that stands the body's lowest pixel ("แถวพื้น" in the art prompt) on the ground. */
+  originY: number;
+  jump?: MonsterSheetKey;
+}
+
+export const MONSTER_LOOK: Record<MonsterId, MonsterLook> = {
+  slimeGreen: { key: 'slimeGreenMove', frames: 2, fps: 4, originY: 46 / 48 },
+  slimePoison: { key: 'slimePoisonMove', frames: 2, fps: 4, originY: 46 / 48 },
+  kingSlime: { key: 'bossSlimeKingMove', frames: 2, fps: 2.5, originY: 155 / 160, jump: 'bossSlimeKingJump' },
 };
 
 /** Icon on the run progress bar (code-drawn in textures.ts). The boss shows a crown. */
