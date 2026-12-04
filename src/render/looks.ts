@@ -48,6 +48,8 @@ export const MONSTER_LOOK: Record<MonsterId, MonsterLook> = {
   bat: forestLook('bat'),
   wolf: forestLook('wolf'),
   mushroomQueen: forestLook('mushroomQueen'),
+  // Zone 1 bandit: 64 px cells, feet on row 56 (art/prompts/19-zone1-bandits-caravan.md); a code-drawn stand-in until the PNG lands (src/render/zoneArt.ts).
+  bandit: { key: 'mon_bandit_move_2f', frames: 2, fps: 7, originY: 57 / 64 },
 };
 
 /** Icon on the run progress bar (code-drawn in textures.ts). The boss shows a crown. */
@@ -59,6 +61,7 @@ export const MONSTER_ICON: Record<MonsterId, string> = {
   bat: 'tex-icon-bat',
   wolf: 'tex-icon-wolf',
   mushroomQueen: 'tex-icon-crown',
+  bandit: 'tex-icon-bandit',
 };
 
 /** Droplet colours when a monster pops (first one also tints its flash). */
@@ -70,6 +73,7 @@ export const MONSTER_SPLASH: Record<MonsterId, number[]> = {
   bat: [0x6a4a8a, 0x3a2a5a, 0xb59ad6],
   wolf: [0x9a9aa8, 0x6a6a78, 0xd8d8e0],
   mushroomQueen: [0xe05a9a, 0xffd34d, 0xb48cff],
+  bandit: [0x6a8a4a, 0xc9a06a, 0x8a5a3a],
 };
 
 /** Multiply tint that marks an elite. */

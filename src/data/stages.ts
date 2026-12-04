@@ -17,11 +17,47 @@ export interface StageSwarm {
   rateMul: number;
 }
 
+/** What a stage asks of the player (docs/03-stages-monsters.md "แผนที่โลก"); the two original maps are plain boss runs. */
+export type StageTheme = 'survive' | 'escort' | 'raid' | 'wolves' | 'defend' | 'boss' | 'bigBoss';
+
+/**
+ * A side goal that sits on top of the survival run (rules in src/sim/objectives.ts, pictures in
+ * src/render/objectiveFx.ts). Coordinates are world pixels; the hero starts at 0, 0.
+ */
+export type ObjectiveDef =
+  /** A wagon drives along `path`; monsters near it chew on it. It arrives after `seconds` of undisturbed driving. */
+  | { kind: 'escort'; path: readonly (readonly [number, number])[]; hp: number; seconds: number }
+  /** A farm at `at` with `hp`; hold it until the stage's `winAt`. */
+  | { kind: 'defend'; at: readonly [number, number]; hp: number }
+  /** Bandits run to the camp's crates, grab one and flee; keep `needed` of the `crates` until `winAt`. */
+  | { kind: 'raid'; camp: readonly [number, number]; crates: number; needed: number; firstAt: number; every: number; groupMin: number; groupMax: number };
+
 export interface StageDef {
+  /** The map this stage is played on (its look and layout). Zone stages share the two maps below. */
   id: StageId;
-  /** Seconds into the run when the boss arrives. */
+  /** Zone stages (src/data/zones.ts): the stage's own id like 'meadow-3', its name key, and its theme. */
+  zoneStage?: string;
+  nameKey?: string;
+  theme?: StageTheme;
+  /** Survive until this many seconds to win, with no boss (themes other than boss stages). */
+  winAt?: number;
+  /** Side goal for escort, defend and raid stages. */
+  objective?: ObjectiveDef;
+  /** Every monster's HP and touch damage are multiplied by these (difficulty along a zone's 10 stages). */
+  monsterHpMul?: number;
+  monsterDmgMul?: number;
+  /** HP multiplier for single monster kinds (e.g. wolves are gentler in zone 1). */
+  hpMulBy?: Partial<Record<MonsterId, number>>;
+  dmgMulBy?: Partial<Record<MonsterId, number>>;
+  /** The boss's HP and drawing size multiplied (a tougher, bigger King Slime stands in for bosses that don't exist yet). */
+  bossHpMul?: number;
+  bossScale?: number;
+  /** Seconds into the run when the boss arrives; for stages with `winAt` it is that same time (the progress bar's end). */
   bossAt: number;
+  /** The boss. Stages with `winAt` have none: this is only what the progress bar and banners show. */
   boss: MonsterId;
+  /** true: no boss fight; the run is won by lasting until `winAt` or by the objective. */
+  noBoss?: boolean;
   /** Spawns per second at a given second; values in between are blended. */
   spawnRate: readonly (readonly [seconds: number, perSecond: number])[];
   /** Which monsters spawn, from a given second onward (weights, not percentages). */
@@ -137,6 +173,11 @@ export function stageById(id: unknown): StageDef {
 
 export function stageNameKey(id: StageId): string {
   return `stage.${id}`;
+}
+
+/** The name to show for a run: the zone stage's own name, or the map's. */
+export function stageTitleKey(stage: StageDef): string {
+  return stage.nameKey ?? stageNameKey(stage.id);
 }
 
 /** Monsters that first show up partway through the run, and when (for banners and the progress bar). */

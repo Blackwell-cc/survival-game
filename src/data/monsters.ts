@@ -6,7 +6,9 @@ export type MonsterId =
   | 'mushroom'
   | 'bat'
   | 'wolf'
-  | 'mushroomQueen';
+  | 'mushroomQueen'
+  // Zone 1 (docs/03-stages-monsters.md): bandits. TODO: the archer and the Bandit Chief (art/prompts/19-zone1-bandits-caravan.md) need art and AI first.
+  | 'bandit';
 
 /**
  * Special moves a monster has besides walking at the hero (src/sim/behaviour.ts runs them).
@@ -17,7 +19,9 @@ export type MonsterId =
  */
 export type MonsterAi =
   | { kind: 'bat'; wobble: number; rate: number }
-  | { kind: 'wolf'; range: number; windup: number; lungeSpeed: number; lungeTime: number; recover: number; cooldown: number };
+  | { kind: 'wolf'; range: number; windup: number; lungeSpeed: number; lungeTime: number; recover: number; cooldown: number }
+  /** Bandit: in a raid stage it runs to a crate and flees with it at `fleeSpeed` times its speed (src/sim/objectives.ts); elsewhere it just chases. */
+  | { kind: 'raider'; fleeSpeed: number };
 
 /** A cloud or puddle a monster leaves where it dies. */
 export interface MonsterPuddle {
@@ -77,6 +81,11 @@ export const MONSTERS: Record<MonsterId, MonsterDef> = {
     id: 'wolf', hp: 46, speed: 62, damage: 14, radius: 18, xp: 5, knockResist: 0.3,
     ai: { kind: 'wolf', range: 250, windup: 0.6, lungeSpeed: 400, lungeTime: 0.42, recover: 0.7, cooldown: 3.4 },
     pack: { min: 3, max: 5, spread: 90 },
+  },
+  // ---- zone 1: bandits (a level 1–10 hero). Raiders run for the camp's crates; in other stages they chase like slimes.
+  bandit: {
+    id: 'bandit', hp: 30, speed: 76, damage: 8, radius: 13, xp: 3, knockResist: 0.1,
+    ai: { kind: 'raider', fleeSpeed: 1.25 },
   },
   mushroomQueen: { id: 'mushroomQueen', hp: 9500, speed: 34, damage: 22, radius: 52, xp: 220, knockResist: 1, boss: true },
 };

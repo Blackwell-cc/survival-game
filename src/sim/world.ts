@@ -9,6 +9,7 @@ import { personalPhase, steerEnemy } from './behaviour';
 import { DT } from './constants';
 import { SpatialGrid } from './grid';
 import { ObstacleIndex, buildMap } from './mapgen';
+import { Objective } from './objectives';
 import { MAX_CHAR_LEVEL } from './charLevel';
 import { SLOT_LEVELS, rollChoices, slotsAt, xpToNext } from './progression';
 import { Rng } from './rng';
@@ -61,6 +62,12 @@ export interface RunSummary {
   classId: ClassId;
   /** Every point of EXP picked up this run (goes to the character level after the run). */
   xpCollected: number;
+  /** A lost run: the wagon or farm fell, or too many crates were stolen, instead of the hero's HP running out. */
+  failedBy: 'objective' | null;
+  /** Hero HP left, 0–1 (stars on the zone map). */
+  hpRatio: number;
+  /** Wagon or farm HP left, or crates kept, 0–1; null without an objective. */
+  objectiveRatio: number | null;
 }
 
 /**
@@ -89,6 +96,10 @@ export class World {
   choices: Choice[] = [];
   xpCollected = 0;
   boss: BossBrain | null = null;
+  /** The stage's side goal (wagon, farm or raid), or null on plain survival and boss stages. */
+  readonly objective: Objective | null;
+  /** true once the run was lost to the objective (src/sim/objectives.ts). */
+  private failedByObjective = false;
   spawnRadius: number;
   /** Movement wish from keyboard or joystick, length 0..1. */
   readonly input = { x: 0, y: 0 };
@@ -126,6 +137,7 @@ export class World {
     this.spawnRadius = options.spawnRadius;
     this.arrivals = monsterArrivals(options.stage);
     this.map = buildMap(options.stage.map, options.seed);
+    this.objective = options.stage.objective ? new Objective(options.stage.objective) : null;
     this.blockers = new ObstacleIndex(this.map.obstacles, this.map.half);
     const charLevel = Math.max(1, Math.floor(options.charLevel));
     this.player = {
@@ -158,6 +170,7 @@ export class World {
     this.spawnMonsters();
     if (this.boss) updateBoss(this, this.boss);
     this.moveEnemies();
+    this.updateObjective();
     this.useSkills();
     this.moveProjectiles();
     updateStrikes(this);
@@ -189,7 +202,12 @@ export class World {
 
   summary(): RunSummary {
     const p = this.player;
-    return { won: this.phase === 'won', time: this.time, kills: this.kills, level: p.level, classId: p.classId, xpCollected: this.xpCollected };
+    return {
+      won: this.phase === 'won', time: this.time, kills: this.kills, level: p.level, classId: p.classId, xpCollected: this.xpCollected,
+      failedBy: this.failedByObjective ? 'objective' : null,
+      hpRatio: p.maxHp > 0 ? Math.max(0, Math.min(1, p.hp / p.maxHp)) : 0,
+      objectiveRatio: this.objective ? this.objective.ratio() : null,
+    };
   }
 
   /** Radius of the frost aura around the hero, or 0 without it (the renderer draws it). */
@@ -448,9 +466,13 @@ export class World {
 
   spawnEnemy(id: MonsterId, x: number, y: number, elite = false): Enemy {
     const def = MONSTERS[id];
-    const growth = def.boss ? 1 : 1 + this.stage.hpPerMinute * (this.time / 60);
-    const hp = Math.round(def.hp * growth * (elite ? ELITE.hp : 1));
-    const scale = elite ? ELITE.scale : 1;
+    const stage = this.stage;
+    const growth = def.boss ? 1 : 1 + stage.hpPerMinute * (this.time / 60);
+    // Zone stages (src/data/zones.ts) scale monsters up or down along a zone's ten stages.
+    const hpMul = (stage.monsterHpMul ?? 1) * (stage.hpMulBy?.[id] ?? 1) * (def.boss ? stage.bossHpMul ?? 1 : 1);
+    const dmgMul = (stage.monsterDmgMul ?? 1) * (stage.dmgMulBy?.[id] ?? 1);
+    const hp = Math.round(def.hp * growth * hpMul * (elite ? ELITE.hp : 1));
+    const scale = (elite ? ELITE.scale : 1) * (def.boss ? stage.bossScale ?? 1 : 1);
     const enemyId = this.nextEnemyId++;
     const phase = personalPhase(enemyId);
     const enemy: Enemy = {
@@ -462,13 +484,13 @@ export class World {
       hp, maxHp: hp,
       radius: def.radius * scale,
       speed: def.speed * (elite ? ELITE.speed : 1) * this.rng.range(0.9, 1.1),
-      damage: def.damage * (elite ? ELITE.damage : 1),
+      damage: def.damage * dmgMul * (elite ? ELITE.damage : 1),
       xp: def.xp * (elite ? ELITE.xp : 1),
       knockResist: elite ? Math.max(def.knockResist, ELITE.knockResist) : def.knockResist,
       scale,
       vx: 0, vy: 0, z: 0, flash: 0, slow: 0, slowTime: 0, stunTime: 0,
       // Special moves (src/sim/behaviour.ts): a wolf waits a moment before its first lunge, so a pack doesn't lunge as one.
-      act: 0, actTime: 0, cool: def.ai?.kind === 'wolf' ? 0.6 + phase * 2.4 : 0, dirX: 0, dirY: 0, phase,
+      act: 0, actTime: 0, cool: def.ai?.kind === 'wolf' ? 0.6 + phase * 2.4 : 0, dirX: 0, dirY: 0, phase, goal: -1,
     };
     this.enemies.push(enemy);
     this.enemyCount++;
@@ -588,7 +610,7 @@ export class World {
     while (this.nextArrival < this.arrivals.length && this.arrivals[this.nextArrival].at <= this.time) {
       this.emit({ type: 'monsterArrive', monster: this.arrivals[this.nextArrival++].monster });
     }
-    if (!this.bossSpawned && this.time >= stage.bossAt) this.spawnBoss();
+    if (!this.bossSpawned && !stage.noBoss && this.time >= stage.bossAt) this.spawnBoss();
 
     this.spawnCarry += this.spawnRate() * DT;
     while (this.spawnCarry >= 1) {
@@ -698,16 +720,21 @@ export class World {
         continue;
       }
 
-      const dx = p.x - e.x;
-      const dy = p.y - e.y;
+      // Escort and defend stages: monsters near the wagon or farm go for it instead of the hero (src/sim/objectives.ts).
+      const aim = this.objective?.aimFor(e) ?? null;
+      const dx = (aim ? aim.x : p.x) - e.x;
+      const dy = (aim ? aim.y : p.y) - e.y;
       const dist = Math.hypot(dx, dy) || 1;
-      if (!e.def.boss && dist > this.spawnRadius * 1.8) {
+      const raider = e.def.ai?.kind === 'raider' && this.objective?.def.kind === 'raid';
+      if (!e.def.boss && !aim && !raider && dist > this.spawnRadius * 1.8) {
         this.bringBack(e);
         continue;
       }
-      // Bats, wolves: their own heading and speed (src/sim/behaviour.ts); everyone else walks straight at the hero.
+      // Bats, wolves, raiders: their own heading and speed (src/sim/behaviour.ts); everyone else walks straight at the hero.
       const steer = e.def.ai ? steerEnemy(this, e, dx, dy, dist) : null;
-      const speed = e.speed * (1 - e.slow) * (steer ? steer.speedMul : 1);
+      // Standing on the wagon or farm: stop and chew.
+      const holding = aim !== null && dist < aim.radius + e.radius * 0.5;
+      const speed = e.speed * (1 - e.slow) * (steer ? steer.speedMul : 1) * (holding ? 0.1 : 1);
       let mx = (steer ? steer.dirX : dx / dist) * speed * DT + e.vx * DT;
       let my = (steer ? steer.dirY : dy / dist) * speed * DT + e.vy * DT;
       e.vx *= 0.82;
@@ -993,6 +1020,7 @@ export class World {
       this.phase = 'lost';
       return;
     }
+    if (this.winTimer < 0 && this.stage.winAt !== undefined && this.time >= this.stage.winAt) this.stageCleared();
     if (this.winTimer >= 0) {
       this.winTimer -= DT;
       if (this.winTimer <= 0) this.phase = 'won';
@@ -1017,6 +1045,51 @@ export class World {
       });
     }
     if (this.boss && e === this.boss.enemy) this.bossDown();
+  }
+
+  /** The objective's verdict: a lost wagon, farm or raid ends the run; a delivered wagon wins it. */
+  private updateObjective(): void {
+    const objective = this.objective;
+    if (!objective || this.winTimer >= 0) return;
+    objective.update(this);
+    if (objective.result === 'lost') {
+      this.failedByObjective = true;
+      this.phase = 'lost';
+    } else if (objective.result === 'won') {
+      this.stageCleared();
+    }
+  }
+
+  /** A stage with no boss is won: monsters pop, gems fly to the hero, then the win screen (like bossDown). */
+  private stageCleared(): void {
+    if (this.winTimer >= 0) return;
+    this.winTimer = WIN_DELAY;
+    this.emit({ type: 'stageClear' });
+    this.emit({ type: 'shake', strength: 0.01, duration: 400 });
+    for (const e of this.enemies) {
+      if (!e.alive) continue;
+      e.alive = false;
+      this.enemyCount--;
+      this.emit({ type: 'kill', x: e.x, y: e.y, scale: e.scale, monster: e.def.id });
+    }
+    for (const g of this.pickups) g.pulled = true;
+  }
+
+  /** Takes a monster off the field without a kill (a bandit that got away). */
+  removeEnemy(e: Enemy): void {
+    if (!e.alive) return;
+    e.alive = false;
+    this.enemyCount--;
+  }
+
+  /** A few of the stage's normal monsters appear `dist` px round x, y (objectives keep pressure on the wagon or farm). */
+  spawnMixAround(x: number, y: number, dist: number, count: number): void {
+    for (let i = 0; i < count; i++) {
+      if (this.enemyCount >= this.stage.maxMonsters) return;
+      const angle = this.rng.range(0, Math.PI * 2);
+      const at = this.clearSpot(x + Math.cos(angle) * dist, y + Math.sin(angle) * dist);
+      this.spawnGroup(this.pickMonster(), at.x, at.y);
+    }
   }
 
   private bossDown(): void {

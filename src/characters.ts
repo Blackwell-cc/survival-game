@@ -208,6 +208,11 @@ export function setActiveCharacter(account: string, id: string): void {
   active = { account, id };
 }
 
+/** Who is playing the current run (the account name and the character id), or null without one. */
+export function activeSession(): { account: string; id: string } | null {
+  return active;
+}
+
 /** The active character as saved now (its level may have gone up since the run started), or null. */
 export function activeCharacter(): Character | null {
   if (!active) return null;
