@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 78 ไฟล์ใน 8 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-05 (Asia/Bangkok) · 85 ไฟล์ใน 9 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -16,6 +16,7 @@
 | N5 พื้นแมปต่อกันได้และลวดลายโรย | 14 | 1 | 14 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n5-ground-tiles.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N7 พื้นหลังหน้าแรกยามรุ่งอรุณ | 1 | 1 | 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n7-title-background.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N2 แผนที่โลก | 1 | 2 | 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n2-world-map.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N1a หมู่บ้าน: ตึก ร้าน บอร์ดและน้ำพุ | 7 | 2 | 7 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n1a-hub-buildings.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -26,7 +27,7 @@
 - ขอบเขตทะเบียนครั้งนี้คือ X3/X6/X7/X8/X9 ในแชทนี้ ไม่เปลี่ยนการเลือกอาร์ตชุดก่อนหน้าหรือ Archer ใน PR7
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 78 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 85 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -166,6 +167,20 @@
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
 | [ui_worldmap.png](../art/incoming/ui_worldmap.png) | 320×200 | `9449d9c22674` | พร้อมให้ Claude นำเข้า |
+
+### N1a — หมู่บ้าน: ตึก ร้าน บอร์ดและน้ำพุ
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/n1a-hub-buildings.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [prop_hub_house_red.png](../art/incoming/prop_hub_house_red.png) | 152×160 | `b18232f13cce` | พร้อมให้ Claude นำเข้า |
+| [prop_hub_house_blue.png](../art/incoming/prop_hub_house_blue.png) | 152×160 | `f526968f3b84` | พร้อมให้ Claude นำเข้า |
+| [prop_hub_inn.png](../art/incoming/prop_hub_inn.png) | 206×178 | `e2784e72b990` | พร้อมให้ Claude นำเข้า |
+| [prop_hub_potion_shop.png](../art/incoming/prop_hub_potion_shop.png) | 164×176 | `ae988e823abc` | พร้อมให้ Claude นำเข้า |
+| [prop_hub_smithy.png](../art/incoming/prop_hub_smithy.png) | 214×178 | `89f185f6e310` | พร้อมให้ Claude นำเข้า |
+| [prop_hub_guild_hall.png](../art/incoming/prop_hub_guild_hall.png) | 270×218 | `a1f4c92e56ec` | พร้อมให้ Claude นำเข้า |
+| [prop_hub_gate.png](../art/incoming/prop_hub_gate.png) | 244×214 | `2dca58d0e0b4` | พร้อมให้ Claude นำเข้า |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 
