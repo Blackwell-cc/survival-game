@@ -7,7 +7,9 @@ import { MAX_SKILL_LEVEL, skillNameKey, type SkillId } from '../data/skills';
 import { SLIME_FIELD } from '../data/stages';
 import { t } from '../i18n';
 import { DECOR_LOOK, PROP_ORIGIN_Y, SHEET_ORIGIN_Y, WINDMILL_HUB, itemTexture, type SpriteKey } from '../render/assets';
+import { playBossIntro } from '../render/bossIntro';
 import { RunHud, type CharGain } from '../render/hud';
+import { kitScale } from '../render/uikit';
 import { CLASS_LOOK, ELITE_TINT, MONSTER_LOOK, SKILL_SOUND, type HeroLook } from '../render/looks';
 import { duckMusic, playMusic, stopMusic } from '../render/music';
 import * as sfx from '../render/sfx';
@@ -257,6 +259,12 @@ export class RunScene extends Phaser.Scene {
 
   private inWorld<T extends Phaser.GameObjects.GameObject>(object: T): T {
     this.worldLayer.add(object);
+    return object;
+  }
+
+  /** Screen-space objects (drawn by the HUD camera only, like RunHud's). */
+  private inHud<T extends Phaser.GameObjects.GameObject>(object: T): T {
+    this.cameras.main.ignore(object);
     return object;
   }
 
@@ -531,12 +539,19 @@ export class RunScene extends Phaser.Scene {
         case 'impact':
           sfx.play(event.big ? 'slam' : 'boom');
           break;
-        case 'bossSpawn':
-          this.hud.showBanner(t('banner.boss', { name: t(monsterNameKey('kingSlime')) }), COLOR.danger);
+        case 'bossSpawn': {
+          const bossId = this.world.boss?.enemy.def.id ?? 'kingSlime';
+          const { width, height } = this.scale;
+          playBossIntro(this, (object) => this.inHud(object), kitScale(Math.min(width, height)), {
+            label: t('bossIntro.label'),
+            name: t(monsterNameKey(bossId)),
+            portrait: { key: MONSTER_LOOK[bossId].key, frame: 0 },
+          });
           this.cameras.main.shake(600, 0.006);
           sfx.play('boss');
           playMusic('boss');
           break;
+        }
         case 'swarm':
           this.hud.showBanner(t('banner.swarm'), COLOR.danger);
           sfx.play('alarm');

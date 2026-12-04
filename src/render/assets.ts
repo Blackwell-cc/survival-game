@@ -2,6 +2,7 @@ import type { ItemId } from '../data/items';
 import type { DecorKind } from '../data/maps';
 import { PASSIVE_IDS, type PassiveId } from '../data/passives';
 import { SKILLS, type SkillId } from '../data/skills';
+import { PENDING_SKILL_ICONS } from './pendingSkillIcons';
 
 /**
  * Every sprite the game loads, by texture key. The files are made by `npm run art`
@@ -104,7 +105,8 @@ export type MonsterSheetKey = keyof typeof MONSTER_SHEETS;
  * Painted skill icons (frame included), shrunk smoothly by `npm run art`. Unlike the pixel sprites they
  * are drawn with smooth filtering, so they look clean at any HUD size. Texture key = 'icon-' + skill id.
  */
-export const SKILL_ICON_IDS = Object.keys(SKILLS) as SkillId[];
+/** Skills with a painted icon file; the others get a code-drawn stand-in (src/render/pendingSkillIcons.ts). */
+export const SKILL_ICON_IDS = (Object.keys(SKILLS) as SkillId[]).filter((id) => !PENDING_SKILL_ICONS.includes(id));
 
 export function skillIconKey(id: SkillId): string {
   return `icon-${id}`;

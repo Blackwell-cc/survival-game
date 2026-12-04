@@ -118,7 +118,7 @@ function draw(role,frame){
   poly([[23,16],[24,11],[28,9],[35,9],[39,13],[40,18],[37,20],[36,15],[31,14],[27,17],[26,26],[22,26]],5);line(25,13,28,10,6);rect(23,18,2,17,6);
   poly([[27,22],[30,25],[34,25],[38,22],[38,29],[35,35],[32,38],[28,33]],5);line(30,27,31,34,6);rect(34,27,1,6,6);
   poly([[26,35-b],[29,37-b],[35,35-b],[38,49],[35,51],[23,50]],8);rect(29,38-b,3,11,9);rect(24,47,13,2,7);
-  line(44,19,44,54,0,3);line(45,20,45,54,14);line(44,18,48,18,14,1);rect(43,34-b,4,4,1);rect(44,34-b,2,2,2);
+  line(44,19,44,52,0,3);line(45,20,45,54,14);line(44,18,48,18,14,1);rect(43,34-b,4,4,1);rect(44,34-b,2,2,2);
  }
  if(role==='innkeeper'){
   // Bun sits behind the hair crown, still within the 46px body envelope.
@@ -142,7 +142,7 @@ for(const[role,file,label]of specs.slice(0,limit)){
  assets.push({file,size:[128,64],cell:64,frames:info,colors:colors.size,role,label});framesByRole.push(frames);
 }
 const preview=new Pix(768,Math.ceil(limit/2)*168+36);preview.rect(0,0,preview.w,preview.h,'#4a8c3a');
-const tiny={A:'010101111101101',B:'110101110101110',C:'111100100100111',D:'110101101101110',E:'111100110100111',F:'111100110100100',G:'111100101101111',H:'101101111101101',I:'111010010010111',K:'101101110101101',L:'100100100100111',M:'101111111101101',N:'101111111111101',O:'111101101101111',P:'110101110100100',R:'110101110101101',S:'111100111001111',T:'111010010010010',U:'101101101101111',V:'101101101101010',Y:'101101010010010'};
+const tiny={A:'010101111101101',B:'110101110101110',C:'111100100100111',D:'110101101101110',E:'111100110100111',F:'111100110100100',G:'111100101101111',H:'101101111101101',I:'111010010010111',K:'101101110101101',L:'100100100100111',M:'101111111101101',N:'101111111111101',O:'111101101101111',P:'110101110100100',R:'110101110101101',S:'111100111001111',T:'111010010010010',U:'101101101101111',V:'101101101101010',W:'101101111111101',Y:'101101010010010'};
 function text(s,x,y){for(const ch of s.toUpperCase()){const bits=tiny[ch];if(bits)for(let j=0;j<5;j++)for(let i=0;i<3;i++)if(bits[j*3+i]==='1')preview.rect(x+i*2,y+j*2,2,2,'#fff0cd');x+=8;}}
 function blitScaled(dst,p,dx,dy,n){for(let y=0;y<p.h*n;y++)for(let x=0;x<p.w*n;x++){const c=p.get(Math.floor(x/n),Math.floor(y/n));if(c[3])dst.set(dx+x,dy+y,c);}}
 for(let i=0;i<limit;i++){const x=16+(i%2)*384,y=28+Math.floor(i/2)*168;text(specs[i][2],x,y-14);for(let f=0;f<2;f++)blitScaled(preview,framesByRole[i][f],x+f*140,y,2);for(let xx=x;xx<x+268;xx++)if(xx%6<3)preview.set(xx,y+110,rgb('#85ad72'));blitScaled(preview,framesByRole[i][0],x+292,y+36,1);}
