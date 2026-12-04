@@ -349,6 +349,21 @@
   font-size: 17px;
   line-height: 1.55;
 }
+/* NPC portrait (N14): a pixel bust in a framed square on the left; the text flows beside it. */
+.hub-dialog-portrait {
+  float: left;
+  width: clamp(88px, 18vw, 132px);
+  height: clamp(88px, 18vw, 132px);
+  margin: 2px 16px 8px 0;
+  padding: 4px;
+  border: 3px solid var(--edge);
+  border-radius: 12px;
+  background: radial-gradient(circle at 40% 35%, #fff6dc, #e9d3a6);
+  image-rendering: pixelated;
+}
+.hub-dialog.has-portrait .hub-dialog-actions {
+  clear: both;
+}
 .hub-dialog-actions {
   display: flex;
   flex-wrap: wrap;
