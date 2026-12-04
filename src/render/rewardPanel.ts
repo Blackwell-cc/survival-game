@@ -140,12 +140,15 @@ export function buildRewardBlock(host: RewardHost, cx: number, y0: number, inner
   // The chest of a boss stage waits in the same space the slots will take.
   const chest = opts.won && table.boss;
   let hint: Phaser.GameObjects.Text | null = null;
+  // Codex's chest is 64 px, the stand-in gold chest 48 px: drawn at a whole multiple of its own size.
+  const chestArt = hasArt(REWARD_CHEST.closed) && hasArt(REWARD_CHEST.open);
+  const chestBase = chestArt ? 64 : 48;
   let chestScale = 1;
   let areaH = gridH;
   if (chest) {
     hint = text(0, 0, t('reward.tapChest'), small, COLOR.accent, '600');
-    chestScale = opts.maxH - reserved - hint.height - 8 >= 96 ? 2 : 1;
-    areaH = Math.max(gridH, 48 * chestScale + hint.height + 8);
+    chestScale = opts.maxH - reserved - hint.height - 8 >= chestBase * 2 ? 2 : 1;
+    areaH = Math.max(gridH, chestBase * chestScale + hint.height + 8);
   }
   const gridTop = top + (areaH - gridH) / 2;
   caption.setY(top + areaH + 4);
@@ -237,9 +240,9 @@ export function buildRewardBlock(host: RewardHost, cx: number, y0: number, inner
     reveal(250);
     return y0 + reserved + areaH + 4;
   }
-  const chestKey = hasArt(REWARD_CHEST.closed) ? REWARD_CHEST.closed : 'chestGold';
-  const openKey = hasArt(REWARD_CHEST.open) ? REWARD_CHEST.open : 'chestGoldOpen';
-  const chestSize = 48 * chestScale;
+  const chestKey = chestArt ? REWARD_CHEST.closed : 'chestGold';
+  const openKey = chestArt ? REWARD_CHEST.open : 'chestGoldOpen';
+  const chestSize = chestBase * chestScale;
   const chestY = top + (areaH - hint.height - 8) / 2;
   hint.setY(top + areaH - hint.height);
   const shine = scene.add.graphics();

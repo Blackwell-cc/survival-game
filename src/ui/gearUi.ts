@@ -27,7 +27,7 @@ import {
 import { RARITY_LOOK } from '../data/rarityLook';
 import { SETS, setNameKey, type SetId } from '../data/sets';
 import { t } from '../i18n';
-import { gearIconFile, hasArt } from '../render/optionalArt';
+import { SLOT_SHADOW, gearIconFile, hasArt } from '../render/optionalArt';
 import { wornItems } from '../sim/bag';
 import { itemStats, mainStats, reqLevel, sellValue, setProgress, wearProblem, type GearItem } from '../sim/gear';
 import { h, iconEl } from './dom';
@@ -142,7 +142,15 @@ export function itemCell(item: GearItem, tip: Tooltip | null, opts: CellOpts = {
 
 /** An empty equipment slot. */
 export function emptySlot(slot: string, label: string, note?: string): HTMLElement {
-  return h('div', { class: 'gp-cell empty', 'data-slot': slot }, h('span', { class: 'gp-slot-name' }, label), note ? h('span', { class: 'gp-slot-note' }, note) : null);
+  // Codex's shadow of the item that goes here (N9) once it exists; the dashed frame and the label under it work without.
+  const shadow = SLOT_SHADOW[slot as keyof typeof SLOT_SHADOW];
+  return h(
+    'div',
+    { class: 'gp-cell empty', 'data-slot': slot },
+    shadow && hasArt(shadow) ? h('img', { class: 'gp-shadow', src: iconUrl(shadow), alt: '', draggable: 'false' }) : null,
+    h('span', { class: 'gp-slot-name' }, label),
+    note ? h('span', { class: 'gp-slot-note' }, note) : null,
+  );
 }
 
 // ---------------------------------------------------------------- tooltip
