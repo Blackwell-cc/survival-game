@@ -360,6 +360,7 @@ export class RunHud {
   }
 
   private bigBanner: Phaser.GameObjects.Text | null = null;
+  private smallBanner: Phaser.GameObjects.Text | null = null;
 
   /**
    * Arrows at the screen edge pointing to chests that are off screen, each with a small chest picture.
@@ -421,15 +422,14 @@ export class RunHud {
       .setDepth(DEPTH.banner)
       .setScale(0.6)
       .setAlpha(0);
-    if (!small) {
-      // A new big message pushes the old one away instead of printing on top of it.
-      const old = this.bigBanner;
-      if (old?.active) {
-        this.scene.tweens.killTweensOf(old);
-        this.scene.tweens.add({ targets: old, alpha: 0, y: old.y - size, duration: 160, onComplete: () => old.destroy() });
-      }
-      this.bigBanner = banner;
+    // A new message pushes the old one of the same size away instead of printing on top of it.
+    const old = small ? this.smallBanner : this.bigBanner;
+    if (old?.active) {
+      this.scene.tweens.killTweensOf(old);
+      this.scene.tweens.add({ targets: old, alpha: 0, y: old.y - size, duration: 160, onComplete: () => old.destroy() });
     }
+    if (small) this.smallBanner = banner;
+    else this.bigBanner = banner;
     this.scene.tweens.add({ targets: banner, scale: 1, alpha: 1, duration: 220, ease: 'Back.easeOut' });
     this.scene.tweens.add({
       targets: banner,

@@ -1,0 +1,368 @@
+{
+  "date": "2026-12-05",
+  "task": "N13",
+  "complete": true,
+  "method": "Original built-in image_gen forest guide; native pixel refinement, monotone vertical placement, local moss quiet cores, cream route, exact pixel stage symbols",
+  "source": "art/source/22-zone-map-mushroom.mjs",
+  "assets": [
+    {
+      "file": "ui_zonemap_mushroom.png",
+      "grid": [
+        320,
+        200
+      ],
+      "scale": 3,
+      "output": [
+        960,
+        600
+      ],
+      "colors": 32,
+      "bounds": [
+        0,
+        0,
+        319,
+        199
+      ],
+      "alpha": "binary",
+      "sha256": "fbdad3fb3a914153b68ffe7e3e3a01308813b21a37d668cba56e92529d0812e6"
+    },
+    {
+      "file": "icon_stage_mushroom.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 7,
+      "bounds": [
+        5,
+        6,
+        26,
+        25
+      ],
+      "alpha": "binary",
+      "sha256": "f71ca55e67a2944090f057441534da93888993cd6860d0d1cc1fb31db53f3f74"
+    },
+    {
+      "file": "icon_stage_bat.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 8,
+      "bounds": [
+        5,
+        8,
+        25,
+        23
+      ],
+      "alpha": "binary",
+      "sha256": "96e0e0a32b78cc76d873279edd7e313f9d8d0013807690fe6bd56f0d2417670a"
+    },
+    {
+      "file": "icon_stage_queen.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 11,
+      "bounds": [
+        5,
+        5,
+        26,
+        25
+      ],
+      "alpha": "binary",
+      "sha256": "a307142848193486e8c8f4ec23e029b4b65f51606a4972a5fc2c005ddc442d23"
+    }
+  ],
+  "stages": [
+    {
+      "id": 1,
+      "point": [
+        40,
+        170
+      ],
+      "theme": "mushroom",
+      "groundColor": [
+        118,
+        168,
+        77
+      ],
+      "clearRadius": 12,
+      "nodeSize": 24
+    },
+    {
+      "id": 2,
+      "point": [
+        92,
+        150
+      ],
+      "theme": "bat",
+      "groundColor": [
+        103,
+        156,
+        75
+      ],
+      "clearRadius": 12,
+      "nodeSize": 24
+    },
+    {
+      "id": 3,
+      "point": [
+        140,
+        172
+      ],
+      "theme": "escort",
+      "groundColor": [
+        185,
+        199,
+        38
+      ],
+      "clearRadius": 12,
+      "nodeSize": 24
+    },
+    {
+      "id": 4,
+      "point": [
+        186,
+        146
+      ],
+      "theme": "defend",
+      "groundColor": [
+        118,
+        168,
+        76
+      ],
+      "clearRadius": 12,
+      "nodeSize": 24
+    },
+    {
+      "id": 5,
+      "point": [
+        236,
+        168
+      ],
+      "theme": "wolves",
+      "boss": true,
+      "groundColor": [
+        101,
+        154,
+        74
+      ],
+      "clearRadius": 12,
+      "nodeSize": 32
+    },
+    {
+      "id": 6,
+      "point": [
+        276,
+        126
+      ],
+      "theme": "wolves",
+      "groundColor": [
+        104,
+        156,
+        75
+      ],
+      "clearRadius": 12,
+      "nodeSize": 24
+    },
+    {
+      "id": 7,
+      "point": [
+        226,
+        98
+      ],
+      "theme": "survive",
+      "groundColor": [
+        117,
+        169,
+        75
+      ],
+      "clearRadius": 12,
+      "nodeSize": 24
+    },
+    {
+      "id": 8,
+      "point": [
+        170,
+        80
+      ],
+      "theme": "escort",
+      "groundColor": [
+        116,
+        167,
+        76
+      ],
+      "clearRadius": 12,
+      "nodeSize": 24
+    },
+    {
+      "id": 9,
+      "point": [
+        112,
+        58
+      ],
+      "theme": "mushroom",
+      "groundColor": [
+        81,
+        155,
+        134
+      ],
+      "clearRadius": 12,
+      "nodeSize": 24
+    },
+    {
+      "id": 10,
+      "point": [
+        186,
+        30
+      ],
+      "theme": "queen",
+      "boss": true,
+      "groundColor": [
+        117,
+        167,
+        76
+      ],
+      "clearRadius": 12,
+      "nodeSize": 32
+    }
+  ],
+  "landmarks": [
+    {
+      "stage": 1,
+      "feature": "Mossy entrance arch and small walking mushrooms"
+    },
+    {
+      "stage": 2,
+      "feature": "Mossy rock cave and purple bats"
+    },
+    {
+      "stage": 3,
+      "feature": "Fallen log bridge and canvas merchant cart"
+    },
+    {
+      "stage": 4,
+      "feature": "Glowing teal fairy ring"
+    },
+    {
+      "stage": 5,
+      "feature": "Root-covered wolf den with amber eyes and paw print"
+    },
+    {
+      "stage": 6,
+      "feature": "Glowing pond with lily pads and reeds"
+    },
+    {
+      "stage": 7,
+      "feature": "Ruined woodcutter hut with roof hole"
+    },
+    {
+      "stage": 8,
+      "feature": "Hollow tree with lanterns and route waypoint [135,83]"
+    },
+    {
+      "stage": 9,
+      "feature": "Dark forest with glowing eyes"
+    },
+    {
+      "stage": 10,
+      "feature": "Grand crowned mushroom palace, largest architecture"
+    }
+  ],
+  "nativePawPrint": {
+    "center": [
+      211,
+      164
+    ],
+    "method": "Original native pixels using the existing 32 map colors"
+  },
+  "guide": {
+    "file": "art/source/n13-zone-mushroom-guide.png",
+    "sha256": "332a20945dc7d579186d7cb961a15a007e7b5c5c85c51125b60809a12e047f09",
+    "prompt": "art/source/n13-zone-mushroom-guide.json"
+  },
+  "protectedAssets": [
+    {
+      "file": "art/incoming/ui_zonemap_meadow.png",
+      "sha256": "f5faf4b01f82ffd0aa87b85475769f94ce83a2df8f634f45b8ebd1394509145f"
+    },
+    {
+      "file": "art/incoming/ui_stage_node.png",
+      "sha256": "4a738de6a5ea60bff8ac0afeb5f4d01de03a1cb6ab3f648a4d96ed4a5b341c0b"
+    },
+    {
+      "file": "art/incoming/ui_stage_node_boss.png",
+      "sha256": "772440651633034a221f0438044b443c03f15214ba91e6732cbdaa28c2439875"
+    },
+    {
+      "file": "art/incoming/icon_stage_survive.png",
+      "sha256": "6ca48a725e585028d23010aeee642aa9d93721d3cf7d09f4e92b59787a514540"
+    },
+    {
+      "file": "art/incoming/icon_stage_escort.png",
+      "sha256": "d2e28a1ef158157af5030c58b4b241ca66a0e6945d9f3cc28470e7fbd8d90078"
+    },
+    {
+      "file": "art/incoming/icon_stage_raid.png",
+      "sha256": "fd5afd2a6f94a736d7303d4ea9f33d5e492b4fbb37d04179b4d480ca22bfef71"
+    },
+    {
+      "file": "art/incoming/icon_stage_wolves.png",
+      "sha256": "bf04efb3e36ae4bac2e219f90ecbee068a7d8306fa2a61ace7606cbf80610ec3"
+    },
+    {
+      "file": "art/incoming/icon_stage_defend.png",
+      "sha256": "1f2184b7b60f693ae97f7a0364d7078752b1a79f2118aca5ea95cdf9c0a74c1b"
+    },
+    {
+      "file": "art/incoming/icon_stage_slime.png",
+      "sha256": "6ab55ea935bfe4d067b5bc74e3758556c24db8d4dec48bd440de33867fa300a9"
+    },
+    {
+      "file": "art/incoming/icon_stage_boss.png",
+      "sha256": "7df5150b393e81128cdda74094cfded61e71556bd8fed2301470372ab811f124"
+    },
+    {
+      "file": "art/incoming/icon_stage_locked.png",
+      "sha256": "c9fc6731dcc3822c4b36749fbb9ffcc0ba4bc90637c981a83793cb5474bfbbb6"
+    },
+    {
+      "file": "art/incoming/icon_stage_cleared.png",
+      "sha256": "057edc96e8c3010c7ca464b67afc5ff5a305c79c8a84fe94a33e004fe10083e3"
+    },
+    {
+      "file": "art/source/17-zone-map-meadow.mjs",
+      "sha256": "985bb449765ef792c7c4e19cf7ea3c62228cc57851acb7a30031f8ed3c5cd71c"
+    }
+  ],
+  "preview": {
+    "file": "docs/art-previews/n13-zone-mushroom.png",
+    "mapAt": [
+      12,
+      16
+    ],
+    "map2xAt": [
+      348,
+      16
+    ],
+    "overlayOnly": true
+  },
+  "limitations": []
+}

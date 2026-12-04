@@ -10,12 +10,16 @@ import type { SoundId } from './sfx';
 export interface HeroLook {
   idle: SheetKey;
   run: SheetKey;
+  /** Plays once when the hero uses a skill (Codex N6). */
+  attack: SheetKey;
+  /** Shown for a moment when the hero is hit (Codex N6). */
+  hurt: SheetKey;
   tint: number | null;
 }
 
 export const CLASS_LOOK: Record<ClassId, HeroLook> = {
-  warrior: { idle: 'heroWarriorIdle', run: 'heroWarriorRun', tint: null },
-  mage: { idle: 'heroMageIdle', run: 'heroMageRun', tint: null },
+  warrior: { idle: 'heroWarriorIdle', run: 'heroWarriorRun', attack: 'heroWarriorAttack', hurt: 'heroWarriorHurt', tint: null },
+  mage: { idle: 'heroMageIdle', run: 'heroMageRun', attack: 'heroMageAttack', hurt: 'heroMageHurt', tint: null },
 };
 
 /**

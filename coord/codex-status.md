@@ -48,3 +48,8 @@
 - 2026-12-05 04:32 · N1b · เสร็จ · commit 7de8ca8 · แก้จุดติดแล้ว: รวมe4a1ee1ของClaude ตรวจใหม่11/11ขนาดตรง wallpost14x56จากx16 ภาพดิบเดิมไม่เปลี่ยน ไม่มีblockerค้าง
 - 2026-12-05 04:32 · N12 · เสร็จ · commit fe7b628 · ไฟล์: icon_skill_blade_orbit/sky_blades/ice_lance/thunder_storm source/prompts preview/manifest/notes · painted1254square→96smooth4/4 preview60/120+32review12สี มุมใสภายในalpha247–253ตามX2 ไม่มีช่องโหว่ ไม่มีoffspecอื่นที่ทราบ
 - 2026-12-05 04:32 · N13 · เริ่ม · แผนที่โซน2ป่าเห็ด+สัญลักษณ์3อัน ผู้ช่วยแยกไฟล์
+
+- 2026-12-05 04:39 · N10 · เสร็จ · commit 3af49b4 · รอบQAแก้mon_bandit_move_2f/boss_bandit_chief_move_2fก้าว2สลับขารับน้ำหนักจริง; เฟรมแรก/หัวลำตัว/อีก4PNGhashเดิม palette16/24 baseline56/154 COPY2/2ผ่าน ไม่มีข้อจำกัดเพิ่ม
+- 2026-12-05 04:39 · N6 · เสร็จ · commit e8b9cb8 · ไฟล์: hero_warrior/mage_default_attack_3f และhurt_1f source PNG/GIFpreview manifest/notes · COPY4/4 แถวเท้า54ครบ8เฟรม หัวเดิมไม่rescale/ไม่repaint crystalflashชัด ไม่มีoffspecที่ทราบ ยังไม่ยืนยันเข้าเกม
+
+- 2026-12-05 04:43 · N13 · เสร็จ · commit e7019c1 · ไฟล์: ui_zonemap_mushroom, icon_stage_mushroom/bat/queen source/guide preview/manifest/notes · pipeline4/4 exact320x200x3และ32x32x32 map32สี symbols7/8/11สี วงโล่ง12pxครบ10จุด N8เดิมhashไม่เปลี่ยน ไม่มีoffspecที่ทราบ ยังไม่ยืนยันเข้าเกม

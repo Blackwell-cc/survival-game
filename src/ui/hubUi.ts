@@ -52,6 +52,23 @@ const ACTIONS: Record<HubSpotId, Action[]> = {
 const TIP_COUNT = 4;
 const SAMPLE_QUESTS = ['hub.quest.slimes', 'hub.quest.king', 'hub.quest.gems'];
 
+/** Codex's NPC portraits (art/prompts/23-npc-portraits.md, N14), shown in the talk box once the file exists. */
+const PORTRAITS: Partial<Record<HubSpotId, string>> = {
+  guard: 'portrait_npc_guard',
+  potion: 'portrait_npc_apothecary',
+  trainer: 'portrait_npc_trainer',
+  smith: 'portrait_npc_blacksmith',
+  wardrobe: 'portrait_npc_stylist',
+  merchant: 'portrait_npc_merchant',
+  elder: 'portrait_npc_elder',
+  inn: 'portrait_npc_innkeeper',
+};
+
+function npcPortrait(id: HubSpotId): string | null {
+  const file = PORTRAITS[id];
+  return file && __PUBLIC_ASSETS__.includes(`${file}.png`) ? `assets/${file}.png` : null;
+}
+
 export class HubUi {
   private readonly root: HTMLDivElement;
   private readonly prompt: HTMLButtonElement;
@@ -223,10 +240,12 @@ export class HubUi {
         t(action.key),
       );
     });
+    const portrait = npcPortrait(id);
     this.show(
       h(
         'div',
-        { class: 'hub-dialog', role: 'dialog' },
+        { class: portrait ? 'hub-dialog has-portrait' : 'hub-dialog', role: 'dialog' },
+        portrait ? h('img', { class: 'hub-dialog-portrait', src: portrait, alt: '' }) : null,
         h('div', { class: 'hub-dialog-head' }, h('span', { class: 'hub-dialog-name' }, t(`hub.npc.${id}.role`)), h('span', { class: 'hub-dialog-place' }, t(`hub.npc.${id}.place`))),
         textEl,
         ...body,
