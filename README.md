@@ -39,6 +39,7 @@ npm run dev
 | [docs/05-tech.md](docs/05-tech.md) | เครื่องมือ สถาปัตยกรรม คำสั่ง |
 | [docs/06-items-economy.md](docs/06-items-economy.md) | ของสวมใส่ ดรอป ตีบวก ตลาดกลาง |
 | [docs/tasks.md](docs/tasks.md) | รายการงาน ใครทำอะไร |
+| [docs/art-registry.md](docs/art-registry.md) | ทะเบียนภาพชุดปัจจุบัน ไฟล์ที่เลือก เวอร์ชันล่าสุด และสถานะนำเข้าเกม |
 
 ## ทำงานร่วมกับ AI
 - **Codex:** เปิดโฟลเดอร์นี้ใน Codex แล้วมันจะอ่าน `AGENTS.md` เอง งานแรกของ Codex คือ `art/prompts/01-art-test.md`

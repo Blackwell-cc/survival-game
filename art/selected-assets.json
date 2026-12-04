@@ -1,0 +1,1495 @@
+{
+  "schemaVersion": 1,
+  "project": "UP Class Online",
+  "updatedOn": "2026-12-05",
+  "timezone": "Asia/Bangkok",
+  "canonicalRoot": "art/incoming",
+  "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
+  "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
+  "totalSelectedFiles": 62,
+  "tasks": [
+    {
+      "id": "X3",
+      "title": "ไอคอนความสามารถติดตัวและของในรอบ",
+      "phase": 1,
+      "count": 11,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/8",
+      "initialDeliveryCommit": "15bdfc49e79055584046257a1ba2a45c33e8769e",
+      "preview": "docs/art-previews/x3-passive-item-icons.png",
+      "notes": "docs/art-previews/x3-notes.md",
+      "usageCounts": {
+        "integrated-user-reported": 8,
+        "pending-c4": 3
+      }
+    },
+    {
+      "id": "X6",
+      "title": "แผ่นเฟรมสไลม์และราชาสไลม์",
+      "phase": 1,
+      "count": 4,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/12",
+      "initialDeliveryCommit": "e84381ddbe4c9d63e467dbfc0f299b8977af52da",
+      "preview": "docs/art-previews/x6-slime-monster-frames.png",
+      "animation": "docs/art-previews/x6-slime-animation.gif",
+      "notes": "docs/art-previews/x6-slime-monster-frames.md",
+      "usageCounts": {
+        "ready-to-integrate": 4
+      }
+    },
+    {
+      "id": "X7",
+      "title": "โลโก้และตราประจำคลาส",
+      "phase": 1,
+      "count": 7,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/11",
+      "initialDeliveryCommit": "3d6c044b2a00a0d0539a77b807ff83d81b912fdd",
+      "preview": "docs/art-previews/x7-logo-emblems.png",
+      "notes": "docs/art-previews/x7-logo-emblems.md",
+      "usageCounts": {
+        "ready-to-integrate": 7
+      }
+    },
+    {
+      "id": "X8",
+      "title": "ไอคอนของสวมใส่ วัตถุดิบ และเหรียญ",
+      "phase": 2,
+      "count": 24,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/10",
+      "initialDeliveryCommit": "19f8e33b8d899d2d1942401a52b347c5b663c0ad",
+      "preview": "docs/art-previews/x8-gear-material-icons.png",
+      "notes": "docs/art-previews/x8-gear-material-icons.md",
+      "usageCounts": {
+        "deferred-phase-2": 24
+      }
+    },
+    {
+      "id": "X9",
+      "title": "ชุดชิ้นส่วน UI kit",
+      "phase": 1,
+      "count": 16,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/9",
+      "initialDeliveryCommit": "1c400208e252da2024d9a8e49a71230878823409",
+      "preview": "docs/art-previews/x9-ui-kit.png",
+      "notes": "docs/art-previews/x9-ui-kit.md",
+      "usageCounts": {
+        "pending-c11": 16
+      }
+    }
+  ],
+  "assets": [
+    {
+      "task": "X3",
+      "file": "art/incoming/icon_passive_vitality.png",
+      "sha256": "fc150dd9b41e138312eb3c3ba6f429c205298b92c8f6fd9b22eca3d415728970",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "raw-pixel-art",
+      "conversionArgs": [
+        "--colors=12"
+      ],
+      "runtimeTarget": "public/assets/icon_passive_vitality.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-user-reported",
+        "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดเลเวลอัปแล้ว",
+        "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
+      }
+    },
+    {
+      "task": "X3",
+      "file": "art/incoming/icon_passive_swift.png",
+      "sha256": "9f703c3e36a804aa26ed7d96baa7aefb281f907fd693d06c0d68295ac2b124d0",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "raw-pixel-art",
+      "conversionArgs": [
+        "--colors=12"
+      ],
+      "runtimeTarget": "public/assets/icon_passive_swift.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-user-reported",
+        "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดเลเวลอัปแล้ว",
+        "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
+      }
+    },
+    {
+      "task": "X3",
+      "file": "art/incoming/icon_passive_power.png",
+      "sha256": "dc2be94cdbe886191154550bbf7ae8f2912b8e6e551c137a13abeeeb1ab9984c",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "raw-pixel-art",
+      "conversionArgs": [
+        "--colors=12"
+      ],
+      "runtimeTarget": "public/assets/icon_passive_power.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-user-reported",
+        "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดเลเวลอัปแล้ว",
+        "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
+      }
+    },
+    {
+      "task": "X3",
+      "file": "art/incoming/icon_passive_haste.png",
+      "sha256": "46c40754cdb983a6b3d1ed7a6e42b38e07b28628a76ce5a4e5dcc49b7a25d62f",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "raw-pixel-art",
+      "conversionArgs": [
+        "--colors=12"
+      ],
+      "runtimeTarget": "public/assets/icon_passive_haste.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-user-reported",
+        "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดเลเวลอัปแล้ว",
+        "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
+      }
+    },
+    {
+      "task": "X3",
+      "file": "art/incoming/icon_passive_reach.png",
+      "sha256": "bf0bdc992b4d95dd8be48ac17c4e6be00844d3f385ab06baf2d925ece49c84bd",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "raw-pixel-art",
+      "conversionArgs": [
+        "--colors=12"
+      ],
+      "runtimeTarget": "public/assets/icon_passive_reach.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-user-reported",
+        "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดเลเวลอัปแล้ว",
+        "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
+      }
+    },
+    {
+      "task": "X3",
+      "file": "art/incoming/icon_passive_magnet.png",
+      "sha256": "d74631fa93d2f1b6a599c5433cf89956af7ce73913c064cf3bcfcea0c42d9872",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "raw-pixel-art",
+      "conversionArgs": [
+        "--colors=12"
+      ],
+      "runtimeTarget": "public/assets/icon_passive_magnet.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-user-reported",
+        "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดเลเวลอัปแล้ว",
+        "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
+      }
+    },
+    {
+      "task": "X3",
+      "file": "art/incoming/icon_passive_regen.png",
+      "sha256": "990ffb51fe500ff7e687dd19de12f92ffcfefc00d98ab316a83d6130b66e3da9",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "raw-pixel-art",
+      "conversionArgs": [
+        "--colors=12"
+      ],
+      "runtimeTarget": "public/assets/icon_passive_regen.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-user-reported",
+        "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดเลเวลอัปแล้ว",
+        "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
+      }
+    },
+    {
+      "task": "X3",
+      "file": "art/incoming/icon_item_potion.png",
+      "sha256": "051da738e0ed161ffe649ac977476874229c94f3774160a8bcd10f4294ad6ef6",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "raw-pixel-art",
+      "conversionArgs": [
+        "--colors=12"
+      ],
+      "runtimeTarget": "public/assets/icon_item_potion.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-user-reported",
+        "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดฟื้นเลือดแล้ว",
+        "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
+      }
+    },
+    {
+      "task": "X3",
+      "file": "art/incoming/icon_item_bomb.png",
+      "sha256": "1a4abbe5ac2a539551d50474e708a5c8d76914a377e4d0f754b1f9b3d7e7de25",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "raw-pixel-art",
+      "conversionArgs": [
+        "--colors=12"
+      ],
+      "runtimeTarget": "public/assets/icon_item_bomb.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "pending-c4",
+        "description": "รอ C4: ของที่ตกจากลัง/หีบ ยังไม่ยืนยันว่าเกมบน GitHub โหลดภาพแล้ว"
+      }
+    },
+    {
+      "task": "X3",
+      "file": "art/incoming/icon_item_big_gem.png",
+      "sha256": "ba4a56d32f625e353e727f29b12d885b40a7beca2658a1a84b3544b4d1a16d0d",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "raw-pixel-art",
+      "conversionArgs": [
+        "--colors=12"
+      ],
+      "runtimeTarget": "public/assets/icon_item_big_gem.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "pending-c4",
+        "description": "รอ C4: ของที่ตกจากลัง/หีบ ยังไม่ยืนยันว่าเกมบน GitHub โหลดภาพแล้ว"
+      }
+    },
+    {
+      "task": "X3",
+      "file": "art/incoming/icon_item_bread.png",
+      "sha256": "1d243acdae11f690fa0f230689f19674d6a931a8b4bb345675f8567a9da2905a",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "raw-pixel-art",
+      "conversionArgs": [
+        "--colors=12"
+      ],
+      "runtimeTarget": "public/assets/icon_item_bread.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "pending-c4",
+        "description": "รอ C4: ของที่ตกจากลัง/หีบ ยังไม่ยืนยันว่าเกมบน GitHub โหลดภาพแล้ว"
+      }
+    },
+    {
+      "task": "X6",
+      "file": "art/incoming/mon_slime_green_move_2f.png",
+      "sha256": "f30decdd42186b5cf87ca23233836e88d1af9e1b58e8cc1c7581c59d8629c58d",
+      "sourceSize": [
+        96,
+        48
+      ],
+      "nativeGrid": [
+        96,
+        48
+      ],
+      "mode": "native-sheet",
+      "cellSize": 48,
+      "frames": 2,
+      "runtimeTarget": "public/assets/mon_slime_green_move_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "พร้อมให้ Claude โหลดท่าขยับและท่ากระโดด ยังไม่ได้แก้โค้ดนำเข้าในงานภาพนี้"
+      }
+    },
+    {
+      "task": "X6",
+      "file": "art/incoming/mon_slime_poison_move_2f.png",
+      "sha256": "022c6cf0146e4ad9d7442ba780951e093091bd56602980df8cc0e1811c030aa2",
+      "sourceSize": [
+        96,
+        48
+      ],
+      "nativeGrid": [
+        96,
+        48
+      ],
+      "mode": "native-sheet",
+      "cellSize": 48,
+      "frames": 2,
+      "runtimeTarget": "public/assets/mon_slime_poison_move_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "พร้อมให้ Claude โหลดท่าขยับและท่ากระโดด ยังไม่ได้แก้โค้ดนำเข้าในงานภาพนี้"
+      }
+    },
+    {
+      "task": "X6",
+      "file": "art/incoming/boss_slime_king_move_2f.png",
+      "sha256": "3296e1e4a63312e1435fb093efb854c3e9b23a3cd2e72c8a9d42de2c05715a37",
+      "sourceSize": [
+        320,
+        160
+      ],
+      "nativeGrid": [
+        320,
+        160
+      ],
+      "mode": "native-sheet",
+      "cellSize": 160,
+      "frames": 2,
+      "runtimeTarget": "public/assets/boss_slime_king_move_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "พร้อมให้ Claude โหลดท่าขยับและท่ากระโดด ยังไม่ได้แก้โค้ดนำเข้าในงานภาพนี้"
+      }
+    },
+    {
+      "task": "X6",
+      "file": "art/incoming/boss_slime_king_jump_2f.png",
+      "sha256": "e15b5402c9834d36097c0ec7af8c2fffb6530f695d1d981678a90bb94ca81032",
+      "sourceSize": [
+        320,
+        160
+      ],
+      "nativeGrid": [
+        320,
+        160
+      ],
+      "mode": "native-sheet",
+      "cellSize": 160,
+      "frames": 2,
+      "runtimeTarget": "public/assets/boss_slime_king_jump_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "พร้อมให้ Claude โหลดท่าขยับและท่ากระโดด ยังไม่ได้แก้โค้ดนำเข้าในงานภาพนี้"
+      }
+    },
+    {
+      "task": "X7",
+      "file": "art/incoming/ui_logo.png",
+      "sha256": "57ceb70775571c4f8e6a06ea21ee8931949a5b6da050e3a57458146cbc561c1b",
+      "sourceSize": [
+        960,
+        384
+      ],
+      "nativeGrid": [
+        240,
+        96
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 4,
+      "runtimeTarget": "public/assets/ui_logo.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "พร้อมแทนโลโก้และตราในเมนู/ไอคอนแท็บ ยังไม่ยืนยันการนำเข้าเกม"
+      }
+    },
+    {
+      "task": "X7",
+      "file": "art/incoming/ui_emblem_sun.png",
+      "sha256": "57e6c9459b44c9c86f5f121584db0d271f190bc6dc7c3403aaca79dee05e361d",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/ui_emblem_sun.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "พร้อมแทนโลโก้และตราในเมนู/ไอคอนแท็บ ยังไม่ยืนยันการนำเข้าเกม"
+      }
+    },
+    {
+      "task": "X7",
+      "file": "art/incoming/ui_class_warrior.png",
+      "sha256": "46622024a96a18accb8c85ef6cd1a1741ee6141a4d629df473b2d4bacf1b2d99",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/ui_class_warrior.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "พร้อมแทนโลโก้และตราในเมนู/ไอคอนแท็บ ยังไม่ยืนยันการนำเข้าเกม"
+      }
+    },
+    {
+      "task": "X7",
+      "file": "art/incoming/ui_class_mage.png",
+      "sha256": "4ad630397718bec026f31a72931a00d4733e55b9ad9c0d2555134257366b2dd4",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/ui_class_mage.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "พร้อมแทนโลโก้และตราในเมนู/ไอคอนแท็บ ยังไม่ยืนยันการนำเข้าเกม"
+      }
+    },
+    {
+      "task": "X7",
+      "file": "art/incoming/ui_class_archer.png",
+      "sha256": "5775686123c4ee39449693dd08853b1b99f2f5bcfeed042256c19972dc3b6f4c",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/ui_class_archer.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "พร้อมแทนโลโก้และตราในเมนู/ไอคอนแท็บ ยังไม่ยืนยันการนำเข้าเกม"
+      }
+    },
+    {
+      "task": "X7",
+      "file": "art/incoming/ui_class_assassin.png",
+      "sha256": "59c161ae76c7a6d259157edfc9c3b9aba79835ef277b81f6ce764cd62610dd24",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/ui_class_assassin.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "พร้อมแทนโลโก้และตราในเมนู/ไอคอนแท็บ ยังไม่ยืนยันการนำเข้าเกม"
+      }
+    },
+    {
+      "task": "X7",
+      "file": "art/incoming/ui_class_cleric.png",
+      "sha256": "787da959d985c7b7dc68731e6f8f233af15bb17252b5f40240bab4174518dbae",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/ui_class_cleric.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "พร้อมแทนโลโก้และตราในเมนู/ไอคอนแท็บ ยังไม่ยืนยันการนำเข้าเกม"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_gear_sword_iron.png",
+      "sha256": "346c401e0871946e62f698c719bdea1b8506bb0c45689b366fd2cf103d5cb795",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_sword_iron.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_gear_greatsword_iron.png",
+      "sha256": "aafcdcfaeede3bd6928a85e0b2343a2d5235fdd51f490ea26856f9739d7fbbe1",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_greatsword_iron.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_gear_wand_oak.png",
+      "sha256": "17a2645070fa6149e5698cf78995d777d109a3164d27e1b62de10bfff4170965",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_wand_oak.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_gear_staff_oak.png",
+      "sha256": "94045219f6fe5012e5165142686c33aa8205700bc0a2de2ab99d0c05b7f8f799",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_staff_oak.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_gear_shield_wood.png",
+      "sha256": "5e239a6a32ac8dd0aa907455483d02dba57225ea035f561ed0d43f6268ef291f",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_shield_wood.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_gear_spellbook.png",
+      "sha256": "129dfba3c34e0231a18372e8cfffb46ad66fa98c9a3a0a33a910a83ea3fc3d72",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_spellbook.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_gear_helm_iron.png",
+      "sha256": "a5f7b3a1163b0f1e906b57dbca9aced06fed3f9fb83cc6fa4da162a0c33b4977",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_helm_iron.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_gear_hat_cloth.png",
+      "sha256": "babb79fbc0ddec3c9cd693905f0053bc223e9fbe3a9045f308a2998c132c7f99",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_hat_cloth.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_gear_headband_leather.png",
+      "sha256": "ebd7cd45fa6e644e4135c886bb47f77be29c6aa1e50cb0519d337b0d1a3473e0",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_headband_leather.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_gear_armor_iron.png",
+      "sha256": "d6fc32d2a49f214f00484fafbd6fb101045e72fe372d71ca7412ff44dae15675",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_armor_iron.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_gear_robe_cloth.png",
+      "sha256": "cbaa5c5badbc5d63579c2cc6638f504a09f730a76298e49cbe5f3e3c6f510d24",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_robe_cloth.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_gear_tunic_leather.png",
+      "sha256": "eb65b2814000c87944539c2129ead87c064dd7dcc177a752c5062adc9b1a5010",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_tunic_leather.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_gear_greaves_iron.png",
+      "sha256": "5ce59e0ce3680105c5a094fb256c0e46a7a008b43c13acacc58428ba57f89f0d",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_greaves_iron.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_gear_pants_cloth.png",
+      "sha256": "db90bf477f0eb592dea776e4a73898e893ebd31e3e53f384a7cd203160965952",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_pants_cloth.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_gear_boots_iron.png",
+      "sha256": "45aafd9d3ceaa7b783dc5b0e838c1c95ef735fe655a694abec81ec32dbe77521",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_boots_iron.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_gear_boots_leather.png",
+      "sha256": "68ed78b1de8a43f5d066e28df7d6b439725b7a03e967a39d8fb0e30c43be8cf5",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_boots_leather.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_gear_ring_ruby.png",
+      "sha256": "1e5e31400a9b6477495c1661a138b2245c8f2bee6b3983c5d2a9560ad804c462",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_ring_ruby.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_gear_ring_sapphire.png",
+      "sha256": "8878b62bd9c8ce1f53c10c10928e09076e46d04cae5990819c1221ad949e47e5",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_ring_sapphire.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_mat_jelly_green.png",
+      "sha256": "7754a4caa45ebb9f4779652898d0b5e7bcb2e0076e44369be07ff6c9f8817dc1",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_mat_jelly_green.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_mat_jelly_purple.png",
+      "sha256": "1e19458ae597b3278e995e7d5dd3b6eb62c12e682384bb89e3c1fde6d31290fa",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_mat_jelly_purple.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_mat_crown_shard.png",
+      "sha256": "c6ab5308b3ea309af1190662025cae3375ff2c99cbe1841ae3e8a608a8791ca9",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_mat_crown_shard.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_mat_enhance_stone.png",
+      "sha256": "a16866fe938c962ad091788af13a182922ed11a7f9134fa23af46fd8fd8a77ce",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_mat_enhance_stone.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_coin.png",
+      "sha256": "37cfd61854e57aacd228b5538d138a94803d8303b255a3060b5bc8d46b9b7e7b",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_coin.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X8",
+      "file": "art/incoming/icon_coin_pile.png",
+      "sha256": "d601a74d30b255f444f9931af544ed341337cd2c6f053aad8b11917212cd0b8e",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_coin_pile.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      }
+    },
+    {
+      "task": "X9",
+      "file": "art/incoming/ui_panel_dark.png",
+      "sha256": "8a7329f64ba066c0d739e6a213c6620b04623a7c25a6c753f424ce095a9dc9ab",
+      "sourceSize": [
+        768,
+        768
+      ],
+      "nativeGrid": [
+        48,
+        48
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": {
+        "left": 12,
+        "right": 12,
+        "top": 12,
+        "bottom": 12
+      },
+      "runtimeTarget": "public/assets/ui_panel_dark.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "pending-c11",
+        "description": "พร้อมให้ Claude ใช้ใน C11 หลังจุดลองเล่นที่ 1 ยังไม่ได้ใส่ในหน้าจอจริง"
+      }
+    },
+    {
+      "task": "X9",
+      "file": "art/incoming/ui_card_skill.png",
+      "sha256": "ce21d7b9395c30de7ba450494e07a9f12c362eb3906a8ffb418dd6f5564cce51",
+      "sourceSize": [
+        768,
+        768
+      ],
+      "nativeGrid": [
+        48,
+        48
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": {
+        "left": 12,
+        "right": 12,
+        "top": 12,
+        "bottom": 12
+      },
+      "runtimeTarget": "public/assets/ui_card_skill.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "pending-c11",
+        "description": "พร้อมให้ Claude ใช้ใน C11 หลังจุดลองเล่นที่ 1 ยังไม่ได้ใส่ในหน้าจอจริง"
+      }
+    },
+    {
+      "task": "X9",
+      "file": "art/incoming/ui_card_passive.png",
+      "sha256": "5d6192bd3bcf739f44918e7080bbfdad3eeedd690c17caad6ec2fcb720ab77c8",
+      "sourceSize": [
+        768,
+        768
+      ],
+      "nativeGrid": [
+        48,
+        48
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": {
+        "left": 12,
+        "right": 12,
+        "top": 12,
+        "bottom": 12
+      },
+      "runtimeTarget": "public/assets/ui_card_passive.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "pending-c11",
+        "description": "พร้อมให้ Claude ใช้ใน C11 หลังจุดลองเล่นที่ 1 ยังไม่ได้ใส่ในหน้าจอจริง"
+      }
+    },
+    {
+      "task": "X9",
+      "file": "art/incoming/ui_card_heal.png",
+      "sha256": "b871eed8dd5d738256666c9550e616621d710d972b135f5caf5ea2156582edde",
+      "sourceSize": [
+        768,
+        768
+      ],
+      "nativeGrid": [
+        48,
+        48
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": {
+        "left": 12,
+        "right": 12,
+        "top": 12,
+        "bottom": 12
+      },
+      "runtimeTarget": "public/assets/ui_card_heal.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "pending-c11",
+        "description": "พร้อมให้ Claude ใช้ใน C11 หลังจุดลองเล่นที่ 1 ยังไม่ได้ใส่ในหน้าจอจริง"
+      }
+    },
+    {
+      "task": "X9",
+      "file": "art/incoming/ui_card_maxform.png",
+      "sha256": "33088e775cbf7bc716fe7132ad9c6746dd0ce39bfbe1aa22ef9c8a0d4ef004e4",
+      "sourceSize": [
+        768,
+        768
+      ],
+      "nativeGrid": [
+        48,
+        48
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": {
+        "left": 12,
+        "right": 12,
+        "top": 12,
+        "bottom": 12
+      },
+      "runtimeTarget": "public/assets/ui_card_maxform.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "pending-c11",
+        "description": "พร้อมให้ Claude ใช้ใน C11 หลังจุดลองเล่นที่ 1 ยังไม่ได้ใส่ในหน้าจอจริง"
+      }
+    },
+    {
+      "task": "X9",
+      "file": "art/incoming/ui_reel_window.png",
+      "sha256": "fdbc1cd51383446891b4b62213cc0ed53ed64ea20a30b86b9c7dd3c4253740da",
+      "sourceSize": [
+        768,
+        768
+      ],
+      "nativeGrid": [
+        48,
+        48
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": {
+        "left": 12,
+        "right": 12,
+        "top": 12,
+        "bottom": 12
+      },
+      "runtimeTarget": "public/assets/ui_reel_window.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "pending-c11",
+        "description": "พร้อมให้ Claude ใช้ใน C11 หลังจุดลองเล่นที่ 1 ยังไม่ได้ใส่ในหน้าจอจริง"
+      }
+    },
+    {
+      "task": "X9",
+      "file": "art/incoming/ui_button_primary.png",
+      "sha256": "0cd97dbb3030f7e4fb275dd0ea8ade11feb864ba0ca10daac38af645ed8c660e",
+      "sourceSize": [
+        768,
+        256
+      ],
+      "nativeGrid": [
+        48,
+        16
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": {
+        "left": 6,
+        "right": 6,
+        "top": 6,
+        "bottom": 6
+      },
+      "runtimeTarget": "public/assets/ui_button_primary.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "pending-c11",
+        "description": "พร้อมให้ Claude ใช้ใน C11 หลังจุดลองเล่นที่ 1 ยังไม่ได้ใส่ในหน้าจอจริง"
+      }
+    },
+    {
+      "task": "X9",
+      "file": "art/incoming/ui_button_primary_pressed.png",
+      "sha256": "fb1b8915442fc6cfee20711c73a008aa84d8976a4ecb28ca96445b45bff9bd46",
+      "sourceSize": [
+        768,
+        256
+      ],
+      "nativeGrid": [
+        48,
+        16
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": {
+        "left": 6,
+        "right": 6,
+        "top": 6,
+        "bottom": 6
+      },
+      "runtimeTarget": "public/assets/ui_button_primary_pressed.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "pending-c11",
+        "description": "พร้อมให้ Claude ใช้ใน C11 หลังจุดลองเล่นที่ 1 ยังไม่ได้ใส่ในหน้าจอจริง"
+      }
+    },
+    {
+      "task": "X9",
+      "file": "art/incoming/ui_panel_parchment.png",
+      "sha256": "85f69337e6fe6323e592dbdfda1207aaef60b12f6c441214453e1af3c1a4c7af",
+      "sourceSize": [
+        768,
+        768
+      ],
+      "nativeGrid": [
+        48,
+        48
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": {
+        "left": 12,
+        "right": 12,
+        "top": 12,
+        "bottom": 12
+      },
+      "runtimeTarget": "public/assets/ui_panel_parchment.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "pending-c11",
+        "description": "พร้อมให้ Claude ใช้ใน C11 หลังจุดลองเล่นที่ 1 ยังไม่ได้ใส่ในหน้าจอจริง"
+      }
+    },
+    {
+      "task": "X9",
+      "file": "art/incoming/ui_button_secondary.png",
+      "sha256": "ef9b2c94acee4c1a8e3f73dce6210c7808a5b31602af8400559c5ceb48b420cc",
+      "sourceSize": [
+        768,
+        256
+      ],
+      "nativeGrid": [
+        48,
+        16
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": {
+        "left": 6,
+        "right": 6,
+        "top": 6,
+        "bottom": 6
+      },
+      "runtimeTarget": "public/assets/ui_button_secondary.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "pending-c11",
+        "description": "พร้อมให้ Claude ใช้ใน C11 หลังจุดลองเล่นที่ 1 ยังไม่ได้ใส่ในหน้าจอจริง"
+      }
+    },
+    {
+      "task": "X9",
+      "file": "art/incoming/ui_button_secondary_pressed.png",
+      "sha256": "ede5284d77058901e0a1e6f981e873ec7499e035dc3d043e749ad0b018b20773",
+      "sourceSize": [
+        768,
+        256
+      ],
+      "nativeGrid": [
+        48,
+        16
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": {
+        "left": 6,
+        "right": 6,
+        "top": 6,
+        "bottom": 6
+      },
+      "runtimeTarget": "public/assets/ui_button_secondary_pressed.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "pending-c11",
+        "description": "พร้อมให้ Claude ใช้ใน C11 หลังจุดลองเล่นที่ 1 ยังไม่ได้ใส่ในหน้าจอจริง"
+      }
+    },
+    {
+      "task": "X9",
+      "file": "art/incoming/ui_ribbon.png",
+      "sha256": "fa198bf47e8906bb3e5f80d41aef76313cc4bcdbb5915e29bfe149a0fe80ce91",
+      "sourceSize": [
+        768,
+        192
+      ],
+      "nativeGrid": [
+        64,
+        16
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 12,
+      "slice": {
+        "left": 16,
+        "right": 16,
+        "top": 0,
+        "bottom": 0
+      },
+      "runtimeTarget": "public/assets/ui_ribbon.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "pending-c11",
+        "description": "พร้อมให้ Claude ใช้ใน C11 หลังจุดลองเล่นที่ 1 ยังไม่ได้ใส่ในหน้าจอจริง"
+      }
+    },
+    {
+      "task": "X9",
+      "file": "art/incoming/ui_slot_skill.png",
+      "sha256": "4501406bff170f960430fcacb1fec1850b8cacacf6a4c090c78867db94ecd449",
+      "sourceSize": [
+        768,
+        768
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 24,
+      "runtimeTarget": "public/assets/ui_slot_skill.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "pending-c11",
+        "description": "พร้อมให้ Claude ใช้ใน C11 หลังจุดลองเล่นที่ 1 ยังไม่ได้ใส่ในหน้าจอจริง"
+      }
+    },
+    {
+      "task": "X9",
+      "file": "art/incoming/ui_slot_skill_max.png",
+      "sha256": "dc3bf59d278b43f0e8a385dc3306ddaed118a012d36cae2688118b82bebb9e67",
+      "sourceSize": [
+        768,
+        768
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 24,
+      "runtimeTarget": "public/assets/ui_slot_skill_max.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "pending-c11",
+        "description": "พร้อมให้ Claude ใช้ใน C11 หลังจุดลองเล่นที่ 1 ยังไม่ได้ใส่ในหน้าจอจริง"
+      }
+    },
+    {
+      "task": "X9",
+      "file": "art/incoming/ui_bar_frame.png",
+      "sha256": "887e301cf2a5b301824b55a663ede39f28435218e3805d44a5ce1122cfbdc785",
+      "sourceSize": [
+        768,
+        128
+      ],
+      "nativeGrid": [
+        48,
+        8
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": {
+        "left": 4,
+        "right": 4,
+        "top": 4,
+        "bottom": 4
+      },
+      "runtimeTarget": "public/assets/ui_bar_frame.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "pending-c11",
+        "description": "พร้อมให้ Claude ใช้ใน C11 หลังจุดลองเล่นที่ 1 ยังไม่ได้ใส่ในหน้าจอจริง"
+      }
+    },
+    {
+      "task": "X9",
+      "file": "art/incoming/ui_icon_frame.png",
+      "sha256": "300905332c7c7acb41e049ac0fd5120103ff4051a795523ef90b7e83da806ab3",
+      "sourceSize": [
+        768,
+        768
+      ],
+      "nativeGrid": [
+        24,
+        24
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/ui_icon_frame.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "pending-c11",
+        "description": "พร้อมให้ Claude ใช้ใน C11 หลังจุดลองเล่นที่ 1 ยังไม่ได้ใส่ในหน้าจอจริง"
+      }
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+# ทะเบียนภาพปัจจุบัน — UP Class Online
+
+อัปเดต 2026-12-05 (Asia/Bangkok) · 62 ไฟล์ใน 5 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+
+ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
+
+## ชุดที่เลือกส่งต่อ
+
+| งาน | จำนวน | ขั้น | สถานะนำเข้า | ภาพตัวอย่าง | PR ต้นทาง |
+|---|---:|---:|---|---|---|
+| X3 ไอคอนความสามารถติดตัวและของในรอบ | 11 | 1 | 8 ใช้แล้วตามรายงานจากผู้ใช้ / 3 รอ C4 | [ดูภาพ](art-previews/x3-passive-item-icons.png) | [#8](https://github.com/Blackwell-cc/survival-game/pull/8) |
+| X6 แผ่นเฟรมสไลม์และราชาสไลม์ | 4 | 1 | 4 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/x6-slime-monster-frames.png) · [GIF](art-previews/x6-slime-animation.gif) | [#12](https://github.com/Blackwell-cc/survival-game/pull/12) |
+| X7 โลโก้และตราประจำคลาส | 7 | 1 | 7 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/x7-logo-emblems.png) | [#11](https://github.com/Blackwell-cc/survival-game/pull/11) |
+| X8 ไอคอนของสวมใส่ วัตถุดิบ และเหรียญ | 24 | 2 | 24 เก็บไว้ขั้นที่ 2 | [ดูภาพ](art-previews/x8-gear-material-icons.png) | [#10](https://github.com/Blackwell-cc/survival-game/pull/10) |
+| X9 ชุดชิ้นส่วน UI kit | 16 | 1 | 16 รอ C11 | [ดูภาพ](art-previews/x9-ui-kit.png) | [#9](https://github.com/Blackwell-cc/survival-game/pull/9) |
+
+## การเลือกเวอร์ชันและการใช้งาน
+
+- X7 เลือก Warrior รุ่นดาบซ้อนหน้าโล่ และ Mage รุ่นปลายคทารูปดาว แทนรุ่นก่อนแก้
+- X8 เลือก icon_mat_crown_shard รุ่นแตกเหลือยอดเดียวพร้อมอัญมณีแดง แทนภาพที่อ่านเป็นมงกุฎเต็มใบ
+- X3 คงภาพดิบที่ส่ง และแปลงโดยระบุ --colors=12 เป็น 32×32; ไม่อ้างว่าไฟล์ดิบเป็น exact grid
+- ภาพ X6/X7/X9 พร้อมส่งต่อให้ Claude แต่การสร้าง/เลือกภาพและการนำเข้าโค้ดเป็นคนละสถานะ
+- ขอบเขตทะเบียนครั้งนี้คือ X3/X6/X7/X8/X9 ในแชทนี้ ไม่เปลี่ยนการเลือกอาร์ตชุดก่อนหน้าหรือ Archer ใน PR7
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 62 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- สถานะ X3 “ใช้แล้วตามรายงานจากผู้ใช้” มาจากข้อความที่ผู้ใช้ส่งวันที่ 2026-12-05 ว่า Claude ทดสอบบนคอม/มือถือและผ่าน typecheck/build ในเครื่อง แต่โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ใช่การยืนยันว่า remote main โหลดภาพแล้ว
+- X8 รอขั้นที่ 2 ส่วน X9 รอ C11 หลังจุดลองเล่นที่ 1 ไม่เริ่มระบบเหล่านี้เพียงเพราะมีภาพครบแล้ว
+
+## รายการภาพปัจจุบัน
+
+ขนาดกริดเป็นขนาดหลังแปลงเพื่อใช้ในเกม ส่วน SHA-256 ใช้แยกเนื้อหาเวอร์ชันล่าสุดโดยไม่ต้องตั้งชื่อ v2/v3
+
+### X3 — ไอคอนความสามารถติดตัวและของในรอบ
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/x3-notes.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [icon_passive_vitality.png](../art/incoming/icon_passive_vitality.png) | 32×32 | `fc150dd9b41e` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [icon_passive_swift.png](../art/incoming/icon_passive_swift.png) | 32×32 | `9f703c3e36a8` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [icon_passive_power.png](../art/incoming/icon_passive_power.png) | 32×32 | `dc2be94cdbe8` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [icon_passive_haste.png](../art/incoming/icon_passive_haste.png) | 32×32 | `46c40754cdb9` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [icon_passive_reach.png](../art/incoming/icon_passive_reach.png) | 32×32 | `bf0bdc992b4d` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [icon_passive_magnet.png](../art/incoming/icon_passive_magnet.png) | 32×32 | `d74631fa93d2` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [icon_passive_regen.png](../art/incoming/icon_passive_regen.png) | 32×32 | `990ffb51fe50` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [icon_item_potion.png](../art/incoming/icon_item_potion.png) | 32×32 | `051da738e0ed` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [icon_item_bomb.png](../art/incoming/icon_item_bomb.png) | 32×32 | `1a4abbe5ac2a` | รอ C4 |
+| [icon_item_big_gem.png](../art/incoming/icon_item_big_gem.png) | 32×32 | `ba4a56d32f62` | รอ C4 |
+| [icon_item_bread.png](../art/incoming/icon_item_bread.png) | 32×32 | `1d243acdae11` | รอ C4 |
+
+### X6 — แผ่นเฟรมสไลม์และราชาสไลม์
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/x6-slime-monster-frames.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [mon_slime_green_move_2f.png](../art/incoming/mon_slime_green_move_2f.png) | 96×48 | `f30decdd4218` | พร้อมให้ Claude นำเข้า |
+| [mon_slime_poison_move_2f.png](../art/incoming/mon_slime_poison_move_2f.png) | 96×48 | `022c6cf0146e` | พร้อมให้ Claude นำเข้า |
+| [boss_slime_king_move_2f.png](../art/incoming/boss_slime_king_move_2f.png) | 320×160 | `3296e1e4a633` | พร้อมให้ Claude นำเข้า |
+| [boss_slime_king_jump_2f.png](../art/incoming/boss_slime_king_jump_2f.png) | 320×160 | `e15b5402c983` | พร้อมให้ Claude นำเข้า |
+
+### X7 — โลโก้และตราประจำคลาส
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/x7-logo-emblems.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [ui_logo.png](../art/incoming/ui_logo.png) | 240×96 | `57ceb7077557` | พร้อมให้ Claude นำเข้า |
+| [ui_emblem_sun.png](../art/incoming/ui_emblem_sun.png) | 32×32 | `57e6c9459b44` | พร้อมให้ Claude นำเข้า |
+| [ui_class_warrior.png](../art/incoming/ui_class_warrior.png) | 32×32 | `46622024a96a` | พร้อมให้ Claude นำเข้า |
+| [ui_class_mage.png](../art/incoming/ui_class_mage.png) | 32×32 | `4ad630397718` | พร้อมให้ Claude นำเข้า |
+| [ui_class_archer.png](../art/incoming/ui_class_archer.png) | 32×32 | `5775686123c4` | พร้อมให้ Claude นำเข้า |
+| [ui_class_assassin.png](../art/incoming/ui_class_assassin.png) | 32×32 | `59c161ae76c7` | พร้อมให้ Claude นำเข้า |
+| [ui_class_cleric.png](../art/incoming/ui_class_cleric.png) | 32×32 | `787da959d985` | พร้อมให้ Claude นำเข้า |
+
+### X8 — ไอคอนของสวมใส่ วัตถุดิบ และเหรียญ
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/x8-gear-material-icons.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [icon_gear_sword_iron.png](../art/incoming/icon_gear_sword_iron.png) | 32×32 | `346c401e0871` | เก็บไว้ขั้นที่ 2 |
+| [icon_gear_greatsword_iron.png](../art/incoming/icon_gear_greatsword_iron.png) | 32×32 | `aafcdcfaeede` | เก็บไว้ขั้นที่ 2 |
+| [icon_gear_wand_oak.png](../art/incoming/icon_gear_wand_oak.png) | 32×32 | `17a2645070fa` | เก็บไว้ขั้นที่ 2 |
+| [icon_gear_staff_oak.png](../art/incoming/icon_gear_staff_oak.png) | 32×32 | `94045219f6fe` | เก็บไว้ขั้นที่ 2 |
+| [icon_gear_shield_wood.png](../art/incoming/icon_gear_shield_wood.png) | 32×32 | `5e239a6a32ac` | เก็บไว้ขั้นที่ 2 |
+| [icon_gear_spellbook.png](../art/incoming/icon_gear_spellbook.png) | 32×32 | `129dfba3c34e` | เก็บไว้ขั้นที่ 2 |
+| [icon_gear_helm_iron.png](../art/incoming/icon_gear_helm_iron.png) | 32×32 | `a5f7b3a1163b` | เก็บไว้ขั้นที่ 2 |
+| [icon_gear_hat_cloth.png](../art/incoming/icon_gear_hat_cloth.png) | 32×32 | `babb79fbc0dd` | เก็บไว้ขั้นที่ 2 |
+| [icon_gear_headband_leather.png](../art/incoming/icon_gear_headband_leather.png) | 32×32 | `ebd7cd45fa6e` | เก็บไว้ขั้นที่ 2 |
+| [icon_gear_armor_iron.png](../art/incoming/icon_gear_armor_iron.png) | 32×32 | `d6fc32d2a49f` | เก็บไว้ขั้นที่ 2 |
+| [icon_gear_robe_cloth.png](../art/incoming/icon_gear_robe_cloth.png) | 32×32 | `cbaa5c5badbc` | เก็บไว้ขั้นที่ 2 |
+| [icon_gear_tunic_leather.png](../art/incoming/icon_gear_tunic_leather.png) | 32×32 | `eb65b2814000` | เก็บไว้ขั้นที่ 2 |
+| [icon_gear_greaves_iron.png](../art/incoming/icon_gear_greaves_iron.png) | 32×32 | `5ce59e0ce368` | เก็บไว้ขั้นที่ 2 |
+| [icon_gear_pants_cloth.png](../art/incoming/icon_gear_pants_cloth.png) | 32×32 | `db90bf477f0e` | เก็บไว้ขั้นที่ 2 |
+| [icon_gear_boots_iron.png](../art/incoming/icon_gear_boots_iron.png) | 32×32 | `45aafd9d3cea` | เก็บไว้ขั้นที่ 2 |
+| [icon_gear_boots_leather.png](../art/incoming/icon_gear_boots_leather.png) | 32×32 | `68ed78b1de8a` | เก็บไว้ขั้นที่ 2 |
+| [icon_gear_ring_ruby.png](../art/incoming/icon_gear_ring_ruby.png) | 32×32 | `1e5e31400a9b` | เก็บไว้ขั้นที่ 2 |
+| [icon_gear_ring_sapphire.png](../art/incoming/icon_gear_ring_sapphire.png) | 32×32 | `8878b62bd9c8` | เก็บไว้ขั้นที่ 2 |
+| [icon_mat_jelly_green.png](../art/incoming/icon_mat_jelly_green.png) | 32×32 | `7754a4caa45e` | เก็บไว้ขั้นที่ 2 |
+| [icon_mat_jelly_purple.png](../art/incoming/icon_mat_jelly_purple.png) | 32×32 | `1e19458ae597` | เก็บไว้ขั้นที่ 2 |
+| [icon_mat_crown_shard.png](../art/incoming/icon_mat_crown_shard.png) | 32×32 | `c6ab5308b3ea` | เก็บไว้ขั้นที่ 2 |
+| [icon_mat_enhance_stone.png](../art/incoming/icon_mat_enhance_stone.png) | 32×32 | `a16866fe938c` | เก็บไว้ขั้นที่ 2 |
+| [icon_coin.png](../art/incoming/icon_coin.png) | 32×32 | `37cfd61854e5` | เก็บไว้ขั้นที่ 2 |
+| [icon_coin_pile.png](../art/incoming/icon_coin_pile.png) | 32×32 | `d601a74d30b2` | เก็บไว้ขั้นที่ 2 |
+
+### X9 — ชุดชิ้นส่วน UI kit
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/x9-ui-kit.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [ui_panel_dark.png](../art/incoming/ui_panel_dark.png) | 48×48 | `8a7329f64ba0` | รอ C11 |
+| [ui_card_skill.png](../art/incoming/ui_card_skill.png) | 48×48 | `ce21d7b9395c` | รอ C11 |
+| [ui_card_passive.png](../art/incoming/ui_card_passive.png) | 48×48 | `5d6192bd3bcf` | รอ C11 |
+| [ui_card_heal.png](../art/incoming/ui_card_heal.png) | 48×48 | `b871eed8dd5d` | รอ C11 |
+| [ui_card_maxform.png](../art/incoming/ui_card_maxform.png) | 48×48 | `33088e775cbf` | รอ C11 |
+| [ui_reel_window.png](../art/incoming/ui_reel_window.png) | 48×48 | `fdbc1cd51383` | รอ C11 |
+| [ui_button_primary.png](../art/incoming/ui_button_primary.png) | 48×16 | `0cd97dbb3030` | รอ C11 |
+| [ui_button_primary_pressed.png](../art/incoming/ui_button_primary_pressed.png) | 48×16 | `fb1b8915442f` | รอ C11 |
+| [ui_panel_parchment.png](../art/incoming/ui_panel_parchment.png) | 48×48 | `85f69337e6fe` | รอ C11 |
+| [ui_button_secondary.png](../art/incoming/ui_button_secondary.png) | 48×16 | `ef9b2c94acee` | รอ C11 |
+| [ui_button_secondary_pressed.png](../art/incoming/ui_button_secondary_pressed.png) | 48×16 | `ede5284d7705` | รอ C11 |
+| [ui_ribbon.png](../art/incoming/ui_ribbon.png) | 64×16 | `fa198bf47e89` | รอ C11 |
+| [ui_slot_skill.png](../art/incoming/ui_slot_skill.png) | 32×32 | `4501406bff17` | รอ C11 |
+| [ui_slot_skill_max.png](../art/incoming/ui_slot_skill_max.png) | 32×32 | `dc3bf59d278b` | รอ C11 |
+| [ui_bar_frame.png](../art/incoming/ui_bar_frame.png) | 48×8 | `887e301cf2a5` | รอ C11 |
+| [ui_icon_frame.png](../art/incoming/ui_icon_frame.png) | 24×24 | `300905332c7c` | รอ C11 |
+
+## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
+
+1. อ่านทะเบียนนี้ก่อน ใช้ไฟล์ canonical ที่ระบุ เมื่อเจ้าของสั่งทำใหม่ให้แทนที่ไฟล์ชื่อเดิมในขอบเขตที่สั่ง ถ้าสั่งหลายตัวเลือกให้ลงทะเบียนเฉพาะตัวที่เจ้าของเลือก
+2. เมื่อเพิ่ม/เปลี่ยนชุดที่เลือกหรือสถานะนำเข้า ให้แก้ `art/asset-selection.json` จากหลักฐานจริง แล้วรัน `npm run art:registry` เพื่ออัปเดต hash และทะเบียนสองรูปแบบ
+3. ตรวจภาพและ pipeline ที่ได้รับผลกระทบ อัปเดต `docs/tasks.md` แล้ว commit/push ขึ้น GitHub ตามสิทธิ์ถาวรใน `AGENTS.md` โดยไม่ต้องรอคำสั่งให้บันทึกซ้ำ ไม่รวมงานค้างอื่นของ Claude
+4. ตรวจ remote main หลัง push ก่อนแจ้งว่าเข้ากลางแล้ว หากต้องผ่าน PR ให้บันทึกว่ายังรอ merge และส่งลิงก์จริง การแก้ภาพไม่ได้ยืนยันว่ามีการแก้โค้ดใช้ภาพแล้ว
+
+ไฟล์นี้สร้างด้วย `tools/update-art-registry.mjs` ให้แก้ตัวเลือก/สถานะที่ `art/asset-selection.json` เพื่อไม่ให้ข้อมูลหายเมื่อสร้างทะเบียนใหม่

@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "project": "UP Class Online",
+  "ownerPolicyDate": "2026-12-05",
+  "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
+  "canonicalRoot": "art/incoming",
+  "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
+  "notes": [
+    "X7 เลือก Warrior รุ่นดาบซ้อนหน้าโล่ และ Mage รุ่นปลายคทารูปดาว แทนรุ่นก่อนแก้",
+    "X8 เลือก icon_mat_crown_shard รุ่นแตกเหลือยอดเดียวพร้อมอัญมณีแดง แทนภาพที่อ่านเป็นมงกุฎเต็มใบ",
+    "X3 คงภาพดิบที่ส่ง และแปลงโดยระบุ --colors=12 เป็น 32×32; ไม่อ้างว่าไฟล์ดิบเป็น exact grid",
+    "ภาพ X6/X7/X9 พร้อมส่งต่อให้ Claude แต่การสร้าง/เลือกภาพและการนำเข้าโค้ดเป็นคนละสถานะ",
+    "ขอบเขตทะเบียนครั้งนี้คือ X3/X6/X7/X8/X9 ในแชทนี้ ไม่เปลี่ยนการเลือกอาร์ตชุดก่อนหน้าหรือ Archer ใน PR7"
+  ],
+  "groups": [
+    {
+      "id": "X3",
+      "title": "ไอคอนความสามารถติดตัวและของในรอบ",
+      "phase": 1,
+      "pr": 8,
+      "preview": "docs/art-previews/x3-passive-item-icons.png",
+      "notes": "docs/art-previews/x3-notes.md",
+      "mode": "raw-pixel-art",
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "conversionArgs": [
+        "--colors=12"
+      ],
+      "files": [
+        "icon_passive_vitality.png",
+        "icon_passive_swift.png",
+        "icon_passive_power.png",
+        "icon_passive_haste.png",
+        "icon_passive_reach.png",
+        "icon_passive_magnet.png",
+        "icon_passive_regen.png",
+        "icon_item_potion.png",
+        "icon_item_bomb.png",
+        "icon_item_big_gem.png",
+        "icon_item_bread.png"
+      ],
+      "defaultUsage": {
+        "status": "pending-c4",
+        "description": "รอ C4: ของที่ตกจากลัง/หีบ ยังไม่ยืนยันว่าเกมบน GitHub โหลดภาพแล้ว"
+      },
+      "usageOverrides": {
+        "icon_passive_vitality.png": {
+          "status": "integrated-user-reported",
+          "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดเลเวลอัปแล้ว",
+          "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
+        },
+        "icon_passive_swift.png": {
+          "status": "integrated-user-reported",
+          "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดเลเวลอัปแล้ว",
+          "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
+        },
+        "icon_passive_power.png": {
+          "status": "integrated-user-reported",
+          "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดเลเวลอัปแล้ว",
+          "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
+        },
+        "icon_passive_haste.png": {
+          "status": "integrated-user-reported",
+          "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดเลเวลอัปแล้ว",
+          "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
+        },
+        "icon_passive_reach.png": {
+          "status": "integrated-user-reported",
+          "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดเลเวลอัปแล้ว",
+          "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
+        },
+        "icon_passive_magnet.png": {
+          "status": "integrated-user-reported",
+          "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดเลเวลอัปแล้ว",
+          "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
+        },
+        "icon_passive_regen.png": {
+          "status": "integrated-user-reported",
+          "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดเลเวลอัปแล้ว",
+          "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
+        },
+        "icon_item_potion.png": {
+          "status": "integrated-user-reported",
+          "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดฟื้นเลือดแล้ว",
+          "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
+        }
+      },
+      "initialDeliveryCommit": "15bdfc49e79055584046257a1ba2a45c33e8769e"
+    },
+    {
+      "id": "X6",
+      "title": "แผ่นเฟรมสไลม์และราชาสไลม์",
+      "phase": 1,
+      "pr": 12,
+      "preview": "docs/art-previews/x6-slime-monster-frames.png",
+      "animation": "docs/art-previews/x6-slime-animation.gif",
+      "notes": "docs/art-previews/x6-slime-monster-frames.md",
+      "manifest": "docs/art-previews/x6-slime-monster-frames.json",
+      "mode": "native-sheet",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "พร้อมให้ Claude โหลดท่าขยับและท่ากระโดด ยังไม่ได้แก้โค้ดนำเข้าในงานภาพนี้"
+      },
+      "initialDeliveryCommit": "e84381ddbe4c9d63e467dbfc0f299b8977af52da",
+      "files": [
+        "mon_slime_green_move_2f.png",
+        "mon_slime_poison_move_2f.png",
+        "boss_slime_king_move_2f.png",
+        "boss_slime_king_jump_2f.png"
+      ]
+    },
+    {
+      "id": "X7",
+      "title": "โลโก้และตราประจำคลาส",
+      "phase": 1,
+      "pr": 11,
+      "preview": "docs/art-previews/x7-logo-emblems.png",
+      "notes": "docs/art-previews/x7-logo-emblems.md",
+      "manifest": "docs/art-previews/x7-logo-emblems.json",
+      "mode": "exact-grid",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "พร้อมแทนโลโก้และตราในเมนู/ไอคอนแท็บ ยังไม่ยืนยันการนำเข้าเกม"
+      },
+      "initialDeliveryCommit": "3d6c044b2a00a0d0539a77b807ff83d81b912fdd",
+      "files": [
+        "ui_logo.png",
+        "ui_emblem_sun.png",
+        "ui_class_warrior.png",
+        "ui_class_mage.png",
+        "ui_class_archer.png",
+        "ui_class_assassin.png",
+        "ui_class_cleric.png"
+      ]
+    },
+    {
+      "id": "X8",
+      "title": "ไอคอนของสวมใส่ วัตถุดิบ และเหรียญ",
+      "phase": 2,
+      "pr": 10,
+      "preview": "docs/art-previews/x8-gear-material-icons.png",
+      "notes": "docs/art-previews/x8-gear-material-icons.md",
+      "manifest": "docs/art-previews/x8-gear-material-icons.json",
+      "mode": "exact-grid",
+      "defaultUsage": {
+        "status": "deferred-phase-2",
+        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
+      },
+      "initialDeliveryCommit": "19f8e33b8d899d2d1942401a52b347c5b663c0ad",
+      "files": [
+        "icon_gear_sword_iron.png",
+        "icon_gear_greatsword_iron.png",
+        "icon_gear_wand_oak.png",
+        "icon_gear_staff_oak.png",
+        "icon_gear_shield_wood.png",
+        "icon_gear_spellbook.png",
+        "icon_gear_helm_iron.png",
+        "icon_gear_hat_cloth.png",
+        "icon_gear_headband_leather.png",
+        "icon_gear_armor_iron.png",
+        "icon_gear_robe_cloth.png",
+        "icon_gear_tunic_leather.png",
+        "icon_gear_greaves_iron.png",
+        "icon_gear_pants_cloth.png",
+        "icon_gear_boots_iron.png",
+        "icon_gear_boots_leather.png",
+        "icon_gear_ring_ruby.png",
+        "icon_gear_ring_sapphire.png",
+        "icon_mat_jelly_green.png",
+        "icon_mat_jelly_purple.png",
+        "icon_mat_crown_shard.png",
+        "icon_mat_enhance_stone.png",
+        "icon_coin.png",
+        "icon_coin_pile.png"
+      ]
+    },
+    {
+      "id": "X9",
+      "title": "ชุดชิ้นส่วน UI kit",
+      "phase": 1,
+      "pr": 9,
+      "preview": "docs/art-previews/x9-ui-kit.png",
+      "notes": "docs/art-previews/x9-ui-kit.md",
+      "manifest": "docs/art-previews/x9-ui-kit.json",
+      "mode": "exact-grid",
+      "defaultUsage": {
+        "status": "pending-c11",
+        "description": "พร้อมให้ Claude ใช้ใน C11 หลังจุดลองเล่นที่ 1 ยังไม่ได้ใส่ในหน้าจอจริง"
+      },
+      "initialDeliveryCommit": "1c400208e252da2024d9a8e49a71230878823409",
+      "files": [
+        "ui_panel_dark.png",
+        "ui_card_skill.png",
+        "ui_card_passive.png",
+        "ui_card_heal.png",
+        "ui_card_maxform.png",
+        "ui_reel_window.png",
+        "ui_button_primary.png",
+        "ui_button_primary_pressed.png",
+        "ui_panel_parchment.png",
+        "ui_button_secondary.png",
+        "ui_button_secondary_pressed.png",
+        "ui_ribbon.png",
+        "ui_slot_skill.png",
+        "ui_slot_skill_max.png",
+        "ui_bar_frame.png",
+        "ui_icon_frame.png"
+      ]
+    }
+  ]
+}
