@@ -7,8 +7,9 @@ export type MonsterId =
   | 'bat'
   | 'wolf'
   | 'mushroomQueen'
-  // Zone 1 (docs/03-stages-monsters.md): bandits. TODO: the archer and the Bandit Chief (art/prompts/19-zone1-bandits-caravan.md) need art and AI first.
-  | 'bandit';
+  // Zone 1 (docs/03-stages-monsters.md): bandits and their boss. TODO: the bandit archer (a ranged monster) needs its AI first.
+  | 'bandit'
+  | 'banditChief';
 
 /**
  * Special moves a monster has besides walking at the hero (src/sim/behaviour.ts runs them).
@@ -87,6 +88,8 @@ export const MONSTERS: Record<MonsterId, MonsterDef> = {
     id: 'bandit', hp: 30, speed: 76, damage: 8, radius: 13, xp: 3, knockResist: 0.1,
     ai: { kind: 'raider', fleeSpeed: 1.0 },
   },
+  // Boss of meadow stage 10 (src/sim/chief.ts). hp is scaled up per stage (bossHpMul in src/data/zones.ts).
+  banditChief: { id: 'banditChief', hp: 2600, speed: 40, damage: 20, radius: 46, xp: 140, knockResist: 1, boss: true },
   mushroomQueen: { id: 'mushroomQueen', hp: 6000, speed: 34, damage: 22, radius: 52, xp: 220, knockResist: 1, boss: true },
 };
 

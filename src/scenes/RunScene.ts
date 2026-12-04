@@ -21,7 +21,7 @@ import * as sfx from '../render/sfx';
 import { TEX, makeRunTextures } from '../render/textures';
 import { COLOR, textStyle } from '../render/ui';
 import { LIFT, Vfx } from '../render/vfx';
-import { makeZoneArt } from '../render/zoneArt';
+import { ZONE_MONSTER_VIEW, makeZoneArt } from '../render/zoneArt';
 import { recordRun } from '../save';
 import { loadSettings, saveSettings } from '../settings';
 import { charLevelFromExp, runCharExp } from '../sim/charLevel';
@@ -808,7 +808,7 @@ export class RunScene extends Phaser.Scene {
       }
       // The sheets carry the hop; each monster runs out of step with the others. Map 2's Queen swaps to her
       // casting sheet mid-spell (FOREST_MONSTER_VIEW).
-      const view = FOREST_MONSTER_VIEW[e.def.id];
+      const view = FOREST_MONSTER_VIEW[e.def.id] ?? ZONE_MONSTER_VIEW[e.def.id];
       const isBoss = boss !== null && boss.enemy === e;
       const casting = isBoss && boss.state === 'cast' && view?.castKey !== undefined;
       let key: string = casting && view?.castKey ? view.castKey : look.key;
@@ -826,6 +826,8 @@ export class RunScene extends Phaser.Scene {
         sx *= 1.18;
         sy *= 0.92;
       }
+      // The Chief's attack sheet: raised club while he winds up, club down once it has landed.
+      if (casting && boss?.chief) frame = boss.chief.fired ? 1 : 0;
       if (casting) {
         const pulse = Math.sin(this.clock * (boss!.angry ? 22 : 16)) * 0.04;
         sx *= 1.04 + pulse;

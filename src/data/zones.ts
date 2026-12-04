@@ -253,14 +253,13 @@ const MEADOW_SPECS: readonly StageSpec[] = [
     hpMulBy: { wolf: 0.45 }, dmgMulBy: { wolf: 0.6 },
   },
   // 10 Bandit Chief's Fort: the big boss.
-  // TODO: replace with the Bandit Chief (boss_bandit_chief_move_2f / _attack_2f, art/prompts/19) when his art and AI exist.
-  // Until then a tougher, bigger King Slime stands in.
+  // The Bandit Chief (src/sim/chief.ts): stomps, slams his club and calls his gang.
   {
     theme: 'bigBoss', icon: 'boss', node: [184, 32], duration: 120,
     mix: [[0, { bandit: 2, slimeGreen: 2 }], [0.5, { bandit: 3, slimePoison: 1, wolf: 1 }]],
     rings: [[0.4, 'bandit', 18]], elites: [[0.6, 'bandit']],
     hpMulBy: { wolf: 0.45 }, dmgMulBy: { wolf: 0.6 },
-    boss: 'kingSlime', bossHpMul: 2.2, bossScale: 1.3,
+    boss: 'banditChief', bossHpMul: 2.2,
   },
 ];
 
