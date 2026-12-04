@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import type { StageDef } from '../data/stages';
 import { FOREST_PROPS, FOREST_SHEETS, type ForestProp } from './forestAssets';
+import { makeGround } from './groundTiles';
 import { makePixelTexture } from './pixelTexture';
 
 /**
@@ -1068,7 +1069,8 @@ export function makeForestArt(scene: Phaser.Scene, stage: StageDef): void {
     const paint = SHEET_PAINTERS[sheet.key];
     toSheet(scene, sheet.key, sheet.cell, Array.from({ length: sheet.frames }, (_, i) => paint(i)));
   }
-  if (!textures.exists(FOREST_TEX.floor)) makeForestFloor(scene);
+  // Codex's painted forest floor tiles (N5 tile_forest_a/b) when loaded, else the code-drawn floor.
+  if (!textures.exists(FOREST_TEX.floor) && !makeGround(scene, 'forest', 1024, FOREST_TEX.floor)) makeForestFloor(scene);
   if (!textures.exists(FOREST_TEX.mote)) makeMote(scene);
   if (!textures.exists(FOREST_TEX.vignette)) makeVignette(scene);
   makePixelTexture(scene, FOREST_TEX.iconMushroom, MUSHROOM_ICON, { o: '#3a1414', a: '#e0524a', b: '#fff2e0', c: '#f0e2c4', e: '#2a1a24' });
