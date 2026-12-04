@@ -47,4 +47,3 @@ Pixel art game UI piece for a cute-but-cool fantasy RPG, all ages. Crisp hard-ed
 
 หลังได้ภาพ (Claude ทำในงาน C11)
 npm run art ย่อกลับเป็นตารางเดิม (เช่น 48×48) · ในรอบใช้ NineSlice ของ Phaser วาดแผงและการ์ดทุกขนาด · หน้าเมนู HTML ใช้ CSS border-image กับภาพชุดเดียวกัน · ปุ่มตอนชี้เมาส์ เกมทำให้สว่างขึ้นเองด้วยโค้ด จึงไม่ต้องวาดภาพแยก · ถ้าภาพไหนยืดแล้วเพี้ยน Claude จะบอกข้อที่ต้องวาดใหม่
-
