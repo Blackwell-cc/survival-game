@@ -42,3 +42,5 @@
 - 2026-12-05 04:23 · N12 · เริ่ม · ไอคอนสกิลใหม่4ท่า ให้ตรงX2 painted framed ผู้ช่วยแยกไฟล์
 
 - 2026-12-05 04:25 · N1b · ติด · commit 14d2747 · prop_hub_wall_post.png ภาพดิบถูก14x56x16=224x896 แต่ npm art MIN_GRID16 คืน28x112 ตรวจx8ผิด · ขอClaudeแก้importerให้minGrid14สำหรับไฟล์นี้; Codexไม่แก้toolsตามกฎคืนนี้; อีก5ชิ้นcheckpointผ่าน และทำ5ท้ายต่อ
+
+- 2026-12-05 04:27 · N1b · เสร็จ · commit 7fdd9a1 · ไฟล์: prop_hub_ของตกแต่ง11ชิ้น source preview/manifest/notes · ภาพดิบ11/11กริด/พาเลต/alpha/fullpixelผ่าน; pipelineขนาดตรง10/11 เสารั้ว14pxยังรอClaudeแก้MIN_GRIDตามบรรทัดติดก่อนหน้า ไม่แก้rawspec ไม่ใช้ผล28x112

@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 179 ไฟล์ใน 17 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-05 (Asia/Bangkok) · 184 ไฟล์ใน 17 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -24,7 +24,7 @@
 | N8 แผนที่โซนทุ่งหญ้า หมุดและสัญลักษณ์ด่าน | 12 | 2 | 12 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n8-zone-meadow.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N10 โจร หัวหน้าโจรและเกวียนคุ้มกัน | 6 | 2 | 6 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n10-bandits-caravan.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N11 ของชุดเซต ของแรร์และวัตถุดิบโซน1 | 16 | 2 | 16 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n11-set-gear-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N1b รั้วเมืองและของตกแต่งหมู่บ้าน | 6 | 2 | 5 พร้อมให้ Claude นำเข้า / 1 เก็บไว้ขั้นที่ 2 | [ดูภาพ](art-previews/n1b-hub-props.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N1b รั้วเมืองและของตกแต่งหมู่บ้าน | 11 | 2 | 10 พร้อมให้ Claude นำเข้า / 1 เก็บไว้ขั้นที่ 2 | [ดูภาพ](art-previews/n1b-hub-props.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -35,7 +35,7 @@
 - ขอบเขตทะเบียนครั้งนี้คือ X3/X6/X7/X8/X9 ในแชทนี้ ไม่เปลี่ยนการเลือกอาร์ตชุดก่อนหน้าหรือ Archer ใน PR7
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 179 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 184 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -339,6 +339,11 @@
 | [prop_hub_bench.png](../art/incoming/prop_hub_bench.png) | 46×28 | `087c2dfb6a2e` | พร้อมให้ Claude นำเข้า |
 | [prop_hub_planter.png](../art/incoming/prop_hub_planter.png) | 42×26 | `b0ba9c4ac9fb` | พร้อมให้ Claude นำเข้า |
 | [prop_hub_dummy.png](../art/incoming/prop_hub_dummy.png) | 32×50 | `b18789ac56cc` | พร้อมให้ Claude นำเข้า |
+| [prop_hub_anvil.png](../art/incoming/prop_hub_anvil.png) | 34×24 | `9a639fa7510d` | พร้อมให้ Claude นำเข้า |
+| [prop_hub_weapon_rack.png](../art/incoming/prop_hub_weapon_rack.png) | 46×44 | `67d5fb3ecf31` | พร้อมให้ Claude นำเข้า |
+| [prop_hub_well.png](../art/incoming/prop_hub_well.png) | 62×78 | `d4000319e3fe` | พร้อมให้ Claude นำเข้า |
+| [prop_hub_signpost.png](../art/incoming/prop_hub_signpost.png) | 38×54 | `63066b9a3086` | พร้อมให้ Claude นำเข้า |
+| [prop_hub_hay.png](../art/incoming/prop_hub_hay.png) | 36×28 | `7aae87713ee5` | พร้อมให้ Claude นำเข้า |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 
