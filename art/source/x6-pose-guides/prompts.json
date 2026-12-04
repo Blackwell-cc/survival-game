@@ -1,0 +1,22 @@
+{
+  "tool": "built-in image_gen",
+  "role": "Pose reference only; the generated expanded guides are not the deliverable native-grid sheets.",
+  "prompts": [
+    {
+      "file": "green.png",
+      "prompt": "Use case: stylized-concept. Create an original animation pose sheet using the provided existing green slime from UP Class Online as the design reference, NOT a replacement character. Preserve its exact bright green palette, simple cute face looking right, broad jelly silhouette, stepped dark outline, and left upper white highlights. Two square cells in ONE horizontal row with no separators, no text or labels. Left frame is the current pose as reference. Right frame is squashed: body about 38 pixels wide instead of 36, top three pixels lower, bottom stays at row45, eyes squint slightly. Target native canvas is exactly 96x48 pixels, two48x48 cells, transparent background and no shadow. True crisp pixel art without antialias, smoothing or gradients. Keep its body design and colors; change only pose. This output will guide the final pixel-exact sprite-sheet authoring and validation."
+    },
+    {
+      "file": "poison.png",
+      "prompt": "Use case: stylized-concept. Original UP Class Online poison slime animation pose sheet. Use the provided existing purple poison slime as the design reference. Preserve its EXACT purple body palette, cute face looking right, green wisps, green lower edge, and stepped dark outlines. Two48x48 square cells in ONE horizontal row on exactly96x48 native pixel canvas. Left: current pose. Right: squashed, body38px wide instead of36, top3px lower, bottom fixed at row45, eyes squint slightly. The detached small green poison wisps drift1-2px upward in the right frame. Transparent background, no shadow, no text labels separators or frame. Crisp pixel art, no anti-aliasing, no blur, no gradients. This output guides the final pixel-exact animation authoring; no character redesign."
+    },
+    {
+      "file": "bossMove.png",
+      "prompt": "Use case: stylized-concept. Create UP Class Online slime king boss movement poses, using provided EXISTING boss image as the design reference. Preserve its bright green jelly body with white top-left clustered highlights, cute stern face aimed right, curled right head-tip and little golden crown with red jewel. No redesign. Two160x160 square cells in one horizontal row, target native sprite sheet320x160 transparent pixels. Leftframe currentbodyabout144px wide and feet at row154. Rightframe squashed, bodyabout150px wide, top8px lower, feet stillrow154, crown tilts slightly while sitting onhead. Crisp true pixel art no smoothing or gradients no ground shadow no labels or text. All parts including crown comfortably inside eachcell. Output guides final pixel-exact animation authoring from the existing design."
+    },
+    {
+      "file": "bossJump.png",
+      "prompt": "Use case: stylized-concept. UP Class Online slime king boss jump animation, EXISTING DESIGN from provided image, no redesign. Two160x160 square cells in ONE horizontal row target native320x160 pixel canvas. Same bright green jelly, dark green outline, white clustered highlight at upper left, stern cute eyes and right curled head tip, gold crown with red jewel. Leftframe is deep crouch BEFORE jump: very squashed body about152pxwide, top20pxlower than reference, bottom atrow154, angry squinting eyes, crown pressed down onto head. Rightframe is AIRBORNE: tall and narrow body about120pxwide, bottomliftedtorow140, stretchupward as much as fits within160pxcell, crown lifts slightly clear of head but stillfullyinsidecell. Keep same design palette face, only change pose. Transparent background, no shadow, no text labels separators or grid. Crisp true pixels no antialias no gradients no blur. This output guides the final pixel-exact animation authoring from the existing design."
+    }
+  ]
+}
