@@ -298,10 +298,10 @@ export const MUSHROOM_FOREST_MAP: MapDef = {
       crates: [[-112, 44], [-88, 74], [104, 46], [128, 76], [-34, 112], [58, 114]],
     },
   ],
-  // About twice as dense as map 1: roughly one obstacle per 370 × 370 px of ground (map 1: one per 540 × 540).
+  // About 2.4× as dense as map 1: roughly one obstacle per 350 × 350 px of ground (map 1: one per 540 × 540).
   scatter: [
-    { kind: 'mfTreeDark', count: 230 },
-    { kind: 'mfTreeDarkB', count: 170 },
+    { kind: 'mfTreeDark', count: 280 },
+    { kind: 'mfTreeDarkB', count: 210 },
     { kind: 'mfMushroomRed', count: 45 },
     { kind: 'mfMushroomBlue', count: 45 },
     { kind: 'mfLog', count: 40 },

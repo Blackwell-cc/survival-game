@@ -223,7 +223,7 @@ export class HubUi {
       } else if (level < map.level) {
         const lock = h('div', { class: 'hub-map-lock' }, iconEl(ICON.lock, 16), t('hub.map.unlockAt', { n: map.level }));
         // Testing only (dev server or ?admin): enter a locked map anyway.
-        foot = map.ready && adminAllowed() ? h('div', {}, lock, h('button', { class: 'hub-btn', onclick: () => this.hooks.depart(map.id) }, t('hub.map.goAdmin'))) : lock;
+        foot = map.ready && adminAllowed() ? h('div', {}, lock, h('button', { class: 'hub-btn small admin-go', onclick: () => this.hooks.depart(map.id) }, t('hub.map.goAdmin'))) : lock;
       } else {
         foot = h('div', { class: 'hub-map-lock' }, t('hub.soon'));
       }
