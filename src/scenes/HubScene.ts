@@ -13,6 +13,7 @@ import {
   type HubArrival,
   type HubPieceKind,
   type HubSpot,
+  type HubSpotId,
   type NpcLook,
 } from '../data/hub';
 import { t } from '../i18n';
@@ -41,6 +42,30 @@ const VIEW_MIN_WIDTH = 440;
 const DEPTH = { grass: -4e6, ground: -3e6, flat: -2e6, shadow: -1e6, labels: 1e7, marks: 1e7 + 1 };
 /** Pieces the hero can walk behind: they turn see-through while the hero is hidden. */
 const FADES = new Set<HubPieceKind>(['house', 'houseBlue', 'inn', 'potionShop', 'smithy', 'guildHall', 'gate', 'wardrobeTent', 'pineA', 'pineB', 'treeRound', 'fountain', 'questBoard', 'marketBoard', 'well', 'stallRed', 'stallBlue', 'stallGreen', 'tent']);
+
+/**
+ * Codex's painted village pieces (art/prompts/10-hub-village.md, night task N1a). Each loads under the
+ * code-drawn piece's texture key, same size and foot row, so makeHubArt skips it. The rest stay code-drawn.
+ */
+const PAINTED: Partial<Record<HubPieceKind, string>> = {
+  house: 'prop_hub_house_red',
+  houseBlue: 'prop_hub_house_blue',
+  inn: 'prop_hub_inn',
+  potionShop: 'prop_hub_potion_shop',
+  smithy: 'prop_hub_smithy',
+  guildHall: 'prop_hub_guild_hall',
+  gate: 'prop_hub_gate',
+};
+
+/** Codex's NPC idle sheets (night task N1c, 2 frames of 64×64, same feet row as the heroes). Others use a recoloured class body. */
+const NPC_SHEETS: Partial<Record<HubSpotId, string>> = {
+  guard: 'npc_guard_idle_2f',
+  potion: 'npc_apothecary_idle_2f',
+  trainer: 'npc_trainer_idle_2f',
+  smith: 'npc_blacksmith_idle_2f',
+  wardrobe: 'npc_stylist_idle_2f',
+};
+const npcSheetKey = (id: HubSpotId) => `hub-npc-${id}`;
 
 /** Field props shared with the run map: file and the origin Y that stands the art on its foot point. */
 const FIELD: Partial<Record<HubPieceKind, { file: string; originY: number }>> = {
@@ -179,6 +204,14 @@ export class HubScene extends Phaser.Scene {
       const key = fieldKey(kind as HubPieceKind);
       if (look && !this.textures.exists(key)) this.load.image(key, `assets/${look.file}.png`);
     }
+    for (const [kind, file] of Object.entries(PAINTED)) {
+      const key = hubKey(kind as HubPieceKind);
+      if (!this.textures.exists(key)) this.load.image(key, `assets/${file}.png`);
+    }
+    for (const [id, file] of Object.entries(NPC_SHEETS)) {
+      const key = npcSheetKey(id as HubSpotId);
+      if (!this.textures.exists(key)) this.load.spritesheet(key, `assets/${file}.png`, { frameWidth: 64, frameHeight: 64 });
+    }
     if (!this.textures.exists('hub-novice-idle')) this.load.spritesheet('hub-novice-idle', 'assets/hero_novice_default_idle_2f.png', { frameWidth: 64, frameHeight: 64 });
     if (!this.textures.exists('hub-novice-run')) this.load.spritesheet('hub-novice-run', 'assets/hero_novice_default_run_4f.png', { frameWidth: 64, frameHeight: 64 });
   }
@@ -210,6 +243,10 @@ export class HubScene extends Phaser.Scene {
     setSheetSource((key) => this.textures.get(key).getSourceImage() as HTMLImageElement);
     for (const [key, frames, fps] of [['hub-novice-idle', 2, 2], ['hub-novice-run', 4, 10]] as const) {
       if (!this.anims.exists(key)) this.anims.create({ key, frames: this.anims.generateFrameNumbers(key, { start: 0, end: frames - 1 }), frameRate: fps, repeat: -1 });
+    }
+    for (const id of Object.keys(NPC_SHEETS) as HubSpotId[]) {
+      const key = npcSheetKey(id);
+      if (this.textures.exists(key) && !this.anims.exists(key)) this.anims.create({ key, frames: this.anims.generateFrameNumbers(key, { start: 0, end: 1 }), frameRate: 2, repeat: -1 });
     }
 
     cachedLayout ??= buildHub();
@@ -327,7 +364,8 @@ export class HubScene extends Phaser.Scene {
   private buildNpcs(): void {
     for (const spot of HUB_SPOTS) {
       if (!spot.npc) continue;
-      const anims = this.npcAnims(spot.npc);
+      const painted = npcSheetKey(spot.id);
+      const anims = this.anims.exists(painted) ? { idle: painted, run: painted } : this.npcAnims(spot.npc);
       this.add.image(spot.x, spot.y - 1, TEX.shadow).setDepth(DEPTH.shadow).setScale(34 / 24, 1.2);
       const sprite = this.add.sprite(spot.x, spot.y, anims.idle, 0).setOrigin(0.5, SHEET_ORIGIN_Y).setDepth(spot.y).setFlipX(spot.faceLeft ?? false);
       // Different start frames, so the village doesn't breathe in step.
