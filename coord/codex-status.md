@@ -28,8 +28,17 @@
 - 2026-12-05 04:15 · N4 · เสร็จ · commit 082198f · ไฟล์: prop_mf_*15ชิ้น source/guides preview/manifest/notes · pipeline15/15 กริดตรง24สี alpha0/255; เห็ดโคมจุดแสง47.21pxจากฐาน≈48 ไม่มีข้อจำกัดค้าง ยังไม่ยืนยันเข้าเกม
 - 2026-12-05 04:15 · N11 · เริ่ม · ไอคอนของเซต ของแรร์ วัตถุดิบ16ชิ้น ผู้ช่วยแยกไฟล์
 
-- 2026-12-05 04:23 · N9 · เสร็จ · commit da02c0c · ไฟล์: UIไอเทม19ชิ้น source/guides preview/manifest/notes · pipeline19/19≤16สี 9sliceสม่ำเสมอ เงาช่อง2สี หีบพื้น58ตรงสองสถานะ ไม่มีoffspecที่ทราบ
-- 2026-12-05 04:23 · N1b · เริ่ม · รั้วและของตกแต่งหมู่บ้านข้อ15–25 ผู้ช่วยแยกไฟล์
-- 2026-12-05 04:23 · N6 · เริ่ม · ท่าโจมตี/โดนตี Warrior Mage ผู้ช่วยแยกไฟล์
+- 2026-12-05 04:19 · N9 · เสร็จ · commit da02c0c · ไฟล์: UIไอเทม19ชิ้น source/guides preview/manifest/notes · pipeline19/19≤16สี 9sliceสม่ำเสมอ เงาช่อง2สี หีบพื้น58ตรงสองสถานะ ไม่มีoffspecที่ทราบ
+- 2026-12-05 04:19 · N1b · เริ่ม · รั้วและของตกแต่งหมู่บ้านข้อ15–25 ผู้ช่วยแยกไฟล์
+- 2026-12-05 04:19 · N6 · เริ่ม · ท่าโจมตี/โดนตี Warrior Mage ผู้ช่วยแยกไฟล์
 
 - 2026-12-05 04:20 · N8 · เสร็จ · commit 1ac3f39 · ไฟล์: ui_zonemap_meadow, หมุด2แบบ สัญลักษณ์9แบบ source/guides preview/manifest/notes · pipeline12/12 map32สี วงโล่ง12pxครบ10จุด เพิ่มบ่อสไลม์มงกุฎชัดข้างด่าน5 ไม่มีoffspecที่ทราบ
+
+
+- 2026-12-05 04:22 · N10 · เสร็จ · commit 5d6282a · ไฟล์: bandit/archer/chief move+attack/wagon move+broken6ไฟล์ source/guides PNG/GIF preview/manifest · pipelineCOPY5/5+exact96x96x8 สี16/24 alpha/baseline/fullpixel/GIF2framesผ่าน; ขนาดตัวโจร38vsประมาณ40 บอส128vsประมาณ130 เกวียน88vsประมาณ90 คลาดค่าประมาณ2px ยังไม่ยืนยันเข้าเกม
+
+- 2026-12-05 04:22 · N11 · เสร็จ · commit 3ce0527 · ไฟล์: ไอคอนของเซต/แรร์/วัตถุดิบ16ชิ้น source preview/manifest/notes · pipeline16/16 exact32x32x32 สี4–12 alpha0/255 fullpixelผ่าน ไม่มีoffspecที่ทราบ ยังไม่ยืนยันเข้าเกม
+
+- 2026-12-05 04:23 · N12 · เริ่ม · ไอคอนสกิลใหม่4ท่า ให้ตรงX2 painted framed ผู้ช่วยแยกไฟล์
+
+- 2026-12-05 04:25 · N1b · ติด · commit 14d2747 · prop_hub_wall_post.png ภาพดิบถูก14x56x16=224x896 แต่ npm art MIN_GRID16 คืน28x112 ตรวจx8ผิด · ขอClaudeแก้importerให้minGrid14สำหรับไฟล์นี้; Codexไม่แก้toolsตามกฎคืนนี้; อีก5ชิ้นcheckpointผ่าน และทำ5ท้ายต่อ

@@ -563,6 +563,94 @@
         "icon_stage_locked.png",
         "icon_stage_cleared.png"
       ]
+    },
+    {
+      "id": "N10",
+      "title": "โจร หัวหน้าโจรและเกวียนคุ้มกัน",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n10-bandits-caravan.png",
+      "notes": "docs/art-previews/n10-bandits-caravan.md",
+      "manifest": "docs/art-previews/n10-bandits-caravan.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/19-zone1-bandits-caravan.md",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      },
+      "initialDeliveryCommit": "5d6282afb9585d4c8f3ac0f5c4db1b866d97d58f",
+      "files": [
+        "mon_bandit_move_2f.png",
+        "mon_bandit_archer_move_2f.png",
+        "boss_bandit_chief_move_2f.png",
+        "boss_bandit_chief_attack_2f.png",
+        "prop_caravan_wagon_move_2f.png",
+        "prop_caravan_wagon_broken.png"
+      ]
+    },
+    {
+      "id": "N11",
+      "title": "ของชุดเซต ของแรร์และวัตถุดิบโซน1",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n11-set-gear-icons.png",
+      "notes": "docs/art-previews/n11-set-gear-icons.md",
+      "manifest": "docs/art-previews/n11-set-gear-icons.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/20-set-gear-icons.md",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      },
+      "initialDeliveryCommit": "3ce0527f8ddcbb7c5677db863db07139f5e0c81e",
+      "files": [
+        "icon_gear_helm_caravan.png",
+        "icon_gear_armor_caravan.png",
+        "icon_gear_boots_caravan.png",
+        "icon_gear_dagger_bandit.png",
+        "icon_gear_headband_bandit.png",
+        "icon_gear_ring_bandit.png",
+        "icon_gear_sword_slime.png",
+        "icon_gear_staff_slime.png",
+        "icon_gear_ring_wolf.png",
+        "icon_gear_cloak_wagon.png",
+        "icon_gear_club_chief.png",
+        "icon_gear_hat_chief.png",
+        "icon_mat_slime_gel.png",
+        "icon_mat_wolf_pelt.png",
+        "icon_mat_bandit_badge.png",
+        "icon_mat_wagon_part.png"
+      ]
+    },
+    {
+      "id": "N1b",
+      "title": "รั้วเมืองและของตกแต่งหมู่บ้าน",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n1b-hub-props.png",
+      "notes": "docs/art-previews/n1b-hub-props.md",
+      "manifest": "docs/art-previews/n1b-hub-props.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/10-hub-village.md",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      },
+      "initialDeliveryCommit": "14d274720f0c8d6e369b126c47f6920836c78af0",
+      "files": [
+        "prop_hub_wall.png",
+        "prop_hub_wall_post.png",
+        "prop_hub_lamp.png",
+        "prop_hub_bench.png",
+        "prop_hub_planter.png",
+        "prop_hub_dummy.png"
+      ],
+      "usageOverrides": {
+        "prop_hub_wall_post.png": {
+          "status": "deferred-phase-2",
+          "description": "เลือกภาพดิบ14x56 x16ถูกต้องแล้ว แต่ importer MIN_GRID16 คืน28x112 ต้องให้Claudeแก้toolsก่อนนำเข้า ห้ามใช้outputขนาดผิด"
+        }
+      }
     }
   ]
 }

@@ -22,7 +22,10 @@ const revision=cp.execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).tri
 for(const id of process.argv.slice(2)){
  const p=profiles[id];assert(p,'known task '+id);const manifest='docs/art-previews/'+p.stem+'.json';
  const data=JSON.parse(fs.readFileSync(manifest,'utf8'));assert(data.assets.length>0);
+ const prior=config.groups.find(g=>g.id===id);
  const group={id,title:p.title,phase:p.phase,pr:16,preview:'docs/art-previews/'+(p.preview??p.stem)+'.png',notes:'docs/art-previews/'+p.stem+'.md',manifest,mode:p.mode,prompt:p.prompt,defaultUsage:{status:'ready-to-integrate',description:'คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว'},initialDeliveryCommit:revision,files:data.assets.map(a=>a.file)};
+ if(prior?.usageOverrides)group.usageOverrides=prior.usageOverrides;
+ const animation='docs/art-previews/'+(p.preview??p.stem)+'.gif';if(fs.existsSync(animation))group.animation=animation;
  const i=config.groups.findIndex(g=>g.id===id);if(i<0)config.groups.push(group);else config.groups[i]=group;
 }
 if(!config.notes.some(n=>n.startsWith('งานกลางคืน 2026-12-05:')))config.notes.push('งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้');
