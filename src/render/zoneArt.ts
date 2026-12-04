@@ -22,6 +22,9 @@ export const ZONE_SHEETS: readonly ZoneSheet[] = [
   // The Bandit Chief: walking and attacking sheets, 160 px cells (no stand-in: the files are in public/assets/).
   { key: 'boss_bandit_chief_move_2f', cell: 160, frames: 2 },
   { key: 'boss_bandit_chief_attack_2f', cell: 160, frames: 2 },
+  // The Wolf Alpha (art/prompts/24-boss-wolf-alpha.md, N15): running and howling sheets, 160 px cells. Until Codex's files land, makeWolfAlphaArt draws stand-ins from the wolf.
+  { key: 'boss_wolf_alpha_move_2f', cell: 160, frames: 2 },
+  { key: 'boss_wolf_alpha_howl_2f', cell: 160, frames: 2 },
 ];
 
 
@@ -209,6 +212,36 @@ const FLAG = [
   'o..........',
   'o..........',
 ];
+
+/**
+ * Stand-ins for the Wolf Alpha's two sheets (feet on row 154 of the 160 px cell, like the painted ones): the wolf's own frames drawn twice
+ * as big. The howl sheet reuses the same two frames, so the stand-in only crouches and runs; call after the forest art, which owns the wolf.
+ */
+export function makeWolfAlphaArt(scene: Phaser.Scene): void {
+  const textures = scene.textures;
+  const missing = ['boss_wolf_alpha_move_2f', 'boss_wolf_alpha_howl_2f'].filter((key) => !textures.exists(key));
+  if (missing.length === 0 || !textures.exists('mon_wolf_move_2f')) return;
+  const wolf = textures.get('mon_wolf_move_2f');
+  const cell = 160;
+  const scale = 2;
+  for (const key of missing) {
+    const sheet = textures.createCanvas(key, cell * 2, cell);
+    if (!sheet) continue;
+    const ctx = sheet.getContext();
+    ctx.imageSmoothingEnabled = false;
+    for (let i = 0; i < 2; i++) {
+      const frame = wolf.get(i);
+      const w = frame.cutWidth;
+      const h = frame.cutHeight;
+      // The wolf's feet stand on its row 58 of 64; the stand-in's go on row 154.
+      const x = i * cell + Math.round((cell - w * scale) / 2);
+      const y = 155 - Math.round((h * 59) / 64) * scale;
+      ctx.drawImage(frame.source.image as CanvasImageSource, frame.cutX, frame.cutY, w, h, x, y, w * scale, h * scale);
+    }
+    sheet.refresh();
+    for (let i = 0; i < 2; i++) sheet.add(i, 0, i * cell, 0, cell, cell);
+  }
+}
 
 /** Draws every stand-in whose key was not loaded as a painted file. Cheap: a few small canvases, once. */
 export function makeZoneArt(scene: Phaser.Scene): void {

@@ -14,8 +14,8 @@ export type ZoneId = 'meadow' | 'mushroom' | 'graveyard' | 'rockValley' | 'briga
 /** A stage's id: the zone and its number, e.g. 'meadow-3'. Used in saves and links. */
 export type ZoneStageId = `${ZoneId}-${number}`;
 
-/** Which symbol stands on a stage's node on the zone map (art/prompts/17-zone-map-meadow.md, files `icon_stage_<key>.png`). */
-export type StageIconKey = 'survive' | 'escort' | 'raid' | 'wolves' | 'defend' | 'slime' | 'boss';
+/** Which symbol stands on a stage's node on the zone map (art/prompts/17-zone-map-meadow.md and 22-zone-map-mushroom.md, files `icon_stage_<key>.png`). */
+export type StageIconKey = 'survive' | 'escort' | 'raid' | 'wolves' | 'defend' | 'slime' | 'boss' | 'mushroom' | 'bat' | 'queen';
 
 export const STAGES_PER_ZONE = 10;
 /** The mid-zone boss and the zone boss. */
@@ -341,69 +341,69 @@ const FOREST_ROAD_B: readonly (readonly [number, number])[] = [
 const MUSHROOM_SPECS: readonly StageSpec[] = [
   // 1 Mushroom Edge
   {
-    theme: 'survive', icon: 'slime', node: [36, 164], duration: 270,
+    theme: 'survive', icon: 'mushroom', node: [40, 170], duration: 270,
     mix: [[0, { mushroom: 1 }], [0.3, { mushroom: 3, bat: 1 }]],
     rings: [[0.35, 'mushroom', 14]], elites: [[0.6, 'mushroom']], swarms: [[0.35, 0.42, 2]],
   },
   // 2 Bat Hollow
   {
-    theme: 'survive', icon: 'survive', node: [80, 176], duration: 300,
+    theme: 'survive', icon: 'bat', node: [92, 150], duration: 300,
     mix: [[0, { mushroom: 2, bat: 2 }], [0.4, { mushroom: 2, bat: 3 }]],
     rings: [[0.3, 'bat', 18], [0.65, 'bat', 22]], elites: [[0.5, 'bat']], swarms: [[0.3, 0.37, 2], [0.65, 0.72, 2]],
   },
   // 3 Forest Cart Track: escort
   {
-    theme: 'escort', icon: 'escort', node: [128, 150], duration: 300,
+    theme: 'escort', icon: 'escort', node: [140, 172], duration: 300,
     mix: [[0, { mushroom: 3, bat: 2 }]],
     rings: [[0.4, 'mushroom', 14]], elites: [[0.65, 'mushroom']], swarms: [[0.5, 0.58, 1.8]], rate: 0.42,
     objective: { kind: 'escort', path: FOREST_ROAD_A, hp: 1600, seconds: 300 },
   },
   // 4 Glow Garden: defend
   {
-    theme: 'defend', icon: 'defend', node: [84, 118], duration: 300,
+    theme: 'defend', icon: 'defend', node: [186, 146], duration: 300,
     mix: [[0, { mushroom: 3, bat: 2 }]],
     rings: [[0.3, 'mushroom', 16], [0.7, 'bat', 22]], elites: [[0.45, 'mushroom'], [0.8, 'bat']], swarms: [[0.3, 0.37, 2], [0.7, 0.78, 2]], rate: 0.42,
     objective: { kind: 'defend', at: [0, -260], hp: 3600 },
   },
-  // 5 Elder Slime Pit: mid-zone boss.
-  // TODO: a boss of its own (a wolf alpha or a giant mushroom); until then the tougher, bigger King Slime returns.
+  // 5 Wolf Alpha's Den: mid-zone boss.
+  // The Wolf Alpha (src/sim/alpha.ts): charges down a marked lane and howls to call the pack.
   {
-    theme: 'boss', icon: 'boss', node: [138, 100], duration: 110,
+    theme: 'boss', icon: 'boss', node: [236, 168], duration: 110,
     mix: [[0, { mushroom: 3, bat: 2 }]],
     rings: [[0.5, 'bat', 16]], elites: [[0.7, 'mushroom']],
-    boss: 'kingSlime', bossHpMul: 3.2, bossScale: 1.2,
+    boss: 'wolfAlpha', bossHpMul: 2.4,
   },
   // 6 Wolf Glade: fast waves
   {
-    theme: 'wolves', icon: 'wolves', node: [192, 126], duration: 300,
+    theme: 'wolves', icon: 'wolves', node: [276, 126], duration: 300,
     mix: [[0, { mushroom: 1, wolf: 2 }], [0.3, { bat: 1, wolf: 3 }]],
     rings: [[0.3, 'wolf', 8], [0.6, 'wolf', 10], [0.85, 'wolf', 12]], elites: [[0.5, 'wolf']],
     swarms: [[0.2, 0.28, 2], [0.45, 0.53, 2.2], [0.7, 0.78, 2.4]], rate: 0.9,
   },
-  // 7 Treasure Camp: bandit raid
+  // 7 Abandoned Hut: bandit raid
   {
-    theme: 'raid', icon: 'raid', node: [246, 150], duration: 320,
+    theme: 'raid', icon: 'raid', node: [226, 98], duration: 320,
     mix: [[0, { mushroom: 2, bat: 1 }], [0.4, { mushroom: 2, bat: 1, wolf: 1 }]],
     rings: [[0.5, 'mushroom', 12]], elites: [[0.7, 'mushroom']], rate: 0.5,
     objective: { kind: 'raid', camp: [0, -110], crates: 10, needed: 3, firstAt: 14, every: 28, groupMin: 1, groupMax: 2 },
   },
   // 8 Dark Cart Track: escort with wolves
   {
-    theme: 'escort', icon: 'escort', node: [270, 100], duration: 340,
+    theme: 'escort', icon: 'escort', node: [170, 80], duration: 340,
     mix: [[0, { wolf: 2, bat: 2 }], [0.4, { wolf: 3, bat: 2, mushroom: 1 }]],
     rings: [[0.35, 'wolf', 8], [0.7, 'bat', 22]], elites: [[0.55, 'wolf']], swarms: [[0.35, 0.42, 1.8], [0.7, 0.77, 2]], rate: 0.5,
     objective: { kind: 'escort', path: FOREST_ROAD_B, hp: 2000, seconds: 340 },
   },
   // 9 Giant Mushroom Glade
   {
-    theme: 'survive', icon: 'survive', node: [222, 66], duration: 360,
+    theme: 'survive', icon: 'mushroom', node: [112, 58], duration: 360,
     mix: [[0, { mushroom: 2, bat: 2, wolf: 1 }], [0.5, { mushroom: 2, bat: 2, wolf: 3 }]],
     rings: [[0.25, 'mushroom', 20], [0.55, 'bat', 28], [0.85, 'wolf', 10]], elites: [[0.4, 'mushroom'], [0.75, 'wolf']],
     swarms: [[0.25, 0.31, 2], [0.55, 0.62, 2.1], [0.85, 0.92, 2.2]],
   },
   // 10 Mushroom Queen's Court
   {
-    theme: 'bigBoss', icon: 'boss', node: [160, 34], duration: 150,
+    theme: 'bigBoss', icon: 'queen', node: [186, 30], duration: 150,
     mix: [[0, { mushroom: 3, bat: 2 }], [0.5, { mushroom: 2, bat: 2, wolf: 2 }]],
     rings: [[0.4, 'mushroom', 18]], elites: [[0.6, 'wolf']],
     boss: 'mushroomQueen',
@@ -419,7 +419,7 @@ const MUSHROOM_STAGES = makeStages(MUSHROOM_FOREST, 'mushroom', [10, 11, 12, 13,
 /** The zones in world-map order. Positions are on the world map's 320×200 grid (art/prompts/11-world-map.md). */
 export const ZONES: readonly ZoneDef[] = [
   { id: 'meadow', nameKey: 'zone.meadow', unlockLevel: 1, levels: [1, 10], ready: true, marker: { x: 105, y: 128 }, mapArt: 'ui_zonemap_meadow', after: null, stages: MEADOW_STAGES },
-  { id: 'mushroom', nameKey: 'zone.mushroom', unlockLevel: 10, levels: [10, 20], ready: true, marker: { x: 222, y: 112 }, mapArt: null, after: 'meadow', stages: MUSHROOM_STAGES },
+  { id: 'mushroom', nameKey: 'zone.mushroom', unlockLevel: 10, levels: [10, 20], ready: true, marker: { x: 222, y: 112 }, mapArt: 'ui_zonemap_mushroom', after: 'meadow', stages: MUSHROOM_STAGES },
   { id: 'graveyard', nameKey: 'zone.graveyard', unlockLevel: 20, levels: [20, 35], ready: false, marker: { x: 68, y: 72 }, mapArt: null, after: 'mushroom', stages: [] },
   { id: 'rockValley', nameKey: 'zone.rockValley', unlockLevel: 35, levels: [35, 50], ready: false, marker: { x: 172, y: 52 }, mapArt: null, after: 'graveyard', stages: [] },
   { id: 'brigandFort', nameKey: 'zone.brigandFort', unlockLevel: 50, levels: [50, 70], ready: false, marker: { x: 272, y: 38 }, mapArt: null, after: 'rockValley', stages: [] },

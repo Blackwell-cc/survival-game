@@ -9,6 +9,7 @@ import { nextZoneStage, zoneStageById, type ZoneStage } from '../data/zones';
 import { t } from '../i18n';
 import { DECOR_LOOK, PROP_ORIGIN_Y, SHEET_ORIGIN_Y, WINDMILL_HUB, itemTexture, type SpriteKey } from '../render/assets';
 import { playBossIntro } from '../render/bossIntro';
+import { alphaPose as alphaPoseOf } from '../sim/alpha';
 import { RunTips } from '../render/tips';
 import { FOREST_TEX, makeForestArt } from '../render/forestArt';
 import { ForestAmbience, drawForestGroundFx, drawForestTopFx } from '../render/forestFx';
@@ -21,7 +22,7 @@ import * as sfx from '../render/sfx';
 import { TEX, makeRunTextures } from '../render/textures';
 import { COLOR, textStyle } from '../render/ui';
 import { LIFT, Vfx } from '../render/vfx';
-import { makeZoneArt } from '../render/zoneArt';
+import { makeWolfAlphaArt, makeZoneArt } from '../render/zoneArt';
 import { recordRun } from '../save';
 import { loadSettings, saveSettings } from '../settings';
 import { charLevelFromExp, runCharExp } from '../sim/charLevel';
@@ -196,6 +197,7 @@ export class RunScene extends Phaser.Scene {
     this.zoneStage = zoneStageById(data.zoneStageId ?? params.get('zone'));
     const stage = this.zoneStage ? this.zoneStage.def : stageById(data.mapId ?? params.get('map'));
     makeForestArt(this, stage);
+    makeWolfAlphaArt(this);
     const seed = urlNumber('seed', 1, 2 ** 31) ?? Math.floor(Math.random() * 2 ** 31);
     this.forcedZoom = urlNumber('zoom', 0.25, 6) ?? 0;
     const settings = loadSettings();
@@ -715,7 +717,7 @@ export class RunScene extends Phaser.Scene {
           playBossIntro(this, (object) => this.inHud(object), kitScale(Math.min(width, height)), {
             label: t('bossIntro.label'),
             name: t(monsterNameKey(bossId)),
-            portrait: { key: MONSTER_LOOK[bossId].key, frame: 0 },
+            portrait: MONSTER_LOOK[bossId].portrait ?? { key: MONSTER_LOOK[bossId].key, frame: 0 },
           });
           this.cameras.main.shake(600, 0.006);
           sfx.play('boss');
@@ -861,7 +863,9 @@ export class RunScene extends Phaser.Scene {
       }
       // The Mushroom Queen swaps to her casting sheet mid-spell; the sheets carry the hop, and each monster runs out of step.
       const brain = boss !== null && boss.enemy === e ? boss : null;
-      const casting = brain !== null && brain.state === 'cast' && look.cast !== undefined;
+      // The Wolf Alpha dashes on his running sheet; only his crouch and howl use the cast sheet.
+      const alphaPose = brain?.alpha ? alphaPoseOf(brain.alpha) : null;
+      const casting = brain !== null && brain.state === 'cast' && look.cast !== undefined && alphaPose !== 'run';
       let key: string = casting && look.cast ? look.cast : look.key;
       let frame = Math.floor(this.clock * look.fps + e.id * 0.37) % look.frames;
       const x = lerp(e.prevX, e.x, alpha);
@@ -879,6 +883,7 @@ export class RunScene extends Phaser.Scene {
       }
       // The Chief's attack sheet: raised club while he winds up, club down once it has landed.
       if (casting && brain?.chief) frame = brain.chief.fired ? 1 : 0;
+      if (casting && alphaPose) frame = alphaPose === 'howl' ? 1 : 0;
       if (brain) {
         if (casting) {
           const pulse = Math.sin(this.clock * (brain.angry ? 22 : 16)) * 0.04;

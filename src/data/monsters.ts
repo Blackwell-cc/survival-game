@@ -9,7 +9,9 @@ export type MonsterId =
   | 'mushroomQueen'
   // Zone 1 (docs/03-stages-monsters.md): bandits and their boss. TODO: the bandit archer (a ranged monster) needs its AI first.
   | 'bandit'
-  | 'banditChief';
+  | 'banditChief'
+  // Zone 2 (mushroom forest) stage 5 boss: the pack leader (src/sim/alpha.ts).
+  | 'wolfAlpha';
 
 /**
  * Special moves a monster has besides walking at the hero (src/sim/behaviour.ts runs them).
@@ -90,6 +92,8 @@ export const MONSTERS: Record<MonsterId, MonsterDef> = {
   },
   // Boss of meadow stage 10 (src/sim/chief.ts). hp is scaled up per stage (bossHpMul in src/data/zones.ts).
   banditChief: { id: 'banditChief', hp: 2600, speed: 40, damage: 20, radius: 46, xp: 140, knockResist: 1, boss: true },
+  // Boss of mushroom stage 5 (src/sim/alpha.ts). hp is scaled up per stage (bossHpMul in src/data/zones.ts).
+  wolfAlpha: { id: 'wolfAlpha', hp: 2400, speed: 48, damage: 18, radius: 42, xp: 160, knockResist: 1, boss: true },
   mushroomQueen: { id: 'mushroomQueen', hp: 6000, speed: 34, damage: 22, radius: 52, xp: 220, knockResist: 1, boss: true },
 };
 
