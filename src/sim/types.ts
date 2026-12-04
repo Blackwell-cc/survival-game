@@ -116,7 +116,7 @@ export interface Enemy extends Moving {
   stunTime: number;
 }
 
-export type ProjectileKind = 'bolt' | 'fireball' | 'wave';
+export type ProjectileKind = 'bolt' | 'fireball' | 'wave' | 'lance';
 
 export interface Projectile extends Moving {
   alive: boolean;
@@ -130,6 +130,8 @@ export interface Projectile extends Moving {
   life: number;
   splash: number;
   knockback: number;
+  /** Share of speed a monster loses for a moment when hit (Ice Lance), 0 for none. */
+  slow: number;
   /** Ids of monsters already hit, so piercing shots hit each monster once. */
   hitIds: number[];
 }
@@ -208,6 +210,8 @@ export interface Strike {
   knockback: number;
   timer: number;
   delay: number;
+  /** The skill that called it down, so each lands with its own look (meteor, sky swords, lightning). */
+  skill: SkillId;
 }
 
 /** Visual-only records the renderer draws; the sim just counts their lifetime down. */
@@ -215,7 +219,7 @@ export type Effect =
   | { kind: 'arc'; skill: SkillId; x: number; y: number; angle: number; spread: number; radius: number; life: number; maxLife: number }
   | { kind: 'ring'; skill: SkillId; x: number; y: number; radius: number; life: number; maxLife: number }
   | { kind: 'chain'; points: number[]; life: number; maxLife: number }
-  | { kind: 'blast'; x: number; y: number; radius: number; color: 'fire' | 'slime' | 'frost'; skill?: SkillId; life: number; maxLife: number }
+  | { kind: 'blast'; x: number; y: number; radius: number; color: 'fire' | 'slime' | 'frost' | 'steel' | 'storm'; skill?: SkillId; life: number; maxLife: number }
   | { kind: 'dash'; skill: SkillId; x1: number; y1: number; x2: number; y2: number; life: number; maxLife: number }
   | { kind: 'telegraph'; x: number; y: number; radius: number; life: number; maxLife: number };
 

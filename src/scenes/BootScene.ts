@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { GROUND_TILE_KEYS, groundTileUrl } from '../render/groundTiles';
+import { makePendingSkillIcons } from '../render/pendingSkillIcons';
 import { UI_KIT_KEYS, kitUrl } from '../render/uikit';
 import { MONSTER_SHEETS, PIXEL_ICONS, SHEETS, SHEET_FRAME, SKILL_ICON_IDS, SPRITES, skillIconKey, skillIconUrl, type SheetKey } from '../render/assets';
 
@@ -32,6 +33,7 @@ export class BootScene extends Phaser.Scene {
       icon.setFilter(Phaser.Textures.FilterMode.LINEAR);
       icon.setSmoothPixelArt(false);
     }
+    makePendingSkillIcons(this, skillIconKey);
     for (const key of Object.keys(SHEETS) as SheetKey[]) {
       const sheet = SHEETS[key];
       this.anims.create({
