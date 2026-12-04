@@ -106,8 +106,8 @@ const SLIME_FIELD_DROPS: DropTable = {
 const MEADOW_CARAVAN_DROPS: DropTable = {
   ...SLIME_FIELD_DROPS,
   coins: { kill: 0.04, elite: 14, chest: 9, boss: 90 },
-  // A cleared escort/raid stage has no boss: the clear bonus is one sure stone and one sure gear roll.
-  bossMats: { enhanceStone: [1, 1] },
+  // A cleared escort stage has no boss: the clear bonus is one sure stone, a wagon part or two, and one sure gear roll.
+  bossMats: { enhanceStone: [1, 1], wagonPart: [1, 2] },
   gear: { kill: 0.0004, elite: 0.5, chest: 0.25, bossRolls: 1 },
   rarity: { ...SLIME_FIELD_DROPS.rarity, boss: { common: 20, good: 50, rare: 25, epic: 5 } },
   items: [...STARTER_ITEMS, { base: 'helmCaravan', weight: 9 }, { base: 'armorCaravan', weight: 9 }, { base: 'bootsCaravan', weight: 9 }],
@@ -127,6 +127,7 @@ const MEADOW_BANDIT_DROPS: DropTable = {
   bossMats: { enhanceStone: [1, 1] },
   gear: { kill: 0.0004, elite: 0.5, chest: 0.25, bossRolls: 1 },
   rarity: { ...SLIME_FIELD_DROPS.rarity, boss: { common: 20, good: 50, rare: 25, epic: 5 } },
+  killMats: { ...SLIME_FIELD_DROPS.killMats, byMonster: { ...SLIME_FIELD_DROPS.killMats.byMonster, bandit: { banditBadge: 0.03, enhanceStone: 0.0007 } } },
   items: [...STARTER_ITEMS, { base: 'daggerBandit', weight: 9 }, { base: 'headbandBandit', weight: 9 }, { base: 'ringBandit', weight: 9 }],
   exclusive: undefined,
   boss: false,
@@ -179,7 +180,7 @@ const MUSHROOM_FOREST_DROPS: DropTable = {
   tier: 2,
   coins: { kill: 0.05, elite: 22, chest: 14, boss: 220 },
   killMats: {
-    byMonster: {},
+    byMonster: { wolf: { wolfPelt: 0.025, enhanceStone: 0.0012 } },
     other: { jellyGreen: 0.006, jellyPurple: 0.01, enhanceStone: 0.0012 },
   },
   eliteMats: { enhanceStone: 0.55, jellyPurple: 0.5 },
@@ -195,6 +196,13 @@ const MUSHROOM_FOREST_DROPS: DropTable = {
   items: STARTER_ITEMS,
   boss: true,
   typical: { killsBy: { other: 4000 }, elites: 4, chests: 3 },
+};
+
+/** The Wolf Alpha's den (mushroom zone stage 5): the forest's boss table, but pelts instead of the slime crown shard, and his own ring. */
+const MUSHROOM_ALPHA_DROPS: DropTable = {
+  ...MUSHROOM_FOREST_DROPS,
+  bossMats: { enhanceStone: [3, 4], wolfPelt: [3, 5] },
+  exclusive: { items: [{ base: 'ringWolf', weight: 1 }], chance: 0.25, rarity: { rare: 80, epic: 20 } },
 };
 
 /** Mushroom zone stages without a boss: the forest's tier-2 gear with only a small clear bonus (the two boss stages use MUSHROOM_FOREST_DROPS, with the chest). */
@@ -218,6 +226,7 @@ export const DROP_TABLES: Record<string, DropTable> = {
   meadowCaravanNorth: MEADOW_CARAVAN_NORTH_DROPS,
   meadowChief: MEADOW_CHIEF_DROPS,
   mushroomField: MUSHROOM_FIELD_DROPS,
+  mushroomAlpha: MUSHROOM_ALPHA_DROPS,
 };
 
 export function dropTableFor(stageId: string): DropTable {

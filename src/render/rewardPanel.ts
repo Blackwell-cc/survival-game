@@ -1,9 +1,11 @@
 import Phaser from 'phaser';
 import { dropTableFor } from '../data/drops';
-import { COIN_ICON, COIN_PILE_FROM, COIN_PILE_ICON, GEAR, MATERIALS, MATERIAL_IDS, RARITIES, RARITY_IDS, gearNameKey, materialNameKey, type GearBaseId, type RarityId } from '../data/gear';
+import { COIN_ICON, COIN_PILE_FROM, COIN_PILE_ICON, GEAR, MATERIALS, MATERIAL_IDS, RARITIES, RARITY_IDS, STAT_IDS, gearNameKey, materialNameKey, type GearBaseId, type RarityId } from '../data/gear';
 import { COIN_RARITY, MATERIAL_RARITY, RARITY_LOOK } from '../data/rarityLook';
 import { t } from '../i18n';
 import type { AppliedRewards } from '../sim/bag';
+import { itemStats, type GearItem } from '../sim/gear';
+import { fmtSigned } from '../ui/gearUi';
 import { itemSlot } from './itemSlot';
 import { REWARD_CHEST, gearIconFile, hasArt } from './optionalArt';
 import * as sfx from './sfx';
@@ -53,6 +55,17 @@ interface Entry {
   name: string;
   /** The stage's own rare. */
   exclusive: boolean;
+  /** Gear: its stats in one short line ("Attack +4 · HP +12"), shown when the player taps or points at the slot. */
+  stats?: string;
+}
+
+/** A piece's three biggest stats in one line, in the game's usual stat order. */
+function statLine(item: GearItem): string {
+  const stats = itemStats(item);
+  return STAT_IDS.filter((id) => stats[id] !== 0)
+    .slice(0, 3)
+    .map((id) => `${t(`stat.${id}`)} ${fmtSigned(id, stats[id])}`)
+    .join(' · ');
 }
 
 const RARITY_RANK = (id: RarityId): number => RARITY_IDS.indexOf(id);
@@ -74,7 +87,7 @@ function entriesOf(loot: AppliedRewards, exclusive: readonly GearBaseId[]): Entr
   }
   // Gear last, the best piece at the very end: the pop-ins build up to it.
   const gear = loot.items
-    .map<Entry>((item) => ({ kind: 'gear', icon: gearIconFile(GEAR[item.base]), rarity: item.rarity, count: 1, name: t(gearNameKey(item.base)), exclusive: exclusive.includes(item.base) }))
+    .map<Entry>((item) => ({ kind: 'gear', icon: gearIconFile(GEAR[item.base]), rarity: item.rarity, count: 1, name: t(gearNameKey(item.base)), exclusive: exclusive.includes(item.base), stats: statLine(item) }))
     .sort((a, b) => RARITY_RANK(a.rarity) - RARITY_RANK(b.rarity) || Number(a.exclusive) - Number(b.exclusive));
   return [...out, ...gear];
 }
@@ -163,12 +176,20 @@ export function buildRewardBlock(host: RewardHost, cx: number, y0: number, inner
   entries.forEach((entry, i) => {
     if (entry.kind === 'gear' && (best < 0 || RARITY_RANK(entry.rarity) >= RARITY_RANK(entries[best]!.rarity))) best = i;
   });
-  const showCaption = (entry: Entry | null): void => {
+  const showCaption = (entry: Entry | null, detail = false): void => {
     if (!entry) {
       caption.setText('');
       return;
     }
     const color = RARITIES[entry.rarity].color;
+    caption.setScale(1);
+    if (detail && entry.kind === 'gear' && entry.stats) {
+      // One line, shrunk to fit, so it never pushes into the lines under it.
+      caption.setWordWrapWidth(null).setText(`${entry.name}  ·  ${entry.stats}`).setColor(color);
+      if (caption.width > innerW) caption.setScale(innerW / caption.width);
+      return;
+    }
+    caption.setWordWrapWidth(innerW);
     const label = entry.kind === 'gear' ? t('loot.best', { name: entry.name }) : `${entry.name}  ×${entry.count.toLocaleString()}`;
     caption.setText(entry.kind === 'gear' && entry.exclusive ? `${t('reward.exclusive')}  ${entry.name}` : label).setColor(color);
   };
@@ -197,8 +218,8 @@ export function buildRewardBlock(host: RewardHost, cx: number, y0: number, inner
       slot.root.add(star);
     }
     const hit = scene.add.rectangle(0, 0, size, size, 0x000000, 0.001).setInteractive();
-    hit.on('pointerover', () => showCaption(entry));
-    hit.on('pointerdown', () => showCaption(entry));
+    hit.on('pointerover', () => showCaption(entry, true));
+    hit.on('pointerdown', () => showCaption(entry, true));
     hit.on('pointerout', defaultCaption);
     slot.root.add(hit);
     return slot.root;

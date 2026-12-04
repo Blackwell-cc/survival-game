@@ -883,14 +883,38 @@ export class RunHud {
     if (name.width > room) name.setScale(Math.max(0.6, room / name.width), 1);
   }
 
-  private buildResults(summary: RunSummary, save: SaveData, newBest: boolean, gain: CharGain | null, loot: AppliedRewards | null, extra: ResultExtra | null): void {
-    this.dim(0.75);
+  private buildResults(summary: RunSummary, save: SaveData, newBest: boolean, gain: CharGain | null, loot: AppliedRewards | null, extra: ResultExtra | null, compact = false): void {
+    if (!compact) this.dim(0.75);
     const cx = this.width / 2;
-    const short = this.height < 520;
+    // Compact: the stats on one line, smaller rewards, no best line. Used on short screens, and when the full
+    // layout would run off the bottom (a level-up with new skills on a laptop-sized window).
+    const short = compact || this.height < 520;
     const body = this.fontSize(0.03, 13, 20);
-    const panelW = Math.min(560, this.width - 20);
+    // Retry, (next stage), and the way out: the village menu, or back to the zone map for a zone stage.
+    const next = extra?.canNext && this.actions.next ? this.actions.next.bind(this.actions) : null;
+    const buttons: { label: string; run: () => void; primary: boolean }[] = [
+      { label: t('result.retry'), run: () => this.actions.retry(), primary: !next },
+      ...(next ? [{ label: t('result.nextStage'), run: next, primary: true }] : []),
+      { label: t(extra ? 'result.toMap' : 'result.home'), run: () => this.actions.home(), primary: false },
+    ];
+    const btn = this.buttonSize(buttons.map((b) => b.label));
+    const gap = 12;
+    const n = buttons.length;
+    const ownWidths = this.buttonWidths(buttons.map((b) => b.label));
     const pad = 8 * this.px + 6;
+    // Wide enough for the buttons in one row when the screen allows (three buttons after a zone stage).
+    const panelW = Math.min(this.width - 20, Math.max(560, ownWidths.reduce((sum, w) => sum + w, 0) + gap * (n - 1) + pad * 2));
     const innerW = panelW - pad * 2;
+    let widths = buttons.map(() => btn.w);
+    let inRow = btn.w * n + gap * (n - 1) <= innerW;
+    if (!inRow && n > 2) {
+      // Three buttons (a zone stage with "next"): each as wide as its own label, so they can still share a row.
+      const own = ownWidths;
+      if (own.reduce((sum, w) => sum + w, 0) + gap * (n - 1) <= innerW) {
+        widths = own;
+        inRow = true;
+      }
+    }
     const ribbonH = KIT_HEIGHT.ui_ribbon * this.ribbonPx();
     const start = this.overlay.length;
     // Content is laid out from y = 0, then moved under the ribbon once its height is known.
@@ -917,26 +941,6 @@ export class RunHud {
       y += best.height + body * 0.3;
     }
     if (gain) y = this.resultGain(gain, cx, y, innerW, body);
-    // Retry, (next stage), and the way out: the village menu, or back to the zone map for a zone stage.
-    const next = extra?.canNext && this.actions.next ? this.actions.next.bind(this.actions) : null;
-    const buttons: { label: string; run: () => void; primary: boolean }[] = [
-      { label: t('result.retry'), run: () => this.actions.retry(), primary: !next },
-      ...(next ? [{ label: t('result.nextStage'), run: next, primary: true }] : []),
-      { label: t(extra ? 'result.toMap' : 'result.home'), run: () => this.actions.home(), primary: false },
-    ];
-    const btn = this.buttonSize(buttons.map((b) => b.label));
-    const gap = 12;
-    const n = buttons.length;
-    let widths = buttons.map(() => btn.w);
-    let inRow = btn.w * n + gap * (n - 1) <= innerW;
-    if (!inRow && n > 2) {
-      // Three buttons (a zone stage with "next"): each as wide as its own label, so they can still share a row.
-      const own = this.buttonWidths(buttons.map((b) => b.label));
-      if (own.reduce((sum, w) => sum + w, 0) + gap * (n - 1) <= innerW) {
-        widths = own;
-        inRow = true;
-      }
-    }
     if (loot) {
       // The reward slots shrink to the room left under the stats and above the buttons.
       const maxH = this.height - 16 - (ribbonH / 2 + 10) - pad - y - 8 - (inRow ? btn.h : btn.h * n + gap * (n - 1)) - (short ? 0 : body * 2);
@@ -959,6 +963,12 @@ export class RunHud {
     y += inRow ? btn.h : btn.h * n + gap * (n - 1);
 
     const panelH = ribbonH / 2 + 10 + y + pad;
+    // The panel's top can't go above the ribbon's room, so it fits only if that top plus its height stays on screen.
+    if (!short && ribbonH / 2 + 8 + panelH > this.height - 8) {
+      for (const object of this.overlay.splice(start)) object.destroy();
+      this.buildResults(summary, save, newBest, gain, loot, extra, true);
+      return;
+    }
     const top = Math.round(Math.max(ribbonH / 2 + 8, (this.height - panelH) / 2));
     const shift = top + ribbonH / 2 + 10;
     for (const object of this.overlay.slice(start)) (object as unknown as { y: number }).y += shift;

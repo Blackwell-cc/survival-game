@@ -215,7 +215,7 @@ function typicalOf(def: StageDef, spec: StageSpec): DropTable['typical'] {
  * and club; the plain stages starter gear. Boss stages (5 and 10) use boss tables, which is what gives the reward chest.
  */
 const MEADOW_DROPS: readonly string[] = ['meadowField', 'meadowField', 'meadowCaravan', 'meadowField', 'slimeField', 'meadowField', 'meadowBandit', 'meadowCaravanNorth', 'meadowBandit', 'meadowChief'];
-const MUSHROOM_DROPS: readonly string[] = ['mushroomField', 'mushroomField', 'mushroomField', 'mushroomField', 'mushroomForest', 'mushroomField', 'mushroomField', 'mushroomField', 'mushroomField', 'mushroomForest'];
+const MUSHROOM_DROPS: readonly string[] = ['mushroomField', 'mushroomField', 'mushroomField', 'mushroomField', 'mushroomAlpha', 'mushroomField', 'mushroomField', 'mushroomField', 'mushroomField', 'mushroomForest'];
 
 function makeStages(template: StageDef, zone: ZoneId, levels: readonly number[], rateBase: number, specs: readonly StageSpec[], drops: readonly string[]): ZoneStage[] {
   return specs.map((spec, i) => {
