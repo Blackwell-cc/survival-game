@@ -1,0 +1,242 @@
+{
+  "date": "2026-12-05",
+  "selected": true,
+  "method": "Original built-in image_gen terrain guide; native coordinate clearings and cream route; exact pixel medallions and symbols; palette quantization without dithering",
+  "assets": [
+    {
+      "file": "ui_zonemap_meadow.png",
+      "grid": [
+        320,
+        200
+      ],
+      "scale": 3,
+      "output": [
+        960,
+        600
+      ],
+      "colors": 32
+    },
+    {
+      "file": "ui_stage_node.png",
+      "grid": [
+        24,
+        24
+      ],
+      "scale": 32,
+      "output": [
+        768,
+        768
+      ],
+      "colors": 5
+    },
+    {
+      "file": "ui_stage_node_boss.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 24,
+      "output": [
+        768,
+        768
+      ],
+      "colors": 6
+    },
+    {
+      "file": "icon_stage_survive.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 6
+    },
+    {
+      "file": "icon_stage_escort.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 6
+    },
+    {
+      "file": "icon_stage_raid.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 7
+    },
+    {
+      "file": "icon_stage_wolves.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 6
+    },
+    {
+      "file": "icon_stage_defend.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 7
+    }
+  ],
+  "stages": [
+    {
+      "id": 1,
+      "point": [
+        44,
+        168
+      ],
+      "theme": "slime",
+      "clearRadius": 12,
+      "nodeSize": 24,
+      "symbolDisplaySize": 24
+    },
+    {
+      "id": 2,
+      "point": [
+        88,
+        146
+      ],
+      "theme": "survive",
+      "clearRadius": 12,
+      "nodeSize": 24,
+      "symbolDisplaySize": 24
+    },
+    {
+      "id": 3,
+      "point": [
+        132,
+        168
+      ],
+      "theme": "escort",
+      "clearRadius": 12,
+      "nodeSize": 24,
+      "symbolDisplaySize": 24
+    },
+    {
+      "id": 4,
+      "point": [
+        172,
+        142
+      ],
+      "theme": "defend",
+      "clearRadius": 12,
+      "nodeSize": 24,
+      "symbolDisplaySize": 24
+    },
+    {
+      "id": 5,
+      "point": [
+        214,
+        168
+      ],
+      "theme": "boss",
+      "boss": true,
+      "clearRadius": 12,
+      "nodeSize": 32,
+      "symbolDisplaySize": 32
+    },
+    {
+      "id": 6,
+      "point": [
+        262,
+        134
+      ],
+      "theme": "wolves",
+      "clearRadius": 12,
+      "nodeSize": 24,
+      "symbolDisplaySize": 24
+    },
+    {
+      "id": 7,
+      "point": [
+        222,
+        104
+      ],
+      "theme": "raid",
+      "clearRadius": 12,
+      "nodeSize": 24,
+      "symbolDisplaySize": 24
+    },
+    {
+      "id": 8,
+      "point": [
+        170,
+        86
+      ],
+      "theme": "escort",
+      "clearRadius": 12,
+      "nodeSize": 24,
+      "symbolDisplaySize": 24
+    },
+    {
+      "id": 9,
+      "point": [
+        116,
+        64
+      ],
+      "theme": "survive",
+      "clearRadius": 12,
+      "nodeSize": 24,
+      "symbolDisplaySize": 24
+    },
+    {
+      "id": 10,
+      "point": [
+        184,
+        32
+      ],
+      "theme": "boss",
+      "boss": true,
+      "clearRadius": 12,
+      "nodeSize": 32,
+      "symbolDisplaySize": 32
+    }
+  ],
+  "preview": {
+    "file": "docs/art-previews/n8-zone-meadow.png",
+    "mapAt": [
+      12,
+      16
+    ],
+    "map2xAt": [
+      348,
+      16
+    ],
+    "stageSymbols": "Overlay only: no runtime nodes or symbols are baked into map"
+  },
+  "guide": {
+    "file": "art/source/n8-zone-meadow-guide.png",
+    "sha256": "029027b5e3679d153e4591bef494eb481ac04693641458324bce21795d2d1259"
+  },
+  "limitations": []
+}
