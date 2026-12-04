@@ -18,6 +18,8 @@ const profiles={
  N11:{title:'ของชุดเซต ของแรร์และวัตถุดิบโซน1',phase:2,stem:'n11-set-gear-icons',mode:'exact-grid',prompt:'art/prompts/20-set-gear-icons.md'},
  N12:{title:'ไอคอนสกิลเลเวล8และ10',phase:1,stem:'n12-skill-icons',mode:'painted-skill-icon',prompt:'art/prompts/21-skill-icons-lv8-10.md'},
  N13:{title:'แผนที่โซนป่าเห็ดและสัญลักษณ์ด่านใหม่',phase:2,stem:'n13-zone-mushroom',mode:'exact-grid',prompt:'art/prompts/22-zone-map-mushroom.md'},
+ N14:{title:'รูปหน้า NPC หมู่บ้านสำหรับกล่องคุย',phase:2,stem:'n14-npc-portraits',mode:'exact-grid',prompt:'art/prompts/23-npc-portraits.md'},
+ N15:{title:'บอสหมาป่าจ่าฝูง ท่าวิ่งและหอน',phase:2,stem:'n15-wolf-alpha',mode:'native-sheet',prompt:'art/prompts/24-boss-wolf-alpha.md'},
 };
 const config=JSON.parse(fs.readFileSync('art/asset-selection.json','utf8'));
 const revision=cp.execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
