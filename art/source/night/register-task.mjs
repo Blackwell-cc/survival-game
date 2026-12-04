@@ -20,6 +20,7 @@ const profiles={
  N13:{title:'แผนที่โซนป่าเห็ดและสัญลักษณ์ด่านใหม่',phase:2,stem:'n13-zone-mushroom',mode:'exact-grid',prompt:'art/prompts/22-zone-map-mushroom.md'},
  N14:{title:'รูปหน้า NPC หมู่บ้านสำหรับกล่องคุย',phase:2,stem:'n14-npc-portraits',mode:'exact-grid',prompt:'art/prompts/23-npc-portraits.md'},
  N15:{title:'บอสหมาป่าจ่าฝูง ท่าวิ่งและหอน',phase:2,stem:'n15-wolf-alpha',mode:'native-sheet',prompt:'art/prompts/24-boss-wolf-alpha.md'},
+ N16:{title:'วัตถุดิบป่าเห็ด หมวกเห็ด ปีกค้างคาว สปอร์ราชินี',phase:2,stem:'n16-forest-materials',mode:'exact-grid',prompt:'art/prompts/25-forest-materials.md'},
 };
 const config=JSON.parse(fs.readFileSync('art/asset-selection.json','utf8'));
 const revision=cp.execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
