@@ -385,6 +385,7 @@
 .wm-sheet {
   position: absolute;
   inset: 0;
+  z-index: 5;
   display: grid;
   place-items: center;
   padding: 10px;
@@ -393,16 +394,29 @@
   animation: hub-fade 0.15s ease-out;
 }
 .si-panel {
+  display: flex;
+  flex-direction: column;
   width: min(480px, 100%);
   max-height: 100%;
-  overflow: auto;
+  overflow: hidden;
   padding: 14px 18px 16px;
   border: 4px solid var(--edge);
   border-radius: 16px;
   background: linear-gradient(var(--parch), var(--parch-2));
   box-shadow: inset 0 3px 0 #fff, 0 5px 0 var(--edge-dark), 0 12px 24px var(--shadow);
 }
+/* The head and the buttons stay put; everything between them (goal, facts, monsters, drops) scrolls as one. */
+.si-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden auto;
+  margin: 0 -8px;
+  padding: 0 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+}
 .si-head {
+  flex: none;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -507,8 +521,7 @@
   font-size: 14px;
   color: var(--ink-soft);
 }
-.si-chips,
-.si-drops {
+.si-chips {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -522,42 +535,8 @@
   background: #e9d3a8;
   font-size: 14px;
 }
-.si-drop {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  padding: 3px 10px;
-  border-radius: 8px;
-  border: 2px solid var(--rarity, #cdb88a);
-  background: color-mix(in srgb, var(--rarity, #cdb88a) 22%, #fffaf0);
-  font-size: 14px;
-}
-.si-drop.common {
-  --rarity: #a9a39a;
-}
-.si-drop.uncommon {
-  --rarity: #5aa65a;
-}
-.si-drop.rare {
-  --rarity: #4a82d6;
-}
-.si-drop.epic {
-  --rarity: #9a5ad6;
-}
-.si-drop.legendary {
-  --rarity: #e0a020;
-}
-.si-drop-rate {
-  font-weight: 600;
-  font-size: 12px;
-  color: var(--ink-soft);
-}
-.si-note {
-  margin: 6px 0 0;
-  font-size: 12px;
-  color: var(--ink-soft);
-}
 .si-actions {
+  flex: none;
   display: flex;
   gap: 10px;
   justify-content: flex-end;
@@ -565,6 +544,15 @@
 }
 .si-enter {
   min-width: 140px;
+}
+
+/* Small screens: the stage panel gets the whole screen height (the map window is short there), so the drop list has room. */
+@media (max-width: 560px), (max-height: 560px) {
+  .wm-sheet {
+    position: fixed;
+    z-index: 60;
+    border-radius: 0;
+  }
 }
 
 @media (max-width: 560px) {

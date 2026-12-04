@@ -1,3 +1,4 @@
+import type { DropTable } from './drops';
 import type { MonsterId } from './monsters';
 import { MUSHROOM_FOREST, SLIME_FIELD, type ObjectiveDef, type StageDef, type StageEvent, type StageSwarm, type StageTheme } from './stages';
 
@@ -39,6 +40,10 @@ export interface ZoneStage {
   monsters: readonly MonsterId[];
   /** The boss, for stages 5 and 10. */
   boss: MonsterId | null;
+  /** The drop table this stage pays from (src/data/drops.ts); the same id as `def.drops`. */
+  dropId: string;
+  /** What a typical win looks like (kills by monster, elites, chests), worked out from the spawn curve: the drop rates the info panel shows are based on it. */
+  typical: DropTable['typical'];
   /** The run itself (what RunScene plays). */
   def: StageDef;
 }
@@ -154,10 +159,68 @@ function monstersOf(spec: StageSpec): MonsterId[] {
   return [...found];
 }
 
-function makeStages(template: StageDef, zone: ZoneId, levels: readonly number[], rateBase: number, specs: readonly StageSpec[]): ZoneStage[] {
+/** Monsters spawned from second 0 to `until`, following the blended spawn curve. */
+function spawnedBy(curve: StageDef['spawnRate'], until: number): number {
+  let total = 0;
+  for (let i = 0; i < curve.length - 1; i++) {
+    const [t0, r0] = curve[i];
+    const [t1, r1] = curve[i + 1];
+    if (t0 >= until) break;
+    const end = Math.min(t1, until);
+    const rEnd = r0 + (r1 - r0) * ((end - t0) / Math.max(1, t1 - t0));
+    total += ((r0 + rEnd) / 2) * (end - t0);
+  }
+  return total;
+}
+
+/** How many of the spawned monsters a hero in a won run actually kills (the rest are still walking in when it ends). */
+const KILLED_SHARE = 0.8;
+
+/**
+ * What a typical win of a stage looks like, for the drop rates on the info panel: kills by monster from the spawn curve and the
+ * mix, plus the ring events and the elites. Winning an escort ends when the wagon arrives; a boss stage adds about a minute of boss fight.
+ */
+function typicalOf(def: StageDef, spec: StageSpec): DropTable['typical'] {
+  const isBoss = spec.boss !== undefined;
+  const horizon = isBoss ? spec.duration + 60 : spec.objective?.kind === 'escort' ? spec.objective.seconds : spec.duration;
+  const killsBy: Record<string, number> = {};
+  const add = (monster: string, n: number) => {
+    killsBy[monster] = (killsBy[monster] ?? 0) + n;
+  };
+  def.mix.forEach((entry, i) => {
+    const from = entry.from;
+    const to = Math.min(horizon, def.mix[i + 1]?.from ?? horizon);
+    if (to <= from) return;
+    const spawned = spawnedBy(def.spawnRate, to) - spawnedBy(def.spawnRate, from);
+    const total = Object.values(entry.weights).reduce((sum, w) => sum + (w ?? 0), 0) || 1;
+    for (const [monster, w] of Object.entries(entry.weights)) add(monster, (spawned * (w ?? 0)) / total);
+  });
+  let elites = 0;
+  for (const event of def.events) {
+    if (event.at > horizon) continue;
+    if (event.kind === 'ring') add(event.monster, event.count);
+    else elites++;
+  }
+  let kills = 0;
+  for (const monster of Object.keys(killsBy)) {
+    killsBy[monster] = Math.round(killsBy[monster] * KILLED_SHARE);
+    kills += killsBy[monster];
+  }
+  return { killsBy, elites, chests: Math.max(1, Math.round(kills / 1000)) };
+}
+
+/**
+ * Which drop table (src/data/drops.ts) each stage pays from, in stage order. Stage names: the wagon roads pay the Caravan Guard set
+ * (the first one with the cloak as its own rare), the bandit stages the Meadow Bandit set, King Slime his slime weapons, the Bandit Chief his hat
+ * and club; the plain stages starter gear. Boss stages (5 and 10) use boss tables, which is what gives the reward chest.
+ */
+const MEADOW_DROPS: readonly string[] = ['meadowField', 'meadowField', 'meadowCaravan', 'meadowField', 'slimeField', 'meadowField', 'meadowBandit', 'meadowCaravanNorth', 'meadowBandit', 'meadowChief'];
+const MUSHROOM_DROPS: readonly string[] = ['mushroomField', 'mushroomField', 'mushroomField', 'mushroomField', 'mushroomForest', 'mushroomField', 'mushroomField', 'mushroomField', 'mushroomField', 'mushroomForest'];
+
+function makeStages(template: StageDef, zone: ZoneId, levels: readonly number[], rateBase: number, specs: readonly StageSpec[], drops: readonly string[]): ZoneStage[] {
   return specs.map((spec, i) => {
     const index = i + 1;
-    const def = buildStage(template, zone, index, spec, rateBase);
+    const def = { ...buildStage(template, zone, index, spec, rateBase), drops: drops[i] };
     return {
       id: `${zone}-${index}` as ZoneStageId,
       zone,
@@ -170,6 +233,8 @@ function makeStages(template: StageDef, zone: ZoneId, levels: readonly number[],
       durationSec: spec.duration,
       monsters: monstersOf(spec),
       boss: spec.boss ?? null,
+      dropId: drops[i],
+      typical: typicalOf(def, spec),
       def,
     };
   });
@@ -348,8 +413,8 @@ const MUSHROOM_SPECS: readonly StageSpec[] = [
 // ---------------------------------------------------------------------------------------------------------------
 // Zones
 
-const MEADOW_STAGES = makeStages(SLIME_FIELD, 'meadow', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 1, MEADOW_SPECS);
-const MUSHROOM_STAGES = makeStages(MUSHROOM_FOREST, 'mushroom', [10, 11, 12, 13, 14, 15, 16, 17, 18, 19], 1.1, MUSHROOM_SPECS);
+const MEADOW_STAGES = makeStages(SLIME_FIELD, 'meadow', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 1, MEADOW_SPECS, MEADOW_DROPS);
+const MUSHROOM_STAGES = makeStages(MUSHROOM_FOREST, 'mushroom', [10, 11, 12, 13, 14, 15, 16, 17, 18, 19], 1.1, MUSHROOM_SPECS, MUSHROOM_DROPS);
 
 /** The zones in world-map order. Positions are on the world map's 320×200 grid (art/prompts/11-world-map.md). */
 export const ZONES: readonly ZoneDef[] = [

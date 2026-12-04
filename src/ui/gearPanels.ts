@@ -22,6 +22,7 @@ import {
   type SlotId,
   type StatId,
 } from '../data/gear';
+import type { DropTable } from '../data/drops';
 import { setNameKey, type SetId } from '../data/sets';
 import { POTION } from '../data/items';
 import { t } from '../i18n';
@@ -712,6 +713,8 @@ export interface DropListOpts {
   classId?: ClassId;
   /** Character level, to mark pieces that are too high to wear yet. */
   level?: number;
+  /** What a typical win of this stage looks like, when it differs from the table's own (zone stages). */
+  typical?: DropTable['typical'];
 }
 
 const fmtRate = (p: number): string => (p >= 0.995 ? '100%' : p < 0.001 ? '<0.1%' : `${p < 0.1 ? (p * 100).toFixed(1) : Math.round(p * 100)}%`);
@@ -723,7 +726,7 @@ const fmtRate = (p: number): string => (p >= 0.995 ? '100%' : p < 0.001 ? '<0.1%
  */
 export function dropListEl(stageId: string, opts: DropListOpts = {}): HTMLElement {
   applyRarityTheme();
-  const list = dropTable(stageId, opts.classId);
+  const list = dropTable(stageId, opts.classId, opts.typical);
   const root = h('div', { class: 'gp-drops' });
   const who: WearerInfo | null = opts.classId ? { classId: opts.classId, level: opts.level ?? 1, worn: [] } : null;
   const rows = (entries: DropEntry[], className = ''): HTMLElement[] =>

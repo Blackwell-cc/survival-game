@@ -39,6 +39,8 @@ export interface ResultExtra {
   failText: string | null;
   /** Offer "next stage". */
   canNext: boolean;
+  /** i18n key of the stage's name, shown under the ribbon in place of the map's name. */
+  nameKey: string;
 }
 
 export interface HudActions extends SkillBarActions {
@@ -892,7 +894,7 @@ export class RunHud {
     const ribbonH = KIT_HEIGHT.ui_ribbon * this.ribbonPx();
     const start = this.overlay.length;
     // Content is laid out from y = 0, then moved under the ribbon once its height is known.
-    let y = stageTitle(this.rewardHost(), cx, 0, summary.mapId);
+    let y = stageTitle(this.rewardHost(), cx, 0, summary.mapId, extra?.nameKey);
     const stats = [
       t('result.time', { v: formatTime(Math.floor(summary.time)) }),
       t('result.kills', { n: summary.kills }),
@@ -925,11 +927,20 @@ export class RunHud {
     const btn = this.buttonSize(buttons.map((b) => b.label));
     const gap = 12;
     const n = buttons.length;
-    const inRow = btn.w * n + gap * (n - 1) <= innerW;
+    let widths = buttons.map(() => btn.w);
+    let inRow = btn.w * n + gap * (n - 1) <= innerW;
+    if (!inRow && n > 2) {
+      // Three buttons (a zone stage with "next"): each as wide as its own label, so they can still share a row.
+      const own = this.buttonWidths(buttons.map((b) => b.label));
+      if (own.reduce((sum, w) => sum + w, 0) + gap * (n - 1) <= innerW) {
+        widths = own;
+        inRow = true;
+      }
+    }
     if (loot) {
       // The reward slots shrink to the room left under the stats and above the buttons.
       const maxH = this.height - 16 - (ribbonH / 2 + 10) - pad - y - 8 - (inRow ? btn.h : btn.h * n + gap * (n - 1)) - (short ? 0 : body * 2);
-      y = buildRewardBlock(this.rewardHost(), cx, y, innerW, loot, { won: summary.won, mapId: summary.mapId, compact: short, maxH }) + 4;
+      y = buildRewardBlock(this.rewardHost(), cx, y, innerW, loot, { won: summary.won, mapId: summary.dropId, compact: short, maxH }) + 4;
     }
     if (!short) {
       const best = t('result.best', { kills: save.bestKills, wins: save.wins });
@@ -937,10 +948,13 @@ export class RunHud {
       y += bestObj.height + body * 0.4;
     }
     y += 8;
+    const rowW = widths.reduce((sum, w) => sum + w, 0) + gap * (n - 1);
+    let left = cx - rowW / 2;
     buttons.forEach((b, i) => {
-      const bx = inRow ? cx + (i - (n - 1) / 2) * (btn.w + gap) : cx;
+      const bx = inRow ? left + widths[i] / 2 : cx;
       const by = inRow ? y + btn.h / 2 : y + btn.h / 2 + i * (btn.h + gap);
-      this.button(bx, by, b.label, b.run, b.primary, btn.w);
+      left += widths[i] + gap;
+      this.button(bx, by, b.label, b.run, b.primary, widths[i]);
     });
     y += inRow ? btn.h : btn.h * n + gap * (n - 1);
 
@@ -1078,6 +1092,18 @@ export class RunHud {
   }
 
   /** One width and height that fits every label, so a row of buttons lines up. */
+  /** The width each label's own button needs (buttonSize gives every button the widest one's width). */
+  private buttonWidths(labels: string[]): number[] {
+    const size = this.buttonFont();
+    const probe = this.scene.add.text(0, 0, '', textStyle(size, COLOR.text, '600')).setVisible(false);
+    const widths = labels.map((label) => {
+      probe.setText(label);
+      return Math.round(Math.max(probe.width + size * 2, size * 4));
+    });
+    probe.destroy();
+    return widths;
+  }
+
   private buttonSize(labels: string[]): { w: number; h: number } {
     const size = this.buttonFont();
     const probe = this.scene.add.text(0, 0, '', textStyle(size, COLOR.text, '600')).setVisible(false);

@@ -36,7 +36,7 @@ export interface RewardHost {
 export interface RewardOptions {
   /** The run was won: a boss stage then gives the chest. */
   won: boolean;
-  /** The stage's id, for its drop table (which gear is the stage's exclusive rare) and name. */
+  /** The drop table's id (summary.dropId): which gear is the stage's exclusive rare, and whether a win gives the chest. */
   mapId: string;
   /** Short screens: smaller slots, no small print. */
   compact: boolean;
@@ -57,10 +57,10 @@ interface Entry {
 
 const RARITY_RANK = (id: RarityId): number => RARITY_IDS.indexOf(id);
 
-/** The stage name, shown under the ribbon. Returns the y under it. */
-export function stageTitle(host: RewardHost, cx: number, y: number, mapId: string): number {
+/** The stage name, shown under the ribbon (a zone stage passes its own name key). Returns the y under it. */
+export function stageTitle(host: RewardHost, cx: number, y: number, mapId: string, nameKey?: string): number {
   const key = `stage.${mapId}`;
-  const name = t(key) !== key ? t(key) : t(`hub.map.${mapId}`);
+  const name = nameKey ? t(nameKey) : t(key) !== key ? t(key) : t(`hub.map.${mapId}`);
   const text = host.track(host.scene.add.text(cx, y, name, textStyle(host.body * 1.05, COLOR.accent, '600'))).setOrigin(0.5, 0).setDepth(host.depth);
   return y + text.height + host.body * 0.35;
 }

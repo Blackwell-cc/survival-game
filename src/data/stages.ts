@@ -39,6 +39,8 @@ export interface StageDef {
   zoneStage?: string;
   nameKey?: string;
   theme?: StageTheme;
+  /** Zone stages: the id of the drop table this stage pays from (src/data/drops.ts). Left out = the map's own table. */
+  drops?: string;
   /** Survive until this many seconds to win, with no boss (themes other than boss stages). */
   winAt?: number;
   /** Side goal for escort, defend and raid stages. */

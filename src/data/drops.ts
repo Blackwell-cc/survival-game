@@ -116,7 +116,10 @@ const MEADOW_CARAVAN_DROPS: DropTable = {
   typical: { killsBy: { slimeGreen: 1000, slimePoison: 500 }, elites: 2, chests: 2 },
 };
 
-/** Bandit raid stage: the Meadow Bandit set drops here, and the bandit chief's hat and club are the stage's own rares. */
+/**
+ * Bandit stages (the raid at the camp site and the bandit camp): the Meadow Bandit set drops here. The chief's hat and
+ * club moved to the Bandit Chief's own stage (MEADOW_CHIEF_DROPS), since a zone stage with that boss now exists.
+ */
 const MEADOW_BANDIT_DROPS: DropTable = {
   ...SLIME_FIELD_DROPS,
   coins: { kill: 0.045, elite: 16, chest: 10, boss: 100 },
@@ -125,9 +128,45 @@ const MEADOW_BANDIT_DROPS: DropTable = {
   gear: { kill: 0.0004, elite: 0.5, chest: 0.25, bossRolls: 1 },
   rarity: { ...SLIME_FIELD_DROPS.rarity, boss: { common: 20, good: 50, rare: 25, epic: 5 } },
   items: [...STARTER_ITEMS, { base: 'daggerBandit', weight: 9 }, { base: 'headbandBandit', weight: 9 }, { base: 'ringBandit', weight: 9 }],
-  exclusive: { items: [{ base: 'hatChief', weight: 1 }, { base: 'clubChief', weight: 1 }], chance: 0.2, rarity: { rare: 80, epic: 20 } },
+  exclusive: undefined,
   boss: false,
   typical: { killsBy: { slimeGreen: 800, slimePoison: 400 }, elites: 3, chests: 2 },
+};
+
+// ---------------------------------------------------------------- zone stages (src/data/zones.ts)
+// The ten stages of a zone share a handful of tables, picked per stage in zones.ts (`ZoneStage.def.drops`). The
+// `typical` numbers of these tables are placeholders: the stage info works the real ones out from each stage's own
+// spawn curve (typicalOf in zones.ts), so a short stage shows lower rates than a long one.
+
+/** Plain meadow stages with no set of their own (slime meadow, flower field, windmill farm, forest edge): starter gear, a small clear bonus. */
+const MEADOW_FIELD_DROPS: DropTable = {
+  ...SLIME_FIELD_DROPS,
+  coins: { kill: 0.04, elite: 14, chest: 9, boss: 80 },
+  bossMats: { enhanceStone: [1, 1] },
+  gear: { kill: 0.0004, elite: 0.5, chest: 0.25, bossRolls: 1 },
+  rarity: { ...SLIME_FIELD_DROPS.rarity, boss: { common: 20, good: 50, rare: 25, epic: 5 } },
+  exclusive: undefined,
+  boss: false,
+  typical: { killsBy: { slimeGreen: 800, slimePoison: 400 }, elites: 2, chests: 2 },
+};
+
+/** The north wagon road: the Caravan Guard set again, without the cloak (that is the first wagon road's own rare). */
+const MEADOW_CARAVAN_NORTH_DROPS: DropTable = {
+  ...MEADOW_CARAVAN_DROPS,
+  coins: { kill: 0.045, elite: 15, chest: 10, boss: 110 },
+  exclusive: undefined,
+};
+
+/** The Bandit Chief (a boss stage, so it has the reward chest): the bandit set and his own hat and club as the stage's rares. */
+const MEADOW_CHIEF_DROPS: DropTable = {
+  ...MEADOW_BANDIT_DROPS,
+  coins: { kill: 0.045, elite: 16, chest: 10, boss: 180 },
+  bossMats: { enhanceStone: [2, 3], crownShard: [1, 2] },
+  gear: { kill: 0.0004, elite: 0.5, chest: 0.25, bossRolls: 3 },
+  rarity: { ...SLIME_FIELD_DROPS.rarity },
+  exclusive: { items: [{ base: 'hatChief', weight: 1 }, { base: 'clubChief', weight: 1 }], chance: 0.3, rarity: { rare: 75, epic: 25 } },
+  boss: true,
+  typical: { killsBy: { slimeGreen: 500, bandit: 400 }, elites: 2, chests: 2 },
 };
 
 /**
@@ -158,12 +197,27 @@ const MUSHROOM_FOREST_DROPS: DropTable = {
   typical: { killsBy: { other: 4000 }, elites: 4, chests: 3 },
 };
 
-/** Tables by stage id (StageDef.id). */
+/** Mushroom zone stages without a boss: the forest's tier-2 gear with only a small clear bonus (the two boss stages use MUSHROOM_FOREST_DROPS, with the chest). */
+const MUSHROOM_FIELD_DROPS: DropTable = {
+  ...MUSHROOM_FOREST_DROPS,
+  coins: { kill: 0.05, elite: 22, chest: 14, boss: 140 },
+  bossMats: { enhanceStone: [1, 2] },
+  gear: { kill: 0.0005, elite: 0.6, chest: 0.3, bossRolls: 1 },
+  rarity: { ...MUSHROOM_FOREST_DROPS.rarity, boss: { common: 10, good: 45, rare: 35, epic: 10 } },
+  boss: false,
+  typical: { killsBy: { other: 1500 }, elites: 2, chests: 2 },
+};
+
+/** Tables by id: a map's id (StageDef.id) or the id a zone stage points to (StageDef.drops). */
 export const DROP_TABLES: Record<string, DropTable> = {
   slimeField: SLIME_FIELD_DROPS,
   mushroomForest: MUSHROOM_FOREST_DROPS,
   meadowCaravan: MEADOW_CARAVAN_DROPS,
   meadowBandit: MEADOW_BANDIT_DROPS,
+  meadowField: MEADOW_FIELD_DROPS,
+  meadowCaravanNorth: MEADOW_CARAVAN_NORTH_DROPS,
+  meadowChief: MEADOW_CHIEF_DROPS,
+  mushroomField: MUSHROOM_FIELD_DROPS,
 };
 
 export function dropTableFor(stageId: string): DropTable {

@@ -538,6 +538,7 @@ export class RunScene extends Phaser.Scene {
       stars: summary.won ? Math.max(1, starsFor(result)) : null,
       failText: summary.failedBy === 'objective' && kind ? t(`result.fail.${kind}`) : null,
       canNext: summary.won && nextZoneStage(zs) !== null,
+      nameKey: zs.nameKey,
     };
   }
 

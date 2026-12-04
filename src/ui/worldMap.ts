@@ -1,3 +1,4 @@
+import { characterById } from '../characters';
 import { adminAllowed } from './adminPanel';
 import { MAP_GRID, ZONES, zoneById, type ZoneDef, type ZoneId, type ZoneStage, type ZoneStageId } from '../data/zones';
 import { t } from '../i18n';
@@ -174,6 +175,7 @@ export class WorldMapUi {
       stage,
       record: progress[stage.id] ?? null,
       charLevel: this.opts.charLevel,
+      classId: characterById(this.opts.account, this.opts.characterId)?.classId,
       locked: !open,
       onEnter: () => {
         this.opts.onClick();

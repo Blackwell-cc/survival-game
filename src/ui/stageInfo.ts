@@ -1,47 +1,26 @@
+import type { ClassId } from '../data/classes';
 import { monsterNameKey } from '../data/monsters';
 import { regularMonsters, type ZoneStage } from '../data/zones';
 import { t } from '../i18n';
 import type { StageRecord } from '../zoneProgress';
 import { h, iconEl } from './dom';
+import { dropListEl } from './gearPanels';
 import { ICON } from './icons';
 import { stageIcon } from './stageIcons';
 
 /**
  * The panel that opens when a stage's node is clicked: its name, theme, recommended level, monsters, boss, the drop
- * list and the Enter button (docs/03-stages-monsters.md "ก่อนลงด่าน").
+ * list and the Enter button (docs/03-stages-monsters.md "ก่อนลงด่าน"). The drop list is the gear system's own (dropListEl in
+ * src/ui/gearPanels.ts): the stage's rare first, every line with a rate, and a tap on a piece opens its details.
  */
-
-/** One line of the drop list. */
-export interface DropRow {
-  /** i18n key of the item's name. */
-  nameKey: string;
-  /** Chance as a percentage, or null when it is not a roll (a fixed reward). */
-  rate: number | null;
-  /** Colour class of the item's tier: common, rare, epic... (rarity colours come with the gear system). */
-  rarity: 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary';
-}
-
-/**
- * The adapter between this panel and the item system: the drops a stage can give.
- * TODO(gear-economy): once `dropTable(stageId)` exists (claude/gear-economy-*), return its rows here instead. Until
- * then the panel lists what the run already drops today (chests) plus a "gear drops are coming" line.
- */
-export function dropRows(stage: ZoneStage): DropRow[] {
-  const rows: DropRow[] = [
-    { nameKey: 'si.drop.gems', rate: null, rarity: 'common' },
-    { nameKey: 'si.drop.crates', rate: null, rarity: 'common' },
-    { nameKey: 'si.drop.woodChest', rate: null, rarity: 'uncommon' },
-    { nameKey: 'si.drop.goldChest', rate: null, rarity: 'rare' },
-  ];
-  if (stage.boss) rows.push({ nameKey: 'si.drop.bossChest', rate: null, rarity: 'epic' });
-  return rows;
-}
 
 export interface StageInfoOptions {
   stage: ZoneStage;
   /** null: not cleared yet. */
   record: StageRecord | null;
   charLevel: number;
+  /** The character's class: the drop list hides what it can't wear. */
+  classId?: ClassId;
   /** Closed to the player (the stage before is not cleared): the panel opens only for admin testing. */
   locked: boolean;
   onEnter(): void;
@@ -73,13 +52,7 @@ export function buildStageInfo(opts: StageInfoOptions): HTMLElement {
     monsters.map((id) => h('li', { class: 'si-chip' }, t(monsterNameKey(id)))),
   );
 
-  const drops = h(
-    'ul',
-    { class: 'si-drops' },
-    dropRows(stage).map((row) =>
-      h('li', { class: `si-drop ${row.rarity}` }, h('span', { class: 'si-drop-name' }, t(row.nameKey)), row.rate !== null ? h('span', { class: 'si-drop-rate' }, `${row.rate}%`) : null),
-    ),
-  );
+  const drops = dropListEl(stage.dropId, { classId: opts.classId, level: opts.charLevel, typical: stage.typical });
 
   const enter = h(
     'button',
@@ -103,20 +76,23 @@ export function buildStageInfo(opts: StageInfoOptions): HTMLElement {
       ),
       record ? h('div', { class: 'si-cleared' }, stars(record.stars), h('small', {}, t('si.cleared'))) : null,
     ),
-    h('p', { class: 'si-goal' }, goal),
     h(
       'div',
-      { class: 'si-facts' },
-      h('div', { class: `si-fact${underLevel ? ' warn' : ''}` }, h('small', {}, t('si.recommended')), h('b', {}, `Lv ${stage.recommendedLevel}`)),
-      h('div', { class: 'si-fact' }, h('small', {}, t('si.time')), h('b', {}, stage.boss ? t('si.untilBoss') : minutes(stage.durationSec))),
-      stage.boss ? h('div', { class: 'si-fact boss' }, h('small', {}, t('si.boss')), h('b', {}, t(monsterNameKey(stage.boss)))) : null,
+      { class: 'si-scroll' },
+      h('p', { class: 'si-goal' }, goal),
+      h(
+        'div',
+        { class: 'si-facts' },
+        h('div', { class: `si-fact${underLevel ? ' warn' : ''}` }, h('small', {}, t('si.recommended')), h('b', {}, `Lv ${stage.recommendedLevel}`)),
+        h('div', { class: 'si-fact' }, h('small', {}, t('si.time')), h('b', {}, stage.boss ? t('si.untilBoss') : minutes(stage.durationSec))),
+        stage.boss ? h('div', { class: 'si-fact boss' }, h('small', {}, t('si.boss')), h('b', {}, t(monsterNameKey(stage.boss)))) : null,
+      ),
+      underLevel ? h('p', { class: 'si-warn' }, t('si.underLevel', { n: stage.recommendedLevel })) : null,
+      h('div', { class: 'si-section' }, t('si.monsters')),
+      monsterList,
+      h('div', { class: 'si-section' }, t('si.drops')),
+      drops,
     ),
-    underLevel ? h('p', { class: 'si-warn' }, t('si.underLevel', { n: stage.recommendedLevel })) : null,
-    h('div', { class: 'si-section' }, t('si.monsters')),
-    monsterList,
-    h('div', { class: 'si-section' }, t('si.drops')),
-    drops,
-    h('p', { class: 'si-note' }, t('si.dropsSoon')),
     h('div', { class: 'si-actions' }, h('button', { class: 'hub-btn', onclick: opts.onClose }, t('menu.close')), enter),
   );
 }

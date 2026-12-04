@@ -75,6 +75,8 @@ export interface RunSummary {
   objectiveRatio: number | null;
   /** What the run left behind, for the drops rolled afterwards (src/sim/loot.ts). */
   mapId: string;
+  /** The drop table this run pays from: a zone stage's own table, else the map's. */
+  dropId: string;
   killsBy: Record<string, number>;
   elites: number;
   chests: number;
@@ -226,7 +228,7 @@ export class World {
       failedBy: this.failedByObjective ? 'objective' : null,
       hpRatio: p.maxHp > 0 ? Math.max(0, Math.min(1, p.hp / p.maxHp)) : 0,
       objectiveRatio: this.objective ? this.objective.ratio() : null,
-      mapId: this.stage.id, killsBy: { ...this.killsBy }, elites: this.elitesKilled, chests: this.chestsOpened, potions: p.potions,
+      mapId: this.stage.id, dropId: this.stage.drops ?? this.stage.id, killsBy: { ...this.killsBy }, elites: this.elitesKilled, chests: this.chestsOpened, potions: p.potions,
     };
   }
 
