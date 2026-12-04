@@ -1,3 +1,5 @@
+import { alphaChaseTime, createAlphaState, updateAlpha, type AlphaState } from './alpha';
+import { chiefChaseTime, createChiefState, updateChief, type ChiefState } from './chief';
 import { DT } from './constants';
 import { createQueenState, queenChaseTime, updateQueen, type QueenState } from './queen';
 import type { Enemy } from './types';
@@ -7,6 +9,8 @@ import type { World } from './world';
  * Bosses. King Slime (map 1): chases for a few seconds, marks where the hero stands, crouches, jumps there and
  * slams down, splitting off small slimes. It chases more often below half HP.
  * Mushroom Queen (map 2, src/sim/queen.ts): walks, then stops to cast one of three telegraphed attacks.
+ * Bandit Chief (meadow stage 10, src/sim/chief.ts): stomps, then stops to slam his club or call his gang.
+ * Wolf Alpha (mushroom stage 5, src/sim/alpha.ts): prowls, then crouches to charge down a marked lane or howls to call the pack.
  * `state` is 'chase' while the boss walks by the normal rules; any other state means the boss moves itself.
  */
 export type BossState = 'chase' | 'windup' | 'jump' | 'cast';
@@ -23,6 +27,10 @@ export interface BossBrain {
   angry: boolean;
   /** Mushroom Queen only: what she is casting, her spore orbs and so on. Null for King Slime. */
   queen: QueenState | null;
+  /** Bandit Chief only: his attack state (the renderer reads `fired` to show the club up or down). Null for the others. */
+  chief: ChiefState | null;
+  /** Wolf Alpha only: his charge and howl state (the renderer reads it to pick the pose). Null for the others. */
+  alpha: AlphaState | null;
 }
 
 const CHASE_TIME = 3.8;
@@ -37,8 +45,10 @@ const MINION_HEADROOM = 40;
 
 export function createBossBrain(enemy: Enemy): BossBrain {
   const queen = enemy.def.id === 'mushroomQueen' ? createQueenState() : null;
-  const timer = queen ? queenChaseTime(queen) : CHASE_TIME;
-  return { enemy, state: 'chase', timer, fromX: 0, fromY: 0, toX: 0, toY: 0, angry: false, queen };
+  const chief = enemy.def.id === 'banditChief' ? createChiefState() : null;
+  const alpha = enemy.def.id === 'wolfAlpha' ? createAlphaState() : null;
+  const timer = queen ? queenChaseTime(queen) : chief ? chiefChaseTime(chief) : alpha ? alphaChaseTime(alpha) : CHASE_TIME;
+  return { enemy, state: 'chase', timer, fromX: 0, fromY: 0, toX: 0, toY: 0, angry: false, queen, chief, alpha };
 }
 
 export function updateBoss(world: World, brain: BossBrain): void {
@@ -46,6 +56,14 @@ export function updateBoss(world: World, brain: BossBrain): void {
   if (!boss.alive) return;
   if (brain.queen) {
     updateQueen(world, brain, brain.queen);
+    return;
+  }
+  if (brain.chief) {
+    updateChief(world, brain, brain.chief);
+    return;
+  }
+  if (brain.alpha) {
+    updateAlpha(world, brain, brain.alpha);
     return;
   }
   brain.timer -= DT;

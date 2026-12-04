@@ -99,7 +99,7 @@ export type GearBaseId =
   // Zone 1 set pieces (src/data/sets.ts) and stage-exclusive rares (docs/06 "ชุดเซต", "ความหายาก").
   | 'helmCaravan' | 'armorCaravan' | 'bootsCaravan'
   | 'daggerBandit' | 'headbandBandit' | 'ringBandit'
-  | 'swordSlime' | 'staffSlime' | 'cloakWagon' | 'hatChief' | 'clubChief';
+  | 'swordSlime' | 'staffSlime' | 'cloakWagon' | 'hatChief' | 'clubChief' | 'ringWolf';
 
 export interface GearBase {
   id: GearBaseId;
@@ -159,6 +159,8 @@ export const GEAR: Record<GearBaseId, GearBase> = {
   cloakWagon: { id: 'cloakWagon', slot: 'body', icon: 'icon_gear_cloak_wagon', iconFallback: 'icon_gear_tunic_leather', classes: null, main: { hp: 16, def: 3, speed: 2 }, sell: 14 },
   hatChief: { id: 'hatChief', slot: 'head', icon: 'icon_gear_hat_chief', iconFallback: 'icon_gear_hat_cloth', classes: null, main: { hp: 12, atk: 1.2, crit: 0.01 }, sell: 14 },
   clubChief: { id: 'clubChief', slot: 'rightHand', icon: 'icon_gear_club_chief', iconFallback: 'icon_gear_greatsword_iron', classes: ['warrior'], twoHanded: true, main: { atk: 6.2, hp: 8 }, sell: 18 },
+  // The Wolf Alpha's own rare (mushroom zone stage 5).
+  ringWolf: { id: 'ringWolf', slot: 'ring', icon: 'icon_gear_ring_wolf', iconFallback: 'icon_gear_ring_ruby', classes: null, main: { crit: 0.025, speed: 3 }, sell: 16 },
 };
 
 export const GEAR_IDS = Object.keys(GEAR) as GearBaseId[];
@@ -187,14 +189,18 @@ export const STAT_CAPS: Partial<Record<StatId, number>> = { crit: 0.6, cdr: 0.5,
 
 // ---------------------------------------------------------------- materials and coins
 
-export type MaterialId = 'jellyGreen' | 'jellyPurple' | 'crownShard' | 'enhanceStone';
-export const MATERIAL_IDS: readonly MaterialId[] = ['enhanceStone', 'jellyGreen', 'jellyPurple', 'crownShard'];
+export type MaterialId = 'jellyGreen' | 'jellyPurple' | 'crownShard' | 'enhanceStone' | 'wolfPelt' | 'banditBadge' | 'wagonPart';
+export const MATERIAL_IDS: readonly MaterialId[] = ['enhanceStone', 'jellyGreen', 'jellyPurple', 'wolfPelt', 'banditBadge', 'wagonPart', 'crownShard'];
 
 export const MATERIALS: Record<MaterialId, { icon: string; /** Merchant price each; 0 = not for sale. */ sell: number }> = {
   jellyGreen: { icon: 'icon_mat_jelly_green', sell: 1 },
   jellyPurple: { icon: 'icon_mat_jelly_purple', sell: 2 },
   crownShard: { icon: 'icon_mat_crown_shard', sell: 40 },
   enhanceStone: { icon: 'icon_mat_enhance_stone', sell: 0 },
+  // Zone materials (Codex N11 icons): wolves, bandits, and the clear bonus of the wagon-escort stages.
+  wolfPelt: { icon: 'icon_mat_wolf_pelt', sell: 3 },
+  banditBadge: { icon: 'icon_mat_bandit_badge', sell: 3 },
+  wagonPart: { icon: 'icon_mat_wagon_part', sell: 5 },
 };
 
 export function materialNameKey(id: MaterialId): string {

@@ -4,21 +4,25 @@ import { itemGotKey, type ChestKind } from '../data/items';
 import { DECOR } from '../data/maps';
 import { monsterNameKey } from '../data/monsters';
 import { MAX_SKILL_LEVEL, SKILLS, skillNameKey, type SkillId, type SkillKind } from '../data/skills';
-import { stageById, stageNameKey } from '../data/stages';
+import { stageById, stageTitleKey } from '../data/stages';
+import { nextZoneStage, zoneStageById, type ZoneStage } from '../data/zones';
 import { t } from '../i18n';
 import { DECOR_LOOK, PROP_ORIGIN_Y, SHEET_ORIGIN_Y, WINDMILL_HUB, itemTexture, type SpriteKey } from '../render/assets';
 import { playBossIntro } from '../render/bossIntro';
+import { alphaPose as alphaPoseOf } from '../sim/alpha';
 import { RunTips } from '../render/tips';
 import { FOREST_TEX, makeForestArt } from '../render/forestArt';
 import { ForestAmbience, drawForestGroundFx, drawForestTopFx } from '../render/forestFx';
-import { RunHud, type CharGain } from '../render/hud';
+import { RunHud, type CharGain, type ResultExtra } from '../render/hud';
 import { kitScale } from '../render/uikit';
 import { CLASS_LOOK, ELITE_TINT, MONSTER_LOOK, SKILL_SOUND, type HeroLook } from '../render/looks';
 import { duckMusic, playMusic, stopMusic } from '../render/music';
+import { ObjectiveFx } from '../render/objectiveFx';
 import * as sfx from '../render/sfx';
 import { TEX, makeRunTextures } from '../render/textures';
 import { COLOR, textStyle } from '../render/ui';
 import { LIFT, Vfx } from '../render/vfx';
+import { makeWolfAlphaArt, makeZoneArt } from '../render/zoneArt';
 import { recordRun } from '../save';
 import { loadSettings, saveSettings } from '../settings';
 import { charLevelFromExp, runCharExp } from '../sim/charLevel';
@@ -27,7 +31,8 @@ import type { Phase, Prop, SimEvent } from '../sim/types';
 import { World } from '../sim/world';
 import { GROUND, makeGround } from '../render/groundTiles';
 import { AdminPanel, adminAllowed } from '../ui/adminPanel';
-import { activeCharacter, activeLoadout, adminSaveCharLevel, charLevel } from '../characters';
+import { activeCharacter, activeLoadout, activeSession, adminSaveCharLevel, charLevel } from '../characters';
+import { recordStage, starsFor, type StageResult } from '../zoneProgress';
 
 const DEPTH = { ground: -3e6, decal: -2.5e6, groundFx: -2e6, shadow: -1e6, pickup: -9e5, item: -8e5, topFx: 1e7, bars: 1e7 + 1, numbers: 1e7 + 2 };
 /** Scenery is indexed in square cells this big, so each frame only looks at what is near the camera. */
@@ -67,6 +72,8 @@ export interface RunData {
   charLevel?: number;
   /** Which map to play (a stage id, src/data/stages.ts); the slime field when left out. ?map= sets it when the scene is started directly. */
   mapId?: string;
+  /** A zone stage to play (src/data/zones.ts, e.g. 'meadow-3'); it brings its own map, theme and objective. */
+  zoneStageId?: string;
   /** Sprites drawn with the character's looks; the class art when left out. */
   look?: HeroLook;
 }
@@ -100,7 +107,11 @@ export class RunScene extends Phaser.Scene {
   private hero!: Phaser.GameObjects.Sprite;
   private heroShadow!: Phaser.GameObjects.Image;
   private heroGhost!: Phaser.GameObjects.Sprite;
-  private runData: Required<Omit<RunData, 'look'>> = { classId: 'warrior', charLevel: 1, mapId: 'slimeField' };
+  private runData: Required<Omit<RunData, 'look'>> = { classId: 'warrior', charLevel: 1, mapId: 'slimeField', zoneStageId: '' };
+  /** The zone stage being played, or null on a plain map run (a test URL or the admin map switch). */
+  private zoneStage: ZoneStage | null = null;
+  /** Draws the wagon, farm or raid camp of a themed stage (null on plain stages). */
+  private objectiveFx: ObjectiveFx | null = null;
   private heroLook: HeroLook = CLASS_LOOK.warrior;
   private enemySprites: Phaser.GameObjects.Image[] = [];
   private enemyShadows: Phaser.GameObjects.Image[] = [];
@@ -158,6 +169,8 @@ export class RunScene extends Phaser.Scene {
     this.decorSprites = [];
     this.sails = [];
     this.ambience = null;
+    this.objectiveFx = null;
+    this.zoneStage = null;
     this.labelStack = 0;
     this.lastLabelAt = -1;
     this.numbers = [];
@@ -170,6 +183,7 @@ export class RunScene extends Phaser.Scene {
     this.clock = 0;
 
     makeRunTextures(this);
+    makeZoneArt(this);
     // Testing shortcuts (?seed, ?cl, ?zoom, ?t, ?lv) only work where the admin panel does, and only
     // with sane finite values (review X5a #1: ?t=Infinity used to hang the tab).
     const params = adminAllowed() ? new URLSearchParams(window.location.search) : new URLSearchParams();
@@ -179,8 +193,11 @@ export class RunScene extends Phaser.Scene {
       return Number.isFinite(n) && n >= min ? Math.min(max, n) : null;
     };
     // Which map: the one the hub passed in, else ?map= (admin/dev only), else the slime field.
-    const stage = stageById(data.mapId ?? params.get('map'));
+    // A zone stage (the world map's Enter, ?zone=meadow-3 for testing) brings its own StageDef instead.
+    this.zoneStage = zoneStageById(data.zoneStageId ?? params.get('zone'));
+    const stage = this.zoneStage ? this.zoneStage.def : stageById(data.mapId ?? params.get('map'));
     makeForestArt(this, stage);
+    makeWolfAlphaArt(this);
     const seed = urlNumber('seed', 1, 2 ** 31) ?? Math.floor(Math.random() * 2 ** 31);
     this.forcedZoom = urlNumber('zoom', 0.25, 6) ?? 0;
     const settings = loadSettings();
@@ -189,6 +206,7 @@ export class RunScene extends Phaser.Scene {
       classId: isClassId(data.classId) ? data.classId : 'warrior',
       charLevel: urlCharLevel !== null ? Math.floor(urlCharLevel) : Math.max(1, Math.floor(Number(data.charLevel) || 1)),
       mapId: stage.id,
+      zoneStageId: this.zoneStage?.id ?? '',
     };
     // The character's worn gear and potions come along (docs/06-items-economy.md); runs without a character have none.
     this.world = new World({ stage, seed, spawnRadius: 600, ...this.runData, ...activeLoadout() });
@@ -230,12 +248,20 @@ export class RunScene extends Phaser.Scene {
       pause: () => this.setPaused(true),
       resume: () => this.setPaused(false),
       retry: () => this.retry(),
+      next: () => this.nextStage(),
       // Back to the hub village, just inside the north gate (the Hub scene falls back to the menus if no character is set).
-      home: () => this.scene.start('Hub', { arrival: 'gate' }),
+      // A zone stage goes back to its zone map, with the stage to try next glowing.
+      home: () => this.leave(),
       toggleSound: () => sfx.setMuted(!sfx.isMuted()),
       soundOn: () => !sfx.isMuted(),
     }, this.world.stage);
 
+    if (this.world.objective) {
+      this.objectiveFx = new ObjectiveFx(this, this.world.objective, (object) => this.inWorld(object), (object) => {
+        this.cameras.main.ignore(object);
+        return object;
+      });
+    }
     this.tips = new RunTips(this, (object) => this.inHud(object), () => kitScale(Math.min(this.scale.width, this.scale.height)), settings.tips);
     const mapLook = stage.map.look;
     if (mapLook.dim > 0 || mapLook.motes > 0) this.ambience = new ForestAmbience(this, mapLook, (object) => this.cameras.main.ignore(object));
@@ -252,7 +278,7 @@ export class RunScene extends Phaser.Scene {
       this.ambience = null;
     });
 
-    this.hud.showBanner(t('banner.startMap', { stage: t(stageNameKey(stage.id)), boss: t(monsterNameKey(stage.boss)) }));
+    this.hud.showBanner(this.startBanner(stage));
     // The move tip says the same thing more simply on a first run.
     if (!this.tips.active) this.hud.showBanner(t('hud.controls'), COLOR.muted, true);
     sfx.unlock();
@@ -327,6 +353,7 @@ export class RunScene extends Phaser.Scene {
     this.joy.radius = Math.max(44, Math.min(72, Math.min(width, height) * 0.1));
     for (const n of this.numbers) n.text.setResolution(this.numberResolution());
     this.hud.layout(width, height);
+    this.objectiveFx?.layout(this.hud.objectiveSpace());
     this.tips?.relayout();
     this.ambience?.layout(width, height);
   }
@@ -452,6 +479,92 @@ export class RunScene extends Phaser.Scene {
     this.scene.restart({ ...this.runData, charLevel: level, look: this.heroLook });
   }
 
+  /** The next stage of the zone, straight from the result screen (the hero level is read again, like retry). */
+  private nextStage(): void {
+    const next = this.zoneStage ? nextZoneStage(this.zoneStage) : null;
+    if (!next) {
+      this.leave();
+      return;
+    }
+    const saved = activeCharacter();
+    const level = saved && saved.classId === this.runData.classId ? charLevel(saved) : this.runData.charLevel;
+    this.scene.restart({ ...this.runData, mapId: next.def.id, zoneStageId: next.id, charLevel: level, look: this.heroLook });
+  }
+
+  /**
+   * Leaves the run: a zone stage goes back to its zone map (the stage to try next glows: the one after a win, else
+   * the same one); anything else back to the village gate.
+   */
+  private leave(): void {
+    const zs = this.zoneStage;
+    if (!zs) {
+      this.scene.start('Hub', { arrival: 'gate' });
+      return;
+    }
+    const next = this.world.phase === 'won' ? nextZoneStage(zs) : null;
+    this.scene.start('Hub', { arrival: 'gate', openZone: zs.zone, focusStage: (next ?? zs).id });
+  }
+
+  /** The big banner when a run starts: a stage's name and what to do. */
+  private startBanner(stage: World['stage']): string {
+    const name = t(stageTitleKey(stage));
+    // A stage without a boss: its number, name and what to do (the theme's name, e.g. "Escort the wagon").
+    if (this.zoneStage && stage.noBoss) return `${this.zoneStage.index}. ${name} · ${t(`theme.${this.zoneStage.theme}`)}`;
+    return t('banner.startMap', { stage: name, boss: t(monsterNameKey(stage.boss)) });
+  }
+
+  /** A stage objective's news: a bandit grabbed a crate, a crate was stolen or saved, the wagon got through. */
+  private objectiveEvent(what: 'grab' | 'stolen' | 'saved' | 'failed' | 'done'): void {
+    switch (what) {
+      case 'grab':
+        this.hud.showBanner(t('banner.obj.grab'), COLOR.danger, true);
+        sfx.play('alarm');
+        break;
+      case 'stolen':
+        this.hud.showBanner(t('banner.obj.stolen'), COLOR.danger);
+        sfx.play('denied');
+        break;
+      case 'saved':
+        this.hud.showBanner(t('banner.obj.saved'), COLOR.accent, true);
+        sfx.play('heal');
+        break;
+      case 'done':
+        this.hud.showBanner(t('banner.obj.wagonDone'));
+        sfx.play('chest');
+        break;
+      case 'failed':
+        break;
+    }
+  }
+
+  /**
+   * A zone stage's end: saves a win to the character's map progress (src/zoneProgress.ts) and tells the result screen
+   * about the stars, why a defeat happened and whether a next stage waits. Null on plain map runs.
+   */
+  private zoneResult(summary: ReturnType<World['summary']>): ResultExtra | null {
+    const zs = this.zoneStage;
+    if (!zs) return null;
+    const result: StageResult = { won: summary.won, time: summary.time, hpRatio: summary.hpRatio, objectiveRatio: summary.objectiveRatio };
+    const session = activeSession();
+    if (session) recordStage(session.account, session.id, zs.id, result);
+    const kind = this.world.objective?.def.kind;
+    return {
+      stars: summary.won ? Math.max(1, starsFor(result)) : null,
+      failText: summary.failedBy === 'objective' && kind ? t(`result.fail.${kind}`) : null,
+      canNext: summary.won && nextZoneStage(zs) !== null,
+      nameKey: zs.nameKey,
+    };
+  }
+
+  private drawObjective(cx: number, cy: number, hx: number, hy: number, alpha: number, dt: number): void {
+    const fx = this.objectiveFx;
+    if (!fx) return;
+    const { width, height } = this.scale;
+    const zoom = this.zoom;
+    const toScreen = (x: number, y: number) => ({ x: (x - cx) * zoom + width / 2, y: (y - cy) * zoom + height / 2 });
+    fx.update({ clock: this.clock, alpha, running: dt > 0, width, height, toScreen, hero: toScreen(hx, hy - 16) });
+  }
+
   /** Admin panel for the testing phase (src/ui/adminPanel.ts). */
   private makeAdmin(): AdminPanel {
     return new AdminPanel({
@@ -472,7 +585,7 @@ export class RunScene extends Phaser.Scene {
       },
       saveCharLevel: (level) => adminSaveCharLevel(level),
       currentMap: () => this.world.stage.id,
-      setMap: (mapId) => this.scene.restart({ ...this.runData, mapId, look: this.heroLook }),
+      setMap: (mapId) => this.scene.restart({ ...this.runData, mapId, zoneStageId: '', look: this.heroLook }),
       openChanged: () => {
         this.joy.id = -1;
         sfx.play('select');
@@ -549,7 +662,7 @@ export class RunScene extends Phaser.Scene {
       const { save, newBest, loot } = recordRun(summary);
       stopMusic(1200);
       sfx.play(summary.won ? 'victory' : 'defeat');
-      this.hud.showResults(summary, save, newBest, this.charGain(summary, levelBefore), loot);
+      this.hud.showResults(summary, save, newBest, this.charGain(summary, levelBefore), loot, this.zoneResult(summary));
     }
   }
 
@@ -604,7 +717,7 @@ export class RunScene extends Phaser.Scene {
           playBossIntro(this, (object) => this.inHud(object), kitScale(Math.min(width, height)), {
             label: t('bossIntro.label'),
             name: t(monsterNameKey(bossId)),
-            portrait: { key: MONSTER_LOOK[bossId].key, frame: 0 },
+            portrait: MONSTER_LOOK[bossId].portrait ?? { key: MONSTER_LOOK[bossId].key, frame: 0 },
           });
           this.cameras.main.shake(600, 0.006);
           sfx.play('boss');
@@ -656,6 +769,13 @@ export class RunScene extends Phaser.Scene {
           this.vfx.potion();
           sfx.play('potion');
           break;
+        case 'objective':
+          this.objectiveEvent(event.what);
+          break;
+        case 'stageClear':
+          this.hud.showBanner(t('banner.stageClear'));
+          sfx.play('slam');
+          break;
       }
     }
   }
@@ -689,6 +809,7 @@ export class RunScene extends Phaser.Scene {
     this.drawPickups(alpha);
     this.drawProps();
     this.drawChestPointers(cx, cy, hx, hy);
+    this.drawObjective(cx, cy, hx, hy, alpha, dt);
     this.drawGroundFx();
     this.drawTopFx();
     this.ambience?.update(this.clock, dt, cx, cy, this.zoom);
@@ -742,7 +863,9 @@ export class RunScene extends Phaser.Scene {
       }
       // The Mushroom Queen swaps to her casting sheet mid-spell; the sheets carry the hop, and each monster runs out of step.
       const brain = boss !== null && boss.enemy === e ? boss : null;
-      const casting = brain !== null && brain.state === 'cast' && look.cast !== undefined;
+      // The Wolf Alpha dashes on his running sheet; only his crouch and howl use the cast sheet.
+      const alphaPose = brain?.alpha ? alphaPoseOf(brain.alpha) : null;
+      const casting = brain !== null && brain.state === 'cast' && look.cast !== undefined && alphaPose !== 'run';
       let key: string = casting && look.cast ? look.cast : look.key;
       let frame = Math.floor(this.clock * look.fps + e.id * 0.37) % look.frames;
       const x = lerp(e.prevX, e.x, alpha);
@@ -758,6 +881,9 @@ export class RunScene extends Phaser.Scene {
         sx *= 1.18;
         sy *= 0.92;
       }
+      // The Chief's attack sheet: raised club while he winds up, club down once it has landed.
+      if (casting && brain?.chief) frame = brain.chief.fired ? 1 : 0;
+      if (casting && alphaPose) frame = alphaPose === 'howl' ? 1 : 0;
       if (brain) {
         if (casting) {
           const pulse = Math.sin(this.clock * (brain.angry ? 22 : 16)) * 0.04;

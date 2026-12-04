@@ -1,0 +1,568 @@
+/* The adventure map (src/ui/worldMap.ts, zoneMap.ts, stageInfo.ts): inside the village's #hub-ui overlay, same parchment look. */
+.hub-overlay:has(> .wm-root) {
+  align-items: center;
+  background: rgba(20, 12, 4, 0.55);
+}
+.wm-root {
+  position: relative;
+  width: min(1040px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  animation: hub-rise 0.22s ease-out;
+}
+.wm-body {
+  overflow: auto;
+  padding: 14px 16px 12px;
+  border: 4px solid var(--edge);
+  border-radius: 18px;
+  background: linear-gradient(var(--parch), var(--parch-2));
+  box-shadow: inset 0 3px 0 #fff, 0 5px 0 var(--edge-dark), 0 12px 24px var(--shadow);
+}
+.wm-view {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.wm-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.wm-head-text {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+.wm-title {
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--red);
+  line-height: 1.2;
+}
+.wm-sub {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.wm-count {
+  display: grid;
+  justify-items: end;
+  line-height: 1.1;
+}
+.wm-count b {
+  font-size: 22px;
+}
+.wm-count small {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.wm-hint {
+  margin: 0;
+  min-height: 1.5em;
+  font-size: 15px;
+  text-align: center;
+  color: var(--ink);
+}
+.wm-admin {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  pointer-events: auto;
+}
+
+/* ---------- the picture the stages stand on ---------- */
+.wm-canvas {
+  position: relative;
+  /* Content box = the 320×200 painted map: with whole-number sizes below the pixels stay square. */
+  box-sizing: content-box;
+  width: min(100% - 8px, calc((100dvh - 218px) * 1.6));
+  margin: 0 auto;
+  border: 4px solid var(--edge);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #6fae58;
+  box-shadow: 0 3px 0 var(--edge-dark);
+  container-type: inline-size;
+}
+/* Roomy screens: the painted map (320×200 art pixels) is shown at a whole-number scale, so no pixel row is thicker than its neighbour. */
+@media (min-width: 480px) and (min-height: 520px) {
+  @supports (width: round(down, 100px, 10px)) {
+    .wm-canvas {
+      width: round(down, min(100% - 8px, (100dvh - 218px) * 1.6), 320px);
+    }
+  }
+}
+.wm-canvas.world.wm-noart {
+  background: radial-gradient(circle at 50% 60%, #8cc66a, #5c9a48 55%, #3f7a3a);
+}
+.wm-canvas.zone.wm-noart {
+  background: radial-gradient(circle at 50% 55%, #9bd070, #6fae58 60%, #4a8a44);
+}
+.wm-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+.wm-path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.wm-path polyline {
+  fill: none;
+  stroke: #f4ead0;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 0.1 6;
+  vector-effect: none;
+  opacity: 0.9;
+}
+.art-holder {
+  display: contents;
+}
+.art-holder img {
+  image-rendering: pixelated;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ---------- stage nodes ---------- */
+.wm-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  /* The medallion art is 24 px (boss 32 px) on the map's 320 px grid. */
+  width: 7.5%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
+}
+.wm-node.boss {
+  width: 10%;
+}
+.wm-node:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+.wm-node .wm-medal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wm-medal-fallback {
+  border-radius: 50%;
+  background: #241d38;
+  border: max(3px, 0.7cqw) solid #e0b040;
+  box-shadow: 0 0 0 2px #4a2c16, inset 0 2px 0 rgba(255, 255, 255, 0.25);
+}
+.wm-node.boss .wm-medal-fallback {
+  background: #7a1f2b;
+}
+.wm-symbol {
+  position: relative;
+  width: 62%;
+  height: 62%;
+  display: grid;
+  place-items: center;
+  color: #f2ead8;
+}
+.wm-symbol img,
+.wm-symbol svg {
+  width: 100%;
+  height: 100%;
+}
+.wm-icon-fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+/* The painted symbol fills its medallion (art/prompts/17: the 32 px icon is shown whole over the 24 px medal). */
+.wm-node .wm-symbol {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+}
+.wm-node .wm-symbol .wm-symbol {
+  position: static;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+}
+/* The drawn stand-in is smaller so it sits inside the ring. */
+.wm-node .wm-symbol:has(.wm-icon-fallback) {
+  inset: 19%;
+}
+.wm-node.locked {
+  filter: grayscale(0.9) brightness(0.72);
+}
+.wm-node.cleared .wm-medal-fallback {
+  border-color: #8fd07a;
+}
+.wm-node.next {
+  animation: wm-glow 1.6s ease-in-out infinite;
+  z-index: 2;
+}
+@keyframes wm-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 3px rgba(255, 224, 120, 0.7));
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(255, 232, 140, 1)) drop-shadow(0 0 4px #fff);
+    transform: translate(-50%, -50%) scale(1.09);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wm-node.next,
+  .wm-zone.here .wm-pin {
+    animation: none;
+    filter: drop-shadow(0 0 10px rgba(255, 232, 140, 1));
+  }
+}
+.wm-stars {
+  position: absolute;
+  left: 50%;
+  bottom: -14%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1px;
+  pointer-events: none;
+}
+.wm-star {
+  width: max(11px, 2.2cqw);
+  color: #ffd23a;
+  filter: drop-shadow(0 1px 0 #4a2c16);
+}
+.wm-star svg {
+  width: 100%;
+  height: 100%;
+}
+.wm-lock {
+  position: absolute;
+  right: -10%;
+  top: -10%;
+  width: 42%;
+  height: 42%;
+  display: grid;
+  place-items: center;
+  color: #e0b040;
+  filter: drop-shadow(0 1px 0 #000);
+}
+.wm-lock .wm-lock-icon,
+.wm-lock svg,
+.wm-lock img {
+  width: 100%;
+  height: 100%;
+}
+.wm-num {
+  position: absolute;
+  left: -6%;
+  top: -6%;
+  min-width: max(16px, 2.8cqw);
+  height: max(16px, 2.8cqw);
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #4a2c16;
+  color: #fff3d0;
+  font-size: clamp(9px, 1.9cqw, 13px);
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+}
+.wm-label {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 3px;
+  white-space: nowrap;
+  font-size: clamp(10px, 1.9cqw, 14px);
+  font-weight: 600;
+  color: #fff9e6;
+  text-shadow: 0 1px 0 #3b2414, 1px 0 0 #3b2414, -1px 0 0 #3b2414, 0 -1px 0 #3b2414, 0 2px 4px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+.wm-node.cleared .wm-stars + .wm-num ~ .wm-label {
+  margin-top: max(10px, 2.4cqw);
+}
+.wm-node .wm-stars ~ .wm-label {
+  margin-top: max(10px, 2.4cqw);
+}
+
+/* ---------- world map markers ---------- */
+.wm-zone {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 0;
+  background: none;
+  display: grid;
+  justify-items: center;
+  touch-action: manipulation;
+}
+.wm-pin {
+  display: grid;
+  place-items: center;
+  width: clamp(34px, 6.25cqw, 72px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid #e0b040;
+  background: #241d38;
+  color: #f2ead8;
+  box-shadow: 0 0 0 2px #4a2c16, 0 3px 6px rgba(0, 0, 0, 0.45);
+}
+.wm-pin .wm-symbol,
+.wm-pin .wm-lock-icon {
+  width: 62%;
+  height: 62%;
+}
+.wm-zone.locked .wm-pin {
+  border-color: #8a8a96;
+  background: #3a3946;
+  color: #b8b6c4;
+  filter: grayscale(0.6);
+}
+.wm-zone .wm-label {
+  position: static;
+  transform: none;
+  margin-top: 3px;
+}
+.wm-sublabel {
+  font-size: clamp(9px, 1.6cqw, 12px);
+  color: #fff3d0;
+  background: rgba(59, 36, 20, 0.78);
+  border-radius: 999px;
+  padding: 0 7px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.wm-zone.here .wm-pin {
+  animation: wm-glow-pin 1.6s ease-in-out infinite;
+}
+@keyframes wm-glow-pin {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px #4a2c16, 0 0 4px rgba(255, 224, 120, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 2px #4a2c16, 0 0 16px 4px rgba(255, 232, 140, 1);
+  }
+}
+.wm-home {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff3d0;
+  box-shadow: 0 0 0 2px #4a2c16;
+  pointer-events: none;
+}
+.wm-home .wm-label {
+  top: 100%;
+}
+
+/* ---------- stage info ---------- */
+.wm-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  border-radius: 18px;
+  background: rgba(20, 12, 4, 0.6);
+  animation: hub-fade 0.15s ease-out;
+}
+.si-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(480px, 100%);
+  max-height: 100%;
+  overflow: hidden;
+  padding: 14px 18px 16px;
+  border: 4px solid var(--edge);
+  border-radius: 16px;
+  background: linear-gradient(var(--parch), var(--parch-2));
+  box-shadow: inset 0 3px 0 #fff, 0 5px 0 var(--edge-dark), 0 12px 24px var(--shadow);
+}
+/* The head and the buttons stay put; everything between them (goal, facts, monsters, drops) scrolls as one. */
+.si-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden auto;
+  margin: 0 -8px;
+  padding: 0 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+}
+.si-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.si-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 3px solid #e0b040;
+  background: #241d38;
+  color: #f2ead8;
+  box-shadow: 0 0 0 2px #4a2c16;
+}
+.si-badge.boss {
+  background: #7a1f2b;
+}
+.si-badge .art-holder,
+.si-badge img,
+.si-badge svg,
+.si-badge .wm-icon-fallback {
+  width: 34px;
+  height: 34px;
+}
+.si-title {
+  flex: 1;
+  min-width: 0;
+}
+.si-name {
+  font-weight: 600;
+  font-size: 21px;
+  color: var(--red);
+  line-height: 1.2;
+}
+.si-theme {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.si-cleared {
+  display: grid;
+  justify-items: end;
+  font-size: 12px;
+  color: var(--green);
+}
+.si-stars {
+  display: inline-flex;
+}
+.si-star {
+  width: 18px;
+  color: #cdb88a;
+}
+.si-star.on {
+  color: #f2b705;
+}
+.si-star svg {
+  width: 100%;
+  height: 100%;
+}
+.si-goal {
+  margin: 10px 0 8px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.si-facts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.si-fact {
+  flex: 1 1 110px;
+  display: grid;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 2px solid #e2cda2;
+  line-height: 1.25;
+}
+.si-fact small {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.si-fact b {
+  font-size: 16px;
+}
+.si-fact.warn b {
+  color: var(--red);
+}
+.si-fact.boss b {
+  color: #7a1f2b;
+}
+.si-warn {
+  margin: 4px 0;
+  font-size: 13px;
+  color: var(--red);
+}
+.si-section {
+  margin: 10px 0 5px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.si-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.si-chip {
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: #e9d3a8;
+  font-size: 14px;
+}
+.si-actions {
+  flex: none;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+.si-enter {
+  min-width: 140px;
+}
+
+/* Small screens: the stage panel gets the whole screen height (the map window is short there), so the drop list has room. */
+@media (max-width: 560px), (max-height: 560px) {
+  .wm-sheet {
+    position: fixed;
+    z-index: 60;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .wm-body {
+    padding: 10px;
+  }
+  .wm-title {
+    font-size: 19px;
+  }
+  .wm-canvas {
+    width: calc(100% - 8px);
+  }
+}

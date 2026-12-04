@@ -1,14 +1,15 @@
 import type { Character, LootReport } from '../characters';
 import { characterById, charLevel } from '../characters';
 import { CLASSES } from '../data/classes';
-import { GATE_X, HUB_H, HUB_GROUND, HUB_LAYOUT, HUB_SPOTS, HUB_W, TOWN, WORLD_MAPS, type HubSpotId } from '../data/hub';
+import { GATE_X, HUB_H, HUB_GROUND, HUB_LAYOUT, HUB_SPOTS, HUB_W, TOWN, type HubSpotId } from '../data/hub';
+import type { ZoneStage } from '../data/zones';
 import { skillNameKey } from '../data/skills';
 import { t } from '../i18n';
-import { adminAllowed } from './adminPanel';
 import { h, iconEl } from './dom';
 import { bagPanel, lootPanel, merchantPanel, potionPanel, smithPanel, type GearCtx } from './gearPanels';
 import { fmtCount, pixelIcon } from './gearUi';
 import { ICON } from './icons';
+import { WorldMapUi, type WorldMapFocus } from './worldMap';
 import './hub.css';
 
 /**
@@ -19,7 +20,8 @@ import './hub.css';
 export interface HubUiHooks {
   interact(): void;
   leave(): void;
-  depart(mapId: string): void;
+  /** Starts a run of this zone stage (the stage info panel's Enter button). */
+  enterStage(stage: ZoneStage): void;
   closed(): void;
   soundOn(): boolean;
   toggleSound(): void;
@@ -225,7 +227,7 @@ export class HubUi {
           class: 'hub-btn primary',
           onclick: () => {
             this.hooks.click();
-            if (action.run === 'worldMap') this.openWorldMap(charLevel(character));
+            if (action.run === 'worldMap') this.openWorldMap(character);
             else if (action.run === 'potion') this.show(potionPanel(this.gearCtx()), 'shop');
             else if (action.run === 'smith') this.show(smithPanel(this.gearCtx()), 'shop');
             else if (action.run === 'merchant') this.show(merchantPanel(this.gearCtx()), 'shop');
@@ -252,39 +254,21 @@ export class HubUi {
     );
   }
 
-  /** The world map: every map in order, locked by character level; only ready maps can be entered. */
-  openWorldMap(level: number): void {
-    const cards = WORLD_MAPS.map((map, i) => {
-      const open = map.ready && level >= map.level;
-      let foot: HTMLElement;
-      if (open) {
-        foot = h('button', { class: 'hub-btn primary', onclick: () => this.hooks.depart(map.id) }, t('hub.map.go'), iconEl(ICON.play, 18));
-      } else if (level < map.level) {
-        const lock = h('div', { class: 'hub-map-lock' }, iconEl(ICON.lock, 16), t('hub.map.unlockAt', { n: map.level }));
-        // Testing only (dev server or ?admin): enter a locked map anyway.
-        foot = map.ready && adminAllowed() ? h('div', {}, lock, h('button', { class: 'hub-btn small admin-go', onclick: () => this.hooks.depart(map.id) }, t('hub.map.goAdmin'))) : lock;
-      } else {
-        foot = h('div', { class: 'hub-map-lock' }, t('hub.soon'));
-      }
-      return h(
-        'div',
-        { class: `hub-map-card${open ? ' open' : ''}` },
-        h('div', { class: 'hub-map-num' }, String(i + 1)),
-        h('div', { class: 'hub-map-name' }, t(`hub.map.${map.id}`)),
-        h('div', { class: 'hub-map-info' }, t('hub.map.level', { n: map.level })),
-        h('div', { class: 'hub-map-info' }, t(`hub.map.${map.id}.boss`)),
-        foot,
-      );
+  /**
+   * The adventure map: world → zone → stage info (src/ui/worldMap.ts). `focus` opens a zone straight away, for coming
+   * back from a run with the next stage glowing.
+   */
+  openWorldMap(character: Character, focus?: WorldMapFocus): void {
+    const map = new WorldMapUi({
+      account: this.who.account,
+      characterId: character.id,
+      charLevel: charLevel(character),
+      onEnter: (stage) => this.hooks.enterStage(stage),
+      onClose: () => this.close(),
+      onClick: () => this.hooks.click(),
     });
-    this.show(
-      h(
-        'div',
-        { class: 'hub-worldmap', role: 'dialog' },
-        h('div', { class: 'hub-worldmap-head' }, iconEl(ICON.globe, 26), h('div', {}, h('div', { class: 'hub-worldmap-title' }, t('hub.map.title')), h('div', { class: 'hub-worldmap-sub' }, t('hub.map.sub')))),
-        h('div', { class: 'hub-map-grid' }, ...cards),
-        h('div', { class: 'hub-dialog-actions' }, h('button', { class: 'hub-btn', onclick: () => this.close() }, t('hub.map.stay'))),
-      ),
-    );
+    this.show(map.element);
+    map.open(focus);
   }
 
   /** The bag: worn gear, stats and everything carried. */

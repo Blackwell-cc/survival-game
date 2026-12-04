@@ -252,6 +252,11 @@ export function setActiveCharacter(account: string, id: string): void {
   active = { account, id };
 }
 
+/** Who is playing the current run (the account name and the character id), or null without one. */
+export function activeSession(): { account: string; id: string } | null {
+  return active;
+}
+
 /** The active character as saved now (its level may have gone up since the run started), or null. */
 export function activeCharacter(): Character | null {
   if (!active) return null;
@@ -291,7 +296,7 @@ export function creditRun(run: RunSummary): AppliedRewards | null {
     if (character.fastestWin === null || run.time < character.fastestWin) character.fastestWin = run.time;
   }
   // The drops are rolled here, once, from the run's tallies (src/sim/loot.ts); the potions left over stay with the character.
-  const loot = applyRewards(character.bag, rollRewards(run, dropTableFor(run.mapId), new Rng(Math.floor(Math.random() * 2 ** 31))));
+  const loot = applyRewards(character.bag, rollRewards(run, dropTableFor(run.dropId), new Rng(Math.floor(Math.random() * 2 ** 31))));
   character.bag.potions = Math.max(0, Math.min(POTION.max, Math.floor(run.potions)));
   // Several runs in a row (retry) add up until the lobby shows the report.
   const previous = character.lastRun && !character.lastRun.seen ? character.lastRun : null;

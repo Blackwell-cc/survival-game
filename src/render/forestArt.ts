@@ -1058,22 +1058,31 @@ const SHEET_PAINTERS: Record<string, (frame: number) => Pix> = {
  * Draws every map 2 picture that has no painted PNG loaded under its key. Called by RunScene before the HUD is
  * built, only when the stage needs it (the textures are shared, so a second run costs nothing).
  */
-export function makeForestArt(scene: Phaser.Scene, stage: StageDef): void {
-  if (stage.id !== 'mushroomForest') return;
+/**
+ * The forest's monsters (wolves, bats, mushrooms) and their progress-bar icons. Zone stages of the meadow bring
+ * wolves too (src/data/zones.ts), so these are drawn for every map; the forest's scenery only for the forest.
+ */
+export function makeForestMonsterArt(scene: Phaser.Scene): void {
   const textures = scene.textures;
-  for (const [kind, prop] of Object.entries(FOREST_PROPS) as [string, ForestProp][]) {
-    if (!textures.exists(prop.key)) toTexture(scene, prop.key, PAINTERS[kind]());
-  }
   for (const sheet of FOREST_SHEETS) {
     if (textures.exists(sheet.key)) continue;
     const paint = SHEET_PAINTERS[sheet.key];
     toSheet(scene, sheet.key, sheet.cell, Array.from({ length: sheet.frames }, (_, i) => paint(i)));
   }
+  makePixelTexture(scene, FOREST_TEX.iconMushroom, MUSHROOM_ICON, { o: '#3a1414', a: '#e0524a', b: '#fff2e0', c: '#f0e2c4', e: '#2a1a24' });
+  makePixelTexture(scene, FOREST_TEX.iconBat, BAT_ICON, { o: '#1c1230', a: '#a07ad0', b: '#6a4a8e', e: '#ffe06a' });
+  makePixelTexture(scene, FOREST_TEX.iconWolf, WOLF_ICON, { o: '#1c2030', a: '#9aa2b8', b: '#6a7288', e: '#ffd23a' });
+}
+
+export function makeForestArt(scene: Phaser.Scene, stage: StageDef): void {
+  makeForestMonsterArt(scene);
+  if (stage.id !== 'mushroomForest') return;
+  const textures = scene.textures;
+  for (const [kind, prop] of Object.entries(FOREST_PROPS) as [string, ForestProp][]) {
+    if (!textures.exists(prop.key)) toTexture(scene, prop.key, PAINTERS[kind]());
+  }
   // Codex's painted forest floor tiles (N5 tile_forest_a/b) when loaded, else the code-drawn floor.
   if (!textures.exists(FOREST_TEX.floor) && !makeGround(scene, 'forest', 1024, FOREST_TEX.floor)) makeForestFloor(scene);
   if (!textures.exists(FOREST_TEX.mote)) makeMote(scene);
   if (!textures.exists(FOREST_TEX.vignette)) makeVignette(scene);
-  makePixelTexture(scene, FOREST_TEX.iconMushroom, MUSHROOM_ICON, { o: '#3a1414', a: '#e0524a', b: '#fff2e0', c: '#f0e2c4', e: '#2a1a24' });
-  makePixelTexture(scene, FOREST_TEX.iconBat, BAT_ICON, { o: '#1c1230', a: '#a07ad0', b: '#6a4a8e', e: '#ffe06a' });
-  makePixelTexture(scene, FOREST_TEX.iconWolf, WOLF_ICON, { o: '#1c2030', a: '#9aa2b8', b: '#6a7288', e: '#ffd23a' });
 }

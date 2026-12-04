@@ -37,6 +37,8 @@ export interface MonsterLook {
   jump?: MonsterSheetKey;
   /** Sheet shown while the boss casts a spell (the Mushroom Queen). */
   cast?: string;
+  /** The picture the boss entrance shows (the first frame of `key` when left out). */
+  portrait?: { key: string; frame: number };
   /** Drawn this many px above the foot point: bats fly, the shadow stays on the ground. */
   hover?: number;
 }
@@ -50,6 +52,12 @@ export const MONSTER_LOOK: Record<MonsterId, MonsterLook> = {
   bat: { key: 'mon_bat_move_2f', frames: 2, fps: 9, originY: 41 / 48, hover: 16 },
   wolf: { key: 'mon_wolf_move_2f', frames: 2, fps: 6, originY: 59 / 64 },
   mushroomQueen: { key: 'boss_mushroom_queen_move_2f', frames: 2, fps: 2.5, originY: 155 / 160, cast: 'boss_mushroom_queen_cast_2f' },
+  // Zone 1 bandit: 64 px cells, feet on row 56 (art/prompts/19-zone1-bandits-caravan.md); a code-drawn stand-in until the PNG lands (src/render/zoneArt.ts).
+  bandit: { key: 'mon_bandit_move_2f', frames: 2, fps: 7, originY: 57 / 64 },
+  // The Bandit Chief: 160 px cells, feet on row 154; his club-up / club-down sheet is `cast` (frame 0 winding up, frame 1 after the slam).
+  banditChief: { key: 'boss_bandit_chief_move_2f', frames: 2, fps: 3, originY: 155 / 160, cast: 'boss_bandit_chief_attack_2f' },
+  // The Wolf Alpha: 160 px cells, feet on row 154; the howl sheet is `cast` (frame 0 crouched, frame 1 howling) and the entrance shows the howl. Stand-in drawn from the wolf until Codex's N15 files land (src/render/zoneArt.ts).
+  wolfAlpha: { key: 'boss_wolf_alpha_move_2f', frames: 2, fps: 5, originY: 155 / 160, cast: 'boss_wolf_alpha_howl_2f', portrait: { key: 'boss_wolf_alpha_howl_2f', frame: 1 } },
 };
 
 /** Icon on the run progress bar (code-drawn in textures.ts). The boss shows a crown. */
@@ -61,6 +69,9 @@ export const MONSTER_ICON: Record<MonsterId, string> = {
   bat: 'tex-icon-bat',
   wolf: 'tex-icon-wolf',
   mushroomQueen: 'tex-icon-crown',
+  bandit: 'tex-icon-bandit',
+  banditChief: 'tex-icon-crown',
+  wolfAlpha: 'tex-icon-crown',
 };
 
 /** Droplet colours when a monster pops (first one also tints its flash). */
@@ -72,6 +83,9 @@ export const MONSTER_SPLASH: Record<MonsterId, number[]> = {
   bat: [0x6a4a8a, 0x3a2a5a, 0xb59ad6],
   wolf: [0x9a9aa8, 0x6a6a78, 0xd8d8e0],
   mushroomQueen: [0xe05a9a, 0xffd34d, 0xb48cff],
+  bandit: [0x6a8a4a, 0xc9a06a, 0x8a5a3a],
+  banditChief: [0xb8503a, 0xffd34d, 0x8a5a3a],
+  wolfAlpha: [0x9a9aa8, 0xffd23a, 0xd8d8e0],
 };
 
 /** Multiply tint that marks an elite. */

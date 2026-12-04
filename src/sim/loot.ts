@@ -174,9 +174,10 @@ const rate = (p: number): number => Math.round(p * 1000) / 1000;
  * the stage's own rare standing out). The rates are for a typical win (DropTable.typical); a character's class
  * hides the pieces it can't wear. The real drops are rolled by rollRewards from the run itself, from the same table.
  */
-export function dropTable(stageId: string, classId?: ClassId): DropList {
+export function dropTable(stageId: string, classId?: ClassId, typicalWin?: DropTable['typical']): DropList {
   const table = dropTableFor(stageId);
-  const typical = table.typical;
+  // A zone stage works out what a typical win looks like from its own spawn curve (typicalOf in src/data/zones.ts).
+  const typical = typicalWin ?? table.typical;
   const kills = Object.values(typical.killsBy).reduce((sum, n) => sum + n, 0);
   const entries: DropEntry[] = [];
 

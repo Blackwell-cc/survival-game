@@ -128,6 +128,8 @@ export interface Enemy extends Moving {
   dirX: number;
   dirY: number;
   phase: number;
+  /** Raid bandit: index of the crate it carries, -1 while it looks for one (src/sim/objectives.ts). */
+  goal: number;
 }
 
 export type ProjectileKind = 'bolt' | 'fireball' | 'wave' | 'lance';
@@ -274,4 +276,8 @@ export type SimEvent =
   /** A bomb went off around the hero, reaching `radius`. */
   | { type: 'bomb'; x: number; y: number; radius: number }
   /** A potion was drunk (from the slot, or straight away when the bag was full). */
-  | { type: 'potion' };
+  | { type: 'potion' }
+  /** Something happened to the stage's objective: a bandit grabbed a crate, got away, or was stopped; the wagon or farm fell; the wagon arrived. */
+  | { type: 'objective'; what: 'grab' | 'stolen' | 'saved' | 'failed' | 'done'; x: number; y: number }
+  /** A stage without a boss was won by lasting to the end or by its objective. */
+  | { type: 'stageClear' };
