@@ -11,6 +11,13 @@ export function charXpToNext(level: number): number {
   return 100 * level + 15 * level * level;
 }
 
+/** Total EXP that reaches `level` exactly (level 1 = 0). */
+export function charExpForLevel(level: number): number {
+  let exp = 0;
+  for (let l = 1; l < Math.min(level, MAX_CHAR_LEVEL); l++) exp += charXpToNext(l);
+  return exp;
+}
+
 /** Level reached with `exp` total EXP, plus progress toward the next level. */
 export function charLevelFromExp(exp: number): { level: number; into: number; need: number } {
   let level = 1;

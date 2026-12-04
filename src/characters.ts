@@ -1,6 +1,6 @@
 import { cleanAppearance, type Appearance } from './data/appearance';
 import { isClassId, type ClassId } from './data/classes';
-import { charLevelFromExp, runCharExp } from './sim/charLevel';
+import { charExpForLevel, charLevelFromExp, runCharExp } from './sim/charLevel';
 import type { RunSummary } from './sim/world';
 
 /**
@@ -193,6 +193,21 @@ let active: { account: string; id: string } | null = null;
 
 export function setActiveCharacter(account: string, id: string): void {
   active = { account, id };
+}
+
+/**
+ * Admin panel (testing only): sets the active character's saved level. Returns false when the run was
+ * started without a character (for example from a test link).
+ */
+export function adminSaveCharLevel(level: number): boolean {
+  if (!active) return false;
+  const r = roster(active.account);
+  const id = active.id;
+  const character = r.characters.find((c) => c.id === id);
+  if (!character) return false;
+  character.exp = charExpForLevel(level);
+  writeRoster(active.account, r);
+  return true;
 }
 
 /** Adds a finished run to the active character: EXP toward its level and its records. */

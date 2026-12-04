@@ -7,7 +7,9 @@ const game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',
   backgroundColor: '#14111c',
-  pixelArt: true,
+  // Pixels stay blocky but their edges are smoothed, so sprites look clean at any zoom (1.25×, 2.5× …) and
+  // move smoothly between whole pixels instead of jumping. Soft textures (glows, shadows, icons) opt out.
+  smoothPixelArt: true,
   scale: {
     mode: Phaser.Scale.RESIZE,
     width: window.innerWidth,

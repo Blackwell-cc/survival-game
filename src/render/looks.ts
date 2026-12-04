@@ -31,6 +31,13 @@ export const MONSTER_ICON: Record<MonsterId, string> = {
   kingSlime: 'tex-icon-crown',
 };
 
+/** Droplet colours when a monster pops (first one also tints its flash). */
+export const MONSTER_SPLASH: Record<MonsterId, number[]> = {
+  slimeGreen: [0x7ee05a, 0x4fbf3a, 0xc8f7b0],
+  slimePoison: [0xb070e0, 0x8040b0, 0xe3c2ff],
+  kingSlime: [0x7ee05a, 0xffd34d, 0xffffff],
+};
+
 /** Multiply tint that marks an elite. */
 export const ELITE_TINT = 0xffc86b;
 

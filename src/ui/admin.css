@@ -1,0 +1,253 @@
+/* Admin panel (testing only, src/ui/adminPanel.ts). A dark tool panel on the right, above the game and its HUD. */
+.a-open,
+#admin {
+  --a-bg: rgba(18, 22, 30, 0.94);
+  --a-line: rgba(255, 255, 255, 0.12);
+  --a-text: #eef1f6;
+  --a-soft: #9aa6b8;
+  --a-btn: #2b3343;
+  --a-btn-hover: #3a4458;
+  --a-accent: #f4c653;
+  --a-good: #6fd17a;
+  font-family: Prompt, sans-serif;
+  color: var(--a-text);
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+#admin *,
+#admin *::before,
+#admin *::after {
+  box-sizing: border-box;
+}
+
+.a-open {
+  position: fixed;
+  top: calc(56px + env(safe-area-inset-top));
+  right: calc(8px + env(safe-area-inset-right));
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--a-line);
+  border-radius: 8px;
+  background: rgba(18, 22, 30, 0.72);
+  font: 600 13px/1 Prompt, sans-serif;
+  cursor: pointer;
+}
+/* Narrow screens put the progress bar on its own row under the pause button: keep the admin button clear of it. */
+@media (max-width: 760px) {
+  .a-open {
+    top: 40%;
+    right: auto;
+    left: calc(8px + env(safe-area-inset-left));
+  }
+}
+.a-open:hover,
+.a-open.on {
+  background: var(--a-btn-hover);
+  border-color: var(--a-accent);
+}
+
+#admin {
+  position: fixed;
+  top: calc(96px + env(safe-area-inset-top));
+  right: calc(8px + env(safe-area-inset-right));
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  z-index: 31;
+  display: flex;
+  flex-direction: column;
+  width: min(360px, calc(100vw - 16px));
+  border: 1px solid var(--a-line);
+  border-radius: 12px;
+  background: var(--a-bg);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  font-size: 13px;
+}
+#admin[hidden] {
+  display: none;
+}
+
+.a-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--a-line);
+}
+.a-title {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--a-accent);
+}
+.a-hint {
+  color: var(--a-soft);
+  font-size: 12px;
+}
+.a-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--a-btn);
+  color: var(--a-text);
+  cursor: pointer;
+}
+.a-icon:hover {
+  background: var(--a-btn-hover);
+}
+
+.a-body {
+  flex: 1;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: 4px 12px 12px;
+}
+#admin section {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--a-line);
+}
+#admin section:last-child {
+  border-bottom: 0;
+}
+#admin h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 2px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--a-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.a-sub {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.a-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 2px 0;
+}
+.a-row.off .a-label,
+.a-row.off .a-icon-img {
+  opacity: 0.55;
+}
+.a-row.maxed .a-val {
+  color: var(--a-accent);
+}
+.a-row.buttons > .a-btn {
+  flex: 1;
+}
+.a-row.toggle {
+  cursor: pointer;
+}
+.a-row.toggle input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--a-good);
+}
+.a-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.a-label small {
+  display: block;
+  color: var(--a-soft);
+  font-size: 11px;
+}
+.a-icon-img {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 6px;
+  image-rendering: pixelated;
+}
+
+.a-step,
+.a-seg {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.a-val {
+  min-width: 34px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.a-btn {
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--a-btn);
+  color: var(--a-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.a-btn.small {
+  min-width: 32px;
+  padding: 4px 6px;
+}
+.a-btn.wide {
+  width: 100%;
+  margin: 4px 0;
+}
+.a-btn:hover {
+  background: var(--a-btn-hover);
+}
+.a-btn:active {
+  transform: translateY(1px);
+}
+.a-btn.on {
+  border-color: var(--a-accent);
+  color: var(--a-accent);
+}
+.a-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.a-btn:focus-visible,
+.a-icon:focus-visible,
+.a-open:focus-visible {
+  outline: 2px solid var(--a-accent);
+  outline-offset: 1px;
+}
+
+/* Floats over the bottom of the panel, so a message never pushes the buttons around mid-click. */
+.a-note {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1;
+  padding: 8px 10px;
+  border: 1px solid var(--a-accent);
+  border-radius: 8px;
+  background: #3a3120;
+  color: var(--a-accent);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+.a-status {
+  margin: 8px 0 0;
+  color: var(--a-soft);
+  font-variant-numeric: tabular-nums;
+}
