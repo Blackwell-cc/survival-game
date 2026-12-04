@@ -13,13 +13,13 @@
 | X7 โลโก้และตราประจำคลาส | 7 | 1 | 7 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/x7-logo-emblems.png) | [#11](https://github.com/Blackwell-cc/survival-game/pull/11) |
 | X8 ไอคอนของสวมใส่ วัตถุดิบ และเหรียญ | 24 | 2 | 24 เก็บไว้ขั้นที่ 2 | [ดูภาพ](art-previews/x8-gear-material-icons.png) | [#10](https://github.com/Blackwell-cc/survival-game/pull/10) |
 | X9 ชุดชิ้นส่วน UI kit | 16 | 1 | 16 รอ C11 | [ดูภาพ](art-previews/x9-ui-kit.png) | [#9](https://github.com/Blackwell-cc/survival-game/pull/9) |
-| N5 พื้นแมปต่อกันได้และลวดลายโรย | 14 | 1 | 14 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n5-ground-tiles.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N7 พื้นหลังหน้าแรกยามรุ่งอรุณ | 1 | 1 | 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n7-title-background.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N5 พื้นแมปต่อกันได้และลวดลายโรย | 14 | 1 | 14 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n5-ground-tiles.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N7 พื้นหลังหน้าแรกยามรุ่งอรุณ | 1 | 1 | 1 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n7-title-background.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N2 แผนที่โลก | 1 | 2 | 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n2-world-map.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N1a หมู่บ้าน: ตึก ร้าน บอร์ดและน้ำพุ | 14 | 2 | 14 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n1a-hub-buildings.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N1a หมู่บ้าน: ตึก ร้าน บอร์ดและน้ำพุ | 14 | 2 | 7 โค้ดโหลด/อ้างอิงแล้ว / 7 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n1a-hub-buildings.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N3 มอนป่าเห็ดและบอสราชินีเห็ด | 5 | 2 | 5 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n3-mushroom-forest-monsters.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N4 ของประกอบฉากป่าเห็ด | 7 | 2 | 7 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n4-mushroom-props.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N1c NPC หมู่บ้าน 8 ตัว | 8 | 2 | 8 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n1c-hub-npcs.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N1c NPC หมู่บ้าน 8 ตัว | 8 | 2 | 5 โค้ดโหลด/อ้างอิงแล้ว / 3 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n1c-hub-npcs.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N9 ชิ้นส่วน UI กระเป๋า ไอเทมและหีบรางวัล | 7 | 2 | 7 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n9-item-ui.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
@@ -141,20 +141,20 @@
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [tile_grass_a.png](../art/incoming/tile_grass_a.png) | 64×64 | `ba9a945b5f26` | พร้อมให้ Claude นำเข้า |
-| [tile_grass_b.png](../art/incoming/tile_grass_b.png) | 64×64 | `3ef72ad3334b` | พร้อมให้ Claude นำเข้า |
-| [tile_grass_c.png](../art/incoming/tile_grass_c.png) | 64×64 | `73deb2c2a873` | พร้อมให้ Claude นำเข้า |
-| [tile_forest_a.png](../art/incoming/tile_forest_a.png) | 64×64 | `8a8603dc3d4c` | พร้อมให้ Claude นำเข้า |
-| [tile_forest_b.png](../art/incoming/tile_forest_b.png) | 64×64 | `3ba6deca1a40` | พร้อมให้ Claude นำเข้า |
-| [tile_dirt_a.png](../art/incoming/tile_dirt_a.png) | 64×64 | `9759b5573215` | พร้อมให้ Claude นำเข้า |
-| [tile_dirt_b.png](../art/incoming/tile_dirt_b.png) | 64×64 | `56e7e8e810de` | พร้อมให้ Claude นำเข้า |
-| [tile_cobble_a.png](../art/incoming/tile_cobble_a.png) | 64×64 | `5bee4fa4cf12` | พร้อมให้ Claude นำเข้า |
-| [tile_cobble_b.png](../art/incoming/tile_cobble_b.png) | 64×64 | `66955b6d8830` | พร้อมให้ Claude นำเข้า |
-| [tile_grass_dark.png](../art/incoming/tile_grass_dark.png) | 64×64 | `dce09a96fd6f` | พร้อมให้ Claude นำเข้า |
-| [tile_decal_grass_tuft.png](../art/incoming/tile_decal_grass_tuft.png) | 32×32 | `06faed633c90` | พร้อมให้ Claude นำเข้า |
-| [tile_decal_pebbles.png](../art/incoming/tile_decal_pebbles.png) | 32×32 | `8b85c8a07fea` | พร้อมให้ Claude นำเข้า |
-| [tile_decal_leaves.png](../art/incoming/tile_decal_leaves.png) | 32×32 | `ad95dc7fc5b9` | พร้อมให้ Claude นำเข้า |
-| [tile_decal_dirt_edge.png](../art/incoming/tile_decal_dirt_edge.png) | 32×32 | `e7c1fb24af14` | พร้อมให้ Claude นำเข้า |
+| [tile_grass_a.png](../art/incoming/tile_grass_a.png) | 64×64 | `ba9a945b5f26` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_grass_b.png](../art/incoming/tile_grass_b.png) | 64×64 | `3ef72ad3334b` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_grass_c.png](../art/incoming/tile_grass_c.png) | 64×64 | `73deb2c2a873` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_forest_a.png](../art/incoming/tile_forest_a.png) | 64×64 | `8a8603dc3d4c` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_forest_b.png](../art/incoming/tile_forest_b.png) | 64×64 | `3ba6deca1a40` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_dirt_a.png](../art/incoming/tile_dirt_a.png) | 64×64 | `9759b5573215` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_dirt_b.png](../art/incoming/tile_dirt_b.png) | 64×64 | `56e7e8e810de` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_cobble_a.png](../art/incoming/tile_cobble_a.png) | 64×64 | `5bee4fa4cf12` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_cobble_b.png](../art/incoming/tile_cobble_b.png) | 64×64 | `66955b6d8830` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_grass_dark.png](../art/incoming/tile_grass_dark.png) | 64×64 | `dce09a96fd6f` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_decal_grass_tuft.png](../art/incoming/tile_decal_grass_tuft.png) | 32×32 | `06faed633c90` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_decal_pebbles.png](../art/incoming/tile_decal_pebbles.png) | 32×32 | `8b85c8a07fea` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_decal_leaves.png](../art/incoming/tile_decal_leaves.png) | 32×32 | `ad95dc7fc5b9` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_decal_dirt_edge.png](../art/incoming/tile_decal_dirt_edge.png) | 32×32 | `e7c1fb24af14` | โค้ดโหลด/อ้างอิงแล้ว |
 
 ### N7 — พื้นหลังหน้าแรกยามรุ่งอรุณ
 
@@ -162,7 +162,7 @@
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [ui_title_bg.png](../art/incoming/ui_title_bg.png) | 480×270 | `9e621e2ab786` | พร้อมให้ Claude นำเข้า |
+| [ui_title_bg.png](../art/incoming/ui_title_bg.png) | 480×270 | `9e621e2ab786` | โค้ดโหลด/อ้างอิงแล้ว |
 
 ### N2 — แผนที่โลก
 
@@ -178,13 +178,13 @@
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [prop_hub_house_red.png](../art/incoming/prop_hub_house_red.png) | 152×160 | `b18232f13cce` | พร้อมให้ Claude นำเข้า |
-| [prop_hub_house_blue.png](../art/incoming/prop_hub_house_blue.png) | 152×160 | `f526968f3b84` | พร้อมให้ Claude นำเข้า |
-| [prop_hub_inn.png](../art/incoming/prop_hub_inn.png) | 206×178 | `e2784e72b990` | พร้อมให้ Claude นำเข้า |
-| [prop_hub_potion_shop.png](../art/incoming/prop_hub_potion_shop.png) | 164×176 | `ae988e823abc` | พร้อมให้ Claude นำเข้า |
-| [prop_hub_smithy.png](../art/incoming/prop_hub_smithy.png) | 214×178 | `89f185f6e310` | พร้อมให้ Claude นำเข้า |
-| [prop_hub_guild_hall.png](../art/incoming/prop_hub_guild_hall.png) | 270×218 | `a1f4c92e56ec` | พร้อมให้ Claude นำเข้า |
-| [prop_hub_gate.png](../art/incoming/prop_hub_gate.png) | 244×214 | `2dca58d0e0b4` | พร้อมให้ Claude นำเข้า |
+| [prop_hub_house_red.png](../art/incoming/prop_hub_house_red.png) | 152×160 | `b18232f13cce` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_hub_house_blue.png](../art/incoming/prop_hub_house_blue.png) | 152×160 | `f526968f3b84` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_hub_inn.png](../art/incoming/prop_hub_inn.png) | 206×178 | `e2784e72b990` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_hub_potion_shop.png](../art/incoming/prop_hub_potion_shop.png) | 164×176 | `ae988e823abc` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_hub_smithy.png](../art/incoming/prop_hub_smithy.png) | 214×178 | `89f185f6e310` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_hub_guild_hall.png](../art/incoming/prop_hub_guild_hall.png) | 270×218 | `a1f4c92e56ec` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_hub_gate.png](../art/incoming/prop_hub_gate.png) | 244×214 | `2dca58d0e0b4` | โค้ดโหลด/อ้างอิงแล้ว |
 | [prop_hub_wardrobe_tent.png](../art/incoming/prop_hub_wardrobe_tent.png) | 140×128 | `41e22817a322` | พร้อมให้ Claude นำเข้า |
 | [prop_hub_stall_red.png](../art/incoming/prop_hub_stall_red.png) | 106×88 | `524fc472856c` | พร้อมให้ Claude นำเข้า |
 | [prop_hub_stall_blue.png](../art/incoming/prop_hub_stall_blue.png) | 106×88 | `be640349261f` | พร้อมให้ Claude นำเข้า |
@@ -225,11 +225,11 @@
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [npc_guard_idle_2f.png](../art/incoming/npc_guard_idle_2f.png) | 128×64 | `eef61726c6c8` | พร้อมให้ Claude นำเข้า |
-| [npc_apothecary_idle_2f.png](../art/incoming/npc_apothecary_idle_2f.png) | 128×64 | `2874d0be611e` | พร้อมให้ Claude นำเข้า |
-| [npc_trainer_idle_2f.png](../art/incoming/npc_trainer_idle_2f.png) | 128×64 | `c95953c8e9c4` | พร้อมให้ Claude นำเข้า |
-| [npc_blacksmith_idle_2f.png](../art/incoming/npc_blacksmith_idle_2f.png) | 128×64 | `6a9a64d00444` | พร้อมให้ Claude นำเข้า |
-| [npc_stylist_idle_2f.png](../art/incoming/npc_stylist_idle_2f.png) | 128×64 | `6712292205a4` | พร้อมให้ Claude นำเข้า |
+| [npc_guard_idle_2f.png](../art/incoming/npc_guard_idle_2f.png) | 128×64 | `eef61726c6c8` | โค้ดโหลด/อ้างอิงแล้ว |
+| [npc_apothecary_idle_2f.png](../art/incoming/npc_apothecary_idle_2f.png) | 128×64 | `2874d0be611e` | โค้ดโหลด/อ้างอิงแล้ว |
+| [npc_trainer_idle_2f.png](../art/incoming/npc_trainer_idle_2f.png) | 128×64 | `c95953c8e9c4` | โค้ดโหลด/อ้างอิงแล้ว |
+| [npc_blacksmith_idle_2f.png](../art/incoming/npc_blacksmith_idle_2f.png) | 128×64 | `6a9a64d00444` | โค้ดโหลด/อ้างอิงแล้ว |
+| [npc_stylist_idle_2f.png](../art/incoming/npc_stylist_idle_2f.png) | 128×64 | `6712292205a4` | โค้ดโหลด/อ้างอิงแล้ว |
 | [npc_merchant_idle_2f.png](../art/incoming/npc_merchant_idle_2f.png) | 128×64 | `e141d9a6c47f` | พร้อมให้ Claude นำเข้า |
 | [npc_elder_idle_2f.png](../art/incoming/npc_elder_idle_2f.png) | 128×64 | `1454af0962dd` | พร้อมให้ Claude นำเข้า |
 | [npc_innkeeper_idle_2f.png](../art/incoming/npc_innkeeper_idle_2f.png) | 128×64 | `ead56cebec24` | พร้อมให้ Claude นำเข้า |
