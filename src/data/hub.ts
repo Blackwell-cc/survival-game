@@ -325,7 +325,8 @@ export const HUB_SPOTS: readonly HubSpot[] = [
   { id: 'trainer', x: 2240, y: 1046, reach: 70, npc: { body: 'warrior', appearance: { hairColor: 'silver', skin: 'tan' } } },
   { id: 'smith', x: 940, y: 1516, reach: 70, npc: { body: 'warrior', appearance: { hairColor: 'red', skin: 'tan' } } },
   { id: 'wardrobe', x: 1286, y: 1512, reach: 66, npc: { body: 'mage', appearance: { hairColor: 'pink', hairStyle: 'ponytail' } }, faceLeft: true },
-  { id: 'merchant', x: 2080, y: 1418, reach: 74, npc: { body: 'novice' } },
+  // The painted stall has a solid back, so the merchant stands in front of the counter.
+  { id: 'merchant', x: 2080, y: 1468, reach: 74, npc: { body: 'novice' } },
   { id: 'market', x: 2420, y: 1444, reach: 64 },
   { id: 'elder', x: 1372, y: 1250, reach: 66, npc: { body: 'mage', appearance: { hairColor: 'silver', skin: 'light' } } },
   { id: 'inn', x: 1150, y: 690, reach: 60, npc: { body: 'novice' }, faceLeft: true },

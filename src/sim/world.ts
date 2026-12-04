@@ -830,8 +830,8 @@ export class World {
   private useSkills(): void {
     const p = this.player;
     this.tickSkill(p.basic, true);
-    // Auras (Frost Ring) work all the time, so they stay automatic in manual mode too.
-    for (const skill of p.skills) this.tickSkill(skill, this.autoCast || SKILLS[skill.id].kind === 'aura');
+    // Auras (Frost Ring) and orbits (Spinning Blades) work all the time, so they stay automatic in manual mode too.
+    for (const skill of p.skills) this.tickSkill(skill, this.autoCast || SKILLS[skill.id].kind === 'aura' || SKILLS[skill.id].kind === 'orbit');
     if (this.autoCast) {
       this.castQueue.length = 0;
       return;
@@ -920,6 +920,10 @@ export class World {
         }
         b.hitIds.push(e.id);
         this.damageEnemy(e, b.damage, b.x - b.vx, b.y - b.vy, b.knockback);
+        if (b.slow > 0) {
+          e.slow = Math.max(e.slow, b.slow);
+          e.slowTime = Math.max(e.slowTime, 1.5);
+        }
         b.pierce--;
         if (b.pierce < 0) b.alive = false;
       });

@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { HUB_GROUND, HUB_H, HUB_W, type GroundMat, type GroundShape } from '../data/hub';
+import { tilePixels } from './groundTiles';
 
 /**
  * Roads, the plaza and dirt paths over the grass of the hub village, painted pixel by pixel into
@@ -106,6 +107,23 @@ function dirtColor(x: number, y: number): number {
   return DIRT;
 }
 
+/** Codex's dirt and cobble tiles (art task N5) once loaded; the code-drawn colours above are the fallback. */
+let tiles: { dirt: Uint32Array[]; cobble: Uint32Array[] } | null = null;
+
+function loadTiles(scene: Phaser.Scene): void {
+  if (tiles) return;
+  const dirt = [tilePixels(scene, 'tile_dirt_a'), tilePixels(scene, 'tile_dirt_b')];
+  const cobble = [tilePixels(scene, 'tile_cobble_a'), tilePixels(scene, 'tile_cobble_b')];
+  const ok = (list: (Uint32Array | null)[]): list is Uint32Array[] => list.every((p) => p !== null && p.length === 64 * 64);
+  if (ok(dirt) && ok(cobble)) tiles = { dirt, cobble };
+}
+
+/** The pixel at world (x, y) of a 64 px tile grid, each cell picking one of the seamless variants. */
+function sampleTile(set: Uint32Array[], x: number, y: number, seed: number): number {
+  const variant = set[Math.floor(hash(Math.floor(x / 64), Math.floor(y / 64), seed) * set.length)];
+  return variant[(y & 63) * 64 + (x & 63)];
+}
+
 /** Paints one chunk (with its 1 px border); returns null when nothing touches it. */
 function paintChunk(chunkX: number, chunkY: number): Uint32Array | null {
   const cx = chunkX - 1;
@@ -155,11 +173,11 @@ function paintChunk(chunkX: number, chunkY: number): Uint32Array | null {
         if (edge(up) || edge(left) || edge(right)) out[y * SIZE + x] = CURB;
         else if (edge(down)) out[y * SIZE + x] = CURB;
         else if (edge(at(x, y + 2))) out[y * SIZE + x] = CURB_LIGHT;
-        else out[y * SIZE + x] = cobbleColor(wx, wy);
+        else out[y * SIZE + x] = tiles ? sampleTile(tiles.cobble, wx, wy, 4) : cobbleColor(wx, wy);
       } else {
         // Dirt under cobbles has no edge of its own.
         const dEdge = (n: number) => n === 0;
-        out[y * SIZE + x] = dEdge(up) || dEdge(down) || dEdge(left) || dEdge(right) ? DIRT_EDGE : dirtColor(wx, wy);
+        out[y * SIZE + x] = dEdge(up) || dEdge(down) || dEdge(left) || dEdge(right) ? DIRT_EDGE : tiles ? sampleTile(tiles.dirt, wx, wy, 6) : dirtColor(wx, wy);
       }
     }
   }
@@ -169,6 +187,7 @@ function paintChunk(chunkX: number, chunkY: number): Uint32Array | null {
 /** Adds the ground chunks to the scene (making their textures the first time). Returns the images. */
 export function addHubGround(scene: Phaser.Scene, depth: number): Phaser.GameObjects.Image[] {
   const images: Phaser.GameObjects.Image[] = [];
+  loadTiles(scene);
   for (let cy = 0; cy < HUB_H; cy += CHUNK) {
     for (let cx = 0; cx < HUB_W; cx += CHUNK) {
       const key = `hub-ground-${cx}-${cy}`;

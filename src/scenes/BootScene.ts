@@ -1,4 +1,6 @@
 import Phaser from 'phaser';
+import { GROUND_TILE_KEYS, groundTileUrl } from '../render/groundTiles';
+import { makePendingSkillIcons } from '../render/pendingSkillIcons';
 import { UI_KIT_KEYS, kitUrl } from '../render/uikit';
 import { FOREST_PROPS, FOREST_SHEETS } from '../render/forestAssets';
 import { loadZoneArt } from '../render/zoneArt';
@@ -33,6 +35,7 @@ export class BootScene extends Phaser.Scene {
     }
     // Zone stage art (bandits, the escort wagon) is optional too (src/render/zoneArt.ts).
     loadZoneArt(this, present);
+    for (const key of GROUND_TILE_KEYS) this.load.image(key, groundTileUrl(key));
   }
 
   create(): void {
@@ -42,6 +45,7 @@ export class BootScene extends Phaser.Scene {
       icon.setFilter(Phaser.Textures.FilterMode.LINEAR);
       icon.setSmoothPixelArt(false);
     }
+    makePendingSkillIcons(this, skillIconKey);
     for (const key of Object.keys(SHEETS) as SheetKey[]) {
       const sheet = SHEETS[key];
       this.anims.create({

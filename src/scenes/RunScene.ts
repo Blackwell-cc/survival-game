@@ -8,10 +8,12 @@ import { stageById, stageTitleKey } from '../data/stages';
 import { nextZoneStage, zoneStageById, type ZoneStage } from '../data/zones';
 import { t } from '../i18n';
 import { DECOR_LOOK, PROP_ORIGIN_Y, SHEET_ORIGIN_Y, WINDMILL_HUB, itemTexture, type SpriteKey } from '../render/assets';
+import { playBossIntro } from '../render/bossIntro';
 import { FOREST_MONSTER_VIEW } from '../render/forestAssets';
 import { FOREST_TEX, makeForestArt } from '../render/forestArt';
 import { ForestAmbience, drawForestGroundFx, drawForestTopFx } from '../render/forestFx';
 import { RunHud, type CharGain, type ResultExtra } from '../render/hud';
+import { kitScale } from '../render/uikit';
 import { CLASS_LOOK, ELITE_TINT, MONSTER_LOOK, SKILL_SOUND, type HeroLook } from '../render/looks';
 import { duckMusic, playMusic, stopMusic } from '../render/music';
 import { ObjectiveFx } from '../render/objectiveFx';
@@ -26,6 +28,7 @@ import { charLevelFromExp, runCharExp } from '../sim/charLevel';
 import { DT } from '../sim/constants';
 import type { Phase, Prop, SimEvent } from '../sim/types';
 import { World } from '../sim/world';
+import { GROUND, makeGround } from '../render/groundTiles';
 import { AdminPanel, adminAllowed } from '../ui/adminPanel';
 import { activeCharacter, activeSession, adminSaveCharLevel, charLevel } from '../characters';
 import { recordStage, starsFor, type StageResult } from '../zoneProgress';
@@ -291,6 +294,12 @@ export class RunScene extends Phaser.Scene {
 
   private inWorld<T extends Phaser.GameObjects.GameObject>(object: T): T {
     this.worldLayer.add(object);
+    return object;
+  }
+
+  /** Screen-space objects (drawn by the HUD camera only, like RunHud's). */
+  private inHud<T extends Phaser.GameObjects.GameObject>(object: T): T {
+    this.cameras.main.ignore(object);
     return object;
   }
 
@@ -654,12 +663,19 @@ export class RunScene extends Phaser.Scene {
         case 'impact':
           sfx.play(event.big ? 'slam' : 'boom');
           break;
-        case 'bossSpawn':
-          this.hud.showBanner(t('banner.boss', { name: t(monsterNameKey(this.world.stage.boss)) }), COLOR.danger);
+        case 'bossSpawn': {
+          const bossId = this.world.boss?.enemy.def.id ?? 'kingSlime';
+          const { width, height } = this.scale;
+          playBossIntro(this, (object) => this.inHud(object), kitScale(Math.min(width, height)), {
+            label: t('bossIntro.label'),
+            name: t(monsterNameKey(bossId)),
+            portrait: { key: MONSTER_LOOK[bossId].key, frame: 0 },
+          });
           this.cameras.main.shake(600, 0.006);
           sfx.play('boss');
           playMusic('boss');
           break;
+        }
         case 'swarm':
           this.hud.showBanner(t('banner.swarm'), COLOR.danger);
           sfx.play('alarm');
@@ -901,16 +917,35 @@ export class RunScene extends Phaser.Scene {
   private buildScenery(): void {
     const map = this.world.map;
     const outer = map.view + 400;
-    const floor = this.inWorld(this.add.graphics()).setDepth(DEPTH.decal - 1);
-    const band = (inner: number, color: number) => {
-      floor.fillStyle(color, 1);
-      floor.fillRect(-outer, -outer, outer * 2, outer - inner);
-      floor.fillRect(-outer, inner, outer * 2, outer - inner);
-      floor.fillRect(-outer, -inner, outer - inner, inner * 2);
-      floor.fillRect(inner, -inner, outer - inner, inner * 2);
-    };
-    band(map.walk + 8, this.world.stage.map.look.floor.edge);
-    band(map.walk + 30, this.world.stage.map.look.floor.deep);
+    const rects = (inner: number): [number, number, number, number][] => [
+      [-outer, -outer, outer * 2, outer - inner],
+      [-outer, inner, outer * 2, outer - inner],
+      [-outer, -inner, outer - inner, inner * 2],
+      [inner, -inner, outer - inner, inner * 2],
+    ];
+    // Codex's dark grass and forest floor tiles (art task N5), lined up with the world so they never slide. Only the meadow
+    // map uses them; the other maps keep the floor colours from their own look (src/data/maps.ts).
+    const look = this.world.stage.map.look;
+    const tiled = look.ground === 'meadow' && makeGround(this, 'forestEdge') && makeGround(this, 'forest');
+    if (tiled) {
+      const band = (inner: number, key: string, depth: number) => {
+        for (const [x, y, w, h] of rects(inner)) {
+          const sprite = this.inWorld(this.add.tileSprite(x, y, w, h, key)).setOrigin(0, 0).setDepth(depth);
+          sprite.tilePositionX = x;
+          sprite.tilePositionY = y;
+        }
+      };
+      band(map.walk + 8, GROUND.forestEdge, DEPTH.decal - 2);
+      band(map.walk + 30, GROUND.forest, DEPTH.decal - 1);
+    } else {
+      const floor = this.inWorld(this.add.graphics()).setDepth(DEPTH.decal - 1);
+      const band = (inner: number, color: number) => {
+        floor.fillStyle(color, 1);
+        for (const [x, y, w, h] of rects(inner)) floor.fillRect(x, y, w, h);
+      };
+      band(map.walk + 8, look.floor.edge);
+      band(map.walk + 30, look.floor.deep);
+    }
 
     const span = map.view + 200;
     this.decorOrigin = -span;

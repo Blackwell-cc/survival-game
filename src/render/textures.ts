@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { Rng } from '../sim/rng';
+import { makeGround } from './groundTiles';
 import { makePixelTexture } from './pixelTexture';
 
 /**
@@ -86,9 +87,10 @@ export function makeRunTextures(scene: Phaser.Scene): void {
   makeWave(scene);
 }
 
-/** A seamless grass tile with darker and lighter tufts and a few flowers. */
+/** The meadow ground: Codex's grass tiles mixed (art task N5), else a seamless code-drawn grass tile with tufts and flowers. */
 function makeGrass(scene: Phaser.Scene): void {
   if (scene.textures.exists(TEX.grass)) return;
+  if (makeGround(scene, 'meadow', 1024, TEX.grass)) return;
   const size = 128;
   const texture = scene.textures.createCanvas(TEX.grass, size, size);
   if (!texture) return;

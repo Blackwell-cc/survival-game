@@ -13,7 +13,8 @@ function publicAssetNames(): string[] {
 export default defineConfig({
   // Relative asset paths so the build works from any static host or sub-folder.
   base: './',
-  server: { port: 5173 },
+  // Side sessions work in git worktrees under .claude/; their edits must not reload this dev server.
+  server: { port: 5173, watch: { ignored: ['**/.claude/**'] } },
   define: { __PUBLIC_ASSETS__: JSON.stringify(publicAssetNames()) },
   build: {
     target: 'es2022',
