@@ -89,17 +89,20 @@ function crest(fill){
 }
 function warrior(){
   const p=crest(C.red);
-  p.disc(13,17,6,C.steelDark,C.dark);p.disc(13,17,5,(x,y)=>x+y<28?C.steelHi:x+y>33?C.steelShade:C.steel,C.steelShade);
-  p.disc(13,17,2,C.steel,C.steelDark);
-  p.polygon([[20,7],[22,11],[21,21],[18,21],[18,11]],(x,y)=>x<20?C.steelHi:C.steel,C.steelDark);
-  p.line(15,21,24,21,C.dark);p.line(16,20,23,20,C.gold);p.rect(19,22,2,4,C.redHi);p.rect(18,26,4,1,C.brown);
+  p.disc(14,17,6,C.steelDark,C.dark);p.disc(14,17,5,(x,y)=>x+y<29?C.steelHi:x+y>34?C.steelShade:C.steel,C.steelShade);
+  p.disc(14,17,2,C.steel,C.steelDark);
+  // The sword visibly overlaps the shield's center-right face, rather than sitting beside it.
+  p.polygon([[17,7],[19,11],[18,21],[15,21],[15,11]],(x,y)=>x<17?C.steelHi:C.steel,C.steelDark);
+  p.line(12,21,21,21,C.dark);p.line(13,20,20,20,C.gold);p.rect(16,22,2,4,C.redHi);p.rect(15,26,4,1,C.brown);
   return p;
 }
 function mage(){
   const p=crest(C.violet);
   p.line(11,25,20,12,C.dark,3);p.line(12,25,21,12,C.wood,1);p.line(12,24,19,14,C.woodHi,1);
-  p.polygon([[20,6],[22,10],[26,11],[23,13],[22,17],[19,14],[15,13],[18,10]],(x,y)=>x+y<32?C.blueHi:y>12?C.blueShade:C.blue,C.steelDark);
-  p.rect(20,10,2,2,C.ivory);p.put(15,8,C.blue);p.put(26,17,C.blue);
+  // Five distinct crystal points make the staff topper read as a star at 32px.
+  const star=Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,r=i%2?3:6.7;return[19+Math.cos(a)*r,11+Math.sin(a)*r];});
+  p.polygon(star,(x,y)=>x+y<30?C.blueHi:y>12?C.blueShade:C.blue,C.steelDark);
+  p.rect(18,10,2,2,C.ivory);p.put(13,8,C.blue);p.put(26,17,C.blue);
   return p;
 }
 function archer(){
