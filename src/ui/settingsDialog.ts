@@ -2,6 +2,7 @@ import { getLang, setLang, t, type Lang } from '../i18n';
 import { getMusicVolume, setMusicVolume } from '../render/music';
 import * as sfx from '../render/sfx';
 import { loadSettings, saveSettings } from '../settings';
+import { resetTips } from '../render/tips';
 import { h, iconEl } from './dom';
 import { ICON } from './icons';
 import { accountChip, VERSION, type MenuApi } from './menu';
@@ -93,6 +94,15 @@ export function settingsDialog(menu: MenuApi, close: () => void): HTMLElement {
         t('menu.set.cards'),
         t('menu.set.cardsNote'),
         segmented<'spin' | 'instant'>([{ id: 'spin', label: t('menu.set.cards.spin') }, { id: 'instant', label: t('menu.set.cards.instant') }], () => (loadSettings().spinCards ? 'spin' : 'instant'), (id) => saveSettings({ spinCards: id === 'spin' })),
+      ),
+      row(
+        t('menu.set.tips'),
+        t('menu.set.tipsNote'),
+        segmented<'on' | 'off'>([{ id: 'on', label: t('menu.on') }, { id: 'off', label: t('menu.off') }], () => (loadSettings().tips ? 'on' : 'off'), (id) => {
+          // Turning tips back on shows every tip again.
+          if (id === 'on' && !loadSettings().tips) resetTips();
+          saveSettings({ tips: id === 'on' });
+        }),
       ),
       h(
         'div',

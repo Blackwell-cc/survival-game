@@ -8,6 +8,7 @@ import { SLIME_FIELD } from '../data/stages';
 import { t } from '../i18n';
 import { DECOR_LOOK, PROP_ORIGIN_Y, SHEET_ORIGIN_Y, WINDMILL_HUB, itemTexture, type SpriteKey } from '../render/assets';
 import { playBossIntro } from '../render/bossIntro';
+import { RunTips } from '../render/tips';
 import { RunHud, type CharGain } from '../render/hud';
 import { kitScale } from '../render/uikit';
 import { CLASS_LOOK, ELITE_TINT, MONSTER_LOOK, SKILL_SOUND, type HeroLook } from '../render/looks';
@@ -79,6 +80,7 @@ interface FloatingNumber {
 export class RunScene extends Phaser.Scene {
   private world!: World;
   private hud!: RunHud;
+  private tips!: RunTips;
   private vfx!: Vfx;
   private worldLayer!: Phaser.GameObjects.Layer;
   private hudCam!: Phaser.Cameras.Scene2D.Camera;
@@ -213,6 +215,7 @@ export class RunScene extends Phaser.Scene {
       soundOn: () => !sfx.isMuted(),
     }, this.world.stage);
 
+    this.tips = new RunTips(this, (object) => this.inHud(object), () => kitScale(Math.min(this.scale.width, this.scale.height)), settings.tips);
     this.admin = adminAllowed() ? this.makeAdmin() : null;
     this.setupInput();
     this.applySize();
@@ -226,7 +229,8 @@ export class RunScene extends Phaser.Scene {
     });
 
     this.hud.showBanner(t('banner.start', { stage: t('stage.slimeField') }));
-    this.hud.showBanner(t('hud.controls'), COLOR.muted, true);
+    // The move tip says the same thing more simply on a first run.
+    if (!this.tips.active) this.hud.showBanner(t('hud.controls'), COLOR.muted, true);
     sfx.unlock();
     duckMusic(false);
     playMusic('field');
@@ -253,6 +257,27 @@ export class RunScene extends Phaser.Scene {
     this.syncPhase();
     this.draw(alpha, running ? seconds * this.speed : 0);
     this.hud.update(world);
+    // Tips keep their own time while the cards are up (the world is stopped then), but not while paused.
+    this.updateTips(this.paused || this.admin?.isOpen ? 0 : seconds);
+  }
+
+  private updateTips(seconds: number): void {
+    const world = this.world;
+    const p = world.player;
+    if (world.phase === 'won' || world.phase === 'lost') {
+      this.tips.hide();
+      return;
+    }
+    this.tips.update(seconds, {
+      playing: world.phase === 'playing' && !this.paused,
+      choosing: world.phase === 'choosing',
+      moving: p.moving,
+      level: p.level,
+      gemsOnField: world.pickups.reduce((n, g) => n + (g.alive && g.kind === 'gem' ? 1 : 0), 0),
+      chestOnField: world.props.some((prop) => prop.alive && prop.type === 'chest'),
+      hpShare: p.maxHp > 0 ? p.hp / p.maxHp : 1,
+      potions: p.potions,
+    });
   }
 
   // ---------------------------------------------------------------- setup
@@ -278,6 +303,7 @@ export class RunScene extends Phaser.Scene {
     this.joy.radius = Math.max(44, Math.min(72, Math.min(width, height) * 0.1));
     for (const n of this.numbers) n.text.setResolution(this.numberResolution());
     this.hud.layout(width, height);
+    this.tips?.relayout();
   }
 
   private setupInput(): void {
