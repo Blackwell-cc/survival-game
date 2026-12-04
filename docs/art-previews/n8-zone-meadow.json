@@ -1,7 +1,7 @@
 {
   "date": "2026-12-05",
   "selected": true,
-  "method": "Original built-in image_gen terrain guide; native coordinate clearings and cream route; exact pixel medallions and symbols; palette quantization without dithering",
+  "method": "Original built-in image_gen terrain guide; native coordinate clearings, cream route and stage-5 jelly lair; exact pixel medallions and symbols; palette quantization without dithering",
   "assets": [
     {
       "file": "ui_zonemap_meadow.png",
@@ -14,7 +14,13 @@
         960,
         600
       ],
-      "colors": 32
+      "colors": 32,
+      "nativeBounds": [
+        0,
+        0,
+        319,
+        199
+      ]
     },
     {
       "file": "ui_stage_node.png",
@@ -27,7 +33,13 @@
         768,
         768
       ],
-      "colors": 5
+      "colors": 5,
+      "nativeBounds": [
+        0,
+        0,
+        23,
+        23
+      ]
     },
     {
       "file": "ui_stage_node_boss.png",
@@ -40,7 +52,13 @@
         768,
         768
       ],
-      "colors": 6
+      "colors": 6,
+      "nativeBounds": [
+        2,
+        1,
+        29,
+        31
+      ]
     },
     {
       "file": "icon_stage_survive.png",
@@ -53,7 +71,13 @@
         1024,
         1024
       ],
-      "colors": 6
+      "colors": 6,
+      "nativeBounds": [
+        5,
+        5,
+        26,
+        26
+      ]
     },
     {
       "file": "icon_stage_escort.png",
@@ -66,7 +90,13 @@
         1024,
         1024
       ],
-      "colors": 6
+      "colors": 6,
+      "nativeBounds": [
+        6,
+        8,
+        27,
+        27
+      ]
     },
     {
       "file": "icon_stage_raid.png",
@@ -79,7 +109,13 @@
         1024,
         1024
       ],
-      "colors": 7
+      "colors": 7,
+      "nativeBounds": [
+        5,
+        8,
+        26,
+        24
+      ]
     },
     {
       "file": "icon_stage_wolves.png",
@@ -92,7 +128,13 @@
         1024,
         1024
       ],
-      "colors": 6
+      "colors": 6,
+      "nativeBounds": [
+        6,
+        6,
+        25,
+        26
+      ]
     },
     {
       "file": "icon_stage_defend.png",
@@ -105,7 +147,89 @@
         1024,
         1024
       ],
-      "colors": 7
+      "colors": 7,
+      "nativeBounds": [
+        5,
+        8,
+        26,
+        27
+      ]
+    },
+    {
+      "file": "icon_stage_slime.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 5,
+      "nativeBounds": [
+        5,
+        8,
+        26,
+        25
+      ]
+    },
+    {
+      "file": "icon_stage_boss.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 8,
+      "nativeBounds": [
+        5,
+        7,
+        26,
+        24
+      ]
+    },
+    {
+      "file": "icon_stage_locked.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 5,
+      "nativeBounds": [
+        6,
+        6,
+        25,
+        27
+      ]
+    },
+    {
+      "file": "icon_stage_cleared.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 5,
+      "nativeBounds": [
+        6,
+        6,
+        24,
+        24
+      ]
     }
   ],
   "stages": [
@@ -222,6 +346,21 @@
       "symbolDisplaySize": 32
     }
   ],
+  "stage5Lair": {
+    "pondCenter": [
+      250,
+      174
+    ],
+    "moundCenter": [
+      250,
+      166
+    ],
+    "crownTop": [
+      250,
+      150
+    ],
+    "method": "Original native pixels using only the existing 32-color map palette"
+  },
   "preview": {
     "file": "docs/art-previews/n8-zone-meadow.png",
     "mapAt": [
