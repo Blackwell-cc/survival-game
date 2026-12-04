@@ -1,7 +1,14 @@
 import { cleanAppearance, type Appearance } from './data/appearance';
 import { isClassId, type ClassId } from './data/classes';
+import { dropTableFor } from './data/drops';
+import { MATERIAL_IDS, isMaterialId, type FullStats, type MaterialId } from './data/gear';
+import { applyRewards, cleanBag, emptyBag, gearStats, type AppliedRewards, type Bag } from './sim/bag';
 import { charExpForLevel, charLevelFromExp, runCharExp } from './sim/charLevel';
+import { cleanItem, type GearItem } from './sim/gear';
+import { rollRewards } from './sim/loot';
+import { Rng } from './sim/rng';
 import type { RunSummary } from './sim/world';
+import { POTION } from './data/items';
 
 /**
  * Characters of each signed-in name, saved on this device. Phase 3 moves them to player accounts on
@@ -11,6 +18,17 @@ export const MAX_CHARACTERS = 3;
 const NAME_MIN = 2;
 const NAME_MAX = 12;
 
+/** What the last run(s) paid out, kept until the village has shown it (docs/06-items-economy.md). */
+export interface LootReport {
+  coins: number;
+  mats: Partial<Record<MaterialId, number>>;
+  /** Gear taken into the bag (ids match the bag's items, so the report can say which ones are better). */
+  items: GearItem[];
+  /** Gear that didn't fit in the full bag and was sold on the spot, and what it paid. */
+  soldCount: number;
+  soldCoins: number;
+}
+
 export interface LastRun {
   exp: number;
   won: boolean;
@@ -18,6 +36,8 @@ export interface LastRun {
   levelAfter: number;
   /** false until the lobby has shown it once. */
   seen: boolean;
+  /** Absent in saves from before gear existed. */
+  loot: LootReport | null;
 }
 
 export interface Character {
@@ -33,6 +53,8 @@ export interface Character {
   /** Fastest boss kill in seconds, or null before the first win. */
   fastestWin: number | null;
   lastRun: LastRun | null;
+  /** Coins, materials, gear, worn gear and potions. Old saves without one get an empty bag. */
+  bag: Bag;
 }
 
 interface Roster {
@@ -51,6 +73,25 @@ const EXP_LIMIT = 1e9;
 function int(value: unknown, min: number, max: number, fallback: number): number {
   const n = typeof value === 'number' ? value : typeof value === 'string' ? Number(value) : NaN;
   return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.floor(n))) : fallback;
+}
+
+function cleanLoot(value: unknown): LootReport | null {
+  if (typeof value !== 'object' || value === null) return null;
+  const v = value as Record<string, unknown>;
+  const mats: Partial<Record<MaterialId, number>> = {};
+  if (typeof v.mats === 'object' && v.mats !== null) {
+    for (const [id, n] of Object.entries(v.mats)) {
+      if (isMaterialId(id) && Number(n) > 0) mats[id] = Math.floor(Number(n));
+    }
+  }
+  const items = (Array.isArray(v.items) ? v.items : []).map(cleanItem).filter((i): i is GearItem => i !== null).slice(0, 40);
+  return {
+    coins: Math.max(0, Number(v.coins) || 0),
+    mats,
+    items,
+    soldCount: Math.max(0, Number(v.soldCount) || 0),
+    soldCoins: Math.max(0, Number(v.soldCoins) || 0),
+  };
 }
 
 function cleanCharacter(value: unknown): Character | null {
@@ -78,8 +119,10 @@ function cleanCharacter(value: unknown): Character | null {
             levelBefore: int(last.levelBefore, 1, 999, 1),
             levelAfter: int(last.levelAfter, 1, 999, 1),
             seen: Boolean(last.seen),
+            loot: cleanLoot((last as { loot?: unknown }).loot),
           }
         : null,
+    bag: cleanBag(c.bag),
   };
 }
 
@@ -179,6 +222,7 @@ export function createCharacter(account: string, name: string, classId: ClassId,
     bestKills: 0,
     fastestWin: null,
     lastRun: null,
+    bag: emptyBag(),
   };
   r.characters.push(character);
   r.selected = character.id;
@@ -230,13 +274,13 @@ export function adminSaveCharLevel(level: number): boolean {
   return true;
 }
 
-/** Adds a finished run to the active character: EXP toward its level and its records. */
-export function creditRun(run: RunSummary): void {
-  if (!active) return;
+/** Adds a finished run to the active character: EXP toward its level, its records, and the loot the run earned. Returns that loot. */
+export function creditRun(run: RunSummary): AppliedRewards | null {
+  if (!active) return null;
   const r = roster(active.account);
   const id = active.id;
   const character = r.characters.find((c) => c.id === id);
-  if (!character) return;
+  if (!character) return null;
   const levelBefore = charLevel(character);
   const exp = runCharExp(run);
   character.exp += exp;
@@ -246,14 +290,49 @@ export function creditRun(run: RunSummary): void {
     character.wins++;
     if (character.fastestWin === null || run.time < character.fastestWin) character.fastestWin = run.time;
   }
+  // The drops are rolled here, once, from the run's tallies (src/sim/loot.ts); the potions left over stay with the character.
+  const loot = applyRewards(character.bag, rollRewards(run, dropTableFor(run.mapId), new Rng(Math.floor(Math.random() * 2 ** 31))));
+  character.bag.potions = Math.max(0, Math.min(POTION.max, Math.floor(run.potions)));
   // Several runs in a row (retry) add up until the lobby shows the report.
   const previous = character.lastRun && !character.lastRun.seen ? character.lastRun : null;
+  const before = previous?.loot ?? null;
+  const mats: Partial<Record<MaterialId, number>> = {};
+  for (const mat of MATERIAL_IDS) {
+    const n = (before?.mats[mat] ?? 0) + (loot.mats[mat] ?? 0);
+    if (n > 0) mats[mat] = n;
+  }
   character.lastRun = {
     exp: exp + (previous?.exp ?? 0),
     won: run.won || (previous?.won ?? false),
     levelBefore: previous?.levelBefore ?? levelBefore,
     levelAfter: charLevel(character),
     seen: false,
+    loot: {
+      coins: (before?.coins ?? 0) + loot.coins,
+      mats,
+      items: [...(before?.items ?? []), ...loot.items].slice(-40),
+      soldCount: (before?.soldCount ?? 0) + loot.soldCount,
+      soldCoins: (before?.soldCoins ?? 0) + loot.soldCoins,
+    },
   };
   writeRoster(active.account, r);
+  return loot;
+}
+
+/** A character of this account by id (the same object the roster keeps, so changes to its bag are the save). */
+export function characterById(account: string, id: string): Character | null {
+  return roster(account).characters.find((c) => c.id === id) ?? null;
+}
+
+/** Writes the roster after the bag (or anything else on a character) was changed in place. */
+export function saveCharacters(account: string): void {
+  writeRoster(account, roster(account));
+}
+
+/** What the active character takes into a run: the stats of its worn gear and its potions. null for runs without a character (test links). */
+export function activeLoadout(): { gear: FullStats; potions: number } | null {
+  if (!active) return null;
+  const character = characterById(active.account, active.id);
+  if (!character) return null;
+  return { gear: gearStats(character.bag, character.classId, charLevel(character)), potions: character.bag.potions };
 }

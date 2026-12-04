@@ -2,6 +2,8 @@ import Phaser from 'phaser';
 import { FOREST_PROPS, FOREST_SHEETS } from '../render/forestAssets';
 import { GROUND_TILE_KEYS, groundTileUrl } from '../render/groundTiles';
 import { makePendingSkillIcons } from '../render/pendingSkillIcons';
+import { ITEM_SLOT_KEYS } from '../data/rarityLook';
+import { gearIconFiles, hasArt } from '../render/optionalArt';
 import { UI_KIT_KEYS, kitUrl } from '../render/uikit';
 import { MONSTER_SHEETS, PIXEL_ICONS, SHEETS, SHEET_FRAME, SKILL_ICON_IDS, SPRITES, skillIconKey, skillIconUrl, type SheetKey } from '../render/assets';
 
@@ -33,6 +35,9 @@ export class BootScene extends Phaser.Scene {
     for (const prop of Object.values(FOREST_PROPS)) {
       if (present.has(`${prop.key}.png`)) this.load.image(prop.key, `assets/${prop.key}.png`);
     }
+    for (const file of gearIconFiles()) this.load.image(file, `assets/${file}.png`);
+    // Optional art (src/render/optionalArt.ts): only what has been delivered.
+    for (const key of [...ITEM_SLOT_KEYS, 'prop_chest_reward_closed', 'prop_chest_reward_open']) if (hasArt(key)) this.load.image(key, `assets/${key}.png`);
   }
 
   create(): void {

@@ -298,15 +298,18 @@ export class HubScene extends Phaser.Scene {
     this.bubble = this.add.image(0, 0, hubKey('bubble')).setDepth(DEPTH.marks).setVisible(false);
     if (arrival === 'forest') this.arrow = this.add.image(0, 0, hubKey('arrow')).setDepth(DEPTH.marks).setAlpha(0.9);
 
-    this.ui = new HubUi({
-      interact: () => this.interact(),
-      leave: () => this.leave(),
-      depart: (mapId) => this.depart(mapId),
-      closed: () => this.panelClosed(),
-      soundOn: () => !sfx.isMuted(),
-      toggleSound: () => sfx.setMuted(!sfx.isMuted()),
-      click: () => sfx.play('select'),
-    });
+    this.ui = new HubUi(
+      {
+        interact: () => this.interact(),
+        leave: () => this.leave(),
+        depart: (mapId) => this.depart(mapId),
+        closed: () => this.panelClosed(),
+        soundOn: () => !sfx.isMuted(),
+        toggleSound: () => sfx.setMuted(!sfx.isMuted()),
+        click: () => sfx.play('select'),
+      },
+      { account: this.account, characterId: character.id },
+    );
     this.ui.setHeader(character.name, t(`class.${character.classId}.name`), charLevel(character));
 
     this.setupInput();
@@ -526,6 +529,7 @@ export class HubScene extends Phaser.Scene {
       keyboard.on('keydown-ESC', () => {
         if (this.ui.isOpen) this.ui.close();
       });
+      keyboard.on('keydown-I', () => this.ui.toggleBag());
       keyboard.on('keydown-M', () => {
         sfx.setMuted(!sfx.isMuted());
         this.ui.refreshSound();
@@ -711,6 +715,9 @@ export class HubScene extends Phaser.Scene {
       const sub = last.levelAfter > last.levelBefore ? t('menu.lobby.levelUp', { from: last.levelBefore, to: last.levelAfter }) : undefined;
       this.ui.banner(t('menu.lobby.gotExp', { n: last.exp }), sub);
       markLastRunSeen(this.account, this.character.id);
+      // What the run dropped (docs/06-items-economy.md): shown once, over the village.
+      const loot = last.loot;
+      if (loot && (loot.coins > 0 || loot.items.length > 0 || Object.keys(loot.mats).length > 0)) this.ui.openLoot(loot);
       return;
     }
     if (arrival === 'forest') this.ui.banner(t('hub.banner.wake'), t('hub.banner.wakeSub'));

@@ -1,8 +1,13 @@
 import Phaser from 'phaser';
+import { probeOptionalArt } from './render/optionalArt';
 import { BootScene } from './scenes/BootScene';
 import { HubScene } from './scenes/HubScene';
 import { RunScene } from './scenes/RunScene';
 import { TitleScene } from './scenes/TitleScene';
+
+// Art that may not be delivered yet (item slot frames, set icons, the reward chest) is looked up first, so the
+// screens know whether to use the real file or their stand-in.
+await probeOptionalArt();
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
