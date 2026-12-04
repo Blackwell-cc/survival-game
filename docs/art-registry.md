@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 112 ไฟล์ใน 12 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-05 (Asia/Bangkok) · 119 ไฟล์ใน 13 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -20,6 +20,7 @@
 | N3 มอนป่าเห็ดและบอสราชินีเห็ด | 5 | 2 | 5 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n3-mushroom-forest-monsters.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N4 ของประกอบฉากป่าเห็ด | 7 | 2 | 7 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n4-mushroom-props.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N1c NPC หมู่บ้าน 8 ตัว | 8 | 2 | 8 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n1c-hub-npcs.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N9 ชิ้นส่วน UI กระเป๋า ไอเทมและหีบรางวัล | 7 | 2 | 7 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n9-item-ui.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -30,7 +31,7 @@
 - ขอบเขตทะเบียนครั้งนี้คือ X3/X6/X7/X8/X9 ในแชทนี้ ไม่เปลี่ยนการเลือกอาร์ตชุดก่อนหน้าหรือ Archer ใน PR7
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 112 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 119 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -232,6 +233,20 @@
 | [npc_merchant_idle_2f.png](../art/incoming/npc_merchant_idle_2f.png) | 128×64 | `e141d9a6c47f` | พร้อมให้ Claude นำเข้า |
 | [npc_elder_idle_2f.png](../art/incoming/npc_elder_idle_2f.png) | 128×64 | `1454af0962dd` | พร้อมให้ Claude นำเข้า |
 | [npc_innkeeper_idle_2f.png](../art/incoming/npc_innkeeper_idle_2f.png) | 128×64 | `ead56cebec24` | พร้อมให้ Claude นำเข้า |
+
+### N9 — ชิ้นส่วน UI กระเป๋า ไอเทมและหีบรางวัล
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/n9-item-ui.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [ui_item_slot_common.png](../art/incoming/ui_item_slot_common.png) | 32×32 | `d5679b06c315` | พร้อมให้ Claude นำเข้า |
+| [ui_item_slot_good.png](../art/incoming/ui_item_slot_good.png) | 32×32 | `5729bdecf9d2` | พร้อมให้ Claude นำเข้า |
+| [ui_item_slot_rare.png](../art/incoming/ui_item_slot_rare.png) | 32×32 | `c79862cb02d3` | พร้อมให้ Claude นำเข้า |
+| [ui_item_slot_epic.png](../art/incoming/ui_item_slot_epic.png) | 32×32 | `8fa244252bc8` | พร้อมให้ Claude นำเข้า |
+| [ui_item_slot_legendary.png](../art/incoming/ui_item_slot_legendary.png) | 32×32 | `db3c124b015c` | พร้อมให้ Claude นำเข้า |
+| [ui_window.png](../art/incoming/ui_window.png) | 48×48 | `10bba916bf89` | พร้อมให้ Claude นำเข้า |
+| [ui_tooltip.png](../art/incoming/ui_tooltip.png) | 48×48 | `ba44f1d86d0c` | พร้อมให้ Claude นำเข้า |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 
