@@ -98,7 +98,9 @@ function main() {
         continue;
       }
       const img = readPng(file);
-      const grid = opts.size || opts.canvas ? null : exactGrid(img);
+      // X9's bar is only 8 px tall; the usual 16 px minimum would detect a half-sized
+      // block and incorrectly return 96x16 instead of its original 48x8 grid.
+      const grid = opts.size || opts.canvas ? null : exactGrid(img, name === 'ui_bar_frame.png' ? 8 : MIN_GRID);
       if (grid) {
         writePng(path.join(opts.out, name), grid.width, grid.height, grid.rgba);
         console.log(`OK   ${name}: ${img.width}x${img.height} is an exact x${grid.factor} pixel grid -> ${grid.width}x${grid.height}, unchanged otherwise`);
@@ -457,11 +459,11 @@ function placeOnCanvas(cells, canvas) {
  * If the image is a pixel grid blown up by a whole number (every k×k block one color), returns the grid
  * at 1:1. Tries the biggest block size first, so a ×8 image is not mistaken for a ×4 one.
  */
-function exactGrid(img) {
+function exactGrid(img, minGrid = MIN_GRID) {
   const { width: w, height: h, rgba } = img;
   const px = new Uint32Array(rgba.buffer, rgba.byteOffset, w * h);
   const same = (a, b) => px[a] === px[b] || (rgba[a * 4 + 3] === 0 && rgba[b * 4 + 3] === 0);
-  for (let k = Math.floor(Math.min(w, h) / MIN_GRID); k >= 2; k--) {
+  for (let k = Math.floor(Math.min(w, h) / minGrid); k >= 2; k--) {
     if (w % k || h % k) continue;
     let uniform = true;
     for (let y = 0; y < h && uniform; y++) {
