@@ -8,7 +8,7 @@
 
 | งาน | จำนวน | ขั้น | สถานะนำเข้า | ภาพตัวอย่าง | PR ต้นทาง |
 |---|---:|---:|---|---|---|
-| X3 ไอคอนความสามารถติดตัวและของในรอบ | 11 | 1 | 8 ใช้แล้วตามรายงานจากผู้ใช้ / 3 รอ C4 | [ดูภาพ](art-previews/x3-passive-item-icons.png) | [#8](https://github.com/Blackwell-cc/survival-game/pull/8) |
+| X3 ไอคอนความสามารถติดตัวและของในรอบ | 11 | 1 | 11 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/x3-passive-item-icons.png) | [#8](https://github.com/Blackwell-cc/survival-game/pull/8) |
 | X6 แผ่นเฟรมสไลม์และราชาสไลม์ | 4 | 1 | 4 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/x6-slime-monster-frames.png) · [GIF](art-previews/x6-slime-animation.gif) | [#12](https://github.com/Blackwell-cc/survival-game/pull/12) |
 | X7 โลโก้และตราประจำคลาส | 7 | 1 | 7 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/x7-logo-emblems.png) | [#11](https://github.com/Blackwell-cc/survival-game/pull/11) |
 | X8 ไอคอนของสวมใส่ วัตถุดิบ และเหรียญ | 24 | 2 | 24 เก็บไว้ขั้นที่ 2 | [ดูภาพ](art-previews/x8-gear-material-icons.png) | [#10](https://github.com/Blackwell-cc/survival-game/pull/10) |
@@ -18,12 +18,12 @@
 
 - X7 เลือก Warrior รุ่นดาบซ้อนหน้าโล่ และ Mage รุ่นปลายคทารูปดาว แทนรุ่นก่อนแก้
 - X8 เลือก icon_mat_crown_shard รุ่นแตกเหลือยอดเดียวพร้อมอัญมณีแดง แทนภาพที่อ่านเป็นมงกุฎเต็มใบ
-- X3 คงภาพดิบที่ส่ง และแปลงโดยระบุ --colors=12 เป็น 32×32; ไม่อ้างว่าไฟล์ดิบเป็น exact grid
+- X3 คงภาพดิบเดิมและใช้รุ่น runtime 32×32 แบบ 16 สีที่ Claude ส่งใน commit 78e7c1a เพื่อรักษาจุกขวดยาสีน้ำตาล; คำแนะนำทดสอบ 12 สีในบันทึกเก่าไม่ใช่ค่าที่เลือกใช้จริง
 - ภาพ X6/X7/X9 พร้อมส่งต่อให้ Claude แต่การสร้าง/เลือกภาพและการนำเข้าโค้ดเป็นคนละสถานะ
 - ขอบเขตทะเบียนครั้งนี้คือ X3/X6/X7/X8/X9 ในแชทนี้ ไม่เปลี่ยนการเลือกอาร์ตชุดก่อนหน้าหรือ Archer ใน PR7
+- หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 62 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
-- สถานะ X3 “ใช้แล้วตามรายงานจากผู้ใช้” มาจากข้อความที่ผู้ใช้ส่งวันที่ 2026-12-05 ว่า Claude ทดสอบบนคอม/มือถือและผ่าน typecheck/build ในเครื่อง แต่โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ใช่การยืนยันว่า remote main โหลดภาพแล้ว
-- X8 รอขั้นที่ 2 ส่วน X9 รอ C11 หลังจุดลองเล่นที่ 1 ไม่เริ่มระบบเหล่านี้เพียงเพราะมีภาพครบแล้ว
+- ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
 
@@ -35,17 +35,17 @@
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [icon_passive_vitality.png](../art/incoming/icon_passive_vitality.png) | 32×32 | `fc150dd9b41e` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [icon_passive_swift.png](../art/incoming/icon_passive_swift.png) | 32×32 | `9f703c3e36a8` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [icon_passive_power.png](../art/incoming/icon_passive_power.png) | 32×32 | `dc2be94cdbe8` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [icon_passive_haste.png](../art/incoming/icon_passive_haste.png) | 32×32 | `46c40754cdb9` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [icon_passive_reach.png](../art/incoming/icon_passive_reach.png) | 32×32 | `bf0bdc992b4d` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [icon_passive_magnet.png](../art/incoming/icon_passive_magnet.png) | 32×32 | `d74631fa93d2` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [icon_passive_regen.png](../art/incoming/icon_passive_regen.png) | 32×32 | `990ffb51fe50` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [icon_item_potion.png](../art/incoming/icon_item_potion.png) | 32×32 | `051da738e0ed` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [icon_item_bomb.png](../art/incoming/icon_item_bomb.png) | 32×32 | `1a4abbe5ac2a` | รอ C4 |
-| [icon_item_big_gem.png](../art/incoming/icon_item_big_gem.png) | 32×32 | `ba4a56d32f62` | รอ C4 |
-| [icon_item_bread.png](../art/incoming/icon_item_bread.png) | 32×32 | `1d243acdae11` | รอ C4 |
+| [icon_passive_vitality.png](../art/incoming/icon_passive_vitality.png) | 32×32 | `fc150dd9b41e` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_passive_swift.png](../art/incoming/icon_passive_swift.png) | 32×32 | `9f703c3e36a8` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_passive_power.png](../art/incoming/icon_passive_power.png) | 32×32 | `dc2be94cdbe8` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_passive_haste.png](../art/incoming/icon_passive_haste.png) | 32×32 | `46c40754cdb9` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_passive_reach.png](../art/incoming/icon_passive_reach.png) | 32×32 | `bf0bdc992b4d` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_passive_magnet.png](../art/incoming/icon_passive_magnet.png) | 32×32 | `d74631fa93d2` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_passive_regen.png](../art/incoming/icon_passive_regen.png) | 32×32 | `990ffb51fe50` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_item_potion.png](../art/incoming/icon_item_potion.png) | 32×32 | `051da738e0ed` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_item_bomb.png](../art/incoming/icon_item_bomb.png) | 32×32 | `1a4abbe5ac2a` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_item_big_gem.png](../art/incoming/icon_item_big_gem.png) | 32×32 | `ba4a56d32f62` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_item_bread.png](../art/incoming/icon_item_bread.png) | 32×32 | `1d243acdae11` | โค้ดโหลด/อ้างอิงแล้ว |
 
 ### X6 — แผ่นเฟรมสไลม์และราชาสไลม์
 

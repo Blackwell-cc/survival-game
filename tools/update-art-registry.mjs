@@ -11,6 +11,7 @@ const updatedOn=dateArg?dateArg.slice(7):new Intl.DateTimeFormat('en-CA',{timeZo
 assert(/^\d{4}-\d{2}-\d{2}$/.test(updatedOn));
 const assets=[],tasks=[],seen=new Set();
 const shortStatus={
+  'integrated-code-referenced':'โค้ดโหลด/อ้างอิงแล้ว',
   'integrated-user-reported':'ใช้แล้วตามรายงานจากผู้ใช้',
   'pending-c4':'รอ C4',
   'ready-to-integrate':'พร้อมให้ Claude นำเข้า',
@@ -33,11 +34,13 @@ for(const group of config.groups){
     if(group.mode==='native-sheet')assert.deepEqual(sourceSize,nativeGrid,file+' native sheet dimensions');
     const usage=group.usageOverrides?.[filename]??group.defaultUsage;assert(shortStatus[usage.status],file+' integration status');
     counts[usage.status]=(counts[usage.status]??0)+1;
+    const runtimeTarget=path.posix.join('public/assets',filename);
+    const runtime=fs.existsSync(runtimeTarget)?fs.readFileSync(runtimeTarget):null;
     assets.push({
       task:group.id,file,sha256:crypto.createHash('sha256').update(data).digest('hex'),sourceSize,nativeGrid,
       mode:group.mode,...(spec?.scale?{upscaleFactor:spec.scale}:{}),...(spec?.cell?{cellSize:spec.cell,frames:spec.frames.length}:{}),
       ...(spec?.slice?{slice:spec.slice}:{}),...(group.conversionArgs?{conversionArgs:group.conversionArgs}:{}),
-      runtimeTarget:path.posix.join('public/assets',filename),selection:'current-canonical',usage,
+      runtimeTarget,...(runtime?{runtimeSnapshot:{size:[runtime.readUInt32BE(16),runtime.readUInt32BE(20)],sha256:crypto.createHash('sha256').update(runtime).digest('hex')}}:{}),selection:'current-canonical',usage,
     });
   }
   for(const key of ['preview','animation','notes'])if(group[key])assert(fs.existsSync(group[key]),group[key]+' exists');
@@ -53,8 +56,7 @@ for(const t of tasks){const status=Object.entries(t.usageCounts).map(([s,n])=>`$
 md+='\n## การเลือกเวอร์ชันและการใช้งาน\n\n';
 for(const note of config.notes)md+='- '+note+'\n';
 md+=`- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม ${assets.length} ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง\n`;
-md+='- สถานะ X3 “ใช้แล้วตามรายงานจากผู้ใช้” มาจากข้อความที่ผู้ใช้ส่งวันที่ 2026-12-05 ว่า Claude ทดสอบบนคอม/มือถือและผ่าน typecheck/build ในเครื่อง แต่โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ใช่การยืนยันว่า remote main โหลดภาพแล้ว\n';
-md+='- X8 รอขั้นที่ 2 ส่วน X9 รอ C11 หลังจุดลองเล่นที่ 1 ไม่เริ่มระบบเหล่านี้เพียงเพราะมีภาพครบแล้ว\n\n';
+md+='- ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่\n\n';
 md+='## รายการภาพปัจจุบัน\n\nขนาดกริดเป็นขนาดหลังแปลงเพื่อใช้ในเกม ส่วน SHA-256 ใช้แยกเนื้อหาเวอร์ชันล่าสุดโดยไม่ต้องตั้งชื่อ v2/v3\n\n';
 for(const task of tasks){
   md+=`### ${task.id} — ${task.title}\n\n[ผลตรวจ/วิธีนำเข้า](${link(task.notes)})\n\n| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |\n|---|---|---|---|\n`;

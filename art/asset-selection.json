@@ -8,9 +8,10 @@
   "notes": [
     "X7 เลือก Warrior รุ่นดาบซ้อนหน้าโล่ และ Mage รุ่นปลายคทารูปดาว แทนรุ่นก่อนแก้",
     "X8 เลือก icon_mat_crown_shard รุ่นแตกเหลือยอดเดียวพร้อมอัญมณีแดง แทนภาพที่อ่านเป็นมงกุฎเต็มใบ",
-    "X3 คงภาพดิบที่ส่ง และแปลงโดยระบุ --colors=12 เป็น 32×32; ไม่อ้างว่าไฟล์ดิบเป็น exact grid",
+    "X3 คงภาพดิบเดิมและใช้รุ่น runtime 32×32 แบบ 16 สีที่ Claude ส่งใน commit 78e7c1a เพื่อรักษาจุกขวดยาสีน้ำตาล; คำแนะนำทดสอบ 12 สีในบันทึกเก่าไม่ใช่ค่าที่เลือกใช้จริง",
     "ภาพ X6/X7/X9 พร้อมส่งต่อให้ Claude แต่การสร้าง/เลือกภาพและการนำเข้าโค้ดเป็นคนละสถานะ",
-    "ขอบเขตทะเบียนครั้งนี้คือ X3/X6/X7/X8/X9 ในแชทนี้ ไม่เปลี่ยนการเลือกอาร์ตชุดก่อนหน้าหรือ Archer ใน PR7"
+    "ขอบเขตทะเบียนครั้งนี้คือ X3/X6/X7/X8/X9 ในแชทนี้ ไม่เปลี่ยนการเลือกอาร์ตชุดก่อนหน้าหรือ Archer ใน PR7",
+    "หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้"
   ],
   "groups": [
     {
@@ -26,7 +27,7 @@
         32
       ],
       "conversionArgs": [
-        "--colors=12"
+        "--colors=16"
       ],
       "files": [
         "icon_passive_vitality.png",
@@ -42,51 +43,12 @@
         "icon_item_bread.png"
       ],
       "defaultUsage": {
-        "status": "pending-c4",
-        "description": "รอ C4: ของที่ตกจากลัง/หีบ ยังไม่ยืนยันว่าเกมบน GitHub โหลดภาพแล้ว"
+        "status": "integrated-code-referenced",
+        "description": "โค้ดบน main โหลดและอ้างอิงไอคอนแล้วใน C3/C4",
+        "evidence": "ตรวจ public/assets 32×32, src/render/assets.ts, src/scenes/BootScene.ts, src/render/hud.ts, src/render/skillbar.ts และ src/scenes/RunScene.ts ใน commit 78e7c1a2e6a171c72399be6c0ea5bc601d5c6baf",
+        "integrationRevision": "78e7c1a2e6a171c72399be6c0ea5bc601d5c6baf"
       },
-      "usageOverrides": {
-        "icon_passive_vitality.png": {
-          "status": "integrated-user-reported",
-          "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดเลเวลอัปแล้ว",
-          "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
-        },
-        "icon_passive_swift.png": {
-          "status": "integrated-user-reported",
-          "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดเลเวลอัปแล้ว",
-          "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
-        },
-        "icon_passive_power.png": {
-          "status": "integrated-user-reported",
-          "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดเลเวลอัปแล้ว",
-          "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
-        },
-        "icon_passive_haste.png": {
-          "status": "integrated-user-reported",
-          "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดเลเวลอัปแล้ว",
-          "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
-        },
-        "icon_passive_reach.png": {
-          "status": "integrated-user-reported",
-          "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดเลเวลอัปแล้ว",
-          "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
-        },
-        "icon_passive_magnet.png": {
-          "status": "integrated-user-reported",
-          "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดเลเวลอัปแล้ว",
-          "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
-        },
-        "icon_passive_regen.png": {
-          "status": "integrated-user-reported",
-          "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดเลเวลอัปแล้ว",
-          "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
-        },
-        "icon_item_potion.png": {
-          "status": "integrated-user-reported",
-          "description": "ผู้ใช้ส่งรายงาน Claude ว่าใช้บนการ์ดฟื้นเลือดแล้ว",
-          "evidence": "รายงานในแชท 2026-12-05: ใช้งานได้บนจอคอม/มือถือ ผ่าน typecheck และ build ในเครื่อง Claude; โค้ดส่วนนั้นยังไม่ได้ push จึงไม่ได้ตรวจยืนยันบน remote main"
-        }
-      },
+      "usageOverrides": {},
       "initialDeliveryCommit": "15bdfc49e79055584046257a1ba2a45c33e8769e"
     },
     {
