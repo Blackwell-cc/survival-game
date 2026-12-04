@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 192,
+  "totalSelectedFiles": 196,
   "tasks": [
     {
       "id": "X3",
@@ -257,6 +257,19 @@
       "preview": "docs/art-previews/n6-hero-action-frames.png",
       "animation": "docs/art-previews/n6-hero-action-frames.gif",
       "notes": "docs/art-previews/n6-hero-actions.md",
+      "usageCounts": {
+        "ready-to-integrate": 4
+      }
+    },
+    {
+      "id": "N13",
+      "title": "แผนที่โซนป่าเห็ดและสัญลักษณ์ด่านใหม่",
+      "phase": 2,
+      "count": 4,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "e7019c180746bbaf0eeb1fde0727c686f6bde644",
+      "preview": "docs/art-previews/n13-zone-mushroom.png",
+      "notes": "docs/art-previews/n13-zone-mushroom.md",
       "usageCounts": {
         "ready-to-integrate": 4
       }
@@ -5761,6 +5774,90 @@
       "cellSize": 64,
       "frames": 1,
       "runtimeTarget": "public/assets/hero_mage_default_hurt_1f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N13",
+      "file": "art/incoming/ui_zonemap_mushroom.png",
+      "sha256": "fbdad3fb3a914153b68ffe7e3e3a01308813b21a37d668cba56e92529d0812e6",
+      "sourceSize": [
+        960,
+        600
+      ],
+      "nativeGrid": [
+        320,
+        200
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 3,
+      "runtimeTarget": "public/assets/ui_zonemap_mushroom.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N13",
+      "file": "art/incoming/icon_stage_mushroom.png",
+      "sha256": "f71ca55e67a2944090f057441534da93888993cd6860d0d1cc1fb31db53f3f74",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_stage_mushroom.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N13",
+      "file": "art/incoming/icon_stage_bat.png",
+      "sha256": "96e0e0a32b78cc76d873279edd7e313f9d8d0013807690fe6bd56f0d2417670a",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_stage_bat.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N13",
+      "file": "art/incoming/icon_stage_queen.png",
+      "sha256": "a307142848193486e8c8f4ec23e029b4b65f51606a4972a5fc2c005ddc442d23",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_stage_queen.png",
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
