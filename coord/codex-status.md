@@ -53,3 +53,6 @@
 - 2026-12-05 04:39 · N6 · เสร็จ · commit e8b9cb8 · ไฟล์: hero_warrior/mage_default_attack_3f และhurt_1f source PNG/GIFpreview manifest/notes · COPY4/4 แถวเท้า54ครบ8เฟรม หัวเดิมไม่rescale/ไม่repaint crystalflashชัด ไม่มีoffspecที่ทราบ ยังไม่ยืนยันเข้าเกม
 
 - 2026-12-05 04:43 · N13 · เสร็จ · commit e7019c1 · ไฟล์: ui_zonemap_mushroom, icon_stage_mushroom/bat/queen source/guide preview/manifest/notes · pipeline4/4 exact320x200x3และ32x32x32 map32สี symbols7/8/11สี วงโล่ง12pxครบ10จุด N8เดิมhashไม่เปลี่ยน ไม่มีoffspecที่ทราบ ยังไม่ยืนยันเข้าเกม
+
+- 2026-12-05 04:57 · N14 · เริ่ม · รูปหน้าNPC8คนเดิมจากN1c ผู้ช่วยเจ้าของภาพN1c แยกไฟล์
+- 2026-12-05 04:57 · N15 · เริ่ม · รับหลังN14ตามลำดับคิวและทำคู่ขนานคนละไฟล์ตามสิทธิ์คืนนี้: บอสหมาป่าจ่าฝูง move/howl ผู้ช่วยเจ้าของN3 ไม่มีไฟล์พึ่งพารูปหน้าNPC
