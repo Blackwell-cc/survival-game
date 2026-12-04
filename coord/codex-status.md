@@ -62,3 +62,5 @@
 - 2026-12-05 05:15 · N15 · เสร็จ · commit 37df3e3 · ไฟล์: boss_wolf_alpha_move_2f/howl_2f source/4guides prompts PNG/GIFpreview manifest/notes · native320x160/2cells160 สี24/23 alpha0/255 baseline154ทุก4ท่า COPY2/2 fullpixelผ่าน หน้าตรงN3family มีscar/หูแหว่ง; ขนาดร่าง150x110/137x112/150x110/102x114ตามท่า ไม่มีoffspecอื่นที่ทราบ ยังไม่ยืนยันเข้าเกม
 
 - 2026-12-05 05:27 · N16 · เริ่ม · วัตถุดิบป่าเห็ด3ไอคอน ต่อN11materialstyle ผู้ช่วยเจ้าของN11; N15ส่งแล้วที่37df3e3/470a494
+
+- 2026-12-05 05:33 · N16 · เสร็จ · commit 06e7913 · ไฟล์: icon_mat_mushroom_cap/bat_wing/queen_spore source preview/manifest/notes · exact32x32x32 สี8/4/8 alpha0/255 pipeline3/3 fullpixelตรง คงN11/N9refsเดิม มงกุฎทองล้อมBASEของสปอร์ ไม่มีoffspecที่ทราบ ยังไม่ยืนยันเข้าเกม

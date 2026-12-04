@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 206,
+  "totalSelectedFiles": 209,
   "tasks": [
     {
       "id": "X3",
@@ -299,6 +299,19 @@
       "notes": "docs/art-previews/n15-wolf-alpha.md",
       "usageCounts": {
         "ready-to-integrate": 2
+      }
+    },
+    {
+      "id": "N16",
+      "title": "วัตถุดิบป่าเห็ด หมวกเห็ด ปีกค้างคาว สปอร์ราชินี",
+      "phase": 2,
+      "count": 3,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "06e79138eb1a8133f7e2152f5ca5b771e3b1116b",
+      "preview": "docs/art-previews/n16-forest-materials.png",
+      "notes": "docs/art-previews/n16-forest-materials.md",
+      "usageCounts": {
+        "ready-to-integrate": 3
       }
     }
   ],
@@ -5962,6 +5975,13 @@
       "mode": "exact-grid",
       "upscaleFactor": 16,
       "runtimeTarget": "public/assets/portrait_npc_guard.png",
+      "runtimeSnapshot": {
+        "size": [
+          48,
+          48
+        ],
+        "sha256": "baea6605d8f7cb2dd37de966f37ab47352dca2c8197e851f8960319cbfbaff4d"
+      },
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
@@ -5983,6 +6003,13 @@
       "mode": "exact-grid",
       "upscaleFactor": 16,
       "runtimeTarget": "public/assets/portrait_npc_apothecary.png",
+      "runtimeSnapshot": {
+        "size": [
+          48,
+          48
+        ],
+        "sha256": "a737f09d6ab807b5114e674ad89bf6711dbc5bb041617364d7da5d09edc9d72b"
+      },
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
@@ -6004,6 +6031,13 @@
       "mode": "exact-grid",
       "upscaleFactor": 16,
       "runtimeTarget": "public/assets/portrait_npc_trainer.png",
+      "runtimeSnapshot": {
+        "size": [
+          48,
+          48
+        ],
+        "sha256": "4e0a73c763f85e5062da3a7b247056b462a40abc74492c10f454c82a497af2b9"
+      },
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
@@ -6025,6 +6059,13 @@
       "mode": "exact-grid",
       "upscaleFactor": 16,
       "runtimeTarget": "public/assets/portrait_npc_blacksmith.png",
+      "runtimeSnapshot": {
+        "size": [
+          48,
+          48
+        ],
+        "sha256": "63bd6d3e67676c2602238db34df5bf87fe9a866249ce71dd7c99d3a8d895d597"
+      },
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
@@ -6046,6 +6087,13 @@
       "mode": "exact-grid",
       "upscaleFactor": 16,
       "runtimeTarget": "public/assets/portrait_npc_stylist.png",
+      "runtimeSnapshot": {
+        "size": [
+          48,
+          48
+        ],
+        "sha256": "9138aa7450ef497f9ef4fddcb3a7a16c4f774db57f73eb12c4dda7e3fdb5c89a"
+      },
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
@@ -6067,6 +6115,13 @@
       "mode": "exact-grid",
       "upscaleFactor": 16,
       "runtimeTarget": "public/assets/portrait_npc_merchant.png",
+      "runtimeSnapshot": {
+        "size": [
+          48,
+          48
+        ],
+        "sha256": "d12f3523b6da88ecb085b67d422cf0a142eb0baa22fbddd25d5e4f99c2cb830f"
+      },
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
@@ -6088,6 +6143,13 @@
       "mode": "exact-grid",
       "upscaleFactor": 16,
       "runtimeTarget": "public/assets/portrait_npc_elder.png",
+      "runtimeSnapshot": {
+        "size": [
+          48,
+          48
+        ],
+        "sha256": "510dbb70868b3b7f38d09b6f9d547aa7152f39ce5140cc2f4d008e9df398d096"
+      },
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
@@ -6109,6 +6171,13 @@
       "mode": "exact-grid",
       "upscaleFactor": 16,
       "runtimeTarget": "public/assets/portrait_npc_innkeeper.png",
+      "runtimeSnapshot": {
+        "size": [
+          48,
+          48
+        ],
+        "sha256": "f0b81879d5df3643303bc8dc49accfd1ca57378e622d29be673f5f85538f66c7"
+      },
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
@@ -6153,6 +6222,69 @@
       "cellSize": 160,
       "frames": 2,
       "runtimeTarget": "public/assets/boss_wolf_alpha_howl_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N16",
+      "file": "art/incoming/icon_mat_mushroom_cap.png",
+      "sha256": "4d21a48d4d7594097c0ed4f8bd678d68e01ad9410b3755a2d86590646071e404",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_mat_mushroom_cap.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N16",
+      "file": "art/incoming/icon_mat_bat_wing.png",
+      "sha256": "b10825c314676fe413ea2b7e0b736e231942874414af7bb875f57009dae8ef58",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_mat_bat_wing.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N16",
+      "file": "art/incoming/icon_mat_queen_spore.png",
+      "sha256": "0c613fa7387a01ea278db4710decd9d360199d733899e7deaf41aceac73a513c",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_mat_queen_spore.png",
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
