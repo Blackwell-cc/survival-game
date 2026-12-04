@@ -19,7 +19,7 @@ import { DT } from '../sim/constants';
 import type { Phase, Prop, SimEvent } from '../sim/types';
 import { World } from '../sim/world';
 import { AdminPanel, adminAllowed } from '../ui/adminPanel';
-import { adminSaveCharLevel } from '../characters';
+import { activeCharacter, adminSaveCharLevel, charLevel } from '../characters';
 
 const DEPTH = { ground: -3e6, decal: -2.5e6, groundFx: -2e6, shadow: -1e6, pickup: -9e5, item: -8e5, topFx: 1e7, bars: 1e7 + 1, numbers: 1e7 + 2 };
 /** Scenery is indexed in square cells this big, so each frame only looks at what is near the camera. */
@@ -147,24 +147,30 @@ export class RunScene extends Phaser.Scene {
     this.clock = 0;
 
     makeRunTextures(this);
-    const params = new URLSearchParams(window.location.search);
-    const seed = Number(params.get('seed')) || Math.floor(Math.random() * 2 ** 31);
-    // Character level comes from the save once task C2 lands; until then ?cl=6 tries the full skill set.
-    this.forcedZoom = Math.max(0, Number(params.get('zoom')) || 0);
+    // Testing shortcuts (?seed, ?cl, ?zoom, ?t, ?lv) only work where the admin panel does, and only
+    // with sane finite values (review X5a #1: ?t=Infinity used to hang the tab).
+    const params = adminAllowed() ? new URLSearchParams(window.location.search) : new URLSearchParams();
+    const urlNumber = (name: string, min: number, max: number): number | null => {
+      const raw = params.get(name);
+      const n = raw === null ? NaN : Number(raw);
+      return Number.isFinite(n) && n >= min ? Math.min(max, n) : null;
+    };
+    const seed = urlNumber('seed', 1, 2 ** 31) ?? Math.floor(Math.random() * 2 ** 31);
+    this.forcedZoom = urlNumber('zoom', 0.25, 6) ?? 0;
     const settings = loadSettings();
-    const urlCharLevel = Number(params.get('cl'));
+    const urlCharLevel = urlNumber('cl', 1, 99);
     this.runData = {
       classId: isClassId(data.classId) ? data.classId : 'warrior',
-      charLevel: urlCharLevel >= 1 ? urlCharLevel : (data.charLevel ?? 1),
+      charLevel: urlCharLevel !== null ? Math.floor(urlCharLevel) : Math.max(1, Math.floor(Number(data.charLevel) || 1)),
     };
     this.world = new World({ stage: SLIME_FIELD, seed, spawnRadius: 600, ...this.runData });
     this.world.autoCast = settings.autoCast;
     this.spinCards = settings.spinCards;
     // Testing shortcuts, e.g. ?t=520&lv=20 to practise the boss.
-    const skip = Number(params.get('t'));
-    if (skip > 0) this.world.skipTo(skip);
-    const level = Number(params.get('lv'));
-    if (level > 1) this.world.levelUpTo(level);
+    const skip = urlNumber('t', 1, 3600);
+    if (skip !== null) this.world.skipTo(skip);
+    const level = urlNumber('lv', 2, 60);
+    if (level !== null) this.world.levelUpTo(Math.floor(level));
 
     this.worldLayer = this.add.layer();
     this.hudCam = this.cameras.add(0, 0, this.scale.width, this.scale.height, false, 'hud');
@@ -195,7 +201,7 @@ export class RunScene extends Phaser.Scene {
       autoCast: () => this.world.autoCast,
       pause: () => this.setPaused(true),
       resume: () => this.setPaused(false),
-      retry: () => this.scene.restart({ ...this.runData, look: this.heroLook }),
+      retry: () => this.retry(),
       // Back to the hub village, just inside the north gate (the Hub scene falls back to the menus if no character is set).
       home: () => this.scene.start('Hub', { arrival: 'gate' }),
       toggleSound: () => sfx.setMuted(!sfx.isMuted()),
@@ -273,16 +279,22 @@ export class RunScene extends Phaser.Scene {
       keyboard.on('keydown-P', () => this.togglePause());
       keyboard.on('keydown-M', () => sfx.setMuted(!sfx.isMuted()));
       // 1–5: pick a level-up card while choosing, otherwise use that skill slot (manual mode).
-      ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE'].forEach((key, index) => keyboard.on(`keydown-${key}`, () => this.numberKey(index)));
+      // Held keys auto-repeat; a repeat never picks a card (review X5a #6).
+      ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE'].forEach((key, index) =>
+        keyboard.on(`keydown-${key}`, (event: KeyboardEvent) => {
+          if (event.repeat && this.world.phase === 'choosing') return;
+          this.numberKey(index);
+        }),
+      );
       keyboard.on('keydown-T', () => this.toggleAuto());
       keyboard.on('keydown-Q', () => this.drink());
-      // Any key lands spinning level-up cards at once.
-      keyboard.on('keydown', () => {
-        if (this.world.phase === 'choosing') this.hud.skipSpin();
+      // Any fresh key press lands spinning level-up cards at once.
+      keyboard.on('keydown', (event: KeyboardEvent) => {
+        if (!event.repeat && this.world.phase === 'choosing') this.hud.skipSpin();
       });
       if (this.admin) keyboard.on('keydown-F2', () => this.admin?.toggle());
       keyboard.on('keydown-ENTER', () => {
-        if (this.world.phase === 'won' || this.world.phase === 'lost') this.scene.restart(this.runData);
+        if (this.world.phase === 'won' || this.world.phase === 'lost') this.retry();
       });
     }
     this.input.addPointer(1);
@@ -366,12 +378,27 @@ export class RunScene extends Phaser.Scene {
     this.hud.showBanner(t('banner.maxForm', { skill: t(skillNameKey(id)) }), COLOR.accent);
   }
 
+  /**
+   * Another run with the same character. Reads the saved character again, so a level gained in the run
+   * that just ended counts, and keeps the chosen looks (review X5a #4 and #15).
+   */
+  private retry(): void {
+    const saved = activeCharacter();
+    const level = saved && saved.classId === this.runData.classId ? charLevel(saved) : this.runData.charLevel;
+    this.scene.restart({ ...this.runData, charLevel: level, look: this.heroLook });
+  }
+
   /** Admin panel for the testing phase (src/ui/adminPanel.ts). */
   private makeAdmin(): AdminPanel {
     return new AdminPanel({
       world: () => this.world,
       levelUpWithCards: () => {
         this.admin?.close();
+        // Opened from the pause menu: leave the pause, so the run carries on after the cards (review X5a #5).
+        if (this.paused) {
+          this.paused = false;
+          this.hud.clearOverlay();
+        }
         this.world.adminLevelUpWithCards();
       },
       skillMaxed: (id) => this.showMaxForm(id),

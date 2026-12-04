@@ -39,6 +39,8 @@ const SLIDE = 0.6;
 const SPAWN_CLEARANCE = 16;
 /** Highest in-run level the admin panel can set. */
 const ADMIN_MAX_LEVEL = 99;
+/** Rings may go this far over the stage's monster cap (see roomForMonsters; boss.ts has its own for minions). */
+const RING_HEADROOM = 40;
 
 export interface WorldOptions {
   stage: StageDef;
@@ -203,12 +205,22 @@ export class World {
     }
     while (this.nextSwarm < this.stage.swarms.length && this.stage.swarms[this.nextSwarm].from < seconds) this.nextSwarm++;
     while (this.nextArrival < this.arrivals.length && this.arrivals[this.nextArrival].at < seconds) this.nextArrival++;
-    while (this.nextWoodChest < seconds) this.nextWoodChest += CHEST.woodEvery;
+    // Jump the chest timer in one step (a loop here never ended for ?t=Infinity, review X5a #1).
+    if (this.nextWoodChest < seconds) this.nextWoodChest += Math.ceil((seconds - this.nextWoodChest) / CHEST.woodEvery) * CHEST.woodEvery;
     this.nextCrate = Math.max(this.nextCrate, seconds + CRATE.every);
+  }
+
+  /**
+   * How many more monsters the stage allows right now. Rings, elites and boss minions get a little
+   * headroom over the normal cap so set pieces still happen, but never grow without limit (review X5a #7).
+   */
+  roomForMonsters(extra = 0): number {
+    return Math.max(0, this.stage.maxMonsters + extra - this.enemyCount);
   }
 
   /** Testing shortcut: level up at once, taking random choices. */
   levelUpTo(level: number): void {
+    level = Math.min(Math.floor(level), ADMIN_MAX_LEVEL);
     while (this.player.level < level) {
       this.gainXp(this.player.xpNext - this.player.xp);
       if (this.phase === 'playing') this.openChoice();
@@ -609,7 +621,8 @@ export class World {
     const p = this.player;
     if (event.kind === 'ring') {
       // Near the edge, the part of the ring outside the map steps out of the forest instead.
-      for (let i = 0; i < event.count; i++) {
+      const count = Math.min(event.count, this.roomForMonsters(RING_HEADROOM));
+      for (let i = 0; i < count; i++) {
         const angle = (i / event.count) * Math.PI * 2;
         const at = { x: p.x + Math.cos(angle) * this.spawnRadius, y: p.y + Math.sin(angle) * this.spawnRadius };
         this.settle(at, SPAWN_CLEARANCE);

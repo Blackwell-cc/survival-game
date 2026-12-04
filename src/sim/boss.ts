@@ -26,6 +26,7 @@ const JUMP_HEIGHT = 140;
 const SLAM_RADIUS = 96;
 const SLAM_DAMAGE = 26;
 const MINIONS = 5;
+const MINION_HEADROOM = 40;
 
 export function createBossBrain(enemy: Enemy): BossBrain {
   return { enemy, state: 'chase', timer: CHASE_TIME, fromX: 0, fromY: 0, toX: 0, toY: 0 };
@@ -69,7 +70,9 @@ function slam(world: World, boss: Enemy): void {
   world.emit({ type: 'impact', big: true });
   const p = world.player;
   if (Math.hypot(p.x - boss.x, p.y - boss.y) < SLAM_RADIUS + p.radius) world.hurtPlayer(SLAM_DAMAGE);
-  for (let i = 0; i < MINIONS; i++) {
+  // Minions respect the monster cap (with a little headroom), so long boss fights don't pile up slimes.
+  const count = Math.min(MINIONS, world.roomForMonsters(MINION_HEADROOM));
+  for (let i = 0; i < count; i++) {
     const angle = (i / MINIONS) * Math.PI * 2 + world.rng.range(0, 0.6);
     world.spawnEnemy('slimeGreen', boss.x + Math.cos(angle) * 70, boss.y + Math.sin(angle) * 70);
   }
