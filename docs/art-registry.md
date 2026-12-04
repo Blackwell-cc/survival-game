@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 62 ไฟล์ใน 5 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-05 (Asia/Bangkok) · 77 ไฟล์ใน 7 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -13,6 +13,8 @@
 | X7 โลโก้และตราประจำคลาส | 7 | 1 | 7 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/x7-logo-emblems.png) | [#11](https://github.com/Blackwell-cc/survival-game/pull/11) |
 | X8 ไอคอนของสวมใส่ วัตถุดิบ และเหรียญ | 24 | 2 | 24 เก็บไว้ขั้นที่ 2 | [ดูภาพ](art-previews/x8-gear-material-icons.png) | [#10](https://github.com/Blackwell-cc/survival-game/pull/10) |
 | X9 ชุดชิ้นส่วน UI kit | 16 | 1 | 16 รอ C11 | [ดูภาพ](art-previews/x9-ui-kit.png) | [#9](https://github.com/Blackwell-cc/survival-game/pull/9) |
+| N5 พื้นแมปต่อกันได้และลวดลายโรย | 14 | 1 | 14 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n5-ground-tiles.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N7 พื้นหลังหน้าแรกยามรุ่งอรุณ | 1 | 1 | 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n7-title-background.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -22,7 +24,8 @@
 - ภาพ X6/X7/X9 พร้อมส่งต่อให้ Claude แต่การสร้าง/เลือกภาพและการนำเข้าโค้ดเป็นคนละสถานะ
 - ขอบเขตทะเบียนครั้งนี้คือ X3/X6/X7/X8/X9 ในแชทนี้ ไม่เปลี่ยนการเลือกอาร์ตชุดก่อนหน้าหรือ Archer ใน PR7
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 62 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 77 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -125,6 +128,35 @@
 | [ui_slot_skill_max.png](../art/incoming/ui_slot_skill_max.png) | 32×32 | `dc3bf59d278b` | รอ C11 |
 | [ui_bar_frame.png](../art/incoming/ui_bar_frame.png) | 48×8 | `887e301cf2a5` | รอ C11 |
 | [ui_icon_frame.png](../art/incoming/ui_icon_frame.png) | 24×24 | `300905332c7c` | รอ C11 |
+
+### N5 — พื้นแมปต่อกันได้และลวดลายโรย
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/n5-ground-tiles.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [tile_grass_a.png](../art/incoming/tile_grass_a.png) | 64×64 | `ba9a945b5f26` | พร้อมให้ Claude นำเข้า |
+| [tile_grass_b.png](../art/incoming/tile_grass_b.png) | 64×64 | `3ef72ad3334b` | พร้อมให้ Claude นำเข้า |
+| [tile_grass_c.png](../art/incoming/tile_grass_c.png) | 64×64 | `73deb2c2a873` | พร้อมให้ Claude นำเข้า |
+| [tile_forest_a.png](../art/incoming/tile_forest_a.png) | 64×64 | `8a8603dc3d4c` | พร้อมให้ Claude นำเข้า |
+| [tile_forest_b.png](../art/incoming/tile_forest_b.png) | 64×64 | `3ba6deca1a40` | พร้อมให้ Claude นำเข้า |
+| [tile_dirt_a.png](../art/incoming/tile_dirt_a.png) | 64×64 | `9759b5573215` | พร้อมให้ Claude นำเข้า |
+| [tile_dirt_b.png](../art/incoming/tile_dirt_b.png) | 64×64 | `56e7e8e810de` | พร้อมให้ Claude นำเข้า |
+| [tile_cobble_a.png](../art/incoming/tile_cobble_a.png) | 64×64 | `5bee4fa4cf12` | พร้อมให้ Claude นำเข้า |
+| [tile_cobble_b.png](../art/incoming/tile_cobble_b.png) | 64×64 | `66955b6d8830` | พร้อมให้ Claude นำเข้า |
+| [tile_grass_dark.png](../art/incoming/tile_grass_dark.png) | 64×64 | `dce09a96fd6f` | พร้อมให้ Claude นำเข้า |
+| [tile_decal_grass_tuft.png](../art/incoming/tile_decal_grass_tuft.png) | 32×32 | `06faed633c90` | พร้อมให้ Claude นำเข้า |
+| [tile_decal_pebbles.png](../art/incoming/tile_decal_pebbles.png) | 32×32 | `8b85c8a07fea` | พร้อมให้ Claude นำเข้า |
+| [tile_decal_leaves.png](../art/incoming/tile_decal_leaves.png) | 32×32 | `ad95dc7fc5b9` | พร้อมให้ Claude นำเข้า |
+| [tile_decal_dirt_edge.png](../art/incoming/tile_decal_dirt_edge.png) | 32×32 | `e7c1fb24af14` | พร้อมให้ Claude นำเข้า |
+
+### N7 — พื้นหลังหน้าแรกยามรุ่งอรุณ
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/n7-title-background.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [ui_title_bg.png](../art/incoming/ui_title_bg.png) | 480×270 | `9e621e2ab786` | พร้อมให้ Claude นำเข้า |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 

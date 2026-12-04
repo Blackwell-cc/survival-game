@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 62,
+  "totalSelectedFiles": 77,
   "tasks": [
     {
       "id": "X3",
@@ -72,6 +72,32 @@
       "notes": "docs/art-previews/x9-ui-kit.md",
       "usageCounts": {
         "pending-c11": 16
+      }
+    },
+    {
+      "id": "N5",
+      "title": "พื้นแมปต่อกันได้และลวดลายโรย",
+      "phase": 1,
+      "count": 14,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "6092649bb1830b65afe7339b8d4f5d159d19f819",
+      "preview": "docs/art-previews/n5-ground-tiles.png",
+      "notes": "docs/art-previews/n5-ground-tiles.md",
+      "usageCounts": {
+        "ready-to-integrate": 14
+      }
+    },
+    {
+      "id": "N7",
+      "title": "พื้นหลังหน้าแรกยามรุ่งอรุณ",
+      "phase": 1,
+      "count": 1,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "6092649bb1830b65afe7339b8d4f5d159d19f819",
+      "preview": "docs/art-previews/n7-title-background.png",
+      "notes": "docs/art-previews/n7-title-background.md",
+      "usageCounts": {
+        "ready-to-integrate": 1
       }
     }
   ],
@@ -444,6 +470,13 @@
       "cellSize": 48,
       "frames": 2,
       "runtimeTarget": "public/assets/mon_slime_green_move_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          96,
+          48
+        ],
+        "sha256": "f30decdd42186b5cf87ca23233836e88d1af9e1b58e8cc1c7581c59d8629c58d"
+      },
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
@@ -466,6 +499,13 @@
       "cellSize": 48,
       "frames": 2,
       "runtimeTarget": "public/assets/mon_slime_poison_move_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          96,
+          48
+        ],
+        "sha256": "022c6cf0146e4ad9d7442ba780951e093091bd56602980df8cc0e1811c030aa2"
+      },
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
@@ -488,6 +528,13 @@
       "cellSize": 160,
       "frames": 2,
       "runtimeTarget": "public/assets/boss_slime_king_move_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          320,
+          160
+        ],
+        "sha256": "3296e1e4a63312e1435fb093efb854c3e9b23a3cd2e72c8a9d42de2c05715a37"
+      },
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
@@ -510,6 +557,13 @@
       "cellSize": 160,
       "frames": 2,
       "runtimeTarget": "public/assets/boss_slime_king_jump_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          320,
+          160
+        ],
+        "sha256": "e15b5402c9834d36097c0ec7af8c2fffb6530f695d1d981678a90bb94ca81032"
+      },
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
@@ -1579,6 +1633,321 @@
       "usage": {
         "status": "pending-c11",
         "description": "พร้อมให้ Claude ใช้ใน C11 หลังจุดลองเล่นที่ 1 ยังไม่ได้ใส่ในหน้าจอจริง"
+      }
+    },
+    {
+      "task": "N5",
+      "file": "art/incoming/tile_grass_a.png",
+      "sha256": "ba9a945b5f2645e2087d57b4ac359560dccd0b4cbb58fae57caf68ed398d7de6",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "nativeGrid": [
+        64,
+        64
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 8,
+      "runtimeTarget": "public/assets/tile_grass_a.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N5",
+      "file": "art/incoming/tile_grass_b.png",
+      "sha256": "3ef72ad3334b71b5a727061f8aba6f05ea00c1e54c619a062a38a85a9b92ef45",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "nativeGrid": [
+        64,
+        64
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 8,
+      "runtimeTarget": "public/assets/tile_grass_b.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N5",
+      "file": "art/incoming/tile_grass_c.png",
+      "sha256": "73deb2c2a873b45117a9d4f27620f4050188f2f5d6b84237548e1c4d08f35648",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "nativeGrid": [
+        64,
+        64
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 8,
+      "runtimeTarget": "public/assets/tile_grass_c.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N5",
+      "file": "art/incoming/tile_forest_a.png",
+      "sha256": "8a8603dc3d4cb839008458cb0882b19062566d46e90590239732d3feac997233",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "nativeGrid": [
+        64,
+        64
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 8,
+      "runtimeTarget": "public/assets/tile_forest_a.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N5",
+      "file": "art/incoming/tile_forest_b.png",
+      "sha256": "3ba6deca1a40f2e9a1de6de366365ef83e2badaafe131363c75efda0f9a9092a",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "nativeGrid": [
+        64,
+        64
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 8,
+      "runtimeTarget": "public/assets/tile_forest_b.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N5",
+      "file": "art/incoming/tile_dirt_a.png",
+      "sha256": "9759b5573215631099bb772439f11e89eb32dbb7006b815571a2827e153fcd9a",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "nativeGrid": [
+        64,
+        64
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 8,
+      "runtimeTarget": "public/assets/tile_dirt_a.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N5",
+      "file": "art/incoming/tile_dirt_b.png",
+      "sha256": "56e7e8e810deed24f8aad556e871f11789903c017f19a903f1d355f2152369af",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "nativeGrid": [
+        64,
+        64
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 8,
+      "runtimeTarget": "public/assets/tile_dirt_b.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N5",
+      "file": "art/incoming/tile_cobble_a.png",
+      "sha256": "5bee4fa4cf12a51b3b372afabe262d0ce536496b8bdf5171747be878c5a45b25",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "nativeGrid": [
+        64,
+        64
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 8,
+      "runtimeTarget": "public/assets/tile_cobble_a.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N5",
+      "file": "art/incoming/tile_cobble_b.png",
+      "sha256": "66955b6d883013ac5cbed01838cecc3c376fe6bcdbc1387f90434d9f940f87c6",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "nativeGrid": [
+        64,
+        64
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 8,
+      "runtimeTarget": "public/assets/tile_cobble_b.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N5",
+      "file": "art/incoming/tile_grass_dark.png",
+      "sha256": "dce09a96fd6f95ec3d3b8e2096701bc18441f8ea652ab6ba4fd376de83fa8ca4",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "nativeGrid": [
+        64,
+        64
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 8,
+      "runtimeTarget": "public/assets/tile_grass_dark.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N5",
+      "file": "art/incoming/tile_decal_grass_tuft.png",
+      "sha256": "06faed633c90fbe371517c69abe1af78d734b629d07451b3203a7d93c6888c1e",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "runtimeTarget": "public/assets/tile_decal_grass_tuft.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N5",
+      "file": "art/incoming/tile_decal_pebbles.png",
+      "sha256": "8b85c8a07fead5f63c583705993be58b9b5a473a34ab020702c448f75010e616",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "runtimeTarget": "public/assets/tile_decal_pebbles.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N5",
+      "file": "art/incoming/tile_decal_leaves.png",
+      "sha256": "ad95dc7fc5b962e7e4668de11e8c5d0a6f73b62c36f54812178e79cdd0342738",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "runtimeTarget": "public/assets/tile_decal_leaves.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N5",
+      "file": "art/incoming/tile_decal_dirt_edge.png",
+      "sha256": "e7c1fb24af142a4a86e35d6b50c6e18bbf598d1f4b1a27b50fb12a99966189ed",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "runtimeTarget": "public/assets/tile_decal_dirt_edge.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      }
+    },
+    {
+      "task": "N7",
+      "file": "art/incoming/ui_title_bg.png",
+      "sha256": "9e621e2ab786afc008582dab3bb4e91aee863505b7947b6ffa33076873ac8058",
+      "sourceSize": [
+        1920,
+        1080
+      ],
+      "nativeGrid": [
+        480,
+        270
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 4,
+      "runtimeTarget": "public/assets/ui_title_bg.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
       }
     }
   ]

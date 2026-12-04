@@ -11,7 +11,8 @@
     "X3 คงภาพดิบเดิมและใช้รุ่น runtime 32×32 แบบ 16 สีที่ Claude ส่งใน commit 78e7c1a เพื่อรักษาจุกขวดยาสีน้ำตาล; คำแนะนำทดสอบ 12 สีในบันทึกเก่าไม่ใช่ค่าที่เลือกใช้จริง",
     "ภาพ X6/X7/X9 พร้อมส่งต่อให้ Claude แต่การสร้าง/เลือกภาพและการนำเข้าโค้ดเป็นคนละสถานะ",
     "ขอบเขตทะเบียนครั้งนี้คือ X3/X6/X7/X8/X9 ในแชทนี้ ไม่เปลี่ยนการเลือกอาร์ตชุดก่อนหน้าหรือ Archer ใน PR7",
-    "หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้"
+    "หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้",
+    "งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้"
   ],
   "groups": [
     {
@@ -194,6 +195,57 @@
         "ui_slot_skill_max.png",
         "ui_bar_frame.png",
         "ui_icon_frame.png"
+      ]
+    },
+    {
+      "id": "N5",
+      "title": "พื้นแมปต่อกันได้และลวดลายโรย",
+      "phase": 1,
+      "pr": 16,
+      "preview": "docs/art-previews/n5-ground-tiles.png",
+      "notes": "docs/art-previews/n5-ground-tiles.md",
+      "manifest": "docs/art-previews/n5-ground-tiles.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/14-ground-tiles.md",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      },
+      "initialDeliveryCommit": "6092649bb1830b65afe7339b8d4f5d159d19f819",
+      "files": [
+        "tile_grass_a.png",
+        "tile_grass_b.png",
+        "tile_grass_c.png",
+        "tile_forest_a.png",
+        "tile_forest_b.png",
+        "tile_dirt_a.png",
+        "tile_dirt_b.png",
+        "tile_cobble_a.png",
+        "tile_cobble_b.png",
+        "tile_grass_dark.png",
+        "tile_decal_grass_tuft.png",
+        "tile_decal_pebbles.png",
+        "tile_decal_leaves.png",
+        "tile_decal_dirt_edge.png"
+      ]
+    },
+    {
+      "id": "N7",
+      "title": "พื้นหลังหน้าแรกยามรุ่งอรุณ",
+      "phase": 1,
+      "pr": 16,
+      "preview": "docs/art-previews/n7-title-background.png",
+      "notes": "docs/art-previews/n7-title-background.md",
+      "manifest": "docs/art-previews/n7-title-background.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/16-title-background.md",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      },
+      "initialDeliveryCommit": "6092649bb1830b65afe7339b8d4f5d159d19f819",
+      "files": [
+        "ui_title_bg.png"
       ]
     }
   ]
