@@ -20,6 +20,7 @@ import { charLevelFromExp, runCharExp } from '../sim/charLevel';
 import { DT } from '../sim/constants';
 import type { Phase, Prop, SimEvent } from '../sim/types';
 import { World } from '../sim/world';
+import { GROUND, makeGround } from '../render/groundTiles';
 import { AdminPanel, adminAllowed } from '../ui/adminPanel';
 import { activeCharacter, adminSaveCharLevel, charLevel } from '../characters';
 
@@ -744,16 +745,33 @@ export class RunScene extends Phaser.Scene {
   private buildScenery(): void {
     const map = this.world.map;
     const outer = map.view + 400;
-    const floor = this.inWorld(this.add.graphics()).setDepth(DEPTH.decal - 1);
-    const band = (inner: number, color: number) => {
-      floor.fillStyle(color, 1);
-      floor.fillRect(-outer, -outer, outer * 2, outer - inner);
-      floor.fillRect(-outer, inner, outer * 2, outer - inner);
-      floor.fillRect(-outer, -inner, outer - inner, inner * 2);
-      floor.fillRect(inner, -inner, outer - inner, inner * 2);
-    };
-    band(map.walk + 8, FOREST_FLOOR_EDGE);
-    band(map.walk + 30, FOREST_FLOOR);
+    const rects = (inner: number): [number, number, number, number][] => [
+      [-outer, -outer, outer * 2, outer - inner],
+      [-outer, inner, outer * 2, outer - inner],
+      [-outer, -inner, outer - inner, inner * 2],
+      [inner, -inner, outer - inner, inner * 2],
+    ];
+    // Codex's dark grass and forest floor tiles (art task N5), lined up with the world so they never slide.
+    const tiled = makeGround(this, 'forestEdge') && makeGround(this, 'forest');
+    if (tiled) {
+      const band = (inner: number, key: string, depth: number) => {
+        for (const [x, y, w, h] of rects(inner)) {
+          const sprite = this.inWorld(this.add.tileSprite(x, y, w, h, key)).setOrigin(0, 0).setDepth(depth);
+          sprite.tilePositionX = x;
+          sprite.tilePositionY = y;
+        }
+      };
+      band(map.walk + 8, GROUND.forestEdge, DEPTH.decal - 2);
+      band(map.walk + 30, GROUND.forest, DEPTH.decal - 1);
+    } else {
+      const floor = this.inWorld(this.add.graphics()).setDepth(DEPTH.decal - 1);
+      const band = (inner: number, color: number) => {
+        floor.fillStyle(color, 1);
+        for (const [x, y, w, h] of rects(inner)) floor.fillRect(x, y, w, h);
+      };
+      band(map.walk + 8, FOREST_FLOOR_EDGE);
+      band(map.walk + 30, FOREST_FLOOR);
+    }
 
     const span = map.view + 200;
     this.decorOrigin = -span;

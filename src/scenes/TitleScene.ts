@@ -32,6 +32,11 @@ const PROPS = {
 } as const;
 type PropKey = keyof typeof PROPS;
 
+/** Codex's sunrise vista (art task N7, 480×270 art pixels): shown behind the menus when it has loaded. */
+const TITLE_BG = 'titleBg';
+const TITLE_BG_W = 480;
+const TITLE_BG_H = 270;
+
 /** Where the sails' hub sits on the windmill picture. */
 const WINDMILL_HUB = { x: 89, y: 88 };
 
@@ -51,6 +56,7 @@ export class TitleScene extends Phaser.Scene {
   }
 
   preload(): void {
+    if (!this.textures.exists(TITLE_BG)) this.load.image(TITLE_BG, 'assets/ui_title_bg.png');
     for (const [key, file] of Object.entries(PROPS)) {
       if (!this.textures.exists(`menu-${key}`)) this.load.image(`menu-${key}`, `assets/${file}.png`);
     }
@@ -95,6 +101,10 @@ export class TitleScene extends Phaser.Scene {
     this.tweens.killAll();
     this.children.removeAll(true);
     const { width, height } = this.scale;
+    if (this.textures.exists(TITLE_BG)) {
+      this.drawVista(width, height);
+      return;
+    }
     const zoom = Math.max(2, Math.round(Math.min(width, height) / 330));
     const cam = this.cameras.main;
     cam.setZoom(zoom);
@@ -179,5 +189,22 @@ export class TitleScene extends Phaser.Scene {
     hero.play(CLASS_LOOK.warrior.idle);
     hero.setVisible(this.screen === 'login');
     this.campHero = hero;
+  }
+
+  /**
+   * The painted vista, covering the screen. It snaps to a whole-number scale when that crops only a
+   * little, so its pixels stay even; otherwise it scales freely to cover.
+   */
+  private drawVista(width: number, height: number): void {
+    this.campHero = null;
+    const cam = this.cameras.main;
+    cam.setZoom(1);
+    cam.centerOn(width / 2, height / 2);
+    const cover = Math.max(width / TITLE_BG_W, height / TITLE_BG_H);
+    const whole = Math.ceil(cover);
+    const scale = whole / cover <= 1.2 ? whole : cover;
+    // On tall screens keep the travellers and the village (lower left) in view rather than the sky.
+    const x = Math.min(width / 2 + (TITLE_BG_W * scale - width) * 0.25, (TITLE_BG_W * scale) / 2);
+    this.add.image(Math.round(x), Math.round(height / 2), TITLE_BG).setScale(scale).setDepth(-10000);
   }
 }

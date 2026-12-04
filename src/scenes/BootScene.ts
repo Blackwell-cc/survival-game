@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { GROUND_TILE_KEYS, groundTileUrl } from '../render/groundTiles';
 import { UI_KIT_KEYS, kitUrl } from '../render/uikit';
 import { MONSTER_SHEETS, PIXEL_ICONS, SHEETS, SHEET_FRAME, SKILL_ICON_IDS, SPRITES, skillIconKey, skillIconUrl, type SheetKey } from '../render/assets';
 
@@ -21,6 +22,7 @@ export class BootScene extends Phaser.Scene {
     for (const id of SKILL_ICON_IDS) this.load.image(skillIconKey(id), skillIconUrl(id));
     for (const [key, url] of Object.entries(PIXEL_ICONS)) this.load.image(key, url);
     for (const key of UI_KIT_KEYS) this.load.image(key, kitUrl(key));
+    for (const key of GROUND_TILE_KEYS) this.load.image(key, groundTileUrl(key));
   }
 
   create(): void {
