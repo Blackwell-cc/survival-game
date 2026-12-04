@@ -1,7 +1,7 @@
 import type { ClassId } from '../data/classes';
 import type { MonsterId } from '../data/monsters';
 import type { SkillId } from '../data/skills';
-import type { SheetKey, SpriteKey } from './assets';
+import type { SheetKey } from './assets';
 import type { SoundId } from './sfx';
 
 /**
@@ -18,10 +18,15 @@ export const CLASS_LOOK: Record<ClassId, HeroLook> = {
   mage: { idle: 'heroMageIdle', run: 'heroMageRun', tint: null },
 };
 
-export const MONSTER_LOOK: Record<MonsterId, SpriteKey> = {
+/** Texture key of each monster (map 2's are sprite sheets: see FOREST_MONSTER_VIEW in forestAssets.ts for their frames). */
+export const MONSTER_LOOK: Record<MonsterId, string> = {
   slimeGreen: 'slimeGreen',
   slimePoison: 'slimePoison',
   kingSlime: 'bossSlimeKing',
+  mushroom: 'mon_mushroom_move_2f',
+  bat: 'mon_bat_move_2f',
+  wolf: 'mon_wolf_move_2f',
+  mushroomQueen: 'boss_mushroom_queen_move_2f',
 };
 
 /** Icon on the run progress bar (code-drawn in textures.ts). The boss shows a crown. */
@@ -29,6 +34,10 @@ export const MONSTER_ICON: Record<MonsterId, string> = {
   slimeGreen: 'tex-icon-slime-green',
   slimePoison: 'tex-icon-slime-poison',
   kingSlime: 'tex-icon-crown',
+  mushroom: 'tex-icon-mushroom',
+  bat: 'tex-icon-bat',
+  wolf: 'tex-icon-wolf',
+  mushroomQueen: 'tex-icon-crown',
 };
 
 /** Droplet colours when a monster pops (first one also tints its flash). */
@@ -36,6 +45,10 @@ export const MONSTER_SPLASH: Record<MonsterId, number[]> = {
   slimeGreen: [0x7ee05a, 0x4fbf3a, 0xc8f7b0],
   slimePoison: [0xb070e0, 0x8040b0, 0xe3c2ff],
   kingSlime: [0x7ee05a, 0xffd34d, 0xffffff],
+  mushroom: [0xd8534a, 0xf5e6c8, 0x9a3a3a],
+  bat: [0x6a4a8a, 0x3a2a5a, 0xb59ad6],
+  wolf: [0x9a9aa8, 0x6a6a78, 0xd8d8e0],
+  mushroomQueen: [0xe05a9a, 0xffd34d, 0xb48cff],
 };
 
 /** Multiply tint that marks an elite. */

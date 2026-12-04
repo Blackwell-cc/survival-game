@@ -68,6 +68,9 @@ export interface Player extends Moving {
   buffTime: number;
   buffDamage: number;
   buffSpeed: number;
+  /** Share of speed lost to a spore cloud, and seconds left on it (Mushroom Forest). */
+  slow: number;
+  slowTime: number;
   /** Mana Shield: damage it can still soak up, its starting size, and seconds left. */
   shield: number;
   shieldMax: number;
@@ -114,6 +117,17 @@ export interface Enemy extends Moving {
   slowTime: number;
   /** Seconds left standing dazed (Ground Slam). */
   stunTime: number;
+  /**
+   * Special-move state (src/sim/behaviour.ts): `act` 0 prowling, 1 crouching to lunge, 2 lunging, 3 catching its
+   * breath; `actTime` seconds left in that step; `cool` seconds until it may start another; `dirX/dirY` the
+   * locked lunge lane; `phase` a personal random offset so a pack doesn't move in step.
+   */
+  act: number;
+  actTime: number;
+  cool: number;
+  dirX: number;
+  dirY: number;
+  phase: number;
 }
 
 export type ProjectileKind = 'bolt' | 'fireball' | 'wave';
@@ -197,6 +211,10 @@ export interface Hazard {
   dps: number;
   life: number;
   maxLife: number;
+  /** What it is: a plain puddle when left out. Spore clouds and poison patches are drawn by src/render/forestFx.ts. */
+  kind?: 'poison' | 'spore';
+  /** Share of speed it takes from a hero standing in it. */
+  slow?: number;
 }
 
 /** A meteor (or other strike) that lands after a warning. */
@@ -233,6 +251,8 @@ export type SimEvent =
   | { type: 'kill'; x: number; y: number; scale: number; monster: MonsterId }
   | { type: 'shake'; strength: number; duration: number }
   | { type: 'bossSpawn' }
+  /** The boss dropped below half HP and got meaner (Mushroom Queen). */
+  | { type: 'bossAngry' }
   /** A swarm (red stretch of the progress bar) begins. */
   | { type: 'swarm' }
   /** A new kind of monster starts to appear. */

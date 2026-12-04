@@ -5,6 +5,7 @@ import { PASSIVES, type PassiveId } from '../data/passives';
 import { MAX_SKILL_LEVEL, SKILLS, skillStats, type SkillId } from '../data/skills';
 import { monsterArrivals, swarmAt, type StageDef, type StageEvent } from '../data/stages';
 import { createBossBrain, updateBoss, type BossBrain } from './boss';
+import { personalPhase, steerEnemy } from './behaviour';
 import { DT } from './constants';
 import { SpatialGrid } from './grid';
 import { ObstacleIndex, buildMap } from './mapgen';
@@ -131,7 +132,7 @@ export class World {
       hp: 0, maxHp: 0, speed: 0, atk: 0, def: 0, crit: 0, cooldownMul: 1, areaMul: 1, knockbackMul: 1,
       pickupRadius: BASE_PICKUP_RADIUS, regen: 0, radius: PLAYER_RADIUS,
       faceX: 1, faceY: 0, moving: false, invulnerable: 0,
-      buffTime: 0, buffDamage: 0, buffSpeed: 0,
+      buffTime: 0, buffDamage: 0, buffSpeed: 0, slow: 0, slowTime: 0,
       shield: 0, shieldMax: 0, shieldTime: 0, dash: null,
       basic: { id: CLASSES[options.classId].basic, level: 1, timer: 0.5, cooldown: 0 },
       skills: [],
@@ -426,14 +427,23 @@ export class World {
     return amount;
   }
 
+  /** The nearest point to x,y that is inside the map and clear of obstacles (for things that appear: sprouts, packs). */
+  clearSpot(x: number, y: number): { x: number; y: number } {
+    const point = { x, y };
+    this.settle(point, SPAWN_CLEARANCE);
+    return point;
+  }
+
   spawnEnemy(id: MonsterId, x: number, y: number, elite = false): Enemy {
     const def = MONSTERS[id];
     const growth = def.boss ? 1 : 1 + this.stage.hpPerMinute * (this.time / 60);
     const hp = Math.round(def.hp * growth * (elite ? ELITE.hp : 1));
     const scale = elite ? ELITE.scale : 1;
+    const enemyId = this.nextEnemyId++;
+    const phase = personalPhase(enemyId);
     const enemy: Enemy = {
       alive: true,
-      id: this.nextEnemyId++,
+      id: enemyId,
       def,
       elite,
       x, y, prevX: x, prevY: y,
@@ -445,6 +455,8 @@ export class World {
       knockResist: elite ? Math.max(def.knockResist, ELITE.knockResist) : def.knockResist,
       scale,
       vx: 0, vy: 0, z: 0, flash: 0, slow: 0, slowTime: 0, stunTime: 0,
+      // Special moves (src/sim/behaviour.ts): a wolf waits a moment before its first lunge, so a pack doesn't lunge as one.
+      act: 0, actTime: 0, cool: def.ai?.kind === 'wolf' ? 0.6 + phase * 2.4 : 0, dirX: 0, dirY: 0, phase,
     };
     this.enemies.push(enemy);
     this.enemyCount++;
@@ -494,7 +506,7 @@ export class World {
       p.faceX = ix / l;
       p.faceY = iy / l;
     }
-    const speed = p.speed * (p.buffTime > 0 ? 1 + p.buffSpeed : 1);
+    const speed = p.speed * (p.buffTime > 0 ? 1 + p.buffSpeed : 1) * (p.slowTime > 0 ? 1 - p.slow : 1);
     p.x += ix * speed * DT;
     p.y += iy * speed * DT;
     // Also catches a Blink that landed in a tree or past the edge last tick.
@@ -571,8 +583,26 @@ export class World {
       this.spawnCarry -= 1;
       if (this.enemyCount >= stage.maxMonsters) continue;
       const at = this.pointAround(this.spawnRadius + this.rng.range(0, 60));
-      this.spawnEnemy(this.pickMonster(), at.x, at.y);
+      // A pack uses up several spawns' worth of budget at once, so wolves don't make the field denser than other monsters.
+      this.spawnCarry -= this.spawnGroup(this.pickMonster(), at.x, at.y) - 1;
     }
+  }
+
+  /** Spawns one monster, or a whole pack of them round x,y for monsters that come in packs. Returns how many. */
+  private spawnGroup(id: MonsterId, x: number, y: number): number {
+    const pack = MONSTERS[id].pack;
+    if (!pack) {
+      this.spawnEnemy(id, x, y);
+      return 1;
+    }
+    const count = pack.min + this.rng.int(pack.max - pack.min + 1);
+    for (let k = 0; k < count; k++) {
+      const angle = this.rng.range(0, Math.PI * 2);
+      const dist = k === 0 ? 0 : this.rng.range(pack.spread * 0.35, pack.spread);
+      const at = this.clearSpot(x + Math.cos(angle) * dist, y + Math.sin(angle) * dist);
+      this.spawnEnemy(id, at.x, at.y);
+    }
+    return count;
   }
 
   private spawnRate(): number {
@@ -646,6 +676,7 @@ export class World {
       if (e.stunTime > 0) {
         // Dazed: no chasing, but knockback still slides it.
         e.stunTime -= DT;
+        e.act = 0;
         e.x += e.vx * DT;
         e.y += e.vy * DT;
         e.vx *= 0.82;
@@ -661,9 +692,11 @@ export class World {
         this.bringBack(e);
         continue;
       }
-      const speed = e.speed * (1 - e.slow);
-      let mx = (dx / dist) * speed * DT + e.vx * DT;
-      let my = (dy / dist) * speed * DT + e.vy * DT;
+      // Bats, wolves: their own heading and speed (src/sim/behaviour.ts); everyone else walks straight at the hero.
+      const steer = e.def.ai ? steerEnemy(this, e, dx, dy, dist) : null;
+      const speed = e.speed * (1 - e.slow) * (steer ? steer.speedMul : 1);
+      let mx = (steer ? steer.dirX : dx / dist) * speed * DT + e.vx * DT;
+      let my = (steer ? steer.dirY : dy / dist) * speed * DT + e.vy * DT;
       e.vx *= 0.82;
       e.vy *= 0.82;
 
@@ -707,6 +740,13 @@ export class World {
         // In the air (the boss's jump): over everything.
         e.x += mx;
         e.y += my;
+        continue;
+      }
+      if (steer?.fly) {
+        // Bats fly over trees and rocks; only the map's edge stops them.
+        const w = this.map.walk;
+        e.x = clamp(e.x + mx, -w, w);
+        e.y = clamp(e.y + my, -w, w);
         continue;
       }
       this.moveRound(e, mx, my, dx, dy, speed);
@@ -856,6 +896,11 @@ export class World {
         continue;
       }
       if (this.winTimer >= 0 || p.dash || Math.hypot(p.x - h.x, p.y - h.y) > h.radius + p.radius * 0.5) continue;
+      if (h.slow) {
+        // A spore cloud drags at the hero's feet for a moment after they step out.
+        p.slow = Math.max(p.slow, h.slow);
+        p.slowTime = 0.35;
+      }
       this.puddleCarry += this.takeDamage(h.dps * DT * this.defenseFactor());
     }
     if (this.puddleCarry >= 3) {
@@ -904,6 +949,10 @@ export class World {
     if (p.invulnerable > 0) p.invulnerable -= DT;
     if (p.potionTimer > 0) p.potionTimer = Math.max(0, p.potionTimer - DT);
     if (p.buffTime > 0) p.buffTime -= DT;
+    if (p.slowTime > 0) {
+      p.slowTime -= DT;
+      if (p.slowTime <= 0) p.slow = 0;
+    }
     if (p.shieldTime > 0) {
       p.shieldTime -= DT;
       if (p.shieldTime <= 0) p.shield = 0;
@@ -949,7 +998,10 @@ export class World {
     else if (this.rng.chance(HEART_CHANCE)) this.dropPickup('heart', e.x + 12, e.y, HEART_HEAL);
     const puddle = e.def.puddle;
     if (puddle) {
-      this.hazards.push({ alive: true, x: e.x, y: e.y, radius: puddle.radius * e.scale, dps: puddle.dps, life: puddle.life, maxLife: puddle.life });
+      this.hazards.push({
+        alive: true, x: e.x, y: e.y, radius: puddle.radius * e.scale, dps: puddle.dps, life: puddle.life, maxLife: puddle.life,
+        kind: puddle.kind, slow: puddle.slow,
+      });
     }
     if (this.boss && e === this.boss.enemy) this.bossDown();
   }

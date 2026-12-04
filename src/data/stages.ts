@@ -1,5 +1,8 @@
-import { SLIME_FIELD_MAP, type MapDef } from './maps';
+import { MUSHROOM_FOREST_MAP, SLIME_FIELD_MAP, type MapDef } from './maps';
 import type { MonsterId } from './monsters';
+
+/** Every map you can play (docs/03-stages-monsters.md "แมป"). The world map in src/data/hub.ts lists when each unlocks. */
+export type StageId = 'slimeField' | 'mushroomForest';
 
 export type StageEvent =
   /** A ring of monsters closing in from every side. */
@@ -15,7 +18,7 @@ export interface StageSwarm {
 }
 
 export interface StageDef {
-  id: string;
+  id: StageId;
   /** Seconds into the run when the boss arrives. */
   bossAt: number;
   boss: MonsterId;
@@ -32,7 +35,7 @@ export interface StageDef {
   map: MapDef;
 }
 
-/** Map 1, the only map in the prototype (see docs/03-stages-monsters.md). */
+/** Map 1 (see docs/03-stages-monsters.md). */
 export const SLIME_FIELD: StageDef = {
   id: 'slimeField',
   bossAt: 540,
@@ -71,6 +74,70 @@ export const SLIME_FIELD: StageDef = {
   maxMonsters: 400,
   map: SLIME_FIELD_MAP,
 };
+
+/**
+ * Map 2: the Mushroom Forest, for a character of level 10 or more (docs/03-stages-monsters.md). The boss comes at
+ * 10:00. Harder than map 1 because the monsters hit and soak up much more (src/data/monsters.ts), the swarms are
+ * bigger, wolves arrive in packs from 3:30, and the thick forest makes crowds bunch up on the way to the hero.
+ * Spawns per second are a little lower than map 1's because every monster here is 3–5 times tougher.
+ */
+export const MUSHROOM_FOREST: StageDef = {
+  id: 'mushroomForest',
+  bossAt: 600,
+  boss: 'mushroomQueen',
+  spawnRate: [
+    [0, 1.3],
+    [60, 2.4],
+    [180, 4.4],
+    [360, 7],
+    [560, 9],
+    [600, 2],
+    [900, 3.5],
+  ],
+  mix: [
+    { from: 0, weights: { mushroom: 1 } },
+    { from: 75, weights: { mushroom: 3, bat: 2 } },
+    { from: 210, weights: { mushroom: 3, bat: 2, wolf: 2 } },
+    { from: 420, weights: { mushroom: 2, bat: 2, wolf: 3 } },
+  ],
+  hpPerMinute: 0.12,
+  events: [
+    { at: 100, kind: 'ring', monster: 'mushroom', count: 18 },
+    { at: 130, kind: 'elite', monster: 'mushroom' },
+    { at: 235, kind: 'ring', monster: 'bat', count: 22 },
+    { at: 290, kind: 'elite', monster: 'bat' },
+    { at: 360, kind: 'ring', monster: 'wolf', count: 10 },
+    { at: 420, kind: 'elite', monster: 'wolf' },
+    { at: 480, kind: 'ring', monster: 'mushroom', count: 28 },
+    { at: 520, kind: 'elite', monster: 'wolf' },
+    { at: 555, kind: 'ring', monster: 'bat', count: 30 },
+  ],
+  swarms: [
+    { from: 100, to: 125, rateMul: 2 },
+    { from: 235, to: 262, rateMul: 2.1 },
+    { from: 360, to: 392, rateMul: 2.2 },
+    { from: 480, to: 515, rateMul: 2.3 },
+    { from: 555, to: 585, rateMul: 2.4 },
+  ],
+  maxMonsters: 380,
+  map: MUSHROOM_FOREST_MAP,
+};
+
+export const STAGES: Record<StageId, StageDef> = { slimeField: SLIME_FIELD, mushroomForest: MUSHROOM_FOREST };
+export const STAGE_IDS = Object.keys(STAGES) as StageId[];
+
+export function isStageId(value: unknown): value is StageId {
+  return typeof value === 'string' && Object.prototype.hasOwnProperty.call(STAGES, value);
+}
+
+/** The stage for an id from a link, a save or the world map; the slime field when it isn't a known map. */
+export function stageById(id: unknown): StageDef {
+  return isStageId(id) ? STAGES[id] : SLIME_FIELD;
+}
+
+export function stageNameKey(id: StageId): string {
+  return `stage.${id}`;
+}
 
 /** Monsters that first show up partway through the run, and when (for banners and the progress bar). */
 export function monsterArrivals(stage: StageDef): { at: number; monster: MonsterId }[] {
