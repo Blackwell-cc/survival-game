@@ -1,6 +1,4 @@
 import Phaser from 'phaser';
-import type { MonsterId } from '../data/monsters';
-import type { MonsterView } from './forestAssets';
 import { makePixelTexture } from './pixelTexture';
 
 /**
@@ -26,10 +24,6 @@ export const ZONE_SHEETS: readonly ZoneSheet[] = [
   { key: 'boss_bandit_chief_attack_2f', cell: 160, frames: 2 },
 ];
 
-/** How the zone bosses are drawn while attacking (the same shape as map 2's FOREST_MONSTER_VIEW). */
-export const ZONE_MONSTER_VIEW: Partial<Record<MonsterId, MonsterView>> = {
-  banditChief: { key: 'boss_bandit_chief_move_2f', frames: 2, fps: 3, castKey: 'boss_bandit_chief_attack_2f' },
-};
 
 /** Single images: key and canvas size. */
 export const ZONE_PROPS = [{ key: 'prop_caravan_wagon_broken', w: 96, h: 96 }] as const;

@@ -78,7 +78,7 @@ export const DECOR: Record<DecorKind, DecorDef> = {
   mfGlowFlowers: { flat: true },
   mfHollowTree: { block: { rx: 46, ry: 24, lift: 20 } },
   mfFairyRing: { flat: true },
-  mfGlowPond: { block: { rx: 78, ry: 30, lift: 0 }, flat: true },
+  mfGlowPond: { block: { rx: 82, ry: 38, lift: 0 }, flat: true },
   mfRuinedHut: { block: { rx: 54, ry: 22, lift: 18 } },
   mfLanternShroom: { block: { rx: 8, ry: 6, lift: 4 } },
 };

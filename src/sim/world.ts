@@ -1,4 +1,5 @@
 import { ATK_PER_CHAR_LEVEL, CLASSES, CRIT_MULTIPLIER, HP_PER_CHAR_LEVEL, unlockedSkills, type ClassId } from '../data/classes';
+import type { FullStats } from '../data/gear';
 import { BIG_GEM_LEVELS, BOMB, BREAD_HEAL, CHEST, CHEST_LOOT, CRATE, CRATE_LOOT, POTION, type ChestKind, type ItemId } from '../data/items';
 import { ELITE, MONSTERS, type MonsterId } from '../data/monsters';
 import { PASSIVES, type PassiveId } from '../data/passives';
@@ -52,6 +53,10 @@ export interface WorldOptions {
   classId: ClassId;
   /** Permanent character level from the save. */
   charLevel: number;
+  /** Stats from the worn gear (src/sim/bag.ts gearStats); left out = none. */
+  gear?: FullStats;
+  /** Potions carried in from the village; left out = POTION.start. */
+  potions?: number;
 }
 
 export interface RunSummary {
@@ -68,6 +73,13 @@ export interface RunSummary {
   hpRatio: number;
   /** Wagon or farm HP left, or crates kept, 0–1; null without an objective. */
   objectiveRatio: number | null;
+  /** What the run left behind, for the drops rolled afterwards (src/sim/loot.ts). */
+  mapId: string;
+  killsBy: Record<string, number>;
+  elites: number;
+  chests: number;
+  /** Potions still carried at the end; they stay with the character. */
+  potions: number;
 }
 
 /**
@@ -93,6 +105,12 @@ export class World {
   time = 0;
   phase: Phase = 'playing';
   kills = 0;
+  /** Run tallies for the drops rolled at the end (summary()). */
+  killsBy: Record<string, number> = {};
+  elitesKilled = 0;
+  chestsOpened = 0;
+  /** Stats from worn gear, added in recomputeStats. */
+  private readonly gear: FullStats = { hp: 0, atk: 0, def: 0, speed: 0, crit: 0, cdr: 0, magnet: 0 };
   choices: Choice[] = [];
   xpCollected = 0;
   boss: BossBrain | null = null;
@@ -153,8 +171,9 @@ export class World {
       slots: slotsAt(1),
       skillSet: unlockedSkills(options.classId, charLevel),
       passives: [],
-      potions: POTION.start, potionTimer: 0,
+      potions: Math.max(0, Math.min(POTION.max, Math.floor(options.potions ?? POTION.start))), potionTimer: 0,
     };
+    if (options.gear) Object.assign(this.gear, options.gear);
     this.recomputeStats();
   }
 
@@ -207,6 +226,7 @@ export class World {
       failedBy: this.failedByObjective ? 'objective' : null,
       hpRatio: p.maxHp > 0 ? Math.max(0, Math.min(1, p.hp / p.maxHp)) : 0,
       objectiveRatio: this.objective ? this.objective.ratio() : null,
+      mapId: this.stage.id, killsBy: { ...this.killsBy }, elites: this.elitesKilled, chests: this.chestsOpened, potions: p.potions,
     };
   }
 
@@ -1036,6 +1056,8 @@ export class World {
   private killEnemy(e: Enemy): void {
     e.alive = false;
     this.kills++;
+    this.killsBy[e.def.id] = (this.killsBy[e.def.id] ?? 0) + 1;
+    if (e.elite && !e.def.boss) this.elitesKilled++;
     this.enemyCount--;
     this.emit({ type: 'kill', x: e.x, y: e.y, scale: e.scale * (e.def.boss ? 3 : 1), monster: e.def.id });
     this.dropPickup('gem', e.x, e.y, e.xp);
@@ -1237,6 +1259,7 @@ export class World {
   /** Opens a chest the hero touched: its items pop out and fly to the hero. */
   private openChest(chest: Prop & { type: 'chest' }): void {
     chest.alive = false;
+    this.chestsOpened++;
     const count = CHEST.items[chest.kind];
     for (let k = 0; k < count; k++) {
       const item = pickWeighted(CHEST_LOOT[chest.kind], this.rng.next());
@@ -1379,15 +1402,16 @@ export class World {
     const bonus = (id: PassiveId) => (p.passives.find((s) => s.id === id)?.level ?? 0) * PASSIVES[id].perLevel;
     const grow = p.charLevel - 1;
     const oldMax = p.maxHp;
-    p.maxHp = Math.round(c.maxHp * (1 + HP_PER_CHAR_LEVEL * grow)) + bonus('vitality');
-    p.speed = c.speed * (1 + bonus('swift'));
-    p.atk = c.atk * (1 + ATK_PER_CHAR_LEVEL * grow) * (1 + bonus('power'));
-    p.def = c.def;
-    p.crit = c.crit;
-    p.cooldownMul = (1 - c.cdr) * (1 - bonus('haste'));
+    const g = this.gear; // worn gear (docs/06-items-economy.md): flat HP, ATK, DEF and speed; shares for crit, cooldown and magnet
+    p.maxHp = Math.round(c.maxHp * (1 + HP_PER_CHAR_LEVEL * grow)) + bonus('vitality') + g.hp;
+    p.speed = (c.speed + g.speed) * (1 + bonus('swift'));
+    p.atk = (c.atk * (1 + ATK_PER_CHAR_LEVEL * grow) + g.atk) * (1 + bonus('power'));
+    p.def = c.def + g.def;
+    p.crit = c.crit + g.crit;
+    p.cooldownMul = (1 - Math.min(0.75, c.cdr + g.cdr)) * (1 - bonus('haste'));
     p.areaMul = c.areaMul * (1 + bonus('reach'));
     p.knockbackMul = c.knockbackMul;
-    p.pickupRadius = BASE_PICKUP_RADIUS * (1 + bonus('magnet'));
+    p.pickupRadius = BASE_PICKUP_RADIUS * (1 + bonus('magnet') + g.magnet);
     p.regen = bonus('regen');
     if (p.maxHp > oldMax) p.hp += p.maxHp - oldMax;
     p.hp = Math.min(p.hp, p.maxHp);

@@ -1,6 +1,8 @@
 import Phaser from 'phaser';
 import { GROUND_TILE_KEYS, groundTileUrl } from '../render/groundTiles';
 import { makePendingSkillIcons } from '../render/pendingSkillIcons';
+import { ITEM_SLOT_KEYS } from '../data/rarityLook';
+import { gearIconFiles, hasArt } from '../render/optionalArt';
 import { UI_KIT_KEYS, kitUrl } from '../render/uikit';
 import { FOREST_PROPS, FOREST_SHEETS } from '../render/forestAssets';
 import { loadZoneArt } from '../render/zoneArt';
@@ -25,6 +27,7 @@ export class BootScene extends Phaser.Scene {
     for (const id of SKILL_ICON_IDS) this.load.image(skillIconKey(id), skillIconUrl(id));
     for (const [key, url] of Object.entries(PIXEL_ICONS)) this.load.image(key, url);
     for (const key of UI_KIT_KEYS) this.load.image(key, kitUrl(key));
+    for (const key of GROUND_TILE_KEYS) this.load.image(key, groundTileUrl(key));
     // Map 2 art is optional: a painted file in public/assets/ replaces the code-drawn stand-in (src/render/forestArt.ts).
     const present = new Set(__PUBLIC_ASSETS__);
     for (const sheet of FOREST_SHEETS) {
@@ -33,9 +36,11 @@ export class BootScene extends Phaser.Scene {
     for (const prop of Object.values(FOREST_PROPS)) {
       if (present.has(`${prop.key}.png`)) this.load.image(prop.key, `assets/${prop.key}.png`);
     }
-    // Zone stage art (bandits, the escort wagon) is optional too (src/render/zoneArt.ts).
+    // Zone stage art (bandits, the escort wagon, the Bandit Chief) is optional too (src/render/zoneArt.ts).
     loadZoneArt(this, present);
-    for (const key of GROUND_TILE_KEYS) this.load.image(key, groundTileUrl(key));
+    for (const file of gearIconFiles()) this.load.image(file, `assets/${file}.png`);
+    // Optional art (src/render/optionalArt.ts): only what has been delivered.
+    for (const key of [...ITEM_SLOT_KEYS, 'prop_chest_reward_closed', 'prop_chest_reward_open']) if (hasArt(key)) this.load.image(key, `assets/${key}.png`);
   }
 
   create(): void {

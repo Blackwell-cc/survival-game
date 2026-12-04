@@ -1,8 +1,7 @@
 import type { ClassId } from '../data/classes';
 import type { MonsterId } from '../data/monsters';
 import type { SkillId } from '../data/skills';
-import type { MonsterSheetKey, SheetKey, SpriteKey } from './assets';
-import { FOREST_MONSTER_VIEW } from './forestAssets';
+import type { MonsterSheetKey, SheetKey } from './assets';
 import type { SoundId } from './sfx';
 
 /**
@@ -21,37 +20,36 @@ export const CLASS_LOOK: Record<ClassId, HeroLook> = {
 
 /**
  * A monster's sprite sheet: `key` loops its `frames` at `fps` while it moves. Bosses with a jump use
- * `jump` (frame 0 crouch, frame 1 in the air) during their windup and leap. Map 2's monsters are further
- * described in forestAssets.ts (FOREST_MONSTER_VIEW: hover height, the Queen's casting sheet).
+ * `jump` (frame 0 crouch, frame 1 in the air) during their windup and leap.
+ * Map 2's sheets (Codex N3, public/assets/mon_*_2f.png) are plain string keys loaded by BootScene from
+ * FOREST_SHEETS (src/render/forestAssets.ts); `cast` and `hover` are only used by them.
  */
 export interface MonsterLook {
-  key: MonsterSheetKey | SpriteKey | (string & {});
+  key: MonsterSheetKey | string;
   frames: number;
   fps: number;
   /** Origin Y that stands the body's lowest pixel ("แถวพื้น" in the art prompt) on the ground. */
   originY: number;
   jump?: MonsterSheetKey;
-}
-
-/** Look of a map-2 monster, taken from its FOREST_MONSTER_VIEW entry (feet at the bottom of the cell). */
-function forestLook(id: MonsterId): MonsterLook {
-  const v = FOREST_MONSTER_VIEW[id];
-  if (!v) throw new Error(`No forest view for ${id}`);
-  return { key: v.key, frames: v.frames, fps: v.fps, originY: 1 };
+  /** Sheet shown while the boss casts a spell (the Mushroom Queen). */
+  cast?: string;
+  /** Drawn this many px above the foot point: bats fly, the shadow stays on the ground. */
+  hover?: number;
 }
 
 export const MONSTER_LOOK: Record<MonsterId, MonsterLook> = {
   slimeGreen: { key: 'slimeGreenMove', frames: 2, fps: 4, originY: 46 / 48 },
   slimePoison: { key: 'slimePoisonMove', frames: 2, fps: 4, originY: 46 / 48 },
   kingSlime: { key: 'bossSlimeKingMove', frames: 2, fps: 2.5, originY: 155 / 160, jump: 'bossSlimeKingJump' },
-  mushroom: forestLook('mushroom'),
-  bat: forestLook('bat'),
-  wolf: forestLook('wolf'),
-  mushroomQueen: forestLook('mushroomQueen'),
+  // Map 2. originY = (lowest painted row + 1) / cell: mushroom 45/48, bat 40/48, wolf 58/64, queen 154/160.
+  mushroom: { key: 'mon_mushroom_move_2f', frames: 2, fps: 3.5, originY: 46 / 48 },
+  bat: { key: 'mon_bat_move_2f', frames: 2, fps: 9, originY: 41 / 48, hover: 16 },
+  wolf: { key: 'mon_wolf_move_2f', frames: 2, fps: 6, originY: 59 / 64 },
+  mushroomQueen: { key: 'boss_mushroom_queen_move_2f', frames: 2, fps: 2.5, originY: 155 / 160, cast: 'boss_mushroom_queen_cast_2f' },
   // Zone 1 bandit: 64 px cells, feet on row 56 (art/prompts/19-zone1-bandits-caravan.md); a code-drawn stand-in until the PNG lands (src/render/zoneArt.ts).
   bandit: { key: 'mon_bandit_move_2f', frames: 2, fps: 7, originY: 57 / 64 },
-  // The Bandit Chief: 160 px cells, feet on row 154 (his raised-club / slam sheet is ZONE_MONSTER_VIEW's castKey).
-  banditChief: { key: 'boss_bandit_chief_move_2f', frames: 2, fps: 3, originY: 155 / 160 },
+  // The Bandit Chief: 160 px cells, feet on row 154; his club-up / club-down sheet is `cast` (frame 0 winding up, frame 1 after the slam).
+  banditChief: { key: 'boss_bandit_chief_move_2f', frames: 2, fps: 3, originY: 155 / 160, cast: 'boss_bandit_chief_attack_2f' },
 };
 
 /** Icon on the run progress bar (code-drawn in textures.ts). The boss shows a crown. */

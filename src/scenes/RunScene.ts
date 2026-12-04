@@ -9,7 +9,7 @@ import { nextZoneStage, zoneStageById, type ZoneStage } from '../data/zones';
 import { t } from '../i18n';
 import { DECOR_LOOK, PROP_ORIGIN_Y, SHEET_ORIGIN_Y, WINDMILL_HUB, itemTexture, type SpriteKey } from '../render/assets';
 import { playBossIntro } from '../render/bossIntro';
-import { FOREST_MONSTER_VIEW } from '../render/forestAssets';
+import { RunTips } from '../render/tips';
 import { FOREST_TEX, makeForestArt } from '../render/forestArt';
 import { ForestAmbience, drawForestGroundFx, drawForestTopFx } from '../render/forestFx';
 import { RunHud, type CharGain, type ResultExtra } from '../render/hud';
@@ -21,7 +21,7 @@ import * as sfx from '../render/sfx';
 import { TEX, makeRunTextures } from '../render/textures';
 import { COLOR, textStyle } from '../render/ui';
 import { LIFT, Vfx } from '../render/vfx';
-import { ZONE_MONSTER_VIEW, makeZoneArt } from '../render/zoneArt';
+import { makeZoneArt } from '../render/zoneArt';
 import { recordRun } from '../save';
 import { loadSettings, saveSettings } from '../settings';
 import { charLevelFromExp, runCharExp } from '../sim/charLevel';
@@ -30,7 +30,7 @@ import type { Phase, Prop, SimEvent } from '../sim/types';
 import { World } from '../sim/world';
 import { GROUND, makeGround } from '../render/groundTiles';
 import { AdminPanel, adminAllowed } from '../ui/adminPanel';
-import { activeCharacter, activeSession, adminSaveCharLevel, charLevel } from '../characters';
+import { activeCharacter, activeLoadout, activeSession, adminSaveCharLevel, charLevel } from '../characters';
 import { recordStage, starsFor, type StageResult } from '../zoneProgress';
 
 const DEPTH = { ground: -3e6, decal: -2.5e6, groundFx: -2e6, shadow: -1e6, pickup: -9e5, item: -8e5, topFx: 1e7, bars: 1e7 + 1, numbers: 1e7 + 2 };
@@ -87,6 +87,7 @@ interface FloatingNumber {
 export class RunScene extends Phaser.Scene {
   private world!: World;
   private hud!: RunHud;
+  private tips!: RunTips;
   private vfx!: Vfx;
   private worldLayer!: Phaser.GameObjects.Layer;
   private hudCam!: Phaser.Cameras.Scene2D.Camera;
@@ -170,7 +171,7 @@ export class RunScene extends Phaser.Scene {
 
     makeRunTextures(this);
     makeZoneArt(this);
-    // Testing shortcuts (?seed, ?cl, ?zoom, ?t, ?lv, ?map) only work where the admin panel does, and only
+    // Testing shortcuts (?seed, ?cl, ?zoom, ?t, ?lv) only work where the admin panel does, and only
     // with sane finite values (review X5a #1: ?t=Infinity used to hang the tab).
     const params = adminAllowed() ? new URLSearchParams(window.location.search) : new URLSearchParams();
     const urlNumber = (name: string, min: number, max: number): number | null => {
@@ -178,7 +179,8 @@ export class RunScene extends Phaser.Scene {
       const n = raw === null ? NaN : Number(raw);
       return Number.isFinite(n) && n >= min ? Math.min(max, n) : null;
     };
-    // A zone stage (the world map's Enter, ?zone=meadow-3 for testing) brings its own StageDef; else a plain map.
+    // Which map: the one the hub passed in, else ?map= (admin/dev only), else the slime field.
+    // A zone stage (the world map's Enter, ?zone=meadow-3 for testing) brings its own StageDef instead.
     this.zoneStage = zoneStageById(data.zoneStageId ?? params.get('zone'));
     const stage = this.zoneStage ? this.zoneStage.def : stageById(data.mapId ?? params.get('map'));
     makeForestArt(this, stage);
@@ -192,7 +194,8 @@ export class RunScene extends Phaser.Scene {
       mapId: stage.id,
       zoneStageId: this.zoneStage?.id ?? '',
     };
-    this.world = new World({ stage, seed, spawnRadius: 600, ...this.runData });
+    // The character's worn gear and potions come along (docs/06-items-economy.md); runs without a character have none.
+    this.world = new World({ stage, seed, spawnRadius: 600, ...this.runData, ...activeLoadout() });
     this.world.autoCast = settings.autoCast;
     this.spinCards = settings.spinCards;
     // Testing shortcuts, e.g. ?t=520&lv=20 to practise the boss.
@@ -245,6 +248,7 @@ export class RunScene extends Phaser.Scene {
         return object;
       });
     }
+    this.tips = new RunTips(this, (object) => this.inHud(object), () => kitScale(Math.min(this.scale.width, this.scale.height)), settings.tips);
     const mapLook = stage.map.look;
     if (mapLook.dim > 0 || mapLook.motes > 0) this.ambience = new ForestAmbience(this, mapLook, (object) => this.cameras.main.ignore(object));
     this.admin = adminAllowed() ? this.makeAdmin() : null;
@@ -261,7 +265,8 @@ export class RunScene extends Phaser.Scene {
     });
 
     this.hud.showBanner(this.startBanner(stage));
-    this.hud.showBanner(t('hud.controls'), COLOR.muted, true);
+    // The move tip says the same thing more simply on a first run.
+    if (!this.tips.active) this.hud.showBanner(t('hud.controls'), COLOR.muted, true);
     sfx.unlock();
     duckMusic(false);
     playMusic('field');
@@ -288,6 +293,27 @@ export class RunScene extends Phaser.Scene {
     this.syncPhase();
     this.draw(alpha, running ? seconds * this.speed : 0);
     this.hud.update(world);
+    // Tips keep their own time while the cards are up (the world is stopped then), but not while paused.
+    this.updateTips(this.paused || this.admin?.isOpen ? 0 : seconds);
+  }
+
+  private updateTips(seconds: number): void {
+    const world = this.world;
+    const p = world.player;
+    if (world.phase === 'won' || world.phase === 'lost') {
+      this.tips.hide();
+      return;
+    }
+    this.tips.update(seconds, {
+      playing: world.phase === 'playing' && !this.paused,
+      choosing: world.phase === 'choosing',
+      moving: p.moving,
+      level: p.level,
+      gemsOnField: world.pickups.reduce((n, g) => n + (g.alive && g.kind === 'gem' ? 1 : 0), 0),
+      chestOnField: world.props.some((prop) => prop.alive && prop.type === 'chest'),
+      hpShare: p.maxHp > 0 ? p.hp / p.maxHp : 1,
+      potions: p.potions,
+    });
   }
 
   // ---------------------------------------------------------------- setup
@@ -314,6 +340,7 @@ export class RunScene extends Phaser.Scene {
     for (const n of this.numbers) n.text.setResolution(this.numberResolution());
     this.hud.layout(width, height);
     this.objectiveFx?.layout(this.hud.objectiveSpace());
+    this.tips?.relayout();
     this.ambience?.layout(width, height);
   }
 
@@ -617,10 +644,10 @@ export class RunScene extends Phaser.Scene {
       const summary = this.world.summary();
       const before = activeCharacter();
       const levelBefore = before ? charLevel(before) : 0;
-      const { save, newBest } = recordRun(summary);
+      const { save, newBest, loot } = recordRun(summary);
       stopMusic(1200);
       sfx.play(summary.won ? 'victory' : 'defeat');
-      this.hud.showResults(summary, save, newBest, this.charGain(summary, levelBefore), this.zoneResult(summary));
+      this.hud.showResults(summary, save, newBest, this.charGain(summary, levelBefore), loot, this.zoneResult(summary));
     }
   }
 
@@ -664,7 +691,7 @@ export class RunScene extends Phaser.Scene {
           sfx.play(event.big ? 'slam' : 'boom');
           break;
         case 'bossSpawn': {
-          const bossId = this.world.boss?.enemy.def.id ?? 'kingSlime';
+          const bossId = this.world.boss?.enemy.def.id ?? this.world.stage.boss;
           const { width, height } = this.scale;
           playBossIntro(this, (object) => this.inHud(object), kitScale(Math.min(width, height)), {
             label: t('bossIntro.label'),
@@ -806,12 +833,10 @@ export class RunScene extends Phaser.Scene {
         this.enemySprites[i] = sprite;
         this.enemyShadows[i] = shadow;
       }
-      // The sheets carry the hop; each monster runs out of step with the others. Map 2's Queen swaps to her
-      // casting sheet mid-spell (FOREST_MONSTER_VIEW).
-      const view = FOREST_MONSTER_VIEW[e.def.id] ?? ZONE_MONSTER_VIEW[e.def.id];
-      const isBoss = boss !== null && boss.enemy === e;
-      const casting = isBoss && boss.state === 'cast' && view?.castKey !== undefined;
-      let key: string = casting && view?.castKey ? view.castKey : look.key;
+      // The Mushroom Queen swaps to her casting sheet mid-spell; the sheets carry the hop, and each monster runs out of step.
+      const brain = boss !== null && boss.enemy === e ? boss : null;
+      const casting = brain !== null && brain.state === 'cast' && look.cast !== undefined;
+      let key: string = casting && look.cast ? look.cast : look.key;
       let frame = Math.floor(this.clock * look.fps + e.id * 0.37) % look.frames;
       const x = lerp(e.prevX, e.x, alpha);
       const y = lerp(e.prevY, e.y, alpha);
@@ -827,30 +852,32 @@ export class RunScene extends Phaser.Scene {
         sy *= 0.92;
       }
       // The Chief's attack sheet: raised club while he winds up, club down once it has landed.
-      if (casting && boss?.chief) frame = boss.chief.fired ? 1 : 0;
-      if (casting) {
-        const pulse = Math.sin(this.clock * (boss!.angry ? 22 : 16)) * 0.04;
-        sx *= 1.04 + pulse;
-        sy *= 1.04 - pulse;
-      } else if (boss && boss.enemy === e && (boss.state === 'windup' || boss.state === 'jump')) {
-        if (look.jump) {
-          // Crouch frame while winding up, stretched frame in the air.
-          key = look.jump;
-          frame = boss.state === 'windup' ? 0 : 1;
-          sx = sy = e.scale;
-        } else if (boss.state === 'windup') {
-          sx *= 1.15;
-          sy *= 0.78;
-        } else {
-          sx *= 0.9;
-          sy *= 1.12;
+      if (casting && brain?.chief) frame = brain.chief.fired ? 1 : 0;
+      if (brain) {
+        if (casting) {
+          const pulse = Math.sin(this.clock * (brain.angry ? 22 : 16)) * 0.04;
+          sx *= 1.04 + pulse;
+          sy *= 1.04 - pulse;
+        } else if (brain.state === 'windup' || brain.state === 'jump') {
+          if (look.jump) {
+            // Crouch frame while winding up, stretched frame in the air.
+            key = look.jump;
+            frame = brain.state === 'windup' ? 0 : 1;
+            sx = sy = e.scale;
+          } else if (brain.state === 'windup') {
+            sx *= 1.15;
+            sy *= 0.78;
+          } else {
+            sx *= 0.9;
+            sy *= 1.12;
+          }
         }
       }
+      // Bats fly: drawn above their foot point, bobbing; the shadow stays on the ground.
+      const hover = look.hover ? look.hover * (1 + 0.18 * Math.sin(this.clock * 6 + e.id)) : 0;
       if (sprite.texture.key !== key) sprite.setTexture(key, frame);
       else if (sprite.frame.name !== String(frame)) sprite.setFrame(frame);
       if (sprite.originY !== look.originY) sprite.setOrigin(0.5, look.originY);
-      // Bats fly: drawn above their foot point, bobbing; the shadow stays on the ground.
-      const hover = view?.hover ? view.hover * (1 + 0.18 * Math.sin(this.clock * 6 + e.id)) : 0;
       sprite
         .setVisible(true)
         .setPosition(x, y + e.radius * 0.7 - e.z - hover)
@@ -860,7 +887,7 @@ export class RunScene extends Phaser.Scene {
       if (e.flash > 0) sprite.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
       else if (e.slow > 0) sprite.setTint(0xa8dcff).setTintMode(Phaser.TintModes.MULTIPLY);
       else if (e.elite) sprite.setTint(ELITE_TINT).setTintMode(Phaser.TintModes.MULTIPLY);
-      else if (isBoss && boss.angry) sprite.setTint(0xff9a9a).setTintMode(Phaser.TintModes.MULTIPLY);
+      else if (brain?.angry) sprite.setTint(0xff9a9a).setTintMode(Phaser.TintModes.MULTIPLY);
       else sprite.clearTint().setTintMode(Phaser.TintModes.MULTIPLY);
       const shadowScale = ((e.radius * 2.2) / 24) * (1 - Math.min(0.5, e.z / 300) - (hover > 0 ? 0.15 : 0));
       shadow.setVisible(true).setPosition(x, y + e.radius * 0.6).setScale(shadowScale, shadowScale * 1.1);
@@ -919,15 +946,15 @@ export class RunScene extends Phaser.Scene {
   private buildScenery(): void {
     const map = this.world.map;
     const outer = map.view + 400;
+    const look = this.world.stage.map.look;
     const rects = (inner: number): [number, number, number, number][] => [
       [-outer, -outer, outer * 2, outer - inner],
       [-outer, inner, outer * 2, outer - inner],
       [-outer, -inner, outer - inner, inner * 2],
       [inner, -inner, outer - inner, inner * 2],
     ];
-    // Codex's dark grass and forest floor tiles (art task N5), lined up with the world so they never slide. Only the meadow
-    // map uses them; the other maps keep the floor colours from their own look (src/data/maps.ts).
-    const look = this.world.stage.map.look;
+    // Map 1: Codex's dark grass and forest floor tiles (art task N5), lined up with the world so they never slide.
+    // Map 2 has its own darker floor (look.floor in src/data/maps.ts), drawn flat, and is not tiled.
     const tiled = look.ground === 'meadow' && makeGround(this, 'forestEdge') && makeGround(this, 'forest');
     if (tiled) {
       const band = (inner: number, key: string, depth: number) => {

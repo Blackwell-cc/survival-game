@@ -42,3 +42,9 @@
 - 2026-12-05 04:23 · N12 · เริ่ม · ไอคอนสกิลใหม่4ท่า ให้ตรงX2 painted framed ผู้ช่วยแยกไฟล์
 
 - 2026-12-05 04:25 · N1b · ติด · commit 14d2747 · prop_hub_wall_post.png ภาพดิบถูก14x56x16=224x896 แต่ npm art MIN_GRID16 คืน28x112 ตรวจx8ผิด · ขอClaudeแก้importerให้minGrid14สำหรับไฟล์นี้; Codexไม่แก้toolsตามกฎคืนนี้; อีก5ชิ้นcheckpointผ่าน และทำ5ท้ายต่อ
+
+- 2026-12-05 04:27 · N1b · เสร็จ · commit 7fdd9a1 · ไฟล์: prop_hub_ของตกแต่ง11ชิ้น source preview/manifest/notes · ภาพดิบ11/11กริด/พาเลต/alpha/fullpixelผ่าน; pipelineขนาดตรง10/11 เสารั้ว14pxยังรอClaudeแก้MIN_GRIDตามบรรทัดติดก่อนหน้า ไม่แก้rawspec ไม่ใช้ผล28x112
+
+- 2026-12-05 04:32 · N1b · เสร็จ · commit 7de8ca8 · แก้จุดติดแล้ว: รวมe4a1ee1ของClaude ตรวจใหม่11/11ขนาดตรง wallpost14x56จากx16 ภาพดิบเดิมไม่เปลี่ยน ไม่มีblockerค้าง
+- 2026-12-05 04:32 · N12 · เสร็จ · commit fe7b628 · ไฟล์: icon_skill_blade_orbit/sky_blades/ice_lance/thunder_storm source/prompts preview/manifest/notes · painted1254square→96smooth4/4 preview60/120+32review12สี มุมใสภายในalpha247–253ตามX2 ไม่มีช่องโหว่ ไม่มีoffspecอื่นที่ทราบ
+- 2026-12-05 04:32 · N13 · เริ่ม · แผนที่โซน2ป่าเห็ด+สัญลักษณ์3อัน ผู้ช่วยแยกไฟล์
