@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 147 ไฟล์ใน 14 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-05 (Asia/Bangkok) · 151 ไฟล์ใน 14 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -21,7 +21,7 @@
 | N4 ของประกอบฉากป่าเห็ด | 15 | 2 | 15 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n4-mushroom-props.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N1c NPC หมู่บ้าน 8 ตัว | 8 | 2 | 5 โค้ดโหลด/อ้างอิงแล้ว / 3 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n1c-hub-npcs.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N9 ชิ้นส่วน UI กระเป๋า ไอเทมและหีบรางวัล | 19 | 2 | 19 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n9-item-ui.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N8 แผนที่โซนทุ่งหญ้า หมุดและสัญลักษณ์ด่าน | 8 | 2 | 8 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n8-zone-meadow.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N8 แผนที่โซนทุ่งหญ้า หมุดและสัญลักษณ์ด่าน | 12 | 2 | 12 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n8-zone-meadow.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -32,7 +32,7 @@
 - ขอบเขตทะเบียนครั้งนี้คือ X3/X6/X7/X8/X9 ในแชทนี้ ไม่เปลี่ยนการเลือกอาร์ตชุดก่อนหน้าหรือ Archer ใน PR7
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 147 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 151 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -283,6 +283,10 @@
 | [icon_stage_raid.png](../art/incoming/icon_stage_raid.png) | 32×32 | `fd5afd2a6f94` | พร้อมให้ Claude นำเข้า |
 | [icon_stage_wolves.png](../art/incoming/icon_stage_wolves.png) | 32×32 | `bf04efb3e36a` | พร้อมให้ Claude นำเข้า |
 | [icon_stage_defend.png](../art/incoming/icon_stage_defend.png) | 32×32 | `1f2184b7b60f` | พร้อมให้ Claude นำเข้า |
+| [icon_stage_slime.png](../art/incoming/icon_stage_slime.png) | 32×32 | `6ab55ea935bf` | พร้อมให้ Claude นำเข้า |
+| [icon_stage_boss.png](../art/incoming/icon_stage_boss.png) | 32×32 | `7df5150b393e` | พร้อมให้ Claude นำเข้า |
+| [icon_stage_locked.png](../art/incoming/icon_stage_locked.png) | 32×32 | `c9fc6731dcc3` | พร้อมให้ Claude นำเข้า |
+| [icon_stage_cleared.png](../art/incoming/icon_stage_cleared.png) | 32×32 | `057edc96e8c3` | พร้อมให้ Claude นำเข้า |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 
