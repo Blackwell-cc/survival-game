@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 119 ไฟล์ใน 13 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-05 (Asia/Bangkok) · 127 ไฟล์ใน 13 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -18,7 +18,7 @@
 | N2 แผนที่โลก | 1 | 2 | 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n2-world-map.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N1a หมู่บ้าน: ตึก ร้าน บอร์ดและน้ำพุ | 14 | 2 | 7 โค้ดโหลด/อ้างอิงแล้ว / 7 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n1a-hub-buildings.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N3 มอนป่าเห็ดและบอสราชินีเห็ด | 5 | 2 | 5 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n3-mushroom-forest-monsters.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N4 ของประกอบฉากป่าเห็ด | 7 | 2 | 7 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n4-mushroom-props.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N4 ของประกอบฉากป่าเห็ด | 15 | 2 | 15 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n4-mushroom-props.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N1c NPC หมู่บ้าน 8 ตัว | 8 | 2 | 5 โค้ดโหลด/อ้างอิงแล้ว / 3 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n1c-hub-npcs.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N9 ชิ้นส่วน UI กระเป๋า ไอเทมและหีบรางวัล | 7 | 2 | 7 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n9-item-ui.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
@@ -31,7 +31,7 @@
 - ขอบเขตทะเบียนครั้งนี้คือ X3/X6/X7/X8/X9 ในแชทนี้ ไม่เปลี่ยนการเลือกอาร์ตชุดก่อนหน้าหรือ Archer ใน PR7
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 119 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 127 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -218,6 +218,14 @@
 | [prop_mf_mushroom_cluster.png](../art/incoming/prop_mf_mushroom_cluster.png) | 48×48 | `004c6550b8c2` | พร้อมให้ Claude นำเข้า |
 | [prop_mf_log.png](../art/incoming/prop_mf_log.png) | 96×48 | `d8b33b8c17f7` | พร้อมให้ Claude นำเข้า |
 | [prop_mf_stump.png](../art/incoming/prop_mf_stump.png) | 48×48 | `5977519d2e64` | พร้อมให้ Claude นำเข้า |
+| [prop_mf_rock_mossy.png](../art/incoming/prop_mf_rock_mossy.png) | 64×64 | `4388198abb7e` | พร้อมให้ Claude นำเข้า |
+| [prop_mf_fern.png](../art/incoming/prop_mf_fern.png) | 48×48 | `e0f36302eda8` | พร้อมให้ Claude นำเข้า |
+| [prop_mf_glow_flowers.png](../art/incoming/prop_mf_glow_flowers.png) | 48×48 | `acf55f54c184` | พร้อมให้ Claude นำเข้า |
+| [prop_mf_hollow_tree.png](../art/incoming/prop_mf_hollow_tree.png) | 192×192 | `8f1585b34882` | พร้อมให้ Claude นำเข้า |
+| [prop_mf_fairy_ring.png](../art/incoming/prop_mf_fairy_ring.png) | 192×192 | `6fc7511fc8db` | พร้อมให้ Claude นำเข้า |
+| [prop_mf_glow_pond.png](../art/incoming/prop_mf_glow_pond.png) | 192×192 | `2706e59729f2` | พร้อมให้ Claude นำเข้า |
+| [prop_mf_ruined_hut.png](../art/incoming/prop_mf_ruined_hut.png) | 128×128 | `482388cc7f0b` | พร้อมให้ Claude นำเข้า |
+| [prop_mf_lantern_shroom.png](../art/incoming/prop_mf_lantern_shroom.png) | 32×64 | `823b5e5f8aa7` | พร้อมให้ Claude นำเข้า |
 
 ### N1c — NPC หมู่บ้าน 8 ตัว
 
