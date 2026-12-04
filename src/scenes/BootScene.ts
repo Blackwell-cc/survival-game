@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { SHEETS, SHEET_FRAME, SKILL_ICON_IDS, SPRITES, skillIconKey, skillIconUrl, type SheetKey } from '../render/assets';
+import { PIXEL_ICONS, SHEETS, SHEET_FRAME, SKILL_ICON_IDS, SPRITES, skillIconKey, skillIconUrl, type SheetKey } from '../render/assets';
 
 const FONT_TIMEOUT_MS = 2500;
 
@@ -15,11 +15,16 @@ export class BootScene extends Phaser.Scene {
       this.load.spritesheet(key, sheet.url, { frameWidth: SHEET_FRAME, frameHeight: SHEET_FRAME });
     }
     for (const id of SKILL_ICON_IDS) this.load.image(skillIconKey(id), skillIconUrl(id));
+    for (const [key, url] of Object.entries(PIXEL_ICONS)) this.load.image(key, url);
   }
 
   create(): void {
     // Skill icons are painted, not pixel art: smooth filtering keeps them clean when scaled.
-    for (const id of SKILL_ICON_IDS) this.textures.get(skillIconKey(id)).setFilter(Phaser.Textures.FilterMode.LINEAR);
+    for (const id of SKILL_ICON_IDS) {
+      const icon = this.textures.get(skillIconKey(id));
+      icon.setFilter(Phaser.Textures.FilterMode.LINEAR);
+      icon.setSmoothPixelArt(false);
+    }
     for (const key of Object.keys(SHEETS) as SheetKey[]) {
       const sheet = SHEETS[key];
       this.anims.create({

@@ -63,7 +63,7 @@ export function rollChoices(player: Player, rng: Rng): Choice[] {
     picked.push(pool[index].choice);
     pool.splice(index, 1);
   }
-  // Nothing left to learn or level: a heal for now (task C4 turns this into a potion).
-  return picked.length > 0 ? rng.shuffle(picked) : [{ kind: 'heal' }];
+  // Nothing left to learn or level: one more potion.
+  return picked.length > 0 ? rng.shuffle(picked) : [{ kind: 'potion' }];
 }
 

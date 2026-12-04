@@ -1,15 +1,17 @@
 import type Phaser from 'phaser';
-import { classNameKey } from '../data/classes';
+import { CLASSES, classNameKey } from '../data/classes';
+import { POTION } from '../data/items';
 import { monsterNameKey } from '../data/monsters';
-import { PASSIVES, passiveDescKey, passiveNameKey, type PassiveId } from '../data/passives';
+import { PASSIVES, PASSIVE_IDS, passiveDescKey, passiveNameKey, type PassiveId } from '../data/passives';
 import { skillDescKey, skillNameKey } from '../data/skills';
 import { monsterArrivals, swarmAt, type StageDef } from '../data/stages';
 import { t } from '../i18n';
 import type { SaveData } from '../save';
 import type { Choice } from '../sim/types';
 import type { RunSummary, World } from '../sim/world';
-import { skillIconKey } from './assets';
+import { PIXEL_ICON_SIZE, itemIconKey, passiveIconKey, skillIconKey } from './assets';
 import { ELITE_TINT, MONSTER_ICON } from './looks';
+import * as sfx from './sfx';
 import { SkillBar, type SkillBarActions } from './skillbar';
 import { COLOR, textStyle, wrapText } from './ui';
 
@@ -30,6 +32,43 @@ const PROGRESS = { fill: 0x4fd1e8, track: 0x2b2440, swarm: 0xff4d4d, swarmPast: 
 const ICON_PX = 11;
 /** Below this screen width the progress bar gets its own row under the level and kill counter. */
 const NARROW = 760;
+
+/**
+ * Level-up wheel (docs/02-classes.md): each card's icons roll past like a reel, then the cards land one by one
+ * from left to right, all within about a second. Seconds after the cards appear when each card lands:
+ */
+const SPIN_LAND = [0.45, 0.65, 0.85];
+/** How many faces roll past each card before it lands (more for later cards, so they keep rolling longer). */
+const SPIN_FACES = [9, 12, 15];
+/** Picks are ignored this long after the cards are revealed, so a key still held from the fight can't choose blind. */
+const PICK_GUARD_MS = 250;
+/** Pixel icons are framed into a face texture this many pixels square for the reel. */
+const FACE_PX = 80;
+
+/** A spin in progress: when it started, the faces each card rolls through (the last one is the real choice), and which cards have landed. */
+interface Spin {
+  start: number;
+  faces: string[][];
+  landed: boolean[];
+}
+
+/** One level-up card on screen. While it spins, `reel` holds the rolling window; after it lands, its normal content shows. */
+interface CardSlot {
+  index: number;
+  choice: Choice;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  tall: boolean;
+  bg: Phaser.GameObjects.Rectangle;
+  reel: Phaser.GameObjects.GameObject[];
+  faces: Phaser.GameObjects.Image[];
+  icon: number;
+  winTop: number;
+  winBottom: number;
+  lastFace: number;
+}
 
 /** Something worth seeing coming on the progress bar: a new monster, an elite, or the boss at the end. */
 interface ProgressMarker {
@@ -59,11 +98,19 @@ export class RunHud {
   private markers: ProgressMarker[] = [];
   private bar = { x: 0, y: 0, w: 0, h: 0, badge: 0, scale: 2 };
   private bossText!: Phaser.GameObjects.Text;
+  /** Arrows at the screen edge toward chests off screen. */
+  private pointers!: Phaser.GameObjects.Graphics;
+  private pointerIcons: Phaser.GameObjects.Image[] = [];
   private pauseButton: Phaser.GameObjects.GameObject[] = [];
   private overlay: Phaser.GameObjects.GameObject[] = [];
   private rebuildOverlay: (() => void) | null = null;
   private shown = { level: '', kills: -1, label: '' };
   private skillBar: SkillBar;
+  private spin: Spin | null = null;
+  private slots: CardSlot[] = [];
+  private choiceHint: Phaser.GameObjects.Text | null = null;
+  /** When the current cards were revealed (spin finished or skipped), for PICK_GUARD_MS. */
+  private revealedAt = 0;
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -74,6 +121,7 @@ export class RunHud {
     this.bars = this.add(scene.add.graphics()).setDepth(DEPTH.hud);
     this.progress = this.add(scene.add.graphics()).setDepth(DEPTH.hud);
     this.joystick = this.add(scene.add.graphics()).setDepth(DEPTH.hud);
+    this.pointers = this.add(scene.add.graphics()).setDepth(DEPTH.hud);
     this.levelText = this.add(scene.add.text(0, 0, '', textStyle(16, COLOR.text, '600'))).setOrigin(0, 0).setDepth(DEPTH.hud);
     this.progressLabel = this.add(scene.add.text(0, 0, '', textStyle(14, COLOR.danger, '600'))).setOrigin(0.5, 0).setDepth(DEPTH.hud);
     this.killsText = this.add(scene.add.text(0, 0, '', textStyle(16, COLOR.text))).setOrigin(1, 0).setDepth(DEPTH.hud);
@@ -109,6 +157,7 @@ export class RunHud {
     if (world.kills !== this.shown.kills) this.killsText.setText(t('hud.kills', { n: (this.shown.kills = world.kills) }));
 
     this.skillBar.update(world);
+    this.updateSpin();
     const g = this.bars;
     g.clear();
     const barH = this.barHeight();
@@ -242,6 +291,54 @@ export class RunHud {
   private bigBanner: Phaser.GameObjects.Text | null = null;
   private zoomText: Phaser.GameObjects.Text | null = null;
 
+  /**
+   * Arrows at the screen edge pointing to chests that are off screen, each with a small chest picture.
+   * `targets` and `from` (the hero) are in screen pixels.
+   */
+  drawChestPointers(targets: readonly { x: number; y: number; gold: boolean }[], from: { x: number; y: number }): void {
+    const g = this.pointers.clear();
+    const size = Math.max(30, Math.min(46, this.unit * 0.07));
+    const r = size / 2;
+    const margin = r + 8;
+    const left = margin;
+    const right = this.width - margin;
+    // Below the progress bar and its label (which has a row of its own on narrow screens).
+    const top = this.bar.y + this.bar.h + this.fontSize(0.03, 13, 20) * 1.4 + margin;
+    const bottom = Math.max(top + 1, this.skillBar.top - margin);
+    const bob = Math.sin(this.scene.time.now / 180) * 3;
+    let used = 0;
+    for (const target of targets) {
+      // Visible on screen: no arrow needed.
+      if (target.x >= left && target.x <= right && target.y >= top && target.y <= bottom) continue;
+      const dx = target.x - from.x;
+      const dy = target.y - from.y;
+      const sx = dx > 0 ? (right - from.x) / dx : dx < 0 ? (left - from.x) / dx : Infinity;
+      const sy = dy > 0 ? (bottom - from.y) / dy : dy < 0 ? (top - from.y) / dy : Infinity;
+      const scale = Math.max(0, Math.min(sx, sy, 1));
+      const angle = Math.atan2(dy, dx);
+      const cos = Math.cos(angle);
+      const sin = Math.sin(angle);
+      const x = Math.max(left, Math.min(right, from.x + dx * scale)) - cos * Math.max(0, bob);
+      const y = Math.max(top, Math.min(bottom, from.y + dy * scale)) - sin * Math.max(0, bob);
+      const color = target.gold ? 0xffd166 : 0xf3c98b;
+      g.fillStyle(0x14111c, 0.78).fillCircle(x, y, r);
+      g.lineStyle(2, color, 1).strokeCircle(x, y, r);
+      const tip = r + size * 0.32;
+      const side = size * 0.2;
+      g.fillStyle(color, 1).fillTriangle(
+        x + cos * tip, y + sin * tip,
+        x + cos * (r + 2) - sin * side, y + sin * (r + 2) + cos * side,
+        x + cos * (r + 2) + sin * side, y + sin * (r + 2) - cos * side,
+      );
+      const key = target.gold ? 'chestGold' : 'chestWood';
+      const icon = (this.pointerIcons[used] ??= this.add(this.scene.add.image(0, 0, key)).setDepth(DEPTH.hud + 1));
+      if (icon.texture.key !== key) icon.setTexture(key);
+      icon.setVisible(true).setPosition(x, y + size * 0.04).setScale((size * 0.95) / 48);
+      used++;
+    }
+    for (let i = used; i < this.pointerIcons.length; i++) this.pointerIcons[i].setVisible(false);
+  }
+
   showBanner(text: string, color: string = COLOR.accent, small = false): void {
     const size = small ? this.fontSize(0.035, 15, 24) : this.fontSize(0.06, 24, 44);
     const banner = this.add(
@@ -288,8 +385,31 @@ export class RunHud {
     this.scene.tweens.add({ targets: note, alpha: 0, delay: 700, duration: 300 });
   }
 
-  showChoices(world: World): void {
+  /** Shows the level-up cards; with `spin` they roll like a wheel first (the player can turn that off in settings). */
+  showChoices(world: World, spin = true): void {
+    const now = this.scene.time.now;
+    this.spin = spin
+      ? {
+          start: now,
+          faces: world.choices.map((choice, i) => this.reelFaces(world, choice, SPIN_FACES[Math.min(i, SPIN_FACES.length - 1)])),
+          landed: world.choices.map(() => false),
+        }
+      : null;
+    this.revealedAt = now;
     this.setOverlay(() => this.buildChoices(world));
+  }
+
+  /** True once the cards have stopped and the short guard after that has passed: a pick now counts. */
+  choiceReady(): boolean {
+    return !this.spin && this.scene.time.now - this.revealedAt >= PICK_GUARD_MS;
+  }
+
+  /** Lands every card at once (a tap or any key while the wheel spins). */
+  skipSpin(): void {
+    if (!this.spin) return;
+    for (const slot of this.slots) this.land(slot, false);
+    sfx.play('cardStop');
+    this.finishSpin();
   }
 
   showPause(world: World): void {
@@ -302,6 +422,7 @@ export class RunHud {
 
   clearOverlay(): void {
     this.rebuildOverlay = null;
+    this.spin = null;
     this.destroyOverlay();
   }
 
@@ -318,10 +439,12 @@ export class RunHud {
   private destroyOverlay(): void {
     for (const object of this.overlay) object.destroy();
     this.overlay = [];
+    this.slots = [];
+    this.choiceHint = null;
   }
 
   private buildChoices(world: World): void {
-    this.dim(0.55);
+    this.dim(0.55).on('pointerdown', () => this.skipSpin());
     const titleSize = this.fontSize(0.05, 20, 36);
     const title = this.overlayText(
       this.width / 2,
@@ -352,39 +475,217 @@ export class RunHud {
     world.choices.forEach((choice, index) => {
       const x = row ? this.width / 2 + (index - (count - 1) / 2) * (cardW + gap) : this.width / 2;
       const y = row ? areaTop + cardH / 2 : areaTop + cardH / 2 + index * (cardH + gap);
-      this.card(choice, index, x, y, cardW, cardH, row);
+      const slot = this.cardFrame(choice, index, x, y, cardW, cardH, row);
+      this.slots.push(slot);
+      if (this.isLanded(index)) this.cardContent(slot, false);
+      else this.makeReel(slot);
     });
 
-    this.overlayText(this.width / 2, this.skillBar.top - 8, t('choice.hint'), hintSize, COLOR.muted).setOrigin(0.5, 1);
+    this.choiceHint = this.overlayText(this.width / 2, this.skillBar.top - 8, t(this.spin ? 'choice.skip' : 'choice.hint'), hintSize, COLOR.muted).setOrigin(0.5, 1);
+    this.updateSpin();
   }
 
-  private card(choice: Choice, index: number, x: number, y: number, w: number, h: number, tall: boolean): void {
-    const info = describeChoice(choice);
+  private isLanded(index: number): boolean {
+    return !this.spin || this.spin.landed[index] === true;
+  }
+
+  /** The card's background. It only lights up on hover once landed; a tap while spinning skips the spin (see RunScene.pick). */
+  private cardFrame(choice: Choice, index: number, x: number, y: number, w: number, h: number, tall: boolean): CardSlot {
+    const landed = this.isLanded(index);
     const bg = this.track(this.scene.add.rectangle(x, y, w, h, COLOR.panel, 0.97))
-      .setStrokeStyle(3, info.edge)
+      .setStrokeStyle(3, landed ? describeChoice(choice).edge : COLOR.panelEdge)
       .setDepth(DEPTH.overlay + 1);
     bg.setInteractive({ useHandCursor: true })
-      .on('pointerover', () => bg.setFillStyle(COLOR.buttonHover, 0.97))
+      .on('pointerover', () => {
+        if (this.isLanded(index)) bg.setFillStyle(COLOR.buttonHover, 0.97);
+      })
       .on('pointerout', () => bg.setFillStyle(COLOR.panel, 0.97))
       .on('pointerdown', () => this.scene.time.delayedCall(0, () => this.actions.pick(index)));
+    return { index, choice, x, y, w, h, tall, bg, reel: [], faces: [], icon: 0, winTop: 0, winBottom: 0, lastFace: -1 };
+  }
 
+  // ---------------------------------------------------------------- level-up wheel
+
+  /** The rolling window: a dark inset with two gold pointers at the middle line, and four face images that scroll through it. */
+  private makeReel(slot: CardSlot): void {
+    const { x, y, w, h, tall } = slot;
+    const icon = Math.round(tall ? Math.min(96, w * 0.5, h * 0.42) : Math.min(80, h - 28));
+    const winW = icon + 28;
+    const winH = Math.round(tall ? Math.min(h - 28, icon * 2.4) : h - 16);
+    slot.icon = icon;
+    slot.winTop = y - winH / 2 + 3;
+    slot.winBottom = y + winH / 2 - 3;
+    const before = this.overlay.length;
+    this.track(this.scene.add.rectangle(x, y, winW, winH, COLOR.barBack, 0.92))
+      .setStrokeStyle(2, COLOR.panelEdge)
+      .setDepth(DEPTH.overlay + 2);
+    const pointer = Math.max(5, Math.round(icon * 0.09));
+    const left = x - winW / 2 - 3;
+    const right = x + winW / 2 + 3;
+    this.track(this.scene.add.graphics())
+      .setDepth(DEPTH.overlay + 4)
+      .fillStyle(0xffd166, 1)
+      .fillTriangle(left - pointer, y - pointer, left - pointer, y + pointer, left + 2, y)
+      .fillTriangle(right + pointer, y - pointer, right + pointer, y + pointer, right - 2, y);
+    for (let i = 0; i < 4; i++) slot.faces.push(this.track(this.scene.add.image(x, y, '__DEFAULT')).setDepth(DEPTH.overlay + 3).setVisible(false));
+    slot.reel = this.overlay.slice(before);
+  }
+
+  private updateSpin(): void {
+    const spin = this.spin;
+    if (!spin) return;
+    const elapsed = (this.scene.time.now - spin.start) / 1000;
+    for (const slot of this.slots) {
+      if (spin.landed[slot.index]) continue;
+      if (elapsed >= landTime(slot.index)) this.land(slot, true);
+      else this.drawReel(slot, elapsed);
+    }
+    if (this.spin && spin.landed.every(Boolean)) this.finishSpin();
+  }
+
+  /** Rolls the faces down through the window, fast at first and easing out onto the real choice. */
+  private drawReel(slot: CardSlot, elapsed: number): void {
+    const faces = this.spin?.faces[slot.index];
+    if (!faces) return;
+    const last = faces.length - 1;
+    const t = Math.min(1, elapsed / landTime(slot.index));
+    const pos = last * (1 - (1 - t) ** 3);
+    const base = Math.floor(pos);
+    if (base !== slot.lastFace) {
+      if (slot.lastFace >= 0) sfx.play('tick');
+      slot.lastFace = base;
+    }
+    const spacing = slot.icon * 1.12;
+    slot.faces.forEach((image, j) => {
+      const k = base - 1 + j;
+      if (k < 0 || k > last) {
+        image.setVisible(false);
+        return;
+      }
+      this.placeFace(slot, image, faces[k], slot.y + (pos - k) * spacing, spacing);
+    });
+  }
+
+  /** Puts one face at height cy, cut off where it leaves the window, fading toward the window's edges. */
+  private placeFace(slot: CardSlot, image: Phaser.GameObjects.Image, key: string, cy: number, spacing: number): void {
+    const size = slot.icon;
+    image.setTexture(key);
+    const fw = image.frame.width;
+    const fh = image.frame.height;
+    const scaleY = size / fh;
+    image.setScale(size / fw, scaleY).setPosition(slot.x, cy);
+    const top = cy - size / 2;
+    const visibleTop = Math.max(top, slot.winTop);
+    const visibleBottom = Math.min(top + size, slot.winBottom);
+    if (visibleBottom <= visibleTop) {
+      image.setVisible(false);
+      return;
+    }
+    image.setCrop(0, (visibleTop - top) / scaleY, fw, (visibleBottom - visibleTop) / scaleY);
+    image.setVisible(true).setAlpha(Math.max(0.3, 1 - Math.abs(cy - slot.y) / (spacing * 1.6)));
+  }
+
+  /** A card stops: the window goes, the real card appears with a flash and a little pop. */
+  private land(slot: CardSlot, sound: boolean): void {
+    const spin = this.spin;
+    if (!spin || spin.landed[slot.index]) return;
+    spin.landed[slot.index] = true;
+    for (const object of slot.reel) object.destroy();
+    slot.reel = [];
+    slot.faces = [];
+    slot.bg.setStrokeStyle(3, describeChoice(slot.choice).edge);
+    this.cardContent(slot, true);
+    if (sound) sfx.play('cardStop');
+  }
+
+  private finishSpin(): void {
+    this.spin = null;
+    this.revealedAt = this.scene.time.now;
+    this.choiceHint?.setText(t('choice.hint'));
+  }
+
+  /** The faces a card rolls through: random icons from everything this character could be offered, ending on the real choice. */
+  private reelFaces(world: World, choice: Choice, count: number): string[] {
+    const p = world.player;
+    const pool = [
+      ...[p.basic.id, ...CLASSES[p.classId].skills.map((s) => s.id)].map(skillIconKey),
+      ...PASSIVE_IDS.map((id) => this.pixelFace(passiveIconKey(id), PASSIVE_EDGE)),
+      this.pixelFace(itemIconKey('potion'), HEAL_EDGE),
+    ];
+    const final = this.faceKey(choice);
+    const faces: string[] = [];
+    for (let i = 0; i < count; i++) {
+      let key = pool[Math.floor(Math.random() * pool.length)];
+      // No face twice in a row, and the one just before the end is never the answer, so the landing reads clearly.
+      for (let tries = 0; tries < 8 && (key === faces[faces.length - 1] || (i === count - 1 && key === final)); tries++) {
+        key = pool[Math.floor(Math.random() * pool.length)];
+      }
+      faces.push(key);
+    }
+    faces.push(final);
+    return faces;
+  }
+
+  private faceKey(choice: Choice): string {
+    if (choice.kind === 'skill') return skillIconKey(choice.id);
+    if (choice.kind === 'passive') return this.pixelFace(passiveIconKey(choice.id), PASSIVE_EDGE);
+    return this.pixelFace(itemIconKey('potion'), HEAL_EDGE);
+  }
+
+  /**
+   * A pixel icon framed like the card icons, baked into one texture so it can roll and be cut off by the reel window.
+   * Made once per icon and kept.
+   */
+  private pixelFace(iconKey: string, edge: number): string {
+    const key = `face-${iconKey}`;
+    const textures = this.scene.textures;
+    if (textures.exists(key)) return key;
+    const canvas = textures.createCanvas(key, FACE_PX, FACE_PX);
+    if (!canvas) return iconKey;
+    const ctx = canvas.getContext();
+    const radius = Math.round(FACE_PX * 0.16);
+    ctx.beginPath();
+    ctx.moveTo(radius, 1);
+    ctx.arcTo(FACE_PX - 1, 1, FACE_PX - 1, FACE_PX - 1, radius);
+    ctx.arcTo(FACE_PX - 1, FACE_PX - 1, 1, FACE_PX - 1, radius);
+    ctx.arcTo(1, FACE_PX - 1, 1, 1, radius);
+    ctx.arcTo(1, 1, FACE_PX - 1, 1, radius);
+    ctx.closePath();
+    ctx.fillStyle = cssColor(COLOR.barBack);
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = cssColor(edge);
+    ctx.stroke();
+    if (textures.exists(iconKey)) {
+      const source = textures.get(iconKey).getSourceImage() as CanvasImageSource;
+      const scale = Math.floor((FACE_PX - 12) / PIXEL_ICON_SIZE);
+      const size = PIXEL_ICON_SIZE * scale;
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(source, Math.round((FACE_PX - size) / 2), Math.round((FACE_PX - size) / 2), size, size);
+    }
+    canvas.refresh();
+    return key;
+  }
+
+  /** The card's icon, number, name, tag and description. With `pop` (it just landed) they fade in under a white flash. */
+  private cardContent(slot: CardSlot, pop: boolean): void {
+    const { choice, index, x, y, w, h, tall } = slot;
+    const info = describeChoice(choice);
+    const before = this.overlay.length;
     const pad = 12;
     const titleSize = this.fontSize(0.038, 16, 24);
     const descSize = this.fontSize(0.028, 13, 17);
     let textLeft = x - w / 2 + pad;
     let cursorY = y - h / 2 + pad;
 
-    // Skill cards show the skill's icon: on top in tall cards, on the left in wide ones.
-    if (choice.kind === 'skill') {
-      const icon = Math.round(tall ? Math.min(72, h * 0.3) : Math.min(72, h - pad * 2));
-      const image = this.track(this.scene.add.image(0, 0, skillIconKey(choice.id))).setDisplaySize(icon, icon).setDepth(DEPTH.overlay + 2);
-      if (tall) {
-        image.setPosition(x, cursorY + icon / 2);
-        cursorY += icon + 6;
-      } else {
-        image.setPosition(textLeft + icon / 2, y);
-        textLeft += icon + pad;
-      }
+    // Every card shows an icon: on top in tall cards, on the left in wide ones.
+    const box = Math.round(tall ? Math.min(72, h * 0.3) : Math.min(72, h - pad * 2));
+    if (tall) {
+      this.choiceIcon(choice, info.edge, x, cursorY + box / 2, box);
+      cursorY += box + 6;
+    } else {
+      this.choiceIcon(choice, info.edge, textLeft + box / 2, y, box);
+      textLeft += box + pad;
     }
 
     this.overlayText(x + w / 2 - 8, y - h / 2 + 6, String(index + 1), descSize, COLOR.muted).setOrigin(1, 0);
@@ -401,6 +702,36 @@ export class RunHud {
       originX,
       0,
     );
+    if (!pop) return;
+    const made = this.overlay.slice(before) as unknown as Phaser.GameObjects.Components.Alpha[];
+    for (const object of made) object.setAlpha(0);
+    this.scene.tweens.add({ targets: made, alpha: 1, duration: 140 });
+    slot.bg.setScale(1.06);
+    this.scene.tweens.add({ targets: slot.bg, scale: 1, duration: 220, ease: 'Back.easeOut' });
+    const flash = this.track(this.scene.add.rectangle(x, y, w, h, 0xffffff, 0.55)).setDepth(DEPTH.overlay + 5);
+    this.scene.tweens.add({ targets: flash, alpha: 0, duration: 260, onComplete: () => flash.destroy() });
+  }
+
+  /** Draws a choice's icon centered on (x, y) in a box-px square. */
+  private choiceIcon(choice: Choice, edge: number, x: number, y: number, box: number): void {
+    if (choice.kind === 'skill') {
+      this.track(this.scene.add.image(x, y, skillIconKey(choice.id))).setDisplaySize(box, box).setDepth(DEPTH.overlay + 2);
+      return;
+    }
+    // Pixel icons have no frame of their own: give them one like the painted skill icons, and scale by whole pixels.
+    const left = Math.round(x - box / 2);
+    const top = Math.round(y - box / 2);
+    const radius = Math.round(box * 0.16);
+    this.track(this.scene.add.graphics())
+      .setDepth(DEPTH.overlay + 2)
+      .fillStyle(COLOR.barBack, 1)
+      .fillRoundedRect(left, top, box, box, radius)
+      .lineStyle(2, edge, 1)
+      .strokeRoundedRect(left + 1, top + 1, box - 2, box - 2, radius);
+    const key = choice.kind === 'passive' ? passiveIconKey(choice.id) : itemIconKey('potion');
+    const scale = Math.max(1, Math.floor((box - 8) / PIXEL_ICON_SIZE));
+    const half = Math.floor(box / 2);
+    this.track(this.scene.add.image(left + half, top + half, key)).setScale(scale).setDepth(DEPTH.overlay + 3);
   }
 
   private buildPause(world: World): void {
@@ -481,9 +812,9 @@ export class RunHud {
     this.killsText.setX(x - size / 2 - 10);
   }
 
-  private dim(alpha: number): void {
+  private dim(alpha: number): Phaser.GameObjects.Rectangle {
     // Interactive so taps on the dimmed area don't reach the game below.
-    this.track(this.scene.add.rectangle(this.width / 2, this.height / 2, this.width, this.height, 0x0c0a12, alpha))
+    return this.track(this.scene.add.rectangle(this.width / 2, this.height / 2, this.width, this.height, 0x0c0a12, alpha))
       .setDepth(DEPTH.overlay)
       .setInteractive();
   }
@@ -557,11 +888,30 @@ function describeChoice(choice: Choice): ChoiceInfo {
         tag: choice.level === 1 ? t('choice.new') : t('choice.level', { n: choice.level }),
         tagColor: choice.level === 1 ? COLOR.accent : '#8fe3a0',
         desc: t(passiveDescKey(choice.id), { v: passiveValue(choice.id) }),
-        edge: 0x7cc7ff,
+        edge: PASSIVE_EDGE,
       };
-    case 'heal':
-      return { title: t('choice.heal.name'), tag: '', tagColor: COLOR.muted, desc: t('choice.heal.desc'), edge: 0x5ad16a };
+    case 'potion':
+      return {
+        title: t('choice.potion.name'),
+        tag: '',
+        tagColor: COLOR.muted,
+        desc: t('choice.potion.desc', { n: Math.round(POTION.heal * 100) }),
+        edge: HEAL_EDGE,
+      };
   }
+}
+
+/** Edge colors of passive and potion cards (also used for their reel faces). */
+const PASSIVE_EDGE = 0x7cc7ff;
+const HEAL_EDGE = 0x5ad16a;
+
+/** When card `index` lands, in seconds after the cards appear. */
+function landTime(index: number): number {
+  return SPIN_LAND[Math.min(index, SPIN_LAND.length - 1)] + Math.max(0, index - (SPIN_LAND.length - 1)) * 0.2;
+}
+
+function cssColor(color: number): string {
+  return `#${color.toString(16).padStart(6, '0')}`;
 }
 
 function passiveValue(id: PassiveId): string {

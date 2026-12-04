@@ -111,6 +111,7 @@ function fireArc(world: World, cast: Cast): void {
         world.damageEnemy(e, cast.damage, p.x, p.y, cast.def.knockback ?? 0);
       }
     });
+    world.hitPropsArc(p.x, p.y, cast.radius, angle, spread);
     world.addEffect({ kind: 'arc', skill: cast.def.id, x: p.x, y: p.y, angle, spread, radius: cast.radius, life: 0.18, maxLife: 0.18 });
   }
 }
@@ -122,6 +123,7 @@ function fireNova(world: World, cast: Cast): void {
     world.damageEnemy(e, cast.damage, p.x, p.y, cast.def.knockback ?? 0);
     if (stun > 0) e.stunTime = Math.max(e.stunTime, stun * (e.def.boss ? BOSS_STUN_SHARE : 1));
   });
+  world.hitPropsCircle(p.x, p.y, cast.radius);
   world.addEffect({ kind: 'ring', skill: cast.def.id, x: p.x, y: p.y, radius: cast.radius, life: 0.25, maxLife: 0.25 });
   if (stun > 0) {
     world.emit({ type: 'shake', strength: 0.005, duration: 140 });
@@ -171,6 +173,7 @@ function fireAura(world: World, cast: Cast): void {
     e.slow = Math.max(e.slow, slow);
     e.slowTime = Math.max(e.slowTime, 0.6);
   });
+  world.hitPropsCircle(p.x, p.y, cast.radius);
 }
 
 function fireChain(world: World, cast: Cast): boolean {
@@ -261,7 +264,8 @@ function fireBlink(world: World, cast: Cast): void {
     e.slow = Math.max(e.slow, slow);
     e.slowTime = Math.max(e.slowTime, 2);
   });
-  world.addEffect({ kind: 'blast', x: fromX, y: fromY, radius: cast.radius, color: 'frost', life: 0.35, maxLife: 0.35 });
+  world.hitPropsCircle(fromX, fromY, cast.radius);
+  world.addEffect({ kind: 'blast', x: fromX, y: fromY, radius: cast.radius, color: 'frost', skill: 'blink', life: 0.35, maxLife: 0.35 });
   const distance = cast.def.distance ?? 160;
   p.x = p.prevX = fromX + p.faceX * distance;
   p.y = p.prevY = fromY + p.faceY * distance;
@@ -281,7 +285,8 @@ export function updateStrikes(world: World): void {
     world.forEachEnemyNear(strike.x, strike.y, strike.radius, (e) =>
       world.damageEnemy(e, strike.damage, strike.x, strike.y, strike.knockback),
     );
-    world.addEffect({ kind: 'blast', x: strike.x, y: strike.y, radius: strike.radius, color: 'fire', life: 0.3, maxLife: 0.3 });
+    world.hitPropsCircle(strike.x, strike.y, strike.radius);
+    world.addEffect({ kind: 'blast', x: strike.x, y: strike.y, radius: strike.radius, color: 'fire', skill: 'meteor', life: 0.3, maxLife: 0.3 });
     world.emit({ type: 'shake', strength: 0.004, duration: 120 });
     world.emit({ type: 'impact', big: false });
   }

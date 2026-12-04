@@ -12,7 +12,7 @@ const VIEW_PRESETS = [
   { id: 'far', size: 760 },
 ] as const;
 
-/** Settings: language, sound, skill mode, camera distance, and the signed-in name. */
+/** Settings: language, sound, skill mode, level-up cards, camera distance, and the signed-in name. */
 export function settingsDialog(menu: MenuApi, close: () => void): HTMLElement {
   const onKey = (e: KeyboardEvent) => {
     if (e.key === 'Escape') done();
@@ -77,6 +77,11 @@ export function settingsDialog(menu: MenuApi, close: () => void): HTMLElement {
         t('menu.set.skills'),
         t('menu.set.skillsNote'),
         segmented<'auto' | 'manual'>([{ id: 'auto', label: t('skillbar.auto') }, { id: 'manual', label: t('skillbar.manual') }], () => (loadSettings().autoCast ? 'auto' : 'manual'), (id) => saveSettings({ autoCast: id === 'auto' })),
+      ),
+      row(
+        t('menu.set.cards'),
+        t('menu.set.cardsNote'),
+        segmented<'spin' | 'instant'>([{ id: 'spin', label: t('menu.set.cards.spin') }, { id: 'instant', label: t('menu.set.cards.instant') }], () => (loadSettings().spinCards ? 'spin' : 'instant'), (id) => saveSettings({ spinCards: id === 'spin' })),
       ),
       row(
         t('menu.set.camera'),

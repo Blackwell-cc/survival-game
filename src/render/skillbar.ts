@@ -1,22 +1,39 @@
 import type Phaser from 'phaser';
-import { SKILLS } from '../data/skills';
+import { POTION } from '../data/items';
+import { MAX_SKILL_LEVEL, SKILLS } from '../data/skills';
 import { t } from '../i18n';
 import { SLOT_LEVELS } from '../sim/progression';
 import type { OwnedSkill } from '../sim/types';
 import type { World } from '../sim/world';
-import { skillIconKey } from './assets';
+import { itemIconKey, skillIconKey } from './assets';
 import { COLOR, textStyle } from './ui';
 
 export interface SkillBarActions {
   cast(slot: number): void;
   toggleAuto(): void;
   autoCast(): boolean;
+  /** Drink a potion (the potion slot, or Q). */
+  drink(): void;
 }
 
 const SLOTS = 4;
 /** Seconds of white flash when a skill becomes ready. */
 const FLASH_TIME = 0.35;
-const EDGE = { idle: 0x5a4a8a, ready: 0xffd166, locked: 0x3a3152 };
+const EDGE = { idle: 0x5a4a8a, ready: 0xffd166, locked: 0x3a3152, potion: 0x5ad16a };
+/** The potion slot glows, asking to be pressed, when HP is below this share and a bottle is ready. */
+const POTION_HINT_HP = 0.5;
+
+/** The potion slot: icon, bottles left, cooldown. */
+interface PotionSlot {
+  x: number;
+  y: number;
+  size: number;
+  icon: Phaser.GameObjects.Image;
+  count: Phaser.GameObjects.Text;
+  seconds: Phaser.GameObjects.Text;
+  wasReady: boolean;
+  flash: number;
+}
 
 interface Slot {
   /** Center and size on screen. */
@@ -35,16 +52,17 @@ interface Slot {
 
 /**
  * The skill bar at the bottom of the screen (docs/02-classes.md, "แถบสกิล"): the basic attack (small),
- * four skill slots that open with the in-run level, and the auto/manual switch. Each slot shows the
+ * four skill slots that open with the in-run level, the potion slot (Q) and the auto/manual switch. Each slot shows the
  * skill icon, a dark sweep for the cooldown with the seconds left, a flash when ready, the key 1–4 and
  * five level dots. On a phone held upright the slots become a bigger 2×2 block at the bottom right,
- * next to the thumb, while the left side stays free for the joystick.
+ * next to the thumb (the potion left of its top row), while the left side stays free for the joystick.
  */
 export class SkillBar {
   private back: Phaser.GameObjects.Graphics;
   private front: Phaser.GameObjects.Graphics;
   private basic: Slot | null = null;
   private slots: Slot[] = [];
+  private potion: PotionSlot | null = null;
   private toggle: Phaser.GameObjects.Rectangle | null = null;
   private toggleText: Phaser.GameObjects.Text | null = null;
   private objects: Phaser.GameObjects.GameObject[] = [];
@@ -74,6 +92,8 @@ export class SkillBar {
     let size: number;
     const centers: [number, number][] = [];
     let basicAt: [number, number];
+    let potionAt: [number, number];
+    let potionSize: number;
     let toggleAt: [number, number];
     let toggleW: number;
     if (cluster) {
@@ -84,6 +104,9 @@ export class SkillBar {
       const bottom = height - pad - size / 2;
       centers.push([right - size - gap, bottom - size - gap], [right, bottom - size - gap], [right - size - gap, bottom], [right, bottom]);
       basicAt = [right - size * 2 - gap * 2 + size * 0.14, bottom + size * 0.14];
+      // The potion sits left of the top row, above the basic attack.
+      potionSize = Math.round(size * 0.8);
+      potionAt = [right - size * 1.9 - gap * 2, bottom - size - gap];
       toggleW = size * 2 + gap;
       toggleAt = [right - (size + gap) / 2, bottom - size * 2 - gap * 2 + size * 0.1];
       this.top = toggleAt[1] - size * 0.3;
@@ -92,7 +115,8 @@ export class SkillBar {
       const gap = Math.round(size * 0.14);
       const basicSize = Math.round(size * 0.72);
       toggleW = Math.round(size * 1.9);
-      const total = basicSize + gap * 2 + SLOTS * size + (SLOTS - 1) * gap + gap * 2 + toggleW;
+      potionSize = size;
+      const total = basicSize + gap * 2 + SLOTS * size + (SLOTS - 1) * gap + gap * 2 + potionSize + gap * 2 + toggleW;
       let x = width / 2 - total / 2;
       const y = height - pad - size / 2;
       basicAt = [x + basicSize / 2, y + (size - basicSize) / 2];
@@ -102,12 +126,15 @@ export class SkillBar {
         x += size + gap;
       }
       x += gap;
+      potionAt = [x + potionSize / 2, y];
+      x += potionSize + gap * 2;
       toggleAt = [x + toggleW / 2, y];
       this.top = y - size / 2;
     }
 
     this.slots = centers.map(([x, y], i) => this.makeSlot(x, y, size, i));
     this.basic = this.makeSlot(basicAt[0], basicAt[1], Math.round(size * 0.72), -1);
+    this.potion = this.makePotion(potionAt[0], potionAt[1], potionSize, !cluster);
 
     const toggleH = cluster ? Math.round(size * 0.5) : Math.round(size * 0.8);
     const toggleSize = Math.max(12, Math.round(toggleH * (cluster ? 0.42 : 0.3)));
@@ -178,13 +205,20 @@ export class SkillBar {
       }
       // Manual mode: a ready skill glows gold, asking to be pressed.
       if (manualSlot && ready) front.lineStyle(3, EDGE.ready, pulse).strokeRoundedRect(x - half - 1, y - half - 1, size + 2, size + 2, size * 0.18);
-      // Five level dots along the bottom edge.
+      // Max form: a gold frame with a spark running around it.
+      const maxed = skill.level >= MAX_SKILL_LEVEL;
+      if (maxed) {
+        front.lineStyle(2, 0xffb347, 0.75 + 0.25 * pulse).strokeRoundedRect(x - half + 1, y - half + 1, size - 2, size - 2, size * 0.15);
+        const [sx, sy] = squareEdgePoint(x, y, half - 1, (this.scene.time.now / 1400) % 1);
+        front.fillStyle(0xffffff, 0.95).fillCircle(sx, sy, Math.max(1.5, size * 0.035));
+      }
+      // Five level dots along the bottom edge (all orange once maxed).
       const dot = Math.max(2, size * 0.045);
       for (let k = 0; k < 5; k++) {
         const dx = x + (k - 2) * dot * 3;
         const dy = y + half - dot * 2.2;
         front.fillStyle(0x0c0a12, 0.85).fillCircle(dx, dy, dot + 1);
-        front.fillStyle(k < skill.level ? 0xffd166 : 0x4a4060, 1).fillCircle(dx, dy, dot);
+        front.fillStyle(maxed ? 0xff9a3d : k < skill.level ? 0xffd166 : 0x4a4060, 1).fillCircle(dx, dy, dot);
       }
     };
 
@@ -196,6 +230,64 @@ export class SkillBar {
       const aura = !!skill && SKILLS[skill.id].kind === 'aura';
       draw(slot, skill, locked, SLOT_LEVELS[i] ?? 0, !auto && !aura, !aura);
     });
+    if (this.potion) this.drawPotion(this.potion, world, pulse, dt);
+  }
+
+  private drawPotion(slot: PotionSlot, world: World, pulse: number, dt: number): void {
+    const p = world.player;
+    const { x, y, size } = slot;
+    const half = size / 2;
+    const back = this.back;
+    const front = this.front;
+    const empty = p.potions <= 0;
+    back.fillStyle(empty ? 0x16121f : COLOR.barBack, empty ? 0.75 : 0.85).fillRoundedRect(x - half, y - half, size, size, size * 0.16);
+    slot.icon.setAlpha(empty ? 0.35 : 1);
+    slot.count.setText(`×${p.potions}`).setColor(empty ? COLOR.muted : COLOR.text);
+
+    const cooling = p.potionTimer > 0;
+    const ready = !empty && !cooling;
+    if (ready && !slot.wasReady) slot.flash = FLASH_TIME;
+    slot.wasReady = ready;
+    if (cooling) {
+      const share = Math.min(1, p.potionTimer / POTION.cooldown);
+      front.fillStyle(0x0c0a12, 0.62).fillPoints(squareSweep(x, y, half - 2, share) as Phaser.Math.Vector2[], true);
+    }
+    slot.seconds.setVisible(cooling && p.potionTimer >= 1).setText(String(Math.ceil(p.potionTimer)));
+    if (slot.flash > 0) {
+      front.fillStyle(0xffffff, (slot.flash / FLASH_TIME) * 0.55).fillRoundedRect(x - half + 2, y - half + 2, size - 4, size - 4, size * 0.14);
+      slot.flash = Math.max(0, slot.flash - dt);
+    }
+    front.lineStyle(2, empty ? EDGE.locked : EDGE.potion, 0.9).strokeRoundedRect(x - half, y - half, size, size, size * 0.16);
+    // Low on HP with a bottle ready: the slot glows green, asking to be pressed.
+    if (ready && p.hp < p.maxHp * POTION_HINT_HP) {
+      front.lineStyle(3, EDGE.potion, pulse).strokeRoundedRect(x - half - 2, y - half - 2, size + 4, size + 4, size * 0.18);
+    }
+  }
+
+  private makePotion(x: number, y: number, size: number, showKey: boolean): PotionSlot {
+    const icon = this.keep(this.scene.add.image(x, y - size * 0.04, itemIconKey('potion'))).setDepth(this.depth + 1);
+    icon.setDisplaySize(size * 0.72, size * 0.72);
+    const small = Math.max(10, Math.round(size * 0.22));
+    const count = this.keep(
+      this.scene.add.text(x + size / 2 - 3, y + size / 2 - 1, '', textStyle(Math.max(11, Math.round(size * 0.26)), COLOR.text, '600', { stroke: '#0c0a12', strokeThickness: 3 })),
+    )
+      .setOrigin(1, 1)
+      .setDepth(this.depth + 3);
+    const secondsSize = Math.max(13, Math.round(size * 0.36));
+    const seconds = this.keep(
+      this.scene.add.text(x, y, '', textStyle(secondsSize, COLOR.text, '600', { stroke: '#0c0a12', strokeThickness: 4 })),
+    )
+      .setOrigin(0.5)
+      .setDepth(this.depth + 3)
+      .setVisible(false);
+    if (showKey) {
+      this.keep(
+        this.scene.add.text(x - size / 2 + 4, y - size / 2 + 2, t('skillbar.potionKey'), textStyle(small, COLOR.text, '600', { stroke: '#0c0a12', strokeThickness: 3 })),
+      ).setDepth(this.depth + 3);
+    }
+    const hit = this.keep(this.scene.add.rectangle(x, y, size, size, 0x000000, 0.001)).setDepth(this.depth + 4);
+    hit.setInteractive({ useHandCursor: true }).on('pointerdown', () => this.actions.drink());
+    return { x, y, size, icon, count, seconds, wasReady: false, flash: 0 };
   }
 
   private makeSlot(x: number, y: number, size: number, index: number): Slot {
@@ -262,4 +354,14 @@ function drawLock(g: Phaser.GameObjects.Graphics, x: number, y: number, size: nu
   g.strokePath();
   g.fillStyle(0x9d93b8, 1).fillRoundedRect(x - size * 0.55, y - size * 0.15, size * 1.1, size * 0.8, size * 0.12);
   g.fillStyle(0x16121f, 1).fillCircle(x, y + size * 0.2, size * 0.12);
+}
+
+/** A point on a square's edge, `share` (0–1) of the way round clockwise from the top-left corner. */
+function squareEdgePoint(cx: number, cy: number, half: number, share: number): [number, number] {
+  const side = share * 4;
+  const f = side % 1;
+  if (side < 1) return [cx - half + 2 * half * f, cy - half];
+  if (side < 2) return [cx + half, cy - half + 2 * half * f];
+  if (side < 3) return [cx + half - 2 * half * f, cy + half];
+  return [cx - half, cy + half - 2 * half * f];
 }

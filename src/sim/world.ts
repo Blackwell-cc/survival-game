@@ -1,15 +1,17 @@
 import { ATK_PER_CHAR_LEVEL, CLASSES, CRIT_MULTIPLIER, HP_PER_CHAR_LEVEL, unlockedSkills, type ClassId } from '../data/classes';
+import { BIG_GEM_LEVELS, BOMB, BREAD_HEAL, CHEST, CHEST_LOOT, CRATE, CRATE_LOOT, POTION, type ChestKind, type ItemId } from '../data/items';
 import { ELITE, MONSTERS, type MonsterId } from '../data/monsters';
 import { PASSIVES, type PassiveId } from '../data/passives';
-import { SKILLS, skillStats } from '../data/skills';
+import { MAX_SKILL_LEVEL, SKILLS, skillStats, type SkillId } from '../data/skills';
 import { monsterArrivals, swarmAt, type StageDef, type StageEvent } from '../data/stages';
 import { createBossBrain, updateBoss, type BossBrain } from './boss';
 import { DT } from './constants';
 import { SpatialGrid } from './grid';
-import { rollChoices, slotsAt, xpToNext } from './progression';
+import { MAX_CHAR_LEVEL } from './charLevel';
+import { SLOT_LEVELS, rollChoices, slotsAt, xpToNext } from './progression';
 import { Rng } from './rng';
 import { RETRY, fireSkill, updateStrikes } from './skills';
-import type { Choice, Effect, Enemy, Hazard, OwnedSkill, Phase, Pickup, PickupKind, Player, Projectile, SimEvent, Strike } from './types';
+import type { Choice, Effect, Enemy, Hazard, OwnedSkill, Phase, Pickup, PickupKind, Player, Projectile, Prop, SimEvent, Strike } from './types';
 
 const PLAYER_RADIUS = 13;
 const BASE_PICKUP_RADIUS = 44;
@@ -24,6 +26,12 @@ const HEART_HEAL = 30;
 /** Largest monster body; grid searches widen by this so big monsters are never missed. */
 const MAX_ENEMY_RADIUS = 52;
 const WIN_DELAY = 2;
+/** Chests are this big (for drawing and for the hero to touch). */
+const CHEST_RADIUS = 18;
+/** New crates keep at least this far from other props. */
+const PROP_SPACING = 48;
+/** Highest in-run level the admin panel can set. */
+const ADMIN_MAX_LEVEL = 99;
 
 export interface WorldOptions {
   stage: StageDef;
@@ -58,6 +66,8 @@ export class World {
   readonly pickups: Pickup[] = [];
   readonly hazards: Hazard[] = [];
   readonly strikes: Strike[] = [];
+  /** Chests and breakable crates/barrels on the field. */
+  readonly props: Prop[] = [];
   effects: Effect[] = [];
   time = 0;
   phase: Phase = 'playing';
@@ -70,6 +80,8 @@ export class World {
   readonly input = { x: 0, y: 0 };
   /** true: slot skills fire on their own. false: they wait for requestCast (keys 1–4 / skill buttons). */
   autoCast = true;
+  /** Admin panel (testing only): no damage reaches the hero. */
+  godMode = false;
   /** Manual presses waiting for their skill: a press just before the cooldown ends still counts. */
   private castQueue: { slot: number; wait: number }[] = [];
 
@@ -89,6 +101,10 @@ export class World {
   private winTimer = -1;
   private pendingLevels: number[] = [];
   private puddleCarry = 0;
+  private nextPropId = 1;
+  private propsPlaced = false;
+  private nextWoodChest = CHEST.firstWood;
+  private nextCrate = CRATE.every;
 
   constructor(options: WorldOptions) {
     this.stage = options.stage;
@@ -109,6 +125,7 @@ export class World {
       slots: slotsAt(1),
       skillSet: unlockedSkills(options.classId, charLevel),
       passives: [],
+      potions: POTION.start, potionTimer: 0,
     };
     this.recomputeStats();
   }
@@ -131,6 +148,7 @@ export class World {
     this.updateHazards();
     this.touchPlayer();
     this.updatePickups();
+    this.updateProps();
     this.updateTimers();
     this.removeDead();
     this.checkEnd();
@@ -172,6 +190,8 @@ export class World {
     }
     while (this.nextSwarm < this.stage.swarms.length && this.stage.swarms[this.nextSwarm].from < seconds) this.nextSwarm++;
     while (this.nextArrival < this.arrivals.length && this.arrivals[this.nextArrival].at < seconds) this.nextArrival++;
+    while (this.nextWoodChest < seconds) this.nextWoodChest += CHEST.woodEvery;
+    this.nextCrate = Math.max(this.nextCrate, seconds + CRATE.every);
   }
 
   /** Testing shortcut: level up at once, taking random choices. */
@@ -181,6 +201,116 @@ export class World {
       if (this.phase === 'playing') this.openChoice();
       while (this.phase === 'choosing') this.choose(this.rng.int(this.choices.length));
     }
+  }
+
+  // ---------------------------------------------------------------- admin panel (testing only)
+  // Shortcuts for trying systems without playing a whole run. Normal play never calls these.
+
+  /** Sets the in-run level at once, without level-up cards. Skill slots open as if the levels were earned. */
+  adminSetLevel(level: number): void {
+    const p = this.player;
+    p.level = clamp(Math.floor(level), 1, ADMIN_MAX_LEVEL);
+    p.xp = 0;
+    p.xpNext = xpToNext(p.level);
+    p.slots = Math.max(slotsAt(p.level), p.skills.length);
+    this.pendingLevels = [];
+  }
+
+  /** One real level-up, so the normal level-up cards open. */
+  adminLevelUpWithCards(): void {
+    this.gainXp(this.player.xpNext - this.player.xp);
+    if (this.phase === 'playing') this.openChoice();
+  }
+
+  /**
+   * Gives, levels or removes (level 0) a class skill; the basic attack stays at level 1 or more.
+   * Returns false when the skill is new and all four slots are taken.
+   */
+  adminSetSkill(id: SkillId, level: number): boolean {
+    const p = this.player;
+    const lv = clamp(Math.floor(level), 0, MAX_SKILL_LEVEL);
+    if (p.basic.id === id) {
+      p.basic.level = Math.max(1, lv);
+      return true;
+    }
+    const index = p.skills.findIndex((s) => s.id === id);
+    if (index >= 0) {
+      if (lv > 0) p.skills[index].level = lv;
+      else {
+        p.skills.splice(index, 1);
+        this.castQueue = [];
+      }
+      return true;
+    }
+    if (lv === 0) return true;
+    if (p.skills.length >= SLOT_LEVELS.length) return false;
+    p.slots = Math.max(p.slots, p.skills.length + 1);
+    p.skills.push({ id, level: lv, timer: 0.3, cooldown: 0 });
+    return true;
+  }
+
+  /** Gives, levels or removes (level 0) a passive. */
+  adminSetPassive(id: PassiveId, level: number): void {
+    const p = this.player;
+    const lv = clamp(Math.floor(level), 0, PASSIVES[id].maxLevel);
+    const index = p.passives.findIndex((s) => s.id === id);
+    if (index >= 0) {
+      if (lv > 0) p.passives[index].level = lv;
+      else p.passives.splice(index, 1);
+    } else if (lv > 0) {
+      p.passives.push({ id, level: lv });
+    }
+    this.recomputeStats();
+  }
+
+  /** Character level for this run only: changes stats and which class skills unlock. */
+  adminSetCharLevel(level: number): void {
+    const p = this.player;
+    p.charLevel = clamp(Math.floor(level), 1, MAX_CHAR_LEVEL);
+    p.skillSet = unlockedSkills(p.classId, p.charLevel);
+    this.recomputeStats();
+  }
+
+  /** Puts a chest just ahead of the hero. */
+  adminSpawnChest(kind: ChestKind): void {
+    const p = this.player;
+    const chest = this.addChest(kind, p.x + p.faceX * 90, p.y + p.faceY * 90);
+    if (kind === 'wood') this.emit({ type: 'chestSpawn', x: chest.x, y: chest.y });
+  }
+
+  /** Gives an item as if it came out of a chest. */
+  adminGiveItem(item: ItemId): void {
+    const p = this.player;
+    this.dropItem(item, p.x + p.faceX * 40, p.y + p.faceY * 40 - 8, true);
+  }
+
+  /** Puts a ring of crates and barrels around the hero. */
+  adminSpawnCrates(): void {
+    const p = this.player;
+    for (let k = 0; k < 6; k++) {
+      const angle = (k / 6) * Math.PI * 2;
+      const kind = k % 2 === 0 ? 'crate' : 'barrel';
+      this.props.push({ alive: true, id: this.nextPropId++, type: 'crate', kind, x: p.x + Math.cos(angle) * 110, y: p.y + Math.sin(angle) * 110, radius: CRATE.radius });
+    }
+  }
+
+  adminHeal(): void {
+    this.player.hp = this.player.maxHp;
+  }
+
+  /** Defeats every monster on the field except the boss; they drop their EXP as usual. */
+  adminKillAll(): void {
+    for (const e of this.enemies) if (e.alive && !e.def.boss) this.killEnemy(e);
+  }
+
+  /** Seconds when the next swarm starts, or null when none are left. */
+  adminNextSwarmAt(): number | null {
+    return this.stage.swarms[this.nextSwarm]?.from ?? null;
+  }
+
+  /** Jumps the clock forward (never back); stage events in between are skipped. */
+  adminJumpTo(seconds: number): void {
+    if (seconds > this.time) this.skipTo(seconds);
   }
 
   // ---------------------------------------------------------------- helpers used by skills and the boss
@@ -270,6 +400,7 @@ export class World {
 
   /** Takes damage from the shield first, then HP. Returns what reached HP. */
   private takeDamage(amount: number): number {
+    if (this.godMode) return 0;
     const p = this.player;
     if (p.shield > 0) {
       const soaked = Math.min(p.shield, amount);
@@ -362,6 +493,7 @@ export class World {
       dash.hitIds.push(e.id);
       this.damageEnemy(e, dash.damage, p.x - dash.vx, p.y - dash.vy, dash.knockback);
     });
+    this.hitPropsCircle(p.x, p.y, dash.radius);
     dash.time -= DT;
     if (dash.time <= 0) p.dash = null;
   }
@@ -588,6 +720,29 @@ export class World {
     else this.castQueue.push({ slot, wait: CAST_BUFFER });
   }
 
+  /** Drinks a potion (Q or the potion slot) if there is one, it is ready and the hero is hurt. Returns whether it did. */
+  usePotion(): boolean {
+    const p = this.player;
+    if (this.phase !== 'playing' || p.potions <= 0 || p.potionTimer > 0 || p.hp <= 0 || p.hp >= p.maxHp) return false;
+    p.potions--;
+    p.potionTimer = POTION.cooldown;
+    this.drinkPotion();
+    return true;
+  }
+
+  private drinkPotion(): void {
+    const p = this.player;
+    p.hp = Math.min(p.maxHp, p.hp + p.maxHp * POTION.heal);
+    this.emit({ type: 'potion' });
+  }
+
+  /** One more bottle; with a full bag it is drunk straight away instead of being lost. */
+  private gainPotion(): void {
+    const p = this.player;
+    if (p.potions < POTION.max) p.potions++;
+    else this.drinkPotion();
+  }
+
   private moveProjectiles(): void {
     for (const b of this.projectiles) {
       if (!b.alive) continue;
@@ -603,7 +758,7 @@ export class World {
         if (b.splash > 0) {
           b.alive = false;
           this.forEachEnemyNear(b.x, b.y, b.splash, (s) => this.damageEnemy(s, b.damage, b.x, b.y, b.knockback));
-          this.addEffect({ kind: 'blast', x: b.x, y: b.y, radius: b.splash, color: 'fire', life: 0.22, maxLife: 0.22 });
+          this.addEffect({ kind: 'blast', x: b.x, y: b.y, radius: b.splash, color: 'fire', skill: 'fireball', life: 0.22, maxLife: 0.22 });
           return;
         }
         b.hitIds.push(e.id);
@@ -611,6 +766,7 @@ export class World {
         b.pierce--;
         if (b.pierce < 0) b.alive = false;
       });
+      if (b.alive) this.hitPropsCircle(b.x, b.y, b.radius);
     }
   }
 
@@ -669,6 +825,7 @@ export class World {
   private updateTimers(): void {
     const p = this.player;
     if (p.invulnerable > 0) p.invulnerable -= DT;
+    if (p.potionTimer > 0) p.potionTimer = Math.max(0, p.potionTimer - DT);
     if (p.buffTime > 0) p.buffTime -= DT;
     if (p.shieldTime > 0) {
       p.shieldTime -= DT;
@@ -688,6 +845,7 @@ export class World {
     compact(this.projectiles);
     compact(this.pickups);
     compact(this.hazards);
+    compact(this.props);
   }
 
   private checkEnd(): void {
@@ -708,9 +866,10 @@ export class World {
     e.alive = false;
     this.kills++;
     this.enemyCount--;
-    this.emit({ type: 'kill', x: e.x, y: e.y, scale: e.scale * (e.def.boss ? 3 : 1) });
+    this.emit({ type: 'kill', x: e.x, y: e.y, scale: e.scale * (e.def.boss ? 3 : 1), monster: e.def.id });
     this.dropPickup('gem', e.x, e.y, e.xp);
-    if (e.elite || this.rng.chance(HEART_CHANCE)) this.dropPickup('heart', e.x + 12, e.y, HEART_HEAL);
+    if (e.elite && !e.def.boss) this.addChest('gold', e.x, e.y);
+    else if (this.rng.chance(HEART_CHANCE)) this.dropPickup('heart', e.x + 12, e.y, HEART_HEAL);
     const puddle = e.def.puddle;
     if (puddle) {
       this.hazards.push({ alive: true, x: e.x, y: e.y, radius: puddle.radius * e.scale, dps: puddle.dps, life: puddle.life, maxLife: puddle.life });
@@ -726,7 +885,7 @@ export class World {
       if (!e.alive) continue;
       e.alive = false;
       this.enemyCount--;
-      this.emit({ type: 'kill', x: e.x, y: e.y, scale: e.scale });
+      this.emit({ type: 'kill', x: e.x, y: e.y, scale: e.scale, monster: e.def.id });
     }
     for (const g of this.pickups) g.pulled = true;
   }
@@ -755,12 +914,169 @@ export class World {
 
   private collect(g: Pickup): void {
     const p = this.player;
-    if (g.kind === 'heart') p.hp = Math.min(p.maxHp, p.hp + g.value);
-    else {
-      this.xpCollected += g.value;
-      this.gainXp(g.value);
+    switch (g.kind) {
+      case 'gem':
+      case 'bigGem':
+        this.xpCollected += g.value;
+        this.gainXp(g.value);
+        break;
+      case 'heart':
+        p.hp = Math.min(p.maxHp, p.hp + g.value);
+        break;
+      case 'bread':
+        p.hp = Math.min(p.maxHp, p.hp + p.maxHp * BREAD_HEAL);
+        break;
+      case 'potion':
+        this.gainPotion();
+        break;
+      case 'magnet':
+        // Every gem on the field flies to the hero.
+        for (const o of this.pickups) {
+          if (!o.alive || o.pulled || o.kind !== 'gem') continue;
+          o.pulled = true;
+          o.pullSpeed = 150;
+        }
+        break;
+      case 'bomb':
+        this.bomb();
+        break;
     }
     this.emit({ type: 'pickup', kind: g.kind });
+  }
+
+  /** An item on the ground. `burst`: it pops out (of a chest) and flies straight to the hero. */
+  private dropItem(item: ItemId, x: number, y: number, burst: boolean): void {
+    const value = item === 'bigGem' ? Math.round(this.player.xpNext * BIG_GEM_LEVELS) : 0;
+    this.pickups.push({ alive: true, kind: item, value, x, y, prevX: x, prevY: y, pulled: burst || this.winTimer >= 0, pullSpeed: burst ? -170 : 0 });
+  }
+
+  /** The bomb: wipes out the normal monsters on screen, takes a share of elite and boss HP, and breaks crates. */
+  private bomb(): void {
+    const p = this.player;
+    const radius = this.spawnRadius;
+    this.forEachEnemyNear(p.x, p.y, radius, (e) => {
+      if (e.def.boss) this.hurtEnemyFlat(e, e.maxHp * BOMB.boss);
+      else if (e.elite) this.hurtEnemyFlat(e, e.maxHp * BOMB.elite);
+      else this.killEnemy(e);
+    });
+    this.hitPropsCircle(p.x, p.y, radius);
+    this.emit({ type: 'bomb', x: p.x, y: p.y, radius });
+    this.emit({ type: 'shake', strength: 0.012, duration: 380 });
+    this.emit({ type: 'impact', big: true });
+  }
+
+  /** Damage that ignores criticals and knockback (the bomb). */
+  private hurtEnemyFlat(e: Enemy, amount: number): void {
+    if (!e.alive) return;
+    e.hp -= amount;
+    e.flash = 0.12;
+    this.emit({ type: 'damage', x: e.x, y: e.y - e.radius * e.scale * 1.6 - e.z, amount, target: 'enemy' });
+    if (e.hp <= 0) this.killEnemy(e);
+  }
+
+  // ---------------------------------------------------------------- chests and crates
+
+  /** Breaks crates and barrels whose body touches the circle. Every damaging skill calls this. */
+  hitPropsCircle(x: number, y: number, radius: number): void {
+    for (const prop of this.props) {
+      if (!prop.alive || prop.type !== 'crate') continue;
+      const reach = radius + prop.radius;
+      if ((prop.x - x) ** 2 + (prop.y - y) ** 2 <= reach * reach) this.breakCrate(prop);
+    }
+  }
+
+  /** Breaks crates and barrels inside a swing (a slice of circle around x,y facing `angle`, `spread` wide). */
+  hitPropsArc(x: number, y: number, radius: number, angle: number, spread: number): void {
+    for (const prop of this.props) {
+      if (!prop.alive || prop.type !== 'crate') continue;
+      const dx = prop.x - x;
+      const dy = prop.y - y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > radius + prop.radius) continue;
+      const off = Math.abs(wrapAngle(Math.atan2(dy, dx) - angle));
+      if (dist < prop.radius + this.player.radius || off <= spread / 2 + prop.radius / Math.max(dist, 1)) this.breakCrate(prop);
+    }
+  }
+
+  private breakCrate(prop: Prop): void {
+    prop.alive = false;
+    const loot = pickWeighted(CRATE_LOOT, this.rng.next());
+    if (loot === 'gem') this.dropPickup('gem', prop.x, prop.y, CRATE.gemXp);
+    else if (loot === 'bread') this.dropItem('bread', prop.x, prop.y, false);
+    this.emit({ type: 'crateBreak', x: prop.x, y: prop.y, kind: prop.type === 'crate' ? prop.kind : 'crate' });
+  }
+
+  private addChest(kind: ChestKind, x: number, y: number): Prop {
+    const chest: Prop = { alive: true, id: this.nextPropId++, type: 'chest', kind, x, y, radius: CHEST_RADIUS };
+    this.props.push(chest);
+    return chest;
+  }
+
+  /** Opens a chest the hero touched: its items pop out and fly to the hero. */
+  private openChest(chest: Prop & { type: 'chest' }): void {
+    chest.alive = false;
+    const count = CHEST.items[chest.kind];
+    for (let k = 0; k < count; k++) {
+      const item = pickWeighted(CHEST_LOOT, this.rng.next());
+      const angle = -Math.PI / 2 + (k - (count - 1) / 2) * 0.9;
+      this.dropItem(item, chest.x + Math.cos(angle) * 10, chest.y - 8 + Math.sin(angle) * 10, true);
+    }
+    this.emit({ type: 'chestOpen', x: chest.x, y: chest.y, kind: chest.kind });
+  }
+
+  /** A spot `range` (times the spawn radius) away from the hero in a random direction, clear of other props. */
+  private propSpot(range: readonly [number, number]): { x: number; y: number } {
+    const p = this.player;
+    let spot = { x: p.x, y: p.y };
+    for (let tries = 0; tries < 6; tries++) {
+      const angle = this.rng.range(0, Math.PI * 2);
+      const dist = this.spawnRadius * this.rng.range(range[0], range[1]);
+      spot = { x: p.x + Math.cos(angle) * dist, y: p.y + Math.sin(angle) * dist };
+      if (!this.props.some((o) => o.alive && (o.x - spot.x) ** 2 + (o.y - spot.y) ** 2 < PROP_SPACING * PROP_SPACING)) break;
+    }
+    return spot;
+  }
+
+  private placeCrate(range: readonly [number, number]): void {
+    const { x, y } = this.propSpot(range);
+    const kind = this.rng.chance(0.5) ? 'crate' : 'barrel';
+    this.props.push({ alive: true, id: this.nextPropId++, type: 'crate', kind, x, y, radius: CRATE.radius });
+  }
+
+  /** Places the starting crates, brings new chests and crates over time, opens chests and breaks crates the hero touches. */
+  private updateProps(): void {
+    const p = this.player;
+    if (!this.propsPlaced) {
+      this.propsPlaced = true;
+      for (let i = 0; i < CRATE.start; i++) this.placeCrate(CRATE.startDistance);
+    }
+    if (this.winTimer < 0) {
+      if (this.time >= this.nextWoodChest) {
+        this.nextWoodChest += CHEST.woodEvery;
+        const waiting = this.props.filter((o) => o.alive && o.type === 'chest' && o.kind === 'wood').length;
+        if (waiting < CHEST.maxWood) {
+          const { x, y } = this.propSpot(CHEST.woodDistance);
+          this.addChest('wood', x, y);
+          this.emit({ type: 'chestSpawn', x, y });
+        }
+      }
+      if (this.time >= this.nextCrate) {
+        this.nextCrate = this.time + CRATE.every;
+        if (this.props.filter((o) => o.alive && o.type === 'crate').length < CRATE.max) this.placeCrate(CRATE.newDistance);
+      }
+    }
+    const forget = this.spawnRadius * CRATE.forgetDistance;
+    for (const prop of this.props) {
+      if (!prop.alive) continue;
+      const dist = Math.hypot(prop.x - p.x, prop.y - p.y);
+      if (prop.type === 'crate') {
+        // Any skill breaks crates; walking into one does too, so every class can open them (the mage's bolts only aim at monsters).
+        if (dist > forget) prop.alive = false;
+        else if (dist <= p.radius + prop.radius) this.breakCrate(prop);
+      } else if (dist <= p.radius + CHEST.reach) {
+        this.openChest(prop);
+      }
+    }
   }
 
   private gainXp(amount: number): void {
@@ -799,8 +1115,8 @@ export class World {
         this.recomputeStats();
         break;
       }
-      case 'heal':
-        p.hp = Math.min(p.maxHp, p.hp + p.maxHp * 0.3);
+      case 'potion':
+        this.gainPotion();
         break;
     }
   }
@@ -831,4 +1147,23 @@ function compact<T extends { alive: boolean }>(items: T[]): void {
   let write = 0;
   for (const item of items) if (item.alive) items[write++] = item;
   items.length = write;
+}
+
+/** Picks an entry by weight; `roll` is a random number in [0, 1). */
+function pickWeighted<T>(table: readonly { item: T; weight: number }[], roll: number): T {
+  const total = table.reduce((sum, entry) => sum + entry.weight, 0);
+  let left = roll * total;
+  for (const entry of table) {
+    left -= entry.weight;
+    if (left < 0) return entry.item;
+  }
+  return table[table.length - 1].item;
+}
+
+function wrapAngle(angle: number): number {
+  return Math.atan2(Math.sin(angle), Math.cos(angle));
+}
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, value));
 }

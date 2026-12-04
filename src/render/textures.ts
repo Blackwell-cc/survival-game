@@ -1,4 +1,4 @@
-import type Phaser from 'phaser';
+import Phaser from 'phaser';
 import { Rng } from '../sim/rng';
 import { makePixelTexture } from './pixelTexture';
 
@@ -135,17 +135,21 @@ function makeShadow(scene: Phaser.Scene): void {
   const texture = scene.textures.createCanvas(TEX.shadow, w, h);
   if (!texture) return;
   const ctx = texture.getContext();
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      const nx = (x + 0.5 - w / 2) / (w / 2);
-      const ny = (y + 0.5 - h / 2) / (h / 2);
-      if (nx * nx + ny * ny <= 1) {
-        ctx.fillStyle = 'rgba(0,0,0,0.3)';
-        ctx.fillRect(x, y, 1, 1);
-      }
-    }
-  }
+  // A soft oval that fades out at the edge, so characters sit on the grass instead of on a hard stamp.
+  ctx.save();
+  ctx.scale(1, h / w);
+  const c = w / 2;
+  const gradient = ctx.createRadialGradient(c, c, 0, c, c, c);
+  gradient.addColorStop(0, 'rgba(0,0,0,0.42)');
+  gradient.addColorStop(0.5, 'rgba(0,0,0,0.3)');
+  gradient.addColorStop(0.8, 'rgba(0,0,0,0.12)');
+  gradient.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, w, w);
+  ctx.restore();
   texture.refresh();
+  texture.setFilter(Phaser.Textures.FilterMode.LINEAR);
+  texture.setSmoothPixelArt(false);
 }
 
 /** A round, pixelated blob made of colour rings (outermost first). */

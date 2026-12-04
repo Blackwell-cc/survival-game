@@ -28,7 +28,17 @@ export type SoundId =
   | 'dash'
   | 'shield'
   | 'blink'
-  | 'alarm';
+  | 'alarm'
+  | 'crit'
+  | 'maxForm'
+  | 'tick'
+  | 'cardStop'
+  | 'chestSpawn'
+  | 'chest'
+  | 'crate'
+  | 'item'
+  | 'potion'
+  | 'denied';
 
 const MUTE_KEY = 'upclass.muted';
 const MASTER_VOLUME = 0.32;
@@ -46,6 +56,12 @@ const MIN_GAP: Partial<Record<SoundId, number>> = {
   bash: 90,
   hurt: 120,
   boom: 60,
+  crit: 60,
+  tick: 40,
+  cardStop: 60,
+  crate: 60,
+  item: 60,
+  denied: 200,
 };
 
 let context: AudioContext | null = null;
@@ -171,6 +187,51 @@ const RECIPES: Record<SoundId, Recipe> = {
     tone(c, { type: 'triangle', from: 660, to: 1320, duration: 0.3, volume: 0.05, start: 0.05 });
   },
   alarm: (c) => notes(c, [440, 330, 440, 330], 'square', 0.09, 0.08, 0.08),
+  /** A sharp "tink" on top of the hit sound when a critical lands. */
+  crit: (c) => {
+    tone(c, { type: 'square', from: 1300 * vary(), to: 1900, duration: 0.05, volume: 0.05 });
+    hiss(c, { filter: 'highpass', from: 3500, duration: 0.06, volume: 0.06 });
+  },
+  /** A skill reached its top level. */
+  maxForm: (c) => {
+    notes(c, [784, 988, 1175, 1568], 'triangle', 0.06, 0.12, 0.12);
+    tone(c, { type: 'square', from: 1568, to: 2093, duration: 0.5, volume: 0.05, start: 0.24 });
+    hiss(c, { filter: 'highpass', from: 4000, duration: 0.5, volume: 0.05, start: 0.2 });
+  },
+  /** A level-up card rolls past one face. */
+  tick: (c) => tone(c, { type: 'square', from: 1700 * vary(), to: 1300, duration: 0.025, volume: 0.035 }),
+  /** A level-up card lands. */
+  cardStop: (c) => {
+    tone(c, { type: 'sine', from: 330, to: 660, duration: 0.1, volume: 0.1 });
+    tone(c, { type: 'triangle', from: 990 * vary(), to: 990, duration: 0.14, volume: 0.05, start: 0.03 });
+    hiss(c, { filter: 'lowpass', from: 1400, to: 300, duration: 0.06, volume: 0.06 });
+  },
+  /** A wooden chest appeared somewhere: a bright little chime. */
+  chestSpawn: (c) => notes(c, [1047, 1319, 1568], 'triangle', 0.07, 0.08, 0.1),
+  /** A chest opens: a wooden thunk, then a rising sparkle. */
+  chest: (c) => {
+    tone(c, { type: 'square', from: 180, to: 120, duration: 0.07, volume: 0.08 });
+    notes(c, [784, 988, 1175, 1568], 'triangle', 0.05, 0.08, 0.1, 0.06);
+    hiss(c, { filter: 'highpass', from: 4000, duration: 0.35, volume: 0.04, start: 0.1 });
+  },
+  /** A crate or barrel breaks: a dry wooden crack. */
+  crate: (c) => {
+    hiss(c, { filter: 'bandpass', from: 1200 * vary(), to: 500, duration: 0.12, volume: 0.16, q: 1.5 });
+    tone(c, { type: 'square', from: 220 * vary(), to: 90, duration: 0.07, volume: 0.06 });
+  },
+  /** A special item reaches the hero. */
+  item: (c) => {
+    tone(c, { type: 'triangle', from: 988, to: 1319, duration: 0.08, volume: 0.08 });
+    tone(c, { type: 'triangle', from: 1319, to: 1760, duration: 0.1, volume: 0.07, start: 0.07 });
+  },
+  /** Drinking a potion: a gulp and a soft rising shimmer. */
+  potion: (c) => {
+    tone(c, { type: 'sine', from: 300, to: 180, duration: 0.08, volume: 0.1 });
+    tone(c, { type: 'sine', from: 520, to: 1040, duration: 0.25, volume: 0.1, start: 0.08 });
+    tone(c, { type: 'sine', from: 780, to: 1560, duration: 0.25, volume: 0.06, start: 0.14 });
+  },
+  /** A press that can't work right now (no potion, still cooling down). */
+  denied: (c) => tone(c, { type: 'square', from: 180, to: 150, duration: 0.08, volume: 0.05 }),
   blink: (c) => {
     tone(c, { type: 'sine', from: 1600, to: 400, duration: 0.12, volume: 0.07 });
     hiss(c, { filter: 'highpass', from: 4000, duration: 0.1, volume: 0.05 });

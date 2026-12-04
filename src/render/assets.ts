@@ -1,3 +1,5 @@
+import type { ItemId } from '../data/items';
+import { PASSIVE_IDS, type PassiveId } from '../data/passives';
 import { SKILLS, type SkillId } from '../data/skills';
 
 /**
@@ -9,7 +11,26 @@ export const SPRITES = {
   slimeGreen: 'assets/mon_slime_green.png',
   slimePoison: 'assets/mon_slime_poison.png',
   bossSlimeKing: 'assets/boss_slime_king.png',
+  chestWood: 'assets/prop_chest_wood_closed.png',
+  chestWoodOpen: 'assets/prop_chest_wood_open.png',
+  chestGold: 'assets/prop_chest_gold_closed.png',
+  chestGoldOpen: 'assets/prop_chest_gold_open.png',
+  crate: 'assets/prop_crate.png',
+  barrel: 'assets/prop_barrel.png',
 } as const;
+
+/**
+ * Props sit on a 48 px canvas but not always on its bottom row: the origin Y that puts each one's lowest
+ * pixel on the ground (measured from the files).
+ */
+export const PROP_ORIGIN_Y: Partial<Record<SpriteKey, number>> = {
+  chestWood: 46 / 48,
+  chestWoodOpen: 46 / 48,
+  chestGold: 46 / 48,
+  chestGoldOpen: 46 / 48,
+  crate: 41 / 48,
+  barrel: 39 / 48,
+};
 
 export type SpriteKey = keyof typeof SPRITES;
 
@@ -39,6 +60,44 @@ export function skillIconKey(id: SkillId): string {
 export function skillIconUrl(id: SkillId): string {
   return `assets/icon_skill_${id.replace(/[A-Z]/g, (c) => '_' + c.toLowerCase())}.png`;
 }
+
+/**
+ * Pixel-art icons (art task X3) on a PIXEL_ICON_SIZE-px canvas, made by `npm run art`. Unlike the painted
+ * skill icons they have no frame of their own and stay crisp: draw them at whole-number scales.
+ * Texture key = file name without '.png'.
+ */
+export const PIXEL_ICON_SIZE = 32;
+export const ITEM_ICON_IDS = ['potion', 'bomb', 'big_gem', 'bread'] as const;
+export type ItemIconId = (typeof ITEM_ICON_IDS)[number];
+
+export function passiveIconKey(id: PassiveId): string {
+  return `icon_passive_${id}`;
+}
+
+export function itemIconKey(id: ItemIconId): string {
+  return `icon_item_${id}`;
+}
+
+/** The icon for an in-run item on the ground (the magnet borrows the magnet passive's icon). */
+export function itemTexture(id: ItemId): string {
+  switch (id) {
+    case 'potion':
+      return itemIconKey('potion');
+    case 'bigGem':
+      return itemIconKey('big_gem');
+    case 'bomb':
+      return itemIconKey('bomb');
+    case 'bread':
+      return itemIconKey('bread');
+    case 'magnet':
+      return passiveIconKey('magnet');
+  }
+}
+
+/** Texture key -> URL for every pixel icon, for the loader. */
+export const PIXEL_ICONS: Record<string, string> = Object.fromEntries(
+  [...PASSIVE_IDS.map(passiveIconKey), ...ITEM_ICON_IDS.map(itemIconKey)].map((key) => [key, `assets/${key}.png`]),
+);
 
 export const SHEET_FRAME = 64;
 /** The lowest foot pixel sits on this row of every frame (docs/01-art-bible.md). */
