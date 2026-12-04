@@ -1,10 +1,12 @@
-import type { Character } from '../characters';
-import { charLevel } from '../characters';
+import type { Character, LootReport } from '../characters';
+import { characterById, charLevel } from '../characters';
 import { CLASSES } from '../data/classes';
 import { GATE_X, HUB_H, HUB_GROUND, HUB_LAYOUT, HUB_SPOTS, HUB_W, TOWN, WORLD_MAPS, type HubSpotId } from '../data/hub';
 import { skillNameKey } from '../data/skills';
 import { t } from '../i18n';
 import { h, iconEl } from './dom';
+import { bagPanel, lootPanel, merchantPanel, potionPanel, smithPanel, type GearCtx } from './gearPanels';
+import { fmtCount, pixelIcon } from './gearUi';
 import { ICON } from './icons';
 import './hub.css';
 
@@ -31,12 +33,12 @@ const MAP_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 const MINI = 18;
 
 /** What each place offers. `soon` = shown but not built yet (the phase it is planned for). */
-type Action = { key: string; soon?: true; run?: 'worldMap' | 'tip' };
+type Action = { key: string; soon?: true; run?: 'worldMap' | 'tip' | 'potion' | 'smith' | 'merchant' };
 const ACTIONS: Record<HubSpotId, Action[]> = {
   guard: [{ key: 'hub.act.worldMap', run: 'worldMap' }],
-  potion: [{ key: 'hub.act.buyPotion', soon: true }],
-  smith: [{ key: 'hub.act.enhance', soon: true }],
-  merchant: [{ key: 'hub.act.sell', soon: true }],
+  potion: [{ key: 'hub.act.buyPotion', run: 'potion' }],
+  smith: [{ key: 'hub.act.enhance', run: 'smith' }],
+  merchant: [{ key: 'hub.act.sell', run: 'merchant' }],
   market: [{ key: 'hub.act.market', soon: true }],
   quest: [],
   trainer: [{ key: 'hub.act.promote', soon: true }],
@@ -57,14 +59,22 @@ export class HubUi {
   private readonly joyBase: HTMLDivElement;
   private readonly joyKnob: HTMLDivElement;
   private readonly header: HTMLDivElement;
+  private readonly coins: HTMLSpanElement;
   private panel: HTMLElement | null = null;
+  private panelKind = '';
   private bannerTimer = 0;
   private tip = 0;
 
-  constructor(private readonly hooks: HubUiHooks) {
+  /** `who` is the character whose bag the village shows and changes. */
+  constructor(
+    private readonly hooks: HubUiHooks,
+    private readonly who: { account: string; characterId: string },
+  ) {
     this.header = h('div', { class: 'hub-card' });
     this.soundBtn = h('button', { class: 'hub-icon-btn', onclick: () => this.toggleSound() });
     const mapBtn = h('button', { class: 'hub-icon-btn', 'aria-label': t('hub.ui.map'), title: t('hub.ui.map'), onclick: () => this.toggleMinimap() }, iconEl(MAP_ICON, 22));
+    this.coins = h('span', { class: 'hub-bag-coins' });
+    const bagBtn = h('button', { class: 'hub-icon-btn hub-bag-btn', 'aria-label': t('hub.ui.bag'), title: t('hub.ui.bag'), onclick: () => { this.hooks.click(); this.toggleBag(); } }, iconEl(ICON.bag, 22), this.coins);
     const leaveBtn = h('button', { class: 'hub-btn small', onclick: () => this.confirmLeave() }, iconEl(ICON.user, 18), t('hub.ui.characters'));
     this.heroDot = h('div', { class: 'hub-mini-hero' });
     const canvas = h('canvas', { class: 'hub-mini-canvas', width: Math.round(HUB_W / MINI), height: Math.round(HUB_H / MINI) });
@@ -78,7 +88,7 @@ export class HubUi {
     this.root = h(
       'div',
       { id: 'hub-ui' },
-      h('div', { class: 'hub-top' }, this.header, h('div', { class: 'hub-top-right' }, mapBtn, this.soundBtn, leaveBtn)),
+      h('div', { class: 'hub-top' }, this.header, h('div', { class: 'hub-top-right' }, bagBtn, mapBtn, this.soundBtn, leaveBtn)),
       this.mini,
       this.bannerEl,
       this.prompt,
@@ -87,6 +97,7 @@ export class HubUi {
     );
     document.body.append(this.root);
     this.refreshSound();
+    this.refreshCoins();
   }
 
   get isOpen(): boolean {
@@ -110,6 +121,12 @@ export class HubUi {
     this.soundBtn.replaceChildren(iconEl(on ? SOUND_ON : SOUND_OFF, 22));
     this.soundBtn.setAttribute('aria-label', t(on ? 'hub.ui.soundOff' : 'hub.ui.soundOn'));
     this.soundBtn.title = t(on ? 'hub.ui.soundOff' : 'hub.ui.soundOn');
+  }
+
+  /** The coin count under the bag button. */
+  refreshCoins(): void {
+    const bag = characterById(this.who.account, this.who.characterId)?.bag;
+    this.coins.replaceChildren(pixelIcon('icon_coin', 16), fmtCount(bag?.coins ?? 0));
   }
 
   setPrompt(text: string | null): void {
@@ -191,6 +208,9 @@ export class HubUi {
           onclick: () => {
             this.hooks.click();
             if (action.run === 'worldMap') this.openWorldMap(charLevel(character));
+            else if (action.run === 'potion') this.show(potionPanel(this.gearCtx()), 'shop');
+            else if (action.run === 'smith') this.show(smithPanel(this.gearCtx()), 'shop');
+            else if (action.run === 'merchant') this.show(merchantPanel(this.gearCtx()), 'shop');
             else if (action.run === 'tip') {
               this.tip = (this.tip + 1) % TIP_COUNT;
               textEl.textContent = t(`hub.tip.${this.tip}`);
@@ -245,15 +265,37 @@ export class HubUi {
     );
   }
 
+  /** The bag: worn gear, stats and everything carried. */
+  openBag(): void {
+    this.show(bagPanel(this.gearCtx()), 'bag');
+  }
+
+  /** Opens the bag, or closes it when it is already the open panel (the I key and the bag button). */
+  toggleBag(): void {
+    if (this.panelKind === 'bag') this.close();
+    else if (!this.panel) this.openBag();
+  }
+
+  /** What the last run paid out. */
+  openLoot(loot: LootReport): void {
+    this.show(lootPanel(this.gearCtx(), loot, { openBag: () => this.openBag() }), 'loot');
+  }
+
   close(): void {
     if (!this.panel) return;
     this.panel.remove();
     this.panel = null;
+    this.panelKind = '';
     this.hooks.closed();
   }
 
-  private show(content: HTMLElement): void {
+  private gearCtx(): GearCtx {
+    return { account: this.who.account, characterId: this.who.characterId, close: () => this.close(), changed: () => this.refreshCoins() };
+  }
+
+  private show(content: HTMLElement, kind = 'dialog'): void {
     this.panel?.remove();
+    this.panelKind = kind;
     this.prompt.classList.add('hidden');
     const panel = h('div', { class: 'hub-overlay', onclick: (e: Event) => e.target === panel && this.close() }, content);
     this.panel = panel;

@@ -1,0 +1,239 @@
+import type { ClassId } from './classes';
+
+/**
+ * Gear, rarity, materials and enhancement (docs/06-items-economy.md). Every number here is a draft:
+ * tune it here, not in code. Drop tables live in src/data/drops.ts; the rules in src/sim/gear.ts and
+ * src/sim/bag.ts. Gear only ever comes from play (drops, enhancing, later the player market) and never
+ * from real money or the gacha (AGENTS.md).
+ */
+
+// ---------------------------------------------------------------- slots and stats
+
+export type SlotId = 'rightHand' | 'leftHand' | 'head' | 'body' | 'legs' | 'feet' | 'ring';
+export const SLOT_IDS: readonly SlotId[] = ['rightHand', 'leftHand', 'head', 'body', 'legs', 'feet', 'ring'];
+
+/** What gear can change. HP/ATK/DEF are flat; speed is px/s; crit, cdr and magnet are shares (0.03 = 3%). */
+export type StatId = 'hp' | 'atk' | 'def' | 'speed' | 'crit' | 'cdr' | 'magnet';
+export const STAT_IDS: readonly StatId[] = ['hp', 'atk', 'def', 'speed', 'crit', 'cdr', 'magnet'];
+export type Stats = Partial<Record<StatId, number>>;
+export type FullStats = Record<StatId, number>;
+
+/** How a stat is shown: whole number, one decimal, a whole percent, or a percent with one decimal. */
+export const STAT_FORMAT: Record<StatId, 'int' | 'dec' | 'pct' | 'pct1'> = {
+  hp: 'int', atk: 'dec', def: 'int', speed: 'int', crit: 'pct1', cdr: 'pct1', magnet: 'pct',
+};
+
+export function slotNameKey(id: SlotId): string {
+  return `slot.${id}`;
+}
+export function statNameKey(id: StatId): string {
+  return `stat.${id}`;
+}
+
+// ---------------------------------------------------------------- rarity
+
+export type RarityId = 'common' | 'good' | 'rare' | 'epic' | 'legendary';
+export const RARITY_IDS: readonly RarityId[] = ['common', 'good', 'rare', 'epic', 'legendary'];
+
+export interface RarityDef {
+  id: RarityId;
+  /** Name and frame color (white, green, blue, purple, gold: docs/06 "ความหายาก"). */
+  color: string;
+  /** Multiplies the item's main stats. */
+  mainMul: number;
+  /** Extra random stats rolled on top of the main ones. */
+  subs: number;
+  /** Multiplies the merchant's price. */
+  sell: number;
+  /** Legendary only: a special ability (not built yet, so legendary gear is not in any drop table). */
+  special?: true;
+}
+
+export const RARITIES: Record<RarityId, RarityDef> = {
+  common: { id: 'common', color: '#f2efe6', mainMul: 1, subs: 0, sell: 1 },
+  good: { id: 'good', color: '#62e06c', mainMul: 1.1, subs: 1, sell: 2 },
+  rare: { id: 'rare', color: '#5ab4ff', mainMul: 1.25, subs: 2, sell: 5 },
+  epic: { id: 'epic', color: '#c98aff', mainMul: 1.45, subs: 3, sell: 12 },
+  legendary: { id: 'legendary', color: '#ffcf4a', mainMul: 1.7, subs: 3, sell: 40, special: true },
+};
+
+export function rarityNameKey(id: RarityId): string {
+  return `rarity.${id}`;
+}
+
+// ---------------------------------------------------------------- tiers (one per map, docs/06: higher maps, better gear)
+
+export interface TierDef {
+  /** Multiplies main and sub stats, so a lower map's gear never beats a higher map's (map 1 best: epic 1.45; map 2 worst: 1.6). */
+  mainMul: number;
+  /** Multiplies the enhancement and merchant coin prices. */
+  costMul: number;
+  /** Character level needed to wear it: the same level as the map it drops in (WORLD_MAPS in src/data/hub.ts). */
+  reqLevel: number;
+}
+
+/** Index 0 = tier 1 = Slime Field. */
+export const TIERS: readonly TierDef[] = [
+  { mainMul: 1, costMul: 1, reqLevel: 1 },
+  { mainMul: 1.6, costMul: 2.5, reqLevel: 10 },
+  { mainMul: 2.4, costMul: 6, reqLevel: 20 },
+  { mainMul: 3.4, costMul: 12, reqLevel: 35 },
+  { mainMul: 4.6, costMul: 24, reqLevel: 50 },
+];
+
+export function tierDef(tier: number): TierDef {
+  return TIERS[Math.max(0, Math.min(TIERS.length - 1, Math.floor(tier) - 1))];
+}
+
+// ---------------------------------------------------------------- the items
+
+export type GearBaseId =
+  | 'swordIron' | 'greatswordIron' | 'wandOak' | 'staffOak'
+  | 'shieldWood' | 'spellbook'
+  | 'helmIron' | 'hatCloth' | 'headbandLeather'
+  | 'armorIron' | 'robeCloth' | 'tunicLeather'
+  | 'greavesIron' | 'pantsCloth'
+  | 'bootsIron' | 'bootsLeather'
+  | 'ringRuby' | 'ringSapphire';
+
+export interface GearBase {
+  id: GearBaseId;
+  slot: SlotId;
+  /** Texture and file name of the pixel icon in public/assets (art task X8). */
+  icon: string;
+  /** Classes that can wear it; null = every class. */
+  classes: readonly ClassId[] | null;
+  /** Fills the left hand too: the left-hand slot stays empty while it is worn. */
+  twoHanded?: true;
+  /** Main stats at tier 1, common, +0. */
+  main: Stats;
+  /** Merchant price at tier 1, common, +0. */
+  sell: number;
+}
+
+/** The starter set of the Slime Field (docs/06 "ชุดของเริ่มต้น"): Warrior, Mage and class-free pieces. */
+export const GEAR: Record<GearBaseId, GearBase> = {
+  swordIron: { id: 'swordIron', slot: 'rightHand', icon: 'icon_gear_sword_iron', classes: ['warrior'], main: { atk: 3 }, sell: 8 },
+  greatswordIron: { id: 'greatswordIron', slot: 'rightHand', icon: 'icon_gear_greatsword_iron', classes: ['warrior'], twoHanded: true, main: { atk: 5.5 }, sell: 12 },
+  wandOak: { id: 'wandOak', slot: 'rightHand', icon: 'icon_gear_wand_oak', classes: ['mage'], main: { atk: 3 }, sell: 8 },
+  staffOak: { id: 'staffOak', slot: 'rightHand', icon: 'icon_gear_staff_oak', classes: ['mage'], twoHanded: true, main: { atk: 5.5 }, sell: 12 },
+  shieldWood: { id: 'shieldWood', slot: 'leftHand', icon: 'icon_gear_shield_wood', classes: ['warrior'], main: { def: 8 }, sell: 8 },
+  spellbook: { id: 'spellbook', slot: 'leftHand', icon: 'icon_gear_spellbook', classes: ['mage'], main: { cdr: 0.04 }, sell: 8 },
+  helmIron: { id: 'helmIron', slot: 'head', icon: 'icon_gear_helm_iron', classes: ['warrior'], main: { hp: 16, def: 2 }, sell: 6 },
+  hatCloth: { id: 'hatCloth', slot: 'head', icon: 'icon_gear_hat_cloth', classes: ['mage'], main: { hp: 10, cdr: 0.02 }, sell: 6 },
+  headbandLeather: { id: 'headbandLeather', slot: 'head', icon: 'icon_gear_headband_leather', classes: null, main: { hp: 12 }, sell: 5 },
+  armorIron: { id: 'armorIron', slot: 'body', icon: 'icon_gear_armor_iron', classes: ['warrior'], main: { hp: 22, def: 6 }, sell: 10 },
+  robeCloth: { id: 'robeCloth', slot: 'body', icon: 'icon_gear_robe_cloth', classes: ['mage'], main: { hp: 15, def: 2 }, sell: 10 },
+  tunicLeather: { id: 'tunicLeather', slot: 'body', icon: 'icon_gear_tunic_leather', classes: null, main: { hp: 18, def: 4 }, sell: 8 },
+  greavesIron: { id: 'greavesIron', slot: 'legs', icon: 'icon_gear_greaves_iron', classes: ['warrior'], main: { def: 5, hp: 8 }, sell: 7 },
+  pantsCloth: { id: 'pantsCloth', slot: 'legs', icon: 'icon_gear_pants_cloth', classes: null, main: { def: 3, hp: 6 }, sell: 5 },
+  bootsIron: { id: 'bootsIron', slot: 'feet', icon: 'icon_gear_boots_iron', classes: ['warrior'], main: { speed: 3, def: 2 }, sell: 7 },
+  bootsLeather: { id: 'bootsLeather', slot: 'feet', icon: 'icon_gear_boots_leather', classes: null, main: { speed: 5 }, sell: 5 },
+  ringRuby: { id: 'ringRuby', slot: 'ring', icon: 'icon_gear_ring_ruby', classes: null, main: { crit: 0.03 }, sell: 12 },
+  ringSapphire: { id: 'ringSapphire', slot: 'ring', icon: 'icon_gear_ring_sapphire', classes: null, main: { magnet: 0.15 }, sell: 12 },
+};
+
+export const GEAR_IDS = Object.keys(GEAR) as GearBaseId[];
+
+export function isGearBaseId(value: unknown): value is GearBaseId {
+  return typeof value === 'string' && value in GEAR;
+}
+
+export function gearNameKey(id: GearBaseId): string {
+  return `gear.${id}`;
+}
+
+/** The extra stats a Good-or-better item can roll (tier 1 ranges; weight = how often it is picked). */
+export const SUB_STATS: readonly { stat: StatId; min: number; max: number; weight: number }[] = [
+  { stat: 'hp', min: 5, max: 10, weight: 3 },
+  { stat: 'def', min: 2, max: 4, weight: 3 },
+  { stat: 'atk', min: 0.5, max: 1, weight: 2 },
+  { stat: 'speed', min: 2, max: 4, weight: 2 },
+  { stat: 'crit', min: 0.01, max: 0.02, weight: 2 },
+  { stat: 'cdr', min: 0.01, max: 0.02, weight: 2 },
+  { stat: 'magnet', min: 0.05, max: 0.1, weight: 1 },
+];
+
+/** Hard caps so stacked gear can't make the hero untouchable or the cooldowns zero. */
+export const STAT_CAPS: Partial<Record<StatId, number>> = { crit: 0.6, cdr: 0.5, magnet: 2 };
+
+// ---------------------------------------------------------------- materials and coins
+
+export type MaterialId = 'jellyGreen' | 'jellyPurple' | 'crownShard' | 'enhanceStone';
+export const MATERIAL_IDS: readonly MaterialId[] = ['enhanceStone', 'jellyGreen', 'jellyPurple', 'crownShard'];
+
+export const MATERIALS: Record<MaterialId, { icon: string; /** Merchant price each; 0 = not for sale. */ sell: number }> = {
+  jellyGreen: { icon: 'icon_mat_jelly_green', sell: 1 },
+  jellyPurple: { icon: 'icon_mat_jelly_purple', sell: 2 },
+  crownShard: { icon: 'icon_mat_crown_shard', sell: 40 },
+  enhanceStone: { icon: 'icon_mat_enhance_stone', sell: 0 },
+};
+
+export function materialNameKey(id: MaterialId): string {
+  return `mat.${id}`;
+}
+
+export function isMaterialId(value: unknown): value is MaterialId {
+  return typeof value === 'string' && value in MATERIALS;
+}
+
+/** The coin icon, and the pile shown for bigger amounts. */
+export const COIN_ICON = 'icon_coin';
+export const COIN_PILE_ICON = 'icon_coin_pile';
+export const COIN_PILE_FROM = 100;
+
+/** Every file name of gear, material and coin icons (BootScene loads them as pixel icons). */
+export const GEAR_ICON_FILES: readonly string[] = [
+  ...GEAR_IDS.map((id) => GEAR[id].icon),
+  ...MATERIAL_IDS.map((id) => MATERIALS[id].icon),
+  COIN_ICON,
+  COIN_PILE_ICON,
+];
+
+// ---------------------------------------------------------------- bag and shops
+
+/** Most gear one character can own (worn pieces count). Drops past this are sold for coins on the spot. */
+export const BAG_LIMIT = 60;
+export const MATERIAL_LIMIT = 9999;
+export const COIN_LIMIT = 9_999_999;
+
+/** The potion shop (docs/06 "ยาในรอบ"): one size, 35% HP each, up to POTION.max carried. */
+export const POTION_SHOP = { price: 18 };
+
+/** Gear dropped by a run is rolled and stored with the character (rules in src/sim/bag.ts). */
+
+// ---------------------------------------------------------------- enhancement (ตีบวก)
+
+export const MAX_PLUS = 10;
+/** Each + adds this share of the item's main stats (sub stats don't grow). +10 = ×1.6. */
+export const ENHANCE_MAIN_PER_PLUS = 0.06;
+
+export interface EnhanceStep {
+  /** Coins at tier 1; higher tiers pay TIERS[].costMul times more. */
+  coins: number;
+  /** Enhancement stones. */
+  stones: number;
+  /** One more material, tied to the monsters of the Slime Field. */
+  mat?: { id: MaterialId; n: number };
+  /** Chance of success (0..1). */
+  chance: number;
+  /** On failure the materials and coins are gone and the item also drops one + (it never breaks). */
+  dropOnFail?: true;
+}
+
+/**
+ * Cost of going to +1 ... +10 (index 0 = +1). +1 to +4 always work (docs/06); after that the chance falls.
+ * A failed try costs everything it asked for; from +8 on it also costs one +. Gear never breaks (docs/06).
+ */
+export const ENHANCE: readonly EnhanceStep[] = [
+  { coins: 30, stones: 1, mat: { id: 'jellyGreen', n: 4 }, chance: 1 },
+  { coins: 50, stones: 1, mat: { id: 'jellyGreen', n: 6 }, chance: 1 },
+  { coins: 80, stones: 2, mat: { id: 'jellyGreen', n: 8 }, chance: 1 },
+  { coins: 120, stones: 2, mat: { id: 'jellyGreen', n: 10 }, chance: 1 },
+  { coins: 180, stones: 3, mat: { id: 'jellyPurple', n: 5 }, chance: 0.85 },
+  { coins: 260, stones: 3, mat: { id: 'jellyPurple', n: 6 }, chance: 0.7 },
+  { coins: 360, stones: 4, mat: { id: 'jellyPurple', n: 8 }, chance: 0.55 },
+  { coins: 500, stones: 5, mat: { id: 'crownShard', n: 1 }, chance: 0.45, dropOnFail: true },
+  { coins: 700, stones: 6, mat: { id: 'crownShard', n: 1 }, chance: 0.35, dropOnFail: true },
+  { coins: 1000, stones: 8, mat: { id: 'crownShard', n: 2 }, chance: 0.25, dropOnFail: true },
+];

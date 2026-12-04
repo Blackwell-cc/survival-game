@@ -4,6 +4,7 @@ import { getLang, onLangChange, setLang, t, type Lang } from '../i18n';
 import { h, iconEl } from './dom';
 import { ICON } from './icons';
 import { createScreen, type CreateState } from './createScreen';
+import { bagPanel } from './gearPanels';
 import { lobbyScreen } from './lobbyScreen';
 import { loginScreen } from './loginScreen';
 import { settingsDialog } from './settingsDialog';
@@ -28,6 +29,8 @@ export interface MenuApi {
   toast(text: string): void;
   confirm(options: { title: string; body: string; ok: string; danger?: boolean }): Promise<boolean>;
   openSettings(): void;
+  /** The bag and worn gear of one character, over the menu. */
+  openGear(characterId: string): void;
   signOut(): void;
   click(): void;
   /** Called with the new viewport after each resize until the screen changes. */
@@ -156,6 +159,21 @@ export class Menu implements MenuApi {
 
   openSettings(): void {
     const dim = settingsDialog(this, () => dim.remove());
+    this.root.append(dim);
+  }
+
+  openGear(characterId: string): void {
+    // The menu behind is redrawn when the bag closes, so the worn gear and stats it shows are current.
+    const close = () => {
+      dim.remove();
+      document.removeEventListener('keydown', onKey);
+      this.render();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+    };
+    const dim: HTMLDivElement = h('div', { class: 'gp-dim', onclick: (e: Event) => e.target === dim && close() }, bagPanel({ account: this.account, characterId, close, changed: () => undefined }));
+    document.addEventListener('keydown', onKey);
     this.root.append(dim);
   }
 }

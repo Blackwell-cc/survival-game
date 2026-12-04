@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import { CLASSES, classNameKey } from '../data/classes';
+import { COIN_ICON, COIN_PILE_FROM, COIN_PILE_ICON, GEAR, MATERIALS, MATERIAL_IDS, RARITIES, RARITY_IDS } from '../data/gear';
 import { POTION } from '../data/items';
 import { monsterNameKey } from '../data/monsters';
 import { PASSIVES, PASSIVE_IDS, passiveDescKey, passiveNameKey, type PassiveId } from '../data/passives';
@@ -7,6 +8,7 @@ import { skillDescKey, skillNameKey } from '../data/skills';
 import { monsterArrivals, swarmAt, type StageDef } from '../data/stages';
 import { t } from '../i18n';
 import type { SaveData } from '../save';
+import type { AppliedRewards } from '../sim/bag';
 import type { Choice } from '../sim/types';
 import type { RunSummary, World } from '../sim/world';
 import { PIXEL_ICON_SIZE, itemIconKey, passiveIconKey, skillIconKey } from './assets';
@@ -400,8 +402,8 @@ export class RunHud {
     this.setOverlay(() => this.buildPause(world));
   }
 
-  showResults(summary: RunSummary, save: SaveData, newBest: boolean): void {
-    this.setOverlay(() => this.buildResults(summary, save, newBest));
+  showResults(summary: RunSummary, save: SaveData, newBest: boolean, loot: AppliedRewards | null = null): void {
+    this.setOverlay(() => this.buildResults(summary, save, newBest, loot));
   }
 
   clearOverlay(): void {
@@ -746,7 +748,7 @@ export class RunHud {
     this.button(cx, buttonsY + step * 2, t('hud.home'), () => this.actions.home(), false);
   }
 
-  private buildResults(summary: RunSummary, save: SaveData, newBest: boolean): void {
+  private buildResults(summary: RunSummary, save: SaveData, newBest: boolean, loot: AppliedRewards | null): void {
     this.dim(0.75);
     const cx = this.width / 2;
     const titleSize = this.fontSize(0.08, 28, 56);
@@ -770,9 +772,80 @@ export class RunHud {
     }
     const best = t('result.best', { kills: save.bestKills, wins: save.wins });
     this.overlayText(cx, y, wrapText(best, body * 0.85, 'normal', this.width - 40), body * 0.85, COLOR.muted).setOrigin(0.5, 0);
+    if (loot) y = this.buildLoot(cx, y + body * 2.6, body, loot);
     const buttonsY = Math.max(y + body * 3.5, this.height * 0.72);
     this.button(cx, buttonsY, t('result.retry'), () => this.actions.retry(), true);
     this.button(cx, buttonsY + this.fontSize(0.045, 18, 28) * 2.4, t('result.home'), () => this.actions.home(), false);
+  }
+
+  /** What the run paid out: coins, materials and the gear (best first, in a frame of its rarity color). Returns the y below it. */
+  private buildLoot(cx: number, top: number, body: number, loot: AppliedRewards): number {
+    const scale = body >= 20 ? 2 : 1;
+    const icon = PIXEL_ICON_SIZE * scale;
+    const gap = Math.round(body * 0.8);
+    const maxWidth = this.width - 32;
+    const chips: { w: number; place: (x: number, y: number) => void }[] = [];
+    const count = (key: string, label: string) => {
+      const image = this.track(this.scene.add.image(0, 0, key)).setScale(scale).setOrigin(0, 0.5).setDepth(DEPTH.overlay + 3);
+      const text = this.overlayText(0, 0, label, body * 0.95, COLOR.text, '600').setOrigin(0, 0.5);
+      chips.push({
+        w: icon + 4 + text.width,
+        place: (x, y) => {
+          image.setPosition(x, y);
+          text.setPosition(x + icon + 4, y);
+        },
+      });
+    };
+    count(loot.coins >= COIN_PILE_FROM ? COIN_PILE_ICON : COIN_ICON, '+' + loot.coins.toLocaleString());
+    for (const id of MATERIAL_IDS) {
+      const n = loot.mats[id] ?? 0;
+      if (n > 0) count(MATERIALS[id].icon, '×' + n.toLocaleString());
+    }
+    const SHOWN = 8;
+    const gear = [...loot.items].sort((a, b) => RARITY_IDS.indexOf(b.rarity) - RARITY_IDS.indexOf(a.rarity) || b.tier - a.tier);
+    for (const item of gear.slice(0, SHOWN)) {
+      const box = icon + 8;
+      const edge = parseInt(RARITIES[item.rarity].color.slice(1), 16);
+      const frame = this.track(this.scene.add.rectangle(0, 0, box, box, COLOR.barBack)).setStrokeStyle(2, edge).setOrigin(0, 0.5).setDepth(DEPTH.overlay + 2);
+      const image = this.track(this.scene.add.image(0, 0, GEAR[item.base].icon)).setScale(scale).setDepth(DEPTH.overlay + 3);
+      chips.push({
+        w: box,
+        place: (x, y) => {
+          frame.setPosition(x, y);
+          image.setPosition(x + box / 2, y);
+        },
+      });
+    }
+    if (gear.length > SHOWN) {
+      const more = this.overlayText(0, 0, '+' + (gear.length - SHOWN), body * 0.95, COLOR.muted, '600').setOrigin(0, 0.5);
+      chips.push({ w: more.width, place: (x, y) => more.setPosition(x, y) });
+    }
+    // Flow the chips into centered rows.
+    const rows: (typeof chips)[] = [[]];
+    let rowWidth = 0;
+    for (const chip of chips) {
+      const row = rows[rows.length - 1];
+      if (row.length > 0 && rowWidth + gap + chip.w > maxWidth) {
+        rows.push([chip]);
+        rowWidth = chip.w;
+      } else {
+        row.push(chip);
+        rowWidth += (row.length > 1 ? gap : 0) + chip.w;
+      }
+    }
+    const rowHeight = icon + 16;
+    let y = top;
+    for (const row of rows) {
+      const width = row.reduce((sum, chip) => sum + chip.w, 0) + gap * (row.length - 1);
+      let x = cx - width / 2;
+      for (const chip of row) {
+        chip.place(x, y + rowHeight / 2);
+        x += chip.w + gap;
+      }
+      y += rowHeight;
+    }
+    this.overlayText(cx, y + 2, wrapText(t('result.lootNote'), body * 0.8, 'normal', this.width - 40), body * 0.8, COLOR.muted).setOrigin(0.5, 0);
+    return y + body * 1.2;
   }
 
   // ---------------------------------------------------------------- building blocks

@@ -19,7 +19,7 @@ import { DT } from '../sim/constants';
 import type { Phase, Prop, SimEvent } from '../sim/types';
 import { World } from '../sim/world';
 import { AdminPanel, adminAllowed } from '../ui/adminPanel';
-import { adminSaveCharLevel } from '../characters';
+import { activeLoadout, adminSaveCharLevel } from '../characters';
 
 const DEPTH = { ground: -3e6, decal: -2.5e6, groundFx: -2e6, shadow: -1e6, pickup: -9e5, item: -8e5, topFx: 1e7, bars: 1e7 + 1, numbers: 1e7 + 2 };
 /** Scenery is indexed in square cells this big, so each frame only looks at what is near the camera. */
@@ -157,7 +157,8 @@ export class RunScene extends Phaser.Scene {
       classId: isClassId(data.classId) ? data.classId : 'warrior',
       charLevel: urlCharLevel >= 1 ? urlCharLevel : (data.charLevel ?? 1),
     };
-    this.world = new World({ stage: SLIME_FIELD, seed, spawnRadius: 600, ...this.runData });
+    // The character's worn gear and potions come along (docs/06-items-economy.md); runs without a character have none.
+    this.world = new World({ stage: SLIME_FIELD, seed, spawnRadius: 600, ...this.runData, ...activeLoadout() });
     this.world.autoCast = settings.autoCast;
     this.spinCards = settings.spinCards;
     // Testing shortcuts, e.g. ?t=520&lv=20 to practise the boss.
@@ -448,9 +449,9 @@ export class RunScene extends Phaser.Scene {
       this.hud.clearOverlay();
     } else {
       const summary = this.world.summary();
-      const { save, newBest } = recordRun(summary);
+      const { save, newBest, loot } = recordRun(summary);
       sfx.play(summary.won ? 'victory' : 'defeat');
-      this.hud.showResults(summary, save, newBest);
+      this.hud.showResults(summary, save, newBest, loot);
     }
   }
 

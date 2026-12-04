@@ -1,10 +1,13 @@
 import { charLevel, deleteCharacter, listCharacters, markLastRunSeen, MAX_CHARACTERS, selectCharacter, selectedCharacter, type Character } from '../characters';
 import { ATK_PER_CHAR_LEVEL, CLASSES, HP_PER_CHAR_LEVEL, classNameKey } from '../data/classes';
+import { SLOT_IDS, slotNameKey } from '../data/gear';
 import { CLASS_ROSTER } from '../data/classInfo';
 import { t } from '../i18n';
 import { skillIconUrl } from '../render/assets';
 import { charLevelFromExp } from '../sim/charLevel';
+import { gearStats, wornItem } from '../sim/bag';
 import { h, iconEl } from './dom';
+import { coinLabel, emptySlot, itemCell, itemTitle } from './gearUi';
 import { ICON } from './icons';
 import { accountChip, clock, fitScale, fitStage, iconButton, type MenuApi } from './menu';
 import { HeroPreview, heroBust, PREVIEW_SIZE } from './preview';
@@ -84,7 +87,7 @@ export function lobbyScreen(menu: MenuApi): HTMLElement {
       ),
     );
     fitStage(menu, center, stage, { ...PREVIEW_SIZE, min: 2, max: 6 }, previewScale, (s) => preview.setScale(s));
-    right = characterPanel(chosen, level);
+    right = characterPanel(menu, chosen, level);
   } else {
     center = h(
       'section',
@@ -158,24 +161,29 @@ function lastRunReport(character: Character): HTMLElement | null {
     const fresh = CLASSES[character.classId].skills.filter((s) => s.unlock > run.levelBefore && s.unlock <= run.levelAfter);
     if (fresh.length > 0) parts.push(t('menu.lobby.newSkills', { skills: fresh.map((s) => t(`skill.${s.id}.name`)).join(', ') }));
   }
+  const loot = run.loot;
+  if (loot && (loot.coins > 0 || loot.items.length > 0)) parts.push(t('menu.lobby.gotLoot', { coins: loot.coins.toLocaleString(), items: loot.items.length }));
   return h('div', { class: 'm-report', role: 'status' }, parts);
 }
 
 const STAT_MAX = { hp: 200, atk: 20, def: 40, speed: 150, crit: 0.2, cdr: 0.3 };
 
-function characterPanel(character: Character, level: { level: number; into: number; need: number }): HTMLElement {
+function characterPanel(menu: MenuApi, character: Character, level: { level: number; into: number; need: number }): HTMLElement {
   const def = CLASSES[character.classId];
   const roster = CLASS_ROSTER.find((r) => r.classId === character.classId);
   const lv = level.level;
   const hp = Math.round(def.maxHp * (1 + HP_PER_CHAR_LEVEL * (lv - 1)));
   const atk = Math.round(def.atk * (1 + ATK_PER_CHAR_LEVEL * (lv - 1)) * 10) / 10;
+  // What the worn gear adds counts too (docs/06-items-economy.md).
+  const gear = gearStats(character.bag, character.classId, lv);
+  const totals = { hp: hp + gear.hp, atk: Math.round((atk + gear.atk) * 10) / 10, def: def.def + gear.def, speed: def.speed + gear.speed, crit: def.crit + gear.crit, cdr: def.cdr + gear.cdr };
   const stats: [string, number, number, string][] = [
-    ['HP', hp, hp / STAT_MAX.hp, String(hp)],
-    ['ATK', atk, atk / STAT_MAX.atk, String(atk)],
-    ['DEF', def.def, def.def / STAT_MAX.def, String(def.def)],
-    ['SPD', def.speed, def.speed / STAT_MAX.speed, String(def.speed)],
-    ['CRIT', def.crit, def.crit / STAT_MAX.crit, `${Math.round(def.crit * 100)}%`],
-    ['CDR', def.cdr, def.cdr / STAT_MAX.cdr, `${Math.round(def.cdr * 100)}%`],
+    ['HP', totals.hp, totals.hp / STAT_MAX.hp, String(totals.hp)],
+    ['ATK', totals.atk, totals.atk / STAT_MAX.atk, String(totals.atk)],
+    ['DEF', totals.def, totals.def / STAT_MAX.def, String(totals.def)],
+    ['SPD', totals.speed, totals.speed / STAT_MAX.speed, String(totals.speed)],
+    ['CRIT', totals.crit, totals.crit / STAT_MAX.crit, `${Math.round(totals.crit * 100)}%`],
+    ['CDR', totals.cdr, totals.cdr / STAT_MAX.cdr, `${Math.round(totals.cdr * 100)}%`],
   ];
   const skills = [{ id: def.basic, unlock: 1, basic: true }, ...def.skills.map((s) => ({ ...s, basic: false }))];
   return h(
@@ -196,6 +204,8 @@ function characterPanel(character: Character, level: { level: number; into: numb
       { class: 'm-stats' },
       stats.flatMap(([label, , share, text]) => [h('b', {}, label), h('div', { class: 'm-bar' }, h('i', { style: `width:${Math.min(100, Math.round(share * 100))}%` })), h('span', {}, text)]),
     ),
+    h('div', { class: 'm-section' }, h('span', {}, t('menu.char.gear'))),
+    wornStrip(menu, character),
     h('div', { class: 'm-section' }, h('span', {}, t('menu.char.skills'))),
     h(
       'div',
@@ -221,6 +231,22 @@ function characterPanel(character: Character, level: { level: number; into: numb
       record(character.fastestWin === null ? '–' : clock(character.fastestWin), t('menu.char.fastest')),
     ),
   );
+}
+
+/** The seven slots with what is worn in each, a coin count and the way into the bag. */
+function wornStrip(menu: MenuApi, character: Character): HTMLElement {
+  const open = () => {
+    menu.click();
+    menu.openGear(character.id);
+  };
+  const cells = SLOT_IDS.map((slot) => {
+    const item = wornItem(character.bag, slot);
+    if (!item) return emptySlot(slot, t(slotNameKey(slot)));
+    const cell = itemCell(item, null, { size: 32, onclick: open });
+    cell.title = itemTitle(item);
+    return cell;
+  });
+  return h('div', {}, h('div', { class: 'gp-strip' }, cells), h('div', { class: 'gp-strip-foot' }, coinLabel(character.bag.coins), h('button', { class: 'm-btn small', onclick: open }, iconEl(ICON.bag, 18), t('menu.char.openBag'))));
 }
 
 function record(value: string, label: string): HTMLElement {

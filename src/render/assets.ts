@@ -1,3 +1,4 @@
+import { GEAR_ICON_FILES } from '../data/gear';
 import type { ItemId } from '../data/items';
 import type { DecorKind } from '../data/maps';
 import { PASSIVE_IDS, type PassiveId } from '../data/passives';
@@ -136,7 +137,7 @@ export function itemTexture(id: ItemId): string {
 
 /** Texture key -> URL for every pixel icon, for the loader. */
 export const PIXEL_ICONS: Record<string, string> = Object.fromEntries(
-  [...PASSIVE_IDS.map(passiveIconKey), ...ITEM_ICON_IDS.map(itemIconKey)].map((key) => [key, `assets/${key}.png`]),
+  [...PASSIVE_IDS.map(passiveIconKey), ...ITEM_ICON_IDS.map(itemIconKey), ...GEAR_ICON_FILES].map((key) => [key, `assets/${key}.png`]),
 );
 
 export const SHEET_FRAME = 64;
