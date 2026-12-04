@@ -5,14 +5,7 @@ import { h, iconEl } from './dom';
 import { ICON } from './icons';
 import { accountChip, VERSION, type MenuApi } from './menu';
 
-/** Camera presets: how many world pixels fit across the short side of the screen (see RunScene). */
-const VIEW_PRESETS = [
-  { id: 'near', size: 420 },
-  { id: 'normal', size: 560 },
-  { id: 'far', size: 760 },
-] as const;
-
-/** Settings: language, sound, skill mode, level-up cards, camera distance, and the signed-in name. */
+/** Settings: language, sound, skill mode, level-up cards, and the signed-in name. */
 export function settingsDialog(menu: MenuApi, close: () => void): HTMLElement {
   const onKey = (e: KeyboardEvent) => {
     if (e.key === 'Escape') done();
@@ -44,10 +37,6 @@ export function settingsDialog(menu: MenuApi, close: () => void): HTMLElement {
     return box;
   };
 
-  const closestView = () => {
-    const size = loadSettings().viewSize;
-    return VIEW_PRESETS.reduce((a, b) => (Math.abs(b.size - size) < Math.abs(a.size - size) ? b : a)).id;
-  };
   const row = (label: string, note: string | null, control: HTMLElement) => h('div', { class: 'm-setting' }, h('div', {}, label, note ? h('small', {}, note) : null), control);
 
   const dim = h(
@@ -82,11 +71,6 @@ export function settingsDialog(menu: MenuApi, close: () => void): HTMLElement {
         t('menu.set.cards'),
         t('menu.set.cardsNote'),
         segmented<'spin' | 'instant'>([{ id: 'spin', label: t('menu.set.cards.spin') }, { id: 'instant', label: t('menu.set.cards.instant') }], () => (loadSettings().spinCards ? 'spin' : 'instant'), (id) => saveSettings({ spinCards: id === 'spin' })),
-      ),
-      row(
-        t('menu.set.camera'),
-        t('menu.set.cameraNote'),
-        segmented(VIEW_PRESETS.map((p) => ({ id: p.id, label: t(`menu.set.camera.${p.id}`) })), closestView, (id) => saveSettings({ viewSize: VIEW_PRESETS.find((p) => p.id === id)?.size ?? 560 })),
       ),
       h(
         'div',

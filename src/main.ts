@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { BootScene } from './scenes/BootScene';
+import { HubScene } from './scenes/HubScene';
 import { RunScene } from './scenes/RunScene';
 import { TitleScene } from './scenes/TitleScene';
 
@@ -15,7 +16,7 @@ const game = new Phaser.Game({
     width: window.innerWidth,
     height: window.innerHeight,
   },
-  scene: [BootScene, TitleScene, RunScene],
+  scene: [BootScene, TitleScene, HubScene, RunScene],
 });
 
 // Handy for testing from the browser console; only on the dev server, never in the built game.

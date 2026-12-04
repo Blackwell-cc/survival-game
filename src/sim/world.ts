@@ -7,11 +7,12 @@ import { monsterArrivals, swarmAt, type StageDef, type StageEvent } from '../dat
 import { createBossBrain, updateBoss, type BossBrain } from './boss';
 import { DT } from './constants';
 import { SpatialGrid } from './grid';
+import { ObstacleIndex, buildMap } from './mapgen';
 import { MAX_CHAR_LEVEL } from './charLevel';
 import { SLOT_LEVELS, rollChoices, slotsAt, xpToNext } from './progression';
 import { Rng } from './rng';
 import { RETRY, fireSkill, updateStrikes } from './skills';
-import type { Choice, Effect, Enemy, Hazard, OwnedSkill, Phase, Pickup, PickupKind, Player, Projectile, Prop, SimEvent, Strike } from './types';
+import type { Choice, Effect, Enemy, Hazard, MapLayout, OwnedSkill, Phase, Pickup, PickupKind, Player, Projectile, Prop, SimEvent, Strike } from './types';
 
 const PLAYER_RADIUS = 13;
 const BASE_PICKUP_RADIUS = 44;
@@ -30,6 +31,12 @@ const WIN_DELAY = 2;
 const CHEST_RADIUS = 18;
 /** New crates keep at least this far from other props. */
 const PROP_SPACING = 48;
+/** Monsters bump into obstacles with this share of their body, so crowds flow round trees instead of piling up. */
+const ENEMY_BODY = 0.8;
+/** How hard a monster stuck against an obstacle slides sideways round it (share of its speed). */
+const SLIDE = 0.6;
+/** Spawn points are kept this clear of obstacles. */
+const SPAWN_CLEARANCE = 16;
 /** Highest in-run level the admin panel can set. */
 const ADMIN_MAX_LEVEL = 99;
 
@@ -68,6 +75,10 @@ export class World {
   readonly strikes: Strike[] = [];
   /** Chests and breakable crates/barrels on the field. */
   readonly props: Prop[] = [];
+  /** This run's map: edge, obstacles, scenery and landmarks (src/sim/mapgen.ts). */
+  readonly map: MapLayout;
+  private readonly blockers: ObstacleIndex;
+  private readonly pushed = { x: 0, y: 0, nx: 0, ny: 0 };
   effects: Effect[] = [];
   time = 0;
   phase: Phase = 'playing';
@@ -78,7 +89,7 @@ export class World {
   spawnRadius: number;
   /** Movement wish from keyboard or joystick, length 0..1. */
   readonly input = { x: 0, y: 0 };
-  /** true: slot skills fire on their own. false: they wait for requestCast (keys 1–4 / skill buttons). */
+  /** true: slot skills fire on their own. false: they wait for requestCast (keys 1–5 / skill buttons). */
   autoCast = true;
   /** Admin panel (testing only): no damage reaches the hero. */
   godMode = false;
@@ -111,6 +122,8 @@ export class World {
     this.rng = new Rng(options.seed);
     this.spawnRadius = options.spawnRadius;
     this.arrivals = monsterArrivals(options.stage);
+    this.map = buildMap(options.stage.map, options.seed);
+    this.blockers = new ObstacleIndex(this.map.obstacles, this.map.half);
     const charLevel = Math.max(1, Math.floor(options.charLevel));
     this.player = {
       x: 0, y: 0, prevX: 0, prevY: 0,
@@ -224,7 +237,7 @@ export class World {
 
   /**
    * Gives, levels or removes (level 0) a class skill; the basic attack stays at level 1 or more.
-   * Returns false when the skill is new and all four slots are taken.
+   * Returns false when the skill is new and all slots are taken.
    */
   adminSetSkill(id: SkillId, level: number): boolean {
     const p = this.player;
@@ -274,7 +287,9 @@ export class World {
   /** Puts a chest just ahead of the hero. */
   adminSpawnChest(kind: ChestKind): void {
     const p = this.player;
-    const chest = this.addChest(kind, p.x + p.faceX * 90, p.y + p.faceY * 90);
+    const at = { x: p.x + p.faceX * 90, y: p.y + p.faceY * 90 };
+    this.settle(at, CHEST_RADIUS);
+    const chest = this.addChest(kind, at.x, at.y);
     if (kind === 'wood') this.emit({ type: 'chestSpawn', x: chest.x, y: chest.y });
   }
 
@@ -463,6 +478,7 @@ export class World {
       p.moving = true;
       p.x += p.dash.vx * DT;
       p.y += p.dash.vy * DT;
+      this.settle(p, p.radius);
       return;
     }
     let ix = this.input.x;
@@ -481,6 +497,35 @@ export class World {
     const speed = p.speed * (p.buffTime > 0 ? 1 + p.buffSpeed : 1);
     p.x += ix * speed * DT;
     p.y += iy * speed * DT;
+    // Also catches a Blink that landed in a tree or past the edge last tick.
+    this.settle(p, p.radius);
+  }
+
+  /** Keeps a body inside the map's edge and out of every obstacle. */
+  private settle(body: { x: number; y: number }, radius: number): void {
+    const w = this.map.walk;
+    this.blockers.pushOut(clamp(body.x, -w, w), clamp(body.y, -w, w), radius, this.pushed);
+    body.x = clamp(this.pushed.x, -w, w);
+    body.y = clamp(this.pushed.y, -w, w);
+  }
+
+  /**
+   * A spawn point `dist` from the hero, inside the map and clear of obstacles: in a random direction, or
+   * within `spread` of `base`. Near a corner, where no direction fits, the nearest point inside the map.
+   */
+  private pointAround(dist: number, base?: number, spread = Math.PI): { x: number; y: number } {
+    const p = this.player;
+    const w = this.map.walk - 10;
+    let angle = 0;
+    for (let tries = 0; tries < 10; tries++) {
+      angle = base === undefined ? this.rng.range(0, Math.PI * 2) : base + this.rng.range(-spread, spread);
+      const x = p.x + Math.cos(angle) * dist;
+      const y = p.y + Math.sin(angle) * dist;
+      if (Math.abs(x) <= w && Math.abs(y) <= w && !this.blockers.blocked(x, y, SPAWN_CLEARANCE)) return { x, y };
+    }
+    const point = { x: p.x + Math.cos(angle) * dist, y: p.y + Math.sin(angle) * dist };
+    this.settle(point, SPAWN_CLEARANCE);
+    return point;
   }
 
   /** Charge: hits each monster on the way once, then counts the dash down. */
@@ -525,9 +570,8 @@ export class World {
     while (this.spawnCarry >= 1) {
       this.spawnCarry -= 1;
       if (this.enemyCount >= stage.maxMonsters) continue;
-      const angle = this.rng.range(0, Math.PI * 2);
-      const dist = this.spawnRadius + this.rng.range(0, 60);
-      this.spawnEnemy(this.pickMonster(), this.player.x + Math.cos(angle) * dist, this.player.y + Math.sin(angle) * dist);
+      const at = this.pointAround(this.spawnRadius + this.rng.range(0, 60));
+      this.spawnEnemy(this.pickMonster(), at.x, at.y);
     }
   }
 
@@ -564,21 +608,24 @@ export class World {
   private runStageEvent(event: StageEvent): void {
     const p = this.player;
     if (event.kind === 'ring') {
+      // Near the edge, the part of the ring outside the map steps out of the forest instead.
       for (let i = 0; i < event.count; i++) {
         const angle = (i / event.count) * Math.PI * 2;
-        this.spawnEnemy(event.monster, p.x + Math.cos(angle) * this.spawnRadius, p.y + Math.sin(angle) * this.spawnRadius);
+        const at = { x: p.x + Math.cos(angle) * this.spawnRadius, y: p.y + Math.sin(angle) * this.spawnRadius };
+        this.settle(at, SPAWN_CLEARANCE);
+        this.spawnEnemy(event.monster, at.x, at.y);
       }
     } else {
-      const angle = this.rng.range(0, Math.PI * 2);
-      this.spawnEnemy(event.monster, p.x + Math.cos(angle) * this.spawnRadius, p.y + Math.sin(angle) * this.spawnRadius, true);
+      const at = this.pointAround(this.spawnRadius);
+      this.spawnEnemy(event.monster, at.x, at.y, true);
     }
   }
 
   private spawnBoss(): void {
     this.bossSpawned = true;
     const p = this.player;
-    const angle = Math.atan2(p.faceY, p.faceX);
-    const boss = this.spawnEnemy(this.stage.boss, p.x + Math.cos(angle) * this.spawnRadius, p.y + Math.sin(angle) * this.spawnRadius);
+    const at = this.pointAround(this.spawnRadius, Math.atan2(p.faceY, p.faceX), 1.2);
+    const boss = this.spawnEnemy(this.stage.boss, at.x, at.y);
     this.boss = createBossBrain(boss);
     this.emit({ type: 'bossSpawn' });
   }
@@ -603,6 +650,7 @@ export class World {
         e.y += e.vy * DT;
         e.vx *= 0.82;
         e.vy *= 0.82;
+        this.settle(e, e.radius * ENEMY_BODY);
         continue;
       }
 
@@ -655,18 +703,47 @@ export class World {
           }
         }
       }
-      e.x += mx;
-      e.y += my;
+      if (e.z > 10) {
+        // In the air (the boss's jump): over everything.
+        e.x += mx;
+        e.y += my;
+        continue;
+      }
+      this.moveRound(e, mx, my, dx, dy, speed);
     }
+  }
+
+  /**
+   * Moves a monster and keeps it out of obstacles. One that bumps into a tree or rock also slides
+   * sideways round it, towards the side the hero is on, so it never stalls behind it (no path finding).
+   */
+  private moveRound(e: Enemy, mx: number, my: number, toX: number, toY: number, speed: number): void {
+    const radius = e.radius * ENEMY_BODY;
+    const w = this.map.walk;
+    const hit = this.pushed;
+    this.blockers.pushOut(clamp(e.x + mx, -w, w), clamp(e.y + my, -w, w), radius, hit);
+    let x = hit.x;
+    let y = hit.y;
+    if (hit.nx !== 0 || hit.ny !== 0) {
+      const tx = -hit.ny;
+      const ty = hit.nx;
+      const along = tx * toX + ty * toY;
+      // Straight on, both ways round are as good: each monster keeps its own side, so they don't jitter.
+      const side = along > 4 ? 1 : along < -4 ? -1 : e.id % 2 === 0 ? 1 : -1;
+      this.blockers.pushOut(x + tx * side * speed * SLIDE * DT, y + ty * side * speed * SLIDE * DT, radius, hit);
+      x = hit.x;
+      y = hit.y;
+    }
+    e.x = clamp(x, -w, w);
+    e.y = clamp(y, -w, w);
   }
 
   /** Monsters left far behind reappear ahead of the hero, so the pressure stays on. */
   private bringBack(e: Enemy): void {
     const p = this.player;
-    const angle = Math.atan2(p.faceY, p.faceX) + this.rng.range(-1.2, 1.2);
-    const dist = this.spawnRadius + this.rng.range(0, 40);
-    e.x = e.prevX = p.x + Math.cos(angle) * dist;
-    e.y = e.prevY = p.y + Math.sin(angle) * dist;
+    const at = this.pointAround(this.spawnRadius + this.rng.range(0, 40), Math.atan2(p.faceY, p.faceX), 1.2);
+    e.x = e.prevX = at.x;
+    e.y = e.prevY = at.y;
     e.vx = e.vy = 0;
   }
 
@@ -891,6 +968,9 @@ export class World {
   }
 
   private dropPickup(kind: PickupKind, x: number, y: number, value: number): void {
+    this.blockers.pushOut(x, y, 6, this.pushed);
+    x = this.pushed.x;
+    y = this.pushed.y;
     if (kind === 'gem' && this.pickups.length >= MAX_PICKUPS) {
       // Too many gems: move the gem farthest from the hero to this spot and add the new EXP to it,
       // so EXP keeps appearing where the fighting is instead of piling onto gems the hero left behind.
@@ -1017,30 +1097,58 @@ export class World {
     chest.alive = false;
     const count = CHEST.items[chest.kind];
     for (let k = 0; k < count; k++) {
-      const item = pickWeighted(CHEST_LOOT, this.rng.next());
+      const item = pickWeighted(CHEST_LOOT[chest.kind], this.rng.next());
       const angle = -Math.PI / 2 + (k - (count - 1) / 2) * 0.9;
-      this.dropItem(item, chest.x + Math.cos(angle) * 10, chest.y - 8 + Math.sin(angle) * 10, true);
+      const x = chest.x + Math.cos(angle) * 10;
+      const y = chest.y - 8 + Math.sin(angle) * 10;
+      if (item === 'gems') this.dropGemPile(x, y);
+      else this.dropItem(item, x, y, true);
     }
     this.emit({ type: 'chestOpen', x: chest.x, y: chest.y, kind: chest.kind });
   }
 
-  /** A spot `range` (times the spawn radius) away from the hero in a random direction, clear of other props. */
-  private propSpot(range: readonly [number, number]): { x: number; y: number } {
-    const p = this.player;
-    let spot = { x: p.x, y: p.y };
-    for (let tries = 0; tries < 6; tries++) {
-      const angle = this.rng.range(0, Math.PI * 2);
-      const dist = this.spawnRadius * this.rng.range(range[0], range[1]);
-      spot = { x: p.x + Math.cos(angle) * dist, y: p.y + Math.sin(angle) * dist };
-      if (!this.props.some((o) => o.alive && (o.x - spot.x) ** 2 + (o.y - spot.y) ** 2 < PROP_SPACING * PROP_SPACING)) break;
+  /** The chest's common result: a few EXP gems that pop out and fly to the hero. */
+  private dropGemPile(x: number, y: number): void {
+    const { count, share } = CHEST.gemPile;
+    const value = Math.max(1, Math.round(this.player.xpNext * share));
+    for (let k = 0; k < count; k++) {
+      const angle = (k / count) * Math.PI * 2;
+      const gx = x + Math.cos(angle) * 12;
+      const gy = y + Math.sin(angle) * 8;
+      this.pickups.push({ alive: true, kind: 'gem', value, x: gx, y: gy, prevX: gx, prevY: gy, pulled: true, pullSpeed: -170 - k * 15 });
     }
-    return spot;
   }
 
-  private placeCrate(range: readonly [number, number]): void {
-    const { x, y } = this.propSpot(range);
+  /** A random spot on the map at least `away` from the hero, clear of obstacles and other props; null when none is found. */
+  private mapSpot(away: number): { x: number; y: number } | null {
+    const p = this.player;
+    const w = this.map.walk - 40;
+    for (let tries = 0; tries < 20; tries++) {
+      const x = this.rng.range(-w, w);
+      const y = this.rng.range(-w, w);
+      if ((x - p.x) ** 2 + (y - p.y) ** 2 < away * away || this.blockers.blocked(x, y, CRATE.radius + 6)) continue;
+      if (this.props.some((o) => o.alive && (o.x - x) ** 2 + (o.y - y) ** 2 < PROP_SPACING * PROP_SPACING)) continue;
+      return { x: Math.round(x), y: Math.round(y) };
+    }
+    return null;
+  }
+
+  private placeCrate(x: number, y: number): void {
     const kind = this.rng.chance(0.5) ? 'crate' : 'barrel';
     this.props.push({ alive: true, id: this.nextPropId++, type: 'crate', kind, x, y, radius: CRATE.radius });
+  }
+
+  /** A new wooden chest at a landmark that has none waiting, preferably one out of sight. */
+  private spawnWoodChest(): void {
+    const p = this.player;
+    const waiting = (x: number, y: number) => this.props.some((o) => o.alive && o.type === 'chest' && o.x === x && o.y === y);
+    const free = this.map.landmarks.filter((l) => !waiting(l.chestX, l.chestY));
+    const away = free.filter((l) => Math.hypot(l.chestX - p.x, l.chestY - p.y) > this.spawnRadius * 0.8);
+    const pool = away.length > 0 ? away : free;
+    if (pool.length === 0) return;
+    const spot = this.rng.pick(pool);
+    this.addChest('wood', spot.chestX, spot.chestY);
+    this.emit({ type: 'chestSpawn', x: spot.chestX, y: spot.chestY });
   }
 
   /** Places the starting crates, brings new chests and crates over time, opens chests and breaks crates the hero touches. */
@@ -1048,31 +1156,33 @@ export class World {
     const p = this.player;
     if (!this.propsPlaced) {
       this.propsPlaced = true;
-      for (let i = 0; i < CRATE.start; i++) this.placeCrate(CRATE.startDistance);
+      for (const spot of this.map.crateSpots) this.placeCrate(spot.x, spot.y);
+      for (let i = 0; i < CRATE.start; i++) {
+        const spot = this.mapSpot(CRATE.startAway);
+        if (spot) this.placeCrate(spot.x, spot.y);
+      }
     }
     if (this.winTimer < 0) {
       if (this.time >= this.nextWoodChest) {
         this.nextWoodChest += CHEST.woodEvery;
         const waiting = this.props.filter((o) => o.alive && o.type === 'chest' && o.kind === 'wood').length;
-        if (waiting < CHEST.maxWood) {
-          const { x, y } = this.propSpot(CHEST.woodDistance);
-          this.addChest('wood', x, y);
-          this.emit({ type: 'chestSpawn', x, y });
-        }
+        if (waiting < CHEST.maxWood) this.spawnWoodChest();
       }
       if (this.time >= this.nextCrate) {
         this.nextCrate = this.time + CRATE.every;
-        if (this.props.filter((o) => o.alive && o.type === 'crate').length < CRATE.max) this.placeCrate(CRATE.newDistance);
+        if (this.props.filter((o) => o.alive && o.type === 'crate').length < CRATE.max) {
+          // Out of sight, so crates never pop up in front of the player.
+          const spot = this.mapSpot(this.spawnRadius);
+          if (spot) this.placeCrate(spot.x, spot.y);
+        }
       }
     }
-    const forget = this.spawnRadius * CRATE.forgetDistance;
     for (const prop of this.props) {
       if (!prop.alive) continue;
       const dist = Math.hypot(prop.x - p.x, prop.y - p.y);
       if (prop.type === 'crate') {
         // Any skill breaks crates; walking into one does too, so every class can open them (the mage's bolts only aim at monsters).
-        if (dist > forget) prop.alive = false;
-        else if (dist <= p.radius + prop.radius) this.breakCrate(prop);
+        if (dist <= p.radius + prop.radius) this.breakCrate(prop);
       } else if (dist <= p.radius + CHEST.reach) {
         this.openChest(prop);
       }

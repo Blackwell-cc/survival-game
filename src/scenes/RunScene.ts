@@ -1,11 +1,12 @@
 import Phaser from 'phaser';
 import { isClassId, type ClassId } from '../data/classes';
 import { itemGotKey, type ChestKind } from '../data/items';
+import { DECOR } from '../data/maps';
 import { monsterNameKey } from '../data/monsters';
 import { MAX_SKILL_LEVEL, skillNameKey, type SkillId } from '../data/skills';
 import { SLIME_FIELD } from '../data/stages';
 import { t } from '../i18n';
-import { PROP_ORIGIN_Y, SHEET_ORIGIN_Y, itemTexture, type SpriteKey } from '../render/assets';
+import { DECOR_LOOK, PROP_ORIGIN_Y, SHEET_ORIGIN_Y, WINDMILL_HUB, itemTexture, type SpriteKey } from '../render/assets';
 import { RunHud } from '../render/hud';
 import { CLASS_LOOK, ELITE_TINT, MONSTER_LOOK, SKILL_SOUND, type HeroLook } from '../render/looks';
 import * as sfx from '../render/sfx';
@@ -13,14 +14,25 @@ import { TEX, makeRunTextures } from '../render/textures';
 import { COLOR, textStyle } from '../render/ui';
 import { LIFT, Vfx } from '../render/vfx';
 import { recordRun } from '../save';
-import { DEFAULT_SETTINGS, loadSettings, saveSettings } from '../settings';
+import { loadSettings, saveSettings } from '../settings';
 import { DT } from '../sim/constants';
 import type { Phase, Prop, SimEvent } from '../sim/types';
 import { World } from '../sim/world';
 import { AdminPanel, adminAllowed } from '../ui/adminPanel';
 import { adminSaveCharLevel } from '../characters';
 
-const DEPTH = { ground: -3e6, groundFx: -2e6, shadow: -1e6, pickup: -9e5, item: -8e5, topFx: 1e7, bars: 1e7 + 1, numbers: 1e7 + 2 };
+const DEPTH = { ground: -3e6, decal: -2.5e6, groundFx: -2e6, shadow: -1e6, pickup: -9e5, item: -8e5, topFx: 1e7, bars: 1e7 + 1, numbers: 1e7 + 2 };
+/** Scenery is indexed in square cells this big, so each frame only looks at what is near the camera. */
+const DECOR_CELL = 256;
+/** Ground under the forest round the map's edge. */
+const FOREST_FLOOR = 0x2c5a2e;
+const FOREST_FLOOR_EDGE = 0x3a7135;
+/**
+ * Tall scenery in front of the hero turns see-through, and a faint copy of the hero is drawn on top, so
+ * the hero never disappears behind trees (several can stand in front at the forest's edge).
+ */
+const SEE_THROUGH = 0.5;
+const GHOST_ALPHA = 0.75;
 /** Damage numbers are capped per frame so big fights stay readable (and cheap). */
 const MAX_NUMBERS_PER_FRAME = 8;
 const NUMBER_POOL = 48;
@@ -29,16 +41,12 @@ const CRIT_COLOR = '#ffd84a';
 const BIG_HIT = 2;
 const BIG_COLOR = '#ffb347';
 /**
- * Camera zoom steps. The player scrolls the mouse wheel (or presses + and -) to move between them; the
- * choice is saved as "how many world pixels across the short side", so it feels the same on any screen.
- * Quarter steps keep the pixel grid fairly even.
+ * Fixed camera (owner 2026-12-05: no zooming, about the scale of the reference screenshot): the screen
+ * always shows this many world pixels top to bottom, so the 46 px hero is about 7% of the screen height
+ * on any monitor. Narrow portrait phones show at least VIEW_MIN_WIDTH across instead.
  */
-const ZOOM_STEPS = [1, 1.25, 1.5, 1.75, 2, 2.5, 3, 3.5, 4] as const;
-/** The closest and farthest the camera may get, in world pixels across the short side of the screen. */
-const MIN_VIEW = 260;
-const MAX_VIEW = 1000;
-/** Wheel distance that counts as one zoom step (one mouse notch is about 100). */
-const WHEEL_STEP = 60;
+const VIEW_HEIGHT = 640;
+const VIEW_MIN_WIDTH = 440;
 
 /** What the title (later: character select) passes when it starts a run. */
 export interface RunData {
@@ -60,8 +68,8 @@ interface FloatingNumber {
 
 /**
  * One run on the slime field. The World (src/sim) owns the rules; this scene feeds it input at a fixed
- * rate and draws whatever state it is in. Two cameras: the world camera follows the hero and zooms
- * in steps (see ZOOM_STEPS) and smoothPixelArt keeps the pixels clean; the HUD camera draws screen-space UI on top.
+ * rate and draws whatever state it is in. Two cameras: the world camera follows the hero at a fixed
+ * scale (see VIEW_HEIGHT) and smoothPixelArt keeps the pixels clean; the HUD camera draws screen-space UI on top.
  */
 export class RunScene extends Phaser.Scene {
   private world!: World;
@@ -75,6 +83,7 @@ export class RunScene extends Phaser.Scene {
   private bars!: Phaser.GameObjects.Graphics;
   private hero!: Phaser.GameObjects.Sprite;
   private heroShadow!: Phaser.GameObjects.Image;
+  private heroGhost!: Phaser.GameObjects.Sprite;
   private runData: Required<Omit<RunData, 'look'>> = { classId: 'warrior', charLevel: 1 };
   private heroLook: HeroLook = CLASS_LOOK.warrior;
   private enemySprites: Phaser.GameObjects.Image[] = [];
@@ -84,6 +93,13 @@ export class RunScene extends Phaser.Scene {
   private propSprites: Phaser.GameObjects.Image[] = [];
   private propShadows: Phaser.GameObjects.Image[] = [];
   private chestTargets: { x: number; y: number; gold: boolean }[] = [];
+  /** Pooled scenery sprites: only pieces near the camera get one (see drawDecor). */
+  private decorSprites: Phaser.GameObjects.Image[] = [];
+  /** Indexes into world.map.decor by DECOR_CELL cell, row by row from decorOrigin. */
+  private decorCells: number[][] = [];
+  private decorCols = 0;
+  private decorOrigin = 0;
+  private sails: Phaser.GameObjects.Image[] = [];
   /** Item words that pop up together stack instead of covering each other. */
   private labelStack = 0;
   private lastLabelAt = -1;
@@ -104,9 +120,6 @@ export class RunScene extends Phaser.Scene {
   private zoom = 1;
   /** Testing override from ?zoom=N, to compare hero sizes. */
   private forcedZoom = 0;
-  /** The player's chosen view size (see ZOOM_STEPS). */
-  private viewSize = DEFAULT_SETTINGS.viewSize;
-  private wheelAccum = 0;
 
   constructor() {
     super('Run');
@@ -120,6 +133,8 @@ export class RunScene extends Phaser.Scene {
     this.pickupSprites = [];
     this.propSprites = [];
     this.propShadows = [];
+    this.decorSprites = [];
+    this.sails = [];
     this.labelStack = 0;
     this.lastLabelAt = -1;
     this.numbers = [];
@@ -137,8 +152,6 @@ export class RunScene extends Phaser.Scene {
     // Character level comes from the save once task C2 lands; until then ?cl=6 tries the full skill set.
     this.forcedZoom = Math.max(0, Number(params.get('zoom')) || 0);
     const settings = loadSettings();
-    this.viewSize = settings.viewSize;
-    this.wheelAccum = 0;
     const urlCharLevel = Number(params.get('cl'));
     this.runData = {
       classId: isClassId(data.classId) ? data.classId : 'warrior',
@@ -158,6 +171,7 @@ export class RunScene extends Phaser.Scene {
     this.hudCam.ignore(this.worldLayer);
 
     this.ground = this.inWorld(this.add.tileSprite(0, 0, 64, 64, TEX.grass)).setDepth(DEPTH.ground);
+    this.buildScenery();
     this.groundFx = this.inWorld(this.add.graphics()).setDepth(DEPTH.groundFx);
     this.topFx = this.inWorld(this.add.graphics()).setDepth(DEPTH.topFx);
     this.bars = this.inWorld(this.add.graphics()).setDepth(DEPTH.bars);
@@ -167,6 +181,10 @@ export class RunScene extends Phaser.Scene {
     const look = this.heroLook;
     this.hero = this.inWorld(this.add.sprite(0, 0, look.idle, 0)).setOrigin(0.5, SHEET_ORIGIN_Y);
     this.hero.play(look.idle);
+    this.heroGhost = this.inWorld(this.add.sprite(0, 0, look.idle, 0))
+      .setOrigin(0.5, SHEET_ORIGIN_Y)
+      .setDepth(DEPTH.topFx - 1)
+      .setVisible(false);
     this.vfx = new Vfx(this, this.world, this.hero, (object) => this.inWorld(object));
 
     this.hud = new RunHud(this, (object) => this.cameras.main.ignore(object), {
@@ -178,7 +196,8 @@ export class RunScene extends Phaser.Scene {
       pause: () => this.setPaused(true),
       resume: () => this.setPaused(false),
       retry: () => this.scene.restart({ ...this.runData, look: this.heroLook }),
-      home: () => this.scene.start('Title'),
+      // Back to the hub village, just inside the north gate (the Hub scene falls back to the menus if no character is set).
+      home: () => this.scene.start('Hub', { arrival: 'gate' }),
       toggleSound: () => sfx.setMuted(!sfx.isMuted()),
       soundOn: () => !sfx.isMuted(),
     }, this.world.stage);
@@ -232,7 +251,7 @@ export class RunScene extends Phaser.Scene {
 
   private applySize(): void {
     const { width, height } = this.scale;
-    this.zoom = this.forcedZoom || this.zoomFor(this.viewSize);
+    this.zoom = this.forcedZoom || Math.min(height / VIEW_HEIGHT, width / VIEW_MIN_WIDTH);
     this.cameras.main.setSize(width, height).setZoom(this.zoom);
     this.hudCam.setSize(width, height);
     this.world.spawnRadius = Math.hypot(width, height) / 2 / this.zoom + 60;
@@ -240,38 +259,6 @@ export class RunScene extends Phaser.Scene {
     this.joy.radius = Math.max(44, Math.min(72, Math.min(width, height) * 0.1));
     for (const n of this.numbers) n.text.setResolution(this.numberResolution());
     this.hud.layout(width, height);
-  }
-
-  /** Phones in portrait are limited by their width instead of their height. */
-  private shortSide(): number {
-    return Math.min(this.scale.height, this.scale.width * 1.2);
-  }
-
-  /** The zoom steps this screen allows: never below 1, and within MIN_VIEW..MAX_VIEW where possible. */
-  private allowedZooms(): number[] {
-    const side = this.shortSide();
-    const fit = ZOOM_STEPS.filter((z) => side / z >= MIN_VIEW && side / z <= MAX_VIEW);
-    return fit.length > 0 ? fit : [side / MIN_VIEW < 1 ? 1 : ZOOM_STEPS[ZOOM_STEPS.length - 1]];
-  }
-
-  /** The allowed zoom step closest to showing `view` world pixels across the short side. */
-  private zoomFor(view: number): number {
-    const want = this.shortSide() / view;
-    const off = (z: number) => Math.abs(Math.log(z / want));
-    return this.allowedZooms().reduce((best, z) => (off(z) < off(best) ? z : best));
-  }
-
-  /** One zoom step in (+1) or out (-1); saved for next time. */
-  private stepZoom(direction: number): void {
-    if (this.forcedZoom) return;
-    const zooms = this.allowedZooms();
-    const index = zooms.indexOf(this.zoom);
-    const next = zooms[Math.max(0, Math.min(zooms.length - 1, (index < 0 ? 0 : index) + direction))];
-    if (next === this.zoom) return;
-    this.viewSize = this.shortSide() / next;
-    saveSettings({ viewSize: this.viewSize });
-    this.applySize();
-    this.hud.showZoom(next);
   }
 
   private setupInput(): void {
@@ -285,10 +272,8 @@ export class RunScene extends Phaser.Scene {
       keyboard.on('keydown-ESC', () => this.togglePause());
       keyboard.on('keydown-P', () => this.togglePause());
       keyboard.on('keydown-M', () => sfx.setMuted(!sfx.isMuted()));
-      for (const key of ['PLUS', 'NUMPAD_ADD']) keyboard.on(`keydown-${key}`, () => this.stepZoom(1));
-      for (const key of ['MINUS', 'NUMPAD_SUBTRACT']) keyboard.on(`keydown-${key}`, () => this.stepZoom(-1));
-      // 1–4: pick a level-up card while choosing, otherwise use that skill slot (manual mode).
-      ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((key, index) => keyboard.on(`keydown-${key}`, () => this.numberKey(index)));
+      // 1–5: pick a level-up card while choosing, otherwise use that skill slot (manual mode).
+      ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE'].forEach((key, index) => keyboard.on(`keydown-${key}`, () => this.numberKey(index)));
       keyboard.on('keydown-T', () => this.toggleAuto());
       keyboard.on('keydown-Q', () => this.drink());
       // Any key lands spinning level-up cards at once.
@@ -300,15 +285,6 @@ export class RunScene extends Phaser.Scene {
         if (this.world.phase === 'won' || this.world.phase === 'lost') this.scene.restart(this.runData);
       });
     }
-    // Mouse wheel zooms the camera: up = closer, down = farther.
-    this.input.on('wheel', (_pointer: Phaser.Input.Pointer, _over: unknown, _dx: number, dy: number) => {
-      if (this.paused || this.world.phase === 'choosing') return;
-      if (Math.sign(dy) !== Math.sign(this.wheelAccum)) this.wheelAccum = 0;
-      this.wheelAccum += dy;
-      if (Math.abs(this.wheelAccum) < WHEEL_STEP) return;
-      this.stepZoom(this.wheelAccum < 0 ? 1 : -1);
-      this.wheelAccum = 0;
-    });
     this.input.addPointer(1);
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer, over: Phaser.GameObjects.GameObject[]) => {
       sfx.unlock();
@@ -419,7 +395,7 @@ export class RunScene extends Phaser.Scene {
     }
   }
 
-  /** Manual mode: fire the skill in slot 0–3 if it is ready. In auto mode the skills fire themselves. */
+  /** Manual mode: fire the skill in slot 0–4 if it is ready. In auto mode the skills fire themselves. */
   private castSlot(slot: number): void {
     if (this.paused || this.world.phase !== 'playing' || this.world.autoCast) return;
     this.world.requestCast(slot);
@@ -566,24 +542,30 @@ export class RunScene extends Phaser.Scene {
     const hx = lerp(p.prevX, p.x, alpha);
     const hy = lerp(p.prevY, p.y, alpha);
     const cam = this.cameras.main;
-    cam.centerOn(hx, hy - 24);
+    // The camera follows the hero but stops before it would show past the forest round the map.
+    const view = world.map.view;
+    const cx = clampView(hx, view - this.scale.width / 2 / this.zoom);
+    const cy = clampView(hy - 24, view - this.scale.height / 2 / this.zoom);
+    cam.centerOn(cx, cy);
 
     const viewW = this.ground.width;
     const viewH = this.ground.height;
-    const gx = Math.floor(hx);
-    const gy = Math.floor(hy - 24);
+    const gx = Math.floor(cx);
+    const gy = Math.floor(cy);
     this.ground.setPosition(gx, gy);
     this.ground.tilePositionX = gx - viewW / 2;
     this.ground.tilePositionY = gy - viewH / 2;
 
     this.drawHero(hx, hy);
+    this.drawHeroGhost(this.drawDecor(cx, cy, hx, hy));
     this.drawEnemies(alpha, hx);
     this.drawShots(alpha);
     this.drawPickups(alpha);
     this.drawProps();
-    this.drawChestPointers(hx, hy);
+    this.drawChestPointers(cx, cy, hx, hy);
     this.drawGroundFx();
     this.drawTopFx();
+    for (const sail of this.sails) sail.setRotation(this.clock * 0.7);
     this.vfx.update({ alpha, dt, clock: this.clock, hx, hy });
     this.drawHeroBar(hx, hy);
     this.updateNumbers(dt);
@@ -698,6 +680,101 @@ export class RunScene extends Phaser.Scene {
     for (let i = pickups.length; i < this.pickupSprites.length; i++) this.pickupSprites[i].setVisible(false);
   }
 
+  /**
+   * The map's fixed parts (src/sim/mapgen.ts): a dark forest floor outside the edge, an index of the
+   * scenery by cell for drawDecor(), and the windmill sails, which turn on their own.
+   */
+  private buildScenery(): void {
+    const map = this.world.map;
+    const outer = map.view + 400;
+    const floor = this.inWorld(this.add.graphics()).setDepth(DEPTH.decal - 1);
+    const band = (inner: number, color: number) => {
+      floor.fillStyle(color, 1);
+      floor.fillRect(-outer, -outer, outer * 2, outer - inner);
+      floor.fillRect(-outer, inner, outer * 2, outer - inner);
+      floor.fillRect(-outer, -inner, outer - inner, inner * 2);
+      floor.fillRect(inner, -inner, outer - inner, inner * 2);
+    };
+    band(map.walk + 8, FOREST_FLOOR_EDGE);
+    band(map.walk + 30, FOREST_FLOOR);
+
+    const span = map.view + 200;
+    this.decorOrigin = -span;
+    this.decorCols = Math.ceil((span * 2) / DECOR_CELL);
+    this.decorCells = Array.from({ length: this.decorCols * this.decorCols }, () => []);
+    map.decor.forEach((d, i) => {
+      const col = Math.floor((d.x - this.decorOrigin) / DECOR_CELL);
+      const row = Math.floor((d.y - this.decorOrigin) / DECOR_CELL);
+      if (col >= 0 && row >= 0 && col < this.decorCols && row < this.decorCols) this.decorCells[row * this.decorCols + col].push(i);
+      if (d.kind === 'windmill') {
+        this.sails.push(this.inWorld(this.add.image(d.x, d.y - WINDMILL_HUB, 'windmillSails')).setDepth(d.y + 1));
+      }
+    });
+  }
+
+  /**
+   * Trees, rocks, bushes and landmarks near the camera, from a pool of sprites. Standing pieces sort by
+   * their foot like everyone else; flat ones (pond, flowers, grass) lie under everything.
+   */
+  private drawDecor(cx: number, cy: number, hx: number, hy: number): boolean {
+    const decor = this.world.map.decor;
+    const halfW = this.scale.width / 2 / this.zoom;
+    const halfH = this.scale.height / 2 / this.zoom;
+    // Pieces stand up from their foot point, so look further below the screen than above it.
+    const left = cx - halfW - 110;
+    const right = cx + halfW + 110;
+    const top = cy - halfH - 110;
+    const bottom = cy + halfH + 190;
+    const cols = this.decorCols;
+    const cellOf = (v: number) => Math.max(0, Math.min(cols - 1, Math.floor((v - this.decorOrigin) / DECOR_CELL)));
+    const c0 = cellOf(left);
+    const c1 = cellOf(right);
+    const r0 = cellOf(top);
+    const r1 = cellOf(bottom);
+    let n = 0;
+    let covered = false;
+    for (let row = r0; row <= r1; row++) {
+      for (let col = c0; col <= c1; col++) {
+        for (const i of this.decorCells[row * cols + col]) {
+          const d = decor[i];
+          if (d.x < left || d.x > right || d.y < top || d.y > bottom) continue;
+          let sprite = this.decorSprites[n];
+          if (!sprite) sprite = this.decorSprites[n] = this.inWorld(this.add.image(0, 0, 'bush'));
+          n++;
+          const look = DECOR_LOOK[d.kind];
+          if (sprite.texture.key !== look.key) sprite.setTexture(look.key);
+          if (sprite.originY !== look.originY) sprite.setOrigin(0.5, look.originY);
+          const flat = DECOR[d.kind].flat === true;
+          // See-through when it stands in front of the hero and covers them.
+          const height = sprite.height * look.originY;
+          const covers = !flat && d.y > hy && d.y - height * 0.8 < hy && Math.abs(d.x - hx) < sprite.width * 0.32;
+          if (covers) covered = true;
+          sprite
+            .setVisible(true)
+            .setPosition(d.x, d.y)
+            .setFlipX(d.flip)
+            .setDepth(flat ? DEPTH.decal : d.y)
+            .setAlpha(covers ? SEE_THROUGH : 1);
+        }
+      }
+    }
+    for (let i = n; i < this.decorSprites.length; i++) this.decorSprites[i].setVisible(false);
+    return covered;
+  }
+
+  /** A faint copy of the hero over everything while scenery covers them. */
+  private drawHeroGhost(covered: boolean): void {
+    const ghost = this.heroGhost;
+    ghost.setVisible(covered);
+    if (!covered) return;
+    const hero = this.hero;
+    ghost
+      .setTexture(hero.texture.key, hero.frame.name)
+      .setPosition(hero.x, hero.y)
+      .setFlipX(hero.flipX)
+      .setAlpha(GHOST_ALPHA * hero.alpha);
+  }
+
   /** Chests, crates and barrels. Chests breathe a little so the eye finds them. */
   private drawProps(): void {
     const props = this.world.props;
@@ -726,11 +803,11 @@ export class RunScene extends Phaser.Scene {
   }
 
   /** Arrows at the screen edge toward chests off screen (drawn by the HUD in screen pixels). */
-  private drawChestPointers(hx: number, hy: number): void {
+  private drawChestPointers(cx: number, cy: number, hx: number, hy: number): void {
     const { width, height } = this.scale;
     const zoom = this.zoom;
-    // The camera centres on the hero 24 px above the feet (see draw()).
-    const toScreen = (x: number, y: number) => ({ x: (x - hx) * zoom + width / 2, y: (y - (hy - 24)) * zoom + height / 2 });
+    // cx, cy: the camera centre (see draw()).
+    const toScreen = (x: number, y: number) => ({ x: (x - cx) * zoom + width / 2, y: (y - cy) * zoom + height / 2 });
     this.chestTargets.length = 0;
     for (const prop of this.world.props) {
       if (!prop.alive || prop.type !== 'chest') continue;
@@ -873,13 +950,18 @@ export class RunScene extends Phaser.Scene {
   }
 
   private numberResolution(): number {
-    return Math.min(3, this.zoom * (window.devicePixelRatio || 1));
+    return Math.max(1, Math.min(3, this.zoom * (window.devicePixelRatio || 1)));
   }
 }
 
 function propKey(prop: Prop): SpriteKey {
   if (prop.type === 'chest') return prop.kind === 'gold' ? 'chestGold' : 'chestWood';
   return prop.kind;
+}
+
+/** Keeps the camera centre within ±limit (0 when the view is wider than the map). */
+function clampView(value: number, limit: number): number {
+  return limit <= 0 ? 0 : Math.max(-limit, Math.min(limit, value));
 }
 
 function lerp(a: number, b: number, t: number): number {

@@ -289,7 +289,6 @@ export class RunHud {
   }
 
   private bigBanner: Phaser.GameObjects.Text | null = null;
-  private zoomText: Phaser.GameObjects.Text | null = null;
 
   /**
    * Arrows at the screen edge pointing to chests that are off screen, each with a small chest picture.
@@ -368,21 +367,6 @@ export class RunHud {
       duration: 500,
       onComplete: () => banner.destroy(),
     });
-  }
-
-  /** A short "Zoom 1.5×" note after the player changes the camera zoom. */
-  showZoom(zoom: number): void {
-    const size = this.fontSize(0.032, 14, 22);
-    if (!this.zoomText) {
-      this.zoomText = this.add(this.scene.add.text(0, 0, '', textStyle(size, COLOR.text, '600', { stroke: '#14111c', strokeThickness: 4 })))
-        .setOrigin(0.5)
-        .setDepth(DEPTH.banner);
-    }
-    const note = this.zoomText;
-    this.scene.tweens.killTweensOf(note);
-    note.setStyle(textStyle(size, COLOR.text, '600', { stroke: '#14111c', strokeThickness: 4 }));
-    note.setText(t('hud.zoom', { v: String(zoom) })).setPosition(this.width / 2, this.height * 0.62).setAlpha(1);
-    this.scene.tweens.add({ targets: note, alpha: 0, delay: 700, duration: 300 });
   }
 
   /** Shows the level-up cards; with `spin` they roll like a wheel first (the player can turn that off in settings). */

@@ -1,6 +1,7 @@
 import { CLASSES } from '../data/classes';
 import { POTION, itemNameKey, type ItemId } from '../data/items';
 import { PASSIVES, PASSIVE_IDS, passiveNameKey, type PassiveId } from '../data/passives';
+import { SLOT_LEVELS } from '../sim/progression';
 import { MAX_SKILL_LEVEL, skillNameKey, type SkillId } from '../data/skills';
 import { t } from '../i18n';
 import { skillIconUrl } from '../render/assets';
@@ -168,7 +169,7 @@ export class AdminPanel {
     const skills = h(
       'section',
       {},
-      h('h3', {}, t('admin.skills'), h('span', { class: 'a-sub' }, t('admin.slotsUsed', { n: p.skills.length, max: 4 }))),
+      h('h3', {}, t('admin.skills'), h('span', { class: 'a-sub' }, t('admin.slotsUsed', { n: p.skills.length, max: SLOT_LEVELS.length }))),
       ...skillIds.map((id) => {
         const level = levelOf(id);
         const basic = p.basic.id === id;

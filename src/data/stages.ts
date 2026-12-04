@@ -1,3 +1,4 @@
+import { SLIME_FIELD_MAP, type MapDef } from './maps';
 import type { MonsterId } from './monsters';
 
 export type StageEvent =
@@ -27,6 +28,8 @@ export interface StageDef {
   events: readonly StageEvent[];
   swarms: readonly StageSwarm[];
   maxMonsters: number;
+  /** The field: edge, obstacles, landmarks (src/data/maps.ts). */
+  map: MapDef;
 }
 
 /** Map 1, the only map in the prototype (see docs/03-stages-monsters.md). */
@@ -66,6 +69,7 @@ export const SLIME_FIELD: StageDef = {
     { from: 480, to: 510, rateMul: 2.2 },
   ],
   maxMonsters: 400,
+  map: SLIME_FIELD_MAP,
 };
 
 /** Monsters that first show up partway through the run, and when (for banners and the progress bar). */

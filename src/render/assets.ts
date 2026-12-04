@@ -1,4 +1,5 @@
 import type { ItemId } from '../data/items';
+import type { DecorKind } from '../data/maps';
 import { PASSIVE_IDS, type PassiveId } from '../data/passives';
 import { SKILLS, type SkillId } from '../data/skills';
 
@@ -17,6 +18,21 @@ export const SPRITES = {
   chestGoldOpen: 'assets/prop_chest_gold_open.png',
   crate: 'assets/prop_crate.png',
   barrel: 'assets/prop_barrel.png',
+  pineA: 'assets/prop_tree_pine_a.png',
+  pineB: 'assets/prop_tree_pine_b.png',
+  treeRound: 'assets/prop_tree_round.png',
+  bush: 'assets/prop_bush.png',
+  rockBig: 'assets/prop_rock_big.png',
+  rockSmall: 'assets/prop_rock_small.png',
+  fence: 'assets/prop_fence.png',
+  pond: 'assets/prop_pond.png',
+  windmill: 'assets/prop_windmill.png',
+  windmillSails: 'assets/prop_windmill_sails.png',
+  flowers: 'assets/prop_flowers.png',
+  standingStone: 'assets/prop_standing_stone.png',
+  tent: 'assets/prop_camp_tent.png',
+  campfire: 'assets/prop_campfire.png',
+  grassTuft: 'assets/prop_grass_tuft.png',
 } as const;
 
 /**
@@ -33,6 +49,30 @@ export const PROP_ORIGIN_Y: Partial<Record<SpriteKey, number>> = {
 };
 
 export type SpriteKey = keyof typeof SPRITES;
+
+/**
+ * Map scenery (src/data/maps.ts): the sprite for each piece and the origin Y that stands its lowest pixel
+ * on the piece's foot point (measured from the files). Flat pieces (pond, flowers, grass) are centred.
+ */
+export const DECOR_LOOK: Record<DecorKind, { key: SpriteKey; originY: number }> = {
+  pineA: { key: 'pineA', originY: 120 / 128 },
+  pineB: { key: 'pineB', originY: 112 / 128 },
+  treeRound: { key: 'treeRound', originY: 114 / 128 },
+  bush: { key: 'bush', originY: 50 / 64 },
+  rockBig: { key: 'rockBig', originY: 81 / 96 },
+  rockSmall: { key: 'rockSmall', originY: 35 / 48 },
+  fence: { key: 'fence', originY: 50 / 64 },
+  pond: { key: 'pond', originY: 0.5 },
+  windmill: { key: 'windmill', originY: 171 / 192 },
+  flowers: { key: 'flowers', originY: 0.5 },
+  standingStone: { key: 'standingStone', originY: 60 / 64 },
+  tent: { key: 'tent', originY: 82 / 96 },
+  campfire: { key: 'campfire', originY: 37 / 48 },
+  grassTuft: { key: 'grassTuft', originY: 0.5 },
+};
+
+/** The windmill's sail hub sits this many px above its foot point (measured from prop_windmill.png). */
+export const WINDMILL_HUB = 85;
 
 /**
  * Animated sprite sheets: one row of SHEET_FRAME-px square frames, facing right (flip for left).

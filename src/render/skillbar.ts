@@ -16,7 +16,7 @@ export interface SkillBarActions {
   drink(): void;
 }
 
-const SLOTS = 4;
+const SLOTS = SLOT_LEVELS.length;
 /** Seconds of white flash when a skill becomes ready. */
 const FLASH_TIME = 0.35;
 const EDGE = { idle: 0x5a4a8a, ready: 0xffd166, locked: 0x3a3152, potion: 0x5ad16a };
@@ -52,10 +52,11 @@ interface Slot {
 
 /**
  * The skill bar at the bottom of the screen (docs/02-classes.md, "แถบสกิล"): the basic attack (small),
- * four skill slots that open with the in-run level, the potion slot (Q) and the auto/manual switch. Each slot shows the
- * skill icon, a dark sweep for the cooldown with the seconds left, a flash when ready, the key 1–4 and
- * five level dots. On a phone held upright the slots become a bigger 2×2 block at the bottom right,
- * next to the thumb (the potion left of its top row), while the left side stays free for the joystick.
+ * five skill slots that open with the in-run level, the potion slot (Q) and the auto/manual switch. Each slot shows the
+ * skill icon, a dark sweep for the cooldown with the seconds left, a flash when ready, the key 1–5 and
+ * five level dots. On a phone held upright the slots become bigger buttons in two rows at the bottom
+ * right (two on top, three below), next to the thumb (the potion left of the top row), while the left
+ * side stays free for the joystick.
  */
 export class SkillBar {
   private back: Phaser.GameObjects.Graphics;
@@ -97,18 +98,20 @@ export class SkillBar {
     let toggleAt: [number, number];
     let toggleW: number;
     if (cluster) {
-      // Phone upright: a 2×2 block of big buttons at the bottom right.
-      size = Math.round(Math.max(56, Math.min(84, unit * 0.18)));
-      const gap = Math.round(size * 0.18);
-      const right = width - pad - size / 2;
+      // Phone upright: big buttons at the bottom right in three columns, two on top and three below.
+      size = Math.round(Math.max(52, Math.min(80, unit * 0.16)));
+      const gap = Math.round(size * 0.16);
+      /** Column centre: 0 = left, 2 = right. */
+      const col = (c: number) => width - pad - size / 2 - (2 - c) * (size + gap);
       const bottom = height - pad - size / 2;
-      centers.push([right - size - gap, bottom - size - gap], [right, bottom - size - gap], [right - size - gap, bottom], [right, bottom]);
-      basicAt = [right - size * 2 - gap * 2 + size * 0.14, bottom + size * 0.14];
-      // The potion sits left of the top row, above the basic attack.
+      const upper = bottom - size - gap;
+      centers.push([col(1), upper], [col(2), upper], [col(0), bottom], [col(1), bottom], [col(2), bottom]);
+      basicAt = [col(-1) + size * 0.14, bottom + size * 0.14];
+      // The potion takes the free spot at the left of the top row, above the basic attack.
       potionSize = Math.round(size * 0.8);
-      potionAt = [right - size * 1.9 - gap * 2, bottom - size - gap];
+      potionAt = [col(0), upper];
       toggleW = size * 2 + gap;
-      toggleAt = [right - (size + gap) / 2, bottom - size * 2 - gap * 2 + size * 0.1];
+      toggleAt = [(col(1) + col(2)) / 2, upper - size * 0.9 - gap];
       this.top = toggleAt[1] - size * 0.3;
     } else {
       size = Math.round(Math.max(44, Math.min(72, unit * 0.085)));

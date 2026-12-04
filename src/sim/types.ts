@@ -1,5 +1,6 @@
 import type { ClassId } from '../data/classes';
 import type { ChestKind, CrateKind, ItemId } from '../data/items';
+import type { DecorKind, LandmarkId } from '../data/maps';
 import type { MonsterDef, MonsterId } from '../data/monsters';
 import type { PassiveId } from '../data/passives';
 import type { SkillId } from '../data/skills';
@@ -142,6 +143,45 @@ export interface Pickup extends Moving {
   /** Flying toward the hero. */
   pulled: boolean;
   pullSpeed: number;
+}
+
+/** Something nothing can walk through: an oval centred at x,y with half sizes rx, ry. */
+export interface Obstacle {
+  x: number;
+  y: number;
+  rx: number;
+  ry: number;
+}
+
+/** A piece of scenery to draw, standing with its foot at x,y. */
+export interface Decor {
+  kind: DecorKind;
+  x: number;
+  y: number;
+  flip: boolean;
+}
+
+/** A landmark where it stands on this run's map, and where its chest goes. */
+export interface Landmark {
+  id: LandmarkId;
+  x: number;
+  y: number;
+  chestX: number;
+  chestY: number;
+}
+
+/** The map for one run, built from its MapDef and the run's seed (src/sim/mapgen.ts). */
+export interface MapLayout {
+  half: number;
+  /** The hero and monsters stay within -walk..+walk on both axes. */
+  walk: number;
+  /** The camera never shows past -view..+view. */
+  view: number;
+  obstacles: Obstacle[];
+  decor: Decor[];
+  landmarks: Landmark[];
+  /** Crates and barrels placed with the landmarks (the camp). */
+  crateSpots: { x: number; y: number }[];
 }
 
 /** A chest or a breakable crate/barrel standing on the field. */

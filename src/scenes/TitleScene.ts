@@ -1,13 +1,13 @@
 import Phaser from 'phaser';
 import type { Character } from '../characters';
-import { charLevel, setActiveCharacter } from '../characters';
-import { registerHeroLook, setSheetSource } from '../render/heroTextures';
+import { setActiveCharacter } from '../characters';
+import { setSheetSource } from '../render/heroTextures';
 import { CLASS_LOOK } from '../render/looks';
 import * as sfx from '../render/sfx';
 import { TEX, makeRunTextures } from '../render/textures';
 import { Rng } from '../sim/rng';
 import { Menu, type Screen } from '../ui/menu';
-import type { RunData } from './RunScene';
+import { setHubCharacter } from './HubScene';
 
 /** Field props drawn behind the menus (made by `npm run art` from art/incoming/prop_*.png). */
 const PROPS = {
@@ -78,13 +78,13 @@ export class TitleScene extends Phaser.Scene {
     });
   }
 
+  /** "Play" takes the character into the hub village; runs start from its north gate. */
   private play(account: string, character: Character): void {
     sfx.unlock();
     sfx.play('select');
     setActiveCharacter(account, character.id);
-    const look = registerHeroLook(this, character.classId, character.look);
-    const data: RunData = { classId: character.classId, charLevel: charLevel(character), look };
-    this.scene.start('Run', data);
+    setHubCharacter(account, character.id);
+    this.scene.start('Hub');
   }
 
   /** Rebuilds the field to fill the screen: grass, a ring of trees, a camp, a windmill, a pond and a few slimes. */

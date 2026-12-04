@@ -3,9 +3,12 @@ import { MAX_SKILL_LEVEL } from '../data/skills';
 import type { Rng } from './rng';
 import type { Choice, Player } from './types';
 
-/** In-run levels that open skill slots 1–4 (docs/02-classes.md). */
-export const SLOT_LEVELS: readonly number[] = [2, 5, 10, 15];
-export const MAX_PASSIVES = 4;
+/**
+ * In-run levels that open skill slots 1–5 (docs/02-classes.md). Owner 2026-12-05: a run holds at most
+ * 5 class skills and 5 passives; the basic attack is always on and does not count.
+ */
+export const SLOT_LEVELS: readonly number[] = [2, 5, 10, 15, 20];
+export const MAX_PASSIVES = 5;
 const CHOICES_PER_LEVEL = 3;
 /** While a slot is free, at least this many cards offer a new skill (if the skill set has that many left). */
 const MIN_NEW_SKILL_CARDS = 2;
