@@ -55,15 +55,25 @@ const PAINTED: Partial<Record<HubPieceKind, string>> = {
   smithy: 'prop_hub_smithy',
   guildHall: 'prop_hub_guild_hall',
   gate: 'prop_hub_gate',
+  wardrobeTent: 'prop_hub_wardrobe_tent',
+  stallRed: 'prop_hub_stall_red',
+  stallBlue: 'prop_hub_stall_blue',
+  stallGreen: 'prop_hub_stall_green',
+  questBoard: 'prop_hub_quest_board',
+  marketBoard: 'prop_hub_market_board',
+  fountain: 'prop_hub_fountain',
 };
 
-/** Codex's NPC idle sheets (night task N1c, 2 frames of 64×64, same feet row as the heroes). Others use a recoloured class body. */
+/** Codex's NPC idle sheets (night task N1c, 2 frames of 64×64, same feet row as the heroes). All eight village keepers have one. */
 const NPC_SHEETS: Partial<Record<HubSpotId, string>> = {
   guard: 'npc_guard_idle_2f',
   potion: 'npc_apothecary_idle_2f',
   trainer: 'npc_trainer_idle_2f',
   smith: 'npc_blacksmith_idle_2f',
   wardrobe: 'npc_stylist_idle_2f',
+  merchant: 'npc_merchant_idle_2f',
+  elder: 'npc_elder_idle_2f',
+  inn: 'npc_innkeeper_idle_2f',
 };
 const npcSheetKey = (id: HubSpotId) => `hub-npc-${id}`;
 
