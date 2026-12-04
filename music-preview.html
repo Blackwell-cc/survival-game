@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UP Class · Music preview (dev)</title>
+    <style>
+      :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #161923; color: #f2f3f5; }
+      body { max-width: 700px; margin: 8vh auto; padding: 24px; line-height: 1.6; }
+      h1 { line-height: 1.2; }
+      .controls { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
+      button { font: inherit; color: inherit; background: #2b3348; border: 1px solid #7382a5; border-radius: 8px; padding: 12px 20px; cursor: pointer; min-height: 48px; }
+      button[aria-pressed="true"] { background: #244c40; border-color: #8de1b5; }
+      :focus-visible { outline: 3px solid #ffd581; outline-offset: 4px; }
+      input[type="range"] { width: min(100%, 340px); vertical-align: middle; min-height: 44px; }
+      label { display: block; margin: 16px 0; }
+      small, .hint { color: #b9c3d8; }
+      code { color: #ffd581; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <small>DEVELOPER AUDIO WORKBENCH</small>
+      <h1>UP Class music preview</h1>
+      <p>Original chiptunes synthesized in Web Audio. Choose a track to unlock audio. Changing tracks crossfades over one second.</p>
+      <ul>
+        <li>Title · D major · 96 BPM · 40 s</li>
+        <li>Field · G major · 126 BPM · 76.19 s · A / B / A′ / B′ / return</li>
+        <li>Boss · E minor · 144 BPM · 40 s</li>
+      </ul>
+      <div class="controls" aria-label="Tracks">
+        <button type="button" data-track="title" aria-pressed="false">Play title</button>
+        <button type="button" data-track="field" aria-pressed="false">Play field</button>
+        <button type="button" data-track="boss" aria-pressed="false">Play boss</button>
+        <button type="button" id="stop">Stop</button>
+      </div>
+      <p id="status" role="status">Stopped</p>
+      <label for="volume">Music volume <output id="volume-value" for="volume"></output><br />
+        <input id="volume" type="range" min="0" max="1" step="0.01" />
+      </label>
+      <label><input id="duck" type="checkbox" /> Duck music to 50% (pause / level-up)</label>
+      <label><input id="mute" type="checkbox" /> Mute all audio (saved game setting)</label>
+      <div class="controls">
+        <button type="button" id="sfx">Play hit + gem SFX</button>
+      </div>
+      <p class="hint">Switch tabs to check pause/resume without a burst of notes. Volume is remembered. The mute checkbox shares the game's mute setting.</p>
+      <p class="hint">Dev only: <code>npm run dev</code> → <code>/music-preview.html</code>. This page is excluded from the game build.</p>
+    </main>
+    <script type="module" src="/src/musicPreview.ts"></script>
+  </body>
+</html>
