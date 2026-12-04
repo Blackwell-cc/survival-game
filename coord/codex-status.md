@@ -51,3 +51,5 @@
 
 - 2026-12-05 04:39 · N10 · เสร็จ · commit 3af49b4 · รอบQAแก้mon_bandit_move_2f/boss_bandit_chief_move_2fก้าว2สลับขารับน้ำหนักจริง; เฟรมแรก/หัวลำตัว/อีก4PNGhashเดิม palette16/24 baseline56/154 COPY2/2ผ่าน ไม่มีข้อจำกัดเพิ่ม
 - 2026-12-05 04:39 · N6 · เสร็จ · commit e8b9cb8 · ไฟล์: hero_warrior/mage_default_attack_3f และhurt_1f source PNG/GIFpreview manifest/notes · COPY4/4 แถวเท้า54ครบ8เฟรม หัวเดิมไม่rescale/ไม่repaint crystalflashชัด ไม่มีoffspecที่ทราบ ยังไม่ยืนยันเข้าเกม
+
+- 2026-12-05 04:43 · N13 · เสร็จ · commit e7019c1 · ไฟล์: ui_zonemap_mushroom, icon_stage_mushroom/bat/queen source/guide preview/manifest/notes · pipeline4/4 exact320x200x3และ32x32x32 map32สี symbols7/8/11สี วงโล่ง12pxครบ10จุด N8เดิมhashไม่เปลี่ยน ไม่มีoffspecที่ทราบ ยังไม่ยืนยันเข้าเกม

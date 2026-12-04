@@ -9,8 +9,8 @@
     "X7 ขอบเขตล่าสุด: เลือกใช้โลโก้ตัวหนานูนและ Cleric ดวงอาทิตย์ใหญ่ขอบเข้มไม่ใส่ค้อนแทนชื่อไฟล์เดิม; คง Warrior ดาบซ้อนหน้าโล่และ Mage คทารูปดาว รวมถึง sun/Archer/Assassin ที่ผ่านแล้วจาก main ไม่ใช้ Warrior ดาบเดี่ยวใน PR13",
     "X8 เลือก icon_mat_crown_shard รุ่นแตกเหลือยอดเดียวพร้อมอัญมณีแดง แทนภาพที่อ่านเป็นมงกุฎเต็มใบ",
     "X3 คงภาพดิบเดิมและใช้รุ่น runtime 32×32 แบบ 16 สีที่ Claude ส่งใน commit 78e7c1a เพื่อรักษาจุกขวดยาสีน้ำตาล; คำแนะนำทดสอบ 12 สีในบันทึกเก่าไม่ใช่ค่าที่เลือกใช้จริง",
-    "ภาพ X6/X7/X9 พร้อมส่งต่อให้ Claude แต่การสร้าง/เลือกภาพและการนำเข้าโค้ดเป็นคนละสถานะ",
-    "ขอบเขตทะเบียนครั้งนี้คือ X3/X6/X7/X8/X9 ในแชทนี้ ไม่เปลี่ยนการเลือกอาร์ตชุดก่อนหน้าหรือ Archer ใน PR7",
+    "X6/X7/X9 เป็นชุดที่เลือกแล้ว การสร้าง/เลือกและการนำเข้าเกมเป็นคนละสถานะ ให้ดูหลักฐาน usage รายไฟล์ปัจจุบัน",
+    "ทะเบียนเริ่มจาก X3/X6/X7/X8/X9 และเพิ่มชุด N* ที่สร้าง/เลือกในงานกลางคืน 2026-12-05; ไม่เปลี่ยนการเลือกอาร์ตชุดก่อนหน้าหรือ Archer ใน PR7",
     "หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้",
     "งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้"
   ],
@@ -703,6 +703,28 @@
         "hero_mage_default_hurt_1f.png"
       ],
       "animation": "docs/art-previews/n6-hero-action-frames.gif"
+    },
+    {
+      "id": "N13",
+      "title": "แผนที่โซนป่าเห็ดและสัญลักษณ์ด่านใหม่",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n13-zone-mushroom.png",
+      "notes": "docs/art-previews/n13-zone-mushroom.md",
+      "manifest": "docs/art-previews/n13-zone-mushroom.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/22-zone-map-mushroom.md",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+      },
+      "initialDeliveryCommit": "e7019c180746bbaf0eeb1fde0727c686f6bde644",
+      "files": [
+        "ui_zonemap_mushroom.png",
+        "icon_stage_mushroom.png",
+        "icon_stage_bat.png",
+        "icon_stage_queen.png"
+      ]
     }
   ]
 }
