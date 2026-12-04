@@ -5,6 +5,7 @@ import { ELITE, MONSTERS, type MonsterId } from '../data/monsters';
 import { PASSIVES, type PassiveId } from '../data/passives';
 import { MAX_SKILL_LEVEL, SKILLS, skillStats, type SkillId } from '../data/skills';
 import { monsterArrivals, swarmAt, type StageDef, type StageEvent } from '../data/stages';
+import { updateArrows, type Arrow } from './archer';
 import { createBossBrain, updateBoss, type BossBrain } from './boss';
 import { personalPhase, steerEnemy } from './behaviour';
 import { DT } from './constants';
@@ -94,6 +95,8 @@ export class World {
   readonly player: Player;
   readonly enemies: Enemy[] = [];
   readonly projectiles: Projectile[] = [];
+  /** Arrows shot by bandit archers (src/sim/archer.ts). */
+  readonly arrows: Arrow[] = [];
   readonly pickups: Pickup[] = [];
   readonly hazards: Hazard[] = [];
   readonly strikes: Strike[] = [];
@@ -195,6 +198,7 @@ export class World {
     this.useSkills();
     this.moveProjectiles();
     updateStrikes(this);
+    updateArrows(this);
     this.updateHazards();
     this.touchPlayer();
     this.updatePickups();
@@ -683,12 +687,27 @@ export class World {
     for (const entry of this.stage.mix) if (entry.from <= this.time) weights = entry.weights;
     const entries = Object.entries(weights) as [MonsterId, number][];
     const total = entries.reduce((sum, [, w]) => sum + w, 0);
-    let roll = this.rng.next() * total;
-    for (const [id, w] of entries) {
-      roll -= w;
-      if (roll < 0) return id;
+    // A monster with a `maxAlive` (the archers) that is already at its limit is swapped for another pick, up to a few tries.
+    for (let attempt = 0; attempt < 4; attempt++) {
+      let roll = this.rng.next() * total;
+      let picked = entries[0][0];
+      for (const [id, w] of entries) {
+        roll -= w;
+        if (roll < 0) {
+          picked = id;
+          break;
+        }
+      }
+      const cap = MONSTERS[picked].maxAlive;
+      if (cap === undefined || this.countAlive(picked) < cap) return picked;
     }
-    return entries[0][0];
+    return entries.find(([id]) => MONSTERS[id].maxAlive === undefined)?.[0] ?? entries[0][0];
+  }
+
+  private countAlive(id: MonsterId): number {
+    let n = 0;
+    for (const e of this.enemies) if (e.alive && e.def.id === id) n++;
+    return n;
   }
 
   private runStageEvent(event: StageEvent): void {

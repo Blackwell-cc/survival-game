@@ -12,6 +12,7 @@ import { playBossIntro } from '../render/bossIntro';
 import { alphaPose as alphaPoseOf } from '../sim/alpha';
 import { RunTips } from '../render/tips';
 import { FOREST_TEX, makeForestArt } from '../render/forestArt';
+import { drawArcherGroundFx, drawArrowsTopFx } from '../render/archerFx';
 import { ForestAmbience, drawForestGroundFx, drawForestTopFx } from '../render/forestFx';
 import { RunHud, type CharGain, type ResultExtra } from '../render/hud';
 import { kitScale } from '../render/uikit';
@@ -873,7 +874,11 @@ export class RunScene extends Phaser.Scene {
       const wobble = Math.sin(this.clock * 7 + e.id * 1.7) * 0.035;
       let sx = e.scale * (1 + wobble);
       let sy = e.scale * (1 - wobble);
-      if (e.act === 1) {
+      const archer = e.def.ai?.kind === 'archer';
+      if (archer) {
+        // The archer stands with its bow raised (frame 1) while it aims and just after the shot.
+        frame = e.act === 1 || e.act === 2 ? 1 : 0;
+      } else if (e.act === 1) {
         // A wolf crouching to lunge, and stretched out mid-leap.
         sx *= 1.12;
         sy *= 0.8;
@@ -1153,6 +1158,7 @@ export class RunScene extends Phaser.Scene {
       this.drawWarning(g, strike.x, strike.y, strike.radius, 1 - strike.timer / strike.delay, 0xff9a3d);
     }
     drawForestGroundFx(g, this.world, this.clock);
+    drawArcherGroundFx(g, this.world);
   }
 
   private drawWarning(g: Phaser.GameObjects.Graphics, x: number, y: number, radius: number, progress: number, color: number): void {
@@ -1174,6 +1180,7 @@ export class RunScene extends Phaser.Scene {
       }
     }
     drawForestTopFx(g, this.world, this.clock);
+    drawArrowsTopFx(g, this.world);
   }
 
   private drawHeroBar(hx: number, hy: number): void {

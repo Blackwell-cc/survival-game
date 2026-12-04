@@ -124,7 +124,8 @@ function release(world: World, c: ChiefState, attack: ChiefAttack): void {
   c.marks.forEach((m, i) => {
     world.addEffect({ kind: 'blast', x: m.x, y: m.y, radius: 34, color: 'steel', life: 0.25, maxLife: 0.25 });
     if (i >= room) return;
-    const bandit = world.spawnEnemy('bandit', m.x, m.y);
+    // Every third man of the called gang is an archer.
+    const bandit = world.spawnEnemy(i % 3 === 2 ? 'banditArcher' : 'bandit', m.x, m.y);
     bandit.hp = bandit.maxHp = Math.max(1, Math.round(bandit.maxHp * CALL.banditHp));
   });
   world.emit({ type: 'impact', big: false });

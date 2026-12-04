@@ -7,8 +7,9 @@ export type MonsterId =
   | 'bat'
   | 'wolf'
   | 'mushroomQueen'
-  // Zone 1 (docs/03-stages-monsters.md): bandits and their boss. TODO: the bandit archer (a ranged monster) needs its AI first.
+  // Zone 1 (docs/03-stages-monsters.md): bandits, their archers and their boss.
   | 'bandit'
+  | 'banditArcher'
   | 'banditChief'
   // Zone 2 (mushroom forest) stage 5 boss: the pack leader (src/sim/alpha.ts).
   | 'wolfAlpha';
@@ -19,10 +20,14 @@ export type MonsterId =
  * - wolf: when the hero is within `range` it stops and crouches for `windup` seconds (a red lane shows where it will
  *   go), dashes along that lane at `lungeSpeed` for `lungeTime`, then catches its breath for `recover` seconds;
  *   `cooldown` seconds pass before it can lunge again.
+ * - archer (src/sim/archer.ts): keeps its distance (walks up to `hold` px, backs off under `near` px), and when the hero is
+ *   within `range` stands still for `windup` seconds with its bow raised (a thin red line shows the shot), then looses an arrow
+ *   that flies `arrowSpeed` px/s for up to `arrowLife` seconds; after `recover` seconds it waits `cooldown` before the next.
  */
 export type MonsterAi =
   | { kind: 'bat'; wobble: number; rate: number }
   | { kind: 'wolf'; range: number; windup: number; lungeSpeed: number; lungeTime: number; recover: number; cooldown: number }
+  | { kind: 'archer'; hold: number; near: number; range: number; windup: number; recover: number; cooldown: number; arrowSpeed: number; arrowLife: number }
   /** Bandit: in a raid stage it runs to a crate and flees with it at `fleeSpeed` times its speed (src/sim/objectives.ts); elsewhere it just chases. */
   | { kind: 'raider'; fleeSpeed: number };
 
@@ -57,6 +62,8 @@ export interface MonsterDef {
   ai?: MonsterAi;
   /** Arrives in groups: `min`..`max` at once, spread over `spread` px. */
   pack?: { min: number; max: number; spread: number };
+  /** At most this many alive at once: the stage's ordinary spawns pick something else while it is full (archers: the screen never fills with arrows). */
+  maxAlive?: number;
 }
 
 export const MONSTERS: Record<MonsterId, MonsterDef> = {
@@ -89,6 +96,11 @@ export const MONSTERS: Record<MonsterId, MonsterDef> = {
   bandit: {
     id: 'bandit', hp: 30, speed: 76, damage: 8, radius: 13, xp: 3, knockResist: 0.1,
     ai: { kind: 'raider', fleeSpeed: 1.0 },
+  },
+  // Keeps its distance and shoots a slow arrow (damage = its own `damage`, scaled by the stage like every monster) the hero can sidestep.
+  banditArcher: {
+    id: 'banditArcher', hp: 22, speed: 58, damage: 7, radius: 12, xp: 4, knockResist: 0.1, maxAlive: 4,
+    ai: { kind: 'archer', hold: 250, near: 150, range: 340, windup: 0.9, recover: 0.5, cooldown: 2.8, arrowSpeed: 165, arrowLife: 2.4 },
   },
   // Boss of meadow stage 10 (src/sim/chief.ts). hp is scaled up per stage (bossHpMul in src/data/zones.ts).
   banditChief: { id: 'banditChief', hp: 2600, speed: 40, damage: 20, radius: 46, xp: 140, knockResist: 1, boss: true },
