@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { UI_KIT_KEYS, kitUrl } from '../render/uikit';
 import { FOREST_PROPS, FOREST_SHEETS } from '../render/forestAssets';
+import { loadZoneArt } from '../render/zoneArt';
 import { MONSTER_SHEETS, PIXEL_ICONS, SHEETS, SHEET_FRAME, SKILL_ICON_IDS, SPRITES, skillIconKey, skillIconUrl, type SheetKey } from '../render/assets';
 
 const FONT_TIMEOUT_MS = 2500;
@@ -30,6 +31,8 @@ export class BootScene extends Phaser.Scene {
     for (const prop of Object.values(FOREST_PROPS)) {
       if (present.has(`${prop.key}.png`)) this.load.image(prop.key, `assets/${prop.key}.png`);
     }
+    // Zone stage art (bandits, the escort wagon) is optional too (src/render/zoneArt.ts).
+    loadZoneArt(this, present);
   }
 
   create(): void {

@@ -29,8 +29,20 @@ export interface CharGain {
   unlocked: SkillId[];
 }
 
+/** What a zone stage adds to the result screen (src/data/zones.ts): stars, why it was lost, and the way on. */
+export interface ResultExtra {
+  /** 1–3 on a win. */
+  stars: number | null;
+  /** Why a lost run was lost (the wagon broke...), or null for a plain defeat. */
+  failText: string | null;
+  /** Offer "next stage". */
+  canNext: boolean;
+}
+
 export interface HudActions extends SkillBarActions {
   pick(index: number): void;
+  /** Zone stages: on to the next stage. */
+  next?(): void;
   pause(): void;
   resume(): void;
   retry(): void;
@@ -218,7 +230,8 @@ export class RunHud {
     const bossBadge = this.badgeSize(scale, true);
     const h = BAR_INSET.h * this.px;
     const fullW = narrow ? this.width - 24 : Math.min(this.width * 0.46, 600);
-    const w = Math.round(fullW - bossBadge - 6);
+    // A stage without a boss (src/data/zones.ts) has no boss badge at the end, so the bar takes the room.
+    const w = Math.round(fullW - (this.stage.noBoss ? 0 : bossBadge + 6));
     const rowTop = narrow ? top + small * 1.5 + 6 : top;
     const y = Math.round(rowTop + badge + 8);
     const x = Math.round((this.width - fullW) / 2);
@@ -238,7 +251,7 @@ export class RunHud {
       ...stage.events.flatMap((e) =>
         e.kind === 'elite' ? [{ at: e.at, texture: MONSTER_ICON[e.monster], tint: ELITE_TINT, edge: 0xffd166, boss: false }] : [],
       ),
-      { at: stage.bossAt, texture: MONSTER_ICON[stage.boss], tint: null, edge: COLOR.boss, boss: true },
+      ...(stage.noBoss ? [] : [{ at: stage.bossAt, texture: MONSTER_ICON[stage.boss], tint: null, edge: COLOR.boss, boss: true }]),
     ];
     for (const m of this.markers) {
       const image = this.add(this.scene.add.image(0, 0, m.texture)).setScale(m.boss ? scale + 1 : scale).setDepth(DEPTH.hud + 1);
@@ -318,12 +331,18 @@ export class RunHud {
       }
     }
 
-    const label = now ? 'swarm' : total - time <= 30 && time < total ? 'boss' : '';
+    const label = now ? 'swarm' : !this.stage.noBoss && total - time <= 30 && time < total ? 'boss' : '';
     if (label !== this.shown.label) {
       this.shown.label = label;
       this.progressLabel.setText(label === 'swarm' ? t('hud.swarm') : label === 'boss' ? t('hud.bossSoon') : '');
       this.progressLabel.setColor(label === 'swarm' ? COLOR.danger : COLOR.accent);
     }
+  }
+
+  /** Where a stage objective's bar goes: right under the progress bar and its swarm label (src/render/objectiveFx.ts). */
+  objectiveSpace(): { x: number; y: number; w: number; px: number; unit: number } {
+    const { x, y, w, h } = this.bar;
+    return { x, y: y + h + this.fontSize(0.03, 13, 20) * 1.5 + 4, w, px: this.px, unit: this.unit };
   }
 
   /** Draws the touch stick (or hides it when `active` is false). */
@@ -448,8 +467,8 @@ export class RunHud {
     this.setOverlay(() => this.buildPause(world));
   }
 
-  showResults(summary: RunSummary, save: SaveData, newBest: boolean, gain: CharGain | null = null): void {
-    this.setOverlay(() => this.buildResults(summary, save, newBest, gain));
+  showResults(summary: RunSummary, save: SaveData, newBest: boolean, gain: CharGain | null = null, extra: ResultExtra | null = null): void {
+    this.setOverlay(() => this.buildResults(summary, save, newBest, gain, extra));
   }
 
   clearOverlay(): void {
@@ -860,7 +879,7 @@ export class RunHud {
     if (name.width > room) name.setScale(Math.max(0.6, room / name.width), 1);
   }
 
-  private buildResults(summary: RunSummary, save: SaveData, newBest: boolean, gain: CharGain | null): void {
+  private buildResults(summary: RunSummary, save: SaveData, newBest: boolean, gain: CharGain | null, extra: ResultExtra | null): void {
     this.dim(0.75);
     const cx = this.width / 2;
     const short = this.height < 520;
@@ -878,6 +897,14 @@ export class RunHud {
       t('result.level', { n: summary.level, class: t(classNameKey(summary.classId)) }),
     ];
     const statText = short ? wrapText(stats.join('  ·  '), body, 'normal', innerW) : stats.join('\n');
+    // Zone stages: the stars first on a win, the reason first on a defeat.
+    if (extra?.stars) {
+      const starRow = this.overlayText(cx, y, '★'.repeat(extra.stars) + '☆'.repeat(3 - extra.stars), body * 1.6, COLOR.accent, '600').setOrigin(0.5, 0);
+      y += starRow.height + body * 0.3;
+    } else if (extra?.failText && !summary.won) {
+      const why = this.overlayText(cx, y, wrapText(extra.failText, body, '600', innerW), body, COLOR.danger, '600').setOrigin(0.5, 0);
+      y += why.height + body * 0.4;
+    }
     const statObj = this.overlayText(cx, y, statText, body, COLOR.text).setOrigin(0.5, 0).setLineSpacing(4);
     y += statObj.height + body * 0.5;
     if (newBest) {
@@ -891,14 +918,24 @@ export class RunHud {
       const bestObj = this.overlayText(cx, y, wrapText(best, body * 0.85, 'normal', innerW), body * 0.85, COLOR.muted).setOrigin(0.5, 0);
       y += bestObj.height + body * 0.4;
     }
-    const labels = [t('result.retry'), t('result.home')];
-    const btn = this.buttonSize(labels);
+    // Retry, (next stage), and the way out: the village menu, or back to the zone map for a zone stage.
+    const next = extra?.canNext && this.actions.next ? this.actions.next.bind(this.actions) : null;
+    const buttons: { label: string; run: () => void; primary: boolean }[] = [
+      { label: t('result.retry'), run: () => this.actions.retry(), primary: !next },
+      ...(next ? [{ label: t('result.nextStage'), run: next, primary: true }] : []),
+      { label: t(extra ? 'result.toMap' : 'result.home'), run: () => this.actions.home(), primary: false },
+    ];
+    const btn = this.buttonSize(buttons.map((b) => b.label));
     const gap = 12;
-    const inRow = btn.w * 2 + gap <= innerW;
+    const n = buttons.length;
+    const inRow = btn.w * n + gap * (n - 1) <= innerW;
     y += 8;
-    this.button(inRow ? cx - (btn.w + gap) / 2 : cx, y + btn.h / 2, labels[0], () => this.actions.retry(), true, btn.w);
-    this.button(inRow ? cx + (btn.w + gap) / 2 : cx, inRow ? y + btn.h / 2 : y + btn.h * 1.5 + gap, labels[1], () => this.actions.home(), false, btn.w);
-    y += inRow ? btn.h : btn.h * 2 + gap;
+    buttons.forEach((b, i) => {
+      const bx = inRow ? cx + (i - (n - 1) / 2) * (btn.w + gap) : cx;
+      const by = inRow ? y + btn.h / 2 : y + btn.h / 2 + i * (btn.h + gap);
+      this.button(bx, by, b.label, b.run, b.primary, btn.w);
+    });
+    y += inRow ? btn.h : btn.h * n + gap * (n - 1);
 
     const panelH = ribbonH / 2 + 10 + y + pad;
     const top = Math.round(Math.max(ribbonH / 2 + 8, (this.height - panelH) / 2));
