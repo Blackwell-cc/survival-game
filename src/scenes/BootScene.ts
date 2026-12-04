@@ -54,7 +54,7 @@ export class BootScene extends Phaser.Scene {
         key,
         frames: this.anims.generateFrameNumbers(key, { start: 0, end: sheet.frames - 1 }),
         frameRate: sheet.fps,
-        repeat: -1,
+        repeat: sheet.once ? 0 : -1,
       });
     }
     const fontsReady = Promise.all([

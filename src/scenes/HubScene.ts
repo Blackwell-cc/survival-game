@@ -19,6 +19,7 @@ import {
 } from '../data/hub';
 import { isStageId } from '../data/stages';
 import { t } from '../i18n';
+import { HubOnline } from '../net/hubOnline';
 import { PROP_ORIGIN_Y, SHEET_ORIGIN_Y } from '../render/assets';
 import { registerHeroLook, setSheetSource } from '../render/heroTextures';
 import { CHIMNEY, FOUNTAIN_BOWL, FOUNTAIN_POOL, LAMP_LIGHT, hubKey, isHubArt, makeHubArt } from '../render/hubArt';
@@ -219,6 +220,8 @@ export class HubScene extends Phaser.Scene {
   /** The gate opens the world map once per visit to the passage, not every frame the hero stands in it. */
   private gateArmed = true;
   private spot: HubSpot | null = null;
+  /** Other players in the village (online prototype); stays solo when no server answers. */
+  private online: HubOnline | null = null;
 
   constructor() {
     super('Hub');
@@ -311,6 +314,8 @@ export class HubScene extends Phaser.Scene {
       { account: this.account, characterId: character.id },
     );
     this.ui.setHeader(character.name, t(`class.${character.classId}.name`), charLevel(character));
+    const { x, y, faceX } = this.world;
+    this.online = new HubOnline(this, { name: character.name, classId: character.classId, look: character.look, x, y, faceX }, { shadow: DEPTH.shadow, label: DEPTH.labels });
 
     this.setupInput();
     this.applySize();
@@ -318,6 +323,8 @@ export class HubScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.scale.off(Phaser.Scale.Events.RESIZE, this.applySize, this);
       this.ui.destroy();
+      this.online?.destroy();
+      this.online = null;
     });
 
     this.greet(arrival);
@@ -342,6 +349,7 @@ export class HubScene extends Phaser.Scene {
     const hx = Phaser.Math.Linear(this.world.prevX, this.world.x, alpha);
     const hy = Phaser.Math.Linear(this.world.prevY, this.world.y, alpha);
     this.draw(hx, hy);
+    this.online?.update(this.world.x, this.world.y, this.world.faceX, this.world.moving);
     this.checkPlaces();
   }
 
@@ -599,6 +607,7 @@ export class HubScene extends Phaser.Scene {
     this.joy.radius = Math.max(44, Math.min(72, Math.min(width, height) * 0.1));
     const resolution = Math.max(1, Math.min(3, this.zoom * (window.devicePixelRatio || 1)));
     for (const label of this.labels) label.text.setResolution(resolution);
+    this.online?.setResolution(resolution);
   }
 
   // ---------------------------------------------------------------- drawing

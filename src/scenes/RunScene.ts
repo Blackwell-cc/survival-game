@@ -3,7 +3,7 @@ import { CLASSES, isClassId, type ClassId } from '../data/classes';
 import { itemGotKey, type ChestKind } from '../data/items';
 import { DECOR } from '../data/maps';
 import { monsterNameKey } from '../data/monsters';
-import { MAX_SKILL_LEVEL, skillNameKey, type SkillId } from '../data/skills';
+import { MAX_SKILL_LEVEL, SKILLS, skillNameKey, type SkillId, type SkillKind } from '../data/skills';
 import { stageById, stageNameKey } from '../data/stages';
 import { t } from '../i18n';
 import { DECOR_LOOK, PROP_ORIGIN_Y, SHEET_ORIGIN_Y, WINDMILL_HUB, itemTexture, type SpriteKey } from '../render/assets';
@@ -54,6 +54,14 @@ const VIEW_HEIGHT = 640;
 const VIEW_MIN_WIDTH = 440;
 
 /** What the title (later: character select) passes when it starts a run. */
+/** Skill kinds that show the hero's attack pose; auras, orbiting blades and dashes don't. */
+const ATTACK_POSE = new Set<SkillKind>(['arc', 'nova', 'projectile', 'chain', 'meteor', 'buff', 'shield']);
+/** How long the 3-frame attack pose shows (16 fps), and the least time between two of them. */
+const ATTACK_POSE_TIME = 0.19;
+const ATTACK_GAP = 0.45;
+/** The hurt pose shows while the post-hit safety time is above this (it starts at HIT_SAFETY). */
+const HURT_POSE_FROM = 0.3;
+
 export interface RunData {
   classId?: ClassId;
   charLevel?: number;
@@ -127,6 +135,10 @@ export class RunScene extends Phaser.Scene {
   private spinCards = true;
   private shownPhase: Phase = 'playing';
   private clock = 0;
+  /** The attack pose plays until this clock time; `attackStart` restarts it from frame 0. */
+  private attackUntil = 0;
+  private attackReadyAt = 0;
+  private attackStart = false;
   private zoom = 1;
   /** Testing override from ?zoom=N, to compare hero sizes. */
   private forcedZoom = 0;
@@ -575,6 +587,12 @@ export class RunScene extends Phaser.Scene {
         case 'cast': {
           const sound = SKILL_SOUND[event.skill];
           if (sound) sfx.play(sound);
+          // Swing or cast pose (Codex N6), at most every ATTACK_GAP s so many quick skills don't freeze the run cycle.
+          if (ATTACK_POSE.has(SKILLS[event.skill].kind) && this.clock >= this.attackReadyAt) {
+            this.attackUntil = this.clock + ATTACK_POSE_TIME;
+            this.attackReadyAt = this.clock + ATTACK_GAP;
+            this.attackStart = true;
+          }
           break;
         }
         case 'impact':
@@ -684,8 +702,15 @@ export class RunScene extends Phaser.Scene {
     const p = this.world.player;
     const look = this.heroLook;
     // The sheets carry the breathing and the run bob, so the sprite only switches animation and flips.
-    const anim = p.moving && this.world.phase === 'playing' ? look.run : look.idle;
-    if (this.hero.anims.currentAnim?.key !== anim) this.hero.play(anim);
+    // A hit shows the hurt pose for a moment, a skill shows the attack pose, otherwise run or idle.
+    const playing = this.world.phase === 'playing';
+    const hurt = playing && p.invulnerable > HURT_POSE_FROM;
+    const attacking = playing && this.clock < this.attackUntil;
+    const anim = hurt ? look.hurt : attacking ? look.attack : p.moving && playing ? look.run : look.idle;
+    if (anim === look.attack && this.attackStart) {
+      this.hero.play(anim);
+      this.attackStart = false;
+    } else if (this.hero.anims.currentAnim?.key !== anim) this.hero.play(anim);
     if (this.world.phase === 'playing' && !this.paused) this.hero.anims.resume();
     else this.hero.anims.pause();
     if (p.faceX < -0.1) this.hero.setFlipX(true);
