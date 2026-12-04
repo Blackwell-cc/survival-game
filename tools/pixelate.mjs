@@ -12,8 +12,9 @@
  *   5. cuts the palette down to a few colors (median cut),
  *   6. places the sprite bottom-centered (feet on the ground) on a fixed square canvas.
  *
- * Sprite sheets (names ending in _2f.png, _4f.png ...) are already pixel-exact 64×64 frames drawn to
- * docs/01-art-bible.md, so they are checked for size and copied as they are.
+ * Sprite sheets (names ending in _2f.png, _4f.png ...) are already pixel-exact square frames in one row,
+ * drawn to docs/01-art-bible.md: 64×64 for heroes, 48×48 small monsters, 96×96 large monsters and
+ * 160×160 bosses. They are checked for size and copied as they are.
  *
  * Images that are an exact whole-number blow-up of a pixel grid (e.g. a 128×128 prop drawn at ×8 as
  * 1024×1024, or a 192×192 showcase at ×5) are shrunk back to their grid without any other change.
@@ -51,9 +52,9 @@ const ICON_SKILL = /^icon_skill_/i;
 const ICON_SKILL_SIZE = 96;
 /** Exact pixel grids are detected down to this many px on the short side. */
 const MIN_GRID = 16;
-/** Sprite sheets: frame count in the name, frames are SHEET_CELL px squares in one row. */
+/** Sprite sheets: frame count in the name, frames are squares of one of SHEET_CELLS px in one row. */
 const SHEET = /_(\d+)f\.png$/i;
-const SHEET_CELL = 64;
+const SHEET_CELLS = [48, 64, 96, 160];
 const ALPHA_CUTOFF = 128; // below this a pixel counts as transparent (removes faint halo specks)
 const KEY_TOLERANCE = 60; // how far from the background color a pixel may be and still be keyed out
 const MIN_SPECK_SHARE = 0.0005; // solid areas smaller than this share of the main body are specks
@@ -104,6 +105,7 @@ function main() {
         continue;
       }
       if (/^prop_/i.test(name)) throw new Error('props must be an exact whole-number blow-up of their pixel grid (see art/prompts/04-slime-field-props.md)');
+      if (/^ui_/i.test(name)) throw new Error('ui_ images must be an exact whole-number blow-up of their pixel grid (see art/prompts/07-logo-emblems.md)');
       const base = RULES.find((r) => r.test.test(name)) ?? {};
       const rule = {
         canvas: opts.canvas || base.canvas,
@@ -125,17 +127,19 @@ function main() {
   process.exitCode = failed ? 1 : 0;
 }
 
-/** Copies a sprite sheet unchanged after checking it is one row of 64×64 frames. */
+/** Copies a sprite sheet unchanged after checking it is one row of square frames of an allowed size. */
 function copySheet(file, outFile, frames) {
   const buf = fs.readFileSync(file);
   if (buf.length < 24 || buf.readUInt32BE(0) !== 0x89504e47) throw new Error('not a PNG file');
   const width = buf.readUInt32BE(16);
   const height = buf.readUInt32BE(20);
-  if (height !== SHEET_CELL || width !== frames * SHEET_CELL) {
-    throw new Error(`sheet must be ${frames * SHEET_CELL}x${SHEET_CELL} (${frames} frames of ${SHEET_CELL}x${SHEET_CELL}), got ${width}x${height}`);
+  const cell = height;
+  if (!SHEET_CELLS.includes(cell) || width !== frames * cell) {
+    const sizes = SHEET_CELLS.map((c) => `${frames * c}x${c}`).join(', ');
+    throw new Error(`sheet must be ${frames} square frames in one row (${sizes}), got ${width}x${height}`);
   }
   fs.copyFileSync(file, outFile);
-  return `${frames} frames of ${SHEET_CELL}x${SHEET_CELL}, copied unchanged`;
+  return `${frames} frames of ${cell}x${cell}, copied unchanged`;
 }
 
 function fail(message) {
