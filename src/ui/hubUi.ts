@@ -4,6 +4,7 @@ import { CLASSES } from '../data/classes';
 import { GATE_X, HUB_H, HUB_GROUND, HUB_LAYOUT, HUB_SPOTS, HUB_W, TOWN, WORLD_MAPS, type HubSpotId } from '../data/hub';
 import { skillNameKey } from '../data/skills';
 import { t } from '../i18n';
+import { adminAllowed } from './adminPanel';
 import { h, iconEl } from './dom';
 import { ICON } from './icons';
 import './hub.css';
@@ -220,7 +221,9 @@ export class HubUi {
       if (open) {
         foot = h('button', { class: 'hub-btn primary', onclick: () => this.hooks.depart(map.id) }, t('hub.map.go'), iconEl(ICON.play, 18));
       } else if (level < map.level) {
-        foot = h('div', { class: 'hub-map-lock' }, iconEl(ICON.lock, 16), t('hub.map.unlockAt', { n: map.level }));
+        const lock = h('div', { class: 'hub-map-lock' }, iconEl(ICON.lock, 16), t('hub.map.unlockAt', { n: map.level }));
+        // Testing only (dev server or ?admin): enter a locked map anyway.
+        foot = map.ready && adminAllowed() ? h('div', {}, lock, h('button', { class: 'hub-btn', onclick: () => this.hooks.depart(map.id) }, t('hub.map.goAdmin'))) : lock;
       } else {
         foot = h('div', { class: 'hub-map-lock' }, t('hub.soon'));
       }

@@ -1014,10 +1014,10 @@ function makeVignette(scene: Phaser.Scene): void {
   const texture = scene.textures.createCanvas(FOREST_TEX.vignette, size, size);
   if (!texture) return;
   const ctx = texture.getContext();
-  const gradient = ctx.createRadialGradient(size / 2, size / 2, size * 0.18, size / 2, size / 2, size * 0.72);
+  const gradient = ctx.createRadialGradient(size / 2, size / 2, size * 0.14, size / 2, size / 2, size * 0.6);
   gradient.addColorStop(0, 'rgba(6,16,22,0)');
-  gradient.addColorStop(0.55, 'rgba(6,16,26,0.35)');
-  gradient.addColorStop(1, 'rgba(4,8,18,0.95)');
+  gradient.addColorStop(0.5, 'rgba(6,16,26,0.42)');
+  gradient.addColorStop(1, 'rgba(4,8,18,0.97)');
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, size, size);
   texture.refresh();

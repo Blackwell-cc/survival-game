@@ -125,7 +125,7 @@ export class RunHud {
     this.levelText = this.add(scene.add.text(0, 0, '', textStyle(16, COLOR.text, '600'))).setOrigin(0, 0).setDepth(DEPTH.hud);
     this.progressLabel = this.add(scene.add.text(0, 0, '', textStyle(14, COLOR.danger, '600'))).setOrigin(0.5, 0).setDepth(DEPTH.hud);
     this.killsText = this.add(scene.add.text(0, 0, '', textStyle(16, COLOR.text))).setOrigin(1, 0).setDepth(DEPTH.hud);
-    this.bossText = this.add(scene.add.text(0, 0, t(monsterNameKey('kingSlime')), textStyle(15, COLOR.text, '600')))
+    this.bossText = this.add(scene.add.text(0, 0, t(monsterNameKey(stage.boss)), textStyle(15, COLOR.text, '600')))
       .setOrigin(0.5, 1)
       .setDepth(DEPTH.hud)
       .setVisible(false);

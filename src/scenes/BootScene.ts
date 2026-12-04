@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { FOREST_PROPS, FOREST_SHEETS } from '../render/forestAssets';
 import { PIXEL_ICONS, SHEETS, SHEET_FRAME, SKILL_ICON_IDS, SPRITES, skillIconKey, skillIconUrl, type SheetKey } from '../render/assets';
 
 const FONT_TIMEOUT_MS = 2500;
@@ -16,6 +17,14 @@ export class BootScene extends Phaser.Scene {
     }
     for (const id of SKILL_ICON_IDS) this.load.image(skillIconKey(id), skillIconUrl(id));
     for (const [key, url] of Object.entries(PIXEL_ICONS)) this.load.image(key, url);
+    // Map 2 art is optional: a painted file in public/assets/ replaces the code-drawn stand-in (src/render/forestArt.ts).
+    const present = new Set(__PUBLIC_ASSETS__);
+    for (const sheet of FOREST_SHEETS) {
+      if (present.has(`${sheet.key}.png`)) this.load.spritesheet(sheet.key, `assets/${sheet.key}.png`, { frameWidth: sheet.cell, frameHeight: sheet.cell });
+    }
+    for (const prop of Object.values(FOREST_PROPS)) {
+      if (present.has(`${prop.key}.png`)) this.load.image(prop.key, `assets/${prop.key}.png`);
+    }
   }
 
   create(): void {
