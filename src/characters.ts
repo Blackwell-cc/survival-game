@@ -62,7 +62,18 @@ interface Roster {
   selected: string | null;
 }
 
-const keyFor = (account: string) => `upclass.chars.v1.${account.toLowerCase()}`;
+/** Account names are case-insensitive: "Alice" and "alice" share one roster (review X5a #2). */
+const accountKey = (account: string) => account.trim().toLowerCase();
+const keyFor = (account: string) => `upclass.chars.v1.${accountKey(account)}`;
+
+/** EXP far beyond the level cap; anything bigger in a save is treated as broken. */
+const EXP_LIMIT = 1e9;
+
+/** A finite whole number within [min, max], else the fallback (broken or hand-edited saves, review X5a #8). */
+function int(value: unknown, min: number, max: number, fallback: number): number {
+  const n = typeof value === 'number' ? value : typeof value === 'string' ? Number(value) : NaN;
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.floor(n))) : fallback;
+}
 
 function cleanLoot(value: unknown): LootReport | null {
   if (typeof value !== 'object' || value === null) return null;
@@ -88,24 +99,25 @@ function cleanCharacter(value: unknown): Character | null {
   const c = value as Record<string, unknown>;
   if (typeof c.id !== 'string' || typeof c.name !== 'string' || !isClassId(c.classId)) return null;
   const last = c.lastRun as Partial<LastRun> | null | undefined;
+  const fastest = typeof c.fastestWin === 'number' && Number.isFinite(c.fastestWin) && c.fastestWin > 0 ? c.fastestWin : null;
   return {
     id: c.id,
     name: c.name,
     classId: c.classId,
     look: cleanAppearance(c.look),
-    exp: Math.max(0, Number(c.exp) || 0),
-    createdAt: Number(c.createdAt) || Date.now(),
-    runs: Number(c.runs) || 0,
-    wins: Number(c.wins) || 0,
-    bestKills: Number(c.bestKills) || 0,
-    fastestWin: typeof c.fastestWin === 'number' ? c.fastestWin : null,
+    exp: int(c.exp, 0, EXP_LIMIT, 0),
+    createdAt: int(c.createdAt, 0, Number.MAX_SAFE_INTEGER, Date.now()),
+    runs: int(c.runs, 0, 1e7, 0),
+    wins: int(c.wins, 0, 1e7, 0),
+    bestKills: int(c.bestKills, 0, 1e7, 0),
+    fastestWin: fastest,
     lastRun:
       last && typeof last === 'object'
         ? {
-            exp: Number(last.exp) || 0,
+            exp: int(last.exp, 0, EXP_LIMIT, 0),
             won: Boolean(last.won),
-            levelBefore: Number(last.levelBefore) || 1,
-            levelAfter: Number(last.levelAfter) || 1,
+            levelBefore: int(last.levelBefore, 1, 999, 1),
+            levelAfter: int(last.levelAfter, 1, 999, 1),
             seen: Boolean(last.seen),
             loot: cleanLoot((last as { loot?: unknown }).loot),
           }
@@ -143,10 +155,11 @@ function writeRoster(account: string, roster: Roster): void {
 const rosters = new Map<string, Roster>();
 
 function roster(account: string): Roster {
-  let r = rosters.get(account);
+  const key = accountKey(account);
+  let r = rosters.get(key);
   if (!r) {
     r = readRoster(account);
-    rosters.set(account, r);
+    rosters.set(key, r);
   }
   return r;
 }
@@ -237,6 +250,13 @@ let active: { account: string; id: string } | null = null;
 
 export function setActiveCharacter(account: string, id: string): void {
   active = { account, id };
+}
+
+/** The active character as saved now (its level may have gone up since the run started), or null. */
+export function activeCharacter(): Character | null {
+  if (!active) return null;
+  const id = active.id;
+  return roster(active.account).characters.find((c) => c.id === id) ?? null;
 }
 
 /**

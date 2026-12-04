@@ -20,6 +20,7 @@ import { PROP_ORIGIN_Y, SHEET_ORIGIN_Y } from '../render/assets';
 import { registerHeroLook, setSheetSource } from '../render/heroTextures';
 import { CHIMNEY, FOUNTAIN_BOWL, FOUNTAIN_POOL, LAMP_LIGHT, hubKey, isHubArt, makeHubArt } from '../render/hubArt';
 import { addHubGround } from '../render/hubGround';
+import { duckMusic, playMusic } from '../render/music';
 import * as sfx from '../render/sfx';
 import { TEX, makeRunTextures } from '../render/textures';
 import { textStyle } from '../render/ui';
@@ -259,6 +260,8 @@ export class HubScene extends Phaser.Scene {
 
     this.greet(arrival);
     sfx.unlock();
+    duckMusic(false);
+    playMusic('title');
   }
 
   update(_time: number, delta: number): void {

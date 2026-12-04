@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { isClassId, type ClassId } from '../data/classes';
+import { CLASSES, isClassId, type ClassId } from '../data/classes';
 import { itemGotKey, type ChestKind } from '../data/items';
 import { DECOR } from '../data/maps';
 import { monsterNameKey } from '../data/monsters';
@@ -7,19 +7,21 @@ import { MAX_SKILL_LEVEL, skillNameKey, type SkillId } from '../data/skills';
 import { SLIME_FIELD } from '../data/stages';
 import { t } from '../i18n';
 import { DECOR_LOOK, PROP_ORIGIN_Y, SHEET_ORIGIN_Y, WINDMILL_HUB, itemTexture, type SpriteKey } from '../render/assets';
-import { RunHud } from '../render/hud';
+import { RunHud, type CharGain } from '../render/hud';
 import { CLASS_LOOK, ELITE_TINT, MONSTER_LOOK, SKILL_SOUND, type HeroLook } from '../render/looks';
+import { duckMusic, playMusic, stopMusic } from '../render/music';
 import * as sfx from '../render/sfx';
 import { TEX, makeRunTextures } from '../render/textures';
 import { COLOR, textStyle } from '../render/ui';
 import { LIFT, Vfx } from '../render/vfx';
 import { recordRun } from '../save';
 import { loadSettings, saveSettings } from '../settings';
+import { charLevelFromExp, runCharExp } from '../sim/charLevel';
 import { DT } from '../sim/constants';
 import type { Phase, Prop, SimEvent } from '../sim/types';
 import { World } from '../sim/world';
 import { AdminPanel, adminAllowed } from '../ui/adminPanel';
-import { activeLoadout, adminSaveCharLevel } from '../characters';
+import { activeCharacter, activeLoadout, adminSaveCharLevel, charLevel } from '../characters';
 
 const DEPTH = { ground: -3e6, decal: -2.5e6, groundFx: -2e6, shadow: -1e6, pickup: -9e5, item: -8e5, topFx: 1e7, bars: 1e7 + 1, numbers: 1e7 + 2 };
 /** Scenery is indexed in square cells this big, so each frame only looks at what is near the camera. */
@@ -147,25 +149,31 @@ export class RunScene extends Phaser.Scene {
     this.clock = 0;
 
     makeRunTextures(this);
-    const params = new URLSearchParams(window.location.search);
-    const seed = Number(params.get('seed')) || Math.floor(Math.random() * 2 ** 31);
-    // Character level comes from the save once task C2 lands; until then ?cl=6 tries the full skill set.
-    this.forcedZoom = Math.max(0, Number(params.get('zoom')) || 0);
+    // Testing shortcuts (?seed, ?cl, ?zoom, ?t, ?lv) only work where the admin panel does, and only
+    // with sane finite values (review X5a #1: ?t=Infinity used to hang the tab).
+    const params = adminAllowed() ? new URLSearchParams(window.location.search) : new URLSearchParams();
+    const urlNumber = (name: string, min: number, max: number): number | null => {
+      const raw = params.get(name);
+      const n = raw === null ? NaN : Number(raw);
+      return Number.isFinite(n) && n >= min ? Math.min(max, n) : null;
+    };
+    const seed = urlNumber('seed', 1, 2 ** 31) ?? Math.floor(Math.random() * 2 ** 31);
+    this.forcedZoom = urlNumber('zoom', 0.25, 6) ?? 0;
     const settings = loadSettings();
-    const urlCharLevel = Number(params.get('cl'));
+    const urlCharLevel = urlNumber('cl', 1, 99);
     this.runData = {
       classId: isClassId(data.classId) ? data.classId : 'warrior',
-      charLevel: urlCharLevel >= 1 ? urlCharLevel : (data.charLevel ?? 1),
+      charLevel: urlCharLevel !== null ? Math.floor(urlCharLevel) : Math.max(1, Math.floor(Number(data.charLevel) || 1)),
     };
     // The character's worn gear and potions come along (docs/06-items-economy.md); runs without a character have none.
     this.world = new World({ stage: SLIME_FIELD, seed, spawnRadius: 600, ...this.runData, ...activeLoadout() });
     this.world.autoCast = settings.autoCast;
     this.spinCards = settings.spinCards;
     // Testing shortcuts, e.g. ?t=520&lv=20 to practise the boss.
-    const skip = Number(params.get('t'));
-    if (skip > 0) this.world.skipTo(skip);
-    const level = Number(params.get('lv'));
-    if (level > 1) this.world.levelUpTo(level);
+    const skip = urlNumber('t', 1, 3600);
+    if (skip !== null) this.world.skipTo(skip);
+    const level = urlNumber('lv', 2, 60);
+    if (level !== null) this.world.levelUpTo(Math.floor(level));
 
     this.worldLayer = this.add.layer();
     this.hudCam = this.cameras.add(0, 0, this.scale.width, this.scale.height, false, 'hud');
@@ -196,7 +204,7 @@ export class RunScene extends Phaser.Scene {
       autoCast: () => this.world.autoCast,
       pause: () => this.setPaused(true),
       resume: () => this.setPaused(false),
-      retry: () => this.scene.restart({ ...this.runData, look: this.heroLook }),
+      retry: () => this.retry(),
       // Back to the hub village, just inside the north gate (the Hub scene falls back to the menus if no character is set).
       home: () => this.scene.start('Hub', { arrival: 'gate' }),
       toggleSound: () => sfx.setMuted(!sfx.isMuted()),
@@ -218,6 +226,8 @@ export class RunScene extends Phaser.Scene {
     this.hud.showBanner(t('banner.start', { stage: t('stage.slimeField') }));
     this.hud.showBanner(t('hud.controls'), COLOR.muted, true);
     sfx.unlock();
+    duckMusic(false);
+    playMusic('field');
   }
 
   update(_time: number, delta: number): void {
@@ -274,16 +284,22 @@ export class RunScene extends Phaser.Scene {
       keyboard.on('keydown-P', () => this.togglePause());
       keyboard.on('keydown-M', () => sfx.setMuted(!sfx.isMuted()));
       // 1–5: pick a level-up card while choosing, otherwise use that skill slot (manual mode).
-      ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE'].forEach((key, index) => keyboard.on(`keydown-${key}`, () => this.numberKey(index)));
+      // Held keys auto-repeat; a repeat never picks a card (review X5a #6).
+      ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE'].forEach((key, index) =>
+        keyboard.on(`keydown-${key}`, (event: KeyboardEvent) => {
+          if (event.repeat && this.world.phase === 'choosing') return;
+          this.numberKey(index);
+        }),
+      );
       keyboard.on('keydown-T', () => this.toggleAuto());
       keyboard.on('keydown-Q', () => this.drink());
-      // Any key lands spinning level-up cards at once.
-      keyboard.on('keydown', () => {
-        if (this.world.phase === 'choosing') this.hud.skipSpin();
+      // Any fresh key press lands spinning level-up cards at once.
+      keyboard.on('keydown', (event: KeyboardEvent) => {
+        if (!event.repeat && this.world.phase === 'choosing') this.hud.skipSpin();
       });
       if (this.admin) keyboard.on('keydown-F2', () => this.admin?.toggle());
       keyboard.on('keydown-ENTER', () => {
-        if (this.world.phase === 'won' || this.world.phase === 'lost') this.scene.restart(this.runData);
+        if (this.world.phase === 'won' || this.world.phase === 'lost') this.retry();
       });
     }
     this.input.addPointer(1);
@@ -367,12 +383,27 @@ export class RunScene extends Phaser.Scene {
     this.hud.showBanner(t('banner.maxForm', { skill: t(skillNameKey(id)) }), COLOR.accent);
   }
 
+  /**
+   * Another run with the same character. Reads the saved character again, so a level gained in the run
+   * that just ended counts, and keeps the chosen looks (review X5a #4 and #15).
+   */
+  private retry(): void {
+    const saved = activeCharacter();
+    const level = saved && saved.classId === this.runData.classId ? charLevel(saved) : this.runData.charLevel;
+    this.scene.restart({ ...this.runData, charLevel: level, look: this.heroLook });
+  }
+
   /** Admin panel for the testing phase (src/ui/adminPanel.ts). */
   private makeAdmin(): AdminPanel {
     return new AdminPanel({
       world: () => this.world,
       levelUpWithCards: () => {
         this.admin?.close();
+        // Opened from the pause menu: leave the pause, so the run carries on after the cards (review X5a #5).
+        if (this.paused) {
+          this.paused = false;
+          this.hud.clearOverlay();
+        }
         this.world.adminLevelUpWithCards();
       },
       skillMaxed: (id) => this.showMaxForm(id),
@@ -430,6 +461,7 @@ export class RunScene extends Phaser.Scene {
     this.joy.id = -1;
     if (paused) this.hud.showPause(this.world);
     else this.hud.clearOverlay();
+    duckMusic(paused);
     sfx.play('select');
   }
 
@@ -444,15 +476,29 @@ export class RunScene extends Phaser.Scene {
     this.joy.id = -1;
     if (phase === 'choosing') {
       sfx.play('levelUp');
+      duckMusic(true);
       this.hud.showChoices(this.world, this.spinCards);
     } else if (phase === 'playing') {
+      duckMusic(this.paused);
       this.hud.clearOverlay();
     } else {
       const summary = this.world.summary();
+      const before = activeCharacter();
+      const levelBefore = before ? charLevel(before) : 0;
       const { save, newBest, loot } = recordRun(summary);
+      stopMusic(1200);
       sfx.play(summary.won ? 'victory' : 'defeat');
-      this.hud.showResults(summary, save, newBest, loot);
+      this.hud.showResults(summary, save, newBest, this.charGain(summary, levelBefore), loot);
     }
+  }
+
+  /** What the finished run did for the saved character (null when playing without one, e.g. a test URL). */
+  private charGain(summary: ReturnType<World['summary']>, levelBefore: number): CharGain | null {
+    const after = activeCharacter();
+    if (!after || after.classId !== summary.classId) return null;
+    const { level, into, need } = charLevelFromExp(after.exp);
+    const unlocked = CLASSES[summary.classId].skills.filter((s) => s.unlock > levelBefore && s.unlock <= level).map((s) => s.id);
+    return { exp: runCharExp(summary), won: summary.won, levelBefore, levelAfter: level, into, need, unlocked };
   }
 
   private handleEvents(events: SimEvent[]): void {
@@ -489,6 +535,7 @@ export class RunScene extends Phaser.Scene {
           this.hud.showBanner(t('banner.boss', { name: t(monsterNameKey('kingSlime')) }), COLOR.danger);
           this.cameras.main.shake(600, 0.006);
           sfx.play('boss');
+          playMusic('boss');
           break;
         case 'swarm':
           this.hud.showBanner(t('banner.swarm'), COLOR.danger);
@@ -599,28 +646,38 @@ export class RunScene extends Phaser.Scene {
       const e = enemies[i];
       let sprite = this.enemySprites[i];
       let shadow = this.enemyShadows[i];
+      const look = MONSTER_LOOK[e.def.id];
       if (!sprite) {
         shadow = this.inWorld(this.add.image(0, 0, TEX.shadow)).setDepth(DEPTH.shadow);
-        sprite = this.inWorld(this.add.image(0, 0, MONSTER_LOOK[e.def.id])).setOrigin(0.5, 1);
+        sprite = this.inWorld(this.add.image(0, 0, look.key, 0));
         this.enemySprites[i] = sprite;
         this.enemyShadows[i] = shadow;
       }
-      const key = MONSTER_LOOK[e.def.id];
-      if (sprite.texture.key !== key) sprite.setTexture(key);
+      // The sheets carry the hop; each monster runs out of step with the others.
+      let key: string = look.key;
+      let frame = Math.floor(this.clock * look.fps + e.id * 0.37) % look.frames;
       const x = lerp(e.prevX, e.x, alpha);
       const y = lerp(e.prevY, e.y, alpha);
-      const wobble = Math.sin(this.clock * 7 + e.id * 1.7) * 0.07;
+      const wobble = Math.sin(this.clock * 7 + e.id * 1.7) * 0.035;
       let sx = e.scale * (1 + wobble);
       let sy = e.scale * (1 - wobble);
-      if (boss && boss.enemy === e) {
-        if (boss.state === 'windup') {
+      if (boss && boss.enemy === e && (boss.state === 'windup' || boss.state === 'jump')) {
+        if (look.jump) {
+          // Crouch frame while winding up, stretched frame in the air.
+          key = look.jump;
+          frame = boss.state === 'windup' ? 0 : 1;
+          sx = sy = e.scale;
+        } else if (boss.state === 'windup') {
           sx *= 1.15;
           sy *= 0.78;
-        } else if (boss.state === 'jump') {
+        } else {
           sx *= 0.9;
           sy *= 1.12;
         }
       }
+      if (sprite.texture.key !== key) sprite.setTexture(key, frame);
+      else if (sprite.frame.name !== String(frame)) sprite.setFrame(frame);
+      if (sprite.originY !== look.originY) sprite.setOrigin(0.5, look.originY);
       sprite
         .setVisible(true)
         .setPosition(x, y + e.radius * 0.7 - e.z)
