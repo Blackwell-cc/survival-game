@@ -1,12 +1,15 @@
 import { DT } from './constants';
+import { createQueenState, queenChaseTime, updateQueen, type QueenState } from './queen';
 import type { Enemy } from './types';
 import type { World } from './world';
 
 /**
- * King Slime: chases for a few seconds, marks where the hero stands, crouches, jumps there and
+ * Bosses. King Slime (map 1): chases for a few seconds, marks where the hero stands, crouches, jumps there and
  * slams down, splitting off small slimes. It chases more often below half HP.
+ * Mushroom Queen (map 2, src/sim/queen.ts): walks, then stops to cast one of three telegraphed attacks.
+ * `state` is 'chase' while the boss walks by the normal rules; any other state means the boss moves itself.
  */
-export type BossState = 'chase' | 'windup' | 'jump';
+export type BossState = 'chase' | 'windup' | 'jump' | 'cast';
 
 export interface BossBrain {
   enemy: Enemy;
@@ -16,6 +19,10 @@ export interface BossBrain {
   fromY: number;
   toX: number;
   toY: number;
+  /** Mushroom Queen: below half HP she is faster and meaner (the renderer tints her). King Slime just chases more often. */
+  angry: boolean;
+  /** Mushroom Queen only: what she is casting, her spore orbs and so on. Null for King Slime. */
+  queen: QueenState | null;
 }
 
 const CHASE_TIME = 3.8;
@@ -29,12 +36,18 @@ const MINIONS = 5;
 const MINION_HEADROOM = 40;
 
 export function createBossBrain(enemy: Enemy): BossBrain {
-  return { enemy, state: 'chase', timer: CHASE_TIME, fromX: 0, fromY: 0, toX: 0, toY: 0 };
+  const queen = enemy.def.id === 'mushroomQueen' ? createQueenState() : null;
+  const timer = queen ? queenChaseTime(queen) : CHASE_TIME;
+  return { enemy, state: 'chase', timer, fromX: 0, fromY: 0, toX: 0, toY: 0, angry: false, queen };
 }
 
 export function updateBoss(world: World, brain: BossBrain): void {
   const boss = brain.enemy;
   if (!boss.alive) return;
+  if (brain.queen) {
+    updateQueen(world, brain, brain.queen);
+    return;
+  }
   brain.timer -= DT;
 
   if (brain.state === 'chase') {

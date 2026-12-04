@@ -1,4 +1,35 @@
-export type MonsterId = 'slimeGreen' | 'slimePoison' | 'kingSlime';
+export type MonsterId =
+  | 'slimeGreen'
+  | 'slimePoison'
+  | 'kingSlime'
+  // Map 2, Mushroom Forest (docs/03-stages-monsters.md)
+  | 'mushroom'
+  | 'bat'
+  | 'wolf'
+  | 'mushroomQueen';
+
+/**
+ * Special moves a monster has besides walking at the hero (src/sim/behaviour.ts runs them).
+ * - bat: flies over obstacles and swings its heading left and right (`wobble` radians, `rate` swings a second).
+ * - wolf: when the hero is within `range` it stops and crouches for `windup` seconds (a red lane shows where it will
+ *   go), dashes along that lane at `lungeSpeed` for `lungeTime`, then catches its breath for `recover` seconds;
+ *   `cooldown` seconds pass before it can lunge again.
+ */
+export type MonsterAi =
+  | { kind: 'bat'; wobble: number; rate: number }
+  | { kind: 'wolf'; range: number; windup: number; lungeSpeed: number; lungeTime: number; recover: number; cooldown: number };
+
+/** A cloud or puddle a monster leaves where it dies. */
+export interface MonsterPuddle {
+  radius: number;
+  /** Damage per second to a hero standing in it (0 for a harmless cloud). */
+  dps: number;
+  life: number;
+  /** Share of the hero's speed taken away while inside (the mushroom's spore cloud). */
+  slow?: number;
+  /** How it is drawn. Plain puddles are drawn by RunScene, spore clouds by src/render/forestFx.ts. */
+  kind?: 'poison' | 'spore';
+}
 
 export interface MonsterDef {
   id: MonsterId;
@@ -13,18 +44,41 @@ export interface MonsterDef {
   xp: number;
   /** 0 = flies back from every hit, 1 = never moves. */
   knockResist: number;
-  /** Leaves a poison puddle on death. */
-  puddle?: { radius: number; dps: number; life: number };
+  /** Leaves a puddle or cloud on death. */
+  puddle?: MonsterPuddle;
   boss?: boolean;
+  ai?: MonsterAi;
+  /** Arrives in groups: `min`..`max` at once, spread over `spread` px. */
+  pack?: { min: number; max: number; spread: number };
 }
 
 export const MONSTERS: Record<MonsterId, MonsterDef> = {
+  // ---- map 1: Slime Field (a level 1 hero)
   slimeGreen: { id: 'slimeGreen', hp: 10, speed: 46, damage: 7, radius: 12, xp: 1, knockResist: 0 },
   slimePoison: {
     id: 'slimePoison', hp: 17, speed: 52, damage: 9, radius: 12, xp: 2, knockResist: 0,
     puddle: { radius: 24, dps: 10, life: 2.5 },
   },
   kingSlime: { id: 'kingSlime', hp: 2600, speed: 42, damage: 18, radius: 50, xp: 60, knockResist: 1, boss: true },
+
+  // ---- map 2: Mushroom Forest (a level 10+ hero: about 5× the HP and 1.7× the damage of a slime)
+  // Slow and tanky; bursts into a spore cloud that drags the hero down for a few seconds.
+  mushroom: {
+    id: 'mushroom', hp: 30, speed: 29, damage: 6, radius: 16, xp: 4, knockResist: 0.45,
+    puddle: { radius: 54, dps: 0, life: 3.5, slow: 0.45, kind: 'spore' },
+  },
+  // Small, fast, flies over trees and rocks, never in a straight line.
+  bat: {
+    id: 'bat', hp: 16, speed: 104, damage: 5, radius: 10, xp: 3, knockResist: 0.1,
+    ai: { kind: 'bat', wobble: 0.95, rate: 0.9 },
+  },
+  // Comes in packs of 3–5; each one crouches and lunges along a telegraphed lane.
+  wolf: {
+    id: 'wolf', hp: 30, speed: 62, damage: 8, radius: 18, xp: 5, knockResist: 0.3,
+    ai: { kind: 'wolf', range: 250, windup: 0.6, lungeSpeed: 400, lungeTime: 0.42, recover: 0.7, cooldown: 3.4 },
+    pack: { min: 3, max: 5, spread: 90 },
+  },
+  mushroomQueen: { id: 'mushroomQueen', hp: 6000, speed: 34, damage: 22, radius: 52, xp: 220, knockResist: 1, boss: true },
 };
 
 /** How an elite differs from the normal monster it is built from. */

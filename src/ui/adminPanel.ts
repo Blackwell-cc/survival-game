@@ -3,6 +3,7 @@ import { POTION, itemNameKey, type ItemId } from '../data/items';
 import { PASSIVES, PASSIVE_IDS, passiveNameKey, type PassiveId } from '../data/passives';
 import { SLOT_LEVELS } from '../sim/progression';
 import { MAX_SKILL_LEVEL, skillNameKey, type SkillId } from '../data/skills';
+import { STAGE_IDS, stageNameKey, type StageId } from '../data/stages';
 import { t } from '../i18n';
 import { skillIconUrl } from '../render/assets';
 import { MAX_CHAR_LEVEL } from '../sim/charLevel';
@@ -36,6 +37,9 @@ export interface AdminActions {
   setSpeed: (speed: number) => void;
   /** Saves the character level to the active character; false when there is none. */
   saveCharLevel: (level: number) => boolean;
+  /** The map being played, and a way to restart the run on any other map (no level needed: this is for testing). */
+  currentMap: () => StageId;
+  setMap: (mapId: StageId) => void;
   /** Called when the panel opens or closes (the run pauses while it is open). */
   openChanged: (open: boolean) => void;
 }
@@ -130,6 +134,20 @@ export class AdminPanel {
         ...extra,
       );
     const button = (label: string, onclick: () => void, cls = '') => h('button', { type: 'button', class: `a-btn ${cls}`, onclick: change(onclick) }, label);
+
+    // ---- map (restarts the run on that map; the scene closes the panel)
+    const mapSection = h(
+      'section',
+      {},
+      h('h3', {}, t('admin.map')),
+      h(
+        'div',
+        { class: 'a-row buttons' },
+        ...STAGE_IDS.map((id) =>
+          h('button', { type: 'button', class: `a-btn${id === this.actions.currentMap() ? ' on' : ''}`, onclick: () => this.actions.setMap(id) }, t(stageNameKey(id))),
+        ),
+      ),
+    );
 
     // ---- levels
     const levels = h(
@@ -292,7 +310,7 @@ export class AdminPanel {
       h('p', { class: 'a-status' }, t('admin.status', { time: clock(world.time), n: world.enemies.filter((e) => e.alive).length, hp: Math.ceil(p.hp), max: p.maxHp })),
     );
 
-    this.body.replaceChildren(...(this.note ? [h('div', { class: 'a-note' }, this.note)] : []), levels, skills, passives, items, battle);
+    this.body.replaceChildren(...(this.note ? [h('div', { class: 'a-note' }, this.note)] : []), mapSection, levels, skills, passives, items, battle);
     this.body.scrollTop = scroll;
   }
 }

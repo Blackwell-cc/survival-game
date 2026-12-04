@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { FOREST_PROPS, FOREST_SHEETS } from '../render/forestAssets';
 import { GROUND_TILE_KEYS, groundTileUrl } from '../render/groundTiles';
 import { makePendingSkillIcons } from '../render/pendingSkillIcons';
 import { UI_KIT_KEYS, kitUrl } from '../render/uikit';
@@ -24,6 +25,14 @@ export class BootScene extends Phaser.Scene {
     for (const [key, url] of Object.entries(PIXEL_ICONS)) this.load.image(key, url);
     for (const key of UI_KIT_KEYS) this.load.image(key, kitUrl(key));
     for (const key of GROUND_TILE_KEYS) this.load.image(key, groundTileUrl(key));
+    // Map 2 art is optional: a painted file in public/assets/ replaces the code-drawn stand-in (src/render/forestArt.ts).
+    const present = new Set(__PUBLIC_ASSETS__);
+    for (const sheet of FOREST_SHEETS) {
+      if (present.has(`${sheet.key}.png`)) this.load.spritesheet(sheet.key, `assets/${sheet.key}.png`, { frameWidth: sheet.cell, frameHeight: sheet.cell });
+    }
+    for (const prop of Object.values(FOREST_PROPS)) {
+      if (present.has(`${prop.key}.png`)) this.load.image(prop.key, `assets/${prop.key}.png`);
+    }
   }
 
   create(): void {
