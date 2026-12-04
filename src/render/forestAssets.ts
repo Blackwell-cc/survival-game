@@ -1,5 +1,4 @@
 import type { DecorKind } from '../data/maps';
-import type { MonsterId } from '../data/monsters';
 
 /**
  * Art for map 2, the Mushroom Forest. Every picture here has a code-drawn stand-in (src/render/forestArt.ts) so the
@@ -10,7 +9,7 @@ import type { MonsterId } from '../data/monsters';
  * Painted art is in (Codex N3 monsters and N4 props, 2026-12-05): the sizes and feet rows below are read from those
  * PNGs (docs/art-previews/n3-*.md, n4-*.md on auto/v0.2.0). The code-drawn stand-ins in forestArt.ts stay only as a
  * fallback if a file is ever missing, so a stand-in may stand a few pixels off. If a repainted file stands on a
- * different row, change `feet` / `bottom` here: the origin is (row + 1) / image size.
+ * different row, change `feet` here (props) or `originY` in MONSTER_LOOK, src/render/looks.ts (monsters): the origin is (row + 1) / image size.
  */
 
 /** A sprite sheet: one row of `frames` square cells, `cell` px each, facing right. */
@@ -63,25 +62,4 @@ export const FOREST_DECOR_LOOK = Object.fromEntries(
   Object.entries(FOREST_PROPS).map(([kind, p]) => [kind, { key: p.key, originY: (p.feet + 1) / p.h }]),
 ) as Record<keyof typeof FOREST_PROPS, { key: string; originY: number }>;
 
-/** How a monster is drawn: its picture, the frames to flip through, how high it hovers, and (bosses) the casting picture. */
-export interface MonsterView {
-  key: string;
-  /** Cell size of the sheet (square). */
-  cell: number;
-  frames: number;
-  /** Frames per second. */
-  fps: number;
-  /** Lowest painted row of every frame; the picture is drawn with that row on the monster's foot point. */
-  bottom: number;
-  /** Drawn this many px above its foot point (bats fly). */
-  hover?: number;
-  /** Used instead of `key` while the boss is casting. */
-  castKey?: string;
-}
-
-export const FOREST_MONSTER_VIEW: Partial<Record<MonsterId, MonsterView>> = {
-  mushroom: { key: 'mon_mushroom_move_2f', cell: 48, bottom: 45, frames: 2, fps: 3.5 },
-  bat: { key: 'mon_bat_move_2f', cell: 48, bottom: 40, frames: 2, fps: 9, hover: 16 },
-  wolf: { key: 'mon_wolf_move_2f', cell: 64, bottom: 58, frames: 2, fps: 6 },
-  mushroomQueen: { key: 'boss_mushroom_queen_move_2f', cell: 160, bottom: 154, frames: 2, fps: 2.5, castKey: 'boss_mushroom_queen_cast_2f' },
-};
+// How each map 2 monster is drawn (frames, fps, feet row, bat hover, Queen cast sheet) lives in MONSTER_LOOK, src/render/looks.ts.

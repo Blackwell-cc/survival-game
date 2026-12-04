@@ -1,7 +1,7 @@
 import type { ClassId } from '../data/classes';
 import type { MonsterId } from '../data/monsters';
 import type { SkillId } from '../data/skills';
-import type { SheetKey } from './assets';
+import type { MonsterSheetKey, SheetKey } from './assets';
 import type { SoundId } from './sfx';
 
 /**
@@ -18,15 +18,34 @@ export const CLASS_LOOK: Record<ClassId, HeroLook> = {
   mage: { idle: 'heroMageIdle', run: 'heroMageRun', tint: null },
 };
 
-/** Texture key of each monster (map 2's are sprite sheets: see FOREST_MONSTER_VIEW in forestAssets.ts for their frames). */
-export const MONSTER_LOOK: Record<MonsterId, string> = {
-  slimeGreen: 'slimeGreen',
-  slimePoison: 'slimePoison',
-  kingSlime: 'bossSlimeKing',
-  mushroom: 'mon_mushroom_move_2f',
-  bat: 'mon_bat_move_2f',
-  wolf: 'mon_wolf_move_2f',
-  mushroomQueen: 'boss_mushroom_queen_move_2f',
+/**
+ * A monster's sprite sheet: `key` loops its `frames` at `fps` while it moves. Bosses with a jump use
+ * `jump` (frame 0 crouch, frame 1 in the air) during their windup and leap.
+ * Map 2's sheets (Codex N3, public/assets/mon_*_2f.png) are plain string keys loaded by BootScene from
+ * FOREST_SHEETS (src/render/forestAssets.ts); `cast` and `hover` are only used by them.
+ */
+export interface MonsterLook {
+  key: MonsterSheetKey | string;
+  frames: number;
+  fps: number;
+  /** Origin Y that stands the body's lowest pixel ("แถวพื้น" in the art prompt) on the ground. */
+  originY: number;
+  jump?: MonsterSheetKey;
+  /** Sheet shown while the boss casts a spell (the Mushroom Queen). */
+  cast?: string;
+  /** Drawn this many px above the foot point: bats fly, the shadow stays on the ground. */
+  hover?: number;
+}
+
+export const MONSTER_LOOK: Record<MonsterId, MonsterLook> = {
+  slimeGreen: { key: 'slimeGreenMove', frames: 2, fps: 4, originY: 46 / 48 },
+  slimePoison: { key: 'slimePoisonMove', frames: 2, fps: 4, originY: 46 / 48 },
+  kingSlime: { key: 'bossSlimeKingMove', frames: 2, fps: 2.5, originY: 155 / 160, jump: 'bossSlimeKingJump' },
+  // Map 2. originY = (lowest painted row + 1) / cell: mushroom 45/48, bat 40/48, wolf 58/64, queen 154/160.
+  mushroom: { key: 'mon_mushroom_move_2f', frames: 2, fps: 3.5, originY: 46 / 48 },
+  bat: { key: 'mon_bat_move_2f', frames: 2, fps: 9, originY: 41 / 48, hover: 16 },
+  wolf: { key: 'mon_wolf_move_2f', frames: 2, fps: 6, originY: 59 / 64 },
+  mushroomQueen: { key: 'boss_mushroom_queen_move_2f', frames: 2, fps: 2.5, originY: 155 / 160, cast: 'boss_mushroom_queen_cast_2f' },
 };
 
 /** Icon on the run progress bar (code-drawn in textures.ts). The boss shows a crown. */
@@ -62,6 +81,8 @@ export const SKILL_COLOR: Record<SkillId, number> = {
   warCry: 0xff8a5c,
   charge: 0xffb36b,
   groundSlam: 0xd9a86c,
+  bladeOrbit: 0xdfe8f2,
+  skyBlades: 0xffe9a8,
   magicBolt: 0xb9c8ff,
   fireball: 0xff8a3d,
   frostRing: 0x9fe3ff,
@@ -69,6 +90,8 @@ export const SKILL_COLOR: Record<SkillId, number> = {
   meteor: 0xff6a3d,
   manaShield: 0x8fb8ff,
   blink: 0xc9b6ff,
+  iceLance: 0xbff0ff,
+  thunderStorm: 0xfff27a,
 };
 
 /** Sound when a skill goes off (null: silent, e.g. meteors and Ground Slam sound when they land). */
@@ -80,6 +103,8 @@ export const SKILL_SOUND: Record<SkillId, SoundId | null> = {
   warCry: 'shout',
   charge: 'dash',
   groundSlam: null,
+  bladeOrbit: null,
+  skyBlades: null,
   magicBolt: 'bolt',
   fireball: 'whoosh',
   frostRing: null,
@@ -87,4 +112,6 @@ export const SKILL_SOUND: Record<SkillId, SoundId | null> = {
   meteor: null,
   manaShield: 'shield',
   blink: 'blink',
+  iceLance: 'wave',
+  thunderStorm: null,
 };

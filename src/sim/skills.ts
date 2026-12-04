@@ -20,7 +20,14 @@ const PROJECTILE_KIND: Partial<Record<SkillId, ProjectileKind>> = {
   magicBolt: 'bolt',
   fireball: 'fireball',
   swordWave: 'wave',
+  iceLance: 'lance',
 };
+
+/** Spinning Blades: how fast the swords circle (radians per second) and how close a sword must pass to hit. */
+export const ORBIT_SPEED = 3.4;
+const ORBIT_HIT = 15;
+/** What each landing strike looks like (sim only picks the colour; the renderer draws it). */
+const STRIKE_COLOR: Partial<Record<SkillId, 'fire' | 'steel' | 'storm'>> = { meteor: 'fire', skyBlades: 'steel', thunderStorm: 'storm' };
 
 interface Cast {
   def: SkillDef;
@@ -67,6 +74,9 @@ function useSkill(world: World, cast: Cast, manual: boolean): boolean {
       return fireProjectiles(world, cast, manual);
     case 'aura':
       fireAura(world, cast);
+      return true;
+    case 'orbit':
+      fireOrbit(world, cast);
       return true;
     case 'chain':
       return fireChain(world, cast);
@@ -159,6 +169,7 @@ function fireProjectiles(world: World, cast: Cast, manual: boolean): boolean {
       life: cast.def.life ?? 1.5,
       splash: (cast.def.splash ?? 0) * world.player.areaMul,
       knockback: cast.def.knockback ?? 0,
+      slow: cast.def.slow ?? 0,
       hitIds: [],
     });
   }
@@ -174,6 +185,33 @@ function fireAura(world: World, cast: Cast): void {
     e.slowTime = Math.max(e.slowTime, 0.6);
   });
   world.hitPropsCircle(p.x, p.y, cast.radius);
+}
+
+/** Where the Spinning Blades are now: their distance from the hero, how many, and the first one's angle. Null without the skill. */
+export function orbitBlades(world: World): { radius: number; count: number; angle: number } | null {
+  const p = world.player;
+  const owned = p.skills.find((s) => SKILLS[s.id].kind === 'orbit');
+  if (!owned) return null;
+  const stats = skillStats(SKILLS[owned.id], owned.level);
+  return { radius: stats.radius * p.areaMul, count: stats.count, angle: world.time * ORBIT_SPEED };
+}
+
+/** Spinning Blades: each sword hits the monsters it is passing over (each monster once per tick). */
+function fireOrbit(world: World, cast: Cast): void {
+  const p = world.player;
+  const base = world.time * ORBIT_SPEED;
+  const hit = new Set<Enemy>();
+  for (let k = 0; k < cast.count; k++) {
+    const a = base + (k / cast.count) * Math.PI * 2;
+    const bx = p.x + Math.cos(a) * cast.radius;
+    const by = p.y + Math.sin(a) * cast.radius;
+    world.forEachEnemyNear(bx, by, ORBIT_HIT, (e) => {
+      if (e.z > 10 || hit.has(e)) return;
+      hit.add(e);
+      world.damageEnemy(e, cast.damage, p.x, p.y, cast.def.knockback ?? 0);
+    });
+    world.hitPropsCircle(bx, by, ORBIT_HIT);
+  }
 }
 
 function fireChain(world: World, cast: Cast): boolean {
@@ -205,6 +243,7 @@ function fireMeteors(world: World, cast: Cast): boolean {
       knockback: cast.def.knockback ?? 0,
       timer: delay,
       delay,
+      skill: cast.def.id,
     });
   }
   return targets.length > 0;
@@ -286,8 +325,8 @@ export function updateStrikes(world: World): void {
       world.damageEnemy(e, strike.damage, strike.x, strike.y, strike.knockback),
     );
     world.hitPropsCircle(strike.x, strike.y, strike.radius);
-    world.addEffect({ kind: 'blast', x: strike.x, y: strike.y, radius: strike.radius, color: 'fire', skill: 'meteor', life: 0.3, maxLife: 0.3 });
-    world.emit({ type: 'shake', strength: 0.004, duration: 120 });
+    world.addEffect({ kind: 'blast', x: strike.x, y: strike.y, radius: strike.radius, color: STRIKE_COLOR[strike.skill] ?? 'fire', skill: strike.skill, life: 0.3, maxLife: 0.3 });
+    world.emit({ type: 'shake', strength: strike.skill === 'thunderStorm' ? 0.002 : 0.004, duration: 120 });
     world.emit({ type: 'impact', big: false });
   }
   world.strikes.length = write;

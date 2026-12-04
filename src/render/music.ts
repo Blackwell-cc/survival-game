@@ -14,7 +14,7 @@
  * Integration: playMusic on scene changes, duckMusic on pause/level-up,
  * syncMusicMute after sfx.setMuted. This module also checks mute every tick.
  */
-import { isMuted } from './sfx';
+import { isMuted, onMuteChange } from './sfx';
 
 export type TrackId = 'title' | 'field' | 'boss';
 
@@ -200,6 +200,8 @@ export function syncMusicMute(): void {
   muted = isMuted();
   updateOutput();
 }
+// The sound switch (M, pause menu, settings) mutes the music too.
+onMuteChange(syncMusicMute);
 
 export function playMusic(id: TrackId): void {
   requested = id;

@@ -43,6 +43,8 @@ export const CLASSES: Record<ClassId, ClassDef> = {
       { id: 'warCry', unlock: 2 },
       { id: 'charge', unlock: 4 },
       { id: 'groundSlam', unlock: 6 },
+      { id: 'bladeOrbit', unlock: 8 },
+      { id: 'skyBlades', unlock: 10 },
     ],
   },
   mage: {
@@ -55,6 +57,8 @@ export const CLASSES: Record<ClassId, ClassDef> = {
       { id: 'meteor', unlock: 2 },
       { id: 'manaShield', unlock: 4 },
       { id: 'blink', unlock: 6 },
+      { id: 'iceLance', unlock: 8 },
+      { id: 'thunderStorm', unlock: 10 },
     ],
   },
 };

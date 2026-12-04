@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { isClassId, type ClassId } from '../data/classes';
+import { CLASSES, isClassId, type ClassId } from '../data/classes';
 import { itemGotKey, type ChestKind } from '../data/items';
 import { DECOR } from '../data/maps';
 import { monsterNameKey } from '../data/monsters';
@@ -7,22 +7,26 @@ import { MAX_SKILL_LEVEL, skillNameKey, type SkillId } from '../data/skills';
 import { stageById, stageNameKey } from '../data/stages';
 import { t } from '../i18n';
 import { DECOR_LOOK, PROP_ORIGIN_Y, SHEET_ORIGIN_Y, WINDMILL_HUB, itemTexture, type SpriteKey } from '../render/assets';
-import { FOREST_MONSTER_VIEW } from '../render/forestAssets';
+import { playBossIntro } from '../render/bossIntro';
 import { FOREST_TEX, makeForestArt } from '../render/forestArt';
 import { ForestAmbience, drawForestGroundFx, drawForestTopFx } from '../render/forestFx';
-import { RunHud } from '../render/hud';
+import { RunHud, type CharGain } from '../render/hud';
+import { kitScale } from '../render/uikit';
 import { CLASS_LOOK, ELITE_TINT, MONSTER_LOOK, SKILL_SOUND, type HeroLook } from '../render/looks';
+import { duckMusic, playMusic, stopMusic } from '../render/music';
 import * as sfx from '../render/sfx';
 import { TEX, makeRunTextures } from '../render/textures';
 import { COLOR, textStyle } from '../render/ui';
 import { LIFT, Vfx } from '../render/vfx';
 import { recordRun } from '../save';
 import { loadSettings, saveSettings } from '../settings';
+import { charLevelFromExp, runCharExp } from '../sim/charLevel';
 import { DT } from '../sim/constants';
 import type { Phase, Prop, SimEvent } from '../sim/types';
 import { World } from '../sim/world';
+import { GROUND, makeGround } from '../render/groundTiles';
 import { AdminPanel, adminAllowed } from '../ui/adminPanel';
-import { adminSaveCharLevel } from '../characters';
+import { activeCharacter, adminSaveCharLevel, charLevel } from '../characters';
 
 const DEPTH = { ground: -3e6, decal: -2.5e6, groundFx: -2e6, shadow: -1e6, pickup: -9e5, item: -8e5, topFx: 1e7, bars: 1e7 + 1, numbers: 1e7 + 2 };
 /** Scenery is indexed in square cells this big, so each frame only looks at what is near the camera. */
@@ -152,27 +156,34 @@ export class RunScene extends Phaser.Scene {
     this.clock = 0;
 
     makeRunTextures(this);
-    const params = new URLSearchParams(window.location.search);
+    // Testing shortcuts (?seed, ?cl, ?zoom, ?t, ?lv) only work where the admin panel does, and only
+    // with sane finite values (review X5a #1: ?t=Infinity used to hang the tab).
+    const params = adminAllowed() ? new URLSearchParams(window.location.search) : new URLSearchParams();
+    const urlNumber = (name: string, min: number, max: number): number | null => {
+      const raw = params.get(name);
+      const n = raw === null ? NaN : Number(raw);
+      return Number.isFinite(n) && n >= min ? Math.min(max, n) : null;
+    };
+    // Which map: the one the hub passed in, else ?map= (admin/dev only), else the slime field.
     const stage = stageById(data.mapId ?? params.get('map'));
     makeForestArt(this, stage);
-    const seed = Number(params.get('seed')) || Math.floor(Math.random() * 2 ** 31);
-    // Character level comes from the save once task C2 lands; until then ?cl=6 tries the full skill set.
-    this.forcedZoom = Math.max(0, Number(params.get('zoom')) || 0);
+    const seed = urlNumber('seed', 1, 2 ** 31) ?? Math.floor(Math.random() * 2 ** 31);
+    this.forcedZoom = urlNumber('zoom', 0.25, 6) ?? 0;
     const settings = loadSettings();
-    const urlCharLevel = Number(params.get('cl'));
+    const urlCharLevel = urlNumber('cl', 1, 99);
     this.runData = {
       classId: isClassId(data.classId) ? data.classId : 'warrior',
-      charLevel: urlCharLevel >= 1 ? urlCharLevel : (data.charLevel ?? 1),
+      charLevel: urlCharLevel !== null ? Math.floor(urlCharLevel) : Math.max(1, Math.floor(Number(data.charLevel) || 1)),
       mapId: stage.id,
     };
     this.world = new World({ stage, seed, spawnRadius: 600, ...this.runData });
     this.world.autoCast = settings.autoCast;
     this.spinCards = settings.spinCards;
     // Testing shortcuts, e.g. ?t=520&lv=20 to practise the boss.
-    const skip = Number(params.get('t'));
-    if (skip > 0) this.world.skipTo(skip);
-    const level = Number(params.get('lv'));
-    if (level > 1) this.world.levelUpTo(level);
+    const skip = urlNumber('t', 1, 3600);
+    if (skip !== null) this.world.skipTo(skip);
+    const level = urlNumber('lv', 2, 60);
+    if (level !== null) this.world.levelUpTo(Math.floor(level));
 
     this.worldLayer = this.add.layer();
     this.hudCam = this.cameras.add(0, 0, this.scale.width, this.scale.height, false, 'hud');
@@ -203,7 +214,7 @@ export class RunScene extends Phaser.Scene {
       autoCast: () => this.world.autoCast,
       pause: () => this.setPaused(true),
       resume: () => this.setPaused(false),
-      retry: () => this.scene.restart({ ...this.runData, look: this.heroLook }),
+      retry: () => this.retry(),
       // Back to the hub village, just inside the north gate (the Hub scene falls back to the menus if no character is set).
       home: () => this.scene.start('Hub', { arrival: 'gate' }),
       toggleSound: () => sfx.setMuted(!sfx.isMuted()),
@@ -228,6 +239,8 @@ export class RunScene extends Phaser.Scene {
     this.hud.showBanner(t('banner.startMap', { stage: t(stageNameKey(stage.id)), boss: t(monsterNameKey(stage.boss)) }));
     this.hud.showBanner(t('hud.controls'), COLOR.muted, true);
     sfx.unlock();
+    duckMusic(false);
+    playMusic('field');
   }
 
   update(_time: number, delta: number): void {
@@ -260,6 +273,12 @@ export class RunScene extends Phaser.Scene {
     return object;
   }
 
+  /** Screen-space objects (drawn by the HUD camera only, like RunHud's). */
+  private inHud<T extends Phaser.GameObjects.GameObject>(object: T): T {
+    this.cameras.main.ignore(object);
+    return object;
+  }
+
   private applySize(): void {
     const { width, height } = this.scale;
     this.zoom = this.forcedZoom || Math.min(height / VIEW_HEIGHT, width / VIEW_MIN_WIDTH);
@@ -285,16 +304,22 @@ export class RunScene extends Phaser.Scene {
       keyboard.on('keydown-P', () => this.togglePause());
       keyboard.on('keydown-M', () => sfx.setMuted(!sfx.isMuted()));
       // 1–5: pick a level-up card while choosing, otherwise use that skill slot (manual mode).
-      ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE'].forEach((key, index) => keyboard.on(`keydown-${key}`, () => this.numberKey(index)));
+      // Held keys auto-repeat; a repeat never picks a card (review X5a #6).
+      ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE'].forEach((key, index) =>
+        keyboard.on(`keydown-${key}`, (event: KeyboardEvent) => {
+          if (event.repeat && this.world.phase === 'choosing') return;
+          this.numberKey(index);
+        }),
+      );
       keyboard.on('keydown-T', () => this.toggleAuto());
       keyboard.on('keydown-Q', () => this.drink());
-      // Any key lands spinning level-up cards at once.
-      keyboard.on('keydown', () => {
-        if (this.world.phase === 'choosing') this.hud.skipSpin();
+      // Any fresh key press lands spinning level-up cards at once.
+      keyboard.on('keydown', (event: KeyboardEvent) => {
+        if (!event.repeat && this.world.phase === 'choosing') this.hud.skipSpin();
       });
       if (this.admin) keyboard.on('keydown-F2', () => this.admin?.toggle());
       keyboard.on('keydown-ENTER', () => {
-        if (this.world.phase === 'won' || this.world.phase === 'lost') this.scene.restart(this.runData);
+        if (this.world.phase === 'won' || this.world.phase === 'lost') this.retry();
       });
     }
     this.input.addPointer(1);
@@ -378,12 +403,27 @@ export class RunScene extends Phaser.Scene {
     this.hud.showBanner(t('banner.maxForm', { skill: t(skillNameKey(id)) }), COLOR.accent);
   }
 
+  /**
+   * Another run with the same character. Reads the saved character again, so a level gained in the run
+   * that just ended counts, and keeps the chosen looks (review X5a #4 and #15).
+   */
+  private retry(): void {
+    const saved = activeCharacter();
+    const level = saved && saved.classId === this.runData.classId ? charLevel(saved) : this.runData.charLevel;
+    this.scene.restart({ ...this.runData, charLevel: level, look: this.heroLook });
+  }
+
   /** Admin panel for the testing phase (src/ui/adminPanel.ts). */
   private makeAdmin(): AdminPanel {
     return new AdminPanel({
       world: () => this.world,
       levelUpWithCards: () => {
         this.admin?.close();
+        // Opened from the pause menu: leave the pause, so the run carries on after the cards (review X5a #5).
+        if (this.paused) {
+          this.paused = false;
+          this.hud.clearOverlay();
+        }
         this.world.adminLevelUpWithCards();
       },
       skillMaxed: (id) => this.showMaxForm(id),
@@ -443,6 +483,7 @@ export class RunScene extends Phaser.Scene {
     this.joy.id = -1;
     if (paused) this.hud.showPause(this.world);
     else this.hud.clearOverlay();
+    duckMusic(paused);
     sfx.play('select');
   }
 
@@ -457,15 +498,29 @@ export class RunScene extends Phaser.Scene {
     this.joy.id = -1;
     if (phase === 'choosing') {
       sfx.play('levelUp');
+      duckMusic(true);
       this.hud.showChoices(this.world, this.spinCards);
     } else if (phase === 'playing') {
+      duckMusic(this.paused);
       this.hud.clearOverlay();
     } else {
       const summary = this.world.summary();
+      const before = activeCharacter();
+      const levelBefore = before ? charLevel(before) : 0;
       const { save, newBest } = recordRun(summary);
+      stopMusic(1200);
       sfx.play(summary.won ? 'victory' : 'defeat');
-      this.hud.showResults(summary, save, newBest);
+      this.hud.showResults(summary, save, newBest, this.charGain(summary, levelBefore));
     }
+  }
+
+  /** What the finished run did for the saved character (null when playing without one, e.g. a test URL). */
+  private charGain(summary: ReturnType<World['summary']>, levelBefore: number): CharGain | null {
+    const after = activeCharacter();
+    if (!after || after.classId !== summary.classId) return null;
+    const { level, into, need } = charLevelFromExp(after.exp);
+    const unlocked = CLASSES[summary.classId].skills.filter((s) => s.unlock > levelBefore && s.unlock <= level).map((s) => s.id);
+    return { exp: runCharExp(summary), won: summary.won, levelBefore, levelAfter: level, into, need, unlocked };
   }
 
   private handleEvents(events: SimEvent[]): void {
@@ -498,11 +553,19 @@ export class RunScene extends Phaser.Scene {
         case 'impact':
           sfx.play(event.big ? 'slam' : 'boom');
           break;
-        case 'bossSpawn':
-          this.hud.showBanner(t('banner.boss', { name: t(monsterNameKey(this.world.stage.boss)) }), COLOR.danger);
+        case 'bossSpawn': {
+          const bossId = this.world.boss?.enemy.def.id ?? this.world.stage.boss;
+          const { width, height } = this.scale;
+          playBossIntro(this, (object) => this.inHud(object), kitScale(Math.min(width, height)), {
+            label: t('bossIntro.label'),
+            name: t(monsterNameKey(bossId)),
+            portrait: { key: MONSTER_LOOK[bossId].key, frame: 0 },
+          });
           this.cameras.main.shake(600, 0.006);
           sfx.play('boss');
+          playMusic('boss');
           break;
+        }
         case 'swarm':
           this.hud.showBanner(t('banner.swarm'), COLOR.danger);
           sfx.play('alarm');
@@ -618,25 +681,21 @@ export class RunScene extends Phaser.Scene {
       const e = enemies[i];
       let sprite = this.enemySprites[i];
       let shadow = this.enemyShadows[i];
+      const look = MONSTER_LOOK[e.def.id];
       if (!sprite) {
         shadow = this.inWorld(this.add.image(0, 0, TEX.shadow)).setDepth(DEPTH.shadow);
-        sprite = this.inWorld(this.add.image(0, 0, MONSTER_LOOK[e.def.id])).setOrigin(0.5, 1);
+        sprite = this.inWorld(this.add.image(0, 0, look.key, 0));
         this.enemySprites[i] = sprite;
         this.enemyShadows[i] = shadow;
       }
-      // Map 2's monsters are two-frame sheets (FOREST_MONSTER_VIEW); the Queen swaps to her casting sheet mid-spell.
-      const view = FOREST_MONSTER_VIEW[e.def.id];
-      const isBoss = boss !== null && boss.enemy === e;
-      const casting = isBoss && boss.state === 'cast' && view?.castKey !== undefined;
-      const key = casting && view?.castKey ? view.castKey : MONSTER_LOOK[e.def.id];
-      const frame = view ? Math.floor(this.clock * view.fps + e.id) % view.frames : undefined;
-      if (sprite.texture.key !== key) sprite.setTexture(key, frame);
-      else if (frame !== undefined && String(sprite.frame.name) !== String(frame)) sprite.setFrame(frame);
-      // The painted feet sit on the foot point (the sheets leave a few empty rows under them).
-      if (view) sprite.setOrigin(0.5, (view.bottom + 1) / view.cell);
+      // The Mushroom Queen swaps to her casting sheet mid-spell; the sheets carry the hop, and each monster runs out of step.
+      const brain = boss !== null && boss.enemy === e ? boss : null;
+      const casting = brain !== null && brain.state === 'cast' && look.cast !== undefined;
+      let key: string = casting && look.cast ? look.cast : look.key;
+      let frame = Math.floor(this.clock * look.fps + e.id * 0.37) % look.frames;
       const x = lerp(e.prevX, e.x, alpha);
       const y = lerp(e.prevY, e.y, alpha);
-      const wobble = Math.sin(this.clock * 7 + e.id * 1.7) * 0.07;
+      const wobble = Math.sin(this.clock * 7 + e.id * 1.7) * 0.035;
       let sx = e.scale * (1 + wobble);
       let sy = e.scale * (1 - wobble);
       if (e.act === 1) {
@@ -647,21 +706,31 @@ export class RunScene extends Phaser.Scene {
         sx *= 1.18;
         sy *= 0.92;
       }
-      if (boss && boss.enemy === e) {
+      if (brain) {
         if (casting) {
-          const pulse = Math.sin(this.clock * (boss.angry ? 22 : 16)) * 0.04;
+          const pulse = Math.sin(this.clock * (brain.angry ? 22 : 16)) * 0.04;
           sx *= 1.04 + pulse;
           sy *= 1.04 - pulse;
-        } else if (boss.state === 'windup') {
-          sx *= 1.15;
-          sy *= 0.78;
-        } else if (boss.state === 'jump') {
-          sx *= 0.9;
-          sy *= 1.12;
+        } else if (brain.state === 'windup' || brain.state === 'jump') {
+          if (look.jump) {
+            // Crouch frame while winding up, stretched frame in the air.
+            key = look.jump;
+            frame = brain.state === 'windup' ? 0 : 1;
+            sx = sy = e.scale;
+          } else if (brain.state === 'windup') {
+            sx *= 1.15;
+            sy *= 0.78;
+          } else {
+            sx *= 0.9;
+            sy *= 1.12;
+          }
         }
       }
       // Bats fly: drawn above their foot point, bobbing; the shadow stays on the ground.
-      const hover = view?.hover ? view.hover * (1 + 0.18 * Math.sin(this.clock * 6 + e.id)) : 0;
+      const hover = look.hover ? look.hover * (1 + 0.18 * Math.sin(this.clock * 6 + e.id)) : 0;
+      if (sprite.texture.key !== key) sprite.setTexture(key, frame);
+      else if (sprite.frame.name !== String(frame)) sprite.setFrame(frame);
+      if (sprite.originY !== look.originY) sprite.setOrigin(0.5, look.originY);
       sprite
         .setVisible(true)
         .setPosition(x, y + e.radius * 0.7 - e.z - hover)
@@ -671,7 +740,7 @@ export class RunScene extends Phaser.Scene {
       if (e.flash > 0) sprite.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
       else if (e.slow > 0) sprite.setTint(0xa8dcff).setTintMode(Phaser.TintModes.MULTIPLY);
       else if (e.elite) sprite.setTint(ELITE_TINT).setTintMode(Phaser.TintModes.MULTIPLY);
-      else if (isBoss && boss.angry) sprite.setTint(0xff9a9a).setTintMode(Phaser.TintModes.MULTIPLY);
+      else if (brain?.angry) sprite.setTint(0xff9a9a).setTintMode(Phaser.TintModes.MULTIPLY);
       else sprite.clearTint().setTintMode(Phaser.TintModes.MULTIPLY);
       const shadowScale = ((e.radius * 2.2) / 24) * (1 - Math.min(0.5, e.z / 300) - (hover > 0 ? 0.15 : 0));
       shadow.setVisible(true).setPosition(x, y + e.radius * 0.6).setScale(shadowScale, shadowScale * 1.1);
@@ -730,16 +799,35 @@ export class RunScene extends Phaser.Scene {
   private buildScenery(): void {
     const map = this.world.map;
     const outer = map.view + 400;
-    const floor = this.inWorld(this.add.graphics()).setDepth(DEPTH.decal - 1);
-    const band = (inner: number, color: number) => {
-      floor.fillStyle(color, 1);
-      floor.fillRect(-outer, -outer, outer * 2, outer - inner);
-      floor.fillRect(-outer, inner, outer * 2, outer - inner);
-      floor.fillRect(-outer, -inner, outer - inner, inner * 2);
-      floor.fillRect(inner, -inner, outer - inner, inner * 2);
-    };
-    band(map.walk + 8, this.world.stage.map.look.floor.edge);
-    band(map.walk + 30, this.world.stage.map.look.floor.deep);
+    const look = this.world.stage.map.look;
+    const rects = (inner: number): [number, number, number, number][] => [
+      [-outer, -outer, outer * 2, outer - inner],
+      [-outer, inner, outer * 2, outer - inner],
+      [-outer, -inner, outer - inner, inner * 2],
+      [inner, -inner, outer - inner, inner * 2],
+    ];
+    // Map 1: Codex's dark grass and forest floor tiles (art task N5), lined up with the world so they never slide.
+    // Map 2 has its own darker floor (look.floor in src/data/maps.ts), drawn flat, and is not tiled.
+    const tiled = look.ground === 'meadow' && makeGround(this, 'forestEdge') && makeGround(this, 'forest');
+    if (tiled) {
+      const band = (inner: number, key: string, depth: number) => {
+        for (const [x, y, w, h] of rects(inner)) {
+          const sprite = this.inWorld(this.add.tileSprite(x, y, w, h, key)).setOrigin(0, 0).setDepth(depth);
+          sprite.tilePositionX = x;
+          sprite.tilePositionY = y;
+        }
+      };
+      band(map.walk + 8, GROUND.forestEdge, DEPTH.decal - 2);
+      band(map.walk + 30, GROUND.forest, DEPTH.decal - 1);
+    } else {
+      const floor = this.inWorld(this.add.graphics()).setDepth(DEPTH.decal - 1);
+      const band = (inner: number, color: number) => {
+        floor.fillStyle(color, 1);
+        for (const [x, y, w, h] of rects(inner)) floor.fillRect(x, y, w, h);
+      };
+      band(map.walk + 8, look.floor.edge);
+      band(map.walk + 30, look.floor.deep);
+    }
 
     const span = map.view + 200;
     this.decorOrigin = -span;

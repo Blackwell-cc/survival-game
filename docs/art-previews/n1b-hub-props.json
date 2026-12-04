@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-05",
+  "task": "N1b",
+  "selected": true,
+  "partial": true,
+  "method": "Original code-authored native pixel props, warm N1a house/gate palette family; no external artwork or fonts",
+  "assets": [
+    {
+      "file": "prop_hub_wall.png",
+      "grid": [
+        64,
+        56
+      ],
+      "scale": 15,
+      "output": [
+        960,
+        840
+      ],
+      "colors": 6,
+      "groundRow": 55,
+      "seamless": "left/right boundary columns identical"
+    },
+    {
+      "file": "prop_hub_wall_post.png",
+      "grid": [
+        14,
+        56
+      ],
+      "scale": 16,
+      "output": [
+        224,
+        896
+      ],
+      "colors": 5,
+      "groundRow": 55,
+      "pipelineObservedGrid": [
+        28,
+        112
+      ],
+      "pipelineObservedScale": 8,
+      "integration": "blocked until pipeline supports the 14px-wide native grid",
+      "pipelineLimitation": "Correct 14x56 native grid, exact x16 raw. On 2026-12-05 MIN_GRID=16 detects 28x112 x8; retain raw spec and let Claude repair pipeline before integration."
+    },
+    {
+      "file": "prop_hub_lamp.png",
+      "grid": [
+        20,
+        74
+      ],
+      "scale": 12,
+      "output": [
+        240,
+        888
+      ],
+      "colors": 8,
+      "groundRow": 73,
+      "anchors": {
+        "lanternCenter": [
+          10,
+          11
+        ],
+        "aboveCanvasBottom": 63
+      }
+    },
+    {
+      "file": "prop_hub_bench.png",
+      "grid": [
+        46,
+        28
+      ],
+      "scale": 20,
+      "output": [
+        920,
+        560
+      ],
+      "colors": 6,
+      "groundRow": 27
+    },
+    {
+      "file": "prop_hub_planter.png",
+      "grid": [
+        42,
+        26
+      ],
+      "scale": 20,
+      "output": [
+        840,
+        520
+      ],
+      "colors": 13,
+      "groundRow": 25
+    },
+    {
+      "file": "prop_hub_dummy.png",
+      "grid": [
+        32,
+        50
+      ],
+      "scale": 18,
+      "output": [
+        576,
+        900
+      ],
+      "colors": 10,
+      "groundRow": 49
+    }
+  ],
+  "preview": {
+    "file": "docs/art-previews/n1b-hub-props.png",
+    "grass": "#4a8c3a",
+    "nativeScaleRow": true,
+    "enlargedScaleRow": 2,
+    "heroBodyHeight": 46,
+    "wallRepeatNativeCopies": 4,
+    "wallRepeat2xCopies": 3,
+    "postRepeatDistance": 10
+  },
+  "limitations": [
+    {
+      "file": "prop_hub_wall_post.png",
+      "expectedNative": [
+        14,
+        56
+      ],
+      "observedNative": [
+        28,
+        112
+      ],
+      "reason": "Current pipeline MIN_GRID=16 returns a 2x oversized native post. Correct raw is 14x56 x16; integration blocked until Claude repairs pipeline support."
+    }
+  ]
+}
