@@ -69,15 +69,51 @@ function letter(p,char,x,y,n,{small=false}={}){
 }
 function logo(){
   const p=new Pixels(240,96);
-  // Custom pixel letterforms; the two words are separated by a deliberate gap.
-  const title=[['U',10,28],['P',40,25],['C',85,21],['L',115,19],['A',145,21],['S',175,24],['S',205,27]];
-  for(const [ch,x,y]of title)letter(p,ch,x,y,5);
-  sun(p,76,11,4,9);
-  p.polygon([[68,70],[82,70],[82,88],[68,88],[73,79]],C.woodShade,C.dark);
-  p.polygon([[158,70],[172,70],[167,79],[172,88],[158,88]],C.woodShade,C.dark);
-  p.polygon([[77,66],[163,66],[163,87],[77,87]],C.brown,C.dark);
-  p.rect(79,68,82,1,C.goldShade);p.rect(79,84,82,1,C.woodShade);
-  const text='ONLINE';for(let i=0;i<text.length;i++)letter(p,text[i],85+i*12,70,2,{small:true});
+  const ink='#3f261c',side='#9b5b25',sideShade='#74401e';
+  // Individually drawn, broad rounded sign letters: 7–8px structural strokes.
+  // A has a real open counter and an 8px crossbar. Both S instances use ONE mask.
+  const forms={
+    U:{w:28,outer:[[0,2],[2,0],[6,0],[7,2],[7,29],[9,32],[19,32],[21,29],[21,2],[22,0],[26,0],[28,2],[28,30],[27,34],[24,38],[20,40],[8,40],[4,38],[1,34],[0,30]]},
+    P:{w:28,outer:[[0,2],[2,0],[18,0],[23,1],[27,5],[28,10],[28,17],[26,21],[22,24],[7,24],[7,38],[6,40],[1,40],[0,38]],holes:[[[8,8],[18,8],[20,10],[20,14],[18,16],[8,16]]]},
+    C:{w:28,outer:[[7,0],[24,0],[27,2],[28,6],[26,8],[11,8],[8,11],[8,29],[11,32],[26,32],[28,35],[27,38],[24,40],[7,40],[2,37],[0,33],[0,7],[2,3]]},
+    L:{w:25,outer:[[0,2],[2,0],[6,0],[8,2],[8,31],[10,32],[23,32],[25,34],[25,38],[23,40],[2,40],[0,38]]},
+    A:{w:31,outer:[[0,40],[0,24],[8,3],[11,0],[20,0],[23,3],[31,24],[31,40],[23,40],[23,29],[8,29],[8,40]],holes:[[[13,8],[18,8],[23,21],[8,21]]]},
+    S:{w:28,outer:[[7,0],[24,0],[27,2],[28,6],[26,8],[11,8],[8,10],[8,14],[11,16],[21,16],[26,19],[28,23],[28,33],[26,37],[22,40],[3,40],[0,37],[0,33],[2,32],[18,32],[20,30],[20,26],[18,24],[8,24],[3,22],[0,18],[0,7],[2,3]]},
+  };
+  const title=[['U',14,29],['P',43,27],['C',83,25],['L',112,24],['A',138,25],['S',170,27],['S',199,29]];
+  const face=new Uint8Array(240*96),letters=[];
+  for(const[ch,x,y]of title){
+    const form=forms[ch],local=new Pixels(form.w,40);
+    local.polygon(form.outer,C.gold);for(const hole of form.holes??[])local.polygon(hole,null);
+    letters.push({x,y,local});
+    for(let j=0;j<40;j++)for(let i=0;i<form.w;i++)if(local.get(i,j)[3])face[(y+j)*240+x+i]=1;
+  }
+  const raised=new Uint8Array(face.length);
+  // Exactly four pixels of solid extruded sign material under the gold faces.
+  for(let y=0;y<96;y++)for(let x=0;x<240;x++)if(face[y*240+x])for(let d=0;d<=4;d++)raised[(y+d)*240+x+1]=1;
+  const inside=(mask,x,y)=>x>=0&&y>=0&&x<240&&y<96&&mask[y*240+x];
+  for(let y=2;y<94;y++)for(let x=2;x<238;x++)if(inside(raised,x,y)||inside(face,x,y)){
+    for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)p.put(x+dx,y+dy,ink);
+  }
+  for(let y=0;y<96;y++)for(let x=0;x<240;x++)if(raised[y*240+x])p.put(x,y,side);
+  for(const{x,y,local}of letters)for(let j=0;j<40;j++)for(let i=0;i<local.width;i++)if(local.get(i,j)[3]){
+    const has=(a,b)=>a>=0&&b>=0&&a<local.width&&b<40&&local.get(a,b)[3];
+    const highlight=!has(i-1,j)||!has(i,j-1);
+    const bevel=!has(i-2,j)||!has(i,j-2);
+    const bottom=!has(i+1,j)||!has(i,j+1);
+    p.put(x+i,y+j,highlight?C.cream:bevel?C.goldHi:bottom?C.goldShade:j>=24?C.goldMid:C.gold);
+    if(!has(i,j+1))for(let d=2;d<=4;d++)if(!inside(face,x+i+1,y+j+d))p.put(x+i+1,y+j+d,sideShade);
+  }
+  // 23px eight-ray emblem above the UP/CLASS gap, with a full transparent margin.
+  sun(p,77,13,5,10);
+  // Folded swallow tails and front ribbon, all typography remains inside the sign.
+  p.polygon([[54,78],[76,78],[76,94],[54,94],[61,86]],C.woodShade,ink);
+  p.polygon([[164,78],[186,78],[179,86],[186,94],[164,94]],C.woodShade,ink);
+  p.polygon([[69,75],[171,75],[171,94],[69,94]],C.brown,ink);
+  p.line(71,76,168,76,C.woodHi);
+  p.polygon([[69,91],[76,94],[69,94]],sideShade);
+  p.polygon([[171,91],[164,94],[171,94]],sideShade);
+  const text='ONLINE';for(let i=0;i<text.length;i++)letter(p,text[i],85+i*12,78,2,{small:true});
   return p;
 }
 function crest(fill){
@@ -126,9 +162,18 @@ function assassin(){
 }
 function cleric(){
   const p=crest(C.cream);
-  // A compact eight-ray sun plus a separate small mallet; no cross symbol.
-  sun(p,16,13,3,8);
-  p.rect(16,22,2,4,C.woodShade);p.rect(13,21,8,4,C.brown);p.rect(14,21,6,2,C.gold);p.put(14,21,C.goldHi);
+  // A single large sun, omitting the optional hammer. Eight connected short rays
+  // share a solid gold disc with a continuous chocolate outline on the cream field.
+  const shape=new Pixels(32,32),cx=16,cy=15;
+  shape.disc(cx,cy,5.2,C.gold);
+  for(let i=0;i<8;i++){
+    const a=-Math.PI/2+i*Math.PI/4,dx=Math.cos(a),dy=Math.sin(a),tx=-dy,ty=dx;
+    shape.polygon([[cx+dx*4+tx*2,cy+dy*4+ty*2],[cx+dx*9,cy+dy*9],[cx+dx*4-tx*2,cy+dy*4-ty*2]],C.gold);
+  }
+  const has=(x,y)=>x>=0&&y>=0&&x<32&&y<32&&shape.get(x,y)[3];
+  for(let y=1;y<31;y++)for(let x=1;x<31;x++)if(has(x,y))for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]])if(!has(x+dx,y+dy))p.put(x+dx,y+dy,C.brown);
+  for(let y=0;y<32;y++)for(let x=0;x<32;x++)if(has(x,y))p.put(x,y,x+y<cx+cy-3?C.goldHi:y>cy+2?C.goldShade:C.gold);
+  p.line(13,12,15,11,C.ivory);
   return p;
 }
 const logoArt=logo();
@@ -146,16 +191,19 @@ for(const [name,f,p]of items){
   // No artwork touches the canvas boundary: the title and crests are uncropped.
   for(let x=0;x<p.width;x++){assert.equal(p.get(x,0)[3],0);assert.equal(p.get(x,p.height-1)[3],0);}
   for(let y=0;y<p.height;y++){assert.equal(p.get(0,y)[3],0);assert.equal(p.get(p.width-1,y)[3],0);}
-  save('art/incoming/'+name+'.png',scale(p,f));
+  if(['ui_logo','ui_class_cleric'].includes(name))save('art/incoming/'+name+'.png',scale(p,f));
   manifest.push({file:name+'.png',grid:[p.width,p.height],scale:f,output:[p.width*f,p.height*f],colors:colors.size});
 }
 fs.mkdirSync('docs/art-previews',{recursive:true});
-fs.writeFileSync('docs/art-previews/x7-logo-emblems.json',JSON.stringify({date:'2026-12-05',method:'Original pixel artwork authored in code; custom letterforms; no external art or fonts',logoText:['UP CLASS','ONLINE'],sunRays:8,assets:manifest},null,2)+'\n');
-// Dark green contact sheet: logo, then all six emblems in one row.
-const preview=new Pixels(480,285,C.grass);blit(preview,scale(logoArt,2),0,8);
-for(let i=1;i<items.length;i++)blit(preview,scale(items[i][2],2),16+(i-1)*77,205);
-save('docs/art-previews/x7-logo-emblems.png',scale(preview,2));
+fs.writeFileSync('docs/art-previews/x7-logo-emblems.json',JSON.stringify({date:'2026-12-05',revision:3,revisedFiles:['ui_logo.png','ui_class_cleric.png'],method:'image_gen logo design guide; original native pixel artwork in code; custom letterforms; no external art or fonts',logoText:['UP CLASS','ONLINE'],titleStructuralStroke:7,titleOutline:2,titleExtrusion:4,titleSunDiameter:23,sunRays:8,assets:manifest},null,2)+'\n');
+// Full-size logo above six emblems at native 32px and exactly 2x (64px).
+const preview=new Pixels(960,580,C.grass);blit(preview,scale(logoArt,4),0,6);
+const labelGlyphs={'3':'111001111001111','2':'111001111100111',P:'110101110100100',X:'101101010101101'};
+function label(s,x,y){for(const ch of s){const bits=labelGlyphs[ch];if(bits)for(let j=0;j<5;j++)for(let i=0;i<3;i++)if(bits[j*3+i]==='1')preview.rect(x+i*2,y+j*2,2,2,C.cream);x+=8;}}
+label('32 PX',20,402);label('2 X',20,474);
+for(let i=1;i<items.length;i++){const cx=110+(i-1)*148;blit(preview,items[i][2],cx-16,424);blit(preview,scale(items[i][2],2),cx-32,494);}
+save('docs/art-previews/x7-logo-emblems.png',preview);
 const tabPreview=new Pixels(24,24,C.grass);
 for(let y=0;y<16;y++)for(let x=0;x<16;x++){const c=sunArt.get(x*2+1,y*2+1);if(c[3])tabPreview.put(x+4,y+4,c);}
-save('docs/art-previews/x7-sun-16px.png',scale(tabPreview,8));
-console.log('X7: 7 PNGs; exact integer upscale; transparent RGBA; <=16 colors; logo UP CLASS / ONLINE; eight-ray sun.');
+// The approved sun preview and five approved incoming files are deliberately unchanged.
+console.log('X7: revised logo and cleric only; approved warrior and four other emblems preserved; exact integer upscale; <=16 colors; preview at 32px and 2x.');

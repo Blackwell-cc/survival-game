@@ -16,7 +16,7 @@
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
-- X7 เลือก Warrior รุ่นดาบซ้อนหน้าโล่ และ Mage รุ่นปลายคทารูปดาว แทนรุ่นก่อนแก้
+- X7 ขอบเขตล่าสุด: เลือกใช้โลโก้ตัวหนานูนและ Cleric ดวงอาทิตย์ใหญ่ขอบเข้มไม่ใส่ค้อนแทนชื่อไฟล์เดิม; คง Warrior ดาบซ้อนหน้าโล่และ Mage คทารูปดาว รวมถึง sun/Archer/Assassin ที่ผ่านแล้วจาก main ไม่ใช้ Warrior ดาบเดี่ยวใน PR13
 - X8 เลือก icon_mat_crown_shard รุ่นแตกเหลือยอดเดียวพร้อมอัญมณีแดง แทนภาพที่อ่านเป็นมงกุฎเต็มใบ
 - X3 คงภาพดิบเดิมและใช้รุ่น runtime 32×32 แบบ 16 สีที่ Claude ส่งใน commit 78e7c1a เพื่อรักษาจุกขวดยาสีน้ำตาล; คำแนะนำทดสอบ 12 สีในบันทึกเก่าไม่ใช่ค่าที่เลือกใช้จริง
 - ภาพ X6/X7/X9 พร้อมส่งต่อให้ Claude แต่การสร้าง/เลือกภาพและการนำเข้าโค้ดเป็นคนละสถานะ
@@ -64,13 +64,13 @@
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [ui_logo.png](../art/incoming/ui_logo.png) | 240×96 | `57ceb7077557` | พร้อมให้ Claude นำเข้า |
+| [ui_logo.png](../art/incoming/ui_logo.png) | 240×96 | `a24d950907dc` | พร้อมให้ Claude นำเข้า |
 | [ui_emblem_sun.png](../art/incoming/ui_emblem_sun.png) | 32×32 | `57e6c9459b44` | พร้อมให้ Claude นำเข้า |
 | [ui_class_warrior.png](../art/incoming/ui_class_warrior.png) | 32×32 | `46622024a96a` | พร้อมให้ Claude นำเข้า |
 | [ui_class_mage.png](../art/incoming/ui_class_mage.png) | 32×32 | `4ad630397718` | พร้อมให้ Claude นำเข้า |
 | [ui_class_archer.png](../art/incoming/ui_class_archer.png) | 32×32 | `5775686123c4` | พร้อมให้ Claude นำเข้า |
 | [ui_class_assassin.png](../art/incoming/ui_class_assassin.png) | 32×32 | `59c161ae76c7` | พร้อมให้ Claude นำเข้า |
-| [ui_class_cleric.png](../art/incoming/ui_class_cleric.png) | 32×32 | `787da959d985` | พร้อมให้ Claude นำเข้า |
+| [ui_class_cleric.png](../art/incoming/ui_class_cleric.png) | 32×32 | `6722f20f9c60` | พร้อมให้ Claude นำเข้า |
 
 ### X8 — ไอคอนของสวมใส่ วัตถุดิบ และเหรียญ
 
