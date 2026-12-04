@@ -1,4 +1,6 @@
 import Phaser from 'phaser';
+import { ITEM_SLOT_KEYS } from '../data/rarityLook';
+import { gearIconFiles, hasArt } from '../render/optionalArt';
 import { UI_KIT_KEYS, kitUrl } from '../render/uikit';
 import { MONSTER_SHEETS, PIXEL_ICONS, SHEETS, SHEET_FRAME, SKILL_ICON_IDS, SPRITES, skillIconKey, skillIconUrl, type SheetKey } from '../render/assets';
 
@@ -21,6 +23,9 @@ export class BootScene extends Phaser.Scene {
     for (const id of SKILL_ICON_IDS) this.load.image(skillIconKey(id), skillIconUrl(id));
     for (const [key, url] of Object.entries(PIXEL_ICONS)) this.load.image(key, url);
     for (const key of UI_KIT_KEYS) this.load.image(key, kitUrl(key));
+    for (const file of gearIconFiles()) this.load.image(file, `assets/${file}.png`);
+    // Optional art (src/render/optionalArt.ts): only what has been delivered.
+    for (const key of [...ITEM_SLOT_KEYS, 'prop_chest_reward_closed', 'prop_chest_reward_open']) if (hasArt(key)) this.load.image(key, `assets/${key}.png`);
   }
 
   create(): void {

@@ -1,4 +1,5 @@
 import type { ClassId } from './classes';
+import type { SetId } from './sets';
 
 /**
  * Gear, rarity, materials and enhancement (docs/06-items-economy.md). Every number here is a draft:
@@ -94,13 +95,24 @@ export type GearBaseId =
   | 'armorIron' | 'robeCloth' | 'tunicLeather'
   | 'greavesIron' | 'pantsCloth'
   | 'bootsIron' | 'bootsLeather'
-  | 'ringRuby' | 'ringSapphire';
+  | 'ringRuby' | 'ringSapphire'
+  // Zone 1 set pieces (src/data/sets.ts) and stage-exclusive rares (docs/06 "ชุดเซต", "ความหายาก").
+  | 'helmCaravan' | 'armorCaravan' | 'bootsCaravan'
+  | 'daggerBandit' | 'headbandBandit' | 'ringBandit'
+  | 'swordSlime' | 'staffSlime' | 'cloakWagon' | 'hatChief' | 'clubChief';
 
 export interface GearBase {
   id: GearBaseId;
   slot: SlotId;
-  /** Texture and file name of the pixel icon in public/assets (art task X8). */
+  /** Texture and file name of the pixel icon in public/assets (art tasks X8 and N11). */
   icon: string;
+  /**
+   * Icon shown until `icon`'s file exists (art that Codex still has to deliver): the nearest X8 icon. The game
+   * checks for the file at start (src/render/optionalArt.ts), so adding the PNG is all it takes.
+   */
+  iconFallback?: string;
+  /** The set this piece belongs to (src/data/sets.ts). */
+  set?: SetId;
   /** Classes that can wear it; null = every class. */
   classes: readonly ClassId[] | null;
   /** Fills the left hand too: the left-hand slot stays empty while it is worn. */
@@ -131,6 +143,22 @@ export const GEAR: Record<GearBaseId, GearBase> = {
   bootsLeather: { id: 'bootsLeather', slot: 'feet', icon: 'icon_gear_boots_leather', classes: null, main: { speed: 5 }, sell: 5 },
   ringRuby: { id: 'ringRuby', slot: 'ring', icon: 'icon_gear_ring_ruby', classes: null, main: { crit: 0.03 }, sell: 12 },
   ringSapphire: { id: 'ringSapphire', slot: 'ring', icon: 'icon_gear_ring_sapphire', classes: null, main: { magnet: 0.15 }, sell: 12 },
+
+  // Caravan Guard set (escort stages). Class-free for now: every class gets the set bonuses.
+  helmCaravan: { id: 'helmCaravan', slot: 'head', icon: 'icon_gear_helm_caravan', iconFallback: 'icon_gear_helm_iron', set: 'caravanGuard', classes: null, main: { hp: 14, def: 3 }, sell: 8 },
+  armorCaravan: { id: 'armorCaravan', slot: 'body', icon: 'icon_gear_armor_caravan', iconFallback: 'icon_gear_armor_iron', set: 'caravanGuard', classes: null, main: { hp: 20, def: 5 }, sell: 12 },
+  bootsCaravan: { id: 'bootsCaravan', slot: 'feet', icon: 'icon_gear_boots_caravan', iconFallback: 'icon_gear_boots_iron', set: 'caravanGuard', classes: null, main: { speed: 3, def: 3 }, sell: 8 },
+  // Meadow Bandit set (bandit stages). The dagger will be limited to the dagger classes when they exist.
+  daggerBandit: { id: 'daggerBandit', slot: 'rightHand', icon: 'icon_gear_dagger_bandit', iconFallback: 'icon_gear_sword_iron', set: 'meadowBandit', classes: null, main: { atk: 3, crit: 0.01 }, sell: 10 },
+  headbandBandit: { id: 'headbandBandit', slot: 'head', icon: 'icon_gear_headband_bandit', iconFallback: 'icon_gear_headband_leather', set: 'meadowBandit', classes: null, main: { hp: 8, crit: 0.02 }, sell: 8 },
+  ringBandit: { id: 'ringBandit', slot: 'ring', icon: 'icon_gear_ring_bandit', iconFallback: 'icon_gear_ring_ruby', set: 'meadowBandit', classes: null, main: { crit: 0.015, magnet: 0.1 }, sell: 14 },
+
+  // Stage-exclusive rares (one per stage, they drop nowhere else; src/data/drops.ts "exclusive").
+  swordSlime: { id: 'swordSlime', slot: 'rightHand', icon: 'icon_gear_sword_slime', iconFallback: 'icon_gear_sword_iron', classes: ['warrior'], main: { atk: 3.6, hp: 10 }, sell: 16 },
+  staffSlime: { id: 'staffSlime', slot: 'rightHand', icon: 'icon_gear_staff_slime', iconFallback: 'icon_gear_staff_oak', classes: ['mage'], twoHanded: true, main: { atk: 6, cdr: 0.02 }, sell: 18 },
+  cloakWagon: { id: 'cloakWagon', slot: 'body', icon: 'icon_gear_cloak_wagon', iconFallback: 'icon_gear_tunic_leather', classes: null, main: { hp: 16, def: 3, speed: 2 }, sell: 14 },
+  hatChief: { id: 'hatChief', slot: 'head', icon: 'icon_gear_hat_chief', iconFallback: 'icon_gear_hat_cloth', classes: null, main: { hp: 12, atk: 1.2, crit: 0.01 }, sell: 14 },
+  clubChief: { id: 'clubChief', slot: 'rightHand', icon: 'icon_gear_club_chief', iconFallback: 'icon_gear_greatsword_iron', classes: ['warrior'], twoHanded: true, main: { atk: 6.2, hp: 8 }, sell: 18 },
 };
 
 export const GEAR_IDS = Object.keys(GEAR) as GearBaseId[];
@@ -182,18 +210,13 @@ export const COIN_ICON = 'icon_coin';
 export const COIN_PILE_ICON = 'icon_coin_pile';
 export const COIN_PILE_FROM = 100;
 
-/** Every file name of gear, material and coin icons (BootScene loads them as pixel icons). */
-export const GEAR_ICON_FILES: readonly string[] = [
-  ...GEAR_IDS.map((id) => GEAR[id].icon),
-  ...MATERIAL_IDS.map((id) => MATERIALS[id].icon),
-  COIN_ICON,
-  COIN_PILE_ICON,
-];
+/** File names of the material and coin icons (always present). Gear icons: gearIconFiles() in src/render/optionalArt.ts. */
+export const MATERIAL_ICON_FILES: readonly string[] = [...MATERIAL_IDS.map((id) => MATERIALS[id].icon), COIN_ICON, COIN_PILE_ICON];
 
 // ---------------------------------------------------------------- bag and shops
 
-/** Most gear one character can own (worn pieces count). Drops past this are sold for coins on the spot. */
-export const BAG_LIMIT = 60;
+/** Bag slots (owner 2026-12-05: 40). Worn gear has its own 7 slots and doesn't count. Drops past this are sold for coins on the spot. */
+export const BAG_LIMIT = 40;
 export const MATERIAL_LIMIT = 9999;
 export const COIN_LIMIT = 9_999_999;
 

@@ -27,6 +27,19 @@ export interface DropTable {
   rarity: Record<'kill' | 'elite' | 'chest' | 'boss', Partial<Record<RarityId, number>>>;
   /** Which gear can drop and how often (weights). Only pieces the character's class can wear are picked. */
   items: readonly { base: GearBaseId; weight: number }[];
+  /**
+   * The stage's own rare (owner 2026-12-05): drops here and nowhere else, only when the stage is cleared.
+   * One roll per win: `chance` to get a piece (picked by weight among those the class can wear) in a rarity
+   * from `rarity`.
+   */
+  exclusive?: { items: readonly { base: GearBaseId; weight: number }[]; chance: number; rarity: Partial<Record<RarityId, number>> };
+  /** A boss stage: winning also gives the reward chest on the clear screen. */
+  boss: boolean;
+  /**
+   * What a typical win looks like (kills per monster, elites, chests). Only used to work out the rates the
+   * stage info shows (dropTable in src/sim/loot.ts); the real drops come from the run itself.
+   */
+  typical: { killsBy: Record<string, number>; elites: number; chests: number };
 }
 
 /** Winning pays more: kills, jellies and stones count this many times (the boss rewards come on top). */
@@ -79,6 +92,42 @@ const SLIME_FIELD_DROPS: DropTable = {
     boss: { good: 30, rare: 50, epic: 20 },
   },
   items: STARTER_ITEMS,
+  // The King Slime's own gear, one per class that can wear it. Cleared stages only.
+  exclusive: { items: [{ base: 'swordSlime', weight: 1 }, { base: 'staffSlime', weight: 1 }], chance: 0.2, rarity: { rare: 80, epic: 20 } },
+  boss: true,
+  typical: { killsBy: { slimeGreen: 2000, slimePoison: 1000 }, elites: 3, chests: 3 },
+};
+
+/**
+ * Zone 1 stage drafts: the world-map session (docs/03-stages-monsters.md "ร่างโซน 1") should key its stages
+ * with these ids, or move these tables to its ids. Not playable until those stages exist.
+ */
+/** Wagon road (escort stage): the Caravan Guard set drops here, and the traveller's cloak is the stage's own rare. */
+const MEADOW_CARAVAN_DROPS: DropTable = {
+  ...SLIME_FIELD_DROPS,
+  coins: { kill: 0.04, elite: 14, chest: 9, boss: 90 },
+  // A cleared escort/raid stage has no boss: the clear bonus is one sure stone and one sure gear roll.
+  bossMats: { enhanceStone: [1, 1] },
+  gear: { kill: 0.0004, elite: 0.5, chest: 0.25, bossRolls: 1 },
+  rarity: { ...SLIME_FIELD_DROPS.rarity, boss: { common: 20, good: 50, rare: 25, epic: 5 } },
+  items: [...STARTER_ITEMS, { base: 'helmCaravan', weight: 9 }, { base: 'armorCaravan', weight: 9 }, { base: 'bootsCaravan', weight: 9 }],
+  exclusive: { items: [{ base: 'cloakWagon', weight: 1 }], chance: 0.25, rarity: { rare: 85, epic: 15 } },
+  boss: false,
+  typical: { killsBy: { slimeGreen: 1000, slimePoison: 500 }, elites: 2, chests: 2 },
+};
+
+/** Bandit raid stage: the Meadow Bandit set drops here, and the bandit chief's hat and club are the stage's own rares. */
+const MEADOW_BANDIT_DROPS: DropTable = {
+  ...SLIME_FIELD_DROPS,
+  coins: { kill: 0.045, elite: 16, chest: 10, boss: 100 },
+  // A cleared escort/raid stage has no boss: the clear bonus is one sure stone and one sure gear roll.
+  bossMats: { enhanceStone: [1, 1] },
+  gear: { kill: 0.0004, elite: 0.5, chest: 0.25, bossRolls: 1 },
+  rarity: { ...SLIME_FIELD_DROPS.rarity, boss: { common: 20, good: 50, rare: 25, epic: 5 } },
+  items: [...STARTER_ITEMS, { base: 'daggerBandit', weight: 9 }, { base: 'headbandBandit', weight: 9 }, { base: 'ringBandit', weight: 9 }],
+  exclusive: { items: [{ base: 'hatChief', weight: 1 }, { base: 'clubChief', weight: 1 }], chance: 0.2, rarity: { rare: 80, epic: 20 } },
+  boss: false,
+  typical: { killsBy: { slimeGreen: 800, slimePoison: 400 }, elites: 3, chests: 2 },
 };
 
 /**
@@ -105,12 +154,16 @@ const MUSHROOM_FOREST_DROPS: DropTable = {
     boss: { good: 20, rare: 50, epic: 30 },
   },
   items: STARTER_ITEMS,
+  boss: true,
+  typical: { killsBy: { other: 4000 }, elites: 4, chests: 3 },
 };
 
 /** Tables by stage id (StageDef.id). */
 export const DROP_TABLES: Record<string, DropTable> = {
   slimeField: SLIME_FIELD_DROPS,
   mushroomForest: MUSHROOM_FOREST_DROPS,
+  meadowCaravan: MEADOW_CARAVAN_DROPS,
+  meadowBandit: MEADOW_BANDIT_DROPS,
 };
 
 export function dropTableFor(stageId: string): DropTable {

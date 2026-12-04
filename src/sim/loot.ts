@@ -1,6 +1,8 @@
 import type { ClassId } from '../data/classes';
 import { WIN_BONUS, type DropTable, type MatChance } from '../data/drops';
-import { GEAR, MATERIAL_IDS, type MaterialId } from '../data/gear';
+import { dropTableFor } from '../data/drops';
+import { GEAR, MATERIAL_IDS, RARITY_IDS, type GearBaseId, type MaterialId, type RarityId } from '../data/gear';
+import type { SetId } from '../data/sets';
 import { rollItem, rollRarity, type GearItem } from './gear';
 import type { Rng } from './rng';
 
@@ -62,7 +64,12 @@ function rollMats(out: RunRewards, chances: MatChance, tries: number, rng: Rng, 
 
 /** Gear one roll on this table gives for this class, or null when the class can't wear anything in the table. */
 function rollGear(table: DropTable, classId: ClassId, source: keyof DropTable['rarity'], rng: Rng): GearItem | null {
-  const pool = table.items.filter((e) => {
+  return rollFrom(table.items, table.tier, table.rarity[source], classId, rng);
+}
+
+/** One item picked by weight among the pieces this class can wear, in a rarity drawn from the weights. */
+function rollFrom(items: readonly { base: GearBaseId; weight: number }[], tier: number, rarity: Partial<Record<RarityId, number>>, classId: ClassId, rng: Rng): GearItem | null {
+  const pool = items.filter((e) => {
     const classes = GEAR[e.base].classes;
     return !classes || classes.includes(classId);
   });
@@ -77,7 +84,7 @@ function rollGear(table: DropTable, classId: ClassId, source: keyof DropTable['r
       break;
     }
   }
-  return rollItem(base, table.tier, rollRarity(table.rarity[source], rng), rng);
+  return rollItem(base, tier, rollRarity(rarity, rng), rng);
 }
 
 /** Rolls the rewards of one finished run. A defeat pays what was earned along the way; a win pays more, plus the boss. */
@@ -116,6 +123,11 @@ export function rollRewards(run: RunFacts, table: DropTable, rng: Rng): RunRewar
     const item = rollGear(table, run.classId, source, rng);
     if (item) out.items.push(item);
   }
+  // The stage's own rare: one roll when the stage is cleared.
+  if (run.won && table.exclusive && rng.next() < table.exclusive.chance) {
+    const item = rollFrom(table.exclusive.items, table.tier, table.exclusive.rarity, run.classId, rng);
+    if (item) out.items.push(item);
+  }
   return out;
 }
 
@@ -124,4 +136,111 @@ export function mergeRewards(a: RunRewards, b: RunRewards): RunRewards {
   const mats: Partial<Record<MaterialId, number>> = { ...a.mats };
   for (const id of MATERIAL_IDS) if (b.mats[id]) mats[id] = (mats[id] ?? 0) + (b.mats[id] ?? 0);
   return { coins: a.coins + b.coins, mats, items: [...a.items, ...b.items] };
+}
+
+// ---------------------------------------------------------------- what a stage drops, for the stage info
+
+/** One line of a stage's drop list. */
+export interface DropEntry {
+  kind: 'coin' | 'mat' | 'gear';
+  /** The material or gear id; 'coin' for coins. */
+  id: MaterialId | GearBaseId | 'coin';
+  /** Chance of getting at least one in a typical win (0..1); coins are always 1. */
+  chance: number;
+  /** Coins and materials: about how many a typical win gives, [defeat-ish low, win]. */
+  amount?: readonly [number, number];
+  /** Gear: the rarities it can come in, lowest first. */
+  rarities?: RarityId[];
+  /** The stage's own rare (drops only here). */
+  exclusive?: true;
+  set?: SetId;
+}
+
+export interface DropList {
+  stageId: string;
+  tier: number;
+  /** A boss stage: winning gives the reward chest. */
+  bossChest: boolean;
+  /** Exclusive first, then set pieces, then the rest by chance; coins and materials follow. */
+  entries: DropEntry[];
+}
+
+/** 1 - e^-x: the chance of at least one when about x are expected. */
+const atLeastOne = (expected: number): number => 1 - Math.exp(-expected);
+const rate = (p: number): number => Math.round(p * 1000) / 1000;
+
+/**
+ * The list of what a stage drops with a rate on each line (owner 2026-12-05: shown before the stage, with
+ * the stage's own rare standing out). The rates are for a typical win (DropTable.typical); a character's class
+ * hides the pieces it can't wear. The real drops are rolled by rollRewards from the run itself, from the same table.
+ */
+export function dropTable(stageId: string, classId?: ClassId): DropList {
+  const table = dropTableFor(stageId);
+  const typical = table.typical;
+  const kills = Object.values(typical.killsBy).reduce((sum, n) => sum + n, 0);
+  const entries: DropEntry[] = [];
+
+  // Coins: a short run to a full win.
+  const winCoins = Math.floor(kills * table.coins.kill * WIN_BONUS + typical.elites * table.coins.elite + typical.chests * table.coins.chest + table.coins.boss);
+  const lossCoins = Math.floor((kills / 3) * table.coins.kill + table.coins.elite + table.coins.chest);
+  entries.push({ kind: 'coin', id: 'coin', chance: 1, amount: [lossCoins, winCoins] });
+
+  // Materials
+  for (const id of MATERIAL_IDS) {
+    let expected = 0;
+    for (const [monster, n] of Object.entries(typical.killsBy)) expected += n * (table.killMats.byMonster[monster]?.[id] ?? table.killMats.other[id] ?? 0) * WIN_BONUS;
+    expected += typical.elites * (table.eliteMats[id] ?? 0) + typical.chests * (table.chestMats[id] ?? 0);
+    const boss = table.bossMats[id];
+    if (expected <= 0 && !boss) continue;
+    const typicalCount = Math.round(expected + (boss ? (boss[0] + boss[1]) / 2 : 0));
+    entries.push({ kind: 'mat', id, chance: boss ? 1 : rate(atLeastOne(expected)), amount: [boss ? boss[0] : 0, Math.max(1, typicalCount)] });
+  }
+
+  // Gear: the number of rolls a typical win makes, split by each piece's share of the table.
+  const rolls = {
+    kill: kills * table.gear.kill * WIN_BONUS,
+    elite: typical.elites * table.gear.elite,
+    chest: typical.chests * table.gear.chest,
+    boss: table.boss ? table.gear.bossRolls : 0,
+  };
+  const wearable = (base: GearBaseId): boolean => {
+    const classes = GEAR[base].classes;
+    return !classes || !classId || classes.includes(classId);
+  };
+  const pool = table.items.filter((e) => wearable(e.base));
+  const total = pool.reduce((sum, e) => sum + e.weight, 0);
+  const totalRolls = rolls.kill + rolls.elite + rolls.chest + rolls.boss;
+  const rarityScore: Partial<Record<RarityId, number>> = {};
+  for (const source of ['kill', 'elite', 'chest', 'boss'] as const) {
+    const weights = table.rarity[source];
+    const sum = RARITY_IDS.reduce((acc, r) => acc + (weights[r] ?? 0), 0) || 1;
+    for (const r of RARITY_IDS) if (weights[r]) rarityScore[r] = (rarityScore[r] ?? 0) + (rolls[source] * (weights[r] ?? 0)) / sum;
+  }
+  const rarities = RARITY_IDS.filter((r) => (rarityScore[r] ?? 0) > 0);
+  const gear: DropEntry[] = pool.map((e) => ({
+    kind: 'gear',
+    id: e.base,
+    chance: rate(atLeastOne((totalRolls * e.weight) / Math.max(1, total))),
+    rarities,
+    set: GEAR[e.base].set,
+  }));
+  gear.sort((a, b) => Number(!!b.set) - Number(!!a.set) || b.chance - a.chance);
+
+  const exclusive: DropEntry[] = [];
+  if (table.exclusive) {
+    const ex = table.exclusive.items.filter((e) => wearable(e.base));
+    const exWeights = table.exclusive.rarity;
+    const exRarities = RARITY_IDS.filter((r) => (exWeights[r] ?? 0) > 0);
+    for (const e of ex) {
+      // The roll picks among the pieces the run's class can wear: use the given class, else the first class that can wear this piece.
+      const viewer = classId ?? GEAR[e.base].classes?.[0];
+      const rivals = table.exclusive.items.filter((o) => {
+        const classes = GEAR[o.base].classes;
+        return !viewer || !classes || classes.includes(viewer);
+      });
+      const rivalTotal = rivals.reduce((sum, o) => sum + o.weight, 0);
+      exclusive.push({ kind: 'gear', id: e.base, chance: rate((table.exclusive.chance * e.weight) / Math.max(1, rivalTotal)), rarities: exRarities, exclusive: true, set: GEAR[e.base].set });
+    }
+  }
+  return { stageId, tier: table.tier, bossChest: table.boss, entries: [...exclusive, ...gear, ...entries] };
 }

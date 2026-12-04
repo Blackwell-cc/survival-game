@@ -18,6 +18,7 @@ import {
   type StatId,
   type Stats,
 } from '../data/gear';
+import { SETS, SET_IDS, type SetBonus, type SetDef, type SetId } from '../data/sets';
 import type { Rng } from './rng';
 
 /**
@@ -82,9 +83,48 @@ export function itemStats(item: GearItem): FullStats {
   return out;
 }
 
-/** Sum of several items' stats, with the caps applied. */
-export function sumStats(items: readonly GearItem[]): FullStats {
+// ---------------------------------------------------------------- sets
+
+export interface SetProgress {
+  set: SetDef;
+  /** How many different pieces of the set are in the list. */
+  count: number;
+  /** Which pieces are in the list. */
+  have: Set<GearBaseId>;
+  bonuses: (SetBonus & { active: boolean })[];
+}
+
+/** How far each set the given (worn) items get; only sets with at least one piece. A piece twice (never worn twice) counts once. */
+export function setProgress(items: readonly GearItem[]): SetProgress[] {
+  const out: SetProgress[] = [];
+  for (const id of SET_IDS) {
+    const set = SETS[id];
+    const have = new Set<GearBaseId>(items.map((i) => i.base).filter((b) => set.pieces.includes(b)));
+    if (have.size === 0) continue;
+    out.push({ set, count: have.size, have, bonuses: set.bonuses.map((b) => ({ ...b, active: have.size >= b.pieces })) });
+  }
+  return out;
+}
+
+export function setPiecesWorn(items: readonly GearItem[], id: SetId): number {
+  return setProgress(items).find((p) => p.set.id === id)?.count ?? 0;
+}
+
+/** The stats every active set bonus adds (bonuses stack: the 3-piece one comes on top of the 2-piece one). */
+export function setBonusStats(items: readonly GearItem[]): FullStats {
   const out = emptyStats();
+  for (const progress of setProgress(items)) {
+    for (const bonus of progress.bonuses) {
+      if (!bonus.active) continue;
+      for (const stat of STAT_IDS) out[stat] += bonus.stats[stat] ?? 0;
+    }
+  }
+  return out;
+}
+
+/** Sum of several items' stats plus their set bonuses, with the caps applied. */
+export function sumStats(items: readonly GearItem[]): FullStats {
+  const out = setBonusStats(items);
   for (const item of items) {
     const s = itemStats(item);
     for (const stat of STAT_IDS) out[stat] += s[stat];

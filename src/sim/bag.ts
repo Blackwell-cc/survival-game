@@ -55,7 +55,7 @@ export function cleanBag(value: unknown): Bag {
   if (Array.isArray(v.items)) {
     for (const raw of v.items) {
       const item = cleanItem(raw);
-      if (item && !seen.has(item.id) && items.length < BAG_LIMIT) {
+      if (item && !seen.has(item.id) && items.length < BAG_LIMIT + SLOT_IDS.length) {
         seen.add(item.id);
         items.push(item);
       }
@@ -111,6 +111,15 @@ export function wornItems(bag: Bag): GearItem[] {
   return SLOT_IDS.map((slot) => wornItem(bag, slot)).filter((i): i is GearItem => i !== undefined);
 }
 
+/** Bag slots in use: gear that is not worn (the worn pieces sit in their own 7 slots). */
+export function bagUsed(bag: Bag): number {
+  return bag.items.length - wornItems(bag).length;
+}
+
+export function bagFull(bag: Bag): boolean {
+  return bagUsed(bag) >= BAG_LIMIT;
+}
+
 export function matCount(bag: Bag, id: MaterialId): number {
   return bag.mats[id] ?? 0;
 }
@@ -122,7 +131,7 @@ export function gearStats(bag: Bag, classId: ClassId, charLevel: number): FullSt
 
 // ---------------------------------------------------------------- wearing
 
-export type EquipResult = { ok: true; removed: GearItem[] } | { ok: false; reason: WearProblem | 'missing' };
+export type EquipResult = { ok: true; removed: GearItem[] } | { ok: false; reason: WearProblem | 'missing' | 'full' };
 
 /** Puts an item on. Whatever it replaces goes back to the bag (it stays in `items`); a two-handed weapon also clears the left hand. */
 export function equip(bag: Bag, id: string, classId: ClassId, charLevel: number): EquipResult {
@@ -131,6 +140,16 @@ export function equip(bag: Bag, id: string, classId: ClassId, charLevel: number)
   const problem = wearProblem(item, classId, charLevel);
   if (problem) return { ok: false, reason: problem };
   const def = GEAR[item.base];
+  // Pieces that would go back into the bag (a two-handed weapon can push out two); the bag must have room for the extra one.
+  const freed = new Set<SlotId>([def.slot]);
+  if (def.twoHanded) freed.add('leftHand');
+  const right = wornItem(bag, 'rightHand');
+  if (def.slot === 'leftHand' && right && GEAR[right.base].twoHanded) freed.add('rightHand');
+  const pushedOut = [...freed].filter((slot) => {
+    const old = wornItem(bag, slot);
+    return old !== undefined && old.id !== id;
+  }).length;
+  if (pushedOut > 1 && bagUsed(bag) + pushedOut - 1 > BAG_LIMIT) return { ok: false, reason: 'full' };
   const removed: GearItem[] = [];
   const clear = (slot: SlotId) => {
     const old = wornItem(bag, slot);
@@ -147,8 +166,12 @@ export function equip(bag: Bag, id: string, classId: ClassId, charLevel: number)
   return { ok: true, removed };
 }
 
-export function unequip(bag: Bag, slot: SlotId): void {
+/** Takes a piece off and puts it in the bag. Returns false when it stays on because the bag has no room. */
+export function unequip(bag: Bag, slot: SlotId): boolean {
+  if (!bag.equipped[slot]) return true;
+  if (bagFull(bag)) return false;
   delete bag.equipped[slot];
+  return true;
 }
 
 /** Whether the left hand is blocked by a two-handed weapon. */
@@ -190,7 +213,7 @@ export function applyRewards(bag: Bag, rewards: RunRewards): AppliedRewards {
     }
   }
   for (const item of rewards.items) {
-    if (bag.items.length >= BAG_LIMIT) {
+    if (bagUsed(bag) >= BAG_LIMIT) {
       const coins = sellValue(item);
       addCoins(bag, coins);
       applied.soldCount++;

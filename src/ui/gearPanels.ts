@@ -1,7 +1,8 @@
 import { characterById, charLevel, saveCharacters, type Character, type LootReport } from '../characters';
-import { ATK_PER_CHAR_LEVEL, CLASSES, HP_PER_CHAR_LEVEL } from '../data/classes';
+import { ATK_PER_CHAR_LEVEL, CLASSES, HP_PER_CHAR_LEVEL, classNameKey, type ClassId } from '../data/classes';
 import {
   BAG_LIMIT,
+  COIN_ICON,
   GEAR,
   MATERIALS,
   MATERIAL_IDS,
@@ -11,15 +12,21 @@ import {
   RARITIES,
   SLOT_IDS,
   STAT_IDS,
+  gearNameKey,
   materialNameKey,
   rarityNameKey,
   slotNameKey,
   statNameKey,
+  type GearBaseId,
+  type MaterialId,
   type SlotId,
   type StatId,
 } from '../data/gear';
+import { setNameKey, type SetId } from '../data/sets';
 import { POTION } from '../data/items';
 import { t } from '../i18n';
+import { SHEETS } from '../render/assets';
+import { CLASS_LOOK } from '../render/looks';
 import * as sfx from '../render/sfx';
 import {
   buyPotions,
@@ -27,6 +34,7 @@ import {
   enhanceNeed,
   equip,
   gearStats,
+  bagUsed,
   isWorn,
   itemById,
   leftHandBlocked,
@@ -38,10 +46,11 @@ import {
   wornItem,
   wornItems,
 } from '../sim/bag';
-import { mainStats, reqLevel, sellValue, wearProblem, type GearItem } from '../sim/gear';
+import { mainStats, reqLevel, sellValue, setProgress, wearProblem, type GearItem } from '../sim/gear';
+import { dropTable, type DropEntry } from '../sim/loot';
 import { Rng } from '../sim/rng';
 import { h, iconEl } from './dom';
-import { coinLabel, emptySlot, fmtSigned, fmtValue, itemCard, itemCell, itemTitle, looksBetter, matLabel, pixelIcon, Tooltip, wearerOf, type WearerInfo } from './gearUi';
+import { applyRarityTheme, coinLabel, emptySlot, fmtSigned, fmtValue, gearIcon, itemCard, itemCell, itemTitle, looksBetter, matLabel, openItemPopup, pixelIcon, previewItem, setBlock, Tooltip, wearerOf, type WearerInfo } from './gearUi';
 import { ICON } from './icons';
 import './gear.css';
 
@@ -139,13 +148,18 @@ function sortGear(items: GearItem[]): GearItem[] {
 
 // ---------------------------------------------------------------- the bag
 
-type Filter = 'all' | 'weapon' | 'armor' | 'ring';
-const FILTERS: Record<Filter, readonly SlotId[]> = {
-  all: SLOT_IDS,
-  weapon: ['rightHand', 'leftHand'],
-  armor: ['head', 'body', 'legs', 'feet'],
-  ring: ['ring'],
-};
+type SortMode = 'type' | 'rarity';
+
+/** Gear by best rarity first, then tier, + level and slot. */
+function sortByRarity(items: GearItem[]): GearItem[] {
+  return [...items].sort(
+    (a, b) =>
+      (RARITY_ORDER.get(b.rarity) ?? 0) - (RARITY_ORDER.get(a.rarity) ?? 0) ||
+      b.tier - a.tier ||
+      b.plus - a.plus ||
+      (SLOT_ORDER.get(GEAR[a.base].slot) ?? 0) - (SLOT_ORDER.get(GEAR[b.base].slot) ?? 0),
+  );
+}
 
 /** Adds children to an element, skipping the empty ones (a plain append() rejects null). */
 function put(parent: Element, ...children: (Node | string | null | false)[]): void {
@@ -154,85 +168,98 @@ function put(parent: Element, ...children: (Node | string | null | false)[]): vo
 
 type Selection = { kind: 'item'; id: string } | { kind: 'slot'; slot: SlotId } | null;
 
-/** Worn gear, the stats it gives, and everything else in the bag. Wear and take off here. */
+/** Selling something good or enhanced asks twice. */
+const needsSellConfirm = (item: GearItem): boolean => item.plus > 0 || RARITY_ORDER.get(item.rarity)! >= RARITY_ORDER.get('rare')!;
+
+/** The character on the left: its picture standing in a frame, with its level and class. */
+function heroEl(c: Character): HTMLElement {
+  const sheet = SHEETS[CLASS_LOOK[c.classId].idle];
+  return h(
+    'div',
+    { class: 'gp-hero' },
+    h('div', { class: 'gp-hero-sprite', style: `background-image:url(${sheet.url})`, 'aria-hidden': 'true' }),
+    h('div', { class: 'gp-hero-name' }, c.name),
+    h('div', { class: 'gp-hero-lv' }, `${t(classNameKey(c.classId))} · ${t('menu.lv', { n: charLevel(c) })}`),
+  );
+}
+
+/**
+ * The character window and the bag (owner 2026-12-05, docs/06 "กระเป๋าและหน้าข้อมูลตัวละคร"): on the left the
+ * character with its 7 slots around it, total stats and the set bonuses that are on; in the middle the
+ * 40-slot bag (sort by type or rarity) with money and materials under it; on the right the detail of the
+ * picked item with Wear / Take off / Sell, compared with what is worn.
+ */
 export function bagPanel(ctx: GearCtx): HTMLElement {
+  applyRarityTheme();
   const root = h('div', { class: 'gp gp-bag', role: 'dialog', 'aria-label': t('gear.title') });
   let selection: Selection = null;
-  let filter: Filter = 'all';
+  let sort: SortMode = 'type';
   let note = '';
+  let confirmSell: string | null = null;
   const who = (): WearerInfo => wearerOf(character(ctx));
   const tip = new Tooltip(who, (item) => {
     const worn = wornItem(character(ctx).bag, GEAR[item.base].slot);
     return worn && worn.id !== item.id ? worn : null;
   });
+  const pick = (next: Selection) => {
+    click();
+    selection = next;
+    note = '';
+    confirmSell = null;
+    render();
+    root.querySelector('.gp-detail')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  };
 
   const render = () => {
     const c = character(ctx);
     const bag = c.bag;
     const info = who();
+    const worn = wornItems(bag);
 
-    // ----- the doll: seven slots
+    // ----- the character with seven slots around it
     const slotCell = (slot: SlotId): HTMLElement => {
       const item = wornItem(bag, slot);
       let cell: HTMLElement;
       if (item) {
-        cell = itemCell(item, tip, {
-          size: 40,
-          selected: selection?.kind === 'slot' && selection.slot === slot,
-          onclick: () => {
-            click();
-            selection = { kind: 'slot', slot };
-            note = '';
-            render();
-          },
-        });
+        cell = itemCell(item, tip, { size: 40, selected: selection?.kind === 'slot' && selection.slot === slot, onclick: () => pick({ kind: 'slot', slot }) });
       } else if (slot === 'leftHand' && leftHandBlocked(bag)) {
         const right = wornItem(bag, 'rightHand');
-        cell = h('div', { class: 'gp-cell empty held' }, right ? pixelIcon(GEAR[right.base].icon, 40) : null, h('span', { class: 'gp-slot-note' }, '2H'));
+        cell = h('div', { class: 'gp-cell empty held' }, right ? gearIcon(GEAR[right.base], 40) : null, h('span', { class: 'gp-slot-note' }, '2H'));
       } else {
         cell = emptySlot(slot, t(slotNameKey(slot)));
       }
       return h('div', { class: `gp-slot s-${slot}` }, cell, h('span', { class: 'gp-slot-label' }, t(slotNameKey(slot))));
     };
-    const doll = h('div', { class: 'gp-doll' }, SLOT_IDS.map(slotCell));
+    const doll = h('div', { class: 'gp-doll' }, SLOT_IDS.map(slotCell), heroEl(c));
 
-    // ----- the bag grid
-    const unworn = sortGear(bag.items.filter((i) => !isWorn(bag, i.id)));
-    const shown = unworn.filter((i) => FILTERS[filter].includes(GEAR[i.base].slot));
-    const tabs = h(
-      'div',
-      { class: 'gp-tabs', role: 'tablist' },
-      (Object.keys(FILTERS) as Filter[]).map((f) =>
-        h('button', { class: `gp-tab${f === filter ? ' on' : ''}`, type: 'button', role: 'tab', 'aria-selected': String(f === filter), onclick: () => { click(); filter = f; render(); } }, t(`gear.filter.${f}`)),
-      ),
+    // ----- the bag: exactly BAG_LIMIT slots, filled in the chosen order
+    const unworn = (sort === 'rarity' ? sortByRarity : sortGear)(bag.items.filter((i) => !isWorn(bag, i.id)));
+    const cells: HTMLElement[] = unworn.map((item) =>
+      itemCell(item, tip, {
+        size: 40,
+        selected: selection?.kind === 'item' && selection.id === item.id,
+        dim: wearProblem(item, info.classId, info.level) !== null,
+        mark: looksBetter(item, wornItem(bag, GEAR[item.base].slot), info) ? 'better' : undefined,
+        onclick: () => pick({ kind: 'item', id: item.id }),
+      }),
     );
-    const grid = h(
+    while (cells.length < BAG_LIMIT) cells.push(h('div', { class: 'gp-cell blank', 'aria-hidden': 'true' }));
+    const sortBar = h(
       'div',
-      { class: 'gp-grid' },
-      shown.map((item) =>
-        itemCell(item, tip, {
-          size: 40,
-          selected: selection?.kind === 'item' && selection.id === item.id,
-          dim: wearProblem(item, info.classId, info.level) !== null,
-          mark: looksBetter(item, wornItem(bag, GEAR[item.base].slot), info) ? 'better' : undefined,
-          onclick: () => {
-            click();
-            selection = { kind: 'item', id: item.id };
-            note = '';
-            render();
-            root.querySelector('.gp-detail')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-          },
-        }),
+      { class: 'gp-tabs', role: 'tablist', 'aria-label': t('gear.sort') },
+      h('span', { class: 'gp-sort-label' }, t('gear.sort')),
+      (['type', 'rarity'] as SortMode[]).map((mode) =>
+        h('button', { class: `gp-tab${mode === sort ? ' on' : ''}`, type: 'button', role: 'tab', 'aria-selected': String(mode === sort), onclick: () => { click(); sort = mode; render(); } }, t(`gear.sort.${mode}`)),
       ),
     );
 
-    // ----- the detail card with its button
+    // ----- the detail card with its buttons
     let selectedItem: GearItem | undefined;
     if (selection?.kind === 'item') selectedItem = itemById(bag, selection.id);
     else if (selection?.kind === 'slot') selectedItem = wornItem(bag, selection.slot);
     const detail = h('div', { class: 'gp-detail' });
     if (!selectedItem) {
-      detail.append(h('div', { class: 'gp-hint' }, unworn.length + wornItems(bag).length === 0 ? t('gear.empty') : t('gear.pick')));
+      detail.append(h('div', { class: 'gp-hint' }, bag.items.length === 0 ? t('gear.empty') : t('gear.pick')));
     } else {
       const item = selectedItem;
       const slot = GEAR[item.base].slot;
@@ -242,11 +269,30 @@ export function bagPanel(ctx: GearCtx): HTMLElement {
       if (wornNow) {
         put(
           detail,
-          h('button', { class: 'gp-btn', type: 'button', onclick: () => { click(); unequip(bag, slot); selection = { kind: 'item', id: item.id }; note = ''; commit(ctx); render(); } }, t('gear.unequip')),
+          h(
+            'button',
+            {
+              class: 'gp-btn',
+              type: 'button',
+              onclick: () => {
+                click();
+                if (unequip(bag, slot)) {
+                  selection = { kind: 'item', id: item.id };
+                  note = '';
+                  commit(ctx);
+                } else {
+                  note = t('gear.bagFullNote');
+                }
+                render();
+              },
+            },
+            t('gear.unequip'),
+          ),
         );
       } else {
         const problem = wearProblem(item, info.classId, info.level);
         const swapsLeft = GEAR[item.base].twoHanded && !!wornItem(bag, 'leftHand');
+        const asking = confirmSell === item.id;
         put(
           detail,
           h(
@@ -262,11 +308,39 @@ export function bagPanel(ctx: GearCtx): HTMLElement {
                   selection = { kind: 'slot', slot };
                   note = result.removed.length > 0 ? t('gear.swapped', { name: result.removed.map(itemTitle).join(', ') }) : '';
                   commit(ctx);
+                } else if (result.reason === 'full') {
+                  note = t('gear.bagFullNote');
                 }
+                confirmSell = null;
                 render();
               },
             },
             t('gear.equip'),
+          ),
+          h(
+            'button',
+            {
+              class: `gp-btn${asking ? ' danger' : ''}`,
+              type: 'button',
+              onclick: () => {
+                if (needsSellConfirm(item) && !asking) {
+                  click();
+                  confirmSell = item.id;
+                  render();
+                  return;
+                }
+                const coins = sellItem(bag, item.id);
+                if (coins !== null) {
+                  sfx.play('gem');
+                  selection = null;
+                  confirmSell = null;
+                  note = t('gear.sold', { n: coins });
+                  commit(ctx);
+                }
+                render();
+              },
+            },
+            asking ? t('gear.sellConfirm', { n: sellValue(item) }) : t('gear.sell', { n: sellValue(item) }),
           ),
           problem ? h('div', { class: 'gp-warn' }, problem === 'class' ? t('gear.cannotClass') : t('gear.cannotLevel', { n: reqLevel(item) })) : swapsLeft ? h('div', { class: 'gp-note' }, t('gear.twoHandedWarn')) : null,
         );
@@ -274,14 +348,30 @@ export function bagPanel(ctx: GearCtx): HTMLElement {
     }
     if (note) detail.append(h('div', { class: 'gp-note ok' }, note));
 
+    // ----- stats and the set bonuses that are on
+    const sets = setProgress(worn);
+    const setSection = h(
+      'div',
+      { class: 'gp-sets' },
+      h('div', { class: 'gp-sec' }, t('gear.sets')),
+      sets.length > 0 ? sets.map((p) => setBlock(p.set.id, worn)) : h('div', { class: 'gp-hint small' }, t('gear.noSets')),
+    );
+
     root.replaceChildren(
       head(t('gear.title'), c, ctx),
       h(
         'div',
         { class: 'gp-body' },
         h('section', { class: 'gp-dollsec' }, h('div', { class: 'gp-sec' }, t('gear.worn')), doll),
-        h('section', { class: 'gp-statsec' }, h('div', { class: 'gp-sec' }, t('gear.stats')), statTable(c), materialRow(c)),
-        h('section', { class: 'gp-mid' }, h('div', { class: 'gp-sec' }, t('gear.bag'), h('small', {}, t('gear.count', { n: bag.items.length - wornItems(bag).length, max: BAG_LIMIT }))), tabs, shown.length > 0 ? grid : h('div', { class: 'gp-hint' }, unworn.length === 0 ? t('gear.bagEmpty') : t('gear.filterEmpty'))),
+        h('section', { class: 'gp-statsec' }, h('div', { class: 'gp-sec' }, t('gear.stats')), statTable(c), setSection),
+        h(
+          'section',
+          { class: 'gp-mid' },
+          h('div', { class: 'gp-sec' }, t('gear.bag'), h('small', {}, t('gear.count', { n: bagUsed(bag), max: BAG_LIMIT }))),
+          sortBar,
+          h('div', { class: 'gp-grid bag' }, cells),
+          h('div', { class: 'gp-wallet' }, coinLabel(bag.coins, 'big'), materialRow(c)),
+        ),
         h('section', { class: 'gp-right' }, detail),
       ),
       tip.el,
@@ -338,7 +428,7 @@ export function smithPanel(ctx: GearCtx): HTMLElement {
         h(
           'div',
           { class: `gp-anvil r-${item.rarity}${result ? ` flash-${result.kind}` : ''}` },
-          pixelIcon(GEAR[item.base].icon, 64),
+          gearIcon(GEAR[item.base], 64),
           h('div', {}, h('div', { class: 'gp-name', style: `color:${RARITIES[item.rarity].color}` }, itemTitle(item)), h('div', { class: 'gp-sub' }, `${t(rarityNameKey(item.rarity))} · ${t(slotNameKey(GEAR[item.base].slot))}`)),
           h('div', { class: 'gp-plusbig' }, `+${item.plus}`),
         ),
@@ -614,3 +704,79 @@ export function lootPanel(ctx: GearCtx, loot: LootReport, actions: { openBag(): 
   return root;
 }
 
+
+// ---------------------------------------------------------------- what a stage drops
+
+export interface DropListOpts {
+  /** Hides the pieces this class can't wear and works out the rates for it. */
+  classId?: ClassId;
+  /** Character level, to mark pieces that are too high to wear yet. */
+  level?: number;
+}
+
+const fmtRate = (p: number): string => (p >= 0.995 ? '100%' : p < 0.001 ? '<0.1%' : `${p < 0.1 ? (p * 100).toFixed(1) : Math.round(p * 100)}%`);
+
+/**
+ * The list of what a stage drops with a rate on every line (owner 2026-12-05): the stage's own rare first,
+ * then the set pieces, other gear, materials and coins. Tap a piece for its detail (the rarity switches in the
+ * popup). Reusable: the stage info panel puts this inside itself; `dropListPanel` wraps it as a window.
+ */
+export function dropListEl(stageId: string, opts: DropListOpts = {}): HTMLElement {
+  applyRarityTheme();
+  const list = dropTable(stageId, opts.classId);
+  const root = h('div', { class: 'gp-drops' });
+  const who: WearerInfo | null = opts.classId ? { classId: opts.classId, level: opts.level ?? 1, worn: [] } : null;
+  const rows = (entries: DropEntry[], className = ''): HTMLElement[] =>
+    entries.map((e) => {
+      const base = e.id as GearBaseId;
+      const rarities = e.rarities ?? ['common'];
+      const cell = itemCell(previewItem(base, list.tier, rarities[0]), null, {
+        size: 40,
+        onclick: () => {
+          click();
+          openItemPopup(root, { base, tier: list.tier }, { who, rarities, onClose: click });
+        },
+      });
+      const range = rarities.length > 1 ? `${t(rarityNameKey(rarities[0]))} – ${t(rarityNameKey(rarities[rarities.length - 1]))}` : t(rarityNameKey(rarities[0]));
+      return h(
+        'div',
+        { class: `gp-drop ${className}`.trim() },
+        cell,
+        h('div', { class: 'gp-drop-text' }, h('b', {}, t(gearNameKey(base))), h('small', {}, `${range} · ${t(slotNameKey(GEAR[base].slot))}`)),
+        h('span', { class: 'gp-drop-rate' }, fmtRate(e.chance)),
+      );
+    });
+
+  const exclusive = list.entries.filter((e) => e.kind === 'gear' && e.exclusive);
+  const gear = list.entries.filter((e) => e.kind === 'gear' && !e.exclusive);
+  const sets = [...new Set(gear.map((e) => e.set).filter((s): s is SetId => !!s))];
+  const plain = gear.filter((e) => !e.set);
+
+  if (exclusive.length > 0) put(root, h('div', { class: 'gp-sec gold' }, t('drops.exclusive')), h('div', { class: 'gp-drop-note' }, t('drops.exclusiveNote')), ...rows(exclusive, 'excl'));
+  for (const setId of sets) {
+    put(root, h('div', { class: 'gp-sec green' }, t('drops.setPieces', { name: t(setNameKey(setId)) })), ...rows(gear.filter((e) => e.set === setId), 'set'));
+  }
+  if (plain.length > 0) put(root, h('div', { class: 'gp-sec' }, t('drops.gear')), ...rows(plain));
+
+  const coin = list.entries.find((e) => e.kind === 'coin');
+  const mats = list.entries.filter((e) => e.kind === 'mat');
+  const chips: HTMLElement[] = [];
+  if (coin?.amount) chips.push(h('span', { class: 'gp-mat', title: t('drops.coins') }, pixelIcon(COIN_ICON, 24), h('b', {}, t('drops.coinRange', { lo: coin.amount[0], hi: coin.amount[1] }))));
+  for (const e of mats) {
+    const id = e.id as MaterialId;
+    chips.push(h('span', { class: 'gp-mat', title: t(materialNameKey(id)) }, pixelIcon(MATERIALS[id].icon, 24), h('b', {}, `${t(materialNameKey(id))} ${fmtRate(e.chance)}`)));
+  }
+  put(root, h('div', { class: 'gp-sec' }, t('drops.mats')), h('div', { class: 'gp-mats' }, chips));
+  put(root, list.bossChest ? h('div', { class: 'gp-drop-note chest' }, t('drops.chest')) : null, h('div', { class: 'gp-drop-note' }, t('drops.footnote')));
+  return root;
+}
+
+/** The drop list as a window with a title and close button. */
+export function dropListPanel(stageId: string, opts: DropListOpts & { close(): void }): HTMLElement {
+  return h(
+    'div',
+    { class: 'gp gp-droppanel', role: 'dialog', 'aria-label': t('drops.title') },
+    h('div', { class: 'gp-head' }, h('div', { class: 'gp-title' }, t('drops.title')), h('div', { class: 'gp-who' }, t(`stage.${stageId}`)), h('button', { class: 'gp-x', type: 'button', 'aria-label': t('gear.close'), onclick: () => { click(); opts.close(); } }, iconEl(ICON.close, 20))),
+    dropListEl(stageId, opts),
+  );
+}
