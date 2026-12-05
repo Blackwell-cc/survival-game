@@ -1,11 +1,11 @@
 import Phaser from 'phaser';
 import { appearanceId, type Appearance } from '../data/appearance';
 import type { ClassId } from '../data/classes';
-import type { ClassRig } from '../data/heroAnchors';
+import { HERO_ANIMS, type Box, type ClassRig, type HeroAnim } from '../data/heroAnchors';
 import { gearLookKey, hatArtFile, NO_GEAR_LOOK, offhandArtFile, weaponArtFile, type GearLook } from '../data/gearLooks';
-import { SHEETS, SHEET_FRAME, sheetOriginY } from './assets';
+import { heroSheetScale, SHEETS, SHEET_FRAME, sheetFeetRow, sheetOriginY } from './assets';
 import { composeGear, type GearArt } from './heroGear';
-import { sheetRig } from './heroRigHd';
+import { sheetRig, type PosePoints } from './heroRigHd';
 import { buildPartMap, findShifts, hasLookParts, overlayPartMap, paintLook, type PartMap, type SheetPixels } from './heroStyle';
 import { CLASS_LOOK, type HeroLook } from './looks';
 
@@ -14,13 +14,16 @@ import { CLASS_LOOK, type HeroLook } from './looks';
  * menu preview and the bag) and Phaser textures with animations (for the village and the run). Results are
  * cached per class, look and gear, so equipping something recomposes once, never per frame.
  *
- * Sheets come with 64 px frames or, sharper, 128 px frames that the game draws at half size (docs/01
- * "ภาพคมขึ้น 2 เท่า"): the frame size is the sheet's height. A class whose sheets differ (an unfinished set) has
- * the smaller ones enlarged to match, so every look of a class has one frame size.
+ * Sheets come with 64 px frames, the sharper 128 px frames (N51) or the HERO5 192 px frames, the larger ones
+ * drawn at half size (assets.ts heroSheetScale): the frame size is the sheet's height. A class whose sheets differ
+ * (an unfinished set) has the smaller ones enlarged to match, so every look of a class has one frame size.
+ *
+ * The HERO5 sheets have no looks table or weapon-free base art yet (docs/06 "HERO5"), so they're drawn as Codex
+ * painted them: the character's chosen colors and worn gear don't change them until those exist.
  */
 
-type Anim = 'idle' | 'run' | 'attack' | 'hurt';
-const ANIMS: readonly Anim[] = ['idle', 'run', 'attack', 'hurt'];
+type Anim = HeroAnim;
+const ANIMS: readonly Anim[] = HERO_ANIMS;
 
 type Image = CanvasImageSource & { width: number; height: number };
 
@@ -42,6 +45,10 @@ interface ClassCache {
   /** Worn gear can be drawn. On the HD sheets that needs the weapon-free base art. */
   dress: boolean;
   rig: ClassRig;
+  /** Codex's measured points per pose (HERO5). */
+  points: Partial<Record<Anim, PosePoints[]>>;
+  /** World px from the feet to the top of idle frame 0. */
+  height: number;
   /**
    * The class's own HD sheets (weapon, shield or hat drawn in) next to the HD base sheets above. They're shown
    * while nothing worn changes the class's look, because the gear art is still the 1× art blown up ×2 and would
@@ -111,7 +118,7 @@ const GEAR_ART: GearArt = {
 
 /**
  * A sheet with smaller frames, nearest-neighbour enlarged to `cell` px frames (64 px art in an unfinished HD set).
- * It moves up k−1 rows so its feet end on the same row as the HD art's (row 54 becomes 108, as Codex draws them).
+ * It moves so its feet end on the same row as the bigger art's (row 54 becomes 108 on 128 px frames, 168 on 192).
  */
 function enlarge(sheet: SheetPixels, cell: number): SheetPixels {
   const native = sheet.height;
@@ -119,8 +126,10 @@ function enlarge(sheet: SheetPixels, cell: number): SheetPixels {
   const k = cell / native;
   const width = Math.round(sheet.width / native) * cell;
   const data = new Uint8ClampedArray(width * cell * 4);
+  const offset = sheetFeetRow(cell) - ((sheetFeetRow(native) + 1) * k - 1);
   for (let y = 0; y < cell; y++) {
-    const sy = Math.floor((y + k - 1) / k);
+    const sy = Math.floor((y - offset) / k);
+    if (sy < 0) continue;
     if (sy >= native) continue;
     for (let x = 0; x < width; x++) {
       const si = (sy * sheet.width + Math.floor(x / k)) * 4;
@@ -145,7 +154,7 @@ function classData(classId: ClassId): ClassCache {
   const images = (base ? baseImages : own) as Image[];
   const cell = biggest(images);
   const sheets = Object.fromEntries(ANIMS.map((anim, i) => [anim, enlarge(readPixels(images[i]), cell)])) as Record<Anim, SheetPixels>;
-  const { rig, shifts } = sheetRig(classId, cell);
+  const { rig, shifts, points = {} } = sheetRig(classId, cell);
   const paint = hasLookParts(classId, cell);
   // heroBridge only knows the weapons drawn into the 64 px sheets, so the HD class sheets keep their own gear.
   const dress = base || cell === SHEET_FRAME;
@@ -170,14 +179,46 @@ function classData(classId: ClassId): ClassCache {
       ? (Object.fromEntries(ANIMS.map((anim) => [anim, overlayPartMap(classId, maps[anim], sheets[anim], ownSheets[anim], cell, anim)])) as Record<Anim, PartMap>)
       : null;
   const ownHd = ownSheets ? { sheets: ownSheets, maps: ownMaps } : null;
-  cached = { cell, sheets, maps, base, paint, dress, rig, own: ownHd };
+  const height = (sheetFeetRow(cell) + 1 - topRow(sheets.idle, cell)) * heroSheetScale(cell);
+  cached = { cell, sheets, maps, base, paint, dress, rig, points, height, own: ownHd };
   classCache.set(classId, cached);
   return cached;
 }
 
-/** Frame size of a class's composed sheets: 64, or 128 when it has the sharper HD art (drawn at half size). */
+/** The first row of frame 0 with a drawn pixel. */
+function topRow(sheet: SheetPixels, cell: number): number {
+  for (let y = 0; y < cell; y++) {
+    for (let x = 0; x < cell; x++) if (sheet.data[(y * sheet.width + x) * 4 + 3] > 0) return y;
+  }
+  return 0;
+}
+
+/** Frame size of a class's composed sheets: 64, 128 (N51) or 192 (HERO5); the bigger ones are drawn at half size. */
 export function heroCell(classId: ClassId): number {
   return classData(classId).cell;
+}
+
+/** World px from a class's feet to the top of its head or hat, standing. */
+export function heroHeight(classId: ClassId): number {
+  return classData(classId).height;
+}
+
+/** The head (with its hat) on idle frame 0 in sheet px, when Codex measured it (HERO5), else null. */
+export function heroHead(classId: ClassId): Box | null {
+  return classData(classId).points.idle?.[0]?.head ?? null;
+}
+
+/**
+ * True when a character's chosen looks (skin, hair, eyes, hair style, face) show on the class's sheets. The HERO5
+ * sheets have no color table yet (their 64 colors are shared by hair, cape and armor), so they keep the art's look.
+ */
+export function heroShowsLooks(classId: ClassId): boolean {
+  return classData(classId).paint;
+}
+
+/** Codex's measured points of a pose's frames (HERO5), else null. */
+export function heroPosePoints(classId: ClassId, anim: Anim): readonly PosePoints[] | null {
+  return classData(classId).points[anim] ?? null;
 }
 
 /** Hands and head on a class's composed sheets (heroAnchors.ts, doubled or Codex's table on HD sheets). */
@@ -258,12 +299,12 @@ export function registerHeroLook(scene: Phaser.Scene, classId: ClassId, look: Ap
       scene.anims.create({ key, frames: scene.anims.generateFrameNumbers(key, { start: 0, end: frames - 1 }), frameRate: fps, repeat: once ? 0 : -1 });
     }
   }
-  return { ...keys, tint: null, scale: SHEET_FRAME / cell, originY: sheetOriginY(cell) };
+  return { ...keys, tint: null, scale: heroSheetScale(cell), originY: sheetOriginY(cell), height: heroHeight(classId) };
 }
 
 /**
- * Cuts a hero sheet texture into its frames (one row of `cell` px squares). HD sheets are drawn at half size,
- * so they're filtered smoothly like the skill icons: a crisp pixel grid would shimmer at that size.
+ * Cuts a hero sheet texture into its frames (one row of `cell` px squares). The 128 and 192 px sheets are drawn at
+ * half size, so they're filtered smoothly like the skill icons: a crisp pixel grid would shimmer at that size.
  */
 export function addSheetFrames(texture: Phaser.Textures.Texture, cell: number, frames: number): void {
   for (let i = 0; i < frames; i++) texture.add(i, 0, i * cell, 0, cell, cell);
@@ -273,7 +314,16 @@ export function addSheetFrames(texture: Phaser.Textures.Texture, cell: number, f
   }
 }
 
-/** Stands a hero sprite on its feet at the size its look is drawn at (HD sheets at half size, docs/01). */
+/** Height of the first heroes, whose ground shadow is 34 × 9.6 px (TEX.shadow at (34 / 24, 1.2)). */
+const SHADOW_HERO_HEIGHT = 46;
+
+/** The ground shadow's scale for a hero look: wider for the taller HERO5 heroes, up to 1.5 times. */
+export function heroShadowScale(look: Pick<HeroLook, 'height'>): [number, number] {
+  const k = Math.min(1.5, Math.max(1, look.height / SHADOW_HERO_HEIGHT));
+  return [(34 / 24) * k, 1.2 * k];
+}
+
+/** Stands a hero sprite on its feet at the size its look is drawn at (128 and 192 px sheets at half size). */
 export function fitHeroSprite<T extends Phaser.GameObjects.Sprite>(sprite: T, look: HeroLook): T {
   return sprite.setOrigin(0.5, look.originY).setScale(look.scale);
 }

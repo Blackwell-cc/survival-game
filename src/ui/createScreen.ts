@@ -4,12 +4,13 @@ import { CLASSES, type ClassId } from '../data/classes';
 import { CLASS_ROSTER, PROMOTION_LEVEL, type RosterEntry, type RosterId } from '../data/classInfo';
 import { t } from '../i18n';
 import { skillIconUrl } from '../render/assets';
+import { heroShowsLooks } from '../render/heroTextures';
 import { swatchColor } from '../render/heroStyle';
 import { h, iconEl } from './dom';
 import { ICON } from './icons';
 import { kitArt } from './kit';
 import { fitScale, fitStage, iconButton, type MenuApi } from './menu';
-import { HeroPreview, PREVIEW_SIZE } from './preview';
+import { HeroPreview, previewSize } from './preview';
 
 /** The half-made character, kept by the menu so a language switch doesn't lose it. */
 export interface CreateState {
@@ -21,25 +22,32 @@ export interface CreateState {
   anim: 'idle' | 'run';
 }
 
-const SHOWCASE: Record<ClassId, string> = {
+/**
+ * Every first class's 192 px showcase (HERO5, art/prompts/58): the three that aren't playable yet show theirs too,
+ * marked "coming soon".
+ */
+const SHOWCASE: Record<RosterId, string> = {
   warrior: 'assets/hero_warrior_default_showcase.png',
   mage: 'assets/hero_mage_default_showcase.png',
+  archer: 'assets/hero_archer_default_showcase.png',
+  assassin: 'assets/hero_assassin_default_showcase.png',
+  cleric: 'assets/hero_cleric_default_showcase.png',
 };
-/** Silhouette for classes without art yet. */
-const SHOWCASE_PLACEHOLDER = 'assets/hero_novice_default_showcase.png';
 
 /** The class's big 192 px showcase art (the select screen stands it on the stone dais too). */
 export function showcaseUrl(classId: ClassId): string {
-  return SHOWCASE[classId] ?? SHOWCASE_PLACEHOLDER;
+  return SHOWCASE[classId];
 }
-/** Lowest row of the showcase figures' feet (warrior 185, mage 183), for standing them on the dais. */
-export const SHOWCASE_FEET_Y = 184;
+/** Lowest row of the HERO5 showcase figures' feet, for standing them on the dais. */
+export const SHOWCASE_FEET_Y = 185;
 
-/** Where the head sits on each 192 px showcase, for the class list portraits. */
-const PORTRAIT_OFFSET: Record<string, string> = {
-  warrior: '-56px -18px',
-  mage: '-62px -16px',
-  placeholder: '-60px -14px',
+/** Where the 72 px class list portrait window starts on each 192 px showcase: the head with its hat. */
+const PORTRAIT_OFFSET: Record<RosterId, string> = {
+  warrior: '-47px -12px',
+  mage: '-44px -14px',
+  archer: '-55px -12px',
+  assassin: '-58px -12px',
+  cleric: '-68px -14px',
 };
 
 /** Character creation in two steps, like the owner's mock-up: 01 pick a class, 02 looks and name. */
@@ -77,10 +85,9 @@ function emblem(entry: RosterEntry, size = 34): HTMLElement {
 }
 
 function portrait(entry: RosterEntry): HTMLElement {
-  const url = entry.classId ? SHOWCASE[entry.classId] : SHOWCASE_PLACEHOLDER;
-  const el = h('span', { class: `m-card-art${entry.classId ? '' : ' silhouette'}` });
-  el.style.backgroundImage = `url("${url}")`;
-  el.style.backgroundPosition = PORTRAIT_OFFSET[entry.classId ?? 'placeholder'];
+  const el = h('span', { class: 'm-card-art' });
+  el.style.backgroundImage = `url("${SHOWCASE[entry.id]}")`;
+  el.style.backgroundPosition = PORTRAIT_OFFSET[entry.id];
   return el;
 }
 
@@ -117,8 +124,7 @@ function classStep(menu: MenuApi, state: CreateState, entry: RosterEntry): HTMLE
   const left = h('aside', { class: 'm-panel m-left' }, h('div', { class: 'm-ribbon' }, t('menu.create.pickClass')), list);
 
   // Center: the class showcase art, big.
-  const art = h('img', { class: 'pixel', alt: t(`classInfo.${entry.id}.name`), src: entry.classId ? SHOWCASE[entry.classId] : SHOWCASE_PLACEHOLDER, draggable: 'false' });
-  if (!entry.classId) art.style.filter = 'brightness(0) opacity(0.35)';
+  const art = h('img', { class: 'pixel', alt: t(`classInfo.${entry.id}.name`), src: SHOWCASE[entry.id], draggable: 'false' });
   const sizeArt = (s: number) => {
     art.style.width = art.style.height = `${192 * s}px`;
   };
@@ -214,7 +220,7 @@ const SWATCH_KEYS: ('skin' | 'hairColor' | 'eyeColor')[] = ['skin', 'hairColor',
 function looksStep(menu: MenuApi, state: CreateState, entry: RosterEntry): HTMLElement {
   const classId = entry.classId ?? 'warrior';
   const account = menu.account;
-  const preview = new HeroPreview(previewScale());
+  const preview = new HeroPreview(previewScale(classId));
   preview.show(classId, state.look);
   if (state.anim === 'run') preview.setAnim('run');
 
@@ -295,10 +301,11 @@ function looksStep(menu: MenuApi, state: CreateState, entry: RosterEntry): HTMLE
     menu.click();
     update();
   };
-  const left = h(
-    'aside',
-    { class: 'm-panel m-left' },
-    h('div', { class: 'm-ribbon' }, t('menu.create.looks')),
+  // The new HERO5 art can't take the looks yet: the choices stay visible but locked, with a note, so they don't seem broken.
+  const showsLooks = heroShowsLooks(classId);
+  const options = h(
+    'div',
+    { class: `m-opt-list${showsLooks ? '' : ' locked'}` },
     STEPPER_KEYS.map(stepper),
     SWATCH_KEYS.map(swatches),
     h(
@@ -307,6 +314,17 @@ function looksStep(menu: MenuApi, state: CreateState, entry: RosterEntry): HTMLE
       h('button', { class: 'm-btn small', onclick: randomize }, iconEl(ICON.dice, 18), t('menu.create.random')),
       h('button', { class: 'm-btn small', onclick: reset }, iconEl(ICON.reset, 18), t('menu.create.reset')),
     ),
+  );
+  if (!showsLooks) {
+    options.setAttribute('aria-disabled', 'true');
+    options.querySelectorAll('button').forEach((b) => (b.disabled = true));
+  }
+  const left = h(
+    'aside',
+    { class: 'm-panel m-left' },
+    h('div', { class: 'm-ribbon' }, t('menu.create.looks')),
+    showsLooks ? null : h('div', { class: 'm-note m-looks-later' }, iconEl(ICON.lock, 16), t('menu.create.looksLater')),
+    options,
   );
 
   // ----- Center: preview and name -----
@@ -359,7 +377,7 @@ function looksStep(menu: MenuApi, state: CreateState, entry: RosterEntry): HTMLE
     ),
     h('div', { class: 'm-name-field' }, h('div', { class: 'm-label' }, t('menu.create.name')), nameBox, hint),
   );
-  fitStage(menu, center, stage, PREVIEW_FIT, previewScale, (s) => preview.setScale(s));
+  fitStage(menu, center, stage, { ...previewSize(classId), min: 2, max: 6 }, () => previewScale(classId), (s) => preview.setScale(s));
 
   // ----- Right: what this character starts with -----
   const def = CLASSES[classId];
@@ -423,10 +441,8 @@ function looksStep(menu: MenuApi, state: CreateState, entry: RosterEntry): HTMLE
   return h('div', { class: 'm-screen' }, header(menu, 2), title(), left, center, right, foot);
 }
 
-/** The hero preview is shown 2–6 times bigger than its pixels. */
-const PREVIEW_FIT = { ...PREVIEW_SIZE, min: 2, max: 6 };
-
-/** Preview size on narrow screens, where the page scrolls. */
-function previewScale(): number {
-  return fitScale(window.innerWidth - 40, window.innerHeight * 0.42, PREVIEW_SIZE.w, PREVIEW_SIZE.h, 2, 6);
+/** Preview size on narrow screens, where the page scrolls: 2–6 CSS px per game pixel. */
+function previewScale(classId: ClassId): number {
+  const size = previewSize(classId);
+  return fitScale(window.innerWidth - 40, window.innerHeight * 0.42, size.w, size.h, 2, 6);
 }

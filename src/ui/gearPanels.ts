@@ -29,7 +29,7 @@ import { setNameKey, type SetId } from '../data/sets';
 import { POTION } from '../data/items';
 import { t } from '../i18n';
 import { SHEETS } from '../render/assets';
-import { heroSheets } from '../render/heroTextures';
+import { heroCell, heroSheets, sheetInfo } from '../render/heroTextures';
 import { CLASS_LOOK } from '../render/looks';
 import * as sfx from '../render/sfx';
 import {
@@ -193,12 +193,23 @@ function heroIdleUrl(c: Character): string {
   }
 }
 
+/** The idle animation's frame count and loop time, and smooth scaling on the half-size sheets (CSS variables). */
+function heroIdleStyle(c: Character): string {
+  try {
+    const { frames, fps } = sheetInfo(c.classId, 'idle');
+    const smooth = heroCell(c.classId) > 64 ? 'image-rendering:auto;' : '';
+    return `--frames:${frames};--loop:${(frames / fps).toFixed(3)}s;${smooth}`;
+  } catch {
+    return '';
+  }
+}
+
 /** The character on the left: its picture standing in a frame, wearing its gear, with its level and class. */
 function heroEl(c: Character): HTMLElement {
   return h(
     'div',
     { class: 'gp-hero' },
-    h('div', { class: 'gp-hero-sprite', style: `background-image:url(${heroIdleUrl(c)})`, 'aria-hidden': 'true' }),
+    h('div', { class: 'gp-hero-sprite', style: `background-image:url(${heroIdleUrl(c)});${heroIdleStyle(c)}`, 'aria-hidden': 'true' }),
     h('div', { class: 'gp-hero-name' }, c.name),
     h('div', { class: 'gp-hero-lv' }, `${t(classNameKey(c.classId))} · ${t('menu.lv', { n: charLevel(c) })}`),
   );

@@ -1,4 +1,5 @@
 import type { ClassId } from '../data/classes';
+import type { HeroAnim } from '../data/heroAnchors';
 import { MINI_BOSS_IDS, MONSTERS, type MiniBossId, type MonsterId } from '../data/monsters';
 import type { SkillId } from '../data/skills';
 import type { MonsterSheetKey, SheetKey } from './assets';
@@ -11,21 +12,34 @@ export interface HeroLook {
   /** Texture and animation keys (the same key for both), made by registerHeroLook (src/render/heroTextures.ts). */
   idle: string;
   run: string;
-  /** Plays once when the hero uses a skill (Codex N6). */
+  /** Plays once when the hero swings, shoots or strikes with a skill. */
   attack: string;
-  /** Shown for a moment when the hero is hit (Codex N6). */
+  /** Plays once when the hero casts a spell, a buff or a shield (HERO5). */
+  cast: string;
+  /** Shown for a moment when the hero is hit. */
   hurt: string;
+  /** Plays once when the hero falls, then holds its last frame (HERO5). */
+  death: string;
   tint: number | null;
-  /** Drawn at this scale: 1 for 64 px frames, 0.5 for the sharper 128 px frames (docs/01 "ภาพคมขึ้น 2 เท่า"). */
+  /** Drawn at this scale: 1 for 64 px frames, 0.5 for the 128 and 192 px frames (src/render/assets.ts heroSheetScale). */
   scale: number;
   /** Origin Y that stands the lowest foot pixel on the sprite's position. */
   originY: number;
+  /** World px from the feet to the top of the head or hat when standing: labels and bars go above it. */
+  height: number;
 }
 
 /** A class's own sheets as the Boot scene loads them: what every character look of the class is drawn from. */
-export const CLASS_LOOK: Record<ClassId, Record<'idle' | 'run' | 'attack' | 'hurt', SheetKey>> = {
-  warrior: { idle: 'heroWarriorIdle', run: 'heroWarriorRun', attack: 'heroWarriorAttack', hurt: 'heroWarriorHurt' },
-  mage: { idle: 'heroMageIdle', run: 'heroMageRun', attack: 'heroMageAttack', hurt: 'heroMageHurt' },
+export const CLASS_LOOK: Record<ClassId, Record<HeroAnim, SheetKey>> = {
+  warrior: {
+    idle: 'heroWarriorIdle',
+    run: 'heroWarriorRun',
+    attack: 'heroWarriorAttack',
+    cast: 'heroWarriorCast',
+    hurt: 'heroWarriorHurt',
+    death: 'heroWarriorDeath',
+  },
+  mage: { idle: 'heroMageIdle', run: 'heroMageRun', attack: 'heroMageAttack', cast: 'heroMageCast', hurt: 'heroMageHurt', death: 'heroMageDeath' },
 };
 
 /**

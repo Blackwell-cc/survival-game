@@ -1,21 +1,57 @@
 import type { Appearance } from '../data/appearance';
 import type { ClassId } from '../data/classes';
 import { NO_GEAR_LOOK, type GearLook } from '../data/gearLooks';
-import { sheetOriginY } from '../render/assets';
-import { heroCell, heroSheets, sheetInfo } from '../render/heroTextures';
+import { heroSheetScale, sheetFeetRow } from '../render/assets';
+import { heroCell, heroHead, heroSheets, sheetInfo } from '../render/heroTextures';
 
-/** Frame size of the standard sheets; sizes below are in these pixels ("game pixels"). */
+/** Frame size of the first sheets; the preview's sizes are in game pixels, as on those sheets. */
 const FRAME = 64;
-/** The preview canvas in game pixels: one frame plus room for the stone pedestal. */
+/** The code-drawn pedestal and its place under a 64 px hero's feet, in game pixels. */
 const VIEW_W = 76;
-const VIEW_H = 66;
-const FEET_Y = 55;
-/** The row the hero's feet stand on, in preview pixels (to line up Codex's pedestal image, N39). */
-export const PREVIEW_FEET_Y = FEET_Y;
-/** Size of the preview with its pedestal, for working out how big it can be shown. */
-export const PREVIEW_SIZE = { w: VIEW_W, h: VIEW_H - 1 };
-/** Height of a preview without the pedestal (it has a soft shadow instead), in game pixels. */
-export const PREVIEW_BARE_H = VIEW_H;
+const PEDESTAL_H = 14;
+
+/**
+ * A class's preview canvas, in canvas pixels (one per sheet pixel, so the HD and HERO5 sheets keep their
+ * sharpness): one frame with 6 game px either side and room under the feet for the pedestal or a soft shadow.
+ * `res` is canvas pixels per game pixel (2 on the half-size sheets), `grow` the hero's size against a 64 px one
+ * (1.5 for HERO5), which the pedestal and shadow follow.
+ */
+interface PreviewGeometry {
+  cell: number;
+  res: number;
+  grow: number;
+  width: number;
+  /** Canvas height with the pedestal, and without (soft shadow). */
+  height: number;
+  bareHeight: number;
+  /** The row under the lowest foot pixel. */
+  feet: number;
+}
+
+function geometry(classId: ClassId): PreviewGeometry {
+  const cell = heroCell(classId);
+  const res = 1 / heroSheetScale(cell);
+  const grow = cell / res / FRAME;
+  const feet = sheetFeetRow(cell) + 1;
+  return { cell, res, grow, width: cell + 12 * res, height: feet + Math.round(10 * grow * res), bareHeight: feet + 11 * res, feet };
+}
+
+/** How many canvas pixels a game pixel holds for a class: 1, or 2 on the half-size sheets (128 and 192 px). */
+export function heroResolution(classId: ClassId): number {
+  return geometry(classId).res;
+}
+
+/** A class's preview with its pedestal in game pixels, for working out how big it can be shown. */
+export function previewSize(classId: ClassId): { w: number; h: number } {
+  const g = geometry(classId);
+  return { w: g.width / g.res, h: g.height / g.res };
+}
+
+/** A class's preview canvas without the pedestal, in canvas pixels. */
+export function previewCanvasSize(classId: ClassId): { w: number; h: number } {
+  const g = geometry(classId);
+  return { w: g.width, h: g.bareHeight };
+}
 
 let pedestal: HTMLCanvasElement | null = null;
 
@@ -24,7 +60,7 @@ function pedestalCanvas(): HTMLCanvasElement {
   if (pedestal) return pedestal;
   const canvas = document.createElement('canvas');
   canvas.width = VIEW_W;
-  canvas.height = 14;
+  canvas.height = PEDESTAL_H;
   const ctx = canvas.getContext('2d');
   if (ctx) {
     const cx = VIEW_W / 2;
@@ -65,15 +101,10 @@ function pedestalCanvas(): HTMLCanvasElement {
   return canvas;
 }
 
-/** How many sheet pixels a game pixel holds for a class: 1, or 2 on the sharper HD sheets (docs/01 "ภาพคมขึ้น 2 เท่า"). */
-export function heroResolution(classId: ClassId): number {
-  return heroCell(classId) / FRAME;
-}
-
 /**
  * The character standing on a pedestal, drawn at a whole-number scale so the pixels stay crisp.
  * Sizes are in game pixels; the canvas holds as many pixels as the class's sheets have (twice as many each way on
- * the HD sheets), so those show at their full sharpness. Stops animating by itself once its canvas leaves the page.
+ * the half-size sheets), so those show at their full sharpness. Stops animating by itself once its canvas leaves the page.
  */
 export class HeroPreview {
   readonly canvas: HTMLCanvasElement;
@@ -86,8 +117,8 @@ export class HeroPreview {
   private last = 0;
   private raf = 0;
   private withPedestal: boolean;
-  /** Canvas pixels per game pixel (heroResolution of the class shown). */
-  private res = 1;
+  /** The class shown's canvas layout (null until `show`: a 64 px layout). */
+  private geo: PreviewGeometry = { cell: FRAME, res: 1, grow: 1, width: VIEW_W, height: 65, bareHeight: 66, feet: 55 };
   private scale: number;
 
   constructor(scale: number, withPedestal = true) {
@@ -99,21 +130,21 @@ export class HeroPreview {
     this.resize();
   }
 
-  /** CSS pixels per game pixel. On HD sheets it snaps down to whole CSS pixels per sheet pixel (an even scale). */
+  /**
+   * CSS pixels per game pixel. The half-size sheets (drawn smoothly in the game too) may land between whole CSS
+   * pixels per sheet pixel, e.g. 1.5 at scale 3: those are scaled smoothly, so no row is dropped or doubled.
+   */
   setScale(scale: number): void {
     this.scale = scale;
-    const res = this.res;
-    const shown = scale >= res ? Math.floor(scale / res) * res : scale;
-    // The pedestal ends a row above VIEW_H, so nothing is lost by stopping there.
-    const h = this.withPedestal ? PREVIEW_SIZE.h : VIEW_H;
-    this.canvas.style.width = `${VIEW_W * shown}px`;
-    this.canvas.style.height = `${h * shown}px`;
+    const shown = scale / this.geo.res;
+    this.canvas.style.width = `${this.canvas.width * shown}px`;
+    this.canvas.style.height = `${this.canvas.height * shown}px`;
+    this.canvas.style.imageRendering = Number.isInteger(shown) ? '' : 'auto';
   }
 
   private resize(): void {
-    const h = this.withPedestal ? PREVIEW_SIZE.h : VIEW_H;
-    this.canvas.width = VIEW_W * this.res;
-    this.canvas.height = h * this.res;
+    this.canvas.width = this.geo.width;
+    this.canvas.height = this.withPedestal ? this.geo.height : this.geo.bareHeight;
     this.setScale(this.scale);
   }
 
@@ -121,11 +152,12 @@ export class HeroPreview {
   show(classId: ClassId, look: Appearance, gear: GearLook = NO_GEAR_LOOK): void {
     this.classId = classId;
     this.sheets = heroSheets(classId, look, gear);
-    const res = heroResolution(classId);
-    if (res !== this.res) {
-      this.res = res;
+    const geo = geometry(classId);
+    if (geo.width !== this.geo.width || geo.height !== this.geo.height) {
+      this.geo = geo;
       this.resize();
     }
+    this.geo = geo;
     this.draw();
     this.start();
   }
@@ -166,23 +198,26 @@ export class HeroPreview {
   private draw(): void {
     const ctx = this.ctx;
     if (!ctx || !this.sheets) return;
-    const r = this.res;
+    const { res, grow, feet } = this.geo;
+    // The pedestal and shadow are drawn in whole canvas pixels per pedestal pixel, as big as the hero.
+    const p = Math.max(1, Math.round(grow * res));
+    const mid = this.canvas.width / 2;
     ctx.imageSmoothingEnabled = false;
     ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     if (this.withPedestal) {
       const art = pedestalCanvas();
-      ctx.drawImage(art, 0, (FEET_Y - 5) * r, art.width * r, art.height * r);
+      ctx.drawImage(art, Math.round(mid - (art.width * p) / 2), feet - 5 * p, art.width * p, art.height * p);
     } else {
       ctx.fillStyle = 'rgba(40, 24, 10, 0.28)';
       ctx.beginPath();
-      ctx.ellipse((VIEW_W / 2) * r, FEET_Y * r, 15 * r, 3 * r, 0, 0, Math.PI * 2);
+      ctx.ellipse(mid, feet, 15 * p, 3 * p, 0, 0, Math.PI * 2);
       ctx.fill();
     }
     const sheet = this.sheets[this.anim];
     const cell = sheet.height;
     const frames = Math.floor(sheet.width / cell);
     const frame = this.frame % frames;
-    const x = Math.round((VIEW_W - FRAME) / 2) * r;
+    const x = Math.round(mid - cell / 2);
     ctx.save();
     if (this.flip) {
       ctx.translate(this.canvas.width, 0);
@@ -193,19 +228,40 @@ export class HeroPreview {
   }
 }
 
-/** The row the hero's feet stand on in a HeroPreview canvas of a class, in canvas pixels (row 55, or 109 on HD sheets). */
+/** The row under the hero's feet in a HeroPreview canvas of a class, in canvas pixels (55, 109 or 169). */
 export function previewFeetRow(classId: ClassId): number {
-  const cell = heroCell(classId);
-  return Math.round(sheetOriginY(cell) * cell);
+  return geometry(classId).feet;
 }
 
 /**
- * A still bust of the character (head and shoulders) for the lobby slots: 36 game pixels square, with every sheet
- * pixel of the HD sheets (a 72 px canvas; CSS sets the shown size).
+ * A square of a class's idle frame 0 around its head, in sheet px: the measured head on the HERO5 sheets (`fill`
+ * of the square is the head with its hat), else the 64 px sheets' fixed place (scaled to the frame size).
+ */
+export function headSquare(classId: ClassId, fill: number): { x: number; y: number; size: number } {
+  const head = heroHead(classId);
+  if (head) {
+    const size = Math.round((head[3] - head[1] + 1) / fill);
+    return { x: Math.round((head[0] + head[2] + 1) / 2 - size / 2), y: Math.max(0, head[1] - Math.round(size * 0.06)), size };
+  }
+  const r = heroCell(classId) / FRAME;
+  return { x: 14 * r, y: (classId === 'mage' ? 2 : 6) * r, size: 36 * r };
+}
+
+/**
+ * Smooth scaling for canvases cut from the half-size sheets: CSS shows them at sizes that aren't whole multiples
+ * of their pixels, where pixelated scaling would drop and double rows.
+ */
+export function smoothIfHd(canvas: HTMLCanvasElement, classId: ClassId): HTMLCanvasElement {
+  if (heroResolution(classId) > 1) canvas.style.imageRendering = 'auto';
+  return canvas;
+}
+
+/**
+ * A still bust of the character (head and shoulders) for the lobby slots: 36 game pixels square on the 64 px
+ * sheets, the head and shoulders on HERO5, with every sheet pixel (CSS sets the shown size).
  */
 export function heroBust(classId: ClassId, look: Appearance, gear: GearLook = NO_GEAR_LOOK): HTMLCanvasElement {
-  const r = heroResolution(classId);
-  const size = 36 * r;
+  const { x, y, size } = headSquare(classId, 0.62);
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
@@ -213,7 +269,7 @@ export function heroBust(classId: ClassId, look: Appearance, gear: GearLook = NO
   const ctx = canvas.getContext('2d');
   if (ctx) {
     ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(heroSheets(classId, look, gear).idle, 14 * r, (classId === 'mage' ? 2 : 6) * r, size, size, 0, 0, size, size);
+    ctx.drawImage(heroSheets(classId, look, gear).idle, x, y, size, size, 0, 0, size, size);
   }
-  return canvas;
+  return smoothIfHd(canvas, classId);
 }

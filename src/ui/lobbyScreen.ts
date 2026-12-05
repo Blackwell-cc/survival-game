@@ -1,5 +1,5 @@
 import { charLevel, deleteCharacter, listCharacters, markLastRunSeen, MAX_CHARACTERS, selectCharacter, selectedCharacter, type Character } from '../characters';
-import { ATK_PER_CHAR_LEVEL, CLASSES, HP_PER_CHAR_LEVEL, classNameKey } from '../data/classes';
+import { ATK_PER_CHAR_LEVEL, CLASSES, HP_PER_CHAR_LEVEL, classNameKey, type ClassId } from '../data/classes';
 import { SLOT_IDS, slotNameKey } from '../data/gear';
 import { CLASS_ROSTER } from '../data/classInfo';
 import { t } from '../i18n';
@@ -13,7 +13,7 @@ import { ICON } from './icons';
 import { artIcon, kitArt } from './kit';
 import { powerScore, totalStats } from '../sim/power';
 import { accountChip, clock, fitScale, fitStage, iconButton, type MenuApi } from './menu';
-import { HeroPreview, heroBust, heroResolution, PREVIEW_BARE_H, PREVIEW_SIZE, previewFeetRow } from './preview';
+import { HeroPreview, heroBust, heroResolution, previewCanvasSize, previewFeetRow, previewSize } from './preview';
 import { SHOWCASE_FEET_Y, showcaseUrl } from './createScreen';
 
 /** Character select: the account's characters, the chosen one up close, settings, and the way into a run. */
@@ -72,9 +72,9 @@ export function lobbyScreen(menu: MenuApi): HTMLElement {
   let right: HTMLElement | null = null;
   if (chosen) {
     // Codex's stone dais (N39). Blowing the 46 px run sprite up to this size turned it into blocks (owner,
-    // 2026-12-05), so a class on the old sheets shows its 192 px showcase there. A class with the sharper HD sheets
-    // (art/prompts/54-hero-hd.md) stands its live preview on the dais at 2 CSS px per sheet pixel (184 px tall),
-    // which also shows worn gear. Without the dais art it keeps the old preview with its own small pedestal.
+    // 2026-12-05), so a class on the old 64 px sheets shows its 192 px showcase there. A class on the sharper sheets
+    // (HERO5, 192 px drawn at half size) stands its live preview on the dais at 1–2 CSS px per sheet pixel (150–300 px
+    // tall), which also shows worn gear. Without the dais art it keeps the old preview with its own small pedestal.
     const pedestalArt = kitArt('ui_select_pedestal');
     const res = heroResolution(chosen.classId);
     const level = charLevelFromExp(chosen.exp);
@@ -103,7 +103,8 @@ export function lobbyScreen(menu: MenuApi): HTMLElement {
         preview.setScale(s * res);
         pedestal.style.cssText = `width:${96 * s}px;margin-top:${(feet - PEDESTAL_TOP) * s}px`;
       };
-      size = { w: PREVIEW_SIZE.w * res, h: Math.max(PREVIEW_BARE_H * res, feet - PEDESTAL_TOP + 32), min: 1, max: 2 };
+      const canvas = previewCanvasSize(chosen.classId);
+      size = { w: canvas.w, h: Math.max(canvas.h, feet - PEDESTAL_TOP + 32), min: 1, max: 2 };
       guess = () => fitScale(window.innerWidth - 40, window.innerHeight * 0.48, size.w, size.h, 1, 2);
     } else if (pedestalArt) {
       const pedestal = h('img', { class: 'm-pedestal pixel', src: pedestalArt, alt: '', draggable: 'false' });
@@ -126,7 +127,7 @@ export function lobbyScreen(menu: MenuApi): HTMLElement {
       size = { w: 192, h: SHOWCASE_FEET_Y + 26, min: 1, max: 2 };
       guess = () => fitScale(window.innerWidth - 40, window.innerHeight * 0.48, size.w, size.h, 1, 2);
     } else {
-      const preview = new HeroPreview(previewScale(), true);
+      const preview = new HeroPreview(previewScale(chosen.classId), true);
       preview.show(chosen.classId, chosen.look, wornGearLook(chosen.bag));
       stage = h('div', { class: 'm-stage' }, preview.canvas);
       tools = h(
@@ -136,8 +137,8 @@ export function lobbyScreen(menu: MenuApi): HTMLElement {
         h('button', { class: 'm-btn small', onclick: () => preview.toggleFlip() }, iconEl(ICON.flip, 18), t('menu.preview.turn')),
       );
       scaleStage = (s: number) => preview.setScale(s);
-      size = { ...PREVIEW_SIZE, min: 2, max: 6 };
-      guess = previewScale;
+      size = { ...previewSize(chosen.classId), min: 2, max: 6 };
+      guess = () => previewScale(chosen.classId);
     }
     center = h('section', { class: 'm-center' }, report, h('div', { class: 'm-banner' }, chosen.name), stage, tools);
     scaleStage(guess());
@@ -203,8 +204,9 @@ export function lobbyScreen(menu: MenuApi): HTMLElement {
 }
 
 /** Preview size on narrow screens, where the page scrolls. */
-function previewScale(): number {
-  return fitScale(window.innerWidth - 40, window.innerHeight * 0.48, PREVIEW_SIZE.w, PREVIEW_SIZE.h, 2, 6);
+function previewScale(classId: ClassId): number {
+  const size = previewSize(classId);
+  return fitScale(window.innerWidth - 40, window.innerHeight * 0.48, size.w, size.h, 2, 6);
 }
 
 function lastRunReport(character: Character): HTMLElement | null {

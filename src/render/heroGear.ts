@@ -361,7 +361,7 @@ const SHIELD_SHAPES: ReadonlySet<OffhandShape> = new Set(['roundShield', 'towerS
 
 /** The pixels of the sword or staff drawn into an old 64 px sheet (src/render/heroBridge.ts lines), frame f. */
 function weaponPixels(classId: ClassId, anim: HeroAnim, f: number, src: Uint8ClampedArray, width: number): number[] {
-  const lines = STRIP[classId][anim][f] ?? [];
+  const lines = STRIP[classId][anim]?.[f] ?? [];
   const ox = f * FRAME;
   const sets = lines.map((line) => new Set(stripColors(classId, line[5])));
   const found: number[] = [];

@@ -8,8 +8,9 @@ import type { ClassId } from './classes';
  * Coordinates are pixels inside one 64×64 frame, facing right (the game flips the finished frame for left).
  */
 
-export type HeroAnim = 'idle' | 'run' | 'attack' | 'hurt';
-export const HERO_ANIMS: readonly HeroAnim[] = ['idle', 'run', 'attack', 'hurt'];
+/** A hero sheet's pose. The 64 px sheets have the first four; HERO5 adds a spell cast and a fall (art/prompts/58). */
+export type HeroAnim = 'idle' | 'run' | 'attack' | 'cast' | 'hurt' | 'death';
+export const HERO_ANIMS: readonly HeroAnim[] = ['idle', 'run', 'attack', 'cast', 'hurt', 'death'];
 
 /** Inclusive pixel box: x0, y0, x1, y1. */
 export type Box = readonly [number, number, number, number];
@@ -54,6 +55,10 @@ export interface ClassRig {
   frames: Record<HeroAnim, readonly FrameRig[]>;
 }
 
+/** A rig measured on the 64 px sheets, which have no cast or fall: those borrow the attack and hurt points. */
+type LegacyRig = Omit<ClassRig, 'frames'> & { frames: Record<'idle' | 'run' | 'attack' | 'hurt', readonly FrameRig[]> };
+const legacy = (rig: LegacyRig): ClassRig => ({ ...rig, frames: { ...rig.frames, cast: rig.frames.attack, death: rig.frames.hurt } });
+
 const W_FEET: readonly Box[] = [
   [21, 50, 29, 54],
   [32, 50, 41, 54],
@@ -64,7 +69,7 @@ const M_FEET: readonly Box[] = [
 ];
 
 export const HERO_RIG: Record<ClassId, ClassRig> = {
-  warrior: {
+  warrior: legacy({
     brim: [30, 20],
     neckY: 27,
     face: [30, 23, 38, 28],
@@ -86,8 +91,8 @@ export const HERO_RIG: Record<ClassId, ClassRig> = {
       ],
       hurt: [{ hand: { x: 35, y: 36, angle: 131, front: true, fist: [32, 33, 37, 38] }, offhand: { x: 29, y: 31.5, rx: 8, ry: 8 }, feet: [[21, 51, 29, 54], [32, 47, 41, 51]], legTop: 46 }],
     },
-  },
-  mage: {
+  }),
+  mage: legacy({
     // N20 base idle 0: hairline at row 13, eyes on rows 15–17, head top at row 2. The brim sits one row above the
     // hairline so a hat's brim clears the eyes, as on the Warrior (brim 3 rows above the eyes). The head never
     // rises in any frame, so a hat gets at most 12 rows above its brim here (HAT_ART.maxRise).
@@ -112,5 +117,5 @@ export const HERO_RIG: Record<ClassId, ClassRig> = {
       ],
       hurt: [{ hand: { x: 31, y: 33, angle: 51, front: true, fist: [28, 30, 36, 36] }, feet: M_FEET, legTop: 44 }],
     },
-  },
+  }),
 };

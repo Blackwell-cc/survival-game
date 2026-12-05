@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 708,
+  "totalSelectedFiles": 726,
   "tasks": [
     {
       "id": "X3",
@@ -623,19 +623,6 @@
       }
     },
     {
-      "id": "N47",
-      "title": "ตัวละคร HD ต้นแบบ N47 — ภาพโชว์ถูกแทนด้วย HERO5; รอนำเข้ารุ่นใหม่",
-      "phase": 1,
-      "count": 1,
-      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
-      "initialDeliveryCommit": "0dee9f3",
-      "preview": "docs/art-previews/n47-hero-hd-pilot.png",
-      "notes": "docs/art-previews/n47-hero-hd-pilot.md",
-      "usageCounts": {
-        "ready-to-integrate": 1
-      }
-    },
-    {
       "id": "N49",
       "title": "พื้นเมือง HD35PNG — MAP-TEXปรับพื้น/รอยต่อ12แล้ว; รอประกอบแมพใหม่",
       "phase": 2,
@@ -646,19 +633,6 @@
       "notes": "docs/art-previews/n49-town-ground.md",
       "usageCounts": {
         "ready-to-integrate": 35
-      }
-    },
-    {
-      "id": "N51",
-      "title": "ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 · ใช้ในเกมแล้ว)",
-      "phase": 1,
-      "count": 16,
-      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
-      "initialDeliveryCommit": "8f26a73",
-      "preview": "docs/art-previews/n51-hero-hd-sheets.png",
-      "notes": "docs/art-previews/n51-hero-hd-sheets.md",
-      "usageCounts": {
-        "integrated-code-referenced": 16
       }
     },
     {
@@ -726,6 +700,35 @@
       "notes": "docs/art-previews/map-poi-kit.md",
       "usageCounts": {
         "ready-to-integrate": 5
+      }
+    },
+    {
+      "id": "HERO5",
+      "title": "ตัวละครหลักทั้งห้า HERO5 แผ่นท่า 30 แผ่น (ช่อง 192 · Warrior/Mage ใช้ในเกมแล้ว · อีกสามคลาสรอเปิดเล่น)",
+      "phase": 1,
+      "count": 30,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "fa11746",
+      "preview": "docs/art-previews/hero5-party-animations.png",
+      "animation": "docs/art-previews/hero5-party-animations.gif",
+      "notes": "docs/art-previews/hero5-integration.md",
+      "usageCounts": {
+        "integrated-code-referenced": 12,
+        "ready-to-integrate": 18
+      }
+    },
+    {
+      "id": "HERO5S",
+      "title": "ภาพโชว์ตัวละครหลักทั้งห้า HERO5 (192 วาด x5 · ใช้ในหน้าสร้างตัวละครแล้ว)",
+      "phase": 1,
+      "count": 5,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "fa11746",
+      "preview": "docs/art-previews/hero5-party-animations.png",
+      "animation": "docs/art-previews/hero5-party-animations.gif",
+      "notes": "docs/art-previews/hero5-integration.md",
+      "usageCounts": {
+        "integrated-code-referenced": 5
       }
     }
   ],
@@ -18335,37 +18338,6 @@
       }
     },
     {
-      "task": "N47",
-      "file": "art/incoming/hero_warrior_default_showcase.png",
-      "sha256": "645bbcdcfaa9bab385bb8443030fdf761c6913992590467eaa54346bc8f03db2",
-      "sourceSize": [
-        960,
-        960
-      ],
-      "nativeGrid": [
-        192,
-        192
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 5,
-      "cellSize": 192,
-      "frames": 1,
-      "runtimeTarget": "public/assets/hero_warrior_default_showcase.png",
-      "runtimeSnapshot": {
-        "size": [
-          192,
-          192
-        ],
-        "sha256": "28fafdfc0c734de64088401c0a79c58a797554d58aabf27fe4825ac4005df3ae"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "ready-to-integrate",
-        "description": "ไฟล์ปัจจุบันเป็น HERO5 Warrior showcase ที่เจ้าของเลือก identity ใหม่และHeadตรวจแล้ว; รอนำเข้าตามHERO5 integration handoff ไม่ใช้หลักฐานN47เก่าเป็นการยืนยันรุ่นนี้",
-        "notes": "Current source SHA645bbcdcfaa9bab385bb8443030fdf761c6913992590467eaa54346bc8f03db2. Historical N47 approval/integration fba54a8 and old source SHA c5f4083c48aa4ec260961e129129a7e003085b64df1ab2268f6044aa1a12402e remain in defaultUsage/Git history; they do not certify the replacement HERO5 pixels. Whole35 art delivery fa11746; code handoff docs/art-previews/hero5-integration.md. No new owner approval gate."
-      }
-    },
-    {
       "task": "N49",
       "file": "art/incoming/tile_town_grass_a.png",
       "sha256": "4f091fe8dcceacbc38db0415e2e9cc7ac7c25b56e4f565b287dc934028b08e5b",
@@ -19378,550 +19350,6 @@
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets ครบ 35 ไฟล์ ขนาดตรง prompt (น้ำ water_3f เป็นแผ่น 3 เฟรม ช่อง 128) · รอบแก้หินปู หินอุ่น ดิน ทราย 9 ชิ้นผ่านการตรวจของแชตหลัก (5599504) · ยังไม่ใส่ในหมู่บ้าน แชตหลักจะต่อพร้อมผังหมู่บ้านใหม่ (N48)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 02dc9df, ef53ada, 5ca4b36, a96e9bd (9 revisions), 9a13099, d535923 (cracks, pebbles, shadows, banks) and 5a1a9a1 (native 384x128 water sheet). Codex head review: n49-town-ground-gameview.png, -compare.png, -atlas.png."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_warrior_default_idle_2f.png",
-      "sha256": "a7855d801f8304548d03f8dbbf4eaccb614e1de0971685d8d7bb0fc6679c6af9",
-      "sourceSize": [
-        256,
-        128
-      ],
-      "nativeGrid": [
-        256,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 2,
-      "runtimeTarget": "public/assets/hero_warrior_default_idle_2f.png",
-      "runtimeSnapshot": {
-        "size": [
-          256,
-          128
-        ],
-        "sha256": "a7855d801f8304548d03f8dbbf4eaccb614e1de0971685d8d7bb0fc6679c6af9"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_warrior_default_run_4f.png",
-      "sha256": "8d38709a8f5e69eeac0ee2f52881806e649510a3039ed5cd2d8b7f06b555cb85",
-      "sourceSize": [
-        512,
-        128
-      ],
-      "nativeGrid": [
-        512,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 4,
-      "runtimeTarget": "public/assets/hero_warrior_default_run_4f.png",
-      "runtimeSnapshot": {
-        "size": [
-          512,
-          128
-        ],
-        "sha256": "8d38709a8f5e69eeac0ee2f52881806e649510a3039ed5cd2d8b7f06b555cb85"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_warrior_default_attack_3f.png",
-      "sha256": "8213128aab30bb6197250315d88c01f1400cb1b2d5b1e4b6da23ae58a2cd44fe",
-      "sourceSize": [
-        384,
-        128
-      ],
-      "nativeGrid": [
-        384,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 3,
-      "runtimeTarget": "public/assets/hero_warrior_default_attack_3f.png",
-      "runtimeSnapshot": {
-        "size": [
-          384,
-          128
-        ],
-        "sha256": "8213128aab30bb6197250315d88c01f1400cb1b2d5b1e4b6da23ae58a2cd44fe"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_warrior_default_hurt_1f.png",
-      "sha256": "2e75f4730624144700b1db9c76c29f574fdc6c2e59315ce699c77cc75eede22c",
-      "sourceSize": [
-        128,
-        128
-      ],
-      "nativeGrid": [
-        128,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 1,
-      "runtimeTarget": "public/assets/hero_warrior_default_hurt_1f.png",
-      "runtimeSnapshot": {
-        "size": [
-          128,
-          128
-        ],
-        "sha256": "2e75f4730624144700b1db9c76c29f574fdc6c2e59315ce699c77cc75eede22c"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_warrior_base_idle_2f.png",
-      "sha256": "3a758c7eba7e3f9fb120a0523f6c078eb7a3365d137f3849de5b6d358fa7e61d",
-      "sourceSize": [
-        256,
-        128
-      ],
-      "nativeGrid": [
-        256,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 2,
-      "runtimeTarget": "public/assets/hero_warrior_base_idle_2f.png",
-      "runtimeSnapshot": {
-        "size": [
-          256,
-          128
-        ],
-        "sha256": "3a758c7eba7e3f9fb120a0523f6c078eb7a3365d137f3849de5b6d358fa7e61d"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_warrior_base_run_4f.png",
-      "sha256": "fe9de8f32a9f8e612c403dc23f9e6940f8f76dcef56eb6287bab454fc037705b",
-      "sourceSize": [
-        512,
-        128
-      ],
-      "nativeGrid": [
-        512,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 4,
-      "runtimeTarget": "public/assets/hero_warrior_base_run_4f.png",
-      "runtimeSnapshot": {
-        "size": [
-          512,
-          128
-        ],
-        "sha256": "fe9de8f32a9f8e612c403dc23f9e6940f8f76dcef56eb6287bab454fc037705b"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_warrior_base_attack_3f.png",
-      "sha256": "3cbdcbd1faa6ba274dd8db25095b1d15ba904c1d38cac45c484d5a27e2bfa160",
-      "sourceSize": [
-        384,
-        128
-      ],
-      "nativeGrid": [
-        384,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 3,
-      "runtimeTarget": "public/assets/hero_warrior_base_attack_3f.png",
-      "runtimeSnapshot": {
-        "size": [
-          384,
-          128
-        ],
-        "sha256": "3cbdcbd1faa6ba274dd8db25095b1d15ba904c1d38cac45c484d5a27e2bfa160"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_warrior_base_hurt_1f.png",
-      "sha256": "cc98065c82de0afd5c807432edfc686f2ce5880a471be56f219a20b576b519e7",
-      "sourceSize": [
-        128,
-        128
-      ],
-      "nativeGrid": [
-        128,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 1,
-      "runtimeTarget": "public/assets/hero_warrior_base_hurt_1f.png",
-      "runtimeSnapshot": {
-        "size": [
-          128,
-          128
-        ],
-        "sha256": "cc98065c82de0afd5c807432edfc686f2ce5880a471be56f219a20b576b519e7"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_mage_default_idle_2f.png",
-      "sha256": "46d52a008aa418de89ee89a228ab5ed1c00eafabe4b79f9e07c7b24cc0b12b11",
-      "sourceSize": [
-        256,
-        128
-      ],
-      "nativeGrid": [
-        256,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 2,
-      "runtimeTarget": "public/assets/hero_mage_default_idle_2f.png",
-      "runtimeSnapshot": {
-        "size": [
-          256,
-          128
-        ],
-        "sha256": "46d52a008aa418de89ee89a228ab5ed1c00eafabe4b79f9e07c7b24cc0b12b11"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_mage_default_run_4f.png",
-      "sha256": "f2be866022ef0c1492d6fd77e1ce707dc6cb252f7a0286718b423b270648cf2e",
-      "sourceSize": [
-        512,
-        128
-      ],
-      "nativeGrid": [
-        512,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 4,
-      "runtimeTarget": "public/assets/hero_mage_default_run_4f.png",
-      "runtimeSnapshot": {
-        "size": [
-          512,
-          128
-        ],
-        "sha256": "f2be866022ef0c1492d6fd77e1ce707dc6cb252f7a0286718b423b270648cf2e"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_mage_default_attack_3f.png",
-      "sha256": "259e30f8970bc64db108d791d5c6a847547b7a14f68a3a738df27968dd6d3f23",
-      "sourceSize": [
-        384,
-        128
-      ],
-      "nativeGrid": [
-        384,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 3,
-      "runtimeTarget": "public/assets/hero_mage_default_attack_3f.png",
-      "runtimeSnapshot": {
-        "size": [
-          384,
-          128
-        ],
-        "sha256": "259e30f8970bc64db108d791d5c6a847547b7a14f68a3a738df27968dd6d3f23"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_mage_default_hurt_1f.png",
-      "sha256": "b6a06423040c2022cd2bfe95bf3d40d2cf1b6d80c2fa21b0c663858e55060b0d",
-      "sourceSize": [
-        128,
-        128
-      ],
-      "nativeGrid": [
-        128,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 1,
-      "runtimeTarget": "public/assets/hero_mage_default_hurt_1f.png",
-      "runtimeSnapshot": {
-        "size": [
-          128,
-          128
-        ],
-        "sha256": "b6a06423040c2022cd2bfe95bf3d40d2cf1b6d80c2fa21b0c663858e55060b0d"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_mage_base_idle_2f.png",
-      "sha256": "5272a3bd0dcb45e3736fc15d39ead4e810fd2bbdb00967c6b4b79037d8290025",
-      "sourceSize": [
-        256,
-        128
-      ],
-      "nativeGrid": [
-        256,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 2,
-      "runtimeTarget": "public/assets/hero_mage_base_idle_2f.png",
-      "runtimeSnapshot": {
-        "size": [
-          256,
-          128
-        ],
-        "sha256": "5272a3bd0dcb45e3736fc15d39ead4e810fd2bbdb00967c6b4b79037d8290025"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_mage_base_run_4f.png",
-      "sha256": "c90c35d8a8885912d24182da9d556bd11b7065ca6a3b61c4816db38a979797aa",
-      "sourceSize": [
-        512,
-        128
-      ],
-      "nativeGrid": [
-        512,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 4,
-      "runtimeTarget": "public/assets/hero_mage_base_run_4f.png",
-      "runtimeSnapshot": {
-        "size": [
-          512,
-          128
-        ],
-        "sha256": "c90c35d8a8885912d24182da9d556bd11b7065ca6a3b61c4816db38a979797aa"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_mage_base_attack_3f.png",
-      "sha256": "e7ee688db59a75edd6029f7014b1a1c4d3cf8ac535f8961a31272d057843bf76",
-      "sourceSize": [
-        384,
-        128
-      ],
-      "nativeGrid": [
-        384,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 3,
-      "runtimeTarget": "public/assets/hero_mage_base_attack_3f.png",
-      "runtimeSnapshot": {
-        "size": [
-          384,
-          128
-        ],
-        "sha256": "e7ee688db59a75edd6029f7014b1a1c4d3cf8ac535f8961a31272d057843bf76"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_mage_base_hurt_1f.png",
-      "sha256": "4dd21a1eb063129d1be77083ee343854fdfb6b816d3cf9a3c89f311c747a306b",
-      "sourceSize": [
-        128,
-        128
-      ],
-      "nativeGrid": [
-        128,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 1,
-      "runtimeTarget": "public/assets/hero_mage_base_hurt_1f.png",
-      "runtimeSnapshot": {
-        "size": [
-          128,
-          128
-        ],
-        "sha256": "4dd21a1eb063129d1be77083ee343854fdfb6b816d3cf9a3c89f311c747a306b"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
       }
     },
     {
@@ -22969,6 +22397,1102 @@
         "status": "ready-to-integrate",
         "description": "Headตรวจภาพ/converterครบ5แล้ว รอClaudeนำเข้าตามanchorsใหม่ แยกจากownerapprovalผัง",
         "notes": "Claude review 2026-12-06 (MAP-POI G2, 0c15c98): pass. Exact sizes (gate 384x320 x3, waystone 128x192 x3, FX 256x8 / 256x12 / 128x8 native), clean 2 px edges, unique frames, gate passage clear. Sun emblem only, no crosses. Created/selected and published only; not integrated in game code. Map-scene proofs are simulated placement, not runtime and not an owner-approved layout. MAP-POI total8 complete: new5 here; replacement board/fountain/water3 in N50. Native props384x320/128x192 exact3; FX256x8/256x12/128x8 COPY, per-frame worldSize=cell*0.5. Passage208x183 alpha0 with two pier colliders; centre never blocking. Ground FX under actors; waystone glint above stone body/below actors, sun[67,59]. Compact3.3MB art staging, not runtime. Source/preview SHA-bound head QA; art/created/selected distinct from owner layout approval and integration."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_warrior_default_idle_4f.png",
+      "sha256": "519ec701b46bca71cdc525bab0a798120316b5cd585ba2038578aa463001b705",
+      "sourceSize": [
+        768,
+        192
+      ],
+      "nativeGrid": [
+        768,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 4,
+      "runtimeTarget": "public/assets/hero_warrior_default_idle_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          768,
+          192
+        ],
+        "sha256": "519ec701b46bca71cdc525bab0a798120316b5cd585ba2038578aa463001b705"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในเกมแล้ว: Warrior/Mage ทั้ง 6 ท่า (ยืน 4 วิ่ง 8 ฟัน 6 ร่าย 6 เจ็บ 2 ล้ม 6) ในหน้าสร้าง/เลือกตัวละคร หมู่บ้าน และด่าน วาดครึ่งขนาด เท้าแถว 168 · จุดมือ/หัวจาก hero5-runtime.json · ยังไม่ทำ: สีผม/ผิว/ตาของผู้เล่นและของที่สวมบนตัว (รอแผ่นตัวเปล่า HERO5)",
+        "evidence": "src/render/assets.ts:95, src/render/heroRigHd.ts:116, src/render/heroRigHd.ts:167, src/render/heroTextures.ts:158, src/scenes/RunScene.ts:929, vite.config.ts:75",
+        "integrationRevision": "claude/paper-doll-259f90",
+        "referenceKind": "direct",
+        "notes": "Integrated and checked in the browser by the paper-doll Claude session 2026-12-06 (create, lobby, hub, run: idle/run/attack/cast/hurt/death for both classes). Replaces N51 (files deleted, kept in Git history)."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_warrior_default_run_8f.png",
+      "sha256": "102af4759c260780488f2a8f9b663308d8d46badb0f64a6ae8f62283afbb6c22",
+      "sourceSize": [
+        1536,
+        192
+      ],
+      "nativeGrid": [
+        1536,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 8,
+      "runtimeTarget": "public/assets/hero_warrior_default_run_8f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1536,
+          192
+        ],
+        "sha256": "102af4759c260780488f2a8f9b663308d8d46badb0f64a6ae8f62283afbb6c22"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในเกมแล้ว: Warrior/Mage ทั้ง 6 ท่า (ยืน 4 วิ่ง 8 ฟัน 6 ร่าย 6 เจ็บ 2 ล้ม 6) ในหน้าสร้าง/เลือกตัวละคร หมู่บ้าน และด่าน วาดครึ่งขนาด เท้าแถว 168 · จุดมือ/หัวจาก hero5-runtime.json · ยังไม่ทำ: สีผม/ผิว/ตาของผู้เล่นและของที่สวมบนตัว (รอแผ่นตัวเปล่า HERO5)",
+        "evidence": "src/render/assets.ts:95, src/render/heroRigHd.ts:116, src/render/heroRigHd.ts:167, src/render/heroTextures.ts:158, src/scenes/RunScene.ts:929, vite.config.ts:75",
+        "integrationRevision": "claude/paper-doll-259f90",
+        "referenceKind": "direct",
+        "notes": "Integrated and checked in the browser by the paper-doll Claude session 2026-12-06 (create, lobby, hub, run: idle/run/attack/cast/hurt/death for both classes). Replaces N51 (files deleted, kept in Git history)."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_warrior_default_attack_6f.png",
+      "sha256": "5a928071dc36c087dd0f26ad5a6a5400025f475ed71b485017b2e0ab06482aae",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_warrior_default_attack_6f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1152,
+          192
+        ],
+        "sha256": "5a928071dc36c087dd0f26ad5a6a5400025f475ed71b485017b2e0ab06482aae"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในเกมแล้ว: Warrior/Mage ทั้ง 6 ท่า (ยืน 4 วิ่ง 8 ฟัน 6 ร่าย 6 เจ็บ 2 ล้ม 6) ในหน้าสร้าง/เลือกตัวละคร หมู่บ้าน และด่าน วาดครึ่งขนาด เท้าแถว 168 · จุดมือ/หัวจาก hero5-runtime.json · ยังไม่ทำ: สีผม/ผิว/ตาของผู้เล่นและของที่สวมบนตัว (รอแผ่นตัวเปล่า HERO5)",
+        "evidence": "src/render/assets.ts:95, src/render/heroRigHd.ts:116, src/render/heroRigHd.ts:167, src/render/heroTextures.ts:158, src/scenes/RunScene.ts:929, vite.config.ts:75",
+        "integrationRevision": "claude/paper-doll-259f90",
+        "referenceKind": "direct",
+        "notes": "Integrated and checked in the browser by the paper-doll Claude session 2026-12-06 (create, lobby, hub, run: idle/run/attack/cast/hurt/death for both classes). Replaces N51 (files deleted, kept in Git history)."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_warrior_default_cast_6f.png",
+      "sha256": "ad738aba7f0f5a780904bb3907aa6f5b64e4d30d12dbd3acaadc08d5b0bdb6b1",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_warrior_default_cast_6f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1152,
+          192
+        ],
+        "sha256": "ad738aba7f0f5a780904bb3907aa6f5b64e4d30d12dbd3acaadc08d5b0bdb6b1"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในเกมแล้ว: Warrior/Mage ทั้ง 6 ท่า (ยืน 4 วิ่ง 8 ฟัน 6 ร่าย 6 เจ็บ 2 ล้ม 6) ในหน้าสร้าง/เลือกตัวละคร หมู่บ้าน และด่าน วาดครึ่งขนาด เท้าแถว 168 · จุดมือ/หัวจาก hero5-runtime.json · ยังไม่ทำ: สีผม/ผิว/ตาของผู้เล่นและของที่สวมบนตัว (รอแผ่นตัวเปล่า HERO5)",
+        "evidence": "src/render/assets.ts:95, src/render/heroRigHd.ts:116, src/render/heroRigHd.ts:167, src/render/heroTextures.ts:158, src/scenes/RunScene.ts:929, vite.config.ts:75",
+        "integrationRevision": "claude/paper-doll-259f90",
+        "referenceKind": "direct",
+        "notes": "Integrated and checked in the browser by the paper-doll Claude session 2026-12-06 (create, lobby, hub, run: idle/run/attack/cast/hurt/death for both classes). Replaces N51 (files deleted, kept in Git history)."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_warrior_default_hurt_2f.png",
+      "sha256": "c09aa5f15a3e6df1f0a051db82f4379791138c0d04d059c510f7dffeb6b7f72d",
+      "sourceSize": [
+        384,
+        192
+      ],
+      "nativeGrid": [
+        384,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 2,
+      "runtimeTarget": "public/assets/hero_warrior_default_hurt_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          384,
+          192
+        ],
+        "sha256": "c09aa5f15a3e6df1f0a051db82f4379791138c0d04d059c510f7dffeb6b7f72d"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในเกมแล้ว: Warrior/Mage ทั้ง 6 ท่า (ยืน 4 วิ่ง 8 ฟัน 6 ร่าย 6 เจ็บ 2 ล้ม 6) ในหน้าสร้าง/เลือกตัวละคร หมู่บ้าน และด่าน วาดครึ่งขนาด เท้าแถว 168 · จุดมือ/หัวจาก hero5-runtime.json · ยังไม่ทำ: สีผม/ผิว/ตาของผู้เล่นและของที่สวมบนตัว (รอแผ่นตัวเปล่า HERO5)",
+        "evidence": "src/render/assets.ts:95, src/render/heroRigHd.ts:116, src/render/heroRigHd.ts:167, src/render/heroTextures.ts:158, src/scenes/RunScene.ts:929, vite.config.ts:75",
+        "integrationRevision": "claude/paper-doll-259f90",
+        "referenceKind": "direct",
+        "notes": "Integrated and checked in the browser by the paper-doll Claude session 2026-12-06 (create, lobby, hub, run: idle/run/attack/cast/hurt/death for both classes). Replaces N51 (files deleted, kept in Git history)."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_warrior_default_death_6f.png",
+      "sha256": "c3263ed9c7fdaa3a9d4b8d448be45c2e8c14824dfea7af0ba8c73182270858aa",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_warrior_default_death_6f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1152,
+          192
+        ],
+        "sha256": "c3263ed9c7fdaa3a9d4b8d448be45c2e8c14824dfea7af0ba8c73182270858aa"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในเกมแล้ว: Warrior/Mage ทั้ง 6 ท่า (ยืน 4 วิ่ง 8 ฟัน 6 ร่าย 6 เจ็บ 2 ล้ม 6) ในหน้าสร้าง/เลือกตัวละคร หมู่บ้าน และด่าน วาดครึ่งขนาด เท้าแถว 168 · จุดมือ/หัวจาก hero5-runtime.json · ยังไม่ทำ: สีผม/ผิว/ตาของผู้เล่นและของที่สวมบนตัว (รอแผ่นตัวเปล่า HERO5)",
+        "evidence": "src/render/assets.ts:95, src/render/heroRigHd.ts:116, src/render/heroRigHd.ts:167, src/render/heroTextures.ts:158, src/scenes/RunScene.ts:929, vite.config.ts:75",
+        "integrationRevision": "claude/paper-doll-259f90",
+        "referenceKind": "direct",
+        "notes": "Integrated and checked in the browser by the paper-doll Claude session 2026-12-06 (create, lobby, hub, run: idle/run/attack/cast/hurt/death for both classes). Replaces N51 (files deleted, kept in Git history)."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_mage_default_idle_4f.png",
+      "sha256": "c468927602a9eeb93fcadd7aaf1c66ebd8c75a950c962149e92a10a6e91487a0",
+      "sourceSize": [
+        768,
+        192
+      ],
+      "nativeGrid": [
+        768,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 4,
+      "runtimeTarget": "public/assets/hero_mage_default_idle_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          768,
+          192
+        ],
+        "sha256": "c468927602a9eeb93fcadd7aaf1c66ebd8c75a950c962149e92a10a6e91487a0"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในเกมแล้ว: Warrior/Mage ทั้ง 6 ท่า (ยืน 4 วิ่ง 8 ฟัน 6 ร่าย 6 เจ็บ 2 ล้ม 6) ในหน้าสร้าง/เลือกตัวละคร หมู่บ้าน และด่าน วาดครึ่งขนาด เท้าแถว 168 · จุดมือ/หัวจาก hero5-runtime.json · ยังไม่ทำ: สีผม/ผิว/ตาของผู้เล่นและของที่สวมบนตัว (รอแผ่นตัวเปล่า HERO5)",
+        "evidence": "src/render/assets.ts:95, src/render/heroRigHd.ts:116, src/render/heroRigHd.ts:167, src/render/heroTextures.ts:158, src/scenes/RunScene.ts:929, vite.config.ts:75",
+        "integrationRevision": "claude/paper-doll-259f90",
+        "referenceKind": "direct",
+        "notes": "Integrated and checked in the browser by the paper-doll Claude session 2026-12-06 (create, lobby, hub, run: idle/run/attack/cast/hurt/death for both classes). Replaces N51 (files deleted, kept in Git history)."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_mage_default_run_8f.png",
+      "sha256": "5564d5c79e098dc653b3374628ab2a774f48b2e150e7c795703023c368ccc8d3",
+      "sourceSize": [
+        1536,
+        192
+      ],
+      "nativeGrid": [
+        1536,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 8,
+      "runtimeTarget": "public/assets/hero_mage_default_run_8f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1536,
+          192
+        ],
+        "sha256": "5564d5c79e098dc653b3374628ab2a774f48b2e150e7c795703023c368ccc8d3"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในเกมแล้ว: Warrior/Mage ทั้ง 6 ท่า (ยืน 4 วิ่ง 8 ฟัน 6 ร่าย 6 เจ็บ 2 ล้ม 6) ในหน้าสร้าง/เลือกตัวละคร หมู่บ้าน และด่าน วาดครึ่งขนาด เท้าแถว 168 · จุดมือ/หัวจาก hero5-runtime.json · ยังไม่ทำ: สีผม/ผิว/ตาของผู้เล่นและของที่สวมบนตัว (รอแผ่นตัวเปล่า HERO5)",
+        "evidence": "src/render/assets.ts:95, src/render/heroRigHd.ts:116, src/render/heroRigHd.ts:167, src/render/heroTextures.ts:158, src/scenes/RunScene.ts:929, vite.config.ts:75",
+        "integrationRevision": "claude/paper-doll-259f90",
+        "referenceKind": "direct",
+        "notes": "Integrated and checked in the browser by the paper-doll Claude session 2026-12-06 (create, lobby, hub, run: idle/run/attack/cast/hurt/death for both classes). Replaces N51 (files deleted, kept in Git history)."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_mage_default_attack_6f.png",
+      "sha256": "acf34ba10638c789f3e689ca4c5cd2de3a53d327bd934327c51b35404e8302ee",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_mage_default_attack_6f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1152,
+          192
+        ],
+        "sha256": "acf34ba10638c789f3e689ca4c5cd2de3a53d327bd934327c51b35404e8302ee"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในเกมแล้ว: Warrior/Mage ทั้ง 6 ท่า (ยืน 4 วิ่ง 8 ฟัน 6 ร่าย 6 เจ็บ 2 ล้ม 6) ในหน้าสร้าง/เลือกตัวละคร หมู่บ้าน และด่าน วาดครึ่งขนาด เท้าแถว 168 · จุดมือ/หัวจาก hero5-runtime.json · ยังไม่ทำ: สีผม/ผิว/ตาของผู้เล่นและของที่สวมบนตัว (รอแผ่นตัวเปล่า HERO5)",
+        "evidence": "src/render/assets.ts:95, src/render/heroRigHd.ts:116, src/render/heroRigHd.ts:167, src/render/heroTextures.ts:158, src/scenes/RunScene.ts:929, vite.config.ts:75",
+        "integrationRevision": "claude/paper-doll-259f90",
+        "referenceKind": "direct",
+        "notes": "Integrated and checked in the browser by the paper-doll Claude session 2026-12-06 (create, lobby, hub, run: idle/run/attack/cast/hurt/death for both classes). Replaces N51 (files deleted, kept in Git history)."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_mage_default_cast_6f.png",
+      "sha256": "217ad8629a691b974035e583f0452a121f4a3c39193445e4bcb551a134973457",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_mage_default_cast_6f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1152,
+          192
+        ],
+        "sha256": "217ad8629a691b974035e583f0452a121f4a3c39193445e4bcb551a134973457"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในเกมแล้ว: Warrior/Mage ทั้ง 6 ท่า (ยืน 4 วิ่ง 8 ฟัน 6 ร่าย 6 เจ็บ 2 ล้ม 6) ในหน้าสร้าง/เลือกตัวละคร หมู่บ้าน และด่าน วาดครึ่งขนาด เท้าแถว 168 · จุดมือ/หัวจาก hero5-runtime.json · ยังไม่ทำ: สีผม/ผิว/ตาของผู้เล่นและของที่สวมบนตัว (รอแผ่นตัวเปล่า HERO5)",
+        "evidence": "src/render/assets.ts:95, src/render/heroRigHd.ts:116, src/render/heroRigHd.ts:167, src/render/heroTextures.ts:158, src/scenes/RunScene.ts:929, vite.config.ts:75",
+        "integrationRevision": "claude/paper-doll-259f90",
+        "referenceKind": "direct",
+        "notes": "Integrated and checked in the browser by the paper-doll Claude session 2026-12-06 (create, lobby, hub, run: idle/run/attack/cast/hurt/death for both classes). Replaces N51 (files deleted, kept in Git history)."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_mage_default_hurt_2f.png",
+      "sha256": "fc324ddb32865c11db831f3c146aa18130140de3a963201f0723344aeb0102c8",
+      "sourceSize": [
+        384,
+        192
+      ],
+      "nativeGrid": [
+        384,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 2,
+      "runtimeTarget": "public/assets/hero_mage_default_hurt_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          384,
+          192
+        ],
+        "sha256": "fc324ddb32865c11db831f3c146aa18130140de3a963201f0723344aeb0102c8"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในเกมแล้ว: Warrior/Mage ทั้ง 6 ท่า (ยืน 4 วิ่ง 8 ฟัน 6 ร่าย 6 เจ็บ 2 ล้ม 6) ในหน้าสร้าง/เลือกตัวละคร หมู่บ้าน และด่าน วาดครึ่งขนาด เท้าแถว 168 · จุดมือ/หัวจาก hero5-runtime.json · ยังไม่ทำ: สีผม/ผิว/ตาของผู้เล่นและของที่สวมบนตัว (รอแผ่นตัวเปล่า HERO5)",
+        "evidence": "src/render/assets.ts:95, src/render/heroRigHd.ts:116, src/render/heroRigHd.ts:167, src/render/heroTextures.ts:158, src/scenes/RunScene.ts:929, vite.config.ts:75",
+        "integrationRevision": "claude/paper-doll-259f90",
+        "referenceKind": "direct",
+        "notes": "Integrated and checked in the browser by the paper-doll Claude session 2026-12-06 (create, lobby, hub, run: idle/run/attack/cast/hurt/death for both classes). Replaces N51 (files deleted, kept in Git history)."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_mage_default_death_6f.png",
+      "sha256": "75086a39184f3f9ce21a7d5072ca3aee7ba5d7c7107128de972abf9f0823b5ed",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_mage_default_death_6f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1152,
+          192
+        ],
+        "sha256": "75086a39184f3f9ce21a7d5072ca3aee7ba5d7c7107128de972abf9f0823b5ed"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในเกมแล้ว: Warrior/Mage ทั้ง 6 ท่า (ยืน 4 วิ่ง 8 ฟัน 6 ร่าย 6 เจ็บ 2 ล้ม 6) ในหน้าสร้าง/เลือกตัวละคร หมู่บ้าน และด่าน วาดครึ่งขนาด เท้าแถว 168 · จุดมือ/หัวจาก hero5-runtime.json · ยังไม่ทำ: สีผม/ผิว/ตาของผู้เล่นและของที่สวมบนตัว (รอแผ่นตัวเปล่า HERO5)",
+        "evidence": "src/render/assets.ts:95, src/render/heroRigHd.ts:116, src/render/heroRigHd.ts:167, src/render/heroTextures.ts:158, src/scenes/RunScene.ts:929, vite.config.ts:75",
+        "integrationRevision": "claude/paper-doll-259f90",
+        "referenceKind": "direct",
+        "notes": "Integrated and checked in the browser by the paper-doll Claude session 2026-12-06 (create, lobby, hub, run: idle/run/attack/cast/hurt/death for both classes). Replaces N51 (files deleted, kept in Git history)."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_archer_default_idle_4f.png",
+      "sha256": "e720a19a7acc3836294e7089e27674b8e6ef3d4323a5c01f55d307037d1dcbff",
+      "sourceSize": [
+        768,
+        192
+      ],
+      "nativeGrid": [
+        768,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 4,
+      "runtimeTarget": "public/assets/hero_archer_default_idle_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          768,
+          192
+        ],
+        "sha256": "e720a19a7acc3836294e7089e27674b8e6ef3d4323a5c01f55d307037d1dcbff"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แผ่น HERO5 ของ archer อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
+        "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_archer_default_run_8f.png",
+      "sha256": "1f47683b592d35b5aa6e14f15ad51724c164072d7534046faf23db404f4d6dee",
+      "sourceSize": [
+        1536,
+        192
+      ],
+      "nativeGrid": [
+        1536,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 8,
+      "runtimeTarget": "public/assets/hero_archer_default_run_8f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1536,
+          192
+        ],
+        "sha256": "1f47683b592d35b5aa6e14f15ad51724c164072d7534046faf23db404f4d6dee"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แผ่น HERO5 ของ archer อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
+        "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_archer_default_attack_6f.png",
+      "sha256": "c83f3e321e15db9b9ff9d92facb14c729f6263323d7d3553155742ae17a7a20f",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_archer_default_attack_6f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1152,
+          192
+        ],
+        "sha256": "c83f3e321e15db9b9ff9d92facb14c729f6263323d7d3553155742ae17a7a20f"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แผ่น HERO5 ของ archer อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
+        "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_archer_default_cast_6f.png",
+      "sha256": "2a28e2a205be91104ade9d01c783f3194f7b5c217db90ce2727c133c63da897e",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_archer_default_cast_6f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1152,
+          192
+        ],
+        "sha256": "2a28e2a205be91104ade9d01c783f3194f7b5c217db90ce2727c133c63da897e"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แผ่น HERO5 ของ archer อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
+        "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_archer_default_hurt_2f.png",
+      "sha256": "4e5545bf7412915668e09cf9a90b2ff580f66d1eb9ada3572f19e52e876f0648",
+      "sourceSize": [
+        384,
+        192
+      ],
+      "nativeGrid": [
+        384,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 2,
+      "runtimeTarget": "public/assets/hero_archer_default_hurt_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          384,
+          192
+        ],
+        "sha256": "4e5545bf7412915668e09cf9a90b2ff580f66d1eb9ada3572f19e52e876f0648"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แผ่น HERO5 ของ archer อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
+        "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_archer_default_death_6f.png",
+      "sha256": "c7015d3d55e7a1a7a82d4601729af3181f6f7029bf4015a2ca42b5e89bef24da",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_archer_default_death_6f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1152,
+          192
+        ],
+        "sha256": "c7015d3d55e7a1a7a82d4601729af3181f6f7029bf4015a2ca42b5e89bef24da"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แผ่น HERO5 ของ archer อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
+        "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_assassin_default_idle_4f.png",
+      "sha256": "8e71f6cf04c577a4156edd7142a752b817d8e3508a49528ea5a68b70394a36c0",
+      "sourceSize": [
+        768,
+        192
+      ],
+      "nativeGrid": [
+        768,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 4,
+      "runtimeTarget": "public/assets/hero_assassin_default_idle_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          768,
+          192
+        ],
+        "sha256": "8e71f6cf04c577a4156edd7142a752b817d8e3508a49528ea5a68b70394a36c0"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แผ่น HERO5 ของ assassin อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
+        "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_assassin_default_run_8f.png",
+      "sha256": "af3b57e3c5e5f823e7aa84f1a53dca93e6202537c11f830b52d0b73914e1646a",
+      "sourceSize": [
+        1536,
+        192
+      ],
+      "nativeGrid": [
+        1536,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 8,
+      "runtimeTarget": "public/assets/hero_assassin_default_run_8f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1536,
+          192
+        ],
+        "sha256": "af3b57e3c5e5f823e7aa84f1a53dca93e6202537c11f830b52d0b73914e1646a"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แผ่น HERO5 ของ assassin อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
+        "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_assassin_default_attack_6f.png",
+      "sha256": "2eac7dcd1b03905d9592ff0b68e47236f1181b5e2bf9e83a9159730cd8ab15c4",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_assassin_default_attack_6f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1152,
+          192
+        ],
+        "sha256": "2eac7dcd1b03905d9592ff0b68e47236f1181b5e2bf9e83a9159730cd8ab15c4"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แผ่น HERO5 ของ assassin อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
+        "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_assassin_default_cast_6f.png",
+      "sha256": "98e5ccbdd5cf509acb228d902c4d2956286c73280829b6d9dffd5345457e6489",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_assassin_default_cast_6f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1152,
+          192
+        ],
+        "sha256": "98e5ccbdd5cf509acb228d902c4d2956286c73280829b6d9dffd5345457e6489"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แผ่น HERO5 ของ assassin อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
+        "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_assassin_default_hurt_2f.png",
+      "sha256": "4785acd69554f9d6dd60a53326654c26deb13fedbd997494bd329ed4cbfd236d",
+      "sourceSize": [
+        384,
+        192
+      ],
+      "nativeGrid": [
+        384,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 2,
+      "runtimeTarget": "public/assets/hero_assassin_default_hurt_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          384,
+          192
+        ],
+        "sha256": "4785acd69554f9d6dd60a53326654c26deb13fedbd997494bd329ed4cbfd236d"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แผ่น HERO5 ของ assassin อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
+        "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_assassin_default_death_6f.png",
+      "sha256": "47ed3ecfd44a1d5eefed1edb92387b56f642d77fde2490dca06b09c791d72e69",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_assassin_default_death_6f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1152,
+          192
+        ],
+        "sha256": "47ed3ecfd44a1d5eefed1edb92387b56f642d77fde2490dca06b09c791d72e69"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แผ่น HERO5 ของ assassin อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
+        "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_cleric_default_idle_4f.png",
+      "sha256": "c8f3b8c41565815a2a0910d4c3ecbdd30802b1d34cf2dd52c21d4fc55c05d65a",
+      "sourceSize": [
+        768,
+        192
+      ],
+      "nativeGrid": [
+        768,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 4,
+      "runtimeTarget": "public/assets/hero_cleric_default_idle_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          768,
+          192
+        ],
+        "sha256": "c8f3b8c41565815a2a0910d4c3ecbdd30802b1d34cf2dd52c21d4fc55c05d65a"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แผ่น HERO5 ของ cleric อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
+        "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_cleric_default_run_8f.png",
+      "sha256": "6370c13cdde3f0d65631d3d010c969bbf6ee0117e9e140f54c63a38a9e4dce43",
+      "sourceSize": [
+        1536,
+        192
+      ],
+      "nativeGrid": [
+        1536,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 8,
+      "runtimeTarget": "public/assets/hero_cleric_default_run_8f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1536,
+          192
+        ],
+        "sha256": "6370c13cdde3f0d65631d3d010c969bbf6ee0117e9e140f54c63a38a9e4dce43"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แผ่น HERO5 ของ cleric อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
+        "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_cleric_default_attack_6f.png",
+      "sha256": "f1e22a0deea31ea44806e792d752cb5de04237cdb8956d3276da37b6e6bc0021",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_cleric_default_attack_6f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1152,
+          192
+        ],
+        "sha256": "f1e22a0deea31ea44806e792d752cb5de04237cdb8956d3276da37b6e6bc0021"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แผ่น HERO5 ของ cleric อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
+        "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_cleric_default_cast_6f.png",
+      "sha256": "2b5565b77521808e6b82a8e11dfe5722483ce301838929541adc6c798a027c4a",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_cleric_default_cast_6f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1152,
+          192
+        ],
+        "sha256": "2b5565b77521808e6b82a8e11dfe5722483ce301838929541adc6c798a027c4a"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แผ่น HERO5 ของ cleric อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
+        "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_cleric_default_hurt_2f.png",
+      "sha256": "f579bf2cc25cf6c7c287cdfec4a89a9e31add1e4e31f64c7c1c7e9b7029c766f",
+      "sourceSize": [
+        384,
+        192
+      ],
+      "nativeGrid": [
+        384,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 2,
+      "runtimeTarget": "public/assets/hero_cleric_default_hurt_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          384,
+          192
+        ],
+        "sha256": "f579bf2cc25cf6c7c287cdfec4a89a9e31add1e4e31f64c7c1c7e9b7029c766f"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แผ่น HERO5 ของ cleric อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
+        "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_cleric_default_death_6f.png",
+      "sha256": "fb9a7a233874b86a85205e81bf9058aaea45cba3772c26c7b3e62311cd60c6ff",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_cleric_default_death_6f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1152,
+          192
+        ],
+        "sha256": "fb9a7a233874b86a85205e81bf9058aaea45cba3772c26c7b3e62311cd60c6ff"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แผ่น HERO5 ของ cleric อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
+        "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+      }
+    },
+    {
+      "task": "HERO5S",
+      "file": "art/incoming/hero_warrior_default_showcase.png",
+      "sha256": "645bbcdcfaa9bab385bb8443030fdf761c6913992590467eaa54346bc8f03db2",
+      "sourceSize": [
+        960,
+        960
+      ],
+      "nativeGrid": [
+        192,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 5,
+      "runtimeTarget": "public/assets/hero_warrior_default_showcase.png",
+      "runtimeSnapshot": {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "dcd20515d65b558ff0c7717f15a8f2eadd3644fe7865576b6324ea34280ce633"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในเกมแล้ว: ภาพโชว์และรูปหัวในรายการคลาสของหน้าสร้างตัวละคร ทั้งห้าคลาส (Archer/Assassin/Cleric ล็อก \"เร็วๆ นี้\" แต่โชว์ภาพจริง) · แทนภาพโชว์ N47",
+        "evidence": "src/ui/createScreen.ts:29, src/ui/createScreen.ts:39",
+        "integrationRevision": "claude/paper-doll-259f90",
+        "referenceKind": "direct",
+        "notes": "Integrated and checked in the browser by the paper-doll Claude session 2026-12-06. Supersedes the N47 group (its showcase file is now the HERO5 Warrior showcase)."
+      }
+    },
+    {
+      "task": "HERO5S",
+      "file": "art/incoming/hero_mage_default_showcase.png",
+      "sha256": "c28290a0e1c3d71d7f2fb9c0a4f2da773d8e63f3c7f72ad4fbe825fc8feb0355",
+      "sourceSize": [
+        960,
+        960
+      ],
+      "nativeGrid": [
+        192,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 5,
+      "runtimeTarget": "public/assets/hero_mage_default_showcase.png",
+      "runtimeSnapshot": {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "0d1faf26fbe3673dee4e1922764aeb86b6d4d6f4816170cb184087d050e01ec7"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในเกมแล้ว: ภาพโชว์และรูปหัวในรายการคลาสของหน้าสร้างตัวละคร ทั้งห้าคลาส (Archer/Assassin/Cleric ล็อก \"เร็วๆ นี้\" แต่โชว์ภาพจริง) · แทนภาพโชว์ N47",
+        "evidence": "src/ui/createScreen.ts:29, src/ui/createScreen.ts:39",
+        "integrationRevision": "claude/paper-doll-259f90",
+        "referenceKind": "direct",
+        "notes": "Integrated and checked in the browser by the paper-doll Claude session 2026-12-06. Supersedes the N47 group (its showcase file is now the HERO5 Warrior showcase)."
+      }
+    },
+    {
+      "task": "HERO5S",
+      "file": "art/incoming/hero_archer_default_showcase.png",
+      "sha256": "19fd55316841c21db00489876cf1ef4bf7ed391801d9228ebe88bb59d6c8086e",
+      "sourceSize": [
+        960,
+        960
+      ],
+      "nativeGrid": [
+        192,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 5,
+      "runtimeTarget": "public/assets/hero_archer_default_showcase.png",
+      "runtimeSnapshot": {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "6801079cfe5265436e62f548dc148fbd6c25f349ef3772a469d407f8e6332cbc"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในเกมแล้ว: ภาพโชว์และรูปหัวในรายการคลาสของหน้าสร้างตัวละคร ทั้งห้าคลาส (Archer/Assassin/Cleric ล็อก \"เร็วๆ นี้\" แต่โชว์ภาพจริง) · แทนภาพโชว์ N47",
+        "evidence": "src/ui/createScreen.ts:29, src/ui/createScreen.ts:39",
+        "integrationRevision": "claude/paper-doll-259f90",
+        "referenceKind": "direct",
+        "notes": "Integrated and checked in the browser by the paper-doll Claude session 2026-12-06. Supersedes the N47 group (its showcase file is now the HERO5 Warrior showcase)."
+      }
+    },
+    {
+      "task": "HERO5S",
+      "file": "art/incoming/hero_assassin_default_showcase.png",
+      "sha256": "ebf548b674e0da5515f5b65d1f5db717675d0f1d32458c3b4297a1ce3662cc34",
+      "sourceSize": [
+        960,
+        960
+      ],
+      "nativeGrid": [
+        192,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 5,
+      "runtimeTarget": "public/assets/hero_assassin_default_showcase.png",
+      "runtimeSnapshot": {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "a30373f9ec1f5927a4ee89425e58a57c34771522d394573c2c982de5946eab70"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในเกมแล้ว: ภาพโชว์และรูปหัวในรายการคลาสของหน้าสร้างตัวละคร ทั้งห้าคลาส (Archer/Assassin/Cleric ล็อก \"เร็วๆ นี้\" แต่โชว์ภาพจริง) · แทนภาพโชว์ N47",
+        "evidence": "src/ui/createScreen.ts:29, src/ui/createScreen.ts:39",
+        "integrationRevision": "claude/paper-doll-259f90",
+        "referenceKind": "direct",
+        "notes": "Integrated and checked in the browser by the paper-doll Claude session 2026-12-06. Supersedes the N47 group (its showcase file is now the HERO5 Warrior showcase)."
+      }
+    },
+    {
+      "task": "HERO5S",
+      "file": "art/incoming/hero_cleric_default_showcase.png",
+      "sha256": "050d7a7d96edfa2b996b259161b06806570823b6119dc370460f9894e5c9c727",
+      "sourceSize": [
+        960,
+        960
+      ],
+      "nativeGrid": [
+        192,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 5,
+      "runtimeTarget": "public/assets/hero_cleric_default_showcase.png",
+      "runtimeSnapshot": {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "99f13b695d297da0afd96c29fac6aa1d78d1a1a066c1d1fd75f53abfca98e4a4"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในเกมแล้ว: ภาพโชว์และรูปหัวในรายการคลาสของหน้าสร้างตัวละคร ทั้งห้าคลาส (Archer/Assassin/Cleric ล็อก \"เร็วๆ นี้\" แต่โชว์ภาพจริง) · แทนภาพโชว์ N47",
+        "evidence": "src/ui/createScreen.ts:29, src/ui/createScreen.ts:39",
+        "integrationRevision": "claude/paper-doll-259f90",
+        "referenceKind": "direct",
+        "notes": "Integrated and checked in the browser by the paper-doll Claude session 2026-12-06. Supersedes the N47 group (its showcase file is now the HERO5 Warrior showcase)."
       }
     }
   ]

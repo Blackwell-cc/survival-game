@@ -8,6 +8,10 @@ import { FRAME, scaleBox } from './heroStyle';
  * art/prompts/54-hero-hd.md "Hands and head", read by vite.config.ts from docs/art-previews/n51-hero-hd-sheets.json;
  * restart the dev server after it lands) wins; any frame it doesn't list uses heroAnchors.ts doubled, which is
  * exact for 64 px art enlarged to fill an unfinished HD set.
+ *
+ * The 192 px HERO5 sheets (art/prompts/58) are new characters, not the old ones redrawn, so heroAnchors.ts scaled
+ * up means nothing there: every pose comes from Codex's measurements (docs/art-previews/hero5-runtime.json, read by
+ * vite.config.ts). A pose it lacks falls back to the scaled points only so nothing breaks.
  */
 
 type Point = readonly [number, number];
@@ -26,10 +30,29 @@ interface HdPoints {
   offhand?: Point;
 }
 
+/** One HERO5 frame's points in sheet px, boxes inclusive (vite.config.ts hero5Points). */
+export interface PosePoints {
+  grip: Point;
+  /** Weapon direction, degrees clockwise from straight up. */
+  angle: number;
+  fist: Box;
+  /** The head with its hat or hood. */
+  head: Box;
+  body: Box;
+  brim: number;
+  offhand: Point | null;
+  /** Where a skill effect leaves the weapon: sword tip, staff gem, bow or blade. */
+  emitter: Point;
+  /** A frame where the swing or spell lets go. */
+  release: boolean;
+}
+
 export interface SheetRig {
   rig: ClassRig;
   /** The head's move per frame from the table, for the anims it covers (the others are found from the pixels). */
   shifts: Partial<Record<HeroAnim, Shift[]>>;
+  /** Codex's measured points per pose (HERO5 only). */
+  points?: Partial<Record<HeroAnim, PosePoints[]>>;
 }
 
 const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
@@ -60,6 +83,60 @@ function tableFrames(classId: ClassId, anim: HeroAnim): HdPoints[] | null {
   return read.every((p): p is HdPoints => p !== null) ? read : null;
 }
 
+function readPose(v: unknown): PosePoints | null {
+  if (!v || typeof v !== 'object') return null;
+  const p = v as Record<string, unknown>;
+  if (!point(p.grip) || !num(p.angle) || !box(p.fist) || !box(p.head) || !box(p.body) || !num(p.brim) || !point(p.emitter)) return null;
+  return {
+    grip: p.grip,
+    angle: p.angle,
+    fist: p.fist,
+    head: p.head,
+    body: p.body,
+    brim: p.brim,
+    offhand: point(p.offhand) ? p.offhand : null,
+    emitter: p.emitter,
+    release: p.release === true,
+  };
+}
+
+/** The HERO5 points of one class and pose, or null when there are none or any frame is malformed. */
+function hero5Frames(classId: ClassId, anim: HeroAnim): PosePoints[] | null {
+  const table = typeof __HERO5_POINTS__ === 'undefined' ? undefined : __HERO5_POINTS__[classId];
+  const frames = table && typeof table === 'object' ? (table as Record<string, unknown>)[anim] : undefined;
+  if (!Array.isArray(frames) || frames.length === 0) return null;
+  const read = frames.map(readPose);
+  return read.every((p): p is PosePoints => p !== null) ? read : null;
+}
+
+/** The hat brim's middle: the head box's middle on the brim row. */
+const brimX = (head: Box) => Math.round((head[0] + head[2]) / 2);
+
+/** HERO5: every pose Codex measured; the hat brim and neck from idle frame 0, like the other sheets. */
+function hero5Rig(classId: ClassId, scaled: ClassRig): SheetRig | null {
+  const idle = hero5Frames(classId, 'idle');
+  if (!idle) return null;
+  const ref = idle[0];
+  const brim: Point = [brimX(ref.head), ref.brim];
+  const frames = { ...scaled.frames };
+  const shifts: SheetRig['shifts'] = {};
+  const points: SheetRig['points'] = {};
+  for (const anim of HERO_ANIMS) {
+    const pose = hero5Frames(classId, anim);
+    if (!pose) continue;
+    points[anim] = pose;
+    frames[anim] = pose.map((p) => ({
+      hand: { x: p.grip[0], y: p.grip[1], angle: p.angle, front: true, fist: p.fist },
+      offhand: p.offhand ? { x: p.offhand[0], y: p.offhand[1], rx: 24, ry: 24 } : undefined,
+      // Not measured on HERO5: no worn boots or legs are drawn on these sheets yet (docs/06 "HERO5").
+      feet: [],
+      legTop: p.body[3] + 1,
+    }));
+    shifts[anim] = pose.map((p) => [brimX(p.head) - brim[0], p.brim - brim[1]] as const);
+  }
+  return { rig: { brim, neckY: ref.head[3] + 1, frames }, shifts, points };
+}
+
 /** heroAnchors.ts measured on 64 px frames, for frames `k` times bigger. */
 function scaleRig(rig: ClassRig, k: number): ClassRig {
   const frame = (fr: FrameRig): FrameRig => ({
@@ -73,7 +150,7 @@ function scaleRig(rig: ClassRig, k: number): ClassRig {
     brim: [rig.brim[0] * k, rig.brim[1] * k],
     neckY: rig.neckY * k,
     face: rig.face && scaleBox(rig.face, k),
-    frames: { idle: rig.frames.idle.map(frame), run: rig.frames.run.map(frame), attack: rig.frames.attack.map(frame), hurt: rig.frames.hurt.map(frame) },
+    frames: Object.fromEntries(HERO_ANIMS.map((anim) => [anim, rig.frames[anim].map(frame)])) as Record<HeroAnim, FrameRig[]>,
   };
 }
 
@@ -86,13 +163,13 @@ export function sheetRig(classId: ClassId, cell: number): SheetRig {
   if (cached) return cached;
   const k = cell / FRAME;
   const doubled = k === 1 ? HERO_RIG[classId] : scaleRig(HERO_RIG[classId], k);
-  const result: SheetRig = { rig: doubled, shifts: {} };
+  let result: SheetRig = { rig: doubled, shifts: {} };
+  if (cell === FRAME * 3) result = hero5Rig(classId, doubled) ?? result;
   if (cell === FRAME * 2) {
     const idle = tableFrames(classId, 'idle');
     const ref = idle?.[0];
     // The hat brim: the head's middle on the brim row of idle frame 0; other frames move it with the head.
-    const brimX = (p: HdPoints) => Math.round((p.head[0] + p.head[2]) / 2);
-    const brim: Point = ref ? [brimX(ref), ref.brim] : doubled.brim;
+    const brim: Point = ref ? [brimX(ref.head), ref.brim] : doubled.brim;
     const frames = { ...doubled.frames };
     for (const anim of HERO_ANIMS) {
       const points = tableFrames(classId, anim);
@@ -108,7 +185,7 @@ export function sheetRig(classId: ClassId, cell: number): SheetRig {
           legTop: old.legTop,
         };
       });
-      if (ref) result.shifts[anim] = points.map((p) => [brimX(p) - brim[0], p.brim - brim[1]] as const);
+      if (ref) result.shifts[anim] = points.map((p) => [brimX(p.head) - brim[0], p.brim - brim[1]] as const);
     }
     result.rig = { ...doubled, brim, neckY: ref ? ref.head[3] + 1 : doubled.neckY, frames };
   }
