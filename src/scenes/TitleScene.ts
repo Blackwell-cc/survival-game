@@ -1,8 +1,8 @@
 import Phaser from 'phaser';
 import type { Character } from '../characters';
 import { setActiveCharacter } from '../characters';
-import { useSceneSheets } from '../render/heroTextures';
-import { CLASS_LOOK } from '../render/looks';
+import { fitHeroSprite, registerHeroLook, useSceneSheets } from '../render/heroTextures';
+import { DEFAULT_APPEARANCE } from '../data/appearance';
 import { playMusic } from '../render/music';
 import * as sfx from '../render/sfx';
 import { TEX, makeRunTextures } from '../render/textures';
@@ -185,8 +185,9 @@ export class TitleScene extends Phaser.Scene {
     });
 
     // A warrior resting by the camp fire, so the field feels lived in.
-    const hero = this.add.sprite(Math.round(cx + 96), Math.round(cy + 30), CLASS_LOOK.warrior.idle, 0).setOrigin(0.5, 55 / 64).setFlipX(true).setDepth(cy + 30);
-    hero.play(CLASS_LOOK.warrior.idle);
+    const look = registerHeroLook(this, 'warrior', DEFAULT_APPEARANCE);
+    const hero = fitHeroSprite(this.add.sprite(Math.round(cx + 96), Math.round(cy + 30), look.idle, 0), look).setFlipX(true).setDepth(cy + 30);
+    hero.play(look.idle);
     hero.setVisible(this.screen === 'login');
     this.campHero = hero;
   }
