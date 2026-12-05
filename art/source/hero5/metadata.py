@@ -39,8 +39,8 @@ for cls in classes:
             native=im.crop((index*192,0,(index+1)*192,192));alpha=native.getchannel('A')
             bbox=list(alpha.getbbox()) if alpha.getbbox() else None
             grip=fr.get('grip');fist=fr.get('fist')
-            head=fr.get('head') or fr.get('headBox') or fr.get('headBoxIncludingBrim') or fr.get('headBoxBrim')
-            brim=fr.get('brim',fr.get('brimRow',fr.get('hatBrim')))
+            head=fr.get('head') or fr.get('headBox') or fr.get('headBoxIncludingHat') or fr.get('headBoxIncludingBrim') or fr.get('headBoxBrim')
+            brim=fr.get('brim',fr.get('brimY',fr.get('brimRow',fr.get('hatBrim'))))
             tip=fr.get('weaponTip');emitter=fr.get('emitter');offhand=fr.get('offhand')
             ang=fr.get('weaponAngleDegrees',fr.get('weaponAngleDeg',fr.get('angle')))
             if fr.get('bodyBounds')!=bbox:err('BODY_BOUNDS_MISMATCH',index)
