@@ -1478,5 +1478,397 @@
       59,
       158
     ]
+  },
+  "house_blue": {
+    "units": "nativeGridPixels",
+    "origin": [
+      150,
+      318
+    ],
+    "frontBaseRow": 318,
+    "doorCentre": [
+      184,
+      262
+    ],
+    "doorBase": [
+      184,
+      305
+    ],
+    "chimneyTop": [
+      208,
+      29
+    ],
+    "lanterns": [
+      [
+        140,
+        237
+      ]
+    ],
+    "windowLights": [
+      [
+        125,
+        147
+      ],
+      [
+        84,
+        251
+      ]
+    ],
+    "blockingFootprint": {
+      "x": 31,
+      "y": 277,
+      "width": 231,
+      "depth": 42,
+      "bottom": 319
+    }
+  },
+  "house_green": {
+    "units": "nativeGridPixels",
+    "origin": [
+      130,
+      278
+    ],
+    "frontBaseRow": 278,
+    "doorCentre": [
+      70,
+      237
+    ],
+    "doorBase": [
+      70,
+      268
+    ],
+    "chimneyTop": [
+      145,
+      91
+    ],
+    "lanterns": [
+      [
+        40,
+        211
+      ]
+    ],
+    "windowLights": [
+      [
+        92,
+        162
+      ],
+      [
+        126,
+        228
+      ]
+    ],
+    "laundryLine": [
+      [
+        173,
+        215
+      ],
+      [
+        242,
+        207
+      ]
+    ],
+    "blockingFootprint": {
+      "x": 20,
+      "y": 247,
+      "width": 163,
+      "depth": 32,
+      "bottom": 279
+    },
+    "additionalBlockers": [
+      {
+        "part": "laundry pole only; cloth is not a wall",
+        "x": 235,
+        "y": 260,
+        "width": 9,
+        "depth": 11
+      }
+    ]
+  },
+  "bridge": {
+    "units": "nativeGridPixels",
+    "origin": [
+      180,
+      218
+    ],
+    "frontBaseRow": 218,
+    "lanterns": [
+      [
+        72,
+        78
+      ],
+      [
+        277,
+        78
+      ],
+      [
+        46,
+        130
+      ],
+      [
+        305,
+        130
+      ]
+    ],
+    "walkableDeck": [
+      [
+        24,
+        191
+      ],
+      [
+        70,
+        129
+      ],
+      [
+        122,
+        117
+      ],
+      [
+        173,
+        114
+      ],
+      [
+        225,
+        117
+      ],
+      [
+        277,
+        129
+      ],
+      [
+        326,
+        191
+      ],
+      [
+        326,
+        198
+      ],
+      [
+        277,
+        149
+      ],
+      [
+        225,
+        135
+      ],
+      [
+        173,
+        132
+      ],
+      [
+        122,
+        135
+      ],
+      [
+        70,
+        149
+      ],
+      [
+        24,
+        198
+      ]
+    ],
+    "railCollisions": [
+      {
+        "shape": "polyline",
+        "points": [
+          [
+            72,
+            109
+          ],
+          [
+            122,
+            98
+          ],
+          [
+            173,
+            93
+          ],
+          [
+            225,
+            98
+          ],
+          [
+            277,
+            109
+          ]
+        ],
+        "radius": 3,
+        "blocksMovement": true
+      },
+      {
+        "shape": "polyline",
+        "points": [
+          [
+            46,
+            179
+          ],
+          [
+            98,
+            157
+          ],
+          [
+            173,
+            151
+          ],
+          [
+            249,
+            157
+          ],
+          [
+            305,
+            179
+          ]
+        ],
+        "radius": 3,
+        "blocksMovement": true
+      }
+    ],
+    "deckEntryPoints": [
+      [
+        24,
+        194
+      ],
+      [
+        324,
+        194
+      ]
+    ],
+    "blockingFootprint": null,
+    "blockingFootprintNote": "No filled bridge-body rectangle. Use the two rail collision polygons only; walkableDeck stays open."
+  },
+  "dock": {
+    "units": "nativeGridPixels",
+    "origin": [
+      120,
+      138
+    ],
+    "frontBaseRow": 138,
+    "boatCentre": [
+      185,
+      89
+    ],
+    "boatBow": [
+      199,
+      127
+    ],
+    "boatBounds": [
+      152,
+      38,
+      220,
+      134
+    ],
+    "dockEntry": [
+      42,
+      21
+    ],
+    "mooringPoints": [
+      [
+        38,
+        46
+      ],
+      [
+        137,
+        42
+      ],
+      [
+        40,
+        92
+      ],
+      [
+        142,
+        93
+      ]
+    ],
+    "walkableDeck": [
+      [
+        40,
+        50
+      ],
+      [
+        136,
+        50
+      ],
+      [
+        141,
+        109
+      ],
+      [
+        38,
+        109
+      ]
+    ],
+    "blockingFootprint": null,
+    "blockingFootprintNote": "Deck is walkable; use mooring-post supports and separate boat bounds, not one filled rectangle across the deck.",
+    "postCollisions": [
+      {
+        "shape": "circle",
+        "centre": [
+          38,
+          46
+        ],
+        "radius": 3
+      },
+      {
+        "shape": "circle",
+        "centre": [
+          137,
+          42
+        ],
+        "radius": 3
+      },
+      {
+        "shape": "circle",
+        "centre": [
+          40,
+          92
+        ],
+        "radius": 3
+      },
+      {
+        "shape": "circle",
+        "centre": [
+          142,
+          93
+        ],
+        "radius": 3
+      }
+    ],
+    "boatPlacement": {
+      "centre": [
+        185,
+        89
+      ],
+      "bow": [
+        199,
+        127
+      ],
+      "bounds": [
+        152,
+        38,
+        220,
+        134
+      ]
+    }
+  },
+  "well": {
+    "units": "nativeGridPixels",
+    "origin": [
+      60,
+      138
+    ],
+    "frontBaseRow": 138,
+    "bucketCentre": [
+      66,
+      99
+    ],
+    "lanterns": [],
+    "windowLights": [],
+    "blockingFootprint": {
+      "x": 20,
+      "y": 119,
+      "width": 76,
+      "depth": 20,
+      "bottom": 139
+    }
   }
 }
