@@ -137,15 +137,18 @@ Redo it with the same name, cell size and frame count, and replace the file in p
 **Old previews:** `docs/art-previews/n52-mage-vfx-frost-gameview.png`, `n52-mage-vfx-frost-atlas.png`, `n52-mage-vfx-fire-gameview.png`, `n52-mage-vfx-fire-atlas.png` and the old `n52-mage-vfx-fire.png` still show the rejected round 1 (crystals growing out of the ground). Delete them, or replace them with round-2 versions when the fire set is done, so nobody reviews the wrong image.
 
 ## Part B — N53 the rest of the mage (wait until the queue row says "พร้อม")
-After the owner approves Part A2, the same **round-2** style and technical rules (frame sheets only, `_1f` for stills, 8–16 frames, rich ramps, alpha steps; single images below become `_1f` sheets of the same cell) for:
-- **Magic bolt (basic attack, arcane):** `fx_bolt_4f` (cell 64), `fx_bolt_hit_6f` (64), `fx_bolt_max_4f` (96, a violet-gold comet with a star tail), `fx_cast_orb_arcane_6f` (64).
-- **Chain lightning (storm):** `fx_spark_hit_6f` (64), `fx_spark_hit_max_6f` (96, violet ring burst), `fx_cast_orb_storm_6f` (64). The bolts themselves stay code-drawn.
-- **Meteor (fire):** `fx_meteor_4f` (128, a burning rock falling down-left), `fx_meteor_target.png` (256 → ×3, light, warning rune), `fx_meteor_impact_10f` (256), `fx_meteor_crater.png` (128 → ×4), `fx_meteor_max_4f` (192, blue-white core), `fx_meteor_max_impact_10f` (256).
-- **Mana shield (arcane-ice):** `fx_shield_bubble_6f` (192, light, a dome with a hexagon shimmer running over it), `fx_shield_break_8f` (192), `fx_shield_max_6f` (192, crystal dome with gold edges and a rune circle under it).
-- **Blink (arcane):** `fx_blink_out_6f` and `fx_blink_in_6f` (128, a swirl of arcane light and particles), `fx_blink_ghost_max_4f` (128, an ice copy of the mage that cracks and explodes).
-- **Ice lance (ice):** `fx_icelance_2f` (128, a long crystal spear pointing right), `fx_icelance_max_2f` (192, bigger with a spinning ring of light), `fx_icelance_trail.png` (64×32 → ×8, frost streak on the ground).
-- **Thunderstorm (storm):** `fx_storm_cloud_4f` (160, a dark swirling cloud seen from above at an angle), `fx_storm_strike_6f` (256, a vertical bolt from the top of the cell to a ground flash at the bottom centre), `fx_storm_strike_max_6f` (256, violet-white, thicker, with a ground ring).
-- **Max form moment (all classes):** `fx_maxform_pillar_8f` (256, a column of gold light rising round the hero with sparkles), `fx_levelup_ring_6f` (192, a quick ring of light on the ground when any skill levels up).
+After the owner approves Part A2, use the same **round-2** style and technical rules: frame sheets only, `_1f` for stills, 8–16 animated frames, rich ramps and alpha steps.
+
+**Naming/count clarification by the art lead, 2026-12-06:** the ready queue requires all A2 rules. The canonical names below encode the actual upgraded frame counts, replacing the old round-1 2/4/6/10-frame proposals. This is 27 native sheets / 251 frames including three stills. `art/source/n53-generation-inputs.json` records each old name as `legacyName` for code handoff; do not create or select a second old-name alias. Native sheets stay at 1×, with the same square cell sizes below.
+
+- **Magic bolt (basic attack, arcane):** `fx_bolt_8f` (cell 64), `fx_bolt_hit_12f` (64), `fx_bolt_max_8f` (96, a violet-gold comet with a star tail), `fx_cast_orb_arcane_8f` (64).
+- **Chain lightning (storm):** `fx_spark_hit_12f` (64), `fx_spark_hit_max_12f` (96, violet ring burst), `fx_cast_orb_storm_8f` (64). The bolts themselves stay code-drawn.
+- **Meteor (fire):** `fx_meteor_8f` (128, a burning rock falling down-left), `fx_meteor_target_1f.png` (256, light, warning rune), `fx_meteor_impact_12f` (256), `fx_meteor_crater_1f.png` (128), `fx_meteor_max_8f` (192, blue-white core), `fx_meteor_max_impact_16f` (256).
+- **Mana shield (arcane-ice):** `fx_shield_bubble_8f` (192, light, a dome with a hexagon shimmer running over it), `fx_shield_break_12f` (192), `fx_shield_max_8f` (192, crystal dome with gold edges and a rune circle under it).
+- **Blink (arcane):** `fx_blink_out_12f` and `fx_blink_in_12f` (128, a swirl of arcane light and particles), `fx_blink_ghost_max_12f` (128, an ice copy of the mage that cracks and explodes).
+- **Ice lance (ice):** `fx_icelance_8f` (128, a long crystal spear pointing right), `fx_icelance_max_8f` (192, bigger with a spinning ring of light), `fx_icelance_trail_1f.png` (64, frost streak on the ground; pad the 64×32 design with transparent pixels to a square 64×64 cell, without stretching).
+- **Thunderstorm (storm):** `fx_storm_cloud_8f` (160, a dark swirling cloud seen from above at an angle), `fx_storm_strike_12f` (256, a vertical bolt from the top of the cell to a ground flash at the bottom centre), `fx_storm_strike_max_12f` (256, violet-white, thicker, with a ground ring).
+- **Max form moment (all classes):** `fx_maxform_pillar_12f` (256, a column of gold light rising round the hero with sparkles), `fx_levelup_ring_12f` (192, a quick ring of light on the ground when any skill levels up).
 - Previews like Part A: each skill Lv 1 / Lv 3 / Max in the game view.
 
 ## หลังได้ภาพ (Claude ทำ)
