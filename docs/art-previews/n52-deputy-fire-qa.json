@@ -1,0 +1,495 @@
+{
+  "task": "N52-FIRE",
+  "stage": "published fire handoff, owner review pending",
+  "reviewer": "support Codex (deputy)",
+  "ownerApproval": "pending",
+  "runtimeIntegration": "not asserted",
+  "pipeline": {
+    "passed": 6,
+    "failed": 0,
+    "sourcePixelsCompared": 1380352
+  },
+  "prior22HashesUnchanged": true,
+  "visualReview": {
+    "opened": [
+      "docs/art-previews/n52-mage-vfx-fire.png",
+      "docs/art-previews/n52-mage-vfx-fire-gameview.png"
+    ],
+    "observations": [
+      "Native atlas shows all four flying frames, all eight normal explosion frames, all ten max explosion frames and four ground-fire loop frames.",
+      "Charge: fire rune under feet and staff-tip orb gathering. Release: white flash and projectile flying right. Impact: normal angular bloom versus max dome, pillar and ground ring. Aftermath: smoke fragments, scorch and low max-form flames.",
+      "Max projectile has a white-gold centre and two long flame wings, with a distinct silhouette.",
+      "Mage remains readable at the same scale through the two four-panel sequences."
+    ],
+    "notGameplayCapture": true
+  },
+  "source": {
+    "path": "art/source/57-mage-skill-vfx.mjs",
+    "sha256": "6e10d043940aa4b50eff4c630a5bf3c75f1594725563b73f83fcdaa642546f4a"
+  },
+  "preview": {
+    "path": "docs/art-previews/n52-mage-vfx-fire.png",
+    "sha256": "f2430532b8db564837b2c10e56363eeaadd32b026ab40c91472c44ee2a5eed2d"
+  },
+  "results": [
+    {
+      "file": "art/incoming/fx_fire_ground_4f.png",
+      "status": "pass",
+      "size": [
+        512,
+        128
+      ],
+      "nativeGrid": [
+        128,
+        128
+      ],
+      "frames": 4,
+      "colors": 7,
+      "palette": [
+        "5a1e1e",
+        "f05a28",
+        "ff9a2e",
+        "2c2533",
+        "4a3f4f",
+        "ffd34d",
+        "b8301e"
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "frameStats": [
+        {
+          "frame": 1,
+          "visible": 3874,
+          "coverage": 0.2365,
+          "colors": 7,
+          "white": 0,
+          "lumaMass": 347657
+        },
+        {
+          "frame": 2,
+          "visible": 3898,
+          "coverage": 0.2379,
+          "colors": 7,
+          "white": 0,
+          "lumaMass": 353345
+        },
+        {
+          "frame": 3,
+          "visible": 3824,
+          "coverage": 0.2334,
+          "colors": 7,
+          "white": 0,
+          "lumaMass": 349526
+        },
+        {
+          "frame": 4,
+          "visible": 3882,
+          "coverage": 0.2369,
+          "colors": 7,
+          "white": 0,
+          "lumaMass": 355871
+        }
+      ],
+      "sha256": "b6c02b857ee1a3d51614a43a0825b8f0979f577d27fe6539ff946f80bc0fb69f",
+      "pipeline": "passed",
+      "fullRgbaEqual": true
+    },
+    {
+      "file": "art/incoming/fx_fire_scorch.png",
+      "status": "pass",
+      "size": [
+        512,
+        512
+      ],
+      "nativeGrid": [
+        128,
+        128
+      ],
+      "frames": 1,
+      "colors": 5,
+      "palette": [
+        "2c2533",
+        "4a3f4f",
+        "b8301e",
+        "5a1e1e",
+        "ff9a2e"
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "frameStats": [
+        {
+          "frame": 1,
+          "visible": 58848,
+          "coverage": 0.2245,
+          "colors": 5,
+          "white": 0,
+          "lumaMass": 3333471
+        }
+      ],
+      "sha256": "2d636b6ae7910ce155b1003f54680d01a5752a993105c76275a87cf5aae21122",
+      "pipeline": "passed",
+      "fullRgbaEqual": true
+    },
+    {
+      "file": "art/incoming/fx_fireball_4f.png",
+      "status": "pass",
+      "size": [
+        384,
+        96
+      ],
+      "nativeGrid": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "colors": 6,
+      "palette": [
+        "5a1e1e",
+        "f05a28",
+        "ff9a2e",
+        "ffd34d",
+        "fff3b0",
+        "ffffff"
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "frameStats": [
+        {
+          "frame": 1,
+          "visible": 2681,
+          "coverage": 0.2909,
+          "colors": 6,
+          "white": 163,
+          "lumaMass": 417023
+        },
+        {
+          "frame": 2,
+          "visible": 2756,
+          "coverage": 0.299,
+          "colors": 6,
+          "white": 163,
+          "lumaMass": 423419
+        },
+        {
+          "frame": 3,
+          "visible": 2895,
+          "coverage": 0.3141,
+          "colors": 6,
+          "white": 163,
+          "lumaMass": 440850
+        },
+        {
+          "frame": 4,
+          "visible": 2628,
+          "coverage": 0.2852,
+          "colors": 6,
+          "white": 163,
+          "lumaMass": 408357
+        }
+      ],
+      "sha256": "06c2a756816f1ff159591633550f2c63520fc0a4213e1df14984080f477eaf98",
+      "pipeline": "passed",
+      "fullRgbaEqual": true
+    },
+    {
+      "file": "art/incoming/fx_fireball_explode_8f.png",
+      "status": "pass",
+      "size": [
+        1536,
+        192
+      ],
+      "nativeGrid": [
+        192,
+        192
+      ],
+      "frames": 8,
+      "colors": 9,
+      "palette": [
+        "5a1e1e",
+        "ffffff",
+        "fff3b0",
+        "f05a28",
+        "ff9a2e",
+        "ffd34d",
+        "2c2533",
+        "4a3f4f",
+        "6b5a66"
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "frameStats": [
+        {
+          "frame": 1,
+          "visible": 746,
+          "coverage": 0.0202,
+          "colors": 3,
+          "white": 361,
+          "lumaMass": 137814
+        },
+        {
+          "frame": 2,
+          "visible": 3353,
+          "coverage": 0.091,
+          "colors": 6,
+          "white": 48,
+          "lumaMass": 498085
+        },
+        {
+          "frame": 3,
+          "visible": 9509,
+          "coverage": 0.2579,
+          "colors": 6,
+          "white": 140,
+          "lumaMass": 1438868
+        },
+        {
+          "frame": 4,
+          "visible": 12864,
+          "coverage": 0.349,
+          "colors": 9,
+          "white": 162,
+          "lumaMass": 1792276
+        },
+        {
+          "frame": 5,
+          "visible": 11362,
+          "coverage": 0.3082,
+          "colors": 8,
+          "white": 0,
+          "lumaMass": 1227443
+        },
+        {
+          "frame": 6,
+          "visible": 7081,
+          "coverage": 0.1921,
+          "colors": 7,
+          "white": 0,
+          "lumaMass": 612847
+        },
+        {
+          "frame": 7,
+          "visible": 3130,
+          "coverage": 0.0849,
+          "colors": 5,
+          "white": 0,
+          "lumaMass": 216867
+        },
+        {
+          "frame": 8,
+          "visible": 562,
+          "coverage": 0.0152,
+          "colors": 5,
+          "white": 0,
+          "lumaMass": 36803
+        }
+      ],
+      "sha256": "0be5792e6181a89262ef079a4511be48e2c6070ac3b7f04020c9782075c84b5d",
+      "pipeline": "passed",
+      "fullRgbaEqual": true
+    },
+    {
+      "file": "art/incoming/fx_fireball_max_4f.png",
+      "status": "pass",
+      "size": [
+        512,
+        128
+      ],
+      "nativeGrid": [
+        128,
+        128
+      ],
+      "frames": 4,
+      "colors": 6,
+      "palette": [
+        "5a1e1e",
+        "f05a28",
+        "ff9a2e",
+        "fff3b0",
+        "ffd34d",
+        "ffffff"
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "frameStats": [
+        {
+          "frame": 1,
+          "visible": 5232,
+          "coverage": 0.3193,
+          "colors": 6,
+          "white": 478,
+          "lumaMass": 851630
+        },
+        {
+          "frame": 2,
+          "visible": 5099,
+          "coverage": 0.3112,
+          "colors": 6,
+          "white": 478,
+          "lumaMass": 833660
+        },
+        {
+          "frame": 3,
+          "visible": 5330,
+          "coverage": 0.3253,
+          "colors": 6,
+          "white": 478,
+          "lumaMass": 864590
+        },
+        {
+          "frame": 4,
+          "visible": 5168,
+          "coverage": 0.3154,
+          "colors": 6,
+          "white": 478,
+          "lumaMass": 842538
+        }
+      ],
+      "sha256": "b817697461f5903b1b0e6b4bdc76f740f4b495d8eadf85c3d9931b9272676e96",
+      "pipeline": "passed",
+      "fullRgbaEqual": true
+    },
+    {
+      "file": "art/incoming/fx_fireball_max_explode_10f.png",
+      "status": "pass",
+      "size": [
+        2560,
+        256
+      ],
+      "nativeGrid": [
+        256,
+        256
+      ],
+      "frames": 10,
+      "colors": 9,
+      "palette": [
+        "5a1e1e",
+        "fff3b0",
+        "ffffff",
+        "f05a28",
+        "ff9a2e",
+        "ffd34d",
+        "2c2533",
+        "4a3f4f",
+        "6b5a66"
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "frameStats": [
+        {
+          "frame": 1,
+          "visible": 1786,
+          "coverage": 0.0273,
+          "colors": 3,
+          "white": 861,
+          "lumaMass": 356500
+        },
+        {
+          "frame": 2,
+          "visible": 6832,
+          "coverage": 0.1042,
+          "colors": 6,
+          "white": 272,
+          "lumaMass": 1189212
+        },
+        {
+          "frame": 3,
+          "visible": 22704,
+          "coverage": 0.3464,
+          "colors": 6,
+          "white": 892,
+          "lumaMass": 3879337
+        },
+        {
+          "frame": 4,
+          "visible": 20174,
+          "coverage": 0.3078,
+          "colors": 9,
+          "white": 155,
+          "lumaMass": 2628366
+        },
+        {
+          "frame": 5,
+          "visible": 19267,
+          "coverage": 0.294,
+          "colors": 9,
+          "white": 152,
+          "lumaMass": 2331075
+        },
+        {
+          "frame": 6,
+          "visible": 14188,
+          "coverage": 0.2165,
+          "colors": 8,
+          "white": 0,
+          "lumaMass": 1458595
+        },
+        {
+          "frame": 7,
+          "visible": 7181,
+          "coverage": 0.1096,
+          "colors": 7,
+          "white": 0,
+          "lumaMass": 608819
+        },
+        {
+          "frame": 8,
+          "visible": 3425,
+          "coverage": 0.0523,
+          "colors": 6,
+          "white": 0,
+          "lumaMass": 239756
+        },
+        {
+          "frame": 9,
+          "visible": 1204,
+          "coverage": 0.0184,
+          "colors": 5,
+          "white": 0,
+          "lumaMass": 80396
+        },
+        {
+          "frame": 10,
+          "visible": 186,
+          "coverage": 0.0028,
+          "colors": 5,
+          "white": 0,
+          "lumaMass": 11374
+        }
+      ],
+      "sha256": "ccd3fc85cb9de1fea69757dedcb084b12d5e6f0ba9f1dac27a89f6591d9579b6",
+      "pipeline": "passed",
+      "fullRgbaEqual": true
+    }
+  ],
+  "reviewedCommit": "b7ddc00",
+  "independentReviewer": {
+    "name": "X4",
+    "verifiedScope": "all 6 fire files and unchanged hashes of prior 22 files",
+    "result": "pass",
+    "all28CanonicalHashesMatch": true,
+    "nativeRgbaPixelsCompared": 1134592,
+    "reviewedSourceSha256": "cec539311cafaf6ca268d239cf382b49ee3eafaa368fabf4a82f0adb2df75a57",
+    "gameViewSha256": "ea068191996c5fd3c46a6bb353e1549f1925cc5d02e1a65e1ab77ef6ce5c244d",
+    "sourceVersionNote": "X4 source snapshot preceded a crystal ground-anchor correction. All 28 canonical image hashes and fire game-view hash match the published handoff."
+  },
+  "gameView": {
+    "path": "docs/art-previews/n52-mage-vfx-fire-gameview.png",
+    "sha256": "ea068191996c5fd3c46a6bb353e1549f1925cc5d02e1a65e1ab77ef6ce5c244d",
+    "size": [
+      1920,
+      1080
+    ]
+  }
+}
