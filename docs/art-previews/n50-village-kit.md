@@ -1,6 +1,6 @@
 # N50 หมู่บ้าน HD — ชุดภาพครบ55/55 PNG
 
-First48เผยแพร่และrootตรวจผ่านแล้ว (ล่าสุดa2dfca9); final7ส่งrootตรวจ. N48concept/gameview/marketเป็นidentityที่เจ้าของผ่านแล้ว แต่ไม่อ้างว่าเจ้าของอนุมัติN50หรือเชื่อมruntimeแล้ว งานนี้ส่งcanonical+nativekit+metadataให้ผู้ประกอบเมืองใช้จริง ภาพrebuildเมืองเป็นnamespace n50-assembled*ที่อีกทีมรับผิดชอบหลังcanonical55เผยแพร่
+Canonical55เผยแพร่และrootตรวจผ่านแล้ว01e8da8; ภาพประกอบเมืองแก้จุดแขวนสายโคมและน้ำใต้archแล้วเผยแพร่e827f14. N48concept/gameview/marketเป็นidentityที่เจ้าของผ่านแล้ว แต่ไม่อ้างว่าเจ้าของอนุมัติN50หรือเชื่อมruntimeแล้ว งานนี้ส่งcanonical+nativekit+metadataให้ผู้ประกอบเมืองใช้จริง ภาพrebuildเมืองจากชิ้นจริงเป็นnamespace n50-assembled*ที่อีกทีมจัดทำและแนบสองกล้องไว้ท้ายkitแล้ว
 
 ตาราง55Bมี55PNGจริง (คิวใช้คำว่าราว56): houseanchor1+frame12+shops11+riverhomes10+small21 ไม่เติมphantomasset. **แหล่งที่มา54builtin rasterguides+1originalscriptasset**: campfire_3fเป็นoriginalnativeสคริปต์ตามข้อยกเว้นที่rootอนุญาต ไม่มีbuiltinguideและไม่อ้าง55builtin. ทุกguideใหม่ต่อrequestedasset/design ไม่crop/pasteconcept ไม่stock ไม่ลอกIPอื่น; generation/source/guideSHA/finisherSHA/actualpalette/anchorsแยกในJSON
 
@@ -8,7 +8,7 @@ First48เผยแพร่และrootตรวจผ่านแล้ว (�
 
 [Nativeatlas1×ครบ55](n50-native-atlas.png) มีWarriorN47approvedตัว92native=46worldข้างบ้านแดงbaselineเดียวกัน ดูnativeAtlasPackingในJSON · [Kitรวม](n50-village-kit.png) · [บ้านแดงคู่Warrior](n50-house-red-scale.png) · [gateFullHD](n50-gate-passage-gameview.png) · [wallH/Vต่อจริง](n50-wall-wrap.png) · [H–riverwall–H](n50-wall-water-wrap.png) · [fountain3poses](n50-fountain-overlay-3poses.png) / [GIF](n50-fountain-overlay.gif) · [fence3×](n50-fence-wrap.png)
 
-FullHDproof1920×1080ใช้worldheight640: native2276×1280ลงsample.84375bilinear (=world×1.6875); N47body92native=>77.625screenpx. ภาพkitเหล่านี้ไม่แทนภาพN48ที่rebuildครบทั้งเมือง Canonicalshadow#000000ทึบแสดงopacity.2ในpreview แสงซ้ายบน/outline1nativepixelเฉดเข้มlocalไม่ใช้blackบนbody
+FullHDproof1920×1080ใช้worldheight640: native2276×1280ลงsample.84375bilinear (=world×1.6875); N47body92native=>77.625screenpx. ภาพnativeproofแยกจากสองภาพประกอบเมืองจริงที่แนบท้ายkit Canonicalshadow#000000ทึบแสดงopacity.2ในpreview แสงซ้ายบน/outline1nativepixelเฉดเข้มlocalไม่ใช้blackบนbody
 
 ## Geometryและanchorsสำหรับประกอบ
 
@@ -98,3 +98,11 @@ check-kitเรียกpixelate55fileตามmanifestและแยกWallVfl
 | prop_town_camp_stall.png | 100×80 | 200×160 ×3 | 26/48 | 403 |
 | prop_town_campfire_3f.png | 32×32 | 192×64 ×1 | 22/24 | 111 |
 | prop_town_rock_group.png | 60×40 | 120×80 ×3 | 22/24 | 30 |
+
+## Final assembled views — แนบท้ายkit
+
+[ลานน้ำพุ1920×1080](n50-village-assembled-gameview.png) และ[ตลาด1920×1080](n50-village-assembled-market.png) เป็นภาพประกอบจากcanonicalจริง55ชิ้นในworldscene ไม่ได้cropconcept. แนบทั้งภาพโดยไม่resizeท้ายn50-village-kit.pngหลังnativekit/proofsเดิม สองกล้องเห็น23และ26uniqueassetsตามลำดับ จึงไม่อ้างว่าเห็นครบ55ในแต่ละภาพ. Worldsceneวางครบ55keyและตรวจcanonicalSHAตรงkitแล้ว รายงานอิสระdocs/art-previews/n50-assembled-view.jsonเก็บเป็นpathเท่านั้น ไม่hashreportJSONเพื่อหลีกเลี่ยงวงhashกับkitJSON
+
+กล้อง1920×1080/worldheight640/native2276×1280/worldscale1.6875/HDscale.84375bilinear; N47body92native=46world=77.625screenpx. เงาblackopacity.2ก่อนy-sortbody. Plazaoriginworld[631,580], market[1211,740]; ทั้งสองworldboundsกว้าง1137.7777778สูง640. Source/compositeสองภาพเผยแพร่e827f14; SHAplaza93439f3600fdbc2ba50471d964b881d362efada3185924b4e7a394300bef41e1 และmarket a15a477cd5230f50e31063780580e9493fd134e703308abda07408e30f362c76
+
+MetadataassembledViewsเก็บpaths/SHAสองPNG/camera/visibleassetkeys/footerRectโดยไม่hashreport. Rebuild4commandsด้านบนใช้PNGประกอบที่เผยแพร่แล้วเป็นread-onlyinputและสร้างmainkitใหม่แบบdeterministic ไม่แก้namespaceassembled/canonical55/runtime. แหล่งที่มาชุดภาพยัง54builtin+1originalscript; รอownerตรวจN50และไม่อ้างruntimecapture/integration
