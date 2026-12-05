@@ -11,6 +11,8 @@
     "typecheck": "tsc --noEmit",
     "art": "node tools/pixelate.mjs",
     "art:registry": "node tools/update-art-registry.mjs",
+    "art:town": "node tools/town-v4.mjs",
+    "check:town": "tsx tools/check-town.ts",
     "server": "tsx server/index.ts",
     "bot": "tsx server/bot.ts"
   },

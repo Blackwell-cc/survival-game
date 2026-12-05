@@ -4,7 +4,7 @@ import type { HubPlayerView } from '../net/hubProtocol';
 import { HUB_SEND_RATE } from '../net/hubProtocol';
 import { fitHeroSprite, heroShadowScale, registerHeroLook } from './heroTextures';
 import { walkTimeScale } from './assets';
-import { HUB_SPEED } from '../sim/hub';
+import { TOWN_SPEED } from '../sim/town';
 import { TEX } from './textures';
 import { textStyle } from './ui';
 
@@ -75,7 +75,7 @@ export class RemotePlayers {
       .setResolution(this.resolution);
     const now = performance.now();
     const snap = { t: now, x: player.x, y: player.y, faceX: player.faceX, moving: player.moving };
-    this.players.set(id, { sprite, shadow, label, idle: look.idle, run: look.run, walkScale: walkTimeScale(classId, HUB_SPEED), labelLift, snaps: [snap], offset: null, heard: now });
+    this.players.set(id, { sprite, shadow, label, idle: look.idle, run: look.run, walkScale: walkTimeScale(classId, TOWN_SPEED), labelLift, snaps: [snap], offset: null, heard: now });
   }
 
   move(id: string, player: HubPlayerView): void {

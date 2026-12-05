@@ -298,7 +298,7 @@ export const HUB_GROUND: readonly GroundShape[] = [
 ];
 
 /** Places the hero can talk to or use. Each one is an NPC, a board or the gate. */
-export type HubSpotId = 'guard' | 'potion' | 'smith' | 'merchant' | 'market' | 'quest' | 'trainer' | 'wardrobe' | 'elder' | 'inn';
+export type HubSpotId = 'guard' | 'potion' | 'smith' | 'merchant' | 'market' | 'quest' | 'trainer' | 'wardrobe' | 'elder' | 'inn' | 'guild';
 
 /** NPC bodies: the hero sheets re-coloured, until NPC art exists (art/prompts/10-hub-village.md). */
 export interface NpcLook {

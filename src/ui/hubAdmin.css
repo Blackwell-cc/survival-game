@@ -7,8 +7,9 @@
   --a-accent: #f4c653;
   --a-good: #6fd17a;
   position: fixed;
+  /* Middle of the left edge: clear of the town HUD's message box and player frame (src/ui/townHud.css). */
   left: calc(8px + env(safe-area-inset-left));
-  bottom: calc(8px + env(safe-area-inset-bottom));
+  top: 42%;
   z-index: 40;
   display: inline-flex;
   align-items: center;

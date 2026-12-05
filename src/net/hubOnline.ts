@@ -3,11 +3,12 @@ import type { Appearance } from '../data/appearance';
 import type { ClassId } from '../data/classes';
 import { RemotePlayers } from '../render/remotePlayers';
 import { OnlineBadge } from '../ui/onlineBadge';
-import { HubNet } from './hubNet';
+import { HubNet, type HubNetStatus } from './hubNet';
 
 /**
  * Everything the hub scene needs for the online village prototype in one object: the connection,
- * the other players on screen and the online tag. The scene creates it, feeds it the hero each frame
+ * the other players on screen and the online state (the town HUD's channel slot when the scene passes `status`,
+ * else the old online tag). The scene creates it, feeds it the hero each frame
  * and destroys it on leaving. Solo play is unchanged when no server answers.
  */
 export interface HubOnlineHero {
@@ -22,15 +23,17 @@ export interface HubOnlineHero {
 export class HubOnline {
   private readonly net: HubNet;
   private readonly others: RemotePlayers;
-  private readonly badge: OnlineBadge;
+  private readonly badge: OnlineBadge | null;
 
-  constructor(scene: Phaser.Scene, hero: HubOnlineHero, depth: { shadow: number; label: number }) {
+  constructor(scene: Phaser.Scene, hero: HubOnlineHero, depth: { shadow: number; label: number }, status?: (status: HubNetStatus, count: number) => void) {
     this.others = new RemotePlayers(scene, depth);
-    this.badge = new OnlineBadge();
+    this.badge = status ? null : new OnlineBadge();
+    const show = status ?? ((s: HubNetStatus, n: number) => this.badge?.set(s, n));
+    show('connecting', 0);
     this.net = new HubNet(
       { ...hero, faceX: hero.faceX < 0 ? -1 : 1 },
       {
-        status: (status, count) => this.badge.set(status, count),
+        status: (s, count) => show(s, count),
         added: (id, player) => this.others.add(id, player),
         moved: (id, player) => this.others.move(id, player),
         removed: (id) => this.others.remove(id),
@@ -52,6 +55,6 @@ export class HubOnline {
   destroy(): void {
     this.net.destroy();
     this.others.destroy();
-    this.badge.destroy();
+    this.badge?.destroy();
   }
 }

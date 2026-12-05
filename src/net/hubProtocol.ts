@@ -1,6 +1,6 @@
 import { cleanAppearance, type Appearance } from '../data/appearance';
 import { isClassId, type ClassId } from '../data/classes';
-import { HUB_H, HUB_W } from '../data/hub';
+import { TOWN_H, TOWN_W } from '../data/town';
 
 /**
  * The online village's shared rules (docs/05-tech.md "หมู่บ้านออนไลน์ (ต้นแบบ)"), used by both the
@@ -64,11 +64,11 @@ export function cleanName(value: unknown): string | null {
 }
 
 export function clampX(x: number): number {
-  return Math.round(Math.min(HUB_W, Math.max(0, x)));
+  return Math.round(Math.min(TOWN_W, Math.max(0, x)));
 }
 
 export function clampY(y: number): number {
-  return Math.round(Math.min(HUB_H, Math.max(0, y)));
+  return Math.round(Math.min(TOWN_H, Math.max(0, y)));
 }
 
 function finite(value: unknown): value is number {

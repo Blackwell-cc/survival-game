@@ -1,6 +1,6 @@
 import { Client, type Room } from '@colyseus/sdk';
 import { DEFAULT_APPEARANCE, type Appearance } from '../src/data/appearance';
-import { HUB_SPAWN } from '../src/data/hub';
+import { TOWN_SCALE, TOWN_SPAWN } from '../src/data/town';
 import { HUB_PORT, HUB_ROOM, HUB_SEND_RATE, type HubJoin } from '../src/net/hubProtocol';
 
 /**
@@ -21,7 +21,9 @@ const SPEED = 120;
 const RETRY = 3000;
 
 function startBot(index: number): void {
-  const centre = index % 2 === 0 ? HUB_SPAWN.forest : HUB_SPAWN.square;
+  // Round the town square (town reference v4), in world units.
+  const [cx, cy] = TOWN_SPAWN.square.at;
+  const centre = { x: cx * TOWN_SCALE, y: (cy + (index % 2) * 30) * TOWN_SCALE };
   const radius = 70 + index * 25;
   const join: HubJoin = {
     name: `Bot${index + 1}`,

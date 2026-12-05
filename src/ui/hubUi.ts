@@ -2,10 +2,13 @@ import { signOut } from '../account';
 import type { Character, LootReport } from '../characters';
 import { characterById, charLevel } from '../characters';
 import { CLASSES } from '../data/classes';
-import { GATE_X, HUB_H, HUB_GROUND, HUB_LAYOUT, HUB_SPOTS, HUB_W, TOWN, type HubSpotId } from '../data/hub';
+import type { HubSpotId } from '../data/hub';
+import { POTION } from '../data/items';
+import { TOWN_EXIT, TOWN_REF_H, TOWN_REF_W, TOWN_SPOTS } from '../data/town';
 import type { ZoneStage } from '../data/zones';
 import { skillDescKey, skillNameKey, type SkillId } from '../data/skills';
 import { onLangChange, t } from '../i18n';
+import type { HubNetStatus } from '../net/hubNet';
 import { skillIconUrl } from '../render/assets';
 import { heroHead, heroRig, heroSheets } from '../render/heroTextures';
 import { gearStats } from '../sim/bag';
@@ -17,19 +20,23 @@ import { bagPanel, lootPanel, merchantPanel, potionPanel, smithPanel, type GearC
 import { fmtCount, pixelIcon } from './gearUi';
 import { ICON } from './icons';
 import { hasTalk, talkDialog } from './talkDialog';
-import { artIcon, kitArt } from './kit';
+import { artIcon } from './kit';
 import { headSquare, heroBust, heroResolution, smoothIfHd } from './preview';
 import { settingsDialog, type SettingsTab } from './settingsDialog';
 import { WorldMapUi, type WorldMapFocus } from './worldMap';
 import './hub.css';
+import './townHud.css';
 
 /**
- * The town HUD (docs/07-ui.md "หน้าจอในเมือง"), an HTML layer over the game:
- * - top left: round portrait cut from the hero's own dressed sheet (so worn hats show), level badge, name,
- *   class, HP and EXP bars, and the power score under it;
- * - top right: coin pill and a round minimap (tap: world map);
- * - bottom centre: the class's skills, locked ones grey with their unlock level (tap: what it does);
- * - bottom right: the 2×4 menu dock; bottom left: the system message box.
+ * The town HUD (docs/07-ui.md "หน้าจอในเมือง", town reference v4 chosen by the owner 2026-12-06), an HTML layer over the
+ * game. Every frame is the reference's own chrome (public/assets/town/ui_*.png from tools/town-v4.mjs); what shows in
+ * the chrome's cut-outs is live:
+ * - top left: the hero's own face, level, name and class, HP and EXP; coins under it;
+ * - top right: notifications / mail / friends (not built yet: they say so), the menu (settings), the town's name, the
+ *   online state in the channel slot, and the minimap of the real town (tap: world map);
+ * - bottom: the message box (General shows system messages; Guild and Party chat are not built yet), the class's eight
+ *   skills with their unlock levels and the carried potions (Q), and the seven-button menu.
+ * The sample values baked into the reference (level 50, Asterion, CH.1, other players' chat) are never shown.
  * Plus the talk prompt, NPC dialogs, the world map and the gear windows. The scene owns the rules.
  */
 
@@ -43,18 +50,8 @@ export interface HubUiHooks {
   click(): void;
   /** Worn gear may have changed (equip, take off, sell): the hero should show it. */
   gearChanged(): void;
-  /**
-   * Mail and gifts waiting for the player (docs/07-ui.md "ปุ่มกลมข้างจอ"). A side button shows only when its count is above
-   * zero and `openInbox` exists: no fake buttons. Neither system exists yet, so the village passes neither.
-   */
-  inbox?(): { mail: number; gift: number };
-  openInbox?(kind: InboxKind): void;
 }
 
-export type InboxKind = 'mail' | 'gift';
-
-/** Minimap scale: world px per minimap px. */
-const MINI = 14;
 /** System messages kept in the box. */
 const LOG_MAX = 40;
 
@@ -71,43 +68,95 @@ const ACTIONS: Record<HubSpotId, Action[]> = {
   wardrobe: [{ key: 'hub.act.wardrobe', soon: true }],
   elder: [],
   inn: [{ key: 'hub.act.rest', soon: true }],
+  guild: [{ key: 'hub.act.guild', soon: true }],
 };
 const SAMPLE_QUESTS = ['hub.quest.slimes', 'hub.quest.king', 'hub.quest.gems'];
 
-/** Codex's NPC portraits (art/prompts/23-npc-portraits.md, N14), shown in the talk box once the file exists. */
-const PORTRAITS: Partial<Record<HubSpotId, string>> = {
-  guard: 'portrait_npc_guard',
-  potion: 'portrait_npc_apothecary',
-  trainer: 'portrait_npc_trainer',
-  smith: 'portrait_npc_blacksmith',
-  wardrobe: 'portrait_npc_stylist',
-  merchant: 'portrait_npc_merchant',
-  elder: 'portrait_npc_elder',
-  inn: 'portrait_npc_innkeeper',
-};
+// ---------------------------------------------------------------- HUD layout (reference pixels)
 
-function npcPortrait(id: HubSpotId): string | null {
-  const file = PORTRAITS[id];
-  return file && __PUBLIC_ASSETS__.includes(`${file}.png`) ? `assets/${file}.png` : null;
+/** [x1, y1, x2, y2] in reference pixels: on the 1536×1024 reference screen, or inside a piece. */
+type Rect = readonly [number, number, number, number];
+type PanelId = 'player' | 'coins' | 'utils' | 'townName' | 'channel' | 'mini' | 'chat' | 'skills' | 'menu';
+interface Place {
+  rect: Rect;
+  /** Which screen edge the piece keeps its reference distance to. */
+  ax: 'left' | 'right' | 'center';
+  ay: 'top' | 'bottom';
 }
 
-/** The menu dock, in order (2 rows of 4). Icons: Codex's N38 file, else a stand-in pixel icon or SVG. */
-type DockId = 'character' | 'bag' | 'skills' | 'worldmap' | 'quests' | 'friends' | 'guild' | 'settings';
-const DOCK: { id: DockId; fallback: string | { file: string }; soon?: true }[] = [
-  { id: 'character', fallback: { file: 'icon_gear_helm_iron' } },
-  { id: 'bag', fallback: ICON.bag },
-  { id: 'skills', fallback: { file: 'icon_gear_spellbook' } },
-  { id: 'worldmap', fallback: ICON.map },
-  { id: 'quests', fallback: ICON.scroll, soon: true },
-  { id: 'friends', fallback: ICON.friends, soon: true },
-  { id: 'guild', fallback: ICON.flag, soon: true },
-  { id: 'settings', fallback: ICON.gear },
+/** Where each piece sits on the reference screen (docs/art-previews/town-reference-v4.json runtimeUiLayers). */
+const WIDE: Record<PanelId, Place> = {
+  player: { rect: [0, 0, 279, 92], ax: 'left', ay: 'top' },
+  coins: { rect: [94, 94, 236, 118], ax: 'left', ay: 'top' },
+  utils: { rect: [1181, 3, 1362, 51], ax: 'right', ay: 'top' },
+  townName: { rect: [1372, 4, 1535, 45], ax: 'right', ay: 'top' },
+  channel: { rect: [1467, 31, 1536, 62], ax: 'right', ay: 'top' },
+  mini: { rect: [1365, 52, 1536, 227], ax: 'right', ay: 'top' },
+  chat: { rect: [6, 860, 375, 1018], ax: 'left', ay: 'bottom' },
+  skills: { rect: [515, 933, 1045, 1018], ax: 'center', ay: 'bottom' },
+  menu: { rect: [1133, 937, 1536, 1020], ax: 'right', ay: 'bottom' },
+};
+/**
+ * Phones held upright (narrower than NARROW_AT): the same pieces on a 560-wide frame. The town name steps aside, the
+ * skill dock stands on the menu dock, and the message box folds to its tabs (tap General to open it).
+ */
+const NARROW_W = 560;
+const NARROW_AT = 760;
+const NARROW: Record<PanelId, Place | null> = {
+  player: { rect: [0, 0, 279, 92], ax: 'left', ay: 'top' },
+  coins: { rect: [94, 94, 236, 118], ax: 'left', ay: 'top' },
+  utils: { rect: [379, 3, 560, 51], ax: 'right', ay: 'top' },
+  townName: null,
+  channel: { rect: [491, 54, 560, 85], ax: 'right', ay: 'top' },
+  mini: { rect: [389, 86, 560, 261], ax: 'right', ay: 'top' },
+  chat: { rect: [6, 686, 375, 844], ax: 'left', ay: 'bottom' },
+  skills: { rect: [15, 848, 545, 933], ax: 'center', ay: 'bottom' },
+  menu: { rect: [78, 937, 481, 1020], ax: 'right', ay: 'bottom' },
+};
+/** The folded message box shows only its tab row. */
+const CHAT_TABS_H = 38;
+
+/** Minimap: reference pixels to minimap pixels, and the round window's centre and radius in the minimap piece. */
+const MINI_K = 0.14;
+const MINI_C: readonly [number, number] = [85.5, 88.5];
+const MINI_R = 73;
+
+type MenuId = 'character' | 'bag' | 'skills' | 'quests' | 'guild' | 'friends' | 'settings';
+/** The menu dock's seven buttons, in the reference's order; `soon` ones are not built yet and say so. */
+const MENU: { id: MenuId; soon?: true }[] = [{ id: 'character' }, { id: 'bag' }, { id: 'skills' }, { id: 'quests', soon: true }, { id: 'guild', soon: true }, { id: 'friends', soon: true }, { id: 'settings' }];
+type UtilId = 'notification' | 'mail' | 'social' | 'menu';
+const UTILS: { id: UtilId; rect: Rect; soon?: true }[] = [
+  { id: 'notification', rect: [0, 1, 46, 48], soon: true },
+  { id: 'mail', rect: [46, 1, 92, 48], soon: true },
+  { id: 'social', rect: [92, 1, 137, 48], soon: true },
+  { id: 'menu', rect: [136, 0, 181, 48] },
+];
+type ChatTab = 'general' | 'guild' | 'party';
+/** The chat tabs: the button, and the patch that covers the reference's baked Thai word with ours. */
+const CHAT_TABS: { id: ChatTab; rect: Rect; label: Rect; soon?: true }[] = [
+  { id: 'general', rect: [8, 2, 98, 36], label: [20, 9, 88, 30] },
+  { id: 'guild', rect: [98, 2, 180, 34], label: [106, 8, 174, 29], soon: true },
+  { id: 'party', rect: [180, 2, 265, 34], label: [188, 8, 258, 29], soon: true },
 ];
 
 type LogKind = 'system' | 'loot' | 'level' | 'tip';
 
-/** A phone held upright, or any small window: the compact layout in hub.css. */
-const isNarrow = () => window.innerWidth < 720;
+const box = ([x1, y1, x2, y2]: Rect) => `left:${x1}px;top:${y1}px;width:${x2 - x1}px;height:${y2 - y1}px`;
+const chrome = (file: string, rect: Rect, className = 'v4-chrome') => h('img', { class: className, src: `assets/town/${file}.png`, alt: '', draggable: 'false', style: box(rect) });
+
+/** Labels on fixed chrome patches: a long name (English "Character", "Dawnbreak Village") shrinks to fit, never cut off. */
+const FIT_LABELS = '.v4-menu-label, .v4-town-name, .v4-tab-label, .v4-channel-text';
+function fitText(el: HTMLElement): void {
+  el.style.fontSize = '';
+  if (!el.clientWidth) return;
+  const style = getComputedStyle(el);
+  const room = el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  // The text's own width (a centred grid cell hides overflow on the left from scrollWidth).
+  const width = range.getBoundingClientRect().width / (el.getBoundingClientRect().width / el.offsetWidth || 1);
+  if (width > room) el.style.fontSize = `${Math.max(8, Math.floor(parseFloat(style.fontSize) * (room / width) * 10) / 10)}px`;
+}
 
 export class HubUi {
   private readonly root: HTMLDivElement;
@@ -118,29 +167,28 @@ export class HubUi {
   private readonly joyBase: HTMLDivElement;
   private readonly joyKnob: HTMLDivElement;
   private readonly miniMap: HTMLCanvasElement;
-  private miniView: HTMLButtonElement | null = null;
   private skillTip: HTMLDivElement | null = null;
   private tipSkill: SkillId | null = null;
   private panel: HTMLElement | null = null;
   private panelKind = '';
   private bannerTimer = 0;
   private toastTimer = 0;
-  private heroAt: [number, number] = [GATE_X, TOWN.bottom];
+  private heroAt: [number, number] = [TOWN_REF_W / 2, TOWN_REF_H / 2];
   private log: { text: string; kind: LogKind }[] = [];
-  private chatOpen = !isNarrow();
-  private dockOpen = false;
-  private miniShown = !isNarrow();
+  private narrow = false;
+  private chatOpen = true;
   private unread = 0;
+  private channel: { status: HubNetStatus; count: number } = { status: 'connecting', count: 0 };
   private readonly stopLang: () => void;
 
-  /** `who` is the character whose bag the village shows and changes. */
+  /** `who` is the character whose bag the town shows and changes. */
   constructor(
     private readonly hooks: HubUiHooks,
     private readonly who: { account: string; characterId: string },
   ) {
-    this.miniMap = h('canvas', { class: 'hud-mini-map', width: Math.round(HUB_W / MINI), height: Math.round(HUB_H / MINI) });
+    this.miniMap = h('canvas', { class: 'v4-mini-map', width: Math.round(TOWN_REF_W * MINI_K * 2), height: Math.round(TOWN_REF_H * MINI_K * 2) });
     drawMinimap(this.miniMap);
-    this.hud = h('div', { class: 'hud' });
+    this.hud = h('div', { class: 'hud v4-hud' });
     this.prompt = h('button', { class: 'hub-prompt hidden', onclick: () => this.hooks.interact() });
     this.bannerEl = h('div', { class: 'hub-banner hidden' });
     this.toastEl = h('div', { class: 'hud-toast hidden', role: 'status' });
@@ -150,8 +198,10 @@ export class HubUi {
     document.body.append(this.root);
     // A tap anywhere else closes the skill description.
     this.root.addEventListener('pointerdown', (e) => {
-      if (this.skillTip && !(e.target as HTMLElement).closest('.hud-skillbar, .hud-skilltip')) this.hideSkillTip();
+      if (this.skillTip && !(e.target as HTMLElement).closest('.v4-skills, .hud-skilltip')) this.hideSkillTip();
     });
+    this.narrow = window.innerWidth < NARROW_AT;
+    this.chatOpen = !this.narrow;
     this.stopLang = onLangChange(() => this.render());
     this.render();
   }
@@ -178,10 +228,13 @@ export class HubUi {
     const c = this.character();
     if (!c) return;
     this.hideSkillTip();
-    this.miniView = null;
-    this.hud.replaceChildren(this.playerFrame(c), this.topRight(c), this.skillBar(c), this.dock(), this.chatBox());
-    this.hud.classList.toggle('dock-open', this.dockOpen);
+    this.hud.replaceChildren(this.playerPanel(c), this.coinsPanel(c), this.utilsPanel(), this.townNamePanel(), this.channelPanel(), this.miniPanel(), this.chatPanel(), this.skillsPanel(c), this.menuPanel());
+    this.layout();
     this.setMinimapHero(...this.heroAt);
+    this.setChannel(this.channel.status, this.channel.count);
+    for (const el of this.hud.querySelectorAll<HTMLElement>(FIT_LABELS)) fitText(el);
+    // Kanit may arrive after the first draw and is wider than the fallback: fit again once it has.
+    document.fonts?.ready.then(() => this.hud.querySelectorAll<HTMLElement>(FIT_LABELS).forEach(fitText));
   }
 
   /** Call after the character's gear, coins or level changed. */
@@ -189,122 +242,303 @@ export class HubUi {
     this.render();
   }
 
-  private playerFrame(c: Character): HTMLElement {
+  /**
+   * Places every piece for the window size: the reference layout scaled evenly (1 at 1536×1024, between 0.5 and 1.6),
+   * each piece keeping its distance to its own screen edge; on narrow phones the stacked layout. Call on resize.
+   */
+  layout(): void {
+    const w = window.innerWidth;
+    const hgt = window.innerHeight;
+    const narrow = w < NARROW_AT;
+    if (narrow !== this.narrow) {
+      this.narrow = narrow;
+      this.chatOpen = !narrow;
+      this.render();
+      return;
+    }
+    const s = narrow ? clamp(w / NARROW_W, 0.5, 1.2) : clamp(Math.min(w / TOWN_REF_W, hgt / TOWN_REF_H), 0.5, 1.6);
+    const frameW = narrow ? NARROW_W : TOWN_REF_W;
+    const places = narrow ? NARROW : WIDE;
+    this.hud.classList.toggle('narrow', narrow);
+    let chatTop = hgt;
+    for (const el of this.hud.querySelectorAll<HTMLElement>('[data-panel]')) {
+      const id = el.dataset.panel as PanelId;
+      const place = places[id];
+      el.classList.toggle('hidden', !place);
+      if (!place) continue;
+      const [x1, y1, , y2] = place.rect;
+      // The folded message box keeps its bottom edge where the open box has it.
+      const top = id === 'chat' && !this.chatOpen ? y2 - CHAT_TABS_H : y1;
+      const left = place.ax === 'left' ? x1 * s : place.ax === 'right' ? w - (frameW - x1) * s : w / 2 + (x1 - frameW / 2) * s;
+      const y = place.ay === 'top' ? top * s : hgt - (TOWN_REF_H - top) * s;
+      el.style.transform = `translate(${left.toFixed(1)}px, ${y.toFixed(1)}px) scale(${s.toFixed(4)})`;
+      if (id === 'chat') chatTop = y;
+    }
+    // The talk prompt stands just above the skill dock (on phones, above the message box).
+    const skillsTop = hgt - (TOWN_REF_H - (places.skills?.rect[1] ?? 933)) * s;
+    const above = narrow ? Math.min(chatTop, skillsTop) : skillsTop;
+    this.root.style.setProperty('--v4-prompt-bottom', `${Math.round(hgt - above + 10)}px`);
+  }
+
+  /** A HUD piece: its own reference-sized box, placed and scaled by layout(). */
+  private piece(id: PanelId, size: Rect, extraClass: string, ...children: (HTMLElement | null)[]): HTMLDivElement {
+    const [x1, y1, x2, y2] = size;
+    return h('div', { class: `v4-panel v4-${id} ${extraClass}`.trim(), 'data-panel': id, style: `width:${x2 - x1}px;height:${y2 - y1}px` }, ...children);
+  }
+
+  private playerPanel(c: Character): HTMLElement {
     const level = charLevel(c);
     const exp = charLevelFromExp(c.exp);
     const stats = totalStats(c.classId, level, gearStats(c.bag, c.classId, level));
-    const ringArt = kitArt('ui_hud_portrait');
-    const bar = (kind: 'hp' | 'exp', icon: HTMLElement, share: number, text: string, label: string) =>
+    const bar = (kind: 'hp' | 'exp', rect: Rect, share: number, text: string, label: string) =>
       h(
         'div',
-        { class: `hud-bar ${kind}`, role: 'meter', 'aria-label': label, 'aria-valuenow': Math.round(share * 100), 'aria-valuemin': 0, 'aria-valuemax': 100 },
-        h('span', { class: 'hud-bar-ico' }, icon),
-        h('span', { class: 'hud-track' }, h('i', { style: `width:${Math.round(Math.min(1, Math.max(0, share)) * 100)}%` }), h('em', {}, text)),
+        { class: `v4-bar ${kind}`, style: box(rect), role: 'meter', 'aria-label': label, 'aria-valuenow': Math.round(share * 100), 'aria-valuemin': 0, 'aria-valuemax': 100, title: `${label} ${text}` },
+        h('i', { style: `width:${Math.round(clamp(share, 0, 1) * 100)}%` }),
+        h('em', {}, text),
       );
-    return h(
-      'div',
-      { class: 'hud-player' },
-      h(
-        'button',
-        { class: 'hud-portrait', 'aria-label': t('hud.menu.character'), onclick: () => this.dockAction('character') },
-        h('span', { class: 'hud-face' }, faceCanvas(c)),
-        ringArt ? h('img', { class: 'hud-ring pixel', src: ringArt, alt: '' }) : null,
-        h('span', { class: 'hud-level', title: t('menu.lv', { n: level }) }, h('small', {}, 'Lv'), String(level)),
-      ),
-      h(
-        'div',
-        { class: 'hud-plate k-dark' },
-        h('div', { class: 'hud-name' }, h('b', {}, c.name), h('span', {}, t(`class.${c.classId}.name`))),
-        bar('hp', artIcon('icon_hud_hp', ICON.heart, 16), 1, `${fmtCount(stats.hp)} / ${fmtCount(stats.hp)}`, t('hud.hp')),
-        bar('exp', artIcon('icon_hud_exp', ICON.star, 16), exp.need ? exp.into / exp.need : 1, exp.need ? `${fmtCount(exp.into)} / ${fmtCount(exp.need)}` : t('menu.char.maxLevel'), t('hud.exp')),
-      ),
-      h('div', { class: 'hud-power', title: t('hud.powerNote') }, artIcon('icon_hud_power', ICON.sword, 18), h('span', {}, t('hud.power')), h('b', {}, fmtCount(powerScore(stats)))),
+    return this.piece(
+      'player',
+      WIDE.player.rect,
+      '',
+      // Live content first, the frame over it (its cut-outs show the content), the portrait ring on top.
+      h('span', { class: 'v4-back', style: box([90, 13, 264, 37]) }),
+      h('div', { class: 'v4-name', style: box([96, 15, 259, 35]) }, h('b', {}, t('hud.levelShort', { n: level })), h('span', {}, c.name), h('small', {}, t(`class.${c.classId}.name`))),
+      bar('hp', [119, 39, 262, 57], 1, `${fmtCount(stats.hp)} / ${fmtCount(stats.hp)}`, t('hud.hp')),
+      bar('exp', [119, 60, 262, 78], exp.need ? exp.into / exp.need : 1, exp.need ? `${fmtCount(exp.into)} / ${fmtCount(exp.need)}` : t('menu.char.maxLevel'), t('hud.exp')),
+      h('button', { class: 'v4-face', style: box([7, 7, 86, 86]), 'aria-label': t('hud.menu.character'), title: t('hud.menu.character'), onclick: () => this.menuAction('character') }, faceCanvas(c)),
+      chrome('ui_player-hud', [0, 0, 279, 92]),
+      chrome('ui_portrait_ring', [-1, -1, 94, 94]),
     );
   }
 
-  private topRight(c: Character): HTMLElement {
-    const frame = kitArt('ui_minimap_frame');
-    this.miniView = h(
-      'button',
-      { class: `hud-mini${this.miniShown ? '' : ' folded'}`, 'aria-label': t('hud.minimap'), title: t('hud.minimap'), onclick: () => this.dockAction('worldmap') },
-      h('span', { class: 'hud-mini-clip' }, this.miniMap, h('span', { class: 'hud-mini-hero' })),
-      frame ? h('img', { class: 'hud-mini-frame pixel', src: frame, alt: '' }) : null,
-    );
-    return h(
-      'div',
-      { class: 'hud-top-right' },
-      h('div', { class: 'hud-pill', title: t('hud.coins') }, pixelIcon('icon_coin', 20), h('b', {}, fmtCount(c.bag.coins))),
-      h(
-        'button',
-        {
-          class: 'hud-round hud-mini-toggle',
-          'aria-label': t('hud.minimap'),
-          'aria-pressed': String(this.miniShown),
-          onclick: () => {
-            this.hooks.click();
-            this.miniShown = !this.miniShown;
-            this.miniView?.classList.toggle('folded', !this.miniShown);
-          },
-        },
-        artIcon('icon_menu_worldmap', ICON.map, 22),
-      ),
-      this.miniView,
-      this.sideButtons(),
+  private coinsPanel(c: Character): HTMLElement {
+    const stats = totalStats(c.classId, charLevel(c), gearStats(c.bag, c.classId, charLevel(c)));
+    return this.piece(
+      'coins',
+      WIDE.coins.rect,
+      '',
+      h('div', { class: 'v4-pill', title: t('hud.coins') }, pixelIcon('icon_coin', 16), h('b', {}, fmtCount(c.bag.coins))),
+      h('div', { class: 'v4-pill power', title: t('hud.powerNote') }, artIcon('icon_hud_power', ICON.sword, 14), h('b', {}, fmtCount(powerScore(stats)))),
     );
   }
 
-  /** Round mail / gift buttons under the minimap, each only while something is waiting behind it. */
-  private sideButtons(): HTMLElement | null {
-    const counts = this.hooks.inbox?.();
-    const open = this.hooks.openInbox;
-    if (!counts || !open) return null;
-    const kinds = (['mail', 'gift'] as const).filter((kind) => counts[kind] > 0);
-    if (kinds.length === 0) return null;
-    return h(
-      'div',
-      { class: 'hud-side' },
-      kinds.map((kind) =>
+  private utilsPanel(): HTMLElement {
+    return this.piece(
+      'utils',
+      WIDE.utils.rect,
+      '',
+      ...UTILS.map((u) =>
         h(
           'button',
           {
-            class: `hud-round hud-side-${kind}`,
-            'aria-label': `${t(`hud.side.${kind}`)} (${counts[kind]})`,
-            title: t(`hud.side.${kind}`),
-            onclick: () => (this.hooks.click(), open(kind)),
+            class: `v4-util${u.soon ? ' soon' : ''}`,
+            style: box(u.rect),
+            'aria-label': t(`hud.util.${u.id}`),
+            'aria-disabled': u.soon ? 'true' : null,
+            title: u.soon ? t('hud.soonMsg', { name: t(`hud.util.${u.id}`) }) : t(`hud.util.${u.id}`),
+            onclick: () => {
+              this.hooks.click();
+              if (u.soon) this.soon(t(`hud.util.${u.id}`));
+              else this.openSettings();
+            },
           },
-          artIcon(`icon_menu_${kind}`, kind === 'mail' ? ICON.scroll : ICON.star, 22),
-          h('span', { class: 'hud-side-count' }, counts[kind] > 99 ? '99+' : String(counts[kind])),
+          h('img', { src: `assets/town/ui_top-${u.id}.png`, alt: '', draggable: 'false' }),
         ),
       ),
     );
   }
 
-  private skillBar(c: Character): HTMLElement {
-    const def = CLASSES[c.classId];
+  private townNamePanel(): HTMLElement {
+    return this.piece('townName', WIDE.townName.rect, '', h('span', { class: 'v4-back', style: box([6, 3, 158, 39]) }), h('div', { class: 'v4-town-name', style: box([12, 5, 152, 37]) }, t('hub.banner.town')), chrome('ui_town-name', [0, 0, 163, 41]));
+  }
+
+  private channelPanel(): HTMLElement {
+    return this.piece(
+      'channel',
+      WIDE.channel.rect,
+      '',
+      h('span', { class: 'v4-back', style: box([6, 3, 56, 28]) }),
+      h('button', { class: 'v4-channel-btn', style: box([2, 2, 67, 29]), onclick: () => (this.hooks.click(), this.toast(this.channelTip())) }, h('span', { class: 'v4-channel-text', style: box([9, 3, 50, 26]) })),
+      chrome('ui_channel', [0, 0, 69, 31]),
+    );
+  }
+
+  /** The online state in the channel slot (src/net/hubOnline.ts); there are no channels yet, so it shows who is here. */
+  setChannel(status: HubNetStatus, count: number): void {
+    this.channel = { status, count };
+    const el = this.hud.querySelector<HTMLElement>('.v4-channel');
+    const text = el?.querySelector<HTMLElement>('.v4-channel-text');
+    if (!el || !text) return;
+    el.dataset.status = status;
+    text.textContent = status === 'online' ? String(count) : status === 'connecting' ? '…' : t('hud.channel.solo');
+    el.title = this.channelTip();
+    fitText(text);
+  }
+
+  private channelTip(): string {
+    const { status, count } = this.channel;
+    if (status === 'online') return `${t('hub.online.count', { n: count })} · ${t('hub.online.tip')}`;
+    if (status === 'connecting') return t('hub.online.connecting');
+    return t('hud.channel.soloTip');
+  }
+
+  private miniPanel(): HTMLElement {
+    const [cx, cy] = MINI_C;
+    return this.piece(
+      'mini',
+      WIDE.mini.rect,
+      '',
+      h(
+        'button',
+        { class: 'v4-mini-btn', style: box([cx - MINI_R, cy - MINI_R, cx + MINI_R, cy + MINI_R]), 'aria-label': t('hud.minimap'), title: t('hud.minimap'), onclick: () => this.menuAction('worldmap') },
+        this.miniMap,
+        h('span', { class: 'v4-mini-hero' }),
+      ),
+      chrome('ui_minimap_ring', [0, 0, 171, 175]),
+    );
+  }
+
+  private chatPanel(): HTMLElement {
+    const list = h('ul', { class: 'v4-chat-list', 'aria-live': 'polite' }, this.log.map((m) => h('li', { class: `k-${m.kind}` }, h('b', {}, `[${t(`hud.log.${m.kind}`)}]`), ' ', m.text)));
+    const tabs = CHAT_TABS.map((tab) => {
+      const [lx1, ly1, lx2, ly2] = tab.label;
+      const [bx, by] = tab.rect;
+      const active = tab.id === 'general';
+      return h(
+        'button',
+        {
+          class: `v4-tab${active ? ' active' : ''}${tab.soon ? ' soon' : ''}`,
+          style: box(tab.rect),
+          'aria-disabled': tab.soon ? 'true' : null,
+          'aria-expanded': active ? String(this.chatOpen) : null,
+          title: tab.soon ? t('hud.chat.soonTab', { name: t(`hud.chat.${tab.id}`) }) : t('hud.chat.generalTip'),
+          onclick: () => {
+            this.hooks.click();
+            if (tab.soon) return this.soon(t(`hud.chat.${tab.id}`));
+            // General opens and folds the box (folding matters on phones).
+            this.chatOpen = !this.chatOpen;
+            if (this.chatOpen) this.unread = 0;
+            this.render();
+          },
+        },
+        h('span', { class: 'v4-tab-label', style: box([lx1 - bx, ly1 - by, lx2 - bx, ly2 - by]) }, t(`hud.chat.${tab.id}`)),
+        active && !this.chatOpen && this.unread > 0 ? h('i', { class: 'v4-dot' }, String(Math.min(this.unread, 9))) : null,
+      );
+    });
+    const panel = this.piece(
+      'chat',
+      WIDE.chat.rect,
+      this.chatOpen ? '' : 'folded',
+      h('div', { class: 'v4-back v4-chat-back', style: box([12, 38, 360, 119]) }, list),
+      h('span', { class: 'v4-back', style: box([40, 119, 350, 147]) }),
+      h('input', { class: 'v4-chat-input', style: box([46, 122, 346, 144]), disabled: true, placeholder: t('hud.chat.placeholder'), 'aria-label': t('hud.chat.placeholder') }),
+      chrome('ui_chat-full', [0, 0, 369, 158]),
+      ...tabs,
+    );
+    if (this.chatOpen) requestAnimationFrame(() => (list.scrollTop = list.scrollHeight));
+    return panel;
+  }
+
+  /** Adds a line to the message box (loot, level up, tips, "coming soon"). */
+  addLog(text: string, kind: LogKind = 'system'): void {
+    this.log.push({ text, kind });
+    if (this.log.length > LOG_MAX) this.log.shift();
+    if (!this.chatOpen) this.unread++;
+    const old = this.hud.querySelector('.v4-chat');
+    if (!old) return;
+    old.replaceWith(this.chatPanel());
+    this.layout();
+  }
+
+  private skillsPanel(c: Character): HTMLElement {
     const level = charLevel(c);
-    const skills = [{ id: def.basic, unlock: 1, basic: true }, ...def.skills.map((s) => ({ ...s, basic: false }))];
-    const lock = () => artIcon('icon_lock', ICON.lock, 16);
-    return h(
-      'div',
-      { class: 'hud-skillbar k-dark', role: 'toolbar', 'aria-label': t('hud.menu.skills') },
-      skills.map((s) => {
+    const slots = CLASSES[c.classId].skills.slice(0, 8);
+    const potions = c.bag.potions;
+    return this.piece(
+      'skills',
+      WIDE.skills.rect,
+      '',
+      h('span', { class: 'v4-back', style: box([26, 56, 428, 78]) }),
+      chrome('ui_skill-dock', [0, 0, 530, 85]),
+      // The carried potions, at the lower right of the Q box (tools/town-v4.mjs mended the box where the sample count was).
+      h('em', { class: 'v4-potion-count', style: box([484, 56, 509, 73]) }, `x${potions}`),
+      ...slots.map((s, i) => {
         const locked = s.unlock > level;
         const name = t(skillNameKey(s.id));
+        const x = 19 + 52 * i;
         return h(
           'button',
           {
-            class: `hud-skill${locked ? ' locked' : ''}${s.basic ? ' basic' : ''}`,
-            'aria-label': locked ? `${name} · ${t('menu.lv', { n: s.unlock })}` : name,
+            class: `v4-slot${locked ? ' locked' : ''}`,
+            style: box([x, 16, x + 42, 77]),
+            'aria-label': locked ? `${name} · ${t('hud.skill.locked', { n: s.unlock })}` : name,
             onclick: (e: Event) => {
               this.hooks.click();
-              this.toggleSkillTip(s.id, s.unlock, s.basic, locked, e.currentTarget as HTMLElement);
+              this.toggleSkillTip(s.id, s.unlock, false, locked, e.currentTarget as HTMLElement);
             },
           },
-          h('img', { src: skillIconUrl(s.id), alt: '', draggable: 'false' }),
-          locked ? h('span', { class: 'hud-skill-lock' }, lock(), h('small', {}, t('menu.lv', { n: s.unlock }))) : null,
+          h('span', { class: 'v4-slot-frame' }, h('img', { src: skillIconUrl(s.id), alt: '', draggable: 'false' }), locked ? h('span', { class: 'v4-slot-lock' }, iconEl(ICON.lock, 14), h('small', {}, t('hud.levelShort', { n: s.unlock }))) : null),
+          h('span', { class: 'v4-slot-key' }, String(i + 1)),
+        );
+      }),
+      h('button', {
+        class: 'v4-potion',
+        style: box([447, 4, 528, 80]),
+        'aria-label': t('hud.potionTip', { n: potions, max: POTION.max }),
+        title: t('hud.potionTip', { n: potions, max: POTION.max }),
+        onclick: () => (this.hooks.click(), this.toast(t('hud.potionTip', { n: potions, max: POTION.max }))),
+      }),
+    );
+  }
+
+  private menuPanel(): HTMLElement {
+    return this.piece(
+      'menu',
+      WIDE.menu.rect,
+      '',
+      chrome('ui_menu-dock', [0, 0, 403, 83]),
+      ...MENU.map((m, i) => {
+        const cx = 32.5 + 57 * i;
+        return h(
+          'button',
+          {
+            class: `v4-menu-btn${m.soon ? ' soon' : ''}`,
+            style: box([cx - 28, 3, cx + 28, 79]),
+            'aria-disabled': m.soon ? 'true' : null,
+            title: m.soon ? t('hud.soonMsg', { name: t(`hud.menu.${m.id}`) }) : t(`hud.menu.${m.id}`),
+            onclick: () => this.menuAction(m.id),
+          },
+          h('span', { class: 'v4-menu-label' }, t(`hud.menu.${m.id}`)),
         );
       }),
     );
+  }
+
+  private menuAction(id: MenuId | 'worldmap'): void {
+    this.hooks.click();
+    const c = this.character();
+    if (!c) return;
+    switch (id) {
+      case 'character':
+        return this.show(this.characterSheet(c), 'character');
+      case 'bag':
+        return this.openBag();
+      case 'skills':
+        return this.show(this.skillsSheet(c), 'skills');
+      case 'worldmap':
+        return this.openWorldMap(c);
+      case 'settings':
+        return this.openSettings();
+      default:
+        this.soon(t(`hud.menu.${id}`));
+    }
+  }
+
+  /** A feature that is not built yet: say so (toast and message box) instead of opening anything fake. */
+  private soon(name: string): void {
+    this.toast(t('hud.soonMsg', { name }));
+    this.addLog(t('hud.soonMsg', { name }), 'system');
   }
 
   private toggleSkillTip(id: SkillId, unlock: number, basic: boolean, locked: boolean, anchor: HTMLElement): void {
@@ -334,98 +568,6 @@ export class HubUi {
     this.tipSkill = null;
   }
 
-  private dock(): HTMLElement {
-    const grid = h(
-      'div',
-      { class: 'hud-dock-grid' },
-      DOCK.map((d) =>
-        h(
-          'button',
-          { class: `hud-dock-btn d-${d.id}${d.soon ? ' soon' : ''}`, onclick: () => this.dockAction(d.id) },
-          h('span', { class: 'hud-dock-ico' }, artIcon(`icon_menu_${d.id}`, d.fallback, 32)),
-          h('span', { class: 'hud-dock-label' }, t(`hud.menu.${d.id}`)),
-          d.soon ? h('span', { class: 'hud-soon' }, t('hub.soon')) : null,
-        ),
-      ),
-    );
-    const toggle = h(
-      'button',
-      {
-        class: 'hud-round hud-dock-toggle',
-        'aria-label': t('hud.menu'),
-        'aria-expanded': String(this.dockOpen),
-        onclick: () => {
-          this.hooks.click();
-          this.dockOpen = !this.dockOpen;
-          this.hud.classList.toggle('dock-open', this.dockOpen);
-          toggle.setAttribute('aria-expanded', String(this.dockOpen));
-        },
-      },
-      iconEl(ICON.menu, 24),
-    );
-    return h('nav', { class: 'hud-dock', 'aria-label': t('hud.menu') }, toggle, grid);
-  }
-
-  private dockAction(id: DockId): void {
-    this.hooks.click();
-    this.dockOpen = false;
-    this.hud.classList.remove('dock-open');
-    const c = this.character();
-    if (!c) return;
-    switch (id) {
-      case 'character':
-        return this.show(this.characterSheet(c), 'character');
-      case 'bag':
-        return this.openBag();
-      case 'skills':
-        return this.show(this.skillsSheet(c), 'skills');
-      case 'worldmap':
-        return this.openWorldMap(c);
-      case 'settings':
-        return this.openSettings();
-      default:
-        this.toast(t('hud.soonMsg', { name: t(`hud.menu.${id}`) }));
-        this.addLog(t('hud.soonMsg', { name: t(`hud.menu.${id}`) }), 'system');
-    }
-  }
-
-  private chatBox(): HTMLElement {
-    const list = h('ul', { class: 'hud-chat-list', 'aria-live': 'polite' }, this.log.map((m) => h('li', { class: `k-${m.kind}` }, h('b', {}, t(`hud.log.${m.kind}`)), m.text)));
-    const box = h(
-      'section',
-      { class: `hud-chat k-dark${this.chatOpen ? '' : ' closed'}`, 'aria-label': t('hud.chat') },
-      h(
-        'button',
-        {
-          class: 'hud-chat-head',
-          'aria-expanded': String(this.chatOpen),
-          onclick: () => {
-            this.hooks.click();
-            this.chatOpen = !this.chatOpen;
-            if (this.chatOpen) this.unread = 0;
-            this.render();
-          },
-        },
-        artIcon('icon_menu_chat', ICON.chat, 18),
-        h('span', {}, t('hud.chat')),
-        !this.chatOpen && this.unread > 0 ? h('i', { class: 'hud-dot' }, String(Math.min(this.unread, 9))) : null,
-        h('span', { class: 'hud-chat-chev' }, iconEl(ICON.chevron, 16)),
-      ),
-      list,
-    );
-    requestAnimationFrame(() => (list.scrollTop = list.scrollHeight));
-    return box;
-  }
-
-  /** Adds a line to the system message box (loot, level up, tips, "coming soon"). */
-  addLog(text: string, kind: LogKind = 'system'): void {
-    this.log.push({ text, kind });
-    if (this.log.length > LOG_MAX) this.log.shift();
-    if (!this.chatOpen) this.unread++;
-    const list = this.hud.querySelector('.hud-chat');
-    if (list) list.replaceWith(this.chatBox());
-  }
-
   private toast(text: string): void {
     this.toastEl.textContent = text;
     this.toastEl.classList.remove('hidden');
@@ -435,7 +577,7 @@ export class HubUi {
     this.toastTimer = window.setTimeout(() => this.toastEl.classList.add('hidden'), 2200);
   }
 
-  // ---------------------------------------------------------------- windows from the dock
+  // ---------------------------------------------------------------- windows from the menu
 
   private characterSheet(c: Character): HTMLElement {
     const level = charLevel(c);
@@ -556,14 +698,10 @@ export class HubUi {
     this.bannerTimer = window.setTimeout(() => this.bannerEl.classList.add('out'), 3200);
   }
 
-  /** Keeps the hero in the middle of the round minimap. */
+  /** Keeps the hero (reference pixels) in the middle of the round minimap. */
   setMinimapHero(x: number, y: number): void {
     this.heroAt = [x, y];
-    if (!this.miniView) return;
-    const clip = this.miniView.firstElementChild as HTMLElement | null;
-    const size = clip?.clientWidth ?? 0;
-    if (!size) return;
-    this.miniMap.style.transform = `translate(${(size / 2 - x / MINI).toFixed(1)}px, ${(size / 2 - y / MINI).toFixed(1)}px)`;
+    this.miniMap.style.transform = `translate(${(MINI_R - x * MINI_K).toFixed(1)}px, ${(MINI_R - y * MINI_K).toFixed(1)}px)`;
   }
 
   drawJoystick(active: boolean, ox: number, oy: number, x: number, y: number, radius: number): void {
@@ -580,8 +718,8 @@ export class HubUi {
 
   // ---------------------------------------------------------------- NPC dialogs and gear windows
 
-  /** Opens the dialog of a shopkeeper, board or townsperson. */
-  openSpot(id: HubSpotId, character: Character): void {
+  /** Opens the dialog of a shopkeeper, board or townsperson; `portrait` is the keeper's head (town NPC sheet). */
+  openSpot(id: HubSpotId, character: Character, portrait: string | null): void {
     const actions = ACTIONS[id].map((action) => {
       if (action.soon) {
         return h('button', { class: 'hub-btn', disabled: true }, t(action.key), h('span', { class: 'hub-soon' }, t('hub.soon')));
@@ -601,7 +739,6 @@ export class HubUi {
         t(action.key),
       );
     });
-    const portrait = npcPortrait(id);
     // People talk (greeting → topics → what you learned → End talk); the quest and market boards are plain notices.
     if (hasTalk(id)) {
       this.show(
@@ -729,6 +866,10 @@ export class HubUi {
   }
 }
 
+function clamp(v: number, lo: number, hi: number): number {
+  return Math.min(hi, Math.max(lo, v));
+}
+
 /**
  * The hero's head cut from the dressed idle sheet (the same cache the scene draws): a 30×30 game-pixel square on the
  * 64 px sheets, the measured head with its hat on HERO5. The canvas keeps every sheet pixel; CSS sets the shown size.
@@ -758,58 +899,38 @@ function faceCanvas(c: Character): HTMLCanvasElement {
   return canvas;
 }
 
-/** The village from above, small: forest, town, roads, walls, buildings and places to visit. */
+/** The real town from above, small (the city plate the scene draws), with the keepers and the way out over the bridge. */
 function drawMinimap(canvas: HTMLCanvasElement): void {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const s = 1 / MINI;
-  ctx.fillStyle = '#2f5a2a';
+  const k = canvas.width / TOWN_REF_W;
+  ctx.fillStyle = '#2c4a2a';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = '#5c9a48';
-  ctx.fillRect(TOWN.left * s, TOWN.top * s, (TOWN.right - TOWN.left) * s, (TOWN.bottom - TOWN.top) * s);
-  for (const shape of HUB_GROUND) {
-    ctx.fillStyle = shape.mat === 'cobble' ? '#d8cfbf' : '#b89464';
-    ctx.strokeStyle = ctx.fillStyle;
-    if ('line' in shape) {
-      ctx.lineWidth = Math.max(2, shape.width * s);
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
+  const plate = new Image();
+  plate.onload = () => {
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(plate, 0, 0, canvas.width, canvas.height);
+    for (const spot of TOWN_SPOTS) {
+      ctx.fillStyle = spot.sheet ? '#ffd166' : '#fff6dc';
+      ctx.strokeStyle = '#2a1a10';
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      shape.line.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x * s, y * s) : ctx.lineTo(x * s, y * s)));
-      ctx.stroke();
-    } else if ('circle' in shape) {
-      ctx.beginPath();
-      ctx.arc(shape.circle[0] * s, shape.circle[1] * s, shape.r * s, 0, Math.PI * 2);
+      ctx.arc(spot.at[0] * k, (spot.at[1] - 10) * k, 5, 0, Math.PI * 2);
       ctx.fill();
-    } else {
-      ctx.fillRect(shape.rect[0] * s, shape.rect[1] * s, shape.rect[2] * s, shape.rect[3] * s);
+      ctx.stroke();
     }
-  }
-  ctx.strokeStyle = '#6b4426';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(TOWN.left * s, TOWN.top * s, (TOWN.right - TOWN.left) * s, (TOWN.bottom - TOWN.top) * s);
-  // gate gaps
-  ctx.fillStyle = '#d8cfbf';
-  for (const y of [TOWN.top, TOWN.bottom]) ctx.fillRect((GATE_X - 50) * s, y * s - 2, 100 * s, 4);
-  const BUILDINGS: Record<string, string> = { house: '#b8543c', houseBlue: '#3f66a6', inn: '#3f7d44', potionShop: '#7d4aa6', smithy: '#4e5062', guildHall: '#3f66a6', wardrobeTent: '#e07aa8', stallRed: '#c23a3a', stallBlue: '#3f78c8', stallGreen: '#4a9a4a', fountain: '#4aa0d8' };
-  for (const piece of HUB_LAYOUT) {
-    const color = BUILDINGS[piece.kind];
-    if (!color) continue;
-    const w = piece.kind === 'guildHall' ? 240 : piece.kind.startsWith('stall') ? 100 : piece.kind === 'fountain' ? 170 : 140;
-    ctx.fillStyle = color;
-    ctx.fillRect((piece.x - w / 2) * s, (piece.y - 80) * s, w * s, 80 * s);
-  }
-  for (const spot of HUB_SPOTS) {
-    ctx.fillStyle = spot.id === 'guard' ? '#ffd166' : '#fff6dc';
+    // The way out: an arrow down the bridge.
+    const ex = ((TOWN_EXIT.x1 + TOWN_EXIT.x2) / 2) * k;
+    const ey = (TOWN_EXIT.y1 - 30) * k;
+    ctx.fillStyle = '#ffd166';
     ctx.beginPath();
-    ctx.arc(spot.x * s, spot.y * s, 2.5, 0, Math.PI * 2);
+    ctx.moveTo(ex, ey + 14);
+    ctx.lineTo(ex - 11, ey);
+    ctx.lineTo(ex + 11, ey);
+    ctx.closePath();
     ctx.fill();
-  }
-  // the adventure gate
-  ctx.fillStyle = '#ffd166';
-  ctx.beginPath();
-  ctx.moveTo(GATE_X * s, TOWN.top * s - 8);
-  ctx.lineTo(GATE_X * s - 6, TOWN.top * s + 1);
-  ctx.lineTo(GATE_X * s + 6, TOWN.top * s + 1);
-  ctx.fill();
+    ctx.stroke();
+  };
+  plate.src = 'assets/town/town_city.png';
 }
