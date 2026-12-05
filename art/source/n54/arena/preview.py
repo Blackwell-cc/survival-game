@@ -33,8 +33,8 @@ def put(canvas,im,ground,origin,scale,role,opacity=1):
  if opacity!=1:im=im.copy();im.putalpha(im.getchannel('A').point(lambda a:round(a*opacity)))
  out=im.resize((max(1,round(im.width*scale)),max(1,round(im.height*scale))),Image.Resampling.BILINEAR)
  pos=[round(ground[0]-origin[0]*scale),round(ground[1]-origin[1]*scale)]
- assert pos[0]>=0 and pos[1]>=0 and pos[0]+out.width<=1920 and pos[1]+out.height<=1080,(role,pos,out.size)
- canvas.alpha_composite(out,tuple(pos));return {'role':role,'groundScreen':ground,'groundWorld':[v/WORLD for v in ground],'sourceOrigin':origin,'sourceToScreen':scale,'rasterTopLeft':pos,'rasterSize':list(out.size),'sampling':'BILINEAR; authored source bytes unchanged'}
+ box=out.getbbox();assert box and pos[0]+box[0]>=0 and pos[1]+box[1]>=0 and pos[0]+box[2]<=1920 and pos[1]+box[3]<=1080,(role,pos,out.size,box)
+ canvas.alpha_composite(out,tuple(pos));return {'role':role,'groundScreen':ground,'groundWorld':[v/WORLD for v in ground],'sourceOrigin':origin,'sourceToScreen':scale,'rasterTopLeft':pos,'rasterSize':list(out.size),'visibleScreenBounds':[pos[0]+box[0],pos[1]+box[1],pos[0]+box[2],pos[1]+box[3]],'transparentCanvasOverhangOnly':pos[0]<0 or pos[1]<0 or pos[0]+out.width>1920 or pos[1]+out.height>1080,'sampling':'BILINEAR; authored source bytes unchanged'}
 def fx(canvas,key,point,phase,opacity=1):
  d=FX['layers'][key];im=picture(d['output'],'authored legendary FX '+key);c=d['cell'];im=im.crop((phase*c,0,(phase+1)*c,c));p=d['placement'];return put(canvas,im,[point[0]+p[0]*HD,point[1]+p[1]*HD],d['origin'],HD,key,opacity)
 
