@@ -1,4 +1,6 @@
 import Phaser from 'phaser';
+import { Paint, toSheet, toTexture } from './paint';
+import { DEFEND_CELL, DEFEND_CORE, ESCORT_GOAL, GOAL_SIZE, makeObjectiveArt } from './objectiveArt';
 import { makePixelTexture } from './pixelTexture';
 
 /**
@@ -27,11 +29,17 @@ export const ZONE_SHEETS: readonly ZoneSheet[] = [
   // The Wolf Alpha (art/prompts/24-boss-wolf-alpha.md, N15): running and howling sheets, 160 px cells. Until Codex's files land, makeWolfAlphaArt draws stand-ins from the wolf.
   { key: 'boss_wolf_alpha_move_2f', cell: 160, frames: 2 },
   { key: 'boss_wolf_alpha_howl_2f', cell: 160, frames: 2 },
+  // What a defend stage protects: 3 frames of 128 px (intact, damaged, almost broken; feet row 122). Stand-ins: src/render/objectiveArt.ts.
+  { key: DEFEND_CORE.meadow, cell: DEFEND_CELL, frames: 3 },
+  { key: DEFEND_CORE.mushroom, cell: DEFEND_CELL, frames: 3 },
 ];
 
-
-/** Single images: key and canvas size. */
-export const ZONE_PROPS = [{ key: 'prop_caravan_wagon_broken', w: 96, h: 96 }] as const;
+/** Single images: key and canvas size. The escort goals are 192 px (feet row 186); stand-ins in src/render/objectiveArt.ts. */
+export const ZONE_PROPS = [
+  { key: 'prop_caravan_wagon_broken', w: 96, h: 96 },
+  { key: ESCORT_GOAL.meadow, w: GOAL_SIZE, h: GOAL_SIZE },
+  { key: ESCORT_GOAL.mushroom, w: GOAL_SIZE, h: GOAL_SIZE },
+] as const;
 
 export const ZONE_TEX = { wagon: 'prop_caravan_wagon_move_2f', wagonBroken: 'prop_caravan_wagon_broken', iconBandit: 'tex-icon-bandit', flag: 'tex-zone-flag' } as const;
 
@@ -47,83 +55,6 @@ export function loadZoneArt(scene: Phaser.Scene, present: ReadonlySet<string>): 
   for (const prop of ZONE_PROPS) {
     if (present.has(`${prop.key}.png`)) scene.load.image(prop.key, `assets/${prop.key}.png`);
   }
-}
-
-// ---------------------------------------------------------------- a tiny painter
-
-class Paint {
-  readonly canvas: HTMLCanvasElement;
-  readonly ctx: CanvasRenderingContext2D;
-
-  constructor(readonly w: number, readonly h: number) {
-    this.canvas = document.createElement('canvas');
-    this.canvas.width = w;
-    this.canvas.height = h;
-    this.ctx = this.canvas.getContext('2d') as CanvasRenderingContext2D;
-  }
-
-  rect(x: number, y: number, w: number, h: number, color: string): this {
-    this.ctx.fillStyle = color;
-    this.ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
-    return this;
-  }
-
-  ellipse(cx: number, cy: number, rx: number, ry: number, color: string): this {
-    this.ctx.fillStyle = color;
-    for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++) {
-      for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) {
-        const u = (x + 0.5 - cx) / rx;
-        const v = (y + 0.5 - cy) / ry;
-        if (u * u + v * v <= 1) this.ctx.fillRect(x, y, 1, 1);
-      }
-    }
-    return this;
-  }
-
-  line(x0: number, y0: number, x1: number, y1: number, color: string, width = 1): this {
-    this.ctx.fillStyle = color;
-    const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1);
-    for (let i = 0; i <= n; i++) this.ctx.fillRect(Math.round(x0 + ((x1 - x0) * i) / n), Math.round(y0 + ((y1 - y0) * i) / n), width, width);
-    return this;
-  }
-
-  /** A 1 px dark ring round everything painted. */
-  outline(): this {
-    const { w, h } = this;
-    const image = this.ctx.getImageData(0, 0, w, h);
-    const src = image.data;
-    const out = new Uint8ClampedArray(src);
-    const solid = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < h && src[(y * w + x) * 4 + 3] > 200;
-    const [r, g, b] = [0x1c, 0x12, 0x26];
-    for (let y = 0; y < h; y++) {
-      for (let x = 0; x < w; x++) {
-        if (solid(x, y) || !(solid(x - 1, y) || solid(x + 1, y) || solid(x, y - 1) || solid(x, y + 1))) continue;
-        const i = (y * w + x) * 4;
-        out[i] = r;
-        out[i + 1] = g;
-        out[i + 2] = b;
-        out[i + 3] = 255;
-      }
-    }
-    this.ctx.putImageData(new ImageData(out, w, h), 0, 0);
-    return this;
-  }
-}
-
-function toSheet(scene: Phaser.Scene, key: string, cell: number, frames: Paint[]): void {
-  const texture = scene.textures.createCanvas(key, cell * frames.length, cell);
-  if (!texture) return;
-  const ctx = texture.getContext();
-  frames.forEach((paint, i) => ctx.drawImage(paint.canvas, i * cell, 0));
-  texture.refresh();
-  frames.forEach((_, i) => texture.add(i, 0, i * cell, 0, cell, cell));
-}
-
-function toTexture(scene: Phaser.Scene, key: string, paint: Paint): void {
-  const texture = scene.textures.createCanvas(key, paint.w, paint.h);
-  if (!texture) return;
-  texture.getContext().drawImage(paint.canvas, 0, 0);
-  texture.refresh();
 }
 
 // ---------------------------------------------------------------- the stand-ins
@@ -252,6 +183,7 @@ export function makeZoneArt(scene: Phaser.Scene): void {
   if (!textures.exists('mon_bandit_archer_move_2f')) toSheet(scene, 'mon_bandit_archer_move_2f', 64, [paintBandit(0), paintBandit(1)]);
   if (!textures.exists(ZONE_TEX.wagon)) toSheet(scene, ZONE_TEX.wagon, WAGON_CELL, [paintWagon(0), paintWagon(1)]);
   if (!textures.exists(ZONE_TEX.wagonBroken)) toTexture(scene, ZONE_TEX.wagonBroken, paintWagon(0, true));
+  makeObjectiveArt(scene);
   makePixelTexture(scene, ZONE_TEX.iconBandit, BANDIT_ICON, { o: '#2a1810', b: '#7a5232', a: '#e8c49a', e: '#2a1a24', g: '#4c9a4a' });
   makePixelTexture(scene, ZONE_TEX.flag, FLAG, { o: '#4a2a14', r: '#e0524a' });
 }
