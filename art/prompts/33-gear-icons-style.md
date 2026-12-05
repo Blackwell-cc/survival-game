@@ -2,15 +2,19 @@
 
 > แคตตาล็อกของ 144 ชิ้นอยู่ใน `docs/06-items-economy.md` หัวข้อ "ชุดเซตและแคตตาล็อกของ" (30 เซต) · ไอคอนใหม่ 114 ชิ้น + วาดใหม่ทับไอคอนเดิม 30 ชิ้นให้เป็นสไตล์เดียวกัน · แบ่งเป็น 12 ชุดงาน (ไฟล์ `34`–`45`) · ไฟล์นี้คือกติกาที่ใช้เหมือนกันทุกชุด ส่วนไฟล์ของแต่ละชุดมีแค่รายการของ
 >
-> **ยังห้ามเริ่มชุดไหนจนกว่าแถวของชุดนั้นในคิว `coord/codex-queue.md` เป็น "พร้อม"** · ทุกชุดรอเจ้าของอนุมัติภาพทดสอบสไตล์ N19 (`docs/art-previews/n19-item-style-test.png`) ก่อน
+> **เจ้าของอนุมัติสไตล์ N19 แล้ว 2026-12-05 ("ผ่าน ผลิตเลย")** · ทำตามลำดับแถวในคิว `coord/codex-queue.md` เฉพาะแถวที่สถานะ "พร้อม" · ไอคอนวัตถุดิบและของดรอปอยู่ใน `art/prompts/46-material-drop-icons.md` (N36) ใช้กติกาในไฟล์นี้เหมือนกัน
 
-## Owner's N19 verdict
-**Waiting for the owner.** Claude fills this section in (what to keep, what to change) and sets the batches to พร้อม after the owner answers. If this line still says "waiting", don't start.
+## Owner's N19 verdict (2026-12-05)
+The owner approved the N19 style test as it is, word for word "ผ่าน ผลิตเลย" ("approved, start production").
+- **Style anchor for every batch:** `docs/art-previews/n19-item-style-test.png` (the look) and `docs/art-previews/n19-item-style-test.json` (the real palettes, outline `#1c1725` with inner shadow `#33283f`, sparkle positions, colour counts). Match its outline, shading, level of detail and how full the 32 px frame is. The 8 drafts are in `art/style-test/n19/`.
+- **Common and good pieces:** as plain and clean as the N19 common sword, armour and jelly.
+- **Rare and up: a little flashier than N19.** On epic and legendary pieces push the glow and the accent colour a step further than the N19 epic sword, epic ring and legendary staff: brighter glowing part, a clearer 1 px halo, a more saturated accent. Keep it moderate (the owner approved N19 as it is): same sparkle counts as the ladder below, no glow that hides the object's shape, everything still inside rows and columns 2–29. Rare pieces stay without particles; just make their gold and gem read crisply.
+- The approval is the style standard. It does not swap the test files into the game by itself: rows marked "N19" below start from that draft (same design and colours) and finish it to the row's spec, saved under the canonical name.
 
 ## Where the style comes from
 1. `docs/01-art-bible.md`, section "ไอคอนไอเทม (สไตล์ใหม่ 2026-12-05)": the owner's rule. It replaces rule 4 of `art/prompts/08-gear-icons.md` and the catalog's older line "สไตล์ภาพทุกชิ้นตาม 08-gear-icons.md ... ไม่ย้อมสีตามความหายาก": icons now do get fancier with rarity.
-2. The approved N19 preview: match its outline, shading and level of detail.
-3. This file. Everything is written in words, so the work does not need the owner's reference pictures. If the owner attaches them, use them only to judge detail and "expensive" feel: never trace or copy a shape, never commit or push them.
+2. The approved N19 preview and its JSON palette notes (above).
+3. This file. **The owner attaches 6 style reference images in the chat; use them only as style inspiration, never copy shapes.** They are other people's art: judge detail, shading and the "expensive" feel from them, never trace a shape, never take names or designs from the other game's class-costume ad, never commit or push them. Everything you need is also written here in words, so the work does not depend on the pictures.
 
 ## The style in words
 - **Outline:** a 1 px outer outline in one near-black cool dark (about `#1c1725`, not pure black), the same on every icon. On the bottom-right (shadow) side, a second dark tone just inside the outline so the edge reads bold.
@@ -45,9 +49,9 @@ Class colours are each set's second colour: Warrior iron/red · Mage blue/purple
 Some items also have an in-hand or on-head picture from N21 (`art/incoming/wpn_<look>.png`, `hat_<look>.png`, `off_<look>.png`). The batch tables name it in the "On hero" column. The player sees both, so **the icon is a close-up of the same object: same shape, same main colours, same gem colour.** Use the catalog text for details the N21 picture doesn't show (trim, set mark). Where the two disagree, the row says so; follow the N21 picture unless Claude's note in "Owner's N19 verdict" says otherwise. If the N21 file isn't drawn yet, draw the icon from the catalog text and list it in the preview `.md`.
 
 ## Redrawing a current icon
-"Redraw" in the "Now" column means `public/assets/<file>` already exists in the older flat style. Draw it again in the new style **under the same filename** in `art/incoming/` (it replaces the old raw file; Git keeps the old one). Keep the same object so players recognise it. The preview shows old → new side by side. Don't keep the old version under a second name.
+"Redraw" in the "Now" column means `public/assets/<file>` already exists in the older flat style. Draw it again in the new style **under the same filename** in `art/incoming/`: the redo replaces the canonical file (Git keeps the old one). Keep the same object so players recognise it. The preview shows old → new side by side. Don't keep the old version under a second name. The redrawn icons sit inside their set's batch on purpose, so each set is drawn as one family.
 
-An "N19" note means the style test drew this item. If the owner approved that test icon, Claude marks the row "skip" before the batch goes พร้อม and promotes the test file itself.
+An "N19" note means the style test already drew this item. Start from that draft in `art/style-test/n19/` (same design and colours), add what the row asks for (the set mark, the rarity look), and save it under the row's filename in `art/incoming/`. Leave the draft itself where it is.
 
 ## Pose by slot
 - **Weapons (right hand, one- or two-handed):** diagonal at 45°, blade or head toward the top-right, grip toward the bottom-left. Two-handed weapons (greatswords, battle axes, long staffs, bows, hammers) run corner to corner inside the margin.

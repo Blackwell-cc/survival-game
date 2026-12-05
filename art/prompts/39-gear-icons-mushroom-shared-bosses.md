@@ -1,9 +1,16 @@
 # ไอคอนของสวมใส่ ป่าเห็ด · ทุกคลาส + ของบอสและของเดี่ยว 6 ชิ้น · 16 ชิ้น (สำหรับ Codex · งาน N29)
 
-> ชุดงาน N29 จาก 12 ชุดของแคตตาล็อก `docs/06-items-economy.md` ("ชุดเซตและแคตตาล็อกของ") · ใหม่ 12 ชิ้น · วาดใหม่ทับไฟล์เดิม 4 ชิ้น · **ยังห้ามเริ่มจนแถว N29 ในคิวเป็น "พร้อม"** (รอเจ้าของอนุมัติสไตล์ N19)
+> ชุดงาน N29 จาก 12 ชุดของแคตตาล็อก `docs/06-items-economy.md` ("ชุดเซตและแคตตาล็อกของ") · ใหม่ 12 ชิ้น · วาดใหม่ทับไฟล์เดิม 4 ชิ้น · **เจ้าของอนุมัติสไตล์ N19 แล้ว 2026-12-05** · เริ่มเมื่อแถว N29 ในคิวเป็น "พร้อม" และทำตามลำดับแถวในคิว
 
 ## Mushroom Forest · all classes, plus six boss and stage pieces
 **Read `art/prompts/33-gear-icons-style.md` first.** Style, rarity ladder, poses, technical rules, the preview layout and the steps are there and are the same for every batch; this file only lists the items. Each description below is the catalog text: shape and colours, then the set mark after "set:".
+
+## Style (approved N19 anchor)
+- **Style anchor:** the owner approved the N19 style test on 2026-12-05. Match `docs/art-previews/n19-item-style-test.png` and its palette notes `docs/art-previews/n19-item-style-test.json` (the drafts are in `art/style-test/n19/`).
+- **The owner attaches 6 style reference images in the chat; use them only as style inspiration, never copy shapes.** Never trace them, never commit or push them, and take no names or designs from the class-costume ad of another game.
+- **The style in words:** a 1 px cool near-black outline (`#1c1725`) with a second dark tone inside it on the bottom-right; 3–4 tones per material lit from the top-left; a bright 1 px specular line on metal; gems dark → mid → bright with a white shine pixel; saturated accents (ruby, sapphire, violet, emerald, gold) on slightly muted materials; chunky shapes that read at 32 px; weapons at 45° with the head to the top-right. Common pieces stay plain (no gem, glow or sparkle); the ladder in prompt 33 adds gold and a gem at rare, a glowing part and 2–4 sparkles at epic, a full glow, a wrapped effect and 5–8 sparkles at legendary.
+- **Special items (rare and up) a little flashier than N19:** on epic and legendary pieces make the glow brighter and the accent colour stronger than on the N19 epic sword, epic ring and legendary staff, with a clear 1 px halo. Keep it moderate: the sparkle counts of the ladder, the shape always readable, everything inside rows and columns 2–29. Rare pieces get crisp gold and a clean gem, no particles.
+- **Redraws replace the canonical file:** a "redraw" row is saved under the same filename in `art/incoming/` and replaces the current icon. No second copy under another name.
 
 ## Sets in this batch
 - **`mossTrail`** ชุดทางมอส · normal set (common/good) · ป่าเห็ด · set mark: wooden shin guards with moss and a gold ring with a blue stone · 2 pieces here
@@ -25,7 +32,7 @@
 | 7 | `icon_gear_pants_ranger.png` | Ranger Trousers · กางเกงเรนเจอร์ | legs | common | `forestRunner` | forest-green trousers with leather knee guards and lacing · set: olive-green trousers and a dark silver bat-wing ring | — | new |
 | 8 | `icon_gear_ring_bat.png` | Batwing Ring · แหวนปีกค้างคาว | ring | common | `forestRunner` | dark silver ring with a small bat wing on each side of a purple stone · set: olive-green trousers and a dark silver bat-wing ring | — (rings are not shown) | new |
 | 9 | `icon_gear_pants_silk.png` | Silk Leggings · กางเกงผ้าไหม | legs | rare | `moonlitPath` | violet silk trousers with silver stitching and a sash · set: silk trousers with silver moon embroidery and a silver crescent ring with a pale-blue glow | — | new |
-| 10 | `icon_gear_ring_moon.png` | Moon Ring · แหวนจันทร์เสี้ยว | ring | epic | `moonlitPath` | silver ring with a crescent moon and a tiny pale-blue stone · set: silk trousers with silver moon embroidery and a silver crescent ring with a pale-blue glow | — (rings are not shown) | new · N19 #7 ring epic |
+| 10 | `icon_gear_ring_moon.png` | Moon Ring · แหวนจันทร์เสี้ยว | ring | epic | `moonlitPath` | silver ring with a crescent moon and a tiny pale-blue stone · set: silk trousers with silver moon embroidery and a silver crescent ring with a pale-blue glow | — (rings are not shown) | new · **N19:** start from `art/style-test/n19/styletest_ring_epic.png`, add the set mark |
 | 11 | `icon_gear_pants_blessed.png` | Blessed Trousers · กางเกงพร | legs | rare | `sporeBloom` | white trousers with a gold hem and a soft yellow sash · set: blessed cloth trousers with glowing cyan trim and a mushroom-grown ring, drifting spores | — | new |
 | 12 | `icon_gear_ring_spore.png` | Spore Ring · แหวนสปอร์ | ring | epic | `sporeBloom` | ring grown from a tiny red-capped mushroom with white spots, mossy band · set: blessed cloth trousers with glowing cyan trim and a mushroom-grown ring, drifting spores | — (rings are not shown) | new |
 | 13 | `icon_gear_pants_wolf.png` | Wolf Trousers · กางเกงหมาป่า | legs | rare | `alphaPack` | grey trousers with wolf-fur trim at the cuffs and an amber stitch line · set: grey wolf-fur trousers with amber stitching and a silver wolf-fang ring with an amber glow | — | new |
