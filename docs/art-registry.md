@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 304 ไฟล์ใน 33 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-05 (Asia/Bangkok) · 312 ไฟล์ใน 34 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -41,6 +41,7 @@
 | N26 ไอคอนของสวมใส่สไตล์ใหม่ นักรบเขตป่าเห็ด (ครบ 11) | 11 | 2 | 11 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n26-gear-icons-mushroom-warrior.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N27 ไอคอนของสวมใส่สไตล์ใหม่ จอมเวทเขตป่าเห็ด (ชุดแรก 6/11) | 6 | 2 | 6 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n27-gear-icons-mushroom-mage.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N28 ไอคอนของสวมใส่สไตล์ใหม่ ทุกคลาสเขตทุ่งหญ้า (ชุดแรก 7/13) | 7 | 2 | 7 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n28-gear-icons-meadow-shared.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N37 ชุด UI รอบใหม่: HUD ในเมือง (ชุดแรก 8/26: กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP/MP ร่องแถบ ถาดสกิล) | 8 | 2 | 8 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n37-ui-hud-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -52,7 +53,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 304 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 312 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -593,6 +594,21 @@
 | [icon_gear_ring_ruby.png](../art/incoming/icon_gear_ring_ruby.png) | 32×32 | `2b4992234fe4` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_greaves_iron.png](../art/incoming/icon_gear_greaves_iron.png) | 32×32 | `459852a2a157` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_ring_guardian.png](../art/incoming/icon_gear_ring_guardian.png) | 32×32 | `1833c1826e43` | โค้ดโหลด/อ้างอิงแล้ว |
+
+### N37 — ชุด UI รอบใหม่: HUD ในเมือง (ชุดแรก 8/26: กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP/MP ร่องแถบ ถาดสกิล)
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/n37-ui-hud-kit.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [ui_hud_portrait.png](../art/incoming/ui_hud_portrait.png) | 40×40 | `568ae70461fc` | พร้อมให้ Claude นำเข้า |
+| [ui_hud_level.png](../art/incoming/ui_hud_level.png) | 16×16 | `df38b02fd92e` | พร้อมให้ Claude นำเข้า |
+| [ui_hud_plate.png](../art/incoming/ui_hud_plate.png) | 48×24 | `16dd27df50e7` | พร้อมให้ Claude นำเข้า |
+| [ui_bar_fill_hp.png](../art/incoming/ui_bar_fill_hp.png) | 8×6 | `a7477b0c4c57` | พร้อมให้ Claude นำเข้า |
+| [ui_bar_fill_exp.png](../art/incoming/ui_bar_fill_exp.png) | 8×6 | `6f2409b20b92` | พร้อมให้ Claude นำเข้า |
+| [ui_bar_fill_mp.png](../art/incoming/ui_bar_fill_mp.png) | 8×6 | `0804e85efef1` | พร้อมให้ Claude นำเข้า |
+| [ui_bar_track.png](../art/incoming/ui_bar_track.png) | 32×8 | `7c5a5f36c805` | พร้อมให้ Claude นำเข้า |
+| [ui_skillbar.png](../art/incoming/ui_skillbar.png) | 64×32 | `d50616925524` | พร้อมให้ Claude นำเข้า |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 

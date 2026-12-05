@@ -2964,6 +2964,33 @@
         "icon_gear_greaves_iron.png",
         "icon_gear_ring_guardian.png"
       ]
+    },
+    {
+      "id": "N37",
+      "title": "ชุด UI รอบใหม่: HUD ในเมือง (ชุดแรก 8/26: กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP/MP ร่องแถบ ถาดสกิล)",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n37-ui-hud-kit.png",
+      "notes": "docs/art-previews/n37-ui-hud-kit.md",
+      "manifest": "docs/art-previews/n37-ui-hud-kit.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/47-ui-hud-kit.md",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+      },
+      "initialDeliveryCommit": "90b6938",
+      "files": [
+        "ui_hud_portrait.png",
+        "ui_hud_level.png",
+        "ui_hud_plate.png",
+        "ui_bar_fill_hp.png",
+        "ui_bar_fill_exp.png",
+        "ui_bar_fill_mp.png",
+        "ui_bar_track.png",
+        "ui_skillbar.png"
+      ]
     }
   ]
 }

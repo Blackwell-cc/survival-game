@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 304,
+  "totalSelectedFiles": 312,
   "tasks": [
     {
       "id": "X3",
@@ -449,6 +449,19 @@
       "notes": "docs/art-previews/n28-gear-icons-meadow-shared.md",
       "usageCounts": {
         "integrated-code-referenced": 7
+      }
+    },
+    {
+      "id": "N37",
+      "title": "ชุด UI รอบใหม่: HUD ในเมือง (ชุดแรก 8/26: กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP/MP ร่องแถบ ถาดสกิล)",
+      "phase": 2,
+      "count": 8,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "90b6938",
+      "preview": "docs/art-previews/n37-ui-hud-kit.png",
+      "notes": "docs/art-previews/n37-ui-hud-kit.md",
+      "usageCounts": {
+        "ready-to-integrate": 8
       }
     }
   ],
@@ -10505,6 +10518,256 @@
         "integrationRevision": "0026917",
         "referenceKind": "optional-file",
         "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (7 of 13; the rest are still with Codex). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N37",
+      "file": "art/incoming/ui_hud_portrait.png",
+      "sha256": "568ae70461fc490a4138820d7e2b583b0f89869af39492cefd4e81ecd4c52e97",
+      "sourceSize": [
+        640,
+        640
+      ],
+      "nativeGrid": [
+        40,
+        40
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "runtimeTarget": "public/assets/ui_hud_portrait.png",
+      "runtimeSnapshot": {
+        "size": [
+          40,
+          40
+        ],
+        "sha256": "d844f3311d4d764b5cb492ddee66568900d0af9a24214acd69629a2ad1c1060b"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+      }
+    },
+    {
+      "task": "N37",
+      "file": "art/incoming/ui_hud_level.png",
+      "sha256": "df38b02fd92efd645ef6572835472f447d8c6c7ffb7581ada6e74f8b745c78ae",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "nativeGrid": [
+        16,
+        16
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/ui_hud_level.png",
+      "runtimeSnapshot": {
+        "size": [
+          16,
+          16
+        ],
+        "sha256": "59e06c70464853d34cd2b2c5f54fa6fdbb424858d01b71fedde5f2db31340c3d"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+      }
+    },
+    {
+      "task": "N37",
+      "file": "art/incoming/ui_hud_plate.png",
+      "sha256": "16dd27df50e7e1ed67f43308fcf489bdac9009db59896131d61c22c02c429542",
+      "sourceSize": [
+        768,
+        384
+      ],
+      "nativeGrid": [
+        48,
+        24
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": {
+        "left": 8,
+        "right": 8,
+        "top": 8,
+        "bottom": 8
+      },
+      "runtimeTarget": "public/assets/ui_hud_plate.png",
+      "runtimeSnapshot": {
+        "size": [
+          48,
+          24
+        ],
+        "sha256": "29e52a09fa03fb01183cec107490e19efe37480d9bfd88f83fb98d61c8c6486e"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+      }
+    },
+    {
+      "task": "N37",
+      "file": "art/incoming/ui_bar_fill_hp.png",
+      "sha256": "a7477b0c4c571f9fca81eea5f85d5e29b2a873fe3ad05851e60cbf9a82134689",
+      "sourceSize": [
+        256,
+        192
+      ],
+      "nativeGrid": [
+        8,
+        6
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/ui_bar_fill_hp.png",
+      "runtimeSnapshot": {
+        "size": [
+          8,
+          6
+        ],
+        "sha256": "ef080f3b7f4cb4d9a16916bb88cef028795c552272d768a4fd07cb0f1d9481af"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+      }
+    },
+    {
+      "task": "N37",
+      "file": "art/incoming/ui_bar_fill_exp.png",
+      "sha256": "6f2409b20b924aeb835dfa09e6a734262820ffb826c73bf5ec8fe47936891fa4",
+      "sourceSize": [
+        256,
+        192
+      ],
+      "nativeGrid": [
+        8,
+        6
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/ui_bar_fill_exp.png",
+      "runtimeSnapshot": {
+        "size": [
+          8,
+          6
+        ],
+        "sha256": "6812a961a94de614138d3f95c45feebe9da4834a9bf349f1db9486d2cba8f42f"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+      }
+    },
+    {
+      "task": "N37",
+      "file": "art/incoming/ui_bar_fill_mp.png",
+      "sha256": "0804e85efef161e18cc7098d7eac0890d3403384a5ab95aa9ce1d045a8b8c6fd",
+      "sourceSize": [
+        256,
+        192
+      ],
+      "nativeGrid": [
+        8,
+        6
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/ui_bar_fill_mp.png",
+      "runtimeSnapshot": {
+        "size": [
+          8,
+          6
+        ],
+        "sha256": "5631fdbdf4b78756cfc20b249be20541ff60339918f5240547f3309526b024df"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+      }
+    },
+    {
+      "task": "N37",
+      "file": "art/incoming/ui_bar_track.png",
+      "sha256": "7c5a5f36c805bc300336a7f9b45dcce312c3c8c86b5370f0df2113c4a0d28a87",
+      "sourceSize": [
+        768,
+        192
+      ],
+      "nativeGrid": [
+        32,
+        8
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 24,
+      "slice": {
+        "left": 4,
+        "right": 4,
+        "top": 0,
+        "bottom": 0
+      },
+      "runtimeTarget": "public/assets/ui_bar_track.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          8
+        ],
+        "sha256": "ebc2f9705317c00976e2e4c089161ef8ac074a749a24e82ebf6510b6c9147126"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+      }
+    },
+    {
+      "task": "N37",
+      "file": "art/incoming/ui_skillbar.png",
+      "sha256": "d506169255241f19975993a4bb6b6940f0b969bf344a0d6108466ee4abb1e221",
+      "sourceSize": [
+        768,
+        384
+      ],
+      "nativeGrid": [
+        64,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 12,
+      "slice": {
+        "left": 10,
+        "right": 10,
+        "top": 10,
+        "bottom": 10
+      },
+      "runtimeTarget": "public/assets/ui_skillbar.png",
+      "runtimeSnapshot": {
+        "size": [
+          64,
+          32
+        ],
+        "sha256": "c103b8e81c18d3c70bc404807918762bfade2280a7f3879e75760f7afa5440d6"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     }
   ]
