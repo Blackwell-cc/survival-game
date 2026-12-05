@@ -3,6 +3,7 @@ from PIL import Image
 import json,hashlib,numpy as np
 S=Path(__file__).resolve().parent;R=Path.cwd();rows=json.loads((S/'generation.json').read_text(encoding='utf-8'));checks=[]
 for a in rows:
+ assert (S/a['file'].replace('.png','.prompt.txt')).read_text(encoding='utf-8')==a['prompt'],'exact prompt sidecar'
  p=R/a['source'];im=Image.open(p).convert('RGBA');aa=np.asarray(im);cols,rs=a['layout'];assert im.width%cols==0 and im.height%rs==0;w,h=im.width//cols,im.height//rs;assert w==h and a['frames']==cols*rs
  a['sourceSha256']=hashlib.sha256(p.read_bytes()).hexdigest();a['sourceSize']=list(im.size);a['sourceCrops']=[[i%cols*w,i//cols*h,w,h] for i in range(a['frames'])];a['hashPolicy']='sha256-bytes';a['sourceGroundAnchorPerCell']=[w*.5,h*.92] if 'pillar' in a['file'] else [w*.5,h*.5];a['groundAnchorRole']='intended source-space placement reference; X3 measures and aligns actual geometry before native packing';frames=[]
  for i,(x,y,cw,ch) in enumerate(a['sourceCrops']):
