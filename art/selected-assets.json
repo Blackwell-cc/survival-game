@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 243,
+  "totalSelectedFiles": 245,
   "tasks": [
     {
       "id": "X3",
@@ -215,13 +215,13 @@
       "id": "N11",
       "title": "ของชุดเซต ของแรร์และวัตถุดิบโซน1",
       "phase": 2,
-      "count": 16,
+      "count": 11,
       "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
       "initialDeliveryCommit": "3ce0527f8ddcbb7c5677db863db07139f5e0c81e",
       "preview": "docs/art-previews/n11-set-gear-icons.png",
       "notes": "docs/art-previews/n11-set-gear-icons.md",
       "usageCounts": {
-        "integrated-code-referenced": 15,
+        "integrated-code-referenced": 10,
         "ready-to-integrate": 1
       }
     },
@@ -374,15 +374,15 @@
     },
     {
       "id": "N24",
-      "title": "ไอคอนของสวมใส่สไตล์ใหม่ นักรบเขตทุ่งหญ้า (ชุดแรก 7/14)",
+      "title": "ไอคอนของสวมใส่สไตล์ใหม่ นักรบเขตทุ่งหญ้า (ครบ 14)",
       "phase": 2,
-      "count": 7,
+      "count": 14,
       "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
       "initialDeliveryCommit": "2bc6ee2",
       "preview": "docs/art-previews/n24-gear-icons-meadow-warrior.png",
       "notes": "docs/art-previews/n24-gear-icons-meadow-warrior.md",
       "usageCounts": {
-        "integrated-code-referenced": 7
+        "integrated-code-referenced": 14
       }
     }
   ],
@@ -5498,105 +5498,6 @@
     },
     {
       "task": "N11",
-      "file": "art/incoming/icon_gear_helm_caravan.png",
-      "sha256": "80863eab10a942103eab86c8fd65fc65aeeafe41b363767a97eb6874137d74f0",
-      "sourceSize": [
-        1024,
-        1024
-      ],
-      "nativeGrid": [
-        32,
-        32
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 32,
-      "runtimeTarget": "public/assets/icon_gear_helm_caravan.png",
-      "runtimeSnapshot": {
-        "size": [
-          32,
-          32
-        ],
-        "sha256": "7a166a8ede1cf326fa817795f77e40768ca74d8adfa4ee3348a8e294c843c1f4"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-        "evidence": "src/data/gear.ts:148, src/data/drops.ts:113, src/render/optionalArt.ts:58, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "dynamic",
-        "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
-      }
-    },
-    {
-      "task": "N11",
-      "file": "art/incoming/icon_gear_armor_caravan.png",
-      "sha256": "6b273c4729e161d213a2cfc7bc8ebd7b1c4ac1c94225da6447f33a16df648e98",
-      "sourceSize": [
-        1024,
-        1024
-      ],
-      "nativeGrid": [
-        32,
-        32
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 32,
-      "runtimeTarget": "public/assets/icon_gear_armor_caravan.png",
-      "runtimeSnapshot": {
-        "size": [
-          32,
-          32
-        ],
-        "sha256": "b94c38be4e301a9c54931cecbf4f961e8df940ca2131fa15fb151b8be8bd6cfd"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-        "evidence": "src/data/gear.ts:149, src/data/drops.ts:113, src/render/optionalArt.ts:58, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "dynamic",
-        "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
-      }
-    },
-    {
-      "task": "N11",
-      "file": "art/incoming/icon_gear_boots_caravan.png",
-      "sha256": "dc6d0905dc5598b523f88df90c458fa475a080e38a45d2ce9f87f5b8dd351ed1",
-      "sourceSize": [
-        1024,
-        1024
-      ],
-      "nativeGrid": [
-        32,
-        32
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 32,
-      "runtimeTarget": "public/assets/icon_gear_boots_caravan.png",
-      "runtimeSnapshot": {
-        "size": [
-          32,
-          32
-        ],
-        "sha256": "8559159dc6a5edd701f103694ce4a3ec4e647808f96ac783b6ee5af84e39333d"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-        "evidence": "src/data/gear.ts:150, src/data/drops.ts:113, src/render/optionalArt.ts:58, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "dynamic",
-        "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
-      }
-    },
-    {
-      "task": "N11",
       "file": "art/incoming/icon_gear_dagger_bandit.png",
       "sha256": "05e744622ae9e0a0b205e1c9d5df32e9d2df9750a2206681782da5c93b06ddd0",
       "sourceSize": [
@@ -5696,39 +5597,6 @@
     },
     {
       "task": "N11",
-      "file": "art/incoming/icon_gear_sword_slime.png",
-      "sha256": "88a7f9a939854c277c6b5f5143ca2efb1d748dff82410612d45ba0d0466e0ba0",
-      "sourceSize": [
-        1024,
-        1024
-      ],
-      "nativeGrid": [
-        32,
-        32
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 32,
-      "runtimeTarget": "public/assets/icon_gear_sword_slime.png",
-      "runtimeSnapshot": {
-        "size": [
-          32,
-          32
-        ],
-        "sha256": "0837fc8bf2bcec0182081380c96716d64fbcc01f922e9dc24b888ca890b0ebf4"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-        "evidence": "src/data/gear.ts:157, src/data/drops.ts:96, src/render/optionalArt.ts:58, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "dynamic",
-        "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
-      }
-    },
-    {
-      "task": "N11",
       "file": "art/incoming/icon_gear_staff_slime.png",
       "sha256": "0844308e0b38bd28bd29fae8e0ff5855be70de344fe2d2dc16a0c57c63423cac",
       "sourceSize": [
@@ -5820,39 +5688,6 @@
         "status": "integrated-code-referenced",
         "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
         "evidence": "src/data/gear.ts:159, src/data/drops.ts:114, src/render/optionalArt.ts:58, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "dynamic",
-        "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
-      }
-    },
-    {
-      "task": "N11",
-      "file": "art/incoming/icon_gear_club_chief.png",
-      "sha256": "5bdc010262408d8ec6a8767eb3615c28c6401db6303c4bbbd5e1dbfcb4136e6a",
-      "sourceSize": [
-        1024,
-        1024
-      ],
-      "nativeGrid": [
-        32,
-        32
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 32,
-      "runtimeTarget": "public/assets/icon_gear_club_chief.png",
-      "runtimeSnapshot": {
-        "size": [
-          32,
-          32
-        ],
-        "sha256": "65711e7c4ec86e868bb35371cf567e155cfe3e59b930609efea19155643e8329"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-        "evidence": "src/data/gear.ts:161, src/data/drops.ts:168, src/render/optionalArt.ts:58, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133",
         "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
         "auditEvidence": "art/source/night/integration-evidence.json",
         "referenceKind": "dynamic",
@@ -8299,11 +8134,11 @@
       "selection": "current-canonical",
       "usage": {
         "status": "integrated-code-referenced",
-        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); 6 ชิ้นวาดใหม่ทับไฟล์ X8 เดิม ชื่อเดิม · ดาบอัศวินเป็นไฟล์ใหม่แทนไฟล์สำรองดาบเหล็ก · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ 7 ยังไม่ได้เปิดดูในกระเป๋า",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); ของที่มีไอคอนเดิมวาดใหม่ทับชื่อเดิม · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42, src/data/gear.ts:160",
         "integrationRevision": "a48a18c",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (7 of 14; the other 7 are still with Codex). Redraws replaced the X8 versions of sword_iron, shield_wood, helm_iron, armor_iron, boots_iron, greatsword_iron under the same names; X8 history stays in Git."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (first 7) and 68c83ba (last 7). Redraws moved here from their older groups under the same names: N11:icon_gear_helm_caravan.png, N11:icon_gear_armor_caravan.png, N11:icon_gear_boots_caravan.png, N11:icon_gear_sword_slime.png, N11:icon_gear_club_chief.png. Older versions stay in Git history."
       }
     },
     {
@@ -8331,11 +8166,11 @@
       "selection": "current-canonical",
       "usage": {
         "status": "integrated-code-referenced",
-        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); 6 ชิ้นวาดใหม่ทับไฟล์ X8 เดิม ชื่อเดิม · ดาบอัศวินเป็นไฟล์ใหม่แทนไฟล์สำรองดาบเหล็ก · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ 7 ยังไม่ได้เปิดดูในกระเป๋า",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); ของที่มีไอคอนเดิมวาดใหม่ทับชื่อเดิม · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42, src/data/gear.ts:160",
         "integrationRevision": "a48a18c",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (7 of 14; the other 7 are still with Codex). Redraws replaced the X8 versions of sword_iron, shield_wood, helm_iron, armor_iron, boots_iron, greatsword_iron under the same names; X8 history stays in Git."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (first 7) and 68c83ba (last 7). Redraws moved here from their older groups under the same names: N11:icon_gear_helm_caravan.png, N11:icon_gear_armor_caravan.png, N11:icon_gear_boots_caravan.png, N11:icon_gear_sword_slime.png, N11:icon_gear_club_chief.png. Older versions stay in Git history."
       }
     },
     {
@@ -8363,11 +8198,11 @@
       "selection": "current-canonical",
       "usage": {
         "status": "integrated-code-referenced",
-        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); 6 ชิ้นวาดใหม่ทับไฟล์ X8 เดิม ชื่อเดิม · ดาบอัศวินเป็นไฟล์ใหม่แทนไฟล์สำรองดาบเหล็ก · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ 7 ยังไม่ได้เปิดดูในกระเป๋า",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); ของที่มีไอคอนเดิมวาดใหม่ทับชื่อเดิม · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42, src/data/gear.ts:160",
         "integrationRevision": "a48a18c",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (7 of 14; the other 7 are still with Codex). Redraws replaced the X8 versions of sword_iron, shield_wood, helm_iron, armor_iron, boots_iron, greatsword_iron under the same names; X8 history stays in Git."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (first 7) and 68c83ba (last 7). Redraws moved here from their older groups under the same names: N11:icon_gear_helm_caravan.png, N11:icon_gear_armor_caravan.png, N11:icon_gear_boots_caravan.png, N11:icon_gear_sword_slime.png, N11:icon_gear_club_chief.png. Older versions stay in Git history."
       }
     },
     {
@@ -8395,11 +8230,11 @@
       "selection": "current-canonical",
       "usage": {
         "status": "integrated-code-referenced",
-        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); 6 ชิ้นวาดใหม่ทับไฟล์ X8 เดิม ชื่อเดิม · ดาบอัศวินเป็นไฟล์ใหม่แทนไฟล์สำรองดาบเหล็ก · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ 7 ยังไม่ได้เปิดดูในกระเป๋า",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); ของที่มีไอคอนเดิมวาดใหม่ทับชื่อเดิม · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42, src/data/gear.ts:160",
         "integrationRevision": "a48a18c",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (7 of 14; the other 7 are still with Codex). Redraws replaced the X8 versions of sword_iron, shield_wood, helm_iron, armor_iron, boots_iron, greatsword_iron under the same names; X8 history stays in Git."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (first 7) and 68c83ba (last 7). Redraws moved here from their older groups under the same names: N11:icon_gear_helm_caravan.png, N11:icon_gear_armor_caravan.png, N11:icon_gear_boots_caravan.png, N11:icon_gear_sword_slime.png, N11:icon_gear_club_chief.png. Older versions stay in Git history."
       }
     },
     {
@@ -8427,11 +8262,11 @@
       "selection": "current-canonical",
       "usage": {
         "status": "integrated-code-referenced",
-        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); 6 ชิ้นวาดใหม่ทับไฟล์ X8 เดิม ชื่อเดิม · ดาบอัศวินเป็นไฟล์ใหม่แทนไฟล์สำรองดาบเหล็ก · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ 7 ยังไม่ได้เปิดดูในกระเป๋า",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); ของที่มีไอคอนเดิมวาดใหม่ทับชื่อเดิม · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42, src/data/gear.ts:160",
         "integrationRevision": "a48a18c",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (7 of 14; the other 7 are still with Codex). Redraws replaced the X8 versions of sword_iron, shield_wood, helm_iron, armor_iron, boots_iron, greatsword_iron under the same names; X8 history stays in Git."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (first 7) and 68c83ba (last 7). Redraws moved here from their older groups under the same names: N11:icon_gear_helm_caravan.png, N11:icon_gear_armor_caravan.png, N11:icon_gear_boots_caravan.png, N11:icon_gear_sword_slime.png, N11:icon_gear_club_chief.png. Older versions stay in Git history."
       }
     },
     {
@@ -8459,11 +8294,11 @@
       "selection": "current-canonical",
       "usage": {
         "status": "integrated-code-referenced",
-        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); 6 ชิ้นวาดใหม่ทับไฟล์ X8 เดิม ชื่อเดิม · ดาบอัศวินเป็นไฟล์ใหม่แทนไฟล์สำรองดาบเหล็ก · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ 7 ยังไม่ได้เปิดดูในกระเป๋า",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); ของที่มีไอคอนเดิมวาดใหม่ทับชื่อเดิม · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42, src/data/gear.ts:160",
         "integrationRevision": "a48a18c",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (7 of 14; the other 7 are still with Codex). Redraws replaced the X8 versions of sword_iron, shield_wood, helm_iron, armor_iron, boots_iron, greatsword_iron under the same names; X8 history stays in Git."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (first 7) and 68c83ba (last 7). Redraws moved here from their older groups under the same names: N11:icon_gear_helm_caravan.png, N11:icon_gear_armor_caravan.png, N11:icon_gear_boots_caravan.png, N11:icon_gear_sword_slime.png, N11:icon_gear_club_chief.png. Older versions stay in Git history."
       }
     },
     {
@@ -8491,11 +8326,235 @@
       "selection": "current-canonical",
       "usage": {
         "status": "integrated-code-referenced",
-        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); 6 ชิ้นวาดใหม่ทับไฟล์ X8 เดิม ชื่อเดิม · ดาบอัศวินเป็นไฟล์ใหม่แทนไฟล์สำรองดาบเหล็ก · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ 7 ยังไม่ได้เปิดดูในกระเป๋า",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); ของที่มีไอคอนเดิมวาดใหม่ทับชื่อเดิม · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42, src/data/gear.ts:160",
         "integrationRevision": "a48a18c",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (7 of 14; the other 7 are still with Codex). Redraws replaced the X8 versions of sword_iron, shield_wood, helm_iron, armor_iron, boots_iron, greatsword_iron under the same names; X8 history stays in Git."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (first 7) and 68c83ba (last 7). Redraws moved here from their older groups under the same names: N11:icon_gear_helm_caravan.png, N11:icon_gear_armor_caravan.png, N11:icon_gear_boots_caravan.png, N11:icon_gear_sword_slime.png, N11:icon_gear_club_chief.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N24",
+      "file": "art/incoming/icon_gear_shield_tower.png",
+      "sha256": "c27b99945d0d04ec3e8b96a5f72fc944a0d3aaf8614bdeab2866136bb7e14bb1",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_shield_tower.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "0eac40739912cbb952cae747fdea87434be8ec3bd8f23812027c2d8298539e16"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); ของที่มีไอคอนเดิมวาดใหม่ทับชื่อเดิม · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42, src/data/gear.ts:160",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (first 7) and 68c83ba (last 7). Redraws moved here from their older groups under the same names: N11:icon_gear_helm_caravan.png, N11:icon_gear_armor_caravan.png, N11:icon_gear_boots_caravan.png, N11:icon_gear_sword_slime.png, N11:icon_gear_club_chief.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N24",
+      "file": "art/incoming/icon_gear_helm_caravan.png",
+      "sha256": "7a46703e9281bd4a24103d47b1ca2f9a17c812948a04f90ff6df0116f12f7a07",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_helm_caravan.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "46b2e7b05d956e104e4cd8efb9f08aae00f29d50d9dae16c07eb0d061371a0c3"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); ของที่มีไอคอนเดิมวาดใหม่ทับชื่อเดิม · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42, src/data/gear.ts:160",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (first 7) and 68c83ba (last 7). Redraws moved here from their older groups under the same names: N11:icon_gear_helm_caravan.png, N11:icon_gear_armor_caravan.png, N11:icon_gear_boots_caravan.png, N11:icon_gear_sword_slime.png, N11:icon_gear_club_chief.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N24",
+      "file": "art/incoming/icon_gear_armor_caravan.png",
+      "sha256": "ba0ff53835d7567707d7b649778331412f7c267688e9f2a1ceecdef95bef1743",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_armor_caravan.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "c85f8953600b532d8a26030ceca8f65a624e060253e851f25a84c93625ac375f"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); ของที่มีไอคอนเดิมวาดใหม่ทับชื่อเดิม · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42, src/data/gear.ts:160",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (first 7) and 68c83ba (last 7). Redraws moved here from their older groups under the same names: N11:icon_gear_helm_caravan.png, N11:icon_gear_armor_caravan.png, N11:icon_gear_boots_caravan.png, N11:icon_gear_sword_slime.png, N11:icon_gear_club_chief.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N24",
+      "file": "art/incoming/icon_gear_boots_caravan.png",
+      "sha256": "79aaac7511d278f4c81e163e193ed6d43f77aac80b71a7e307a62cf69f759787",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_boots_caravan.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "6668c73c57c193e09aa0b2337d8246a6f2f1b0430a714be77fa7262e1a5bb4d3"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); ของที่มีไอคอนเดิมวาดใหม่ทับชื่อเดิม · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42, src/data/gear.ts:160",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (first 7) and 68c83ba (last 7). Redraws moved here from their older groups under the same names: N11:icon_gear_helm_caravan.png, N11:icon_gear_armor_caravan.png, N11:icon_gear_boots_caravan.png, N11:icon_gear_sword_slime.png, N11:icon_gear_club_chief.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N24",
+      "file": "art/incoming/icon_gear_greatsword_sun.png",
+      "sha256": "46a64fa17403d716d9dad3f23a75ebd873b82d77fd4e8d4b919f50ec2e9ea1ad",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_greatsword_sun.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "22069163d9838afeee37d299273353f0a59ef99b1fb106831d496ff19683e51b"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); ของที่มีไอคอนเดิมวาดใหม่ทับชื่อเดิม · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42, src/data/gear.ts:160",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (first 7) and 68c83ba (last 7). Redraws moved here from their older groups under the same names: N11:icon_gear_helm_caravan.png, N11:icon_gear_armor_caravan.png, N11:icon_gear_boots_caravan.png, N11:icon_gear_sword_slime.png, N11:icon_gear_club_chief.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N24",
+      "file": "art/incoming/icon_gear_sword_slime.png",
+      "sha256": "30af25d9696da5c828783a2ffee46fed8b7d6dee74380ff584c6ba6d7fbd955f",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_sword_slime.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "d61c03c0a64599bbd231c030cf5a685a6f426964886d4ce77b2465e824bb9c46"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); ของที่มีไอคอนเดิมวาดใหม่ทับชื่อเดิม · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42, src/data/gear.ts:160",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (first 7) and 68c83ba (last 7). Redraws moved here from their older groups under the same names: N11:icon_gear_helm_caravan.png, N11:icon_gear_armor_caravan.png, N11:icon_gear_boots_caravan.png, N11:icon_gear_sword_slime.png, N11:icon_gear_club_chief.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N24",
+      "file": "art/incoming/icon_gear_club_chief.png",
+      "sha256": "30d03665d69ed898f29731609ae5477965bcb644bffb4840f769458ebd961a78",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_club_chief.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "a400223d6e3ddad974c4170412a2729a76285cab0e3b22fdf9191313fd2c741a"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); ของที่มีไอคอนเดิมวาดใหม่ทับชื่อเดิม · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42, src/data/gear.ts:160",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (first 7) and 68c83ba (last 7). Redraws moved here from their older groups under the same names: N11:icon_gear_helm_caravan.png, N11:icon_gear_armor_caravan.png, N11:icon_gear_boots_caravan.png, N11:icon_gear_sword_slime.png, N11:icon_gear_club_chief.png. Older versions stay in Git history."
       }
     }
   ]
