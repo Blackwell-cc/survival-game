@@ -1792,67 +1792,6 @@
       }
     },
     {
-      "id": "N6",
-      "title": "ท่าโจมตีและโดนตี Warrior Mage",
-      "phase": 1,
-      "pr": 16,
-      "preview": "docs/art-previews/n6-hero-action-frames.png",
-      "notes": "docs/art-previews/n6-hero-actions.md",
-      "manifest": "docs/art-previews/n6-hero-actions.json",
-      "mode": "native-sheet",
-      "prompt": "art/prompts/15-hero-action-frames.md",
-      "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
-      },
-      "initialDeliveryCommit": "e8b9cb88e94bacdd88ab899bf0523808746a52b0",
-      "files": [
-        "hero_warrior_default_attack_3f.png",
-        "hero_warrior_default_hurt_1f.png",
-        "hero_mage_default_attack_3f.png",
-        "hero_mage_default_hurt_1f.png"
-      ],
-      "animation": "docs/art-previews/n6-hero-action-frames.gif",
-      "usageOverrides": {
-        "hero_warrior_default_attack_3f.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/render/assets.ts:92, src/scenes/BootScene.ts:22, src/scenes/BootScene.ts:58, src/render/looks.ts:21, src/render/heroTextures.ts:14, src/render/heroTextures.ts:49, src/render/heroTextures.ts:91, src/render/heroTextures.ts:102, src/scenes/HubScene.ts:761, src/scenes/HubScene.ts:764, src/scenes/RunScene.ts:233, src/scenes/RunScene.ts:831, src/scenes/RunScene.ts:705, src/scenes/RunScene.ts:835",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "direct",
-          "notes": "Filename itself is explicitly mapped (direct); class/pose and personalized texture resolution are dynamic. warrior attack is consumed in the active run path, not only preloaded. Attack is gated to allowed skill kinds, hurt to the hit window; no live rendering/test claim. Native runtime PNG byte-identical to selected canonical: true."
-        },
-        "hero_warrior_default_hurt_1f.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/render/assets.ts:93, src/scenes/BootScene.ts:22, src/scenes/BootScene.ts:58, src/render/looks.ts:21, src/render/heroTextures.ts:14, src/render/heroTextures.ts:49, src/render/heroTextures.ts:91, src/render/heroTextures.ts:102, src/scenes/HubScene.ts:761, src/scenes/HubScene.ts:764, src/scenes/RunScene.ts:233, src/scenes/RunScene.ts:831, src/scenes/RunScene.ts:829, src/scenes/RunScene.ts:835",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "direct",
-          "notes": "Filename itself is explicitly mapped (direct); class/pose and personalized texture resolution are dynamic. warrior hurt is consumed in the active run path, not only preloaded. Attack is gated to allowed skill kinds, hurt to the hit window; no live rendering/test claim. Native runtime PNG byte-identical to selected canonical: true."
-        },
-        "hero_mage_default_attack_3f.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/render/assets.ts:96, src/scenes/BootScene.ts:22, src/scenes/BootScene.ts:58, src/render/looks.ts:22, src/render/heroTextures.ts:14, src/render/heroTextures.ts:49, src/render/heroTextures.ts:91, src/render/heroTextures.ts:102, src/scenes/HubScene.ts:761, src/scenes/HubScene.ts:764, src/scenes/RunScene.ts:233, src/scenes/RunScene.ts:831, src/scenes/RunScene.ts:705, src/scenes/RunScene.ts:835",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "direct",
-          "notes": "Filename itself is explicitly mapped (direct); class/pose and personalized texture resolution are dynamic. mage attack is consumed in the active run path, not only preloaded. Attack is gated to allowed skill kinds, hurt to the hit window; no live rendering/test claim. Native runtime PNG byte-identical to selected canonical: true."
-        },
-        "hero_mage_default_hurt_1f.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/render/assets.ts:97, src/scenes/BootScene.ts:22, src/scenes/BootScene.ts:58, src/render/looks.ts:22, src/render/heroTextures.ts:14, src/render/heroTextures.ts:49, src/render/heroTextures.ts:91, src/render/heroTextures.ts:102, src/scenes/HubScene.ts:761, src/scenes/HubScene.ts:764, src/scenes/RunScene.ts:233, src/scenes/RunScene.ts:831, src/scenes/RunScene.ts:829, src/scenes/RunScene.ts:835",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "direct",
-          "notes": "Filename itself is explicitly mapped (direct); class/pose and personalized texture resolution are dynamic. mage hurt is consumed in the active run path, not only preloaded. Attack is gated to allowed skill kinds, hurt to the hit window; no live rendering/test claim. Native runtime PNG byte-identical to selected canonical: true."
-        }
-      }
-    },
-    {
       "id": "N13",
       "title": "แผนที่โซนป่าเห็ดและสัญลักษณ์ด่านใหม่",
       "phase": 2,
@@ -2006,99 +1945,6 @@
           "integrationRevision": "45338ec",
           "referenceKind": "optional-file",
           "notes": "Goals 192x192 (x4 source), origin y 187/192; cores three 128x128 frames, origin y 123/128, frame by HP (>50%, >25%, else). Static code check plus pipeline check; dev server 2026-12-05 loaded all four as image files (not the code stand-ins). Not playtested inside an escort or defend stage."
-        }
-      }
-    },
-    {
-      "id": "N20",
-      "title": "ตัวฮีโร่แบบไม่มีอาวุธ Warrior + Mage (ระบบชุดแต่งตัว)",
-      "phase": 2,
-      "pr": 16,
-      "preview": "docs/art-previews/n20-hero-base-sheets.png",
-      "animation": "docs/art-previews/n20-hero-base-sheets.gif",
-      "notes": "docs/art-previews/n20-hero-base-sheets.md",
-      "manifest": "docs/art-previews/n20-hero-base-sheets.json",
-      "mode": "native-sheet",
-      "prompt": "art/prompts/29-hero-base-sheets.md",
-      "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "2026-12-05: ส่งใน codex/night-art"
-      },
-      "initialDeliveryCommit": "be886ad",
-      "files": [
-        "hero_warrior_base_idle_2f.png",
-        "hero_warrior_base_run_4f.png",
-        "hero_warrior_base_attack_3f.png",
-        "hero_warrior_base_hurt_1f.png",
-        "hero_mage_base_idle_2f.png",
-        "hero_mage_base_run_4f.png",
-        "hero_mage_base_attack_3f.png",
-        "hero_mage_base_hurt_1f.png"
-      ],
-      "usageOverrides": {
-        "hero_warrior_base_idle_2f.png": {
-          "status": "integrated-code-referenced",
-          "description": "เกมใช้แผ่นตัวเปล่าเองเมื่อมีครบ 4 แผ่นของคลาสนั้น แล้ววาดอาวุธ โล่ หมวกทับ (ด้วยโค้ดจนกว่า N21 จะมา); Claude เปิดหน้าเลือกตัวละครและหน้าสร้าง Mage 2026-12-05 เห็นตัวเปล่าโหลดเป็นไฟล์ภาพ ดาบ โล่ หมวก คทาวาดทับได้",
-          "evidence": "src/render/heroTextures.ts:57, src/render/heroTextures.ts:62, src/render/heroTextures.ts:99, src/scenes/BootScene.ts:44",
-          "integrationRevision": "c00bfb4",
-          "referenceKind": "optional-file",
-          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art be886ad. Mage head drawn in full per prompt 29 (Codex suggests Mage brim [31,13], neckY 21, face [25,13,38,20]); the paper-doll chat re-measures the Mage anchors in src/data/heroAnchors.ts. Checked on the character-select and class-pick screens only, not in the hub or a run."
-        },
-        "hero_warrior_base_run_4f.png": {
-          "status": "integrated-code-referenced",
-          "description": "เกมใช้แผ่นตัวเปล่าเองเมื่อมีครบ 4 แผ่นของคลาสนั้น แล้ววาดอาวุธ โล่ หมวกทับ (ด้วยโค้ดจนกว่า N21 จะมา); Claude เปิดหน้าเลือกตัวละครและหน้าสร้าง Mage 2026-12-05 เห็นตัวเปล่าโหลดเป็นไฟล์ภาพ ดาบ โล่ หมวก คทาวาดทับได้",
-          "evidence": "src/render/heroTextures.ts:57, src/render/heroTextures.ts:62, src/render/heroTextures.ts:99, src/scenes/BootScene.ts:44",
-          "integrationRevision": "c00bfb4",
-          "referenceKind": "optional-file",
-          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art be886ad. Mage head drawn in full per prompt 29 (Codex suggests Mage brim [31,13], neckY 21, face [25,13,38,20]); the paper-doll chat re-measures the Mage anchors in src/data/heroAnchors.ts. Checked on the character-select and class-pick screens only, not in the hub or a run."
-        },
-        "hero_warrior_base_attack_3f.png": {
-          "status": "integrated-code-referenced",
-          "description": "เกมใช้แผ่นตัวเปล่าเองเมื่อมีครบ 4 แผ่นของคลาสนั้น แล้ววาดอาวุธ โล่ หมวกทับ (ด้วยโค้ดจนกว่า N21 จะมา); Claude เปิดหน้าเลือกตัวละครและหน้าสร้าง Mage 2026-12-05 เห็นตัวเปล่าโหลดเป็นไฟล์ภาพ ดาบ โล่ หมวก คทาวาดทับได้",
-          "evidence": "src/render/heroTextures.ts:57, src/render/heroTextures.ts:62, src/render/heroTextures.ts:99, src/scenes/BootScene.ts:44",
-          "integrationRevision": "c00bfb4",
-          "referenceKind": "optional-file",
-          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art be886ad. Mage head drawn in full per prompt 29 (Codex suggests Mage brim [31,13], neckY 21, face [25,13,38,20]); the paper-doll chat re-measures the Mage anchors in src/data/heroAnchors.ts. Checked on the character-select and class-pick screens only, not in the hub or a run."
-        },
-        "hero_warrior_base_hurt_1f.png": {
-          "status": "integrated-code-referenced",
-          "description": "เกมใช้แผ่นตัวเปล่าเองเมื่อมีครบ 4 แผ่นของคลาสนั้น แล้ววาดอาวุธ โล่ หมวกทับ (ด้วยโค้ดจนกว่า N21 จะมา); Claude เปิดหน้าเลือกตัวละครและหน้าสร้าง Mage 2026-12-05 เห็นตัวเปล่าโหลดเป็นไฟล์ภาพ ดาบ โล่ หมวก คทาวาดทับได้",
-          "evidence": "src/render/heroTextures.ts:57, src/render/heroTextures.ts:62, src/render/heroTextures.ts:99, src/scenes/BootScene.ts:44",
-          "integrationRevision": "c00bfb4",
-          "referenceKind": "optional-file",
-          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art be886ad. Mage head drawn in full per prompt 29 (Codex suggests Mage brim [31,13], neckY 21, face [25,13,38,20]); the paper-doll chat re-measures the Mage anchors in src/data/heroAnchors.ts. Checked on the character-select and class-pick screens only, not in the hub or a run."
-        },
-        "hero_mage_base_idle_2f.png": {
-          "status": "integrated-code-referenced",
-          "description": "เกมใช้แผ่นตัวเปล่าเองเมื่อมีครบ 4 แผ่นของคลาสนั้น แล้ววาดอาวุธ โล่ หมวกทับ (ด้วยโค้ดจนกว่า N21 จะมา); Claude เปิดหน้าเลือกตัวละครและหน้าสร้าง Mage 2026-12-05 เห็นตัวเปล่าโหลดเป็นไฟล์ภาพ ดาบ โล่ หมวก คทาวาดทับได้",
-          "evidence": "src/render/heroTextures.ts:57, src/render/heroTextures.ts:62, src/render/heroTextures.ts:99, src/scenes/BootScene.ts:44",
-          "integrationRevision": "c00bfb4",
-          "referenceKind": "optional-file",
-          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art be886ad. Mage head drawn in full per prompt 29 (Codex suggests Mage brim [31,13], neckY 21, face [25,13,38,20]); the paper-doll chat re-measures the Mage anchors in src/data/heroAnchors.ts. Checked on the character-select and class-pick screens only, not in the hub or a run."
-        },
-        "hero_mage_base_run_4f.png": {
-          "status": "integrated-code-referenced",
-          "description": "เกมใช้แผ่นตัวเปล่าเองเมื่อมีครบ 4 แผ่นของคลาสนั้น แล้ววาดอาวุธ โล่ หมวกทับ (ด้วยโค้ดจนกว่า N21 จะมา); Claude เปิดหน้าเลือกตัวละครและหน้าสร้าง Mage 2026-12-05 เห็นตัวเปล่าโหลดเป็นไฟล์ภาพ ดาบ โล่ หมวก คทาวาดทับได้",
-          "evidence": "src/render/heroTextures.ts:57, src/render/heroTextures.ts:62, src/render/heroTextures.ts:99, src/scenes/BootScene.ts:44",
-          "integrationRevision": "c00bfb4",
-          "referenceKind": "optional-file",
-          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art be886ad. Mage head drawn in full per prompt 29 (Codex suggests Mage brim [31,13], neckY 21, face [25,13,38,20]); the paper-doll chat re-measures the Mage anchors in src/data/heroAnchors.ts. Checked on the character-select and class-pick screens only, not in the hub or a run."
-        },
-        "hero_mage_base_attack_3f.png": {
-          "status": "integrated-code-referenced",
-          "description": "เกมใช้แผ่นตัวเปล่าเองเมื่อมีครบ 4 แผ่นของคลาสนั้น แล้ววาดอาวุธ โล่ หมวกทับ (ด้วยโค้ดจนกว่า N21 จะมา); Claude เปิดหน้าเลือกตัวละครและหน้าสร้าง Mage 2026-12-05 เห็นตัวเปล่าโหลดเป็นไฟล์ภาพ ดาบ โล่ หมวก คทาวาดทับได้",
-          "evidence": "src/render/heroTextures.ts:57, src/render/heroTextures.ts:62, src/render/heroTextures.ts:99, src/scenes/BootScene.ts:44",
-          "integrationRevision": "c00bfb4",
-          "referenceKind": "optional-file",
-          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art be886ad. Mage head drawn in full per prompt 29 (Codex suggests Mage brim [31,13], neckY 21, face [25,13,38,20]); the paper-doll chat re-measures the Mage anchors in src/data/heroAnchors.ts. Checked on the character-select and class-pick screens only, not in the hub or a run."
-        },
-        "hero_mage_base_hurt_1f.png": {
-          "status": "integrated-code-referenced",
-          "description": "เกมใช้แผ่นตัวเปล่าเองเมื่อมีครบ 4 แผ่นของคลาสนั้น แล้ววาดอาวุธ โล่ หมวกทับ (ด้วยโค้ดจนกว่า N21 จะมา); Claude เปิดหน้าเลือกตัวละครและหน้าสร้าง Mage 2026-12-05 เห็นตัวเปล่าโหลดเป็นไฟล์ภาพ ดาบ โล่ หมวก คทาวาดทับได้",
-          "evidence": "src/render/heroTextures.ts:57, src/render/heroTextures.ts:62, src/render/heroTextures.ts:99, src/scenes/BootScene.ts:44",
-          "integrationRevision": "c00bfb4",
-          "referenceKind": "optional-file",
-          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art be886ad. Mage head drawn in full per prompt 29 (Codex suggests Mage brim [31,13], neckY 21, face [25,13,38,20]); the paper-doll chat re-measures the Mage anchors in src/data/heroAnchors.ts. Checked on the character-select and class-pick screens only, not in the hub or a run."
         }
       }
     },
@@ -3162,8 +3008,7 @@
         "ui_chest_epic_open.png",
         "ui_chest_legendary_closed.png",
         "ui_chest_legendary_open.png"
-      ],
-      "usageOverrides": {}
+      ]
     },
     {
       "id": "N40",
@@ -3499,6 +3344,41 @@
         "tile_town_water_3f.png"
       ],
       "intendedUse": "Town ground at 2 image pixels per world pixel; 128x128 grid covers 64x64 world pixels"
+    },
+    {
+      "id": "N51",
+      "title": "ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 แปลงแล้ว · รอแชตหลักเช็กในเกม)",
+      "phase": 1,
+      "pr": 16,
+      "preview": "docs/art-previews/n51-hero-hd-sheets.png",
+      "notes": "docs/art-previews/n51-hero-hd-sheets.md",
+      "manifest": "docs/art-previews/n51-hero-hd-sheets.json",
+      "mode": "native-sheet",
+      "prompt": "art/prompts/54-hero-hd.md",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets ครบ 16 แผ่น (แผ่นละ 128×128 ต่อเฟรม เท้าแถว 108 · Mage แบบปกติสูง 104 เพราะหมวก แชตหลักรับได้) ทับแผ่น 64 เดิม · โค้ด paper-doll รองรับช่อง 128 รวมเข้า auto แล้ว (b8edfda) · จุดมือ/หัวทั้งสองคลาสอ่านจาก docs/art-previews/n51-hero-hd-sheets.json ผ่าน vite.config.ts · แชตหลักจะเปิดเกมเช็กแล้วบอกผลก่อนเปลี่ยนเป็น \"ใช้ในเกม\"",
+        "notes": "Owner approved N47 and said \"รวมเลย\" for the paper-doll merge; main session asked the art-codex Claude session to convert the Warrior 8 on 2026-12-05. Redraws of N6, N20 files (old 64 px sheets kept in Git history). Mage sources moved from {\"hero_mage_default_attack_3f.png\":\"N6\",\"hero_mage_default_hurt_1f.png\":\"N6\",\"hero_mage_base_idle_2f.png\":\"N20\",\"hero_mage_base_run_4f.png\":\"N20\",\"hero_mage_base_attack_3f.png\":\"N20\",\"hero_mage_base_hurt_1f.png\":\"N20\"}. Retired groups emptied by these redraws: N6 (ท่าโจมตีและโดนตี Warrior Mage); N20 (ตัวฮีโร่แบบไม่มีอาวุธ Warrior + Mage (ระบบชุดแต่งตัว))."
+      },
+      "initialDeliveryCommit": "8f26a73",
+      "files": [
+        "hero_warrior_default_idle_2f.png",
+        "hero_warrior_default_run_4f.png",
+        "hero_warrior_default_attack_3f.png",
+        "hero_warrior_default_hurt_1f.png",
+        "hero_warrior_base_idle_2f.png",
+        "hero_warrior_base_run_4f.png",
+        "hero_warrior_base_attack_3f.png",
+        "hero_warrior_base_hurt_1f.png",
+        "hero_mage_default_idle_2f.png",
+        "hero_mage_default_run_4f.png",
+        "hero_mage_default_attack_3f.png",
+        "hero_mage_default_hurt_1f.png",
+        "hero_mage_base_idle_2f.png",
+        "hero_mage_base_run_4f.png",
+        "hero_mage_base_attack_3f.png",
+        "hero_mage_base_hurt_1f.png"
+      ]
     },
     {
       "id": "N52",
