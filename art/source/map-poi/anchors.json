@@ -95,5 +95,132 @@
     },
     "lightEmitters": [],
     "centralWaterEmitter": null
+  },
+  "gate": {
+    "origin": [
+      192,
+      318
+    ],
+    "gatePassage": {
+      "minimumWidth": 208,
+      "rect": {
+        "x": 88,
+        "y": 136,
+        "width": 208,
+        "height": 183
+      },
+      "transparent": true,
+      "headroomNative": 183
+    },
+    "colliders": [
+      {
+        "x": 22,
+        "y": 294,
+        "width": 60,
+        "height": 25
+      },
+      {
+        "x": 302,
+        "y": 294,
+        "width": 60,
+        "height": 25
+      }
+    ],
+    "foregroundOcclusion": "Two piers and top arch only; walkable centre never collider",
+    "interactionApproach": {
+      "point": [
+        192,
+        318
+      ],
+      "approach": "clear centre from above/below; art only, no interaction mechanics added"
+    },
+    "lightEmitters": [],
+    "fxOverlay": {
+      "idle": "fx_env_wave_gate_idle_8f.png",
+      "open": "fx_env_wave_gate_open_12f.png",
+      "cell": 256,
+      "origin": [
+        64,
+        94
+      ],
+      "groundAnchorLocal": [
+        128,
+        224
+      ],
+      "groundAnchorProp": [
+        192,
+        318
+      ],
+      "layer": "below actors",
+      "recommendedBlend": "NORMAL for faint ramps; optional ADD core"
+    },
+    "materialHighlights": {
+      "blueGlass": [
+        [
+          46,
+          195
+        ],
+        [
+          338,
+          195
+        ]
+      ],
+      "note": "solid glass material, not a light emitter"
+    },
+    "fxEmissionAnchors": {
+      "threshold": [
+        192,
+        318
+      ],
+      "innerRims": [
+        [
+          88,
+          150
+        ],
+        [
+          296,
+          150
+        ]
+      ]
+    }
+  },
+  "waystone": {
+    "origin": [
+      64,
+      190
+    ],
+    "colliders": [
+      {
+        "x": 28,
+        "y": 170,
+        "width": 73,
+        "height": 21
+      }
+    ],
+    "interactionApproach": null,
+    "role": "visual guidance only; no mechanic/interaction implied",
+    "lightEmitters": [
+      [
+        67,
+        59
+      ]
+    ],
+    "fxOverlay": {
+      "file": "fx_env_waystone_8f.png",
+      "cell": 128,
+      "origin": [
+        3,
+        -5
+      ],
+      "glintLocal": [
+        64,
+        64
+      ],
+      "glintProp": [
+        67,
+        59
+      ],
+      "recommendedBlend": "light core ADD or faint NORMAL, solid stone always NORMAL"
+    }
   }
 }
