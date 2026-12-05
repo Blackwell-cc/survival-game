@@ -2,7 +2,7 @@
 
 The owner selected the two exact Warrior/Mage identities in `art/source/n54/owner-selected-legendary.png`, including weapons and animated FX, for maximum-level legendary gear. Do not ask for A5 a/b choice again. Creature/guardian/lair Part B remains separate and unselected.
 
-Current art status: two static body sources and eight separate animated FX source loops are Head-reviewed. Full matching legendary body animation sheets are still being prepared; do not activate a frozen cover over an animated base. Source files remain outside incoming and the selected registry. This is not an integration or deployment claim.
+Current delivery: canonicalFX8/8 are copied under art/incoming, converter checked and selected in groupN54-LEGEND. The full set is8/20, not complete: first4idle/run body sources have passed Head and independent motion review but canonical cleanup is pending; attack/cast/hurt/death are in production. Do not activate a frozen cover over an animated base or enable an incomplete outfit. See n54-legend-runtime.json for exact available/missing filenames, sourceSHA, per-look origin and per-layer anchors. Publication is not an integration/deployment claim.
 
 ## Required renderer contract
 
@@ -36,3 +36,18 @@ Max-level/prologue legendary form uses the chosen set as requested; ordinary for
 When full covers/rig/canonical selection arrive: convert into runtime assets, load correct frame counts/scale/origin, verify both facing directions and idle/walk/attack/cast/hurt/death, keep swords/unobscured faces inside texture bounds, verify FX loops and per-pose attachments in actual game. Then publish/deploy via the existing code workflow and provide tested commit/URL evidence. Merely merging sources or viewing art GIFs does not mean integrated.
 
 Head owns `n54-code-handoff.md`; X1 owns the legend-heroes source and n54-legend-hero preview namespace. Deputy owns base motion and coordinates Claude Code.
+
+## Canonical batch1 — checked FX8, full set8/20
+
+| Canonical filename | Source layer |
+|---|---|
+| `fx_legend_ground_circle_4f.png` | ground-fire |
+| `fx_legend_warrior_dragon_spirit_4f.png` | warrior-dragon-spirit |
+| `fx_legend_warrior_weapon_flame_4f.png` | warrior-weapon-flame |
+| `fx_legend_mage_halo_ribbons_4f.png` | mage-halo-ribbons |
+| `fx_legend_mage_crystals_4f.png` | mage-crystals |
+| `fx_legend_mage_book_4f.png` | mage-book |
+| `fx_legend_mage_staff_flame_4f.png` | mage-staff-flame |
+| `fx_legend_embers_4f.png` | embers |
+
+Registry: `N54-LEGEND`. Runtime handoff: `docs/art-previews/n54-legend-runtime.json`. Pipeline evidence: `n54-legend-batch1-head-qa.json`. These8files retain exact reviewed source bytes,64RGB/fivealpha/2pxmargins/32authoredphases. No body states are yet published as canonical.

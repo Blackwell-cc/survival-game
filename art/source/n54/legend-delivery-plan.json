@@ -1,0 +1,326 @@
+{
+  "task": "N54-LEGEND owner-selected production only",
+  "ownerEvidence": "Direct lead-chat request selected exact Warrior/Mage reference399ae6a1; use at max level with animated weapon and outfit effects. No new a/b gate.",
+  "ownerReference": "art/source/n54/owner-selected-legendary.png",
+  "expectedAssets": 20,
+  "expectedBodySheets": 12,
+  "expectedBodyTimelineFrames": 52,
+  "expectedFXSheets": 8,
+  "expectedAuthoredFXPhases": 32,
+  "assets": [
+    {
+      "kind": "body-cover",
+      "class": "warrior",
+      "state": "idle",
+      "file": "hero_warrior_legendary_idle_2f.png",
+      "source": "art/source/n54/legend-heroes/covers/hero_warrior_legendary_idle_2f.png",
+      "cell": 256,
+      "frames": 2,
+      "frameMs": 1000,
+      "requiredGroundOrigin": [
+        128,
+        192
+      ]
+    },
+    {
+      "kind": "body-cover",
+      "class": "warrior",
+      "state": "run",
+      "file": "hero_warrior_legendary_run_4f.png",
+      "source": "art/source/n54/legend-heroes/covers/hero_warrior_legendary_run_4f.png",
+      "cell": 256,
+      "frames": 4,
+      "frameMs": 160,
+      "requiredGroundOrigin": [
+        128,
+        192
+      ]
+    },
+    {
+      "kind": "body-cover",
+      "class": "warrior",
+      "state": "attack",
+      "file": "hero_warrior_legendary_attack_6f.png",
+      "source": "art/source/n54/legend-heroes/covers/hero_warrior_legendary_attack_6f.png",
+      "cell": 256,
+      "frames": 6,
+      "frameMs": null,
+      "requiredGroundOrigin": [
+        128,
+        192
+      ]
+    },
+    {
+      "kind": "body-cover",
+      "class": "warrior",
+      "state": "cast",
+      "file": "hero_warrior_legendary_cast_6f.png",
+      "source": "art/source/n54/legend-heroes/covers/hero_warrior_legendary_cast_6f.png",
+      "cell": 256,
+      "frames": 6,
+      "frameMs": null,
+      "requiredGroundOrigin": [
+        128,
+        192
+      ]
+    },
+    {
+      "kind": "body-cover",
+      "class": "warrior",
+      "state": "hurt",
+      "file": "hero_warrior_legendary_hurt_2f.png",
+      "source": "art/source/n54/legend-heroes/covers/hero_warrior_legendary_hurt_2f.png",
+      "cell": 256,
+      "frames": 2,
+      "frameMs": null,
+      "requiredGroundOrigin": [
+        128,
+        192
+      ]
+    },
+    {
+      "kind": "body-cover",
+      "class": "warrior",
+      "state": "death",
+      "file": "hero_warrior_legendary_death_6f.png",
+      "source": "art/source/n54/legend-heroes/covers/hero_warrior_legendary_death_6f.png",
+      "cell": 256,
+      "frames": 6,
+      "frameMs": null,
+      "requiredGroundOrigin": [
+        128,
+        192
+      ]
+    },
+    {
+      "kind": "body-cover",
+      "class": "mage",
+      "state": "idle",
+      "file": "hero_mage_legendary_idle_2f.png",
+      "source": "art/source/n54/legend-heroes/covers/hero_mage_legendary_idle_2f.png",
+      "cell": 256,
+      "frames": 2,
+      "frameMs": 1000,
+      "requiredGroundOrigin": [
+        128,
+        192
+      ]
+    },
+    {
+      "kind": "body-cover",
+      "class": "mage",
+      "state": "run",
+      "file": "hero_mage_legendary_run_4f.png",
+      "source": "art/source/n54/legend-heroes/covers/hero_mage_legendary_run_4f.png",
+      "cell": 256,
+      "frames": 4,
+      "frameMs": 160,
+      "requiredGroundOrigin": [
+        128,
+        192
+      ]
+    },
+    {
+      "kind": "body-cover",
+      "class": "mage",
+      "state": "attack",
+      "file": "hero_mage_legendary_attack_6f.png",
+      "source": "art/source/n54/legend-heroes/covers/hero_mage_legendary_attack_6f.png",
+      "cell": 256,
+      "frames": 6,
+      "frameMs": null,
+      "requiredGroundOrigin": [
+        128,
+        192
+      ]
+    },
+    {
+      "kind": "body-cover",
+      "class": "mage",
+      "state": "cast",
+      "file": "hero_mage_legendary_cast_6f.png",
+      "source": "art/source/n54/legend-heroes/covers/hero_mage_legendary_cast_6f.png",
+      "cell": 256,
+      "frames": 6,
+      "frameMs": null,
+      "requiredGroundOrigin": [
+        128,
+        192
+      ]
+    },
+    {
+      "kind": "body-cover",
+      "class": "mage",
+      "state": "hurt",
+      "file": "hero_mage_legendary_hurt_2f.png",
+      "source": "art/source/n54/legend-heroes/covers/hero_mage_legendary_hurt_2f.png",
+      "cell": 256,
+      "frames": 2,
+      "frameMs": null,
+      "requiredGroundOrigin": [
+        128,
+        192
+      ]
+    },
+    {
+      "kind": "body-cover",
+      "class": "mage",
+      "state": "death",
+      "file": "hero_mage_legendary_death_6f.png",
+      "source": "art/source/n54/legend-heroes/covers/hero_mage_legendary_death_6f.png",
+      "cell": 256,
+      "frames": 6,
+      "frameMs": null,
+      "requiredGroundOrigin": [
+        128,
+        192
+      ]
+    },
+    {
+      "kind": "separate-FX",
+      "key": "ground-fire",
+      "file": "fx_legend_ground_circle_4f.png",
+      "source": "art/source/n54/legend-heroes/ground-fire-4f.png",
+      "cell": 256,
+      "frames": 4,
+      "frameMs": 140,
+      "requiredSourceOrigin": [
+        128,
+        136
+      ]
+    },
+    {
+      "kind": "separate-FX",
+      "key": "warrior-dragon-spirit",
+      "file": "fx_legend_warrior_dragon_spirit_4f.png",
+      "source": "art/source/n54/legend-heroes/warrior-dragon-spirit-4f.png",
+      "cell": 256,
+      "frames": 4,
+      "frameMs": 140,
+      "requiredSourceOrigin": [
+        128,
+        248
+      ]
+    },
+    {
+      "kind": "separate-FX",
+      "key": "warrior-weapon-flame",
+      "file": "fx_legend_warrior_weapon_flame_4f.png",
+      "source": "art/source/n54/legend-heroes/warrior-weapon-flame-4f.png",
+      "cell": 128,
+      "frames": 4,
+      "frameMs": 140,
+      "requiredSourceOrigin": [
+        64,
+        64
+      ]
+    },
+    {
+      "kind": "separate-FX",
+      "key": "mage-halo-ribbons",
+      "file": "fx_legend_mage_halo_ribbons_4f.png",
+      "source": "art/source/n54/legend-heroes/mage-halo-ribbons-4f.png",
+      "cell": 256,
+      "frames": 4,
+      "frameMs": 140,
+      "requiredSourceOrigin": [
+        128,
+        240
+      ]
+    },
+    {
+      "kind": "separate-FX",
+      "key": "mage-crystals",
+      "file": "fx_legend_mage_crystals_4f.png",
+      "source": "art/source/n54/legend-heroes/mage-crystals-4f.png",
+      "cell": 256,
+      "frames": 4,
+      "frameMs": 140,
+      "requiredSourceOrigin": [
+        128,
+        230
+      ]
+    },
+    {
+      "kind": "separate-FX",
+      "key": "mage-book",
+      "file": "fx_legend_mage_book_4f.png",
+      "source": "art/source/n54/legend-heroes/mage-book-4f.png",
+      "cell": 128,
+      "frames": 4,
+      "frameMs": 140,
+      "requiredSourceOrigin": [
+        64,
+        64
+      ]
+    },
+    {
+      "kind": "separate-FX",
+      "key": "mage-staff-flame",
+      "file": "fx_legend_mage_staff_flame_4f.png",
+      "source": "art/source/n54/legend-heroes/mage-staff-flame-4f.png",
+      "cell": 128,
+      "frames": 4,
+      "frameMs": 140,
+      "requiredSourceOrigin": [
+        64,
+        84
+      ]
+    },
+    {
+      "kind": "separate-FX",
+      "key": "embers",
+      "file": "fx_legend_embers_4f.png",
+      "source": "art/source/n54/legend-heroes/embers-4f.png",
+      "cell": 256,
+      "frames": 4,
+      "frameMs": 140,
+      "requiredSourceOrigin": [
+        128,
+        228
+      ]
+    }
+  ],
+  "baseRuntimeManifest": "docs/art-previews/hero5-runtime-v2.json",
+  "coverContract": {
+    "cell": 256,
+    "bodyHeight": 150,
+    "drawScale": 0.5,
+    "groundOrigin": [
+      128,
+      192
+    ],
+    "origin": [
+      0.5,
+      0.75
+    ],
+    "footPixelRow": 191,
+    "baseRemainsCell": 192,
+    "baseRemainsGroundOrigin": [
+      96,
+      169
+    ]
+  },
+  "packing": {
+    "bodyAlpha": [
+      0,
+      255
+    ],
+    "bodyPalettePerClassMax": 64,
+    "FXAlpha": [
+      0,
+      64,
+      128,
+      192,
+      255
+    ],
+    "FXPalettePerSheetMax": 64,
+    "marginPixels": 2,
+    "noLettersInArt": true,
+    "outline": "1px local dark shade; no pureblack outer contour"
+  },
+  "production": "X1 owns source images and actual measured pose rigs; Head owns canonical copying/QA/selection/handoff. Publish5–10canonical assets per checked batch. Retain original raw/provenance; no new base identity generation.",
+  "activationGate": "Code adapter and full usable body states/rig/attachments required before activation; actual integration/deployment requires code and playtest evidence. Source motion pass is not runtime proof.",
+  "creatureArenaPartBUnlocked": false,
+  "runtimeIntegrated": false
+}

@@ -42,7 +42,8 @@ for n in range(4):
         d.text((65,y+15),'MEADOW READABILITY' if grass else 'DARK FLOOR READABILITY',font=small,fill='#f9e6bb')
         for col,cls in enumerate(['warrior','mage']):
             p=(500+col*900,y+310);hero(im,cls,n,p,.84375)
-            normal=Image.open(OWN/'identity'/f'{cls}-neutral.png').convert('RGBA')
+            normal_path=OWN/'identity'/f'{cls}-current-neutral.png'
+            normal=Image.open(normal_path if normal_path.exists() else OWN/'identity'/f'{cls}-neutral.png').convert('RGBA')
             picture(im,normal,(p[0]-250,p[1]),[96,169],.84375)
             d.text((p[0]-290,p[1]+37),'NORMAL',font=small,fill='white')
             d.text((p[0]-50,p[1]+64),cls.upper()+' LEGEND',font=small,fill='#ffe2a8')

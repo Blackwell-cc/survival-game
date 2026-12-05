@@ -1,0 +1,1703 @@
+{
+  "task": "N54-LEGEND-QA",
+  "reviewer": "W2 independent inspection, not producer",
+  "scope": "read-only selected legendary Warrior/Mage source bodies, first idle2/run4 batch, measured rigs and visual attachment/readability",
+  "requiredContract": {
+    "source": "docs/art-previews/n54-code-handoff.md latest Head contract",
+    "cover": {
+      "cell": 256,
+      "bodyNative": 150,
+      "footPixelRow": 191,
+      "groundOrigin": [
+        128,
+        192
+      ],
+      "drawScale": 0.5,
+      "bodyScreenFHD": 126.5625
+    },
+    "base": {
+      "manifest": "docs/art-previews/hero5-runtime-v2.json",
+      "commit": "e449650b97f074054edd8bc33ee315d51faedf5c",
+      "cell": 192,
+      "footPixelRow": 168,
+      "groundOrigin": [
+        96,
+        169
+      ],
+      "bodyNative": 150
+    },
+    "states": {
+      "idle": {
+        "frames": 2,
+        "heldIdentical": true,
+        "frameMs": 1000
+      },
+      "run": {
+        "frames": 4,
+        "timeline": [
+          "A contact",
+          "passing",
+          "opposite B contact",
+          "passing"
+        ],
+        "frameMs": 160
+      },
+      "attack": 6,
+      "cast": 6,
+      "hurt": 2,
+      "death": 6
+    },
+    "perPoseRig": "remeasure legendary grips, blade/staff axes/tips and gem lights; never inherit base shield/N51 anchors"
+  },
+  "sourceEvidence": [
+    {
+      "file": "art/source/n54/legend-heroes/raw/warrior-walk-keys.png",
+      "readOnlyPath": "D:/UPCLASS-N54-ART/art/source/n54/legend-heroes/raw/warrior-walk-keys.png",
+      "sha256": "70633a4d9fd1e1aa7d59443d1fd5ef53603d5e67915343cab011966bac77b18e",
+      "bytes": 1337134,
+      "modifiedAt": "2026-12-05T20:07:38.459Z",
+      "size": [
+        2172,
+        724
+      ],
+      "boundsAlpha128": {
+        "x": 35,
+        "y": 38,
+        "right": 1998,
+        "bottom": 625,
+        "w": 1964,
+        "h": 588,
+        "pixels": 395532
+      }
+    },
+    {
+      "file": "art/source/n54/legend-heroes/raw/warrior-walk-B-guided.png",
+      "readOnlyPath": "D:/UPCLASS-N54-ART/art/source/n54/legend-heroes/raw/warrior-walk-B-guided.png",
+      "sha256": "ca6bdd386d4756ee736c35f3440d29d3b42a5fd1369098f14c1a455344e8d157",
+      "bytes": 1077715,
+      "modifiedAt": "2026-12-05T20:14:11.708Z",
+      "size": [
+        1254,
+        1254
+      ],
+      "boundsAlpha128": {
+        "x": 60,
+        "y": 63,
+        "right": 962,
+        "bottom": 1087,
+        "w": 903,
+        "h": 1025,
+        "pixels": 413493
+      }
+    },
+    {
+      "file": "art/source/n54/legend-heroes/raw/mage-walk-keys.png",
+      "readOnlyPath": "D:/UPCLASS-N54-ART/art/source/n54/legend-heroes/raw/mage-walk-keys.png",
+      "sha256": "88c447b746b275dc25d9bcd88a2525b742cdecba4796cf0ede7a64b464015045",
+      "bytes": 1437132,
+      "modifiedAt": "2026-12-05T20:08:36.405Z",
+      "size": [
+        2172,
+        724
+      ],
+      "boundsAlpha128": {
+        "x": 131,
+        "y": 26,
+        "right": 2086,
+        "bottom": 647,
+        "w": 1956,
+        "h": 622,
+        "pixels": 472086
+      }
+    },
+    {
+      "file": "art/source/n54/legend-heroes/raw/mage-walk-B-guided.png",
+      "readOnlyPath": "D:/UPCLASS-N54-ART/art/source/n54/legend-heroes/raw/mage-walk-B-guided.png",
+      "sha256": "af20d3fbd4ccd77a8d6c2ebf786cdf79fc9169026dae22deab50cb6ddab78c3e",
+      "bytes": 1179756,
+      "modifiedAt": "2026-12-05T20:15:58.229Z",
+      "size": [
+        1254,
+        1254
+      ],
+      "boundsAlpha128": {
+        "x": 227,
+        "y": 45,
+        "right": 1105,
+        "bottom": 1115,
+        "w": 879,
+        "h": 1071,
+        "pixels": 477527
+      }
+    },
+    {
+      "file": "art/source/n54/legend-heroes/contract.json",
+      "readOnlyPath": "D:/UPCLASS-N54-ART/art/source/n54/legend-heroes/contract.json",
+      "sha256": "479bc25aff4d96cab5686335d0adecd0badc2d1748d131a387bdac1deb3175b7",
+      "bytes": 2721,
+      "modifiedAt": "2026-12-05T19:46:16.646Z"
+    },
+    {
+      "file": "art/source/n54/legend-heroes/base-motion-binding.json",
+      "readOnlyPath": "D:/UPCLASS-N54-ART/art/source/n54/legend-heroes/base-motion-binding.json",
+      "sha256": "18a28d149849aaf7554f8f6779d6272d17ccef06aa37c3de4a2c1bb9967f1579",
+      "bytes": 9446,
+      "modifiedAt": "2026-12-05T20:06:57.902Z"
+    },
+    {
+      "file": "art/source/n54/legend-heroes/neutral-rig.json",
+      "readOnlyPath": "D:/UPCLASS-N54-ART/art/source/n54/legend-heroes/neutral-rig.json",
+      "sha256": "806593b733650e25daa2a8291bc739e546f3626ea78a368a2c80c25f01c3ec37",
+      "bytes": 2374,
+      "modifiedAt": "2026-12-05T20:00:47.109Z"
+    },
+    {
+      "file": "docs/art-previews/n54-legend-hero-effects.png",
+      "readOnlyPath": "D:/UPCLASS-N54-ART/docs/art-previews/n54-legend-hero-effects.png",
+      "sha256": "9c5602f96de1f6b3aa619347c3b6209b505627bd3342ca07e866c6a94195ac94",
+      "bytes": 607277,
+      "modifiedAt": "2026-12-05T20:01:29.903Z",
+      "size": [
+        1920,
+        1080
+      ],
+      "boundsAlpha128": {
+        "x": 0,
+        "y": 0,
+        "right": 1919,
+        "bottom": 1079,
+        "w": 1920,
+        "h": 1080,
+        "pixels": 2073600
+      }
+    }
+  ],
+  "baselineReview": {
+    "identity": "Selected brown-haired youthful faces, purple-black/gold wardrobe and violet gems are recognisable in viewed raw keys. Warrior carries selected greatsword and no shield; Mage keeps ring staff in image-right/anatomical left hand.",
+    "warriorGuidedB": "Static guided B shows changed crossing leg diagonals and a planted forward gold boot while preserving sword hand and blade design. It is a pose candidate only; no gait/loop pass until actual packed4 timeline and encoded GIF are examined.",
+    "mageGuidedB": "Static guided B now shows image-left boot flat and weight bearing, with image-right boot/heel receding. This differs from the former repeated near-leg contact. Whole A→pass→B→pass sequence still required to judge natural alternation.",
+    "fxReadability": "Viewed existing four-phase composite on dark and meadow: faces and central body remain visible, violet body/light colour retained. Existing Head8FX technical approval is not rerun or replaced; source-neutral calibration is not a new dynamic rig.",
+    "historicalMetadata": "Producer contract.json, base-motion-binding.json and neutral-rig.json still describe old cover ground169. They are explicitly historical proposal/static records; fresh first4 deliverables must instead state/use cover ground192, foot191."
+  },
+  "motionVerdict": "PASS_FIRST4_SOURCE_BATCH_ONLY",
+  "pending": [
+    "Dynamic FX attachments on every delivered pose/state",
+    "Both facing directions in actual renderer",
+    "Final canonical selection/conversion and actual game verification by code owner"
+  ],
+  "canonicalApproved": false,
+  "codeAcknowledged": false,
+  "activated": false,
+  "deployed": false,
+  "runtimeVerified": false,
+  "updatedAt": "2026-12-05T20:27:21.721Z",
+  "first4Technical": {
+    "manifest": "docs/art-previews/n54-legend-hero-cover.json",
+    "readOnlyPath": "D:/UPCLASS-N54-ART/docs/art-previews/n54-legend-hero-cover.json",
+    "manifestSha256": "a563a29e450bf685818a254d3057f2e910a90ce3fb1cd825be5c676a93fbacaa",
+    "pixelCount": 786432,
+    "sheets": 4,
+    "timelineFrames": 12,
+    "landmarksOnOpaquePixels": 66,
+    "checks": [
+      {
+        "class": "warrior",
+        "state": "idle",
+        "file": "art/source/n54/legend-heroes/covers/hero_warrior_legendary_idle_2f.png",
+        "readOnlyPath": "D:/UPCLASS-N54-ART/art/source/n54/legend-heroes/covers/hero_warrior_legendary_idle_2f.png",
+        "sha256": "e7d020acc0afc9d6d6a3e38fd42eb300ddbee0220463104655862d7e3d491d50",
+        "size": [
+          512,
+          256
+        ],
+        "rgb": 64,
+        "alpha": [
+          0,
+          255
+        ],
+        "frameMs": 1000,
+        "frames": [
+          {
+            "frame": 0,
+            "sha256": "865cdb80b66dbfeea414a06499369751f79ca6800cf553a8dfb67950e93f0854",
+            "visibleBoundsIncludingWeapon": [
+              17,
+              43,
+              175,
+              192
+            ],
+            "supportingBootBottom": 191,
+            "points": {
+              "grip": {
+                "point": [
+                  89,
+                  134
+                ],
+                "rgba": [
+                  45,
+                  26,
+                  37,
+                  255
+                ]
+              },
+              "weaponTip": {
+                "point": [
+                  19,
+                  189
+                ],
+                "rgba": [
+                  194,
+                  113,
+                  45,
+                  255
+                ]
+              },
+              "weaponAxisPoint": {
+                "point": [
+                  19,
+                  189
+                ],
+                "rgba": [
+                  194,
+                  113,
+                  45,
+                  255
+                ]
+              },
+              "emitter": {
+                "point": [
+                  19,
+                  189
+                ],
+                "rgba": [
+                  194,
+                  113,
+                  45,
+                  255
+                ]
+              },
+              "brimPoint": {
+                "point": [
+                  141,
+                  72
+                ],
+                "rgba": [
+                  191,
+                  118,
+                  78,
+                  255
+                ]
+              }
+            },
+            "headGuide": [
+              92,
+              43,
+              159,
+              101
+            ],
+            "fist": [
+              82,
+              126,
+              98,
+              140
+            ],
+            "offhandFist": [
+              150,
+              126,
+              162,
+              140
+            ],
+            "angle": 231.84
+          },
+          {
+            "frame": 1,
+            "sha256": "865cdb80b66dbfeea414a06499369751f79ca6800cf553a8dfb67950e93f0854",
+            "visibleBoundsIncludingWeapon": [
+              17,
+              43,
+              175,
+              192
+            ],
+            "supportingBootBottom": 191,
+            "points": {
+              "grip": {
+                "point": [
+                  89,
+                  134
+                ],
+                "rgba": [
+                  45,
+                  26,
+                  37,
+                  255
+                ]
+              },
+              "weaponTip": {
+                "point": [
+                  19,
+                  189
+                ],
+                "rgba": [
+                  194,
+                  113,
+                  45,
+                  255
+                ]
+              },
+              "weaponAxisPoint": {
+                "point": [
+                  19,
+                  189
+                ],
+                "rgba": [
+                  194,
+                  113,
+                  45,
+                  255
+                ]
+              },
+              "emitter": {
+                "point": [
+                  19,
+                  189
+                ],
+                "rgba": [
+                  194,
+                  113,
+                  45,
+                  255
+                ]
+              },
+              "brimPoint": {
+                "point": [
+                  141,
+                  72
+                ],
+                "rgba": [
+                  191,
+                  118,
+                  78,
+                  255
+                ]
+              }
+            },
+            "headGuide": [
+              92,
+              43,
+              159,
+              101
+            ],
+            "fist": [
+              82,
+              126,
+              98,
+              140
+            ],
+            "offhandFist": [
+              150,
+              126,
+              162,
+              140
+            ],
+            "angle": 231.84
+          }
+        ],
+        "technicalOnly": "frame equality/uniqueness is a packing/compatibility check, not the motion verdict"
+      },
+      {
+        "class": "warrior",
+        "state": "run",
+        "file": "art/source/n54/legend-heroes/covers/hero_warrior_legendary_run_4f.png",
+        "readOnlyPath": "D:/UPCLASS-N54-ART/art/source/n54/legend-heroes/covers/hero_warrior_legendary_run_4f.png",
+        "sha256": "1d68f4f4a9a03600190e75f202bd4ec0f983d42dc4d0c492f004e6919da5f7ea",
+        "size": [
+          1024,
+          256
+        ],
+        "rgb": 64,
+        "alpha": [
+          0,
+          255
+        ],
+        "frameMs": 160,
+        "frames": [
+          {
+            "frame": 0,
+            "sha256": "c4309380a7947f94df3b2e64eff8e5c490343706af2602924709bb3b67e10d42",
+            "visibleBoundsIncludingWeapon": [
+              33,
+              43,
+              166,
+              194
+            ],
+            "supportingBootBottom": 191,
+            "points": {
+              "grip": {
+                "point": [
+                  96,
+                  132
+                ],
+                "rgba": [
+                  52,
+                  29,
+                  42,
+                  255
+                ]
+              },
+              "weaponTip": {
+                "point": [
+                  34,
+                  192
+                ],
+                "rgba": [
+                  190,
+                  165,
+                  105,
+                  255
+                ]
+              },
+              "weaponAxisPoint": {
+                "point": [
+                  34,
+                  192
+                ],
+                "rgba": [
+                  190,
+                  165,
+                  105,
+                  255
+                ]
+              },
+              "emitter": {
+                "point": [
+                  34,
+                  192
+                ],
+                "rgba": [
+                  190,
+                  165,
+                  105,
+                  255
+                ]
+              },
+              "brimPoint": {
+                "point": [
+                  140,
+                  70
+                ],
+                "rgba": [
+                  107,
+                  69,
+                  65,
+                  255
+                ]
+              }
+            },
+            "headGuide": [
+              88,
+              41,
+              157,
+              99
+            ],
+            "fist": [
+              89,
+              125,
+              104,
+              141
+            ],
+            "offhandFist": [
+              151,
+              120,
+              164,
+              136
+            ],
+            "angle": 225.94
+          },
+          {
+            "frame": 1,
+            "sha256": "0a88fb2e6923104e709c20f73aaa7b2c3d7d204b06cae0dc09fc0257e65de003",
+            "visibleBoundsIncludingWeapon": [
+              36,
+              44,
+              161,
+              194
+            ],
+            "supportingBootBottom": 191,
+            "points": {
+              "grip": {
+                "point": [
+                  96,
+                  131
+                ],
+                "rgba": [
+                  52,
+                  29,
+                  42,
+                  255
+                ]
+              },
+              "weaponTip": {
+                "point": [
+                  36,
+                  193
+                ],
+                "rgba": [
+                  107,
+                  69,
+                  65,
+                  255
+                ]
+              },
+              "weaponAxisPoint": {
+                "point": [
+                  36,
+                  193
+                ],
+                "rgba": [
+                  107,
+                  69,
+                  65,
+                  255
+                ]
+              },
+              "emitter": {
+                "point": [
+                  36,
+                  193
+                ],
+                "rgba": [
+                  107,
+                  69,
+                  65,
+                  255
+                ]
+              },
+              "brimPoint": {
+                "point": [
+                  140,
+                  70
+                ],
+                "rgba": [
+                  107,
+                  69,
+                  65,
+                  255
+                ]
+              }
+            },
+            "headGuide": [
+              88,
+              41,
+              157,
+              99
+            ],
+            "fist": [
+              89,
+              124,
+              104,
+              140
+            ],
+            "offhandFist": [
+              153,
+              117,
+              167,
+              132
+            ],
+            "angle": 224.06
+          },
+          {
+            "frame": 2,
+            "sha256": "a95e9cfa4f6451009a183946c39031ac9e085f0cd311895ff114cb0bf1e16715",
+            "visibleBoundsIncludingWeapon": [
+              32,
+              42,
+              166,
+              194
+            ],
+            "supportingBootBottom": 191,
+            "points": {
+              "grip": {
+                "point": [
+                  96,
+                  132
+                ],
+                "rgba": [
+                  84,
+                  49,
+                  89,
+                  255
+                ]
+              },
+              "weaponTip": {
+                "point": [
+                  33,
+                  193
+                ],
+                "rgba": [
+                  31,
+                  10,
+                  10,
+                  255
+                ]
+              },
+              "weaponAxisPoint": {
+                "point": [
+                  33,
+                  193
+                ],
+                "rgba": [
+                  31,
+                  10,
+                  10,
+                  255
+                ]
+              },
+              "emitter": {
+                "point": [
+                  33,
+                  193
+                ],
+                "rgba": [
+                  31,
+                  10,
+                  10,
+                  255
+                ]
+              },
+              "brimPoint": {
+                "point": [
+                  140,
+                  70
+                ],
+                "rgba": [
+                  142,
+                  84,
+                  86,
+                  255
+                ]
+              }
+            },
+            "headGuide": [
+              87,
+              41,
+              157,
+              99
+            ],
+            "fist": [
+              89,
+              125,
+              104,
+              141
+            ],
+            "offhandFist": [
+              150,
+              120,
+              165,
+              136
+            ],
+            "angle": 225.92
+          },
+          {
+            "frame": 3,
+            "sha256": "0a88fb2e6923104e709c20f73aaa7b2c3d7d204b06cae0dc09fc0257e65de003",
+            "visibleBoundsIncludingWeapon": [
+              36,
+              44,
+              161,
+              194
+            ],
+            "supportingBootBottom": 191,
+            "points": {
+              "grip": {
+                "point": [
+                  96,
+                  131
+                ],
+                "rgba": [
+                  52,
+                  29,
+                  42,
+                  255
+                ]
+              },
+              "weaponTip": {
+                "point": [
+                  36,
+                  193
+                ],
+                "rgba": [
+                  107,
+                  69,
+                  65,
+                  255
+                ]
+              },
+              "weaponAxisPoint": {
+                "point": [
+                  36,
+                  193
+                ],
+                "rgba": [
+                  107,
+                  69,
+                  65,
+                  255
+                ]
+              },
+              "emitter": {
+                "point": [
+                  36,
+                  193
+                ],
+                "rgba": [
+                  107,
+                  69,
+                  65,
+                  255
+                ]
+              },
+              "brimPoint": {
+                "point": [
+                  140,
+                  70
+                ],
+                "rgba": [
+                  107,
+                  69,
+                  65,
+                  255
+                ]
+              }
+            },
+            "headGuide": [
+              88,
+              41,
+              157,
+              99
+            ],
+            "fist": [
+              89,
+              124,
+              104,
+              140
+            ],
+            "offhandFist": [
+              153,
+              117,
+              167,
+              132
+            ],
+            "angle": 224.06
+          }
+        ],
+        "technicalOnly": "frame equality/uniqueness is a packing/compatibility check, not the motion verdict"
+      },
+      {
+        "class": "mage",
+        "state": "idle",
+        "file": "art/source/n54/legend-heroes/covers/hero_mage_legendary_idle_2f.png",
+        "readOnlyPath": "D:/UPCLASS-N54-ART/art/source/n54/legend-heroes/covers/hero_mage_legendary_idle_2f.png",
+        "sha256": "1f35a91130fa4d589fd97b6e1f76bca98a3c4e9b191302445417953a20c23c0c",
+        "size": [
+          512,
+          256
+        ],
+        "rgb": 63,
+        "alpha": [
+          0,
+          255
+        ],
+        "frameMs": 1000,
+        "frames": [
+          {
+            "frame": 0,
+            "sha256": "e630698e542c69c9694d03d9d62ac30116e01b790da8ddcaee592b3e82197ca2",
+            "visibleBoundsIncludingWeapon": [
+              76,
+              39,
+              200,
+              192
+            ],
+            "supportingBootBottom": 191,
+            "points": {
+              "grip": {
+                "point": [
+                  165,
+                  117
+                ],
+                "rgba": [
+                  97,
+                  47,
+                  58,
+                  255
+                ]
+              },
+              "weaponTip": {
+                "point": [
+                  178,
+                  41
+                ],
+                "rgba": [
+                  226,
+                  150,
+                  99,
+                  255
+                ]
+              },
+              "weaponAxisPoint": {
+                "point": [
+                  178,
+                  64
+                ],
+                "rgba": [
+                  135,
+                  38,
+                  133,
+                  255
+                ]
+              },
+              "emitter": {
+                "point": [
+                  178,
+                  64
+                ],
+                "rgba": [
+                  135,
+                  38,
+                  133,
+                  255
+                ]
+              },
+              "brimPoint": {
+                "point": [
+                  142,
+                  76
+                ],
+                "rgba": [
+                  96,
+                  60,
+                  70,
+                  255
+                ]
+              },
+              "gemLightCenter": {
+                "point": [
+                  178,
+                  64
+                ],
+                "rgba": [
+                  135,
+                  38,
+                  133,
+                  255
+                ]
+              }
+            },
+            "headGuide": [
+              76,
+              43,
+              159,
+              107
+            ],
+            "fist": [
+              158,
+              109,
+              173,
+              125
+            ],
+            "offhandFist": [
+              88,
+              126,
+              103,
+              142
+            ],
+            "angle": 13.78
+          },
+          {
+            "frame": 1,
+            "sha256": "e630698e542c69c9694d03d9d62ac30116e01b790da8ddcaee592b3e82197ca2",
+            "visibleBoundsIncludingWeapon": [
+              76,
+              39,
+              200,
+              192
+            ],
+            "supportingBootBottom": 191,
+            "points": {
+              "grip": {
+                "point": [
+                  165,
+                  117
+                ],
+                "rgba": [
+                  97,
+                  47,
+                  58,
+                  255
+                ]
+              },
+              "weaponTip": {
+                "point": [
+                  178,
+                  41
+                ],
+                "rgba": [
+                  226,
+                  150,
+                  99,
+                  255
+                ]
+              },
+              "weaponAxisPoint": {
+                "point": [
+                  178,
+                  64
+                ],
+                "rgba": [
+                  135,
+                  38,
+                  133,
+                  255
+                ]
+              },
+              "emitter": {
+                "point": [
+                  178,
+                  64
+                ],
+                "rgba": [
+                  135,
+                  38,
+                  133,
+                  255
+                ]
+              },
+              "brimPoint": {
+                "point": [
+                  142,
+                  76
+                ],
+                "rgba": [
+                  96,
+                  60,
+                  70,
+                  255
+                ]
+              },
+              "gemLightCenter": {
+                "point": [
+                  178,
+                  64
+                ],
+                "rgba": [
+                  135,
+                  38,
+                  133,
+                  255
+                ]
+              }
+            },
+            "headGuide": [
+              76,
+              43,
+              159,
+              107
+            ],
+            "fist": [
+              158,
+              109,
+              173,
+              125
+            ],
+            "offhandFist": [
+              88,
+              126,
+              103,
+              142
+            ],
+            "angle": 13.78
+          }
+        ],
+        "technicalOnly": "frame equality/uniqueness is a packing/compatibility check, not the motion verdict"
+      },
+      {
+        "class": "mage",
+        "state": "run",
+        "file": "art/source/n54/legend-heroes/covers/hero_mage_legendary_run_4f.png",
+        "readOnlyPath": "D:/UPCLASS-N54-ART/art/source/n54/legend-heroes/covers/hero_mage_legendary_run_4f.png",
+        "sha256": "807b14841687fd31948cd41e9e15b74dac8874deb9e5cf8f57c8b3ff1bf04557",
+        "size": [
+          1024,
+          256
+        ],
+        "rgb": 63,
+        "alpha": [
+          0,
+          255
+        ],
+        "frameMs": 160,
+        "frames": [
+          {
+            "frame": 0,
+            "sha256": "88f3c5b964d29c8b10953e19fc410e16b67f1dab6c5566a9cedc7bc3ba1e4669",
+            "visibleBoundsIncludingWeapon": [
+              75,
+              41,
+              198,
+              192
+            ],
+            "supportingBootBottom": 191,
+            "points": {
+              "grip": {
+                "point": [
+                  165,
+                  115
+                ],
+                "rgba": [
+                  226,
+                  150,
+                  99,
+                  255
+                ]
+              },
+              "weaponTip": {
+                "point": [
+                  176,
+                  41
+                ],
+                "rgba": [
+                  191,
+                  142,
+                  83,
+                  255
+                ]
+              },
+              "weaponAxisPoint": {
+                "point": [
+                  175,
+                  64
+                ],
+                "rgba": [
+                  249,
+                  214,
+                  152,
+                  255
+                ]
+              },
+              "emitter": {
+                "point": [
+                  175,
+                  64
+                ],
+                "rgba": [
+                  249,
+                  214,
+                  152,
+                  255
+                ]
+              },
+              "brimPoint": {
+                "point": [
+                  140,
+                  75
+                ],
+                "rgba": [
+                  97,
+                  47,
+                  58,
+                  255
+                ]
+              },
+              "gemLightCenter": {
+                "point": [
+                  175,
+                  64
+                ],
+                "rgba": [
+                  249,
+                  214,
+                  152,
+                  255
+                ]
+              }
+            },
+            "headGuide": [
+              73,
+              41,
+              160,
+              106
+            ],
+            "fist": [
+              158,
+              107,
+              173,
+              124
+            ],
+            "offhandFist": [
+              80,
+              130,
+              96,
+              145
+            ],
+            "angle": 11.09
+          },
+          {
+            "frame": 1,
+            "sha256": "f3dc38339ef006f881af6ee8de93dd7b15b344b5e183271386913319d020cd77",
+            "visibleBoundsIncludingWeapon": [
+              74,
+              40,
+              198,
+              192
+            ],
+            "supportingBootBottom": 191,
+            "points": {
+              "grip": {
+                "point": [
+                  165,
+                  115
+                ],
+                "rgba": [
+                  226,
+                  150,
+                  99,
+                  255
+                ]
+              },
+              "weaponTip": {
+                "point": [
+                  176,
+                  40
+                ],
+                "rgba": [
+                  73,
+                  39,
+                  42,
+                  255
+                ]
+              },
+              "weaponAxisPoint": {
+                "point": [
+                  175,
+                  64
+                ],
+                "rgba": [
+                  255,
+                  241,
+                  192,
+                  255
+                ]
+              },
+              "emitter": {
+                "point": [
+                  175,
+                  64
+                ],
+                "rgba": [
+                  255,
+                  241,
+                  192,
+                  255
+                ]
+              },
+              "brimPoint": {
+                "point": [
+                  140,
+                  75
+                ],
+                "rgba": [
+                  97,
+                  47,
+                  58,
+                  255
+                ]
+              },
+              "gemLightCenter": {
+                "point": [
+                  175,
+                  64
+                ],
+                "rgba": [
+                  255,
+                  241,
+                  192,
+                  255
+                ]
+              }
+            },
+            "headGuide": [
+              73,
+              41,
+              160,
+              106
+            ],
+            "fist": [
+              158,
+              107,
+              173,
+              124
+            ],
+            "offhandFist": [
+              92,
+              131,
+              107,
+              147
+            ],
+            "angle": 11.09
+          },
+          {
+            "frame": 2,
+            "sha256": "b7231c4c2d6c8d8c4346b96b9563764f46a0ebd5d1d4b6468d19bc42b0ae2950",
+            "visibleBoundsIncludingWeapon": [
+              74,
+              41,
+              199,
+              192
+            ],
+            "supportingBootBottom": 191,
+            "points": {
+              "grip": {
+                "point": [
+                  165,
+                  116
+                ],
+                "rgba": [
+                  226,
+                  150,
+                  99,
+                  255
+                ]
+              },
+              "weaponTip": {
+                "point": [
+                  176,
+                  41
+                ],
+                "rgba": [
+                  73,
+                  39,
+                  42,
+                  255
+                ]
+              },
+              "weaponAxisPoint": {
+                "point": [
+                  175,
+                  64
+                ],
+                "rgba": [
+                  255,
+                  241,
+                  192,
+                  255
+                ]
+              },
+              "emitter": {
+                "point": [
+                  175,
+                  64
+                ],
+                "rgba": [
+                  255,
+                  241,
+                  192,
+                  255
+                ]
+              },
+              "brimPoint": {
+                "point": [
+                  140,
+                  75
+                ],
+                "rgba": [
+                  97,
+                  47,
+                  58,
+                  255
+                ]
+              },
+              "gemLightCenter": {
+                "point": [
+                  175,
+                  64
+                ],
+                "rgba": [
+                  255,
+                  241,
+                  192,
+                  255
+                ]
+              }
+            },
+            "headGuide": [
+              73,
+              41,
+              160,
+              106
+            ],
+            "fist": [
+              158,
+              108,
+              173,
+              125
+            ],
+            "offhandFist": [
+              78,
+              130,
+              98,
+              145
+            ],
+            "angle": 10.89
+          },
+          {
+            "frame": 3,
+            "sha256": "f3dc38339ef006f881af6ee8de93dd7b15b344b5e183271386913319d020cd77",
+            "visibleBoundsIncludingWeapon": [
+              74,
+              40,
+              198,
+              192
+            ],
+            "supportingBootBottom": 191,
+            "points": {
+              "grip": {
+                "point": [
+                  165,
+                  115
+                ],
+                "rgba": [
+                  226,
+                  150,
+                  99,
+                  255
+                ]
+              },
+              "weaponTip": {
+                "point": [
+                  176,
+                  40
+                ],
+                "rgba": [
+                  73,
+                  39,
+                  42,
+                  255
+                ]
+              },
+              "weaponAxisPoint": {
+                "point": [
+                  175,
+                  64
+                ],
+                "rgba": [
+                  255,
+                  241,
+                  192,
+                  255
+                ]
+              },
+              "emitter": {
+                "point": [
+                  175,
+                  64
+                ],
+                "rgba": [
+                  255,
+                  241,
+                  192,
+                  255
+                ]
+              },
+              "brimPoint": {
+                "point": [
+                  140,
+                  75
+                ],
+                "rgba": [
+                  97,
+                  47,
+                  58,
+                  255
+                ]
+              },
+              "gemLightCenter": {
+                "point": [
+                  175,
+                  64
+                ],
+                "rgba": [
+                  255,
+                  241,
+                  192,
+                  255
+                ]
+              }
+            },
+            "headGuide": [
+              73,
+              41,
+              160,
+              106
+            ],
+            "fist": [
+              158,
+              107,
+              173,
+              124
+            ],
+            "offhandFist": [
+              92,
+              131,
+              107,
+              147
+            ],
+            "angle": 11.09
+          }
+        ],
+        "technicalOnly": "frame equality/uniqueness is a packing/compatibility check, not the motion verdict"
+      }
+    ],
+    "gifEvidence": [
+      {
+        "file": "docs/art-previews/n54-legend-hero-cover-walk-detail.gif",
+        "readOnlyPath": "D:/UPCLASS-N54-ART/docs/art-previews/n54-legend-hero-cover-walk-detail.gif",
+        "sha256": "002e9229976ba372fa2168e14cd8ce16f5334cad08ec8bccf6ac957f87b89fe4",
+        "decoder": "Windows System.Drawing actual encoded GIF, all4 selected frames decoded",
+        "size": [
+          1920,
+          540
+        ],
+        "frames": 4,
+        "durationsMs": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "loopMs": 640,
+        "decodedFrames": [
+          {
+            "index": 0,
+            "file": "art/source/n54/legend-qa/actual-gif/walk-detail-0.png",
+            "sha256": "42a295e112f6d96f1f1d9240384c8749d83b2a08d8e113053898b5fe80751c40"
+          },
+          {
+            "index": 1,
+            "file": "art/source/n54/legend-qa/actual-gif/walk-detail-1.png",
+            "sha256": "960619e70172646199ec163878a20e45e4526af17cd7689897f48bc22ec30204"
+          },
+          {
+            "index": 2,
+            "file": "art/source/n54/legend-qa/actual-gif/walk-detail-2.png",
+            "sha256": "942961c30904b25958a096234ca8e501a1622a50c183bd55b9a66dcd071433a5"
+          },
+          {
+            "index": 3,
+            "file": "art/source/n54/legend-qa/actual-gif/walk-detail-3.png",
+            "sha256": "2792ff9b3035f86352799c0871b474a091651b6ff70784deb48627ce9af0590f"
+          }
+        ]
+      },
+      {
+        "file": "docs/art-previews/n54-legend-hero-cover-walk-game-scale.gif",
+        "readOnlyPath": "D:/UPCLASS-N54-ART/docs/art-previews/n54-legend-hero-cover-walk-game-scale.gif",
+        "sha256": "43a5a3820b48b6108203b5a46c4d4eca77bbc68cd7590b3fa97b30740babaead",
+        "decoder": "Windows System.Drawing actual encoded GIF, all4 selected frames decoded",
+        "size": [
+          1920,
+          1080
+        ],
+        "frames": 4,
+        "durationsMs": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "loopMs": 640,
+        "decodedFrames": [
+          {
+            "index": 0,
+            "file": "art/source/n54/legend-qa/actual-gif/walk-game-scale-0.png",
+            "sha256": "0802c541e25b49298dc04c50c802663f94382fc8d019326a24dcb1b08d3d13a3"
+          },
+          {
+            "index": 1,
+            "file": "art/source/n54/legend-qa/actual-gif/walk-game-scale-1.png",
+            "sha256": "93f8d84a67a41287d32494d2ea622721522f23f527c49d7c83e56a0918e49eb1"
+          },
+          {
+            "index": 2,
+            "file": "art/source/n54/legend-qa/actual-gif/walk-game-scale-2.png",
+            "sha256": "ce656d7a0e689a716afb361c8086a5c8d06d3d351777a4141a08e1de273c191a"
+          },
+          {
+            "index": 3,
+            "file": "art/source/n54/legend-qa/actual-gif/walk-game-scale-3.png",
+            "sha256": "a3d586242e970563d04da7b767fa254eaface895a1f9c9c8029c83303b4f3c6a"
+          }
+        ]
+      }
+    ],
+    "rigScope": "Actual selected idle/run only; other states absent, never filled from base",
+    "notes": [
+      "bodyBounds is the complete visible texture, including sword/staff. It is not used as anatomical body height. Supporting boot ROI191 and producer anatomical150 registration are separate.",
+      "Historical neutral ground169 sources are superseded by the explicit first4 cover ground192; base192 ground169 remains unchanged."
+    ]
+  },
+  "visualMotionReview": {
+    "reviewed": "Actual encoded native2x/detail and FHD grass GIFs; all4 frames independently decoded and opened, plus raw3-key and corrected B sources",
+    "warrior": {
+      "verdict": "pass source gait",
+      "observations": [
+        "A has a compact forward plated shin and a rear boot under the opposite hip. Passing brings boots close under the belt.",
+        "Corrected B changes actual anatomical ownership of the forward boot: the purple-gem knee that leads at image-right in A now belongs to the diagonal thigh from the same hip crossing toward the image-left rear boot. The other plain gold knee/leg advances into the image-right foreground boot. Thus the foreground toe can remain on the right in both in-place contact poses while the leading anatomical leg swaps.",
+        "In the A→pass→B→pass loop feet remain under the compact body, without the rejected long strides or leaps; head/torso size stays quiet.",
+        "Greatsword remains in the same anatomical hand, down-left and clear of the legs; the empty glove counterswings without gaining a shield. Blade length/axis and hand contact remain coherent."
+      ],
+      "limitation": "Armour makes leg ownership less obvious than Mage; the visible thigh/knee construction and weight change, not left/right screen toe position alone, were used for review.",
+      "directAnatomyEvidence": [
+        {
+          "file": "art/source/n54/legend-qa/warrior-A-legs-extract.png",
+          "sha256": "d9aa8f33fd55b64c80a2543cdb6d4d4f1e33ce9ef7e721de3baa80020a33beea",
+          "source": "art/source/n54/legend-heroes/raw/warrior-walk-keys.png",
+          "sourceSha256": "70633a4d9fd1e1aa7d59443d1fd5ef53603d5e67915343cab011966bac77b18e",
+          "cropXYWH": [
+            275,
+            330,
+            285,
+            315
+          ]
+        },
+        {
+          "file": "art/source/n54/legend-qa/warrior-B-legs-extract.png",
+          "sha256": "7080ed866d000c24d08ce9fc5a885c38dd20852c5a3d825d65fde3cb0a665f47",
+          "source": "art/source/n54/legend-heroes/raw/warrior-walk-B-guided.png",
+          "sourceSha256": "ca6bdd386d4756ee736c35f3440d29d3b42a5fd1369098f14c1a455344e8d157",
+          "cropXYWH": [
+            500,
+            630,
+            430,
+            480
+          ]
+        }
+      ],
+      "evidenceMethod": "Unmodified source pixel extracts only, no paint, generation, normalizing or producer mutation. Source crops expose the hip→thigh→knee→sole chain; final motion verdict also uses the actual4-frame loop."
+    },
+    "mage": {
+      "verdict": "pass source gait",
+      "observations": [
+        "A presents one leg forward; passing gathers the boots close below the robe.",
+        "Guided B plants the image-left boot flat and moves the image-right boot back with raised heel, visibly exchanging support rather than repeating A or only bending a passing toe.",
+        "The four-frame loop reads as short steps with modest robe-panel movement and a quiet hat/torso.",
+        "Staff stays in the image-right/anatomical left hand; ring, gem, face and hat identity remain stable. Empty hand counterswings; the floating book is correctly absent from the body sheet."
+      ]
+    },
+    "idle": {
+      "verdict": "pass held-neutral source compatibility",
+      "observation": "Each class has two byte-identical held neutral cells at1000ms; no rejected idle sway is introduced."
+    },
+    "loop": {
+      "frames": 4,
+      "durationsMs": [
+        160,
+        160,
+        160,
+        160
+      ],
+      "order": [
+        "A contact",
+        "passing",
+        "opposite B contact",
+        "passing"
+      ],
+      "closedCycleReviewed": true,
+      "judgementBasis": "Visible hip/thigh/boot support exchange, weapon continuity and torso calmness in the actual sequence; distinct hashes and repeated passing are technical checks only."
+    },
+    "identityAndScale": {
+      "verdict": "pass first4 source",
+      "selectedLooksPreserved": true,
+      "bodyNativeTarget": 150,
+      "bodyScreenFHD": 126.5625,
+      "coverOrigin": [
+        128,
+        192
+      ],
+      "coverCell": 256,
+      "footPixelRow": 191,
+      "actualBaseV2NeutralBinding": true,
+      "noWholeWeaponBboxShrinkTo192": true,
+      "observations": "Selected diadem/gems/gold-black-purple armour and greatsword/no shield; Mage broad-brim legendary hat/robe/ring staff remain recognisable. Native contact and actual FHD proof show matched body scale beside current v2 base."
+    },
+    "rig": {
+      "verdict": "pass actual idle/run landmark source check",
+      "frames": 12,
+      "onOpaquePixelChecks": 66,
+      "visualAnchorOverlayOpened": "D:/UPCLASS-N54-ART/docs/art-previews/n54-legend-hero-cover-anchors.png",
+      "overlaySha256": "13c9797c578cd4c970e1cbc1163bda3280c3c1ae6240bd79cf4c36ef5f1a6253",
+      "observations": "Fist boxes contain the actual glove/hand and grip; sword tip/axis follows selected blade, Mage gem light point sits in the actual violet ring jewel. New ground192 coordinates are used, not base shield or old N51 anchors."
+    },
+    "fxReadability": {
+      "verdict": "existing neutral/static composite readable; dynamic per-pose FX proof not delivered in this first4 batch",
+      "observations": "Existing reviewed separate loops keep face and body readable on dark and meadow with NORMAL violet colour. New walk proof deliberately has no FX, so this report does not claim dynamic weapon-flame/staff-glow registration across all states.",
+      "notRetested": "Head8FXconverter/fullRGBA/source-byte technical approval was not duplicated."
+    }
+  },
+  "first4Status": {
+    "sourceArtAndMeasuredIdleRunRig": "independent pass",
+    "canonicalPublication": false,
+    "codeAdapterAcknowledged": false,
+    "activated": false,
+    "deployed": false,
+    "runtimeVerified": false,
+    "remainingFullBodyStates": [
+      "attack6",
+      "cast6",
+      "hurt2",
+      "death6"
+    ],
+    "remainingIntegrationChecks": [
+      "Dynamic FX attachments on every delivered pose/state",
+      "Both facing directions in actual renderer",
+      "Final canonical selection/conversion and actual game verification by code owner"
+    ]
+  },
+  "reviewedSourceCommit": {
+    "commit": "69797d221b5b51d6cde5cf65bc6a4388d0be02cf",
+    "producerRootReadOnly": "D:/UPCLASS-N54-ART",
+    "verifiedFiles": [
+      {
+        "file": "docs/art-previews/n54-legend-hero-cover.json",
+        "sha256": "a563a29e450bf685818a254d3057f2e910a90ce3fb1cd825be5c676a93fbacaa"
+      },
+      {
+        "file": "art/source/n54/legend-heroes/covers/hero_warrior_legendary_idle_2f.png",
+        "sha256": "e7d020acc0afc9d6d6a3e38fd42eb300ddbee0220463104655862d7e3d491d50"
+      },
+      {
+        "file": "art/source/n54/legend-heroes/covers/hero_warrior_legendary_run_4f.png",
+        "sha256": "1d68f4f4a9a03600190e75f202bd4ec0f983d42dc4d0c492f004e6919da5f7ea"
+      },
+      {
+        "file": "art/source/n54/legend-heroes/covers/hero_mage_legendary_idle_2f.png",
+        "sha256": "1f35a91130fa4d589fd97b6e1f76bca98a3c4e9b191302445417953a20c23c0c"
+      },
+      {
+        "file": "art/source/n54/legend-heroes/covers/hero_mage_legendary_run_4f.png",
+        "sha256": "807b14841687fd31948cd41e9e15b74dac8874deb9e5cf8f57c8b3ff1bf04557"
+      },
+      {
+        "file": "docs/art-previews/n54-legend-hero-cover-walk-detail.gif",
+        "sha256": "002e9229976ba372fa2168e14cd8ce16f5334cad08ec8bccf6ac957f87b89fe4"
+      },
+      {
+        "file": "docs/art-previews/n54-legend-hero-cover-walk-game-scale.gif",
+        "sha256": "43a5a3820b48b6108203b5a46c4d4eca77bbc68cd7590b3fa97b30740babaead"
+      },
+      {
+        "file": "docs/art-previews/n54-legend-hero-cover-anchors.png",
+        "sha256": "13c9797c578cd4c970e1cbc1163bda3280c3c1ae6240bd79cf4c36ef5f1a6253"
+      }
+    ]
+  }
+}

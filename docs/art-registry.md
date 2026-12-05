@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-06 (Asia/Bangkok) · 726 ไฟล์ใน 53 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-06 (Asia/Bangkok) · 734 ไฟล์ใน 54 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -61,6 +61,7 @@
 | MAP-TEX ของตกแต่งแมพใหม่ — มอส ใบไม้ และซากหิน 4 PNG | 4 | 2 | 4 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-tex-additions-backgrounds.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | MAP-POI ประตูผ่านโซนและหลักนำทาง — 5 PNG (น้ำพุ/บอร์ด3ไฟล์แทนใน N50) | 5 | 2 | 5 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-poi-gate-native-atlas.png) · [GIF](art-previews/map-poi-gate-staged-compact.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | HERO5 ตัวละครหลักทั้ง5 HERO5 native192 — เดินก้าวสั้นv2ตามที่เจ้าของผ่าน +ยืนนิ่ง ครบ35PNG | 35 | 1 | 35 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/hero5-walk-v2-party.png) · [GIF](art-previews/hero5-walk-v2-party.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N54-LEGEND ชุดตำนาน Warrior/Mage ที่เจ้าของเลือก — ส่งแล้ว8/20ไฟล์ | 8 | 2 | 8 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-legend-hero-effects.png) · [GIF](art-previews/n54-legend-hero-effects.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -72,7 +73,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 726 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 734 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -1175,6 +1176,21 @@
 | [hero_mage_default_hurt_2f.png](../art/incoming/hero_mage_default_hurt_2f.png) | 384×192 | `fc324ddb3286` | พร้อมให้ Claude นำเข้า |
 | [hero_mage_default_death_6f.png](../art/incoming/hero_mage_default_death_6f.png) | 1152×192 | `75086a39184f` | พร้อมให้ Claude นำเข้า |
 | [hero_mage_default_showcase.png](../art/incoming/hero_mage_default_showcase.png) | 192×192 | `c28290a0e1c3` | พร้อมให้ Claude นำเข้า |
+
+### N54-LEGEND — ชุดตำนาน Warrior/Mage ที่เจ้าของเลือก — ส่งแล้ว8/20ไฟล์
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/n54-code-handoff.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [fx_legend_ground_circle_4f.png](../art/incoming/fx_legend_ground_circle_4f.png) | 1024×256 | `168c663e3b6a` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_warrior_dragon_spirit_4f.png](../art/incoming/fx_legend_warrior_dragon_spirit_4f.png) | 1024×256 | `356de2083c21` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_warrior_weapon_flame_4f.png](../art/incoming/fx_legend_warrior_weapon_flame_4f.png) | 512×128 | `30fd4d79b88a` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_mage_halo_ribbons_4f.png](../art/incoming/fx_legend_mage_halo_ribbons_4f.png) | 1024×256 | `412a47f26c6f` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_mage_crystals_4f.png](../art/incoming/fx_legend_mage_crystals_4f.png) | 1024×256 | `86a2939181eb` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_mage_book_4f.png](../art/incoming/fx_legend_mage_book_4f.png) | 512×128 | `729c5787940f` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_mage_staff_flame_4f.png](../art/incoming/fx_legend_mage_staff_flame_4f.png) | 512×128 | `bd78cb439503` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_embers_4f.png](../art/incoming/fx_legend_embers_4f.png) | 1024×256 | `31dd0e3a769c` | พร้อมให้ Claude นำเข้า |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 
