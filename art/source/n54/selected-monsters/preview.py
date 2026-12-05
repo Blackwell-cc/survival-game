@@ -23,12 +23,12 @@ for role in roles:
  else:
   a=next(x for x in M2['assets'] if '/'+role+'/' in x['path'] and x['path'].endswith('neutral-body.png'));p=a['path'];im=pic(p,'normalized selected '+role+' neutral body candidate');scale=.84375;origin=a['groundOrigin'];world=a['worldBodyHeight']
   if role=='caster':im.alpha_composite(pic('art/source/n54/selected-monsters/caster/checkpoint/neutral-flames.png','separate authored caster purple/teal fire, static checkpoint only'))
-  details[role]=im
+  raw=pic(f'art/source/n54/selected-monsters/{role}/raw/neutral-original.png','original generated '+role+' detail; caster raw is body-only');raw.putalpha(raw.getchannel('A').point(lambda v:0 if v<=8 else v));details[role]=raw
  art[role]=(im,scale,origin);records.append({'role':role,'source':p,'sourceSHA256':sha(R/p),'worldBodyProposal':world,'FHDProposedBodyPixels':world*1.6875,'groundOriginSource':origin,'sourceToScreen':scale})
 D.text((25,15),'N54 | FOUR CHARACTERS SELECTED BY OWNER | REPLACES REJECTED GUARDIAN OPTIONS',font=F,fill='#f6d799');D.text((25,53),'Neutral identity checkpoint. New movement / attacks / separate animated FX in production. No runtime claim.',font=SM,fill='#c9bfd6')
 for i,role in enumerate(roles):
  im=details[role];bb=im.getbbox();im=im.crop(bb);s=min(440/im.width,490/im.height);size=(round(im.width*s),round(im.height*s));im=im.resize(size,Image.Resampling.NEAREST);OUT.alpha_composite(im,(i*480+(480-size[0])//2,105+490-size[1]));D.text((i*480+20,610),names[i],font=SM,fill='#efd6ae')
-D.text((25,655),'DETAIL FIT ABOVE / not game scale. BELOW: actual FHD scale on dark floor and existing grass.',font=SM,fill='#c6c0d3')
+D.text((25,655),'RAW DETAIL FIT ABOVE / not game scale; caster fire is separate. BELOW: proposed actual FHD scale.',font=SM,fill='#c6c0d3')
 tile=pic('art/incoming/tile_town_grass_a.png','existing selected grass contrast test').resize((128,128),Image.Resampling.NEAREST).resize((108,108),Image.Resampling.BILINEAR)
 for y in range(1030,1400,108):
  for x in range(0,1920,108):OUT.alpha_composite(tile,(x,y))
