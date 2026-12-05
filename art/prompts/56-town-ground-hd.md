@@ -43,7 +43,7 @@ All original, nothing copied from any game or reference.
 | 26–30 | `tile_town_decal_<name>.png` | 48×48 → ×10 | Decals: `leaves` (fallen leaves), `petals` (pink petals), `hay` (hay bits), `cracks` (cracked stones), `pebbles`. |
 | 31 | `tile_town_shadow_wall.png` | 128×32 → ×4 | Shadow band shape for the base of walls and buildings: solid along the top edge, ending downward in a ragged stepped edge (no dithering). Tiles left-right. |
 | 32 | `tile_town_shadow_blob.png` | 96×48 → ×5 | Soft oval shadow shape (stepped edge) for trees, lamp posts and props without their own shadow. |
-| 33–35 | `tile_town_water_3f.png` | 3 cells of 128×128 → ×4 | Seamless river water, 3 frames of gentle ripples (same tile, small highlight moves). |
+| 33–35 | `tile_town_water_3f.png` | 384×128 at ×1: 3 square cells of 128×128, **no blow-up** (the converter copies `_Nf` sheets as they are and only takes square cells of 48/64/96/128/160/192/256) | Seamless river water, 3 frames of gentle ripples (same tile, small highlight moves). |
 | 36–37 | `tile_town_bank_a/b.png` | 128×64 → ×4 | River bank edge seen from above: grass fringe, earth lip and a few stones over the water's edge; tiles left-right. |
 
 ## Preview `docs/art-previews/n49-town-ground.png`
