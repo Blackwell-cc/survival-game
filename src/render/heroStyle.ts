@@ -68,7 +68,8 @@ const CLASS_PARTS: Record<ClassId, ClassParts> = {
     head: [20, 3, 42, 22],
     rules: [
       { part: 'eyes', box: [31, 15, 37, 17], slots: { '#695281': 1 } },
-      { part: 'hair', box: [22, 11, 40, 18], slots: { '#9895aa': 1, '#cfc6d5': 3 } },
+      // Rows 2–10 are the bare crown on the N20 base sheets (the old sheets have the drawn-in hat there, in other colors).
+      { part: 'hair', box: [21, 2, 41, 18], slots: { '#9895aa': 1, '#cfc6d5': 3 } },
       { part: 'skin', box: [24, 12, 40, 22], slots: { '#794939': 1, '#aa6747': 2, '#d89269': 3, '#f4bb85': 3 } },
       { part: 'skin', box: [40, 19, 52, 29], slots: { '#794939': 1, '#aa6747': 2, '#d89269': 3 } },
       { part: 'skin', box: [13, 26, 24, 33], slots: { '#aa6747': 2, '#d89269': 3 } },

@@ -35,7 +35,12 @@ import { FRAME, type PartMap, type SheetPixels } from './heroStyle';
  */
 
 export const WEAPON_ART = { w: 24, h: 48, gripX: 12, gripY: 30 } as const;
-export const HAT_ART = { w: 32, h: 32, brimX: 16, brimY: 22 } as const;
+/**
+ * maxRise: rows a hat may reach above its brim, outline included (canvas rows 10–31, the same 12 rows that
+ * cover the standard skull). The N20 Mage's brim sits on frame row 12 and the head never rises, so anything
+ * higher is cut off by the top of the 64×64 frame.
+ */
+export const HAT_ART = { w: 32, h: 32, brimX: 16, brimY: 22, maxRise: 12 } as const;
 export const OFFHAND_ART = { w: 24, h: 24, gripX: 12, gripY: 12 } as const;
 
 /** Delivered art for a look, or null to use the code-drawn stand-in. */
@@ -206,7 +211,8 @@ export function composeGear(input: ComposeInput): SheetPixels {
   const erased = new Uint8Array(width * source.height);
 
   const weapon = gear.weapon ?? own.weapon;
-  const offhand = gear.offhand ?? own.offhand;
+  // 'none': the left hand is empty next to a worn weapon. The old sheets keep their drawn-in shield (a known limit).
+  const offhand = gear.offhand === 'none' ? null : (gear.offhand ?? own.offhand);
   const hat = gear.hat ?? own.hat;
   const outfit: Record<Region, OutfitLookId> = { body: gear.body ?? own.outfit, legs: gear.legs ?? own.outfit, feet: gear.feet ?? own.outfit };
   const drawWeapon = base || weapon !== own.weapon;
@@ -813,7 +819,7 @@ export function hatSprite(id: HatLookId): SheetPixels {
   switch (look.shape) {
     case 'helm':
     case 'hornHelm':
-      dome(by - 12, by - 1, 11);
+      dome(by - 11, by - 1, 11);
       band(by - 2, by - 1, 11, look.trim);
       // Neck guard at the back (left), cheek guard down the side.
       p.rect(cx - 11, by, cx - 8, by + 4, d);
@@ -822,10 +828,10 @@ export function hatSprite(id: HatLookId): SheetPixels {
       p.set(cx - 2, by - 10, l);
       if (look.shape === 'hornHelm') {
         for (let k = 0; k < 5; k++) {
-          p.set(cx - 10 - (k >> 1), by - 9 - k, k > 2 ? t1 : t0);
-          p.set(cx - 9 - (k >> 1), by - 9 - k, t1);
-          p.set(cx + 9 + (k >> 1), by - 9 - k, k > 2 ? t1 : t0);
-          p.set(cx + 10 + (k >> 1), by - 9 - k, t0);
+          p.set(cx - 10 - (k >> 1), by - 7 - k, k > 2 ? t1 : t0);
+          p.set(cx - 9 - (k >> 1), by - 7 - k, t1);
+          p.set(cx + 9 + (k >> 1), by - 7 - k, k > 2 ? t1 : t0);
+          p.set(cx + 10 + (k >> 1), by - 7 - k, t0);
         }
       }
       break;
@@ -846,14 +852,14 @@ export function hatSprite(id: HatLookId): SheetPixels {
       if (gem) gemDiamond(p, cx + 6, by - 2, gem, 1);
       break;
     case 'cap':
-      dome(by - 12, by - 1, 13);
+      dome(by - 11, by - 1, 13);
       for (const [x, y] of [[cx - 6, by - 8], [cx + 1, by - 10], [cx + 6, by - 5], [cx - 9, by - 3], [cx + 1, by - 4]] as const) {
         p.rect(x, y, x + 1, y + 1, t1);
       }
       band(by - 1, by, 12, look.trim);
       break;
     case 'crown': {
-      const top = by - 13;
+      const top = by - 12;
       p.rect(cx - 8, top + 3, cx + 8, top + 5, m);
       p.rect(cx - 8, top + 3, cx + 8, top + 3, l);
       for (const x of [cx - 8, cx - 4, cx, cx + 4, cx + 8]) {
@@ -869,17 +875,27 @@ export function hatSprite(id: HatLookId): SheetPixels {
       if (gem) gemDiamond(p, cx + 6, by - 2, gem, 1);
       break;
     case 'pointHat': {
-      // Wide brim, a cone that leans back at the tip, and a band.
+      // Wide brim, a short cone, and a soft tip folded back over the back of the head: there is no room
+      // above the Mage's head for a point that stands up (HAT_ART.maxRise).
       for (let y = by - 1; y <= by + 1; y++) {
         const half = y === by ? 15 : 13;
         for (let x = cx - half; x <= cx + half; x++) p.set(x, y, y === by - 1 ? m : d);
       }
-      for (let y = by - 2; y >= by - 20; y--) {
+      const top = by - HAT_ART.maxRise + 1;
+      for (let y = by - 2; y >= top + 1; y--) {
         const k = by - 2 - y;
-        const half = Math.max(0, Math.round(9 - k * 0.5));
-        const lean = Math.round((k * k) / 60);
-        for (let x = cx - half - lean; x <= cx + half - lean; x++) p.set(x, y, x - (cx - half - lean) < 3 ? l : x > cx + half - lean - 3 ? d : m);
+        const half = Math.round(9 - k * 0.5);
+        const lean = k >> 2;
+        const x0 = cx - half - lean;
+        const x1 = cx + half - lean;
+        for (let x = x0; x <= x1; x++) p.set(x, y, x - x0 < 3 ? l : x > x1 - 3 ? d : m);
       }
+      // The fold: over the crown, then down the back (left), lit on top.
+      for (let x = cx - 8; x <= cx; x++) p.set(x, top, x < cx - 4 ? l : m);
+      for (let x = cx - 11; x <= cx - 6; x++) p.set(x, top + 1, x < cx - 9 ? m : l);
+      for (let x = cx - 13; x <= cx - 9; x++) p.set(x, top + 2, x === cx - 13 ? d : m);
+      for (let x = cx - 14; x <= cx - 11; x++) p.set(x, top + 3, d);
+      p.rect(cx - 14, top + 4, cx - 13, top + 4, d);
       band(by - 4, by - 2, 8, look.trim);
       if (gem) gemDiamond(p, cx + 3, by - 3, gem, 1);
       break;
@@ -891,17 +907,17 @@ export function hatSprite(id: HatLookId): SheetPixels {
       }
       for (let y = by - 10; y <= by - 2; y++) for (let x = cx - 8; x <= cx + 8; x++) p.set(x, y, x < cx - 5 ? l : x > cx + 5 ? d : m);
       band(by - 4, by - 2, 8, look.trim);
-      if (gem) for (let k = 0; k < 7; k++) p.set(cx - 10 - (k >> 1), by - 6 - k, k % 2 ? gem[0] : gem[1]);
+      if (gem) for (let k = 0; k < 7; k++) p.set(cx - 10 - (k >> 1), by - 5 - k, k % 2 ? gem[0] : gem[1]);
       break;
     case 'featherCap':
       dome(by - 10, by - 1, 10);
       for (let x = cx + 4; x <= cx + 13; x++) p.set(x, by - 1, d);
-      for (let k = 0; k < 9; k++) p.set(cx - 9 - (k >> 1), by - 4 - k, k % 2 ? t0 : t1);
+      for (let k = 0; k < 9; k++) p.set(cx - 9 - (k >> 1), by - 3 - k, k % 2 ? t0 : t1);
       break;
     case 'hood': {
       // A soft cowl: a dome with a point that flops back, cloth down the back of the neck, the face left open.
       dome(by - 11, by - 1, 12, -1);
-      for (let k = 0; k < 4; k++) p.rect(cx - 9 - k, by - 12 - (k >> 1), cx - 6 - k, by - 11, k < 2 ? m : d);
+      for (let k = 0; k < 4; k++) p.rect(cx - 9 - k, by - 10 - (k >> 1), cx - 6 - k, by - 10, k < 2 ? m : d);
       for (let y = by; y <= by + 8; y++) {
         const x0 = cx - 13 + ((y - by) >> 2);
         for (let x = x0; x <= cx - 5; x++) p.set(x, y, x === x0 ? d : x > cx - 7 ? d : m);
