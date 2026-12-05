@@ -1,6 +1,6 @@
 {
   "task": "N49",
-  "state": "batch 1 partial - 7 of 35 PNG; complete game view follows final batch",
+  "state": "batch 2 partial - 14 of 35 PNG; complete game view follows final batch",
   "density": "2 native pixels per world pixel",
   "assets": [
     {
@@ -192,6 +192,201 @@
       "sha256": "e9bfbde4dd21ed4ab7c7c26b129a59ba2313010bc3756ccf4a51a6bdda3c568e",
       "guideSHA256": "5aeb97daae1bb870717aeda5cf78a4303914567f9dc6a7994a816d19ac230156",
       "wrap": "all variant pairs LR+TB exact RGBA edges",
+      "postprocess": "area sample, shared palette, toroidal edge blend band12/14, no outline, exact integer scale"
+    },
+    {
+      "key": "cobble_warm_b",
+      "file": "tile_town_cobble_warm_b.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "material": "cobble_warm",
+      "prompt": "Use-case: stylized-concept. Original raster pixel-art GAME GROUND MATERIAL TILE for UP Class Online, an all-ages original fantasy village. Orthographic directly TOP DOWN, flat 2D texture filling the ENTIRE square edge to edge. NO perspective, NO scene, NO characters, NO props, NO text, NO border, NO inset, NO shadow around the canvas. Intended NATIVE grid 128x128, displayed over 64x64 world pixels; draw genuinely finer native pixel detail, NOT a 64x64 image enlarged. Warm sunrise palette, slightly desaturated medium values, restrained contrast, gentle upper-left light with NO broad lighting gradient. Big calm organic shapes, never noisy speckle or a chessboard. Nearest-neighbour hard pixel edges, only ~12 restrained colours. Seamless repeat on all four sides. Individual stones ~10-24 native pixels, gaps ~1-2 pixels. No gems, glowing pickups, flowers except where explicitly requested. Make a complete flat square material swatch.\nSpecific material: Market road variant B: same warm beige cobbles with a few dusty reddish stones, subtle polished wear in broad patches.",
+      "path": "art/incoming/tile_town_cobble_warm_b.png",
+      "colors": 11,
+      "palette": [
+        "#cba68a",
+        "#b4856b",
+        "#d6b49a",
+        "#d6bd9f",
+        "#bf957b",
+        "#9d7f5e",
+        "#907354",
+        "#cdb394",
+        "#bba07f",
+        "#a88b6a",
+        "#dec6ac"
+      ],
+      "sha256": "56851a970c37ae4b26d1d4ef5eee07f8eadf54fa00dddc161c4489493e6cd452",
+      "guideSHA256": "de67ee76c05ecdc67a84c65aa81135078d137d37e7ec1ac6854f5d76ba9e8c82",
+      "wrap": "all variant pairs LR+TB exact RGBA edges",
+      "postprocess": "area sample, shared palette, toroidal edge blend band12/14, no outline, exact integer scale"
+    },
+    {
+      "key": "dirt_a",
+      "file": "tile_town_dirt_a.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "material": "dirt",
+      "prompt": "Use-case: stylized-concept. Original raster pixel-art GAME GROUND MATERIAL TILE for UP Class Online, an all-ages original fantasy village. Orthographic directly TOP DOWN, flat 2D texture filling the ENTIRE square edge to edge. NO perspective, NO scene, NO characters, NO props, NO text, NO border, NO inset, NO shadow around the canvas. Intended NATIVE grid 128x128, displayed over 64x64 world pixels; draw genuinely finer native pixel detail, NOT a 64x64 image enlarged. Warm sunrise palette, slightly desaturated medium values, restrained contrast, gentle upper-left light with NO broad lighting gradient. Big calm organic shapes, never noisy speckle or a chessboard. Nearest-neighbour hard pixel edges, only ~12 restrained colours. Seamless repeat on all four sides. Individual stones ~10-24 native pixels, gaps ~1-2 pixels. No gems, glowing pickups, flowers except where explicitly requested. Make a complete flat square material swatch.\nSpecific material: Packed honey-brown earth for craft yard, subtle compressed footprints, a few tiny stones, quiet large tonal patches.",
+      "path": "art/incoming/tile_town_dirt_a.png",
+      "colors": 6,
+      "palette": [
+        "#9d845f",
+        "#a88e68",
+        "#b39973",
+        "#bea47e",
+        "#917956",
+        "#856e4f"
+      ],
+      "sha256": "45b9e3556a490a889d8d30e9832850909cf77c1a79bbc41aa8696199f9c3d080",
+      "guideSHA256": "c0f74a487edc2e7c76aaa05afe8fa5aacc96bf80838fed046796e21ff814084c",
+      "wrap": "all variant pairs LR+TB exact RGBA edges",
+      "postprocess": "area sample, shared palette, toroidal edge blend band12/14, no outline, exact integer scale"
+    },
+    {
+      "key": "dirt_b",
+      "file": "tile_town_dirt_b.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "material": "dirt",
+      "prompt": "Use-case: stylized-concept. Original raster pixel-art GAME GROUND MATERIAL TILE for UP Class Online, an all-ages original fantasy village. Orthographic directly TOP DOWN, flat 2D texture filling the ENTIRE square edge to edge. NO perspective, NO scene, NO characters, NO props, NO text, NO border, NO inset, NO shadow around the canvas. Intended NATIVE grid 128x128, displayed over 64x64 world pixels; draw genuinely finer native pixel detail, NOT a 64x64 image enlarged. Warm sunrise palette, slightly desaturated medium values, restrained contrast, gentle upper-left light with NO broad lighting gradient. Big calm organic shapes, never noisy speckle or a chessboard. Nearest-neighbour hard pixel edges, only ~12 restrained colours. Seamless repeat on all four sides. Individual stones ~10-24 native pixels, gaps ~1-2 pixels. No gems, glowing pickups, flowers except where explicitly requested. Make a complete flat square material swatch.\nSpecific material: Same packed honey-brown earth variant B, faint sole impressions and tiny grey stones, quiet broad tonal patches.",
+      "path": "art/incoming/tile_town_dirt_b.png",
+      "colors": 6,
+      "palette": [
+        "#9d845f",
+        "#a88e68",
+        "#b39973",
+        "#917956",
+        "#856e4f",
+        "#796548"
+      ],
+      "sha256": "887d959400d325b7b16ac896417c6120766e50a3bc603ac0b739b7fb75eed2fd",
+      "guideSHA256": "32972a50bc4a894defff2c056811d3bdd7bd8073c180d64ce2602028441ad46b",
+      "wrap": "all variant pairs LR+TB exact RGBA edges",
+      "postprocess": "area sample, shared palette, toroidal edge blend band12/14, no outline, exact integer scale"
+    },
+    {
+      "key": "sand_a",
+      "file": "tile_town_sand_a.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "material": "sand",
+      "prompt": "Use-case: stylized-concept. Original raster pixel-art GAME GROUND MATERIAL TILE for UP Class Online, an all-ages original fantasy village. Orthographic directly TOP DOWN, flat 2D texture filling the ENTIRE square edge to edge. NO perspective, NO scene, NO characters, NO props, NO text, NO border, NO inset, NO shadow around the canvas. Intended NATIVE grid 128x128, displayed over 64x64 world pixels; draw genuinely finer native pixel detail, NOT a 64x64 image enlarged. Warm sunrise palette, slightly desaturated medium values, restrained contrast, gentle upper-left light with NO broad lighting gradient. Big calm organic shapes, never noisy speckle or a chessboard. Nearest-neighbour hard pixel edges, only ~12 restrained colours. Seamless repeat on all four sides. Individual stones ~10-24 native pixels, gaps ~1-2 pixels. No gems, glowing pickups, flowers except where explicitly requested. Make a complete flat square material swatch.\nSpecific material: Training yard muted warm beige sand, lightly raked long thin curved lines with a few understated footprints.",
+      "path": "art/incoming/tile_town_sand_a.png",
+      "colors": 5,
+      "palette": [
+        "#cfbd96",
+        "#d7c6a0",
+        "#c6b38b",
+        "#c1ae8b",
+        "#bda980"
+      ],
+      "sha256": "0fecb56f29644539a1c7e058019bf424802c8d6fae1a8b05a21b53250b346000",
+      "guideSHA256": "66473d7a4ae11e55808b2ef935cb7da0aeb680cd24bfb78908c8bc9fd31291b0",
+      "wrap": "all variant pairs LR+TB exact RGBA edges",
+      "postprocess": "area sample, shared palette, toroidal edge blend band12/14, no outline, exact integer scale"
+    },
+    {
+      "key": "sand_b",
+      "file": "tile_town_sand_b.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "material": "sand",
+      "prompt": "Use-case: stylized-concept. Original raster pixel-art GAME GROUND MATERIAL TILE for UP Class Online, an all-ages original fantasy village. Orthographic directly TOP DOWN, flat 2D texture filling the ENTIRE square edge to edge. NO perspective, NO scene, NO characters, NO props, NO text, NO border, NO inset, NO shadow around the canvas. Intended NATIVE grid 128x128, displayed over 64x64 world pixels; draw genuinely finer native pixel detail, NOT a 64x64 image enlarged. Warm sunrise palette, slightly desaturated medium values, restrained contrast, gentle upper-left light with NO broad lighting gradient. Big calm organic shapes, never noisy speckle or a chessboard. Nearest-neighbour hard pixel edges, only ~12 restrained colours. Seamless repeat on all four sides. Individual stones ~10-24 native pixels, gaps ~1-2 pixels. No gems, glowing pickups, flowers except where explicitly requested. Make a complete flat square material swatch.\nSpecific material: Same training yard sand variant B, different quiet raked lines and faint footprints.",
+      "path": "art/incoming/tile_town_sand_b.png",
+      "colors": 6,
+      "palette": [
+        "#cfbd96",
+        "#d7c6a0",
+        "#c6b38b",
+        "#c1ae8b",
+        "#bda980",
+        "#b39f76"
+      ],
+      "sha256": "33272b49ddb119c5c90c6afbb1f1bde2f0231356692002590192a5a865531e11",
+      "guideSHA256": "24dd96257262bb4b9221602a4e234a0f596ee2c92ffef43b0263c15cf7b465ea",
+      "wrap": "all variant pairs LR+TB exact RGBA edges",
+      "postprocess": "area sample, shared palette, toroidal edge blend band12/14, no outline, exact integer scale"
+    },
+    {
+      "key": "soil_a",
+      "file": "tile_town_soil_a.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "material": "soil",
+      "prompt": "Use-case: stylized-concept. Original raster pixel-art GAME GROUND MATERIAL TILE for UP Class Online, an all-ages original fantasy village. Orthographic directly TOP DOWN, flat 2D texture filling the ENTIRE square edge to edge. NO perspective, NO scene, NO characters, NO props, NO text, NO border, NO inset, NO shadow around the canvas. Intended NATIVE grid 128x128, displayed over 64x64 world pixels; draw genuinely finer native pixel detail, NOT a 64x64 image enlarged. Warm sunrise palette, slightly desaturated medium values, restrained contrast, gentle upper-left light with NO broad lighting gradient. Big calm organic shapes, never noisy speckle or a chessboard. Nearest-neighbour hard pixel edges, only ~12 restrained colours. Seamless repeat on all four sides. Individual stones ~10-24 native pixels, gaps ~1-2 pixels. No gems, glowing pickups, flowers except where explicitly requested. Make a complete flat square material swatch.\nSpecific material: Garden soil: rich warm brown earth in parallel planting rows seen top-down, small clods, NO plants.",
+      "path": "art/incoming/tile_town_soil_a.png",
+      "colors": 4,
+      "palette": [
+        "#65513e",
+        "#705a43",
+        "#7a6348",
+        "#866d4f"
+      ],
+      "sha256": "f87d7bf07dc9c7b063fabaa2633d59d7b407b680985d86e3b6961485344a6227",
+      "guideSHA256": "914f395e833c99782e73009a485b6446f3f53f2d7a0925a2968e1d4194ac68b9",
+      "wrap": "all variant pairs LR+TB exact RGBA edges",
+      "postprocess": "area sample, shared palette, toroidal edge blend band12/14, no outline, exact integer scale"
+    },
+    {
+      "key": "plaza_mosaic",
+      "file": "tile_town_plaza_mosaic.png",
+      "grid": [
+        384,
+        384
+      ],
+      "scale": 2,
+      "transparent": true,
+      "prompt": "Use-case stylized-concept. Original fantasy RPG PIXEL ART ground mosaic, perfectly TOP DOWN orthographic flat, one complete ROUND circular plaza stone medallion isolated on genuine TRANSPARENT background. Intended native grid384x384, perfectly circular overall diameter370px centered192,192, no perspective. Warm pale grey-beige stone rings and worn small mosaic tesserae, gold ochre and terracotta central OUR OWN SUN EMBLEM: one SIMPLE CIRCLE surrounded by exactly EIGHT short straight rays, no face or letters, no other symbol. Fountain will stand over the central circle, so calm broad central space. Multiple concentric ring bands with calm restrained geometric tile inlay. Thin earthy grout, very mild stone wear and uneven warm stone rim. The rim is made of natural stones, NO dark external outline, NO drop shadow, NO grass. Warm sunrise palette muted mid-value, ~24 colours max, hard crisp native pixel detail with no antialiasing, no blurry painting, no outline sticker, no text, all ages original IP, no existing game design. Full object visible, transparent margin6px. Standalone top-down ground disc, not a scene.",
+      "path": "art/incoming/tile_town_plaza_mosaic.png",
+      "colors": 24,
+      "palette": [
+        "#c38c65",
+        "#b57855",
+        "#978978",
+        "#d2a17b",
+        "#dec099",
+        "#9c7542",
+        "#c2b5a4",
+        "#e7d4b7",
+        "#a99b89",
+        "#deb968",
+        "#b1a391",
+        "#baac9b",
+        "#a66849",
+        "#756b5b",
+        "#b68a42",
+        "#d5ab58",
+        "#c69b4c",
+        "#e4c784",
+        "#a09280",
+        "#8d806d",
+        "#d7cdbf",
+        "#827663",
+        "#cabdad",
+        "#d1c4b5"
+      ],
+      "sha256": "dd8d0d96dbd66341d7749469e450f2391d5e51590821ddbd848da76f59b07b3c",
+      "guideSHA256": "429ead3f2fa24b2a17e3b0b91099d0cbfe727c761eb470f7f347eae56d6a307a",
+      "wrap": "none",
       "postprocess": "area sample, shared palette, toroidal edge blend band12/14, no outline, exact integer scale"
     }
   ],
