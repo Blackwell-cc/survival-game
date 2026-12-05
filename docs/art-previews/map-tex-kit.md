@@ -1,3 +1,5 @@
+> ปัจจุบัน MAP-TEXผลิตครบ16 PNG รวมG3ตามprompt59 ผล HeadแยกG1/G2/G3 รอภาพแมพรวม MAP-SCENEและการนำเข้าเกม เอกสารภาพrouteGIFเดิมใช้HERO5run8fเพื่อดูพื้นที่ทางเดินเท่านั้น เจ้าของขอแก้ก้าว/idleในงานmotion-testแยกแล้ว ภาพแมพรวมใหม่ใช้neutralframe0 ไม่ถือGIFนี้เป็นท่าเดินที่เจ้าของผ่าน
+
 # MAP-TEX — production16/16, G3 pending lead review
 
 Original10 plus authorized compatibility6 now produced. G1 six approved base tiles and G2 four additions remain byte-for-byte unchanged. G3 replaces three128 cobble stamps and three192 grass/shade overlays, exact4x, binaryalpha,27–30RGB, ground-only with no collider. Every new body uses builtinimagegen. First three road drafts had smaller pebbles; builtin edits enlarged stonefaces to the approved base grain, with all raw stages/prompt/sourcehashes retained.

@@ -55,7 +55,7 @@
 | N45 สไลม์หนืด สไลม์ระเบิด และเอฟเฟกต์เมือก (ครบ 12: หนืด 4 ท่า ระเบิด 4 ท่า ก้อนเมือกพิษ แอ่งพิษ แอ่งหนืด ระเบิดเมือก) | 12 | 1 | 12 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n45-slime-sticky-boom-fx.png) · [GIF](art-previews/n45-slime-sticky-boom-fx.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N46 ราชาสไลม์: แอนิเมชัน 5 แผ่น + เอฟเฟกต์ 3 (กระแทกพื้น ก้อนเมือกเขียว แอ่งเขียว) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n46-king-slime.png) · [GIF](art-previews/n46-king-slime.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N47 ตัวละคร HD ต้นแบบ N47 — ภาพโชว์ถูกแทนด้วย HERO5; รอนำเข้ารุ่นใหม่ | 1 | 1 | 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n47-hero-hd-pilot.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N49 พื้นเมือง HD 35 PNG — MAP-TEXเปลี่ยนพื้นหลัก6แล้ว; ขอบทาง/ผังแมพใหม่กำลังทำ | 35 | 2 | 35 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-tex-native.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N49 พื้นเมือง HD35PNG — MAP-TEXปรับพื้น/รอยต่อ12แล้ว; รอประกอบแมพใหม่ | 35 | 2 | 35 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-tex-native.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N51 ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 · ใช้ในเกมแล้ว) | 16 | 1 | 16 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n51-hero-hd-sheets.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N50 ตึกหมู่บ้าน N50 55 PNG — MAP-POIปรับบอร์ด/น้ำพุ/น้ำ3แล้ว; รอนำเข้ารุ่นใหม่ | 55 | 2 | 55 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-poi-native-atlas.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N52b เอฟเฟกต์ Mage รอบสองครบ25/25: น้ำแข็ง/ร่าย16และไฟ5เจ้าของผ่าน · Claudeผ่านอีก3 ขอบแสง และแสงร้อนN52d | 25 | 2 | 25 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) · [GIF](art-previews/n52-mage-vfx-frost.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
@@ -949,7 +949,7 @@
 |---|---|---|---|
 | [hero_warrior_default_showcase.png](../art/incoming/hero_warrior_default_showcase.png) | 192×192 | `645bbcdcfaa9` | พร้อมให้ Claude นำเข้า |
 
-### N49 — พื้นเมือง HD 35 PNG — MAP-TEXเปลี่ยนพื้นหลัก6แล้ว; ขอบทาง/ผังแมพใหม่กำลังทำ
+### N49 — พื้นเมือง HD35PNG — MAP-TEXปรับพื้น/รอยต่อ12แล้ว; รอประกอบแมพใหม่
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n49-town-ground.md)
 
@@ -969,16 +969,16 @@
 | [tile_town_sand_b.png](../art/incoming/tile_town_sand_b.png) | 128×128 | `52e0a2f3d0c5` | พร้อมให้ Claude นำเข้า |
 | [tile_town_soil_a.png](../art/incoming/tile_town_soil_a.png) | 128×128 | `f87d7bf07dc9` | พร้อมให้ Claude นำเข้า |
 | [tile_town_plaza_mosaic.png](../art/incoming/tile_town_plaza_mosaic.png) | 384×384 | `dd8d0d96dbd6` | พร้อมให้ Claude นำเข้า |
-| [tile_town_road_stamp_a.png](../art/incoming/tile_town_road_stamp_a.png) | 128×128 | `ad42bb201b3a` | พร้อมให้ Claude นำเข้า |
-| [tile_town_road_stamp_b.png](../art/incoming/tile_town_road_stamp_b.png) | 128×128 | `297467fc62df` | พร้อมให้ Claude นำเข้า |
-| [tile_town_road_stamp_c.png](../art/incoming/tile_town_road_stamp_c.png) | 128×128 | `8a7d2854dfd8` | พร้อมให้ Claude นำเข้า |
+| [tile_town_road_stamp_a.png](../art/incoming/tile_town_road_stamp_a.png) | 128×128 | `a904f98deece` | พร้อมให้ Claude นำเข้า |
+| [tile_town_road_stamp_b.png](../art/incoming/tile_town_road_stamp_b.png) | 128×128 | `4d57733ed836` | พร้อมให้ Claude นำเข้า |
+| [tile_town_road_stamp_c.png](../art/incoming/tile_town_road_stamp_c.png) | 128×128 | `65fd0bef8c90` | พร้อมให้ Claude นำเข้า |
 | [tile_town_path_stamp_a.png](../art/incoming/tile_town_path_stamp_a.png) | 96×96 | `df6b4b2514b0` | พร้อมให้ Claude นำเข้า |
 | [tile_town_path_stamp_b.png](../art/incoming/tile_town_path_stamp_b.png) | 96×96 | `a3110f88f11c` | พร้อมให้ Claude นำเข้า |
-| [tile_town_patch_grass_over_a.png](../art/incoming/tile_town_patch_grass_over_a.png) | 192×192 | `6ed0b492f459` | พร้อมให้ Claude นำเข้า |
-| [tile_town_patch_grass_over_b.png](../art/incoming/tile_town_patch_grass_over_b.png) | 192×192 | `76134c06900b` | พร้อมให้ Claude นำเข้า |
+| [tile_town_patch_grass_over_a.png](../art/incoming/tile_town_patch_grass_over_a.png) | 192×192 | `e4ea246c5240` | พร้อมให้ Claude นำเข้า |
+| [tile_town_patch_grass_over_b.png](../art/incoming/tile_town_patch_grass_over_b.png) | 192×192 | `393dd89c6e92` | พร้อมให้ Claude นำเข้า |
 | [tile_town_patch_soot.png](../art/incoming/tile_town_patch_soot.png) | 192×192 | `4fa482265407` | พร้อมให้ Claude นำเข้า |
 | [tile_town_patch_worn.png](../art/incoming/tile_town_patch_worn.png) | 192×192 | `72b32a631bdc` | พร้อมให้ Claude นำเข้า |
-| [tile_town_patch_shade.png](../art/incoming/tile_town_patch_shade.png) | 192×192 | `afb6a419b7e7` | พร้อมให้ Claude นำเข้า |
+| [tile_town_patch_shade.png](../art/incoming/tile_town_patch_shade.png) | 192×192 | `a7221dd6952c` | พร้อมให้ Claude นำเข้า |
 | [tile_town_puddle.png](../art/incoming/tile_town_puddle.png) | 64×64 | `feecad2d5046` | พร้อมให้ Claude นำเข้า |
 | [tile_town_decal_leaves.png](../art/incoming/tile_town_decal_leaves.png) | 48×48 | `23be2ce56ec1` | พร้อมให้ Claude นำเข้า |
 | [tile_town_decal_petals.png](../art/incoming/tile_town_decal_petals.png) | 48×48 | `2286f940f49f` | พร้อมให้ Claude นำเข้า |
