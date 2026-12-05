@@ -13,12 +13,14 @@ for extra in sorted((ROOT/'art/source').glob('n52b-generation-g*.json')):
 ALPHA=(0,64,128,192,255)
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 assets=[]
-overridePath=ROOT/'art/source/n52c-overrides.json'
-overrides={a['file']:a for a in json.loads(overridePath.read_text(encoding='utf-8'))['assets']} if overridePath.exists() else {}
+overrides={}
+for overridePath in [ROOT/'art/source/n52c-overrides.json',ROOT/'art/source/n52d-overrides.json']:
+    if overridePath.exists():
+        overrides.update({a['file']:a for a in json.loads(overridePath.read_text(encoding='utf-8'))['assets']})
 for spec in plan['assets']:
     if spec['file'] in overrides:
         approved=overrides[spec['file']]
-        assert digest(ROOT/approved['path'])==approved['sha256'], 'N52c fixed asset changed: rerun n52c-normalize.py, never restore rejected generation'
+        assert digest(ROOT/approved['path'])==approved['sha256'], 'Fixed asset changed: rerun its N52c/N52d recipe, never restore rejected generation'
         assets.append(approved)
         continue
     if only and spec['file']!=only:

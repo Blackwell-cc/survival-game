@@ -1,0 +1,175 @@
+{
+  "task": "N54-M2",
+  "ownerSelection": "brief.md bottom-row #3",
+  "sourceCandidate": true,
+  "canonical": false,
+  "generation": [
+    {
+      "id": "mounted-neutral",
+      "tool": "built-in image_gen",
+      "intent": "generate selected full-body neutral body; not canonical",
+      "originalGeneratorPath": "C:/Users/Phanu/.codex/generated_images/01a245e0-013a-7861-b6c5-abb738db0184/exec-867c23fd-4e2d-48a2-b314-e666c5c10869.png",
+      "rawPath": "art/source/n54/selected-monsters/mounted/raw/neutral-original.png",
+      "sha256": "035bf998aa9df4133de427310366c31082768d520fab84a6bdbff135011c1b13",
+      "exactPromptPath": "art/source/n54/selected-monsters/mounted/prompts/neutral.txt",
+      "promptSha256": "a813c9c83549ec643d7e1ca408c14ee1e8598d0a79c4d4dac3a72a11065829b0",
+      "references": [
+        {
+          "path": "art/source/n54/owner-selected-stage-monsters.png",
+          "sha256": "359eeccf7d8ec26090bc2f039b0c100a239357c2b056e2ca139b723b1bf6093d",
+          "role": "Owner-selected bottom-row #2 caster and #3 mounted horse identity only; poster text/top dragon/frame ignored"
+        },
+        {
+          "path": "art/incoming/hero_warrior_default_idle_2f.png",
+          "sha256": "28e67d8ecd748a4c0d44b42326e4c9939da8c738aa961c200806f383413c9849",
+          "role": "Actual HERO5-v2 texture/light reference only, not monster anatomy"
+        }
+      ],
+      "originalBytesPreserved": true,
+      "originalGeneratorSha256": "035bf998aa9df4133de427310366c31082768d520fab84a6bdbff135011c1b13"
+    }
+  ],
+  "checkpoint": {
+    "task": "N54-M2",
+    "stage": "neutral identity checkpoint",
+    "approval": "pending Head review",
+    "canonical": false,
+    "runtimeIntegrated": false,
+    "path": "art/source/n54/selected-monsters/mounted/checkpoint/neutral-body.png",
+    "sha256": "61e98566f4fa77b0f8a7836ac46cbd4382ca570125bda8a936bf48403b4393f7",
+    "size": [
+      256,
+      256
+    ],
+    "cell": 256,
+    "frames": [
+      {
+        "index": 0,
+        "phase": "neutral source checkpoint"
+      }
+    ],
+    "drawScale": 0.5,
+    "worldBodyHeight": 80,
+    "screenBodyHeightAtFHD": 135,
+    "bodyNative": 160,
+    "groundOrigin": [
+      128,
+      224
+    ],
+    "footPixelRow": 223,
+    "rawBodyMeasure": {
+      "top": 183,
+      "bottom": 1169,
+      "height": 987,
+      "notes": "Body height includes rider horns through grounded horse hooves, excludes banner finial/cloth above rider. One coherent rider+horse+reins+banner body. Four legs visible. Full banner preserved."
+    },
+    "uniformTransform": {
+      "sourceCrop": [
+        171,
+        9,
+        962,
+        1161
+      ],
+      "scale": 0.16210739614994935,
+      "x": 50,
+      "y": 36,
+      "roundedSize": [
+        156,
+        188
+      ],
+      "method": "nearest full-body resample, single uniform scale; alpha threshold128 then quantize64. No body painting, replacement or procedural anatomy."
+    },
+    "qa": {
+      "colors": 64,
+      "palette": [
+        "#060309",
+        "#0b0611",
+        "#110913",
+        "#130919",
+        "#1a0d1e",
+        "#201024",
+        "#251628",
+        "#28102a",
+        "#2e192c",
+        "#301937",
+        "#312a34",
+        "#381c3c",
+        "#388982",
+        "#3c1d30",
+        "#3f2541",
+        "#442741",
+        "#481d4c",
+        "#532f47",
+        "#542c36",
+        "#552857",
+        "#563157",
+        "#5c375d",
+        "#5e3a60",
+        "#5e3e5d",
+        "#652d5e",
+        "#683368",
+        "#6c3a42",
+        "#75306c",
+        "#774059",
+        "#793d77",
+        "#7f4345",
+        "#7f5080",
+        "#825665",
+        "#83524e",
+        "#8e6087",
+        "#90327d",
+        "#9b514f",
+        "#9e634f",
+        "#9e6665",
+        "#a23687",
+        "#ab6286",
+        "#ab639e",
+        "#b63a92",
+        "#bc775d",
+        "#be806c",
+        "#bf7849",
+        "#bf8b7c",
+        "#c397a4",
+        "#c7479f",
+        "#cb9b8c",
+        "#cebda8",
+        "#d9a37e",
+        "#e0b69e",
+        "#e2a35c",
+        "#e6b58e",
+        "#e6bea9",
+        "#e9a33f",
+        "#f2c18f",
+        "#f4d1ae",
+        "#f5bc54",
+        "#f7e4cd",
+        "#f8d695",
+        "#fbe9b1",
+        "#fdf9dd"
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "blackPixels": 0,
+      "bounds": {
+        "x": 50,
+        "y": 36,
+        "right": 205,
+        "bottom": 223,
+        "w": 156,
+        "h": 188,
+        "pixels": 14803
+      }
+    },
+    "source": {
+      "path": "art/source/n54/selected-monsters/mounted/raw/neutral-original.png",
+      "sha256": "035bf998aa9df4133de427310366c31082768d520fab84a6bdbff135011c1b13",
+      "size": [
+        1312,
+        1199
+      ],
+      "originalAlpha": "continuous original alpha0..255 retained in raw; binary alpha applies ONLY to checkpoint normalized candidate"
+    }
+  }
+}

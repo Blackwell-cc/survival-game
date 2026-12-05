@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 729,
+  "totalSelectedFiles": 749,
   "tasks": [
     {
       "id": "X3",
@@ -145,16 +145,15 @@
     },
     {
       "id": "N17",
-      "title": "NPC หมู่บ้าน 8 ตัว (วาดใหม่)",
+      "title": "NPC หมู่บ้าน 8 ตัว · สเกลและสไตล์ HERO5 (เจ้าของ 2026-12-06)",
       "phase": 2,
       "count": 8,
       "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
       "initialDeliveryCommit": "e71624e",
-      "preview": "docs/art-previews/n17-npc-sprites-redo.png",
-      "animation": "docs/art-previews/n17-npc-sprites-redo.gif",
-      "notes": "docs/art-previews/n17-npc-sprites-redo.md",
+      "preview": "docs/art-previews/town-reference-v4-npc-hero-native.png",
+      "notes": "docs/art-previews/town-reference-v4-handoff.md",
       "usageCounts": {
-        "integrated-code-referenced": 8
+        "ready-to-integrate": 8
       }
     },
     {
@@ -637,12 +636,12 @@
     },
     {
       "id": "N50",
-      "title": "ตึกและของตกแต่งหมู่บ้าน HD (ครบ 55/55 แปลงเข้า public/assets แล้ว · ยังไม่ใส่ในเมือง)",
+      "title": "ตึกหมู่บ้าน N50 55 PNG — MAP-POIปรับบอร์ด/น้ำพุ/น้ำ3แล้ว; รอนำเข้ารุ่นใหม่",
       "phase": 2,
       "count": 55,
       "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
       "initialDeliveryCommit": "3301e2c",
-      "preview": "docs/art-previews/n50-village-kit.png",
+      "preview": "docs/art-previews/map-poi-native-atlas.png",
       "notes": "docs/art-previews/n50-village-kit.md",
       "usageCounts": {
         "ready-to-integrate": 55
@@ -729,6 +728,19 @@
       "notes": "docs/art-previews/hero5-integration.md",
       "usageCounts": {
         "integrated-code-referenced": 5
+      }
+    },
+    {
+      "id": "N54-LEGEND",
+      "title": "ชุดตำนาน Warrior/Mage ที่เจ้าของเลือก — ส่งแล้ว20/20ไฟล์",
+      "phase": 2,
+      "count": 20,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "preview": "docs/art-previews/n54-legend-hero-effects.png",
+      "animation": "docs/art-previews/n54-legend-hero-effects.gif",
+      "notes": "docs/art-previews/n54-code-handoff.md",
+      "usageCounts": {
+        "ready-to-integrate": 20
       }
     },
     {
@@ -3610,17 +3622,17 @@
     {
       "task": "N17",
       "file": "art/incoming/npc_guard_idle_2f.png",
-      "sha256": "7964023a09c0dcb56e049500490407ed633b01d27aba82b716ade9e644634917",
+      "sha256": "6139459c92f70acf8457ab6c6afb0788add561578db45ce2030a76dc697ecb06",
       "sourceSize": [
-        128,
-        64
+        384,
+        192
       ],
       "nativeGrid": [
-        128,
-        64
+        384,
+        192
       ],
       "mode": "native-sheet",
-      "cellSize": 64,
+      "cellSize": 192,
       "frames": 2,
       "runtimeTarget": "public/assets/npc_guard_idle_2f.png",
       "runtimeSnapshot": {
@@ -3632,28 +3644,24 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "integrated-code-referenced",
-        "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-        "evidence": "src/scenes/HubScene.ts:83, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-        "integrationRevision": "45338ec",
-        "referenceKind": "dynamic",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+        "status": "ready-to-integrate",
+        "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
       }
     },
     {
       "task": "N17",
       "file": "art/incoming/npc_apothecary_idle_2f.png",
-      "sha256": "7c7a5d95a490ec22adad3cd6cc4a506801160daa9771b48c9a6158ea3c961983",
+      "sha256": "305395ef1685a8931100badd29d4942e73663ca485560dd4f83fbfd6a5149426",
       "sourceSize": [
-        128,
-        64
+        384,
+        192
       ],
       "nativeGrid": [
-        128,
-        64
+        384,
+        192
       ],
       "mode": "native-sheet",
-      "cellSize": 64,
+      "cellSize": 192,
       "frames": 2,
       "runtimeTarget": "public/assets/npc_apothecary_idle_2f.png",
       "runtimeSnapshot": {
@@ -3665,28 +3673,24 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "integrated-code-referenced",
-        "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-        "evidence": "src/scenes/HubScene.ts:84, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-        "integrationRevision": "45338ec",
-        "referenceKind": "dynamic",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+        "status": "ready-to-integrate",
+        "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
       }
     },
     {
       "task": "N17",
       "file": "art/incoming/npc_trainer_idle_2f.png",
-      "sha256": "4ac9531b907db967f588a51f46fe40308bea0d08a1f61d6a1f948f5cdc6d2cde",
+      "sha256": "0d0f9195ed69e98a624c6eaa592d0717390a85c55bb0732676abb3fccd1acbac",
       "sourceSize": [
-        128,
-        64
+        384,
+        192
       ],
       "nativeGrid": [
-        128,
-        64
+        384,
+        192
       ],
       "mode": "native-sheet",
-      "cellSize": 64,
+      "cellSize": 192,
       "frames": 2,
       "runtimeTarget": "public/assets/npc_trainer_idle_2f.png",
       "runtimeSnapshot": {
@@ -3698,28 +3702,24 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "integrated-code-referenced",
-        "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-        "evidence": "src/scenes/HubScene.ts:85, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-        "integrationRevision": "45338ec",
-        "referenceKind": "dynamic",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+        "status": "ready-to-integrate",
+        "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
       }
     },
     {
       "task": "N17",
       "file": "art/incoming/npc_blacksmith_idle_2f.png",
-      "sha256": "2dd4166d36e6c67b6d149ed9924962225292f83af2ca4491b2e07f479318106e",
+      "sha256": "9d37095cdd1aa09166776bbdc6de08ced9e85a41f69a0885b70ea5a5406edb3a",
       "sourceSize": [
-        128,
-        64
+        384,
+        192
       ],
       "nativeGrid": [
-        128,
-        64
+        384,
+        192
       ],
       "mode": "native-sheet",
-      "cellSize": 64,
+      "cellSize": 192,
       "frames": 2,
       "runtimeTarget": "public/assets/npc_blacksmith_idle_2f.png",
       "runtimeSnapshot": {
@@ -3731,28 +3731,24 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "integrated-code-referenced",
-        "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-        "evidence": "src/scenes/HubScene.ts:86, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-        "integrationRevision": "45338ec",
-        "referenceKind": "dynamic",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+        "status": "ready-to-integrate",
+        "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
       }
     },
     {
       "task": "N17",
       "file": "art/incoming/npc_stylist_idle_2f.png",
-      "sha256": "b99f32d8244a6e8506c3643ca234933729581378e1a67d2faaf3b79f415b17f0",
+      "sha256": "0af5ae68091237d4d1e1504d8ff57e35f0a78d808f34814bcaae4becba8fe96c",
       "sourceSize": [
-        128,
-        64
+        384,
+        192
       ],
       "nativeGrid": [
-        128,
-        64
+        384,
+        192
       ],
       "mode": "native-sheet",
-      "cellSize": 64,
+      "cellSize": 192,
       "frames": 2,
       "runtimeTarget": "public/assets/npc_stylist_idle_2f.png",
       "runtimeSnapshot": {
@@ -3764,28 +3760,24 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "integrated-code-referenced",
-        "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-        "evidence": "src/scenes/HubScene.ts:87, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-        "integrationRevision": "45338ec",
-        "referenceKind": "dynamic",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+        "status": "ready-to-integrate",
+        "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
       }
     },
     {
       "task": "N17",
       "file": "art/incoming/npc_merchant_idle_2f.png",
-      "sha256": "693e05102d70cad24bb5d28072a71256b199c724a59061ec4f720069f892a47a",
+      "sha256": "0b09bcb716ae755bb86166fde6d8c1de28503f10dc6ffb54a9ed50bc3bdf1cc4",
       "sourceSize": [
-        128,
-        64
+        384,
+        192
       ],
       "nativeGrid": [
-        128,
-        64
+        384,
+        192
       ],
       "mode": "native-sheet",
-      "cellSize": 64,
+      "cellSize": 192,
       "frames": 2,
       "runtimeTarget": "public/assets/npc_merchant_idle_2f.png",
       "runtimeSnapshot": {
@@ -3797,28 +3789,24 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "integrated-code-referenced",
-        "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-        "evidence": "src/scenes/HubScene.ts:88, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-        "integrationRevision": "45338ec",
-        "referenceKind": "dynamic",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+        "status": "ready-to-integrate",
+        "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
       }
     },
     {
       "task": "N17",
       "file": "art/incoming/npc_elder_idle_2f.png",
-      "sha256": "a22e3bebe90e2515ae82520518922dc70b7b76cf9e357fa35b1b0d7e787cd293",
+      "sha256": "4a287dab55b2241df1a4ca24e0997b5e10307b417832f4d60badafeeb1de5567",
       "sourceSize": [
-        128,
-        64
+        384,
+        192
       ],
       "nativeGrid": [
-        128,
-        64
+        384,
+        192
       ],
       "mode": "native-sheet",
-      "cellSize": 64,
+      "cellSize": 192,
       "frames": 2,
       "runtimeTarget": "public/assets/npc_elder_idle_2f.png",
       "runtimeSnapshot": {
@@ -3830,28 +3818,24 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "integrated-code-referenced",
-        "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-        "evidence": "src/scenes/HubScene.ts:89, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-        "integrationRevision": "45338ec",
-        "referenceKind": "dynamic",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+        "status": "ready-to-integrate",
+        "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
       }
     },
     {
       "task": "N17",
       "file": "art/incoming/npc_innkeeper_idle_2f.png",
-      "sha256": "e55c0e887da04f8f29dbcf6b3ea0ae33df8b41b864bc6a694b12329a50fe9d1d",
+      "sha256": "2c42718aac66b3e461e0190ada84d4e6d90398aa1f698e4ff1aca444d5a03b0d",
       "sourceSize": [
-        128,
-        64
+        384,
+        192
       ],
       "nativeGrid": [
-        128,
-        64
+        384,
+        192
       ],
       "mode": "native-sheet",
-      "cellSize": 64,
+      "cellSize": 192,
       "frames": 2,
       "runtimeTarget": "public/assets/npc_innkeeper_idle_2f.png",
       "runtimeSnapshot": {
@@ -3863,12 +3847,8 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "integrated-code-referenced",
-        "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-        "evidence": "src/scenes/HubScene.ts:90, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-        "integrationRevision": "45338ec",
-        "referenceKind": "dynamic",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+        "status": "ready-to-integrate",
+        "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
       }
     },
     {
@@ -18376,7 +18356,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "MAP-TEXพื้นใหม่ตามคำสั่งเจ้าของ6ธค: Headตรวจnative/ต่อขอบ/เทียบHERO5ผ่านแล้ว รอClaudeแปลงรุ่นนี้ ไม่สืบคำว่าconvertedจากN49รุ่นเก่า",
-        "notes": "2026-12-06 MAP refresh revision (MAP-TEX G1, art/prompts/59-map-texture-and-landmarks.md, owner-ordered map refresh). The N48 owner pass (2026-12-05 19:49) covered the earlier N49 version, which stays in git history. 6variants same filenames/native128×128×4. New source/preview: docs/art-previews/map-tex-kit.json, map-tex-native.png. Old35 report applies unchanged29; road/grass overlay compatibility comes in MAP-TEX G3. No new owner layout approval or runtime proof."
+        "notes": "6variants same filenames/native128×128×4. New source/preview: docs/art-previews/map-tex-kit.json, map-tex-native.png. Old35 report applies unchanged29; road/grass overlay compatibility comes in MAP-TEX G3. No new owner layout approval or runtime proof."
       }
     },
     {
@@ -18405,7 +18385,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "MAP-TEXพื้นใหม่ตามคำสั่งเจ้าของ6ธค: Headตรวจnative/ต่อขอบ/เทียบHERO5ผ่านแล้ว รอClaudeแปลงรุ่นนี้ ไม่สืบคำว่าconvertedจากN49รุ่นเก่า",
-        "notes": "2026-12-06 MAP refresh revision (MAP-TEX G1, art/prompts/59-map-texture-and-landmarks.md, owner-ordered map refresh). The N48 owner pass (2026-12-05 19:49) covered the earlier N49 version, which stays in git history. 6variants same filenames/native128×128×4. New source/preview: docs/art-previews/map-tex-kit.json, map-tex-native.png. Old35 report applies unchanged29; road/grass overlay compatibility comes in MAP-TEX G3. No new owner layout approval or runtime proof."
+        "notes": "6variants same filenames/native128×128×4. New source/preview: docs/art-previews/map-tex-kit.json, map-tex-native.png. Old35 report applies unchanged29; road/grass overlay compatibility comes in MAP-TEX G3. No new owner layout approval or runtime proof."
       }
     },
     {
@@ -18434,7 +18414,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "MAP-TEXพื้นใหม่ตามคำสั่งเจ้าของ6ธค: Headตรวจnative/ต่อขอบ/เทียบHERO5ผ่านแล้ว รอClaudeแปลงรุ่นนี้ ไม่สืบคำว่าconvertedจากN49รุ่นเก่า",
-        "notes": "2026-12-06 MAP refresh revision (MAP-TEX G1, art/prompts/59-map-texture-and-landmarks.md, owner-ordered map refresh). The N48 owner pass (2026-12-05 19:49) covered the earlier N49 version, which stays in git history. 6variants same filenames/native128×128×4. New source/preview: docs/art-previews/map-tex-kit.json, map-tex-native.png. Old35 report applies unchanged29; road/grass overlay compatibility comes in MAP-TEX G3. No new owner layout approval or runtime proof."
+        "notes": "6variants same filenames/native128×128×4. New source/preview: docs/art-previews/map-tex-kit.json, map-tex-native.png. Old35 report applies unchanged29; road/grass overlay compatibility comes in MAP-TEX G3. No new owner layout approval or runtime proof."
       }
     },
     {
@@ -18463,7 +18443,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "MAP-TEXพื้นใหม่ตามคำสั่งเจ้าของ6ธค: Headตรวจnative/ต่อขอบ/เทียบHERO5ผ่านแล้ว รอClaudeแปลงรุ่นนี้ ไม่สืบคำว่าconvertedจากN49รุ่นเก่า",
-        "notes": "2026-12-06 MAP refresh revision (MAP-TEX G1, art/prompts/59-map-texture-and-landmarks.md, owner-ordered map refresh). The N48 owner pass (2026-12-05 19:49) covered the earlier N49 version, which stays in git history. 6variants same filenames/native128×128×4. New source/preview: docs/art-previews/map-tex-kit.json, map-tex-native.png. Old35 report applies unchanged29; road/grass overlay compatibility comes in MAP-TEX G3. No new owner layout approval or runtime proof."
+        "notes": "6variants same filenames/native128×128×4. New source/preview: docs/art-previews/map-tex-kit.json, map-tex-native.png. Old35 report applies unchanged29; road/grass overlay compatibility comes in MAP-TEX G3. No new owner layout approval or runtime proof."
       }
     },
     {
@@ -18492,7 +18472,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "MAP-TEXพื้นใหม่ตามคำสั่งเจ้าของ6ธค: Headตรวจnative/ต่อขอบ/เทียบHERO5ผ่านแล้ว รอClaudeแปลงรุ่นนี้ ไม่สืบคำว่าconvertedจากN49รุ่นเก่า",
-        "notes": "2026-12-06 MAP refresh revision (MAP-TEX G1, art/prompts/59-map-texture-and-landmarks.md, owner-ordered map refresh). The N48 owner pass (2026-12-05 19:49) covered the earlier N49 version, which stays in git history. 6variants same filenames/native128×128×4. New source/preview: docs/art-previews/map-tex-kit.json, map-tex-native.png. Old35 report applies unchanged29; road/grass overlay compatibility comes in MAP-TEX G3. No new owner layout approval or runtime proof."
+        "notes": "6variants same filenames/native128×128×4. New source/preview: docs/art-previews/map-tex-kit.json, map-tex-native.png. Old35 report applies unchanged29; road/grass overlay compatibility comes in MAP-TEX G3. No new owner layout approval or runtime proof."
       }
     },
     {
@@ -21679,7 +21659,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. No claim that owner or Claude has reviewed these new pieces."
+        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
       }
     },
     {
@@ -21710,7 +21690,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. No claim that owner or Claude has reviewed these new pieces."
+        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
       }
     },
     {
@@ -21741,7 +21721,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. No claim that owner or Claude has reviewed these new pieces."
+        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
       }
     },
     {
@@ -21765,7 +21745,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. No claim that owner or Claude has reviewed these new pieces."
+        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
       }
     },
     {
@@ -21789,7 +21769,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. No claim that owner or Claude has reviewed these new pieces."
+        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
       }
     },
     {
@@ -21813,7 +21793,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. No claim that owner or Claude has reviewed these new pieces."
+        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
       }
     },
     {
@@ -21837,7 +21817,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. No claim that owner or Claude has reviewed these new pieces."
+        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
       }
     },
     {
@@ -21861,7 +21841,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. No claim that owner or Claude has reviewed these new pieces."
+        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
       }
     },
     {
@@ -21885,7 +21865,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. No claim that owner or Claude has reviewed these new pieces."
+        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
       }
     },
     {
@@ -21909,7 +21889,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. No claim that owner or Claude has reviewed these new pieces."
+        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
       }
     },
     {
@@ -21933,7 +21913,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. No claim that owner or Claude has reviewed these new pieces."
+        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
       }
     },
     {
@@ -21957,7 +21937,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. No claim that owner or Claude has reviewed these new pieces."
+        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
       }
     },
     {
@@ -21981,7 +21961,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. No claim that owner or Claude has reviewed these new pieces."
+        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
       }
     },
     {
@@ -23648,6 +23628,466 @@
         "integrationRevision": "claude/paper-doll-259f90",
         "referenceKind": "direct",
         "notes": "Integrated and checked in the browser by the paper-doll Claude session 2026-12-06. Supersedes the N47 group (its showcase file is now the HERO5 Warrior showcase)."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/hero_warrior_legendary_idle_2f.png",
+      "sha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+      "sourceSize": [
+        512,
+        256
+      ],
+      "nativeGrid": [
+        512,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 2,
+      "runtimeTarget": "public/assets/hero_warrior_legendary_idle_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
+        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/hero_warrior_legendary_run_4f.png",
+      "sha256": "965243f4262a3261f6c48bf564690992654a01764084516cba4ac11b19e939d7",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/hero_warrior_legendary_run_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
+        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/hero_warrior_legendary_attack_6f.png",
+      "sha256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+      "sourceSize": [
+        1536,
+        256
+      ],
+      "nativeGrid": [
+        1536,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_warrior_legendary_attack_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
+        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/hero_warrior_legendary_cast_6f.png",
+      "sha256": "051fbc8d451ddf3285f9ae866c727fec6603ee64e5a9893af2ff87813147dce3",
+      "sourceSize": [
+        1536,
+        256
+      ],
+      "nativeGrid": [
+        1536,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_warrior_legendary_cast_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
+        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/hero_warrior_legendary_hurt_2f.png",
+      "sha256": "6f33b8e95998325efe91d69d566f286ceae4868648799af3a189ee0e35ab9499",
+      "sourceSize": [
+        512,
+        256
+      ],
+      "nativeGrid": [
+        512,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 2,
+      "runtimeTarget": "public/assets/hero_warrior_legendary_hurt_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
+        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/hero_warrior_legendary_death_6f.png",
+      "sha256": "102769a8369b976f8d7f7ed39b786d2a1fc08962daa22e07c3e50478c2190b07",
+      "sourceSize": [
+        1536,
+        256
+      ],
+      "nativeGrid": [
+        1536,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_warrior_legendary_death_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
+        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/hero_mage_legendary_idle_2f.png",
+      "sha256": "aab99c43ea096f1043ba47d26e4abeaf2e2e583d80e458fef7f881c2044a2100",
+      "sourceSize": [
+        512,
+        256
+      ],
+      "nativeGrid": [
+        512,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 2,
+      "runtimeTarget": "public/assets/hero_mage_legendary_idle_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
+        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/hero_mage_legendary_run_4f.png",
+      "sha256": "c4a5f0ba7c584a0b3857c7563465445023aa37ec3a698f1cb0925f96df440703",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/hero_mage_legendary_run_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
+        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/hero_mage_legendary_attack_6f.png",
+      "sha256": "b13b6cb4f6f2031ddf34379998748e0ba3e311fd378caad7806d855e9074837c",
+      "sourceSize": [
+        1536,
+        256
+      ],
+      "nativeGrid": [
+        1536,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_mage_legendary_attack_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
+        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/hero_mage_legendary_cast_6f.png",
+      "sha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c",
+      "sourceSize": [
+        1536,
+        256
+      ],
+      "nativeGrid": [
+        1536,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_mage_legendary_cast_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
+        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/hero_mage_legendary_hurt_2f.png",
+      "sha256": "0971f9d717992337869c72cb83adfef89152b1df3e0f7bbbff17e840b5f03f9e",
+      "sourceSize": [
+        512,
+        256
+      ],
+      "nativeGrid": [
+        512,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 2,
+      "runtimeTarget": "public/assets/hero_mage_legendary_hurt_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
+        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/hero_mage_legendary_death_6f.png",
+      "sha256": "a3510cf8b5a0ce8669a827756f4175cf975b7ced53e06be878168bae8da7366d",
+      "sourceSize": [
+        1536,
+        256
+      ],
+      "nativeGrid": [
+        1536,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_mage_legendary_death_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
+        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/fx_legend_ground_circle_4f.png",
+      "sha256": "168c663e3b6af13437202918d1a93e3dac9ce8aa9702822aeb16888e91d145ac",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_ground_circle_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
+        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/fx_legend_warrior_dragon_spirit_4f.png",
+      "sha256": "356de2083c21af62f449680d7814d28a0e25433b687b244f91d640a883b64bb4",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_dragon_spirit_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
+        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/fx_legend_warrior_weapon_flame_4f.png",
+      "sha256": "30fd4d79b88a1cd598a715583650fe8aa7c8114d6c2ef72b832809dc5a153324",
+      "sourceSize": [
+        512,
+        128
+      ],
+      "nativeGrid": [
+        512,
+        128
+      ],
+      "mode": "native-sheet",
+      "cellSize": 128,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_weapon_flame_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
+        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/fx_legend_mage_halo_ribbons_4f.png",
+      "sha256": "412a47f26c6fdb57afb9ef58037a7f4fe1daac85f2103359935f29642be706b7",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_halo_ribbons_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
+        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/fx_legend_mage_crystals_4f.png",
+      "sha256": "86a2939181eb02bbf874c859883e2f812bba68c26d41395b40a18911f0cff9b4",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_crystals_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
+        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/fx_legend_mage_book_4f.png",
+      "sha256": "729c5787940f19db2932cfbedbfbbf6596c4afdbb57a2acdf424187827607f03",
+      "sourceSize": [
+        512,
+        128
+      ],
+      "nativeGrid": [
+        512,
+        128
+      ],
+      "mode": "native-sheet",
+      "cellSize": 128,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_book_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
+        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/fx_legend_mage_staff_flame_4f.png",
+      "sha256": "bd78cb439503586ccdc536428207acb9d29a1ebf83314af010970577b7e40321",
+      "sourceSize": [
+        512,
+        128
+      ],
+      "nativeGrid": [
+        512,
+        128
+      ],
+      "mode": "native-sheet",
+      "cellSize": 128,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_staff_flame_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
+        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/fx_legend_embers_4f.png",
+      "sha256": "31dd0e3a769c6cef4be1d4afb7d313fde6d619fd183596d28077fff90f925687",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_embers_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
+        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
       }
     },
     {

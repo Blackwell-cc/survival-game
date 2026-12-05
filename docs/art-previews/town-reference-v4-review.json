@@ -1,0 +1,41 @@
+{
+  "result": "PASS",
+  "sourceCrops": 65,
+  "maskedUiPairs": 16,
+  "compositeUiPixelsEqualToReference": 221068,
+  "npcFiles": 8,
+  "heldNeutralPoses": 8,
+  "pipelinePixelIdenticalFiles": 8,
+  "pipelineRgbaPixels": 589824,
+  "sharedBodyNative": 150,
+  "sharedDrawScale": 0.5,
+  "sharedTownCamera": 0.5,
+  "referenceBody": 37.5,
+  "runtimeClaimed": false,
+  "wholeGamePixelExact": false,
+  "date": "2026-12-06",
+  "reviewer": "Codex deputy/root",
+  "ownerApprovedReferenceDirection": true,
+  "ownerReviewedThisNewComposite": false,
+  "visualReview": {
+    "cleanPlate": "Opened: layout/roofs/plaza/fountain/river/cascades close to source, all people andHUD removed; generated content notpixelidentical",
+    "uiContact": "Opened actual65sourcecrops; corrected blacksmithicon coordinate and rightpotionspanel crop",
+    "nativeNPC": "Opened8newNPCs next tocurrentMage atnative192, shared150body/feet168/proportions/renderstyle",
+    "composite": "Opened finalshared-sampling composition; NPC/PC same native/world/camera scale; removedduplicateactor onplayerfoot; sourceUI221068pixels exact"
+  },
+  "manifestSha256": "67c78f045a4ab5b50e94ac55f0d3963942136ea6a95e24d91de0339fa7c51191",
+  "npcManifestSha256": "0b37da633ece148c5eeab7bfe74425f9fbd9ddf56e744fcf8c08633c8902aeff",
+  "sourceCodeLf": {
+    "audit.py": "d05d55f76c39f62e077fb3efcd1b6aa7b1192be450a60d1410399c47fed3f45c",
+    "compose.py": "f134fbd8ffdd665f2bcfb79e29d031d7ab78720843137b3d7847bb01e8c66957",
+    "extract-ui.py": "a3d73cf95e30e7c64ab7758d61e35e733958386a74af0821d19f1044f95c420c",
+    "normalize-npc.py": "8f4d8a19fcfcfdd8fa3f6997962e852ffd2d733fe4eae1b533c08cec6e54bad9"
+  },
+  "notTested": [
+    "Code NPC192adapter",
+    "functional dynamicHUD",
+    "foregroundocclusion and navigation physics",
+    "deployedgame"
+  ],
+  "registryAdapter": "docs/art-previews/town-reference-v4-npc-registry.json"
+}

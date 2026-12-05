@@ -5,8 +5,8 @@
     "sha256-bytes": "Exact original byte stream; PNG/GIF/native RGBA never text-normalized"
   },
   "sourceCodeStableAcrossBuild": true,
-  "sourceCodeCommit": "2d48d07f876e83fb7588084804b990d10f39c230",
-  "nightReference": "fd9926c7c792a1d709817c67d9030120906867a6",
+  "sourceCodeCommit": "bb8ca3d346cf35c12b896fbfeb3c6a5b67f6dba5",
+  "nightReference": "9a2771f992bf48cdd774ae4299daf5aae1755ed5",
   "partialSnapshots": {
     "tex": null,
     "poi": null
@@ -514,60 +514,60 @@
       "role": "MAP canonical"
     },
     {
-      "path": "art/incoming/hero_warrior_default_idle_4f.png",
-      "sha256": "519ec701b46bca71cdc525bab0a798120316b5cd585ba2038578aa463001b705",
+      "path": "art/incoming/hero_warrior_default_idle_2f.png",
+      "sha256": "28e67d8ecd748a4c0d44b42326e4c9939da8c738aa961c200806f383413c9849",
       "hashPolicy": "sha256-bytes",
-      "role": "stationary exact neutral frame0 only; owner rejected existing motion",
+      "role": "current v2 quiet neutral idle frame0 held; approved walk is separate",
       "nativeGrid": [
-        768,
+        384,
         192
       ],
       "cell": 192,
       "frameIndex": 0
     },
     {
-      "path": "art/incoming/hero_archer_default_idle_4f.png",
-      "sha256": "e720a19a7acc3836294e7089e27674b8e6ef3d4323a5c01f55d307037d1dcbff",
+      "path": "art/incoming/hero_archer_default_idle_2f.png",
+      "sha256": "6c602e02b5f311e13bb43e7f0b90f6bb7cf63379816598f96d41e796be6e7911",
       "hashPolicy": "sha256-bytes",
-      "role": "stationary exact neutral frame0 only; owner rejected existing motion",
+      "role": "current v2 quiet neutral idle frame0 held; approved walk is separate",
       "nativeGrid": [
-        768,
+        384,
         192
       ],
       "cell": 192,
       "frameIndex": 0
     },
     {
-      "path": "art/incoming/hero_assassin_default_idle_4f.png",
-      "sha256": "8e71f6cf04c577a4156edd7142a752b817d8e3508a49528ea5a68b70394a36c0",
+      "path": "art/incoming/hero_assassin_default_idle_2f.png",
+      "sha256": "30e82891b9ed92608b343d1a412feed524852c8fed654dafd523ac269c24205b",
       "hashPolicy": "sha256-bytes",
-      "role": "stationary exact neutral frame0 only; owner rejected existing motion",
+      "role": "current v2 quiet neutral idle frame0 held; approved walk is separate",
       "nativeGrid": [
-        768,
+        384,
         192
       ],
       "cell": 192,
       "frameIndex": 0
     },
     {
-      "path": "art/incoming/hero_cleric_default_idle_4f.png",
-      "sha256": "c8f3b8c41565815a2a0910d4c3ecbdd30802b1d34cf2dd52c21d4fc55c05d65a",
+      "path": "art/incoming/hero_cleric_default_idle_2f.png",
+      "sha256": "e6f69533ab8f8d15f6cd6d783e69bf68709447a98851535a77764815e4d85ab9",
       "hashPolicy": "sha256-bytes",
-      "role": "stationary exact neutral frame0 only; owner rejected existing motion",
+      "role": "current v2 quiet neutral idle frame0 held; approved walk is separate",
       "nativeGrid": [
-        768,
+        384,
         192
       ],
       "cell": 192,
       "frameIndex": 0
     },
     {
-      "path": "art/incoming/hero_mage_default_idle_4f.png",
-      "sha256": "c468927602a9eeb93fcadd7aaf1c66ebd8c75a950c962149e92a10a6e91487a0",
+      "path": "art/incoming/hero_mage_default_idle_2f.png",
+      "sha256": "0ff7862cac754a5d27b5013e7f91cd4b7fc2d8dba9d9bebb58d94ca370efa7f3",
       "hashPolicy": "sha256-bytes",
-      "role": "stationary exact neutral frame0 only; owner rejected existing motion",
+      "role": "current v2 quiet neutral idle frame0 held; approved walk is separate",
       "nativeGrid": [
-        768,
+        384,
         192
       ],
       "cell": 192,
@@ -604,8 +604,8 @@
       "role": "read-only requirements/current anchors"
     },
     {
-      "path": "docs/art-previews/hero5-head-qa.json",
-      "sha256": "85b8cc6b9a64a75942415ab762ca2f124a7d601a508db239fc896fd58ac10da9",
+      "path": "docs/art-previews/hero5-runtime-v2.json",
+      "sha256": "fde572b71daffbd2709c8b15d9f12a8d7a398f98e9e098b3a46eb6fd39902fd8",
       "hashPolicy": "sha256-utf8-lf",
       "role": "read-only requirements/current anchors"
     },
@@ -1105,7 +1105,7 @@
     },
     {
       "path": "art/source/map-scene/render.py",
-      "sha256": "dc414640482a981fb426e0b7b83e8d0b33a0dc7fc2581d6d2117996b857830dd",
+      "sha256": "9f6bc5b47e2fb0d9b68791041006836448301faff2f643492d0b8463942779a3",
       "hashPolicy": "sha256-utf8-lf",
       "role": "frozen compositor/audit source"
     },
@@ -1117,7 +1117,7 @@
     },
     {
       "path": "art/source/map-scene/handoff.py",
-      "sha256": "a95c8f7d047d533bd0b4e4e107a2cf29c49b95c477c3da9e81ec907765448e76",
+      "sha256": "3e2a91cef9cb32fb808371384610e3a53da47fcca732bcdfc945c112d80aa0f5",
       "hashPolicy": "sha256-utf8-lf",
       "role": "frozen compositor/audit source"
     },
@@ -1129,7 +1129,7 @@
     },
     {
       "path": "art/source/map-scene/audit.py",
-      "sha256": "47f65e56a6f8a3330535a1b61f8b1f17b61948cb52ab2eab3e29bf7890006469",
+      "sha256": "bbb21b84024c515b1dc744854afd2139b0c49c63e0c29c098c16e61f0044b11f",
       "hashPolicy": "sha256-utf8-lf",
       "role": "frozen compositor/audit source"
     }
@@ -1152,7 +1152,8 @@
   "hero": {
     "frameIndex": 0,
     "animated": false,
-    "reason": "owner rejected previous run/idle motion; deputy owns new prototype",
+    "reason": "current v2 quiet idle0 held for environment inspection; owner-approved walk remains separate",
+    "runtimeManifest": "docs/art-previews/hero5-runtime-v2.json",
     "bodyNative": 150,
     "bodyWorld": 75,
     "bodyScreen": 126.5625,

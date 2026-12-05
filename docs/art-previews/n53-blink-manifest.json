@@ -568,20 +568,20 @@
     ],
     "frames": 128,
     "fps": 20,
-    "bytes": 601088,
+    "bytes": 600953,
     "hdScale": 0.84375,
     "worldScale": 1.6875,
     "heroCell": 192,
     "heroGroundPivot": [
       96,
-      168
+      169
     ],
-    "heroRig": "docs/art-previews/hero5-runtime.json",
+    "heroRig": "docs/art-previews/hero5-runtime-v2.json",
     "sourceHashes": {
-      "art/incoming/hero_mage_default_idle_4f.png": "c468927602a9eeb93fcadd7aaf1c66ebd8c75a950c962149e92a10a6e91487a0",
+      "art/incoming/hero_mage_default_idle_2f.png": "0ff7862cac754a5d27b5013e7f91cd4b7fc2d8dba9d9bebb58d94ca370efa7f3",
       "public/assets/mon_slime_green_hop_8f.png": "ce97dc75149682c4b8170fc8457e33697a77b47667ca9dabf6df53ba1ed3f5e8",
       "public/assets/tile_grass_a.png": "85a510919ecc230dc8df59f837c4b74f2d3f36aef9612ebcd0c9ab14944b98e3",
-      "docs/art-previews/hero5-runtime.json": "701e83467ebdaf972c32f6bf06b3e4fd4f4c1594a4010765879647a545e67e6a",
+      "docs/art-previews/hero5-runtime-v2.json": "fde572b71daffbd2709c8b15d9f12a8d7a398f98e9e098b3a46eb6fd39902fd8",
       "art/incoming/hero_mage_default_cast_6f.png": "217ad8629a691b974035e583f0452a121f4a3c39193445e4bcb551a134973457",
       "art/incoming/fx_cast_orb_arcane_8f.png": "4107ffca40777df7ebc1043cdb1bf4fd5892360bd6a1b181f091866311e5a91f",
       "art/incoming/fx_cast_circle_frost_1f.png": "50132c069d2bf30e74769172dc03dd5b457b35e30806e6425c68fb4989763c77"
@@ -636,7 +636,7 @@
       ]
     },
     "heroIdleFrame": 0,
-    "motionNote": "Composition uses neutral idle0 and actual cast6 rig; no new idle/run motion proposal or runtime claim. Owner motion revision is handled separately.",
+    "motionNote": "Composition uses neutral idle0 and actual cast6 rig; no new idle/run motion proposal or runtime claim. Base v2 walk is owner approved; this proof holds current quietidle0 and uses measured cast6 without proposing motion.",
     "blendPolicy": {
       "grass": "Violet/arcane/cyan light textures NORMAL; ADD only source pure-white hot-core pixels at25%. Fire/gold may use ADD. Solid/mixed bodies NORMAL.",
       "darkAudit": "Cold-colour pieces checked with ADD over dark to expose interior fog; main grass scene uses NORMAL."
@@ -645,6 +645,16 @@
       "staffGem",
       "palm"
     ],
+    "sourceHashPolicies": {
+      "art/incoming/hero_mage_default_idle_2f.png": "sha256-bytes",
+      "public/assets/mon_slime_green_hop_8f.png": "sha256-bytes",
+      "public/assets/tile_grass_a.png": "sha256-bytes",
+      "docs/art-previews/hero5-runtime-v2.json": "sha256-utf8-lf",
+      "art/incoming/hero_mage_default_cast_6f.png": "sha256-bytes",
+      "art/incoming/fx_cast_orb_arcane_8f.png": "sha256-bytes",
+      "art/incoming/fx_cast_circle_frost_1f.png": "sha256-bytes"
+    },
+    "baseMotionRevision": "e449650b97f074054edd8bc33ee315d51faedf5c",
     "heroStatesUsed": [
       "idle",
       "cast"
@@ -676,7 +686,6 @@
         245,
         260
       ]
-    },
-    "blendRevision": "Preview-only NORMAL grass update after Head review; all three canonical PNGs byte-identical to03da2b5; native audit ADD dark."
+    }
   }
 }

@@ -1,0 +1,1 @@
+import fs from 'node:fs';const root='art/source/n54/guardians/';function walk(p){for(const d of fs.readdirSync(p,{withFileTypes:true})){const f=p+d.name;if(d.isDirectory()){if(d.name!=='references')walk(f+'/')}else if(/\.(mjs|md|json|txt)$/.test(d.name)){const s=fs.readFileSync(f,'utf8').replace(/^\uFEFF/,'').replace(/\r\n/g,'\n');fs.writeFileSync(f,s)}}}walk(root);

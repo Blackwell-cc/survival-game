@@ -1067,22 +1067,21 @@
     },
     {
       "id": "N17",
-      "title": "NPC หมู่บ้าน 8 ตัว (วาดใหม่)",
+      "title": "NPC หมู่บ้าน 8 ตัว · สเกลและสไตล์ HERO5 (เจ้าของ 2026-12-06)",
       "phase": 2,
       "pr": 16,
-      "preview": "docs/art-previews/n17-npc-sprites-redo.png",
-      "animation": "docs/art-previews/n17-npc-sprites-redo.gif",
-      "notes": "docs/art-previews/n17-npc-sprites-redo.md",
-      "manifest": "docs/art-previews/n17-npc-sprites-redo.json",
+      "preview": "docs/art-previews/town-reference-v4-npc-hero-native.png",
+      "notes": "docs/art-previews/town-reference-v4-handoff.md",
+      "manifest": "docs/art-previews/town-reference-v4-npc-registry.json",
       "mode": "native-sheet",
-      "prompt": "art/prompts/26-npc-sprites-redo.md",
-      "replaces": "N1c (same filenames; the old sheets and art/source/10-hub-npcs.mjs remain in Git history only)",
+      "prompt": "art/source/town-reference-v4/npc.prompt.txt",
+      "replaces": "Earlier N17/N1c64-cell classic-proportion sprites, same8filenames; historical source/integration evidence retained separately",
       "defaultUsage": {
         "status": "ready-to-integrate",
-        "description": "2026-12-05: วาดใหม่แทน N1c ชื่อไฟล์เดิม"
+        "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
       },
       "initialDeliveryCommit": "e71624e",
-      "latestRevisionCommit": "c1599b6",
+      "latestRevisionCommit": "bd858ea6b4fdcc26bebdd7966e18b01270c0c6e8",
       "files": [
         "npc_guard_idle_2f.png",
         "npc_apothecary_idle_2f.png",
@@ -1095,70 +1094,132 @@
       ],
       "usageOverrides": {
         "npc_guard_idle_2f.png": {
-          "status": "integrated-code-referenced",
-          "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-          "evidence": "src/scenes/HubScene.ts:83, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-          "integrationRevision": "45338ec",
-          "referenceKind": "dynamic",
-          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+          "status": "ready-to-integrate",
+          "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
         },
         "npc_apothecary_idle_2f.png": {
-          "status": "integrated-code-referenced",
-          "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-          "evidence": "src/scenes/HubScene.ts:84, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-          "integrationRevision": "45338ec",
-          "referenceKind": "dynamic",
-          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+          "status": "ready-to-integrate",
+          "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
         },
         "npc_trainer_idle_2f.png": {
-          "status": "integrated-code-referenced",
-          "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-          "evidence": "src/scenes/HubScene.ts:85, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-          "integrationRevision": "45338ec",
-          "referenceKind": "dynamic",
-          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+          "status": "ready-to-integrate",
+          "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
         },
         "npc_blacksmith_idle_2f.png": {
-          "status": "integrated-code-referenced",
-          "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-          "evidence": "src/scenes/HubScene.ts:86, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-          "integrationRevision": "45338ec",
-          "referenceKind": "dynamic",
-          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+          "status": "ready-to-integrate",
+          "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
         },
         "npc_stylist_idle_2f.png": {
-          "status": "integrated-code-referenced",
-          "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-          "evidence": "src/scenes/HubScene.ts:87, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-          "integrationRevision": "45338ec",
-          "referenceKind": "dynamic",
-          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+          "status": "ready-to-integrate",
+          "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
         },
         "npc_merchant_idle_2f.png": {
-          "status": "integrated-code-referenced",
-          "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-          "evidence": "src/scenes/HubScene.ts:88, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-          "integrationRevision": "45338ec",
-          "referenceKind": "dynamic",
-          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+          "status": "ready-to-integrate",
+          "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
         },
         "npc_elder_idle_2f.png": {
-          "status": "integrated-code-referenced",
-          "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-          "evidence": "src/scenes/HubScene.ts:89, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-          "integrationRevision": "45338ec",
-          "referenceKind": "dynamic",
-          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+          "status": "ready-to-integrate",
+          "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
         },
         "npc_innkeeper_idle_2f.png": {
-          "status": "integrated-code-referenced",
-          "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-          "evidence": "src/scenes/HubScene.ts:90, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-          "integrationRevision": "45338ec",
-          "referenceKind": "dynamic",
-          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+          "status": "ready-to-integrate",
+          "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
         }
-      }
+      },
+      "historicalRevisions": [
+        {
+          "latestRevisionCommit": "c1599b6",
+          "preview": "docs/art-previews/n17-npc-sprites-redo.png",
+          "animation": "docs/art-previews/n17-npc-sprites-redo.gif",
+          "notes": "docs/art-previews/n17-npc-sprites-redo.md",
+          "manifest": "docs/art-previews/n17-npc-sprites-redo.json",
+          "prompt": "art/prompts/26-npc-sprites-redo.md",
+          "usageOverrides": {
+            "npc_guard_idle_2f.png": {
+              "status": "integrated-code-referenced",
+              "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
+              "evidence": "src/scenes/HubScene.ts:83, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
+              "integrationRevision": "45338ec",
+              "referenceKind": "dynamic",
+              "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+            },
+            "npc_apothecary_idle_2f.png": {
+              "status": "integrated-code-referenced",
+              "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
+              "evidence": "src/scenes/HubScene.ts:84, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
+              "integrationRevision": "45338ec",
+              "referenceKind": "dynamic",
+              "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+            },
+            "npc_trainer_idle_2f.png": {
+              "status": "integrated-code-referenced",
+              "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
+              "evidence": "src/scenes/HubScene.ts:85, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
+              "integrationRevision": "45338ec",
+              "referenceKind": "dynamic",
+              "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+            },
+            "npc_blacksmith_idle_2f.png": {
+              "status": "integrated-code-referenced",
+              "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
+              "evidence": "src/scenes/HubScene.ts:86, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
+              "integrationRevision": "45338ec",
+              "referenceKind": "dynamic",
+              "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+            },
+            "npc_stylist_idle_2f.png": {
+              "status": "integrated-code-referenced",
+              "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
+              "evidence": "src/scenes/HubScene.ts:87, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
+              "integrationRevision": "45338ec",
+              "referenceKind": "dynamic",
+              "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+            },
+            "npc_merchant_idle_2f.png": {
+              "status": "integrated-code-referenced",
+              "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
+              "evidence": "src/scenes/HubScene.ts:88, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
+              "integrationRevision": "45338ec",
+              "referenceKind": "dynamic",
+              "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+            },
+            "npc_elder_idle_2f.png": {
+              "status": "integrated-code-referenced",
+              "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
+              "evidence": "src/scenes/HubScene.ts:89, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
+              "integrationRevision": "45338ec",
+              "referenceKind": "dynamic",
+              "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+            },
+            "npc_innkeeper_idle_2f.png": {
+              "status": "integrated-code-referenced",
+              "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
+              "evidence": "src/scenes/HubScene.ts:90, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
+              "integrationRevision": "45338ec",
+              "referenceKind": "dynamic",
+              "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+            }
+          },
+          "sourceHashes": {
+            "npc_guard_idle_2f.png": "7964023a09c0dcb56e049500490407ed633b01d27aba82b716ade9e644634917",
+            "npc_apothecary_idle_2f.png": "7c7a5d95a490ec22adad3cd6cc4a506801160daa9771b48c9a6158ea3c961983",
+            "npc_trainer_idle_2f.png": "4ac9531b907db967f588a51f46fe40308bea0d08a1f61d6a1f948f5cdc6d2cde",
+            "npc_blacksmith_idle_2f.png": "2dd4166d36e6c67b6d149ed9924962225292f83af2ca4491b2e07f479318106e",
+            "npc_stylist_idle_2f.png": "b99f32d8244a6e8506c3643ca234933729581378e1a67d2faaf3b79f415b17f0",
+            "npc_merchant_idle_2f.png": "693e05102d70cad24bb5d28072a71256b199c724a59061ec4f720069f892a47a",
+            "npc_elder_idle_2f.png": "a22e3bebe90e2515ae82520518922dc70b7b76cf9e357fa35b1b0d7e787cd293",
+            "npc_innkeeper_idle_2f.png": "e55c0e887da04f8f29dbcf6b3ea0ae33df8b41b864bc6a694b12329a50fe9d1d"
+          },
+          "role": "Historical64-cell integration only; not evidence that the new192-cell art is integrated"
+        }
+      ],
+      "nativeCell": 192,
+      "bodyNative": 150,
+      "groundOrigin": [
+        96,
+        169
+      ],
+      "drawScale": 0.5
     },
     {
       "id": "N9",
@@ -3325,27 +3386,27 @@
         "tile_town_grass_b.png": {
           "status": "ready-to-integrate",
           "description": "MAP-TEXพื้นใหม่ตามคำสั่งเจ้าของ6ธค: Headตรวจnative/ต่อขอบ/เทียบHERO5ผ่านแล้ว รอClaudeแปลงรุ่นนี้ ไม่สืบคำว่าconvertedจากN49รุ่นเก่า",
-          "notes": "2026-12-06 MAP refresh revision (MAP-TEX G1, art/prompts/59-map-texture-and-landmarks.md, owner-ordered map refresh). The N48 owner pass (2026-12-05 19:49) covered the earlier N49 version, which stays in git history. 6variants same filenames/native128×128×4. New source/preview: docs/art-previews/map-tex-kit.json, map-tex-native.png. Old35 report applies unchanged29; road/grass overlay compatibility comes in MAP-TEX G3. No new owner layout approval or runtime proof."
+          "notes": "6variants same filenames/native128×128×4. New source/preview: docs/art-previews/map-tex-kit.json, map-tex-native.png. Old35 report applies unchanged29; road/grass overlay compatibility comes in MAP-TEX G3. No new owner layout approval or runtime proof."
         },
         "tile_town_cobble_a.png": {
           "status": "ready-to-integrate",
           "description": "MAP-TEXพื้นใหม่ตามคำสั่งเจ้าของ6ธค: Headตรวจnative/ต่อขอบ/เทียบHERO5ผ่านแล้ว รอClaudeแปลงรุ่นนี้ ไม่สืบคำว่าconvertedจากN49รุ่นเก่า",
-          "notes": "2026-12-06 MAP refresh revision (MAP-TEX G1, art/prompts/59-map-texture-and-landmarks.md, owner-ordered map refresh). The N48 owner pass (2026-12-05 19:49) covered the earlier N49 version, which stays in git history. 6variants same filenames/native128×128×4. New source/preview: docs/art-previews/map-tex-kit.json, map-tex-native.png. Old35 report applies unchanged29; road/grass overlay compatibility comes in MAP-TEX G3. No new owner layout approval or runtime proof."
+          "notes": "6variants same filenames/native128×128×4. New source/preview: docs/art-previews/map-tex-kit.json, map-tex-native.png. Old35 report applies unchanged29; road/grass overlay compatibility comes in MAP-TEX G3. No new owner layout approval or runtime proof."
         },
         "tile_town_cobble_b.png": {
           "status": "ready-to-integrate",
           "description": "MAP-TEXพื้นใหม่ตามคำสั่งเจ้าของ6ธค: Headตรวจnative/ต่อขอบ/เทียบHERO5ผ่านแล้ว รอClaudeแปลงรุ่นนี้ ไม่สืบคำว่าconvertedจากN49รุ่นเก่า",
-          "notes": "2026-12-06 MAP refresh revision (MAP-TEX G1, art/prompts/59-map-texture-and-landmarks.md, owner-ordered map refresh). The N48 owner pass (2026-12-05 19:49) covered the earlier N49 version, which stays in git history. 6variants same filenames/native128×128×4. New source/preview: docs/art-previews/map-tex-kit.json, map-tex-native.png. Old35 report applies unchanged29; road/grass overlay compatibility comes in MAP-TEX G3. No new owner layout approval or runtime proof."
+          "notes": "6variants same filenames/native128×128×4. New source/preview: docs/art-previews/map-tex-kit.json, map-tex-native.png. Old35 report applies unchanged29; road/grass overlay compatibility comes in MAP-TEX G3. No new owner layout approval or runtime proof."
         },
         "tile_town_grass_c.png": {
           "status": "ready-to-integrate",
           "description": "MAP-TEXพื้นใหม่ตามคำสั่งเจ้าของ6ธค: Headตรวจnative/ต่อขอบ/เทียบHERO5ผ่านแล้ว รอClaudeแปลงรุ่นนี้ ไม่สืบคำว่าconvertedจากN49รุ่นเก่า",
-          "notes": "2026-12-06 MAP refresh revision (MAP-TEX G1, art/prompts/59-map-texture-and-landmarks.md, owner-ordered map refresh). The N48 owner pass (2026-12-05 19:49) covered the earlier N49 version, which stays in git history. 6variants same filenames/native128×128×4. New source/preview: docs/art-previews/map-tex-kit.json, map-tex-native.png. Old35 report applies unchanged29; road/grass overlay compatibility comes in MAP-TEX G3. No new owner layout approval or runtime proof."
+          "notes": "6variants same filenames/native128×128×4. New source/preview: docs/art-previews/map-tex-kit.json, map-tex-native.png. Old35 report applies unchanged29; road/grass overlay compatibility comes in MAP-TEX G3. No new owner layout approval or runtime proof."
         },
         "tile_town_grass_a.png": {
           "status": "ready-to-integrate",
           "description": "MAP-TEXพื้นใหม่ตามคำสั่งเจ้าของ6ธค: Headตรวจnative/ต่อขอบ/เทียบHERO5ผ่านแล้ว รอClaudeแปลงรุ่นนี้ ไม่สืบคำว่าconvertedจากN49รุ่นเก่า",
-          "notes": "2026-12-06 MAP refresh revision (MAP-TEX G1, art/prompts/59-map-texture-and-landmarks.md, owner-ordered map refresh). The N48 owner pass (2026-12-05 19:49) covered the earlier N49 version, which stays in git history. 6variants same filenames/native128×128×4. New source/preview: docs/art-previews/map-tex-kit.json, map-tex-native.png. Old35 report applies unchanged29; road/grass overlay compatibility comes in MAP-TEX G3. No new owner layout approval or runtime proof."
+          "notes": "6variants same filenames/native128×128×4. New source/preview: docs/art-previews/map-tex-kit.json, map-tex-native.png. Old35 report applies unchanged29; road/grass overlay compatibility comes in MAP-TEX G3. No new owner layout approval or runtime proof."
         },
         "tile_town_cobble_c.png": {
           "status": "ready-to-integrate",
@@ -3386,10 +3447,10 @@
     },
     {
       "id": "N50",
-      "title": "ตึกและของตกแต่งหมู่บ้าน HD (ครบ 55/55 แปลงเข้า public/assets แล้ว · ยังไม่ใส่ในเมือง)",
+      "title": "ตึกหมู่บ้าน N50 55 PNG — MAP-POIปรับบอร์ด/น้ำพุ/น้ำ3แล้ว; รอนำเข้ารุ่นใหม่",
       "phase": 2,
       "pr": 16,
-      "preview": "docs/art-previews/n50-village-kit.png",
+      "preview": "docs/art-previews/map-poi-native-atlas.png",
       "notes": "docs/art-previews/n50-village-kit.md",
       "manifest": "docs/art-previews/n50-village-kit.json",
       "mode": "exact-grid",
@@ -3459,17 +3520,17 @@
         "prop_town_signpost.png"
       ],
       "usageOverrides": {
+        "prop_town_quest_board.png": {
+          "status": "ready-to-integrate",
+          "description": "MAP-POIรุ่นใหม่ Headตรวจวัสดุ/กริด/น้ำไหล/anchorsแล้ว รอClaudeแปลงและนำเข้ารุ่นนี้ คำว่าconvertedN50เดิมไม่ยืนยันไฟล์รุ่นใหม่นี้",
+          "notes": "2026-12-06 MAP refresh revision (MAP-POI, art/prompts/59-map-texture-and-landmarks.md, owner-ordered map refresh; Claude review 2026-12-06, af2c709: pass, exact size, clean edges). The N48 owner pass (2026-12-05 19:49) covered the earlier N50 version, which stays in git history. Read docs/art-previews/map-poi-kit.json for actual current anchors. Fountain uses two rim spills; no false central spout. Previous N50 anchor snapshot retained as history only. HERO5 scale0.5; no owner layout or runtime approval inferred."
+        },
         "prop_town_fountain.png": {
           "status": "ready-to-integrate",
           "description": "MAP-POIรุ่นใหม่ Headตรวจวัสดุ/กริด/น้ำไหล/anchorsแล้ว รอClaudeแปลงและนำเข้ารุ่นนี้ คำว่าconvertedN50เดิมไม่ยืนยันไฟล์รุ่นใหม่นี้",
           "notes": "2026-12-06 MAP refresh revision (MAP-POI, art/prompts/59-map-texture-and-landmarks.md, owner-ordered map refresh; Claude review 2026-12-06, af2c709: pass, exact size, clean edges). The N48 owner pass (2026-12-05 19:49) covered the earlier N50 version, which stays in git history. Read docs/art-previews/map-poi-kit.json for actual current anchors. Fountain uses two rim spills; no false central spout. Previous N50 anchor snapshot retained as history only. HERO5 scale0.5; no owner layout or runtime approval inferred."
         },
         "prop_town_fountain_water_3f.png": {
-          "status": "ready-to-integrate",
-          "description": "MAP-POIรุ่นใหม่ Headตรวจวัสดุ/กริด/น้ำไหล/anchorsแล้ว รอClaudeแปลงและนำเข้ารุ่นนี้ คำว่าconvertedN50เดิมไม่ยืนยันไฟล์รุ่นใหม่นี้",
-          "notes": "2026-12-06 MAP refresh revision (MAP-POI, art/prompts/59-map-texture-and-landmarks.md, owner-ordered map refresh; Claude review 2026-12-06, af2c709: pass, exact size, clean edges). The N48 owner pass (2026-12-05 19:49) covered the earlier N50 version, which stays in git history. Read docs/art-previews/map-poi-kit.json for actual current anchors. Fountain uses two rim spills; no false central spout. Previous N50 anchor snapshot retained as history only. HERO5 scale0.5; no owner layout or runtime approval inferred."
-        },
-        "prop_town_quest_board.png": {
           "status": "ready-to-integrate",
           "description": "MAP-POIรุ่นใหม่ Headตรวจวัสดุ/กริด/น้ำไหล/anchorsแล้ว รอClaudeแปลงและนำเข้ารุ่นนี้ คำว่าconvertedN50เดิมไม่ยืนยันไฟล์รุ่นใหม่นี้",
           "notes": "2026-12-06 MAP refresh revision (MAP-POI, art/prompts/59-map-texture-and-landmarks.md, owner-ordered map refresh; Claude review 2026-12-06, af2c709: pass, exact size, clean edges). The N48 owner pass (2026-12-05 19:49) covered the earlier N50 version, which stays in git history. Read docs/art-previews/map-poi-kit.json for actual current anchors. Fountain uses two rim spills; no false central spout. Previous N50 anchor snapshot retained as history only. HERO5 scale0.5; no owner layout or runtime approval inferred."
@@ -3575,7 +3636,7 @@
       "defaultUsage": {
         "status": "ready-to-integrate",
         "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. No claim that owner or Claude has reviewed these new pieces."
+        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
       },
       "pr": 16,
       "usageOverrides": {
@@ -3872,6 +3933,45 @@
         "hero_assassin_default_showcase.png",
         "hero_cleric_default_showcase.png"
       ]
+    },
+    {
+      "id": "N54-LEGEND",
+      "phase": 2,
+      "pr": 16,
+      "mode": "native-sheet",
+      "preview": "docs/art-previews/n54-legend-hero-effects.png",
+      "animation": "docs/art-previews/n54-legend-hero-effects.gif",
+      "notes": "docs/art-previews/n54-code-handoff.md",
+      "manifest": "docs/art-previews/n54-legend-runtime.json",
+      "prompt": "art/source/n54/legend-delivery-plan.json",
+      "title": "ชุดตำนาน Warrior/Mage ที่เจ้าของเลือก — ส่งแล้ว20/20ไฟล์",
+      "files": [
+        "hero_warrior_legendary_idle_2f.png",
+        "hero_warrior_legendary_run_4f.png",
+        "hero_warrior_legendary_attack_6f.png",
+        "hero_warrior_legendary_cast_6f.png",
+        "hero_warrior_legendary_hurt_2f.png",
+        "hero_warrior_legendary_death_6f.png",
+        "hero_mage_legendary_idle_2f.png",
+        "hero_mage_legendary_run_4f.png",
+        "hero_mage_legendary_attack_6f.png",
+        "hero_mage_legendary_cast_6f.png",
+        "hero_mage_legendary_hurt_2f.png",
+        "hero_mage_legendary_death_6f.png",
+        "fx_legend_ground_circle_4f.png",
+        "fx_legend_warrior_dragon_spirit_4f.png",
+        "fx_legend_warrior_weapon_flame_4f.png",
+        "fx_legend_mage_halo_ribbons_4f.png",
+        "fx_legend_mage_crystals_4f.png",
+        "fx_legend_mage_book_4f.png",
+        "fx_legend_mage_staff_flame_4f.png",
+        "fx_legend_embers_4f.png"
+      ],
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
+        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
     },
     {
       "id": "N55",

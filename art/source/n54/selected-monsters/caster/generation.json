@@ -1,0 +1,194 @@
+{
+  "task": "N54-M2",
+  "ownerSelection": "brief.md bottom-row #2",
+  "sourceCandidate": true,
+  "canonical": false,
+  "generation": [
+    {
+      "id": "caster-neutral",
+      "tool": "built-in image_gen",
+      "intent": "generate selected full-body neutral body; not canonical",
+      "originalGeneratorPath": "C:/Users/Phanu/.codex/generated_images/01a245e0-013a-7861-b6c5-abb738db0184/exec-6f41fc16-82ca-4459-aa8f-6d6617e45503.png",
+      "rawPath": "art/source/n54/selected-monsters/caster/raw/neutral-original.png",
+      "sha256": "96f08594507c059d9e888a61d42a980d04299e07eae27243c2a6bc155aa63088",
+      "exactPromptPath": "art/source/n54/selected-monsters/caster/prompts/neutral.txt",
+      "promptSha256": "4c44a26c394ba52bd4f1ef3bdbead574cbb0dce960171e0adadd04ce9f565df3",
+      "references": [
+        {
+          "path": "art/source/n54/owner-selected-stage-monsters.png",
+          "sha256": "359eeccf7d8ec26090bc2f039b0c100a239357c2b056e2ca139b723b1bf6093d",
+          "role": "Owner-selected bottom-row #2 caster and #3 mounted horse identity only; poster text/top dragon/frame ignored"
+        },
+        {
+          "path": "art/incoming/hero_warrior_default_idle_2f.png",
+          "sha256": "28e67d8ecd748a4c0d44b42326e4c9939da8c738aa961c200806f383413c9849",
+          "role": "Actual HERO5-v2 texture/light reference only, not monster anatomy"
+        }
+      ],
+      "originalBytesPreserved": true,
+      "originalGeneratorSha256": "96f08594507c059d9e888a61d42a980d04299e07eae27243c2a6bc155aa63088"
+    },
+    {
+      "id": "caster-neutral-external-flames",
+      "tool": "built-in image_gen",
+      "intent": "generate one independently authored external flame overlay; purple brazier and teal palm. Not body pixels.",
+      "originalGeneratorPath": "C:/Users/Phanu/.codex/generated_images/01a245e0-013a-7861-b6c5-abb738db0184/exec-33429b43-6881-41ec-92f4-e3e6c6025a37.png",
+      "rawPath": "art/source/n54/selected-monsters/caster/raw/neutral-flames-original.png",
+      "sha256": "a29662b71749e84abf5f40908a5fd8d5db1872261ba612f5b59f5d9cc8c9071c",
+      "exactPromptPath": "art/source/n54/selected-monsters/caster/prompts/neutral-flames.txt",
+      "promptSha256": "10d78e479464b695f50f72e30b1bc26fe877a2ce3e0383adbb68b9275811f9fb",
+      "references": [
+        {
+          "path": "art/source/n54/selected-monsters/caster/raw/neutral-original.png",
+          "sha256": "96f08594507c059d9e888a61d42a980d04299e07eae27243c2a6bc155aa63088",
+          "role": "Body attachment positions and pixel texture; body must not be redrawn in FX layer"
+        }
+      ],
+      "originalBytesPreserved": true,
+      "originalGeneratorSha256": "a29662b71749e84abf5f40908a5fd8d5db1872261ba612f5b59f5d9cc8c9071c"
+    }
+  ],
+  "checkpoint": {
+    "task": "N54-M2",
+    "stage": "neutral identity checkpoint",
+    "approval": "pending Head review",
+    "canonical": false,
+    "runtimeIntegrated": false,
+    "path": "art/source/n54/selected-monsters/caster/checkpoint/neutral-body.png",
+    "sha256": "b4bddf97f50018024dba84e2298feb6d64ed8fc9d1b11fcd02000e434ee82afe",
+    "size": [
+      128,
+      128
+    ],
+    "cell": 128,
+    "frames": [
+      {
+        "index": 0,
+        "phase": "neutral source checkpoint"
+      }
+    ],
+    "drawScale": 0.5,
+    "worldBodyHeight": 52,
+    "screenBodyHeightAtFHD": 87.75,
+    "bodyNative": 104,
+    "groundOrigin": [
+      64,
+      120
+    ],
+    "footPixelRow": 119,
+    "rawBodyMeasure": {
+      "top": 70,
+      "bottom": 1142,
+      "height": 1073,
+      "notes": "Body height includes complete hooked hood to robe hem, excludes staff and future external flames. Faceless inhuman selected robe. U-brazier replaces real cross."
+    },
+    "uniformTransform": {
+      "sourceCrop": [
+        189,
+        70,
+        877,
+        1073
+      ],
+      "scale": 0.09692451071761417,
+      "x": 22,
+      "y": 16,
+      "roundedSize": [
+        85,
+        104
+      ],
+      "method": "nearest full-body resample, single uniform scale; alpha threshold128 then quantize64. No body painting, replacement or procedural anatomy."
+    },
+    "qa": {
+      "colors": 64,
+      "palette": [
+        "#0b040c",
+        "#120614",
+        "#160817",
+        "#19091a",
+        "#1c0b1b",
+        "#1d0c1f",
+        "#201022",
+        "#260b25",
+        "#291427",
+        "#2e1631",
+        "#31bf9f",
+        "#371a36",
+        "#412231",
+        "#421a42",
+        "#432143",
+        "#502550",
+        "#512945",
+        "#532953",
+        "#552c49",
+        "#57303d",
+        "#582a58",
+        "#593a44",
+        "#59444b",
+        "#5a3444",
+        "#5d2c5c",
+        "#5d305b",
+        "#662d63",
+        "#6d2e69",
+        "#6e356b",
+        "#6e3941",
+        "#713661",
+        "#773d4c",
+        "#783771",
+        "#7a2b70",
+        "#813779",
+        "#834f3f",
+        "#884a64",
+        "#905969",
+        "#913180",
+        "#913e86",
+        "#954f8b",
+        "#9b5c40",
+        "#a65a98",
+        "#a83a91",
+        "#b5695b",
+        "#b87a9d",
+        "#b95e9d",
+        "#b97245",
+        "#bd3fa0",
+        "#be7f58",
+        "#c84daa",
+        "#c896a6",
+        "#d0874f",
+        "#d48c5f",
+        "#d551b4",
+        "#da94bd",
+        "#e5a362",
+        "#e7b5c7",
+        "#f4bb71",
+        "#f4bf80",
+        "#f8dfc2",
+        "#facc87",
+        "#fbd89d",
+        "#fcefeb"
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "blackPixels": 0,
+      "bounds": {
+        "x": 22,
+        "y": 16,
+        "right": 106,
+        "bottom": 119,
+        "w": 85,
+        "h": 104,
+        "pixels": 4427
+      }
+    },
+    "source": {
+      "path": "art/source/n54/selected-monsters/caster/raw/neutral-original.png",
+      "sha256": "96f08594507c059d9e888a61d42a980d04299e07eae27243c2a6bc155aa63088",
+      "size": [
+        1312,
+        1199
+      ],
+      "originalAlpha": "continuous original alpha0..255 retained in raw; binary alpha applies ONLY to checkpoint normalized candidate"
+    }
+  }
+}

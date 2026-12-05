@@ -1,0 +1,193 @@
+{
+  "task": "N54-M1",
+  "checkpoint": "neutral-two-identities",
+  "headReviewPending": true,
+  "ownerIdentitySelected": true,
+  "anotherOwnerChoiceRequired": false,
+  "motionSourceProduced": false,
+  "fxSheetProduced": false,
+  "canonicalFilesProduced": 0,
+  "runtimeClaimed": false,
+  "hero": {
+    "runtimeContract": "docs/art-previews/hero5-runtime-v2.json",
+    "runtimeContractHashPolicy": "sha256-utf8-lf",
+    "runtimeContractSha256": "fde572b71daffbd2709c8b15d9f12a8d7a398f98e9e098b3a46eb6fd39902fd8",
+    "source": "art/incoming/hero_mage_default_idle_2f.png",
+    "sha256": "0ff7862cac754a5d27b5013e7f91cd4b7fc2d8dba9d9bebb58d94ca370efa7f3",
+    "cell": 192,
+    "frame": 0,
+    "bodyNative": 150,
+    "bodyWorld": 75,
+    "bodyScreen": 126.5625,
+    "drawScale": 0.5,
+    "worldScale": 1.6875,
+    "groundOrigin": [
+      96,
+      169
+    ],
+    "neutralHeld": true
+  },
+  "grass": {
+    "source": "public/assets/tile_grass_a.png",
+    "sha256": "85a510919ecc230dc8df59f837c4b74f2d3f36aef9612ebcd0c9ab14944b98e3"
+  },
+  "measurements": [
+    {
+      "id": "axe",
+      "bodyBoundsHandAnnotated": [
+        85,
+        408,
+        1114,
+        1125
+      ],
+      "bodyWorldProposal": 52,
+      "groundAnchorRaw": [
+        620,
+        1125
+      ],
+      "source": "art/source/n54/selected-monsters/axe/neutral.raw.png",
+      "sourceSha256": "903cb7ba7d891cc072695e95810b84f7903f1fcfa10f44e3aaa2aced2962edff",
+      "rawSize": [
+        1254,
+        1254
+      ],
+      "overallAlpha8Bounds": [
+        85,
+        82,
+        1114,
+        1125
+      ],
+      "marginAlpha8": [
+        85,
+        82,
+        140,
+        129
+      ],
+      "bodyMeasurementPolicy": "Hand-annotated solid armoured monster extent; excludes external plume/torch and axe above helmet. Brute includes natural shoulder/back spikes. Not a HERO5 copied rig or runtime collision.",
+      "worldPerRawPixel": 0.07252440725244072,
+      "sourceToScreen": 0.12238493723849371,
+      "screenBodyHeight": 87.75,
+      "overallWorldSize": [
+        74.6276150627615,
+        75.64295676429568
+      ],
+      "doubleDensityOverallExtent": [
+        149.255230125523,
+        151.28591352859135
+      ],
+      "possibleNativeCell": 160,
+      "cellLocked": false,
+      "groundPointPolicy": "Measured source feet/contact, not copied HERO5 anchors",
+      "cleanup": "Only alpha<=8 nearzero fringe cleared in derived guide, original bytes unchanged.",
+      "bodyOnlyMotionSourceReady": false,
+      "externalFlameIncludedForIdentity": true
+    },
+    {
+      "id": "brute",
+      "bodyBoundsHandAnnotated": [
+        42,
+        168,
+        1169,
+        1142
+      ],
+      "bodyWorldProposal": 80,
+      "groundAnchorRaw": [
+        600,
+        1142
+      ],
+      "source": "art/source/n54/selected-monsters/brute/neutral.raw.png",
+      "sourceSha256": "e39441db0a06591888d3f3bf2288e1dd606a2985a64156d9bb58d87182750c1d",
+      "rawSize": [
+        1254,
+        1254
+      ],
+      "overallAlpha8Bounds": [
+        42,
+        58,
+        1169,
+        1142
+      ],
+      "marginAlpha8": [
+        42,
+        58,
+        85,
+        112
+      ],
+      "bodyMeasurementPolicy": "Hand-annotated solid armoured monster extent; excludes external plume/torch and axe above helmet. Brute includes natural shoulder/back spikes. Not a HERO5 copied rig or runtime collision.",
+      "worldPerRawPixel": 0.08213552361396304,
+      "sourceToScreen": 0.13860369609856263,
+      "screenBodyHeight": 135.0,
+      "overallWorldSize": [
+        92.56673511293634,
+        89.03490759753593
+      ],
+      "doubleDensityOverallExtent": [
+        185.13347022587268,
+        178.06981519507187
+      ],
+      "possibleNativeCell": 192,
+      "cellLocked": false,
+      "groundPointPolicy": "Measured source feet/contact, not copied HERO5 anchors",
+      "cleanup": "Only alpha<=8 nearzero fringe cleared in derived guide, original bytes unchanged.",
+      "bodyOnlyMotionSourceReady": false,
+      "externalFlameIncludedForIdentity": true
+    }
+  ],
+  "sources": [
+    {
+      "path": "art/source/n54/selected-monsters/axe/neutral.raw.png",
+      "sha256": "903cb7ba7d891cc072695e95810b84f7903f1fcfa10f44e3aaa2aced2962edff",
+      "exactPromptVerified": true,
+      "alphaZeroPixels": 941943,
+      "nearOpaquePixels": 558097
+    },
+    {
+      "path": "art/source/n54/selected-monsters/brute/neutral.raw.png",
+      "sha256": "e39441db0a06591888d3f3bf2288e1dd606a2985a64156d9bb58d87182750c1d",
+      "exactPromptVerified": true,
+      "alphaZeroPixels": 760984,
+      "nearOpaquePixels": 755538
+    }
+  ],
+  "sourceBindings": [
+    {
+      "path": "art/source/n54/selected-monsters/axe/build-neutral-proof.py",
+      "hashPolicy": "sha256-utf8-lf",
+      "sha256": "6deaa60d2435431eae626e4423ce1163c40f2ff7e33b573abc8eb7f2558ee2d4"
+    },
+    {
+      "path": "art/source/n54/selected-monsters/axe/neutral-config.json",
+      "hashPolicy": "sha256-utf8-lf",
+      "sha256": "966b67ad5f1ac6fff12fbbe409cee837f0eb7e972874b551e346557c555c668f"
+    },
+    {
+      "path": "art/source/n54/selected-monsters/axe/generation.json",
+      "hashPolicy": "sha256-utf8-lf",
+      "sha256": "94fd6debbc8d5c7b06d187daba583d5f9b2736b6a3ed98da4a0f17dfaa2733a7"
+    },
+    {
+      "path": "art/source/n54/selected-monsters/brute/generation.json",
+      "hashPolicy": "sha256-utf8-lf",
+      "sha256": "23f63f74c3c1b38af4c2efb01b4930e2eb1459c83b7f86f84743b887a6a0a503"
+    }
+  ],
+  "proofs": [
+    {
+      "path": "docs/art-previews/n54-selected-monsters-m1-game-scale.png",
+      "sha256": "8659080427bd5650f7a53e9bab4e1bed3b1feff79d88f09e5e0d94f2147872b5",
+      "hashPolicy": "sha256-bytes"
+    },
+    {
+      "path": "docs/art-previews/n54-selected-monsters-m1-identity.png",
+      "sha256": "cbecd7f0c39b72a71ceca106fdc0b8409860bdc1e95f908bae125be3f9208b3d",
+      "hashPolicy": "sha256-bytes"
+    },
+    {
+      "path": "docs/art-previews/n54-selected-monsters-m1-phone.png",
+      "sha256": "95bea23356d4ade4d28414fbde491176cdde0bc647b7f6ab9c15879aab24c78d",
+      "hashPolicy": "sha256-bytes"
+    }
+  ],
+  "visualReview": "W1 opened both full dark source cutouts, source identity board, FHD dark/actual grass game-scale proof and phone export. Complete weapon/claw/fists/feet and selected monster shapes readable. Head independent review required before motion/FX sources.",
+  "sourcePaletteAndAlphaAreRawConceptNotNativeCaps": true
+}

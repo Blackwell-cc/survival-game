@@ -1,0 +1,25 @@
+{
+  "tool": "built-in image_gen",
+  "noApiKeyUsed": true,
+  "city": {
+    "rawPath": "art/source/town-reference-v4/city-clean.generated.png",
+    "sha256": "8fa631096080b47372d7fc43859541b14e4a6c09f572b5442d0509a48793d93b",
+    "prompt": "art/source/town-reference-v4/city.prompt.txt",
+    "referenceSha256": "5481443b63b8116b861dc280ae9860132cfaa3c8e430abd9e3e2451a60b38e15",
+    "method": "edit; removeHUD/signtext/people and restoreoccludedscenery",
+    "pixelExact": false
+  },
+  "npc": {
+    "rawPath": "art/source/town-reference-v4/npc-neutral.generated.png",
+    "sha256": "5c1ca1eb9694ce2af041cb0c631908f38302c215f695490bbec7bd110ec87c32",
+    "prompt": "art/source/town-reference-v4/npc.prompt.txt",
+    "references": {
+      "art/source/hero5/references/owner-five-heroes.png": "9086556e59b12dd274605f604c6fb194823f1fe78a839cc6bbacfeb0652c5d14",
+      "art/source/town-reference-v4/reference.png": "5481443b63b8116b861dc280ae9860132cfaa3c8e430abd9e3e2451a60b38e15"
+    },
+    "method": "reference-based generation;8neutralroleposes",
+    "normalizer": "art/source/town-reference-v4/normalize-npc.py",
+    "authoredPoses": 8,
+    "twoIdleSlotsAreHeldDuplicates": true
+  }
+}

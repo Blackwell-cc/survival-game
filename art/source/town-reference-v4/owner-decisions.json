@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-06",
+  "project": "UP Class Online / town Hub only",
+  "reference": {
+    "path": "art/source/town-reference-v4/reference.png",
+    "sha256": "5481443b63b8116b861dc280ae9860132cfaa3c8e430abd9e3e2451a60b38e15",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "ownerExplicit": [
+    "Reject previous v3 approximate layout/HUD",
+    "Match frame art, icons, crops, positions and city reference exactly; request is100%",
+    "Adjust NPC scale",
+    "Only this flattened image exists, no layered originals",
+    "NPC/PC characters must have the same scale and art style as our main characters"
+  ],
+  "implementation": [
+    "65 exact source UI crops and16 masked chrome/sample pairs; retain sourceRGB at kept pixels",
+    "City plate reconstructed via built-in imagegen, not blanket reuse of incompatible old N50 building shapes",
+    "8 new original role NPCs using approved five-hero art style and native192/body150/origin96,169/draw.5 exactly as current players",
+    "One neutral pose perNPC, held in2idle slots; no new animation-pose claim",
+    "Town world coordinates are referencepixels*2 and shared towncamera.5 atreference viewport; physical NPC/PC body75world gives37.5screen together"
+  ],
+  "notClaimed": [
+    "Generated/restored scenery pixel-identical to original",
+    "Complete invisible object layers recovered from flattened screenshot",
+    "Reference sample chat/stats/townname/channel values are real game data",
+    "Runtime integration, playable map, Code ACK or deployed URL"
+  ],
+  "status": "art/scale/reference proof ready for Code; world foreground and dynamicUI integration still require actual Code checks"
+}

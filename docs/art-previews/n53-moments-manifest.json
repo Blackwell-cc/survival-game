@@ -549,20 +549,20 @@
     ],
     "frames": 128,
     "fps": 20,
-    "bytes": 326079,
+    "bytes": 325744,
     "hdScale": 0.84375,
     "worldScale": 1.6875,
     "heroCell": 192,
     "heroGroundPivot": [
       96,
-      168
+      169
     ],
-    "heroRig": "docs/art-previews/hero5-runtime.json",
+    "heroRig": "docs/art-previews/hero5-runtime-v2.json",
     "sourceHashes": {
-      "art/incoming/hero_mage_default_idle_4f.png": "c468927602a9eeb93fcadd7aaf1c66ebd8c75a950c962149e92a10a6e91487a0",
+      "art/incoming/hero_mage_default_idle_2f.png": "0ff7862cac754a5d27b5013e7f91cd4b7fc2d8dba9d9bebb58d94ca370efa7f3",
       "public/assets/mon_slime_green_hop_8f.png": "ce97dc75149682c4b8170fc8457e33697a77b47667ca9dabf6df53ba1ed3f5e8",
       "public/assets/tile_grass_a.png": "85a510919ecc230dc8df59f837c4b74f2d3f36aef9612ebcd0c9ab14944b98e3",
-      "docs/art-previews/hero5-runtime.json": "701e83467ebdaf972c32f6bf06b3e4fd4f4c1594a4010765879647a545e67e6a"
+      "docs/art-previews/hero5-runtime-v2.json": "fde572b71daffbd2709c8b15d9f12a8d7a398f98e9e098b3a46eb6fd39902fd8"
     },
     "decodedFrames": [
       20,
@@ -596,6 +596,13 @@
       "darkAudit": "All24 native gold frames ADD over dark; NORMAL over grass."
     },
     "heroEmitterKinds": [],
+    "sourceHashPolicies": {
+      "art/incoming/hero_mage_default_idle_2f.png": "sha256-bytes",
+      "public/assets/mon_slime_green_hop_8f.png": "sha256-bytes",
+      "public/assets/tile_grass_a.png": "sha256-bytes",
+      "docs/art-previews/hero5-runtime-v2.json": "sha256-utf8-lf"
+    },
+    "baseMotionRevision": "e449650b97f074054edd8bc33ee315d51faedf5c",
     "heroStatesUsed": [
       "idle"
     ],
@@ -608,7 +615,6 @@
         0.51171875,
         0.95228515625
       ]
-    },
-    "compositionOnly": "Same level-up ring demonstrated at1/1.3/1.45scale; Max adds transformation pillar. This is effect staging, not gameplay or runtime approval."
+    }
   }
 }

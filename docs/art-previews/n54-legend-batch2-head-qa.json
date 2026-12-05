@@ -1,0 +1,92 @@
+{
+  "task": "N54-LEGEND canonicalbatch2 movement4+attack2",
+  "technicalPass": true,
+  "visualPass": true,
+  "assets": [
+    {
+      "file": "hero_warrior_legendary_idle_2f.png",
+      "sha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+      "frames": 2,
+      "cell": 256,
+      "COPY": true,
+      "PNGAndRGBAExact": true
+    },
+    {
+      "file": "hero_warrior_legendary_run_4f.png",
+      "sha256": "965243f4262a3261f6c48bf564690992654a01764084516cba4ac11b19e939d7",
+      "frames": 4,
+      "cell": 256,
+      "COPY": true,
+      "PNGAndRGBAExact": true
+    },
+    {
+      "file": "hero_warrior_legendary_attack_6f.png",
+      "sha256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+      "frames": 6,
+      "cell": 256,
+      "COPY": true,
+      "PNGAndRGBAExact": true
+    },
+    {
+      "file": "hero_mage_legendary_idle_2f.png",
+      "sha256": "aab99c43ea096f1043ba47d26e4abeaf2e2e583d80e458fef7f881c2044a2100",
+      "frames": 2,
+      "cell": 256,
+      "COPY": true,
+      "PNGAndRGBAExact": true
+    },
+    {
+      "file": "hero_mage_legendary_run_4f.png",
+      "sha256": "c4a5f0ba7c584a0b3857c7563465445023aa37ec3a698f1cb0925f96df440703",
+      "frames": 4,
+      "cell": 256,
+      "COPY": true,
+      "PNGAndRGBAExact": true
+    },
+    {
+      "file": "hero_mage_legendary_attack_6f.png",
+      "sha256": "b13b6cb4f6f2031ddf34379998748e0ba3e311fd378caad7806d855e9074837c",
+      "frames": 6,
+      "cell": 256,
+      "COPY": true,
+      "PNGAndRGBAExact": true
+    }
+  ],
+  "nativePixelsCompared": 1572864,
+  "attackSourceCommits": [
+    "ad83b90c2d9cd73276425310c95e56bf75f74830",
+    "e019839fbe1447170c36f1484684524ae5463f8a"
+  ],
+  "headSourceImport": "828023d",
+  "movementSourceCommit": "bb3cdd5392d090bccd39d681c36f18c2e7f19458",
+  "movementMotionAlreadyHeadPassed": true,
+  "attackInspectionGIF": {
+    "file": "docs/art-previews/n54-legend-hero-combat-attack.gif",
+    "frames": 6,
+    "frameMs": 140,
+    "sha256": "3fddfc416cb6ee604a72b72de90a8a8b892e51185755329104f3c0a7c345788f",
+    "actualRGBAHashes": [
+      "7d85a8c1d13fe93c003bb6c3254db69a58ed8cc3a1a554608100c0e8067b8634",
+      "9bb85ab0f9c7bba25978c1b610110465ad3cba4bbf3038fd039c23661e436eca",
+      "c44399487f3be8a312affbc087a311709db7cc8c83418de739ef8c2150d5983a",
+      "5de7fec25512de839126b011933faf1124191c6cbeb70e21a227845bf06a1f6e",
+      "d0c0f048450d150458cba04508f48e6cf11174e2468f25f49c059c335e6d4fa4",
+      "82d3b1e593f6758b7e7b2dfb39f6b9b0fee682eb199b9c34ae4fb32f5f50b634"
+    ]
+  },
+  "runtimeAttackFrameMs": 67,
+  "CodeAdapterAcknowledged": false,
+  "runtimeIntegrated": false,
+  "whole20Complete": false,
+  "visualEvidence": {
+    "movement": "Previous Head/W2 actual decoded A-pass-B-pass and quiet idle review retained; outline-only RGB cleanup changes no alpha/shape/motion.",
+    "attack": "Head opened all6 actually decoded GIF phases for both classes: Warrior overhead windup0/1, slash2/3, recover4/5; Mage gathers, extends staff2/3, recovers. Hands continuous, no shield; weapon retained, face readable.",
+    "attackPeakVisibleMinY": 4,
+    "actualGIFContact": "scratch/legend-attack-actual6.png",
+    "runtimeReleaseFrames": [
+      2,
+      3
+    ],
+    "inspectionDelayNotRuntimeDelay": true
+  }
+}

@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-06 (Asia/Bangkok) · 729 ไฟล์ใน 55 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-06 (Asia/Bangkok) · 749 ไฟล์ใน 56 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -18,7 +18,7 @@
 | N1a หมู่บ้าน: ตึก ร้าน บอร์ดและน้ำพุ | 14 | 2 | 14 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n1a-hub-buildings.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N3 มอนป่าเห็ดและบอสราชินีเห็ด | 5 | 2 | 5 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n3-mushroom-forest-monsters.png) · [GIF](art-previews/n3-mushroom-forest-monsters.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N4 ของประกอบฉากป่าเห็ด | 15 | 2 | 15 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n4-mushroom-props.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N17 NPC หมู่บ้าน 8 ตัว (วาดใหม่) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n17-npc-sprites-redo.png) · [GIF](art-previews/n17-npc-sprites-redo.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N17 NPC หมู่บ้าน 8 ตัว · สเกลและสไตล์ HERO5 (เจ้าของ 2026-12-06) | 8 | 2 | 8 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/town-reference-v4-npc-hero-native.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N9 ชิ้นส่วน UI กระเป๋า ไอเทมและหีบรางวัล | 17 | 2 | 14 โค้ดโหลด/อ้างอิงแล้ว / 3 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n9-item-ui.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N8 แผนที่โซนทุ่งหญ้า หมุดและสัญลักษณ์ด่าน | 12 | 2 | 10 โค้ดโหลด/อ้างอิงแล้ว / 2 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n8-zone-meadow.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N10 โจร หัวหน้าโจรและเกวียนคุ้มกัน | 6 | 2 | 6 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n10-bandits-caravan.png) · [GIF](art-previews/n10-bandits-caravan.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
@@ -55,13 +55,14 @@
 | N45 สไลม์หนืด สไลม์ระเบิด และเอฟเฟกต์เมือก (ครบ 12: หนืด 4 ท่า ระเบิด 4 ท่า ก้อนเมือกพิษ แอ่งพิษ แอ่งหนืด ระเบิดเมือก) | 12 | 1 | 12 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n45-slime-sticky-boom-fx.png) · [GIF](art-previews/n45-slime-sticky-boom-fx.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N46 ราชาสไลม์: แอนิเมชัน 5 แผ่น + เอฟเฟกต์ 3 (กระแทกพื้น ก้อนเมือกเขียว แอ่งเขียว) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n46-king-slime.png) · [GIF](art-previews/n46-king-slime.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N49 พื้นเมือง HD35PNG — MAP-TEXปรับพื้น/รอยต่อ12แล้ว; รอประกอบแมพใหม่ | 35 | 2 | 35 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-tex-native.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N50 ตึกและของตกแต่งหมู่บ้าน HD (ครบ 55/55 แปลงเข้า public/assets แล้ว · ยังไม่ใส่ในเมือง) | 55 | 2 | 55 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n50-village-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N50 ตึกหมู่บ้าน N50 55 PNG — MAP-POIปรับบอร์ด/น้ำพุ/น้ำ3แล้ว; รอนำเข้ารุ่นใหม่ | 55 | 2 | 55 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-poi-native-atlas.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N52b เอฟเฟกต์ Mage รอบสองครบ25/25: น้ำแข็ง/ร่าย16และไฟ5เจ้าของผ่าน · Claudeผ่านอีก3 ขอบแสง และแสงร้อนN52d | 25 | 2 | 25 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) · [GIF](art-previews/n52-mage-vfx-frost.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N53 เอฟเฟกต์ Mage ส่วนที่เหลือ N53 — 27/27 ไฟล์ | 27 | 2 | 27 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n53-bolt.png) · [GIF](art-previews/n53-bolt.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | MAP-TEX ของตกแต่งแมพใหม่ — มอส ใบไม้ และซากหิน 4 PNG | 4 | 2 | 4 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-tex-additions-backgrounds.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | MAP-POI ประตูผ่านโซนและหลักนำทาง — 5 PNG (น้ำพุ/บอร์ด3ไฟล์แทนใน N50) | 5 | 2 | 5 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-poi-gate-native-atlas.png) · [GIF](art-previews/map-poi-gate-staged-compact.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | HERO5 ตัวละครหลักทั้งห้า HERO5 แผ่นท่า 30 แผ่น (ช่อง 192 · ท่าเดิน/ยืนชุด 2 เจ้าของผ่าน 2026-12-06 · Warrior/Mage ใช้ในเกมแล้ว · อีกสามคลาสรอเปิดเล่น) | 30 | 1 | 12 โค้ดโหลด/อ้างอิงแล้ว / 18 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/hero5-party-animations.png) · [GIF](art-previews/hero5-party-animations.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | HERO5S ภาพโชว์ตัวละครหลักทั้งห้า HERO5 (192 วาด x5 · ใช้ในหน้าสร้างตัวละครแล้ว) | 5 | 1 | 5 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/hero5-party-animations.png) · [GIF](art-previews/hero5-party-animations.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N54-LEGEND ชุดตำนาน Warrior/Mage ที่เจ้าของเลือก — ส่งแล้ว20/20ไฟล์ | 20 | 2 | 20 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-legend-hero-effects.png) · [GIF](art-previews/n54-legend-hero-effects.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N55 ไอคอนพาสซีฟใหม่ 3 อัน (เกราะแกร่ง สายตาคม ใฝ่รู้) — ใช้ในเกมแล้ว | 3 | 1 | 3 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n55-passive-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
@@ -74,7 +75,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 729 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 749 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -235,20 +236,20 @@
 | [prop_mf_ruined_hut.png](../art/incoming/prop_mf_ruined_hut.png) | 128×128 | `482388cc7f0b` | โค้ดโหลด/อ้างอิงแล้ว |
 | [prop_mf_lantern_shroom.png](../art/incoming/prop_mf_lantern_shroom.png) | 32×64 | `823b5e5f8aa7` | โค้ดโหลด/อ้างอิงแล้ว |
 
-### N17 — NPC หมู่บ้าน 8 ตัว (วาดใหม่)
+### N17 — NPC หมู่บ้าน 8 ตัว · สเกลและสไตล์ HERO5 (เจ้าของ 2026-12-06)
 
-[ผลตรวจ/วิธีนำเข้า](art-previews/n17-npc-sprites-redo.md)
+[ผลตรวจ/วิธีนำเข้า](art-previews/town-reference-v4-handoff.md)
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [npc_guard_idle_2f.png](../art/incoming/npc_guard_idle_2f.png) | 128×64 | `7964023a09c0` | โค้ดโหลด/อ้างอิงแล้ว |
-| [npc_apothecary_idle_2f.png](../art/incoming/npc_apothecary_idle_2f.png) | 128×64 | `7c7a5d95a490` | โค้ดโหลด/อ้างอิงแล้ว |
-| [npc_trainer_idle_2f.png](../art/incoming/npc_trainer_idle_2f.png) | 128×64 | `4ac9531b907d` | โค้ดโหลด/อ้างอิงแล้ว |
-| [npc_blacksmith_idle_2f.png](../art/incoming/npc_blacksmith_idle_2f.png) | 128×64 | `2dd4166d36e6` | โค้ดโหลด/อ้างอิงแล้ว |
-| [npc_stylist_idle_2f.png](../art/incoming/npc_stylist_idle_2f.png) | 128×64 | `b99f32d8244a` | โค้ดโหลด/อ้างอิงแล้ว |
-| [npc_merchant_idle_2f.png](../art/incoming/npc_merchant_idle_2f.png) | 128×64 | `693e05102d70` | โค้ดโหลด/อ้างอิงแล้ว |
-| [npc_elder_idle_2f.png](../art/incoming/npc_elder_idle_2f.png) | 128×64 | `a22e3bebe90e` | โค้ดโหลด/อ้างอิงแล้ว |
-| [npc_innkeeper_idle_2f.png](../art/incoming/npc_innkeeper_idle_2f.png) | 128×64 | `e55c0e887da0` | โค้ดโหลด/อ้างอิงแล้ว |
+| [npc_guard_idle_2f.png](../art/incoming/npc_guard_idle_2f.png) | 384×192 | `6139459c92f7` | พร้อมให้ Claude นำเข้า |
+| [npc_apothecary_idle_2f.png](../art/incoming/npc_apothecary_idle_2f.png) | 384×192 | `305395ef1685` | พร้อมให้ Claude นำเข้า |
+| [npc_trainer_idle_2f.png](../art/incoming/npc_trainer_idle_2f.png) | 384×192 | `0d0f9195ed69` | พร้อมให้ Claude นำเข้า |
+| [npc_blacksmith_idle_2f.png](../art/incoming/npc_blacksmith_idle_2f.png) | 384×192 | `9d37095cdd1a` | พร้อมให้ Claude นำเข้า |
+| [npc_stylist_idle_2f.png](../art/incoming/npc_stylist_idle_2f.png) | 384×192 | `0af5ae680912` | พร้อมให้ Claude นำเข้า |
+| [npc_merchant_idle_2f.png](../art/incoming/npc_merchant_idle_2f.png) | 384×192 | `0b09bcb716ae` | พร้อมให้ Claude นำเข้า |
+| [npc_elder_idle_2f.png](../art/incoming/npc_elder_idle_2f.png) | 384×192 | `4a287dab55b2` | พร้อมให้ Claude นำเข้า |
+| [npc_innkeeper_idle_2f.png](../art/incoming/npc_innkeeper_idle_2f.png) | 384×192 | `2c42718aac66` | พร้อมให้ Claude นำเข้า |
 
 ### N9 — ชิ้นส่วน UI กระเป๋า ไอเทมและหีบรางวัล
 
@@ -985,7 +986,7 @@
 | [tile_town_bank_b.png](../art/incoming/tile_town_bank_b.png) | 128×64 | `e108a430120e` | พร้อมให้ Claude นำเข้า |
 | [tile_town_water_3f.png](../art/incoming/tile_town_water_3f.png) | 384×128 | `ec5a5fee86d8` | พร้อมให้ Claude นำเข้า |
 
-### N50 — ตึกและของตกแต่งหมู่บ้าน HD (ครบ 55/55 แปลงเข้า public/assets แล้ว · ยังไม่ใส่ในเมือง)
+### N50 — ตึกหมู่บ้าน N50 55 PNG — MAP-POIปรับบอร์ด/น้ำพุ/น้ำ3แล้ว; รอนำเข้ารุ่นใหม่
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n50-village-kit.md)
 
@@ -1184,6 +1185,33 @@
 | [hero_archer_default_showcase.png](../art/incoming/hero_archer_default_showcase.png) | 192×192 | `19fd55316841` | โค้ดโหลด/อ้างอิงแล้ว |
 | [hero_assassin_default_showcase.png](../art/incoming/hero_assassin_default_showcase.png) | 192×192 | `ebf548b674e0` | โค้ดโหลด/อ้างอิงแล้ว |
 | [hero_cleric_default_showcase.png](../art/incoming/hero_cleric_default_showcase.png) | 192×192 | `050d7a7d96ed` | โค้ดโหลด/อ้างอิงแล้ว |
+
+### N54-LEGEND — ชุดตำนาน Warrior/Mage ที่เจ้าของเลือก — ส่งแล้ว20/20ไฟล์
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/n54-code-handoff.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [hero_warrior_legendary_idle_2f.png](../art/incoming/hero_warrior_legendary_idle_2f.png) | 512×256 | `fcdfef8c22b8` | พร้อมให้ Claude นำเข้า |
+| [hero_warrior_legendary_run_4f.png](../art/incoming/hero_warrior_legendary_run_4f.png) | 1024×256 | `965243f4262a` | พร้อมให้ Claude นำเข้า |
+| [hero_warrior_legendary_attack_6f.png](../art/incoming/hero_warrior_legendary_attack_6f.png) | 1536×256 | `70efc809a0d0` | พร้อมให้ Claude นำเข้า |
+| [hero_warrior_legendary_cast_6f.png](../art/incoming/hero_warrior_legendary_cast_6f.png) | 1536×256 | `051fbc8d451d` | พร้อมให้ Claude นำเข้า |
+| [hero_warrior_legendary_hurt_2f.png](../art/incoming/hero_warrior_legendary_hurt_2f.png) | 512×256 | `6f33b8e95998` | พร้อมให้ Claude นำเข้า |
+| [hero_warrior_legendary_death_6f.png](../art/incoming/hero_warrior_legendary_death_6f.png) | 1536×256 | `102769a8369b` | พร้อมให้ Claude นำเข้า |
+| [hero_mage_legendary_idle_2f.png](../art/incoming/hero_mage_legendary_idle_2f.png) | 512×256 | `aab99c43ea09` | พร้อมให้ Claude นำเข้า |
+| [hero_mage_legendary_run_4f.png](../art/incoming/hero_mage_legendary_run_4f.png) | 1024×256 | `c4a5f0ba7c58` | พร้อมให้ Claude นำเข้า |
+| [hero_mage_legendary_attack_6f.png](../art/incoming/hero_mage_legendary_attack_6f.png) | 1536×256 | `b13b6cb4f6f2` | พร้อมให้ Claude นำเข้า |
+| [hero_mage_legendary_cast_6f.png](../art/incoming/hero_mage_legendary_cast_6f.png) | 1536×256 | `eb7530cb7ad1` | พร้อมให้ Claude นำเข้า |
+| [hero_mage_legendary_hurt_2f.png](../art/incoming/hero_mage_legendary_hurt_2f.png) | 512×256 | `0971f9d71799` | พร้อมให้ Claude นำเข้า |
+| [hero_mage_legendary_death_6f.png](../art/incoming/hero_mage_legendary_death_6f.png) | 1536×256 | `a3510cf8b5a0` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_ground_circle_4f.png](../art/incoming/fx_legend_ground_circle_4f.png) | 1024×256 | `168c663e3b6a` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_warrior_dragon_spirit_4f.png](../art/incoming/fx_legend_warrior_dragon_spirit_4f.png) | 1024×256 | `356de2083c21` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_warrior_weapon_flame_4f.png](../art/incoming/fx_legend_warrior_weapon_flame_4f.png) | 512×128 | `30fd4d79b88a` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_mage_halo_ribbons_4f.png](../art/incoming/fx_legend_mage_halo_ribbons_4f.png) | 1024×256 | `412a47f26c6f` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_mage_crystals_4f.png](../art/incoming/fx_legend_mage_crystals_4f.png) | 1024×256 | `86a2939181eb` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_mage_book_4f.png](../art/incoming/fx_legend_mage_book_4f.png) | 512×128 | `729c5787940f` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_mage_staff_flame_4f.png](../art/incoming/fx_legend_mage_staff_flame_4f.png) | 512×128 | `bd78cb439503` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_embers_4f.png](../art/incoming/fx_legend_embers_4f.png) | 1024×256 | `31dd0e3a769c` | พร้อมให้ Claude นำเข้า |
 
 ### N55 — ไอคอนพาสซีฟใหม่ 3 อัน (เกราะแกร่ง สายตาคม ใฝ่รู้) — ใช้ในเกมแล้ว
 

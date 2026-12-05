@@ -1,0 +1,50 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {Raster,read,write,crop,resize,paste,bounds,hash,quantize,inspect,label} from '../../../map-poi/lib.mjs';
+const base='art/source/n54/selected-monsters/',pre='docs/art-previews/n54-selected-monsters-m2';
+const poster='art/source/n54/owner-selected-stage-monsters.png',heroFile='art/incoming/hero_warrior_default_idle_2f.png';
+const grassFile='art/incoming/tile_town_grass_a.png';
+const generatorRoot='C:/Users/Phanu/.codex/generated_images/01a245e0-013a-7861-b6c5-abb738db0184/';
+const refs=[{path:poster,sha256:hash(poster),role:'Owner-selected bottom-row #2 caster and #3 mounted horse identity only; poster text/top dragon/frame ignored'},{path:heroFile,sha256:hash(heroFile),role:'Actual HERO5-v2 texture/light reference only, not monster anatomy'}];
+function binary(p){for(let i=0;i<p.rgba.length;i+=4){p.rgba[i+3]=p.rgba[i+3]>=128?255:0;if(!p.rgba[i+3])p.rgba.fill(0,i,i+3);}return p;}
+function normalize(p){binary(p);quantize(p.rgba,64);binary(p);for(let i=0;i<p.rgba.length;i+=4)if(p.rgba[i+3]&&p.rgba[i]===0&&p.rgba[i+1]===0&&p.rgba[i+2]===0)p.rgba.set([20,13,30],i);return p;}
+function scaleLinear(p,w,h){w=Math.round(w);h=Math.round(h);const q=new Raster(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const sx=(x+.5)*p.width/w-.5,sy=(y+.5)*p.height/h-.5,ix=Math.floor(sx),iy=Math.floor(sy),tx=sx-ix,ty=sy-iy;let a=0,r=0,g=0,b=0;for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++){const c=p.get(Math.max(0,Math.min(p.width-1,ix+dx)),Math.max(0,Math.min(p.height-1,iy+dy))),v=(dx?tx:1-tx)*(dy?ty:1-ty)*c[3]/255;a+=v;r+=c[0]*v;g+=c[1]*v;b+=c[2]*v;}if(a)q.put(x,y,[Math.round(r/a),Math.round(g/a),Math.round(b/a),Math.round(a*255)]);}return q;}
+const specs=[{key:'caster',cell:128,bodyNative:104,ground:[64,120],bodyTopRaw:70,bodyBottomRaw:1142,raw:'neutral-original.png',generator:'exec-6f41fc16-82ca-4459-aa8f-6d6617e45503.png',originalSha256:'96f08594507c059d9e888a61d42a980d04299e07eae27243c2a6bc155aa63088',notes:'Body height includes complete hooked hood to robe hem, excludes staff and future external flames. Faceless inhuman selected robe. U-brazier replaces real cross.'},{key:'mounted',cell:256,bodyNative:160,ground:[128,224],bodyTopRaw:183,bodyBottomRaw:1169,raw:'neutral-original.png',generator:'exec-867c23fd-4e2d-48a2-b314-e666c5c10869.png',originalSha256:'035bf998aa9df4133de427310366c31082768d520fab84a6bdbff135011c1b13',notes:'Body height includes rider horns through grounded horse hooves, excludes banner finial/cloth above rider. One coherent rider+horse+reins+banner body. Four legs visible. Full banner preserved.'}];
+const assets=[];
+for(const s of specs){
+ const root=base+s.key+'/',src=root+'raw/'+s.raw,r=read(src),clean=binary(read(src)),b=bounds(clean),scale=s.bodyNative/(s.bodyBottomRaw-s.bodyTopRaw+1),c=crop(clean,b.x,b.y,b.w,b.h),w=Math.round(c.width*scale),h=Math.round(c.height*scale),small=resize(c,w,h),p=new Raster(s.cell,s.cell),x=Math.round(s.ground[0]-w/2),y=s.ground[1]-h;
+ assert(x>2&&y>2&&x+w<s.cell-2&&y+h<s.cell-2);paste(p,small,x,y);normalize(p);fs.mkdirSync(root+'checkpoint',{recursive:true});const dest=root+'checkpoint/neutral-body.png';write(dest,p);
+ const st=inspect(p,64),record={task:'N54-M2',stage:'neutral identity checkpoint',approval:'pending Head review',canonical:false,runtimeIntegrated:false,path:dest,sha256:hash(dest),size:[s.cell,s.cell],cell:s.cell,frames:[{index:0,phase:'neutral source checkpoint'}],drawScale:.5,worldBodyHeight:s.bodyNative*.5,screenBodyHeightAtFHD:s.bodyNative*.5*1080/640,bodyNative:s.bodyNative,groundOrigin:s.ground,footPixelRow:s.ground[1]-1,rawBodyMeasure:{top:s.bodyTopRaw,bottom:s.bodyBottomRaw,height:s.bodyBottomRaw-s.bodyTopRaw+1,notes:s.notes},uniformTransform:{sourceCrop:[b.x,b.y,b.w,b.h],scale,x,y,roundedSize:[w,h],method:'nearest full-body resample, single uniform scale; alpha threshold128 then quantize64. No body painting, replacement or procedural anatomy.'},qa:st,source:{path:src,sha256:hash(src),size:[r.width,r.height],originalAlpha:'continuous original alpha0..255 retained in raw; binary alpha applies ONLY to checkpoint normalized candidate'}};
+ assert.equal(hash(src),s.originalSha256);assets.push(record);const generation=[{id:s.key+'-neutral',tool:'built-in image_gen',intent:'generate selected full-body neutral body; not canonical',originalGeneratorPath:generatorRoot+s.generator,rawPath:src,sha256:hash(src),exactPromptPath:root+'prompts/neutral.txt',promptSha256:hash(root+'prompts/neutral.txt'),references:refs,originalBytesPreserved:hash(src)===s.originalSha256,originalGeneratorSha256:s.originalSha256}];
+ if(s.key==='caster')generation.push({id:'caster-neutral-external-flames',tool:'built-in image_gen',intent:'generate one independently authored external flame overlay; purple brazier and teal palm. Not body pixels.',originalGeneratorPath:generatorRoot+'exec-33429b43-6881-41ec-92f4-e3e6c6025a37.png',rawPath:root+'raw/neutral-flames-original.png',sha256:hash(root+'raw/neutral-flames-original.png'),exactPromptPath:root+'prompts/neutral-flames.txt',promptSha256:hash(root+'prompts/neutral-flames.txt'),references:[{path:src,sha256:hash(src),role:'Body attachment positions and pixel texture; body must not be redrawn in FX layer'}],originalBytesPreserved:hash(root+'raw/neutral-flames-original.png')==='a29662b71749e84abf5f40908a5fd8d5db1872261ba612f5b59f5d9cc8c9071c',originalGeneratorSha256:'a29662b71749e84abf5f40908a5fd8d5db1872261ba612f5b59f5d9cc8c9071c'});
+ fs.writeFileSync(root+'generation.json',JSON.stringify({task:'N54-M2',ownerSelection:'brief.md bottom-row '+(s.key==='caster'?'#2':'#3'),sourceCandidate:true,canonical:false,generation,checkpoint:record},null,2)+'\n');
+}
+// Pure layer cropping/translation: external authored flame shapes stay unchanged.
+const fxRaw=binary(read(base+'caster/raw/neutral-flames-original.png')),parts=[{crop:[180,80,300,380],root:[327,430],target:[326,383],kind:'violet brazier plume'},{crop:[870,350,260,320],root:[988,632],target:[1007,610],kind:'teal palm plume'}];
+const fxSource=new Raster(fxRaw.width,fxRaw.height);for(const z of parts)paste(fxSource,crop(fxRaw,...z.crop),z.crop[0]+z.target[0]-z.root[0],z.crop[1]+z.target[1]-z.root[1]);
+const cs=assets[0],t=cs.uniformTransform,fxCrop=crop(fxSource,...t.sourceCrop),fx=new Raster(128,128);paste(fx,resize(fxCrop,...t.roundedSize),t.x,t.y);normalize(fx);const fxPath=base+'caster/checkpoint/neutral-flames.png';write(fxPath,fx);const fxQA=inspect(fx,64);
+const cb=read(cs.path),mounted=read(assets[1].path),combined=new Raster(128,128);paste(combined,cb,0,0);paste(combined,fx,0,0);
+const hero=crop(read(heroFile),0,0,192,192),grass=resize(read(grassFile),128,128);
+const out=new Raster(1920,1080,'#171321');
+label(out,'N54 M2 SELECTED MONSTERS - NEUTRAL CHECKPOINT',36,25,3);
+label(out,'SOURCE CANDIDATES - HEAD REVIEW PENDING - NO RUNTIME CLAIM',36,62,2);
+for(let x=0;x<1920;x+=32)for(let y=100;y<570;y+=32)out.rect(x,y,32,32,((x/32+Math.floor(y/32))%2)?'#211c2d':'#191522');
+paste(out,resize(cb,384,384),80,144);paste(out,resize(combined,384,384),520,144);paste(out,resize(mounted,512,512),1140,100);
+label(out,'CASTER BODY ONLY 3X',80,110,2);label(out,'SEPARATE AUTHORED FX 3X',520,110,2);label(out,'COMPLETE HORSE + RIDER 2X',1140,110,2);
+label(out,'128 CELL / BODY104 / WORLD52',80,540,2);label(out,'NO FIRE BAKED IN BODY',520,540,2);label(out,'256 CELL / BODY160 / WORLD80',1140,588,2);
+const ground=955,scale=.5*1080/640,heroGround=[96,169];
+for(let side=0;side<2;side++){
+ const ox=side*960;
+ if(side)for(let y=640;y<1080;y+=128)for(let x=960;x<1920;x+=128)paste(out,grass,x,y);
+ else out.rect(0,640,960,440,'#211b2d');
+ label(out,side?'GRASS - SAME FHD SCALE':'DARK FLOOR - SAME FHD SCALE',ox+30,654,2,side?'#17251d':'#fff1ca');
+ const items=[{p:hero,x:ox+180,g:heroGround,text:'ACTUAL HERO5-V2'},{p:combined,x:ox+435,g:cs.groundOrigin,text:'CASTER 87.75PX'},{p:mounted,x:ox+730,g:assets[1].groundOrigin,text:'MOUNTED 135PX'}];
+ out.rect(ox+30,ground,900,1,side?'#526c3c':'#645572');
+ for(const q of items){const im=scaleLinear(q.p,q.p.width*scale,q.p.height*scale);paste(out,im,q.x-q.g[0]*scale,ground-q.g[1]*scale);label(out,q.text,q.x-88,1001,1,side?'#14241c':'#fff1ca');}
+ label(out,'GROUND ALIGNED / BILINEAR / CAMERA 1080 DIV 640',ox+30,1040,1,side?'#17251d':'#fff1ca');
+}
+const preview=pre+'-neutral.png';write(preview,out);
+const heroBinding={path:heroFile,sha256:hash(heroFile),frame:0,manifest:'docs/art-previews/hero5-runtime-v2.json',manifestSha256:hash('docs/art-previews/hero5-runtime-v2.json'),cell:192,groundOrigin:heroGround,bodyNative:150,drawScale:.5,screenBody:126.5625};
+const metadata={task:'N54-M2',scope:'Selected caster and mounted HORSE knight only',status:'neutral2 checkpoint pending Head review; walk4/attack4 not yet started',sourceCommitBase:'8793cf7',canonical:false,ownerChoiceAlreadyRecorded:true,oldGuardianOptions:'rejected/superseded; not reused',assets,externalFX:{path:fxPath,sha256:hash(fxPath),qa:fxQA,source:base+'caster/raw/neutral-flames-original.png',sourceSha256:hash(base+'caster/raw/neutral-flames-original.png'),parts,placementNote:'Two existing authored flame islands independently cropped/translated to actual bowl/palm; no flame/body painted. Normal blend. Body PNG remains external-fire-free.'},heroBinding,grass:{path:grassFile,sha256:hash(grassFile),rawScale4ToNative128:true},preview:{path:preview,sha256:hash(preview),size:[1920,1080],detailInterpolation:'nearest integer3x caster,2x mounted',gameInterpolation:'premultiplied bilinear at0.84375',cameraHeightWorld:640,cameraScale:1.6875,layout:'Paired left/right cropped contexts at actual FHD camera scale; not two separately zoomed cameras'},limitations:['Checkpoint candidate not incoming/canonical or activated','No movement or attack motion pass yet','Mapped anchors are new actual source pixels, no HERO5/N51 rig copied']};
+fs.writeFileSync(pre+'-neutral.json',JSON.stringify(metadata,null,2)+'\n');
+console.log(JSON.stringify({assets:assets.map(s=>({path:s.path,bounds:s.qa.bounds,colors:s.qa.colors,ground:s.groundOrigin,worldBody:s.worldBodyHeight})),fx:fxQA,preview,rawOriginalBytes:3}));

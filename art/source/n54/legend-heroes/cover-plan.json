@@ -1,0 +1,31 @@
+{
+  "cell": 256,
+  "groundOrigin": [128, 192],
+  "normalizedOrigin": [0.5, 0.75],
+  "drawScale": 0.5,
+  "neutralBodyHeight": 150,
+  "footPixelRow": 191,
+  "decision": "Head art technical decision 2026-12-06: add23upmargin, base192origin169 unchanged; Code adapter still pending",
+  "staticSourceDelta": [0, 23],
+  "runOrder": [0, 1, 2, 1],
+  "runFrameMs": 160,
+  "idleFrameMs": 1000,
+  "classes": {
+    "warrior": {
+      "keys": [
+        {"source": "raw/warrior-walk-keys.png", "sourceFrame": 0, "sourceColumns": 3, "bodyTop": 39, "footRow": 620, "groundX": 405},
+        {"source": "raw/warrior-walk-keys.png", "sourceFrame": 1, "sourceColumns": 3, "bodyTop": 39, "footRow": 620, "groundX": 405},
+        {"source": "raw/warrior-walk-B-guided.png", "sourceFrame": 0, "sourceColumns": 1, "bodyTop": 64, "footRow": 1070, "groundX": 706}
+      ],
+      "discardedSourceFrame": {"source":"raw/warrior-walk-keys.png","frame":2,"reason":"near-leg repeats; replaced by new authored opposite-contact"}
+    },
+    "mage": {
+      "keys": [
+        {"source": "raw/mage-walk-keys.png", "sourceFrame": 0, "sourceColumns": 3, "bodyTop": 37, "footRow": 647, "groundX": 350},
+        {"source": "raw/mage-walk-keys.png", "sourceFrame": 1, "sourceColumns": 3, "bodyTop": 37, "footRow": 647, "groundX": 350},
+        {"source": "raw/mage-walk-B-guided.png", "sourceFrame": 0, "sourceColumns": 1, "bodyTop": 63, "footRow": 1118, "groundX": 605}
+      ],
+      "discardedSourceFrame": {"source":"raw/mage-walk-keys.png","frame":2,"reason":"near-leg repeats; replaced by new authored opposite-contact"}
+    }
+  }
+}
