@@ -147,21 +147,21 @@ for(const [key,list]of Object.entries(clusters))for(const p of list)place(key,..
 const flatKeys=new Set(['market_rug','vegetable_patch','herb_garden_bed','flower_bed']);
 function worldPoint(point,anchor,origin){return Array.isArray(point)&&point.length===2?point.map((v,i)=>anchor[i]+(v-origin[i])/2):null;}
 function worldFootprint(f,p,origin){
-  if(!f)return null;
+  if(!f||f.blocking===false)return null;
   const source=f.boxes||[f],boxes=source.map(b=>{
     assert(Number.isFinite(b.x)&&Number.isFinite(b.y)&&Number.isFinite(b.width)&&Number.isFinite(b.depth),'inspected footprint box required');
     let x=p.worldAnchor[0]+(b.x-origin[0])/2,y=p.worldAnchor[1]+(b.y-origin[1])/2,right=x+b.width/2,bottom=y+b.depth/2;
     if(p.clipWorld){x=Math.max(x,p.clipWorld[0]);y=Math.max(y,p.clipWorld[1]);right=Math.min(right,p.clipWorld[2]);bottom=Math.min(bottom,p.clipWorld[3]);}
     return {x,y,width:Math.max(0,right-x),depth:Math.max(0,bottom-y)};
   }).filter(b=>b.width>0&&b.depth>0);
-  return {kind:f.kind||'box',boxes};
+  return {kind:f.kind||'box',boxes,...(f.ellipse?{ellipse:{centre:worldPoint([f.ellipse.cx,f.ellipse.cy],p.worldAnchor,origin),rx:f.ellipse.rx/2,ry:f.ellipse.ry/2}}:{})};
 }
 function worldAnchors(a,p,origin){
   const q={};for(const key of ['doorCentre','doorBase','chimneyTop','interaction','spout','spoutPoint','groundBasinCenter','basinWaterCenter','upperBowlWaterCenter','waterOverlayOrigin','bellCentre','sunCentre'])if(a[key])q[key]=worldPoint(a[key],p.worldAnchor,origin);
   for(const key of ['lanterns','windowLights','doorLeafCentres'])if(a[key])q[key]=a[key].map(x=>worldPoint(x,p.worldAnchor,origin));
   if(a.gatePassage){const b=a.gatePassage;q.gatePassage={x:p.worldAnchor[0]+(b.x-origin[0])/2,y:p.worldAnchor[1]+(b.y-origin[1])/2,width:b.width/2,height:b.height/2,openingTopWorld:p.worldAnchor[1]+(b.openingTop-origin[1])/2};assert.equal(q.gatePassage.width,104,'gate must retain the 104world passage');}
   if(a.wallConnections)q.wallConnections=Object.fromEntries(Object.entries(a.wallConnections).map(([k,v])=>[k,worldPoint(v,p.worldAnchor,origin)]));
-  for(const k of ['walkableDeck','deckEntryPoints','mooringPoints','attachments'])if(Array.isArray(a[k]))q[k]=a[k].map(v=>Array.isArray(v)?worldPoint(v,p.worldAnchor,origin):v);
+  for(const k of ['walkableDeck','deckEntryPoints','mooringPoints','attachments','attachmentPoints'])if(Array.isArray(a[k]))q[k]=a[k].map(v=>Array.isArray(v)?worldPoint(v,p.worldAnchor,origin):v);
   if(a.railCollisions)q.railCollisions=a.railCollisions.map(v=>({...v,points:v.points.map(t=>worldPoint(t,p.worldAnchor,origin)),radius:v.radius/2}));
   if(a.postCollisions)q.postCollisions=a.postCollisions.map(v=>({...v,centre:worldPoint(v.centre,p.worldAnchor,origin),radius:v.radius/2}));
   for(const k of ['boatCentre','boatBow','dockEntry'])if(a[k])q[k]=worldPoint(a[k],p.worldAnchor,origin);
@@ -173,7 +173,7 @@ for(const p of placements){
   const origin=a.anchors.origin,base=a.anchors.frontBaseRow??origin[1];
   drawn.push({...p,a,originNative:origin,depthWorld:p.worldAnchor[1]+(base-origin[1])/2,
     topLeftNative:[Math.round(p.worldAnchor[0]*2-origin[0]),Math.round(p.worldAnchor[1]*2-origin[1])],
-    blockingFootprintWorld:worldFootprint(a.anchors.blockingFootprint,p,origin),anchorsWorld:worldAnchors(a.anchors,p,origin),layer:a.anchors.noGroundFoot?'overhead':flatKeys.has(p.key)?'floor-prop':'body'});
+    blockingFootprintWorld:worldFootprint(a.anchors.blockingFootprint,p,origin),anchorsWorld:worldAnchors(a.anchors,p,origin),layer:a.anchors.noGroundFoot||(a.anchors.groundOrigin===null&&a.anchors.overheadBounds)?'overhead':flatKeys.has(p.key)?'floor-prop':'body'});
 }
 // Water must attach to BOTH inspected spout anchors. Never guess a nozzle.
 const water=available.get('fountain_water_3f'),fountain=drawn.find(p=>p.key==='fountain');
