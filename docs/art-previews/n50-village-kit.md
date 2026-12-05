@@ -1,6 +1,6 @@
-# N50 หมู่บ้าน HD — 19/55 PNG
+# N50 หมู่บ้าน HD — 24/55 PNG
 
-First13เผยแพร่และrootตรวจผ่านแล้ว (style3301e2c / FrameA8d02e29 / FrameB230ae53). ชุดใหม่G3first6คือ inn/potion_shop/smithy/class_hall/guild_house/wardrobe_tent ตรวจรับจากnativecandidateที่ทีมสร้างไว้ด้วยbuiltin image_genแยกfileใหม่ ไม่generateซ้ำ ไม่crop/pasteconcept และไม่เปลี่ยน13canonicalก่อนหน้า
+First19เผยแพร่และrootตรวจผ่านแล้ว (style3301e2c / FrameA8d02e29 / FrameB230ae53 / G3first6 7dccaf7). ชุดใหม่G3last5คือ stall_red/blue/green + quest_board/market_board ตรวจรับจากnativecandidateที่ทีมสร้างไว้ด้วยbuiltin image_genแยกfileใหม่ ไม่generateซ้ำ ไม่crop/pasteconcept และไม่เปลี่ยน19canonicalก่อนหน้า
 
 รายชื่อจริงprompt55Bมี55PNG (queueใช้ราว56เป็นประมาณการ). World/native/scale/capครบใน art/source/n50-plan.json. ยังไม่อ้างintegratedในเกมหรือN50ownerapproval
 
@@ -11,9 +11,9 @@ First13เผยแพร่และrootตรวจผ่านแล้ว (s
 - [H/Vต่อจริง](n50-wall-wrap.png) / [H–riverwall–H](n50-wall-water-wrap.png) / [น้ำพุ3poses](n50-fountain-overlay-3poses.png) / [GIF](n50-fountain-overlay.gif)
 - ภาพเหล่านี้ยังเป็นscale/geometryproofของkit ไม่ใช่rebuildเมืองN48ครบ (ทำเมื่อครบkit)
 
-## G3first6
+## G3shops/plazaครบ11ชิ้น
 
-Innmoon/porch/flowers, purpleapothecary+bottlewindow, smithyforge+anvilsign, blueclasshall+sunwindow/banners2, lockedguild+closedshutters+blankbanner, purplegoldtent+mirror/hangerตรงN48ที่ผ่านแล้ว ไม่มีrow21tables/gardenฝังเกินโจทย์ Guide/pixelcandidate/provenanceอยู่art/source/n50-g3-*; ตรวจguideSHAและcandidateSHAก่อนexpandตามgrid2×จริงทุกfile ใช้n50-adopt.mjsรับเฉพาะ6keyตามลำดับ. Door/chimney/lantern/windows/forge/mirror landmarksตามnativepixelsตรวจทึบบนbodyแล้ว; blockingfootprintsอยู่ในcanvas
+Innmoon/porch/flowers, purpleapothecary+bottlewindow, smithyforge+anvilsign, blueclasshall+sunwindow/banners2, lockedguild+closedshutters+blankbanner, purplegoldtent+mirror/hangerตรงN48ที่ผ่านแล้ว ไม่มีrow21tables/gardenฝังเกินโจทย์ Guide/pixelcandidate/provenanceอยู่art/source/n50-g3-*; ตรวจguideSHAและcandidateSHAก่อนexpandตามgrid2×จริงทุกfile ใช้n50-adopt.mjsรับเฉพาะkeyที่rootปลดตามลำดับ; รอบล่าสุด5key. Door/chimney/lantern/windows/forge/mirror landmarksตามnativepixelsตรวจทึบบนbodyแล้ว; blockingfootprintsอยู่ในcanvas
 
 ## Geometryที่ตรวจแล้ว
 
@@ -24,7 +24,7 @@ Innmoon/porch/flowers, purpleapothecary+bottlewindow, smithyforge+anvilsign, blu
 
 ## Checksและประกอบซ้ำ
 
-Current19PNG รวม12,582,320expandedpixels เปรียบเทียบทุกRGBAblockกับnativeและpipelineแล้ว; รายงานart/source/n50-validation.json (node art/source/n50-audit.mjs). ชุดใหม่6 npm run art exact×2/×3ผ่านทั้งหมด. WallVใช้--min-grid=56ระบุคืน56×192โดยชัดเจน (ตัวแปลงปัจจุบันMIN_GRID16); น้ำFXnativeCOPY3×128ผ่าน. ไม่มีการแก้tools/runtime/status/registry
+Current24PNG รวม13,957,520expandedpixels เปรียบเทียบทุกRGBAblockกับnativeและpipelineแล้ว; รายงานart/source/n50-validation.json (node art/source/n50-audit.mjs). ชุดใหม่5 npm run art exact×3ผ่านทั้งหมด. WallVใช้--min-grid=56ระบุคืน56×192โดยชัดเจน (ตัวแปลงปัจจุบันMIN_GRID16); น้ำFXnativeCOPY3×128ผ่าน. ไม่มีการแก้tools/runtime/status/registry
 
 Sourcecommands: n50-normalize.mjs(house), n50-finish.mjs(keysFrameA/Bstatic), n50-effects.mjs(water3f), n50-adopt.mjs(keysG3), n50-preview.mjs และn50-audit.mjs. Metadataรายfileมีpalette/guideSHA/canonicalSHA/actualanchors/finishingmethod; rawguidesไม่ใช่selectedruntimeassets
 
@@ -44,8 +44,15 @@ Sourcecommands: n50-normalize.mjs(house), n50-finish.mjs(keysFrameA/Bstatic), n5
 | prop_town_wall_corner.png | 140×180 ×3 | 37/48 | 27,4,110,178 | 49 |
 | prop_town_wall_water.png | 192×140 ×3 | 17/24 | 0,0,191,138 | 60 |
 | prop_town_wardrobe_tent.png | 260×220 ×3 | 37/48 | 10,4,224,218 | 506 |
+| prop_town_stall_red.png | 200×180 ×3 | 42/48 | 10,4,187,178 | 310 |
+| prop_town_stall_blue.png | 200×180 ×3 | 42/48 | 8,4,186,178 | 309 |
+| prop_town_stall_green.png | 200×180 ×3 | 42/48 | 7,8,180,178 | 331 |
+| prop_town_quest_board.png | 140×160 ×3 | 23/24 | 7,6,124,158 | 177 |
+| prop_town_market_board.png | 140×160 ×3 | 23/24 | 7,12,116,158 | 382 |
 | prop_town_fountain.png | 400×300 ×3 | 43/48 | 32,6,366,298 | 820 |
 | prop_town_fountain_water_3f.png | 384×128 ×1 | 13/24 | 7,7,376,120 | 0 |
 | prop_town_tree_mushroom.png | 300×380 ×3 | 32/48 | 7,54,292,378 | 196 |
 | prop_town_tree_oak.png | 280×340 ×3 | 29/48 | 7,47,272,338 | 110 |
 | prop_town_tree_pine.png | 160×280 ×3 | 30/48 | 17,4,142,278 | 83 |
+
+G3last5: แผงแดงผลไม้/น้ำเงินผ้า/เขียวเครื่องมือต่างกันตามN48; questboardมีหลังคา/marketboardเป็นeasel กระดาษเปล่าไม่มีletters. Counter/noticecentresและfloor-shadowตรวจจากnativecandidateจริง cap48stalls/24boards หน้าต่าง/ประตูไม่เติมเมื่อไม่มี. Old19SHAคงเดิม; n50-validation.jsonรายงาน24PNG/13,957,520expandedpixels.
