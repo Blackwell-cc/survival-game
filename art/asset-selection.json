@@ -38,11 +38,7 @@
         "icon_passive_haste.png",
         "icon_passive_reach.png",
         "icon_passive_magnet.png",
-        "icon_passive_regen.png",
-        "icon_item_potion.png",
-        "icon_item_bomb.png",
-        "icon_item_big_gem.png",
-        "icon_item_bread.png"
+        "icon_passive_regen.png"
       ],
       "defaultUsage": {
         "status": "integrated-code-referenced",
@@ -113,42 +109,6 @@
           "auditEvidence": "art/source/night/integration-evidence.json",
           "referenceKind": "dynamic",
           "notes": "Proven dynamic loader plus active upgrade reel/card consumer; code evidence only."
-        },
-        "icon_item_potion.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/render/assets.ts:136, src/render/assets.ts:165, src/scenes/BootScene.ts:28, src/render/assets.ts:151, src/scenes/RunScene.ts:965, src/data/items.ts:60, src/sim/world.ts:1291, src/render/skillbar.ts:283",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "Proven dynamic pickup path and reachable chest/crate item data; potion additionally has a HUD slot. Code evidence only."
-        },
-        "icon_item_bomb.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/render/assets.ts:136, src/render/assets.ts:165, src/scenes/BootScene.ts:28, src/render/assets.ts:155, src/scenes/RunScene.ts:965, src/data/items.ts:63, src/sim/world.ts:1291",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "Proven dynamic pickup path and reachable chest/crate item data; potion additionally has a HUD slot. Code evidence only."
-        },
-        "icon_item_big_gem.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/render/assets.ts:136, src/render/assets.ts:165, src/scenes/BootScene.ts:28, src/render/assets.ts:153, src/scenes/RunScene.ts:965, src/data/items.ts:62, src/sim/world.ts:1291",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "Proven dynamic pickup path and reachable chest/crate item data; potion additionally has a HUD slot. Code evidence only."
-        },
-        "icon_item_bread.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/render/assets.ts:136, src/render/assets.ts:165, src/scenes/BootScene.ts:28, src/render/assets.ts:157, src/scenes/RunScene.ts:965, src/data/items.ts:98, src/sim/world.ts:1270",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "Proven dynamic pickup path and reachable chest/crate item data; potion additionally has a HUD slot. Code evidence only."
         }
       },
       "initialDeliveryCommit": "15bdfc49e79055584046257a1ba2a45c33e8769e"
@@ -314,85 +274,6 @@
           "auditEvidence": "art/source/night/integration-evidence.json",
           "referenceKind": "not-found",
           "notes": "No selected class-emblem PNG reference in src or index.html; this class is also unavailable (classId null). Do not count the future asset as integrated."
-        }
-      }
-    },
-    {
-      "id": "X8",
-      "title": "ไอคอนของสวมใส่ วัตถุดิบ และเหรียญ",
-      "phase": 2,
-      "pr": 10,
-      "preview": "docs/art-previews/x8-gear-material-icons.png",
-      "notes": "docs/art-previews/x8-gear-material-icons.md",
-      "manifest": "docs/art-previews/x8-gear-material-icons.json",
-      "mode": "exact-grid",
-      "defaultUsage": {
-        "status": "deferred-phase-2",
-        "description": "เตรียมไว้ขั้นที่ 2 รอระบบกระเป๋า/ของสวมใส่/ของดรอป/ตีบวก"
-      },
-      "initialDeliveryCommit": "19f8e33b8d899d2d1942401a52b347c5b663c0ad",
-      "files": [
-        "icon_mat_jelly_green.png",
-        "icon_mat_jelly_purple.png",
-        "icon_mat_crown_shard.png",
-        "icon_mat_enhance_stone.png",
-        "icon_coin.png",
-        "icon_coin_pile.png"
-      ],
-      "usageOverrides": {
-        "icon_mat_jelly_green.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/data/gear.ts:198, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "Mapped, preloaded and actually rendered in inventory material rows; some other screens show it conditionally by inventory/cost/drop. Code evidence only."
-        },
-        "icon_mat_jelly_purple.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/data/gear.ts:199, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "Mapped, preloaded and actually rendered in inventory material rows; some other screens show it conditionally by inventory/cost/drop. Code evidence only."
-        },
-        "icon_mat_crown_shard.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/data/gear.ts:200, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "Mapped, preloaded and actually rendered in inventory material rows; some other screens show it conditionally by inventory/cost/drop. Code evidence only."
-        },
-        "icon_mat_enhance_stone.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/data/gear.ts:201, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "Mapped, preloaded and actually rendered in inventory material rows; some other screens show it conditionally by inventory/cost/drop. Code evidence only."
-        },
-        "icon_coin.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/data/gear.ts:221, src/data/gear.ts:226, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:101, src/ui/gearPanels.ts:92",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "Active wallet/coinLabel display, also used by the hub coin counter; no manual playtest."
-        },
-        "icon_coin_pile.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/data/gear.ts:222, src/data/gear.ts:226, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:101, src/ui/gearPanels.ts:92",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "Active conditional display for amounts >= COIN_PILE_FROM (100); code path proven, no manual playtest."
         }
       }
     },
@@ -1718,10 +1599,7 @@
       },
       "initialDeliveryCommit": "3ce0527f8ddcbb7c5677db863db07139f5e0c81e",
       "files": [
-        "icon_mat_slime_gel.png",
-        "icon_mat_wolf_pelt.png",
-        "icon_mat_bandit_badge.png",
-        "icon_mat_wagon_part.png"
+        "icon_mat_slime_gel.png"
       ],
       "usageOverrides": {
         "icon_mat_slime_gel.png": {
@@ -1732,33 +1610,6 @@
           "auditEvidence": "art/source/night/integration-evidence.json",
           "referenceKind": "not-found",
           "notes": "Unused delivered candidate at current revision: there is no MATERIALS entry or concrete src/ reference selecting icon_mat_slime_gel. Existing jellyGreen uses icon_mat_jelly_green, so the new PNG alone is not integration."
-        },
-        "icon_mat_wolf_pelt.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/data/gear.ts:203, src/data/drops.ts:187, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105, src/render/rewardPanel.ts:86",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "Static code/data audit only; no browser/network/playtest was performed."
-        },
-        "icon_mat_bandit_badge.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/data/gear.ts:204, src/data/drops.ts:130, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105, src/render/rewardPanel.ts:86",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "Static code/data audit only; no browser/network/playtest was performed."
-        },
-        "icon_mat_wagon_part.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/data/gear.ts:205, src/data/drops.ts:110, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105, src/render/rewardPanel.ts:86",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "Static code/data audit only; no browser/network/playtest was performed."
         }
       }
     },
@@ -2111,56 +1962,6 @@
           "auditEvidence": "art/source/night/integration-evidence.json",
           "referenceKind": "dynamic",
           "notes": "Howl/crouch is consumed during actual alpha boss states; howl frame1 also appears in boss entrance only when width>=640 (bossIntro.ts:95). Presence of fallback code does not mean fallback is active. Native runtime PNG byte-identical to selected canonical: true."
-        }
-      }
-    },
-    {
-      "id": "N16",
-      "title": "วัตถุดิบป่าเห็ด หมวกเห็ด ปีกค้างคาว สปอร์ราชินี",
-      "phase": 2,
-      "pr": 16,
-      "preview": "docs/art-previews/n16-forest-materials.png",
-      "notes": "docs/art-previews/n16-forest-materials.md",
-      "manifest": "docs/art-previews/n16-forest-materials.json",
-      "mode": "exact-grid",
-      "prompt": "art/prompts/25-forest-materials.md",
-      "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
-      },
-      "initialDeliveryCommit": "06e79138eb1a8133f7e2152f5ca5b771e3b1116b",
-      "files": [
-        "icon_mat_mushroom_cap.png",
-        "icon_mat_bat_wing.png",
-        "icon_mat_queen_spore.png"
-      ],
-      "usageOverrides": {
-        "icon_mat_mushroom_cap.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/data/gear.ts:207, src/data/drops.ts:185, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105, src/render/rewardPanel.ts:86",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "Static code/data audit only; no browser/network/playtest was performed."
-        },
-        "icon_mat_bat_wing.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/data/gear.ts:208, src/data/drops.ts:186, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105, src/render/rewardPanel.ts:86",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "Static code/data audit only; no browser/network/playtest was performed."
-        },
-        "icon_mat_queen_spore.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/data/gear.ts:209, src/data/drops.ts:194, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105, src/render/rewardPanel.ts:86",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "Static code/data audit only; no browser/network/playtest was performed."
         }
       }
     },
@@ -2892,7 +2693,7 @@
     },
     {
       "id": "N32",
-      "title": "ไอคอนของสวมใส่สไตล์ใหม่ นักบวชเขตทุ่งหญ้า (ชุดแรก 6/11)",
+      "title": "ไอคอนของสวมใส่สไตล์ใหม่ นักบวชเขตทุ่งหญ้า (ครบ 11)",
       "phase": 2,
       "pr": 16,
       "preview": "docs/art-previews/n32-gear-icons-meadow-cleric.png",
@@ -2904,9 +2705,9 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "6880d2b",
+        "integrationRevision": "2ffdbdc",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 6880d2b (first 6 of 11)."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 6880d2b and 2ffdbdc."
       },
       "initialDeliveryCommit": "6880d2b",
       "files": [
@@ -2915,12 +2716,17 @@
         "icon_gear_hood_acolyte.png",
         "icon_gear_robe_linen.png",
         "icon_gear_boots_acolyte.png",
-        "icon_gear_mace_iron.png"
+        "icon_gear_mace_iron.png",
+        "icon_gear_shield_holy.png",
+        "icon_gear_hood_sun.png",
+        "icon_gear_robe_holy.png",
+        "icon_gear_boots_priest.png",
+        "icon_gear_hammer_sun.png"
       ]
     },
     {
       "id": "N33",
-      "title": "ไอคอนของสวมใส่สไตล์ใหม่ นักธนูเขตป่าเห็ด (ชุดแรก 6/11)",
+      "title": "ไอคอนของสวมใส่สไตล์ใหม่ นักธนูเขตป่าเห็ด (ครบ 11)",
       "phase": 2,
       "pr": 16,
       "preview": "docs/art-previews/n33-gear-icons-mushroom-archer.png",
@@ -2932,9 +2738,9 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "529e673",
+        "integrationRevision": "c9ad0ac",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 529e673 (first 6 of 11)."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 529e673 and c9ad0ac."
       },
       "initialDeliveryCommit": "529e673",
       "files": [
@@ -2943,8 +2749,263 @@
         "icon_gear_hood_moss.png",
         "icon_gear_cloak_forest.png",
         "icon_gear_boots_tracker.png",
-        "icon_gear_bow_moon.png"
+        "icon_gear_bow_moon.png",
+        "icon_gear_quiver_moon.png",
+        "icon_gear_hat_moon.png",
+        "icon_gear_vest_moon.png",
+        "icon_gear_boots_swift.png",
+        "icon_gear_bow_long.png"
       ]
+    },
+    {
+      "id": "N34",
+      "title": "ไอคอนของสวมใส่สไตล์ใหม่ นักฆ่าเขตป่าเห็ด (ครบ 11)",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n34-gear-icons-mushroom-assassin.png",
+      "notes": "docs/art-previews/n34-gear-icons-mushroom-assassin.md",
+      "manifest": "docs/art-previews/n34-gear-icons-mushroom-assassin.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/44-gear-icons-mushroom-assassin.md",
+      "defaultUsage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "369edcf",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 4e2ab1c and 369edcf."
+      },
+      "initialDeliveryCommit": "4e2ab1c",
+      "files": [
+        "icon_gear_dagger_bat.png",
+        "icon_gear_knife_bat.png",
+        "icon_gear_hood_bat.png",
+        "icon_gear_vest_bat.png",
+        "icon_gear_boots_bat.png",
+        "icon_gear_dagger_fang.png",
+        "icon_gear_knife_shadow.png",
+        "icon_gear_hood_shadow.png",
+        "icon_gear_vest_shadow.png",
+        "icon_gear_boots_soft.png",
+        "icon_gear_dagger_twin.png"
+      ]
+    },
+    {
+      "id": "N35",
+      "title": "ไอคอนของสวมใส่สไตล์ใหม่ นักบวชเขตป่าเห็ด (ครบ 11)",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n35-gear-icons-mushroom-cleric.png",
+      "notes": "docs/art-previews/n35-gear-icons-mushroom-cleric.md",
+      "manifest": "docs/art-previews/n35-gear-icons-mushroom-cleric.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/45-gear-icons-mushroom-cleric.md",
+      "defaultUsage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "4462ee3",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 28a1355 and 4462ee3."
+      },
+      "initialDeliveryCommit": "28a1355",
+      "files": [
+        "icon_gear_mace_moss.png",
+        "icon_gear_buckler_moss.png",
+        "icon_gear_hood_healer.png",
+        "icon_gear_robe_healer.png",
+        "icon_gear_boots_healer.png",
+        "icon_gear_mace_glow.png",
+        "icon_gear_shield_glow.png",
+        "icon_gear_circlet_silver.png",
+        "icon_gear_robe_glow.png",
+        "icon_gear_boots_glow.png",
+        "icon_gear_hammer_holy.png"
+      ]
+    },
+    {
+      "id": "N36",
+      "title": "ไอคอนวัตถุดิบ เงิน และของเก็บในด่าน วาดใหม่สไตล์ N19 (ครบ 16 ทับชื่อเดิม)",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n36-material-drop-icons.png",
+      "notes": "docs/art-previews/n36-material-drop-icons.md",
+      "manifest": "docs/art-previews/n36-material-drop-icons.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/46-material-drop-icons.md",
+      "defaultUsage": {
+        "status": "integrated-code-referenced",
+        "description": "วาดใหม่ทับชื่อไฟล์เดิม ขนาดเดิม 32×32 เกมโหลดเส้นทางเดิม (วัตถุดิบ/เงินผ่าน gearIconFiles() ของในด่านผ่าน PIXEL_ICONS) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดได้",
+        "evidence": "src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/render/assets.ts:165",
+        "integrationRevision": "97eebf8",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art bb059bd (first 8) and 97eebf8 (last 8). Redraws moved here from their older groups under the same names: X8:icon_mat_jelly_green.png, X8:icon_mat_jelly_purple.png, N11:icon_mat_wolf_pelt.png, N11:icon_mat_bandit_badge.png, N11:icon_mat_wagon_part.png, N16:icon_mat_mushroom_cap.png, N16:icon_mat_bat_wing.png, X8:icon_mat_enhance_stone.png, X8:icon_mat_crown_shard.png, N16:icon_mat_queen_spore.png, X8:icon_coin.png, X8:icon_coin_pile.png, X3:icon_item_potion.png, X3:icon_item_bomb.png, X3:icon_item_big_gem.png, X3:icon_item_bread.png. Groups X8 and N16 are retired (all their files now live in N25, N28 and N36). Older versions stay in Git history."
+      },
+      "initialDeliveryCommit": "bb059bd",
+      "files": [
+        "icon_mat_jelly_green.png",
+        "icon_mat_jelly_purple.png",
+        "icon_mat_wolf_pelt.png",
+        "icon_mat_bandit_badge.png",
+        "icon_mat_wagon_part.png",
+        "icon_mat_mushroom_cap.png",
+        "icon_mat_bat_wing.png",
+        "icon_mat_enhance_stone.png",
+        "icon_mat_crown_shard.png",
+        "icon_mat_queen_spore.png",
+        "icon_coin.png",
+        "icon_coin_pile.png",
+        "icon_item_potion.png",
+        "icon_item_bomb.png",
+        "icon_item_big_gem.png",
+        "icon_item_bread.png"
+      ],
+      "usageOverrides": {
+        "icon_mat_jelly_green.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:198, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Redrawn by Codex in N36 under the same name and size (32×32); drop-in, same code path as before. Was in group X8."
+        },
+        "icon_mat_jelly_purple.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:199, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Redrawn by Codex in N36 under the same name and size (32×32); drop-in, same code path as before. Was in group X8."
+        },
+        "icon_mat_wolf_pelt.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:203, src/data/drops.ts:187, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105, src/render/rewardPanel.ts:86",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Redrawn by Codex in N36 under the same name and size (32×32); drop-in, same code path as before. Was in group N11."
+        },
+        "icon_mat_bandit_badge.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:204, src/data/drops.ts:130, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105, src/render/rewardPanel.ts:86",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Redrawn by Codex in N36 under the same name and size (32×32); drop-in, same code path as before. Was in group N11."
+        },
+        "icon_mat_wagon_part.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:205, src/data/drops.ts:110, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105, src/render/rewardPanel.ts:86",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Redrawn by Codex in N36 under the same name and size (32×32); drop-in, same code path as before. Was in group N11."
+        },
+        "icon_mat_mushroom_cap.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:207, src/data/drops.ts:185, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105, src/render/rewardPanel.ts:86",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Redrawn by Codex in N36 under the same name and size (32×32); drop-in, same code path as before. Was in group N16."
+        },
+        "icon_mat_bat_wing.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:208, src/data/drops.ts:186, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105, src/render/rewardPanel.ts:86",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Redrawn by Codex in N36 under the same name and size (32×32); drop-in, same code path as before. Was in group N16."
+        },
+        "icon_mat_enhance_stone.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:201, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Redrawn by Codex in N36 under the same name and size (32×32); drop-in, same code path as before. Was in group X8."
+        },
+        "icon_mat_crown_shard.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:200, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Redrawn by Codex in N36 under the same name and size (32×32); drop-in, same code path as before. Was in group X8."
+        },
+        "icon_mat_queen_spore.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:209, src/data/drops.ts:194, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105, src/render/rewardPanel.ts:86",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Redrawn by Codex in N36 under the same name and size (32×32); drop-in, same code path as before. Was in group N16."
+        },
+        "icon_coin.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:221, src/data/gear.ts:226, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:101, src/ui/gearPanels.ts:92",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Redrawn by Codex in N36 under the same name and size (32×32); drop-in, same code path as before. Was in group X8."
+        },
+        "icon_coin_pile.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:222, src/data/gear.ts:226, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:101, src/ui/gearPanels.ts:92",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Redrawn by Codex in N36 under the same name and size (32×32); drop-in, same code path as before. Was in group X8."
+        },
+        "icon_item_potion.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/assets.ts:136, src/render/assets.ts:165, src/scenes/BootScene.ts:28, src/render/assets.ts:151, src/scenes/RunScene.ts:965, src/data/items.ts:60, src/sim/world.ts:1291, src/render/skillbar.ts:283",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Redrawn by Codex in N36 under the same name and size (32×32); drop-in, same code path as before. Was in group X3."
+        },
+        "icon_item_bomb.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/assets.ts:136, src/render/assets.ts:165, src/scenes/BootScene.ts:28, src/render/assets.ts:155, src/scenes/RunScene.ts:965, src/data/items.ts:63, src/sim/world.ts:1291",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Redrawn by Codex in N36 under the same name and size (32×32); drop-in, same code path as before. Was in group X3."
+        },
+        "icon_item_big_gem.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/assets.ts:136, src/render/assets.ts:165, src/scenes/BootScene.ts:28, src/render/assets.ts:153, src/scenes/RunScene.ts:965, src/data/items.ts:62, src/sim/world.ts:1291",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Redrawn by Codex in N36 under the same name and size (32×32); drop-in, same code path as before. Was in group X3."
+        },
+        "icon_item_bread.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/assets.ts:136, src/render/assets.ts:165, src/scenes/BootScene.ts:28, src/render/assets.ts:157, src/scenes/RunScene.ts:965, src/data/items.ts:98, src/sim/world.ts:1270",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Redrawn by Codex in N36 under the same name and size (32×32); drop-in, same code path as before. Was in group X3."
+        }
+      }
     },
     {
       "id": "N37",
@@ -3136,18 +3197,18 @@
     },
     {
       "id": "N42",
-      "title": "ชุดตกแต่งด่านทุ่งหญ้า (22/30: แผ่นหญ้า/ดิน 7 แผ่นทางดิน 3 ลายโรย 4 ต้นโอ๊ก ต้นเบิร์ช พุ่มไม้ 2 หญ้าสูง กก ขอนไม้ เงาเมฆ)",
+      "title": "ชุดตกแต่งด่านทุ่งหญ้า (ครบ 30: แผ่นหญ้า/ดิน 7 ทางดิน 3 ลายโรย 4 ต้นไม้ 2 พุ่มไม้ 2 หญ้าสูง กก ขอนไม้ ก้อนหิน กองหิน รั้วพัง ฟาง ป้ายทาง ตอไม้ แนวป่า 2 เงาเมฆ)",
       "phase": 2,
       "pr": 16,
-      "preview": "docs/art-previews/n42-stage-kit-sheet.png",
+      "preview": "docs/art-previews/n42-stage-meadow-mockup.png",
       "notes": "docs/art-previews/n42-stage-kit.md",
       "manifest": "docs/art-previews/n42-stage-kit.json",
       "mode": "exact-grid",
       "prompt": "art/prompts/52-stage-environment-kit.md",
       "defaultUsage": {
         "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว ขนาดตรง prompt ทุกไฟล์ (เปิดในเกมโหลดได้ครบ) · ยังไม่มีโค้ดใน auto/v0.2.0 ที่วางในด่าน (เจ้าของให้ทำ UI ก่อน แล้วแผนที่เมือง แล้วพื้นทุ่งหญ้า) · กติกาการวางอยู่ใน docs/art-previews/n42-stage-kit.md",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 404cfdd (7), 04625f5 (roads, decals, cloud shadow) and 9383dd6 (trees, bushes, grass, reeds, log). Treelines and mock-ups are still with Codex."
+        "description": "แปลงเข้า public/assets ครบ 30 ขนาดตรง prompt ทุกไฟล์ · ยังไม่ใส่ในเกมจนถึงขั้นแผนที่เมือง (ลำดับเจ้าของ: UI → แผนที่เมือง → พื้นทุ่งหญ้า) · กติกาการวางอยู่ใน docs/art-previews/n42-stage-kit.md · ภาพจำลองก่อน/หลัง docs/art-previews/n42-stage-meadow-mockup.png",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 404cfdd, 04625f5, 9383dd6 and 7cb9806 (last 8 props, roads redrawn, before/after mock-up). Kit sheet: docs/art-previews/n42-stage-kit-sheet.png."
       },
       "initialDeliveryCommit": "404cfdd",
       "files": [
@@ -3172,7 +3233,15 @@
         "prop_md_tall_grass.png",
         "prop_md_reeds.png",
         "prop_md_log.png",
-        "tile_fx_md_cloud_shadow.png"
+        "tile_fx_md_cloud_shadow.png",
+        "prop_md_stump.png",
+        "prop_md_boulders.png",
+        "prop_md_cairn.png",
+        "prop_md_signpost.png",
+        "prop_md_fence_broken.png",
+        "prop_md_hay_bale.png",
+        "prop_md_treeline_a.png",
+        "prop_md_treeline_b.png"
       ]
     }
   ]
