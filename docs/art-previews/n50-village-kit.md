@@ -1,6 +1,6 @@
-# N50 หมู่บ้าน HD — 41/55 PNG
+# N50 หมู่บ้าน HD — 48/55 PNG
 
-First34เผยแพร่และrootตรวจผ่านแล้ว (ล่าสุด4b93bb3). ชุดใหม่G5first7: lamp_post/bench/planter/flower_bed/herb_garden_bed/barrel_group/crate_group รับoriginalbuiltin nativecandidateเดิม ตรวจguide/nativeSHAก่อนขยาย ไม่generateซ้ำ ทุก34canonicalเดิมคงSHAทุกไบต์ ไม่แตะruntime/status/registry
+First41เผยแพร่และrootตรวจผ่านแล้ว (ล่าสุด9e56dd8). ชุดใหม่G5second7: sacks/hay_bale/hand_cart/training_dummy/weapon_rack/anvil/vegetable_patch รับoriginalbuiltin nativecandidateเดิม ตรวจguide/nativeSHAก่อนขยาย ไม่generateซ้ำ ทุก41canonicalเดิมคงSHAทุกไบต์ ไม่แตะruntime/status/registry
 
 ## ภาพตรวจ
 
@@ -22,7 +22,7 @@ FountaingroundBasinCenter[200,243]alignN49mosaiccentreไม่ใช่originbo
 
 ## Checksและsource
 
-Current41PNG =18,564,944expandedpixels ตรวจทุกRGBAblock/pipeline/native/alpha0,255/caps/bodyBlack0แล้ว รายงานart/source/n50-validation.json. ชุดใหม่7npm run artผ่านexact×3: lamp52×120, bench120×60, planter64×68, flower120×60, herb120×80, barrel112×88, crate112×88 สี23/10/23/22/24/15/14ไม่เกิน24ทุกไฟล์; shadows#000000เฉพาะfloorขวาล่าง bodyoutline1pxlocalhueไม่ใช้black. Canonical sourcegroundshadowแสดงopacity0.2ในpreview
+Current48PNG =19,102,352expandedpixels ตรวจทุกRGBAblock/pipeline/native/alpha0,255/caps/bodyBlack0แล้ว รายงานart/source/n50-validation.json. ชุดใหม่7npm run artผ่านexact×3: sacks88×60, hay96×72, cart120×96, dummy60×112, rack120×108, anvil80×60, vegetable120×96 สี18/12/17/14/22/21/23ไม่เกิน24ทุกไฟล์; shadows#000000เฉพาะfloorขวาล่าง bodyoutline1pxlocalhueไม่ใช้black. Canonical sourcegroundshadowแสดงopacity0.2ในpreview
 
 Sourceart/source/n50-g4-generation.json/candidates.json/finish.mjs/pixels/ มีprovenanceและrawguideใหม่. รับcanonicalด้วย n50-adopt.mjs --group=g4 <approvedkeys>; n50-preview.mjs stagingkitJSON/MD/mainPNGก่อนpublishfinalbundleเท่านั้น และn50-audit.mjsตรวจครบ. WallVexplicit--min-grid56เป็นflagที่ระบุกริด ไม่ใช่ข้อจำกัดMIN_GRID16เดิม
 
@@ -67,6 +67,13 @@ Sourceart/source/n50-g4-generation.json/candidates.json/finish.mjs/pixels/ ม�
 | prop_town_herb_garden_bed.png | 120×80 ×3 | 24/24 | 15 |
 | prop_town_barrel_group.png | 112×88 ×3 | 15/24 | 13 |
 | prop_town_crate_group.png | 112×88 ×3 | 14/24 | 18 |
+| prop_town_sacks.png | 88×60 ×3 | 18/24 | 15 |
+| prop_town_hay_bale.png | 96×72 ×3 | 12/24 | 16 |
+| prop_town_hand_cart.png | 120×96 ×3 | 17/24 | 301 |
+| prop_town_training_dummy.png | 60×112 ×3 | 14/24 | 13 |
+| prop_town_weapon_rack.png | 120×108 ×3 | 22/24 | 20 |
+| prop_town_anvil.png | 80×60 ×3 | 21/24 | 18 |
+| prop_town_vegetable_patch.png | 120×96 ×3 | 23/24 | 21 |
 | prop_town_camp_tent.png | 240×200 ×3 | 26/48 | 568 |
 | prop_town_camp_stall.png | 200×160 ×3 | 26/48 | 403 |
 | prop_town_campfire_3f.png | 192×64 ×1 | 22/24 | 111 |
@@ -80,6 +87,12 @@ Campfireสามnative64×64มีstone/logsupportนิ่ง ฐานหน�
 
 ## G5first7 — พร็อพเล็ก
 
-Current41PNGมี40builtin rasterguides+1originalscriptcampfire ทุก7ภาพใหม่cap24และoutline1nativepixelเฉดวัสดุ แสงซ้ายบน เงาพื้นpureblackลงขวาล่าง แสดงopacity.2ในpreview: lampเสาเหล็ก/โคมทองอำพัน, benchไม้, planterกระถางดอกไม้, flowerbedขอบหิน, herbbedผักสมุนไพร, barrelgroupถังไม้, crategroupลังไม้ ไม่ฝังNPCหรืออักษร. Actualorigin/groundOrigin/frontBaseRow/footprint/lanternอยู่JSON nativegridpixelsและตรวจlandmarkทึบจริง ไม่มีtextหรือพื้นสี่เหลี่ยมติดมา
+สถานะG5first7เผยแพร่41PNGมี40builtin rasterguides+1originalscriptcampfire ทุก7ภาพใหม่cap24และoutline1nativepixelเฉดวัสดุ แสงซ้ายบน เงาพื้นpureblackลงขวาล่าง แสดงopacity.2ในpreview: lampเสาเหล็ก/โคมทองอำพัน, benchไม้, planterกระถางดอกไม้, flowerbedขอบหิน, herbbedผักสมุนไพร, barrelgroupถังไม้, crategroupลังไม้ ไม่ฝังNPCหรืออักษร. Actualorigin/groundOrigin/frontBaseRow/footprint/lanternอยู่JSON nativegridpixelsและตรวจlandmarkทึบจริง ไม่มีtextหรือพื้นสี่เหลี่ยมติดมา
 
 Source n50-g5-generation.json/candidates.json/finish.mjs/pixels/ ใช้freshguidesที่ทีมสร้างไว้ รับexactcandidateผ่านn50-adopt.mjs --group=g5; หลักฐานsourceSHA/finisherSHAแยกรายfile. ไม่อ้างownerอนุมัติN50หรือintegratedruntime. Baseline34SHAอยู่n50-frozen-first34.json
+
+## G5second7 — งานช่างและสวน
+
+Current48PNGมี47builtin rasterguides+1originalscriptcampfire. กระสอบผ้าผูกปาก, ฟางมัดเชือก, รถเข็นไม้2ล้อพร้อมด้าม, หุ่นฝึกฟางบนเสาไม้ไม่มีความรุนแรง, rackอาวุธfantasyไม่มีสัญลักษณ์IPอื่น, ทั่งโลหะฐานไม้, แปลงผักขอบไม้ เข้าชุดวัสดุN48/N50. ทั้ง7ภาพcap24/gridHD2×world/expand×3/bodyoutline1nativepixelเฉดlocal/alpha0,255/blackเฉพาะเงาพื้น. Actualanchors/footprintsอยู่JSONแต่ละชิ้น ไม่อ้างintegratedruntime
+
+First41SHAคงเดิมบันทึกn50-frozen-first41.json. Sourceguide/nativecandidate/finisherSHAเก็บในfinishing7และgeneration; n50-audit.mjsเทียบทุกexpandedRGBAกับnativepipelineรวมoldbaselinesครบ

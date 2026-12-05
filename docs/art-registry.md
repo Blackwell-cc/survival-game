@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 654 ไฟล์ใน 51 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-05 (Asia/Bangkok) · 626 ไฟล์ใน 50 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -57,7 +57,6 @@
 | N47 ตัวละคร HD ต้นแบบ (ผ่านแล้ว · ภาพโชว์ Warrior ใหม่ใช้ในเกม · ชุดยืน/วิ่งรอ N51) | 1 | 1 | 1 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n47-hero-hd-pilot.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N49 พื้นเมือง HD คมขึ้น 2 เท่า (35 PNG / 37 รายการ ครบ · แปลงเข้า public/assets ครบ · รอประกอบหมู่บ้านใหม่) | 35 | 2 | 35 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n49-town-ground.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N51 ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 · ใช้ในเกมแล้ว) | 16 | 1 | 16 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n51-hero-hd-sheets.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N52 เอฟเฟกต์สกิลจอมเวทนำร่อง (28/28 ไฟล์ · รอเจ้าของดู) | 28 | 1 | 28 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N50 ตึกและของตกแต่งหมู่บ้าน HD (34/55 แปลงแล้ว: บ้าน 3 โครงเมือง น้ำพุ ต้นไม้ ร้านค้า/กิลด์ แผงตลาด ป้าย ริมน้ำ ค่ายนอกเมือง กังหันลม · ยังไม่ใส่ในเมือง) | 34 | 2 | 34 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n50-village-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
@@ -70,7 +69,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 654 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 626 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -1011,41 +1010,6 @@
 | [hero_mage_base_run_4f.png](../art/incoming/hero_mage_base_run_4f.png) | 512×128 | `c90c35d8a888` | โค้ดโหลด/อ้างอิงแล้ว |
 | [hero_mage_base_attack_3f.png](../art/incoming/hero_mage_base_attack_3f.png) | 384×128 | `e7ee688db59a` | โค้ดโหลด/อ้างอิงแล้ว |
 | [hero_mage_base_hurt_1f.png](../art/incoming/hero_mage_base_hurt_1f.png) | 128×128 | `4dd21a1eb063` | โค้ดโหลด/อ้างอิงแล้ว |
-
-### N52 — เอฟเฟกต์สกิลจอมเวทนำร่อง (28/28 ไฟล์ · รอเจ้าของดู)
-
-[ผลตรวจ/วิธีนำเข้า](art-previews/n52-mage-vfx.md)
-
-| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
-|---|---|---|---|
-| [fx_cast_circle_arcane.png](../art/incoming/fx_cast_circle_arcane.png) | 128×128 | `1ec744a8cac5` | พร้อมให้ Claude นำเข้า |
-| [fx_cast_circle_fire.png](../art/incoming/fx_cast_circle_fire.png) | 128×128 | `6a75973e0038` | พร้อมให้ Claude นำเข้า |
-| [fx_cast_circle_frost.png](../art/incoming/fx_cast_circle_frost.png) | 128×128 | `aa8d9faddc6d` | พร้อมให้ Claude นำเข้า |
-| [fx_cast_circle_storm.png](../art/incoming/fx_cast_circle_storm.png) | 128×128 | `d1de4ca7ede3` | พร้อมให้ Claude นำเข้า |
-| [fx_cast_orb_fire_6f.png](../art/incoming/fx_cast_orb_fire_6f.png) | 384×64 | `3fdda9f59b8d` | พร้อมให้ Claude นำเข้า |
-| [fx_cast_orb_frost_6f.png](../art/incoming/fx_cast_orb_frost_6f.png) | 384×64 | `c40549145354` | พร้อมให้ Claude นำเข้า |
-| [fx_fire_ground_4f.png](../art/incoming/fx_fire_ground_4f.png) | 512×128 | `b6c02b857ee1` | พร้อมให้ Claude นำเข้า |
-| [fx_fire_scorch.png](../art/incoming/fx_fire_scorch.png) | 128×128 | `2d636b6ae791` | พร้อมให้ Claude นำเข้า |
-| [fx_fireball_4f.png](../art/incoming/fx_fireball_4f.png) | 384×96 | `06c2a756816f` | พร้อมให้ Claude นำเข้า |
-| [fx_fireball_explode_8f.png](../art/incoming/fx_fireball_explode_8f.png) | 1536×192 | `0be5792e6181` | พร้อมให้ Claude นำเข้า |
-| [fx_fireball_max_4f.png](../art/incoming/fx_fireball_max_4f.png) | 512×128 | `b817697461f5` | พร้อมให้ Claude นำเข้า |
-| [fx_fireball_max_explode_10f.png](../art/incoming/fx_fireball_max_explode_10f.png) | 2560×256 | `ccd3fc85cb9d` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_crystal_mid.png](../art/incoming/fx_frost_crystal_mid.png) | 48×72 | `0134f9d47e6c` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_crystal_small.png](../art/incoming/fx_frost_crystal_small.png) | 32×48 | `6e05ddef6181` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_rune_lv1.png](../art/incoming/fx_frost_rune_lv1.png) | 384×384 | `9d6af0723984` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_rune_lv3_inner.png](../art/incoming/fx_frost_rune_lv3_inner.png) | 256×256 | `940b1d4d1fe8` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_rune_lv3.png](../art/incoming/fx_frost_rune_lv3.png) | 384×384 | `fc2f46109055` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_rune_max_inner.png](../art/incoming/fx_frost_rune_max_inner.png) | 256×256 | `ae0f27d7dc4e` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_rune_max.png](../art/incoming/fx_frost_rune_max.png) | 384×384 | `5fef5294da68` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_spire_max.png](../art/incoming/fx_frost_spire_max.png) | 64×128 | `fc3d12b850a4` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_flake_a.png](../art/incoming/fx_frost_flake_a.png) | 24×24 | `79ba51cd0bc7` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_flake_b.png](../art/incoming/fx_frost_flake_b.png) | 24×24 | `afda00ace829` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_flake_c.png](../art/incoming/fx_frost_flake_c.png) | 24×24 | `50548644b313` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_freeze_4f.png](../art/incoming/fx_frost_freeze_4f.png) | 384×96 | `41dfd30e451f` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_gem_6f.png](../art/incoming/fx_frost_gem_6f.png) | 288×48 | `629ca871a511` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_ground.png](../art/incoming/fx_frost_ground.png) | 128×128 | `d3ac1f32cba5` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_hit_6f.png](../art/incoming/fx_frost_hit_6f.png) | 384×64 | `e20fead74a47` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_spikes_6f.png](../art/incoming/fx_frost_spikes_6f.png) | 768×128 | `bcf11947e545` | พร้อมให้ Claude นำเข้า |
 
 ### N50 — ตึกและของตกแต่งหมู่บ้าน HD (34/55 แปลงแล้ว: บ้าน 3 โครงเมือง น้ำพุ ต้นไม้ ร้านค้า/กิลด์ แผงตลาด ป้าย ริมน้ำ ค่ายนอกเมือง กังหันลม · ยังไม่ใส่ในเมือง)
 
