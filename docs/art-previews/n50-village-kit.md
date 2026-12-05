@@ -1,6 +1,6 @@
-# N50 หมู่บ้าน HD — 29/55 PNG
+# N50 หมู่บ้าน HD — 34/55 PNG
 
-First24เผยแพร่และrootตรวจผ่านแล้ว (ล่าสุด89862b8). ชุดใหม่G4first5: house_blue/house_green/bridge/dock/well รับจากnativecandidateoriginalbuiltinที่ทีมเตรียมไว้ ตรวจguide/nativeSHAก่อนexpand ไม่generateซ้ำ ไม่cropconcept ทุก24canonicalเดิมคงSHAทุกไบต์ ไม่แตะruntime/status/registry
+First29เผยแพร่และrootตรวจผ่านแล้ว (ล่าสุด58f594a). ชุดใหม่G4last5: windmill/camp_tent/camp_stall/campfire_3f/rock_group. สี่ภาพstaticรับจากoriginalbuiltin nativecandidateเดิม ตรวจguide/nativeSHAแล้ว ไม่generateซ้ำ; กองไฟเป็นoriginalscriptวาดnative3posesตามข้อยกเว้นที่rootอนุญาต ไม่อ้างว่าเป็นbuiltin ทุก29canonicalเดิมคงSHAทุกไบต์ ไม่แตะruntime/status/registry
 
 ## ภาพตรวจ
 
@@ -22,7 +22,7 @@ FountaingroundBasinCenter[200,243]alignN49mosaiccentreไม่ใช่originbo
 
 ## Checksและsource
 
-Current29PNG =16,643,120expandedpixels ตรวจทุกRGBAblock/pipeline/native/alpha0,255/caps/bodyBlack0แล้ว รายงานart/source/n50-validation.json. ชุดใหม่5npm run artผ่านexact×3ทั้งหมด สี42/39/23/27/23; shadows#000000เฉพาะfloorขวาล่าง bodyoutline1pxlocalhueไม่ใช้black. Canonical sourcegroundshadowแสดงopacity0.2ในpreview
+Current34PNG =18,076,208expandedpixels ตรวจทุกRGBAblock/pipeline/native/alpha0,255/caps/bodyBlack0แล้ว รายงานart/source/n50-validation.json. ชุดใหม่5npm run artผ่าน: windmill320×480×2, camp_tent240×200×3, camp_stall200×160×3, rock120×80×3 และcampfiretotal192×64scale1COPY3cells64. สี35/26/26/22/22ตามลำดับstatic4และsheet; shadows#000000เฉพาะfloorขวาล่าง bodyoutline1pxlocalhueไม่ใช้black. Canonical sourcegroundshadowแสดงopacity0.2ในpreview
 
 Sourceart/source/n50-g4-generation.json/candidates.json/finish.mjs/pixels/ มีprovenanceและrawguideใหม่. รับcanonicalด้วย n50-adopt.mjs --group=g4 <approvedkeys>; n50-preview.mjs stagingkitJSON/MD/mainPNGก่อนpublishfinalbundleเท่านั้น และn50-audit.mjsตรวจครบ. WallVexplicit--min-grid56เป็นflagที่ระบุกริด ไม่ใช่ข้อจำกัดMIN_GRID16เดิม
 
@@ -56,6 +56,17 @@ Sourceart/source/n50-g4-generation.json/candidates.json/finish.mjs/pixels/ ม�
 | prop_town_bridge.png | 360×220 ×3 | 23/48 | 277 |
 | prop_town_dock.png | 240×140 ×3 | 27/48 | 817 |
 | prop_town_well.png | 120×140 ×3 | 23/24 | 84 |
+| prop_town_windmill.png | 320×480 ×2 | 35/48 | 1117 |
 | prop_town_tree_mushroom.png | 300×380 ×3 | 32/48 | 196 |
 | prop_town_tree_oak.png | 280×340 ×3 | 29/48 | 110 |
 | prop_town_tree_pine.png | 160×280 ×3 | 30/48 | 83 |
+| prop_town_camp_tent.png | 240×200 ×3 | 26/48 | 568 |
+| prop_town_camp_stall.png | 200×160 ×3 | 26/48 | 403 |
+| prop_town_campfire_3f.png | 192×64 ×1 | 22/24 | 111 |
+| prop_town_rock_group.png | 120×80 ×3 | 22/24 | 30 |
+
+## G4last5 และแหล่งที่มาตามจริง
+
+Windmillสี่ใบพัด/ประตู, camp_tentผ้าใบและpennants, camp_stallโครงไม้, rockgroupหินแสงซ้ายบน ใช้nativecandidateเดิมขยายexactตามtable. รวม34PNG:33builtin rasterguides +1originalscriptasset (campfire_3f). ไม่อ้างeveryassetbuiltin; script art/source/n50-g4-campfire.mjs กับcandidateSHAอยู่finishingJSON
+
+Campfireสามnative64×64มีstone/logsupportนิ่ง ฐานหน้า62ทุกเฟรม; flame/sparksสามposesต่างจริง. fireLight[32,45]คงที่และsmokeTopByFrame[33,12]/[39,10]/[31,8]เป็นจุดให้futureFXemit ไม่ได้วาดควันเทาติดbody. Origin[32,62]รายcell ไม่ใช้sheetcentre96. Floorblack37pixelsต่อframe/111ทั้งsheet แสดงopacity.2 ไม่มีglowลงพื้นนอกsprite. blockingFootprintรายcellไม่ใช้sheetwidth192. หลักฐานcampfireแยกอยู่n50-campfire-proof.json
