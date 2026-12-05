@@ -946,7 +946,7 @@
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [hero_warrior_default_showcase.png](../art/incoming/hero_warrior_default_showcase.png) | 192×192 | `c5f4083c48aa` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hero_warrior_default_showcase.png](../art/incoming/hero_warrior_default_showcase.png) | 192×192 | `645bbcdcfaa9` | โค้ดโหลด/อ้างอิงแล้ว |
 
 ### N49 — พื้นเมือง HD คมขึ้น 2 เท่า (35 PNG / 37 รายการ ครบ · แปลงเข้า public/assets ครบ · รอประกอบหมู่บ้านใหม่)
 
