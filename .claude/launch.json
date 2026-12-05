@@ -4,26 +4,58 @@
     {
       "name": "game-dev",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["node_modules/vite/bin/vite.js", "--port", "5173", "--strictPort"],
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "--port",
+        "5173",
+        "--strictPort"
+      ],
       "port": 5173
     },
     {
       "name": "hub-dev",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["node_modules/vite/bin/vite.js", "--port", "5177", "--strictPort", "--bypass-lock"],
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "--port",
+        "5177",
+        "--strictPort",
+        "--bypass-lock"
+      ],
       "port": 5177
     },
     {
       "name": "hub-server",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["node_modules/tsx/dist/cli.mjs", "server/index.ts"],
+      "runtimeArgs": [
+        "node_modules/tsx/dist/cli.mjs",
+        "server/index.ts"
+      ],
       "port": 2567
     },
     {
       "name": "online-dev",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["node_modules/vite/bin/vite.js", "--port", "5181", "--strictPort", "--bypass-lock"],
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "--port",
+        "5181",
+        "--strictPort",
+        "--bypass-lock"
+      ],
       "port": 5181
+    },
+    {
+      "name": "dist-preview",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "preview",
+        "--port",
+        "4173",
+        "--strictPort"
+      ],
+      "port": 4173
     }
   ]
 }
