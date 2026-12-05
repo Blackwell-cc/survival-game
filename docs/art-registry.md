@@ -58,7 +58,7 @@
 | N49 พื้นเมือง HD คมขึ้น 2 เท่า (35 PNG / 37 รายการ ครบ · แปลงเข้า public/assets ครบ · รอประกอบหมู่บ้านใหม่) | 35 | 2 | 35 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n49-town-ground.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N51 ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 · ใช้ในเกมแล้ว) | 16 | 1 | 16 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n51-hero-hd-sheets.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N50 ตึกและของตกแต่งหมู่บ้าน HD (ครบ 55/55 แปลงเข้า public/assets แล้ว · ยังไม่ใส่ในเมือง) | 55 | 2 | 55 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n50-village-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N52b เอฟเฟกต์ Mage รอบสองครบ25/25: น้ำแข็ง/ร่าย16และไฟ5เจ้าของผ่าน · อีก4และขอบแสงส่งClaudeตรวจ | 25 | 2 | 25 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) · [GIF](art-previews/n52-mage-vfx-frost.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N52b เอฟเฟกต์ Mage รอบสองครบ25/25: น้ำแข็ง/ร่าย16และไฟ5เจ้าของผ่าน · Claudeผ่านอีก3และขอบแสง · แสงร้อนglowแก้ใหม่(N52d) | 25 | 2 | 24 พร้อมให้ Claude นำเข้า / 1 รอแก้ตามที่ตรวจ | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) · [GIF](art-previews/n52-mage-vfx-frost.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -1074,7 +1074,7 @@
 | [prop_town_market_rug.png](../art/incoming/prop_town_market_rug.png) | 120×80 | `75e630027c12` | พร้อมให้ Claude นำเข้า |
 | [prop_town_signpost.png](../art/incoming/prop_town_signpost.png) | 68×112 | `55f44b8d33ce` | พร้อมให้ Claude นำเข้า |
 
-### N52b — เอฟเฟกต์ Mage รอบสองครบ25/25: น้ำแข็ง/ร่าย16และไฟ5เจ้าของผ่าน · อีก4และขอบแสงส่งClaudeตรวจ
+### N52b — เอฟเฟกต์ Mage รอบสองครบ25/25: น้ำแข็ง/ร่าย16และไฟ5เจ้าของผ่าน · Claudeผ่านอีก3และขอบแสง · แสงร้อนglowแก้ใหม่(N52d)
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n52-mage-vfx.md)
 
@@ -1101,7 +1101,7 @@
 | [fx_fireball_max_8f.png](../art/incoming/fx_fireball_max_8f.png) | 1280×160 | `896a404d8dd1` | พร้อมให้ Claude นำเข้า |
 | [fx_fireball_max_explode_16f.png](../art/incoming/fx_fireball_max_explode_16f.png) | 4096×256 | `b9b78f28c4a0` | พร้อมให้ Claude นำเข้า |
 | [fx_fire_smoke_8f.png](../art/incoming/fx_fire_smoke_8f.png) | 1024×128 | `3ffc801a2562` | พร้อมให้ Claude นำเข้า |
-| [fx_fire_glow_8f.png](../art/incoming/fx_fire_glow_8f.png) | 1024×128 | `198cca27a537` | พร้อมให้ Claude นำเข้า |
+| [fx_fire_glow_8f.png](../art/incoming/fx_fire_glow_8f.png) | 1024×128 | `198cca27a537` | รอแก้ตามที่ตรวจ |
 | [fx_fire_ember_6f.png](../art/incoming/fx_fire_ember_6f.png) | 288×48 | `308f38929d14` | พร้อมให้ Claude นำเข้า |
 | [fx_fire_ground_8f.png](../art/incoming/fx_fire_ground_8f.png) | 1024×128 | `cc7618791018` | พร้อมให้ Claude นำเข้า |
 | [fx_fire_scorch_1f.png](../art/incoming/fx_fire_scorch_1f.png) | 128×128 | `03c8935dc5c3` | พร้อมให้ Claude นำเข้า |
