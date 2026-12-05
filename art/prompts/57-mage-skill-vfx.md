@@ -1,85 +1,99 @@
 # N52 + N53 เอฟเฟกต์สกิลจอมเวทแบบเกมมืออาชีพ (สำหรับ Codex)
 
-> เจ้าของสั่ง 2026-12-05: "อยากได้เอฟเฟกต์ที่มีแสง มีการชาร์จพลัง มีการปล่อยพลังแบบโอเวอร์ ทุกครั้งที่อัปเลเวลอยากให้สกิลพัฒนาแบบเห็นชัด ยิ่งเลเวลแม็กยิ่งอลังการ ดูเป็นมืออาชีพ เริ่มจากเมจก่อน" · "วงหิมะอยากให้เป็นน้ำแข็งมากกว่านี้ รอบๆ เป็นเม็ดๆ สวยๆ มีเอฟเฟกต์ การขยายวง พอถึงขั้นสุดยอดให้อลังการแตกต่าง"
+> เจ้าของสั่ง 2026-12-05: "อยากได้เอฟเฟกต์ที่มีแสง มีการชาร์จพลัง มีการปล่อยพลังแบบโอเวอร์ ทุกครั้งที่อัปเลเวลอยากให้สกิลพัฒนาแบบเห็นชัด ยิ่งเลเวลแม็กยิ่งอลังการ ดูเป็นมืออาชีพ เริ่มจากเมจก่อน"
 >
-> แบบแต่ละเลเวลของทุกสกิลอยู่ใน `docs/02-classes.md` หัวข้อ "เอฟเฟกต์สกิลแบบเกมมืออาชีพ" · ทำ **ภาค A (N52 นำร่อง: วงเวทน้ำแข็ง วงชาร์จ ลูกไฟ)** ก่อน ส่งภาพรวมให้เจ้าของดู · **ภาค B (N53)** ห้ามเริ่มจนกว่าคิวจะเปลี่ยนเป็น "พร้อม"
+> **รอบ 1 ไม่ผ่าน (เจ้าของ 2026-12-05 ค่ำ):** "ดูโลคอล ดูกระจอก ยังไม่ได้เอฟเฟกต์เท่าที่ต้องการ อยากได้เอฟเฟกต์สวยๆ ไฟก็เหมือนไฟจริง ไม่ดูกิ๊กก๊อก · เน้นจำนวนเยอะๆ · วงแหวนอยากให้เป็นน้ำแข็งหมุนรอบตัวเรา เป็นวงกลม ไม่ได้โผล่ขึ้นมาจากดิน ลอยอยู่เหมือนกระสุนน้ำแข็งหมุนรอบตัว น้ำแข็งสวย · มีแสงตอนเสกหรือตอนทำงาน ให้ดูมี power"
+>
+> แบบแต่ละเลเวลของทุกสกิลอยู่ใน `docs/02-classes.md` หัวข้อ "เอฟเฟกต์สกิลแบบเกมมืออาชีพ" · ทำ **ภาค A2 (N52 รอบ 2)** ส่งภาพเคลื่อนไหวให้เจ้าของดู · **ภาค B (N53)** ห้ามเริ่มจนกว่าคิวจะเปลี่ยนเป็น "พร้อม"
 
 ## Reference images
 The owner attaches pictures in the chat. If you can't see them, open (read only, never copy into the repo):
-- `D:\GAME ONLINE\art\references\ref_vfx_fire_cast_sequence.webp`: the rhythm **charge → release → impact → aftermath**, bold flat flame shapes with a white-yellow core, dust and debris flying.
+- `D:\GAME ONLINE\art\references\ref_vfx_fire_cast_sequence.webp`: the rhythm **charge → release → impact → aftermath**, with a white-yellow core, dust and debris flying.
 - `ref_vfx_fire_shapes.webp`, `ref_vfx_fire_ring_slash.png`: flame shapes (ball, tornado, ring, comet, explosion cloud).
 - `ref_vfx_frame_sheets.webp`: how an effect is split into frames (appear, peak, break up, fade).
-- `ref_vfx_buff_circles.webp`: magic circles on the ground with particles rising (idea only; it is someone's commercial pack).
+- `ref_vfx_buff_circles.webp`: magic circles with particles rising (idea only; it is someone's commercial pack).
 - `ref_vfx_shield_domes.webp`: energy domes (for Part B).
-All of them are other people's work: take the **energy, rhythm and readability**, never a shape. Our version is pixel art.
+All of them are other people's work: take the **energy, rhythm and quality bar**, never a shape.
 
-## The target
-Our skills are now code-drawn dots and lines that only get a bit bigger per level. The owner wants effects like a polished commercial action game:
-1. **Three beats for every skill:** a short **charge** (a small rune circle under the mage's feet, light gathering at the staff tip), the **release** (a flash), the **impact** (a frame-animated burst with debris), and sometimes a mark left on the ground.
-2. **Every level looks different:** Lv 1 simple, Lv 3 a second layer and more detail, **Lv 5 "max form" a new, much grander design**, not just a bigger copy.
-3. **Late game is big and fast:** at max level the frost ring covers about a third of the screen height. The pieces must still look good drawn large and many at once.
-4. **Readable:** effects are bright, monsters and the hero stay visible inside them (rune circles are light outlines, not solid discs).
+## Why round 1 failed (read this first)
+Round 1 was drawn by a script out of flat geometric shapes: 3–6 flat tones, hard 0/255 alpha, 4–8 frames. Next to the game it looked cheap ("โลคอล", "กิ๊กก๊อก"):
+- the fire was flat triangles, the smoke was solid grey blobs that read as flying rocks;
+- the frost ring was a rune on the ground with crystals growing out of the soil; the owner wants **ice bullets floating and orbiting the hero**;
+- there was no feeling of light or power when a skill fires.
 
-## Style
-- **Pixel art VFX at 2× density** (`docs/01-art-bible.md` "ภาพคมขึ้น 2 เท่า"): the game draws every piece at half size, so a grid 2× the world size in the tables.
-- Bold, clean, flat shapes with hard pixel edges (like the flame shapes in the references translated into pixels): 3–6 tones per element, brightest at the core, no blur, no noise, no dithering, alpha 0 or 255 only.
-- **Light pieces** (rune circles, flakes, gathering orbs, flashes; marked **light** below): the game draws them with additive blending and adds a soft glow, so use only bright colours and no outline.
-- **Solid pieces** (crystals, spikes, ice block, fire, smoke, rocks; marked **solid**): drawn normally, 1 px outline in the dark tone of their own colour.
-- Element palettes (use these ramps so every skill of one element matches):
-  - Ice: `#ffffff` `#e6fbff` `#a8ecff` `#5cc8f0` `#2f86c8` `#1d4f8f` · outline `#142a5c`
-  - Fire: `#ffffff` `#fff3b0` `#ffd34d` `#ff9a2e` `#f05a28` `#b8301e` · outline/ember `#5a1e1e` · smoke `#6b5a66` `#4a3f4f` `#2c2533`
-  - Arcane (magic bolt, blink): `#ffffff` `#e8ddff` `#b9a6ff` `#8a6cf0` `#5b3fb8` · outline `#2e2370`
-  - Storm (lightning): `#ffffff` `#fffbd0` `#fff27a` `#ffd34d`; max form violet `#d9a6ff` `#8a5cf0`
-  - **Max form accent:** a little gold `#ffd34d` / `#fff3b0` on top of the element colours (the game's sign for "max").
-- No text, letters or numbers. Rune circles use abstract shapes (dots, arcs, diamonds, snowflake spokes, our sun's 8 rays), never real letters or real religious symbols.
+## The target for round 2
+1. **Quality first:** high-end pixel-art VFX like a polished commercial action game. Fire must read as real fire, ice as clear crystal.
+2. **Numbers:** the game will show **many** pieces at once: up to 16 orbiting shards, up to 5 fireballs per volley, dozens of embers and sparkles. Every piece must look good small, repeated and overlapping.
+3. **Light and power:** every cast has a flash of light, while the frost orbit runs there is a cold glow round the hero, and max form adds gold light.
+4. **Every level looks different:** Lv 1 simple, Lv 3 bigger with a second layer, **Lv 5 max form a new, grander design**.
+5. **Readable:** the hero and monsters stay visible; light pieces are bright outlines and glows, not solid discs.
+
+## Style (round 2)
+- **Pixel art at 2× density** (`docs/01-art-bible.md` "ภาพคมขึ้น 2 เท่า"): the game draws every piece at half size. Silhouettes keep crisp pixel edges, no blur filters on the final file.
+- **Rich shading:** 8–16 tones per element on smooth hue-shifted ramps (fire: deep red → red-orange → orange → yellow → white core; ice: navy → blue → cyan → pale cyan → white). Up to 64 colours per file.
+- **Partial transparency is allowed and expected** for glow edges, mist, smoke and the clear body of ice: use only alpha steps **64, 128, 192, 255** (and 0).
+- **Fluid animation:** loops of 8 frames, bursts of 12–16 frames. Flames curl, rise, split and break off into embers; nothing pops in or out between frames.
+- **Fire like real fire:** flowing tongues that lick upward and backward, a white-hot core, orange body, red and dark-red tips, small tongues tearing off. **Smoke is soft, translucent and warm grey, it rises, spreads and fades: never solid blobs or rock shapes.**
+- **Ice like real crystal:** faceted, clear (semi-transparent body), bright white rim and facet highlights, a cyan inner glow, a sharp glint sweeping across. Never matte blue sticks.
+- **Light pieces** (marked **light**): the game draws them with additive blending plus bloom, so paint them in bright colours on transparent, no outline, soft alpha falloff with the alpha steps above.
+- **Solid pieces** (marked **solid**): drawn normally; a 1 px outline in the dark tone of their own colour only where needed for contrast.
+- **How to make them:** design each sheet with `image_gen` as **one image containing all the frames** (so they match), at high resolution, then reduce to the cell grid and clean the pixels by hand or script (keep the ramps, snap alpha to the steps). Scripts are fine for simple light rings; **do not build fire, smoke or ice bodies out of scripted polygons** (that is what made round 1 look cheap).
+- Element palettes as a base (extend the ramps with in-between tones):
+  - Ice: `#ffffff` `#e6fbff` `#a8ecff` `#5cc8f0` `#2f86c8` `#1d4f8f` · dark `#142a5c`
+  - Fire: `#ffffff` `#fff3b0` `#ffd34d` `#ff9a2e` `#f05a28` `#b8301e` · dark/ember `#5a1e1e` · smoke `#6b5a66` `#4a3f4f` `#2c2533`
+  - Arcane: `#ffffff` `#e8ddff` `#b9a6ff` `#8a6cf0` `#5b3fb8` · dark `#2e2370`
+  - Storm: `#ffffff` `#fffbd0` `#fff27a` `#ffd34d`; max form violet `#d9a6ff` `#8a5cf0`
+  - **Max form accent:** gold `#ffd34d` / `#fff3b0` (the game's sign for "max").
+- No text, letters or numbers. Rune shapes are abstract (dots, arcs, diamonds, snowflake spokes, our sun's 8 rays), never real letters or real religious symbols.
 
 ## Technical rules
-- **Frame sheets:** name ends in `_<N>f.png`, N square cells in one row, cell sizes 48, 64, 96, 128, 160, 192 or 256 px, exact pixels with no upscale (`npm run art` copies them as they are). The effect is centred in its cell; projectiles point **right** (the game turns them); ground effects sit on the cell's centre.
-- **Single images:** draw on the grid in the table and upscale by a whole number; `npm run art` must print `exact xN pixel grid`.
-- Up to 32 colours per file. Transparent background.
-- File names lower case: `fx_<skill or element>_<thing>.png`.
+- **Every file is a frame sheet**, even still pieces: name ends in `_<N>f.png` (`_1f.png` for a still), N square cells in one row, cell 48, 64, 96, 128, 160, 192 or 256 px, exact pixels. `npm run art` copies sheets unchanged, which keeps the partial alpha and all colours.
+- Centred in the cell. Projectiles and shards point **right** (the game turns them). Ground pieces sit on the cell centre.
+- Transparent background. File names lower case: `fx_<skill or element>_<thing>_<N>f.png`.
+- **Replace round 1:** delete the round-1 files in `art/incoming/` that this list replaces or drops (Git keeps them in history), so only round-2 files are active. Keep the four `fx_cast_circle_*` only if you redo them to this bar (then rename to `_1f`).
 
-## Part A — N52 pilot (do now, owner review)
-Save to `art/incoming/`. **Do the frost ring and cast pieces (#1–20) first and push them with their preview; then the fireball (#21–26).**
+## Part A2 — N52 round 2 (do now, owner review)
+Save to `art/incoming/`. Do the **frost orbit and cast light (#1–12) first** and push them with their preview; then the **fire (#13–21)**.
 
-| # | File | Grid / cell | World size | Kind | What |
+| # | File | Cell × frames | World size | Kind | What |
 |---|---|---|---|---|---|
-| 1–4 | `fx_cast_circle_frost.png`, `_fire.png`, `_arcane.png`, `_storm.png` | 128×128 → ×4 | ~64 px across | light | Small rune circle under the mage's feet while a skill charges: thin outer ring, inner ring of small marks, the element's motif in the middle (snowflake spokes, flame tongues, star, zig-zag). |
-| 5–6 | `fx_cast_orb_frost_6f.png`, `fx_cast_orb_fire_6f.png` | 6 cells of 64 | ~24 px | light | Light gathering at the staff tip: frame 1 a few sparks drifting in, frames 2–5 an orb forming and brightening, frame 6 the brightest flash. |
-| 7 | `fx_frost_rune_lv1.png` | 384×384 → ×2 | scaled to the ring (~160–300 px) | light | **Frost ring Lv 1–2:** a thin icy ring on the ground with small tick marks; mostly empty inside. |
-| 8–9 | `fx_frost_rune_lv3.png` + `fx_frost_rune_lv3_inner.png` | 384×384 → ×2, 256×256 → ×3 | same | light | **Lv 3–4:** a double ring with a six-fold snowflake pattern; the inner ring is a separate file so the game turns them in opposite directions. |
-| 10–11 | `fx_frost_rune_max.png` + `fx_frost_rune_max_inner.png` | same sizes | same | light | **Max form "frost domain":** an ornate six-fold snowflake rune circle, layered rings of small glyph shapes, crystal points on the outer edge, a touch of gold; clearly the richest. Still mostly outline so monsters show through. |
-| 12 | `fx_frost_crystal_small.png` | 32×48 → ×8 | ~16×24 | solid | A small cluster of 2–3 ice crystals standing on the ground (stands round the ring edge at Lv 1–2). |
-| 13 | `fx_frost_crystal_mid.png` | 48×72 → ×6 | ~24×36 | solid | A bigger cluster of 3–4 crystals with a bright facet (Lv 3–4). |
-| 14 | `fx_frost_spire_max.png` | 64×128 → ×4 | ~32×64 | solid | Max form: a tall faceted ice spire with a bright inner core line and a gold-white glint at the tip; the game stands 8–12 of them round the domain. |
-| 15 | `fx_frost_gem_6f.png` | 6 cells of 48 | ~14 px | solid | **The "pretty beads" the owner asked for:** a faceted ice gem spinning, a white glint moving across its facets; the game makes several orbit the ring. |
-| 16–18 | `fx_frost_flake_a.png`, `_b.png`, `_c.png` | 24×24 → ×16 | ~8–12 px | light | Three different snowflakes (6 spokes, star, small sparkle) for drifting particles. |
-| 19 | `fx_frost_spikes_6f.png` | 6 cells of 128 | ~64 px | solid | Max form pulse: a cluster of 3 ice spikes bursting up from the ground (frames 1–3), holding (4), shattering into shards (5–6). The game places a ring of these round the domain every few seconds. |
-| 20 | `fx_frost_freeze_4f.png` | 4 cells of 96 | ~48 px | solid | Ice encasing a small monster: forming (1), frozen block with frost on top (2), cracks (3), bursting into shards (4). The game draws it a little see-through over the monster, so keep the middle mostly clear ice with bright edges. |
-| — | `fx_frost_hit_6f.png` | 6 cells of 64 | ~32 px | solid | A small burst of ice shards when the ring or a lance hits. |
-| — | `fx_frost_ground.png` | 128×128 → ×4 | ~64 px | solid | Frosted ground left after a spike pulse: white rime, a few cracks and ice bits, ragged edge. |
-| 21 | `fx_fireball_4f.png` | 4 cells of 96 | ~48 px | solid | Fireball flying right: round white-yellow core, flame tail streaming left, flickering. |
-| 22 | `fx_fireball_explode_8f.png` | 8 cells of 192 | ~96 px | solid | White flash (1), fire bloom (2–3), flames licking up with dark smoke puffs and flying embers (4–6), smoke breaking up (7–8). |
-| 23 | `fx_fireball_max_4f.png` | 4 cells of 128 | ~64 px | solid | Max form: a white-gold core with two flame "wings" and a long tail; clearly a new design, not a bigger ball. |
-| 24 | `fx_fireball_max_explode_10f.png` | 10 cells of 256 | ~128 px | solid | Max form blast: big flash, fire dome, a short pillar of flame rising (like the bottom of the cast-sequence reference, our own shapes), a ring of flame on the ground, smoke and embers. |
-| 25 | `fx_fire_ground_4f.png` | 4 cells of 128 | ~64 px | solid | Burning ground left by the max fireball: low flickering flames on a scorched patch, loops. |
-| 26 | `fx_fire_scorch.png` | 128×128 → ×4 | ~64 px | solid | Scorch mark: dark burnt ground with a few glowing ember dots, ragged edge. |
+| 1 | `fx_cast_circle_frost_1f.png`, `fx_cast_circle_fire_1f.png` | 128 × 1 | ~64 px | light | Rune circle under the mage's feet while a skill charges: thin bright outer ring, inner marks, the element's motif, glowing. |
+| 2 | `fx_cast_orb_frost_8f.png`, `fx_cast_orb_fire_8f.png` | 64 × 8 | ~24 px | light | Light gathering at the staff tip: sparks drawn in, an orb forming, the last frame a bright star flare with 4–8 rays. |
+| 3 | `fx_cast_burst_frost_12f.png`, `fx_cast_burst_fire_12f.png` | 192 × 12 | ~96 px | light | **The power moment when a skill fires:** a white flash, sharp rays, an expanding ring of light, sparks thrown outward, fading. |
+| 4 | `fx_frost_shard_8f.png` | 64 × 8 | ~22×10 px | solid | **The orbiting ice bullet (Lv 1–2):** a floating faceted ice shard pointing right, clear body, white rim, glint sweeping along it, a faint cyan inner glow. Looks good tiny and many. |
+| 5 | `fx_frost_shard_big_8f.png` | 96 × 8 | ~32×14 px | solid | **Lv 3–4:** a larger, sharper crystal bullet with more facets and a brighter core line. |
+| 6 | `fx_frost_lance_max_8f.png` | 128 × 8 | ~44×18 px | solid | **Max form:** a grand crystal lance with a gold-white core, a crown of small crystals and gold glints; clearly a new design. |
+| 7 | `fx_frost_trail_8f.png` | 96 × 8 | ~40×12 px | light | Frost mist and sparkle trail flowing left (behind a shard). The game draws one behind each shard. |
+| 8 | `fx_frost_aura_8f.png` | 192 × 8 | ~96 px | light | **Cold glow round the hero while the orbit runs:** soft cyan glow, thin cold mist wisps curling upward, a few twinkles. Loops. Mostly see-through in the middle. |
+| 9 | `fx_frost_halo_max_8f.png` | 256 × 8 | ~128 px | light | **Max form halo:** a floating ring of light with snowflake spokes and gold points, slowly pulsing (the game also turns it). Not a ground rune: a ring of light in the air. |
+| 10 | `fx_frost_summon_12f.png` | 192 × 12 | ~96 px | light | **Shards appear:** a burst of cold light from the hero, a ring expanding outward, sparkles flying out to the orbit. |
+| 11 | `fx_frost_shatter_12f.png` | 96 × 12 | ~48 px | solid + light mix | A shard hits a monster: white flash, the shard breaking into clear fragments that fly and spin, a puff of frost mist fading. |
+| 12 | `fx_frost_freeze_8f.png` | 96 × 8 | ~48 px | solid | Max form: clear ice forming over a small monster (1–3), frozen block (4–5), cracking (6), bursting (7–8). The middle stays clear so the monster shows through. |
+| — | `fx_frost_sparkle_6f.png` | 48 × 6 | ~10 px | light | A tiny snowflake twinkle for particles (the game spawns many). |
+| 13 | `fx_fireball_8f.png` | 128 × 8 | ~64 px with tail | solid | **Fireball flying right:** a round white-hot core, flames streaming back in curling tongues, tongues tearing off at the tail. Real fire, loops. |
+| 14 | `fx_fireball_explode_14f.png` | 256 × 14 | ~128 px | solid | White flash (1–2), fireball bloom with rolling billows (3–6), flames licking up and embers flying (7–10), soft smoke rising and fading (11–14). |
+| 15 | `fx_fireball_max_8f.png` | 160 × 8 | ~80 px | solid | **Max form:** a white-gold inferno core with two flame wings sweeping back and a long tail; a new design, not a bigger ball. |
+| 16 | `fx_fireball_max_explode_16f.png` | 256 × 16 | ~128 px (game scales up) | solid | Huge flash, a fire dome, a flame pillar rising, a ring of fire running out along the ground, heavy embers, smoke rising and fading. |
+| 17 | `fx_fire_glow_8f.png` | 128 × 8 | ~64 px | light | Flickering heat light for under a fireball and on the ground at an explosion. |
+| 18 | `fx_fire_ember_6f.png` | 48 × 6 | ~6 px | light | A single glowing ember flickering (yellow-white core, orange edge). The game throws dozens. |
+| 19 | `fx_fire_smoke_8f.png` | 128 × 8 | ~64 px | solid | A soft translucent smoke puff: forms, rises, spreads, fades out (uses the alpha steps). |
+| 20 | `fx_fire_ground_8f.png` | 128 × 8 | ~64 px | solid | Max form: low flickering flames on a scorched patch, loops. |
+| 21 | `fx_fire_scorch_1f.png` | 128 × 1 | ~64 px | solid | Scorch mark with a few glowing ember dots, ragged edge. |
 
-### Previews
-- `docs/art-previews/n52-mage-vfx-frost.png`: (1) every frost and cast piece at 1× on `#1a1526`; (2) a 1920×1080 **game view** (world ×1.6875, the 2× art at ×0.84375 with smooth scaling) split in three panels **Lv 1 / Lv 3 / Max**, each showing the mage (`public/assets/hero_mage_default_idle_2f.png` ×1.6875, or the N47 sheet if it exists) on the meadow ground with the frost ring at that level's size (radius 80, 100, 135 world px), its crystals or spires round the edge, gems orbiting, flakes drifting, and some slimes (`public/assets/mon_slime*` sheets) inside, two of them frozen in the max panel with spikes bursting at the edge.
-- `docs/art-previews/n52-mage-vfx-fire.png`: the pieces at 1×, then a game-view strip: charge (cast circle + orb) → fireball flying → explosion peak → scorch, for Lv 1 and for max form.
-- If you can, also an animated `n52-mage-vfx-frost.gif` (about 3 s loop of the max domain with one spike pulse). Optional.
-- Add `n52-mage-vfx.md` and `.json` (file list, cell sizes, colour counts, which pieces are light or solid, the frame where each burst peaks).
+### Previews (the owner judges motion: animated previews are required)
+- `docs/art-previews/n52-mage-vfx-frost.gif` (or `.webp` animated, ≤ 8 MB): a 960×540 game view, mage (`public/assets/hero_mage_default_idle_2f.png`, the 128 px sheet drawn at half size ×1.6875) on the meadow with slimes (`public/assets/mon_slime*`), three panels **Lv 1 (3 shards) / Lv 3 (6 shards + trails) / Max (inner ring 8 lances + outer ring 10 shards turning the other way + halo + aura)**, orbit radius about 60 / 75 / 95 world px, the cast burst and summon at the start of the loop, shards hitting slimes and shattering. Draw light pieces with additive blending in the preview.
+- `docs/art-previews/n52-mage-vfx-fire.gif`: Lv 1 (1 fireball), Lv 3 (3 in a fan), Max (5 in a fan): charge → burst → fireballs flying → explosions → smoke fading.
+- Still sheets `n52-mage-vfx-frost.png` and `n52-mage-vfx-fire.png`: every piece at 1× on `#1a1526`, with a game-view frame of the max form.
+- `n52-mage-vfx.md` and `.json`: file list, cell sizes, colour counts, light or solid, the peak frame of each burst.
 
 ### Checks
-- `npm run art -- --out=<scratch folder> art/incoming/<file>` for every file (sheets must report a valid cell size).
-- Look at the game-view preview with your own eyes: the three levels must look clearly different, the max must look grand, and the slimes must still be visible.
-- Draw with a script in `art/source/57-mage-skill-vfx.mjs`; `image_gen` may help you design shapes first, but final files are true pixels.
-- Don't edit `public/assets/`, `tools/`, `src/` or `docs/tasks.md`. Update `art/asset-selection.json` and run `npm run art:registry`.
-- Push, tell the owner in the lead chat with the GitHub links to the previews, and keep working while they look.
+- `npm run art -- --out=<scratch folder> art/incoming/<file>` for every file (each must report a valid sheet).
+- Look at the animated preview with your own eyes before pushing: does the fire look like real fire, is the smoke soft, do the shards look like clear crystal bullets orbiting, is there a flash of light when skills fire, do the three levels look clearly different and the max grand?
+- Don't edit `public/assets/`, `tools/`, `src/` or `docs/tasks.md`. Update `art/asset-selection.json` (N52 round 2; drop the round-1 entries) and run `npm run art:registry`.
+- Push, tell the owner in the lead chat with the GitHub links to the GIFs, and keep working while they look.
 
 ## Part B — N53 the rest of the mage (wait until the queue row says "พร้อม")
-After the owner approves Part A's look, the same rules for:
+After the owner approves Part A2, the same **round-2** style and technical rules (frame sheets only, `_1f` for stills, 8–16 frames, rich ramps, alpha steps; single images below become `_1f` sheets of the same cell) for:
 - **Magic bolt (basic attack, arcane):** `fx_bolt_4f` (cell 64), `fx_bolt_hit_6f` (64), `fx_bolt_max_4f` (96, a violet-gold comet with a star tail), `fx_cast_orb_arcane_6f` (64).
 - **Chain lightning (storm):** `fx_spark_hit_6f` (64), `fx_spark_hit_max_6f` (96, violet ring burst), `fx_cast_orb_storm_6f` (64). The bolts themselves stay code-drawn.
 - **Meteor (fire):** `fx_meteor_4f` (128, a burning rock falling down-left), `fx_meteor_target.png` (256 → ×3, light, warning rune), `fx_meteor_impact_10f` (256), `fx_meteor_crater.png` (128 → ×4), `fx_meteor_max_4f` (192, blue-white core), `fx_meteor_max_impact_10f` (256).
@@ -91,4 +105,7 @@ After the owner approves Part A's look, the same rules for:
 - Previews like Part A: each skill Lv 1 / Lv 3 / Max in the game view.
 
 ## หลังได้ภาพ (Claude ทำ)
-ต่อระบบเอฟเฟกต์ให้ใช้แผ่นเฟรม: ชาร์จช่วงท้ายคูลดาวน์ (ภาพอย่างเดียว ไม่หน่วงจังหวะ) → ปล่อย → กระทบ · เลือกชิ้นตามเลเวลสกิล (Lv 1–2 / 3–4 / ร่างเต็ม) · หมุนวงเวท วงในหมุนสวน · ผลึกรอบวงและเม็ดน้ำแข็งโคจร · พัลส์หนามน้ำแข็งและการแช่แข็งของร่างเต็ม · แสงเรืองแบบบวกสี และสั่นจอเบาๆ ตามตั้งค่า · ลดจำนวนตามคุณภาพกราฟิก
+- **น้ำแข็งโคจร (แทนวงเวทน้ำแข็งบนพื้น):** เศษน้ำแข็งลอยหมุนรอบตัว ชนมอนแล้วดาเมจและทำให้ช้า · จำนวนตามเลเวล Lv1 3 · Lv2 4 · Lv3 6 · Lv4 7 · ร่างเต็มวงใน 8 หอก + วงนอก 10 เศษหมุนสวน · มีแสงเย็นรอบตัวตลอดที่ทำงาน · ตอนเรียกเศษน้ำแข็งมีแสงวาบ
+- **ลูกไฟ:** ยิงเป็นชุดแบบพัด Lv1 1 · Lv3 3 · ร่างเต็ม 5 · ชาร์จ → แสงวาบ → ลูกไฟ → ระเบิด → ควันจาง · ถ่านไฟและประกายเป็นอนุภาคจำนวนมาก
+- แสงทุกชิ้นวาดแบบบวกแสงพร้อมเรืองนุ่ม (bloom) · สั่นจอเบาๆ ตามตั้งค่า · ลดจำนวนตามคุณภาพกราฟิก
+- ตัวเลขดาเมจของกลไกใหม่วัดด้วยบอทก่อนใช้จริง
