@@ -1,0 +1,51 @@
+{
+  "task": "MAP-POI",
+  "calls": [
+    {
+      "key": "g2-gate",
+      "tool": "built-in image_gen",
+      "transparent_background": true,
+      "prompt": "Original UP Class Online environment landmark game asset. Polished richly textured PIXEL ART with readable large masses, clustered medium details, restrained fine texture; hand-crafted material depth and carefully lit edges matching the detailed five-hero fantasy sprite finish. Gentle top-down three-quarter view (see front and top) with consistent warm top-left light and cool local-colour shadows. Cream/beige warm stone, honey-brown shaped timber and restrained terracotta red roofing where applicable; natural muted foliage. Crisp discrete pixels, no AA, no blur, no gradients. All-ages original design, no humans/animals, no religious symbols (our emblem is a circle with EIGHT short rays). Transparent background; isolated complete asset with empty margins, no scenery/plaza/floor/ground texture, no UI/letters/numbers/watermark. Do not use pure black in materials or outlines. No cast ground shadow in this source (added as separately documented contained floor shadow during grid cleanup). A BROAD original ZONE EXIT ARCH, final native384wide320high. Warm beige weathered carved stone voussoirs and two piers, subtle honey-brown timber tension beam across upper arch, restrained blue glass inlays and small gold EIGHT-RAY SUN crest centred above arch. Refined clustered wear/moss at OUTER bases only. Design differs from any reference ruin; no copied silhouette. IMPORTANT GEOMETRY: two relatively slim sturdy piers sit near far left and far right; their INNER edges are approximately native x86 andx298, leaving a FULLY EMPTY TRANSPARENT OPENING at least212pxWIDE. A hero150pxTALL can stand between piers with comfortable headroom. Opening remains clear from nativey144 down to318 acrossx88..295; no door/gatebars/solid bluefield/thresholdstone bridging centre, no vines hanging inside opening. Header arch's centre high enough for clear route; entire stone arch and pier feet complete within4pxoutermargin. Piers separate at bottom, no continuous stone ground strip. Ground origin centre192,318; warm top-left light, detailed polished pixels like HERO5, all stone/wood surfaces original. No water, no torchflames, no baked magic effects; separateFX will be added. Empty transparentbackground visible THROUGH the arch.",
+      "raw": "art/source/map-poi/raw/gate.png"
+    },
+    {
+      "key": "g2-gatePadded",
+      "tool": "built-in image_gen",
+      "transparent_background": true,
+      "prompt": "Reframe this OWN original wide stone-and-timber sun exit arch with8% TRANSPARENT PADDING all around, completing the tiny clipped top coping stone naturally. Preserve the exact existing structure/design/materials/sun/blue accents, proportions, internal opening and TWO separate piers. The middle opening remains completely transparent, no floor/door/bars/foliage across it. No scenery/shadow/glow/text. Entire arch and pier feet fully inside frame with clear transparentborder. Crisp detailed pixelart.",
+      "raw": "art/source/map-poi/raw/gatePadded.png",
+      "referenceRole": "edit target: our original generated gate body",
+      "referenced_image_paths": [
+        "art/source/map-poi/raw/gate.png"
+      ]
+    },
+    {
+      "key": "g2-waystone",
+      "tool": "built-in image_gen",
+      "transparent_background": true,
+      "prompt": "Original UP Class Online environment landmark game asset. Polished richly textured PIXEL ART with readable large masses, clustered medium details, restrained fine texture; hand-crafted material depth and carefully lit edges matching the detailed five-hero fantasy sprite finish. Gentle top-down three-quarter view (see front and top) with consistent warm top-left light and cool local-colour shadows. Cream/beige warm stone, honey-brown shaped timber and restrained terracotta red roofing where applicable; natural muted foliage. Crisp discrete pixels, no AA, no blur, no gradients. All-ages original design, no humans/animals, no religious symbols (our emblem is a circle with EIGHT short rays). Transparent background; isolated complete asset with empty margins, no scenery/plaza/floor/ground texture, no UI/letters/numbers/watermark. Do not use pure black in materials or outlines. No cast ground shadow in this source (added as separately documented contained floor shadow during grid cleanup). One modest original WAYSTONE route landmark, native128wide192high. An ASYMMETRIC broad gently tapered standing warm-beige stone SLAB (not a cylindrical pillar), slight sloping broken upper-right corner, subtle layered stone wear and restrained moss low on left edge. A short honey-brown timber cap/brace wraps its upper third with a small circular GOLD eight-short-ray SUN inset around native(64,64). Tiny blue glass rivets in wooden brace, no letters/runes/arrow signs. Compact carved stone plinth with grounded stepped foot; no grass mat or large foliage. The silhouette should be clean and distinctive beside path without resembling the reference mossy column. Keep central sun disk flat enough for separate tiny glint effect; no glow baked into body. Full object with plenty of transparentmargin, targetbase190 in128x192grid. It is visual guidance only, no interaction panel/chest/button/invented mechanism.",
+      "raw": "art/source/map-poi/raw/waystone.png"
+    },
+    {
+      "key": "g2-idle",
+      "tool": "built-in image_gen",
+      "transparent_background": true,
+      "prompt": "Original UP Class Online SUBTLE LIGHT EFFECT pixel-art animation sheet ONLY, no solid object, no architecture, no background. Crisp sparse emissive light pixels with smooth-looking ramps made only from hard pixel clusters, no dark outlines, no black strokes, no labels/text/numbers/borders. Real transparent background with lots of empty space. Colour ramp: pale ivory/soft sky-blue light with restrained warm honey-gold motes, matching beige stone/blue glass/gold sun accents. Maximum64visibleRGBcolours. Alpha levels0/64/128/192/255 allowed. Gentle effect: does not fill an opening or hide a150pxhero. Equal square cells, reading left-to-right then next row, empty margins≥4nativepixels.EXACTLY EIGHT frames in a4-COLUMN by2-ROW CONTACT SHEET. Logicalcell256square. A quiet EXIT THRESHOLD LIGHT AND DUST LOOP, NOT a portal disk: a thin very flat broken ground arc centred(128,224), widthabout200andheight12, plus a few sparse floating tiny motes near LEFT/RIGHT sides x24and232 betweeny70..212. Middle regionx60..196,y40..208 stays almost entirelyalpha0: no wall, curtain, door, ovalfill, fog orparticlecloud. Beats0dim,1firstblueedgeglint,2warmmotedriftingup-left,3brighteredge,4breathingpeakstillmodest,5fade-downrightmotes,6quieterarcwithothermotes,7returndimdifferentdust. All8genuinelyauthoredpositions change; no duplicated still. No frame of architecture; only short rim fragments andflat groundarc/dust. Keepcommonanchor128,224.",
+      "raw": "art/source/map-poi/raw/idle.png"
+    },
+    {
+      "key": "g2-open",
+      "tool": "built-in image_gen",
+      "transparent_background": true,
+      "prompt": "Original UP Class Online SUBTLE LIGHT EFFECT pixel-art animation sheet ONLY, no solid object, no architecture, no background. Crisp sparse emissive light pixels with smooth-looking ramps made only from hard pixel clusters, no dark outlines, no black strokes, no labels/text/numbers/borders. Real transparent background with lots of empty space. Colour ramp: pale ivory/soft sky-blue light with restrained warm honey-gold motes, matching beige stone/blue glass/gold sun accents. Maximum64visibleRGBcolours. Alpha levels0/64/128/192/255 allowed. Gentle effect: does not fill an opening or hide a150pxhero. Equal square cells, reading left-to-right then next row, empty margins≥4nativepixels.EXACTLY TWELVE frames in a4-COLUMN by3-ROW CONTACT SHEET. Logicalcell256square. A BRIEF GATE EXIT ENABLE/OPEN LIGHT SEQUENCE, no door body: same thin broken flat groundthreshold centred(128,224), widthabout200height12, small blue/gold side-rim fragments nearx24and232,y48..224. NO solid disk orcurtain, NO bigoval outline framing wholeimage. Centrex60..196,y40..208remainsclear forhero. 0quietidle;1fewmotesgathernearleftfoot;2gatherright;3shortlighttrailsriseonsides;4rimfragmentsbrighten;5PEAKbriefivorygoldglintsonupperSIDES onlyandstrongerthresholdarc;6smallsideburstbreaksintopips;7openingREVEALEDmiddleclear;8pipsdriftdown;9settlearc;10softsteadyexitglow;11returnquietreadableidlewithdifferentmoteplacement. Tiny geometric sun-ray pips only, no runicletters. Everyframevisiblydifferentauthoredlightpositions, sameanchor. Effectissubtlebackgroundguidance, notattackexplosion.",
+      "raw": "art/source/map-poi/raw/open.png"
+    },
+    {
+      "key": "g2-wayfx",
+      "tool": "built-in image_gen",
+      "transparent_background": true,
+      "prompt": "Original tiny WARM SUN GLINT/MOTE pixel-art LOOP, no stone orwoodbody, no background/shadow/darkoutlines. EIGHTframes in4-COLUMN by2-ROW equalSQUAREcontactsheet. Logicalcell128x128. A small honey-gold/ivory spark reflection centredEXACTLY(64,64) on an existing sun inset, with1–3 tiny warmmotes drifting onlywithin~24px ofcentre. 0verydimglint;1leftglint;2warmmoterises;3goldcorebrightens;4smallivoryPEAKdiamondglintnotlargerthan9px;5glintsoftensmotedriftright;6onlytwotinyglints;7returnsmalldimglintothermote. Lots of clearalpha0aroundeffect, ≥8px margins. Restrainedcrispemissive light-ramp colourscream/warmgold only, matchingstone/woodsun inset. Alpha0/64/128/192/255 max64RGB. NO bluecircle/nosunbody/nodarkoutline/NOtextrunesletters/noframes/nobigglowdisk. Genuineuniqueauthoredpositionsnotduplicatedstills.",
+      "raw": "art/source/map-poi/raw/wayfx.png"
+    }
+  ]
+}
