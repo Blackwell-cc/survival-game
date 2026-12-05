@@ -1,6 +1,6 @@
 # N52b — เอฟเฟกต์จอมเวทรอบ2
 
-ส่งแล้ว 16/25 PNG: รายการตามตารางด้านล่าง สร้างทุกแผ่นด้วย built-in image_gen เฟรมอยู่ในภาพเดียวกัน จากนั้น crop ลง native cell / packแถวเดียว / quantizeไม่เกิน64RGB / snapalpha0,64,128,192,255. ไม่มีการสร้างตัวผลึก ไฟ หรือควันจากpolygonในสคริปต์
+ส่งแล้ว 21/25 PNG: รายการตามตารางด้านล่าง สร้างทุกแผ่นด้วย built-in image_gen เฟรมอยู่ในภาพเดียวกัน จากนั้น crop ลง native cell / packแถวเดียว / quantizeไม่เกิน64RGB / snapalpha0,64,128,192,255. ไม่มีการสร้างตัวผลึก ไฟ หรือควันจากpolygonในสคริปต์
 
 ![Native atlasและMax gameview](n52-mage-vfx-frost.png)
 
@@ -26,6 +26,11 @@
 | `fx_frost_shatter_12f.png` | 96×12 | 63 | solid + light mix | 2 |
 | `fx_frost_freeze_8f.png` | 96×8 | 63 | solid | 4 |
 | `fx_frost_sparkle_6f.png` | 48×6 | 62 | light | 2 |
+| `fx_fireball_8f.png` | 128×8 | 63 | solid | 3 |
+| `fx_fireball_explode_14f.png` | 256×14 | 63 | solid | 4 |
+| `fx_fireball_max_8f.png` | 160×8 | 63 | solid | 3 |
+| `fx_fireball_max_explode_16f.png` | 256×16 | 63 | solid | 7 |
+| `fx_fire_smoke_8f.png` | 128×8 | 63 | solid | 3 |
 
 ## ขอบเขตที่ส่ง
 
@@ -37,14 +42,22 @@ GIFแสดงโคจรจริง3/6/8+10ชิ้น วงนอกห�
 
 คิวเดิมเขียน30ไฟล์ แต่ตารางA2ระบุชื่อPNGจริง25 (frost/cast16 +fire9); Claudeแก้หัวคิวเป็น25ในea082ccแล้ว จึงจบข้อคลาดเคลื่อนโดยไม่สร้างเพิ่ม5เอง
 
-เรฟภายนอก6ภาพที่ระบุเปิดดูอ่านอย่างเดียวเพื่อจังหวะ/พลัง/คุณภาพ ไม่trace/copy/commit/ส่งเข้าimage_gen และไม่เปิดlategame-density. Provenance/sourcehash/prompt/layoutและnormalizationของแต่ละไฟล์อยู่JSON. ไม่อ้างintegration; เจ้าของผ่านfrost16พร้อมแก้ตามN52c halo+auraผ่านแล้ว เหลือfireburstR2ส่งหัวหน้าตรวจ
+เรฟภายนอก6ภาพที่ระบุเปิดดูอ่านอย่างเดียวเพื่อจังหวะ/พลัง/คุณภาพ ไม่trace/copy/commit/ส่งเข้าimage_gen และไม่เปิดlategame-density. Provenance/sourcehash/prompt/layoutและnormalizationของแต่ละไฟล์อยู่JSON. ไม่อ้างintegration; เจ้าของผ่านfrost16พร้อมแก้N52cและหัวหน้าตรวจเผยแพร่fireR2แล้วใน7d8e769/8609675
 
-หลักฐานชุดนี้: 2754048 nativeRGBApixels / GIF96framesที่50msเท่ากัน / 2960438bytes (<8MB)
+หลักฐานชุดนี้: 5187072 nativeRGBApixels / GIF96framesที่50msเท่ากัน / 2960880bytes (<8MB)
 
 ลบN52รอบ1แล้ว: frost/cast22ไฟล์ +fire0ไฟล์; รายชื่อ/hashเดิมในart/source/n52b-replacements.json เก็บอดีตในGit ไม่แตะFXงานอื่น7ไฟล์ที่ตรวจhashซ้ำ
 
 ![ถอดGIFจริง: พุ่งชน แตก และแช่แข็ง2ตัว](n52-mage-vfx-frost-hits-decoded.png)
 
-## N52c FIRE R2
+![ชุดไฟnative1xและMax gameframe](n52-mage-vfx-fire.png)
 
-[แก้หนึ่งไฟล์ตามreview49dd790](n52-mage-vfx-fire-r2.md): NORMALbody+separatecoreADD, ล้างwash4–6, เชื่อมarcแตก7, ถ่านไฟ2–4px9–12เคลื่อนออกและfade. first3RGBAและother15PNGเดิมเป๊ะ รวมhalo+auraที่ผ่านแล้ว. รอหัวหน้าตรวจการแก้เฉพาะไฟล์นี้ ชุดไฟG4ยังเก็บcheckpointไม่publish
+![GIFไฟ: ชาร์จ ปล่อย ยิง1/3/5 ระเบิด และควันลอยจาง](n52-mage-vfx-fire.gif)
+
+![เฟรมที่ถอดจากGIFไฟจริง](n52-mage-vfx-fire-decoded.png)
+
+ไฟ: ทุกbody/flame/smokeสร้างด้วยimage_genทั้งsheet ไม่มีpolygonfire/smokeในsource. วาดnormalalphaพร้อมlightADDเฉพาะtexturelight. สีควันอุ่นและalphaไม่เกิน192; phaseท้ายมีalphaEnvelopeเพื่อไม่ให้เทาเป็นก้อนค้าง. Maxระเบิดใช้จุดฐานที่0.5/0.9ของภาพในpreview เพราะร่างgenเป็นdome/pillar/ringตั้งบนฐานเดียวกัน;normalburstใช้centre0.5/0.5. รายละเอียดเวลาจริง/volleyและscaleอยู่JSON.
+
+## ความต่อเนื่อง N52c R2 / G4
+
+รักษา16PNGที่เผยแพร่ใน8609675 byteเดิมครบ รวมhalo/auraที่เป็นน้ำเงินโปร่งและfireburstR2ที่ล้างwash/แตกarcs/embers2–4px ไม่คืนlegacyหรือmanifestเก่า นำG4เดิม5PNGจากcheckpointe78415cกลับโดยSHAเดิมทุกไฟล์และสร้างfireGIFใหม่โดยวาดfireburstbodyNORMAL+coreADDแยก เก็บraw5พร้อมprompt/layout/hashในart/source/n52b-raw-g4 และgeneration-g4.json ไม่gen5ซ้ำ
