@@ -1,6 +1,6 @@
 {
   "task": "N54-A1 PartA only",
-  "deliveredOptions": 1,
+  "deliveredOptions": 2,
   "expectedOptions": 3,
   "complete": false,
   "ownerChoice": null,
@@ -50,12 +50,15 @@
     "ownerDragonChoice": null
   },
   "hero": {
-    "source": "art/incoming/hero_mage_default_idle_4f.png",
-    "sha256": "c468927602a9eeb93fcadd7aaf1c66ebd8c75a950c962149e92a10a6e91487a0",
+    "source": "art/incoming/hero_mage_default_idle_2f.png",
+    "sha256": "0ff7862cac754a5d27b5013e7f91cd4b7fc2d8dba9d9bebb58d94ca370efa7f3",
     "sourceSheetSize": [
-      768,
+      384,
       192
     ],
+    "runtimeContract": "docs/art-previews/hero5-runtime-v2.json",
+    "runtimeContractHashPolicy": "sha256-utf8-lf",
+    "runtimeContractSha256": "fde572b71daffbd2709c8b15d9f12a8d7a398f98e9e098b3a46eb6fd39902fd8",
     "frame": 0,
     "cell": 192,
     "bodyNative": 150,
@@ -304,6 +307,7 @@
             596
           ],
           "allUsefulArtContained": true,
+          "cropPolicy": "Hand-annotated complete concept crop from generated 2x2 layout; no body altered.",
           "rgbaSha256": "307dd494c32b4bf9bb146dc3326f4b650d34972be75fcec2de9461b541b12f91"
         },
         {
@@ -321,6 +325,7 @@
             559
           ],
           "allUsefulArtContained": true,
+          "cropPolicy": "Hand-annotated complete concept crop from generated 2x2 layout; no body altered.",
           "rgbaSha256": "8b10c6a6f7e3243b15369493e346a22895c9e31eece02bede1d6879e31c5585e"
         },
         {
@@ -338,6 +343,7 @@
             508
           ],
           "allUsefulArtContained": true,
+          "cropPolicy": "Hand-annotated complete concept crop from generated 2x2 layout; no body altered.",
           "rgbaSha256": "c2527fb06d875021ff1e0c6e8520393ca8be1c8e08ddd3f16fcc936bd0a70239"
         },
         {
@@ -355,7 +361,321 @@
             524
           ],
           "allUsefulArtContained": true,
+          "cropPolicy": "Hand-annotated complete concept crop from generated 2x2 layout; no body altered.",
           "rgbaSha256": "3e4a5aee6d053e9bc03fcbb484b8534af7980b30c6febf3b6bc7c52582a674f4"
+        }
+      ],
+      "ownerSelected": false,
+      "partBReady": false
+    },
+    {
+      "label": "B",
+      "nameEnglish": "Vaelrith",
+      "nameThai": "เวลริธ",
+      "oneLineThai": "ไวเวิร์นสี่หัวคอยาว ปีกว่าวสีม่วงครามและพายุลมหายใจ teal",
+      "anatomy": "four long staggered necks from paired shoulder roots; lean two-legged wyvern; two kite wing-arms; dual-finned S-tail",
+      "source": "b-base.raw.png",
+      "poses": "b-poses.raw.png",
+      "worldPerRawPixel": 0.28,
+      "groundAnchorRaw": [
+        520,
+        1231
+      ],
+      "bodyBoundsAnnotated": [
+        125,
+        99,
+        1188,
+        1231
+      ],
+      "torsoBoundsAnnotated": [
+        310,
+        586,
+        746,
+        1080
+      ],
+      "wingBoundsAnnotated": [
+        8,
+        20,
+        1246,
+        899
+      ],
+      "headDetailCrop": [
+        435,
+        92,
+        1055,
+        725
+      ],
+      "headCount": 4,
+      "poseCropsAnnotated": [
+        [
+          65,
+          0,
+          525,
+          627
+        ],
+        [
+          605,
+          100,
+          649,
+          500
+        ],
+        [
+          0,
+          627,
+          627,
+          627
+        ],
+        [
+          627,
+          627,
+          627,
+          627
+        ]
+      ],
+      "attackLabels": [
+        "Four-stream crossbreath",
+        "Kite-wing shear",
+        "Fork-tail lash"
+      ],
+      "ultimateLabel": "Four-head storm charge",
+      "paletteTargets": [
+        "#19172f",
+        "#2c2459",
+        "#513579",
+        "#7956b1",
+        "#c2a1dd",
+        "#1faeb5",
+        "#8cf7e6",
+        "#b9c5d3"
+      ],
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "sourceSha256": "0c8fc056482441186d118cccf72e0b23de9e00d702e10494af3ede4923985a7d",
+      "poseSourceSize": [
+        1254,
+        1254
+      ],
+      "poseSourceSha256": "2bfe00088d28f38514edf15eb69327d0407620dc7d7f0f4a4ef1a03eaca0bc76",
+      "sourceRawUnchanged": true,
+      "cleanup": "Only alpha<=8 nearzero background fringe cleared in derived concept guides. No body shape scripted or palette quantized.",
+      "rawOverallBoundsAlpha8": [
+        7,
+        19,
+        1248,
+        1232
+      ],
+      "bodyFeatureBoundsHandAnnotated": [
+        125,
+        99,
+        1188,
+        1231
+      ],
+      "torsoFeatureBoundsHandAnnotated": [
+        310,
+        586,
+        746,
+        1080
+      ],
+      "wingFeatureBoundsHandAnnotated": [
+        8,
+        20,
+        1246,
+        899
+      ],
+      "measurementPolicy": "Body includes original heads/necks/crown, torso, limbs and tail; excludes wings/emitted fire. Feature boxes hand-annotated, not automatic semantic masks or runtime collisions. Overall alpha extent exact after declared cleanup.",
+      "proposedWorld": {
+        "bodyDimensions": [
+          297.64000000000004,
+          316.96000000000004
+        ],
+        "wingDimensions": [
+          346.64000000000004,
+          246.12000000000003
+        ],
+        "overallVisibleDimensions": [
+          347.48,
+          339.64000000000004
+        ],
+        "torsoDimensions": [
+          122.08000000000001,
+          138.32000000000002
+        ],
+        "bodyHeightHeroRatio": 4.226133333333334
+      },
+      "camera": {
+        "screen": [
+          1920,
+          1080
+        ],
+        "worldHeight": 640,
+        "worldWidth": 1137.7777777777778,
+        "worldScale": 1.6875,
+        "rawPixelToWorld": 0.28,
+        "rawPixelToScreen": 0.47250000000000003,
+        "uniformScale": true,
+        "notFittedToCard": true,
+        "anchorScreen": [
+          1120,
+          916
+        ],
+        "rawGroundAnchor": [
+          520,
+          1231
+        ],
+        "rawCanvasTopLeftScreen": [
+          874,
+          334
+        ],
+        "measuredVisibleAlpha8BoundsScreen": [
+          877,
+          342,
+          1465,
+          917
+        ]
+      },
+      "detail": {
+        "cropRaw": [
+          435,
+          92,
+          1055,
+          725
+        ],
+        "relativeGameViewScale": 2,
+        "notGameScale": true
+      },
+      "card": {
+        "size": [
+          2600,
+          1200
+        ],
+        "cameraCropOriginalPixels": [
+          350,
+          230,
+          1600,
+          940
+        ],
+        "cameraCropDisplayScale": 1,
+        "poseThumbnailsNotGameScale": true
+      },
+      "phone": {
+        "path": "docs/art-previews/n54-dragon-b-phone.png",
+        "size": [
+          960,
+          540
+        ],
+        "exportScale": 0.5,
+        "heroNominalBodyScreen": 63.28125
+      },
+      "paletteSwatchesActualSamples": [
+        "#19172f",
+        "#2c2459",
+        "#503579",
+        "#7856b1",
+        "#c3a2dd",
+        "#22b0b6",
+        "#8df7e7",
+        "#b8c6d4"
+      ],
+      "poseCrops": [
+        [
+          65,
+          0,
+          525,
+          627
+        ],
+        [
+          605,
+          100,
+          649,
+          500
+        ],
+        [
+          0,
+          627,
+          627,
+          627
+        ],
+        [
+          627,
+          627,
+          627,
+          627
+        ]
+      ],
+      "poseChecks": [
+        {
+          "index": 0,
+          "sourceCrop": [
+            65,
+            0,
+            525,
+            627
+          ],
+          "meaningfulBoundsAlpha32": [
+            22,
+            16,
+            502,
+            613
+          ],
+          "allUsefulArtContained": true,
+          "cropPolicy": "Hand-annotated complete concept crop from generated 2x2 layout; no body altered.",
+          "rgbaSha256": "b01e8b3de83749812eea0acea7486aab2a9ca65bb2fb7b8faf5041e82cd786ba"
+        },
+        {
+          "index": 1,
+          "sourceCrop": [
+            605,
+            100,
+            649,
+            500
+          ],
+          "meaningfulBoundsAlpha32": [
+            16,
+            32,
+            633,
+            457
+          ],
+          "allUsefulArtContained": true,
+          "cropPolicy": "Hand-annotated complete concept crop from generated 2x2 layout; no body altered.",
+          "rgbaSha256": "e62e5d2428383e3dfb50c7b689f20a17426424b60966439729a7ffe5c945175b"
+        },
+        {
+          "index": 2,
+          "sourceCrop": [
+            0,
+            627,
+            627,
+            627
+          ],
+          "meaningfulBoundsAlpha32": [
+            12,
+            15,
+            602,
+            579
+          ],
+          "allUsefulArtContained": true,
+          "cropPolicy": "Hand-annotated complete concept crop from generated 2x2 layout; no body altered.",
+          "rgbaSha256": "c2888ed849ceb8e820f8d961060242fff7755034d92944f2f520f1946a89c595"
+        },
+        {
+          "index": 3,
+          "sourceCrop": [
+            627,
+            627,
+            627,
+            627
+          ],
+          "meaningfulBoundsAlpha32": [
+            16,
+            27,
+            608,
+            578
+          ],
+          "allUsefulArtContained": true,
+          "cropPolicy": "Hand-annotated complete concept crop from generated 2x2 layout; no body altered.",
+          "rgbaSha256": "81e6d6dd2ac227f8002a873cc7ef19927a3d69c8fc09992d0c305829f59f66b4"
         }
       ],
       "ownerSelected": false,
@@ -366,7 +686,7 @@
   "sourceCode": {
     "path": "art/source/n54/dragons/build-dragon-previews.py",
     "hashPolicy": "sha256-utf8-lf",
-    "sha256": "196e14bbce8a0bd0d13f03897a51c5a1a15535496ff7a277f80d606da7f290e0"
+    "sha256": "596fa04b931009a6c7e2dfca6b9f6664e42d2e7f0300fa7dfe51c1e36b6c9fc7"
   },
   "review": "W1 visually inspected full dark source, all four poses, actual FHD camera, option card and phone proof. Head independent review pending. Raw concepts are not canonical palette/alpha/nativeCOPY production.",
   "runtimeClaimed": false
