@@ -407,6 +407,20 @@
         142,
         47
       ],
+      "gemCentre": [
+        142,
+        47
+      ],
+      "emitters": [
+        {
+          "kind": "staffGem",
+          "point": [
+            142,
+            47
+          ],
+          "onOpaquePixel": true
+        }
+      ],
       "emitterOnOpaquePixel": true,
       "weaponAngleDeg": 13.19,
       "angleDegrees": 13.19,
@@ -414,9 +428,20 @@
       "sourceCellBox": [
         0,
         0,
+        919,
+        476
+      ],
+      "sourceNominalCellBox": [
+        0,
+        0,
         887,
         444
       ],
+      "sourceOriginOffset": [
+        0,
+        0
+      ],
+      "sourceAsset": "art/source/hero5/mage/idle-raw.png",
       "sourceBodyBox": [
         391,
         21,
@@ -493,20 +518,45 @@
         143,
         45
       ],
+      "gemCentre": [
+        143,
+        45
+      ],
+      "emitters": [
+        {
+          "kind": "staffGem",
+          "point": [
+            143,
+            45
+          ],
+          "onOpaquePixel": true
+        }
+      ],
       "emitterOnOpaquePixel": true,
       "weaponAngleDeg": 13.82,
       "angleDegrees": 13.82,
       "angleConvention": "0=up,90=right; clockwise",
       "sourceCellBox": [
+        855,
+        0,
+        1774,
+        476
+      ],
+      "sourceNominalCellBox": [
         887,
         0,
         1774,
         444
       ],
+      "sourceOriginOffset": [
+        32,
+        0
+      ],
+      "sourceAsset": "art/source/hero5/mage/idle-raw.png",
       "sourceBodyBox": [
-        170,
+        202,
         12,
-        489,
+        521,
         398
       ],
       "sourceHatTop": 12,
@@ -579,23 +629,48 @@
         147,
         47
       ],
+      "gemCentre": [
+        147,
+        47
+      ],
+      "emitters": [
+        {
+          "kind": "staffGem",
+          "point": [
+            147,
+            47
+          ],
+          "onOpaquePixel": true
+        }
+      ],
       "emitterOnOpaquePixel": true,
       "weaponAngleDeg": 14.24,
       "angleDegrees": 14.24,
       "angleConvention": "0=up,90=right; clockwise",
       "sourceCellBox": [
         0,
+        412,
+        919,
+        887
+      ],
+      "sourceNominalCellBox": [
+        0,
         444,
         887,
         887
       ],
+      "sourceOriginOffset": [
+        0,
+        32
+      ],
+      "sourceAsset": "art/source/hero5/mage/idle-raw.png",
       "sourceBodyBox": [
         386,
-        29,
+        61,
         704,
-        403
+        435
       ],
-      "sourceHatTop": 29,
+      "sourceHatTop": 61,
       "uniformScale": 0.40106951871657753,
       "placement": [
         31,
@@ -665,23 +740,48 @@
         146,
         46
       ],
+      "gemCentre": [
+        146,
+        46
+      ],
+      "emitters": [
+        {
+          "kind": "staffGem",
+          "point": [
+            146,
+            46
+          ],
+          "onOpaquePixel": true
+        }
+      ],
       "emitterOnOpaquePixel": true,
       "weaponAngleDeg": 13.43,
       "angleDegrees": 13.43,
       "angleConvention": "0=up,90=right; clockwise",
       "sourceCellBox": [
+        855,
+        412,
+        1774,
+        887
+      ],
+      "sourceNominalCellBox": [
         887,
         444,
         1774,
         887
       ],
-      "sourceBodyBox": [
-        175,
-        29,
-        485,
-        403
+      "sourceOriginOffset": [
+        32,
+        32
       ],
-      "sourceHatTop": 29,
+      "sourceAsset": "art/source/hero5/mage/idle-raw.png",
+      "sourceBodyBox": [
+        207,
+        61,
+        517,
+        435
+      ],
+      "sourceHatTop": 61,
       "uniformScale": 0.40106951871657753,
       "placement": [
         35,
@@ -703,5 +803,17 @@
   "tool": "builtin-imagegen",
   "scaleStatus": "Owner selected larger gameplay scale: HD192/body150, worldScale0.5, screenScale0.84375",
   "semanticAnchorsReviewed": true,
-  "status": "created; local commit only; not integrated"
+  "status": "created; local commit only; not integrated",
+  "anchorUnits": "nativeCellPixels",
+  "pipeline": {
+    "command": "npm run art -- --out=art/.scratch/hero5-core-check <owned class PNG>",
+    "result": "PASS native RGBA identical",
+    "nativePixelsCompared": 147456
+  },
+  "sourceAssets": [
+    {
+      "path": "art/source/hero5/mage/idle-raw.png",
+      "sha256": "8b9ee0884e5c04ff92711fa57d3d10f143332761b7c6c32b20f282ec936ec0ea"
+    }
+  ]
 }
