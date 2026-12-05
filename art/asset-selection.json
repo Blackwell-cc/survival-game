@@ -3648,14 +3648,14 @@
           "notes": "Claude review 2026-12-06 (44cbe61): pass. Clear interior, readable rim over grass (NORMAL) and dark (ADD). Not integrated in game code yet."
         },
         "fx_shield_break_12f.png": {
-          "status": "needs-revision",
-          "description": "Claude ตรวจ 2026-12-06 (44cbe61): ตีกลับแก้เล็ก N53e — ด้านในเป็นฝ้าขาวขุ่น บังตัวละคร",
-          "notes": "Claude review 2026-12-06 (44cbe61): returned for N53e (milky film over the middle of the shield hides the hero). N53e fix: keep the rim, cracks and shards; make the inside clear, or at most a very faint blue near the rim (alpha <=64, nothing over the middle third of the cell). Same name, grid and frame count. Proofs: NORMAL on meadow grass with a hero sprite inside, plus ADD on dark."
+          "status": "ready-to-integrate",
+          "description": "โล่เวทแตก (N53e) — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
+          "notes": "Claude review 2026-12-06 (N53e, 30e602b/54c08ae): pass. Middle third of every cell is fully clear (alpha 0), clean edges, same name/grid/frame count. Hero reads clearly inside on grass (NORMAL) and dark (ADD). Rim, cracks and shards kept; inside clear. Earlier 44cbe61 version (milky film) stays in git history."
         },
         "fx_shield_max_8f.png": {
-          "status": "needs-revision",
-          "description": "Claude ตรวจ 2026-12-06 (44cbe61): ตีกลับแก้เล็ก N53e — ด้านในเป็นฝ้าขาวขุ่น บังตัวละคร",
-          "notes": "Claude review 2026-12-06 (44cbe61): returned for N53e (milky film over the middle of the shield hides the hero). N53e fix: redo as a dome with the same silhouette and size as fx_shield_bubble_8f: crystal facets on the rim, gold edge trim and a gold/blue rune circle on the ground, with the inside clear like the bubble. Same name, grid and frame count. Proofs: NORMAL on meadow grass with a hero sprite inside, plus ADD on dark."
+          "status": "ready-to-integrate",
+          "description": "โล่เวทร่างเต็ม (N53e) — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
+          "notes": "Claude review 2026-12-06 (N53e, 30e602b/54c08ae): pass. Middle third of every cell is fully clear (alpha 0), clean edges, same name/grid/frame count. Hero reads clearly inside on grass (NORMAL) and dark (ADD). Dome now matches the bubble silhouette and size, with gold rim trim and a small gold rune ring on the ground. The crystal facets read only as small glints, so Max is a subtle step up from the bubble; owner may ask for more. Earlier 44cbe61 version stays in git history."
         },
         "fx_blink_out_12f.png": {
           "status": "ready-to-integrate",
@@ -3711,7 +3711,7 @@
       "defaultUsage": {
         "status": "ready-to-integrate",
         "description": "Headตรวจภาพ/converterครบ5แล้ว รอClaudeนำเข้าตามanchorsใหม่ แยกจากownerapprovalผัง",
-        "notes": "MAP-POI total8 complete: new5 here; replacement board/fountain/water3 in N50. Native props384x320/128x192 exact3; FX256x8/256x12/128x8 COPY, per-frame worldSize=cell*0.5. Passage208x183 alpha0 with two pier colliders; centre never blocking. Ground FX under actors; waystone glint above stone body/below actors, sun[67,59]. Compact3.3MB art staging, not runtime. Source/preview SHA-bound head QA; art/created/selected distinct from owner layout approval and integration."
+"notes": "Claude review 2026-12-06 (MAP-POI G2, 0c15c98): pass. Exact sizes (gate 384x320 x3, waystone 128x192 x3, FX 256x8 / 256x12 / 128x8 native), clean 2 px edges, unique frames, gate passage clear. Sun emblem only, no crosses. Created/selected and published only; not integrated in game code. Map-scene proofs are simulated placement, not runtime and not an owner-approved layout. MAP-POI total8 complete: new5 here; replacement board/fountain/water3 in N50. Native props384x320/128x192 exact3; FX256x8/256x12/128x8 COPY, per-frame worldSize=cell*0.5. Passage208x183 alpha0 with two pier colliders; centre never blocking. Ground FX under actors; waystone glint above stone body/below actors, sun[67,59]. Compact3.3MB art staging, not runtime. Source/preview SHA-bound head QA; art/created/selected distinct from owner layout approval and integration."
       },
       "initialDeliveryCommit": "06f743de3869c4543c72115bf4f5d2c61193ca58",
       "files": [
