@@ -22,7 +22,7 @@ def geometry(layouts,specs,origin,WORLD,OUT):
    if p.get('hero'):continue
    a=specs.get(p['file'])
    if not a:continue
-   o=origin(p['file']);p['originNative']=o;p['topLeftWorld']=[p['worldAnchor'][i]-o[i]*.5 for i in [0,1]];p['layer']='NORMAL solid / y-sort by ground foot'
+   o=origin(p['file']);p['originNative']=o;p['topLeftWorld']=[p['worldAnchor'][i]-o[i]*.5 for i in [0,1]];p['layer']='ground-only NORMAL below all actors' if p['file']=='prop_town_market_rug.png' else 'NORMAL solid / y-sort by ground foot'
    an=a.get('anchors',{});opening=(an.get('gatePassage') or {}).get('rect')
    if opening:p['walkableOpeningWorld']=dict(x=p['topLeftWorld'][0]+opening['x']*.5,y=p['topLeftWorld'][1]+opening['y']*.5,width=opening['width']*.5,height=opening['height']*.5,transparent=True,noMiddleCollider=True)
    boxes=an.get('colliders');b=an.get('blockingFootprint') or a.get('collider')

@@ -1,4 +1,4 @@
-# MAP-SCENE — PARTIAL source checkpoint; final source guard has not passed
+# MAP-SCENE — FINAL source guard passed; scene awaits independent visual review
 
 This is an actual-asset art composition, not runtime footage, gameplay testing or an owner-approved town layout. No canonical art, runtime code, registry or shared map metadata was edited. No new hero motion is proposed. Existing HERO5 long-stride/run and swaying-idle feedback remains with the deputy; only exact neutral idle frame0 is held here.
 
@@ -51,17 +51,3 @@ Preserve existing semantic IDs/callbacks for town landmarks, routes and exit/wav
 From repo root with Pillow+NumPy available: python art/source/map-scene/render.py --final. Fetch/sync latest night first. Guard rejects incomplete16/8 metadata, absent or mismatched current PNG SHA, wrong native/integer grids, unsupported palette/alpha, missing transparent gate passage, invalid stationary hero source, stale night metadata, or blocked approach geometry. It rejects any --partial-*-commit use in final mode. Partial snapshots are explicit committed read-only inputs, never substituted legacy art, and visibly labelled until all current inputs exist.
 
 Contacts: map-scene-contact24-native.png has native1× frame0 for all24; each animation also has a map-scene-native-frames-<canonical filename> contact with all authored frames at native1×. map-scene-contact24.png is the compact overview. map-scene-fx-contexts.png compares actual grass NORMAL/ADD and dark ADD. Geometry proofs accompany both views. PNG/GIF/sourceSHA and logical timings are in map-scene-kit.json; W1 verification is map-scene-qa.json.
-
-## Pending at this partial checkpoint
-
-- pending current publication fx_env_wave_gate_idle_8f.png
-- pending current publication fx_env_wave_gate_open_12f.png
-- pending current publication fx_env_waystone_8f.png
-- pending current publication prop_env_wave_gate.png
-- pending current publication prop_env_waystone.png
-- pending current publication tile_town_patch_grass_over_a.png
-- pending current publication tile_town_patch_grass_over_b.png
-- pending current publication tile_town_patch_shade.png
-- pending current publication tile_town_road_stamp_a.png
-- pending current publication tile_town_road_stamp_b.png
-- pending current publication tile_town_road_stamp_c.png

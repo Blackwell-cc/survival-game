@@ -9,7 +9,12 @@ import argparse,json,hashlib,subprocess,io,math,random,re,sys
 import numpy as np
 ROOT=Path.cwd();OUT=ROOT/'docs/art-previews';SOURCE=ROOT/'art/source/map-scene';WORLD=1.6875;HD=WORLD*.5;SCREEN=(1920,1080)
 args=argparse.ArgumentParser();args.add_argument('--final',action='store_true');args.add_argument('--partial-tex-commit');args.add_argument('--partial-poi-commit');args.add_argument('--stills-only',action='store_true');ARGS=args.parse_args()
-FONT=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',21);SMALL=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',15)
+def font(size):
+ for file in ['C:/Windows/Fonts/arial.ttf','DejaVuSans.ttf']:
+  try:return ImageFont.truetype(file,size)
+  except OSError:pass
+ return ImageFont.load_default()
+FONT=font(21);SMALL=font(15)
 def sha(b):return hashlib.sha256(b).hexdigest()
 def gitblob(rev,path):return subprocess.check_output(['git','show',f'{rev}:{path}'],stderr=subprocess.DEVNULL)
 def readjson(path):return json.loads((ROOT/path).read_text(encoding='utf-8-sig'))
@@ -89,10 +94,15 @@ def additive(im,src,x,y):
  x,y=round(x),round(y);x0,y0=max(0,x),max(0,y);x1,y1=min(1920,x+src.width),min(1080,y+src.height)
  if x1<=x0 or y1<=y0:return
  a=np.asarray(src.crop((x0-x,y0-y,x1-x,y1-y))).astype(float);b=np.asarray(im.crop((x0,y0,x1,y1))).copy();b[:,:,:3]=np.minimum(255,b[:,:,:3]+a[:,:,:3]*(a[:,:,3:4]/255));im.paste(Image.fromarray(b),(x0,y0))
-def ground(family='grass',seed=1):
- im=Image.new('RGBA',SCREEN);rng=random.Random(seed)
+TERRAIN={v:{} for v in ['plaza','gate']};GROUND_PLACEMENTS={v:[] for v in ['plaza','gate']}
+def ground(family='grass',seed=1,view=None):
+ im=Image.new('RGBA',SCREEN);rng=random.Random(seed);rows=[]
  for y in range(0,1080,108):
-  for x in range(0,1920,108):over(im,load(f'tile_town_{family}_{rng.choice("abc")}.png').resize((108,108),Image.Resampling.BILINEAR),x,y)
+  row=[]
+  for x in range(0,1920,108):
+   v=rng.choice('abc');row.append(v);over(im,load(f'tile_town_{family}_{v}.png').resize((108,108),Image.Resampling.BILINEAR),x,y)
+  rows.append(''.join(row))
+ if view:TERRAIN[view][family]=dict(seed=seed,worldTopLeft=[0,0],tileWorldSize=[64,64],variantRows=rows,filePattern=f'tile_town_{family}_{{variant}}.png',clipToScreen=True)
  return im
 
 def make_layout(view):
@@ -107,19 +117,18 @@ def make_layout(view):
   p('prop_env_ruined_wall_moss.png',1550,950,'planted edge');p('prop_env_broken_pillar_moss.png',600,1020,'planted edge')
   heroes=[('warrior',715,815),('assassin',610,565),('archer',1460,650),('cleric',975,965),('mage',1220,970)]
  else:
-  p('prop_env_wave_gate.png',1130,550,'zone gate');p('prop_env_waystone.png',835,730,'route marker')
-  for n,x,y in [('oak',140,420),('mushroom',410,460),('pine',580,400),('pine',700,335),('pine',1340,350),('oak',1560,480),('pine',1810,470),('mushroom',1960,600),('oak',120,1010),('pine',370,1090),('mushroom',1700,1080),('pine',1890,1020)]:p('prop_town_tree_'+n+'.png',x,y,'mature grove group')
-  for n,x,y in [('bench',720,800),('lamp_post',690,805),('flower_bed',660,820),('rock_group',1480,660),('rock_group',515,600)]:p('prop_town_'+n+'.png',x,y,'edge rest/ruin cluster')
-  p('prop_env_ruined_wall_moss.png',870,550,'gate side wall');p('prop_env_ruined_wall_moss.png',1420,550,'gate side wall')
-  for n,x,y in [('pine',250,260),('oak',480,280),('pine',1600,250),('pine',1820,270),('oak',260,850),('pine',460,930),('pine',1550,1060)]:p('prop_town_tree_'+n+'.png',x,y,'grove secondary cluster')
-  p('prop_env_ruined_wall_moss.png',600,640,'grove edge');p('prop_env_ruined_wall_moss.png',1470,820,'grove edge');p('prop_env_broken_pillar_moss.png',590,930,'grove edge')
+  p('prop_env_wave_gate.png',1130,550,'zone gate');p('prop_env_waystone.png',850,735,'route marker')
+  # Three asymmetric depth islands, not evenly spaced independent tree/wall specimens.
+  for n,x,y in [('oak',690,190),('mushroom',780,300),('oak',120,365),('oak',425,305),('pine',595,430),('mushroom',275,490),('pine',90,550),('pine',225,665),('oak',430,680),('pine',625,625),('pine',900,215),('oak',1370,285),('mushroom',1675,505),('pine',1470,485),('oak',1560,685),('pine',1795,665),('pine',1870,530),('mushroom',105,1100),('pine',375,1075),('oak',255,1160),('oak',1880,1085),('pine',1685,1150)]:p('prop_town_tree_'+n+'.png',x,y,'asymmetric layered grove island')
+  for n,x,y in [('rock_group',620,685),('rock_group',505,740),('rock_group',1410,740),('rock_group',1565,830),('rock_group',1730,985),('rock_group',425,1035),('bench',720,855),('lamp_post',660,865),('flower_bed',725,875)]:p('prop_town_'+n+'.png',x,y,'clustered grove edge/rest detail')
+  p('prop_env_ruined_wall_moss.png',725,575,'left grove ruin core');p('prop_env_ruined_wall_moss.png',1510,785,'right grove ruin core');p('prop_env_broken_pillar_moss.png',545,770,'left lower ruin fragment')
   heroes=[('warrior',1130,550),('archer',1320,705),('mage',1040,885)]
  for cls,x,y in heroes:ps.append(dict(id=view+'-hero-'+cls,hero=cls,screenAnchor=[x,y],worldAnchor=[x/WORLD,y/WORLD],frame=0,role='stationary neutral scale reference'))
  return ps
 LAYOUTS={v:make_layout(v) for v in ['plaza','gate']};PLACEMENTS={};ground_cache={};scene_cache={}
 def floor(view):
  if view in ground_cache:return ground_cache[view].copy()
- im=ground(seed=21 if view=='plaza' else 49);cobble=ground('cobble',71);mask=Image.new('L',SCREEN);d=ImageDraw.Draw(mask)
+ im=ground(seed=21 if view=='plaza' else 49,view=view);cobble=ground('cobble',71,view=view);mask=Image.new('L',SCREEN);d=ImageDraw.Draw(mask)
  if view=='plaza':
   d.polygon([(450,460),(770,415),(1070,420),(1320,465),(1440,615),(1470,850),(1270,1080),(670,1080),(540,910),(445,675)],fill=255)
   for points,width in [([(310,440),(345,530),(610,600)],140), ([(940,340),(940,460)],140), ([(1530,470),(1480,540),(1350,600)],140), ([(400,820),(590,800)],160), ([(1270,1005),(1730,1005)],110)]:d.line(points,fill=255,width=width,joint='curve')
@@ -137,14 +146,23 @@ def floor(view):
  for j,(x,y) in enumerate(edge):
   for file,dx,dy in [(f'tile_town_road_stamp_{"abc"[j%3]}.png',0,0),(f'tile_town_patch_grass_over_{"ab"[j%2]}.png',(-35 if x<960 else 35),0)]:
    a=load(file)
-   if a:img=disp(a);over(im,img,x+dx-img.width/2,y+dy-img.height/2)
- for j,p in enumerate(LAYOUTS[view]):
-  if p.get('hero'):continue
-  name=p['file'];x,y=p['screenAnchor']
-  if 'tree_' in name or 'ruin' in name or 'pillar' in name:
-   for file,dx,dy in [('tile_town_patch_shade.png',0,-10),('tile_town_patch_moss_edge.png',0,-2),('tile_town_patch_leaf_litter.png',35,8)]:
-    a=load(file)
-    if a:img=disp(a);over(im,img,x+dx-img.width/2,y+dy-img.height/2)
+   if a:
+    img=disp(a);over(im,img,x+dx-img.width/2,y+dy-img.height/2);GROUND_PLACEMENTS[view].append(dict(file=file,worldCentre=[(x+dx)/WORLD,(y+dy)/WORLD],originNative=[a.width/2,a.height/2],layer='ground decoration; no collider'))
+ if view=='plaza':
+  for j,p in enumerate(LAYOUTS[view]):
+   if p.get('hero'):continue
+   name=p['file'];x,y=p['screenAnchor']
+   if 'tree_' in name or 'ruin' in name or 'pillar' in name:
+    for file,dx,dy in [('tile_town_patch_shade.png',0,-10),('tile_town_patch_moss_edge.png',0,-2),('tile_town_patch_leaf_litter.png',35,8)]:
+     a=load(file)
+     if a:
+      img=disp(a);over(im,img,x+dx-img.width/2,y+dy-img.height/2);GROUND_PLACEMENTS[view].append(dict(file=file,worldCentre=[(x+dx)/WORLD,(y+dy)/WORLD],originNative=[a.width/2,a.height/2],layer='ground decoration; no collider'))
+ else:
+  patches=[('shade',300,560,0),('shade',485,615,90),('shade',650,540,180),('moss_edge',510,670,90),('leaf_litter',645,705,90),('leaf_litter',380,745,180),('moss_edge',205,640,270),('shade',1560,590,90),('shade',1710,690,0),('moss_edge',1425,745,180),('leaf_litter',1625,845,0),('leaf_litter',1770,730,90),('moss_edge',1665,545,270),('shade',180,1025,0),('moss_edge',370,1040,90),('leaf_litter',420,1080,180),('shade',1830,1060,90),('moss_edge',1705,1010,270),('leaf_litter',1770,1000,0)]
+  for kind,x,y,rotation in patches:
+   name='tile_town_patch_'+kind+'.png';raw=load(name)
+   if raw is None:continue
+   img=disp(raw).rotate(rotation,Image.Resampling.BICUBIC,expand=True);over(im,img,x-img.width/2,y-img.height/2);GROUND_PLACEMENTS[view].append(dict(file=name,worldCentre=[x/WORLD,y/WORLD],originNative=[raw.width/2,raw.height/2],rotationDegrees=rotation,layer='ground-only island dressing; no collider'))
  for p in LAYOUTS[view]:
   if p.get('hero'):continue
   if p['file']=='prop_town_market_rug.png':
@@ -263,7 +281,7 @@ if ARGS.final:
  assert all(not g['laneViolations'] and all(a['diagnosticRadius12Clear'] for a in g['actors']) and all(a['destinationOutsideAllBlockers'] for a in g['approaches']) for g in GEOMETRY.values()),'final clearance guard'
 contact();gifs={} if ARGS.stills_only else {v:save_gif(v) for v in ['plaza','gate']}
 for path in ['art/source/map-scene/render.py','art/source/map-scene/geometry.py','art/source/map-scene/handoff.py']:inputs.append(dict(path=path,sha256=sha((ROOT/path).read_bytes()),role='exact compositor source'))
-report=dict(task='MAP-SCENE',finalGuard=ARGS.final,complete=not issues,inputIssues=sorted(set(issues)),expectedMapAssets24=TEX+POI,availableMapAssets=len([n for n in TEX+POI if n in images]),sources=inputs,camera=dict(screen=SCREEN,worldScale=WORLD,artDrawScale=.5,nativeToScreen=HD,worldHeight=640,worldOrigin=[0,0],displaySampling='bilinear only; native inputs unchanged'),hero=dict(frameIndex=0,animated=False,reason='owner rejected previous run/idle motion; deputy owns new prototype',bodyNative=150,bodyWorld=75,bodyScreen=126.5625,originNative=[96,169]),placements=LAYOUTS,geometry=GEOMETRY,contacts=dict(native24='docs/art-previews/map-scene-contact24-native.png',overview24='docs/art-previews/map-scene-contact24.png',fxContexts='docs/art-previews/map-scene-fx-contexts.png',animatedNativeContacts=['docs/art-previews/map-scene-native-frames-'+n for n in TEX+POI if '_3f.' in n or '_8f.' in n or '_12f.' in n]),animations=gifs,water=dict(bodyLocalOverlayOrigin=[136,64],bodyLocalRimSpouts=[[148,116],[252,116]],bodyLocalImpacts=[[142,180],[258,180]],centralEmitter=None,blend='NORMAL',timingMs=[120,120,120]),layers=['actual grass/cobble and ground stamps','separate pureblack prop-shadow masks opacity0.2 and hero shadow0.18','authored additive lights','y-sorted NORMAL solid props / attached NORMAL fountainwater / stationary hero frame0'],reusedN50Placed=sorted({p['file'] for ps in LAYOUTS.values() for p in ps if 'file' in p and p['file'] in {a['file'] for a in N50['assets']}}),unplacedN50=sorted({a['file'] for a in N50['assets']}-{p['file'] for ps in LAYOUTS.values() for p in ps if 'file' in p}-{'prop_town_fountain_water_3f.png'}),runtimeIntegrationClaimed=False,ownerLayoutApprovalClaimed=False)
+report=dict(task='MAP-SCENE',nightReference=subprocess.check_output(['git','rev-parse','origin/codex/night-art'],text=True).strip(),partialSnapshots=dict(tex=ARGS.partial_tex_commit,poi=ARGS.partial_poi_commit),finalGuard=ARGS.final,complete=not issues,inputIssues=sorted(set(issues)),expectedMapAssets24=TEX+POI,availableMapAssets=len([n for n in TEX+POI if n in images]),sources=inputs,camera=dict(screen=SCREEN,worldScale=WORLD,artDrawScale=.5,nativeToScreen=HD,worldHeight=640,worldOrigin=[0,0],displaySampling='bilinear only; native inputs unchanged'),hero=dict(frameIndex=0,animated=False,reason='owner rejected previous run/idle motion; deputy owns new prototype',bodyNative=150,bodyWorld=75,bodyScreen=126.5625,originNative=[96,169]),placements=LAYOUTS,terrainVariantMaps=TERRAIN,groundPlacements=GROUND_PLACEMENTS,geometry=GEOMETRY,contacts=dict(native24='docs/art-previews/map-scene-contact24-native.png',overview24='docs/art-previews/map-scene-contact24.png',fxContexts='docs/art-previews/map-scene-fx-contexts.png',animatedNativeContacts=['docs/art-previews/map-scene-native-frames-'+n for n in TEX+POI if '_3f.' in n or '_8f.' in n or '_12f.' in n]),animations=gifs,water=dict(bodyLocalOverlayOrigin=[136,64],bodyLocalRimSpouts=[[148,116],[252,116]],bodyLocalImpacts=[[142,180],[258,180]],centralEmitter=None,blend='NORMAL',timingMs=[120,120,120]),layers=['actual grass/cobble and ground stamps','separate pureblack prop-shadow masks opacity0.2 and hero shadow0.18','authored additive lights','y-sorted NORMAL solid props / attached NORMAL fountainwater / stationary hero frame0','waystone attached ADD sun-glint above own stone below actors'],reusedN50Placed=sorted({p['file'] for ps in LAYOUTS.values() for p in ps if 'file' in p and p['file'] in {a['file'] for a in N50['assets']}}),unplacedN50=sorted({a['file'] for a in N50['assets']}-{p['file'] for ps in LAYOUTS.values() for p in ps if 'file' in p}-{'prop_town_fountain_water_3f.png'}),runtimeIntegrationClaimed=False,ownerLayoutApprovalClaimed=False)
 from handoff import write_handoff
 write_handoff(report,OUT)
 (OUT/'map-scene-kit.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(dict(complete=report['complete'],issues=report['inputIssues'],available=report['availableMapAssets'],gifs={k:v['sizeBytes'] for k,v in gifs.items()}),indent=2))
