@@ -68,6 +68,31 @@ Shield face toward the front-right at 3/4 like the hero, centre at (12, 12), at 
 | `off_shield_wood.png` | Wooden Shield (Warrior) | plain | **The round red shield in the Warrior's current sheets** (red face, silver rim, our gold sun emblem), redrawn on this grid. It replaces that shield once N20 is in, so match it. |
 | `off_shield_tower.png` | Tower Shield (Warrior) | trimmed | Tall rounded-rectangle shield, blue-steel face, gold rim, a simple blue emblem (a plain diamond or our sun, no letters). |
 
+## Added 2026-12-05 after the 30-set catalog round (8 now + 6 later)
+The paper-doll chat added looks for the new Mushroom Forest Warrior and Mage sets (palettes in `WEAPON_LOOKS` / `HAT_LOOKS` / `OFFHAND_LOOKS` of `src/data/gearLooks.ts`, each marked with its set). **Same rules as above:** weapons 24×48 with the grip centre at (12, 30), hats 32×32 with the front brim centre at (16, 22), shields 24×24 centred at (12, 12), all delivered as exact ×4 blow-ups. If you already started N21, finish the original 31 first, then draw these in the same session and add them to the same preview (one extra row per kind). `dagger_iron` is gone (its item was removed); it was never in this list.
+
+**Needed now (Warrior and Mage can wear them):**
+| File | Item (set) | Value | Description |
+|---|---|---|---|
+| `wpn_sword_fang.png` | Wolf Fang Sword (Wolfhide) | plain | Slightly curved sword with a bone-grey blade (`#5e5a50` → `#f4f0e4`), dark hide-brown grip (`#3e2418`/`#86553a`), plain iron guard. |
+| `wpn_sword_alpha.png` | Alpha Warden Sword (Alpha Warden) | trimmed | Silver blade (`#4a4f5e` → `#f4f6fa`), gold guard, deep-violet grip (`#2a1a4a`/`#4a2f80`), a small teal gem (`#2a9a90`/`#6fe3d6`) in the guard. |
+| `wpn_wand_twig.png` | Twig Wand (Glowcap) | plain | A crooked twig wand in dark wood (`#3e2418` → `#ad7a55`), a mossy green wrap (`#24382a`/`#3a5a3a`), a tiny teal glowing bud at the tip (`#6fe3d6`). |
+| `wpn_wand_spore.png` | Spore Wand (Spore Court) | trimmed | Twilight-purple wand (`#2a1640` → `#b48ad8`), gold bands, a pink gem tip (`#c04f86`/`#ffb0d8`). |
+| `hat_helm_hide.png` | Wolfhide Helm (Wolfhide) | plain | Wolf-grey round helm (`#5e626e`/`#8a8f99`/`#c4c8d0`) with a brown hide trim band (`#3e2418`/`#86553a`). Rounded, friendly. |
+| `hat_spore.png` | Spore Hat (Spore Court) | trimmed | Purple pointed hat (`#4a2f63`/`#7a4fa3`/`#b48ad8`) with a gold band and a small teal gem on the band. Same brim rule as `hat_wizard`. |
+| `off_shield_hide.png` | Wolfhide Shield (Wolfhide) | plain | Round shield of hide brown (`#3e2418`/`#5f3825`/`#86553a`) with a grey metal rim (`#5e626e`/`#8a8f99`). |
+| `off_shield_alpha.png` | Alpha Warden Shield (Alpha Warden) | trimmed | Round silver shield (`#4a4f5e`/`#8a8f99`/`#c4c8d0`), gold rim, a teal emblem (`#2a9a90`/`#6fe3d6`): a simple round mark or our sun, no letters. |
+
+**Later (classes not playable yet): draw only if N21 is not running long; otherwise leave them and say so in the `.md`.**
+| File | Item (set) | Value | Description |
+|---|---|---|---|
+| `hat_hood_bat.png` | Batwing Hood (Batwing) | plain | Near-black hood (`#1f1a26`/`#352d40`/`#4f4560`) with a purple trim (`#4a2f63`/`#7a4fa3`), two small rounded bat-ear points. Face visible. |
+| `hat_hood_moss.png` | Moss Hood (Moss Tracker) | plain | Moss-green hood (`#24382a`/`#3a5a3a`/`#4f8a4a`) with brown trim (`#3e2418`/`#86553a`). |
+| `hat_moon.png` | Moonbow Cap (Moonbow) | trimmed | Night-blue cap with a short brim (`#1a2040`/`#2c3a6e`/`#4a62a8`) and a pale moon-blue feather (`#9ab4e8`/`#ffffff`), like `hat_feather`'s shape. |
+| `hat_hood_healer.png` | Moss Healer Hood (Moss Healer) | plain | Sage-green hood (`#5a6650`/`#8a9a78`/`#c4d0b0`) with leaf-green trim (`#3a5a3a`/`#86b870`). |
+| `hat_hood_acolyte.png` | Acolyte Hood (Chapel Acolyte) | plain | Linen hood (`#8a8070`/`#b8b0a0`/`#e0d8c8`) with an ochre trim (`#8a5a1c`/`#c99232`). No religious symbol. |
+| `hat_highway.png` | Highwayman Hat (Highwayman) | trimmed | Dark wide-brimmed hat (`#1f1c24`/`#35303e`/`#524a5e`) with a gold band (`#c97a1a`/`#ffd24a`) and a small red stone (`#962424`/`#cf3d2e`). No skull. |
+
 ## Preview
 `docs/art-previews/n21-gear-overlays.png` at ×6 on `#7aa05a`:
 - the 13 weapons upright in a row, each with its grip pixel marked by a small cyan cross;
