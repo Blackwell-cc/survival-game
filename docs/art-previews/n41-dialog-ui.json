@@ -1,0 +1,322 @@
+{
+  "task": "N41",
+  "date": "2026-12-05",
+  "method": "Original code-native pixel extension of editable X9/N37. No external images/fonts; preview alphabet from project 09-ui-kit.mjs.",
+  "delivered": 7,
+  "total": 15,
+  "selected": false,
+  "integrated": false,
+  "previewLayout": "1920x1080: two 960x540 screens side by side in upper half, lower half is piece/state sheet. Each screen authored480x270 and upscaled x2.",
+  "portrait": {
+    "path": "art/incoming/portrait_npc_elder.png",
+    "sha256": "7871cfd54172aba6bd69508e760839b5d392b321f824be82705319a31d6060e5",
+    "status": "Current project elder portrait used as placeholder; N40 portrait handoff not present when authored."
+  },
+  "assets": [
+    {
+      "file": "ui_dialog_frame.png",
+      "path": "art/incoming/ui_dialog_frame.png",
+      "grid": [
+        48,
+        48
+      ],
+      "scale": 16,
+      "output": [
+        768,
+        768
+      ],
+      "colors": 9,
+      "palette": [
+        "#1c1725",
+        "#493023",
+        "#6b4426",
+        "#7a5418",
+        "#a77740",
+        "#dbc5a2",
+        "#fbf3e2",
+        "#ffd166",
+        "#fff0b5"
+      ],
+      "slice": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "flatCenter": "#fbf3e2",
+      "checks": {
+        "binaryAlpha": true,
+        "palette": true,
+        "flatCenter": true,
+        "horizontalEdgeUniform": true,
+        "verticalEdgeUniform": true,
+        "pipelineExact": true,
+        "fullRGBAEqual": true,
+        "comparedPixels": 589824
+      },
+      "sha256": "c8333cabff92af055cdd434a168cf9a5e05fc9147ef4c7c8f904ad6fa4459f71"
+    },
+    {
+      "file": "ui_dialog_nameplate.png",
+      "path": "art/incoming/ui_dialog_nameplate.png",
+      "grid": [
+        64,
+        16
+      ],
+      "scale": 12,
+      "output": [
+        768,
+        192
+      ],
+      "colors": 7,
+      "palette": [
+        "#1c1725",
+        "#493023",
+        "#6e1418",
+        "#7a5418",
+        "#a8262b",
+        "#ffd166",
+        "#fff0b5"
+      ],
+      "slice": [
+        4,
+        16,
+        4,
+        16
+      ],
+      "flatCenter": "#a8262b",
+      "checks": {
+        "binaryAlpha": true,
+        "palette": true,
+        "flatCenter": true,
+        "horizontalEdgeUniform": true,
+        "verticalEdgeUniform": true,
+        "pipelineExact": true,
+        "fullRGBAEqual": true,
+        "comparedPixels": 147456
+      },
+      "sha256": "f6225fb79e956122fb29fbf54fb5655a1cdf2b61e949fa03535d4a65cf62a37f"
+    },
+    {
+      "file": "ui_dialog_portrait_frame.png",
+      "path": "art/incoming/ui_dialog_portrait_frame.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 24,
+      "output": [
+        768,
+        768
+      ],
+      "colors": 6,
+      "palette": [
+        "#1c1725",
+        "#493023",
+        "#6b4426",
+        "#7a5418",
+        "#ffd166",
+        "#fff0b5"
+      ],
+      "slice": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "flatCenter": null,
+      "checks": {
+        "binaryAlpha": true,
+        "palette": true,
+        "flatCenter": true,
+        "horizontalEdgeUniform": true,
+        "verticalEdgeUniform": true,
+        "pipelineExact": true,
+        "fullRGBAEqual": true,
+        "comparedPixels": 589824
+      },
+      "sha256": "8f75ea624151317380fe6ba16501c400c5412cbf4abfebe3302e09a491f92ebc"
+    },
+    {
+      "file": "ui_button_town_primary.png",
+      "path": "art/incoming/ui_button_town_primary.png",
+      "grid": [
+        48,
+        16
+      ],
+      "scale": 16,
+      "output": [
+        768,
+        256
+      ],
+      "colors": 9,
+      "palette": [
+        "#1c1725",
+        "#6e1418",
+        "#7a5418",
+        "#a8262b",
+        "#b8862a",
+        "#d94b46",
+        "#e4af49",
+        "#ffd166",
+        "#fff0b5"
+      ],
+      "slice": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "flatCenter": "#a8262b",
+      "checks": {
+        "binaryAlpha": true,
+        "palette": true,
+        "flatCenter": true,
+        "horizontalEdgeUniform": true,
+        "verticalEdgeUniform": true,
+        "pipelineExact": true,
+        "fullRGBAEqual": true,
+        "comparedPixels": 196608
+      },
+      "sha256": "ac26824e4eb4db54e990f8c834350a7c2b61e68b63e03ca7ce2209b5fe092919"
+    },
+    {
+      "file": "ui_button_town_primary_hover.png",
+      "path": "art/incoming/ui_button_town_primary_hover.png",
+      "grid": [
+        48,
+        16
+      ],
+      "scale": 16,
+      "output": [
+        768,
+        256
+      ],
+      "colors": 9,
+      "palette": [
+        "#1c1725",
+        "#6e1418",
+        "#7a5418",
+        "#b8862a",
+        "#c93638",
+        "#e4af49",
+        "#f66b5b",
+        "#ffd166",
+        "#fff0b5"
+      ],
+      "slice": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "flatCenter": "#c93638",
+      "checks": {
+        "binaryAlpha": true,
+        "palette": true,
+        "flatCenter": true,
+        "horizontalEdgeUniform": true,
+        "verticalEdgeUniform": true,
+        "pipelineExact": true,
+        "fullRGBAEqual": true,
+        "comparedPixels": 196608
+      },
+      "sha256": "6073ddf0a9338ecf8eca5542582573ea230f435800594d22a0ecc98071b9af3a"
+    },
+    {
+      "file": "ui_button_town_primary_pressed.png",
+      "path": "art/incoming/ui_button_town_primary_pressed.png",
+      "grid": [
+        48,
+        16
+      ],
+      "scale": 16,
+      "output": [
+        768,
+        256
+      ],
+      "colors": 8,
+      "palette": [
+        "#1c1725",
+        "#6e1418",
+        "#7a5418",
+        "#8f2028",
+        "#a8262b",
+        "#b8862a",
+        "#e4af49",
+        "#fff0b5"
+      ],
+      "slice": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "flatCenter": "#8f2028",
+      "checks": {
+        "binaryAlpha": true,
+        "palette": true,
+        "flatCenter": true,
+        "horizontalEdgeUniform": true,
+        "verticalEdgeUniform": true,
+        "pipelineExact": true,
+        "fullRGBAEqual": true,
+        "comparedPixels": 196608
+      },
+      "sha256": "e5c5905755e565be337dc3472b88e1f263f882d094689b06a485c06cc4992fd7"
+    },
+    {
+      "file": "ui_button_town_secondary.png",
+      "path": "art/incoming/ui_button_town_secondary.png",
+      "grid": [
+        48,
+        16
+      ],
+      "scale": 16,
+      "output": [
+        768,
+        256
+      ],
+      "colors": 9,
+      "palette": [
+        "#1c1725",
+        "#493023",
+        "#7a5418",
+        "#a77740",
+        "#b8862a",
+        "#f2e1c1",
+        "#ffd166",
+        "#fff0b5",
+        "#fff6e6"
+      ],
+      "slice": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "flatCenter": "#f2e1c1",
+      "checks": {
+        "binaryAlpha": true,
+        "palette": true,
+        "flatCenter": true,
+        "horizontalEdgeUniform": true,
+        "verticalEdgeUniform": true,
+        "pipelineExact": true,
+        "fullRGBAEqual": true,
+        "comparedPixels": 196608
+      },
+      "sha256": "39c4cbc04dda44f640024f813a2edb21e8041e1ff4d08084823827d322c6db55"
+    }
+  ],
+  "source": {
+    "path": "art/source/51-dialog-talk-window.mjs",
+    "sha256": "21b0a4083481f7cbfb0f3d663550ef241978b895d828c943d723feee1e6a2614"
+  },
+  "checkSummary": {
+    "files": 7,
+    "pipelinePass": 7,
+    "fullRGBAPass": 7,
+    "comparedPixels": 2113536
+  }
+}
