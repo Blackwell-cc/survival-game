@@ -58,7 +58,7 @@
 | N49 พื้นเมือง HD คมขึ้น 2 เท่า (35 PNG / 37 รายการ ครบ · แปลงเข้า public/assets ครบ · รอประกอบหมู่บ้านใหม่) | 35 | 2 | 35 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n49-town-ground.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N51 ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 · ใช้ในเกมแล้ว) | 16 | 1 | 16 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n51-hero-hd-sheets.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N50 ตึกและของตกแต่งหมู่บ้าน HD (ครบ 55/55 แปลงเข้า public/assets แล้ว · ยังไม่ใส่ในเมือง) | 55 | 2 | 55 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n50-village-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N52b เอฟเฟกต์ Mage รอบสอง: น้ำแข็งและร่ายครบ16/25 · รอเจ้าของดู · ชุดไฟกำลังทำ | 16 | 2 | 16 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) · [GIF](art-previews/n52-mage-vfx-frost.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N52b เอฟเฟกต์ Mage รอบสอง: น้ำแข็งและร่าย 16/25 เจ้าของผ่านแล้ว · แก้ 3 ไฟล์ (N52c) · ชุดไฟกำลังทำ | 16 | 2 | 16 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) · [GIF](art-previews/n52-mage-vfx-frost.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -1074,7 +1074,7 @@
 | [prop_town_market_rug.png](../art/incoming/prop_town_market_rug.png) | 120×80 | `75e630027c12` | พร้อมให้ Claude นำเข้า |
 | [prop_town_signpost.png](../art/incoming/prop_town_signpost.png) | 68×112 | `55f44b8d33ce` | พร้อมให้ Claude นำเข้า |
 
-### N52b — เอฟเฟกต์ Mage รอบสอง: น้ำแข็งและร่ายครบ16/25 · รอเจ้าของดู · ชุดไฟกำลังทำ
+### N52b — เอฟเฟกต์ Mage รอบสอง: น้ำแข็งและร่าย 16/25 เจ้าของผ่านแล้ว · แก้ 3 ไฟล์ (N52c) · ชุดไฟกำลังทำ
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n52-mage-vfx.md)
 
