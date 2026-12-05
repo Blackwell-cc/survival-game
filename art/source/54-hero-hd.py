@@ -67,6 +67,8 @@ manifest={'task':'N47','date':'2026-12-05','status':'pilot; owner approval pendi
 manifest.update(json.loads((R/'art/source/n47-anchors.json').read_text(encoding='utf-8')))
 manifest['rigSource']='art/source/n47-anchors.json'
 manifest['idleMageMethod']='First newly drawn showcase-based pose, with a controlled1px purple-cloth expansion for frame1; face, hat, staff, hands and soles fixed to avoid pose-guide texture flicker.'
+manifest['status']='pilot approved as reported in queue; Warrior run revision required in N51'
+manifest['approval']={'status':'approved-pilot-with-Warrior-run-revision','reportedBy':'Claude main queue','reportedAt':'2026-12-05 20:20','evidenceRevision':'251c5ce','evidenceFile':'coord/codex-queue.md','acceptedForN51':['warrior idle','mage idle','mage run'],'revisionRequired':'Warrior run: wider stride, clearer raised knees,1-2px body bob and stronger cape swing','showcaseImport':'Warrior showcase imported by Claude according to queue; no complete128px sheet integration asserted here'}
 (O/'n47-hero-hd-pilot.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 try:font=ImageFont.truetype('C:/Windows/Fonts/consola.ttf',14)
 except OSError:font=ImageFont.load_default()
