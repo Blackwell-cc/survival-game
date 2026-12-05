@@ -19,7 +19,7 @@
 | `fx_cast_orb_frost_8f.png` | 64×8 | 63 | light | 7 |
 | `fx_cast_orb_fire_8f.png` | 64×8 | 63 | light | 7 |
 | `fx_cast_burst_frost_12f.png` | 192×12 | 64 | light | 2 |
-| `fx_cast_burst_fire_12f.png` | 192×12 | 64 | light | 2 |
+| `fx_cast_burst_fire_12f.png` | 192×12 | 64 | normal + separate core glow | 2 |
 | `fx_frost_trail_8f.png` | 96×8 | 63 | light | 3 |
 | `fx_frost_halo_max_8f.png` | 256×8 | 63 | light | 3 |
 | `fx_frost_summon_12f.png` | 192×12 | 63 | light | 3 |
@@ -37,7 +37,7 @@ GIFแสดงโคจรจริง3/6/8+10ชิ้น วงนอกห�
 
 คิวเดิมเขียน30ไฟล์ แต่ตารางA2ระบุชื่อPNGจริง25 (frost/cast16 +fire9); Claudeแก้หัวคิวเป็น25ในea082ccแล้ว จึงจบข้อคลาดเคลื่อนโดยไม่สร้างเพิ่ม5เอง
 
-เรฟภายนอก6ภาพที่ระบุเปิดดูอ่านอย่างเดียวเพื่อจังหวะ/พลัง/คุณภาพ ไม่trace/copy/commit/ส่งเข้าimage_gen และไม่เปิดlategame-density. Provenance/sourcehash/prompt/layoutและnormalizationของแต่ละไฟล์อยู่JSON. ไม่อ้างintegration; เจ้าของผ่าน16พร้อมให้แก้3ไฟล์ตามN52c การแก้รอบนี้รอหัวหน้าตรวจ
+เรฟภายนอก6ภาพที่ระบุเปิดดูอ่านอย่างเดียวเพื่อจังหวะ/พลัง/คุณภาพ ไม่trace/copy/commit/ส่งเข้าimage_gen และไม่เปิดlategame-density. Provenance/sourcehash/prompt/layoutและnormalizationของแต่ละไฟล์อยู่JSON. ไม่อ้างintegration; เจ้าของผ่านfrost16พร้อมแก้ตามN52c halo+auraผ่านแล้ว เหลือfireburstR2ส่งหัวหน้าตรวจ
 
 หลักฐานชุดนี้: 2754048 nativeRGBApixels / GIF96framesที่50msเท่ากัน / 2960438bytes (<8MB)
 
@@ -45,6 +45,6 @@ GIFแสดงโคจรจริง3/6/8+10ชิ้น วงนอกห�
 
 ![ถอดGIFจริง: พุ่งชน แตก และแช่แข็ง2ตัว](n52-mage-vfx-frost-hits-decoded.png)
 
-## N52c
+## N52c FIRE R2
 
-แก้เฉพาะhalo/aura/fireburstตามowner approved-with-fixes ดู[ภาพเทียบทุกเฟรมและผลตรวจ](n52-mage-vfx-n52c.md) อีก13PNG byteเดิมและfire6เฟรมแรก fullRGBAเดิม ชุดไฟG4เก็บcheckpointไว้ยังไม่เผยแพร่
+[แก้หนึ่งไฟล์ตามreview49dd790](n52-mage-vfx-fire-r2.md): NORMALbody+separatecoreADD, ล้างwash4–6, เชื่อมarcแตก7, ถ่านไฟ2–4px9–12เคลื่อนออกและfade. first3RGBAและother15PNGเดิมเป๊ะ รวมhalo+auraที่ผ่านแล้ว. รอหัวหน้าตรวจการแก้เฉพาะไฟล์นี้ ชุดไฟG4ยังเก็บcheckpointไม่publish
