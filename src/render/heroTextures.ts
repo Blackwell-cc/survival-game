@@ -42,6 +42,12 @@ interface ClassCache {
   /** Worn gear can be drawn. On the HD sheets that needs the weapon-free base art. */
   dress: boolean;
   rig: ClassRig;
+  /**
+   * The class's own HD sheets (weapon, shield or hat drawn in) next to the HD base sheets above. They're shown
+   * while nothing worn changes the class's look, because the gear art is still the 1× art blown up ×2 and would
+   * put a blocky sword on the sharp body (owner, 2026-12-05). Null on 64 px sets and without HD base sheets.
+   */
+  own: { sheets: Record<Anim, SheetPixels>; maps: Record<Anim, PartMap> | null } | null;
 }
 
 /** Composed looks kept at most; the oldest is dropped (its Phaser textures stay registered). */
@@ -151,7 +157,18 @@ function classData(classId: ClassId): ClassCache {
           ANIMS.map((anim) => [anim, buildPartMap(classId, sheets[anim], shifts[anim] ?? findShifts(classId, sheets.idle, sheets[anim], cell), cell)]),
         ) as Record<Anim, PartMap>)
       : null;
-  cached = { cell, sheets, maps, base, paint, dress, rig };
+  const ownSheets =
+    base && cell > SHEET_FRAME && own.every((image) => image.height === cell)
+      ? (Object.fromEntries(ANIMS.map((anim, i) => [anim, readPixels(own[i])])) as Record<Anim, SheetPixels>)
+      : null;
+  const ownMaps =
+    ownSheets && paint
+      ? (Object.fromEntries(
+          ANIMS.map((anim) => [anim, buildPartMap(classId, ownSheets[anim], shifts[anim] ?? findShifts(classId, ownSheets.idle, ownSheets[anim], cell), cell)]),
+        ) as Record<Anim, PartMap>)
+      : null;
+  const ownHd = ownSheets ? { sheets: ownSheets, maps: ownMaps } : null;
+  cached = { cell, sheets, maps, base, paint, dress, rig, own: ownHd };
   classCache.set(classId, cached);
   return cached;
 }
@@ -175,10 +192,16 @@ function toCanvas(pixels: SheetPixels): HTMLCanvasElement {
   return canvas;
 }
 
+/** The class's own HD sheets when nothing worn changes its look (see ClassCache.own), else null. */
+function ownSheetsFor(data: ClassCache, gear: GearLook): ClassCache['own'] {
+  return data.own && Object.values(gear).every((part) => part === null) ? data.own : null;
+}
+
 /** Cache key of a composed look: looks or gear the class's sheets can't show don't make a new one. */
 function lookKey(classId: ClassId, look: Appearance, gear: GearLook): string {
   const data = classData(classId);
-  return `${classId}-${data.paint ? appearanceId(look) : 'own'}-${data.dress ? gearLookKey(gear) : 'own'}`;
+  const dressed = data.dress && !ownSheetsFor(data, gear);
+  return `${classId}-${data.paint ? appearanceId(look) : 'own'}-${dressed ? gearLookKey(gear) : 'own'}`;
 }
 
 /** The class's sheets drawn with a character's looks and worn gear (NO_GEAR_LOOK: the class's own gear). */
@@ -187,13 +210,14 @@ export function heroSheets(classId: ClassId, look: Appearance, gear: GearLook = 
   let sheets = lookCache.get(key);
   if (!sheets) {
     const data = classData(classId);
+    const own = ownSheetsFor(data, gear);
     sheets = Object.fromEntries(
       ANIMS.map((anim) => {
-        const map = data.maps?.[anim];
-        const source = data.sheets[anim];
+        const map = own ? own.maps?.[anim] : data.maps?.[anim];
+        const source = own ? own.sheets[anim] : data.sheets[anim];
         const painted = data.paint && map ? paintLook(classId, source, map, look, data.cell) : source;
         const dressed =
-          data.dress && map
+          !own && data.dress && map
             ? composeGear({ classId, anim, source, painted, map, gear, base: data.base, art: GEAR_ART, cell: data.cell, rig: data.rig })
             : painted;
         return [anim, toCanvas(dressed)];
