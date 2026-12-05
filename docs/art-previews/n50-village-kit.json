@@ -1,6 +1,6 @@
 {
   "task": "N50",
-  "created": 13,
+  "created": 19,
   "plannedCount": 55,
   "countNote": "Queue says approximately56; exact current prompt55B has55 named PNG. No unrequested extra asset added. Root confirmed55.",
   "sourcePlan": "art/source/n50-plan.json",
@@ -78,7 +78,7 @@
         }
       },
       "path": "art/incoming/prop_town_house_red.png",
-      "status": "root checked and published; canonical frozen before FrameB",
+      "status": "root checked/published before G3; SHA frozen",
       "sha256": "73aca3a3899fd96c999c45c636b8c2af3686eacabdd9de5794db1f490cd0c6e5",
       "colors": 44,
       "palette": [
@@ -247,6 +247,1297 @@
       "pipelineArgs": []
     },
     {
+      "key": "inn",
+      "file": "prop_town_inn.png",
+      "worldSize": [
+        220,
+        190
+      ],
+      "grid": [
+        440,
+        380
+      ],
+      "scale": 2,
+      "colorLimit": 48,
+      "pin": 16,
+      "group": "shops-plaza",
+      "description": "Wide warm inn, flower boxes, porch, hanging crescent moon picture sign. No tables baked in.",
+      "conceptWorldAnchor": [
+        1160,
+        1430
+      ],
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          220,
+          378
+        ],
+        "frontBaseRow": 378,
+        "doorCentre": [
+          199,
+          316
+        ],
+        "doorBase": [
+          199,
+          354
+        ],
+        "chimneyTop": [
+          105,
+          12
+        ],
+        "lanterns": [
+          [
+            234,
+            289
+          ]
+        ],
+        "windowLights": [
+          [
+            99,
+            148
+          ],
+          [
+            217,
+            155
+          ],
+          [
+            341,
+            148
+          ],
+          [
+            100,
+            288
+          ],
+          [
+            305,
+            288
+          ]
+        ],
+        "gatePassage": null,
+        "blockingFootprint": {
+          "x": 48,
+          "y": 343,
+          "width": 325,
+          "depth": 35,
+          "bottom": 378,
+          "anchor": [
+            220,
+            378
+          ]
+        },
+        "sourceLandmarks": {
+          "doorCentre": [
+            560,
+            935
+          ],
+          "doorBase": [
+            560,
+            1040
+          ],
+          "chimneyTop": [
+            300,
+            91
+          ],
+          "lanterns": [
+            [
+              657,
+              861
+            ]
+          ],
+          "windowLights": [
+            [
+              283,
+              470
+            ],
+            [
+              610,
+              488
+            ],
+            [
+              954,
+              470
+            ],
+            [
+              284,
+              857
+            ],
+            [
+              853,
+              857
+            ]
+          ],
+          "footprint": [
+            140,
+            1010,
+            1040,
+            1105
+          ]
+        },
+        "method": "Manual landmarks visually located on new own raster, transformed into fitted native grid; light/door points verified opaque body pixels",
+        "interaction": [
+          199,
+          378
+        ]
+      },
+      "path": "art/incoming/prop_town_inn.png",
+      "status": "created; root batch review",
+      "sha256": "8973959bb8dd4d2d4d3a154babeed8efad096ab630567223bf6eee1c121b775b",
+      "colors": 45,
+      "palette": [
+        "#572a29",
+        "#392925",
+        "#7d3328",
+        "#b87121",
+        "#e8cda8",
+        "#dcba92",
+        "#caa47c",
+        "#b28f6b",
+        "#9b3f2a",
+        "#f2ddbd",
+        "#f5edc9",
+        "#75502f",
+        "#916334",
+        "#fae69c",
+        "#d7aa60",
+        "#8b7059",
+        "#9c8b7a",
+        "#625650",
+        "#73656b",
+        "#817166",
+        "#4c4447",
+        "#cbb69f",
+        "#553b29",
+        "#744325",
+        "#c4934a",
+        "#b94e2d",
+        "#f0ac60",
+        "#ad7839",
+        "#b7a38d",
+        "#cf6032",
+        "#ec9149",
+        "#f5cb54",
+        "#df773b",
+        "#e7a52d",
+        "#dd7599",
+        "#ef9daf",
+        "#f3d4cc",
+        "#536733",
+        "#91a451",
+        "#71853c",
+        "#adba64",
+        "#deccb4",
+        "#bb527c",
+        "#384c32",
+        "#000000"
+      ],
+      "guide": "art/source/n50-g3-guides/inn-guide.png",
+      "guideSHA256": "e67d45feb5457231bd5be367360fe36f3ec358b83519b5dfb490288e1de9cde9",
+      "prompt": "Use case: stylized-concept. Generate a NEW ORIGINAL detached raster game asset for UP Class Online. Input reference images are our own approved N48 village and N50 red-house style/identity only. Never crop, trace, paste their pixels, or include the surrounding scene. Match the warm, detailed, crisp pixel-art-looking volumes of the red-house sprite: finely stepped roof tiles, cream plaster, warm dark timber beams, grey-beige stone masonry, tiny hard-edged material clusters and 4–5 shade steps per material. Original cute-but-cool all-ages fantasy town. Top-down three-quarter FRONT game view, slightly visible right wall, visible roof planes, horizontal front foundation base; no diamond isometric floor slab. Warm sunrise light upper-left. GENUINE TRANSPARENT BACKGROUND, isolated full object with margin, no lawn/grass/path/ground tile, no neighbour buildings, people, animals, sky or scenery. Thin local-dark-colour silhouette edges; no anti-aliasing, gradients, painterly blur, white sticker border. Pure black #000000 is reserved ONLY for a short cast FLOOR SHADOW down-right, never used inside the body, outlines, windows, door or crevices. Leave space toward right for that shadow, which stays inside canvas. Use dark warm brown/local material tones for body darks. Full roof and base fully visible. Ground/front base near bottom-centre, on penultimate native-grid row. No letters, numbers, words, scribbles, logo, watermark, frame, UI or real religious symbols. Any gold sun emblem must be a circle with exactly 8 SHORT rays. This is a source guide to normalize into native HD2x pixels; preserve the requested canvas aspect and proportions.\nSPECIFIC ASSET: PIN16 INN. Wide warm two-storey cream-plaster and dark-timber inn, red-orange terracotta gabled roof with central large front gable and two small dormers, grey-beige stone foundation and short integrated entrance steps. Cozy golden lit windows, long flower boxes with tiny pink/cream flowers, shallow covered porch, central wooden door, one warm lantern beside entrance, stone chimney without smoke. A hanging wooden sign bears ONLY a simple GOLD CRESCENT MOON picture. Compact table-world width220 versus height190; do NOT copy the overly wide concept inn. No outdoor tables/stools/chairs, barrels, standalone pots, crates or other separate row21 props baked in.\nNative final grid 440×380 for world 220×190 (HD2x), final export scale×2. Preserve 440:380 canvas aspect, full object in frame, approximately 90% canvas width and 91% height with clear upper/left margin and shadow room right. Max 48 colours in eventual native asset.",
+      "bodyBounds": [
+        13,
+        4,
+        415,
+        378
+      ],
+      "shadowMaskBounds": [
+        357,
+        344,
+        425,
+        377
+      ],
+      "visibleShadowBounds": [
+        357,
+        344,
+        425,
+        377
+      ],
+      "visibleBlackShadowPixels": 856,
+      "bodyBlackPixels": 0,
+      "finishing": {
+        "key": "inn",
+        "source": "art/source/n50-g3-guides/inn-guide.png",
+        "sourceSize": [
+          1346,
+          1169
+        ],
+        "sourceCrop": [
+          44,
+          70,
+          1188,
+          1109
+        ],
+        "sourceCleanup": {
+          "alphaThreshold": 180,
+          "mainBodyPixels": 899172,
+          "enclosedDarkCavities": 3276,
+          "sourceShadowPixels": 6471,
+          "discardedOtherComponents": true,
+          "lowAlphaMatteRemoved": true
+        },
+        "grid": [
+          440,
+          380
+        ],
+        "scale": 2,
+        "colorLimit": 48,
+        "bodyBounds": [
+          13,
+          4,
+          415,
+          378
+        ],
+        "visibleShadowBounds": [
+          357,
+          344,
+          425,
+          377
+        ],
+        "frontBase": 378,
+        "fit": {
+          "uniform": true,
+          "factor": 0.3605769230769231,
+          "placement": [
+            13,
+            4,
+            413,
+            375
+          ]
+        },
+        "method": "Accepted exact native candidate after own visual/shape/palette/black/anchor review; no regenerated or cropped concept pixels; exact integer expansion",
+        "provenance": {
+          "generation": "art/source/n50-g3-generation.json",
+          "nativeCandidate": "art/source/n50-g3-pixels/prop_town_inn.png",
+          "nativeSHA256": "ba214291de12558535433129f32c5f0542c78458135c9b87b5fb2cc16ed2f83e",
+          "guideSHA256": "e67d45feb5457231bd5be367360fe36f3ec358b83519b5dfb490288e1de9cde9",
+          "finisher": "art/source/n50-g3-finish.mjs",
+          "finisherSHA256": "aa203015cc6e3834cde44a3bff8141096b5b759cef14ffab2e744cd42118ac68"
+        },
+        "sha256": "8973959bb8dd4d2d4d3a154babeed8efad096ab630567223bf6eee1c121b775b"
+      },
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": []
+    },
+    {
+      "key": "potion_shop",
+      "file": "prop_town_potion_shop.png",
+      "worldSize": [
+        170,
+        180
+      ],
+      "grid": [
+        340,
+        360
+      ],
+      "scale": 3,
+      "colorLimit": 48,
+      "pin": 6,
+      "group": "shops-plaza",
+      "description": "Purple roof apothecary, bottle window, potion picture sign, herb pots. No separate garden baked in.",
+      "conceptWorldAnchor": [
+        550,
+        1160
+      ],
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          170,
+          358
+        ],
+        "frontBaseRow": 358,
+        "doorCentre": [
+          90,
+          292
+        ],
+        "doorBase": [
+          90,
+          338
+        ],
+        "chimneyTop": [
+          82,
+          28
+        ],
+        "lanterns": [
+          [
+            132,
+            252
+          ]
+        ],
+        "windowLights": [
+          [
+            161,
+            165
+          ]
+        ],
+        "gatePassage": null,
+        "blockingFootprint": {
+          "x": 42,
+          "y": 316,
+          "width": 252,
+          "depth": 41,
+          "bottom": 357,
+          "anchor": [
+            170,
+            358
+          ]
+        },
+        "sourceLandmarks": {
+          "doorCentre": [
+            334,
+            979
+          ],
+          "doorBase": [
+            334,
+            1130
+          ],
+          "chimneyTop": [
+            308,
+            113
+          ],
+          "lanterns": [
+            [
+              471,
+              850
+            ]
+          ],
+          "windowLights": [
+            [
+              565,
+              565
+            ]
+          ],
+          "footprint": [
+            175,
+            1060,
+            1000,
+            1190
+          ]
+        },
+        "method": "Manual landmarks visually located on new own raster, transformed into fitted native grid; light/door points verified opaque body pixels",
+        "interaction": [
+          90,
+          358
+        ]
+      },
+      "path": "art/incoming/prop_town_potion_shop.png",
+      "status": "created; root batch review",
+      "sha256": "9673c8e8525866de8631a5d20d80e3dbe0430106373497ea59cfdb9eadbd6767",
+      "colors": 48,
+      "palette": [
+        "#392925",
+        "#572a29",
+        "#75502f",
+        "#f2ddbd",
+        "#e8cda8",
+        "#ad7839",
+        "#8b7059",
+        "#dcba92",
+        "#caa47c",
+        "#f5edc9",
+        "#b7a38d",
+        "#b28f6b",
+        "#9c8b7a",
+        "#73656b",
+        "#744325",
+        "#553b29",
+        "#d7aa60",
+        "#625650",
+        "#fae69c",
+        "#817166",
+        "#4c4447",
+        "#cbb69f",
+        "#916334",
+        "#452d4e",
+        "#f5cb54",
+        "#bb527c",
+        "#dd7599",
+        "#ef9daf",
+        "#7f417c",
+        "#9a519b",
+        "#62355f",
+        "#f3d4cc",
+        "#c4934a",
+        "#b36ab2",
+        "#b87121",
+        "#ca86c4",
+        "#e7a52d",
+        "#deccb4",
+        "#427e93",
+        "#69a5bb",
+        "#8fc9d5",
+        "#285766",
+        "#91a451",
+        "#384c32",
+        "#536733",
+        "#71853c",
+        "#adba64",
+        "#000000"
+      ],
+      "guide": "art/source/n50-g3-guides/potion_shop-guide.png",
+      "guideSHA256": "32fcc23953ab313d2c7cacd581a3ee6e99e85e992e0ee48a64778e16239e5d71",
+      "prompt": "Use case: stylized-concept. Generate a NEW ORIGINAL detached raster game asset for UP Class Online. Input reference images are our own approved N48 village and N50 red-house style/identity only. Never crop, trace, paste their pixels, or include the surrounding scene. Match the warm, detailed, crisp pixel-art-looking volumes of the red-house sprite: finely stepped roof tiles, cream plaster, warm dark timber beams, grey-beige stone masonry, tiny hard-edged material clusters and 4–5 shade steps per material. Original cute-but-cool all-ages fantasy town. Top-down three-quarter FRONT game view, slightly visible right wall, visible roof planes, horizontal front foundation base; no diamond isometric floor slab. Warm sunrise light upper-left. GENUINE TRANSPARENT BACKGROUND, isolated full object with margin, no lawn/grass/path/ground tile, no neighbour buildings, people, animals, sky or scenery. Thin local-dark-colour silhouette edges; no anti-aliasing, gradients, painterly blur, white sticker border. Pure black #000000 is reserved ONLY for a short cast FLOOR SHADOW down-right, never used inside the body, outlines, windows, door or crevices. Leave space toward right for that shadow, which stays inside canvas. Use dark warm brown/local material tones for body darks. Full roof and base fully visible. Ground/front base near bottom-centre, on penultimate native-grid row. No letters, numbers, words, scribbles, logo, watermark, frame, UI or real religious symbols. Any gold sun emblem must be a circle with exactly 8 SHORT rays. This is a source guide to normalize into native HD2x pixels; preserve the requested canvas aspect and proportions.\nSPECIFIC ASSET: PIN06 POTION SHOP / APOTHECARY. Compact cream-plaster and timber building under a PURPLE tiled gabled roof, grey-beige stone foundation, wooden entrance door, bottle-filled display window, an attached hanging sign with a single pink potion bottle picture, small attached herb pots close against wall. Warm tiny lantern by entrance. A modest shop in the same family as red cottage, not a fantasy castle. NO herb garden bed, no outdoor work table, no standalone garden, barrels/crates, neighbouring props, or smoke.\nNative final grid 340×360 for world 170×180 (HD2x), final export scale×3. Preserve 340:360 canvas aspect, full object in frame, approximately 90% canvas width and 91% height with clear upper/left margin and shadow room right. Max 48 colours in eventual native asset.",
+      "bodyBounds": [
+        7,
+        17,
+        332,
+        358
+      ],
+      "shadowMaskBounds": [
+        266,
+        307,
+        331,
+        357
+      ],
+      "visibleShadowBounds": [
+        266,
+        307,
+        331,
+        357
+      ],
+      "visibleBlackShadowPixels": 848,
+      "bodyBlackPixels": 0,
+      "finishing": {
+        "key": "potion_shop",
+        "source": "art/source/n50-g3-guides/potion_shop-guide.png",
+        "sourceSize": [
+          1218,
+          1292
+        ],
+        "sourceCrop": [
+          61,
+          78,
+          1130,
+          1200
+        ],
+        "sourceCleanup": {
+          "alphaThreshold": 180,
+          "mainBodyPixels": 896648,
+          "enclosedDarkCavities": 16638,
+          "sourceShadowPixels": 9077,
+          "discardedOtherComponents": true,
+          "lowAlphaMatteRemoved": true
+        },
+        "grid": [
+          340,
+          360
+        ],
+        "scale": 3,
+        "colorLimit": 48,
+        "bodyBounds": [
+          7,
+          17,
+          332,
+          358
+        ],
+        "visibleShadowBounds": [
+          266,
+          307,
+          331,
+          357
+        ],
+        "frontBase": 358,
+        "fit": {
+          "uniform": true,
+          "factor": 0.30467289719626167,
+          "placement": [
+            7,
+            17,
+            326,
+            342
+          ]
+        },
+        "method": "Accepted exact native candidate after own visual/shape/palette/black/anchor review; no regenerated or cropped concept pixels; exact integer expansion",
+        "provenance": {
+          "generation": "art/source/n50-g3-generation.json",
+          "nativeCandidate": "art/source/n50-g3-pixels/prop_town_potion_shop.png",
+          "nativeSHA256": "30e7f281019ec802586dbb5c88572c6176b929f91b6173d1e2040de5e050c2af",
+          "guideSHA256": "32fcc23953ab313d2c7cacd581a3ee6e99e85e992e0ee48a64778e16239e5d71",
+          "finisher": "art/source/n50-g3-finish.mjs",
+          "finisherSHA256": "aa203015cc6e3834cde44a3bff8141096b5b759cef14ffab2e744cd42118ac68"
+        },
+        "sha256": "9673c8e8525866de8631a5d20d80e3dbe0430106373497ea59cfdb9eadbd6767"
+      },
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": []
+    },
+    {
+      "key": "smithy",
+      "file": "prop_town_smithy.png",
+      "worldSize": [
+        220,
+        180
+      ],
+      "grid": [
+        440,
+        360
+      ],
+      "scale": 2,
+      "colorLimit": 48,
+      "pin": 5,
+      "group": "shops-plaza",
+      "description": "Stone/timber smithy, terracotta roof, glowing forge, anvil picture sign and big chimney.",
+      "conceptWorldAnchor": [
+        570,
+        900
+      ],
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          220,
+          358
+        ],
+        "frontBaseRow": 358,
+        "doorCentre": [
+          151,
+          302
+        ],
+        "doorBase": [
+          151,
+          349
+        ],
+        "chimneyTop": [
+          104,
+          26
+        ],
+        "lanterns": [
+          [
+            188,
+            266
+          ]
+        ],
+        "windowLights": [
+          [
+            82,
+            266
+          ]
+        ],
+        "gatePassage": null,
+        "blockingFootprint": {
+          "x": 36,
+          "y": 327,
+          "width": 360,
+          "depth": 33,
+          "bottom": 360,
+          "anchor": [
+            220,
+            358
+          ]
+        },
+        "sourceLandmarks": {
+          "doorCentre": [
+            478,
+            895
+          ],
+          "doorBase": [
+            478,
+            1030
+          ],
+          "chimneyTop": [
+            343,
+            102
+          ],
+          "lanterns": [
+            [
+              584,
+              793
+            ]
+          ],
+          "windowLights": [
+            [
+              280,
+              792
+            ]
+          ],
+          "forgeLight": [
+            780,
+            855
+          ],
+          "footprint": [
+            147,
+            967,
+            1180,
+            1060
+          ]
+        },
+        "method": "Manual landmarks visually located on new own raster, transformed into fitted native grid; light/door points verified opaque body pixels",
+        "forgeLight": [
+          256,
+          288
+        ],
+        "interaction": [
+          151,
+          358
+        ]
+      },
+      "path": "art/incoming/prop_town_smithy.png",
+      "status": "created; root batch review",
+      "sha256": "2921e6174d696ac62a2cc695eaefaae03c51691bcb62f47ad614568c718d2b9e",
+      "colors": 45,
+      "palette": [
+        "#572a29",
+        "#7d3328",
+        "#392925",
+        "#9b3f2a",
+        "#caa47c",
+        "#b28f6b",
+        "#e8cda8",
+        "#f5edc9",
+        "#fae69c",
+        "#f2ddbd",
+        "#dcba92",
+        "#916334",
+        "#c4934a",
+        "#f5cb54",
+        "#744325",
+        "#f0ac60",
+        "#553b29",
+        "#b94e2d",
+        "#d7aa60",
+        "#9c8b7a",
+        "#cf6032",
+        "#ad7839",
+        "#75502f",
+        "#625650",
+        "#73656b",
+        "#b87121",
+        "#8b7059",
+        "#817166",
+        "#4c4447",
+        "#ec9149",
+        "#df773b",
+        "#b7a38d",
+        "#e7a52d",
+        "#f3d4cc",
+        "#cbb69f",
+        "#deccb4",
+        "#dd7599",
+        "#bb527c",
+        "#ef9daf",
+        "#71853c",
+        "#91a451",
+        "#384c32",
+        "#536733",
+        "#adba64",
+        "#000000"
+      ],
+      "guide": "art/source/n50-g3-guides/smithy-guide.png",
+      "guideSHA256": "780670d0e91e4e33d266dfd966325a1b80ab086135dc87f4a39eb610e53a6aa7",
+      "prompt": "Use case: stylized-concept. Generate a NEW ORIGINAL detached raster game asset for UP Class Online. Input reference images are our own approved N48 village and N50 red-house style/identity only. Never crop, trace, paste their pixels, or include the surrounding scene. Match the warm, detailed, crisp pixel-art-looking volumes of the red-house sprite: finely stepped roof tiles, cream plaster, warm dark timber beams, grey-beige stone masonry, tiny hard-edged material clusters and 4–5 shade steps per material. Original cute-but-cool all-ages fantasy town. Top-down three-quarter FRONT game view, slightly visible right wall, visible roof planes, horizontal front foundation base; no diamond isometric floor slab. Warm sunrise light upper-left. GENUINE TRANSPARENT BACKGROUND, isolated full object with margin, no lawn/grass/path/ground tile, no neighbour buildings, people, animals, sky or scenery. Thin local-dark-colour silhouette edges; no anti-aliasing, gradients, painterly blur, white sticker border. Pure black #000000 is reserved ONLY for a short cast FLOOR SHADOW down-right, never used inside the body, outlines, windows, door or crevices. Leave space toward right for that shadow, which stays inside canvas. Use dark warm brown/local material tones for body darks. Full roof and base fully visible. Ground/front base near bottom-centre, on penultimate native-grid row. No letters, numbers, words, scribbles, logo, watermark, frame, UI or real religious symbols. Any gold sun emblem must be a circle with exactly 8 SHORT rays. This is a source guide to normalize into native HD2x pixels; preserve the requested canvas aspect and proportions.\nSPECIFIC ASSET: PIN05 SMITHY. Broad compact stone-and-dark-timber smithy with red-orange terracotta gabled roof, prominent large grey-beige stone chimney WITHOUT smoke, cream plaster accents, open glowing forge integrated into the front building bay, visible orange fire and golden coals, an attached hanging wood sign with an ANVIL picture. Forge fire opening uses dark charcoal-brown, never black. Working doorway and small warm window. No detached outdoor anvil, racks, weapons, crates, barrels, person, sparks in environment or standalone row21 props.\nNative final grid 440×360 for world 220×180 (HD2x), final export scale×2. Preserve 440:360 canvas aspect, full object in frame, approximately 90% canvas width and 91% height with clear upper/left margin and shadow room right. Max 48 colours in eventual native asset.",
+      "bodyBounds": [
+        7,
+        14,
+        418,
+        358
+      ],
+      "shadowMaskBounds": [
+        369,
+        306,
+        432,
+        357
+      ],
+      "visibleShadowBounds": [
+        369,
+        306,
+        432,
+        357
+      ],
+      "visibleBlackShadowPixels": 982,
+      "bodyBlackPixels": 0,
+      "finishing": {
+        "key": "smithy",
+        "source": "art/source/n50-g3-guides/smithy-guide.png",
+        "sourceSize": [
+          1386,
+          1135
+        ],
+        "sourceCrop": [
+          63,
+          68,
+          1287,
+          1059
+        ],
+        "sourceCleanup": {
+          "alphaThreshold": 180,
+          "mainBodyPixels": 885777,
+          "enclosedDarkCavities": 16504,
+          "sourceShadowPixels": 8151,
+          "discardedOtherComponents": true,
+          "lowAlphaMatteRemoved": true
+        },
+        "grid": [
+          440,
+          360
+        ],
+        "scale": 2,
+        "colorLimit": 48,
+        "bodyBounds": [
+          7,
+          14,
+          418,
+          358
+        ],
+        "visibleShadowBounds": [
+          369,
+          306,
+          432,
+          357
+        ],
+        "frontBase": 358,
+        "fit": {
+          "uniform": true,
+          "factor": 0.34775510204081633,
+          "placement": [
+            7,
+            14,
+            426,
+            345
+          ]
+        },
+        "method": "Accepted exact native candidate after own visual/shape/palette/black/anchor review; no regenerated or cropped concept pixels; exact integer expansion",
+        "provenance": {
+          "generation": "art/source/n50-g3-generation.json",
+          "nativeCandidate": "art/source/n50-g3-pixels/prop_town_smithy.png",
+          "nativeSHA256": "dc7b58dee27d6be33b1005ec4da822175ab3c91038b02b7ea2b31661c66bcf9f",
+          "guideSHA256": "780670d0e91e4e33d266dfd966325a1b80ab086135dc87f4a39eb610e53a6aa7",
+          "finisher": "art/source/n50-g3-finish.mjs",
+          "finisherSHA256": "aa203015cc6e3834cde44a3bff8141096b5b759cef14ffab2e744cd42118ac68"
+        },
+        "sha256": "2921e6174d696ac62a2cc695eaefaae03c51691bcb62f47ad614568c718d2b9e"
+      },
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": []
+    },
+    {
+      "key": "class_hall",
+      "file": "prop_town_class_hall.png",
+      "worldSize": [
+        280,
+        230
+      ],
+      "grid": [
+        560,
+        460
+      ],
+      "scale": 2,
+      "colorLimit": 48,
+      "pin": 3,
+      "group": "shops-plaza",
+      "description": "Grand blue-roof class hall, sun window and2sun banners. No yard props baked in.",
+      "conceptWorldAnchor": [
+        600,
+        550
+      ],
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          280,
+          458
+        ],
+        "frontBaseRow": 458,
+        "doorCentre": [
+          263,
+          383
+        ],
+        "doorBase": [
+          263,
+          432
+        ],
+        "chimneyTop": [
+          157,
+          54
+        ],
+        "lanterns": [
+          [
+            197,
+            350
+          ],
+          [
+            330,
+            350
+          ]
+        ],
+        "windowLights": [
+          [
+            265,
+            191
+          ],
+          [
+            237,
+            254
+          ],
+          [
+            301,
+            254
+          ],
+          [
+            95,
+            286
+          ],
+          [
+            439,
+            286
+          ],
+          [
+            96,
+            375
+          ],
+          [
+            437,
+            375
+          ]
+        ],
+        "gatePassage": null,
+        "blockingFootprint": {
+          "x": 46,
+          "y": 416,
+          "width": 470,
+          "depth": 39,
+          "bottom": 455,
+          "anchor": [
+            280,
+            458
+          ]
+        },
+        "sourceLandmarks": {
+          "doorCentre": [
+            639,
+            921
+          ],
+          "doorBase": [
+            639,
+            1040
+          ],
+          "chimneyTop": [
+            380,
+            121
+          ],
+          "lanterns": [
+            [
+              479,
+              839
+            ],
+            [
+              800,
+              839
+            ]
+          ],
+          "windowLights": [
+            [
+              642,
+              455
+            ],
+            [
+              574,
+              606
+            ],
+            [
+              730,
+              606
+            ],
+            [
+              231,
+              685
+            ],
+            [
+              1066,
+              685
+            ],
+            [
+              233,
+              900
+            ],
+            [
+              1060,
+              900
+            ]
+          ],
+          "footprint": [
+            112,
+            1000,
+            1250,
+            1092
+          ]
+        },
+        "method": "Manual landmarks visually located on new own raster, transformed into fitted native grid; light/door points verified opaque body pixels",
+        "interaction": [
+          263,
+          458
+        ]
+      },
+      "path": "art/incoming/prop_town_class_hall.png",
+      "status": "created; root batch review",
+      "sha256": "2b0813778b71bbd2be3e29d0ca9c39207a271e2d2c9d4e7d0a7186a4656e0036",
+      "colors": 45,
+      "palette": [
+        "#572a29",
+        "#392925",
+        "#625650",
+        "#73656b",
+        "#553b29",
+        "#744325",
+        "#b7a38d",
+        "#e8cda8",
+        "#cbb69f",
+        "#9bb0ce",
+        "#7893bf",
+        "#4c6393",
+        "#4c4447",
+        "#75502f",
+        "#9c8b7a",
+        "#caa47c",
+        "#dcba92",
+        "#617cb0",
+        "#3b4f79",
+        "#b28f6b",
+        "#deccb4",
+        "#ad7839",
+        "#fae69c",
+        "#d7aa60",
+        "#f5cb54",
+        "#293650",
+        "#f5edc9",
+        "#f2ddbd",
+        "#c5d1db",
+        "#8b7059",
+        "#817166",
+        "#b87121",
+        "#c4934a",
+        "#916334",
+        "#f3d4cc",
+        "#e7a52d",
+        "#bb527c",
+        "#ef9daf",
+        "#dd7599",
+        "#71853c",
+        "#adba64",
+        "#91a451",
+        "#536733",
+        "#384c32",
+        "#000000"
+      ],
+      "guide": "art/source/n50-g3-guides/class_hall-guide.png",
+      "guideSHA256": "b3496b78467dafd599ef7471692ba3615738d4565267ebc4b29918fa1cf053ca",
+      "prompt": "Use case: stylized-concept. Generate a NEW ORIGINAL detached raster game asset for UP Class Online. Input reference images are our own approved N48 village and N50 red-house style/identity only. Never crop, trace, paste their pixels, or include the surrounding scene. Match the warm, detailed, crisp pixel-art-looking volumes of the red-house sprite: finely stepped roof tiles, cream plaster, warm dark timber beams, grey-beige stone masonry, tiny hard-edged material clusters and 4–5 shade steps per material. Original cute-but-cool all-ages fantasy town. Top-down three-quarter FRONT game view, slightly visible right wall, visible roof planes, horizontal front foundation base; no diamond isometric floor slab. Warm sunrise light upper-left. GENUINE TRANSPARENT BACKGROUND, isolated full object with margin, no lawn/grass/path/ground tile, no neighbour buildings, people, animals, sky or scenery. Thin local-dark-colour silhouette edges; no anti-aliasing, gradients, painterly blur, white sticker border. Pure black #000000 is reserved ONLY for a short cast FLOOR SHADOW down-right, never used inside the body, outlines, windows, door or crevices. Leave space toward right for that shadow, which stays inside canvas. Use dark warm brown/local material tones for body darks. Full roof and base fully visible. Ground/front base near bottom-centre, on penultimate native-grid row. No letters, numbers, words, scribbles, logo, watermark, frame, UI or real religious symbols. Any gold sun emblem must be a circle with exactly 8 SHORT rays. This is a source guide to normalize into native HD2x pixels; preserve the requested canvas aspect and proportions.\nSPECIFIC ASSET: PIN03 CLASS TRAINING HALL, the grandest town building. Wide symmetrical cream-plaster/dark-timber hall with a central tall gable and two lower wings, BLUE slate tiled roofs, grey-beige masonry bases, central broad double wooden entrance with a few integrated entrance steps. One upper golden SUN WINDOW: round disc with exactly eight short rays; two attached BLUE cloth banners at entrance flank, each with the same golden circle-and-eight-short-rays sun. Warm window lights and two small entrance lanterns, flower boxes attached to windows. Secular original training guild architecture, no cross/spire/religious imagery. NO sand training yard, dummies, weapon racks, outdoor anvil, fences or other props.\nNative final grid 560×460 for world 280×230 (HD2x), final export scale×2. Preserve 560:460 canvas aspect, full object in frame, approximately 90% canvas width and 91% height with clear upper/left margin and shadow room right. Max 48 colours in eventual native asset.",
+      "bodyBounds": [
+        7,
+        27,
+        542,
+        458
+      ],
+      "shadowMaskBounds": [
+        504,
+        419,
+        552,
+        449
+      ],
+      "visibleShadowBounds": [
+        504,
+        419,
+        552,
+        449
+      ],
+      "visibleBlackShadowPixels": 539,
+      "bodyBlackPixels": 0,
+      "finishing": {
+        "key": "class_hall",
+        "source": "art/source/n50-g3-guides/class_hall-guide.png",
+        "sourceSize": [
+          1383,
+          1137
+        ],
+        "sourceCrop": [
+          17,
+          56,
+          1341,
+          1103
+        ],
+        "sourceCleanup": {
+          "alphaThreshold": 180,
+          "mainBodyPixels": 923559,
+          "enclosedDarkCavities": 27377,
+          "sourceShadowPixels": 2825,
+          "discardedOtherComponents": true,
+          "lowAlphaMatteRemoved": true
+        },
+        "grid": [
+          560,
+          460
+        ],
+        "scale": 2,
+        "colorLimit": 48,
+        "bodyBounds": [
+          7,
+          27,
+          542,
+          458
+        ],
+        "visibleShadowBounds": [
+          504,
+          419,
+          552,
+          449
+        ],
+        "frontBase": 458,
+        "fit": {
+          "uniform": true,
+          "factor": 0.4120754716981132,
+          "placement": [
+            7,
+            27,
+            546,
+            432
+          ]
+        },
+        "method": "Accepted exact native candidate after own visual/shape/palette/black/anchor review; no regenerated or cropped concept pixels; exact integer expansion",
+        "provenance": {
+          "generation": "art/source/n50-g3-generation.json",
+          "nativeCandidate": "art/source/n50-g3-pixels/prop_town_class_hall.png",
+          "nativeSHA256": "afea968f8d98c047df6f96f960718934fe597a91618d285ee211a406b8d83915",
+          "guideSHA256": "b3496b78467dafd599ef7471692ba3615738d4565267ebc4b29918fa1cf053ca",
+          "finisher": "art/source/n50-g3-finish.mjs",
+          "finisherSHA256": "aa203015cc6e3834cde44a3bff8141096b5b759cef14ffab2e744cd42118ac68"
+        },
+        "sha256": "2b0813778b71bbd2be3e29d0ca9c39207a271e2d2c9d4e7d0a7186a4656e0036"
+      },
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": []
+    },
+    {
+      "key": "guild_house",
+      "file": "prop_town_guild_house.png",
+      "worldSize": [
+        200,
+        190
+      ],
+      "grid": [
+        400,
+        380
+      ],
+      "scale": 3,
+      "colorLimit": 48,
+      "pin": 4,
+      "group": "shops-plaza",
+      "description": "Red-orange roof locked guild house, closed shutters, padlock and blank cream cloth.",
+      "conceptWorldAnchor": [
+        1630,
+        520
+      ],
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          200,
+          378
+        ],
+        "frontBaseRow": 378,
+        "doorCentre": [
+          186,
+          314
+        ],
+        "doorBase": [
+          186,
+          356
+        ],
+        "chimneyTop": [
+          98,
+          47
+        ],
+        "lanterns": [
+          [
+            130,
+            289
+          ],
+          [
+            238,
+            289
+          ]
+        ],
+        "windowLights": [],
+        "gatePassage": null,
+        "blockingFootprint": {
+          "x": 33,
+          "y": 350,
+          "width": 317,
+          "depth": 27,
+          "bottom": 377,
+          "anchor": [
+            200,
+            378
+          ]
+        },
+        "sourceLandmarks": {
+          "doorCentre": [
+            584,
+            950
+          ],
+          "doorBase": [
+            584,
+            1080
+          ],
+          "chimneyTop": [
+            312,
+            121
+          ],
+          "lanterns": [
+            [
+              411,
+              871
+            ],
+            [
+              746,
+              871
+            ]
+          ],
+          "windowLights": [],
+          "footprint": [
+            110,
+            1060,
+            1090,
+            1142
+          ]
+        },
+        "method": "Manual landmarks visually located on new own raster, transformed into fitted native grid; light/door points verified opaque body pixels",
+        "interaction": [
+          186,
+          378
+        ]
+      },
+      "path": "art/incoming/prop_town_guild_house.png",
+      "status": "created; root batch review",
+      "sha256": "44540890b44abce042626053b6dd404e61e3c39880d1ae6be631c41447264edb",
+      "colors": 44,
+      "palette": [
+        "#392925",
+        "#572a29",
+        "#7d3328",
+        "#caa47c",
+        "#dcba92",
+        "#ad7839",
+        "#744325",
+        "#b28f6b",
+        "#e8cda8",
+        "#f2ddbd",
+        "#f5edc9",
+        "#cbb69f",
+        "#9c8b7a",
+        "#8b7059",
+        "#73656b",
+        "#817166",
+        "#625650",
+        "#75502f",
+        "#fae69c",
+        "#4c4447",
+        "#553b29",
+        "#b7a38d",
+        "#916334",
+        "#d7aa60",
+        "#b94e2d",
+        "#df773b",
+        "#cf6032",
+        "#9b3f2a",
+        "#f0ac60",
+        "#f5cb54",
+        "#ec9149",
+        "#e7a52d",
+        "#c4934a",
+        "#b87121",
+        "#deccb4",
+        "#dd7599",
+        "#f3d4cc",
+        "#ef9daf",
+        "#bb527c",
+        "#536733",
+        "#71853c",
+        "#91a451",
+        "#384c32",
+        "#000000"
+      ],
+      "guide": "art/source/n50-g3-guides/guild_house-guide.png",
+      "guideSHA256": "591f6a010f93c5db443339a67b84156a1ee1f0dd14c0752d2cdf87a9c1a50a49",
+      "prompt": "Use case: stylized-concept. Generate a NEW ORIGINAL detached raster game asset for UP Class Online. Input reference images are our own approved N48 village and N50 red-house style/identity only. Never crop, trace, paste their pixels, or include the surrounding scene. Match the warm, detailed, crisp pixel-art-looking volumes of the red-house sprite: finely stepped roof tiles, cream plaster, warm dark timber beams, grey-beige stone masonry, tiny hard-edged material clusters and 4–5 shade steps per material. Original cute-but-cool all-ages fantasy town. Top-down three-quarter FRONT game view, slightly visible right wall, visible roof planes, horizontal front foundation base; no diamond isometric floor slab. Warm sunrise light upper-left. GENUINE TRANSPARENT BACKGROUND, isolated full object with margin, no lawn/grass/path/ground tile, no neighbour buildings, people, animals, sky or scenery. Thin local-dark-colour silhouette edges; no anti-aliasing, gradients, painterly blur, white sticker border. Pure black #000000 is reserved ONLY for a short cast FLOOR SHADOW down-right, never used inside the body, outlines, windows, door or crevices. Leave space toward right for that shadow, which stays inside canvas. Use dark warm brown/local material tones for body darks. Full roof and base fully visible. Ground/front base near bottom-centre, on penultimate native-grid row. No letters, numbers, words, scribbles, logo, watermark, frame, UI or real religious symbols. Any gold sun emblem must be a circle with exactly 8 SHORT rays. This is a source guide to normalize into native HD2x pixels; preserve the requested canvas aspect and proportions.\nSPECIFIC ASSET: PIN04 LOCKED PLAYER GUILD HOUSE. Cream-plaster/dark-timber building with broad red-orange terracotta roof, central gable plus two little dormers, grey-beige stone foundation and short integrated entrance steps. ALL window shutters CLOSED, double wooden doors CLOSED with prominent brass PADLOCK and a locking bar. Completely BLANK CREAM cloth banner hanging above entrance (no emblem, no writing, no markings). Two small warm entrance lanterns, flowerboxes beneath closed shutters allowed. Clearly unavailable/locked. No open or glowing windows, no barrels/crates or separate outdoor props.\nNative final grid 400×380 for world 200×190 (HD2x), final export scale×3. Preserve 400:380 canvas aspect, full object in frame, approximately 90% canvas width and 91% height with clear upper/left margin and shadow room right. Max 48 colours in eventual native asset.",
+      "bodyBounds": [
+        7,
+        38,
+        389,
+        378
+      ],
+      "shadowMaskBounds": [
+        342,
+        335,
+        392,
+        375
+      ],
+      "visibleShadowBounds": [
+        342,
+        335,
+        392,
+        375
+      ],
+      "visibleBlackShadowPixels": 619,
+      "bodyBlackPixels": 0,
+      "finishing": {
+        "key": "guild_house",
+        "source": "art/source/n50-g3-guides/guild_house-guide.png",
+        "sourceSize": [
+          1287,
+          1222
+        ],
+        "sourceCrop": [
+          30,
+          93,
+          1226,
+          1151
+        ],
+        "sourceCleanup": {
+          "alphaThreshold": 180,
+          "mainBodyPixels": 961667,
+          "enclosedDarkCavities": 16052,
+          "sourceShadowPixels": 5855,
+          "discardedOtherComponents": true,
+          "lowAlphaMatteRemoved": true
+        },
+        "grid": [
+          400,
+          380
+        ],
+        "scale": 3,
+        "colorLimit": 48,
+        "bodyBounds": [
+          7,
+          38,
+          389,
+          378
+        ],
+        "visibleShadowBounds": [
+          342,
+          335,
+          392,
+          375
+        ],
+        "frontBase": 378,
+        "fit": {
+          "uniform": true,
+          "factor": 0.32247284878863824,
+          "placement": [
+            7,
+            38,
+            386,
+            341
+          ]
+        },
+        "method": "Accepted exact native candidate after own visual/shape/palette/black/anchor review; no regenerated or cropped concept pixels; exact integer expansion",
+        "provenance": {
+          "generation": "art/source/n50-g3-generation.json",
+          "nativeCandidate": "art/source/n50-g3-pixels/prop_town_guild_house.png",
+          "nativeSHA256": "28e6a00fad53e77f760b8d17030775c59b177d814c319d5e309fba44370aa997",
+          "guideSHA256": "591f6a010f93c5db443339a67b84156a1ee1f0dd14c0752d2cdf87a9c1a50a49",
+          "finisher": "art/source/n50-g3-finish.mjs",
+          "finisherSHA256": "aa203015cc6e3834cde44a3bff8141096b5b759cef14ffab2e744cd42118ac68"
+        },
+        "sha256": "44540890b44abce042626053b6dd404e61e3c39880d1ae6be631c41447264edb"
+      },
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": []
+    },
+    {
       "key": "bell_tower",
       "file": "prop_town_bell_tower.png",
       "worldSize": [
@@ -328,7 +1619,7 @@
         }
       },
       "path": "art/incoming/prop_town_bell_tower.png",
-      "status": "root checked and published; canonical frozen before FrameB",
+      "status": "root checked/published before G3; SHA frozen",
       "sha256": "2fbd0e0187f690a190d2ba5fb89e787a9cd9bbbf1eb1e725cd44c7ab7bbf8205",
       "colors": 41,
       "palette": [
@@ -557,7 +1848,7 @@
       },
       "requiredPassageWidth": 208,
       "path": "art/incoming/prop_town_gate_north.png",
-      "status": "root checked and published; canonical frozen before FrameB",
+      "status": "root checked/published before G3; SHA frozen",
       "sha256": "99be4a29c6847f23ea5734ccc2e1cf600112f9bb87d624cc5eb20986161e2971",
       "colors": 37,
       "palette": [
@@ -801,7 +2092,7 @@
       },
       "requiredPassageWidth": 208,
       "path": "art/incoming/prop_town_gate_south.png",
-      "status": "root checked and published; canonical frozen before FrameB",
+      "status": "root checked/published before G3; SHA frozen",
       "sha256": "dd7a6d0e547ebdcf70299beabb2cf3b9e1f8af9de6ca843a13eea726865a418f",
       "colors": 36,
       "palette": [
@@ -990,7 +2281,7 @@
       },
       "wrap": "LR",
       "path": "art/incoming/prop_town_wall_h.png",
-      "status": "root checked and published; canonical frozen before FrameB",
+      "status": "root checked/published before G3; SHA frozen",
       "sha256": "eddcce702bf18dc70ef84a095b511863391c13abbc7738dc4941376f10c0da2c",
       "colors": 17,
       "palette": [
@@ -1140,7 +2431,7 @@
       },
       "wrap": "TB",
       "path": "art/incoming/prop_town_wall_v.png",
-      "status": "root checked and published; canonical frozen before FrameB",
+      "status": "root checked/published before G3; SHA frozen",
       "sha256": "adae9c9c46049266dc6c1b94de4bf009eb8e50b4d0aa8476415952022cce00ad",
       "colors": 17,
       "palette": [
@@ -1284,7 +2575,7 @@
         }
       },
       "path": "art/incoming/prop_town_wall_corner.png",
-      "status": "root checked and published; canonical frozen before FrameB",
+      "status": "root checked/published before G3; SHA frozen",
       "sha256": "d47906050eb30e9af41d3595370fc6a21443c01857aa7a584302832c9a8e7b31",
       "colors": 37,
       "palette": [
@@ -1480,7 +2771,7 @@
       },
       "wrap": "LR",
       "path": "art/incoming/prop_town_wall_water.png",
-      "status": "created; root batch review",
+      "status": "root checked/published before G3; SHA frozen",
       "sha256": "bb83f80be1f14455195f9a59c7dc6629e47452b88abfb5290c4a53a923a68edb",
       "colors": 17,
       "palette": [
@@ -1587,6 +2878,219 @@
           "reason": "N48 low river inlet arch within96world wall piece,56world water opening leaves20world stone piers each side"
         },
         "sha256": "bb83f80be1f14455195f9a59c7dc6629e47452b88abfb5290c4a53a923a68edb"
+      },
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": []
+    },
+    {
+      "key": "wardrobe_tent",
+      "file": "prop_town_wardrobe_tent.png",
+      "worldSize": [
+        130,
+        110
+      ],
+      "grid": [
+        260,
+        220
+      ],
+      "scale": 3,
+      "colorLimit": 48,
+      "pin": 15,
+      "group": "shops-plaza",
+      "description": "Purple and gold striped tent, mirror and hanger picture sign.",
+      "conceptWorldAnchor": [
+        560,
+        1430
+      ],
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          130,
+          218
+        ],
+        "frontBaseRow": 218,
+        "doorCentre": [
+          108,
+          169
+        ],
+        "doorBase": [
+          108,
+          205
+        ],
+        "chimneyTop": null,
+        "lanterns": [],
+        "windowLights": [],
+        "gatePassage": null,
+        "blockingFootprint": {
+          "x": 19,
+          "y": 190,
+          "width": 196,
+          "depth": 29,
+          "bottom": 219,
+          "anchor": [
+            130,
+            218
+          ]
+        },
+        "sourceLandmarks": {
+          "doorCentre": [
+            569,
+            843
+          ],
+          "doorBase": [
+            569,
+            1015
+          ],
+          "chimneyTop": null,
+          "lanterns": [],
+          "windowLights": [],
+          "mirrorCentre": [
+            835,
+            900
+          ],
+          "footprint": [
+            149,
+            944,
+            1073,
+            1075
+          ]
+        },
+        "method": "Manual landmarks visually located on new own raster, transformed into fitted native grid; light/door points verified opaque body pixels",
+        "mirrorCentre": [
+          164,
+          181
+        ],
+        "interaction": [
+          108,
+          218
+        ]
+      },
+      "path": "art/incoming/prop_town_wardrobe_tent.png",
+      "status": "created; root batch review",
+      "sha256": "469f4074cb1261fd7a9b1b31a1ab8bb7d2b9155c377fa1dc8edef993f0abc255",
+      "colors": 37,
+      "palette": [
+        "#572a29",
+        "#916334",
+        "#b87121",
+        "#392925",
+        "#e7a52d",
+        "#f5cb54",
+        "#744325",
+        "#c4934a",
+        "#fae69c",
+        "#f5edc9",
+        "#ad7839",
+        "#75502f",
+        "#caa47c",
+        "#7f417c",
+        "#62355f",
+        "#9a519b",
+        "#452d4e",
+        "#b36ab2",
+        "#ca86c4",
+        "#d7aa60",
+        "#b28f6b",
+        "#e2add9",
+        "#625650",
+        "#dcba92",
+        "#f2ddbd",
+        "#e8cda8",
+        "#553b29",
+        "#8b7059",
+        "#cbb69f",
+        "#427e93",
+        "#69a5bb",
+        "#73656b",
+        "#8fc9d5",
+        "#c9e8e7",
+        "#817166",
+        "#9c8b7a",
+        "#000000"
+      ],
+      "guide": "art/source/n50-g3-guides/wardrobe_tent-guide.png",
+      "guideSHA256": "79e6102c84ea9a36db1048e53d4cb0d1192ab8146eb5e3c8d67512aafb805350",
+      "prompt": "Use case: stylized-concept. Generate a NEW ORIGINAL detached raster game asset for UP Class Online. Input reference images are our own approved N48 village and N50 red-house style/identity only. Never crop, trace, paste their pixels, or include the surrounding scene. Match the warm, detailed, crisp pixel-art-looking volumes of the red-house sprite: finely stepped roof tiles, cream plaster, warm dark timber beams, grey-beige stone masonry, tiny hard-edged material clusters and 4–5 shade steps per material. Original cute-but-cool all-ages fantasy town. Top-down three-quarter FRONT game view, slightly visible right wall, visible roof planes, horizontal front foundation base; no diamond isometric floor slab. Warm sunrise light upper-left. GENUINE TRANSPARENT BACKGROUND, isolated full object with margin, no lawn/grass/path/ground tile, no neighbour buildings, people, animals, sky or scenery. Thin local-dark-colour silhouette edges; no anti-aliasing, gradients, painterly blur, white sticker border. Pure black #000000 is reserved ONLY for a short cast FLOOR SHADOW down-right, never used inside the body, outlines, windows, door or crevices. Leave space toward right for that shadow, which stays inside canvas. Use dark warm brown/local material tones for body darks. Full roof and base fully visible. Ground/front base near bottom-centre, on penultimate native-grid row. No letters, numbers, words, scribbles, logo, watermark, frame, UI or real religious symbols. Any gold sun emblem must be a circle with exactly 8 SHORT rays. This is a source guide to normalize into native HD2x pixels; preserve the requested canvas aspect and proportions.\nSPECIFIC ASSET: PIN15 WARDROBE TENT. One compact fantasy tailor/cosmetic tent of PURPLE-AND-GOLD STRIPED canvas, conical peaked roof with a small gold finial, scalloped gold-trimmed awning, tied-back purple entrance curtains revealing a modest dark warm-brown interior. Attached small wooden sign carries a single plain clothes HANGER icon. One tall oval blue reflective MIRROR in a simple gold frame integrated at the right entrance. No displayed characters/mannequins, no rug, no barrels/crates, tables, loose garments or stand-alone neighbouring props; tent feet touch the ground with no floor slab.\nNative final grid 260×220 for world 130×110 (HD2x), final export scale×3. Preserve 260:220 canvas aspect, full object in frame, approximately 90% canvas width and 91% height with clear upper/left margin and shadow room right. Max 48 colours in eventual native asset.",
+      "bodyBounds": [
+        10,
+        4,
+        224,
+        218
+      ],
+      "shadowMaskBounds": [
+        178,
+        186,
+        248,
+        216
+      ],
+      "visibleShadowBounds": [
+        178,
+        186,
+        248,
+        216
+      ],
+      "visibleBlackShadowPixels": 506,
+      "bodyBlackPixels": 0,
+      "finishing": {
+        "key": "wardrobe_tent",
+        "source": "art/source/n50-g3-guides/wardrobe_tent-guide.png",
+        "sourceSize": [
+          1364,
+          1153
+        ],
+        "sourceCrop": [
+          104,
+          60,
+          1237,
+          1081
+        ],
+        "sourceCleanup": {
+          "alphaThreshold": 180,
+          "mainBodyPixels": 676444,
+          "enclosedDarkCavities": 4037,
+          "sourceShadowPixels": 11059,
+          "discardedOtherComponents": true,
+          "lowAlphaMatteRemoved": true
+        },
+        "grid": [
+          260,
+          220
+        ],
+        "scale": 3,
+        "colorLimit": 48,
+        "bodyBounds": [
+          10,
+          4,
+          224,
+          218
+        ],
+        "visibleShadowBounds": [
+          178,
+          186,
+          248,
+          216
+        ],
+        "frontBase": 218,
+        "fit": {
+          "uniform": true,
+          "factor": 0.21037181996086105,
+          "placement": [
+            10,
+            4,
+            239,
+            215
+          ]
+        },
+        "method": "Accepted exact native candidate after own visual/shape/palette/black/anchor review; no regenerated or cropped concept pixels; exact integer expansion",
+        "provenance": {
+          "generation": "art/source/n50-g3-generation.json",
+          "nativeCandidate": "art/source/n50-g3-pixels/prop_town_wardrobe_tent.png",
+          "nativeSHA256": "bca5689862ef1e6119b679655d8585d0e98129a46114973eda957065373db9ad",
+          "guideSHA256": "79e6102c84ea9a36db1048e53d4cb0d1192ab8146eb5e3c8d67512aafb805350",
+          "finisher": "art/source/n50-g3-finish.mjs",
+          "finisherSHA256": "aa203015cc6e3834cde44a3bff8141096b5b759cef14ffab2e744cd42118ac68"
+        },
+        "sha256": "469f4074cb1261fd7a9b1b31a1ab8bb7d2b9155c377fa1dc8edef993f0abc255"
       },
       "renderedShadowOpacity": 0.2,
       "pipelineArgs": []
@@ -1717,7 +3221,7 @@
         }
       },
       "path": "art/incoming/prop_town_fountain.png",
-      "status": "created; root batch review",
+      "status": "root checked/published before G3; SHA frozen",
       "sha256": "5368debbf6162b06124690e33e17507e984edc65e51130c30d1a38b487cf76a9",
       "colors": 43,
       "palette": [
@@ -1922,7 +3426,7 @@
       },
       "effectRole": "airborne-water-overlay-no-ground-shadow",
       "path": "art/incoming/prop_town_fountain_water_3f.png",
-      "status": "created; root batch review",
+      "status": "root checked/published before G3; SHA frozen",
       "sha256": "5094e9cf1fe3a394fefc53642b2e22b1a3281bc52666778dd78cab864b5110c1",
       "colors": 13,
       "palette": [
@@ -2121,7 +3625,7 @@
         }
       },
       "path": "art/incoming/prop_town_tree_mushroom.png",
-      "status": "created; root batch review",
+      "status": "root checked/published before G3; SHA frozen",
       "sha256": "8dfaa4de35cdff6cbf60ef543cd14dd720f2a646500fa223be8059ca656ce60b",
       "colors": 32,
       "palette": [
@@ -2280,7 +3784,7 @@
         }
       },
       "path": "art/incoming/prop_town_tree_oak.png",
-      "status": "created; root batch review",
+      "status": "root checked/published before G3; SHA frozen",
       "sha256": "e39f50c85a19dc48f37077018bba92d8ef22dadd0d484d86f70ba31f1162f158",
       "colors": 29,
       "palette": [
@@ -2436,7 +3940,7 @@
         }
       },
       "path": "art/incoming/prop_town_tree_pine.png",
-      "status": "created; root batch review",
+      "status": "root checked/published before G3; SHA frozen",
       "sha256": "0be846bff93ce20082774a46baa54aeef071de43c7dda41f0848acf307ba4eb7",
       "colors": 30,
       "palette": [
@@ -2551,7 +4055,7 @@
       "pipelineArgs": []
     }
   ],
-  "styleReview": "Root-approved redhouse3301e2c and FrameA8d02e29 remain frozen; new FrameB6 submitted for root review; no runtime integration claim.",
+  "styleReview": "Root checked/published first13 through230ae53; G3new6 native candidates accepted after own review, submitted for root QA before next5.",
   "preview": {
     "pair": "n50-house-red-scale.png",
     "nativeGridScale": 1,
@@ -2633,9 +4137,21 @@
         "scale": 1
       },
       {
-        "file": "prop_town_gate_north.png",
+        "file": "prop_town_class_hall.png",
         "at": [
           284,
+          60
+        ],
+        "nativeGrid": [
+          560,
+          460
+        ],
+        "scale": 1
+      },
+      {
+        "file": "prop_town_gate_north.png",
+        "at": [
+          868,
           60
         ],
         "nativeGrid": [
@@ -2647,7 +4163,7 @@
       {
         "file": "prop_town_gate_south.png",
         "at": [
-          828,
+          1412,
           60
         ],
         "nativeGrid": [
@@ -2657,10 +4173,34 @@
         "scale": 1
       },
       {
+        "file": "prop_town_inn.png",
+        "at": [
+          20,
+          710
+        ],
+        "nativeGrid": [
+          440,
+          380
+        ],
+        "scale": 1
+      },
+      {
+        "file": "prop_town_guild_house.png",
+        "at": [
+          484,
+          710
+        ],
+        "nativeGrid": [
+          400,
+          380
+        ],
+        "scale": 1
+      },
+      {
         "file": "prop_town_tree_mushroom.png",
         "at": [
-          1332,
-          60
+          908,
+          710
         ],
         "nativeGrid": [
           300,
@@ -2669,10 +4209,34 @@
         "scale": 1
       },
       {
-        "file": "prop_town_tree_oak.png",
+        "file": "prop_town_potion_shop.png",
+        "at": [
+          1232,
+          710
+        ],
+        "nativeGrid": [
+          340,
+          360
+        ],
+        "scale": 1
+      },
+      {
+        "file": "prop_town_smithy.png",
         "at": [
           20,
-          710
+          1140
+        ],
+        "nativeGrid": [
+          440,
+          360
+        ],
+        "scale": 1
+      },
+      {
+        "file": "prop_town_tree_oak.png",
+        "at": [
+          484,
+          1140
         ],
         "nativeGrid": [
           280,
@@ -2683,8 +4247,8 @@
       {
         "file": "prop_town_house_red.png",
         "at": [
-          324,
-          710
+          788,
+          1140
         ],
         "nativeGrid": [
           300,
@@ -2692,15 +4256,15 @@
         ],
         "scale": 1,
         "heroAt": [
-          654,
-          920
+          1118,
+          1350
         ]
       },
       {
         "file": "prop_town_fountain.png",
         "at": [
-          848,
-          710
+          1312,
+          1140
         ],
         "nativeGrid": [
           400,
@@ -2711,8 +4275,8 @@
       {
         "file": "prop_town_tree_pine.png",
         "at": [
-          1272,
-          710
+          1736,
+          1140
         ],
         "nativeGrid": [
           160,
@@ -2721,10 +4285,22 @@
         "scale": 1
       },
       {
+        "file": "prop_town_wardrobe_tent.png",
+        "at": [
+          20,
+          1550
+        ],
+        "nativeGrid": [
+          260,
+          220
+        ],
+        "scale": 1
+      },
+      {
         "file": "prop_town_wall_v.png",
         "at": [
-          1456,
-          710
+          304,
+          1550
         ],
         "nativeGrid": [
           56,
@@ -2735,8 +4311,8 @@
       {
         "file": "prop_town_wall_corner.png",
         "at": [
-          1536,
-          710
+          384,
+          1550
         ],
         "nativeGrid": [
           140,
@@ -2747,8 +4323,8 @@
       {
         "file": "prop_town_wall_h.png",
         "at": [
-          1700,
-          710
+          548,
+          1550
         ],
         "nativeGrid": [
           128,
@@ -2759,8 +4335,8 @@
       {
         "file": "prop_town_wall_water.png",
         "at": [
-          20,
-          1100
+          700,
+          1550
         ],
         "nativeGrid": [
           192,
@@ -2771,8 +4347,8 @@
       {
         "file": "prop_town_fountain_water_3f.png",
         "at": [
-          236,
-          1100
+          916,
+          1550
         ],
         "nativeGrid": [
           384,
@@ -2845,11 +4421,11 @@
   "previews": [
     {
       "file": "n50-village-kit.png",
-      "sha256": "21831077a9d836ef08f06bd4a68ff647c67b44b86cfff51b421b2d17e15afbcc"
+      "sha256": "484ffe32a2cc40776b9e1543d252fabfbade3a2432f40039216b5eb56fa1dd88"
     },
     {
       "file": "n50-native-atlas.png",
-      "sha256": "976f7e28409f53eadeadfa8d638b18818fb00ef97ea154b6a6e7d7cdf18b2a99"
+      "sha256": "69ef0f6d188364795568bf770393a7440dbd57d247509cefe181e8ec36b0bb25"
     },
     {
       "file": "n50-wall-wrap.png",
@@ -2881,5 +4457,20 @@
     }
   ],
   "validationReport": "art/source/n50-validation.json",
-  "builtinCalls": 13
+  "builtinCalls": 19,
+  "supportAcceptance": {
+    "source": "art/source/n50-g3-candidates.json",
+    "generation": "art/source/n50-g3-generation.json",
+    "script": "art/source/n50-adopt.mjs",
+    "newlyAcceptedKeys": [
+      "inn",
+      "potion_shop",
+      "smithy",
+      "class_hall",
+      "guild_house",
+      "wardrobe_tent"
+    ],
+    "freshBuiltinRasterPerFile": true,
+    "noRepeatedGeneration": true
+  }
 }
