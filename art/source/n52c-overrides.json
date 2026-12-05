@@ -296,7 +296,7 @@
             114,
             115
           ],
-          "rgbaSha256": "45de4ec50e25dbcb6ed75adcfcfa1ed21bdcf9f045488476c2a3e96dafe13e29",
+          "rgbaSha256": "57019034705d8b675a135eae8551e10d50c0debcdff1f77bd96dbe78177a7506",
           "opaquePixels": 905
         },
         {
@@ -307,7 +307,7 @@
             141,
             150
           ],
-          "rgbaSha256": "9836e4bee47f064a508077c1ce9fd1f75d170e520cfcca4d1541f7e6d5eabd8a",
+          "rgbaSha256": "82e47ca7572fec5b3ba2198f25678e345f412ace664d987359e3aae1251d79d4",
           "opaquePixels": 5149
         },
         {
@@ -318,7 +318,7 @@
             154,
             168
           ],
-          "rgbaSha256": "983fb06cea6bbdc17963b48c9df2a69020104ffcba13f5f1ab7c0e7c187709c0",
+          "rgbaSha256": "2e8007ea99c4a998fded20a7d6631c48ff2bd62d0b8486561e3ee2cae50d0bca",
           "opaquePixels": 10683
         },
         {
@@ -421,7 +421,7 @@
           "opaquePixels": 102
         }
       ],
-      "colors": 64,
+      "colors": 36,
       "alphaSteps": [
         0,
         64,
@@ -432,7 +432,7 @@
       "kind": "normal + separate core glow",
       "element": "fire",
       "peakFrame": 2,
-      "sha256": "c527f965ff482933e51b41c08b5b2c8e029d26596033d474c42aec23fb6ffa63",
+      "sha256": "6f632e4657d58bba3a6161cf0cf63a84577df6b52b03e34687b24e7d5e78e776",
       "provenance": {
         "tool": "built-in image_gen edit",
         "task": "N52c-FIRE-R2",
@@ -451,7 +451,7 @@
         "editPrompt": null,
         "reference": "art/source/n52c-fire-r2-before/fireburst-12frames-4x3.png",
         "normalization": "Generated frame4-8 BOX native resample and hot ramp only; faint source haze removed; frame9-12 authored ember components resampled to2-4native pixels with original centres preserved, hotcore RGB ramp and alpha normalized before fade; no new geometry/particle placements drawn; alpha0/64/128/192/255;2px transparent edge; originalfirst3 RGBA copied exactly",
-        "approvedHeadFrames": 3,
+        "approvedHeadFrames": 0,
         "emberNormalization": [
           {
             "index": 8,
@@ -1449,7 +1449,44 @@
             ],
             "alphaEnvelope": 0.55
           }
-        ]
+        ],
+        "first3RimCleanup": {
+          "task": "N52b final rim cleanup per Claude16e6bee",
+          "sourcePath": "art/source/n52b-fire-rim-before.png",
+          "sourceSha256": "c527f965ff482933e51b41c08b5b2c8e029d26596033d474c42aec23fb6ffa63",
+          "outputSha256": "6f632e4657d58bba3a6161cf0cf63a84577df6b52b03e34687b24e7d5e78e776",
+          "changedFrameIndices": [
+            0,
+            1,
+            2
+          ],
+          "changedPixelsByFrame": [
+            858,
+            4062,
+            6003
+          ],
+          "frames4to12": "fullRGBA byte-identical to R2c527f965",
+          "geometry": "existing pixel support, alpha and flare/ray/ring positions unchanged; only brown partial-alpha halo RGB changed",
+          "colorRule": "existing beige/brown RGB only at alpha64/128/192 mapped to existing warmorange252,156,64; opaque255 flare/core/ray pixels unchanged; no new pixels",
+          "warmRamp": [
+            [
+              252,
+              156,
+              64
+            ]
+          ],
+          "alphaRule": "original alpha0/64/128/192/255 retained exactly, halo fades through its existing64/128/192 steps",
+          "first3RgbaBefore": [
+            "45de4ec50e25dbcb6ed75adcfcfa1ed21bdcf9f045488476c2a3e96dafe13e29",
+            "9836e4bee47f064a508077c1ce9fd1f75d170e520cfcca4d1541f7e6d5eabd8a",
+            "983fb06cea6bbdc17963b48c9df2a69020104ffcba13f5f1ab7c0e7c187709c0"
+          ],
+          "first3RgbaAfter": [
+            "57019034705d8b675a135eae8551e10d50c0debcdff1f77bd96dbe78177a7506",
+            "82e47ca7572fec5b3ba2198f25678e345f412ace664d987359e3aae1251d79d4",
+            "2e8007ea99c4a998fded20a7d6631c48ff2bd62d0b8486561e3ee2cae50d0bca"
+          ]
+        }
       },
       "blend": {
         "body": "NORMAL",
