@@ -1,0 +1,262 @@
+{
+  "date": "2026-12-05",
+  "task": "N18",
+  "method": "Original built-in image_gen raster design and damage edits; hard native-area sampling, shared per-file 24-color quantization, exact integer goal upscale and native core sheets",
+  "generationWork": "art/.scratch/n18 (ignored; generators and guides intentionally not committed)",
+  "previewScale": 3,
+  "assets": [
+    {
+      "file": "prop_escort_goal_meadow.png",
+      "grid": [
+        192,
+        192
+      ],
+      "scale": 4,
+      "output": [
+        768,
+        768
+      ],
+      "colors": 24,
+      "baseline": 186,
+      "frames": [
+        {
+          "x": 6,
+          "y": 22,
+          "w": 180,
+          "h": 165,
+          "bottom": 186
+        }
+      ],
+      "clearOpening": {
+        "x": 66,
+        "y": 97,
+        "w": 60,
+        "h": 78
+      }
+    },
+    {
+      "file": "prop_defend_core_meadow_3f.png",
+      "size": [
+        384,
+        128
+      ],
+      "grid": [
+        384,
+        128
+      ],
+      "scale": 1,
+      "output": [
+        384,
+        128
+      ],
+      "cell": 128,
+      "frames": [
+        {
+          "x": 7,
+          "y": 17,
+          "w": 114,
+          "h": 106,
+          "bottom": 122
+        },
+        {
+          "x": 7,
+          "y": 17,
+          "w": 114,
+          "h": 106,
+          "bottom": 122
+        },
+        {
+          "x": 7,
+          "y": 17,
+          "w": 114,
+          "h": 106,
+          "bottom": 122
+        }
+      ],
+      "colors": 24,
+      "baseline": 122,
+      "states": [
+        "intact",
+        "damaged",
+        "nearly-broken"
+      ],
+      "sharedAnchor": {
+        "x": 38,
+        "y": 120,
+        "w": 42,
+        "h": 3
+      }
+    },
+    {
+      "file": "prop_escort_goal_mushroom.png",
+      "grid": [
+        192,
+        192
+      ],
+      "scale": 4,
+      "output": [
+        768,
+        768
+      ],
+      "colors": 24,
+      "baseline": 186,
+      "frames": [
+        {
+          "x": 6,
+          "y": 22,
+          "w": 180,
+          "h": 165,
+          "bottom": 186
+        }
+      ],
+      "clearOpening": {
+        "x": 66,
+        "y": 94,
+        "w": 60,
+        "h": 79
+      }
+    },
+    {
+      "file": "prop_defend_core_mushroom_3f.png",
+      "size": [
+        384,
+        128
+      ],
+      "grid": [
+        384,
+        128
+      ],
+      "scale": 1,
+      "output": [
+        384,
+        128
+      ],
+      "cell": 128,
+      "frames": [
+        {
+          "x": 7,
+          "y": 17,
+          "w": 114,
+          "h": 106,
+          "bottom": 122
+        },
+        {
+          "x": 7,
+          "y": 17,
+          "w": 114,
+          "h": 106,
+          "bottom": 122
+        },
+        {
+          "x": 7,
+          "y": 17,
+          "w": 114,
+          "h": 106,
+          "bottom": 122
+        }
+      ],
+      "colors": 24,
+      "baseline": 122,
+      "states": [
+        "intact",
+        "damaged",
+        "nearly-broken"
+      ],
+      "sharedAnchor": {
+        "x": 49,
+        "y": 120,
+        "w": 32,
+        "h": 3
+      }
+    }
+  ],
+  "validation": {
+    "command": "npm run art -- --out=art/.scratch/n18/converted <four canonical files>",
+    "pipeline128Supported": true,
+    "converted": 4,
+    "failed": 0,
+    "seedMeanLuminance": [
+      190.52,
+      172.59,
+      148.09
+    ],
+    "results": [
+      {
+        "file": "prop_escort_goal_meadow.png",
+        "pipeline": "passed",
+        "nativeSize": [
+          192,
+          192
+        ],
+        "colors": 24,
+        "binaryAlpha": true,
+        "baseline": 186,
+        "frameBoundsMatch": true,
+        "exactScale": 4,
+        "allPixelBlocksUnchanged": true,
+        "clearOpening": {
+          "x": 66,
+          "y": 97,
+          "w": 60,
+          "h": 78
+        }
+      },
+      {
+        "file": "prop_defend_core_meadow_3f.png",
+        "pipeline": "passed",
+        "nativeSize": [
+          384,
+          128
+        ],
+        "colors": 24,
+        "binaryAlpha": true,
+        "baseline": 122,
+        "frameBoundsMatch": true,
+        "copyByteIdentical": true,
+        "realDamageChanges": [
+          4222,
+          6325
+        ],
+        "sharedAnchorIdentical": true
+      },
+      {
+        "file": "prop_escort_goal_mushroom.png",
+        "pipeline": "passed",
+        "nativeSize": [
+          192,
+          192
+        ],
+        "colors": 24,
+        "binaryAlpha": true,
+        "baseline": 186,
+        "frameBoundsMatch": true,
+        "exactScale": 4,
+        "allPixelBlocksUnchanged": true,
+        "clearOpening": {
+          "x": 66,
+          "y": 94,
+          "w": 60,
+          "h": 79
+        }
+      },
+      {
+        "file": "prop_defend_core_mushroom_3f.png",
+        "pipeline": "passed",
+        "nativeSize": [
+          384,
+          128
+        ],
+        "colors": 24,
+        "binaryAlpha": true,
+        "baseline": 122,
+        "frameBoundsMatch": true,
+        "copyByteIdentical": true,
+        "realDamageChanges": [
+          3934,
+          7217
+        ],
+        "sharedAnchorIdentical": true
+      }
+    ]
+  }
+}

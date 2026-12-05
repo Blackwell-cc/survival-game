@@ -7,6 +7,7 @@ import { skillIconUrl } from '../render/assets';
 import { swatchColor } from '../render/heroStyle';
 import { h, iconEl } from './dom';
 import { ICON } from './icons';
+import { kitArt } from './kit';
 import { fitScale, fitStage, iconButton, type MenuApi } from './menu';
 import { HeroPreview, PREVIEW_SIZE } from './preview';
 
@@ -26,6 +27,13 @@ const SHOWCASE: Record<ClassId, string> = {
 };
 /** Silhouette for classes without art yet. */
 const SHOWCASE_PLACEHOLDER = 'assets/hero_novice_default_showcase.png';
+
+/** The class's big 192 px showcase art (the select screen stands it on the stone dais too). */
+export function showcaseUrl(classId: ClassId): string {
+  return SHOWCASE[classId] ?? SHOWCASE_PLACEHOLDER;
+}
+/** Lowest row of the showcase figures' feet (warrior 185, mage 183), for standing them on the dais. */
+export const SHOWCASE_FEET_Y = 184;
 
 /** Where the head sits on each 192 px showcase, for the class list portraits. */
 const PORTRAIT_OFFSET: Record<string, string> = {
@@ -62,6 +70,9 @@ function title(): HTMLElement {
 }
 
 function emblem(entry: RosterEntry, size = 34): HTMLElement {
+  // Codex's class crest (X7) when delivered; the coloured shield with a strength icon otherwise.
+  const art = kitArt(`ui_class_${entry.id}`);
+  if (art) return h('div', { class: 'm-emblem art' }, h('img', { class: 'pixel', src: art, alt: '' }));
   return h('div', { class: 'm-emblem', style: `background:${entry.color}` }, iconEl(ICON[entry.strengths[0]], size));
 }
 

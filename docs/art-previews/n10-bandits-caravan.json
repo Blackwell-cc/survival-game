@@ -1,0 +1,255 @@
+{
+  "date": "2026-12-05",
+  "task": "N10",
+  "method": "Original built-in image_gen guides; true pixel sampling, material outline, global palette per sheet, native sheets and exact x8 broken prop; corrected native second-frame running legs after quantization",
+  "assets": [
+    {
+      "file": "mon_bandit_move_2f.png",
+      "grid": [
+        128,
+        64
+      ],
+      "scale": 1,
+      "output": [
+        128,
+        64
+      ],
+      "cell": 64,
+      "frames": [
+        {
+          "x": 14,
+          "y": 19,
+          "w": 36,
+          "h": 38,
+          "bottom": 56
+        },
+        {
+          "x": 13,
+          "y": 19,
+          "w": 37,
+          "h": 38,
+          "bottom": 56
+        }
+      ],
+      "colors": 16,
+      "baseline": 56,
+      "method": "native-sheet copied unchanged",
+      "nativeLegCorrection": {
+        "frame": 1,
+        "immutableRows": [
+          0,
+          47
+        ],
+        "nearBootGroundRow": 56,
+        "farBootLowestRow": 53,
+        "method": "Post-quantization native pixel articulation and original boot pixels; existing palette only"
+      }
+    },
+    {
+      "file": "mon_bandit_archer_move_2f.png",
+      "grid": [
+        128,
+        64
+      ],
+      "scale": 1,
+      "output": [
+        128,
+        64
+      ],
+      "cell": 64,
+      "frames": [
+        {
+          "x": 18,
+          "y": 19,
+          "w": 28,
+          "h": 38,
+          "bottom": 56
+        },
+        {
+          "x": 15,
+          "y": 19,
+          "w": 34,
+          "h": 38,
+          "bottom": 56
+        }
+      ],
+      "colors": 16,
+      "baseline": 56,
+      "method": "native-sheet copied unchanged"
+    },
+    {
+      "file": "boss_bandit_chief_move_2f.png",
+      "grid": [
+        320,
+        160
+      ],
+      "scale": 1,
+      "output": [
+        320,
+        160
+      ],
+      "cell": 160,
+      "frames": [
+        {
+          "x": 17,
+          "y": 27,
+          "w": 125,
+          "h": 128,
+          "bottom": 154
+        },
+        {
+          "x": 16,
+          "y": 27,
+          "w": 127,
+          "h": 128,
+          "bottom": 154
+        }
+      ],
+      "colors": 24,
+      "baseline": 154,
+      "method": "native-sheet copied unchanged",
+      "nativeLegCorrection": {
+        "frame": 1,
+        "immutableRows": [
+          0,
+          127
+        ],
+        "nearBootGroundRow": 154,
+        "farBootLowestRow": 149,
+        "method": "Post-quantization native pixel articulation and original boot pixels; existing palette only"
+      }
+    },
+    {
+      "file": "boss_bandit_chief_attack_2f.png",
+      "grid": [
+        320,
+        160
+      ],
+      "scale": 1,
+      "output": [
+        320,
+        160
+      ],
+      "cell": 160,
+      "frames": [
+        {
+          "x": 21,
+          "y": 10,
+          "w": 118,
+          "h": 145,
+          "bottom": 154
+        },
+        {
+          "x": 4,
+          "y": 27,
+          "w": 152,
+          "h": 128,
+          "bottom": 154
+        }
+      ],
+      "colors": 24,
+      "baseline": 154,
+      "method": "native-sheet copied unchanged"
+    },
+    {
+      "file": "prop_caravan_wagon_move_2f.png",
+      "grid": [
+        192,
+        96
+      ],
+      "scale": 1,
+      "output": [
+        192,
+        96
+      ],
+      "cell": 96,
+      "frames": [
+        {
+          "x": 4,
+          "y": 38,
+          "w": 88,
+          "h": 53,
+          "bottom": 90
+        },
+        {
+          "x": 4,
+          "y": 38,
+          "w": 88,
+          "h": 53,
+          "bottom": 90
+        }
+      ],
+      "colors": 24,
+      "baseline": 90,
+      "method": "native-sheet copied unchanged"
+    },
+    {
+      "file": "prop_caravan_wagon_broken.png",
+      "grid": [
+        96,
+        96
+      ],
+      "scale": 8,
+      "output": [
+        768,
+        768
+      ],
+      "cell": 96,
+      "frames": [
+        {
+          "x": 4,
+          "y": 32,
+          "w": 88,
+          "h": 59,
+          "bottom": 90
+        }
+      ],
+      "colors": 24,
+      "baseline": 90,
+      "method": "exact-grid single prop"
+    }
+  ],
+  "legCorrectionVerification": {
+    "date": "2026-12-05",
+    "preservedFirstFrames": [
+      {
+        "file": "mon_bandit_move_2f.png",
+        "before": "250475f1907ef8ddee384c47467149f695ac618b284646676e5291f2113493d0",
+        "after": "250475f1907ef8ddee384c47467149f695ac618b284646676e5291f2113493d0",
+        "byteIdentical": true
+      },
+      {
+        "file": "boss_bandit_chief_move_2f.png",
+        "before": "16af0eeb79ff875031be2639040b7f7eb12a72f92f32b6d46185553e2e7cdad4",
+        "after": "16af0eeb79ff875031be2639040b7f7eb12a72f92f32b6d46185553e2e7cdad4",
+        "byteIdentical": true
+      }
+    ],
+    "preservedOtherFiles": [
+      {
+        "file": "mon_bandit_archer_move_2f.png",
+        "before": "5f1c54089f7955472dda843c2a9eabd47a329a1cb46cf39ec0018dc74a0c5871",
+        "after": "5f1c54089f7955472dda843c2a9eabd47a329a1cb46cf39ec0018dc74a0c5871",
+        "byteIdentical": true
+      },
+      {
+        "file": "boss_bandit_chief_attack_2f.png",
+        "before": "1475a5a6c570c031f706ed8ceaee7900cbdc42897229bb4dfc6ee2f39c7bf704",
+        "after": "1475a5a6c570c031f706ed8ceaee7900cbdc42897229bb4dfc6ee2f39c7bf704",
+        "byteIdentical": true
+      },
+      {
+        "file": "prop_caravan_wagon_move_2f.png",
+        "before": "e4c5e75f39eeb7e0bd28877a044535d8481a42cf9098839ea9b187c5f1386272",
+        "after": "e4c5e75f39eeb7e0bd28877a044535d8481a42cf9098839ea9b187c5f1386272",
+        "byteIdentical": true
+      },
+      {
+        "file": "prop_caravan_wagon_broken.png",
+        "before": "e98eca049994a2f862feb146d9cb9ac1d3b32c03b9738bc83b864fe44a2059a1",
+        "after": "e98eca049994a2f862feb146d9cb9ac1d3b32c03b9738bc83b864fe44a2059a1",
+        "byteIdentical": true
+      }
+    ]
+  }
+}

@@ -1,34 +1,90 @@
-import type Phaser from 'phaser';
+import Phaser from 'phaser';
 import { appearanceId, type Appearance } from '../data/appearance';
 import type { ClassId } from '../data/classes';
-import { SHEETS, type SheetKey } from './assets';
-import { buildPartMap, findShifts, paintLook, type PartMap, type SheetPixels } from './heroStyle';
+import type { ClassRig } from '../data/heroAnchors';
+import { gearLookKey, hatArtFile, NO_GEAR_LOOK, offhandArtFile, weaponArtFile, type GearLook } from '../data/gearLooks';
+import { SHEETS, SHEET_FRAME, sheetOriginY } from './assets';
+import { composeGear, type GearArt } from './heroGear';
+import { sheetRig } from './heroRigHd';
+import { buildPartMap, findShifts, hasLookParts, overlayPartMap, paintLook, type PartMap, type SheetPixels } from './heroStyle';
 import { CLASS_LOOK, type HeroLook } from './looks';
 
 /**
- * Turns a class's sprite sheets plus a character's looks into ready-to-draw canvases (for the menu
- * preview) and Phaser textures with animations (for the run). Results are cached per class and look.
+ * Turns a class's sprite sheets plus a character's looks and worn gear into ready-to-draw canvases (for the
+ * menu preview and the bag) and Phaser textures with animations (for the village and the run). Results are
+ * cached per class, look and gear, so equipping something recomposes once, never per frame.
+ *
+ * Sheets come with 64 px frames or, sharper, 128 px frames that the game draws at half size (docs/01
+ * "ภาพคมขึ้น 2 เท่า"): the frame size is the sheet's height. A class whose sheets differ (an unfinished set) has
+ * the smaller ones enlarged to match, so every look of a class has one frame size.
  */
 
-type Anim = 'idle' | 'run';
+type Anim = 'idle' | 'run' | 'attack' | 'hurt';
+const ANIMS: readonly Anim[] = ['idle', 'run', 'attack', 'hurt'];
+
+type Image = CanvasImageSource & { width: number; height: number };
 
 /** Where the loaded sheet images come from (Phaser's texture manager once the Boot scene is done). */
-export type SheetSource = (key: SheetKey) => CanvasImageSource & { width: number; height: number };
+export type SheetSource = (key: string) => Image;
+/** Optional art by file name (without .png), or null when it isn't delivered (the game draws a stand-in). */
+export type ArtSource = (file: string) => Image | null;
 
 interface ClassCache {
+  /** Frame size of every sheet below: the largest among the class's sheets (64, or 128 for the HD art). */
+  cell: number;
   sheets: Record<Anim, SheetPixels>;
-  maps: Record<Anim, PartMap>;
+  /** Skin, hair and eye pixels with the head's move per frame; null when neither looks nor gear are drawn. */
+  maps: Record<Anim, PartMap> | null;
+  /** True when these are Codex's weapon-free base sheets (`hero_<class>_base_*`, docs/06 art spec). */
+  base: boolean;
+  /** A character's skin, hair, eyes and face can be drawn (heroStyle has this class's table for `cell`). */
+  paint: boolean;
+  /** Worn gear can be drawn. On the HD sheets that needs the weapon-free base art. */
+  dress: boolean;
+  rig: ClassRig;
+  /**
+   * The class's own HD sheets (weapon, shield or hat drawn in) next to the HD base sheets above. They're shown
+   * while nothing worn changes the class's look, because the gear art is still the 1× art blown up ×2 and would
+   * put a blocky sword on the sharp body (owner, 2026-12-05). Null on 64 px sets and without HD base sheets.
+   */
+  own: { sheets: Record<Anim, SheetPixels>; maps: Record<Anim, PartMap> | null } | null;
 }
+
+/** Composed looks kept at most; the oldest is dropped (its Phaser textures stay registered). */
+const LOOK_CACHE_SIZE = 32;
 
 const classCache = new Map<ClassId, ClassCache>();
 const lookCache = new Map<string, Record<Anim, HTMLCanvasElement>>();
+const artCache = new Map<string, SheetPixels | null>();
 let source: SheetSource | null = null;
+let artSource: ArtSource = () => null;
 
-export function setSheetSource(next: SheetSource): void {
+export function setSheetSource(next: SheetSource, art?: ArtSource): void {
   source = next;
+  if (art) artSource = art;
 }
 
-function readPixels(image: CanvasImageSource & { width: number; height: number }): SheetPixels {
+/** Reads the class sheets and the optional gear art from a scene's textures (they're shared by every scene). */
+export function useSceneSheets(scene: Phaser.Scene): void {
+  const textures = scene.textures;
+  setSheetSource(
+    (key) => textures.get(key).getSourceImage() as HTMLImageElement,
+    (file) => (textures.exists(file) ? (textures.get(file).getSourceImage() as HTMLImageElement) : null),
+  );
+}
+
+/** File name (without .png) of a weapon-free base sheet. BootScene loads it under the same key when it exists. */
+export function baseSheetFile(classId: ClassId, anim: Anim): string {
+  return `hero_${classId}_base_${anim}_${SHEETS[CLASS_LOOK[classId][anim]].frames}f`;
+}
+
+/** Every optional file the hero gear can use: base sheets, weapon, hat and left-hand art. */
+export function heroGearArtFiles(files: readonly string[]): string[] {
+  const names = new Set(files.map((f) => f.replace(/\.png$/, '')));
+  return [...names].filter((n) => /^hero_[a-z]+_base_[a-z]+_\d+f$/.test(n) || /^(wpn|hat|off)_[a-z0-9_]+$/.test(n));
+}
+
+function readPixels(image: Image): SheetPixels {
   const canvas = document.createElement('canvas');
   canvas.width = image.width;
   canvas.height = image.height;
@@ -39,22 +95,94 @@ function readPixels(image: CanvasImageSource & { width: number; height: number }
   return { width: canvas.width, height: canvas.height, data };
 }
 
+function artPixels(file: string): SheetPixels | null {
+  if (!artCache.has(file)) {
+    const image = artSource(file);
+    artCache.set(file, image ? readPixels(image) : null);
+  }
+  return artCache.get(file) ?? null;
+}
+
+const GEAR_ART: GearArt = {
+  weapon: (id) => artPixels(weaponArtFile(id)),
+  hat: (id, classId) => artPixels(`${hatArtFile(id)}_${classId}`) ?? artPixels(hatArtFile(id)),
+  offhand: (id) => artPixels(offhandArtFile(id)),
+};
+
+/**
+ * A sheet with smaller frames, nearest-neighbour enlarged to `cell` px frames (64 px art in an unfinished HD set).
+ * It moves up k−1 rows so its feet end on the same row as the HD art's (row 54 becomes 108, as Codex draws them).
+ */
+function enlarge(sheet: SheetPixels, cell: number): SheetPixels {
+  const native = sheet.height;
+  if (native >= cell) return sheet;
+  const k = cell / native;
+  const width = Math.round(sheet.width / native) * cell;
+  const data = new Uint8ClampedArray(width * cell * 4);
+  for (let y = 0; y < cell; y++) {
+    const sy = Math.floor((y + k - 1) / k);
+    if (sy >= native) continue;
+    for (let x = 0; x < width; x++) {
+      const si = (sy * sheet.width + Math.floor(x / k)) * 4;
+      data.set(sheet.data.subarray(si, si + 4), (y * width + x) * 4);
+    }
+  }
+  return { width, height: cell, data };
+}
+
 function classData(classId: ClassId): ClassCache {
   let cached = classCache.get(classId);
   if (cached) return cached;
   if (!source) throw new Error('setSheetSource() must run before hero looks are drawn');
   const look = CLASS_LOOK[classId];
-  const idle = readPixels(source(look.idle));
-  const run = readPixels(source(look.run));
-  cached = {
-    sheets: { idle, run },
-    maps: {
-      idle: buildPartMap(classId, idle, findShifts(classId, idle, idle)),
-      run: buildPartMap(classId, run, findShifts(classId, idle, run)),
-    },
+  const read = source;
+  const own = ANIMS.map((anim) => read(look[anim]));
+  const baseImages = ANIMS.map((anim) => artSource(baseSheetFile(classId, anim)));
+  const biggest = (images: readonly (Image | null)[]) => Math.max(...images.map((image) => image?.height ?? 0));
+  // Codex's weapon-free sheets win once all four exist; until then the class sheets (sword or staff drawn in).
+  // Sharper class sheets win over older base sheets: the HD art can land before its base art.
+  const base = baseImages.every((image) => image !== null) && biggest(baseImages) >= biggest(own);
+  const images = (base ? baseImages : own) as Image[];
+  const cell = biggest(images);
+  const sheets = Object.fromEntries(ANIMS.map((anim, i) => [anim, enlarge(readPixels(images[i]), cell)])) as Record<Anim, SheetPixels>;
+  const { rig, shifts } = sheetRig(classId, cell);
+  const paint = hasLookParts(classId, cell);
+  // heroBridge only knows the weapons drawn into the 64 px sheets, so the HD class sheets keep their own gear.
+  const dress = base || cell === SHEET_FRAME;
+  // Every frame's head is found by matching it against idle frame 0, so the looks follow the head in every pose. On HD
+  // sheets the hat and clothes follow Codex's brim table instead: it tracks the hat line, not a face that leans (the
+  // Mage's attack drops its face about 7 px and its brim 1), so the looks keep the matched shifts (lookShifts).
+  const mapFor = (anim: Anim): PartMap => {
+    const table = shifts[anim];
+    const found = !table || paint ? findShifts(classId, sheets.idle, sheets[anim], cell) : table;
+    const map = buildPartMap(classId, sheets[anim], found, cell, anim);
+    return table ? { ...map, shifts: table, lookShifts: found } : map;
   };
+  const maps = paint || dress ? (Object.fromEntries(ANIMS.map((anim) => [anim, mapFor(anim)])) as Record<Anim, PartMap>) : null;
+  const ownSheets =
+    base && cell > SHEET_FRAME && own.every((image) => image.height === cell)
+      ? (Object.fromEntries(ANIMS.map((anim, i) => [anim, readPixels(own[i])])) as Record<Anim, SheetPixels>)
+      : null;
+  // The class sheets are the base sheets with the class's own gear drawn on top: the base map, kept to the pixels
+  // they share (plus what the table allows on redrawn ones), recolors skin, hair and eyes without touching the hat or sword.
+  const ownMaps =
+    ownSheets && paint && maps
+      ? (Object.fromEntries(ANIMS.map((anim) => [anim, overlayPartMap(classId, maps[anim], sheets[anim], ownSheets[anim], cell, anim)])) as Record<Anim, PartMap>)
+      : null;
+  const ownHd = ownSheets ? { sheets: ownSheets, maps: ownMaps } : null;
+  cached = { cell, sheets, maps, base, paint, dress, rig, own: ownHd };
   classCache.set(classId, cached);
   return cached;
+}
+
+/** Frame size of a class's composed sheets: 64, or 128 when it has the sharper HD art (drawn at half size). */
+export function heroCell(classId: ClassId): number {
+  return classData(classId).cell;
+}
+
+/** Hands and head on a class's composed sheets (heroAnchors.ts, doubled or Codex's table on HD sheets). */
+export function heroRig(classId: ClassId): ClassRig {
+  return classData(classId).rig;
 }
 
 function toCanvas(pixels: SheetPixels): HTMLCanvasElement {
@@ -66,44 +194,86 @@ function toCanvas(pixels: SheetPixels): HTMLCanvasElement {
   return canvas;
 }
 
-/** The idle and run sheets of a class drawn with a character's looks. */
-export function heroSheets(classId: ClassId, look: Appearance): Record<Anim, HTMLCanvasElement> {
-  const key = `${classId}-${appearanceId(look)}`;
+/** The class's own HD sheets when nothing worn changes its look (see ClassCache.own), else null. */
+function ownSheetsFor(data: ClassCache, gear: GearLook): ClassCache['own'] {
+  return data.own && Object.values(gear).every((part) => part === null) ? data.own : null;
+}
+
+/** Cache key of a composed look: looks or gear the class's sheets can't show don't make a new one. */
+function lookKey(classId: ClassId, look: Appearance, gear: GearLook): string {
+  const data = classData(classId);
+  const dressed = data.dress && !ownSheetsFor(data, gear);
+  return `${classId}-${data.paint ? appearanceId(look) : 'own'}-${dressed ? gearLookKey(gear) : 'own'}`;
+}
+
+/** The class's sheets drawn with a character's looks and worn gear (NO_GEAR_LOOK: the class's own gear). */
+export function heroSheets(classId: ClassId, look: Appearance, gear: GearLook = NO_GEAR_LOOK): Record<Anim, HTMLCanvasElement> {
+  const key = lookKey(classId, look, gear);
   let sheets = lookCache.get(key);
   if (!sheets) {
     const data = classData(classId);
-    sheets = {
-      idle: toCanvas(paintLook(classId, data.sheets.idle, data.maps.idle, look)),
-      run: toCanvas(paintLook(classId, data.sheets.run, data.maps.run, look)),
-    };
+    const own = ownSheetsFor(data, gear);
+    sheets = Object.fromEntries(
+      ANIMS.map((anim) => {
+        const map = own ? own.maps?.[anim] : data.maps?.[anim];
+        const source = own ? own.sheets[anim] : data.sheets[anim];
+        const painted = data.paint && map ? paintLook(classId, source, map, look, data.cell) : source;
+        const dressed =
+          !own && data.dress && map
+            ? composeGear({ classId, anim, source, painted, map, gear, base: data.base, art: GEAR_ART, cell: data.cell, rig: data.rig })
+            : painted;
+        return [anim, toCanvas(dressed)];
+      }),
+    ) as Record<Anim, HTMLCanvasElement>;
     lookCache.set(key, sheets);
+    if (lookCache.size > LOOK_CACHE_SIZE) lookCache.delete(lookCache.keys().next().value as string);
   }
   return sheets;
 }
 
-export function sheetInfo(classId: ClassId, anim: Anim): { frames: number; fps: number } {
-  const sheet = SHEETS[anim === 'idle' ? CLASS_LOOK[classId].idle : CLASS_LOOK[classId].run];
-  return { frames: sheet.frames, fps: sheet.fps };
+export function sheetInfo(classId: ClassId, anim: Anim): { frames: number; fps: number; once: boolean } {
+  const sheet = SHEETS[CLASS_LOOK[classId][anim]];
+  return { frames: sheet.frames, fps: sheet.fps, once: sheet.once ?? false };
 }
 
 /**
  * Registers the character's sheets as Phaser textures and looping animations (same key for both, like
- * the class sheets) and returns them as a HeroLook the run can use in place of CLASS_LOOK.
+ * the class sheets) and returns them as the HeroLook the village and the run draw the hero with.
  */
-export function registerHeroLook(scene: Phaser.Scene, classId: ClassId, look: Appearance): HeroLook {
-  const sheets = heroSheets(classId, look);
+export function registerHeroLook(scene: Phaser.Scene, classId: ClassId, look: Appearance, gear: GearLook = NO_GEAR_LOOK): HeroLook {
+  const id = lookKey(classId, look, gear);
+  const cell = heroCell(classId);
   const keys = {} as Record<Anim, string>;
-  for (const anim of ['idle', 'run'] as const) {
-    const key = `hero-${classId}-${appearanceId(look)}-${anim}`;
+  let sheets: Record<Anim, HTMLCanvasElement> | null = null;
+  for (const anim of ANIMS) {
+    const key = `hero-${id}-${anim}`;
     keys[anim] = key;
     if (scene.textures.exists(key)) continue;
+    sheets ??= heroSheets(classId, look, gear);
     const texture = scene.textures.addCanvas(key, sheets[anim]);
     if (!texture) continue;
-    const { frames, fps } = sheetInfo(classId, anim);
-    for (let i = 0; i < frames; i++) texture.add(i, 0, i * 64, 0, 64, 64);
+    const { frames, fps, once } = sheetInfo(classId, anim);
+    addSheetFrames(texture, cell, frames);
     if (!scene.anims.exists(key)) {
-      scene.anims.create({ key, frames: scene.anims.generateFrameNumbers(key, { start: 0, end: frames - 1 }), frameRate: fps, repeat: -1 });
+      scene.anims.create({ key, frames: scene.anims.generateFrameNumbers(key, { start: 0, end: frames - 1 }), frameRate: fps, repeat: once ? 0 : -1 });
     }
   }
-  return { idle: keys.idle as SheetKey, run: keys.run as SheetKey, tint: null };
+  return { ...keys, tint: null, scale: SHEET_FRAME / cell, originY: sheetOriginY(cell) };
+}
+
+/**
+ * Cuts a hero sheet texture into its frames (one row of `cell` px squares). HD sheets are drawn at half size,
+ * so they're filtered smoothly like the skill icons: a crisp pixel grid would shimmer at that size.
+ */
+export function addSheetFrames(texture: Phaser.Textures.Texture, cell: number, frames: number): void {
+  for (let i = 0; i < frames; i++) texture.add(i, 0, i * cell, 0, cell, cell);
+  if (cell > SHEET_FRAME) {
+    texture.setFilter(Phaser.Textures.FilterMode.LINEAR);
+    texture.setSmoothPixelArt(false);
+  }
+}
+
+/** Stands a hero sprite on its feet at the size its look is drawn at (HD sheets at half size, docs/01). */
+export function fitHeroSprite<T extends Phaser.GameObjects.Sprite>(sprite: T, look: HeroLook): T {
+  return sprite.setOrigin(0.5, look.originY).setScale(look.scale);
 }

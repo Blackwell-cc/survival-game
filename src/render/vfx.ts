@@ -2,8 +2,11 @@ import Phaser from 'phaser';
 import type { MonsterId } from '../data/monsters';
 import { MAX_SKILL_LEVEL, type SkillId } from '../data/skills';
 import type { Effect, Projectile, ProjectileKind } from '../sim/types';
+import { DT } from '../sim/constants';
+import { ORBIT_SPEED, orbitBlades } from '../sim/skills';
 import type { World } from '../sim/world';
 import { MONSTER_SPLASH, SKILL_COLOR } from './looks';
+import { loadSettings, type Quality } from '../settings';
 
 /**
  * Skill effects drawn in code: particles, soft glows, shock rings, ground marks and afterimages.
@@ -17,9 +20,15 @@ export const LIFT = 18;
 export const VFX_TEX = { glow: 'vfx-glow' } as const;
 
 const GLOW_SIZE = 64;
-const MAX_PARTICLES = 1100;
-const MAX_GLOWS = 140;
-const MAX_GHOSTS = 24;
+/**
+ * Effect budgets per graphics quality (Settings → Graphics): how many particles, soft glows and afterimages
+ * may be alive at once, and what share of each burst is drawn. High is the game as designed.
+ */
+export const VFX_QUALITY: Record<Quality, { particles: number; glows: number; ghosts: number; share: number }> = {
+  high: { particles: 1100, glows: 140, ghosts: 24, share: 1 },
+  medium: { particles: 650, glows: 70, ghosts: 12, share: 0.65 },
+  low: { particles: 280, glows: 24, ghosts: 4, share: 0.35 },
+};
 /** Hit sparks and kill bursts per frame; criticals always get theirs. */
 const MAX_HITS_PER_FRAME = 10;
 const MAX_KILLS_PER_FRAME = 12;
@@ -29,7 +38,7 @@ const WHITE = 0xffffff;
 const GROUND_DEPTH = -1.9e6;
 const TOP_DEPTH = 1e7;
 
-const SHOT_SKILL: Record<ProjectileKind, SkillId> = { bolt: 'magicBolt', fireball: 'fireball', wave: 'swordWave' };
+const SHOT_SKILL: Record<ProjectileKind, SkillId> = { bolt: 'magicBolt', fireball: 'fireball', wave: 'swordWave', lance: 'iceLance' };
 
 type Shape = 'square' | 'streak' | 'star' | 'circle' | 'shard' | 'spikes';
 
@@ -175,6 +184,7 @@ export class Vfx {
   private hitsThisFrame = 0;
   private killsThisFrame = 0;
   private ghostTimer = 0;
+  private readonly budget = VFX_QUALITY[loadSettings().quality];
 
   constructor(
     scene: Phaser.Scene,
@@ -314,6 +324,28 @@ export class Vfx {
     });
   }
 
+  /**
+   * Slime goo hits the ground (src/render/slimeFx.ts): a flat ring of goo, droplets thrown up that fall back, and a soft glow
+   * of the goo's colour. `colors` are [main, dark, light]; `hot` adds embers (the boom slime).
+   */
+  gooSplash(x: number, y: number, radius: number, colors: readonly number[], hot = false): void {
+    const big = Math.sqrt(Math.max(1, radius / 26));
+    this.ring(x, y, colors[2], radius * 0.25, radius * 1.05, 0.32, 3 * big, 0.75);
+    this.ring(x, y, colors[0], radius * 0.15, radius * 0.8, 0.4, 5 * big, 0.55, 0.05);
+    this.burst({
+      count: Math.min(36, Math.round(10 * big + radius / 6)), x, y: y - 4, jitter: radius * 0.3, speed: [50 * big, 150 * big], rise: 110,
+      gravity: 420, life: [0.35, 0.7], size: [2, 4 + big], endSize: 0.5, colors: [...colors],
+    });
+    this.glow(x, y - 6, colors[0], radius * 0.9, 0.22, { alpha: 0.45 });
+    if (hot) {
+      this.burst({
+        count: 14, x, y: y - 8, jitter: radius * 0.2, speed: [90, 220], rise: 140, gravity: 300, life: [0.4, 0.8], size: [2, 2],
+        colors: [0xffe08a, 0xffb347, WHITE], add: true, shape: 'streak',
+      });
+      this.mark('scorch', x, y, radius * 0.7, 2.2, true);
+    }
+  }
+
   /** The hero drinks a potion: green light and bubbles rising. */
   potion(): void {
     const { x, y } = this.world.player;
@@ -328,8 +360,11 @@ export class Vfx {
   // ---------------------------------------------------------------- building blocks
 
   private burst(o: BurstOptions): void {
-    for (let i = 0; i < o.count; i++) {
-      if (this.particles.length >= MAX_PARTICLES) return;
+    // Lower quality draws a share of every burst (rounded by chance, so small bursts still show sometimes).
+    const want = o.count * this.budget.share;
+    const count = Math.floor(want) + (Math.random() < want % 1 ? 1 : 0);
+    for (let i = 0; i < count; i++) {
+      if (this.particles.length >= this.budget.particles) return;
       const p = this.spare.pop() ?? ({} as Particle);
       const angle = o.spread !== undefined ? (o.angle ?? 0) + (Math.random() - 0.5) * o.spread : Math.random() * Math.PI * 2;
       const speed = range(o.speed);
@@ -364,7 +399,7 @@ export class Vfx {
     x: number, y: number, color: number, radius: number, life: number,
     o: { grow?: number; alpha?: number; sx?: number; sy?: number } = {},
   ): void {
-    if (this.glows.length >= MAX_GLOWS) return;
+    if (this.glows.length >= this.budget.glows) return;
     const image = this.spareGlows.pop() ?? this.makeGlowImage(TOP_DEPTH - 3);
     image.setPosition(x, y).setTint(color).setVisible(true);
     this.glows.push({ image, life, maxLife: life, radius, grow: o.grow ?? 1.25, alpha: o.alpha ?? 0.8, sx: o.sx ?? 1, sy: o.sy ?? 1 });
@@ -377,12 +412,13 @@ export class Vfx {
 
   /** A fading copy of the hero's current frame, where the hero is now or at (x, y). */
   private ghost(color: number, life: number, x = this.hero.x, y = this.hero.y): void {
-    if (this.ghosts.length >= MAX_GHOSTS) return;
+    if (this.ghosts.length >= this.budget.ghosts) return;
     const hero = this.hero;
     const sprite = this.spareGhosts.pop() ?? this.add(this.scene.add.sprite(0, 0, hero.texture.key)).setBlendMode(Phaser.BlendModes.ADD);
     sprite
       .setTexture(hero.texture.key, hero.frame.name)
       .setOrigin(hero.originX, hero.originY)
+      .setScale(hero.scaleX, hero.scaleY)
       .setPosition(x, y)
       .setFlipX(hero.flipX)
       .setDepth(hero.depth - 1)
@@ -509,6 +545,8 @@ export class Vfx {
       case 'blast':
         if (fx.color === 'frost') this.frostBurst(fx.x, fx.y, fx.radius, level, maxed, fx.skill === 'blink');
         else if (fx.color === 'slime') this.slimeSplash(fx.x, fx.y, fx.radius);
+        else if (fx.color === 'steel') this.swordImpact(fx.x, fx.y, fx.radius, level, maxed);
+        else if (fx.color === 'storm') this.thunderImpact(fx.x, fx.y, fx.radius, level, maxed);
         else this.explosion(fx.x, fx.y, fx.radius, level, maxed, fx.skill === 'meteor');
         break;
       case 'dash': {
@@ -783,16 +821,151 @@ export class Vfx {
         break;
       }
       case 'blast': {
+        if (fx.color === 'storm') this.drawThunderBolt(fx.x, fx.y, fade, this.levelOf('thunderStorm'));
         // A bright core in the first moments; the burst particles do the rest.
         if (progress > 0.35) break;
         const core = 1 - progress / 0.35;
-        const color = fx.color === 'fire' ? 0xfff1b0 : fx.color === 'frost' ? 0xe8fbff : 0xe0ffb0;
+        const color = fx.color === 'fire' ? 0xfff1b0 : fx.color === 'frost' || fx.color === 'steel' ? 0xe8fbff : fx.color === 'storm' ? 0xfffbd0 : 0xe0ffb0;
         this.addG.fillStyle(color, 0.6 * core).fillCircle(fx.x, fx.y - 6, fx.radius * (0.3 + 0.3 * progress));
         break;
       }
       case 'telegraph':
         break;
     }
+  }
+
+  /** Spinning Blades: swords circling the hero, edge outwards, with a faint ring and sparkling tips. */
+  private drawOrbitBlades(frame: VfxFrame): void {
+    const blades = orbitBlades(this.world);
+    if (!blades) return;
+    const { hx, hy, dt } = frame;
+    const level = this.levelOf('bladeOrbit');
+    const maxed = level >= MAX_SKILL_LEVEL;
+    // Match the sim's angle between steps so the swords glide instead of ticking.
+    const angle = blades.angle + frame.alpha * DT * ORBIT_SPEED;
+    const cy = hy - 10;
+    this.groundG.lineStyle(1, maxed ? GOLD : 0xdfe8f2, 0.18).strokeEllipse(hx, hy, blades.radius * 2, blades.radius * 2);
+    for (let k = 0; k < blades.count; k++) {
+      const a = angle + (k / blades.count) * Math.PI * 2;
+      const bx = hx + Math.cos(a) * blades.radius;
+      const by = cy + Math.sin(a) * blades.radius;
+      // The blade points along the circle (tangent), so it reads as slicing round.
+      const t = a + Math.PI / 2;
+      const len = 20 + level * 2;
+      const tipX = bx + Math.cos(t) * len * 0.6;
+      const tipY = by + Math.sin(t) * len * 0.6;
+      const hiltX = bx - Math.cos(t) * len * 0.4;
+      const hiltY = by - Math.sin(t) * len * 0.4;
+      this.addG.lineStyle(11, maxed ? GOLD : 0xbfe0ff, 0.22).lineBetween(hiltX, hiltY, tipX, tipY);
+      this.fxG.lineStyle(7, 0x2a2f3a, 1).lineBetween(hiltX, hiltY, tipX, tipY);
+      this.fxG.lineStyle(5, maxed ? 0xffe9a8 : 0xe8eef6, 1).lineBetween(hiltX, hiltY, tipX, tipY);
+      this.fxG.lineStyle(1, WHITE, 1).lineBetween(bx, by, tipX, tipY);
+      // Crossguard and grip.
+      const gx = Math.cos(a) * 6;
+      const gy = Math.sin(a) * 6;
+      this.fxG.lineStyle(4, maxed ? GOLD : 0xc89b3c, 1).lineBetween(hiltX - gx, hiltY - gy, hiltX + gx, hiltY + gy);
+      this.fxG.lineStyle(3, 0x6a4326, 1).lineBetween(hiltX, hiltY, hiltX - Math.cos(t) * 4, hiltY - Math.sin(t) * 4);
+      if (dt > 0) {
+        this.trail(maxed ? 22 : 12, dt, {
+          count: 0, x: tipX, y: tipY, speed: [5, 20], angle: a - Math.PI / 2, spread: 0.6, life: [0.15, 0.3], size: [1, 2],
+          colors: maxed ? [GOLD, WHITE] : [WHITE, 0xcfe6ff], add: true,
+        });
+      }
+    }
+  }
+
+  /** Sky Swords: a giant sword drops straight down onto the warning circle. */
+  private drawFallingSword(x: number, y: number, timer: number, delay: number, level: number, maxed: boolean, dt: number): void {
+    const FALL = 0.32;
+    // A soft glint above the target while the warning runs.
+    const charge = 1 - timer / delay;
+    this.addG.fillStyle(maxed ? GOLD : 0xffe9a8, 0.15 + 0.25 * charge).fillCircle(x, y - 150, 4 + charge * 6);
+    if (timer > FALL) return;
+    const drop = (timer / FALL) * 230;
+    const tipY = y - drop - 4;
+    const len = 60 + level * 3 + (maxed ? 8 : 0);
+    const topY = tipY - len;
+    const w = 6 + Math.floor(level / 2);
+    this.addG.fillStyle(maxed ? GOLD : 0xfff1c0, 0.18).fillRect(x - w - 4, topY, (w + 4) * 2, len);
+    this.fxG.fillStyle(0x2a2f3a, 1).fillTriangle(x - w - 2, tipY - 12, x + w + 2, tipY - 12, x, tipY + 3);
+    this.fxG.fillRect(x - w - 2, topY, (w + 2) * 2, len - 12);
+    this.fxG.fillStyle(maxed ? 0xffe9a8 : 0xe8eef6, 1).fillTriangle(x - w, tipY - 12, x + w, tipY - 12, x, tipY);
+    this.fxG.fillRect(x - w, topY + 1, w * 2, len - 13);
+    this.fxG.fillStyle(0xaab4c4, 1).fillRect(x + 1, topY + 1, w - 1, len - 13);
+    this.fxG.fillStyle(WHITE, 1).fillRect(x - w + 2, topY + 3, 2, len - 16);
+    this.fxG.fillStyle(0x2a2f3a, 1).fillRect(x - w - 10, topY - 5, (w + 10) * 2, 7);
+    this.fxG.fillStyle(maxed ? GOLD : 0xc89b3c, 1).fillRect(x - w - 9, topY - 4, (w + 9) * 2, 5);
+    this.fxG.fillStyle(0x6a4326, 1).fillRect(x - 3, topY - 19, 6, 15);
+    this.fxG.fillStyle(maxed ? GOLD : 0xc89b3c, 1).fillCircle(x, topY - 21, 4);
+    if (dt > 0) {
+      this.trail(70 + level * 8, dt, {
+        count: 0, x, y: topY + len * 0.5, jitter: w, speed: [10, 30], angle: -Math.PI / 2, spread: 0.3, life: [0.12, 0.22],
+        size: [2, 3], colors: maxed ? [GOLD, WHITE] : [WHITE, 0xfff1c0], add: true, shape: 'streak',
+      });
+    }
+  }
+
+  /** Thunderstorm: a small dark cloud gathers over the target and crackles until the bolt lands. */
+  private drawGatheringStorm(x: number, y: number, timer: number, delay: number, level: number, dt: number): void {
+    const charge = 1 - timer / delay;
+    const cy = y - 96;
+    const r = 10 + level * 1.5;
+    this.fxG.fillStyle(0x3a3550, 0.35 + 0.4 * charge);
+    this.fxG.fillCircle(x - r * 0.7, cy + 2, r * 0.8).fillCircle(x + r * 0.7, cy + 2, r * 0.8).fillCircle(x, cy - 3, r);
+    if (dt > 0 && Math.random() < 0.3 + charge * 0.5) {
+      this.addG.lineStyle(1.5, 0xfff27a, 0.9).lineBetween(x + jitter(r), cy + r * 0.5, x + jitter(r * 1.4), cy + r * 0.5 + 8 + Math.random() * 10);
+    }
+  }
+
+  /** Thunderstorm: the bolt itself, from the cloud to the ground, crackling while the blast lasts. */
+  private drawThunderBolt(x: number, y: number, fade: number, level: number): void {
+    const maxed = level >= MAX_SKILL_LEVEL;
+    const color = maxed ? 0xd9a6ff : SKILL_COLOR.thunderStorm;
+    const top = y - 100;
+    const path: number[] = [x, top];
+    const steps = 6;
+    for (let s = 1; s < steps; s++) path.push(x + jitter(14), top + ((y - 4 - top) * s) / steps);
+    path.push(x, y - 4);
+    const w = 1 + 0.15 * (level - 1);
+    for (const [width, c, a] of [
+      [12 * w, color, 0.3],
+      [5 * w, SKILL_COLOR.thunderStorm, 0.75],
+      [2 * w, WHITE, 1],
+    ] as const) {
+      this.addG.lineStyle(width, c, a * fade);
+      this.addG.beginPath();
+      this.addG.moveTo(path[0], path[1]);
+      for (let i = 2; i < path.length; i += 2) this.addG.lineTo(path[i], path[i + 1]);
+      this.addG.strokePath();
+    }
+  }
+
+  /** Sky Swords landing: a flash, steel sparks, dust and cracks in the ground. */
+  private swordImpact(x: number, y: number, radius: number, level: number, maxed: boolean): void {
+    const cy = y - 4;
+    this.glow(x, cy, maxed ? GOLD : 0xfff1c0, radius * 1.2, 0.22, { alpha: 0.7 });
+    this.ring(x, y - 2, maxed ? GOLD : 0xf3e2b3, radius * 0.25, radius * 1.1, 0.28, 4);
+    this.burst({
+      count: 10 + level * 2, x, y: cy, speed: [120, 260], angle: -Math.PI / 2, spread: 2.4, drag: 3, life: [0.2, 0.35], size: [2, 3],
+      colors: maxed ? [GOLD, WHITE] : [WHITE, 0xfff1c0, 0xcfe6ff], add: true, shape: 'streak',
+    });
+    this.burst({
+      count: 6, x, y, jitter: radius * 0.3, speed: [20, 60], rise: 20, drag: 1.5, life: [0.5, 0.8], size: [7, 11], endSize: 1.8,
+      colors: [0xcbb894, 0xb8a37c], alpha: 0.4, shape: 'circle',
+    });
+    this.cracks(x, y, radius * 0.8, 5 + Math.floor(level / 2), maxed, 1.4);
+  }
+
+  /** Thunderstorm landing: a bright flash and sparks scattering on the ground. */
+  private thunderImpact(x: number, y: number, radius: number, level: number, maxed: boolean): void {
+    const cy = y - 4;
+    this.glow(x, cy, maxed ? 0xd9a6ff : 0xfff27a, radius * 1.5, 0.2, { alpha: 0.8 });
+    this.ring(x, y - 2, 0xfff6b0, radius * 0.2, radius, 0.22, 3);
+    this.burst({
+      count: 8 + level * 2, x, y: cy, speed: [90, 220], drag: 3, life: [0.12, 0.25], size: [2, 3],
+      colors: [WHITE, SKILL_COLOR.thunderStorm, maxed ? 0xd9a6ff : 0xffe066], add: true, shape: 'streak',
+    });
+    this.mark('scorch', x, y, radius * 0.5, 0.9, false);
   }
 
   private drawShots(frame: VfxFrame): void {
@@ -814,6 +987,13 @@ export class Vfx {
         .setAlpha(0.75 * flicker)
         .setScale((look.radius * 2 * look.sx) / GLOW_SIZE, (look.radius * 2) / GLOW_SIZE)
         .setRotation(Math.atan2(b.vy, b.vx));
+      if (b.kind === 'lance') {
+        const a = Math.atan2(b.vy, b.vx);
+        const size = 9 + level * 0.8 + (maxed ? 2 : 0);
+        drawShard(this.fxG, x, y, a, size * 1.15, 0x4aa8e0, 1);
+        drawShard(this.fxG, x, y, a, size, maxed ? 0xfff2b0 : 0xdff6ff, 1);
+        drawShard(this.addG, x + Math.cos(a) * size * 0.4, y + Math.sin(a) * size * 0.4, a, size * 0.45, WHITE, 0.9);
+      }
       if (dt > 0) this.shotTrail(b, x, y, level, maxed, dt);
     }
     for (let i = shots.length; i < this.shotGlows.length; i++) this.shotGlows[i].setVisible(false);
@@ -843,6 +1023,12 @@ export class Vfx {
           colors: [0xffe08a, maxed ? WHITE : 0xffb347], add: true,
         });
         break;
+      case 'lance':
+        this.trail(45 + level * 6, dt, {
+          count: 0, x, y, jitter: 3, speed: [10, 40], angle: back, spread: 0.8, life: [0.25, 0.4], size: [2, 4], endSize: 0.3,
+          colors: maxed ? [GOLD, WHITE, 0xdff6ff] : [WHITE, 0xdff6ff, 0x9fe3ff], add: true, shape: 'shard',
+        });
+        break;
       case 'wave': {
         const across = Math.atan2(b.vy, b.vx) + Math.PI / 2;
         const half = b.radius * 0.9;
@@ -859,9 +1045,17 @@ export class Vfx {
   /** Meteors falling in during the last moment of their warning. */
   private drawStrikes(frame: VfxFrame): void {
     const FALL = 0.3;
-    const level = this.levelOf('meteor');
-    const maxed = level >= MAX_SKILL_LEVEL;
     for (const strike of this.world.strikes) {
+      const level = this.levelOf(strike.skill);
+      const maxed = level >= MAX_SKILL_LEVEL;
+      if (strike.skill === 'skyBlades') {
+        this.drawFallingSword(strike.x, strike.y, strike.timer, strike.delay, level, maxed, frame.dt);
+        continue;
+      }
+      if (strike.skill === 'thunderStorm') {
+        this.drawGatheringStorm(strike.x, strike.y, strike.timer, strike.delay, level, frame.dt);
+        continue;
+      }
       if (strike.timer > FALL) continue;
       const drop = (strike.timer / FALL) * 260;
       const x = strike.x + drop * 0.45;
@@ -925,6 +1119,8 @@ export class Vfx {
         }
       }
     }
+
+    this.drawOrbitBlades(frame);
 
     this.buffGlow.setVisible(p.buffTime > 0);
     if (p.buffTime > 0) {
@@ -1118,6 +1314,8 @@ function shotLook(b: Projectile, level: number, maxed: boolean): { glow: number;
       return { glow: maxed ? 0xff6a2a : 0xff8a3d, radius: 13 + level * 1.5 + (maxed ? 4 : 0), sx: 1.3 };
     case 'wave':
       return { glow: maxed ? GOLD : 0xbfe9ff, radius: b.radius * 1.4, sx: 0.6 };
+    case 'lance':
+      return { glow: maxed ? 0xfff2b0 : 0x7fd8ff, radius: 9 + level + (maxed ? 3 : 0), sx: 2 };
   }
 }
 

@@ -13,8 +13,9 @@
  *   6. places the sprite bottom-centered (feet on the ground) on a fixed square canvas.
  *
  * Sprite sheets (names ending in _2f.png, _4f.png ...) are already pixel-exact square frames in one row,
- * drawn to docs/01-art-bible.md: 64×64 for heroes, 48×48 small monsters, 96×96 large monsters and
- * 160×160 bosses. They are checked for size and copied as they are.
+ * drawn to docs/01-art-bible.md: 64×64 for heroes, 48×48 small monsters, 96×96 large monsters,
+ * 128×128 props with damage states (defend cores) and 160×160 bosses. They are checked for size and
+ * copied as they are.
  *
  * Images that are an exact whole-number blow-up of a pixel grid (e.g. a 128×128 prop drawn at ×8 as
  * 1024×1024, or a 192×192 showcase at ×5) are shrunk back to their grid without any other change.
@@ -29,7 +30,7 @@
  *   npm run art                                      every PNG in art/incoming/
  *   npm run art -- art/incoming/mon_slime_green.png  one file
  *   npm run art -- --size=48 --canvas=64 file.png    override the size rules below
- *   other options: --fit=height|longest  --colors=N  --in=DIR  --out=DIR
+ *   other options: --fit=height|longest  --colors=N  --in=DIR  --out=DIR  --min-grid=N (thin exact grids)
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -52,9 +53,30 @@ const ICON_SKILL = /^icon_skill_/i;
 const ICON_SKILL_SIZE = 96;
 /** Exact pixel grids are detected down to this many px on the short side. */
 const MIN_GRID = 16;
+/**
+ * Thin pieces whose short side is under MIN_GRID: with the usual minimum the script would find a block
+ * half the real size and return a grid twice too big. `--min-grid=N` does the same for any file.
+ */
+const THIN_GRIDS = {
+  'ui_bar_frame.png': 8, // X9's bar is 48×8
+  'prop_hub_wall_post.png': 14, // N1b's wall post is 14×56
+  // N37 HUD kit (art/prompts/47-ui-hud-kit.md): short side 6–14 px
+  'ui_bar_fill_hp.png': 6, // 8×6
+  'ui_bar_fill_exp.png': 6,
+  'ui_bar_fill_mp.png': 6,
+  'ui_bar_track.png': 8, // 32×8
+  'ui_slider_track.png': 8, // 32×8
+  'ui_pill.png': 12, // 32×12
+  'ui_toggle_off.png': 12, // 24×12
+  'ui_toggle_on.png': 12,
+  'ui_slider_knob.png': 12, // 12×14
+  'ui_check_off.png': 12, // 12×12
+  'ui_check_on.png': 12,
+  'ui_plus.png': 12, // N39 (art/prompts/49-ui-select-chests.md) 12×12
+};
 /** Sprite sheets: frame count in the name, frames are squares of one of SHEET_CELLS px in one row. */
 const SHEET = /_(\d+)f\.png$/i;
-const SHEET_CELLS = [48, 64, 96, 160];
+const SHEET_CELLS = [48, 64, 96, 128, 160, 192, 256];
 const ALPHA_CUTOFF = 128; // below this a pixel counts as transparent (removes faint halo specks)
 const KEY_TOLERANCE = 60; // how far from the background color a pixel may be and still be keyed out
 const MIN_SPECK_SHARE = 0.0005; // solid areas smaller than this share of the main body are specks
@@ -64,7 +86,7 @@ const DETAIL_MAX_LUMA = 90; // pixels darker than this are "details" (eyes, outl
 const DETAIL_SHARE = 0.25; // a block keeps its dark detail if at least this share of it is dark
 
 function main() {
-  const opts = { in: 'art/incoming', out: 'public/assets', canvas: 0, size: 0, fit: '', colors: 0 };
+  const opts = { in: 'art/incoming', out: 'public/assets', canvas: 0, size: 0, fit: '', colors: 0, 'min-grid': 0 };
   let files = [];
   for (const arg of process.argv.slice(2)) {
     const flag = arg.match(/^--([\w-]+)=(.*)$/);
@@ -98,9 +120,8 @@ function main() {
         continue;
       }
       const img = readPng(file);
-      // X9's bar is only 8 px tall; the usual 16 px minimum would detect a half-sized
-      // block and incorrectly return 96x16 instead of its original 48x8 grid.
-      const grid = opts.size || opts.canvas ? null : exactGrid(img, name === 'ui_bar_frame.png' ? 8 : MIN_GRID);
+      const minGrid = opts['min-grid'] || THIN_GRIDS[name] || MIN_GRID;
+      const grid = opts.size || opts.canvas ? null : exactGrid(img, minGrid);
       if (grid) {
         writePng(path.join(opts.out, name), grid.width, grid.height, grid.rgba);
         console.log(`OK   ${name}: ${img.width}x${img.height} is an exact x${grid.factor} pixel grid -> ${grid.width}x${grid.height}, unchanged otherwise`);

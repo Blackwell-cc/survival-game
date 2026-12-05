@@ -30,26 +30,45 @@ export const BREAD_HEAL = 0.1;
 export type ChestKind = 'wood' | 'gold';
 
 export const CHEST = {
-  /** First wooden chest appears this many seconds into the run, then one every `woodEvery` seconds. */
-  firstWood: 60,
-  woodEvery: 90,
-  /** A new wooden chest is skipped while this many are still waiting on the field. */
+  /**
+   * First wooden chest appears this many seconds into the run, then one every `woodEvery` seconds
+   * (owner 2026-12-05: fewer chests; was 60 and 90). A 9-minute run gets about three.
+   */
+  firstWood: 120,
+  woodEvery: 150,
+  /** A new wooden chest is skipped while this many are still waiting on the field. They appear at landmarks. */
   maxWood: 2,
-  /** Wooden chests appear this far from the hero, as multiples of the spawn radius (just off screen). */
-  woodDistance: [1.05, 1.4] as const,
   /** Items inside each kind of chest. Elites drop the gold one. */
   items: { wood: 1, gold: 2 } as Record<ChestKind, number>,
   /** The hero opens a chest by touching it: hero radius plus this. */
   reach: 18,
+  /** The common "pile of EXP gems" result: this many gems, each worth this share of the EXP to the next level. */
+  gemPile: { count: 6, share: 0.06 },
 };
 
-/** What a chest holds, by weight (they add up to 100 so they read as percentages). */
-export const CHEST_LOOT: readonly { item: ItemId; weight: number }[] = [
-  { item: 'potion', weight: 40 },
-  { item: 'bigGem', weight: 25 },
-  { item: 'magnet', weight: 20 },
-  { item: 'bomb', weight: 15 },
-];
+/** `gems`: a small pile of EXP gems instead of an item. */
+export type ChestLoot = ItemId | 'gems';
+
+/**
+ * What a chest holds, by weight (each table adds up to 100 so they read as percentages). The better the
+ * item, the rarer it is (owner 2026-12-05): gem pile < potion < magnet < big gem < bomb. The gold chest
+ * from elites rolls on a better table.
+ */
+export const CHEST_LOOT: Record<ChestKind, readonly { item: ChestLoot; weight: number }[]> = {
+  wood: [
+    { item: 'gems', weight: 40 },
+    { item: 'potion', weight: 30 },
+    { item: 'magnet', weight: 15 },
+    { item: 'bigGem', weight: 10 },
+    { item: 'bomb', weight: 5 },
+  ],
+  gold: [
+    { item: 'potion', weight: 35 },
+    { item: 'magnet', weight: 25 },
+    { item: 'bigGem', weight: 25 },
+    { item: 'bomb', weight: 15 },
+  ],
+};
 
 /** The big EXP gem is worth this share of the EXP the hero needs for the next level. */
 export const BIG_GEM_LEVELS = 1;
@@ -57,17 +76,16 @@ export const BIG_GEM_LEVELS = 1;
 export type CrateKind = 'crate' | 'barrel';
 
 export const CRATE = {
-  /** Crates and barrels around the start. */
-  start: 7,
-  /** Where the starting ones go, as multiples of the spawn radius. */
-  startDistance: [0.3, 1.3] as const,
-  /** A new one appears every this many seconds while fewer than `max` are near the hero. */
-  every: 12,
-  max: 10,
-  /** New ones appear just off screen. */
-  newDistance: [1.05, 1.35] as const,
-  /** Ones left farther behind than this (times the spawn radius) are cleared away. */
-  forgetDistance: 3,
+  /**
+   * Crates and barrels scattered over the map at the start (the camp landmark adds its own). Owner
+   * 2026-12-05: harder to find; about one per million px², so less than one per screen on average.
+   */
+  start: 70,
+  /** None of the scattered ones start closer to the hero than this. */
+  startAway: 300,
+  /** A new one appears somewhere out of sight every this many seconds, while fewer than `max` stand. */
+  every: 8,
+  max: 90,
   /** Body size for hits. */
   radius: 14,
   /** EXP in the gem a broken crate drops. */
@@ -76,9 +94,9 @@ export const CRATE = {
 
 /** What breaks out of a crate or barrel, by weight. `null` = nothing. */
 export const CRATE_LOOT: readonly { item: 'gem' | 'bread' | null; weight: number }[] = [
-  { item: 'gem', weight: 70 },
-  { item: 'bread', weight: 10 },
-  { item: null, weight: 20 },
+  { item: 'gem', weight: 60 },
+  { item: 'bread', weight: 8 },
+  { item: null, weight: 32 },
 ];
 
 /**

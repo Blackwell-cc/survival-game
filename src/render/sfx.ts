@@ -1,3 +1,5 @@
+import { loadSettings, onSettingsChange } from '../settings';
+
 /**
  * Retro sound effects made in code with the Web Audio API: no sound files, nothing to license, and
  * every sound is our own. Each sound is a short recipe of beeps (oscillators) and hiss (filtered noise).
@@ -82,6 +84,13 @@ export function isMuted(): boolean {
   return muted;
 }
 
+const muteListeners: (() => void)[] = [];
+
+/** Called whenever the sound is switched on or off (the music follows the same switch). */
+export function onMuteChange(listener: () => void): void {
+  muteListeners.push(listener);
+}
+
 export function setMuted(value: boolean): void {
   muted = value;
   try {
@@ -89,7 +98,13 @@ export function setMuted(value: boolean): void {
   } catch {
     // Not remembering the choice is acceptable.
   }
+  for (const listener of muteListeners) listener();
 }
+
+// The settings slider changes the volume of sounds already set up, at once.
+onSettingsChange((settings) => {
+  if (output) output.gain.value = MASTER_VOLUME * settings.sfxVolume;
+});
 
 export function play(id: SoundId): void {
   if (muted) return;
@@ -247,7 +262,7 @@ function getContext(): AudioContext | null {
     if (!Ctor) return null;
     context = new Ctor();
     output = context.createGain();
-    output.gain.value = MASTER_VOLUME;
+    output.gain.value = MASTER_VOLUME * loadSettings().sfxVolume;
     // A compressor keeps many overlapping sounds from clipping.
     const compressor = context.createDynamicsCompressor();
     output.connect(compressor);

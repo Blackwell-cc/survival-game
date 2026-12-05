@@ -1,0 +1,46 @@
+# N52b — เอฟเฟกต์จอมเวทรอบ2
+
+ส่งแล้ว 16/25 PNG: รายการตามตารางด้านล่าง สร้างทุกแผ่นด้วย built-in image_gen เฟรมอยู่ในภาพเดียวกัน จากนั้น crop ลง native cell / packแถวเดียว / quantizeไม่เกิน64RGB / snapalpha0,64,128,192,255. ไม่มีการสร้างตัวผลึก ไฟ หรือควันจากpolygonในสคริปต์
+
+![Native atlasและMax gameview](n52-mage-vfx-frost.png)
+
+![GIFโคจร3ระดับ](n52-mage-vfx-frost.gif)
+
+![เฟรมที่decodeจากGIFจริง](n52-mage-vfx-frost-decoded.png)
+
+| ไฟล์ | cell×เฟรม | RGB | kind | peak |
+|---|---:|---:|---|---:|
+| `fx_frost_shard_8f.png` | 64×8 | 63 | solid | 3 |
+| `fx_frost_shard_big_8f.png` | 96×8 | 63 | solid | 3 |
+| `fx_frost_lance_max_8f.png` | 128×8 | 63 | solid | 3 |
+| `fx_frost_aura_8f.png` | 192×8 | 63 | light | 0 |
+| `fx_cast_circle_frost_1f.png` | 128×1 | 63 | light | 0 |
+| `fx_cast_circle_fire_1f.png` | 128×1 | 63 | light | 0 |
+| `fx_cast_orb_frost_8f.png` | 64×8 | 63 | light | 7 |
+| `fx_cast_orb_fire_8f.png` | 64×8 | 63 | light | 7 |
+| `fx_cast_burst_frost_12f.png` | 192×12 | 64 | light | 2 |
+| `fx_cast_burst_fire_12f.png` | 192×12 | 63 | light | 2 |
+| `fx_frost_trail_8f.png` | 96×8 | 63 | light | 3 |
+| `fx_frost_halo_max_8f.png` | 256×8 | 63 | light | 3 |
+| `fx_frost_summon_12f.png` | 192×12 | 63 | light | 3 |
+| `fx_frost_shatter_12f.png` | 96×12 | 63 | solid + light mix | 2 |
+| `fx_frost_freeze_8f.png` | 96×8 | 63 | solid | 4 |
+| `fx_frost_sparkle_6f.png` | 48×6 | 62 | light | 2 |
+
+## ขอบเขตที่ส่ง
+
+GIFแสดงโคจรจริง3/6/8+10ชิ้น วงนอกหมุนสวน ใช้เฉพาะtextureที่สร้างจริงตามจำนวนส่ง ยังไม่ใช้ภาพวาดสคริปต์ปลอมแทนชิ้นที่ไม่มา; frost/castครบ16: ชาร์จ0–7 ปล่อย8–19 summon12–23 โคจร20–87 พุ่งชน48/54 แตก12เฟรม และMaxแช่แข็ง2ตัว ยังไม่อ้างfire9ครบจนส่งครบ25
+
+ประกอบภาพ1920×1080ด้วยworld1.6875 / HD0.84375เท่ากันทุกpanel แล้วexport0.5เป็น960×540แบบsmooth. Mageจากcanonical128เฟรมแรก, slimeจริง48. ADDแสงตามalpha ไม่ใส่darkoutlineแสง. Radiusworld60/75/Maxวงใน68วงนอก95. Atlasแสดงชิ้นnative1×บน#1a1526.
+
+ตรวจpipelineCOPYและfullRGBA/hashครบ, border2px, frameunique, alpha5steps, RGBไม่เกิน64. ตรวจภาพatlasและdecodedGIFหลายเฟรมแล้ว ส่งให้หัวหน้าตรวจstyleต่อ
+
+คิวเดิมเขียน30ไฟล์ แต่ตารางA2ระบุชื่อPNGจริง25 (frost/cast16 +fire9); Claudeแก้หัวคิวเป็น25ในea082ccแล้ว จึงจบข้อคลาดเคลื่อนโดยไม่สร้างเพิ่ม5เอง
+
+เรฟภายนอก6ภาพที่ระบุเปิดดูอ่านอย่างเดียวเพื่อจังหวะ/พลัง/คุณภาพ ไม่trace/copy/commit/ส่งเข้าimage_gen และไม่เปิดlategame-density. Provenance/sourcehash/prompt/layoutและnormalizationของแต่ละไฟล์อยู่JSON. ไม่อ้างintegrationหรือเจ้าของผ่านแล้ว
+
+หลักฐานชุดนี้: 2754048 nativeRGBApixels / GIF96framesที่50msเท่ากัน / 3250164bytes (<8MB)
+
+ลบN52รอบ1แล้ว: frost/cast22ไฟล์ +fire0ไฟล์; รายชื่อ/hashเดิมในart/source/n52b-replacements.json เก็บอดีตในGit ไม่แตะFXงานอื่น7ไฟล์ที่ตรวจhashซ้ำ
+
+![ถอดGIFจริง: พุ่งชน แตก และแช่แข็ง2ตัว](n52-mage-vfx-frost-hits-decoded.png)

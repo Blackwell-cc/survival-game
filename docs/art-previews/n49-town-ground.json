@@ -1,0 +1,1905 @@
+{
+  "task": "N49",
+  "state": "35 PNG / 37 source generations incl3water frames; created+checked; publication tracked in coord/codex-status.md; not an integration claim",
+  "density": "native2px/worldpx;128grid covers64world",
+  "builtinCalls": 37,
+  "assets": [
+    {
+      "key": "grass_a",
+      "file": "tile_town_grass_a.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "material": "grass",
+      "prompt": "Use-case: stylized-concept. Original raster pixel-art GAME GROUND MATERIAL TILE for UP Class Online, an all-ages original fantasy village. Orthographic directly TOP DOWN, flat 2D texture filling the ENTIRE square edge to edge. NO perspective, NO scene, NO characters, NO props, NO text, NO border, NO inset, NO shadow around the canvas. Intended NATIVE grid 128x128, displayed over 64x64 world pixels; draw genuinely finer native pixel detail, NOT a 64x64 image enlarged. Warm sunrise palette, slightly desaturated medium values, restrained contrast, gentle upper-left light with NO broad lighting gradient. Big calm organic shapes, never noisy speckle or a chessboard. Nearest-neighbour hard pixel edges, only ~12 restrained colours. Seamless repeat on all four sides. Individual stones ~10-24 native pixels, gaps ~1-2 pixels. No gems, glowing pickups, flowers except where explicitly requested. Make a complete flat square material swatch.\nSpecific material: Town lawn: short tidy small rounded tonal grass clumps, muted sage olive green, very occasional short blade. NO stones, bare patches or flowers.",
+      "path": "art/incoming/tile_town_grass_a.png",
+      "colors": 5,
+      "palette": [
+        "#76864e",
+        "#7f8e53",
+        "#919f61",
+        "#88965a",
+        "#9ba96b"
+      ],
+      "sha256": "d1ad47e75f24c53aa36d70c1f0eaae3d75c65f9cee90c6607baba452fcff30d0",
+      "guidePaths": [
+        "art/source/n49-grass_a-guide.png"
+      ],
+      "guideSHA256": [
+        "c34c6339c37b20d530b06aa1620e84d1bcf2b562f08afeaa9e55cc424b6a7a14"
+      ],
+      "wrap": "all variant pairs LR+TB exact RGBA edges",
+      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+    },
+    {
+      "key": "grass_b",
+      "file": "tile_town_grass_b.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "material": "grass",
+      "prompt": "Use-case: stylized-concept. Original raster pixel-art GAME GROUND MATERIAL TILE for UP Class Online, an all-ages original fantasy village. Orthographic directly TOP DOWN, flat 2D texture filling the ENTIRE square edge to edge. NO perspective, NO scene, NO characters, NO props, NO text, NO border, NO inset, NO shadow around the canvas. Intended NATIVE grid 128x128, displayed over 64x64 world pixels; draw genuinely finer native pixel detail, NOT a 64x64 image enlarged. Warm sunrise palette, slightly desaturated medium values, restrained contrast, gentle upper-left light with NO broad lighting gradient. Big calm organic shapes, never noisy speckle or a chessboard. Nearest-neighbour hard pixel edges, only ~12 restrained colours. Seamless repeat on all four sides. Individual stones ~10-24 native pixels, gaps ~1-2 pixels. No gems, glowing pickups, flowers except where explicitly requested. Make a complete flat square material swatch.\nSpecific material: Same town lawn variant B: asymmetrically placed broad small tonal clumps, occasional tiny clover cluster, no bloom.",
+      "path": "art/incoming/tile_town_grass_b.png",
+      "colors": 7,
+      "palette": [
+        "#76864e",
+        "#7f8e53",
+        "#919f61",
+        "#88965a",
+        "#9ba96b",
+        "#a4b173",
+        "#adba7d"
+      ],
+      "sha256": "3f69e07a76f1effb9e528fb33e18eeaa22ad7ad753716fc281b970c1371784c3",
+      "guidePaths": [
+        "art/source/n49-grass_b-guide.png"
+      ],
+      "guideSHA256": [
+        "359c962d284c25e56b3e28aff663b89563ebc587d916034d32608f1c64f593f0"
+      ],
+      "wrap": "all variant pairs LR+TB exact RGBA edges",
+      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+    },
+    {
+      "key": "grass_c",
+      "file": "tile_town_grass_c.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "material": "grass",
+      "prompt": "Use-case: stylized-concept. Original raster pixel-art GAME GROUND MATERIAL TILE for UP Class Online, an all-ages original fantasy village. Orthographic directly TOP DOWN, flat 2D texture filling the ENTIRE square edge to edge. NO perspective, NO scene, NO characters, NO props, NO text, NO border, NO inset, NO shadow around the canvas. Intended NATIVE grid 128x128, displayed over 64x64 world pixels; draw genuinely finer native pixel detail, NOT a 64x64 image enlarged. Warm sunrise palette, slightly desaturated medium values, restrained contrast, gentle upper-left light with NO broad lighting gradient. Big calm organic shapes, never noisy speckle or a chessboard. Nearest-neighbour hard pixel edges, only ~12 restrained colours. Seamless repeat on all four sides. Individual stones ~10-24 native pixels, gaps ~1-2 pixels. No gems, glowing pickups, flowers except where explicitly requested. Make a complete flat square material swatch.\nSpecific material: Same town lawn variant C: fresh tidy lawn, one extremely tiny pale cream wildflower cluster, otherwise calm tonal clumps.",
+      "path": "art/incoming/tile_town_grass_c.png",
+      "colors": 9,
+      "palette": [
+        "#76864e",
+        "#7f8e53",
+        "#919f61",
+        "#88965a",
+        "#9ba96b",
+        "#a4b173",
+        "#adba7d",
+        "#c9cd9b",
+        "#bfc78e"
+      ],
+      "sha256": "e0b2e815cec875cfe357107edb6e54a9d07b1a1866cc360a7af8e772836d40ff",
+      "guidePaths": [
+        "art/source/n49-grass_c-guide.png"
+      ],
+      "guideSHA256": [
+        "367523e1cdfa63f60dd06867416381dc2595b92f97616081e823552f4c8930e6"
+      ],
+      "wrap": "all variant pairs LR+TB exact RGBA edges",
+      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+    },
+    {
+      "key": "cobble_a",
+      "file": "tile_town_cobble_a.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "material": "cobble",
+      "prompt": "Use-case: stylized-concept. Original raster pixel-art GAME GROUND MATERIAL TILE for UP Class Online, an all-ages original fantasy village. Orthographic directly TOP DOWN, flat 2D texture filling the ENTIRE square edge to edge. NO perspective, NO scene, NO characters, NO props, NO text, NO border, NO inset, NO shadow around the canvas. Intended NATIVE grid 128x128, displayed over 64x64 world pixels; draw genuinely finer native pixel detail, NOT a 64x64 image enlarged. Warm sunrise palette, slightly desaturated medium values, restrained contrast, gentle upper-left light with NO broad lighting gradient. Big calm organic shapes, never noisy speckle or a chessboard. Nearest-neighbour hard pixel edges, only ~12 restrained colours. Seamless repeat on all four sides. Individual stones ~10-24 native pixels, gaps ~1-2 pixels. No gems, glowing pickups, flowers except where explicitly requested. Make a complete flat square material swatch.\nSpecific material: Main road variant A: softly rounded irregular mixed-size warm grey-beige cobbles with narrow earth-brown grout. Gently polished stone tops.",
+      "path": "art/incoming/tile_town_cobble_a.png",
+      "colors": 10,
+      "palette": [
+        "#827663",
+        "#b1a391",
+        "#c2b5a4",
+        "#baac9b",
+        "#a99b89",
+        "#a09280",
+        "#978978",
+        "#8d806d",
+        "#756b5b",
+        "#cabdad"
+      ],
+      "sha256": "97f2f43dc1b6440d0ce1704bb509fc1e7477a3fc813c03a313e746c4543ea93c",
+      "guidePaths": [
+        "art/source/n49-cobble_a-guide.png"
+      ],
+      "guideSHA256": [
+        "aa7450cbaabcdec4d99e5016f2f714d9950e67c2ce891a95210318144729d958"
+      ],
+      "wrap": "all variant pairs LR+TB exact RGBA edges",
+      "postprocess": "Generated stone pixels offset torus + minimum-error native raster quilting; shared edge shape template; no seam colour averaging; revision9"
+    },
+    {
+      "key": "cobble_b",
+      "file": "tile_town_cobble_b.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "material": "cobble",
+      "prompt": "Use-case: stylized-concept. Original raster pixel-art GAME GROUND MATERIAL TILE for UP Class Online, an all-ages original fantasy village. Orthographic directly TOP DOWN, flat 2D texture filling the ENTIRE square edge to edge. NO perspective, NO scene, NO characters, NO props, NO text, NO border, NO inset, NO shadow around the canvas. Intended NATIVE grid 128x128, displayed over 64x64 world pixels; draw genuinely finer native pixel detail, NOT a 64x64 image enlarged. Warm sunrise palette, slightly desaturated medium values, restrained contrast, gentle upper-left light with NO broad lighting gradient. Big calm organic shapes, never noisy speckle or a chessboard. Nearest-neighbour hard pixel edges, only ~12 restrained colours. Seamless repeat on all four sides. Individual stones ~10-24 native pixels, gaps ~1-2 pixels. No gems, glowing pickups, flowers except where explicitly requested. Make a complete flat square material swatch.\nSpecific material: Main road variant B: softly rounded irregular mixed-size warm grey-beige cobbles with narrow earth-brown grout, a few fine cracked stones and tiny moss in a few joints.",
+      "path": "art/incoming/tile_town_cobble_b.png",
+      "colors": 10,
+      "palette": [
+        "#827663",
+        "#b1a391",
+        "#c2b5a4",
+        "#baac9b",
+        "#a99b89",
+        "#a09280",
+        "#978978",
+        "#8d806d",
+        "#756b5b",
+        "#cabdad"
+      ],
+      "sha256": "b58af13a6af85585a7c0a632573683b7af4dfb932c709d49e2f316b88740db87",
+      "guidePaths": [
+        "art/source/n49-cobble_b-guide.png"
+      ],
+      "guideSHA256": [
+        "131fb3c0116d990273043a6d5d27570994c88a827a3cf64dd2c1e26e6c484610"
+      ],
+      "wrap": "all variant pairs LR+TB exact RGBA edges",
+      "postprocess": "Generated stone pixels offset torus + minimum-error native raster quilting; shared edge shape template; no seam colour averaging; revision9"
+    },
+    {
+      "key": "cobble_c",
+      "file": "tile_town_cobble_c.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "material": "cobble",
+      "prompt": "Use-case: stylized-concept. Original raster pixel-art GAME GROUND MATERIAL TILE for UP Class Online, an all-ages original fantasy village. Orthographic directly TOP DOWN, flat 2D texture filling the ENTIRE square edge to edge. NO perspective, NO scene, NO characters, NO props, NO text, NO border, NO inset, NO shadow around the canvas. Intended NATIVE grid 128x128, displayed over 64x64 world pixels; draw genuinely finer native pixel detail, NOT a 64x64 image enlarged. Warm sunrise palette, slightly desaturated medium values, restrained contrast, gentle upper-left light with NO broad lighting gradient. Big calm organic shapes, never noisy speckle or a chessboard. Nearest-neighbour hard pixel edges, only ~12 restrained colours. Seamless repeat on all four sides. Individual stones ~10-24 native pixels, gaps ~1-2 pixels. No gems, glowing pickups, flowers except where explicitly requested. Make a complete flat square material swatch.\nSpecific material: Main road variant C: softly rounded irregular mixed-size warm grey-beige cobbles with narrow earth-brown grout, a few earth-filled worn joints and sparse muted moss.",
+      "path": "art/incoming/tile_town_cobble_c.png",
+      "colors": 10,
+      "palette": [
+        "#827663",
+        "#b1a391",
+        "#c2b5a4",
+        "#baac9b",
+        "#a99b89",
+        "#a09280",
+        "#978978",
+        "#8d806d",
+        "#756b5b",
+        "#cabdad"
+      ],
+      "sha256": "e545ca719991899dba39866138ce937c281d2846ad72de36b06a844b00ab4b84",
+      "guidePaths": [
+        "art/source/n49-cobble_c-guide.png"
+      ],
+      "guideSHA256": [
+        "4c939182d58169e8bc7a56370186bb805087b248287ec6568b8a8467ae022f96"
+      ],
+      "wrap": "all variant pairs LR+TB exact RGBA edges",
+      "postprocess": "Generated stone pixels offset torus + minimum-error native raster quilting; shared edge shape template; no seam colour averaging; revision9"
+    },
+    {
+      "key": "cobble_warm_a",
+      "file": "tile_town_cobble_warm_a.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "material": "cobble_warm",
+      "prompt": "Use-case: stylized-concept. Original raster pixel-art GAME GROUND MATERIAL TILE for UP Class Online, an all-ages original fantasy village. Orthographic directly TOP DOWN, flat 2D texture filling the ENTIRE square edge to edge. NO perspective, NO scene, NO characters, NO props, NO text, NO border, NO inset, NO shadow around the canvas. Intended NATIVE grid 128x128, displayed over 64x64 world pixels; draw genuinely finer native pixel detail, NOT a 64x64 image enlarged. Warm sunrise palette, slightly desaturated medium values, restrained contrast, gentle upper-left light with NO broad lighting gradient. Big calm organic shapes, never noisy speckle or a chessboard. Nearest-neighbour hard pixel edges, only ~12 restrained colours. Seamless repeat on all four sides. Individual stones ~10-24 native pixels, gaps ~1-2 pixels. No gems, glowing pickups, flowers except where explicitly requested. Make a complete flat square material swatch.\nSpecific material: Market road variant A: rounded irregular mixed-size warm beige cobbles, a FEW dusty reddish terracotta stones mixed in, honey-brown dirt grout.",
+      "path": "art/incoming/tile_town_cobble_warm_a.png",
+      "colors": 9,
+      "palette": [
+        "#c9bca8",
+        "#baa58a",
+        "#b19b82",
+        "#8e806a",
+        "#bfb19b",
+        "#d2c7b5",
+        "#9b8c75",
+        "#a49279",
+        "#817460"
+      ],
+      "sha256": "cf79563f24ea9274304c0cd95af2c5b9952ff5e1f84f8e72fc24a8a427e6af7a",
+      "guidePaths": [
+        "art/source/n49-cobble_warm_a-guide.png"
+      ],
+      "guideSHA256": [
+        "5aeb97daae1bb870717aeda5cf78a4303914567f9dc6a7994a816d19ac230156"
+      ],
+      "wrap": "all variant pairs LR+TB exact RGBA edges",
+      "postprocess": "Generated stone pixels offset torus + minimum-error native raster quilting; shared edge shape template; no seam colour averaging; revision9"
+    },
+    {
+      "key": "cobble_warm_b",
+      "file": "tile_town_cobble_warm_b.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "material": "cobble_warm",
+      "prompt": "Use-case: stylized-concept. Original raster pixel-art GAME GROUND MATERIAL TILE for UP Class Online, an all-ages original fantasy village. Orthographic directly TOP DOWN, flat 2D texture filling the ENTIRE square edge to edge. NO perspective, NO scene, NO characters, NO props, NO text, NO border, NO inset, NO shadow around the canvas. Intended NATIVE grid 128x128, displayed over 64x64 world pixels; draw genuinely finer native pixel detail, NOT a 64x64 image enlarged. Warm sunrise palette, slightly desaturated medium values, restrained contrast, gentle upper-left light with NO broad lighting gradient. Big calm organic shapes, never noisy speckle or a chessboard. Nearest-neighbour hard pixel edges, only ~12 restrained colours. Seamless repeat on all four sides. Individual stones ~10-24 native pixels, gaps ~1-2 pixels. No gems, glowing pickups, flowers except where explicitly requested. Make a complete flat square material swatch.\nSpecific material: Market road variant B: same warm beige cobbles with a few dusty reddish stones, subtle polished wear in broad patches.",
+      "path": "art/incoming/tile_town_cobble_warm_b.png",
+      "colors": 9,
+      "palette": [
+        "#c9bca8",
+        "#baa58a",
+        "#b19b82",
+        "#8e806a",
+        "#bfb19b",
+        "#d2c7b5",
+        "#9b8c75",
+        "#a49279",
+        "#817460"
+      ],
+      "sha256": "ef8461d96ab1b7a9bb1d9cb93834fa6f3ec330608c4a2d14b892c52fac4e247f",
+      "guidePaths": [
+        "art/source/n49-cobble_warm_b-guide.png"
+      ],
+      "guideSHA256": [
+        "de67ee76c05ecdc67a84c65aa81135078d137d37e7ec1ac6854f5d76ba9e8c82"
+      ],
+      "wrap": "all variant pairs LR+TB exact RGBA edges",
+      "postprocess": "Generated stone pixels offset torus + minimum-error native raster quilting; shared edge shape template; no seam colour averaging; revision9"
+    },
+    {
+      "key": "dirt_a",
+      "file": "tile_town_dirt_a.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "material": "dirt",
+      "prompt": "Use-case: stylized-concept. Original raster pixel-art GAME GROUND MATERIAL TILE for UP Class Online, an all-ages original fantasy village. Orthographic directly TOP DOWN, flat 2D texture filling the ENTIRE square edge to edge. NO perspective, NO scene, NO characters, NO props, NO text, NO border, NO inset, NO shadow around the canvas. Intended NATIVE grid 128x128, displayed over 64x64 world pixels; draw genuinely finer native pixel detail, NOT a 64x64 image enlarged. Warm sunrise palette, slightly desaturated medium values, restrained contrast, gentle upper-left light with NO broad lighting gradient. Big calm organic shapes, never noisy speckle or a chessboard. Nearest-neighbour hard pixel edges, only ~12 restrained colours. Seamless repeat on all four sides. Individual stones ~10-24 native pixels, gaps ~1-2 pixels. No gems, glowing pickups, flowers except where explicitly requested. Make a complete flat square material swatch.\nSpecific material: Packed honey-brown earth for craft yard, subtle compressed footprints, a few tiny stones, quiet large tonal patches.",
+      "path": "art/incoming/tile_town_dirt_a.png",
+      "colors": 5,
+      "palette": [
+        "#9d845f",
+        "#a88e68",
+        "#b39973",
+        "#917956",
+        "#bea47e"
+      ],
+      "sha256": "4dabb957ad458526e2e0d53cf4ea08383b228c95b5266b722736fd0264efaf40",
+      "guidePaths": [
+        "art/source/n49-dirt_a-guide.png"
+      ],
+      "guideSHA256": [
+        "c0f74a487edc2e7c76aaa05afe8fa5aacc96bf80838fed046796e21ff814084c"
+      ],
+      "wrap": "all variant pairs LR+TB exact RGBA edges",
+      "postprocess": "Local low-frequency flatten, B exact A palette histogram, shared12px border; revision9"
+    },
+    {
+      "key": "dirt_b",
+      "file": "tile_town_dirt_b.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "material": "dirt",
+      "prompt": "Use-case: stylized-concept. Original raster pixel-art GAME GROUND MATERIAL TILE for UP Class Online, an all-ages original fantasy village. Orthographic directly TOP DOWN, flat 2D texture filling the ENTIRE square edge to edge. NO perspective, NO scene, NO characters, NO props, NO text, NO border, NO inset, NO shadow around the canvas. Intended NATIVE grid 128x128, displayed over 64x64 world pixels; draw genuinely finer native pixel detail, NOT a 64x64 image enlarged. Warm sunrise palette, slightly desaturated medium values, restrained contrast, gentle upper-left light with NO broad lighting gradient. Big calm organic shapes, never noisy speckle or a chessboard. Nearest-neighbour hard pixel edges, only ~12 restrained colours. Seamless repeat on all four sides. Individual stones ~10-24 native pixels, gaps ~1-2 pixels. No gems, glowing pickups, flowers except where explicitly requested. Make a complete flat square material swatch.\nSpecific material: Same packed honey-brown earth variant B, faint sole impressions and tiny grey stones, quiet broad tonal patches.",
+      "path": "art/incoming/tile_town_dirt_b.png",
+      "colors": 5,
+      "palette": [
+        "#9d845f",
+        "#a88e68",
+        "#b39973",
+        "#917956",
+        "#bea47e"
+      ],
+      "sha256": "7929869dbaab63fcbad43ec035f2d3367b45a73fb76c03350daaa262552e1293",
+      "guidePaths": [
+        "art/source/n49-dirt_b-guide.png"
+      ],
+      "guideSHA256": [
+        "32972a50bc4a894defff2c056811d3bdd7bd8073c180d64ce2602028441ad46b"
+      ],
+      "wrap": "all variant pairs LR+TB exact RGBA edges",
+      "postprocess": "Local low-frequency flatten, B exact A palette histogram, shared12px border; revision9"
+    },
+    {
+      "key": "sand_a",
+      "file": "tile_town_sand_a.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "material": "sand",
+      "prompt": "Use-case: stylized-concept. Original raster pixel-art GAME GROUND MATERIAL TILE for UP Class Online, an all-ages original fantasy village. Orthographic directly TOP DOWN, flat 2D texture filling the ENTIRE square edge to edge. NO perspective, NO scene, NO characters, NO props, NO text, NO border, NO inset, NO shadow around the canvas. Intended NATIVE grid 128x128, displayed over 64x64 world pixels; draw genuinely finer native pixel detail, NOT a 64x64 image enlarged. Warm sunrise palette, slightly desaturated medium values, restrained contrast, gentle upper-left light with NO broad lighting gradient. Big calm organic shapes, never noisy speckle or a chessboard. Nearest-neighbour hard pixel edges, only ~12 restrained colours. Seamless repeat on all four sides. Individual stones ~10-24 native pixels, gaps ~1-2 pixels. No gems, glowing pickups, flowers except where explicitly requested. Make a complete flat square material swatch.\nSpecific material: Training yard muted warm beige sand, lightly raked long thin curved lines with a few understated footprints.",
+      "path": "art/incoming/tile_town_sand_a.png",
+      "colors": 5,
+      "palette": [
+        "#cfbd96",
+        "#d7c6a0",
+        "#c6b38b",
+        "#c1ae8b",
+        "#bda980"
+      ],
+      "sha256": "a79a96db338e0b3c2355240320b51450fb32e204dca0705f64557f0ada586b0a",
+      "guidePaths": [
+        "art/source/n49-sand_a-guide.png"
+      ],
+      "guideSHA256": [
+        "66473d7a4ae11e55808b2ef935cb7da0aeb680cd24bfb78908c8bc9fd31291b0"
+      ],
+      "wrap": "all variant pairs LR+TB exact RGBA edges",
+      "postprocess": "Local low-frequency flatten, B exact A palette histogram, shared12px border; revision9"
+    },
+    {
+      "key": "sand_b",
+      "file": "tile_town_sand_b.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "material": "sand",
+      "prompt": "Use-case: stylized-concept. Original raster pixel-art GAME GROUND MATERIAL TILE for UP Class Online, an all-ages original fantasy village. Orthographic directly TOP DOWN, flat 2D texture filling the ENTIRE square edge to edge. NO perspective, NO scene, NO characters, NO props, NO text, NO border, NO inset, NO shadow around the canvas. Intended NATIVE grid 128x128, displayed over 64x64 world pixels; draw genuinely finer native pixel detail, NOT a 64x64 image enlarged. Warm sunrise palette, slightly desaturated medium values, restrained contrast, gentle upper-left light with NO broad lighting gradient. Big calm organic shapes, never noisy speckle or a chessboard. Nearest-neighbour hard pixel edges, only ~12 restrained colours. Seamless repeat on all four sides. Individual stones ~10-24 native pixels, gaps ~1-2 pixels. No gems, glowing pickups, flowers except where explicitly requested. Make a complete flat square material swatch.\nSpecific material: Same training yard sand variant B, different quiet raked lines and faint footprints.",
+      "path": "art/incoming/tile_town_sand_b.png",
+      "colors": 5,
+      "palette": [
+        "#cfbd96",
+        "#d7c6a0",
+        "#c6b38b",
+        "#c1ae8b",
+        "#bda980"
+      ],
+      "sha256": "52e0a2f3d0c5dc7c6b40241a6c3b1880e0b6c91d82028f027e9dcf0b393a85a5",
+      "guidePaths": [
+        "art/source/n49-sand_b-guide.png"
+      ],
+      "guideSHA256": [
+        "24dd96257262bb4b9221602a4e234a0f596ee2c92ffef43b0263c15cf7b465ea"
+      ],
+      "wrap": "all variant pairs LR+TB exact RGBA edges",
+      "postprocess": "Local low-frequency flatten, B exact A palette histogram, shared12px border; revision9"
+    },
+    {
+      "key": "soil_a",
+      "file": "tile_town_soil_a.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "material": "soil",
+      "prompt": "Use-case: stylized-concept. Original raster pixel-art GAME GROUND MATERIAL TILE for UP Class Online, an all-ages original fantasy village. Orthographic directly TOP DOWN, flat 2D texture filling the ENTIRE square edge to edge. NO perspective, NO scene, NO characters, NO props, NO text, NO border, NO inset, NO shadow around the canvas. Intended NATIVE grid 128x128, displayed over 64x64 world pixels; draw genuinely finer native pixel detail, NOT a 64x64 image enlarged. Warm sunrise palette, slightly desaturated medium values, restrained contrast, gentle upper-left light with NO broad lighting gradient. Big calm organic shapes, never noisy speckle or a chessboard. Nearest-neighbour hard pixel edges, only ~12 restrained colours. Seamless repeat on all four sides. Individual stones ~10-24 native pixels, gaps ~1-2 pixels. No gems, glowing pickups, flowers except where explicitly requested. Make a complete flat square material swatch.\nSpecific material: Garden soil: rich warm brown earth in parallel planting rows seen top-down, small clods, NO plants.",
+      "path": "art/incoming/tile_town_soil_a.png",
+      "colors": 4,
+      "palette": [
+        "#65513e",
+        "#705a43",
+        "#7a6348",
+        "#866d4f"
+      ],
+      "sha256": "f87d7bf07dc9c7b063fabaa2633d59d7b407b680985d86e3b6961485344a6227",
+      "guidePaths": [
+        "art/source/n49-soil_a-guide.png"
+      ],
+      "guideSHA256": [
+        "914f395e833c99782e73009a485b6446f3f53f2d7a0925a2968e1d4194ac68b9"
+      ],
+      "wrap": "all variant pairs LR+TB exact RGBA edges",
+      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+    },
+    {
+      "key": "plaza_mosaic",
+      "file": "tile_town_plaza_mosaic.png",
+      "grid": [
+        384,
+        384
+      ],
+      "scale": 2,
+      "transparent": true,
+      "prompt": "Use-case stylized-concept. Original fantasy RPG PIXEL ART ground mosaic, perfectly TOP DOWN orthographic flat, one complete ROUND circular plaza stone medallion isolated on genuine TRANSPARENT background. Intended native grid384x384, perfectly circular overall diameter370px centered192,192, no perspective. Warm pale grey-beige stone rings and worn small mosaic tesserae, gold ochre and terracotta central OUR OWN SUN EMBLEM: one SIMPLE CIRCLE surrounded by exactly EIGHT short straight rays, no face or letters, no other symbol. Fountain will stand over the central circle, so calm broad central space. Multiple concentric ring bands with calm restrained geometric tile inlay. Thin earthy grout, very mild stone wear and uneven warm stone rim. The rim is made of natural stones, NO dark external outline, NO drop shadow, NO grass. Warm sunrise palette muted mid-value, ~24 colours max, hard crisp native pixel detail with no antialiasing, no blurry painting, no outline sticker, no text, all ages original IP, no existing game design. Full object visible, transparent margin6px. Standalone top-down ground disc, not a scene.",
+      "path": "art/incoming/tile_town_plaza_mosaic.png",
+      "colors": 24,
+      "palette": [
+        "#c38c65",
+        "#b57855",
+        "#978978",
+        "#d2a17b",
+        "#dec099",
+        "#9c7542",
+        "#c2b5a4",
+        "#e7d4b7",
+        "#a99b89",
+        "#deb968",
+        "#b1a391",
+        "#baac9b",
+        "#a66849",
+        "#756b5b",
+        "#b68a42",
+        "#d5ab58",
+        "#c69b4c",
+        "#e4c784",
+        "#a09280",
+        "#8d806d",
+        "#d7cdbf",
+        "#827663",
+        "#cabdad",
+        "#d1c4b5"
+      ],
+      "sha256": "dd8d0d96dbd66341d7749469e450f2391d5e51590821ddbd848da76f59b07b3c",
+      "guidePaths": [
+        "art/source/n49-plaza_mosaic-guide.png"
+      ],
+      "guideSHA256": [
+        "429ead3f2fa24b2a17e3b0b91099d0cbfe727c761eb470f7f347eae56d6a307a"
+      ],
+      "wrap": "none",
+      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+    },
+    {
+      "key": "road_stamp_a",
+      "file": "tile_town_road_stamp_a.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "palette": [
+        "#a09280",
+        "#978978",
+        "#827663",
+        "#8d806d",
+        "#a99b89",
+        "#b1a391",
+        "#baac9b",
+        "#88965a",
+        "#c2b5a4",
+        "#756b5b"
+      ],
+      "transparent": true,
+      "prompt": "Use-case stylized-concept. Original hand-painted crisp PIXEL ART ground STAMP for UP Class Online fantasy village. Directly TOP DOWN orthographic flat 2D; no perspective, scene, props, labels or text. Genuine TRANSPARENT background. Warm sunrise quiet muted mid-value palette, low contrast for gameplay. Native HD 2 pixels per world pixel, restrained 20-28colours; hard pixel edges no antialiasing. Organic irregular round-ish ragged material fringe, NO enclosing outline, NO drop shadow, no sticker border. Material should naturally fade in torn stepped irregular little clusters of ITSELF into transparency; never a smooth geometric disc. Full object framed with small transparent margin. Keep spacious calm material masses, not noisy texture. Native128x128. Variant A: a ragged round road STAMP of closely fitted rounded mixed-size warm GREY-BEIGE cobbles in subdued brown dirt grout, 10-24px stones. Center full cobble material, edge stones end unevenly with a few muted sage grass/moss tufts and earth at rim, no dark outlining. Different natural footprint than the other variants. Centre calm warm grey-beige medium value. Stones slightly polished, sparse moss, no decoration.",
+      "path": "art/incoming/tile_town_road_stamp_a.png",
+      "colors": 10,
+      "sha256": "ad42bb201b3a961ad16411a834c1bbed40c0fda49537708445b0a63018cdbc46",
+      "guidePaths": [
+        "art/source/n49-road_stamp_a-guide.png"
+      ],
+      "guideSHA256": [
+        "bd9027c5729ab9ff397a256c2f3414a47939f695abbd4c395071c2e734060d03"
+      ],
+      "wrap": "none",
+      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+    },
+    {
+      "key": "road_stamp_b",
+      "file": "tile_town_road_stamp_b.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "palette": [
+        "#978978",
+        "#827663",
+        "#8d806d",
+        "#a09280",
+        "#a99b89",
+        "#b1a391",
+        "#baac9b",
+        "#7f8e53",
+        "#88965a",
+        "#919f61",
+        "#c2b5a4",
+        "#9ba96b",
+        "#756b5b"
+      ],
+      "transparent": true,
+      "prompt": "Use-case stylized-concept. Original hand-painted crisp PIXEL ART ground STAMP for UP Class Online fantasy village. Directly TOP DOWN orthographic flat 2D; no perspective, scene, props, labels or text. Genuine TRANSPARENT background. Warm sunrise quiet muted mid-value palette, low contrast for gameplay. Native HD 2 pixels per world pixel, restrained 20-28colours; hard pixel edges no antialiasing. Organic irregular round-ish ragged material fringe, NO enclosing outline, NO drop shadow, no sticker border. Material should naturally fade in torn stepped irregular little clusters of ITSELF into transparency; never a smooth geometric disc. Full object framed with small transparent margin. Keep spacious calm material masses, not noisy texture. Native128x128. Variant B: a ragged round road STAMP of closely fitted rounded mixed-size warm GREY-BEIGE cobbles in subdued brown dirt grout, 10-24px stones. Center full cobble material, edge stones end unevenly with a few muted sage grass/moss tufts and earth at rim, no dark outlining. Different natural footprint than the other variants. Centre calm warm grey-beige medium value. Stones slightly polished, sparse moss, no decoration.",
+      "path": "art/incoming/tile_town_road_stamp_b.png",
+      "colors": 13,
+      "sha256": "297467fc62df75379e77ddf2d7ceae528a5373dd19a570b6b851c7305840f709",
+      "guidePaths": [
+        "art/source/n49-road_stamp_b-guide.png"
+      ],
+      "guideSHA256": [
+        "bcc57baa174d50a2a79a8d8e745565a55386dd6f93625a0592fe62b7425d1645"
+      ],
+      "wrap": "none",
+      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+    },
+    {
+      "key": "road_stamp_c",
+      "file": "tile_town_road_stamp_c.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "palette": [
+        "#8d806d",
+        "#978978",
+        "#827663",
+        "#a09280",
+        "#b1a391",
+        "#a99b89",
+        "#baac9b",
+        "#cabdad",
+        "#c2b5a4",
+        "#756b5b"
+      ],
+      "transparent": true,
+      "prompt": "Use-case stylized-concept. Original hand-painted crisp PIXEL ART ground STAMP for UP Class Online fantasy village. Directly TOP DOWN orthographic flat 2D; no perspective, scene, props, labels or text. Genuine TRANSPARENT background. Warm sunrise quiet muted mid-value palette, low contrast for gameplay. Native HD 2 pixels per world pixel, restrained 20-28colours; hard pixel edges no antialiasing. Organic irregular round-ish ragged material fringe, NO enclosing outline, NO drop shadow, no sticker border. Material should naturally fade in torn stepped irregular little clusters of ITSELF into transparency; never a smooth geometric disc. Full object framed with small transparent margin. Keep spacious calm material masses, not noisy texture. Native128x128. Variant C: a ragged round road STAMP of closely fitted rounded mixed-size warm GREY-BEIGE cobbles in subdued brown dirt grout, 10-24px stones. Center full cobble material, edge stones end unevenly with a few muted sage grass/moss tufts and earth at rim, no dark outlining. Different natural footprint than the other variants. Centre calm warm grey-beige medium value. Stones slightly polished, sparse moss, no decoration.",
+      "path": "art/incoming/tile_town_road_stamp_c.png",
+      "colors": 10,
+      "sha256": "8a7d2854dfd8ca92995c7b11165b71844e9aea61b0d2658d0040daf57c8ce897",
+      "guidePaths": [
+        "art/source/n49-road_stamp_c-guide.png"
+      ],
+      "guideSHA256": [
+        "eaa63b6648546af597d5835e8eb46ab55c85d6601b092570da1e6c8e919761b2"
+      ],
+      "wrap": "none",
+      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+    },
+    {
+      "key": "path_stamp_a",
+      "file": "tile_town_path_stamp_a.png",
+      "grid": [
+        96,
+        96
+      ],
+      "scale": 5,
+      "palette": [
+        "#a88e68",
+        "#9d845f",
+        "#917956",
+        "#b39973",
+        "#a4967c",
+        "#bea47e"
+      ],
+      "transparent": true,
+      "prompt": "Use-case stylized-concept. Original hand-painted crisp PIXEL ART ground STAMP for UP Class Online fantasy village. Directly TOP DOWN orthographic flat 2D; no perspective, scene, props, labels or text. Genuine TRANSPARENT background. Warm sunrise quiet muted mid-value palette, low contrast for gameplay. Native HD 2 pixels per world pixel, restrained 20-28colours; hard pixel edges no antialiasing. Organic irregular round-ish ragged material fringe, NO enclosing outline, NO drop shadow, no sticker border. Material should naturally fade in torn stepped irregular little clusters of ITSELF into transparency; never a smooth geometric disc. Full object framed with small transparent margin. Keep spacious calm material masses, not noisy texture. Native96x96. Variant A: ragged packed EARTH footpath stamp, honey-brown compacted dirt, tiny worn sole impressions, few tiny muted grey pebbles. Center full dirt material, irregular fringe few sage olive grass tips matching village lawn. No stones big enough to read as cobble. No outlines or dark rim.",
+      "path": "art/incoming/tile_town_path_stamp_a.png",
+      "colors": 6,
+      "sha256": "df6b4b2514b005b07f16d6f3635d89a22f18fe436f857eec1e10a07fb6d64fd0",
+      "guidePaths": [
+        "art/source/n49-path_stamp_a-guide.png"
+      ],
+      "guideSHA256": [
+        "9c5dce517435f044a0b63c9b022b6e3e6b3abbd2e5262958d037209c47d23ca7"
+      ],
+      "wrap": "none",
+      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+    },
+    {
+      "key": "path_stamp_b",
+      "file": "tile_town_path_stamp_b.png",
+      "grid": [
+        96,
+        96
+      ],
+      "scale": 5,
+      "palette": [
+        "#a88e68",
+        "#9d845f",
+        "#917956",
+        "#b39973",
+        "#856e4f",
+        "#bea47e",
+        "#b1a38b"
+      ],
+      "transparent": true,
+      "prompt": "Use-case stylized-concept. Original hand-painted crisp PIXEL ART ground STAMP for UP Class Online fantasy village. Directly TOP DOWN orthographic flat 2D; no perspective, scene, props, labels or text. Genuine TRANSPARENT background. Warm sunrise quiet muted mid-value palette, low contrast for gameplay. Native HD 2 pixels per world pixel, restrained 20-28colours; hard pixel edges no antialiasing. Organic irregular round-ish ragged material fringe, NO enclosing outline, NO drop shadow, no sticker border. Material should naturally fade in torn stepped irregular little clusters of ITSELF into transparency; never a smooth geometric disc. Full object framed with small transparent margin. Keep spacious calm material masses, not noisy texture. Native96x96. Variant B: ragged packed EARTH footpath stamp, honey-brown compacted dirt, tiny worn sole impressions, few tiny muted grey pebbles. Center full dirt material, irregular fringe few sage olive grass tips matching village lawn. No stones big enough to read as cobble. No outlines or dark rim.",
+      "path": "art/incoming/tile_town_path_stamp_b.png",
+      "colors": 7,
+      "sha256": "a3110f88f11ce585d6c079c84ceed8ad809ca0a261c6b27f5fcc308d73f7ef79",
+      "guidePaths": [
+        "art/source/n49-path_stamp_b-guide.png"
+      ],
+      "guideSHA256": [
+        "de2afc3403f58843c6658e731ef2598845fcd7f0125c27a613a88ddc59228f18"
+      ],
+      "wrap": "none",
+      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+    },
+    {
+      "key": "patch_grass_over_a",
+      "file": "tile_town_patch_grass_over_a.png",
+      "grid": [
+        192,
+        192
+      ],
+      "scale": 4,
+      "palette": [
+        "#76864e",
+        "#6d7d49",
+        "#647344",
+        "#7f8e53",
+        "#88965a",
+        "#919f61"
+      ],
+      "transparent": true,
+      "prompt": "Use-case stylized-concept. Original hand-painted crisp PIXEL ART ground STAMP for UP Class Online fantasy village. Directly TOP DOWN orthographic flat 2D; no perspective, scene, props, labels or text. Genuine TRANSPARENT background. Warm sunrise quiet muted mid-value palette, low contrast for gameplay. Native HD 2 pixels per world pixel, restrained 20-28colours; hard pixel edges no antialiasing. Organic irregular round-ish ragged material fringe, NO enclosing outline, NO drop shadow, no sticker border. Material should naturally fade in torn stepped irregular little clusters of ITSELF into transparency; never a smooth geometric disc. Full object framed with small transparent margin. Keep spacious calm material masses, not noisy texture. Native192x192. Variant A: asymmetrical broad patch of short tidy sage-olive grass and low moss creeping over a cobble road. Covering only vegetation itself, NO cobbles painted into background! Ragged irregular lobes and scattered attached individual grass tips at fringe, broad calm interior of small soft tonal grass clumps. Muted greens #76864e #88965a #9ba96b. Not neon, no bright flowers, not an island, no dark outline.",
+      "path": "art/incoming/tile_town_patch_grass_over_a.png",
+      "colors": 6,
+      "sha256": "6ed0b492f4599c0a3a4bcc792d815bc32aac570ee9a2d944a32e57bb2bab76d1",
+      "guidePaths": [
+        "art/source/n49-patch_grass_over_a-guide.png"
+      ],
+      "guideSHA256": [
+        "3c9d28188e5f7d667ace7637d37a3ce8fce6053ff4c06f6d84d51a4fae67ad25"
+      ],
+      "wrap": "none",
+      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+    },
+    {
+      "key": "patch_grass_over_b",
+      "file": "tile_town_patch_grass_over_b.png",
+      "grid": [
+        192,
+        192
+      ],
+      "scale": 4,
+      "palette": [
+        "#76864e",
+        "#647344",
+        "#7f8e53",
+        "#88965a",
+        "#6d7d49",
+        "#919f61",
+        "#9ba96b"
+      ],
+      "transparent": true,
+      "prompt": "Use-case stylized-concept. Original hand-painted crisp PIXEL ART ground STAMP for UP Class Online fantasy village. Directly TOP DOWN orthographic flat 2D; no perspective, scene, props, labels or text. Genuine TRANSPARENT background. Warm sunrise quiet muted mid-value palette, low contrast for gameplay. Native HD 2 pixels per world pixel, restrained 20-28colours; hard pixel edges no antialiasing. Organic irregular round-ish ragged material fringe, NO enclosing outline, NO drop shadow, no sticker border. Material should naturally fade in torn stepped irregular little clusters of ITSELF into transparency; never a smooth geometric disc. Full object framed with small transparent margin. Keep spacious calm material masses, not noisy texture. Native192x192. Variant B: asymmetrical broad patch of short tidy sage-olive grass and low moss creeping over a cobble road. Covering only vegetation itself, NO cobbles painted into background! Ragged irregular lobes and scattered attached individual grass tips at fringe, broad calm interior of small soft tonal grass clumps. Muted greens #76864e #88965a #9ba96b. Not neon, no bright flowers, not an island, no dark outline.",
+      "path": "art/incoming/tile_town_patch_grass_over_b.png",
+      "colors": 7,
+      "sha256": "76134c06900bdeedbc2389353a6c0ea63fa6b48a2fe29d050d4d183f2a70efc6",
+      "guidePaths": [
+        "art/source/n49-patch_grass_over_b-guide.png"
+      ],
+      "guideSHA256": [
+        "63e83dcfbac2e2a03ed3b7eee862bab284f5c20378a647fe4a162f81a1930abf"
+      ],
+      "wrap": "none",
+      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+    },
+    {
+      "key": "patch_soot",
+      "file": "tile_town_patch_soot.png",
+      "grid": [
+        192,
+        192
+      ],
+      "scale": 4,
+      "palette": [
+        "#796548",
+        "#856e4f",
+        "#615849",
+        "#514b40",
+        "#706351",
+        "#45423a"
+      ],
+      "transparent": true,
+      "prompt": "Use-case stylized-concept. Original fantasy RPG ground detail pixel art raster, orthographic directly TOP DOWN, flat on ground, genuine TRANSPARENT background. Hard native pixel edges, low contrast muted sunrise palette, at most24 colours. All ages original IP, NO text, NO frame, NO perspective, NO external black/dark outline, NO drop shadow. Calm clear masses not busy noise, small transparent margin all sides. Only requested material, no scene. Intended native grid 192x192 at HD2pixels/worldpixel. A broad irregular ragged patch of dark SOOTY EARTH with subtle grey ash and a few small charcoal coal chips in front of a forge. Burnished warm dark brown dirt, not a hole, no fire, no glow. Fringe is ragged dirt/ash itself without any outline.",
+      "path": "art/incoming/tile_town_patch_soot.png",
+      "colors": 6,
+      "sha256": "4fa48226540790ba23623d11df225d12db27f7b29709c1a9d074dc3d19996a83",
+      "guidePaths": [
+        "art/source/n49-patch_soot-guide.png"
+      ],
+      "guideSHA256": [
+        "87c56d18743b4a0d23afaa971a91a3ff7873ee04e33a512bc42741b9df585e7d"
+      ],
+      "wrap": "none",
+      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+    },
+    {
+      "key": "patch_worn",
+      "file": "tile_town_patch_worn.png",
+      "grid": [
+        192,
+        192
+      ],
+      "scale": 4,
+      "palette": [
+        "#a88e68",
+        "#917956",
+        "#b39973",
+        "#9d845f",
+        "#7f8e53",
+        "#88965a",
+        "#bea47e",
+        "#c7ae88",
+        "#919f61"
+      ],
+      "transparent": true,
+      "prompt": "Use-case stylized-concept. Original fantasy RPG ground detail pixel art raster, orthographic directly TOP DOWN, flat on ground, genuine TRANSPARENT background. Hard native pixel edges, low contrast muted sunrise palette, at most24 colours. All ages original IP, NO text, NO frame, NO perspective, NO external black/dark outline, NO drop shadow. Calm clear masses not busy noise, small transparent margin all sides. Only requested material, no scene. Intended native grid 192x192 at HD2pixels/worldpixel. Broad asymmetrical area of TRAMPLED village grass worn to honey-brown packed earth through the center, sparse sage-olive grass tufts blending around ragged fringe, faint sole wear. No path painted outside the patch, no outline.",
+      "path": "art/incoming/tile_town_patch_worn.png",
+      "colors": 9,
+      "sha256": "72b32a631bdce6743c8cbdf4edfa0e56cf289abc2b635828de092ac9c458b865",
+      "guidePaths": [
+        "art/source/n49-patch_worn-guide.png"
+      ],
+      "guideSHA256": [
+        "99779926324f946e0706d2af4d7dc66c16ece350d953da1f3dd83634a254ea49"
+      ],
+      "wrap": "none",
+      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+    },
+    {
+      "key": "patch_shade",
+      "file": "tile_town_patch_shade.png",
+      "grid": [
+        192,
+        192
+      ],
+      "scale": 4,
+      "palette": [
+        "#668358",
+        "#5b7652",
+        "#6f8b60",
+        "#516c4c",
+        "#486248",
+        "#769265"
+      ],
+      "transparent": true,
+      "prompt": "Use-case stylized-concept. Original fantasy RPG ground detail pixel art raster, orthographic directly TOP DOWN, flat on ground, genuine TRANSPARENT background. Hard native pixel edges, low contrast muted sunrise palette, at most24 colours. All ages original IP, NO text, NO frame, NO perspective, NO external black/dark outline, NO drop shadow. Calm clear masses not busy noise, small transparent margin all sides. Only requested material, no scene. Intended native grid 192x192 at HD2pixels/worldpixel. An organic blob patch of DARKER COOLER LUSH GRASS under a tree, broad quiet tonal grass clumps in muted cool green #516c4c #668358 #769265, no tree, no objects, no cast black shadow. Ragged natural grass fringe.",
+      "path": "art/incoming/tile_town_patch_shade.png",
+      "colors": 6,
+      "sha256": "afb6a419b7e74d0b0496f5b11086185b980f50e7960762a45e4596f6882745d7",
+      "guidePaths": [
+        "art/source/n49-patch_shade-guide.png"
+      ],
+      "guideSHA256": [
+        "e47083654a8ee889d5e1c8214d5c7c8c3445d52b97537e0cf03a58560d46f3c9"
+      ],
+      "wrap": "none",
+      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+    },
+    {
+      "key": "puddle",
+      "file": "tile_town_puddle.png",
+      "grid": [
+        64,
+        64
+      ],
+      "scale": 8,
+      "palette": [
+        "#756b5b",
+        "#827663",
+        "#8d806d",
+        "#978978",
+        "#657b89",
+        "#718795",
+        "#7b919e",
+        "#baac9b",
+        "#91a5ae",
+        "#869ba6",
+        "#b7c5c9",
+        "#a09280",
+        "#c2b5a4"
+      ],
+      "transparent": true,
+      "prompt": "Use-case stylized-concept. Original fantasy RPG ground detail pixel art raster, orthographic directly TOP DOWN, flat on ground, genuine TRANSPARENT background. Hard native pixel edges, low contrast muted sunrise palette, at most24 colours. All ages original IP, NO text, NO frame, NO perspective, NO external black/dark outline, NO drop shadow. Calm clear masses not busy noise, small transparent margin all sides. Only requested material, no scene. Intended native grid 64x64 at HD2pixels/worldpixel. One small irregular calm shallow PUDDLE on cobbles, only the water and thin muddy stone lip visible, transparent outside. Muted blue-grey sky reflection with just TWO tiny pale reflection pixels; no huge white shine or sparkles. Ground-level little puddle, no raised bowl.",
+      "path": "art/incoming/tile_town_puddle.png",
+      "colors": 13,
+      "sha256": "feecad2d5046cf9b45d26e7c20c566fb000ab3da1bbeda888453661b3197e085",
+      "guidePaths": [
+        "art/source/n49-puddle-guide.png"
+      ],
+      "guideSHA256": [
+        "3212ba9837f22927d1724f38f8ed50b32c5b6a276ad8665ee104eda0a7c618f8"
+      ],
+      "wrap": "none",
+      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+    },
+    {
+      "key": "decal_leaves",
+      "file": "tile_town_decal_leaves.png",
+      "grid": [
+        48,
+        48
+      ],
+      "scale": 10,
+      "palette": [
+        "#b28b57",
+        "#c5a36a",
+        "#977c45",
+        "#b49c5c",
+        "#97774a",
+        "#856c40",
+        "#a68e50",
+        "#725f3c"
+      ],
+      "transparent": true,
+      "prompt": "Use-case stylized-concept. Original fantasy RPG ground detail pixel art raster, orthographic directly TOP DOWN, flat on ground, genuine TRANSPARENT background. Hard native pixel edges, low contrast muted sunrise palette, at most24 colours. All ages original IP, NO text, NO frame, NO perspective, NO external black/dark outline, NO drop shadow. Calm clear masses not busy noise, small transparent margin all sides. Only requested material, no scene. Intended native grid 48x48 at HD2pixels/worldpixel. A small loose GROUP of 7-10 fallen leaves on ground, warm muted olive, ochre and honey-brown leaves, several varied orientations. Leaf shapes crisp and individually readable, cluster transparent between leaves, no floor background.",
+      "path": "art/incoming/tile_town_decal_leaves.png",
+      "colors": 8,
+      "sha256": "23be2ce56ec1b552ca17468b129ef44c19d9622f96d5c35a184b3c20ebb3ed6f",
+      "guidePaths": [
+        "art/source/n49-decal_leaves-guide.png"
+      ],
+      "guideSHA256": [
+        "cd06534dfc821b1a4a30ff192407ce5c26f547aa26222372436b4f5f5cd86eb4"
+      ],
+      "wrap": "none",
+      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+    },
+    {
+      "key": "decal_petals",
+      "file": "tile_town_decal_petals.png",
+      "grid": [
+        48,
+        48
+      ],
+      "scale": 10,
+      "palette": [
+        "#a57275",
+        "#b88286",
+        "#c99196",
+        "#dba3a9",
+        "#e4b8ba"
+      ],
+      "transparent": true,
+      "prompt": "Use-case stylized-concept. Original fantasy RPG ground detail pixel art raster, orthographic directly TOP DOWN, flat on ground, genuine TRANSPARENT background. Hard native pixel edges, low contrast muted sunrise palette, at most24 colours. All ages original IP, NO text, NO frame, NO perspective, NO external black/dark outline, NO drop shadow. Calm clear masses not busy noise, small transparent margin all sides. Only requested material, no scene. Intended native grid 48x48 at HD2pixels/worldpixel. A scattered loose cluster of 10-14 small muted PINK fallen flower PETALS on transparent ground. Crisp tiny curved petal shapes, soft dusty rose not candy-neon, no full flowers, no green stems, no floor background.",
+      "path": "art/incoming/tile_town_decal_petals.png",
+      "colors": 5,
+      "sha256": "2286f940f49f939728d9a4226134ecd268a133fb7e0c6a193c52a2198c4716f8",
+      "guidePaths": [
+        "art/source/n49-decal_petals-guide.png"
+      ],
+      "guideSHA256": [
+        "d02bfd6fd7878ec2b35cbd6844be92b5eeb772f2288b2ff31b2c1095e6e681ae"
+      ],
+      "wrap": "none",
+      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+    },
+    {
+      "key": "decal_hay",
+      "file": "tile_town_decal_hay.png",
+      "grid": [
+        48,
+        48
+      ],
+      "scale": 10,
+      "palette": [
+        "#a18b55",
+        "#b39c62",
+        "#8f7849",
+        "#d2bd83",
+        "#c4ae71",
+        "#dfcc96"
+      ],
+      "transparent": true,
+      "prompt": "Use-case stylized-concept. Original fantasy RPG ground detail pixel art raster, orthographic directly TOP DOWN, flat on ground, genuine TRANSPARENT background. Hard native pixel edges, low contrast muted sunrise palette, at most24 colours. All ages original IP, NO text, NO frame, NO perspective, NO external black/dark outline, NO drop shadow. Calm clear masses not busy noise, small transparent margin all sides. Only requested material, no scene. Intended native grid 48x48 at HD2pixels/worldpixel. A scattered small loose cluster of dry HAY BITS/straw on ground, muted warm ochre gold beige, ~12 short stalk bits of varying orientations, not a tied bale, not a big haystack, no background floor.",
+      "path": "art/incoming/tile_town_decal_hay.png",
+      "colors": 6,
+      "sha256": "5b41abf17f6b4f5787b1e0dc1376211168a23915d6cce289bcb108ada04ab254",
+      "guidePaths": [
+        "art/source/n49-decal_hay-guide.png"
+      ],
+      "guideSHA256": [
+        "8d7c769513d116143a66568f66bc792d9d83dab0809260496cf6f98e347c29a6"
+      ],
+      "wrap": "none",
+      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+    },
+    {
+      "key": "decal_cracks",
+      "file": "tile_town_decal_cracks.png",
+      "grid": [
+        48,
+        48
+      ],
+      "scale": 10,
+      "palette": [
+        "#827663",
+        "#b1a391",
+        "#8d806d",
+        "#8a7b64",
+        "#756b5b",
+        "#a09280",
+        "#baac9b",
+        "#a99b89",
+        "#978978",
+        "#c2b5a4",
+        "#635d50",
+        "#6c6351"
+      ],
+      "transparent": true,
+      "prompt": "Use-case stylized-concept. Original fantasy RPG crisp PIXEL ART raster ground material, orthographic directly top down. No perspective, labels, text, frames, characters or scene. Native HD detail, calm medium value slightly desaturated warm sunrise setting. Genuine transparent background unless material fills canvas. Hard pixel edges, no antialiasing, no external outline or drop shadow. Native48x48. Thin irregular CRACK LINES across a small cluster of worn warm-grey cobble fragments. Just fine warm-brown fissures with small stone chips, isolated on transparent ground, not a dark hole, no glow. Some negative transparent space, quiet restrained stone grey/beige palette. No complete backing square.",
+      "path": "art/incoming/tile_town_decal_cracks.png",
+      "colors": 12,
+      "sha256": "fec5a05fd84969d45576ead2ee353ae74fa08d60525ca17b3c7bbf8e6e957b19",
+      "guidePaths": [
+        "art/source/n49-decal_cracks-guide.png"
+      ],
+      "guideSHA256": [
+        "1ab24b17aa6ae1bb6e20a524dd2099530f65495ce4294f8350e4157a96a1bef2"
+      ],
+      "wrap": "none",
+      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+    },
+    {
+      "key": "decal_pebbles",
+      "file": "tile_town_decal_pebbles.png",
+      "grid": [
+        48,
+        48
+      ],
+      "scale": 10,
+      "palette": [
+        "#a99b89",
+        "#baac9b",
+        "#b1a391",
+        "#756b5b",
+        "#8d806d",
+        "#cabdad",
+        "#978978",
+        "#d1c4b5",
+        "#a09280",
+        "#c2b5a4",
+        "#827663",
+        "#d7cdbf"
+      ],
+      "transparent": true,
+      "prompt": "Use-case stylized-concept. Original fantasy RPG crisp PIXEL ART raster ground material, orthographic directly top down. No perspective, labels, text, frames, characters or scene. Native HD detail, calm medium value slightly desaturated warm sunrise setting. Genuine transparent background unless material fills canvas. Hard pixel edges, no antialiasing, no external outline or drop shadow. Native48x48. A scattered loose group of about8 small rounded grey-beige PEBBLES of assorted sizes on transparent ground. Light upper-left subdued highlights, not gems or pickups, no halo, no dark outline.",
+      "path": "art/incoming/tile_town_decal_pebbles.png",
+      "colors": 12,
+      "sha256": "32e153624b1f14f91e20b350d1d6d93f91a9ba50803f1ad170b7aa69159bbc3a",
+      "guidePaths": [
+        "art/source/n49-decal_pebbles-guide.png"
+      ],
+      "guideSHA256": [
+        "d6824baafbdcfc9cac242741416b4576034aee5395f8f7aa8c57c681d9db8ef8"
+      ],
+      "wrap": "none",
+      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+    },
+    {
+      "key": "shadow_wall",
+      "file": "tile_town_shadow_wall.png",
+      "grid": [
+        128,
+        32
+      ],
+      "scale": 4,
+      "palette": [
+        "#000000"
+      ],
+      "transparent": true,
+      "prompt": "Use-case stylized-concept. Original fantasy RPG crisp PIXEL ART raster ground material, orthographic directly top down. No perspective, labels, text, frames, characters or scene. Native HD detail, calm medium value slightly desaturated warm sunrise setting. Genuine transparent background unless material fills canvas. Hard pixel edges, no antialiasing, no external outline or drop shadow. Native128x32 horizontal seamless WALL-BASE SHADOW SHAPE ONLY. SOLID PURE BLACK #000000 silhouette. Transparent outside shape. Top edge fully solid all across width, black band reaches down about18px and ends in gently ragged STEPPED edge near lower third. Left and right sides perfectly same thickness so tiles horizontally. No wall, stones, textures, soft grey or dithering, only black shape. Rectangular4:1 wide composition.",
+      "path": "art/incoming/tile_town_shadow_wall.png",
+      "colors": 1,
+      "sha256": "7d9f26abd988f72701d98ef40d5ff9c1280cca03c90e925edc5e2e67a77d3783",
+      "guidePaths": [
+        "art/source/n49-shadow_wall-guide.png"
+      ],
+      "guideSHA256": [
+        "ec27d5e12a4b6873bac92f99c900e25fd5e17979fd59078abbfcdb5ed0b20c4f"
+      ],
+      "wrap": "left-right exact RGBA edges",
+      "postprocess": "Generated silhouette sampled, alpha threshold, pure black; wall top solid and LR equal"
+    },
+    {
+      "key": "shadow_blob",
+      "file": "tile_town_shadow_blob.png",
+      "grid": [
+        96,
+        48
+      ],
+      "scale": 5,
+      "palette": [
+        "#000000"
+      ],
+      "transparent": true,
+      "prompt": "Use-case stylized-concept. Original fantasy RPG crisp PIXEL ART raster ground material, orthographic directly top down. No perspective, labels, text, frames, characters or scene. Native HD detail, calm medium value slightly desaturated warm sunrise setting. Genuine transparent background unless material fills canvas. Hard pixel edges, no antialiasing, no external outline or drop shadow. Native96x48 horizontal oval SHADOW SHAPE ONLY. SOLID PURE BLACK #000000. A wide gently stepped edge oval with small transparent margin; code will set opacity. No object, no texture, no gradient, no grey, no dithering. Entire silhouette visible.",
+      "path": "art/incoming/tile_town_shadow_blob.png",
+      "colors": 1,
+      "sha256": "ed5d41fad62b8df53441fe965a69b8318d6eab803c8f6efabe5fd4fb1a98a545",
+      "guidePaths": [
+        "art/source/n49-shadow_blob-guide.png"
+      ],
+      "guideSHA256": [
+        "937d3d5b3fea096e64ebbb5b9b6aa361db2b705fd37ee891102f3d6993fe5fe5"
+      ],
+      "wrap": "none",
+      "postprocess": "Generated silhouette sampled, alpha threshold, pure black; wall top solid and LR equal"
+    },
+    {
+      "key": "bank_a",
+      "file": "tile_town_bank_a.png",
+      "grid": [
+        128,
+        64
+      ],
+      "scale": 4,
+      "palette": [
+        "#6d7d49",
+        "#76864e",
+        "#7f8e53",
+        "#88965a",
+        "#647344",
+        "#919f61",
+        "#856e4f",
+        "#796548",
+        "#827663",
+        "#756b5b",
+        "#917956",
+        "#9d845f",
+        "#a88e68",
+        "#978978",
+        "#a09280",
+        "#8d806d"
+      ],
+      "transparent": true,
+      "prompt": "Use-case stylized-concept. Original fantasy RPG crisp PIXEL ART raster ground material, orthographic directly top down. No perspective, labels, text, frames, characters or scene. Native HD detail, calm medium value slightly desaturated warm sunrise setting. Genuine transparent background unless material fills canvas. Hard pixel edges, no antialiasing, no external outline or drop shadow. Native128x64, 2:1 HORIZONTAL RIVERBANK EDGE strip varianta. Direct overhead view. Upper half full sage olive short grass continuing right to TOP and LEFT and RIGHT canvas edges. Middle an irregular honey-brown EARTH LIP with a few subdued warm grey stones. Bottom edge ragged grass/earth lip fringe ending over TRANSPARENT background so water can be shown underneath; no water painted in asset. Edge extends completely from left to right and tiles horizontally with no endcaps, upper grass band~32px and earthlip~18px, last14px transparent with irregular fringe. Same subdued village grass palette #76864e #88965a #9ba96b, honey earth #9d845f #b39973. No dark outline or shadow.",
+      "path": "art/incoming/tile_town_bank_a.png",
+      "colors": 16,
+      "sha256": "25cdcba6fe19d0527913727f2d2d2264a6b772fa409e1c00d50522088e0f003b",
+      "guidePaths": [
+        "art/source/n49-bank_a-guide.png"
+      ],
+      "guideSHA256": [
+        "d8d404e557fbee069817d085eebded51008bf1c9440c7ce9f16eddfd2e8378ee"
+      ],
+      "wrap": "left-right exact RGBA edges",
+      "postprocess": "Native128x64 sample, shared palette and8px edge band, alpha threshold, LR equal"
+    },
+    {
+      "key": "bank_b",
+      "file": "tile_town_bank_b.png",
+      "grid": [
+        128,
+        64
+      ],
+      "scale": 4,
+      "palette": [
+        "#6d7d49",
+        "#76864e",
+        "#7f8e53",
+        "#88965a",
+        "#647344",
+        "#919f61",
+        "#796548",
+        "#856e4f",
+        "#917956",
+        "#756b5b",
+        "#827663",
+        "#9d845f",
+        "#a88e68",
+        "#a4967c",
+        "#b1a38b",
+        "#a09280",
+        "#978978",
+        "#b39973",
+        "#a99b89",
+        "#8d806d"
+      ],
+      "transparent": true,
+      "prompt": "Use-case stylized-concept. Original fantasy RPG crisp PIXEL ART raster ground material, orthographic directly top down. No perspective, labels, text, frames, characters or scene. Native HD detail, calm medium value slightly desaturated warm sunrise setting. Genuine transparent background unless material fills canvas. Hard pixel edges, no antialiasing, no external outline or drop shadow. Native128x64, 2:1 HORIZONTAL RIVERBANK EDGE strip variantb. Direct overhead view. Upper half full sage olive short grass continuing right to TOP and LEFT and RIGHT canvas edges. Middle an irregular honey-brown EARTH LIP with a few subdued warm grey stones. Bottom edge ragged grass/earth lip fringe ending over TRANSPARENT background so water can be shown underneath; no water painted in asset. Edge extends completely from left to right and tiles horizontally with no endcaps, upper grass band~32px and earthlip~18px, last14px transparent with irregular fringe. Same subdued village grass palette #76864e #88965a #9ba96b, honey earth #9d845f #b39973. No dark outline or shadow.",
+      "path": "art/incoming/tile_town_bank_b.png",
+      "colors": 20,
+      "sha256": "e108a430120ebe2d8f6daedf8e98095344de6916b8b52188499e76bbc0d2ac9b",
+      "guidePaths": [
+        "art/source/n49-bank_b-guide.png"
+      ],
+      "guideSHA256": [
+        "8a5837a73efd76edc8603c5c2eb49b20489511f1b8cea4904ce768bb4e075cbb"
+      ],
+      "wrap": "left-right exact RGBA edges",
+      "postprocess": "Native128x64 sample, shared palette and8px edge band, alpha threshold, LR equal"
+    },
+    {
+      "key": "water_3f",
+      "file": "tile_town_water_3f.png",
+      "grid": [
+        384,
+        128
+      ],
+      "scale": 1,
+      "frameInfo": {
+        "count": 3,
+        "grid": [
+          128,
+          128
+        ],
+        "origins": [
+          [
+            0,
+            0
+          ],
+          [
+            128,
+            0
+          ],
+          [
+            256,
+            0
+          ]
+        ]
+      },
+      "frameSourceKeys": [
+        "water_frame_1",
+        "water_frame_2",
+        "water_frame_3"
+      ],
+      "prompt": "Use-case stylized-concept. Original fantasy RPG crisp PIXEL ART raster ground material, orthographic directly top down. No perspective, labels, text, frames, characters or scene. Native HD detail, calm medium value slightly desaturated warm sunrise setting. Genuine transparent background unless material fills canvas. Hard pixel edges, no antialiasing, no external outline or drop shadow. Native128x128 seamless RIVER WATER tile, full-frame edge-to-edge water, NOT transparent. Frame1 of three gentle loop frames. Muted blue-grey teal river water with broad quiet tonal currents and a FEW small low-contrast short horizontal ripple dashes. Same base water colour and calm density all frames; frame1 highlight displacement only 0px horizontally, not dramatic motion. No riverbanks, rocks, sea foam or large waves, no bright sparkles, no shallow pebbles. Palette muted #5a8585 #648f8e #6e9895 #7ca29b #8aaca2 #9bb8ac #adc2b4. Most tile should be quiet mid-tone. Wrap both directions.\n\nUse-case stylized-concept. Original fantasy RPG crisp PIXEL ART raster ground material, orthographic directly top down. No perspective, labels, text, frames, characters or scene. Native HD detail, calm medium value slightly desaturated warm sunrise setting. Genuine transparent background unless material fills canvas. Hard pixel edges, no antialiasing, no external outline or drop shadow. Native128x128 seamless RIVER WATER tile, full-frame edge-to-edge water, NOT transparent. Frame2 of three gentle loop frames. Muted blue-grey teal river water with broad quiet tonal currents and a FEW small low-contrast short horizontal ripple dashes. Same base water colour and calm density all frames; frame2 highlight displacement only 1px horizontally, not dramatic motion. No riverbanks, rocks, sea foam or large waves, no bright sparkles, no shallow pebbles. Palette muted #5a8585 #648f8e #6e9895 #7ca29b #8aaca2 #9bb8ac #adc2b4. Most tile should be quiet mid-tone. Wrap both directions.\n\nUse-case stylized-concept. Original fantasy RPG crisp PIXEL ART raster ground material, orthographic directly top down. No perspective, labels, text, frames, characters or scene. Native HD detail, calm medium value slightly desaturated warm sunrise setting. Genuine transparent background unless material fills canvas. Hard pixel edges, no antialiasing, no external outline or drop shadow. Native128x128 seamless RIVER WATER tile, full-frame edge-to-edge water, NOT transparent. Frame3 of three gentle loop frames. Muted blue-grey teal river water with broad quiet tonal currents and a FEW small low-contrast short horizontal ripple dashes. Same base water colour and calm density all frames; frame3 highlight displacement only 2px horizontally, not dramatic motion. No riverbanks, rocks, sea foam or large waves, no bright sparkles, no shallow pebbles. Palette muted #5a8585 #648f8e #6e9895 #7ca29b #8aaca2 #9bb8ac #adc2b4. Most tile should be quiet mid-tone. Wrap both directions.",
+      "wrap": "each frame LR+TB, compatible edges between all frames",
+      "transparent": false,
+      "deliveryNote": "Prompt56 updated by Claude: native384x128, three128px cells, no blow-up.",
+      "path": "art/incoming/tile_town_water_3f.png",
+      "colors": 6,
+      "palette": [
+        "#5b8989",
+        "#5e8c8b",
+        "#588686",
+        "#628f8d",
+        "#739e98",
+        "#7ea8a1"
+      ],
+      "sha256": "ec5a5fee86d8d1060081f5d2c522c05d11d697904160d58504bc19fdd863a2b6",
+      "guidePaths": [
+        "art/source/n49-water_frame_1-guide.png",
+        "art/source/n49-water_frame_2-guide.png",
+        "art/source/n49-water_frame_3-guide.png"
+      ],
+      "guideSHA256": [
+        "d4fb7a75fbebd4a714293852fcdc04dd6001024bc6da11278e3fda6069bbee84",
+        "063c4454060af45df1baf50b187c0a327fb149334142d79056490bb5b9d49a90",
+        "a374b40d477410bf899115baba0c024a18eda6e495b8b080bb98fe0da510bde7"
+      ],
+      "postprocess": "Stable broad water body guide1 with contrast0.35, each new frame guide controls low-contrast ripple tint;118ripple candidate native pixels shift0/1/2; all frame edges exact"
+    }
+  ],
+  "validation": {
+    "PNG": 35,
+    "fullSourcePixels": 10100224,
+    "allBinaryAlpha": true,
+    "paletteMax": 24,
+    "baseVariantPairEdges": "all LR+TB PASS",
+    "bankVariantPairEdges": "all LR PASS",
+    "shadowBlackAndWallTop": "PASS",
+    "waterFramePairEdges": "all LR+TB PASS",
+    "waterFrameDeltas": [
+      86,
+      64,
+      112
+    ],
+    "frozenFirst28": "SHA256 unchanged after final7",
+    "canonicalPipeline": {
+      "standardExactGrids": 32,
+      "perFileGridFlags": 2,
+      "nativeWaterCopy": 1,
+      "canonicalPassed": 35,
+      "canonicalFailed": 0,
+      "note": "Water delivered native384x128 per updated prompt56; COPY3frames128x128 unchanged."
+    },
+    "assets": [
+      {
+        "file": "tile_town_grass_a.png",
+        "grid": [
+          128,
+          128
+        ],
+        "scale": 4,
+        "colors": 5,
+        "sha256": "d1ad47e75f24c53aa36d70c1f0eaae3d75c65f9cee90c6607baba452fcff30d0",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_grass_b.png",
+        "grid": [
+          128,
+          128
+        ],
+        "scale": 4,
+        "colors": 7,
+        "sha256": "3f69e07a76f1effb9e528fb33e18eeaa22ad7ad753716fc281b970c1371784c3",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_grass_c.png",
+        "grid": [
+          128,
+          128
+        ],
+        "scale": 4,
+        "colors": 9,
+        "sha256": "e0b2e815cec875cfe357107edb6e54a9d07b1a1866cc360a7af8e772836d40ff",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_cobble_a.png",
+        "grid": [
+          128,
+          128
+        ],
+        "scale": 4,
+        "colors": 10,
+        "sha256": "97f2f43dc1b6440d0ce1704bb509fc1e7477a3fc813c03a313e746c4543ea93c",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_cobble_b.png",
+        "grid": [
+          128,
+          128
+        ],
+        "scale": 4,
+        "colors": 10,
+        "sha256": "b58af13a6af85585a7c0a632573683b7af4dfb932c709d49e2f316b88740db87",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_cobble_c.png",
+        "grid": [
+          128,
+          128
+        ],
+        "scale": 4,
+        "colors": 10,
+        "sha256": "e545ca719991899dba39866138ce937c281d2846ad72de36b06a844b00ab4b84",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_cobble_warm_a.png",
+        "grid": [
+          128,
+          128
+        ],
+        "scale": 4,
+        "colors": 9,
+        "sha256": "cf79563f24ea9274304c0cd95af2c5b9952ff5e1f84f8e72fc24a8a427e6af7a",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_cobble_warm_b.png",
+        "grid": [
+          128,
+          128
+        ],
+        "scale": 4,
+        "colors": 9,
+        "sha256": "ef8461d96ab1b7a9bb1d9cb93834fa6f3ec330608c4a2d14b892c52fac4e247f",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_dirt_a.png",
+        "grid": [
+          128,
+          128
+        ],
+        "scale": 4,
+        "colors": 5,
+        "sha256": "4dabb957ad458526e2e0d53cf4ea08383b228c95b5266b722736fd0264efaf40",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_dirt_b.png",
+        "grid": [
+          128,
+          128
+        ],
+        "scale": 4,
+        "colors": 5,
+        "sha256": "7929869dbaab63fcbad43ec035f2d3367b45a73fb76c03350daaa262552e1293",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_sand_a.png",
+        "grid": [
+          128,
+          128
+        ],
+        "scale": 4,
+        "colors": 5,
+        "sha256": "a79a96db338e0b3c2355240320b51450fb32e204dca0705f64557f0ada586b0a",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_sand_b.png",
+        "grid": [
+          128,
+          128
+        ],
+        "scale": 4,
+        "colors": 5,
+        "sha256": "52e0a2f3d0c5dc7c6b40241a6c3b1880e0b6c91d82028f027e9dcf0b393a85a5",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_soil_a.png",
+        "grid": [
+          128,
+          128
+        ],
+        "scale": 4,
+        "colors": 4,
+        "sha256": "f87d7bf07dc9c7b063fabaa2633d59d7b407b680985d86e3b6961485344a6227",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_plaza_mosaic.png",
+        "grid": [
+          384,
+          384
+        ],
+        "scale": 2,
+        "colors": 24,
+        "sha256": "dd8d0d96dbd66341d7749469e450f2391d5e51590821ddbd848da76f59b07b3c",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_road_stamp_a.png",
+        "grid": [
+          128,
+          128
+        ],
+        "scale": 4,
+        "colors": 10,
+        "sha256": "ad42bb201b3a961ad16411a834c1bbed40c0fda49537708445b0a63018cdbc46",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_road_stamp_b.png",
+        "grid": [
+          128,
+          128
+        ],
+        "scale": 4,
+        "colors": 13,
+        "sha256": "297467fc62df75379e77ddf2d7ceae528a5373dd19a570b6b851c7305840f709",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_road_stamp_c.png",
+        "grid": [
+          128,
+          128
+        ],
+        "scale": 4,
+        "colors": 10,
+        "sha256": "8a7d2854dfd8ca92995c7b11165b71844e9aea61b0d2658d0040daf57c8ce897",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_path_stamp_a.png",
+        "grid": [
+          96,
+          96
+        ],
+        "scale": 5,
+        "colors": 6,
+        "sha256": "df6b4b2514b005b07f16d6f3635d89a22f18fe436f857eec1e10a07fb6d64fd0",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_path_stamp_b.png",
+        "grid": [
+          96,
+          96
+        ],
+        "scale": 5,
+        "colors": 7,
+        "sha256": "a3110f88f11ce585d6c079c84ceed8ad809ca0a261c6b27f5fcc308d73f7ef79",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_patch_grass_over_a.png",
+        "grid": [
+          192,
+          192
+        ],
+        "scale": 4,
+        "colors": 6,
+        "sha256": "6ed0b492f4599c0a3a4bcc792d815bc32aac570ee9a2d944a32e57bb2bab76d1",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_patch_grass_over_b.png",
+        "grid": [
+          192,
+          192
+        ],
+        "scale": 4,
+        "colors": 7,
+        "sha256": "76134c06900bdeedbc2389353a6c0ea63fa6b48a2fe29d050d4d183f2a70efc6",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_patch_soot.png",
+        "grid": [
+          192,
+          192
+        ],
+        "scale": 4,
+        "colors": 6,
+        "sha256": "4fa48226540790ba23623d11df225d12db27f7b29709c1a9d074dc3d19996a83",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_patch_worn.png",
+        "grid": [
+          192,
+          192
+        ],
+        "scale": 4,
+        "colors": 9,
+        "sha256": "72b32a631bdce6743c8cbdf4edfa0e56cf289abc2b635828de092ac9c458b865",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_patch_shade.png",
+        "grid": [
+          192,
+          192
+        ],
+        "scale": 4,
+        "colors": 6,
+        "sha256": "afb6a419b7e74d0b0496f5b11086185b980f50e7960762a45e4596f6882745d7",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_puddle.png",
+        "grid": [
+          64,
+          64
+        ],
+        "scale": 8,
+        "colors": 13,
+        "sha256": "feecad2d5046cf9b45d26e7c20c566fb000ab3da1bbeda888453661b3197e085",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_decal_leaves.png",
+        "grid": [
+          48,
+          48
+        ],
+        "scale": 10,
+        "colors": 8,
+        "sha256": "23be2ce56ec1b552ca17468b129ef44c19d9622f96d5c35a184b3c20ebb3ed6f",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_decal_petals.png",
+        "grid": [
+          48,
+          48
+        ],
+        "scale": 10,
+        "colors": 5,
+        "sha256": "2286f940f49f939728d9a4226134ecd268a133fb7e0c6a193c52a2198c4716f8",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_decal_hay.png",
+        "grid": [
+          48,
+          48
+        ],
+        "scale": 10,
+        "colors": 6,
+        "sha256": "5b41abf17f6b4f5787b1e0dc1376211168a23915d6cce289bcb108ada04ab254",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_decal_cracks.png",
+        "grid": [
+          48,
+          48
+        ],
+        "scale": 10,
+        "colors": 12,
+        "sha256": "fec5a05fd84969d45576ead2ee353ae74fa08d60525ca17b3c7bbf8e6e957b19",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_decal_pebbles.png",
+        "grid": [
+          48,
+          48
+        ],
+        "scale": 10,
+        "colors": 12,
+        "sha256": "32e153624b1f14f91e20b350d1d6d93f91a9ba50803f1ad170b7aa69159bbc3a",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_shadow_wall.png",
+        "grid": [
+          128,
+          32
+        ],
+        "scale": 4,
+        "colors": 1,
+        "sha256": "7d9f26abd988f72701d98ef40d5ff9c1280cca03c90e925edc5e2e67a77d3783",
+        "pipelineRGBA": "identical native output (min-grid32)"
+      },
+      {
+        "file": "tile_town_shadow_blob.png",
+        "grid": [
+          96,
+          48
+        ],
+        "scale": 5,
+        "colors": 1,
+        "sha256": "ed5d41fad62b8df53441fe965a69b8318d6eab803c8f6efabe5fd4fb1a98a545",
+        "pipelineRGBA": "identical native output (min-grid48)"
+      },
+      {
+        "file": "tile_town_bank_a.png",
+        "grid": [
+          128,
+          64
+        ],
+        "scale": 4,
+        "colors": 16,
+        "sha256": "25cdcba6fe19d0527913727f2d2d2264a6b772fa409e1c00d50522088e0f003b",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_bank_b.png",
+        "grid": [
+          128,
+          64
+        ],
+        "scale": 4,
+        "colors": 20,
+        "sha256": "e108a430120ebe2d8f6daedf8e98095344de6916b8b52188499e76bbc0d2ac9b",
+        "pipelineRGBA": "identical native output"
+      },
+      {
+        "file": "tile_town_water_3f.png",
+        "grid": [
+          384,
+          128
+        ],
+        "scale": 1,
+        "colors": 6,
+        "sha256": "ec5a5fee86d8d1060081f5d2c522c05d11d697904160d58504bc19fdd863a2b6",
+        "pipelineRGBA": "identical native output (native COPY3frames128x128)"
+      }
+    ]
+  },
+  "revision9": {
+    "method": "Generated native raster patches: offset torus seam repair via minimum-error pixel quilting, common outer border+variant interiors. Warm shared beige palette. Dirt/sand local41px low-frequency luminance flatten; B has exact A whole-image palette histogram and shared border12px. No new generated assets; 19 frozen files unchanged.",
+    "metrics": [
+      {
+        "key": "cobble_a",
+        "beforeSHA256": "84f9914d2c1a97c538f45c2e5154e9dbf235898407f8d1edffe32fe4a7751324",
+        "sha256": "97f2f43dc1b6440d0ce1704bb509fc1e7477a3fc813c03a313e746c4543ea93c",
+        "meanLuminance": 142.86339212646985,
+        "stripMean": {
+          "left": 143.21114335937386,
+          "right": 145.068963671875,
+          "top": 141.68229472656247,
+          "bottom": 142.2404605468738,
+          "inner": 143.32043950195802
+        }
+      },
+      {
+        "key": "cobble_b",
+        "beforeSHA256": "a7a2e16d25cdbbd9c4798eebec64667553c94e93716c4cd6dca92031f2f7c616",
+        "sha256": "b58af13a6af85585a7c0a632573683b7af4dfb932c709d49e2f316b88740db87",
+        "meanLuminance": 140.0299624755917,
+        "stripMean": {
+          "left": 143.21114335937386,
+          "right": 145.068963671875,
+          "top": 141.68229472656247,
+          "bottom": 142.2404605468738,
+          "inner": 136.85386601562945
+        }
+      },
+      {
+        "key": "cobble_c",
+        "beforeSHA256": "65d89c71ebebef5e8efdfc066371e756064b33df6607455625cdfe3c16ab6051",
+        "sha256": "e545ca719991899dba39866138ce937c281d2846ad72de36b06a844b00ab4b84",
+        "meanLuminance": 138.83568973389217,
+        "stripMean": {
+          "left": 143.21114335937386,
+          "right": 145.068963671875,
+          "top": 141.68229472656247,
+          "bottom": 142.2404605468738,
+          "inner": 134.5786512695357
+        }
+      },
+      {
+        "key": "cobble_warm_a",
+        "beforeSHA256": "e9bfbde4dd21ed4ab7c7c26b129a59ba2313010bc3756ccf4a51a6bdda3c568e",
+        "sha256": "cf79563f24ea9274304c0cd95af2c5b9952ff5e1f84f8e72fc24a8a427e6af7a",
+        "meanLuminance": 162.54427630614938,
+        "stripMean": {
+          "left": 158.51684433593726,
+          "right": 166.3967136718743,
+          "top": 166.65926953124873,
+          "bottom": 160.04191933593765,
+          "inner": 162.1589993652381
+        }
+      },
+      {
+        "key": "cobble_warm_b",
+        "beforeSHA256": "56851a970c37ae4b26d1d4ef5eee07f8eadf54fa00dddc161c4489493e6cd452",
+        "sha256": "ef8461d96ab1b7a9bb1d9cb93834fa6f3ec330608c4a2d14b892c52fac4e247f",
+        "meanLuminance": 159.479329663088,
+        "stripMean": {
+          "left": 158.51684433593726,
+          "right": 166.3967136718743,
+          "top": 166.65926953124873,
+          "bottom": 160.04191933593765,
+          "inner": 156.43721284179614
+        }
+      },
+      {
+        "key": "dirt_a",
+        "beforeSHA256": "45b9e3556a490a889d8d30e9832850909cf77c1a79bbc41aa8696199f9c3d080",
+        "sha256": "4dabb957ad458526e2e0d53cf4ea08383b228c95b5266b722736fd0264efaf40",
+        "meanLuminance": 145.37288438719793,
+        "stripMean": {
+          "left": 145.59387539062635,
+          "right": 145.0356230468763,
+          "top": 144.19421796875116,
+          "bottom": 143.62472539062577,
+          "inner": 145.02279746093225
+        }
+      },
+      {
+        "key": "dirt_b",
+        "beforeSHA256": "887d959400d325b7b16ac896417c6120766e50a3bc603ac0b739b7fb75eed2fd",
+        "sha256": "7929869dbaab63fcbad43ec035f2d3367b45a73fb76c03350daaa262552e1293",
+        "meanLuminance": 145.37288438719781,
+        "stripMean": {
+          "left": 145.59387539062635,
+          "right": 145.0356230468763,
+          "top": 144.19421796875116,
+          "bottom": 143.62472539062577,
+          "inner": 145.54573085937005
+        }
+      },
+      {
+        "key": "sand_a",
+        "beforeSHA256": "0fecb56f29644539a1c7e058019bf424802c8d6fae1a8b05a21b53250b346000",
+        "sha256": "a79a96db338e0b3c2355240320b51450fb32e204dca0705f64557f0ada586b0a",
+        "meanLuminance": 191.42940717771833,
+        "stripMean": {
+          "left": 191.21279882812368,
+          "right": 191.70303046874855,
+          "top": 189.92031679687375,
+          "bottom": 190.74364023437383,
+          "inner": 191.1633466797024
+        }
+      },
+      {
+        "key": "sand_b",
+        "beforeSHA256": "33272b49ddb119c5c90c6afbb1f1bde2f0231356692002590192a5a865531e11",
+        "sha256": "52e0a2f3d0c5dc7c6b40241a6c3b1880e0b6c91d82028f027e9dcf0b393a85a5",
+        "meanLuminance": 191.42940717771705,
+        "stripMean": {
+          "left": 191.21279882812368,
+          "right": 191.70303046874855,
+          "top": 189.92031679687375,
+          "bottom": 190.74364023437383,
+          "inner": 191.3381352539203
+        }
+      }
+    ],
+    "frozenUnchanged": [
+      {
+        "file": "tile_town_grass_a.png",
+        "sha256": "d1ad47e75f24c53aa36d70c1f0eaae3d75c65f9cee90c6607baba452fcff30d0"
+      },
+      {
+        "file": "tile_town_grass_b.png",
+        "sha256": "3f69e07a76f1effb9e528fb33e18eeaa22ad7ad753716fc281b970c1371784c3"
+      },
+      {
+        "file": "tile_town_grass_c.png",
+        "sha256": "e0b2e815cec875cfe357107edb6e54a9d07b1a1866cc360a7af8e772836d40ff"
+      },
+      {
+        "file": "tile_town_soil_a.png",
+        "sha256": "f87d7bf07dc9c7b063fabaa2633d59d7b407b680985d86e3b6961485344a6227"
+      },
+      {
+        "file": "tile_town_plaza_mosaic.png",
+        "sha256": "dd8d0d96dbd66341d7749469e450f2391d5e51590821ddbd848da76f59b07b3c"
+      },
+      {
+        "file": "tile_town_road_stamp_a.png",
+        "sha256": "ad42bb201b3a961ad16411a834c1bbed40c0fda49537708445b0a63018cdbc46"
+      },
+      {
+        "file": "tile_town_road_stamp_b.png",
+        "sha256": "297467fc62df75379e77ddf2d7ceae528a5373dd19a570b6b851c7305840f709"
+      },
+      {
+        "file": "tile_town_road_stamp_c.png",
+        "sha256": "8a7d2854dfd8ca92995c7b11165b71844e9aea61b0d2658d0040daf57c8ce897"
+      },
+      {
+        "file": "tile_town_path_stamp_a.png",
+        "sha256": "df6b4b2514b005b07f16d6f3635d89a22f18fe436f857eec1e10a07fb6d64fd0"
+      },
+      {
+        "file": "tile_town_path_stamp_b.png",
+        "sha256": "a3110f88f11ce585d6c079c84ceed8ad809ca0a261c6b27f5fcc308d73f7ef79"
+      },
+      {
+        "file": "tile_town_patch_grass_over_a.png",
+        "sha256": "6ed0b492f4599c0a3a4bcc792d815bc32aac570ee9a2d944a32e57bb2bab76d1"
+      },
+      {
+        "file": "tile_town_patch_grass_over_b.png",
+        "sha256": "76134c06900bdeedbc2389353a6c0ea63fa6b48a2fe29d050d4d183f2a70efc6"
+      },
+      {
+        "file": "tile_town_patch_soot.png",
+        "sha256": "4fa48226540790ba23623d11df225d12db27f7b29709c1a9d074dc3d19996a83"
+      },
+      {
+        "file": "tile_town_patch_worn.png",
+        "sha256": "72b32a631bdce6743c8cbdf4edfa0e56cf289abc2b635828de092ac9c458b865"
+      },
+      {
+        "file": "tile_town_patch_shade.png",
+        "sha256": "afb6a419b7e74d0b0496f5b11086185b980f50e7960762a45e4596f6882745d7"
+      },
+      {
+        "file": "tile_town_puddle.png",
+        "sha256": "feecad2d5046cf9b45d26e7c20c566fb000ab3da1bbeda888453661b3197e085"
+      },
+      {
+        "file": "tile_town_decal_leaves.png",
+        "sha256": "23be2ce56ec1b552ca17468b129ef44c19d9622f96d5c35a184b3c20ebb3ed6f"
+      },
+      {
+        "file": "tile_town_decal_petals.png",
+        "sha256": "2286f940f49f939728d9a4226134ecd268a133fb7e0c6a193c52a2198c4716f8"
+      },
+      {
+        "file": "tile_town_decal_hay.png",
+        "sha256": "5b41abf17f6b4f5787b1e0dc1376211168a23915d6cce289bcb108ada04ab254"
+      }
+    ]
+  },
+  "recommendedStampSpacing": {
+    "roadWorldPx": 44,
+    "pathWorldPx": 32,
+    "roadNativePx": 88,
+    "pathNativePx": 64
+  },
+  "preview": {
+    "screen": [
+      1920,
+      1080
+    ],
+    "nativeCanvas": [
+      2276,
+      1280
+    ],
+    "worldHeight": 640,
+    "worldWidth": 1137.7777777777778,
+    "worldScale": 1.6875,
+    "artScale": 0.84375,
+    "filter": "bilinear resample; same camera in both images; right half exact RGBA equal",
+    "hero": "N47 owner-approved pilot (2026-12-05 20:20) first128x128 frame,92native body,46world,77.625screen,feet native row108 at native y838; shadow centered on same row",
+    "props": "old original village assets at1x density, doubled on native HD preview canvas; composited for scale/context; no N48 integration or N50 approval implied",
+    "floorComparison": "left960px old64px lawn/cobble repeated atworld1; right960px newHDkit; identical hero/props/camera/placement"
+  },
+  "references": [
+    {
+      "path": "public/assets/ui_title_bg.png",
+      "sha256": "821fae8a76f19fa7862bf899cb69dcb9515e17af891e1f11945fefb9eb179482"
+    },
+    {
+      "path": "art/style-test/n47/hero_warrior_default_idle_2f.png",
+      "sha256": "a7855d801f8304548d03f8dbbf4eaccb614e1de0971685d8d7bb0fc6679c6af9"
+    },
+    {
+      "path": "public/assets/tile_grass_a.png",
+      "sha256": "85a510919ecc230dc8df59f837c4b74f2d3f36aef9612ebcd0c9ab14944b98e3"
+    },
+    {
+      "path": "public/assets/tile_cobble_a.png",
+      "sha256": "ea021b2d6e36988a38aaa0a5f024db7ac2a9345a651ca25c101168b7449d83c4"
+    },
+    {
+      "path": "public/assets/prop_hub_smithy.png",
+      "sha256": "ae6002e0b7c65bf2dec7b0c32f997a4f90dfc6b6ae6c9cd2a8f475897883b592"
+    },
+    {
+      "path": "public/assets/prop_hub_house_red.png",
+      "sha256": "538f9f4533cd3d2a58ff5c91e8943fc982bb9773de799e2ae5644211cc07d681"
+    },
+    {
+      "path": "public/assets/prop_hub_fountain.png",
+      "sha256": "79f4d2620fc5ca7727532cf1a017a47143d3dbfe89a2a433071dfb471a633390"
+    },
+    {
+      "path": "public/assets/prop_hub_stall_red.png",
+      "sha256": "1887ffc9327f05d9ee5d8a685e2b4e9b0f0dd937bb2f1e38eff0df81f8cbe0cd"
+    },
+    {
+      "path": "public/assets/prop_hub_stall_blue.png",
+      "sha256": "7e6e49321dced0f792750a86673d45a8321721bb954054dcffe16a1c0c242451"
+    },
+    {
+      "path": "public/assets/prop_tree_round.png",
+      "sha256": "15be1838883798e9eb6ff044896fbbf6a81b701426981024ad8ecf5a6b8c0d9e"
+    },
+    {
+      "path": "public/assets/prop_hub_planter.png",
+      "sha256": "8763f1b0321b74909006dbc777e77dbbfb8001da5c34ecab24318578fc87eb41"
+    },
+    {
+      "path": "public/assets/prop_hub_bench.png",
+      "sha256": "da28008050101d5dea47e4d669ff6465a75008bb17a8dd8831e0c41f78abc871"
+    },
+    {
+      "path": "public/assets/prop_hub_wall.png",
+      "sha256": "f9c81178a3fb2d56ae9b450d37c39278548e0bcc0d0520db89e4b1b703fcbea8"
+    }
+  ],
+  "previews": [
+    {
+      "file": "n49-town-ground.png",
+      "path": "docs/art-previews/n49-town-ground.png",
+      "sha256": "fc1110d31737156a8fd67df86ff85d60398bc4344cfc44117e88f80ddbadbb16"
+    },
+    {
+      "file": "n49-town-ground-tilemix.png",
+      "path": "docs/art-previews/n49-town-ground-tilemix.png",
+      "sha256": "70faf715c47d2ecd001bf10249eacd6ff0bd39782dd2aed3a6c6aed75f2bbf3d"
+    },
+    {
+      "file": "n49-town-ground-atlas.png",
+      "path": "docs/art-previews/n49-town-ground-atlas.png",
+      "sha256": "89d1287a4bd6afbc30146b295de6b802c58a68e753d8b362e545d1f0f1af56d6"
+    },
+    {
+      "file": "n49-town-ground-gameview.png",
+      "path": "docs/art-previews/n49-town-ground-gameview.png",
+      "sha256": "f018090246b12e6b44cc1c1dadba95cd7d8940d9b1c39d2b8737fff6d2860d9a"
+    },
+    {
+      "file": "n49-town-ground-compare.png",
+      "path": "docs/art-previews/n49-town-ground-compare.png",
+      "sha256": "7a803d7a0a3b9eeaf929ba006ccc23f32b1b4dea1759bedebe038a265eb773cb"
+    },
+    {
+      "file": "n49-town-ground-water.gif",
+      "path": "docs/art-previews/n49-town-ground-water.gif",
+      "sha256": "d0b91bf7fb8bf1ec9899d52652415c49fd8784b571bac5e66b1d3fcbf7aa592c"
+    },
+    {
+      "file": "n49-town-ground-revision9.png",
+      "path": "docs/art-previews/n49-town-ground-revision9.png",
+      "sha256": "a4cdbf58d1770ecd565f22cba4ee3469aad2ce1621befd0f45bfdc19f6e8b0a7"
+    }
+  ],
+  "sunEmblem": "circle with exactly8 SHORT rays~18nativepx beyondring; native source-preserving sun-tip correction",
+  "knownConverterLimit": "Resolved by updated prompt56: water canonical is native384x128, COPY3frames128 succeeds. All35 canonical files pass including per-file min-grid32 wall/48blob. No tools/runtime edits.",
+  "pending": "Revision9 was accepted by Claude main review5599504 per queue19:52; N47 hero pilot was owner-approved on 2026-12-05 20:20; sheet runtime integration is not claimed; this handoff does not edit registry/runtime."
+}

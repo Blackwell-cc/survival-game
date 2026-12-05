@@ -2,7 +2,7 @@ import { GUEST, isValidAccountName, lastAccountName, signIn } from '../account';
 import { t } from '../i18n';
 import { h, iconEl } from './dom';
 import { ICON } from './icons';
-import { VERSION, type MenuApi } from './menu';
+import { iconButton, VERSION, type MenuApi } from './menu';
 
 /**
  * Sign-in. A stand-in until real accounts (phase 3): any valid name signs in, the password is not
@@ -70,7 +70,7 @@ export function loginScreen(menu: MenuApi): HTMLElement {
   const view = h(
     'div',
     { class: 'm-login' },
-    h('div', { class: 'm-login-top' }, menu.langSwitch()),
+    h('div', { class: 'm-login-top' }, iconButton(ICON.gear, t('menu.settings'), () => menu.openSettings()), menu.langSwitch()),
     menu.logo(true),
     h('p', { class: 'm-tagline' }, t('title.tagline')),
     h(

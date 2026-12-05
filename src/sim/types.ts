@@ -1,6 +1,7 @@
 import type { ClassId } from '../data/classes';
 import type { ChestKind, CrateKind, ItemId } from '../data/items';
-import type { MonsterDef, MonsterId } from '../data/monsters';
+import type { DecorKind, LandmarkId } from '../data/maps';
+import type { MonsterDef, MonsterId, PuddleKind } from '../data/monsters';
 import type { PassiveId } from '../data/passives';
 import type { SkillId } from '../data/skills';
 
@@ -67,6 +68,9 @@ export interface Player extends Moving {
   buffTime: number;
   buffDamage: number;
   buffSpeed: number;
+  /** Share of speed lost to a spore cloud, and seconds left on it (Mushroom Forest). */
+  slow: number;
+  slowTime: number;
   /** Mana Shield: damage it can still soak up, its starting size, and seconds left. */
   shield: number;
   shieldMax: number;
@@ -113,9 +117,22 @@ export interface Enemy extends Moving {
   slowTime: number;
   /** Seconds left standing dazed (Ground Slam). */
   stunTime: number;
+  /**
+   * Special-move state (src/sim/behaviour.ts): `act` 0 prowling, 1 crouching to lunge, 2 lunging, 3 catching its
+   * breath; `actTime` seconds left in that step; `cool` seconds until it may start another; `dirX/dirY` the
+   * locked lunge lane; `phase` a personal random offset so a pack doesn't move in step.
+   */
+  act: number;
+  actTime: number;
+  cool: number;
+  dirX: number;
+  dirY: number;
+  phase: number;
+  /** Raid bandit: index of the crate it carries, -1 while it looks for one (src/sim/objectives.ts). */
+  goal: number;
 }
 
-export type ProjectileKind = 'bolt' | 'fireball' | 'wave';
+export type ProjectileKind = 'bolt' | 'fireball' | 'wave' | 'lance';
 
 export interface Projectile extends Moving {
   alive: boolean;
@@ -129,6 +146,8 @@ export interface Projectile extends Moving {
   life: number;
   splash: number;
   knockback: number;
+  /** Share of speed a monster loses for a moment when hit (Ice Lance), 0 for none. */
+  slow: number;
   /** Ids of monsters already hit, so piercing shots hit each monster once. */
   hitIds: number[];
 }
@@ -139,9 +158,50 @@ export interface Pickup extends Moving {
   alive: boolean;
   kind: PickupKind;
   value: number;
+  /** An EXP gem's picture: 0 small, 1 mid, 2 big (older code without it: by value). */
+  tier?: 0 | 1 | 2;
   /** Flying toward the hero. */
   pulled: boolean;
   pullSpeed: number;
+}
+
+/** Something nothing can walk through: an oval centred at x,y with half sizes rx, ry. */
+export interface Obstacle {
+  x: number;
+  y: number;
+  rx: number;
+  ry: number;
+}
+
+/** A piece of scenery to draw, standing with its foot at x,y. */
+export interface Decor {
+  kind: DecorKind;
+  x: number;
+  y: number;
+  flip: boolean;
+}
+
+/** A landmark where it stands on this run's map, and where its chest goes. */
+export interface Landmark {
+  id: LandmarkId;
+  x: number;
+  y: number;
+  chestX: number;
+  chestY: number;
+}
+
+/** The map for one run, built from its MapDef and the run's seed (src/sim/mapgen.ts). */
+export interface MapLayout {
+  half: number;
+  /** The hero and monsters stay within -walk..+walk on both axes. */
+  walk: number;
+  /** The camera never shows past -view..+view. */
+  view: number;
+  obstacles: Obstacle[];
+  decor: Decor[];
+  landmarks: Landmark[];
+  /** Crates and barrels placed with the landmarks (the camp). */
+  crateSpots: { x: number; y: number }[];
 }
 
 /** A chest or a breakable crate/barrel standing on the field. */
@@ -157,6 +217,10 @@ export interface Hazard {
   dps: number;
   life: number;
   maxLife: number;
+  /** What it is: a plain puddle when left out. Spore clouds and poison patches are drawn by src/render/forestFx.ts, slime goo by src/render/slimeFx.ts. */
+  kind?: PuddleKind;
+  /** Share of speed it takes from a hero standing in it. */
+  slow?: number;
 }
 
 /** A meteor (or other strike) that lands after a warning. */
@@ -168,6 +232,8 @@ export interface Strike {
   knockback: number;
   timer: number;
   delay: number;
+  /** The skill that called it down, so each lands with its own look (meteor, sky swords, lightning). */
+  skill: SkillId;
 }
 
 /** Visual-only records the renderer draws; the sim just counts their lifetime down. */
@@ -175,7 +241,7 @@ export type Effect =
   | { kind: 'arc'; skill: SkillId; x: number; y: number; angle: number; spread: number; radius: number; life: number; maxLife: number }
   | { kind: 'ring'; skill: SkillId; x: number; y: number; radius: number; life: number; maxLife: number }
   | { kind: 'chain'; points: number[]; life: number; maxLife: number }
-  | { kind: 'blast'; x: number; y: number; radius: number; color: 'fire' | 'slime' | 'frost'; skill?: SkillId; life: number; maxLife: number }
+  | { kind: 'blast'; x: number; y: number; radius: number; color: 'fire' | 'slime' | 'frost' | 'steel' | 'storm'; skill?: SkillId; life: number; maxLife: number }
   | { kind: 'dash'; skill: SkillId; x1: number; y1: number; x2: number; y2: number; life: number; maxLife: number }
   | { kind: 'telegraph'; x: number; y: number; radius: number; life: number; maxLife: number };
 
@@ -193,8 +259,12 @@ export type SimEvent =
   | { type: 'kill'; x: number; y: number; scale: number; monster: MonsterId }
   | { type: 'shake'; strength: number; duration: number }
   | { type: 'bossSpawn' }
+  /** The boss dropped below half HP and got meaner (Mushroom Queen). */
+  | { type: 'bossAngry' }
   /** A swarm (red stretch of the progress bar) begins. */
   | { type: 'swarm' }
+  /** A Red Zone (zone stages): the warning `secs` before it, its start (`secs` = how long it lasts) and its end. */
+  | { type: 'redZone'; phase: 'warn' | 'start' | 'end'; secs: number }
   /** A new kind of monster starts to appear. */
   | { type: 'monsterArrive'; monster: MonsterId }
   | { type: 'bossDown' }
@@ -210,4 +280,13 @@ export type SimEvent =
   /** A bomb went off around the hero, reaching `radius`. */
   | { type: 'bomb'; x: number; y: number; radius: number }
   /** A potion was drunk (from the slot, or straight away when the bag was full). */
-  | { type: 'potion' };
+  | { type: 'potion' }
+  /** Something happened to the stage's objective: a bandit grabbed a crate, got away, or was stopped; the wagon or farm fell; the wagon arrived. */
+  | { type: 'objective'; what: 'grab' | 'stolen' | 'saved' | 'failed' | 'done' | 'half' | 'low'; x: number; y: number }
+  /** A stage without a boss was won by lasting to the end or by its objective. */
+  | { type: 'stageClear' }
+  /** Slime goo hit the ground (a spat glob landing, a boom slime bursting): the renderer splashes it (src/render/slimeFx.ts). */
+  | { type: 'splat'; x: number; y: number; radius: number; tint: SlimeTint };
+
+/** The colours of slime goo: green (and the King), purple poison, teal sticky goo, the boom slime's orange. */
+export type SlimeTint = 'green' | 'toxic' | 'goo' | 'boom';

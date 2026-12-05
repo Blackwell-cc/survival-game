@@ -17,6 +17,7 @@ const shortStatus={
   'ready-to-integrate':'พร้อมให้ Claude นำเข้า',
   'deferred-phase-2':'เก็บไว้ขั้นที่ 2',
   'pending-c11':'รอ C11',
+  'needs-revision':'รอแก้ตามที่ตรวจ',
 };
 for(const group of config.groups){
   const specs=group.manifest?JSON.parse(fs.readFileSync(group.manifest,'utf8')).assets:[];
