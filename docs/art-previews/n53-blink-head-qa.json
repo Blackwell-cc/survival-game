@@ -48,7 +48,7 @@
   ],
   "gif": {
     "file": "docs/art-previews/n53-blink.gif",
-    "sha256": "c5f75212ed6c93b18aaf06623bf93c1eb136fe15bed5ac5f2c084e26ed2d1a75",
+    "sha256": "3af1c4e46c48952440f6e1e43aa4776d1ae710fee522c87a0c6d5fc0861b2660",
     "frames": 128,
     "durationMs": 6400,
     "decodedFramesOpened": [
@@ -62,19 +62,23 @@
       124
     ]
   },
-  "visualPass": false,
+  "visualPass": true,
   "runtimeIntegrationClaimed": false,
   "assetVisualPass": true,
-  "ownerMotionApproval": false,
-  "reviewScope": "Current canonical source art; skill preview is composition, not runtime or gameplay acceptance.",
-  "nativePreview": {
-    "file": "docs/art-previews/n53-blink-native.png",
-    "sha256": "4e7e0b8e122901ecd732eeaa7a967dd578058d4b53a2b2216d7b86ec5f584f65"
+  "previewRevisionPending": false,
+  "previousPreviewIssue": {
+    "gifSha256": "c5f75212ed6c93b18aaf06623bf93c1eb136fe15bed5ac5f2c084e26ed2d1a75",
+    "issue": "Arcane out/in are ADD on grass and lose violet colour. Claude latest blend direction calls for NORMAL grass, ADD dark. Texture art itself passes; X3 will rebind proofs after urgent N53e without regenerating these three PNGs.",
+    "resolvedBy": "0a70eae"
   },
-  "previewRevisionPending": true,
-  "previewIssue": "Arcane out/in are ADD on grass and lose violet colour. Claude latest blend direction calls for NORMAL grass, ADD dark. Texture art itself passes; X3 will rebind proofs after urgent N53e without regenerating these three PNGs.",
   "visualInspection": [
     "Opened all36 native frames: arcane swirl vanishes/reveals then clears; original ice Mage copy cracks and shatters into disappearing shards.",
-    "Actual GIF18/28/44/58/74/96/110/124 opened. Neutral Mage0 with actual cast6, source-to-destination fade, ice copy stays at source before cracking and second burst. GhostScale1.45 makes ice copy approximately actual Mage display height, so128cell itself is not a size failure."
-  ]
+    "Actual GIF18/28/44/58/74/96/110/124 opened. Neutral Mage0 with actual cast6, source-to-destination fade, ice copy stays at source before cracking and second burst. GhostScale1.45 makes ice copy approximately actual Mage display height, so128cell itself is not a size failure.",
+    "Opened updated native36 grassNORMAL/darkADD and actual128frame GIF18/28/44/58/74/96/110/124. Arcane violet retains colour on meadow; clear departure/arrival fade and ice ghost crack/shatter. Texture3 PNGs exact previous accepted SHA, conversion output cache byte/RGBA verified; no re-generation."
+  ],
+  "ownerMotionApproval": false,
+  "nativePreview": {
+    "file": "docs/art-previews/n53-blink-native.png",
+    "sha256": "aab6786451f14775256a98ca66269e45fbb339ccc0b291eda47947b2afbe843a"
+  }
 }
