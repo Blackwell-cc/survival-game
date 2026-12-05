@@ -59,7 +59,7 @@
 | N47 ตัวละคร HD ต้นแบบ (ผ่านแล้ว · ภาพโชว์ Warrior ใหม่ใช้ในเกม · ชุดยืน/วิ่งรอ N51) | 1 | 1 | 1 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n47-hero-hd-pilot.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N49 พื้นเมือง HD คมขึ้น 2 เท่า (35 PNG / 37 รายการ ครบ · แปลงเข้า public/assets ครบ · รอประกอบหมู่บ้านใหม่) | 35 | 2 | 35 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n49-town-ground.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N52 เอฟเฟกต์สกิลจอมเวทนำร่อง (28/28 ไฟล์ · รอเจ้าของดู) | 28 | 1 | 28 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N50 ตึกและของตกแต่งหมู่บ้าน HD (บ้านแดงต้นแบบ1/55 · รอชุดกรอบเมือง) | 1 | 2 | 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n50-village-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N50 ตึกและของตกแต่งหมู่บ้าน HD (บ้านแดงต้นแบบ 1/55 แปลงแล้ว · ยังไม่ใส่ในเมือง) | 1 | 2 | 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n50-village-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -1051,7 +1051,7 @@
 | [fx_frost_hit_6f.png](../art/incoming/fx_frost_hit_6f.png) | 384×64 | `e20fead74a47` | พร้อมให้ Claude นำเข้า |
 | [fx_frost_spikes_6f.png](../art/incoming/fx_frost_spikes_6f.png) | 768×128 | `bcf11947e545` | พร้อมให้ Claude นำเข้า |
 
-### N50 — ตึกและของตกแต่งหมู่บ้าน HD (บ้านแดงต้นแบบ1/55 · รอชุดกรอบเมือง)
+### N50 — ตึกและของตกแต่งหมู่บ้าน HD (บ้านแดงต้นแบบ 1/55 แปลงแล้ว · ยังไม่ใส่ในเมือง)
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n50-village-kit.md)
 
