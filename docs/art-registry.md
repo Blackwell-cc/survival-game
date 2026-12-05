@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 386 ไฟล์ใน 38 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-05 (Asia/Bangkok) · 394 ไฟล์ใน 37 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -28,7 +28,6 @@
 | N12 ไอคอนสกิลเลเวล8และ10 | 4 | 1 | 4 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n12-skill-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N6 ท่าโจมตีและโดนตี Warrior Mage | 4 | 1 | 4 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n6-hero-action-frames.png) · [GIF](art-previews/n6-hero-action-frames.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N13 แผนที่โซนป่าเห็ดและสัญลักษณ์ด่านใหม่ | 4 | 2 | 4 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n13-zone-mushroom.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N14 รูปหน้า NPC หมู่บ้านสำหรับกล่องคุย (เหลือ 3: พ่อค้า ผู้เฒ่า เจ้าของโรงเตี๊ยม · อีก 5 วาดใหม่ใน N40) | 3 | 2 | 3 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n14-npc-portraits.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N15 บอสหมาป่าจ่าฝูง ท่าวิ่งและหอน | 2 | 2 | 2 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n15-wolf-alpha.png) · [GIF](art-previews/n15-wolf-alpha.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N16 วัตถุดิบป่าเห็ด หมวกเห็ด ปีกค้างคาว สปอร์ราชินี | 3 | 2 | 3 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n16-forest-materials.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N18 ปลายทางคุ้มกันเกวียน + สิ่งที่ต้องป้องกัน 3 สภาพ | 4 | 2 | 4 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n18-escort-defend-props.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
@@ -44,8 +43,8 @@
 | N37 ชุด UI รอบใหม่: HUD ในเมือง หน้าต่าง ปุ่มตั้งค่า (ครบ 26) | 26 | 2 | 26 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n37-ui-hud-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N38 ไอคอนเมนู ตั้งค่า และ HUD แบบวัตถุมีสี (ครบ 26) | 26 | 2 | 26 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n38-ui-menu-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N39 หน้าเลือกตัวละครและหีบรางวัล (ครบ 15: แท่นหิน การ์ด 3 แบบ ปุ่มบวก หีบ 5 ระดับปิด/เปิด) | 15 | 2 | 15 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n39-ui-select-chests.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N40 รูปหน้า NPC วาดใหม่ให้ตรงตัว N17 (ชุดแรก 5/8: ยาม คนขายยา ครูฝึก ช่างตีเหล็ก ช่างแต่งตัว) | 5 | 2 | 5 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n40-npc-portraits-redo.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N41 หน้าต่างคุยกับ NPC + ชุดปุ่มของเมือง (ชุดแรก 7/15: กรอบ ป้ายชื่อ กรอบรูปหน้า ปุ่มหลัก 3 สภาพ ปุ่มรอง) | 7 | 2 | 7 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n41-dialog-ui.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N40 รูปหน้า NPC วาดใหม่ให้ตรงตัว N17 (ครบ 8/8: ยาม คนขายยา ครูฝึก ช่างตีเหล็ก ช่างแต่งตัว พ่อค้า ผู้เฒ่า เจ้าของโรงเตี๊ยม) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n40-npc-portraits-redo.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N41 หน้าต่างคุยกับ NPC + ชุดปุ่มของเมือง (ครบ 15/15: กรอบ ป้ายชื่อ กรอบรูปหน้า ปุ่มหลัก/รอง 3 สภาพ ปุ่มปิด หัวข้อ 3 สภาพ โน้ตสรุป ลูกศรอ่านต่อ) | 15 | 2 | 15 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n41-dialog-ui.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -57,7 +56,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 386 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 394 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -374,16 +373,6 @@
 | [icon_stage_bat.png](../art/incoming/icon_stage_bat.png) | 32×32 | `96e0e0a32b78` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_stage_queen.png](../art/incoming/icon_stage_queen.png) | 32×32 | `a30714284819` | โค้ดโหลด/อ้างอิงแล้ว |
 
-### N14 — รูปหน้า NPC หมู่บ้านสำหรับกล่องคุย (เหลือ 3: พ่อค้า ผู้เฒ่า เจ้าของโรงเตี๊ยม · อีก 5 วาดใหม่ใน N40)
-
-[ผลตรวจ/วิธีนำเข้า](art-previews/n14-npc-portraits.md)
-
-| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
-|---|---|---|---|
-| [portrait_npc_merchant.png](../art/incoming/portrait_npc_merchant.png) | 48×48 | `e045c12985d9` | โค้ดโหลด/อ้างอิงแล้ว |
-| [portrait_npc_elder.png](../art/incoming/portrait_npc_elder.png) | 48×48 | `7871cfd54172` | โค้ดโหลด/อ้างอิงแล้ว |
-| [portrait_npc_innkeeper.png](../art/incoming/portrait_npc_innkeeper.png) | 48×48 | `54423c5cac58` | โค้ดโหลด/อ้างอิงแล้ว |
-
 ### N15 — บอสหมาป่าจ่าฝูง ท่าวิ่งและหอน
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n15-wolf-alpha.md)
@@ -690,7 +679,7 @@
 | [ui_chest_legendary_closed.png](../art/incoming/ui_chest_legendary_closed.png) | 40×40 | `3fd01c44de0b` | พร้อมให้ Claude นำเข้า |
 | [ui_chest_legendary_open.png](../art/incoming/ui_chest_legendary_open.png) | 40×40 | `56031901999c` | พร้อมให้ Claude นำเข้า |
 
-### N40 — รูปหน้า NPC วาดใหม่ให้ตรงตัว N17 (ชุดแรก 5/8: ยาม คนขายยา ครูฝึก ช่างตีเหล็ก ช่างแต่งตัว)
+### N40 — รูปหน้า NPC วาดใหม่ให้ตรงตัว N17 (ครบ 8/8: ยาม คนขายยา ครูฝึก ช่างตีเหล็ก ช่างแต่งตัว พ่อค้า ผู้เฒ่า เจ้าของโรงเตี๊ยม)
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n40-npc-portraits-redo.md)
 
@@ -701,8 +690,11 @@
 | [portrait_npc_trainer.png](../art/incoming/portrait_npc_trainer.png) | 64×64 | `170b9001e059` | โค้ดโหลด/อ้างอิงแล้ว |
 | [portrait_npc_blacksmith.png](../art/incoming/portrait_npc_blacksmith.png) | 64×64 | `a6461b7a11f4` | โค้ดโหลด/อ้างอิงแล้ว |
 | [portrait_npc_stylist.png](../art/incoming/portrait_npc_stylist.png) | 64×64 | `99c65beda72c` | โค้ดโหลด/อ้างอิงแล้ว |
+| [portrait_npc_merchant.png](../art/incoming/portrait_npc_merchant.png) | 64×64 | `63bd71d81d4b` | โค้ดโหลด/อ้างอิงแล้ว |
+| [portrait_npc_elder.png](../art/incoming/portrait_npc_elder.png) | 64×64 | `b1cb3be9e755` | โค้ดโหลด/อ้างอิงแล้ว |
+| [portrait_npc_innkeeper.png](../art/incoming/portrait_npc_innkeeper.png) | 64×64 | `dbed8295d256` | โค้ดโหลด/อ้างอิงแล้ว |
 
-### N41 — หน้าต่างคุยกับ NPC + ชุดปุ่มของเมือง (ชุดแรก 7/15: กรอบ ป้ายชื่อ กรอบรูปหน้า ปุ่มหลัก 3 สภาพ ปุ่มรอง)
+### N41 — หน้าต่างคุยกับ NPC + ชุดปุ่มของเมือง (ครบ 15/15: กรอบ ป้ายชื่อ กรอบรูปหน้า ปุ่มหลัก/รอง 3 สภาพ ปุ่มปิด หัวข้อ 3 สภาพ โน้ตสรุป ลูกศรอ่านต่อ)
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n41-dialog-ui.md)
 
@@ -715,6 +707,14 @@
 | [ui_button_town_primary_hover.png](../art/incoming/ui_button_town_primary_hover.png) | 48×16 | `6073ddf0a933` | พร้อมให้ Claude นำเข้า |
 | [ui_button_town_primary_pressed.png](../art/incoming/ui_button_town_primary_pressed.png) | 48×16 | `e5c5905755e5` | พร้อมให้ Claude นำเข้า |
 | [ui_button_town_secondary.png](../art/incoming/ui_button_town_secondary.png) | 48×16 | `39c4cbc04dda` | พร้อมให้ Claude นำเข้า |
+| [ui_button_town_secondary_hover.png](../art/incoming/ui_button_town_secondary_hover.png) | 48×16 | `0f07f384fa64` | พร้อมให้ Claude นำเข้า |
+| [ui_button_town_secondary_pressed.png](../art/incoming/ui_button_town_secondary_pressed.png) | 48×16 | `8441f1690495` | พร้อมให้ Claude นำเข้า |
+| [ui_button_town_disabled.png](../art/incoming/ui_button_town_disabled.png) | 48×16 | `fa60b6c6cefa` | พร้อมให้ Claude นำเข้า |
+| [ui_dialog_choice.png](../art/incoming/ui_dialog_choice.png) | 64×16 | `31237858bd16` | พร้อมให้ Claude นำเข้า |
+| [ui_dialog_choice_hover.png](../art/incoming/ui_dialog_choice_hover.png) | 64×16 | `1fd4520433e7` | พร้อมให้ Claude นำเข้า |
+| [ui_dialog_choice_read.png](../art/incoming/ui_dialog_choice_read.png) | 64×16 | `901a1a49b518` | พร้อมให้ Claude นำเข้า |
+| [ui_dialog_note.png](../art/incoming/ui_dialog_note.png) | 32×32 | `cfa09d714f2c` | พร้อมให้ Claude นำเข้า |
+| [ui_dialog_next.png](../art/incoming/ui_dialog_next.png) | 16×16 | `e57c2c113851` | พร้อมให้ Claude นำเข้า |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 
