@@ -25,7 +25,7 @@
 |---|---|---|---|---|---|---|---|---|
 | 1 | `icon_gear_crown_slime.png` | King Slime's Crown · มงกุฎราชาสไลม์ | head | legendary | — (boss/stage single) | small gold crown with three points and a green jelly gem on the front, a few jelly drips | `hat_crown_slime.png` | new |
 | 2 | `icon_gear_cloak_wagon.png` | Traveller's Cloak · ผ้าคลุมนักเดินทาง | body | rare | — (boss/stage single) | tan travelling cloak with a wagon-wheel clasp | — | redraw (same name) |
-| 3 | `icon_gear_hat_chief.png` | Bandit Chief's Hat · หมวกขนนกหัวหน้าโจร | head | rare | — (boss/stage single) | wide-brim dark hat with a red feather and a gold band | `hat_chief.png` · **differs:** N21: brown hat, red band, silver badge · catalog: dark hat, red feather, gold band | redraw (same name) |
+| 3 | `icon_gear_hat_chief.png` | Bandit Chief's Hat · หมวกขนนกหัวหน้าโจร | head | rare | — (boss/stage single) | wide-brim brown hat with a red band, a small silver badge and a short red feather swept back | `hat_chief.png` | redraw (same name) |
 | 4 | `icon_gear_coat_chief.png` | Bandit Chief's Coat · เสื้อคลุมหัวหน้าโจร | body | legendary | — (boss/stage single) | heavy red-brown coat with a fur collar and gold buttons, a stitched scar pattern | — | new |
 | 5 | `icon_gear_greaves_moss.png` | Moss Greaves · สนับแข้งมอส | legs | common | `mossTrail` | wooden shin guards covered in green moss with leather straps · set: wooden shin guards with moss and a gold ring with a blue stone | — | new |
 | 6 | `icon_gear_ring_sapphire.png` | Sapphire Ring · แหวนไพลิน | ring | common | `mossTrail` | gold ring with a round blue sapphire · set: wooden shin guards with moss and a gold ring with a blue stone | — (rings are not shown) | redraw (same name) |
@@ -37,7 +37,7 @@
 | 12 | `icon_gear_ring_spore.png` | Spore Ring · แหวนสปอร์ | ring | epic | `sporeBloom` | ring grown from a tiny red-capped mushroom with white spots, mossy band · set: blessed cloth trousers with glowing cyan trim and a mushroom-grown ring, drifting spores | — (rings are not shown) | new |
 | 13 | `icon_gear_pants_wolf.png` | Wolf Trousers · กางเกงหมาป่า | legs | rare | `alphaPack` | grey trousers with wolf-fur trim at the cuffs and an amber stitch line · set: grey wolf-fur trousers with amber stitching and a silver wolf-fang ring with an amber glow | — | new |
 | 14 | `icon_gear_ring_wolf.png` | Wolf Alpha's Fang Ring · แหวนเขี้ยวจ่าฝูง | ring | rare | `alphaPack` | silver ring shaped like a wolf fang · set: grey wolf-fur trousers with amber stitching and a silver wolf-fang ring with an amber glow | — (rings are not shown) | redraw (same name) |
-| 15 | `icon_gear_veil_queen.png` | Mushroom Queen's Veil · ผ้าคลุมราชินีเห็ด | head | legendary | — (boss/stage single) | royal-purple mushroom-cap crown with a lace veil of pale glowing spores | `hat_veil_queen.png` · **differs:** N21: gold tiara, violet gem, pink-magenta veil · catalog: royal-purple mushroom-cap crown with a veil of glowing spores | new |
+| 15 | `icon_gear_veil_queen.png` | Mushroom Queen's Veil · ผ้าคลุมราชินีเห็ด | head | legendary | — (boss/stage single) | small gold tiara with a violet gem and a soft pink-magenta veil hanging behind the head, a few glowing spore dots | `hat_veil_queen.png` | new |
 | 16 | `icon_gear_boots_alpha.png` | Alpha's Paw Boots · รองเท้าอุ้งเท้าจ่าฝูง | feet | legendary | — (boss/stage single) | grey-brown fur boots with claw tips and glowing amber stitching | — | new |
 
 ## Preview

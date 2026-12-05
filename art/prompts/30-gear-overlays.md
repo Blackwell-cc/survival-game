@@ -63,7 +63,7 @@ The Warrior has more room above his head, but one hat set that fits both classes
 | `hat_cap_mushroom.png` | Mushroom Cap Hat (all) | trimmed | Round red mushroom cap worn as a hat, cream spots, a cream rim underneath. |
 | `hat_crown_slime.png` | King Slime's Crown (all, boss drop) | grand | Gold crown with rounded points topped by small green jelly gems, one bigger green gem at the front. |
 | `hat_veil_queen.png` | Mushroom Queen's Veil (all, boss drop) | grand | Small gold tiara with a violet gem, and a soft pink-magenta veil hanging behind the head to the shoulders (modest; the face stays visible). |
-| `hat_chief.png` | Bandit Chief's Hat (all, boss drop) | trimmed | Brown wide-brimmed hat with a red band and a small silver round badge (no skull). |
+| `hat_chief.png` | Bandit Chief's Hat (all, boss drop) | trimmed | Brown wide-brimmed hat with a red band, a small silver round badge (no skull) and a short red feather tucked into the band, swept back (inside rows 10 and below). The Thai item name is "feathered hat". |
 | `hat_hood_leather.png` | Leather Hood (Archer, Assassin; prep) | plain | Brown leather hood framing the face, hanging to the neck. |
 | `hat_hood_shadow.png` | Shadow Hood (Assassin; prep) | trimmed | Near-black hood with a violet trim line. Face stays visible. |
 | `hat_hood_sun.png` | Sun Hood (Cleric; prep) | trimmed | Cream-white hood with gold trim and our small 8-ray sun emblem on the front. |
