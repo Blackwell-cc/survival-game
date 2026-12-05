@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 293,
+  "totalSelectedFiles": 325,
   "tasks": [
     {
       "id": "X3",
@@ -52,13 +52,13 @@
       "id": "X8",
       "title": "ไอคอนของสวมใส่ วัตถุดิบ และเหรียญ",
       "phase": 2,
-      "count": 13,
+      "count": 7,
       "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/10",
       "initialDeliveryCommit": "19f8e33b8d899d2d1942401a52b347c5b663c0ad",
       "preview": "docs/art-previews/x8-gear-material-icons.png",
       "notes": "docs/art-previews/x8-gear-material-icons.md",
       "usageCounts": {
-        "integrated-code-referenced": 13
+        "integrated-code-referenced": 7
       }
     },
     {
@@ -374,16 +374,16 @@
     },
     {
       "id": "N23",
-      "title": "บอสประจำด่านเขตป่าเห็ด (ชุดแรก 4/8)",
+      "title": "บอสประจำด่านเขตป่าเห็ด 8 ตัว (ภาพวาดแทนตัวขยายสีย้อม)",
       "phase": 2,
-      "count": 4,
+      "count": 8,
       "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
       "initialDeliveryCommit": "2294c98",
       "preview": "docs/art-previews/n23-stage-bosses-mushroom.png",
       "animation": "docs/art-previews/n23-stage-bosses-mushroom.gif",
       "notes": "docs/art-previews/n23-stage-bosses-mushroom.md",
       "usageCounts": {
-        "integrated-code-referenced": 4
+        "integrated-code-referenced": 8
       }
     },
     {
@@ -423,6 +423,58 @@
       "notes": "docs/art-previews/n26-gear-icons-mushroom-warrior.md",
       "usageCounts": {
         "integrated-code-referenced": 11
+      }
+    },
+    {
+      "id": "N27",
+      "title": "ไอคอนของสวมใส่สไตล์ใหม่ จอมเวทเขตป่าเห็ด (ครบ 11)",
+      "phase": 2,
+      "count": 11,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "4e21574",
+      "preview": "docs/art-previews/n27-gear-icons-mushroom-mage.png",
+      "notes": "docs/art-previews/n27-gear-icons-mushroom-mage.md",
+      "usageCounts": {
+        "integrated-code-referenced": 11
+      }
+    },
+    {
+      "id": "N28",
+      "title": "ไอคอนของสวมใส่สไตล์ใหม่ ทุกคลาสเขตทุ่งหญ้า (ชุดแรก 7/13)",
+      "phase": 2,
+      "count": 7,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "ba26f97",
+      "preview": "docs/art-previews/n28-gear-icons-meadow-shared.png",
+      "notes": "docs/art-previews/n28-gear-icons-meadow-shared.md",
+      "usageCounts": {
+        "integrated-code-referenced": 7
+      }
+    },
+    {
+      "id": "N37",
+      "title": "ชุด UI รอบใหม่: HUD ในเมือง (ชุดแรก 8/26: กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP/MP ร่องแถบ ถาดสกิล)",
+      "phase": 2,
+      "count": 8,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "90b6938",
+      "preview": "docs/art-previews/n37-ui-hud-kit.png",
+      "notes": "docs/art-previews/n37-ui-hud-kit.md",
+      "usageCounts": {
+        "ready-to-integrate": 8
+      }
+    },
+    {
+      "id": "N38",
+      "title": "ไอคอนเมนูในเมืองแบบวัตถุมีสี (ชุดแรก 8/26: ตัวละคร กระเป๋า สกิล แผนที่โลก เควส เพื่อน กิลด์ ตั้งค่า)",
+      "phase": 2,
+      "count": 8,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "6780f79",
+      "preview": "docs/art-previews/n38-ui-menu-icons.png",
+      "notes": "docs/art-previews/n38-ui-menu-icons.md",
+      "usageCounts": {
+        "ready-to-integrate": 8
       }
     }
   ],
@@ -1128,204 +1180,6 @@
         "auditEvidence": "art/source/night/integration-evidence.json",
         "referenceKind": "not-found",
         "notes": "No selected class-emblem PNG reference in src or index.html; this class is also unavailable (classId null). Do not count the future asset as integrated. The current selected redo is not runtime-integrated: this runtime PNG is absent, so no native-grid/hash comparison is applicable."
-      }
-    },
-    {
-      "task": "X8",
-      "file": "art/incoming/icon_gear_headband_leather.png",
-      "sha256": "ebd7cd45fa6e644e4135c886bb47f77be29c6aa1e50cb0519d337b0d1a3473e0",
-      "sourceSize": [
-        1024,
-        1024
-      ],
-      "nativeGrid": [
-        32,
-        32
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 32,
-      "runtimeTarget": "public/assets/icon_gear_headband_leather.png",
-      "runtimeSnapshot": {
-        "size": [
-          32,
-          32
-        ],
-        "sha256": "fc3ce4b1bd29e2de963a84a67a3a903b040f4e28fca13f37b230866d8529114f"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-        "evidence": "src/data/gear.ts:136, src/data/drops.ts:57, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "dynamic",
-        "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
-      }
-    },
-    {
-      "task": "X8",
-      "file": "art/incoming/icon_gear_tunic_leather.png",
-      "sha256": "eb65b2814000c87944539c2129ead87c064dd7dcc177a752c5062adc9b1a5010",
-      "sourceSize": [
-        1024,
-        1024
-      ],
-      "nativeGrid": [
-        32,
-        32
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 32,
-      "runtimeTarget": "public/assets/icon_gear_tunic_leather.png",
-      "runtimeSnapshot": {
-        "size": [
-          32,
-          32
-        ],
-        "sha256": "494725ead589c8bb384e892403538b2048824bf94b5fe233b9669ed208f883b5"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-        "evidence": "src/data/gear.ts:139, src/data/drops.ts:60, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "dynamic",
-        "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
-      }
-    },
-    {
-      "task": "X8",
-      "file": "art/incoming/icon_gear_greaves_iron.png",
-      "sha256": "5ce59e0ce3680105c5a094fb256c0e46a7a008b43c13acacc58428ba57f89f0d",
-      "sourceSize": [
-        1024,
-        1024
-      ],
-      "nativeGrid": [
-        32,
-        32
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 32,
-      "runtimeTarget": "public/assets/icon_gear_greaves_iron.png",
-      "runtimeSnapshot": {
-        "size": [
-          32,
-          32
-        ],
-        "sha256": "27a501c6684864f00c39b40ac1773d3374d0916c79b43c67f92ea109a4422d97"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-        "evidence": "src/data/gear.ts:140, src/data/drops.ts:61, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "dynamic",
-        "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
-      }
-    },
-    {
-      "task": "X8",
-      "file": "art/incoming/icon_gear_pants_cloth.png",
-      "sha256": "db90bf477f0eb592dea776e4a73898e893ebd31e3e53f384a7cd203160965952",
-      "sourceSize": [
-        1024,
-        1024
-      ],
-      "nativeGrid": [
-        32,
-        32
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 32,
-      "runtimeTarget": "public/assets/icon_gear_pants_cloth.png",
-      "runtimeSnapshot": {
-        "size": [
-          32,
-          32
-        ],
-        "sha256": "e0550dfabc3e8557c172356a0fe02242a9cf66af6ab3d03854fb82438dad2fd0"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-        "evidence": "src/data/gear.ts:141, src/data/drops.ts:62, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "dynamic",
-        "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
-      }
-    },
-    {
-      "task": "X8",
-      "file": "art/incoming/icon_gear_boots_leather.png",
-      "sha256": "68ed78b1de8a43f5d066e28df7d6b439725b7a03e967a39d8fb0e30c43be8cf5",
-      "sourceSize": [
-        1024,
-        1024
-      ],
-      "nativeGrid": [
-        32,
-        32
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 32,
-      "runtimeTarget": "public/assets/icon_gear_boots_leather.png",
-      "runtimeSnapshot": {
-        "size": [
-          32,
-          32
-        ],
-        "sha256": "4a5acbd731f23de17c17da4af9130ef2f086e5119fa0c5a2d202aa604fad7ab7"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-        "evidence": "src/data/gear.ts:143, src/data/drops.ts:64, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "dynamic",
-        "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
-      }
-    },
-    {
-      "task": "X8",
-      "file": "art/incoming/icon_gear_ring_ruby.png",
-      "sha256": "1e5e31400a9b6477495c1661a138b2245c8f2bee6b3983c5d2a9560ad804c462",
-      "sourceSize": [
-        1024,
-        1024
-      ],
-      "nativeGrid": [
-        32,
-        32
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 32,
-      "runtimeTarget": "public/assets/icon_gear_ring_ruby.png",
-      "runtimeSnapshot": {
-        "size": [
-          32,
-          32
-        ],
-        "sha256": "4c56b70ccaf8b11dbc407d4e1f565eb0bb60eb6824bd90ad2d2a8e8936d15b0d"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-        "evidence": "src/data/gear.ts:144, src/data/drops.ts:65, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "dynamic",
-        "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
       }
     },
     {
@@ -8809,11 +8663,11 @@
       "selection": "current-canonical",
       "usage": {
         "status": "integrated-code-referenced",
-        "description": "เกมโหลด boss_<id>_move_2f.png เองเมื่อมีไฟล์ แล้วใช้แทนตัวขยายสีย้อมที่โค้ดวาด (เท้าแถว 154); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 320×160 ครบ 4 และดูทั้งสองเฟรมแล้ว ยังไม่ได้เห็นในด่าน",
+        "description": "เกมโหลด boss_<id>_move_2f.png เองเมื่อมีไฟล์ แล้วใช้แทนตัวขยายสีย้อมที่โค้ดวาด (เท้าแถว 154); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 320×160 ครบ 8 และดูทั้งสองเฟรมแล้ว ยังไม่ได้เห็นในด่าน",
         "evidence": "src/render/zoneArt.ts:35, src/render/looks.ts:66, src/render/looks.ts:74, src/scenes/BootScene.ts:41",
-        "integrationRevision": "7f9f231",
+        "integrationRevision": "0026917",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2294c98 (4 of 8). The other four mushroom stage bosses still use stand-ins."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2294c98 (4 mushrooms) and 0629d8c (bat matriarch, nightwing, shadow wolf, packmaster)."
       }
     },
     {
@@ -8842,11 +8696,11 @@
       "selection": "current-canonical",
       "usage": {
         "status": "integrated-code-referenced",
-        "description": "เกมโหลด boss_<id>_move_2f.png เองเมื่อมีไฟล์ แล้วใช้แทนตัวขยายสีย้อมที่โค้ดวาด (เท้าแถว 154); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 320×160 ครบ 4 และดูทั้งสองเฟรมแล้ว ยังไม่ได้เห็นในด่าน",
+        "description": "เกมโหลด boss_<id>_move_2f.png เองเมื่อมีไฟล์ แล้วใช้แทนตัวขยายสีย้อมที่โค้ดวาด (เท้าแถว 154); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 320×160 ครบ 8 และดูทั้งสองเฟรมแล้ว ยังไม่ได้เห็นในด่าน",
         "evidence": "src/render/zoneArt.ts:35, src/render/looks.ts:66, src/render/looks.ts:74, src/scenes/BootScene.ts:41",
-        "integrationRevision": "7f9f231",
+        "integrationRevision": "0026917",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2294c98 (4 of 8). The other four mushroom stage bosses still use stand-ins."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2294c98 (4 mushrooms) and 0629d8c (bat matriarch, nightwing, shadow wolf, packmaster)."
       }
     },
     {
@@ -8875,11 +8729,11 @@
       "selection": "current-canonical",
       "usage": {
         "status": "integrated-code-referenced",
-        "description": "เกมโหลด boss_<id>_move_2f.png เองเมื่อมีไฟล์ แล้วใช้แทนตัวขยายสีย้อมที่โค้ดวาด (เท้าแถว 154); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 320×160 ครบ 4 และดูทั้งสองเฟรมแล้ว ยังไม่ได้เห็นในด่าน",
+        "description": "เกมโหลด boss_<id>_move_2f.png เองเมื่อมีไฟล์ แล้วใช้แทนตัวขยายสีย้อมที่โค้ดวาด (เท้าแถว 154); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 320×160 ครบ 8 และดูทั้งสองเฟรมแล้ว ยังไม่ได้เห็นในด่าน",
         "evidence": "src/render/zoneArt.ts:35, src/render/looks.ts:66, src/render/looks.ts:74, src/scenes/BootScene.ts:41",
-        "integrationRevision": "7f9f231",
+        "integrationRevision": "0026917",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2294c98 (4 of 8). The other four mushroom stage bosses still use stand-ins."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2294c98 (4 mushrooms) and 0629d8c (bat matriarch, nightwing, shadow wolf, packmaster)."
       }
     },
     {
@@ -8908,11 +8762,143 @@
       "selection": "current-canonical",
       "usage": {
         "status": "integrated-code-referenced",
-        "description": "เกมโหลด boss_<id>_move_2f.png เองเมื่อมีไฟล์ แล้วใช้แทนตัวขยายสีย้อมที่โค้ดวาด (เท้าแถว 154); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 320×160 ครบ 4 และดูทั้งสองเฟรมแล้ว ยังไม่ได้เห็นในด่าน",
+        "description": "เกมโหลด boss_<id>_move_2f.png เองเมื่อมีไฟล์ แล้วใช้แทนตัวขยายสีย้อมที่โค้ดวาด (เท้าแถว 154); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 320×160 ครบ 8 และดูทั้งสองเฟรมแล้ว ยังไม่ได้เห็นในด่าน",
         "evidence": "src/render/zoneArt.ts:35, src/render/looks.ts:66, src/render/looks.ts:74, src/scenes/BootScene.ts:41",
-        "integrationRevision": "7f9f231",
+        "integrationRevision": "0026917",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2294c98 (4 of 8). The other four mushroom stage bosses still use stand-ins."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2294c98 (4 mushrooms) and 0629d8c (bat matriarch, nightwing, shadow wolf, packmaster)."
+      }
+    },
+    {
+      "task": "N23",
+      "file": "art/incoming/boss_bat_matriarch_move_2f.png",
+      "sha256": "09e30ecd616bf6243b2e77c4f2c2d0c8432cc2515d2f7981ae0e7bed514f35fd",
+      "sourceSize": [
+        320,
+        160
+      ],
+      "nativeGrid": [
+        320,
+        160
+      ],
+      "mode": "native-sheet",
+      "cellSize": 160,
+      "frames": 2,
+      "runtimeTarget": "public/assets/boss_bat_matriarch_move_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          320,
+          160
+        ],
+        "sha256": "09e30ecd616bf6243b2e77c4f2c2d0c8432cc2515d2f7981ae0e7bed514f35fd"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด boss_<id>_move_2f.png เองเมื่อมีไฟล์ แล้วใช้แทนตัวขยายสีย้อมที่โค้ดวาด (เท้าแถว 154); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 320×160 ครบ 8 และดูทั้งสองเฟรมแล้ว ยังไม่ได้เห็นในด่าน",
+        "evidence": "src/render/zoneArt.ts:35, src/render/looks.ts:66, src/render/looks.ts:74, src/scenes/BootScene.ts:41",
+        "integrationRevision": "0026917",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2294c98 (4 mushrooms) and 0629d8c (bat matriarch, nightwing, shadow wolf, packmaster)."
+      }
+    },
+    {
+      "task": "N23",
+      "file": "art/incoming/boss_nightwing_move_2f.png",
+      "sha256": "b9813dc19cea91afa0358f5d28f1516379ed3e08281f3f51e5ae9cbb8570f43a",
+      "sourceSize": [
+        320,
+        160
+      ],
+      "nativeGrid": [
+        320,
+        160
+      ],
+      "mode": "native-sheet",
+      "cellSize": 160,
+      "frames": 2,
+      "runtimeTarget": "public/assets/boss_nightwing_move_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          320,
+          160
+        ],
+        "sha256": "b9813dc19cea91afa0358f5d28f1516379ed3e08281f3f51e5ae9cbb8570f43a"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด boss_<id>_move_2f.png เองเมื่อมีไฟล์ แล้วใช้แทนตัวขยายสีย้อมที่โค้ดวาด (เท้าแถว 154); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 320×160 ครบ 8 และดูทั้งสองเฟรมแล้ว ยังไม่ได้เห็นในด่าน",
+        "evidence": "src/render/zoneArt.ts:35, src/render/looks.ts:66, src/render/looks.ts:74, src/scenes/BootScene.ts:41",
+        "integrationRevision": "0026917",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2294c98 (4 mushrooms) and 0629d8c (bat matriarch, nightwing, shadow wolf, packmaster)."
+      }
+    },
+    {
+      "task": "N23",
+      "file": "art/incoming/boss_shadow_wolf_move_2f.png",
+      "sha256": "b091064bdd47e764ce8d8a38dd92459e5e793660d9ce977b0dac41400187faa3",
+      "sourceSize": [
+        320,
+        160
+      ],
+      "nativeGrid": [
+        320,
+        160
+      ],
+      "mode": "native-sheet",
+      "cellSize": 160,
+      "frames": 2,
+      "runtimeTarget": "public/assets/boss_shadow_wolf_move_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          320,
+          160
+        ],
+        "sha256": "b091064bdd47e764ce8d8a38dd92459e5e793660d9ce977b0dac41400187faa3"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด boss_<id>_move_2f.png เองเมื่อมีไฟล์ แล้วใช้แทนตัวขยายสีย้อมที่โค้ดวาด (เท้าแถว 154); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 320×160 ครบ 8 และดูทั้งสองเฟรมแล้ว ยังไม่ได้เห็นในด่าน",
+        "evidence": "src/render/zoneArt.ts:35, src/render/looks.ts:66, src/render/looks.ts:74, src/scenes/BootScene.ts:41",
+        "integrationRevision": "0026917",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2294c98 (4 mushrooms) and 0629d8c (bat matriarch, nightwing, shadow wolf, packmaster)."
+      }
+    },
+    {
+      "task": "N23",
+      "file": "art/incoming/boss_packmaster_move_2f.png",
+      "sha256": "5df04adc8b3b7e4ef418157a16585dd7bbfc4ac47d9b47398fb08d09d1433d15",
+      "sourceSize": [
+        320,
+        160
+      ],
+      "nativeGrid": [
+        320,
+        160
+      ],
+      "mode": "native-sheet",
+      "cellSize": 160,
+      "frames": 2,
+      "runtimeTarget": "public/assets/boss_packmaster_move_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          320,
+          160
+        ],
+        "sha256": "5df04adc8b3b7e4ef418157a16585dd7bbfc4ac47d9b47398fb08d09d1433d15"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด boss_<id>_move_2f.png เองเมื่อมีไฟล์ แล้วใช้แทนตัวขยายสีย้อมที่โค้ดวาด (เท้าแถว 154); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 320×160 ครบ 8 และดูทั้งสองเฟรมแล้ว ยังไม่ได้เห็นในด่าน",
+        "evidence": "src/render/zoneArt.ts:35, src/render/looks.ts:66, src/render/looks.ts:74, src/scenes/BootScene.ts:41",
+        "integrationRevision": "0026917",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2294c98 (4 mushrooms) and 0629d8c (bat matriarch, nightwing, shadow wolf, packmaster)."
       }
     },
     {
@@ -9782,7 +9768,7 @@
     {
       "task": "N26",
       "file": "art/incoming/icon_gear_sword_fang.png",
-      "sha256": "3178e0457e6942c263b95636426d3a8204d0fadadaa6b7666a79f49173910e58",
+      "sha256": "0af2bf4d9c5160516237468eeab7390d34d22b3364351f8196b975c6806f8d16",
       "sourceSize": [
         1024,
         1024
@@ -9799,22 +9785,22 @@
           32,
           32
         ],
-        "sha256": "df4196be6b75a92e3ef0e9b3d257a074a099aa25b6fdc266aa9ea45eb21c0c57"
+        "sha256": "4ca85580d017cfe3e5f5c53acada7dca6818dd5bcf9661f2ffcdf19545ee0fa9"
       },
       "selection": "current-canonical",
       "usage": {
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "7f9f231",
+        "integrationRevision": "2b4671e",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files. Five redrawn 2026-12-05 to match the on-body N21 art (Codex 0ad8e4c: sword_fang, sword_alpha, shield_hide, shield_alpha, helm_hide), replaced in place."
       }
     },
     {
       "task": "N26",
       "file": "art/incoming/icon_gear_shield_hide.png",
-      "sha256": "93305a49c4c1141f7acebb4603684637bb3bd50e9bff40d6ca43d32819e95918",
+      "sha256": "b86b5572a04bb7936b389f15a3677335c43e3d575803f37123b7203a7a77329d",
       "sourceSize": [
         1024,
         1024
@@ -9831,22 +9817,22 @@
           32,
           32
         ],
-        "sha256": "74a5337a6694e2348b9422f24e2567c03539a54a11cad87433b961ada5bcfed8"
+        "sha256": "31e31e84d60da78d1364a32fdad17f811d0acb7b23765c852ff055d8364761c8"
       },
       "selection": "current-canonical",
       "usage": {
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "7f9f231",
+        "integrationRevision": "2b4671e",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files. Five redrawn 2026-12-05 to match the on-body N21 art (Codex 0ad8e4c: sword_fang, sword_alpha, shield_hide, shield_alpha, helm_hide), replaced in place."
       }
     },
     {
       "task": "N26",
       "file": "art/incoming/icon_gear_helm_hide.png",
-      "sha256": "01f7db3ff8fc44f08f05cf49e3598b42e38422f27b75df3893160506f859ee06",
+      "sha256": "92d41d84c09c66190c3223a2c16ee13bae8aca6f53bafb0542053804b0c8c630",
       "sourceSize": [
         1024,
         1024
@@ -9863,16 +9849,16 @@
           32,
           32
         ],
-        "sha256": "55295bc20ebb2ae3b59ea8c6f9fef72ec6b72c3f79e2fb24c3209e9daaa71f0b"
+        "sha256": "7e3976c6b9950cab22fe52ac7a3a580908df6452078e83a61915505e777f98bb"
       },
       "selection": "current-canonical",
       "usage": {
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "7f9f231",
+        "integrationRevision": "2b4671e",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files. Five redrawn 2026-12-05 to match the on-body N21 art (Codex 0ad8e4c: sword_fang, sword_alpha, shield_hide, shield_alpha, helm_hide), replaced in place."
       }
     },
     {
@@ -9902,9 +9888,9 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "7f9f231",
+        "integrationRevision": "2b4671e",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files. Five redrawn 2026-12-05 to match the on-body N21 art (Codex 0ad8e4c: sword_fang, sword_alpha, shield_hide, shield_alpha, helm_hide), replaced in place."
       }
     },
     {
@@ -9934,15 +9920,15 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "7f9f231",
+        "integrationRevision": "2b4671e",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files. Five redrawn 2026-12-05 to match the on-body N21 art (Codex 0ad8e4c: sword_fang, sword_alpha, shield_hide, shield_alpha, helm_hide), replaced in place."
       }
     },
     {
       "task": "N26",
       "file": "art/incoming/icon_gear_sword_alpha.png",
-      "sha256": "6a9dd2698f43d68b386d21aa629f6bdfa9916635e643f589e5991f1283fa7472",
+      "sha256": "05636c0f3d975f228a3d121d652689384cae01b5080a566f7fc99b6a1bc3c28c",
       "sourceSize": [
         1024,
         1024
@@ -9959,16 +9945,16 @@
           32,
           32
         ],
-        "sha256": "d3f534a1ef463557ae149395924c94c68498b27cdfc40f61cf2e00b598787cf0"
+        "sha256": "16a16a6b9dc92ee0ee86a77e106ae500450a15bf9a2d88dcc1a174d4e5e4251c"
       },
       "selection": "current-canonical",
       "usage": {
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "7f9f231",
+        "integrationRevision": "2b4671e",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files. Five redrawn 2026-12-05 to match the on-body N21 art (Codex 0ad8e4c: sword_fang, sword_alpha, shield_hide, shield_alpha, helm_hide), replaced in place."
       }
     },
     {
@@ -9998,9 +9984,9 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "7f9f231",
+        "integrationRevision": "2b4671e",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files. Five redrawn 2026-12-05 to match the on-body N21 art (Codex 0ad8e4c: sword_fang, sword_alpha, shield_hide, shield_alpha, helm_hide), replaced in place."
       }
     },
     {
@@ -10030,9 +10016,9 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "7f9f231",
+        "integrationRevision": "2b4671e",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files. Five redrawn 2026-12-05 to match the on-body N21 art (Codex 0ad8e4c: sword_fang, sword_alpha, shield_hide, shield_alpha, helm_hide), replaced in place."
       }
     },
     {
@@ -10062,9 +10048,9 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "7f9f231",
+        "integrationRevision": "2b4671e",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files. Five redrawn 2026-12-05 to match the on-body N21 art (Codex 0ad8e4c: sword_fang, sword_alpha, shield_hide, shield_alpha, helm_hide), replaced in place."
       }
     },
     {
@@ -10094,15 +10080,15 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "7f9f231",
+        "integrationRevision": "2b4671e",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files. Five redrawn 2026-12-05 to match the on-body N21 art (Codex 0ad8e4c: sword_fang, sword_alpha, shield_hide, shield_alpha, helm_hide), replaced in place."
       }
     },
     {
       "task": "N26",
       "file": "art/incoming/icon_gear_shield_alpha.png",
-      "sha256": "695702c4babfea0de4018d721bd09e5731ecdf47568e62c9e89e0701960258a3",
+      "sha256": "620f7d8c218e8ad82e872cf048d7ed078bc974e55220c4cf3ba0a71e67bca0a6",
       "sourceSize": [
         1024,
         1024
@@ -10119,16 +10105,1074 @@
           32,
           32
         ],
-        "sha256": "7ac357e94525477f62274127f8ebbd40a606f49d58d78f589f2a6b8828c6a88e"
+        "sha256": "92650d0285de52de84e3a355514990f862f350bf9bca43d14d11e4c07a16cc4a"
       },
       "selection": "current-canonical",
       "usage": {
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "7f9f231",
+        "integrationRevision": "2b4671e",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files. Five redrawn 2026-12-05 to match the on-body N21 art (Codex 0ad8e4c: sword_fang, sword_alpha, shield_hide, shield_alpha, helm_hide), replaced in place."
+      }
+    },
+    {
+      "task": "N27",
+      "file": "art/incoming/icon_gear_wand_twig.png",
+      "sha256": "ebf3e8393262cf06a4c1287a4a1e34c11f164d0cc1fd9817782c797b44c5813c",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_wand_twig.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "06f5f57b6cef20357c75d57c79c443110f7cf7da3e210c3c2c8e4086592c1b6c"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "2b4671e",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 4e21574 (first 6) and bbd07ab (last 5). All are new files."
+      }
+    },
+    {
+      "task": "N27",
+      "file": "art/incoming/icon_gear_spellbook_moss.png",
+      "sha256": "07ae78c0895f7fc4a5925ecce7903edd850476268093ac78402d666f48669bf0",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_spellbook_moss.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "18df353c5c14cf8ab374afb3c2cb7c82ad172510659e89e5372411e79769f796"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "2b4671e",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 4e21574 (first 6) and bbd07ab (last 5). All are new files."
+      }
+    },
+    {
+      "task": "N27",
+      "file": "art/incoming/icon_gear_cap_mushroom.png",
+      "sha256": "91dda2ac9d2a646c74b049936050abc3470a349f0bba17082c3f407fbd280737",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_cap_mushroom.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "e0c881a0301987dbe8e6a92d2dd5a72043cf4aa2e116ef01df3667fc27e3077d"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "2b4671e",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 4e21574 (first 6) and bbd07ab (last 5). All are new files."
+      }
+    },
+    {
+      "task": "N27",
+      "file": "art/incoming/icon_gear_robe_moss.png",
+      "sha256": "455e3ed1b02c7c48ea914eda9bc6db465bf0ce423f84d849b1b821b90e88acb7",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_robe_moss.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "8249dc6fe2d21d05ffc5038b6fcd47e98a58d665663e40f8ea3853bbc08bd7fc"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "2b4671e",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 4e21574 (first 6) and bbd07ab (last 5). All are new files."
+      }
+    },
+    {
+      "task": "N27",
+      "file": "art/incoming/icon_gear_boots_moss.png",
+      "sha256": "533977235579f8046eae915edb8cd8e05d80c6e90d6d98ec264275d071f804c7",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_boots_moss.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "6122b9e1ed37e0a0bbaa97506ac35cfa07d32724d69f2d3eea18b0924dc34b44"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "2b4671e",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 4e21574 (first 6) and bbd07ab (last 5). All are new files."
+      }
+    },
+    {
+      "task": "N27",
+      "file": "art/incoming/icon_gear_wand_spore.png",
+      "sha256": "e456eabdeca887258c8dde87650d921d9ae1b47657a01747e05dde85baa8239b",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_wand_spore.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "4ab60400886605bddadf3eac2996b40d4e000184210716293e0f4a4415a4d593"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "2b4671e",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 4e21574 (first 6) and bbd07ab (last 5). All are new files."
+      }
+    },
+    {
+      "task": "N27",
+      "file": "art/incoming/icon_gear_tome_spore.png",
+      "sha256": "49fe2b013405431ab912beac0ac372f7d4a507354027e49367b2232d86076379",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_tome_spore.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "26d7d4a08677973893450f237db517d138473205ed589f77f45daac98ee2e988"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "2b4671e",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 4e21574 (first 6) and bbd07ab (last 5). All are new files."
+      }
+    },
+    {
+      "task": "N27",
+      "file": "art/incoming/icon_gear_hat_spore.png",
+      "sha256": "279c49b8aabe58aefde8311932783a8e462b568c065e3dbfc25d9f5472c77048",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_hat_spore.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "9ebff7bf56d104809d61af00a5e3591ce9fdad12c8023b9c385b8d8cfe620ca7"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "2b4671e",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 4e21574 (first 6) and bbd07ab (last 5). All are new files."
+      }
+    },
+    {
+      "task": "N27",
+      "file": "art/incoming/icon_gear_cloak_spore.png",
+      "sha256": "0ce49782598395290d31a8c464de6c96b01ab60908b42c58ab5f08e544fee5bc",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_cloak_spore.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "167fcb12c6a7153690dccb35b7f1b5d315dd8381793893b9f43d432e3ef85858"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "2b4671e",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 4e21574 (first 6) and bbd07ab (last 5). All are new files."
+      }
+    },
+    {
+      "task": "N27",
+      "file": "art/incoming/icon_gear_boots_wind.png",
+      "sha256": "2789fbb073b469911029a9f6353618b6d6e2085ec7cab057cc393b68684986c8",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_boots_wind.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "26e48f12fa27136a672cd1027708ff678e05a6622f3e8134ed606701b3fbe025"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "2b4671e",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 4e21574 (first 6) and bbd07ab (last 5). All are new files."
+      }
+    },
+    {
+      "task": "N27",
+      "file": "art/incoming/icon_gear_staff_arcane.png",
+      "sha256": "1dd2fd989c86755e6590b2ed94f1f34edd2b5674db8c464c4bcb328c3bd6e536",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_staff_arcane.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "f0ac5f69e7f618cc858a3c108a6a016300e5286735f494e8a54450c5ac2b20ee"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "2b4671e",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 4e21574 (first 6) and bbd07ab (last 5). All are new files."
+      }
+    },
+    {
+      "task": "N28",
+      "file": "art/incoming/icon_gear_headband_leather.png",
+      "sha256": "9e4d52dba38b9e2ca4d653f40a8ccb4ddcc22ba4efde250e20e21439ce3b92ab",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_headband_leather.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "116f9e845c3543d15fbbb6eba8c06206e2e8fa05e0fdb3cf025bb82d2da210f8"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "0026917",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (7 of 13; the rest are still with Codex). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N28",
+      "file": "art/incoming/icon_gear_tunic_leather.png",
+      "sha256": "ee68d4bea1cff7a71797303500a6ed46ae7cecfae82c08a84a3d3c4c846deecb",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_tunic_leather.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "0d14f8358068edf7d1a50410a7c017e7a0e73ad9179ec03ced06c04ec1b43953"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "0026917",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (7 of 13; the rest are still with Codex). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N28",
+      "file": "art/incoming/icon_gear_boots_leather.png",
+      "sha256": "8327a3e2d10cdecd3f05aed8117bcf3e0b27ee1157abb2ebf3dfa00209f8a796",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_boots_leather.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "398bd65dcde2f955a20e08eabd1cba0bf21cc9cde2086f8c53c127f48e4d5263"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "0026917",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (7 of 13; the rest are still with Codex). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N28",
+      "file": "art/incoming/icon_gear_pants_cloth.png",
+      "sha256": "9f102c18c95f5934942acefb0e4405876091882ea6c41a589621c3612bc4aaa4",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_pants_cloth.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "cf8555fa359b386b8d82189e9df181f7aad9e983e560a04af65cf6a239c4add7"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "0026917",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (7 of 13; the rest are still with Codex). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N28",
+      "file": "art/incoming/icon_gear_ring_ruby.png",
+      "sha256": "2b4992234fe483da1d8c8b0193fb8acb5cc54251dcf0d399c2c8d8432b1ad3aa",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_ring_ruby.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "2f5760d3d25c7b429ba546691e286a56bf892def65429b0cb4d6af2ac417004d"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "0026917",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (7 of 13; the rest are still with Codex). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N28",
+      "file": "art/incoming/icon_gear_greaves_iron.png",
+      "sha256": "459852a2a1575ffadfa7633260ce75c3bb43fb414b3486e90569434bf4070253",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_greaves_iron.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "c0d56636b8a915077e48b4ed69db6dc6e3d3e562386a7e37eed76d858aced401"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "0026917",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (7 of 13; the rest are still with Codex). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N28",
+      "file": "art/incoming/icon_gear_ring_guardian.png",
+      "sha256": "1833c1826e43dd073e320fe8784d93a60dc72a319d66f87f3d13cdf9ff9c4708",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_ring_guardian.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "5227dfda72f8a93567e1461602c3fa318fe27753f2a0fe7fc42eb97ab7178721"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "0026917",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (7 of 13; the rest are still with Codex). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N37",
+      "file": "art/incoming/ui_hud_portrait.png",
+      "sha256": "568ae70461fc490a4138820d7e2b583b0f89869af39492cefd4e81ecd4c52e97",
+      "sourceSize": [
+        640,
+        640
+      ],
+      "nativeGrid": [
+        40,
+        40
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "runtimeTarget": "public/assets/ui_hud_portrait.png",
+      "runtimeSnapshot": {
+        "size": [
+          40,
+          40
+        ],
+        "sha256": "d844f3311d4d764b5cb492ddee66568900d0af9a24214acd69629a2ad1c1060b"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+      }
+    },
+    {
+      "task": "N37",
+      "file": "art/incoming/ui_hud_level.png",
+      "sha256": "df38b02fd92efd645ef6572835472f447d8c6c7ffb7581ada6e74f8b745c78ae",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "nativeGrid": [
+        16,
+        16
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/ui_hud_level.png",
+      "runtimeSnapshot": {
+        "size": [
+          16,
+          16
+        ],
+        "sha256": "59e06c70464853d34cd2b2c5f54fa6fdbb424858d01b71fedde5f2db31340c3d"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+      }
+    },
+    {
+      "task": "N37",
+      "file": "art/incoming/ui_hud_plate.png",
+      "sha256": "16dd27df50e7e1ed67f43308fcf489bdac9009db59896131d61c22c02c429542",
+      "sourceSize": [
+        768,
+        384
+      ],
+      "nativeGrid": [
+        48,
+        24
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": {
+        "left": 8,
+        "right": 8,
+        "top": 8,
+        "bottom": 8
+      },
+      "runtimeTarget": "public/assets/ui_hud_plate.png",
+      "runtimeSnapshot": {
+        "size": [
+          48,
+          24
+        ],
+        "sha256": "29e52a09fa03fb01183cec107490e19efe37480d9bfd88f83fb98d61c8c6486e"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+      }
+    },
+    {
+      "task": "N37",
+      "file": "art/incoming/ui_bar_fill_hp.png",
+      "sha256": "a7477b0c4c571f9fca81eea5f85d5e29b2a873fe3ad05851e60cbf9a82134689",
+      "sourceSize": [
+        256,
+        192
+      ],
+      "nativeGrid": [
+        8,
+        6
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/ui_bar_fill_hp.png",
+      "runtimeSnapshot": {
+        "size": [
+          8,
+          6
+        ],
+        "sha256": "ef080f3b7f4cb4d9a16916bb88cef028795c552272d768a4fd07cb0f1d9481af"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+      }
+    },
+    {
+      "task": "N37",
+      "file": "art/incoming/ui_bar_fill_exp.png",
+      "sha256": "6f2409b20b924aeb835dfa09e6a734262820ffb826c73bf5ec8fe47936891fa4",
+      "sourceSize": [
+        256,
+        192
+      ],
+      "nativeGrid": [
+        8,
+        6
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/ui_bar_fill_exp.png",
+      "runtimeSnapshot": {
+        "size": [
+          8,
+          6
+        ],
+        "sha256": "6812a961a94de614138d3f95c45feebe9da4834a9bf349f1db9486d2cba8f42f"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+      }
+    },
+    {
+      "task": "N37",
+      "file": "art/incoming/ui_bar_fill_mp.png",
+      "sha256": "0804e85efef161e18cc7098d7eac0890d3403384a5ab95aa9ce1d045a8b8c6fd",
+      "sourceSize": [
+        256,
+        192
+      ],
+      "nativeGrid": [
+        8,
+        6
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/ui_bar_fill_mp.png",
+      "runtimeSnapshot": {
+        "size": [
+          8,
+          6
+        ],
+        "sha256": "5631fdbdf4b78756cfc20b249be20541ff60339918f5240547f3309526b024df"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+      }
+    },
+    {
+      "task": "N37",
+      "file": "art/incoming/ui_bar_track.png",
+      "sha256": "7c5a5f36c805bc300336a7f9b45dcce312c3c8c86b5370f0df2113c4a0d28a87",
+      "sourceSize": [
+        768,
+        192
+      ],
+      "nativeGrid": [
+        32,
+        8
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 24,
+      "slice": {
+        "left": 4,
+        "right": 4,
+        "top": 0,
+        "bottom": 0
+      },
+      "runtimeTarget": "public/assets/ui_bar_track.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          8
+        ],
+        "sha256": "ebc2f9705317c00976e2e4c089161ef8ac074a749a24e82ebf6510b6c9147126"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+      }
+    },
+    {
+      "task": "N37",
+      "file": "art/incoming/ui_skillbar.png",
+      "sha256": "d506169255241f19975993a4bb6b6940f0b969bf344a0d6108466ee4abb1e221",
+      "sourceSize": [
+        768,
+        384
+      ],
+      "nativeGrid": [
+        64,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 12,
+      "slice": {
+        "left": 10,
+        "right": 10,
+        "top": 10,
+        "bottom": 10
+      },
+      "runtimeTarget": "public/assets/ui_skillbar.png",
+      "runtimeSnapshot": {
+        "size": [
+          64,
+          32
+        ],
+        "sha256": "c103b8e81c18d3c70bc404807918762bfade2280a7f3879e75760f7afa5440d6"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+      }
+    },
+    {
+      "task": "N38",
+      "file": "art/incoming/icon_menu_character.png",
+      "sha256": "1993f7334207864c56464d5ff6ecc04f1d7086bbf91b7c7f10f9d4ccb0900d19",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_menu_character.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "2a68c1036c85ea13e9eaf9537ce87a5f2bb5d9b4ca932d29e18f6630f27c2d35"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (first 8 dock icons)."
+      }
+    },
+    {
+      "task": "N38",
+      "file": "art/incoming/icon_menu_bag.png",
+      "sha256": "b9a3cd9f23d44ca4894f4197467aaf27ee98609ae21b4439d5f9ad813382ed7e",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_menu_bag.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "f8977c56d23bb99ddb4396770f6382820b51044cd136ccdf621f0ece71f0b0df"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (first 8 dock icons)."
+      }
+    },
+    {
+      "task": "N38",
+      "file": "art/incoming/icon_menu_skills.png",
+      "sha256": "4da087a3f4f51fdba12561545cb4bfbe30f67bbeaf64d77439d874cdb96a8ae1",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_menu_skills.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "42ab993afa7097a089141d5ddbbec8df7f498962f81dee2db1fd87be1ee57d3e"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (first 8 dock icons)."
+      }
+    },
+    {
+      "task": "N38",
+      "file": "art/incoming/icon_menu_worldmap.png",
+      "sha256": "0528a29ad435ac8274194d7c4327438285e44421ed1f39427194ad418c7342ce",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_menu_worldmap.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "71a2c5d563c95535244dcfd5afbfeb13aa1be9225723f455c9365b1b426f0b03"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (first 8 dock icons)."
+      }
+    },
+    {
+      "task": "N38",
+      "file": "art/incoming/icon_menu_quests.png",
+      "sha256": "a2ad59ef856d82cbfd32b288dcce7ae9f683bc0f3d6562f31ccb48695be82943",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_menu_quests.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "61c5d1c79b5ed8586312e9f431c4bff32f2a54ed1b935e7e2a9759fca827aa8a"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (first 8 dock icons)."
+      }
+    },
+    {
+      "task": "N38",
+      "file": "art/incoming/icon_menu_friends.png",
+      "sha256": "75807842656a9c801fdba018ef750b12798151b83a83e505f341531aa463429e",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_menu_friends.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "0175b235ffc41b10d1e0f9df9494704f812fd6616dbb4b6091cde429d41fda1b"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (first 8 dock icons)."
+      }
+    },
+    {
+      "task": "N38",
+      "file": "art/incoming/icon_menu_guild.png",
+      "sha256": "cb6edac88bb3eda1fb19245142f52a0dd51cdd5e7036a7484ecca08ad7cb544a",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_menu_guild.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "74840f7931f87e768af8c03e36904e4e20048780b26a2bea8833e88f34ca87db"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (first 8 dock icons)."
+      }
+    },
+    {
+      "task": "N38",
+      "file": "art/incoming/icon_menu_settings.png",
+      "sha256": "15d1113fc56414bf040b00ad3162e37ea633759f19214cacb6f871e8926fac70",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_menu_settings.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "bbe21f46e3b7e7fd6ad1f523c54cc2d4141ecc6c4a1bed004d810e154bf94796"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (first 8 dock icons)."
       }
     }
   ]
