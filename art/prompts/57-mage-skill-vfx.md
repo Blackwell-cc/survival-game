@@ -92,6 +92,26 @@ Save to `art/incoming/`. Do the **frost orbit and cast light (#1–12) first** a
 - Don't edit `public/assets/`, `tools/`, `src/` or `docs/tasks.md`. Update `art/asset-selection.json` (N52 round 2; drop the round-1 entries) and run `npm run art:registry`.
 - Push, tell the owner in the lead chat with the GitHub links to the GIFs, and keep working while they look.
 
+## Part A2 fix — owner review of the frost set (2026-12-05 night)
+The owner approved the round-2 frost orbit and cast set (16 files) with two fixes: **"ผ่าน แก้ 2 จุด"**. Everything not listed here stays as it is.
+
+Measured on the delivered sheets:
+- `fx_frost_halo_max_8f.png` frame 0 has about 18,900 px of near-white fog (avg `rgb(232,241,241)`) at alpha 64. Over the meadow grass this blends to about `rgb(109,166,107)`, a **pale mint-green disk** round the hero at max level.
+- `fx_frost_aura_8f.png` low-alpha pixels are a dull blue-grey (avg `rgb(176,211,223)`), so it also reads as a greenish smudge at the hero's feet at Lv 1 and Lv 3.
+- `fx_cast_burst_fire_12f.png` frames 7–12 break into beige blotches (avg `rgb(226,177,124)` at alpha 64–128). On grass or dark ground they read as **muddy brown stains**.
+
+Redo these 3 files with the same names, cell sizes and frame counts. Replace the files in place; do not leave a second version.
+
+| File | Fix |
+|---|---|
+| `fx_frost_halo_max_8f.png` (256 × 8) | Keep the ring of light, the snowflake spokes and the gold points; the ring itself is good. **Remove the broad fog wash** inside and outside the ring: the middle and the outside must be fully clear (alpha 0). Any mist stays as thin wisps hugging the ring. Use clear saturated ice colours (deep cyan `#2fb8ff` → sky `#7fd8ff` → pale `#c8f2ff` → white rim), not near-white grey. |
+| `fx_frost_aura_8f.png` (192 × 8) | Same rule: thin curling cold wisps and twinkles in **saturated cyan-blue**, mostly clear in the middle, no flat low-alpha grey fill. It must read as blue ice light over green grass. |
+| `fx_cast_burst_fire_12f.png` (192 × 12) | Frames 1–6 are good (flash, rays, ring). From frame 7, end as **bright sparks and embers flying outward** in the fire ramp only (white-yellow core, orange, red edge) that shrink and fade through the alpha steps. No beige, tan or peach fill, and no smoke in this file (smoke belongs to `fx_fire_smoke_8f`). |
+
+**Check before pushing:** composite each fixed sheet over the meadow grass (`public/assets/tile_grass_a.png`) and over `#1a1526`. Over grass, the halo and aura must read **blue, not green**. The fire burst must end in **bright embers, not brown**. Update the frost GIF and PNG previews.
+
+**Old previews:** `docs/art-previews/n52-mage-vfx-frost-gameview.png`, `n52-mage-vfx-frost-atlas.png`, `n52-mage-vfx-fire-gameview.png`, `n52-mage-vfx-fire-atlas.png` and the old `n52-mage-vfx-fire.png` still show the rejected round 1 (crystals growing out of the ground). Delete them, or replace them with round-2 versions when the fire set is done, so nobody reviews the wrong image.
+
 ## Part B — N53 the rest of the mage (wait until the queue row says "พร้อม")
 After the owner approves Part A2, the same **round-2** style and technical rules (frame sheets only, `_1f` for stills, 8–16 frames, rich ramps, alpha steps; single images below become `_1f` sheets of the same cell) for:
 - **Magic bolt (basic attack, arcane):** `fx_bolt_4f` (cell 64), `fx_bolt_hit_6f` (64), `fx_bolt_max_4f` (96, a violet-gold comet with a star tail), `fx_cast_orb_arcane_6f` (64).
