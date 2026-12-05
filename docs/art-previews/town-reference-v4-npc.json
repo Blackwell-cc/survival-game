@@ -1,0 +1,478 @@
+{
+  "task": "TOWN-REFERENCE-v4-NPC",
+  "ownerDate": "2026-12-06",
+  "ownerRequirement": "NPCs and PCs must share main HERO5 body scale and visual style",
+  "source": {
+    "path": "art/source/town-reference-v4/npc-neutral.generated.png",
+    "sha256": "5c1ca1eb9694ce2af041cb0c631908f38302c215f695490bbec7bd110ec87c32",
+    "size": [
+      1774,
+      887
+    ],
+    "genuineAlpha": true,
+    "tool": "built-in image_gen edit/reference generation",
+    "prompt": "art/source/town-reference-v4/npc.prompt.txt",
+    "references": [
+      "art/source/hero5/references/owner-five-heroes.png",
+      "art/source/town-reference-v4/reference.png"
+    ]
+  },
+  "contract": {
+    "cell": 192,
+    "body": 150,
+    "origin": [
+      96,
+      169
+    ],
+    "footPixelRow": 168,
+    "drawScale": 0.5,
+    "referenceWorldPerPixel": 2,
+    "townReferenceCamera": 0.5,
+    "townBodyReferencePx": 37.5,
+    "explanation": "Every NPC and player has75world-unit body, both drawn at.5. Town world is2x reference canvas and camera.5; actors are37.5refpx together. Battle retains its camera contract."
+  },
+  "assets": [
+    {
+      "role": "guard",
+      "file": "art/incoming/npc_guard_idle_2f.png",
+      "sha256": "6139459c92f70acf8457ab6c6afb0788add561578db45ce2030a76dc697ecb06",
+      "cell": 192,
+      "frames": 2,
+      "authoredPoses": 1,
+      "identicalHeldNeutral": true,
+      "durationsMs": [
+        1000,
+        1000
+      ],
+      "loop": true,
+      "originNative": [
+        96,
+        169
+      ],
+      "footPixelRow": 168,
+      "bodyBounds": [
+        45,
+        19,
+        147,
+        169
+      ],
+      "bodyHeight": 150,
+      "drawScale": 0.5,
+      "sourceGridBox": [
+        0,
+        0,
+        444,
+        444
+      ],
+      "sourceAlphaCrop": [
+        116,
+        18,
+        391,
+        423
+      ],
+      "sourceUniformScale": 0.37037037037037035,
+      "emptyFringeUniformAdjustments": [],
+      "visibleColors": 64,
+      "alpha": [
+        0,
+        255
+      ],
+      "portraitCropNative": [
+        54,
+        19,
+        135,
+        83
+      ],
+      "frameRgbaSha256": "374cc304527f5cb2757a40565db8f8c66c13a89d93177426d151f2e689572b19",
+      "battleStyle": "same native proportions/render treatment as approved HERO5",
+      "runtime": "requires NPC loader192/origin169/scale.5 adapter before conversion activation; not old64 sheet contract"
+    },
+    {
+      "role": "trainer",
+      "file": "art/incoming/npc_trainer_idle_2f.png",
+      "sha256": "0d0f9195ed69e98a624c6eaa592d0717390a85c55bb0732676abb3fccd1acbac",
+      "cell": 192,
+      "frames": 2,
+      "authoredPoses": 1,
+      "identicalHeldNeutral": true,
+      "durationsMs": [
+        1000,
+        1000
+      ],
+      "loop": true,
+      "originNative": [
+        96,
+        169
+      ],
+      "footPixelRow": 168,
+      "bodyBounds": [
+        48,
+        19,
+        144,
+        169
+      ],
+      "bodyHeight": 150,
+      "drawScale": 0.5,
+      "sourceGridBox": [
+        444,
+        0,
+        887,
+        444
+      ],
+      "sourceAlphaCrop": [
+        73,
+        18,
+        333,
+        423
+      ],
+      "sourceUniformScale": 0.37037037037037035,
+      "emptyFringeUniformAdjustments": [],
+      "visibleColors": 64,
+      "alpha": [
+        0,
+        255
+      ],
+      "portraitCropNative": [
+        51,
+        19,
+        139,
+        85
+      ],
+      "frameRgbaSha256": "06026e530cb3738a1a4417726359696f2a6b1f5336dc58b9c20f0c9ac92279ec",
+      "battleStyle": "same native proportions/render treatment as approved HERO5",
+      "runtime": "requires NPC loader192/origin169/scale.5 adapter before conversion activation; not old64 sheet contract"
+    },
+    {
+      "role": "smith",
+      "file": "art/incoming/npc_blacksmith_idle_2f.png",
+      "sha256": "9d37095cdd1aa09166776bbdc6de08ced9e85a41f69a0885b70ea5a5406edb3a",
+      "cell": 192,
+      "frames": 2,
+      "authoredPoses": 1,
+      "identicalHeldNeutral": true,
+      "durationsMs": [
+        1000,
+        1000
+      ],
+      "loop": true,
+      "originNative": [
+        96,
+        169
+      ],
+      "footPixelRow": 168,
+      "bodyBounds": [
+        41,
+        19,
+        151,
+        169
+      ],
+      "bodyHeight": 150,
+      "drawScale": 0.5,
+      "sourceGridBox": [
+        887,
+        0,
+        1330,
+        444
+      ],
+      "sourceAlphaCrop": [
+        81,
+        18,
+        378,
+        423
+      ],
+      "sourceUniformScale": 0.37037037037037035,
+      "emptyFringeUniformAdjustments": [],
+      "visibleColors": 64,
+      "alpha": [
+        0,
+        255
+      ],
+      "portraitCropNative": [
+        57,
+        19,
+        132,
+        80
+      ],
+      "frameRgbaSha256": "baaa46acb5f9fdc8843b417517619e8e88bdf144622b05da0922e6beb8fbddaf",
+      "battleStyle": "same native proportions/render treatment as approved HERO5",
+      "runtime": "requires NPC loader192/origin169/scale.5 adapter before conversion activation; not old64 sheet contract"
+    },
+    {
+      "role": "potion",
+      "file": "art/incoming/npc_apothecary_idle_2f.png",
+      "sha256": "305395ef1685a8931100badd29d4942e73663ca485560dd4f83fbfd6a5149426",
+      "cell": 192,
+      "frames": 2,
+      "authoredPoses": 1,
+      "identicalHeldNeutral": true,
+      "durationsMs": [
+        1000,
+        1000
+      ],
+      "loop": true,
+      "originNative": [
+        96,
+        169
+      ],
+      "footPixelRow": 168,
+      "bodyBounds": [
+        47,
+        19,
+        145,
+        169
+      ],
+      "bodyHeight": 150,
+      "drawScale": 0.5,
+      "sourceGridBox": [
+        1330,
+        0,
+        1774,
+        444
+      ],
+      "sourceAlphaCrop": [
+        85,
+        17,
+        349,
+        423
+      ],
+      "sourceUniformScale": 0.3694581280788177,
+      "emptyFringeUniformAdjustments": [],
+      "visibleColors": 64,
+      "alpha": [
+        0,
+        255
+      ],
+      "portraitCropNative": [
+        47,
+        19,
+        140,
+        94
+      ],
+      "frameRgbaSha256": "26b513627914c502908afa868ee7d02bc698d3d4bfecca7ca421dd5a8b94d6e4",
+      "battleStyle": "same native proportions/render treatment as approved HERO5",
+      "runtime": "requires NPC loader192/origin169/scale.5 adapter before conversion activation; not old64 sheet contract"
+    },
+    {
+      "role": "elder",
+      "file": "art/incoming/npc_elder_idle_2f.png",
+      "sha256": "4a287dab55b2241df1a4ca24e0997b5e10307b417832f4d60badafeeb1de5567",
+      "cell": 192,
+      "frames": 2,
+      "authoredPoses": 1,
+      "identicalHeldNeutral": true,
+      "durationsMs": [
+        1000,
+        1000
+      ],
+      "loop": true,
+      "originNative": [
+        96,
+        169
+      ],
+      "footPixelRow": 168,
+      "bodyBounds": [
+        42,
+        19,
+        150,
+        169
+      ],
+      "bodyHeight": 150,
+      "drawScale": 0.5,
+      "sourceGridBox": [
+        0,
+        444,
+        444,
+        887
+      ],
+      "sourceAlphaCrop": [
+        82,
+        26,
+        368,
+        422
+      ],
+      "sourceUniformScale": 0.3787878787878788,
+      "emptyFringeUniformAdjustments": [],
+      "visibleColors": 64,
+      "alpha": [
+        0,
+        255
+      ],
+      "portraitCropNative": [
+        60,
+        19,
+        138,
+        94
+      ],
+      "frameRgbaSha256": "266cd69e17ae8c86e2c3de7a8177e330a2657077cefdbd680734e5c0e98b8645",
+      "battleStyle": "same native proportions/render treatment as approved HERO5",
+      "runtime": "requires NPC loader192/origin169/scale.5 adapter before conversion activation; not old64 sheet contract"
+    },
+    {
+      "role": "inn",
+      "file": "art/incoming/npc_innkeeper_idle_2f.png",
+      "sha256": "2c42718aac66b3e461e0190ada84d4e6d90398aa1f698e4ff1aca444d5a03b0d",
+      "cell": 192,
+      "frames": 2,
+      "authoredPoses": 1,
+      "identicalHeldNeutral": true,
+      "durationsMs": [
+        1000,
+        1000
+      ],
+      "loop": true,
+      "originNative": [
+        96,
+        169
+      ],
+      "footPixelRow": 168,
+      "bodyBounds": [
+        41,
+        19,
+        152,
+        169
+      ],
+      "bodyHeight": 150,
+      "drawScale": 0.5,
+      "sourceGridBox": [
+        444,
+        444,
+        887,
+        887
+      ],
+      "sourceAlphaCrop": [
+        93,
+        21,
+        389,
+        422
+      ],
+      "sourceUniformScale": 0.3740648379052369,
+      "emptyFringeUniformAdjustments": [],
+      "visibleColors": 64,
+      "alpha": [
+        0,
+        255
+      ],
+      "portraitCropNative": [
+        50,
+        19,
+        137,
+        90
+      ],
+      "frameRgbaSha256": "99dd9eee47a8c9c6e880f94ba69f9be984f97bd5b5db600ddac50f94174d92dc",
+      "battleStyle": "same native proportions/render treatment as approved HERO5",
+      "runtime": "requires NPC loader192/origin169/scale.5 adapter before conversion activation; not old64 sheet contract"
+    },
+    {
+      "role": "merchant",
+      "file": "art/incoming/npc_merchant_idle_2f.png",
+      "sha256": "0b09bcb716ae755bb86166fde6d8c1de28503f10dc6ffb54a9ed50bc3bdf1cc4",
+      "cell": 192,
+      "frames": 2,
+      "authoredPoses": 1,
+      "identicalHeldNeutral": true,
+      "durationsMs": [
+        1000,
+        1000
+      ],
+      "loop": true,
+      "originNative": [
+        96,
+        169
+      ],
+      "footPixelRow": 168,
+      "bodyBounds": [
+        44,
+        19,
+        148,
+        169
+      ],
+      "bodyHeight": 150,
+      "drawScale": 0.5,
+      "sourceGridBox": [
+        887,
+        444,
+        1330,
+        887
+      ],
+      "sourceAlphaCrop": [
+        68,
+        21,
+        346,
+        422
+      ],
+      "sourceUniformScale": 0.3740648379052369,
+      "emptyFringeUniformAdjustments": [],
+      "visibleColors": 64,
+      "alpha": [
+        0,
+        255
+      ],
+      "portraitCropNative": [
+        48,
+        19,
+        144,
+        88
+      ],
+      "frameRgbaSha256": "779d10a155700673ae518f40b9ede2bc282780b5acc188de1abe11a0359bec19",
+      "battleStyle": "same native proportions/render treatment as approved HERO5",
+      "runtime": "requires NPC loader192/origin169/scale.5 adapter before conversion activation; not old64 sheet contract"
+    },
+    {
+      "role": "stylist",
+      "file": "art/incoming/npc_stylist_idle_2f.png",
+      "sha256": "0af5ae68091237d4d1e1504d8ff57e35f0a78d808f34814bcaae4becba8fe96c",
+      "cell": 192,
+      "frames": 2,
+      "authoredPoses": 1,
+      "identicalHeldNeutral": true,
+      "durationsMs": [
+        1000,
+        1000
+      ],
+      "loop": true,
+      "originNative": [
+        96,
+        169
+      ],
+      "footPixelRow": 168,
+      "bodyBounds": [
+        44,
+        19,
+        148,
+        169
+      ],
+      "bodyHeight": 150,
+      "drawScale": 0.5,
+      "sourceGridBox": [
+        1330,
+        444,
+        1774,
+        887
+      ],
+      "sourceAlphaCrop": [
+        71,
+        23,
+        348,
+        422
+      ],
+      "sourceUniformScale": 0.37593984962406013,
+      "emptyFringeUniformAdjustments": [],
+      "visibleColors": 64,
+      "alpha": [
+        0,
+        255
+      ],
+      "portraitCropNative": [
+        42,
+        19,
+        143,
+        99
+      ],
+      "frameRgbaSha256": "8c36b3014a5cfd0cb200c12bcb03833b4179900be9c56e69983682878dd6cb77",
+      "battleStyle": "same native proportions/render treatment as approved HERO5",
+      "runtime": "requires NPC loader192/origin169/scale.5 adapter before conversion activation; not old64 sheet contract"
+    }
+  ],
+  "animationClaim": "8 authored neutral poses total. Two frame slots perNPC deliberately identical and held; no breathing/bobbing or fake multi-pose claim.",
+  "runtimeIntegrationClaimed": false
+}

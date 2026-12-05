@@ -18,7 +18,7 @@
 | N1a หมู่บ้าน: ตึก ร้าน บอร์ดและน้ำพุ | 14 | 2 | 14 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n1a-hub-buildings.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N3 มอนป่าเห็ดและบอสราชินีเห็ด | 5 | 2 | 5 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n3-mushroom-forest-monsters.png) · [GIF](art-previews/n3-mushroom-forest-monsters.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N4 ของประกอบฉากป่าเห็ด | 15 | 2 | 15 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n4-mushroom-props.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N17 NPC หมู่บ้าน 8 ตัว (วาดใหม่) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n17-npc-sprites-redo.png) · [GIF](art-previews/n17-npc-sprites-redo.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N17 NPC หมู่บ้าน 8 ตัว · สเกลและสไตล์ HERO5 (เจ้าของ 2026-12-06) | 8 | 2 | 8 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/town-reference-v4-npc-hero-native.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N9 ชิ้นส่วน UI กระเป๋า ไอเทมและหีบรางวัล | 17 | 2 | 14 โค้ดโหลด/อ้างอิงแล้ว / 3 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n9-item-ui.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N8 แผนที่โซนทุ่งหญ้า หมุดและสัญลักษณ์ด่าน | 12 | 2 | 10 โค้ดโหลด/อ้างอิงแล้ว / 2 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n8-zone-meadow.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N10 โจร หัวหน้าโจรและเกวียนคุ้มกัน | 6 | 2 | 6 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n10-bandits-caravan.png) · [GIF](art-previews/n10-bandits-caravan.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
@@ -235,20 +235,20 @@
 | [prop_mf_ruined_hut.png](../art/incoming/prop_mf_ruined_hut.png) | 128×128 | `482388cc7f0b` | โค้ดโหลด/อ้างอิงแล้ว |
 | [prop_mf_lantern_shroom.png](../art/incoming/prop_mf_lantern_shroom.png) | 32×64 | `823b5e5f8aa7` | โค้ดโหลด/อ้างอิงแล้ว |
 
-### N17 — NPC หมู่บ้าน 8 ตัว (วาดใหม่)
+### N17 — NPC หมู่บ้าน 8 ตัว · สเกลและสไตล์ HERO5 (เจ้าของ 2026-12-06)
 
-[ผลตรวจ/วิธีนำเข้า](art-previews/n17-npc-sprites-redo.md)
+[ผลตรวจ/วิธีนำเข้า](art-previews/town-reference-v4-handoff.md)
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [npc_guard_idle_2f.png](../art/incoming/npc_guard_idle_2f.png) | 128×64 | `7964023a09c0` | โค้ดโหลด/อ้างอิงแล้ว |
-| [npc_apothecary_idle_2f.png](../art/incoming/npc_apothecary_idle_2f.png) | 128×64 | `7c7a5d95a490` | โค้ดโหลด/อ้างอิงแล้ว |
-| [npc_trainer_idle_2f.png](../art/incoming/npc_trainer_idle_2f.png) | 128×64 | `4ac9531b907d` | โค้ดโหลด/อ้างอิงแล้ว |
-| [npc_blacksmith_idle_2f.png](../art/incoming/npc_blacksmith_idle_2f.png) | 128×64 | `2dd4166d36e6` | โค้ดโหลด/อ้างอิงแล้ว |
-| [npc_stylist_idle_2f.png](../art/incoming/npc_stylist_idle_2f.png) | 128×64 | `b99f32d8244a` | โค้ดโหลด/อ้างอิงแล้ว |
-| [npc_merchant_idle_2f.png](../art/incoming/npc_merchant_idle_2f.png) | 128×64 | `693e05102d70` | โค้ดโหลด/อ้างอิงแล้ว |
-| [npc_elder_idle_2f.png](../art/incoming/npc_elder_idle_2f.png) | 128×64 | `a22e3bebe90e` | โค้ดโหลด/อ้างอิงแล้ว |
-| [npc_innkeeper_idle_2f.png](../art/incoming/npc_innkeeper_idle_2f.png) | 128×64 | `e55c0e887da0` | โค้ดโหลด/อ้างอิงแล้ว |
+| [npc_guard_idle_2f.png](../art/incoming/npc_guard_idle_2f.png) | 384×192 | `6139459c92f7` | พร้อมให้ Claude นำเข้า |
+| [npc_apothecary_idle_2f.png](../art/incoming/npc_apothecary_idle_2f.png) | 384×192 | `305395ef1685` | พร้อมให้ Claude นำเข้า |
+| [npc_trainer_idle_2f.png](../art/incoming/npc_trainer_idle_2f.png) | 384×192 | `0d0f9195ed69` | พร้อมให้ Claude นำเข้า |
+| [npc_blacksmith_idle_2f.png](../art/incoming/npc_blacksmith_idle_2f.png) | 384×192 | `9d37095cdd1a` | พร้อมให้ Claude นำเข้า |
+| [npc_stylist_idle_2f.png](../art/incoming/npc_stylist_idle_2f.png) | 384×192 | `0af5ae680912` | พร้อมให้ Claude นำเข้า |
+| [npc_merchant_idle_2f.png](../art/incoming/npc_merchant_idle_2f.png) | 384×192 | `0b09bcb716ae` | พร้อมให้ Claude นำเข้า |
+| [npc_elder_idle_2f.png](../art/incoming/npc_elder_idle_2f.png) | 384×192 | `4a287dab55b2` | พร้อมให้ Claude นำเข้า |
+| [npc_innkeeper_idle_2f.png](../art/incoming/npc_innkeeper_idle_2f.png) | 384×192 | `2c42718aac66` | พร้อมให้ Claude นำเข้า |
 
 ### N9 — ชิ้นส่วน UI กระเป๋า ไอเทมและหีบรางวัล
 
