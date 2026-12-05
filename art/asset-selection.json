@@ -3423,8 +3423,31 @@
       ]
     },
     {
+      "id": "N47",
+      "title": "ตัวละคร HD ต้นแบบ (ผ่านแล้ว · ภาพโชว์ Warrior ใหม่ใช้ในเกม · ชุดยืน/วิ่งรอ N51)",
+      "phase": 1,
+      "pr": 16,
+      "preview": "docs/art-previews/n47-hero-hd-pilot.png",
+      "notes": "docs/art-previews/n47-hero-hd-pilot.md",
+      "manifest": "docs/art-previews/n47-hero-hd-pilot.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/54-hero-hd.md",
+      "defaultUsage": {
+        "status": "integrated-code-referenced",
+        "description": "เจ้าของผ่าน N47 แล้ว (\"ผ่าน ทำครบชุดเลย\") · แชทหลักนำภาพโชว์ Warrior ใหม่ไปทับไฟล์เดิมใน public/assets ใช้ในหน้าสร้างและหน้าเลือกตัวละครทันที · ไฟล์ยืน/วิ่ง 4 แผ่นใน art/style-test/n47 ยังไม่เลือก รอชุดเต็ม N51",
+        "evidence": "src/ui/createScreen.ts:25, src/ui/createScreen.ts:32, src/ui/lobbyScreen.ts:17",
+        "integrationRevision": "fba54a8",
+        "referenceKind": "direct",
+        "notes": "Owner approval relayed by the main session 2026-12-05 (fba54a8). Registered by the art-codex Claude session."
+      },
+      "initialDeliveryCommit": "0dee9f3",
+      "files": [
+        "hero_warrior_default_showcase.png"
+      ]
+    },
+    {
       "id": "N49",
-      "title": "พื้นเมือง HD คมขึ้น 2 เท่า (ชุดแรก 14/35 · หญ้า ดินร่วน ลานโมเสกผ่าน · หินปู ดิน ทราย รอแก้)",
+      "title": "พื้นเมือง HD คมขึ้น 2 เท่า (21/35 · หญ้า ดินร่วน ลานโมเสกผ่าน · หินปู ดิน ทราย รอแก้ · แสตมป์ถนน/ทางเดิน หญ้าทับขอบรอตรวจ)",
       "phase": 2,
       "pr": 16,
       "preview": "docs/art-previews/n49-town-ground.png",
@@ -3435,8 +3458,7 @@
       "defaultUsage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว ขนาดตรง prompt · หญ้า 3 ดินร่วน และลานโมเสกผ่านการตรวจของแชตหลัก · ยังไม่ใส่ในหมู่บ้าน แชตหลักจะต่อพร้อมผังหมู่บ้านใหม่ (N48) · หินปู ดิน ทราย รอแก้ (ดูรายไฟล์)",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 02dc9df (first 7) and ef53ada (next 7).",
-        "evidence": "art/prompts/56-town-ground-hd.md; docs/art-previews/n49-town-ground.json"
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 02dc9df, ef53ada and 5ca4b36 (road/path stamps, grass overlays)."
       },
       "initialDeliveryCommit": "02dc9df",
       "files": [
@@ -3453,7 +3475,14 @@
         "tile_town_sand_a.png",
         "tile_town_sand_b.png",
         "tile_town_soil_a.png",
-        "tile_town_plaza_mosaic.png"
+        "tile_town_plaza_mosaic.png",
+        "tile_town_road_stamp_a.png",
+        "tile_town_road_stamp_b.png",
+        "tile_town_road_stamp_c.png",
+        "tile_town_path_stamp_a.png",
+        "tile_town_path_stamp_b.png",
+        "tile_town_patch_grass_over_a.png",
+        "tile_town_patch_grass_over_b.png"
       ],
       "usageOverrides": {
         "tile_town_cobble_a.png": {

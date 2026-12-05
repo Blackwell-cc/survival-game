@@ -1,9 +1,11 @@
-# N49 พื้นเมือง HD — ชุดที่ 2
+# N49 พื้นเมือง HD — 21/35 PNG
 
-14/35 PNG (37 รายการเมื่อแยกเฟรมน้ำ) · หญ้า 3 หินถนน 3 หินตลาด A · ภาพด้านบนผสม variant 3×3 ที่กริดจริง 1× เพื่อดูรอยต่อ
+35PNG =37รายการเมื่อแยกเฟรมน้ำ · ภาพด้านบนผสม variantวัสดุ 3×3 ที่กริดจริง1× เพื่อดูรอยต่อ พร้อมatlasชิ้นอื่นที่กริด1× · ยังไม่ต่อเข้าเกม
 
-ทุกภาพสร้างจาก builtin image_gen แยกต่อ variant แล้ว area sample ลงกริด 128×128 ใช้ palette วัสดุร่วม ไม่เกิน 32 สี และ blend แถบรอยต่อแบบ toroidal 12/14 px ไม่มีกรอบสีเรียบ · ขยาย canonical ×4 โดยทุกบล็อก RGBA ตรงกัน
+ทุกภาพสร้างจาก builtin image_gen แยกต่อvariant แล้ว area sample ลงกริดตามโจทย์ ใช้paletteวัสดุร่วม≤32สี alpha0/255 และblendรอยต่อแบบtoroidal12/14px ไม่มีกรอบสีเรียบ · canonicalขยายจำนวนเต็มแบบทุกบล็อกRGBAตรงกัน · patchesใช้fringeวัสดุเองไม่มีoutline
 
-ดู prompt/guide/provenance ใน art/source/n49-* · ตราลานกลางคุมเป็นวงกลมกับรังสีสั้น8อัน ยาวประมาณ18native px นอกวง ไม่ใช่ซี่ล้อยาว; n49-mosaic-sun.mjs เติมปลายรังสีเดิมด้วยเนื้อหินจากภาพเดียวกันโดยไม่เปลี่ยนวงแหวนหรือ palette · ยังไม่ต่อเข้าเกม · แนะนำปั๊มถนนทุก44 world px ทางดินทุก32 world px
+ตราลานกลางคุมเป็นวงกลมกับรังสีสั้น8อันยาว~18nativepxนอกวง; n49-mosaic-sun.mjs เติมเฉพาะปลายรังสีเดิมด้วยเนื้อหินจากภาพเดียวกัน คงวงแหวน/palette
 
-ข้อจำกัดที่ทราบล่วงหน้า: ตัวแปลง sheet ของน้ำ _3f ไม่รับ canonical expanded1536×512; จะเก็บ canonicalตามโจทย์และตรวจ scratchnative384×128 แทนพร้อมเทียบทุกพิกเซล ส่วน shadow_wall ใช้ --min-grid=32 และ shadow_blob --min-grid=48
+ดูprompt/guide/provenanceใน art/source/n49-* · แนะนำถนนปั๊มทุก44worldpx ทางดิน32worldpx; roadstamp3อันใช้centerRGBAเดียวกัน
+
+ข้อจำกัดที่ทราบ: ตัวแปลงsheetของน้ำ_3fไม่รับcanonicalexpanded1536×512; เก็บcanonicalตามโจทย์และตรวจscratchnative384×128พร้อมเทียบทุกพิกเซลแทน ส่วนshadow_wallใช้ --min-grid=32 และshadow_blob --min-grid=48
