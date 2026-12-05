@@ -36,7 +36,7 @@ def main():
  pixels=[p[:3] for fs in poses.values() for im in fs for p in im.get_flattened_data() if p[3]]
  if CLASS=='cleric':pixels.extend([p for p in pixels if p[2]>p[0]*1.35 and p[1]>p[0]*1.2 and p[2]>100]*20)
  train=Image.new('RGB',(len(pixels),1));train.putdata(pixels);pal=train.quantize(colors=64,method=Image.Quantize.MEDIANCUT)
- doc={'schemaVersion':2,'class':CLASS,'status':cfg.get('status'),'identityReview':cfg.get('identityReview'),'cell':[192,192],'groundPivot':[96,168],'neutralHeightTarget':150,'worldScale':0.5,'cameraScale':1.6875,'expectedScreenHeight':126.5625,'alpha':[0,255],'maxOpaqueColors':64,'angleConvention':'0 up,90 right,clockwise','boundsConvention':'[left,top,right,bottom] exclusive right/bottom, cell-local','generator':'built-in image_gen','provenance':prov,'states':{},'runtimeClaim':False,'knownLimits':cfg.get('knownLimits',[])}
+ doc={'schemaVersion':2,'class':CLASS,'status':cfg.get('status'),'identityReview':cfg.get('identityReview'),'cell':[192,192],'groundPivot':[96,168],'neutralHeightTarget':150,'worldScale':0.5,'cameraScale':1.6875,'expectedScreenHeight':126.5625,'alpha':[0,255],'maxOpaqueColors':64,'angleConvention':'0 up,90 right,clockwise','boundsConvention':'[left,top,right,bottom] exclusive right/bottom, cell-local','generator':'built-in image_gen','provenance':prov,'states':{},'runReview':cfg.get('runReview'),'runtimeClaim':False,'knownLimits':cfg.get('knownLimits',[])}
  pack=[]
  for st,fs in poses.items():
   n,cols,rows,ms=STATES[st];sheet=Image.new('RGBA',(192*n,192));metas=[];rendered=[]
