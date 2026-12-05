@@ -182,6 +182,11 @@ export class RunScene extends Phaser.Scene {
     this.speed = 1;
     this.shownPhase = 'playing';
     this.clock = 0;
+    // Phaser reuses this scene object on retry and next stage, and these timers are clock times from the
+    // last run: left as they were, the hero stayed frozen in the attack pose for the length of that run.
+    this.attackUntil = 0;
+    this.attackReadyAt = 0;
+    this.attackStart = false;
 
     makeRunTextures(this);
     makeZoneArt(this);
