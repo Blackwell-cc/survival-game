@@ -2,48 +2,13 @@
   "task": "N50",
   "role": "X1 independent actual-asset compositor; does not author canonical assets",
   "schemaVersion": 1,
-  "gitSnapshot": "c5bc4b05a8b24675b0932c1bd00717aed5a9f8bc",
+  "gitSnapshot": "278bfd83772983824d57090cdb69f0a9cc4f6ca3",
   "state": "PARTIAL-NOT-A-COMPLETE-VILLAGE",
   "final": "partial",
   "complete": false,
-  "delivered": 34,
+  "delivered": 41,
   "expected": 55,
   "missing": [
-    {
-      "key": "lamp_post",
-      "file": "art/incoming/prop_town_lamp_post.png",
-      "reason": "not delivered in N50 manifest"
-    },
-    {
-      "key": "bench",
-      "file": "art/incoming/prop_town_bench.png",
-      "reason": "not delivered in N50 manifest"
-    },
-    {
-      "key": "planter",
-      "file": "art/incoming/prop_town_planter.png",
-      "reason": "not delivered in N50 manifest"
-    },
-    {
-      "key": "flower_bed",
-      "file": "art/incoming/prop_town_flower_bed.png",
-      "reason": "not delivered in N50 manifest"
-    },
-    {
-      "key": "herb_garden_bed",
-      "file": "art/incoming/prop_town_herb_garden_bed.png",
-      "reason": "not delivered in N50 manifest"
-    },
-    {
-      "key": "barrel_group",
-      "file": "art/incoming/prop_town_barrel_group.png",
-      "reason": "not delivered in N50 manifest"
-    },
-    {
-      "key": "crate_group",
-      "file": "art/incoming/prop_town_crate_group.png",
-      "reason": "not delivered in N50 manifest"
-    },
     {
       "key": "sacks",
       "file": "art/incoming/prop_town_sacks.png",
@@ -562,7 +527,7 @@
       ],
       "scale": 2,
       "exactBlocks": true,
-      "blockCheck": "full source RGBA",
+      "blockCheck": "reused identical successful hash",
       "colors": 35,
       "blackPixels": 1117,
       "opaquePixels": 67109,
@@ -614,6 +579,111 @@
       "nativeRGBA": "2a8e10cb068db9d2b742161710dbc6558d60457d96d10499cc8daf2f555e1428"
     },
     {
+      "file": "art/incoming/prop_town_lamp_post.png",
+      "sha256": "4a6503ec2152aff0af8902dd92852b590be46c28b9fedce1b9d7c47c6ea53c32",
+      "grid": [
+        52,
+        120
+      ],
+      "scale": 3,
+      "exactBlocks": true,
+      "blockCheck": "full source RGBA",
+      "colors": 23,
+      "blackPixels": 6,
+      "opaquePixels": 1146,
+      "nativeRGBA": "a5a92dc0314513ac10c7673a9aba5b68a89949b8642dc7f6c1cb87a3e1d3a4ba"
+    },
+    {
+      "file": "art/incoming/prop_town_bench.png",
+      "sha256": "c26b7e703a0202301d21c9084924635db6e5fbf2170e5431349316cc86a31927",
+      "grid": [
+        120,
+        60
+      ],
+      "scale": 3,
+      "exactBlocks": true,
+      "blockCheck": "full source RGBA",
+      "colors": 10,
+      "blackPixels": 161,
+      "opaquePixels": 3554,
+      "nativeRGBA": "8722936598ea141dc020eb2b4d110d19b65a5ecce361e641722913261f49319b"
+    },
+    {
+      "file": "art/incoming/prop_town_planter.png",
+      "sha256": "b8c658f996668ab54fc07e5d4bb957d8b69e248ac6a86d049be735705b2034fd",
+      "grid": [
+        64,
+        68
+      ],
+      "scale": 3,
+      "exactBlocks": true,
+      "blockCheck": "full source RGBA",
+      "colors": 23,
+      "blackPixels": 7,
+      "opaquePixels": 1914,
+      "nativeRGBA": "b395aa5c23cac3cabf585f0658e521e62716b1e642cb0de33188b33fdee63313"
+    },
+    {
+      "file": "art/incoming/prop_town_flower_bed.png",
+      "sha256": "182a6193c43d3092bb33f7fd74ed53d8f7907781af4dc9696146ef0e7d87ab2c",
+      "grid": [
+        120,
+        60
+      ],
+      "scale": 3,
+      "exactBlocks": true,
+      "blockCheck": "full source RGBA",
+      "colors": 22,
+      "blackPixels": 10,
+      "opaquePixels": 3620,
+      "nativeRGBA": "744c26ebcb31e36bff2ff53a40b0933af0fd04db5f3ced9efc56edff6c454a7b"
+    },
+    {
+      "file": "art/incoming/prop_town_herb_garden_bed.png",
+      "sha256": "884085d8b7f45c41bb5ef851e37a33cf931e2a71290295af642c49f4c8a8dce6",
+      "grid": [
+        120,
+        80
+      ],
+      "scale": 3,
+      "exactBlocks": true,
+      "blockCheck": "full source RGBA",
+      "colors": 24,
+      "blackPixels": 15,
+      "opaquePixels": 5526,
+      "nativeRGBA": "97679897717720e68f47289b4e327a71d16b6db451c11611763035630f00ce59"
+    },
+    {
+      "file": "art/incoming/prop_town_barrel_group.png",
+      "sha256": "bc62034258c77f310e31a06e0b0ee020117e277b17b19327eae86d0271db24c7",
+      "grid": [
+        112,
+        88
+      ],
+      "scale": 3,
+      "exactBlocks": true,
+      "blockCheck": "full source RGBA",
+      "colors": 15,
+      "blackPixels": 13,
+      "opaquePixels": 5290,
+      "nativeRGBA": "d9a696f339d5b08cb30a66c93ff663cc37ae3085c2dc3d035ae770d8908adb5f"
+    },
+    {
+      "file": "art/incoming/prop_town_crate_group.png",
+      "sha256": "d48ead17cafc828632ab34823a78c42d8d00e58a135a1a429d60058812e42b7d",
+      "grid": [
+        112,
+        88
+      ],
+      "scale": 3,
+      "exactBlocks": true,
+      "blockCheck": "full source RGBA",
+      "colors": 14,
+      "blackPixels": 18,
+      "opaquePixels": 5208,
+      "nativeRGBA": "7574529de4427143cc13874776e5a7a94716fd720409406098524a0dfc5623e7"
+    },
+    {
       "file": "art/incoming/prop_town_camp_tent.png",
       "sha256": "fdda5e6b36849657320c1f1f56bdcc4aeb038c43fde0cba58cd557106ebe7f7a",
       "grid": [
@@ -622,7 +692,7 @@
       ],
       "scale": 3,
       "exactBlocks": true,
-      "blockCheck": "full source RGBA",
+      "blockCheck": "reused identical successful hash",
       "colors": 26,
       "blackPixels": 568,
       "opaquePixels": 20381,
@@ -637,7 +707,7 @@
       ],
       "scale": 3,
       "exactBlocks": true,
-      "blockCheck": "full source RGBA",
+      "blockCheck": "reused identical successful hash",
       "colors": 26,
       "blackPixels": 403,
       "opaquePixels": 19017,
@@ -652,7 +722,7 @@
       ],
       "scale": 1,
       "exactBlocks": true,
-      "blockCheck": "full source RGBA",
+      "blockCheck": "reused identical successful hash",
       "colors": 22,
       "blackPixels": 111,
       "opaquePixels": 3527,
@@ -667,7 +737,7 @@
       ],
       "scale": 3,
       "exactBlocks": true,
-      "blockCheck": "full source RGBA",
+      "blockCheck": "reused identical successful hash",
       "colors": 22,
       "blackPixels": 30,
       "opaquePixels": 5111,
@@ -967,7 +1037,7 @@
     },
     {
       "file": "docs/art-previews/n50-village-kit.json",
-      "sha256": "a47c9c767602f5685552b08965ae0885edc2bd60eba6684a6dccc291cbad8946",
+      "sha256": "13e31c824ce675ce6a007801b063e9c0e1837a83f3f83703fc609f6ebf06277a",
       "role": "metadata only"
     },
     {
@@ -1136,6 +1206,41 @@
       "role": "canonical pixel input"
     },
     {
+      "file": "art/incoming/prop_town_lamp_post.png",
+      "sha256": "4a6503ec2152aff0af8902dd92852b590be46c28b9fedce1b9d7c47c6ea53c32",
+      "role": "canonical pixel input"
+    },
+    {
+      "file": "art/incoming/prop_town_bench.png",
+      "sha256": "c26b7e703a0202301d21c9084924635db6e5fbf2170e5431349316cc86a31927",
+      "role": "canonical pixel input"
+    },
+    {
+      "file": "art/incoming/prop_town_planter.png",
+      "sha256": "b8c658f996668ab54fc07e5d4bb957d8b69e248ac6a86d049be735705b2034fd",
+      "role": "canonical pixel input"
+    },
+    {
+      "file": "art/incoming/prop_town_flower_bed.png",
+      "sha256": "182a6193c43d3092bb33f7fd74ed53d8f7907781af4dc9696146ef0e7d87ab2c",
+      "role": "canonical pixel input"
+    },
+    {
+      "file": "art/incoming/prop_town_herb_garden_bed.png",
+      "sha256": "884085d8b7f45c41bb5ef851e37a33cf931e2a71290295af642c49f4c8a8dce6",
+      "role": "canonical pixel input"
+    },
+    {
+      "file": "art/incoming/prop_town_barrel_group.png",
+      "sha256": "bc62034258c77f310e31a06e0b0ee020117e277b17b19327eae86d0271db24c7",
+      "role": "canonical pixel input"
+    },
+    {
+      "file": "art/incoming/prop_town_crate_group.png",
+      "sha256": "d48ead17cafc828632ab34823a78c42d8d00e58a135a1a429d60058812e42b7d",
+      "role": "canonical pixel input"
+    },
+    {
       "file": "art/incoming/prop_town_camp_tent.png",
       "sha256": "fdda5e6b36849657320c1f1f56bdcc4aeb038c43fde0cba58cd557106ebe7f7a",
       "role": "canonical pixel input"
@@ -1259,7 +1364,7 @@
   "main": {
     "name": "fountain",
     "file": "docs/art-previews/n50-village-assembled-gameview.png",
-    "sha256": "13554b31326df79ca08ca588397ca4e6bf997ea7f264107ec4e37f90cc58e506",
+    "sha256": "df6fe34f43c1af07dd19cddd222ac76b94dd6c948c25a4daf27b01e928d7aeea",
     "screen": [
       1920,
       1080
@@ -1299,6 +1404,23 @@
       "tree_oak-108",
       "tree_oak-109",
       "tree_oak-110",
+      "lamp_post-122",
+      "lamp_post-123",
+      "lamp_post-124",
+      "lamp_post-125",
+      "bench-130",
+      "bench-131",
+      "bench-132",
+      "planter-133",
+      "planter-134",
+      "planter-135",
+      "planter-136",
+      "flower_bed-138",
+      "herb_garden_bed-142",
+      "herb_garden_bed-143",
+      "herb_garden_bed-144",
+      "barrel_group-145",
+      "crate_group-148",
       "fountain-water-overlay"
     ],
     "visibleUniqueAssets": [
@@ -1311,9 +1433,28 @@
       "quest_board",
       "fountain",
       "tree_oak",
+      "lamp_post",
+      "bench",
+      "planter",
+      "flower_bed",
+      "herb_garden_bed",
+      "barrel_group",
+      "crate_group",
       "fountain_water_3f"
     ],
     "depthOrder": [
+      {
+        "id": "lamp_post-122",
+        "depthWorld": 780
+      },
+      {
+        "id": "lamp_post-123",
+        "depthWorld": 800
+      },
+      {
+        "id": "crate_group-148",
+        "depthWorld": 840
+      },
       {
         "id": "tree_oak-107",
         "depthWorld": 850
@@ -1321,6 +1462,26 @@
       {
         "id": "tree_oak-108",
         "depthWorld": 855
+      },
+      {
+        "id": "planter-133",
+        "depthWorld": 870
+      },
+      {
+        "id": "bench-130",
+        "depthWorld": 880
+      },
+      {
+        "id": "barrel_group-145",
+        "depthWorld": 890
+      },
+      {
+        "id": "bench-131",
+        "depthWorld": 895
+      },
+      {
+        "id": "planter-134",
+        "depthWorld": 895
       },
       {
         "id": "smithy-5",
@@ -1333,6 +1494,10 @@
       {
         "id": "stall_red-12",
         "depthWorld": 920
+      },
+      {
+        "id": "planter-136",
+        "depthWorld": 947
       },
       {
         "id": "fountain-17",
@@ -1351,8 +1516,24 @@
         "depthWorld": 1030
       },
       {
+        "id": "lamp_post-124",
+        "depthWorld": 1060
+      },
+      {
+        "id": "lamp_post-125",
+        "depthWorld": 1090
+      },
+      {
+        "id": "bench-132",
+        "depthWorld": 1120
+      },
+      {
         "id": "tree_oak-109",
         "depthWorld": 1130
+      },
+      {
+        "id": "planter-135",
+        "depthWorld": 1160
       },
       {
         "id": "potion_shop-4",
@@ -1373,29 +1554,6 @@
     ],
     "heroFootInsideBlockingBoxes": [],
     "emptyPlannedAssetsInView": [
-      "lamp_post-122",
-      "lamp_post-123",
-      "lamp_post-124",
-      "lamp_post-125",
-      "lamp_post-126",
-      "bench-130",
-      "bench-131",
-      "bench-132",
-      "planter-133",
-      "planter-134",
-      "planter-135",
-      "planter-136",
-      "flower_bed-137",
-      "flower_bed-138",
-      "flower_bed-139",
-      "flower_bed-140",
-      "herb_garden_bed-142",
-      "herb_garden_bed-143",
-      "herb_garden_bed-144",
-      "barrel_group-145",
-      "barrel_group-146",
-      "crate_group-148",
-      "crate_group-149",
       "sacks-151",
       "sacks-152",
       "hand_cart-155",
@@ -1416,7 +1574,7 @@
     {
       "name": "fountain",
       "file": "docs/art-previews/n50-village-assembled-gameview.png",
-      "sha256": "13554b31326df79ca08ca588397ca4e6bf997ea7f264107ec4e37f90cc58e506",
+      "sha256": "df6fe34f43c1af07dd19cddd222ac76b94dd6c948c25a4daf27b01e928d7aeea",
       "screen": [
         1920,
         1080
@@ -1456,6 +1614,23 @@
         "tree_oak-108",
         "tree_oak-109",
         "tree_oak-110",
+        "lamp_post-122",
+        "lamp_post-123",
+        "lamp_post-124",
+        "lamp_post-125",
+        "bench-130",
+        "bench-131",
+        "bench-132",
+        "planter-133",
+        "planter-134",
+        "planter-135",
+        "planter-136",
+        "flower_bed-138",
+        "herb_garden_bed-142",
+        "herb_garden_bed-143",
+        "herb_garden_bed-144",
+        "barrel_group-145",
+        "crate_group-148",
         "fountain-water-overlay"
       ],
       "visibleUniqueAssets": [
@@ -1468,9 +1643,28 @@
         "quest_board",
         "fountain",
         "tree_oak",
+        "lamp_post",
+        "bench",
+        "planter",
+        "flower_bed",
+        "herb_garden_bed",
+        "barrel_group",
+        "crate_group",
         "fountain_water_3f"
       ],
       "depthOrder": [
+        {
+          "id": "lamp_post-122",
+          "depthWorld": 780
+        },
+        {
+          "id": "lamp_post-123",
+          "depthWorld": 800
+        },
+        {
+          "id": "crate_group-148",
+          "depthWorld": 840
+        },
         {
           "id": "tree_oak-107",
           "depthWorld": 850
@@ -1478,6 +1672,26 @@
         {
           "id": "tree_oak-108",
           "depthWorld": 855
+        },
+        {
+          "id": "planter-133",
+          "depthWorld": 870
+        },
+        {
+          "id": "bench-130",
+          "depthWorld": 880
+        },
+        {
+          "id": "barrel_group-145",
+          "depthWorld": 890
+        },
+        {
+          "id": "bench-131",
+          "depthWorld": 895
+        },
+        {
+          "id": "planter-134",
+          "depthWorld": 895
         },
         {
           "id": "smithy-5",
@@ -1490,6 +1704,10 @@
         {
           "id": "stall_red-12",
           "depthWorld": 920
+        },
+        {
+          "id": "planter-136",
+          "depthWorld": 947
         },
         {
           "id": "fountain-17",
@@ -1508,8 +1726,24 @@
           "depthWorld": 1030
         },
         {
+          "id": "lamp_post-124",
+          "depthWorld": 1060
+        },
+        {
+          "id": "lamp_post-125",
+          "depthWorld": 1090
+        },
+        {
+          "id": "bench-132",
+          "depthWorld": 1120
+        },
+        {
           "id": "tree_oak-109",
           "depthWorld": 1130
+        },
+        {
+          "id": "planter-135",
+          "depthWorld": 1160
         },
         {
           "id": "potion_shop-4",
@@ -1530,29 +1764,6 @@
       ],
       "heroFootInsideBlockingBoxes": [],
       "emptyPlannedAssetsInView": [
-        "lamp_post-122",
-        "lamp_post-123",
-        "lamp_post-124",
-        "lamp_post-125",
-        "lamp_post-126",
-        "bench-130",
-        "bench-131",
-        "bench-132",
-        "planter-133",
-        "planter-134",
-        "planter-135",
-        "planter-136",
-        "flower_bed-137",
-        "flower_bed-138",
-        "flower_bed-139",
-        "flower_bed-140",
-        "herb_garden_bed-142",
-        "herb_garden_bed-143",
-        "herb_garden_bed-144",
-        "barrel_group-145",
-        "barrel_group-146",
-        "crate_group-148",
-        "crate_group-149",
         "sacks-151",
         "sacks-152",
         "hand_cart-155",
@@ -1572,7 +1783,7 @@
     {
       "name": "market",
       "file": "docs/art-previews/n50-village-assembled-market.png",
-      "sha256": "32f7791b8370d727124fa2d71a896cf29e0cffb736e564c3b877b9a190064e2e",
+      "sha256": "657cdf93cfedf05b0f8f1c6b8038c6ad8a645e06b66da3d4d2cfc80f2ede88b1",
       "screen": [
         1920,
         1080
@@ -1623,6 +1834,16 @@
         "tree_oak-108",
         "tree_oak-110",
         "tree_pine-119",
+        "lamp_post-123",
+        "lamp_post-125",
+        "lamp_post-126",
+        "lamp_post-127",
+        "bench-131",
+        "planter-134",
+        "planter-135",
+        "planter-136",
+        "barrel_group-147",
+        "crate_group-149",
         "rock_group-181",
         "rock_group-182",
         "fountain-water-overlay"
@@ -1643,6 +1864,11 @@
         "wall_v",
         "tree_oak",
         "tree_pine",
+        "lamp_post",
+        "bench",
+        "planter",
+        "barrel_group",
+        "crate_group",
         "rock_group",
         "fountain_water_3f"
       ],
@@ -1652,12 +1878,24 @@
           "depthWorld": 780
         },
         {
+          "id": "lamp_post-123",
+          "depthWorld": 800
+        },
+        {
           "id": "tree_oak-108",
           "depthWorld": 855
         },
         {
           "id": "wall_v-94",
           "depthWorld": 876
+        },
+        {
+          "id": "bench-131",
+          "depthWorld": 895
+        },
+        {
+          "id": "planter-134",
+          "depthWorld": 895
         },
         {
           "id": "stall_blue-13",
@@ -1670,6 +1908,14 @@
         {
           "id": "stall_red-12",
           "depthWorld": 920
+        },
+        {
+          "id": "planter-136",
+          "depthWorld": 947
+        },
+        {
+          "id": "crate_group-149",
+          "depthWorld": 950
         },
         {
           "id": "fountain-17",
@@ -1688,6 +1934,14 @@
           "depthWorld": 1030
         },
         {
+          "id": "lamp_post-126",
+          "depthWorld": 1040
+        },
+        {
+          "id": "lamp_post-127",
+          "depthWorld": 1040
+        },
+        {
           "id": "bridge-18",
           "depthWorld": 1050
         },
@@ -1700,8 +1954,16 @@
           "depthWorld": 1080
         },
         {
+          "id": "lamp_post-125",
+          "depthWorld": 1090
+        },
+        {
           "id": "approved-N47-warrior",
           "depthWorld": 1100
+        },
+        {
+          "id": "planter-135",
+          "depthWorld": 1160
         },
         {
           "id": "wall_v-97",
@@ -1744,6 +2006,10 @@
           "depthWorld": 1380
         },
         {
+          "id": "barrel_group-147",
+          "depthWorld": 1405
+        },
+        {
           "id": "inn-3",
           "depthWorld": 1430
         },
@@ -1758,16 +2024,6 @@
       ],
       "heroFootInsideBlockingBoxes": [],
       "emptyPlannedAssetsInView": [
-        "lamp_post-123",
-        "lamp_post-125",
-        "lamp_post-126",
-        "lamp_post-127",
-        "bench-131",
-        "planter-134",
-        "planter-135",
-        "planter-136",
-        "barrel_group-147",
-        "crate_group-149",
         "sacks-152",
         "hay_bale-154",
         "hand_cart-155",
@@ -13447,6 +13703,1884 @@
         }
       },
       {
+        "id": "lamp_post-122",
+        "key": "lamp_post",
+        "worldAnchor": [
+          1060,
+          780
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          26,
+          118
+        ],
+        "depthWorld": 780,
+        "topLeftNative": [
+          2094,
+          1442
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1055.5,
+              "y": 776,
+              "width": 9.5,
+              "depth": 4.5
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [
+            [
+              1053,
+              740.5
+            ]
+          ],
+          "windowLights": []
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_lamp_post.png",
+        "sha256": "4a6503ec2152aff0af8902dd92852b590be46c28b9fedce1b9d7c47c6ea53c32",
+        "nativeOrigin": [
+          26,
+          118
+        ],
+        "frontBaseNative": 118,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            26,
+            118
+          ],
+          "groundOrigin": [
+            26,
+            118
+          ],
+          "frontBaseRow": 118,
+          "lanterns": [
+            [
+              12,
+              39
+            ]
+          ],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 17,
+            "y": 110,
+            "width": 19,
+            "depth": 9,
+            "bottom": 119
+          }
+        }
+      },
+      {
+        "id": "lamp_post-123",
+        "key": "lamp_post",
+        "worldAnchor": [
+          1370,
+          800
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          26,
+          118
+        ],
+        "depthWorld": 800,
+        "topLeftNative": [
+          2714,
+          1482
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1365.5,
+              "y": 796,
+              "width": 9.5,
+              "depth": 4.5
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [
+            [
+              1363,
+              760.5
+            ]
+          ],
+          "windowLights": []
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_lamp_post.png",
+        "sha256": "4a6503ec2152aff0af8902dd92852b590be46c28b9fedce1b9d7c47c6ea53c32",
+        "nativeOrigin": [
+          26,
+          118
+        ],
+        "frontBaseNative": 118,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            26,
+            118
+          ],
+          "groundOrigin": [
+            26,
+            118
+          ],
+          "frontBaseRow": 118,
+          "lanterns": [
+            [
+              12,
+              39
+            ]
+          ],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 17,
+            "y": 110,
+            "width": 19,
+            "depth": 9,
+            "bottom": 119
+          }
+        }
+      },
+      {
+        "id": "lamp_post-124",
+        "key": "lamp_post",
+        "worldAnchor": [
+          1020,
+          1060
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          26,
+          118
+        ],
+        "depthWorld": 1060,
+        "topLeftNative": [
+          2014,
+          2002
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1015.5,
+              "y": 1056,
+              "width": 9.5,
+              "depth": 4.5
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [
+            [
+              1013,
+              1020.5
+            ]
+          ],
+          "windowLights": []
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_lamp_post.png",
+        "sha256": "4a6503ec2152aff0af8902dd92852b590be46c28b9fedce1b9d7c47c6ea53c32",
+        "nativeOrigin": [
+          26,
+          118
+        ],
+        "frontBaseNative": 118,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            26,
+            118
+          ],
+          "groundOrigin": [
+            26,
+            118
+          ],
+          "frontBaseRow": 118,
+          "lanterns": [
+            [
+              12,
+              39
+            ]
+          ],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 17,
+            "y": 110,
+            "width": 19,
+            "depth": 9,
+            "bottom": 119
+          }
+        }
+      },
+      {
+        "id": "lamp_post-125",
+        "key": "lamp_post",
+        "worldAnchor": [
+          1450,
+          1090
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          26,
+          118
+        ],
+        "depthWorld": 1090,
+        "topLeftNative": [
+          2874,
+          2062
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1445.5,
+              "y": 1086,
+              "width": 9.5,
+              "depth": 4.5
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [
+            [
+              1443,
+              1050.5
+            ]
+          ],
+          "windowLights": []
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_lamp_post.png",
+        "sha256": "4a6503ec2152aff0af8902dd92852b590be46c28b9fedce1b9d7c47c6ea53c32",
+        "nativeOrigin": [
+          26,
+          118
+        ],
+        "frontBaseNative": 118,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            26,
+            118
+          ],
+          "groundOrigin": [
+            26,
+            118
+          ],
+          "frontBaseRow": 118,
+          "lanterns": [
+            [
+              12,
+              39
+            ]
+          ],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 17,
+            "y": 110,
+            "width": 19,
+            "depth": 9,
+            "bottom": 119
+          }
+        }
+      },
+      {
+        "id": "lamp_post-126",
+        "key": "lamp_post",
+        "worldAnchor": [
+          1880,
+          1040
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          26,
+          118
+        ],
+        "depthWorld": 1040,
+        "topLeftNative": [
+          3734,
+          1962
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1875.5,
+              "y": 1036,
+              "width": 9.5,
+              "depth": 4.5
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [
+            [
+              1873,
+              1000.5
+            ]
+          ],
+          "windowLights": []
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_lamp_post.png",
+        "sha256": "4a6503ec2152aff0af8902dd92852b590be46c28b9fedce1b9d7c47c6ea53c32",
+        "nativeOrigin": [
+          26,
+          118
+        ],
+        "frontBaseNative": 118,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            26,
+            118
+          ],
+          "groundOrigin": [
+            26,
+            118
+          ],
+          "frontBaseRow": 118,
+          "lanterns": [
+            [
+              12,
+              39
+            ]
+          ],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 17,
+            "y": 110,
+            "width": 19,
+            "depth": 9,
+            "bottom": 119
+          }
+        }
+      },
+      {
+        "id": "lamp_post-127",
+        "key": "lamp_post",
+        "worldAnchor": [
+          2060,
+          1040
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          26,
+          118
+        ],
+        "depthWorld": 1040,
+        "topLeftNative": [
+          4094,
+          1962
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 2055.5,
+              "y": 1036,
+              "width": 9.5,
+              "depth": 4.5
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [
+            [
+              2053,
+              1000.5
+            ]
+          ],
+          "windowLights": []
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_lamp_post.png",
+        "sha256": "4a6503ec2152aff0af8902dd92852b590be46c28b9fedce1b9d7c47c6ea53c32",
+        "nativeOrigin": [
+          26,
+          118
+        ],
+        "frontBaseNative": 118,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            26,
+            118
+          ],
+          "groundOrigin": [
+            26,
+            118
+          ],
+          "frontBaseRow": 118,
+          "lanterns": [
+            [
+              12,
+              39
+            ]
+          ],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 17,
+            "y": 110,
+            "width": 19,
+            "depth": 9,
+            "bottom": 119
+          }
+        }
+      },
+      {
+        "id": "lamp_post-128",
+        "key": "lamp_post",
+        "worldAnchor": [
+          1110,
+          1590
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          26,
+          118
+        ],
+        "depthWorld": 1590,
+        "topLeftNative": [
+          2194,
+          3062
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1105.5,
+              "y": 1586,
+              "width": 9.5,
+              "depth": 4.5
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [
+            [
+              1103,
+              1550.5
+            ]
+          ],
+          "windowLights": []
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_lamp_post.png",
+        "sha256": "4a6503ec2152aff0af8902dd92852b590be46c28b9fedce1b9d7c47c6ea53c32",
+        "nativeOrigin": [
+          26,
+          118
+        ],
+        "frontBaseNative": 118,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            26,
+            118
+          ],
+          "groundOrigin": [
+            26,
+            118
+          ],
+          "frontBaseRow": 118,
+          "lanterns": [
+            [
+              12,
+              39
+            ]
+          ],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 17,
+            "y": 110,
+            "width": 19,
+            "depth": 9,
+            "bottom": 119
+          }
+        }
+      },
+      {
+        "id": "lamp_post-129",
+        "key": "lamp_post",
+        "worldAnchor": [
+          1290,
+          1590
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          26,
+          118
+        ],
+        "depthWorld": 1590,
+        "topLeftNative": [
+          2554,
+          3062
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1285.5,
+              "y": 1586,
+              "width": 9.5,
+              "depth": 4.5
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [
+            [
+              1283,
+              1550.5
+            ]
+          ],
+          "windowLights": []
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_lamp_post.png",
+        "sha256": "4a6503ec2152aff0af8902dd92852b590be46c28b9fedce1b9d7c47c6ea53c32",
+        "nativeOrigin": [
+          26,
+          118
+        ],
+        "frontBaseNative": 118,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            26,
+            118
+          ],
+          "groundOrigin": [
+            26,
+            118
+          ],
+          "frontBaseRow": 118,
+          "lanterns": [
+            [
+              12,
+              39
+            ]
+          ],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 17,
+            "y": 110,
+            "width": 19,
+            "depth": 9,
+            "bottom": 119
+          }
+        }
+      },
+      {
+        "id": "bench-130",
+        "key": "bench",
+        "worldAnchor": [
+          1000,
+          880
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          60,
+          58
+        ],
+        "depthWorld": 880,
+        "topLeftNative": [
+          1940,
+          1702
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 978,
+              "y": 872.5,
+              "width": 44.5,
+              "depth": 8
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": []
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_bench.png",
+        "sha256": "c26b7e703a0202301d21c9084924635db6e5fbf2170e5431349316cc86a31927",
+        "nativeOrigin": [
+          60,
+          58
+        ],
+        "frontBaseNative": 58,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            60,
+            58
+          ],
+          "groundOrigin": [
+            60,
+            58
+          ],
+          "frontBaseRow": 58,
+          "lanterns": [],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 16,
+            "y": 43,
+            "width": 89,
+            "depth": 16,
+            "bottom": 59
+          }
+        }
+      },
+      {
+        "id": "bench-131",
+        "key": "bench",
+        "worldAnchor": [
+          1440,
+          895
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          60,
+          58
+        ],
+        "depthWorld": 895,
+        "topLeftNative": [
+          2820,
+          1732
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1418,
+              "y": 887.5,
+              "width": 44.5,
+              "depth": 8
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": []
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_bench.png",
+        "sha256": "c26b7e703a0202301d21c9084924635db6e5fbf2170e5431349316cc86a31927",
+        "nativeOrigin": [
+          60,
+          58
+        ],
+        "frontBaseNative": 58,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            60,
+            58
+          ],
+          "groundOrigin": [
+            60,
+            58
+          ],
+          "frontBaseRow": 58,
+          "lanterns": [],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 16,
+            "y": 43,
+            "width": 89,
+            "depth": 16,
+            "bottom": 59
+          }
+        }
+      },
+      {
+        "id": "bench-132",
+        "key": "bench",
+        "worldAnchor": [
+          1020,
+          1120
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          60,
+          58
+        ],
+        "depthWorld": 1120,
+        "topLeftNative": [
+          1980,
+          2182
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 998,
+              "y": 1112.5,
+              "width": 44.5,
+              "depth": 8
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": []
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_bench.png",
+        "sha256": "c26b7e703a0202301d21c9084924635db6e5fbf2170e5431349316cc86a31927",
+        "nativeOrigin": [
+          60,
+          58
+        ],
+        "frontBaseNative": 58,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            60,
+            58
+          ],
+          "groundOrigin": [
+            60,
+            58
+          ],
+          "frontBaseRow": 58,
+          "lanterns": [],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 16,
+            "y": 43,
+            "width": 89,
+            "depth": 16,
+            "bottom": 59
+          }
+        }
+      },
+      {
+        "id": "planter-133",
+        "key": "planter",
+        "worldAnchor": [
+          1035,
+          870
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          32,
+          66
+        ],
+        "depthWorld": 870,
+        "topLeftNative": [
+          2038,
+          1674
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1027.5,
+              "y": 864.5,
+              "width": 15.5,
+              "depth": 6
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": []
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_planter.png",
+        "sha256": "b8c658f996668ab54fc07e5d4bb957d8b69e248ac6a86d049be735705b2034fd",
+        "nativeOrigin": [
+          32,
+          66
+        ],
+        "frontBaseNative": 66,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            32,
+            66
+          ],
+          "groundOrigin": [
+            32,
+            66
+          ],
+          "frontBaseRow": 66,
+          "lanterns": [],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 17,
+            "y": 55,
+            "width": 31,
+            "depth": 12,
+            "bottom": 67
+          }
+        }
+      },
+      {
+        "id": "planter-134",
+        "key": "planter",
+        "worldAnchor": [
+          1400,
+          895
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          32,
+          66
+        ],
+        "depthWorld": 895,
+        "topLeftNative": [
+          2768,
+          1724
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1392.5,
+              "y": 889.5,
+              "width": 15.5,
+              "depth": 6
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": []
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_planter.png",
+        "sha256": "b8c658f996668ab54fc07e5d4bb957d8b69e248ac6a86d049be735705b2034fd",
+        "nativeOrigin": [
+          32,
+          66
+        ],
+        "frontBaseNative": 66,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            32,
+            66
+          ],
+          "groundOrigin": [
+            32,
+            66
+          ],
+          "frontBaseRow": 66,
+          "lanterns": [],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 17,
+            "y": 55,
+            "width": 31,
+            "depth": 12,
+            "bottom": 67
+          }
+        }
+      },
+      {
+        "id": "planter-135",
+        "key": "planter",
+        "worldAnchor": [
+          1430,
+          1160
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          32,
+          66
+        ],
+        "depthWorld": 1160,
+        "topLeftNative": [
+          2828,
+          2254
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1422.5,
+              "y": 1154.5,
+              "width": 15.5,
+              "depth": 6
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": []
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_planter.png",
+        "sha256": "b8c658f996668ab54fc07e5d4bb957d8b69e248ac6a86d049be735705b2034fd",
+        "nativeOrigin": [
+          32,
+          66
+        ],
+        "frontBaseNative": 66,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            32,
+            66
+          ],
+          "groundOrigin": [
+            32,
+            66
+          ],
+          "frontBaseRow": 66,
+          "lanterns": [],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 17,
+            "y": 55,
+            "width": 31,
+            "depth": 12,
+            "bottom": 67
+          }
+        }
+      },
+      {
+        "id": "planter-136",
+        "key": "planter",
+        "worldAnchor": [
+          1490,
+          947
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          32,
+          66
+        ],
+        "depthWorld": 947,
+        "topLeftNative": [
+          2948,
+          1828
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1482.5,
+              "y": 941.5,
+              "width": 15.5,
+              "depth": 6
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": []
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_planter.png",
+        "sha256": "b8c658f996668ab54fc07e5d4bb957d8b69e248ac6a86d049be735705b2034fd",
+        "nativeOrigin": [
+          32,
+          66
+        ],
+        "frontBaseNative": 66,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            32,
+            66
+          ],
+          "groundOrigin": [
+            32,
+            66
+          ],
+          "frontBaseRow": 66,
+          "lanterns": [],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 17,
+            "y": 55,
+            "width": 31,
+            "depth": 12,
+            "bottom": 67
+          }
+        }
+      },
+      {
+        "id": "flower_bed-137",
+        "key": "flower_bed",
+        "worldAnchor": [
+          510,
+          610
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          60,
+          58
+        ],
+        "depthWorld": 610,
+        "topLeftNative": [
+          960,
+          1162
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 483.5,
+              "y": 601.5,
+              "width": 54,
+              "depth": 9
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": []
+        },
+        "layer": "floor-prop",
+        "file": "art/incoming/prop_town_flower_bed.png",
+        "sha256": "182a6193c43d3092bb33f7fd74ed53d8f7907781af4dc9696146ef0e7d87ab2c",
+        "nativeOrigin": [
+          60,
+          58
+        ],
+        "frontBaseNative": 58,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            60,
+            58
+          ],
+          "groundOrigin": [
+            60,
+            58
+          ],
+          "frontBaseRow": 58,
+          "lanterns": [],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 7,
+            "y": 41,
+            "width": 108,
+            "depth": 18,
+            "bottom": 59
+          }
+        }
+      },
+      {
+        "id": "flower_bed-138",
+        "key": "flower_bed",
+        "worldAnchor": [
+          665,
+          610
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          60,
+          58
+        ],
+        "depthWorld": 610,
+        "topLeftNative": [
+          1270,
+          1162
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 638.5,
+              "y": 601.5,
+              "width": 54,
+              "depth": 9
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": []
+        },
+        "layer": "floor-prop",
+        "file": "art/incoming/prop_town_flower_bed.png",
+        "sha256": "182a6193c43d3092bb33f7fd74ed53d8f7907781af4dc9696146ef0e7d87ab2c",
+        "nativeOrigin": [
+          60,
+          58
+        ],
+        "frontBaseNative": 58,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            60,
+            58
+          ],
+          "groundOrigin": [
+            60,
+            58
+          ],
+          "frontBaseRow": 58,
+          "lanterns": [],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 7,
+            "y": 41,
+            "width": 108,
+            "depth": 18,
+            "bottom": 59
+          }
+        }
+      },
+      {
+        "id": "flower_bed-139",
+        "key": "flower_bed",
+        "worldAnchor": [
+          1510,
+          570
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          60,
+          58
+        ],
+        "depthWorld": 570,
+        "topLeftNative": [
+          2960,
+          1082
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1483.5,
+              "y": 561.5,
+              "width": 54,
+              "depth": 9
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": []
+        },
+        "layer": "floor-prop",
+        "file": "art/incoming/prop_town_flower_bed.png",
+        "sha256": "182a6193c43d3092bb33f7fd74ed53d8f7907781af4dc9696146ef0e7d87ab2c",
+        "nativeOrigin": [
+          60,
+          58
+        ],
+        "frontBaseNative": 58,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            60,
+            58
+          ],
+          "groundOrigin": [
+            60,
+            58
+          ],
+          "frontBaseRow": 58,
+          "lanterns": [],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 7,
+            "y": 41,
+            "width": 108,
+            "depth": 18,
+            "bottom": 59
+          }
+        }
+      },
+      {
+        "id": "flower_bed-140",
+        "key": "flower_bed",
+        "worldAnchor": [
+          1740,
+          570
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          60,
+          58
+        ],
+        "depthWorld": 570,
+        "topLeftNative": [
+          3420,
+          1082
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1713.5,
+              "y": 561.5,
+              "width": 54,
+              "depth": 9
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": []
+        },
+        "layer": "floor-prop",
+        "file": "art/incoming/prop_town_flower_bed.png",
+        "sha256": "182a6193c43d3092bb33f7fd74ed53d8f7907781af4dc9696146ef0e7d87ab2c",
+        "nativeOrigin": [
+          60,
+          58
+        ],
+        "frontBaseNative": 58,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            60,
+            58
+          ],
+          "groundOrigin": [
+            60,
+            58
+          ],
+          "frontBaseRow": 58,
+          "lanterns": [],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 7,
+            "y": 41,
+            "width": 108,
+            "depth": 18,
+            "bottom": 59
+          }
+        }
+      },
+      {
+        "id": "flower_bed-141",
+        "key": "flower_bed",
+        "worldAnchor": [
+          1070,
+          1410
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          60,
+          58
+        ],
+        "depthWorld": 1410,
+        "topLeftNative": [
+          2080,
+          2762
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1043.5,
+              "y": 1401.5,
+              "width": 54,
+              "depth": 9
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": []
+        },
+        "layer": "floor-prop",
+        "file": "art/incoming/prop_town_flower_bed.png",
+        "sha256": "182a6193c43d3092bb33f7fd74ed53d8f7907781af4dc9696146ef0e7d87ab2c",
+        "nativeOrigin": [
+          60,
+          58
+        ],
+        "frontBaseNative": 58,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            60,
+            58
+          ],
+          "groundOrigin": [
+            60,
+            58
+          ],
+          "frontBaseRow": 58,
+          "lanterns": [],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 7,
+            "y": 41,
+            "width": 108,
+            "depth": 18,
+            "bottom": 59
+          }
+        }
+      },
+      {
+        "id": "herb_garden_bed-142",
+        "key": "herb_garden_bed",
+        "worldAnchor": [
+          675,
+          1110
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          60,
+          78
+        ],
+        "depthWorld": 1110,
+        "topLeftNative": [
+          1290,
+          2142
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 650,
+              "y": 1101,
+              "width": 51.5,
+              "depth": 9.5
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": []
+        },
+        "layer": "floor-prop",
+        "file": "art/incoming/prop_town_herb_garden_bed.png",
+        "sha256": "884085d8b7f45c41bb5ef851e37a33cf931e2a71290295af642c49f4c8a8dce6",
+        "nativeOrigin": [
+          60,
+          78
+        ],
+        "frontBaseNative": 78,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            60,
+            78
+          ],
+          "groundOrigin": [
+            60,
+            78
+          ],
+          "frontBaseRow": 78,
+          "lanterns": [],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 10,
+            "y": 60,
+            "width": 103,
+            "depth": 19,
+            "bottom": 79
+          }
+        }
+      },
+      {
+        "id": "herb_garden_bed-143",
+        "key": "herb_garden_bed",
+        "worldAnchor": [
+          675,
+          1170
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          60,
+          78
+        ],
+        "depthWorld": 1170,
+        "topLeftNative": [
+          1290,
+          2262
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 650,
+              "y": 1161,
+              "width": 51.5,
+              "depth": 9.5
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": []
+        },
+        "layer": "floor-prop",
+        "file": "art/incoming/prop_town_herb_garden_bed.png",
+        "sha256": "884085d8b7f45c41bb5ef851e37a33cf931e2a71290295af642c49f4c8a8dce6",
+        "nativeOrigin": [
+          60,
+          78
+        ],
+        "frontBaseNative": 78,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            60,
+            78
+          ],
+          "groundOrigin": [
+            60,
+            78
+          ],
+          "frontBaseRow": 78,
+          "lanterns": [],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 10,
+            "y": 60,
+            "width": 103,
+            "depth": 19,
+            "bottom": 79
+          }
+        }
+      },
+      {
+        "id": "herb_garden_bed-144",
+        "key": "herb_garden_bed",
+        "worldAnchor": [
+          675,
+          1230
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          60,
+          78
+        ],
+        "depthWorld": 1230,
+        "topLeftNative": [
+          1290,
+          2382
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 650,
+              "y": 1221,
+              "width": 51.5,
+              "depth": 9.5
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": []
+        },
+        "layer": "floor-prop",
+        "file": "art/incoming/prop_town_herb_garden_bed.png",
+        "sha256": "884085d8b7f45c41bb5ef851e37a33cf931e2a71290295af642c49f4c8a8dce6",
+        "nativeOrigin": [
+          60,
+          78
+        ],
+        "frontBaseNative": 78,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            60,
+            78
+          ],
+          "groundOrigin": [
+            60,
+            78
+          ],
+          "frontBaseRow": 78,
+          "lanterns": [],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 10,
+            "y": 60,
+            "width": 103,
+            "depth": 19,
+            "bottom": 79
+          }
+        }
+      },
+      {
+        "id": "barrel_group-145",
+        "key": "barrel_group",
+        "worldAnchor": [
+          730,
+          890
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          56,
+          86
+        ],
+        "depthWorld": 890,
+        "topLeftNative": [
+          1404,
+          1694
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 711,
+              "y": 883,
+              "width": 39,
+              "depth": 7.5
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": []
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_barrel_group.png",
+        "sha256": "bc62034258c77f310e31a06e0b0ee020117e277b17b19327eae86d0271db24c7",
+        "nativeOrigin": [
+          56,
+          86
+        ],
+        "frontBaseNative": 86,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            56,
+            86
+          ],
+          "groundOrigin": [
+            56,
+            86
+          ],
+          "frontBaseRow": 86,
+          "lanterns": [],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 18,
+            "y": 72,
+            "width": 78,
+            "depth": 15,
+            "bottom": 87
+          }
+        }
+      },
+      {
+        "id": "barrel_group-146",
+        "key": "barrel_group",
+        "worldAnchor": [
+          1740,
+          565
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          56,
+          86
+        ],
+        "depthWorld": 565,
+        "topLeftNative": [
+          3424,
+          1044
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1721,
+              "y": 558,
+              "width": 39,
+              "depth": 7.5
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": []
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_barrel_group.png",
+        "sha256": "bc62034258c77f310e31a06e0b0ee020117e277b17b19327eae86d0271db24c7",
+        "nativeOrigin": [
+          56,
+          86
+        ],
+        "frontBaseNative": 86,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            56,
+            86
+          ],
+          "groundOrigin": [
+            56,
+            86
+          ],
+          "frontBaseRow": 86,
+          "lanterns": [],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 18,
+            "y": 72,
+            "width": 78,
+            "depth": 15,
+            "bottom": 87
+          }
+        }
+      },
+      {
+        "id": "barrel_group-147",
+        "key": "barrel_group",
+        "worldAnchor": [
+          1450,
+          1405
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          56,
+          86
+        ],
+        "depthWorld": 1405,
+        "topLeftNative": [
+          2844,
+          2724
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1431,
+              "y": 1398,
+              "width": 39,
+              "depth": 7.5
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": []
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_barrel_group.png",
+        "sha256": "bc62034258c77f310e31a06e0b0ee020117e277b17b19327eae86d0271db24c7",
+        "nativeOrigin": [
+          56,
+          86
+        ],
+        "frontBaseNative": 86,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            56,
+            86
+          ],
+          "groundOrigin": [
+            56,
+            86
+          ],
+          "frontBaseRow": 86,
+          "lanterns": [],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 18,
+            "y": 72,
+            "width": 78,
+            "depth": 15,
+            "bottom": 87
+          }
+        }
+      },
+      {
+        "id": "crate_group-148",
+        "key": "crate_group",
+        "worldAnchor": [
+          750,
+          840
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          56,
+          86
+        ],
+        "depthWorld": 840,
+        "topLeftNative": [
+          1444,
+          1594
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 729.5,
+              "y": 832.5,
+              "width": 41.5,
+              "depth": 8
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": []
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_crate_group.png",
+        "sha256": "d48ead17cafc828632ab34823a78c42d8d00e58a135a1a429d60058812e42b7d",
+        "nativeOrigin": [
+          56,
+          86
+        ],
+        "frontBaseNative": 86,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            56,
+            86
+          ],
+          "groundOrigin": [
+            56,
+            86
+          ],
+          "frontBaseRow": 86,
+          "lanterns": [],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 15,
+            "y": 71,
+            "width": 83,
+            "depth": 16,
+            "bottom": 87
+          }
+        }
+      },
+      {
+        "id": "crate_group-149",
+        "key": "crate_group",
+        "worldAnchor": [
+          1860,
+          950
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          56,
+          86
+        ],
+        "depthWorld": 950,
+        "topLeftNative": [
+          3664,
+          1814
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1839.5,
+              "y": 942.5,
+              "width": 41.5,
+              "depth": 8
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": []
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_crate_group.png",
+        "sha256": "d48ead17cafc828632ab34823a78c42d8d00e58a135a1a429d60058812e42b7d",
+        "nativeOrigin": [
+          56,
+          86
+        ],
+        "frontBaseNative": 86,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            56,
+            86
+          ],
+          "groundOrigin": [
+            56,
+            86
+          ],
+          "frontBaseRow": 86,
+          "lanterns": [],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 15,
+            "y": 71,
+            "width": 83,
+            "depth": 16,
+            "bottom": 87
+          }
+        }
+      },
+      {
+        "id": "crate_group-150",
+        "key": "crate_group",
+        "worldAnchor": [
+          1350,
+          2030
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          56,
+          86
+        ],
+        "depthWorld": 2030,
+        "topLeftNative": [
+          2644,
+          3974
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1329.5,
+              "y": 2022.5,
+              "width": 41.5,
+              "depth": 8
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": []
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_crate_group.png",
+        "sha256": "d48ead17cafc828632ab34823a78c42d8d00e58a135a1a429d60058812e42b7d",
+        "nativeOrigin": [
+          56,
+          86
+        ],
+        "frontBaseNative": 86,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            56,
+            86
+          ],
+          "groundOrigin": [
+            56,
+            86
+          ],
+          "frontBaseRow": 86,
+          "lanterns": [],
+          "windowLights": [],
+          "blockingFootprint": {
+            "x": 15,
+            "y": 71,
+            "width": 83,
+            "depth": 16,
+            "bottom": 87
+          }
+        }
+      },
+      {
         "id": "rock_group-181",
         "key": "rock_group",
         "worldAnchor": [
@@ -15731,7 +17865,7 @@
         "layoutSource": "district cluster around approved pins; no concept pixel measurement"
       }
     ],
-    "missingInstanceCount": 59,
+    "missingInstanceCount": 30,
     "referenceOnly": [
       {
         "path": "docs/art-previews/n48-village-concept.png",
@@ -15783,7 +17917,7 @@
     "depthSort": "ascending inspected front-base with stable per-instance ties"
   },
   "limitations": [
-    "34/55 canonical assets delivered: missing props are omitted, never placeholders; this is not the finished town.",
+    "41/55 canonical assets delivered: missing props are omitted, never placeholders; this is not the finished town.",
     "No runtime playtest, walk/collision test, NPC conversion or N50 art approval claimed.",
     "Bridge is a single canonical sprite: hero stands on the market apron. Front-rail traversal requires runtime occlusion logic or inspected masks.",
     "No smoke/lantern glow invented. Door/chimney/light positions are preserved as metadata for Claude; no game systems modified.",
