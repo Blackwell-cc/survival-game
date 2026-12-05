@@ -15,6 +15,7 @@ for a in m['assets']:
   f=raw.crop((i*c,0,(i+1)*c,c));b=f.getbbox();h=hashlib.sha256(f.tobytes()).hexdigest();assert h==fm['rgbaSha256'] and list(b)==fm['bounds'];assert min(b[:2])>=2 and max(b[2:])<=c-2;hs.append(h)
  assert len(set(hs))==a['frameCount'];pixels+=raw.width*raw.height
  assert hashlib.sha256((ROOT/a['provenance']['sourcePath']).read_bytes()).hexdigest()==a['provenance']['sourceSha256']
+ if 'referenceImage' in a['provenance']:assert hashlib.sha256((ROOT/a['provenance']['referenceImage']).read_bytes()).hexdigest()==a['provenance']['referenceSha256']
  a['validation']=dict(pipeline='COPY binary and full RGBA identical',uniqueFrames=len(set(hs)),visibleColors=len(rgb),alphaSteps=sorted(alpha),margin=2,hashesVerified=True)
  results.append(dict(file=a['file'],sha256=a['sha256'],**a['validation']))
 g=Image.open(ROOT/m['preview']['gif']);assert g.size==(960,540) and g.n_frames==m['preview']['frames'];dur=[]

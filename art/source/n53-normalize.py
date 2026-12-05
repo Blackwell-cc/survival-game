@@ -34,6 +34,10 @@ for spec in plan['assets']:
     gold=r>=180 and r>g+5 and g>b+10
     if not hot and not gold:
      a=min(a,64 if r>=200 and max(r,g,b)-min(r,g,b)<=70 else 192 if r<150 and g<200 else 128)
+   if spec['element']=='ice' and a:
+    hot=min(r,g,b)>=235 and a>=192
+    gold=r>=180 and r>g+5 and g>b+10
+    if not hot and not gold:a=min(a,128 if r>=160 else 192)
    px.append((r,g,b,a) if a else (0,0,0,0))
   f.putdata(px);sheet.alpha_composite(f,(i*cell+(cell-size[0])//2,(cell-size[1])//2))
  pixels=[p[:3] for p in sheet.get_flattened_data() if p[3]];swatch=Image.new('RGB',(len(pixels),1));swatch.putdata(pixels)
@@ -50,7 +54,10 @@ for spec in plan['assets']:
  normalization='Common crop, BOX resample, shared64RGB palette and alpha snapped0/64/128/192/255. No VFX body geometry drawn.'
  if spec['element']=='arcane':normalization+=' Arcane noncore graded violet, green12-70, opacity capped192; small white/gold highlights retained.'
  if spec['element']=='arcane-ice':normalization+=' Clear glass body opacity capped64/128/192 by source colour; pure white/gold rim alpha retained. No new masks drawn.'
+ if spec['element']=='ice':normalization+=' Clear ice body opacity capped128/192; white/gold facet highlights retained.'
  assets.append(dict(file=spec['file'],path=str(path.relative_to(ROOT)).replace('\\','/'),grid=sheet.size,size=sheet.size,cell=cell,frameCount=count,frames=meta,colors=colors,alphaSteps=alpha,kind=spec['kind'],element=spec['element'],scale=1,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),provenance=dict(sourcePath=spec['source'],sourceSha256=hashlib.sha256(source.read_bytes()).hexdigest(),prompt=spec['prompt'],layout=spec['layout'],commonCrop=union,fitBox=spec['fit'],normalization=normalization)))
+ for key in ['editPrompt','referenceImage','referenceSha256','discardedDraft']:
+  if key in spec:assets[-1]['provenance'][key]=spec[key]
 (PREVIEW/(prefix+'-manifest.json')).write_text(json.dumps(dict(task='N53',skill=skill,assets=assets),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 grass=Image.open(ROOT/'public/assets/tile_grass_a.png').convert('RGBA')
 W=max(a['cell']*a['frameCount']*2 for a in assets)+160;H=sum(a['cell']*4+56 for a in assets)
