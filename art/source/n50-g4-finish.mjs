@@ -74,7 +74,7 @@ function localOutline(p,pal,key){
 }
 function transformPoint(v,t){return [Math.round((v[0]-t.crop[0])*t.factor+t.offset[0]),Math.round((v[1]-t.crop[1])*t.factor+t.offset[1])];}
 function convertAnchors(value,t){
- if(Array.isArray(value)){if(value.length===2&&value.every(Number.isFinite))return transformPoint(value,t);return value.map(v=>convertAnchors(v,t));}
+ if(Array.isArray(value)){if(value.length===2&&value.every(Number.isFinite))return transformPoint(value,t);if(value.length===4&&value.every(Number.isFinite))return [...transformPoint(value.slice(0,2),t),...transformPoint(value.slice(2),t)];return value.map(v=>convertAnchors(v,t));}
  return value;
 }
 function finish(key){
@@ -105,6 +105,9 @@ function finish(key){
  anchors.blockingFootprint=key==='bridge'?null:{x:bodyBounds[0]+Math.round((bodyBounds[2]-bodyBounds[0])*.10),y:H-1-depth,width:Math.round((bodyBounds[2]-bodyBounds[0])*.80),depth,bottom:H-1};
  if(key==='house_blue')anchors.blockingFootprint={x:31,y:277,width:231,depth:42,bottom:319};
  if(key==='house_green'){anchors.blockingFootprint={x:20,y:247,width:163,depth:32,bottom:279};anchors.additionalBlockers=[{part:'laundry pole only; cloth is not a wall',x:235,y:260,width:9,depth:11}];}
+ if(key==='well')anchors.blockingFootprint={x:20,y:119,width:76,depth:20,bottom:139};
+ if(key==='windmill')anchors.blockingFootprint={x:64,y:435,width:180,depth:44,bottom:479};
+ if(key==='dock'){anchors.blockingFootprint=null;anchors.blockingFootprintNote='Deck is walkable; use mooring-post supports and separate boat bounds, not one filled rectangle across the deck.';anchors.postCollisions=anchors.mooringPoints.map(centre=>({shape:'circle',centre,radius:3}));anchors.boatPlacement={centre:anchors.boatCentre,bow:anchors.boatBow,bounds:anchors.boatBounds};}
  if(key==='bridge'){anchors.railCollisions=anchors.railCollisions.map(points=>({shape:'polyline',points,radius:3,blocksMovement:true}));anchors.blockingFootprintNote='No filled bridge-body rectangle. Use the two rail collision polygons only; walkableDeck stays open.';}
  const colors=new Set();let partial=0,black=0,bodyBlack=0;for(let i=0;i<out.rgba.length;i+=4){if(out.rgba[i+3]!==0&&out.rgba[i+3]!==255)partial++;if(out.rgba[i+3])colors.add('#'+Buffer.from(out.rgba.slice(i,i+3)).toString('hex'));if(out.rgba[i+3]&&out.rgba[i]===0&&out.rgba[i+1]===0&&out.rgba[i+2]===0)black++;if(body.rgba[i+3]&&body.rgba[i]===0&&body.rgba[i+1]===0&&body.rgba[i+2]===0)bodyBlack++;}
  assert.equal(partial,0);assert.equal(bodyBlack,0);assert(colors.size<=spec.colorLimit);assert.equal(bodyBounds[3],H-2);assert(black>0);
