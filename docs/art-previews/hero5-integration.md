@@ -18,3 +18,11 @@ The owner selected these exact five character designs and explicitly chose the l
 The current prototype has playable Warrior and Mage. New Archer/Assassin/Cleric artwork does not invent their combat stats or claim those classes are already selectable. The code lead can use the existing class design documents for that separate integration. Art and actual runtime tests must be reported separately.
 
 After integrating a completed class pack, check creation/selection portrait, hub idle/run, combat idle/run/attack/cast/hurt/death, facing flips, measured staff/sword/arrow emitters, visible gear decisions and actual Full HD height. Restart Vite if measured metadata is compiled at build time. Run typecheck/build and inspect real playback. Keep art on `codex/night-art`; do not force-push or touch main from an art worker.
+
+## Checked delivery
+
+All35 PNGs,160 authored animation poses and five showcases now have deputy raster/visual evidence in `hero5-deputy-qa.json` and `hero5-visual-review.json`. `hero5-runtime.json` contains all five measured192px rigs. This completes the requested art production; it does not substitute for the runtime checks above. The selected visual references and larger size were already specified by the owner, so there is no additional art-approval gate required to prepare integration.
+
+Assassin attack releases on frames2(primary) and3(secondary). Its cast frame2 charges both blade tips and releases on frame3 from the forward secondary blade. Mage has separate `staffGem` and `palm` emitters. Cleric retains blue gem centre/book point; the staff angle follows the gem/shaft axis rather than the off-axis decorative spike. Keep these roles when attaching skill effects.
+
+Eight old-name2/4/3/1-frame compatibility candidates can be reproduced with `compat.py` from the approved modern frames. They are only subsets, add no authored poses, and remain under `art/source/hero5/compat-candidates/` until the code lead has implemented the new0.5draw scale/origin/rig; they are not a second active character identity or an automatic return to the old frame rate.

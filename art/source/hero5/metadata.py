@@ -56,12 +56,18 @@ for cls in classes:
             if not isinstance(brim,(int,float)) or not 0<=brim<192:err('BRIM_ROW_MISSING',index)
             for label,v in [('offhand',offhand),('weaponTip',tip),('emitter',emitter)]:
                 if v is not None and not inside(v):err(label.upper()+'_BOUNDS',index)
-            if grip is not None and inside(grip) and inside(tip):
+            for ep in fr.get('emitters',[]):
+                if not inside(ep.get('point')):err('EMITTER_ARRAY_BOUNDS',index)
+                elif ep.get('onOpaquePixel') is True and alpha.getpixel(tuple(map(round,ep['point'])))!=255:err('EMITTER_ARRAY_NOT_OPAQUE',index)
+            for cp in fr.get('chargePoints',[]):
+                if not inside(cp):err('CHARGE_POINT_BOUNDS',index)
+            axis_point=fr.get('weaponAxisPoint') or (fr.get('gemLightCenter') if cls in ['cleric','mage'] else None) or tip
+            if grip is not None and inside(grip) and inside(axis_point):
                 if not isinstance(ang,(int,float)):err('ANGLE_MISSING',index)
-                elif abs((ang-angle(grip,tip)+180)%360-180)>4:err('ANGLE_NOT_ZERO_UP_CLOCKWISE',index)
+                elif abs((ang-angle(grip,axis_point)+180)%360-180)>4:err('ANGLE_NOT_ZERO_UP_CLOCKWISE',index)
             release=bool(fr.get('release') or fr.get('isRelease') or index in e.get('releaseFrames',[]))
-            n={'index':index,'durationMs':fr.get('durationMs',round(1000/policy['fps'])),'groundPivot':[96,168],'bodyBounds':bbox,'headBoundsIncludingHat':head,'brim':brim,'grip':grip,'fist':fist,'offhand':offhand,'weaponTip':tip,'emitter':emitter,'weaponAngleDegrees':ang,'release':release}
-            for k in ['arrowReleasePoint','bowGrip','secondaryGrip','secondaryFist','offhandFist','weaponTips','gripReason','pointsReview','landmarksStatus']:
+            n={'index':index,'durationMs':fr.get('durationMs',round(1000/policy['fps'])),'groundPivot':[96,168],'bodyBounds':bbox,'headBoundsIncludingHat':head,'brim':brim,'grip':grip,'fist':fist,'offhand':offhand,'weaponTip':tip,'weaponAxisPoint':axis_point,'emitter':emitter,'weaponAngleDegrees':ang,'release':release}
+            for k in ['arrowReleasePoint','bowGrip','secondaryGrip','secondaryFist','offhandFist','secondaryWeaponTip','weaponTips','chargePoints','activeBlade','emitterHand','gemLightCenter','gemCentre','emitters','emitterOnOpaquePixel','bookPoint','weaponTipRole','emitterRole','gripReason','pointsReview','landmarksStatus']:
                 if k in fr:n[k]=fr[k]
             normalized.append(n)
             x=index*192;y=row*216+24;bg=Image.new('RGBA',(192,192),(38,53,55,255));bg.alpha_composite(native);canvas.paste(bg.convert('RGB'),(x,y))
@@ -76,8 +82,8 @@ for cls in classes:
         out['states'][state]={'file':e['file'],'sha256':sha(raw),'cell':[192,192],'frames':normalized,'fps':policy['fps'],'loop':policy['loop'],'holdLast':policy.get('holdLast',False),'releaseFrames':release_frames,'sourceMetadataFieldsPreserved':True}
     overlay=root/a.overlays/f'{cls}-anchors.png';overlay.parent.mkdir(parents=True,exist_ok=True);canvas.save(overlay);out['diagnosticOverlay']=str(overlay.relative_to(root)).replace('\\','/')
 result['metadataPass']=not result['errors'];result['checkedClasses']=classes;result['allFiveClassesPresent']=len(classes)==5 and all(len(c['states'])==6 for c in result['classes'].values())
-result['notAssessed']=['Visual identity/motion continuity','Equipment/appearance layer compatibility','Runtime integration/playtest']
-dest=root/a.out;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+result['notAssessed']=['Visual identity/motion continuity','Semantic feature identity and active-hand/emission choice','Equipment/appearance layer compatibility','Runtime integration/playtest']
+dest=root/a.out;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n')
 counts={}
 for e in result['errors']:counts[e['code']]=counts.get(e['code'],0)+1
 print(json.dumps({'classes':classes,'metadataPass':result['metadataPass'],'errorCounts':counts,'manifest':str(dest)},ensure_ascii=False))

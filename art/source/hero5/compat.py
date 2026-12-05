@@ -17,4 +17,4 @@ for cls in ['warrior','mage']:
         target=out/f'hero_{cls}_default_{state}_{suffix}.png';result.save(target)
         assets.append({'candidate':str(target.relative_to(root)).replace('\\','/'),'intendedCanonical':'art/incoming/'+target.name,'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'derivedFrom':'art/incoming/'+name,'sourceSha256':digest,'sourceFrameIndices':indices,'cell':192,'drawScale':.5,'groundPivot':[96,168],'newArtPosesAdded':0})
 manifest={'task':'HERO5','status':'checked-name-compatibility candidates, not selected or activated','reason':'Current renderer needs new0.5draw scale and measured192rig first;64/cell would violate the selected larger size.','assets':assets,'warning':'Use modern4/8/6/6/2/6 sheets when code support is ready. These aliases are a bridge only, not extra authored animation.'}
-(out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf8');print(json.dumps({'candidates':len(assets),'path':str(out),'activated':False}))
+(out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf8',newline='\n');print(json.dumps({'candidates':len(assets),'path':str(out),'activated':False}))

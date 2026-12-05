@@ -97,7 +97,7 @@ report = {'task': 'HERO5', 'validatorVersion': 1, 'reviewer': 'Codex deputy inde
                           'Runtime integration', 'Owner approval of delivered animation']}
 out = root / a.out
 out.parent.mkdir(parents=True, exist_ok=True)
-out.write_text(json.dumps(report, indent=2, ensure_ascii=False)+'\n', encoding='utf8')
+out.write_text(json.dumps(report, indent=2, ensure_ascii=False)+'\n', encoding='utf8', newline='\n')
 print(json.dumps({'checked': report['checked'], 'passed': report['passed'], 'classPalette': union,
                   'failures': [{'file': r['file'], 'errors': r['errors']} for r in reports if r['errors']],
                   'report': str(out)}, ensure_ascii=False))
