@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 695,
+  "totalSelectedFiles": 700,
   "tasks": [
     {
       "id": "X3",
@@ -637,7 +637,7 @@
     },
     {
       "id": "N49",
-      "title": "พื้นเมือง HD 35 PNG — MAP-TEXเปลี่ยนพื้นหลัก6แล้ว; ขอบทาง/ผังแมพใหม่กำลังทำ",
+      "title": "พื้นเมือง HD35PNG — MAP-TEXปรับพื้น/รอยต่อ12แล้ว; รอประกอบแมพใหม่",
       "phase": 2,
       "count": 35,
       "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
@@ -713,6 +713,20 @@
       "notes": "docs/art-previews/map-tex-kit.md",
       "usageCounts": {
         "ready-to-integrate": 4
+      }
+    },
+    {
+      "id": "MAP-POI",
+      "title": "ประตูผ่านโซนและหลักนำทาง — 5 PNG (น้ำพุ/บอร์ด3ไฟล์แทนใน N50)",
+      "phase": 2,
+      "count": 5,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "06f743de3869c4543c72115bf4f5d2c61193ca58",
+      "preview": "docs/art-previews/map-poi-gate-native-atlas.png",
+      "animation": "docs/art-previews/map-poi-gate-staged-compact.gif",
+      "notes": "docs/art-previews/map-poi-kit.md",
+      "usageCounts": {
+        "ready-to-integrate": 5
       }
     }
   ],
@@ -18523,7 +18537,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "MAP-TEXพื้นใหม่ตามคำสั่งเจ้าของ6ธค: Headตรวจnative/ต่อขอบ/เทียบHERO5ผ่านแล้ว รอClaudeแปลงรุ่นนี้ ไม่สืบคำว่าconvertedจากN49รุ่นเก่า",
-        "notes": "6variants same filenames/native128×128×4. New source/preview: docs/art-previews/map-tex-kit.json, map-tex-native.png. Old35 report applies unchanged29; road/grass overlay compatibility comes in MAP-TEX G3. No new owner layout approval or runtime proof."
+        "notes": "2026-12-06 MAP refresh revision (MAP-TEX G1, art/prompts/59-map-texture-and-landmarks.md, owner-ordered map refresh). The N48 owner pass (2026-12-05 19:49) covered the earlier N49 version, which stays in git history. 6variants same filenames/native128×128×4. New source/preview: docs/art-previews/map-tex-kit.json, map-tex-native.png. Old35 report applies unchanged29; road/grass overlay compatibility comes in MAP-TEX G3. No new owner layout approval or runtime proof."
       }
     },
     {
@@ -18761,7 +18775,7 @@
     {
       "task": "N49",
       "file": "art/incoming/tile_town_road_stamp_a.png",
-      "sha256": "ad42bb201b3a961ad16411a834c1bbed40c0fda49537708445b0a63018cdbc46",
+      "sha256": "a904f98deeced720b505ae37d193e5373c5179d18ad76cd45bdae7e08fff3410",
       "sourceSize": [
         512,
         512
@@ -18783,14 +18797,14 @@
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets ครบ 35 ไฟล์ ขนาดตรง prompt (น้ำ water_3f เป็นแผ่น 3 เฟรม ช่อง 128) · รอบแก้หินปู หินอุ่น ดิน ทราย 9 ชิ้นผ่านการตรวจของแชตหลัก (5599504) · ยังไม่ใส่ในหมู่บ้าน แชตหลักจะต่อพร้อมผังหมู่บ้านใหม่ (N48)",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 02dc9df, ef53ada, 5ca4b36, a96e9bd (9 revisions), 9a13099, d535923 (cracks, pebbles, shadows, banks) and 5a1a9a1 (native 384x128 water sheet). Codex head review: n49-town-ground-gameview.png, -compare.png, -atlas.png."
+        "description": "MAP-TEX-G3รอยต่อ/ปื้นหญ้ารุ่นใหม่เข้ากับ6base Headตรวจแล้ว รอClaudeแปลงและใช้ตามmanifestปัจจุบัน",
+        "notes": "2026-12-06 MAP refresh revision (MAP-TEX G3, art/prompts/59-map-texture-and-landmarks.md, owner-ordered map refresh; Claude review 2026-12-06, 252d31a: pass, exact size, clean edges, blends with the new grass and cobble). The N48 owner pass (2026-12-05 19:49) covered the earlier N49 version, which stays in git history. Same native sizes and names, 32RGB/binaryalpha, source/preview docs/art-previews/map-tex-kit.json. Removes mismatched pale grass/stone grain. No new runtime or owner map-layout approval inferred."
       }
     },
     {
       "task": "N49",
       "file": "art/incoming/tile_town_road_stamp_b.png",
-      "sha256": "297467fc62df75379e77ddf2d7ceae528a5373dd19a570b6b851c7305840f709",
+      "sha256": "4d57733ed836a46d95a0a15a1b50c9b50d7e3ac94ede81988c1d748a33037e8d",
       "sourceSize": [
         512,
         512
@@ -18812,14 +18826,14 @@
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets ครบ 35 ไฟล์ ขนาดตรง prompt (น้ำ water_3f เป็นแผ่น 3 เฟรม ช่อง 128) · รอบแก้หินปู หินอุ่น ดิน ทราย 9 ชิ้นผ่านการตรวจของแชตหลัก (5599504) · ยังไม่ใส่ในหมู่บ้าน แชตหลักจะต่อพร้อมผังหมู่บ้านใหม่ (N48)",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 02dc9df, ef53ada, 5ca4b36, a96e9bd (9 revisions), 9a13099, d535923 (cracks, pebbles, shadows, banks) and 5a1a9a1 (native 384x128 water sheet). Codex head review: n49-town-ground-gameview.png, -compare.png, -atlas.png."
+        "description": "MAP-TEX-G3รอยต่อ/ปื้นหญ้ารุ่นใหม่เข้ากับ6base Headตรวจแล้ว รอClaudeแปลงและใช้ตามmanifestปัจจุบัน",
+        "notes": "2026-12-06 MAP refresh revision (MAP-TEX G3, art/prompts/59-map-texture-and-landmarks.md, owner-ordered map refresh; Claude review 2026-12-06, 252d31a: pass, exact size, clean edges, blends with the new grass and cobble). The N48 owner pass (2026-12-05 19:49) covered the earlier N49 version, which stays in git history. Same native sizes and names, 32RGB/binaryalpha, source/preview docs/art-previews/map-tex-kit.json. Removes mismatched pale grass/stone grain. No new runtime or owner map-layout approval inferred."
       }
     },
     {
       "task": "N49",
       "file": "art/incoming/tile_town_road_stamp_c.png",
-      "sha256": "8a7d2854dfd8ca92995c7b11165b71844e9aea61b0d2658d0040daf57c8ce897",
+      "sha256": "65fd0bef8c90d924f897a07ca06319ae2125bad5aa6565b732506410720dbd40",
       "sourceSize": [
         512,
         512
@@ -18841,8 +18855,8 @@
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets ครบ 35 ไฟล์ ขนาดตรง prompt (น้ำ water_3f เป็นแผ่น 3 เฟรม ช่อง 128) · รอบแก้หินปู หินอุ่น ดิน ทราย 9 ชิ้นผ่านการตรวจของแชตหลัก (5599504) · ยังไม่ใส่ในหมู่บ้าน แชตหลักจะต่อพร้อมผังหมู่บ้านใหม่ (N48)",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 02dc9df, ef53ada, 5ca4b36, a96e9bd (9 revisions), 9a13099, d535923 (cracks, pebbles, shadows, banks) and 5a1a9a1 (native 384x128 water sheet). Codex head review: n49-town-ground-gameview.png, -compare.png, -atlas.png."
+        "description": "MAP-TEX-G3รอยต่อ/ปื้นหญ้ารุ่นใหม่เข้ากับ6base Headตรวจแล้ว รอClaudeแปลงและใช้ตามmanifestปัจจุบัน",
+        "notes": "2026-12-06 MAP refresh revision (MAP-TEX G3, art/prompts/59-map-texture-and-landmarks.md, owner-ordered map refresh; Claude review 2026-12-06, 252d31a: pass, exact size, clean edges, blends with the new grass and cobble). The N48 owner pass (2026-12-05 19:49) covered the earlier N49 version, which stays in git history. Same native sizes and names, 32RGB/binaryalpha, source/preview docs/art-previews/map-tex-kit.json. Removes mismatched pale grass/stone grain. No new runtime or owner map-layout approval inferred."
       }
     },
     {
@@ -18906,7 +18920,7 @@
     {
       "task": "N49",
       "file": "art/incoming/tile_town_patch_grass_over_a.png",
-      "sha256": "6ed0b492f4599c0a3a4bcc792d815bc32aac570ee9a2d944a32e57bb2bab76d1",
+      "sha256": "e4ea246c5240d8f19225887d36af453c83b4bd6dabf8be7bd7feb86f53614ff8",
       "sourceSize": [
         768,
         768
@@ -18928,14 +18942,14 @@
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets ครบ 35 ไฟล์ ขนาดตรง prompt (น้ำ water_3f เป็นแผ่น 3 เฟรม ช่อง 128) · รอบแก้หินปู หินอุ่น ดิน ทราย 9 ชิ้นผ่านการตรวจของแชตหลัก (5599504) · ยังไม่ใส่ในหมู่บ้าน แชตหลักจะต่อพร้อมผังหมู่บ้านใหม่ (N48)",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 02dc9df, ef53ada, 5ca4b36, a96e9bd (9 revisions), 9a13099, d535923 (cracks, pebbles, shadows, banks) and 5a1a9a1 (native 384x128 water sheet). Codex head review: n49-town-ground-gameview.png, -compare.png, -atlas.png."
+        "description": "MAP-TEX-G3รอยต่อ/ปื้นหญ้ารุ่นใหม่เข้ากับ6base Headตรวจแล้ว รอClaudeแปลงและใช้ตามmanifestปัจจุบัน",
+        "notes": "2026-12-06 MAP refresh revision (MAP-TEX G3, art/prompts/59-map-texture-and-landmarks.md, owner-ordered map refresh; Claude review 2026-12-06, 252d31a: pass, exact size, clean edges, blends with the new grass and cobble). The N48 owner pass (2026-12-05 19:49) covered the earlier N49 version, which stays in git history. Same native sizes and names, 32RGB/binaryalpha, source/preview docs/art-previews/map-tex-kit.json. Removes mismatched pale grass/stone grain. No new runtime or owner map-layout approval inferred."
       }
     },
     {
       "task": "N49",
       "file": "art/incoming/tile_town_patch_grass_over_b.png",
-      "sha256": "76134c06900bdeedbc2389353a6c0ea63fa6b48a2fe29d050d4d183f2a70efc6",
+      "sha256": "393dd89c6e922db887044d179f6264cc51f2f96e5b6961043cd61ccacb4064e3",
       "sourceSize": [
         768,
         768
@@ -18957,8 +18971,8 @@
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets ครบ 35 ไฟล์ ขนาดตรง prompt (น้ำ water_3f เป็นแผ่น 3 เฟรม ช่อง 128) · รอบแก้หินปู หินอุ่น ดิน ทราย 9 ชิ้นผ่านการตรวจของแชตหลัก (5599504) · ยังไม่ใส่ในหมู่บ้าน แชตหลักจะต่อพร้อมผังหมู่บ้านใหม่ (N48)",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 02dc9df, ef53ada, 5ca4b36, a96e9bd (9 revisions), 9a13099, d535923 (cracks, pebbles, shadows, banks) and 5a1a9a1 (native 384x128 water sheet). Codex head review: n49-town-ground-gameview.png, -compare.png, -atlas.png."
+        "description": "MAP-TEX-G3รอยต่อ/ปื้นหญ้ารุ่นใหม่เข้ากับ6base Headตรวจแล้ว รอClaudeแปลงและใช้ตามmanifestปัจจุบัน",
+        "notes": "2026-12-06 MAP refresh revision (MAP-TEX G3, art/prompts/59-map-texture-and-landmarks.md, owner-ordered map refresh; Claude review 2026-12-06, 252d31a: pass, exact size, clean edges, blends with the new grass and cobble). The N48 owner pass (2026-12-05 19:49) covered the earlier N49 version, which stays in git history. Same native sizes and names, 32RGB/binaryalpha, source/preview docs/art-previews/map-tex-kit.json. Removes mismatched pale grass/stone grain. No new runtime or owner map-layout approval inferred."
       }
     },
     {
@@ -19022,7 +19036,7 @@
     {
       "task": "N49",
       "file": "art/incoming/tile_town_patch_shade.png",
-      "sha256": "afb6a419b7e74d0b0496f5b11086185b980f50e7960762a45e4596f6882745d7",
+      "sha256": "a7221dd6952c82b81de077fb9ffab84da38396c6dfcc376920282003d0fa624e",
       "sourceSize": [
         768,
         768
@@ -19044,8 +19058,8 @@
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets ครบ 35 ไฟล์ ขนาดตรง prompt (น้ำ water_3f เป็นแผ่น 3 เฟรม ช่อง 128) · รอบแก้หินปู หินอุ่น ดิน ทราย 9 ชิ้นผ่านการตรวจของแชตหลัก (5599504) · ยังไม่ใส่ในหมู่บ้าน แชตหลักจะต่อพร้อมผังหมู่บ้านใหม่ (N48)",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 02dc9df, ef53ada, 5ca4b36, a96e9bd (9 revisions), 9a13099, d535923 (cracks, pebbles, shadows, banks) and 5a1a9a1 (native 384x128 water sheet). Codex head review: n49-town-ground-gameview.png, -compare.png, -atlas.png."
+        "description": "MAP-TEX-G3รอยต่อ/ปื้นหญ้ารุ่นใหม่เข้ากับ6base Headตรวจแล้ว รอClaudeแปลงและใช้ตามmanifestปัจจุบัน",
+        "notes": "2026-12-06 MAP refresh revision (MAP-TEX G3, art/prompts/59-map-texture-and-landmarks.md, owner-ordered map refresh; Claude review 2026-12-06, 252d31a: pass, exact size, clean edges, blends with the new grass and cobble). The N48 owner pass (2026-12-05 19:49) covered the earlier N49 version, which stays in git history. Same native sizes and names, 32RGB/binaryalpha, source/preview docs/art-previews/map-tex-kit.json. Removes mismatched pale grass/stone grain. No new runtime or owner map-layout approval inferred."
       }
     },
     {
@@ -22510,8 +22524,8 @@
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. No claim that owner or Claude has reviewed these new pieces."
+        "description": "วาร์ปออก — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
+        "notes": "Claude review 2026-12-06 (blink): pass. 12 unique frames, 128 cells, clean edges. Violet: draw NORMAL over grass (ADD on grass goes pale lilac). Checked NORMAL on grass myself (Codex proof shows only ADD): colour holds; the thin tails read slightly grey-violet, acceptable at game scale."
       }
     },
     {
@@ -22534,8 +22548,8 @@
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. No claim that owner or Claude has reviewed these new pieces."
+        "description": "วาร์ปเข้า — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
+        "notes": "Claude review 2026-12-06 (blink): pass. 12 unique frames, 128 cells, clean edges. Violet: draw NORMAL over grass (ADD on grass goes pale lilac). Checked NORMAL on grass myself (Codex proof shows only ADD): colour holds; the thin tails read slightly grey-violet, acceptable at game scale."
       }
     },
     {
@@ -22558,8 +22572,8 @@
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. No claim that owner or Claude has reviewed these new pieces."
+        "description": "เงาน้ำแข็งร่างเต็ม — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
+        "notes": "Claude review 2026-12-06 (blink): pass. 12 unique frames, 128 cells, clean edges. Ice Mage afterimage shattering into shards; NORMAL on grass and dark reads clearly. Silhouette follows the HERO5 Mage identity."
       }
     },
     {
@@ -22648,6 +22662,122 @@
         "status": "ready-to-integrate",
         "description": "Headตรวจภาพและconverterทุกไฟล์แล้ว รอClaudeนำเข้าตามMAPmanifest แยกจาก6tile replacementsในN49",
         "notes": "Claude review 2026-12-06 (MAP-TEX G2, 4b562cf): pass. Exact native grids (patches 192 x4, ruined wall 320x240 x3, pillar 160x240 x3), clean 2 px edges, readable over grass, cobble and dark. Created/selected and published only; not integrated in game code. Original AI-authored body textures; sourceRGBA/grid/alpha/palette/ground origins/shadow/footprints reviewed. No runtime/layout approval claimed."
+      }
+    },
+    {
+      "task": "MAP-POI",
+      "file": "art/incoming/prop_env_wave_gate.png",
+      "sha256": "330a56052114c3a7b7b782353e545f7c2d7d9ef9ba38d1960716a27e4c717048",
+      "sourceSize": [
+        1152,
+        960
+      ],
+      "nativeGrid": [
+        384,
+        320
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 3,
+      "runtimeTarget": "public/assets/prop_env_wave_gate.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Headตรวจภาพ/converterครบ5แล้ว รอClaudeนำเข้าตามanchorsใหม่ แยกจากownerapprovalผัง",
+        "notes": "MAP-POI total8 complete: new5 here; replacement board/fountain/water3 in N50. Native props384x320/128x192 exact3; FX256x8/256x12/128x8 COPY, per-frame worldSize=cell*0.5. Passage208x183 alpha0 with two pier colliders; centre never blocking. Ground FX under actors; waystone glint above stone body/below actors, sun[67,59]. Compact3.3MB art staging, not runtime. Source/preview SHA-bound head QA; art/created/selected distinct from owner layout approval and integration."
+      }
+    },
+    {
+      "task": "MAP-POI",
+      "file": "art/incoming/prop_env_waystone.png",
+      "sha256": "781313aa728db1c5f23b42f28466266591a467900dd85bfa470bd17c19287a78",
+      "sourceSize": [
+        384,
+        576
+      ],
+      "nativeGrid": [
+        128,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 3,
+      "runtimeTarget": "public/assets/prop_env_waystone.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Headตรวจภาพ/converterครบ5แล้ว รอClaudeนำเข้าตามanchorsใหม่ แยกจากownerapprovalผัง",
+        "notes": "MAP-POI total8 complete: new5 here; replacement board/fountain/water3 in N50. Native props384x320/128x192 exact3; FX256x8/256x12/128x8 COPY, per-frame worldSize=cell*0.5. Passage208x183 alpha0 with two pier colliders; centre never blocking. Ground FX under actors; waystone glint above stone body/below actors, sun[67,59]. Compact3.3MB art staging, not runtime. Source/preview SHA-bound head QA; art/created/selected distinct from owner layout approval and integration."
+      }
+    },
+    {
+      "task": "MAP-POI",
+      "file": "art/incoming/fx_env_wave_gate_idle_8f.png",
+      "sha256": "b053fa89972e8accf2c390c59cecbdbab6dd5ffc61b67d65bd9b865af02e64f2",
+      "sourceSize": [
+        2048,
+        256
+      ],
+      "nativeGrid": [
+        2048,
+        256
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 256,
+      "frames": 8,
+      "runtimeTarget": "public/assets/fx_env_wave_gate_idle_8f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Headตรวจภาพ/converterครบ5แล้ว รอClaudeนำเข้าตามanchorsใหม่ แยกจากownerapprovalผัง",
+        "notes": "MAP-POI total8 complete: new5 here; replacement board/fountain/water3 in N50. Native props384x320/128x192 exact3; FX256x8/256x12/128x8 COPY, per-frame worldSize=cell*0.5. Passage208x183 alpha0 with two pier colliders; centre never blocking. Ground FX under actors; waystone glint above stone body/below actors, sun[67,59]. Compact3.3MB art staging, not runtime. Source/preview SHA-bound head QA; art/created/selected distinct from owner layout approval and integration."
+      }
+    },
+    {
+      "task": "MAP-POI",
+      "file": "art/incoming/fx_env_wave_gate_open_12f.png",
+      "sha256": "6e9ae37c679aa79224b1e37649e6399a6c9464722d799147e72e8248d5d6e93c",
+      "sourceSize": [
+        3072,
+        256
+      ],
+      "nativeGrid": [
+        3072,
+        256
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 256,
+      "frames": 12,
+      "runtimeTarget": "public/assets/fx_env_wave_gate_open_12f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Headตรวจภาพ/converterครบ5แล้ว รอClaudeนำเข้าตามanchorsใหม่ แยกจากownerapprovalผัง",
+        "notes": "MAP-POI total8 complete: new5 here; replacement board/fountain/water3 in N50. Native props384x320/128x192 exact3; FX256x8/256x12/128x8 COPY, per-frame worldSize=cell*0.5. Passage208x183 alpha0 with two pier colliders; centre never blocking. Ground FX under actors; waystone glint above stone body/below actors, sun[67,59]. Compact3.3MB art staging, not runtime. Source/preview SHA-bound head QA; art/created/selected distinct from owner layout approval and integration."
+      }
+    },
+    {
+      "task": "MAP-POI",
+      "file": "art/incoming/fx_env_waystone_8f.png",
+      "sha256": "63707d6dc18cd51d9772bc09e3985cc033c52e59a776521ce55263f9f988d06b",
+      "sourceSize": [
+        1024,
+        128
+      ],
+      "nativeGrid": [
+        1024,
+        128
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 128,
+      "frames": 8,
+      "runtimeTarget": "public/assets/fx_env_waystone_8f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Headตรวจภาพ/converterครบ5แล้ว รอClaudeนำเข้าตามanchorsใหม่ แยกจากownerapprovalผัง",
+        "notes": "MAP-POI total8 complete: new5 here; replacement board/fountain/water3 in N50. Native props384x320/128x192 exact3; FX256x8/256x12/128x8 COPY, per-frame worldSize=cell*0.5. Passage208x183 alpha0 with two pier colliders; centre never blocking. Ground FX under actors; waystone glint above stone body/below actors, sun[67,59]. Compact3.3MB art staging, not runtime. Source/preview SHA-bound head QA; art/created/selected distinct from owner layout approval and integration."
       }
     }
   ]

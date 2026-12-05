@@ -653,30 +653,59 @@
       ],
       "scale": 4,
       "palette": [
-        "#a09280",
-        "#978978",
-        "#827663",
-        "#8d806d",
-        "#a99b89",
-        "#b1a391",
-        "#baac9b",
-        "#88965a",
-        "#c2b5a4",
-        "#756b5b"
+        "#726b6a",
+        "#766f6d",
+        "#7a716e",
+        "#7c7370",
+        "#7f7671",
+        "#827772",
+        "#857a74",
+        "#867c76",
+        "#897d76",
+        "#8c8076",
+        "#8c817b",
+        "#8f8177",
+        "#8f827b",
+        "#90847c",
+        "#918379",
+        "#93857a",
+        "#93867c",
+        "#94877d",
+        "#958980",
+        "#988b80",
+        "#99897c",
+        "#9b8c7e",
+        "#9b8e82",
+        "#9d8e80",
+        "#a08f7f",
+        "#a09284",
+        "#a49382",
+        "#a79684",
+        "#ac9985"
       ],
       "transparent": true,
-      "prompt": "Use-case stylized-concept. Original hand-painted crisp PIXEL ART ground STAMP for UP Class Online fantasy village. Directly TOP DOWN orthographic flat 2D; no perspective, scene, props, labels or text. Genuine TRANSPARENT background. Warm sunrise quiet muted mid-value palette, low contrast for gameplay. Native HD 2 pixels per world pixel, restrained 20-28colours; hard pixel edges no antialiasing. Organic irregular round-ish ragged material fringe, NO enclosing outline, NO drop shadow, no sticker border. Material should naturally fade in torn stepped irregular little clusters of ITSELF into transparency; never a smooth geometric disc. Full object framed with small transparent margin. Keep spacious calm material masses, not noisy texture. Native128x128. Variant A: a ragged round road STAMP of closely fitted rounded mixed-size warm GREY-BEIGE cobbles in subdued brown dirt grout, 10-24px stones. Center full cobble material, edge stones end unevenly with a few muted sage grass/moss tufts and earth at rim, no dark outlining. Different natural footprint than the other variants. Centre calm warm grey-beige medium value. Stones slightly polished, sparse moss, no decoration.",
+      "prompt": "Generate ONE original pixel-art ground-only path overlay on true transparent background, no characters/props. Use provided image as OUR OWN approved cobble material reference; closely match its warm-grey beige stones, cool recessed joints, fine stone size and quiet low contrast. Target native128x128. An irregular loosely oval cobble path stamp, about85% canvaswidth75%height with full transparent margin, subtly lopsided ragged boundaries formed by small loose stones and tiny restrained moss. Around70–90 visible tightly packed modest stonefaces across stamp (most 7–15nativepx across), NOT a handful of large rockslabs, no huge showcase bricks. Interior cobbles solid joined surface, outermost stones separate via true transparent gaps, no dark ground disk or opaque soil mat. Colours and surface finish closely match provided ground, centre must blend unobtrusively with it, avoid dramatically different lighting or bright edges. Deliberate crisp tiny pixelclusters, nativepixelart no blur, max32palette latercleanup, binaryalpha latercleanup. No bakedshadow, no pureblack, no outlinearoundstamp, no text/symbol/UI/border. Reference is our own gameground not to cut/crop, paint a new original continuous stamp.",
       "path": "art/incoming/tile_town_road_stamp_a.png",
-      "colors": 10,
-      "sha256": "ad42bb201b3a961ad16411a834c1bbed40c0fda49537708445b0a63018cdbc46",
+      "colors": 29,
+      "sha256": "a904f98deeced720b505ae37d193e5373c5179d18ad76cd45bdae7e08fff3410",
       "guidePaths": [
-        "art/source/n49-road_stamp_a-guide.png"
+        "art/source/map-tex/raw/exec-eedf5633-b157-4e52-bd1b-a10296b3423c.png"
       ],
       "guideSHA256": [
-        "bd9027c5729ab9ff397a256c2f3414a47939f695abbd4c395071c2e734060d03"
+        "19ad3d32ee6ea832bb06f3d7614d2e8de028c8e389fc2d2c6822e97afb4bf91b"
       ],
-      "wrap": "none",
-      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+      "wrap": "Transparent irregular stamp/fringe; not a seamless base tile; actual overlays on all3basevariants reviewed",
+      "postprocess": "alpha<128 haze and impossible red/yellow chroma-edge cleanup; crop authored texture; aspect-preserving BOX to native; match visible mean+gentle contrast to frozen base interior; quantize to exact frozen family32RGB (shade uses subtle cooler transformed familypalette); binaryalpha; exact4x nearest. No decorative geometry created and no approved base PNG rewritten.",
+      "previousRevisionBeforeMapRefresh": {
+        "sha256": "ad42bb201b3a961ad16411a834c1bbed40c0fda49537708445b0a63018cdbc46",
+        "guidePaths": [
+          "art/source/n49-road_stamp_a-guide.png"
+        ],
+        "sourceRevision": "4ff9c63"
+      },
+      "currentRevisionTask": "MAP-TEX-G3",
+      "currentRevisionManifest": "docs/art-previews/map-tex-kit.json",
+      "currentRevisionPreview": "docs/art-previews/map-tex-g3-on-cobble.png"
     },
     {
       "key": "road_stamp_b",
@@ -687,33 +716,60 @@
       ],
       "scale": 4,
       "palette": [
-        "#978978",
-        "#827663",
-        "#8d806d",
-        "#a09280",
-        "#a99b89",
-        "#b1a391",
-        "#baac9b",
-        "#7f8e53",
-        "#88965a",
-        "#919f61",
-        "#c2b5a4",
-        "#9ba96b",
-        "#756b5b"
+        "#726b6a",
+        "#766f6d",
+        "#7a716e",
+        "#7c7370",
+        "#7f7671",
+        "#827772",
+        "#857a74",
+        "#867c76",
+        "#897d76",
+        "#8c8076",
+        "#8c817b",
+        "#8f8177",
+        "#8f827b",
+        "#90847c",
+        "#918379",
+        "#93857a",
+        "#93867c",
+        "#94877d",
+        "#958980",
+        "#988b80",
+        "#99897c",
+        "#9b8c7e",
+        "#9b8e82",
+        "#9d8e80",
+        "#a08f7f",
+        "#a09284",
+        "#a49382",
+        "#a79684",
+        "#ac9985",
+        "#b39e87"
       ],
       "transparent": true,
-      "prompt": "Use-case stylized-concept. Original hand-painted crisp PIXEL ART ground STAMP for UP Class Online fantasy village. Directly TOP DOWN orthographic flat 2D; no perspective, scene, props, labels or text. Genuine TRANSPARENT background. Warm sunrise quiet muted mid-value palette, low contrast for gameplay. Native HD 2 pixels per world pixel, restrained 20-28colours; hard pixel edges no antialiasing. Organic irregular round-ish ragged material fringe, NO enclosing outline, NO drop shadow, no sticker border. Material should naturally fade in torn stepped irregular little clusters of ITSELF into transparency; never a smooth geometric disc. Full object framed with small transparent margin. Keep spacious calm material masses, not noisy texture. Native128x128. Variant B: a ragged round road STAMP of closely fitted rounded mixed-size warm GREY-BEIGE cobbles in subdued brown dirt grout, 10-24px stones. Center full cobble material, edge stones end unevenly with a few muted sage grass/moss tufts and earth at rim, no dark outlining. Different natural footprint than the other variants. Centre calm warm grey-beige medium value. Stones slightly polished, sparse moss, no decoration.",
+      "prompt": "ONE original transparent pixel-art RPG ground path stamp, native128x128. Match supplied OUR OWN approved cobble texture VERY closely: medium-small tightly interlocked warmgrey beige worn stones, quiet cool grey joints, a few subtle moss recesses, no strong outlines. Design variationB has irregular short oblique rounded-diamond footprint, asymmetrical chipped ragged boundaries made of small actual individual stones and tiny transparent gaps; opaque connected interior, no rectangular tilecorner/opaque dirtmat, 8%clear margins. Around70–90stonefaces acrossstamp, mostly7–15nativepx, matching reference grain not largeslabs. Centre same calmwarmgreyvalue and palette as reference for overlay compatibility. Sparse finepixel chips and mediumbevelclusters, top-leftwarmlight/coolshade same reference, no glints/pickups or flowers. No groundshadow/no black/no bevel border. All transparent outside real footprint, crisp pixel clusters no smooth blur. Max32RGB binaryalpha final. Newly authored original artwork, reference ourgame material benchmark only, no cropping reference. No text/UI/frames.",
       "path": "art/incoming/tile_town_road_stamp_b.png",
-      "colors": 13,
-      "sha256": "297467fc62df75379e77ddf2d7ceae528a5373dd19a570b6b851c7305840f709",
+      "colors": 30,
+      "sha256": "4d57733ed836a46d95a0a15a1b50c9b50d7e3ac94ede81988c1d748a33037e8d",
       "guidePaths": [
-        "art/source/n49-road_stamp_b-guide.png"
+        "art/source/map-tex/raw/exec-593ac4e3-f565-4af9-93aa-d91c168ec2b2.png"
       ],
       "guideSHA256": [
-        "bcc57baa174d50a2a79a8d8e745565a55386dd6f93625a0592fe62b7425d1645"
+        "b063471371056d52b5fc2f0f3ef41f3bee859e8181d0568aa492b01ce48a71b2"
       ],
-      "wrap": "none",
-      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+      "wrap": "Transparent irregular stamp/fringe; not a seamless base tile; actual overlays on all3basevariants reviewed",
+      "postprocess": "alpha<128 haze and impossible red/yellow chroma-edge cleanup; crop authored texture; aspect-preserving BOX to native; match visible mean+gentle contrast to frozen base interior; quantize to exact frozen family32RGB (shade uses subtle cooler transformed familypalette); binaryalpha; exact4x nearest. No decorative geometry created and no approved base PNG rewritten.",
+      "previousRevisionBeforeMapRefresh": {
+        "sha256": "297467fc62df75379e77ddf2d7ceae528a5373dd19a570b6b851c7305840f709",
+        "guidePaths": [
+          "art/source/n49-road_stamp_b-guide.png"
+        ],
+        "sourceRevision": "4ff9c63"
+      },
+      "currentRevisionTask": "MAP-TEX-G3",
+      "currentRevisionManifest": "docs/art-previews/map-tex-kit.json",
+      "currentRevisionPreview": "docs/art-previews/map-tex-g3-on-cobble.png"
     },
     {
       "key": "road_stamp_c",
@@ -724,30 +780,58 @@
       ],
       "scale": 4,
       "palette": [
-        "#8d806d",
-        "#978978",
-        "#827663",
-        "#a09280",
-        "#b1a391",
-        "#a99b89",
-        "#baac9b",
-        "#cabdad",
-        "#c2b5a4",
-        "#756b5b"
+        "#726b6a",
+        "#766f6d",
+        "#7a716e",
+        "#7c7370",
+        "#7f7671",
+        "#827772",
+        "#857a74",
+        "#867c76",
+        "#897d76",
+        "#8c8076",
+        "#8c817b",
+        "#8f8177",
+        "#90847c",
+        "#918379",
+        "#93857a",
+        "#93867c",
+        "#94877d",
+        "#958980",
+        "#988b80",
+        "#99897c",
+        "#9b8c7e",
+        "#9d8e80",
+        "#a08f7f",
+        "#a09284",
+        "#a49382",
+        "#a79684",
+        "#ac9985",
+        "#b39e87"
       ],
       "transparent": true,
-      "prompt": "Use-case stylized-concept. Original hand-painted crisp PIXEL ART ground STAMP for UP Class Online fantasy village. Directly TOP DOWN orthographic flat 2D; no perspective, scene, props, labels or text. Genuine TRANSPARENT background. Warm sunrise quiet muted mid-value palette, low contrast for gameplay. Native HD 2 pixels per world pixel, restrained 20-28colours; hard pixel edges no antialiasing. Organic irregular round-ish ragged material fringe, NO enclosing outline, NO drop shadow, no sticker border. Material should naturally fade in torn stepped irregular little clusters of ITSELF into transparency; never a smooth geometric disc. Full object framed with small transparent margin. Keep spacious calm material masses, not noisy texture. Native128x128. Variant C: a ragged round road STAMP of closely fitted rounded mixed-size warm GREY-BEIGE cobbles in subdued brown dirt grout, 10-24px stones. Center full cobble material, edge stones end unevenly with a few muted sage grass/moss tufts and earth at rim, no dark outlining. Different natural footprint than the other variants. Centre calm warm grey-beige medium value. Stones slightly polished, sparse moss, no decoration.",
+      "prompt": "Create ONE original ground-level pixel-art cobble path overlay isolated on REAL transparent background, target128x128 native. Reference our APPROVED GAME COBBLE as exactmaterialbenchmark: finely sized warmgrey/beige worn stones with coolquietjointshade, mutedtiny moss; no stylechange and no large rocks. DesignC irregular soft crooked-waist stonepatch for joining two path stamps, edge ragged and broken into small stonefaces with transparent gaps, full8%transparent margins, interior connectedopaque smallcobblefield. About70–90stonefaces total, most7–15nativepixelswide, fine clustered pixel material texture and selective bevels matching reference, low contrast center samecolour not brown/sandyisland. Absolutely no grassmat, no soil disk, no blackoutline/shadow or floor rectangle. Crisp native pixelclusters no blur, binaryalpha and max32palette aftercleanup. Materialreference our own generated ground, author freshimage no referencecutting/copycropping. Original allages, no text/UI/symbols/borders.",
       "path": "art/incoming/tile_town_road_stamp_c.png",
-      "colors": 10,
-      "sha256": "8a7d2854dfd8ca92995c7b11165b71844e9aea61b0d2658d0040daf57c8ce897",
+      "colors": 28,
+      "sha256": "65fd0bef8c90d924f897a07ca06319ae2125bad5aa6565b732506410720dbd40",
       "guidePaths": [
-        "art/source/n49-road_stamp_c-guide.png"
+        "art/source/map-tex/raw/exec-2a2201b8-0264-4876-9335-32d259df1aba.png"
       ],
       "guideSHA256": [
-        "eaa63b6648546af597d5835e8eb46ab55c85d6601b092570da1e6c8e919761b2"
+        "56ebcb9dabcf7b4165ce2f64473febff7ac22b3b7bb9cefb6c64c707abbf6128"
       ],
-      "wrap": "none",
-      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+      "wrap": "Transparent irregular stamp/fringe; not a seamless base tile; actual overlays on all3basevariants reviewed",
+      "postprocess": "alpha<128 haze and impossible red/yellow chroma-edge cleanup; crop authored texture; aspect-preserving BOX to native; match visible mean+gentle contrast to frozen base interior; quantize to exact frozen family32RGB (shade uses subtle cooler transformed familypalette); binaryalpha; exact4x nearest. No decorative geometry created and no approved base PNG rewritten.",
+      "previousRevisionBeforeMapRefresh": {
+        "sha256": "8a7d2854dfd8ca92995c7b11165b71844e9aea61b0d2658d0040daf57c8ce897",
+        "guidePaths": [
+          "art/source/n49-road_stamp_c-guide.png"
+        ],
+        "sourceRevision": "4ff9c63"
+      },
+      "currentRevisionTask": "MAP-TEX-G3",
+      "currentRevisionManifest": "docs/art-previews/map-tex-kit.json",
+      "currentRevisionPreview": "docs/art-previews/map-tex-g3-on-cobble.png"
     },
     {
       "key": "path_stamp_a",
@@ -819,26 +903,59 @@
       ],
       "scale": 4,
       "palette": [
-        "#76864e",
-        "#6d7d49",
-        "#647344",
-        "#7f8e53",
-        "#88965a",
-        "#919f61"
+        "#2d5131",
+        "#2e5532",
+        "#315531",
+        "#315833",
+        "#335932",
+        "#345931",
+        "#355b32",
+        "#365930",
+        "#375d32",
+        "#375f33",
+        "#395e31",
+        "#3a6032",
+        "#3b5e31",
+        "#3b6032",
+        "#3d6131",
+        "#3e6332",
+        "#3f6432",
+        "#416531",
+        "#426832",
+        "#436531",
+        "#456831",
+        "#466a31",
+        "#476c32",
+        "#496d31",
+        "#4c6e31",
+        "#4d7132",
+        "#537331",
+        "#577832",
+        "#628034"
       ],
       "transparent": true,
-      "prompt": "Use-case stylized-concept. Original hand-painted crisp PIXEL ART ground STAMP for UP Class Online fantasy village. Directly TOP DOWN orthographic flat 2D; no perspective, scene, props, labels or text. Genuine TRANSPARENT background. Warm sunrise quiet muted mid-value palette, low contrast for gameplay. Native HD 2 pixels per world pixel, restrained 20-28colours; hard pixel edges no antialiasing. Organic irregular round-ish ragged material fringe, NO enclosing outline, NO drop shadow, no sticker border. Material should naturally fade in torn stepped irregular little clusters of ITSELF into transparency; never a smooth geometric disc. Full object framed with small transparent margin. Keep spacious calm material masses, not noisy texture. Native192x192. Variant A: asymmetrical broad patch of short tidy sage-olive grass and low moss creeping over a cobble road. Covering only vegetation itself, NO cobbles painted into background! Ragged irregular lobes and scattered attached individual grass tips at fringe, broad calm interior of small soft tonal grass clumps. Muted greens #76864e #88965a #9ba96b. Not neon, no bright flowers, not an island, no dark outline.",
+      "prompt": "ONE original grass-over-stone environmental ground overlay on true transparent background, targetnative192x192 pixel art. Reference is our APPROVED lawn material: match exactly fine shortblades/cloverleafclusters, deepnaturalgreen midtone, subtle coolshade and quietyellowgreen warmtop-leftlight, lowcontrast. Footprint asymmetrical broken plantfringe extending from one lower-left grassisland into sparse tapering clumps upper-right, lacy realalpha0holes and disconnected littlegrassclumps. NOT solid leaf-shaped flat green mat, NOT bright pale solidgreen, no stones, no walls/trees/props, no soilplane, no groundshadow, no blackoutline. Greenfragments same texture density and bladegrain as approvedlawn, clover modest not giantleaves. Mainirregularisland about80%canvaswidth60%height with10%transparentmargins; opaquegrassclusters interspersed transparentholes, no opaque rectangle. Crisp deliberatelyclustered nativepixelart, no blur or glow, max32RGB binaryalpha aftercleanup. Original allages, no text/UI/frame. Reference onlyourgrassmaterial no copycrop.",
       "path": "art/incoming/tile_town_patch_grass_over_a.png",
-      "colors": 6,
-      "sha256": "6ed0b492f4599c0a3a4bcc792d815bc32aac570ee9a2d944a32e57bb2bab76d1",
+      "colors": 29,
+      "sha256": "e4ea246c5240d8f19225887d36af453c83b4bd6dabf8be7bd7feb86f53614ff8",
       "guidePaths": [
-        "art/source/n49-patch_grass_over_a-guide.png"
+        "art/source/map-tex/raw/exec-3dcf1cf7-8050-4d43-9b99-38f67e1ff611.png"
       ],
       "guideSHA256": [
-        "3c9d28188e5f7d667ace7637d37a3ce8fce6053ff4c06f6d84d51a4fae67ad25"
+        "46439bf5b06d35f7eacb132cb52e5cd3fafd6d579826fac17a9bfb784ae62533"
       ],
-      "wrap": "none",
-      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+      "wrap": "Transparent irregular stamp/fringe; not a seamless base tile; actual overlays on all3basevariants reviewed",
+      "postprocess": "alpha<128 haze and impossible red/yellow chroma-edge cleanup; crop authored texture; aspect-preserving BOX to native; match visible mean+gentle contrast to frozen base interior; quantize to exact frozen family32RGB (shade uses subtle cooler transformed familypalette); binaryalpha; exact4x nearest. No decorative geometry created and no approved base PNG rewritten.",
+      "previousRevisionBeforeMapRefresh": {
+        "sha256": "6ed0b492f4599c0a3a4bcc792d815bc32aac570ee9a2d944a32e57bb2bab76d1",
+        "guidePaths": [
+          "art/source/n49-patch_grass_over_a-guide.png"
+        ],
+        "sourceRevision": "4ff9c63"
+      },
+      "currentRevisionTask": "MAP-TEX-G3",
+      "currentRevisionManifest": "docs/art-previews/map-tex-kit.json",
+      "currentRevisionPreview": "docs/art-previews/map-tex-g3-on-cobble.png"
     },
     {
       "key": "patch_grass_over_b",
@@ -849,27 +966,58 @@
       ],
       "scale": 4,
       "palette": [
-        "#76864e",
-        "#647344",
-        "#7f8e53",
-        "#88965a",
-        "#6d7d49",
-        "#919f61",
-        "#9ba96b"
+        "#2d5131",
+        "#2e5532",
+        "#315531",
+        "#315833",
+        "#335932",
+        "#345931",
+        "#355b32",
+        "#365930",
+        "#375d32",
+        "#375f33",
+        "#395e31",
+        "#3b5e31",
+        "#3b6032",
+        "#3d6131",
+        "#3e6332",
+        "#3f6432",
+        "#416531",
+        "#426832",
+        "#436531",
+        "#456831",
+        "#466a31",
+        "#476c32",
+        "#496d31",
+        "#4c6e31",
+        "#4d7132",
+        "#537331",
+        "#577832",
+        "#628034"
       ],
       "transparent": true,
-      "prompt": "Use-case stylized-concept. Original hand-painted crisp PIXEL ART ground STAMP for UP Class Online fantasy village. Directly TOP DOWN orthographic flat 2D; no perspective, scene, props, labels or text. Genuine TRANSPARENT background. Warm sunrise quiet muted mid-value palette, low contrast for gameplay. Native HD 2 pixels per world pixel, restrained 20-28colours; hard pixel edges no antialiasing. Organic irregular round-ish ragged material fringe, NO enclosing outline, NO drop shadow, no sticker border. Material should naturally fade in torn stepped irregular little clusters of ITSELF into transparency; never a smooth geometric disc. Full object framed with small transparent margin. Keep spacious calm material masses, not noisy texture. Native192x192. Variant B: asymmetrical broad patch of short tidy sage-olive grass and low moss creeping over a cobble road. Covering only vegetation itself, NO cobbles painted into background! Ragged irregular lobes and scattered attached individual grass tips at fringe, broad calm interior of small soft tonal grass clumps. Muted greens #76864e #88965a #9ba96b. Not neon, no bright flowers, not an island, no dark outline.",
+      "prompt": "ONE original pixel-art grass-over-stone ground overlay variantB on REAL transparent background, targetnative192x192. OUR OWN approvedlawn reference defines MATERIAL and exactcalmvalue: denselyclustered shortnaturalgrass and tinyclover, coolgreen shadows/mutedyellowgreen top-leftedges, never paleleafmat. Original broken low curling fringe, two looselylinked asymmetricalgrasslobes on upper/right with sparse thin tapered tendrils to lowerleft; manyalpha0holes and gaps between smallclumps, full10%transparentedges. It is small natural creepinglawn surface, no elevatedplantbush, no stone/ruin/flower, no soilmat/background, no shadow/no black. Fineleaf and bladegrain matches approvedground, calm richpixeltexture behindhero. No rigidrectangle, no circularpad, no giantleafsilhouette. Nativepixelcrisp, no blur/glow/smoothgradient, ≤32RGB binaryalpha final. Newlypaintedoriginalasset referenceonlyownmaterial notcropped. No text/UI/symbol/frame.",
       "path": "art/incoming/tile_town_patch_grass_over_b.png",
-      "colors": 7,
-      "sha256": "76134c06900bdeedbc2389353a6c0ea63fa6b48a2fe29d050d4d183f2a70efc6",
+      "colors": 28,
+      "sha256": "393dd89c6e922db887044d179f6264cc51f2f96e5b6961043cd61ccacb4064e3",
       "guidePaths": [
-        "art/source/n49-patch_grass_over_b-guide.png"
+        "art/source/map-tex/raw/exec-b9bc67dc-76f6-408f-9c8f-919d170dfcbe.png"
       ],
       "guideSHA256": [
-        "63e83dcfbac2e2a03ed3b7eee862bab284f5c20378a647fe4a162f81a1930abf"
+        "d2f09715dd3d4cc2f753a641d8d9c4788a85116a385efded5db9e791aaa06cbb"
       ],
-      "wrap": "none",
-      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+      "wrap": "Transparent irregular stamp/fringe; not a seamless base tile; actual overlays on all3basevariants reviewed",
+      "postprocess": "alpha<128 haze and impossible red/yellow chroma-edge cleanup; crop authored texture; aspect-preserving BOX to native; match visible mean+gentle contrast to frozen base interior; quantize to exact frozen family32RGB (shade uses subtle cooler transformed familypalette); binaryalpha; exact4x nearest. No decorative geometry created and no approved base PNG rewritten.",
+      "previousRevisionBeforeMapRefresh": {
+        "sha256": "76134c06900bdeedbc2389353a6c0ea63fa6b48a2fe29d050d4d183f2a70efc6",
+        "guidePaths": [
+          "art/source/n49-patch_grass_over_b-guide.png"
+        ],
+        "sourceRevision": "4ff9c63"
+      },
+      "currentRevisionTask": "MAP-TEX-G3",
+      "currentRevisionManifest": "docs/art-previews/map-tex-kit.json",
+      "currentRevisionPreview": "docs/art-previews/map-tex-g3-on-cobble.png"
     },
     {
       "key": "patch_soot",
@@ -943,26 +1091,57 @@
       ],
       "scale": 4,
       "palette": [
-        "#668358",
-        "#5b7652",
-        "#6f8b60",
-        "#516c4c",
-        "#486248",
-        "#769265"
+        "#2a4e33",
+        "#2b5234",
+        "#2e5233",
+        "#2e5535",
+        "#305634",
+        "#315633",
+        "#325834",
+        "#335632",
+        "#345c35",
+        "#365b33",
+        "#375b33",
+        "#375d34",
+        "#395e33",
+        "#3a6034",
+        "#3b6034",
+        "#3d6133",
+        "#3e6434",
+        "#3f6133",
+        "#416433",
+        "#426633",
+        "#436834",
+        "#456933",
+        "#476a33",
+        "#486d34",
+        "#4e6f33",
+        "#527434",
+        "#5c7c36"
       ],
       "transparent": true,
-      "prompt": "Use-case stylized-concept. Original fantasy RPG ground detail pixel art raster, orthographic directly TOP DOWN, flat on ground, genuine TRANSPARENT background. Hard native pixel edges, low contrast muted sunrise palette, at most24 colours. All ages original IP, NO text, NO frame, NO perspective, NO external black/dark outline, NO drop shadow. Calm clear masses not busy noise, small transparent margin all sides. Only requested material, no scene. Intended native grid 192x192 at HD2pixels/worldpixel. An organic blob patch of DARKER COOLER LUSH GRASS under a tree, broad quiet tonal grass clumps in muted cool green #516c4c #668358 #769265, no tree, no objects, no cast black shadow. Ragged natural grass fringe.",
+      "prompt": "Create ONE original shaded lawn variation ground overlay isolated on true transparent background, native192x192 pixelart. Use OUR OWN provided approved lawn as exacttexture/sizebenchmark: fine shortgrass and tinyclovergrain, naturalgreen quietclusteredshading. A subtly cooler/darker lawnpatch only5–8% darker thanreference in its center, not blackshadow, not a flat dark blob, not a blue/greypond. Irregular broad asymmetrical organic surface with broken feathered grassclump silhouette, many fine alpha0fringeholes and a few small gaps, full10%transparentmargin, about80%width70%height; never leaf-shaped solidmat or opaque rectangle. Inside retain same richlyclustered shortgrassleaftexture, quiet mediumforms/sparsefinedetail, restrainedtop-leftlight and coolshade consistent reference. No pureblack, no shadowbaked, no soil/stones/props/flowers/highlights. Crisp nativepixelart no smoothblur/gradient, binaryalpha and32RGB aftercleanup. Originalallages newlyauthored no cropofreference, no text/UI/symbols/frame.",
       "path": "art/incoming/tile_town_patch_shade.png",
-      "colors": 6,
-      "sha256": "afb6a419b7e74d0b0496f5b11086185b980f50e7960762a45e4596f6882745d7",
+      "colors": 27,
+      "sha256": "a7221dd6952c82b81de077fb9ffab84da38396c6dfcc376920282003d0fa624e",
       "guidePaths": [
-        "art/source/n49-patch_shade-guide.png"
+        "art/source/map-tex/raw/exec-19bcaa1a-ef05-4180-8cbd-099358ebe4cc.png"
       ],
       "guideSHA256": [
-        "e47083654a8ee889d5e1c8214d5c7c8c3445d52b97537e0cf03a58560d46f3c9"
+        "862d0d480c6337024b09fcdc5291424dc4b3592439fa918dca6bf331e22890d9"
       ],
-      "wrap": "none",
-      "postprocess": "area sample, shared palette, binary material fringe, no added outline, exact integer scale"
+      "wrap": "Transparent irregular stamp/fringe; not a seamless base tile; actual overlays on all3basevariants reviewed",
+      "postprocess": "alpha<128 haze and impossible red/yellow chroma-edge cleanup; crop authored texture; aspect-preserving BOX to native; match visible mean+gentle contrast to frozen base interior; quantize to exact frozen family32RGB (shade uses subtle cooler transformed familypalette); binaryalpha; exact4x nearest. No decorative geometry created and no approved base PNG rewritten.",
+      "previousRevisionBeforeMapRefresh": {
+        "sha256": "afb6a419b7e74d0b0496f5b11086185b980f50e7960762a45e4596f6882745d7",
+        "guidePaths": [
+          "art/source/n49-patch_shade-guide.png"
+        ],
+        "sourceRevision": "4ff9c63"
+      },
+      "currentRevisionTask": "MAP-TEX-G3",
+      "currentRevisionManifest": "docs/art-previews/map-tex-kit.json",
+      "currentRevisionPreview": "docs/art-previews/map-tex-g3-on-cobble.png"
     },
     {
       "key": "puddle",
@@ -2098,11 +2277,18 @@
       "tile_town_cobble_c.png",
       "tile_town_grass_a.png",
       "tile_town_grass_b.png",
-      "tile_town_grass_c.png"
+      "tile_town_grass_c.png",
+      "tile_town_patch_grass_over_a.png",
+      "tile_town_patch_grass_over_b.png",
+      "tile_town_patch_shade.png",
+      "tile_town_road_stamp_a.png",
+      "tile_town_road_stamp_b.png",
+      "tile_town_road_stamp_c.png"
     ],
     "other29ByteUnchangedAgainst": "0f3fb0c",
     "currentBasePreview": "docs/art-previews/map-tex-native.png",
     "currentBaseManifest": "docs/art-previews/map-tex-kit.json",
-    "groundCompatibilityPending": "Road stamps3, grass overlays2 and shade1 need G3 matching the new palette and grain; do not claim the current straight partial material view is a finished map."
+    "groundCompatibilityPending": false,
+    "currentTransitionReview": "docs/art-previews/map-tex-head-g3-qa.json"
   }
 }

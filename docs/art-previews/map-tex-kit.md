@@ -1,3 +1,17 @@
+> ปัจจุบัน MAP-TEXผลิตครบ16 PNG รวมG3ตามprompt59 ผล HeadแยกG1/G2/G3 รอภาพแมพรวม MAP-SCENEและการนำเข้าเกม เอกสารภาพrouteGIFเดิมใช้HERO5run8fเพื่อดูพื้นที่ทางเดินเท่านั้น เจ้าของขอแก้ก้าว/idleในงานmotion-testแยกแล้ว ภาพแมพรวมใหม่ใช้neutralframe0 ไม่ถือGIFนี้เป็นท่าเดินที่เจ้าของผ่าน
+
+# MAP-TEX — production16/16, G3 pending lead review
+
+Original10 plus authorized compatibility6 now produced. G1 six approved base tiles and G2 four additions remain byte-for-byte unchanged. G3 replaces three128 cobble stamps and three192 grass/shade overlays, exact4x, binaryalpha,27–30RGB, ground-only with no collider. Every new body uses builtinimagegen. First three road drafts had smaller pebbles; builtin edits enlarged stonefaces to the approved base grain, with all raw stages/prompt/sourcehashes retained.
+
+G3 pipeline6/6 passes source/outputRGBA across2,555,904 incoming and159,744 native pixels. Full16 inventory6,345,216 incoming/446,976native pixels. Road visiblemean luma deltas from base: +0.178,-0.266,+0.103; eroded interior +0.329,+0.375,+1.110. Grassover visible deltas -0.134,-0.125; shade -3.182 intentionally cooler/darker. Exact frozen familypalette used for road/grass, shade32 derived cooler tones. These numbers support, rather than replace, visual review.
+
+Opened native16atlas, all6overlays on each3grass/3cobblevariant, FullHD route and actual encoded walkingGIF decoded12. Road and grass grain blend with base; no pale mat or hardstraight path boundary. FullHD route comprises actual authored transparent road stamps and grassfringes over the approved grass; no procedurally drawn path/body or croppedreference. Actual HERO5 run8f sources/hashes are recorded, shown at native192 draw0.5 world1.6875/body126.5625px. GIF16frames100ms/2,543,847bytes uses a common palette for stable encoding. The original idle4phase GIF remains prior-batch10 review history; final walkingroute proof is map-tex-route-proof.gif.
+
+Native: map-tex-native.png. Overlaydiagnostics: map-tex-g3-on-grass.png and map-tex-g3-on-cobble.png. FullHD map-tex-environment-partial.png filename retained for links, now shows the complete materialroute composition. Production completeness is distinct from integration and owner layout approval; this remains a labelled simulated art composition, not runtime. No registry/shared metadata/runtime edits by W1. Pending independent head QA/publication, then work is complete.
+
+Manifest/provenance/palettes/replacements/anchors: map-tex-kit.json. G3 audit: map-tex-g3-qa.json. G1/G2 historical review notes follow.
+
 # MAP-TEX — batch1, six replacement ground tiles
 
 Native128×128, incoming exact4×512×512; ground world64×64 at drawScale0.5. Grass/cobble each use a common32RGB palette, opaque alpha255, no pureblack. Six raw surfaces were individually generated with built-in image_gen; exact prompts, raw files/hashes and texture-only reference roles are in tile-generation.json and map-tex-kit.json. Cleanup only reconciles illumination, palette and repeat boundaries; it synthesizes no decorative bodies.
