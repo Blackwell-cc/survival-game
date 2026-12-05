@@ -1,6 +1,6 @@
 # N52b — เอฟเฟกต์จอมเวทรอบ2
 
-ส่งชุดแรก 6/25 PNG: ผลึกโคจร3ขั้น + aura + วงร่ายน้ำแข็ง/ไฟ. สร้างทุกแผ่นด้วย built-in image_gen เฟรมอยู่ในภาพเดียวกัน จากนั้น crop ลง native cell / packแถวเดียว / quantizeไม่เกิน64RGB / snapalpha0,64,128,192,255. ไม่มีการสร้างตัวผลึก ไฟ หรือควันจากpolygonในสคริปต์
+ส่งแล้ว 11/25 PNG: รายการตามตารางด้านล่าง สร้างทุกแผ่นด้วย built-in image_gen เฟรมอยู่ในภาพเดียวกัน จากนั้น crop ลง native cell / packแถวเดียว / quantizeไม่เกิน64RGB / snapalpha0,64,128,192,255. ไม่มีการสร้างตัวผลึก ไฟ หรือควันจากpolygonในสคริปต์
 
 ![Native atlasและMax gameview](n52-mage-vfx-frost.png)
 
@@ -16,10 +16,15 @@
 | `fx_frost_aura_8f.png` | 192×8 | 63 | light | 0 |
 | `fx_cast_circle_frost_1f.png` | 128×1 | 63 | light | 0 |
 | `fx_cast_circle_fire_1f.png` | 128×1 | 63 | light | 0 |
+| `fx_cast_orb_frost_8f.png` | 64×8 | 63 | light | 7 |
+| `fx_cast_orb_fire_8f.png` | 64×8 | 63 | light | 7 |
+| `fx_cast_burst_frost_12f.png` | 192×12 | 64 | light | 2 |
+| `fx_cast_burst_fire_12f.png` | 192×12 | 63 | light | 2 |
+| `fx_frost_trail_8f.png` | 96×8 | 63 | light | 3 |
 
-## ขอบเขตชุดแรก
+## ขอบเขตที่ส่ง
 
-GIFชุดแรกแสดงโคจรจริง3/6/8+10ชิ้น วงนอกหมุนสวน วงร่ายและaura ส่วนorb/burst/trail/halo/summon/shatter/freeze/sparkleยังไม่ส่งในชุดนี้ จึงไม่ใช้ภาพวาดสคริปต์ปลอมแทนและยังไม่อ้างครบชุดน้ำแข็ง
+GIFแสดงโคจรจริง3/6/8+10ชิ้น วงนอกหมุนสวน ใช้เฉพาะtextureที่สร้างจริงตามจำนวนส่ง ยังไม่ใช้ภาพวาดสคริปต์ปลอมแทนชิ้นที่ไม่มา; orb/burst/trailมาแล้ว ยังเหลือhalo/summon/shatter/freeze/sparkleอีก5ให้ครบfrost/cast16
 
 ประกอบภาพ1920×1080ด้วยworld1.6875 / HD0.84375เท่ากันทุกpanel แล้วexport0.5เป็น960×540แบบsmooth. Mageจากcanonical128เฟรมแรก, slimeจริง48. ADDแสงตามalpha ไม่ใส่darkoutlineแสง. Radiusworld60/75/Maxวงใน68วงนอก95. Atlasแสดงชิ้นnative1×บน#1a1526.
 
@@ -29,4 +34,4 @@ GIFชุดแรกแสดงโคจรจริง3/6/8+10ชิ้น �
 
 เรฟภายนอก6ภาพที่ระบุเปิดดูอ่านอย่างเดียวเพื่อจังหวะ/พลัง/คุณภาพ ไม่trace/copy/commit/ส่งเข้าimage_gen และไม่เปิดlategame-density. Provenance/sourcehash/prompt/layoutและnormalizationของแต่ละไฟล์อยู่JSON. ไม่อ้างintegrationหรือเจ้าของผ่านแล้ว
 
-หลักฐานชุดนี้: 565248 nativeRGBApixels / GIF48framesที่50msเท่ากัน / 1302542bytes (<8MB)
+หลักฐานชุดนี้: 1589248 nativeRGBApixels / GIF72framesที่50msเท่ากัน / 2059603bytes (<8MB)

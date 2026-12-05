@@ -3,7 +3,7 @@
   "date": "2026-12-05",
   "complete": false,
   "expectedFiles": 25,
-  "generatedFiles": 6,
+  "generatedFiles": 11,
   "countDiscrepancy": "A2 lists25 actual PNG filenames (16 frost/cast +9 fire); no extra5 assets invented.",
   "source": "art/source/n52b-normalize.py",
   "assets": [
@@ -846,11 +846,963 @@
         "hash": "verified",
         "loop": {}
       }
+    },
+    {
+      "file": "fx_cast_orb_frost_8f.png",
+      "path": "art/incoming/fx_cast_orb_frost_8f.png",
+      "grid": [
+        512,
+        64
+      ],
+      "size": [
+        512,
+        64
+      ],
+      "scale": 1,
+      "cell": 64,
+      "frameCount": 8,
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            18,
+            25,
+            44,
+            45
+          ],
+          "rgbaSha256": "92861e416f9745007e85941ffe95256639f968128ab71e8b17013ea8fd2ef5ab",
+          "opaquePixels": 26
+        },
+        {
+          "index": 1,
+          "bounds": [
+            16,
+            20,
+            46,
+            46
+          ],
+          "rgbaSha256": "7089e288ed2dc557b4f80934c758e5116fd13c28d7e9e6646adbb402c36165d0",
+          "opaquePixels": 145
+        },
+        {
+          "index": 2,
+          "bounds": [
+            15,
+            16,
+            50,
+            51
+          ],
+          "rgbaSha256": "c062436344634e9c8ecf57ed6e5ef5814cb32e18892d8f407107bf23610d1fe8",
+          "opaquePixels": 621
+        },
+        {
+          "index": 3,
+          "bounds": [
+            13,
+            16,
+            49,
+            51
+          ],
+          "rgbaSha256": "7621e3238ffed635cd8c624ded578503cfd374d7b03419a849809a41e61c502a",
+          "opaquePixels": 848
+        },
+        {
+          "index": 4,
+          "bounds": [
+            12,
+            14,
+            49,
+            50
+          ],
+          "rgbaSha256": "4651666e5131506e0fea03fcec4931eb174fbe0931b0e1e6e4f0b430f9fee4b4",
+          "opaquePixels": 888
+        },
+        {
+          "index": 5,
+          "bounds": [
+            12,
+            12,
+            51,
+            51
+          ],
+          "rgbaSha256": "22eb2a04b85b45c33b4bc807c254e4ec3f06b3d192b24aed1e8fa68cc3299de1",
+          "opaquePixels": 1103
+        },
+        {
+          "index": 6,
+          "bounds": [
+            6,
+            8,
+            56,
+            56
+          ],
+          "rgbaSha256": "81b9293b2221dcfc952b419c46a54ae0dbbc3d660bfa1f7819694ed184cf4348",
+          "opaquePixels": 1765
+        },
+        {
+          "index": 7,
+          "bounds": [
+            6,
+            5,
+            58,
+            59
+          ],
+          "rgbaSha256": "9f345ddb55ce1ab306cd1f3bc75f9f057e675a08c71595266fe74831402e1475",
+          "opaquePixels": 1927
+        }
+      ],
+      "colors": 63,
+      "alphaSteps": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "kind": "light",
+      "element": "ice",
+      "peakFrame": 7,
+      "sha256": "e114bb76f1b118bbc7b57dc43a5966820b426a79ab0e40e526874ec3e9c68874",
+      "provenance": {
+        "tool": "built-in image_gen",
+        "sourceFilename": "exec-2c631ed5-b1aa-44e4-8737-4eed002bbb91.png",
+        "sourceSha256": "bddad21eb563fafb75a7dbddba4b089251e9cba96af596446c8f5f67ba3c644a",
+        "sourceSize": [
+          1774,
+          887
+        ],
+        "layout": [
+          4,
+          2
+        ],
+        "commonCrop": [
+          36,
+          17,
+          416,
+          415
+        ],
+        "fitBox": [
+          54,
+          54
+        ],
+        "prompt": "Use case stylized-concept. Original high-end commercial action-game PIXEL VFX for UP Class Online. Crisp fine pixel-art at2x density; rich8-16tone hue-shifted elemental ramps up to64RGB colors. True transparent background plus partially transparent glow/mist alpha64/128/192/255. No darkoutline on light additiveenergy, no blurfilter onpixelart. Every frame in ONE matching sheet, evenlyspaced centered squarecells with transparentgutters. No text/labels/numbers/letters/gridlines/watermark/character/ground/scenery/religioussymbols; ORIGINAL artwork. 8frame CHARGE animation sheet4columnsx2rows equalSQUARECELLS, readslefttorightthenbottom. At STAFFTIP light gathers:0few tinyicyblue sparks aroundemptycenter;1sparkspullin;2tightspiraloflights;3smalltransparentcyanorbforms;4orbstronger withwhitecore;5compactbrightorb;6whitecorewithprismaticblueedge;radiancegrows;7BRIGHTSTARFLARE with6-8cleanrays. Marked progression eachframe butmatchingcenter. Energycomponent not physicalball, mostlythinbrightfilaments, no filledblueopaque disc, no polygonicfacetedice here. Eachcell64native final. Navyblue->cyan->palecyan->white glow.",
+        "normalization": "common frame crop; BOX native resample; transparent border;64RGB median-cut common palette; alpha snapped0/64/128/192/255; blue clear-glass body opacity normalized192/128; no geometry drawn"
+      },
+      "validation": {
+        "pipeline": "COPY valid sheet; full binary+RGBA identical",
+        "uniqueFrames": 8,
+        "borderClear": 2,
+        "visibleColors": 63,
+        "alphaSteps": [
+          0,
+          64,
+          128,
+          192,
+          255
+        ],
+        "hash": "verified",
+        "loop": {
+          "pairMeanAbsoluteRGBA": [
+            6.3152,
+            24.3416,
+            16.2068,
+            7.8329,
+            12.0842,
+            34.5405,
+            19.4607,
+            90.3309
+          ],
+          "wrapMeanAbsoluteRGBA": 90.3309,
+          "medianStep": 19.4607
+        }
+      }
+    },
+    {
+      "file": "fx_cast_orb_fire_8f.png",
+      "path": "art/incoming/fx_cast_orb_fire_8f.png",
+      "grid": [
+        512,
+        64
+      ],
+      "size": [
+        512,
+        64
+      ],
+      "scale": 1,
+      "cell": 64,
+      "frameCount": 8,
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            18,
+            15,
+            54,
+            49
+          ],
+          "rgbaSha256": "3083f8bffcfc80c18ad1f55e0bf1176c1b0feed7c34b0d3c21385a2c14f8692e",
+          "opaquePixels": 112
+        },
+        {
+          "index": 1,
+          "bounds": [
+            12,
+            11,
+            54,
+            52
+          ],
+          "rgbaSha256": "1a34f5ca6e52677c0e4e60ad223f7693c938d682c0b12b5caa2496f9134d0aec",
+          "opaquePixels": 524
+        },
+        {
+          "index": 2,
+          "bounds": [
+            13,
+            10,
+            54,
+            54
+          ],
+          "rgbaSha256": "b87b1e03031f7d29c9545ee884046136a04097cc360d503e0445d3e4d14d6ccc",
+          "opaquePixels": 1227
+        },
+        {
+          "index": 3,
+          "bounds": [
+            11,
+            10,
+            54,
+            54
+          ],
+          "rgbaSha256": "736148d7727574dc35bc977efc17d5c299bc0307998a0d3d4c6e78e9e6111383",
+          "opaquePixels": 1409
+        },
+        {
+          "index": 4,
+          "bounds": [
+            14,
+            12,
+            53,
+            51
+          ],
+          "rgbaSha256": "28e3651a65b006a57736aa62cb3a54e218b235908598a03d9c6978994534f0af",
+          "opaquePixels": 1199
+        },
+        {
+          "index": 5,
+          "bounds": [
+            9,
+            10,
+            54,
+            52
+          ],
+          "rgbaSha256": "f8f11821588455eb3efdb8ba4bcec883e1f78ea9da0f0a6a96e9cf6158848956",
+          "opaquePixels": 1403
+        },
+        {
+          "index": 6,
+          "bounds": [
+            11,
+            11,
+            53,
+            52
+          ],
+          "rgbaSha256": "4a322ce72242ccad3eb2235ca3dc18c2f4ef29a17d2d64576187c11010e76635",
+          "opaquePixels": 1275
+        },
+        {
+          "index": 7,
+          "bounds": [
+            6,
+            5,
+            58,
+            59
+          ],
+          "rgbaSha256": "55ba0929f60582dae416b39043e5421bda9ab3bdf147e66a1186d073d2940620",
+          "opaquePixels": 1741
+        }
+      ],
+      "colors": 63,
+      "alphaSteps": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "kind": "light",
+      "element": "fire",
+      "peakFrame": 7,
+      "sha256": "915106c8f143796007009d8bea48ccd46c60e668fcbda9cda9640cd065c072a8",
+      "provenance": {
+        "tool": "built-in image_gen",
+        "sourceFilename": "exec-848110c8-e3f5-4ee3-8022-6c5ccee8d10c.png",
+        "sourceSha256": "05167c6f310d765d38c14171aad97340a105a27bb6558a642d01a20a1a1675de",
+        "sourceSize": [
+          1774,
+          887
+        ],
+        "layout": [
+          4,
+          2
+        ],
+        "commonCrop": [
+          31,
+          22,
+          402,
+          404
+        ],
+        "fitBox": [
+          54,
+          54
+        ],
+        "prompt": "Use case stylized-concept. Original high-end commercial action-game PIXEL VFX for UP Class Online. Crisp fine pixel-art at2x density; rich8-16tone hue-shifted elemental ramps up to64RGB colors. True transparent background plus partially transparent glow/mist alpha64/128/192/255. No darkoutline on light additiveenergy, no blurfilter onpixelart. Every frame in ONE matching sheet, evenlyspaced centered squarecells with transparentgutters. No text/labels/numbers/letters/gridlines/watermark/character/ground/scenery/religioussymbols; ORIGINAL artwork. 8frame CHARGE animation sheet4columnsx2rows equalSQUARECELLS, readslefttorightthenbottom. Lightcollects atSTAFFTIP:0fewtinywarmembers aroundemptycenter;1emberspullin;2tightspiralofgoldorange;3tinywhiteyelloworbforms;4strongerorb;5brightwhitehotcore;6compact blazingorbwithcurlingminusculeflamering;7BRIGHTSTARFLARE with6-8goldwhite rays. Whitehotcore,yellow/orange/redfalloff, no darkoutline. Energetic light not brownsolidball. Eachcell64native. Everyframeuniqueprogression centered andcontainedinmargin.",
+        "normalization": "common frame crop; BOX native resample; transparent border;64RGB median-cut common palette; alpha snapped0/64/128/192/255; blue clear-glass body opacity normalized192/128; no geometry drawn"
+      },
+      "validation": {
+        "pipeline": "COPY valid sheet; full binary+RGBA identical",
+        "uniqueFrames": 8,
+        "borderClear": 2,
+        "visibleColors": 63,
+        "alphaSteps": [
+          0,
+          64,
+          128,
+          192,
+          255
+        ],
+        "hash": "verified",
+        "loop": {
+          "pairMeanAbsoluteRGBA": [
+            20.2883,
+            34.0655,
+            15.3177,
+            17.0131,
+            16.7688,
+            14.7191,
+            24.9027,
+            70.9035
+          ],
+          "wrapMeanAbsoluteRGBA": 70.9035,
+          "medianStep": 20.2883
+        }
+      }
+    },
+    {
+      "file": "fx_cast_burst_frost_12f.png",
+      "path": "art/incoming/fx_cast_burst_frost_12f.png",
+      "grid": [
+        2304,
+        192
+      ],
+      "size": [
+        2304,
+        192
+      ],
+      "scale": 1,
+      "cell": 192,
+      "frameCount": 12,
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            82,
+            88,
+            107,
+            113
+          ],
+          "rgbaSha256": "180716eb3f4096045ccc412b3cd9ee1c4215fb12a376a6d49d3ea9ea2395c0de",
+          "opaquePixels": 399
+        },
+        {
+          "index": 1,
+          "bounds": [
+            37,
+            45,
+            150,
+            148
+          ],
+          "rgbaSha256": "25249a4e4e48cf7ab84d373cc0a76fc05b82cdcc44885cd4e7d7207a424de5c2",
+          "opaquePixels": 4700
+        },
+        {
+          "index": 2,
+          "bounds": [
+            25,
+            30,
+            157,
+            169
+          ],
+          "rgbaSha256": "5800d5416236dd40b6ef0229a6b1f05ab9b25cd281488ae5feb1634c7c20b89c",
+          "opaquePixels": 9951
+        },
+        {
+          "index": 3,
+          "bounds": [
+            12,
+            20,
+            169,
+            178
+          ],
+          "rgbaSha256": "c67946a5ae8ed2e676f2350ba08e71585cf26917a22f613afc695db0998f8c62",
+          "opaquePixels": 15463
+        },
+        {
+          "index": 4,
+          "bounds": [
+            12,
+            14,
+            179,
+            182
+          ],
+          "rgbaSha256": "3f3018c9e4df7fa24abaf3d8c6a72bf2c2c38ef673c06c81d69942fbc769e710",
+          "opaquePixels": 19230
+        },
+        {
+          "index": 5,
+          "bounds": [
+            13,
+            10,
+            178,
+            182
+          ],
+          "rgbaSha256": "54f6dc2092aafc27096b7d3d059eb150e78764e458b3b7079f2688f58a67253c",
+          "opaquePixels": 13404
+        },
+        {
+          "index": 6,
+          "bounds": [
+            13,
+            11,
+            178,
+            178
+          ],
+          "rgbaSha256": "ba3dd5d200788a99aa5cb5089e8090617602623ef6aaab797e87b1ff31e5ad68",
+          "opaquePixels": 8146
+        },
+        {
+          "index": 7,
+          "bounds": [
+            21,
+            13,
+            169,
+            169
+          ],
+          "rgbaSha256": "043530591e324cb1a04d42e0044bf73310fa81a6040208b2406d6e85dbab33d5",
+          "opaquePixels": 2956
+        },
+        {
+          "index": 8,
+          "bounds": [
+            22,
+            14,
+            169,
+            172
+          ],
+          "rgbaSha256": "e8dbf03bafc29589f62a8060f5040f146c088d653776268f37024a14fa51881d",
+          "opaquePixels": 1942
+        },
+        {
+          "index": 9,
+          "bounds": [
+            22,
+            30,
+            165,
+            171
+          ],
+          "rgbaSha256": "4b529267102a03eecf953832267a80dbe292b80e0eeacfd436bab6e0f66fbcb1",
+          "opaquePixels": 987
+        },
+        {
+          "index": 10,
+          "bounds": [
+            26,
+            30,
+            159,
+            169
+          ],
+          "rgbaSha256": "7fa52336041d42ae86a1200b698d03d32a92478023052404e76faebde7034623",
+          "opaquePixels": 255
+        },
+        {
+          "index": 11,
+          "bounds": [
+            38,
+            49,
+            136,
+            97
+          ],
+          "rgbaSha256": "f33ae802afc12f1355933a3e34dfd5d55b81c0e8860dcbad48653aa0f69ff4fc",
+          "opaquePixels": 15
+        }
+      ],
+      "colors": 64,
+      "alphaSteps": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "kind": "light",
+      "element": "ice",
+      "peakFrame": 2,
+      "sha256": "c0805883bbd079f4d44f2a23c1fd5fa02be372686376c65e53430a927d2eed7b",
+      "provenance": {
+        "tool": "built-in image_gen",
+        "sourceFilename": "exec-a31437c2-1df0-40d7-9280-47a7d2539038.png",
+        "sourceSha256": "0fef8a7762fae283355819cbf320df3f030d8f174f767c68a3003428b50cdba7",
+        "sourceSize": [
+          1448,
+          1086
+        ],
+        "layout": [
+          4,
+          3
+        ],
+        "commonCrop": [
+          23,
+          12,
+          346,
+          345
+        ],
+        "fitBox": [
+          172,
+          172
+        ],
+        "prompt": "Use case stylized-concept. Original high-end commercial action-game PIXEL VFX for UP Class Online. Crisp fine pixel-art at2x density; rich8-16tone hue-shifted elemental ramps up to64RGB colors. True transparent background plus partially transparent glow/mist alpha64/128/192/255. No darkoutline on light additiveenergy, no blurfilter onpixelart. Every frame in ONE matching sheet, evenlyspaced centered squarecells with transparentgutters. No text/labels/numbers/letters/gridlines/watermark/character/ground/scenery/religioussymbols; ORIGINAL artwork. TWELVEframe POWER RELEASE animation4columnsx3rows equalSQUARECELLS, native192each. CenterFIXED atsamepointinallframes, growingandfadingFX. 0smallintensewhitepoint;1SUDDENWHITEFLASH sharp6rays;2PEAK powerstarburst icywhitecyanrays plus startingthinring;3-5ringrapidlyEXPANDSwhile sharpprismaticlightraysbreakoutward;6-8raysshorten, ringfragmentsturnintosparks;9-11coldafterglowsparksdriftoutandFADEnearlyempty. Beautiful lightenergytransparentmiddlebeyondflash, not icecrystalsfromground/notopaquedisc. Radiantclearpower withmanytinyoutwardglints, professionalpixelVFX12-16tones icybluecyanwhite, partialalpha falloff; frameslast3progressivelyfainter. Allcontained20pxnativeborder no labels.",
+        "normalization": "common frame crop; BOX native resample; transparent border;64RGB median-cut common palette; alpha snapped0/64/128/192/255; blue clear-glass body opacity normalized192/128; no geometry drawn",
+        "editPrompt": "Edit this OUR OWN12frame frostlightburst spritesheet. CRITICAL: REMOVE THE OPAQUE WHITE CANVAS / white rectangular background from EVERYcell, leaving REAL fullytransparent spaces allaround the light rays/rings/sparks. Preserve the12frame timing/art/bluecyanwhiteglow, same4columnsx3rows grid andsquarecells. Keep brightwhiteenergyfilaments/whitecore itself, but all flatbackgroundbetweenrays and outsideeffect MUST alpha0, softglowalpha64/128/192. DO NOT leave a palegray/white square behind eachstarburst. Everycell has EMPTYTRANSPARENT15%margin onall4sides and transparentgutter; the light componentsneverreachcelledges. Visibleenergysequence tinywhitepoint->sharpflash->expandingcyanwhite thinring/prismaticrays->sparseoutwardglints->almostemptyfaintsparks. No fullwhiteopaque disc/square, no blackbackground/checkerboardbakedin, no texts/labels. LIGHTADDITIVEcomponent, no darkoutline, noblurfinalpixel, high-endcrispfinepixels/richiceramps. Keepall12phases clearydifferent. Transparency is mainfix.",
+        "discardedOpaqueDraft": {
+          "filename": "exec-7475bb87-9168-4a3d-9414-e675960e24de.png",
+          "sha256": "a6f43dac330733cbdbc0ce7a13a76be0621d6ee8448ffc87e174e41c0031d8fd",
+          "reason": "White rectangular matte found in actual additive GIF; corrected by built-in image_gen before handoff"
+        }
+      },
+      "validation": {
+        "pipeline": "COPY valid sheet; full binary+RGBA identical",
+        "uniqueFrames": 12,
+        "borderClear": 2,
+        "visibleColors": 64,
+        "alphaSteps": [
+          0,
+          64,
+          128,
+          192,
+          255
+        ],
+        "hash": "verified",
+        "loop": {
+          "pairMeanAbsoluteRGBA": [
+            23.4288,
+            27.9399,
+            36.0156,
+            48.6705,
+            45.342,
+            32.8236,
+            27.1482,
+            8.5739,
+            5.0782,
+            3.0497,
+            0.9096,
+            1.7872
+          ],
+          "wrapMeanAbsoluteRGBA": 1.7872,
+          "medianStep": 27.1482
+        }
+      }
+    },
+    {
+      "file": "fx_cast_burst_fire_12f.png",
+      "path": "art/incoming/fx_cast_burst_fire_12f.png",
+      "grid": [
+        2304,
+        192
+      ],
+      "size": [
+        2304,
+        192
+      ],
+      "scale": 1,
+      "cell": 192,
+      "frameCount": 12,
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            78,
+            79,
+            114,
+            115
+          ],
+          "rgbaSha256": "45de4ec50e25dbcb6ed75adcfcfa1ed21bdcf9f045488476c2a3e96dafe13e29",
+          "opaquePixels": 905
+        },
+        {
+          "index": 1,
+          "bounds": [
+            50,
+            46,
+            141,
+            150
+          ],
+          "rgbaSha256": "9836e4bee47f064a508077c1ce9fd1f75d170e520cfcca4d1541f7e6d5eabd8a",
+          "opaquePixels": 5149
+        },
+        {
+          "index": 2,
+          "bounds": [
+            37,
+            28,
+            154,
+            168
+          ],
+          "rgbaSha256": "983fb06cea6bbdc17963b48c9df2a69020104ffcba13f5f1ab7c0e7c187709c0",
+          "opaquePixels": 10683
+        },
+        {
+          "index": 3,
+          "bounds": [
+            19,
+            22,
+            173,
+            173
+          ],
+          "rgbaSha256": "0b9559e6e7aa1131096ece9798da4154e7f9e4141f5a78d11d2289aebdfb2140",
+          "opaquePixels": 17734
+        },
+        {
+          "index": 4,
+          "bounds": [
+            13,
+            14,
+            180,
+            180
+          ],
+          "rgbaSha256": "9dfb120fc75bc131b5903c95a67f74f5323b3e91a454f0353be34c2433be5b21",
+          "opaquePixels": 21848
+        },
+        {
+          "index": 5,
+          "bounds": [
+            10,
+            11,
+            182,
+            180
+          ],
+          "rgbaSha256": "03baff3e4c35a5eb71bd36c4a50b4357ed23fd8d5f35f1a8b8b681c290b11a93",
+          "opaquePixels": 23608
+        },
+        {
+          "index": 6,
+          "bounds": [
+            11,
+            11,
+            182,
+            180
+          ],
+          "rgbaSha256": "8016159d4c881eda461330da8cfe8580eddf0281397f8438b66f6f66763e1671",
+          "opaquePixels": 21864
+        },
+        {
+          "index": 7,
+          "bounds": [
+            10,
+            14,
+            176,
+            176
+          ],
+          "rgbaSha256": "338a68edecea9c8f8f468317dc0feb55df106ba715da259a608c62b11c944f23",
+          "opaquePixels": 16964
+        },
+        {
+          "index": 8,
+          "bounds": [
+            13,
+            12,
+            171,
+            173
+          ],
+          "rgbaSha256": "3a0700dc936333ec898213852297128f50efb8a67fb673c25688f3b5f8d3aa18",
+          "opaquePixels": 9073
+        },
+        {
+          "index": 9,
+          "bounds": [
+            17,
+            20,
+            170,
+            168
+          ],
+          "rgbaSha256": "8a0ba474c1bc27274e3847d764b35b6803c8d15539bb824a0970e33bf4c084e7",
+          "opaquePixels": 3118
+        },
+        {
+          "index": 10,
+          "bounds": [
+            19,
+            27,
+            167,
+            164
+          ],
+          "rgbaSha256": "f9abacabe764a9fdf3d29d8ef2aba232543528544bfca6816ac1890750e3d6a8",
+          "opaquePixels": 1085
+        },
+        {
+          "index": 11,
+          "bounds": [
+            24,
+            34,
+            157,
+            155
+          ],
+          "rgbaSha256": "2cc325e9e68658e0a158e2ca69f6f52f70ac81a5e6aaaed9133d67faa434749a",
+          "opaquePixels": 537
+        }
+      ],
+      "colors": 63,
+      "alphaSteps": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "kind": "light",
+      "element": "fire",
+      "peakFrame": 2,
+      "sha256": "23456fd6ac719973eeff0fdc17acc5b04efe921ffca000aa7110395bdd9ef155",
+      "provenance": {
+        "tool": "built-in image_gen",
+        "sourceFilename": "exec-986dbfc1-b8ed-49bf-8b81-60d961bfd440.png",
+        "sourceSha256": "f67956c62e966acdd2045cddbe7113101e52609c19ad68371781628f515f71af",
+        "sourceSize": [
+          1448,
+          1086
+        ],
+        "layout": [
+          4,
+          3
+        ],
+        "commonCrop": [
+          9,
+          3,
+          361,
+          349
+        ],
+        "fitBox": [
+          172,
+          172
+        ],
+        "prompt": "Use case stylized-concept. Original high-end commercial action-game PIXEL VFX for UP Class Online. Crisp fine pixel-art at2x density; rich8-16tone hue-shifted elemental ramps up to64RGB colors. True transparent background plus partially transparent glow/mist alpha64/128/192/255. No darkoutline on light additiveenergy, no blurfilter onpixelart. Every frame in ONE matching sheet, evenlyspaced centered squarecells with transparentgutters. No text/labels/numbers/letters/gridlines/watermark/character/ground/scenery/religioussymbols; ORIGINAL artwork. TWELVEframe FIRE POWER RELEASE flash animation4columnsx3rows equalSQUARECELLS native192each. Constantcenter:0tinywhitegoldlight;1whiteyellowFLASHsharp6rays;2PEAKgoldwhitestarburstplus thinorangering;3-5lightringEXPANDSrapidlywhilecurlingenergyfilamentsandsparkstearoutward;6-8raysthin, ringbreaksintogoldembers;9-11warmglowembersFADEtogethernearlyempty. Pure ADDITIVECASTLIGHT no darkoutline, not full fireballexplosion/notdensecloud/no opaquerounddisc. Whitecorehotyellowgoldorange/redfalloff8-16richramps andpartialalpha; crispfinepixels, constantcellcenter, generousmargin. Every12framesclearlydifferent progressiveflow.",
+        "normalization": "common frame crop; BOX native resample; transparent border;64RGB median-cut common palette; alpha snapped0/64/128/192/255; blue clear-glass body opacity normalized192/128; no geometry drawn"
+      },
+      "validation": {
+        "pipeline": "COPY valid sheet; full binary+RGBA identical",
+        "uniqueFrames": 12,
+        "borderClear": 2,
+        "visibleColors": 63,
+        "alphaSteps": [
+          0,
+          64,
+          128,
+          192,
+          255
+        ],
+        "hash": "verified",
+        "loop": {
+          "pairMeanAbsoluteRGBA": [
+            21.5828,
+            30.9386,
+            40.3731,
+            30.1105,
+            21.2079,
+            29.133,
+            37.9587,
+            47.312,
+            33.9218,
+            11.3737,
+            2.9761,
+            2.3719
+          ],
+          "wrapMeanAbsoluteRGBA": 2.3719,
+          "medianStep": 30.1105
+        }
+      }
+    },
+    {
+      "file": "fx_frost_trail_8f.png",
+      "path": "art/incoming/fx_frost_trail_8f.png",
+      "grid": [
+        768,
+        96
+      ],
+      "size": [
+        768,
+        96
+      ],
+      "scale": 1,
+      "cell": 96,
+      "frameCount": 8,
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            13,
+            39,
+            87,
+            60
+          ],
+          "rgbaSha256": "126241f3c6925f992db5b10be2f642554a3ec2c3b9314bda649186c417093204",
+          "opaquePixels": 945
+        },
+        {
+          "index": 1,
+          "bounds": [
+            10,
+            37,
+            87,
+            61
+          ],
+          "rgbaSha256": "08a8dab075551895f010ac7b2e4b486bfe32dfc278065b15df1faccf249c3111",
+          "opaquePixels": 1157
+        },
+        {
+          "index": 2,
+          "bounds": [
+            9,
+            35,
+            87,
+            62
+          ],
+          "rgbaSha256": "e04740a40678594179703346e48925a8f18fcf990262d79e23862858a8c5556b",
+          "opaquePixels": 1252
+        },
+        {
+          "index": 3,
+          "bounds": [
+            8,
+            33,
+            87,
+            63
+          ],
+          "rgbaSha256": "6d360b049c8e43db26c3be686231fcf6011f13ca209aaaa53d05f34392da36ce",
+          "opaquePixels": 1243
+        },
+        {
+          "index": 4,
+          "bounds": [
+            12,
+            33,
+            87,
+            63
+          ],
+          "rgbaSha256": "e5d9f15a80368b2322a18d0789782c6e137d1925ff9b85f44d8769d686e65da6",
+          "opaquePixels": 1154
+        },
+        {
+          "index": 5,
+          "bounds": [
+            10,
+            35,
+            87,
+            60
+          ],
+          "rgbaSha256": "ecf6ed8309aa4eaf6170ccca6ba53863ab8ce11c1742162e7abcdeaef3a23118",
+          "opaquePixels": 1109
+        },
+        {
+          "index": 6,
+          "bounds": [
+            14,
+            38,
+            87,
+            60
+          ],
+          "rgbaSha256": "c1f300f30dc43869c0e5c9793505c9ba02289f39fa6ee562189c479fbdde2415",
+          "opaquePixels": 929
+        },
+        {
+          "index": 7,
+          "bounds": [
+            14,
+            39,
+            87,
+            60
+          ],
+          "rgbaSha256": "80ad89971b79ce2290f5d288bba42050bd83e743f61f2b6e9e803d0587d3fabc",
+          "opaquePixels": 925
+        }
+      ],
+      "colors": 63,
+      "alphaSteps": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "kind": "light",
+      "element": "ice",
+      "peakFrame": 3,
+      "sha256": "f368979c17694b25d232a1470323962461634f53f6793a787907c516001a6404",
+      "provenance": {
+        "tool": "built-in image_gen",
+        "sourceFilename": "exec-1b8941d5-d16b-4445-af51-9a736f80bc9a.png",
+        "sourceSha256": "9c9616d18c55097f9391c8e2fe6a91dbcade8448d42be5348ba4b2f6ded5e2f3",
+        "sourceSize": [
+          1774,
+          887
+        ],
+        "layout": [
+          4,
+          2
+        ],
+        "commonCrop": [
+          27,
+          144,
+          426,
+          295
+        ],
+        "fitBox": [
+          84,
+          30
+        ],
+        "prompt": "Use case stylized-concept. Original high-end commercial action-game PIXEL VFX for UP Class Online. Crisp fine pixel-art at2x density; rich8-16tone hue-shifted elemental ramps up to64RGB colors. True transparent background plus partially transparent glow/mist alpha64/128/192/255. No darkoutline on light additiveenergy, no blurfilter onpixelart. Every frame in ONE matching sheet, evenlyspaced centered squarecells with transparentgutters. No text/labels/numbers/letters/gridlines/watermark/character/ground/scenery/religioussymbols; ORIGINAL artwork. EIGHTframe seamlesslylooping FROSTMIST TRAIL sheet4columnsx2rows equalsquare96cells. A narrow graceful streamof coldcyanmist flowingLEFT behinda rightmovingicebullet (doNOTdrawbullet). Thinwisps curl andpeelofftoleft;2-4tinywhiteiceglints inside. Rightendbrightcompactcyan, tailtothel eftthintransparentwispswithopenspaces. Not whiteopaquecometbody/nottriangle/notbluebar. Eightcontinuousflowphases visiblyshiftmistwispsandtwinkles, firstlastnearlymatch, exactsamefootprintandcenter. Nativebody~80x24px,middlehorizontal, generousmargins. Lightadditive no darkoutline, rich8-16icytones,palealpha64mistedges.",
+        "normalization": "common frame crop; BOX native resample; transparent border;64RGB median-cut common palette; alpha snapped0/64/128/192/255; blue clear-glass body opacity normalized192/128; no geometry drawn"
+      },
+      "validation": {
+        "pipeline": "COPY valid sheet; full binary+RGBA identical",
+        "uniqueFrames": 8,
+        "borderClear": 2,
+        "visibleColors": 63,
+        "alphaSteps": [
+          0,
+          64,
+          128,
+          192,
+          255
+        ],
+        "hash": "verified",
+        "loop": {
+          "pairMeanAbsoluteRGBA": [
+            5.5396,
+            4.8086,
+            7.0059,
+            4.0372,
+            4.4923,
+            5.6537,
+            2.1836,
+            1.9383
+          ],
+          "wrapMeanAbsoluteRGBA": 1.9383,
+          "medianStep": 4.8086
+        }
+      }
     }
   ],
   "referencePolicy": "Six named external VFX references viewed read-only for rhythm/energy/quality only. No external image copied, traced, committed, uploaded or passed into image_gen; no late-game density references opened.",
   "preview": {
-    "status": "early6/25; frost/cast partial; no fabricated substitute for missing burst/trail/halo/summon/shatter/freeze",
+    "status": "11/25 partial; only available generated textures rendered",
     "frostGif": "docs/art-previews/n52-mage-vfx-frost.gif",
     "size": [
       960,
@@ -865,7 +1817,7 @@
     "exportScale": 0.5,
     "exportFilter": "Lanczos smooth game view; sprite native PNGs remain crisp",
     "fps": 20,
-    "frames": 48,
+    "frames": 72,
     "actualMage": "public/assets/hero_mage_default_idle_2f.png frame0 128x128",
     "orbitCounts": [
       3,
@@ -885,31 +1837,31 @@
     ],
     "lightBlend": "additive RGB multiplied by texture alpha",
     "decodedFrames": [
-      0,
-      12,
+      5,
+      10,
       24,
       36
     ],
     "decodedContact": "docs/art-previews/n52-mage-vfx-frost-decoded.png",
-    "gifBytes": 1302542
+    "gifBytes": 2059603
   },
   "validation": {
-    "sheets": 6,
-    "nativeRgbaPixels": 565248,
+    "sheets": 11,
+    "nativeRgbaPixels": 1589248,
     "pipeline": "all COPY unchanged / binary and RGBA identical",
     "alpha": "0/64/128/192/255 preserved",
     "colors": "<=64 visible RGB/file",
     "frames": "every actual frame unique",
     "border": ">=2 transparent pixels every cell edge",
-    "visual": "W1 inspected native1x atlas and multiple actual GIF-decoded frames0/12/24/36; pending lead and owner style review",
+    "visual": "W1 inspected native1x atlas and actual GIF-decoded frames[5, 10, 24, 36]; pending lead and owner style review",
     "gif": {
-      "frames": 48,
+      "frames": 72,
       "uniformMs": 50,
       "size": [
         960,
         540
       ],
-      "bytes": 1302542
+      "bytes": 2059603
     }
   }
 }
