@@ -13,7 +13,7 @@ dependencies=[]
 if skill in ('meteor','shield','blink'):
  names=['fx_cast_orb_fire_8f.png'] if skill=='meteor' else ['fx_cast_orb_frost_8f.png','fx_bolt_hit_12f.png'] if skill=='shield' else ['fx_cast_orb_arcane_8f.png','fx_cast_circle_frost_1f.png']
  for n in names:
-  path=ROOT/'art/incoming'/n;dependencies.append(path);loaded[n]=Image.open(path).convert('RGBA');im=loaded[n];assert im.width%im.height==0;assets[n]=dict(cell=im.height,frameCount=im.width//im.height)
+  path=ROOT/'art/incoming'/n;dependencies.append(path);loaded[n]=Image.open(path).convert('RGBA');im=loaded[n];assert im.width%im.height==0;assets[n]=dict(cell=im.height,frameCount=im.width//im.height,element='fire' if 'fire' in n else 'ice' if 'frost' in n else 'arcane')
 slimePath=ROOT/'public/assets/mon_slime_green_hop_8f.png';slime=Image.open(slimePath).convert('RGBA')
 grassPath=ROOT/'public/assets/tile_grass_a.png';grass=Image.open(grassPath).convert('RGB').resize((108,108),Image.Resampling.BILINEAR)
 background=Image.new('RGB',(1920,1080),'#1a1526')
@@ -21,9 +21,11 @@ for y in range(0,1080,108):
  for x in range(0,1920,108):background.paste(grass,(x,y))
 font=ImageFont.load_default(size=28);small=ImageFont.load_default(size=20)
 def fx(n,t=0):
- a=assets[n];c=a['cell'];i=t%a['frameCount'];return loaded[n].crop((i*c,0,(i+1)*c,c))
+ a=assets[n];c=a['cell'];i=t%a['frameCount'];f=loaded[n].crop((i*c,0,(i+1)*c,c));f.info['element']=a.get('element');return f
 def place(p,src,x,y,scale=1,light=False,opacity=1,anchor=(.5,.5),angle=0):
  if opacity<=0:return
+ coldNormal=light and src.info.get('element') in ('arcane','arcane-ice','ice','storm-max')
+ if coldNormal:light=False
  src=src.resize((max(1,round(src.width*scale)),max(1,round(src.height*scale))),Image.Resampling.BICUBIC)
  if angle:src=src.rotate(angle,Image.Resampling.BICUBIC,expand=True)
  if opacity<1:src.putalpha(src.getchannel('A').point(lambda a:round(a*opacity)))
@@ -31,7 +33,11 @@ def place(p,src,x,y,scale=1,light=False,opacity=1,anchor=(.5,.5),angle=0):
  assert 0<=x and 0<=y and x+w<=p.width and y+h<=p.height,(skill,x,y,w,h)
  if light:
   energy=ImageChops.multiply(src.convert('RGB'),src.getchannel('A').convert('RGB'));p.paste(ImageChops.add(p.crop((x,y,x+w,y+h)),energy),(x,y))
- else:p.paste(src,(x,y),src)
+ else:
+  p.paste(src,(x,y),src)
+  if coldNormal:
+   core=Image.new('RGB',src.size);core.putdata([(round(r*a/255*.25),round(g*a/255*.25),round(b*a/255*.25)) if a>=192 and min(r,g,b)>=235 else (0,0,0) for r,g,b,a in src.get_flattened_data()])
+   p.paste(ImageChops.add(p.crop((x,y,x+w,y+h)),core),(x,y))
 def drawbolt(p,t,j,origin,target):
  ox,oy=origin;tx,ty=target
  if t<16:place(p,fx('fx_cast_orb_arcane_8f.png',t//2),ox,oy,HD*(1+j*.12),True,min(1,(t+1)/8,(18-t)/5))
@@ -95,15 +101,15 @@ def shieldPiece(t,j,ground):
  alpha=f.getchannel('A');alpha.putdata([a if (i//192>=146)==ground else 0 for i,a in enumerate(alpha.get_flattened_data())]);f.putalpha(alpha)
  return f
 def shieldGround(p,t,j,cx,feet):
- if 16<=t<72:place(p,shieldPiece(t,j,True),cx,feet,HD*[1.18,1.3,1.2][j],j<2,min(1,(t-16)/8),anchor=(.5,(169 if j==2 else 156)/192))
+ if 16<=t<72:place(p,shieldPiece(t,j,True),cx,feet,HD*[1.18,1.3,1.3][j],j<2,min(1,(t-16)/8),anchor=(.5,156/192))
 def drawshield(p,t,j,cx,feet,origin,palm=None):
  if t<16:place(p,fx('fx_cast_orb_frost_8f.png',t//2),*origin,HD,True,min(1,(t+1)/8))
  if palm and 16<=t<24:place(p,fx('fx_cast_orb_frost_8f.png',t),*palm,HD*.7,True,(24-t)/8)
- if 16<=t<72:place(p,shieldPiece(t,j,False),cx,feet,HD*[1.18,1.3,1.2][j],j<2,min(1,(t-16)/8),anchor=(.5,(169 if j==2 else 156)/192))
+ if 16<=t<72:place(p,shieldPiece(t,j,False),cx,feet,HD*[1.18,1.3,1.3][j],j<2,min(1,(t-16)/8),anchor=(.5,156/192))
  for hit in [36,48,60]:
   dt=t-hit
   if 0<=dt<12:place(p,fx('fx_bolt_hit_12f.png',dt),cx+82,feet-60,HD*.45,True,.7)
- if 72<=t<96:place(p,fx('fx_shield_break_12f.png',(t-72)//2),cx,feet,HD*[1.4,1.55,1.7][j],opacity=min(1,(96-t)/5),anchor=(.5,166/192))
+ if 72<=t<96:place(p,fx('fx_shield_break_12f.png',(t-72)//2),cx,feet,HD*[1.18,1.3,1.3][j],opacity=min(1,(96-t)/5),anchor=(.5,160/192))
 def blinkPositions(offset,j):return offset+145,offset+145+[230,245,260][j]
 def blinkGround(p,t,j,offset,feet):
  old,new=blinkPositions(offset,j)
@@ -174,6 +180,7 @@ m['preview']=dict(gif=str(gif.relative_to(ROOT)).replace('\\','/'),gifSize=[960,
 m['preview']['heroRig']='docs/art-previews/hero5-runtime.json'
 m['preview']['heroIdleFrame']=0
 m['preview']['motionNote']='Composition uses neutral idle0 and actual cast6 rig; no new idle/run motion proposal or runtime claim. Owner motion revision is handled separately.'
+m['preview']['blendPolicy']=dict(grass='Violet/arcane/cyan light textures NORMAL; ADD only source pure-white hot-core pixels at25%. Fire/gold may use ADD. Solid/mixed bodies NORMAL.',darkAudit='Cold-colour pieces checked with ADD over dark to expose interior fog; main grass scene uses NORMAL.')
 m['preview']['heroEmitterKinds']=['staffGem','palm'] if skill in ('meteor','shield','blink') else ['staffGem']
 m['preview']['sourceHashes'][str(runtimePath.relative_to(ROOT)).replace('\\','/')]=hashlib.sha256(runtimePath.read_bytes()).hexdigest()
 if skill in ('meteor','shield','blink'):
@@ -184,7 +191,7 @@ if skill in ('meteor','shield','blink'):
   m['preview']['anchors']=dict(meteorHead=[.25,.8],impactGround=[.5,.86],craterCentre=[.5,.5],maxFollowupScale=.42)
  elif skill=='shield':
   m['preview']['timeline']=dict(charge=[0,15],shieldLoop=[16,71],contactTests=[36,48,60],shatter=[72,95],clear=[96,127])
-  m['preview']['anchors']=dict(bubbleGround=[96,156],maxGround=[96,169],breakGround=[96,166],loopScales=[1.18,1.3,1.2],breakScales=[1.4,1.55,1.7],groundSplitRow=146)
+  m['preview']['anchors']=dict(bubbleGround=[96,156],maxGround=[96,156],breakGround=[96,160],loopScales=[1.18,1.3,1.3],breakScales=[1.18,1.3,1.3],groundSplitRow=146)
  else:
   m['preview']['timeline']=dict(charge=[0,15],out=[16,39],heroFadeOut=[22,30],inBurst=[34,57],heroFadeIn=[38,46],maxGhostHold=[32,63],maxGhostCrackShatter=[64,81],maxSecondBurst=[84,103],clear=[104,127])
   m['preview']['iceBurstSourceFrames']=[7,8,9,10,11]

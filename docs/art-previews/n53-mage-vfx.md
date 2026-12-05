@@ -75,3 +75,7 @@ GIF128เฟรม/20fps/581,582ไบต์ ชาร์จ0–15 วาร์�
 COPY3/3 binary/RGBAเต็ม589,824พิกเซล/36unique/64RGB/5allowedalpha/ขอบ2/source/refSHAผ่าน GIFจริง128เฟรม decodeครบ ผล `n53-blink-qa.json` ยังไม่อ้าง runtime หรือ Claude อนุมัติภาพชุดใหม่นี้
 
 ข้อมูลรวม/ทะเบียน: `n53-mage-vfx.json` สูตรผลิต/preview/verify/register อยู่ใน `art/source/n53-*.py` ต้นฉบับที่สร้างเองทุกแผ่นอยู่ใน `art/source/n53-raw/` ไม่มีภาพอ้างอิงจากเกมอื่นในชุดนี้
+
+## N53e — แก้โล่ล่าสุด แทนรายละเอียดโล่ฉบับแรกด้านบน
+
+แก้เฉพาะ Break12f และ Max8f ให้กลางใส โดมMaxตรงBubble รายละเอียด/ภาพเทียบครบ20เฟรม/ผลQAอยู่ที่ [n53e-shield.md](n53e-shield.md) GIFโล่ลิงก์เดิมเปลี่ยนเป็น128×50ms/871,270ไบต์ พร้อม NORMALหญ้า/neutralidle0 และ anchors/scales ใหม่ตาม handoff นี้ ข้อมูลblend/ขนาดGIF/anchorsในย่อหน้าส่งโล่ครั้งแรกเป็นประวัติก่อนแก้ สองไฟล์ยังneeds-revisionรอClaudeตรวจ ไม่เพิ่มจำนวนรวม19/27/178เฟรม
