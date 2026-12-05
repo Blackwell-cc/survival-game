@@ -38,41 +38,57 @@ These are review pictures, not game files. `image_gen` is fine for them; they mu
 
 Add `n48-village-concept.md` listing every pin (building, district, size in world px) and any change you made to Claude's layout and why. Push, tell the owner in the lead chat with the GitHub links, and keep working on other rows while they look.
 
-## Part B — N50 buildings and props at 2× density (wait until the queue row says "พร้อม")
-After the owner approves Part A (with their changes), draw the pieces below in the approved look. The list may change with the owner's notes; Claude updates this table before marking the row ready.
+## Part B — N50 buildings and props at 2× density (**พร้อม**: เจ้าของผ่าน N48 2026-12-05 "ผ่าน วาดตึกเลย" ไม่มีจุดแก้)
+The owner approved the three N48 pictures as they are. **They are now the look to match:** `docs/art-previews/n48-village-concept.png` (layout, pins 01–24), `n48-village-gameview.png` and `n48-village-market.png` (close look of each building). Each row below says which pin it is. Draw every piece fresh as clean grid pixel art in that look: don't cut pieces out of the concept pictures (they are image_gen paintings with no real grid), and don't copy their exact pixels.
+
+What the approved look fixes:
+- Roofs: red-orange tiles for most buildings; blue for the class hall and the blue home; purple for the potion shop; green for the green home. Cream plaster, dark timber frames, grey-beige stone bases.
+- Wall: grey-beige stone blocks with a crenellated top; round corner and gate towers with red-orange cone roofs; gate towers carry red banners with the gold sun emblem.
+- The guild house is locked: closed shutters, a padlock on the door, a blank cream cloth banner.
+- Warm sunrise light from the top-left, soft shadows down-right, lots of flowers in boxes and pots, lanterns lit.
+- Sizes: use the world sizes in this table, not sizes measured from the concept pictures (the close views drew the inn too wide).
+
+**Deliver in batches** so Claude can build the new town step by step. Push after each batch:
+1. Row 1 (red house, the style anchor) alone first, then keep going without waiting.
+2. Town frame: rows 9–12, 16, 20 (bell tower, gates, wall, fountain, trees).
+3. Shops and plaza: rows 4–8, 13–15.
+4. River and homes: rows 2–3, 17–19, 22, 23.
+5. Small props: row 21.
 
 Rules for every piece:
-- **2× density:** grid = 2 × the size in the world column. Upscale the finished grid by a whole number (×3 for most, so the file is under 1,200 px) so `npm run art` can check it.
+- **2× density:** grid = 2 × the size in the world column. Upscale the finished grid by a whole number (×3 for most; ×2 for anything whose grid is over 400 px, like the class hall 560×460, so files stay under about 1,200 px; sheets are delivered at ×1 like the hero sheets) so `npm run art` can check it.
 - Up to 48 colours per building, 24 per small prop. 1 px outline in a dark tone of the local colour. Alpha 0/255. Transparent background.
 - Stands on the bottom-centre of its canvas (front wall base or feet on the last 2 rows). **Draw the soft shadow down-right as part of the piece**, inside the canvas, in pure black `#000000` (used nowhere else; the code turns exactly that colour into a soft see-through shadow); leave room on the right for it.
 - No text, letters or numbers; signs use picture icons.
 - Report in `docs/art-previews/n50-village-kit.json`, in grid pixels: door centre, chimney top (smoke), lantern and window light points, the walkable passage of gates, and the blocking footprint (box width and depth at the base).
 
-| # | File | World size (w×h px) | What |
-|---|---|---|---|
-| 1 | `prop_town_house_red.png` | 150×160 | Two-storey cottage, cream plaster and timber, red tile roof, flower box, chimney. **Style anchor: do it first.** |
-| 2 | `prop_town_house_blue.png` | 150×160 | Same family, blue slate roof, different door and windows. |
-| 3 | `prop_town_house_green.png` | 130×140 | Smaller cottage, green roof, laundry line on the side. |
-| 4 | `prop_town_inn.png` | 220×190 | The inn: wide, warm lit windows, porch, hanging sign with a crescent-moon icon, benches by the door. |
-| 5 | `prop_town_potion_shop.png` | 170×180 | Apothecary: purple roof, bottle-filled window, potion icon sign, herb pots. |
-| 6 | `prop_town_smithy.png` | 220×180 | Stone smithy with an open glowing forge, anvil icon sign, big chimney. |
-| 7 | `prop_town_class_hall.png` | 280×230 | Class guild hall (training): the grandest building, blue roof, sun window, two sun banners. |
-| 8 | `prop_town_guild_house.png` | 200×190 | Player guild house, shutters closed, blank banner (locked until guilds come). |
-| 9 | `prop_town_bell_tower.png` | 120×300 | The Sun Bell Tower landmark: stone, a gold bell under a pointed roof, a big sun disc. |
-| 10 | `prop_town_gate_north.png` | 260×220 | Adventure gate: two round towers, arch, open doors, world-map banner; **open passage 104 px wide**. |
-| 11 | `prop_town_gate_south.png` | 240×200 | Smaller south gate, same build, passage 104 px. |
-| 12 | `prop_town_wall_h.png`, `prop_town_wall_v.png`, `prop_town_wall_corner.png` | 64×70, 28×96, 70×90 | Stone wall pieces that tile left-right / top-bottom seamlessly, and the round corner tower. |
-| 13 | `prop_town_wardrobe_tent.png` | 130×110 | Striped purple-and-gold tent with a mirror and a hanger icon. |
-| 14 | `prop_town_stall_red.png`, `_blue.png`, `_green.png` | 100×90 each | Market stalls with awnings and goods (fruit, cloth, tools). |
-| 15 | `prop_town_quest_board.png`, `prop_town_market_board.png` | 70×80 | Notice boards with pinned papers (no writing). |
-| 16 | `prop_town_fountain_3f.png` | 3 cells of 200×150 | The plaza fountain, water animated in 3 frames, sun emblem on top. |
-| 17 | `prop_town_bridge.png` | 180×110 | Wooden bridge over the river (top-down 3/4), rails both sides. |
-| 18 | `prop_town_dock.png` | 120×70 | Small wooden dock with a rowing boat. |
-| 19 | `prop_town_well.png`, `prop_town_windmill.png` | 60×70, 160×240 | Stone well; the windmill on the hill outside the wall (sails can be a separate piece later). |
-| 20 | `prop_town_tree_mushroom.png`, `prop_town_tree_oak.png` | 150×190, 140×170 | Giant red-cap mushroom tree (the title-screen identity) and a shade oak for the plaza. |
-| 21 | small props, one file each (~20–50 px world) | | lamp post, bench, planter, flower bed, barrel group, crate group, sacks, hay bale, hand cart, training dummy, weapon rack, anvil, vegetable patch, chicken coop, signpost (blank arrows), hanging lantern string. Names `prop_town_<thing>.png`. |
+| # | File | World size (w×h px) | Pin | What |
+|---|---|---|---|---|
+| 1 | `prop_town_house_red.png` | 150×160 | 17 | Two-storey cottage, cream plaster and timber, red tile roof, flower box, chimney. **Style anchor: do it first.** |
+| 2 | `prop_town_house_blue.png` | 150×160 | 18 | Same family, blue slate roof, different door and windows. |
+| 3 | `prop_town_house_green.png` | 130×140 | 19 | Smaller cottage, green roof, laundry line on the side. |
+| 4 | `prop_town_inn.png` | 220×190 | 16 | The inn: wide, warm lit windows, flower boxes, porch, hanging sign with a crescent-moon icon. The outdoor tables are a separate prop (row 21). |
+| 5 | `prop_town_potion_shop.png` | 170×180 | 06 | Apothecary: purple roof, bottle-filled window, potion icon sign, herb pots. The herb garden beside it is a separate prop (row 21). |
+| 6 | `prop_town_smithy.png` | 220×180 | 05 | Stone and timber smithy, red-orange roof, open glowing forge, anvil icon sign, big chimney. |
+| 7 | `prop_town_class_hall.png` | 280×230 | 03 | Class guild hall (training): the grandest building, blue roof, sun window, two sun banners. The sand yard, dummies and racks in front are separate pieces. |
+| 8 | `prop_town_guild_house.png` | 200×190 | 04 | Player guild house: red-orange roof, shutters closed, padlock on the door, blank cream banner (locked until guilds come). |
+| 9 | `prop_town_bell_tower.png` | 120×300 | 02 | The Sun Bell Tower landmark: stone, a gold bell under a pointed red roof, a big gold sun disc, sunflowers at its base. |
+| 10 | `prop_town_gate_north.png` | 260×220 | 01 | Adventure gate: two round towers with cone roofs, arch, open doors, red sun banners; **open passage 104 px wide**. |
+| 11 | `prop_town_gate_south.png` | 240×200 | 22 | Smaller south gate, same build, passage 104 px. |
+| 12 | `prop_town_wall_h.png`, `prop_town_wall_v.png`, `prop_town_wall_corner.png`, `prop_town_wall_water.png` | 64×70, 28×96, 70×90, 96×70 | wall | Crenellated stone wall pieces that tile left-right / top-bottom seamlessly; the round corner tower with a red-orange cone roof; and a horizontal wall piece with a low arch where the river flows through (the river enters in the north-east). |
+| 13 | `prop_town_wardrobe_tent.png` | 130×110 | 15 | Striped purple-and-gold tent with a mirror and a hanger icon. |
+| 14 | `prop_town_stall_red.png`, `_blue.png`, `_green.png` | 100×90 each | 09–11 | Market stalls with striped awnings and goods (fruit, cloth, tools). |
+| 15 | `prop_town_quest_board.png`, `prop_town_market_board.png` | 70×80 | 08, 12 | Notice boards with pinned papers (no writing). The quest board has a small roof; the market board is an easel. |
+| 16 | `prop_town_fountain.png` + `prop_town_fountain_water_3f.png` | 200×150, and 3 cells of 64×64 | 07 | The plaza fountain, two tiers, flower pots on the rim, basin water still. It sits on the N49 sun mosaic, so don't draw the mosaic. The falling water from the top spout is a separate sheet: 3 frames, each a square 128×128 grid cell (the converter only takes square sheet cells of 48/64/96/128/160/192/256), transparent around the water. Put the spout point in the JSON so Claude can lay it on top. |
+| 17 | `prop_town_bridge.png` | 180×110 | 13 | Arched wooden bridge over the river (top-down 3/4), rails both sides, lanterns on the end posts. |
+| 18 | `prop_town_dock.png` | 120×70 | 14 | Small wooden dock with a rowing boat. |
+| 19 | `prop_town_well.png`, `prop_town_windmill.png` | 60×70, 160×240 | 20, 24 | Stone well with a small roof; the windmill on the hill outside the wall (sails can be a separate piece later). |
+| 20 | `prop_town_tree_mushroom.png`, `prop_town_tree_oak.png`, `prop_town_tree_pine.png` | 150×190, 140×170, 80×140 | edges, plaza | Giant red-cap mushroom tree (the title-screen identity), a shade oak with yellow-green leaves for the plaza, and a pine for the forest edge. |
+| 21 | small props, one file each (~20–60 px world) | | all | lamp post, bench, planter, flower bed, herb garden bed, barrel group, crate group, sacks, hay bale, hand cart, training dummy, weapon rack, anvil, vegetable patch, chicken coop, inn table set (round table with two stools), market rug, signpost (blank arrows), hanging lantern string, wooden fence h and v (tiles seamlessly). Names `prop_town_<thing>.png`. |
+| 22 | `prop_town_camp_tent.png`, `prop_town_camp_stall.png`, `prop_town_campfire_3f.png` | 120×100, 100×80, 3 cells of 32×32 | 23 | The starter camp outside the south gate: canvas tent with a red pennant, a small supply stall with an awning, a campfire with 3 flame frames and a ring of stones (each frame a square 64×64 grid cell). |
+| 23 | `prop_town_rock_group.png` | 60×40 | edges | Mossy rocks for the forest edge and the river bank. |
 
 Preview `docs/art-previews/n50-village-kit.png`: every piece at 1× grid on the town grass, the warrior HD sheet standing next to the houses for scale, and the game view of Part A rebuilt with the real pieces.
 
 ## หลังได้ภาพ (Claude ทำ)
-วางผังใหม่ใน `src/data/hub.ts` ตามภาพที่เจ้าของผ่าน · ย่อชิ้น 2 เท่าลงครึ่งตอนวาด · ใช้ตำแหน่งปล่องไฟ ประตู โคมไฟจาก `.json` ทำควัน แสง และจุดชน · ไก่ แมว นกพิราบ น้ำพุ แม่น้ำขยับ ใส่เป็นเอฟเฟกต์ในโค้ด
+วางผังใหม่ใน `src/data/hub.ts` ตามภาพที่เจ้าของผ่าน · ชิ้น `prop_town_*` ใช้แทน `prop_hub_*` เดิม เมื่อเมืองใหม่ใช้ครบแล้วเอาชิ้นเก่าออกจากรายการที่ใช้งาน (ไม่เก็บไว้เป็นชื่อที่สอง) · ย่อชิ้น 2 เท่าลงครึ่งตอนวาด · ใช้ตำแหน่งปล่องไฟ ประตู โคมไฟจาก `.json` ทำควัน แสง และจุดชน · ไก่ แมว นกพิราบ น้ำพุ แม่น้ำขยับ ใส่เป็นเอฟเฟกต์ในโค้ด
