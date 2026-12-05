@@ -8,8 +8,8 @@
   "ownerStyleApproval": "N19 approved 2026-12-05 ผ่าน ผลิตเลย; style only",
   "method": "Separate original built-in imagegen guide per item, existing successful dagger guide resumed after interruption, JS binary alpha/native32/material palette/shared outline and exact32x export.",
   "totalRequired": 11,
-  "delivered": 6,
-  "status": "partial6of11; production continues",
+  "delivered": 11,
+  "status": "complete; awaiting Claude import",
   "selected": false,
   "integrated": false,
   "refs": [
@@ -33,9 +33,9 @@
   "sourcePromptSha256": "ab2916ca81e069b8a7b75db8ef6186a4ab1dc346aab5c88f4234832f6447f37d",
   "commonRulesSha256": "f3fc19e535188a2e7520c3aee0c7fcbf4482d2593813aea8f8b0d7244077960d",
   "validation": {
-    "pipelinePass": 6,
-    "fullRGBAPass": 6,
-    "comparedPixels": 6291456,
+    "pipelinePass": 11,
+    "fullRGBAPass": 11,
+    "comparedPixels": 11534336,
     "binaryAlpha": true,
     "margin": 2
   },
@@ -48,7 +48,7 @@
       2
     ],
     "allNew": true,
-    "pendingShown": true
+    "pendingShown": false
   },
   "assets": [
     {
@@ -133,7 +133,10 @@
         "fileStem": "wpn_dagger_bat"
       },
       "selected": false,
-      "integrated": false
+      "integrated": false,
+      "componentSizes": [
+        300
+      ]
     },
     {
       "id": 2,
@@ -214,7 +217,10 @@
         "fileStem": "off_knife_bat"
       },
       "selected": false,
-      "integrated": false
+      "integrated": false,
+      "componentSizes": [
+        300
+      ]
     },
     {
       "id": 3,
@@ -295,7 +301,10 @@
         "precedence": "Actual same-item silhouette/main colours/gem colour take precedence over catalogue; no unrelated alias."
       },
       "selected": false,
-      "integrated": false
+      "integrated": false,
+      "componentSizes": [
+        531
+      ]
     },
     {
       "id": 4,
@@ -369,13 +378,11 @@
         "outline": "#1c1725",
         "innerShadow": "#33283f"
       },
-      "futureOnHero": {
-        "planned": true,
-        "iconSetsDesign": true,
-        "fileStem": "wpn_vest_bat"
-      },
       "selected": false,
-      "integrated": false
+      "integrated": false,
+      "componentSizes": [
+        462
+      ]
     },
     {
       "id": 5,
@@ -446,13 +453,11 @@
         "outline": "#1c1725",
         "innerShadow": "#33283f"
       },
-      "futureOnHero": {
-        "planned": true,
-        "iconSetsDesign": true,
-        "fileStem": "wpn_boots_bat"
-      },
       "selected": false,
-      "integrated": false
+      "integrated": false,
+      "componentSizes": [
+        513
+      ]
     },
     {
       "id": 6,
@@ -555,7 +560,766 @@
         "fileStem": "wpn_dagger_fang"
       },
       "selected": false,
-      "integrated": false
+      "integrated": false,
+      "componentSizes": [
+        276
+      ]
+    },
+    {
+      "id": 7,
+      "key": "knife_shadow",
+      "rarity": "rare",
+      "set": "shadowFang",
+      "onHero": null,
+      "subject": "Single SHORT BLACK KNIFE diagonal45bladeTOPRIGHT gripBOTTOMLEFT, curvedbladeedge and SILVER roundedmetal FANG GUARD, BLACKleatherhandle, tinyVIOLET guardgem. Catalog reversegrip is in-hand use; NO hand inicon andkeepURblade. RARE crisp attachedvioletedgelinewithinmaterial, NOambienthalo/glow/floatingparticles.",
+      "file": "icon_gear_knife_shadow.png",
+      "path": "art/incoming/icon_gear_knife_shadow.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 13,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#4c4d61",
+        "#444052",
+        "#252230",
+        "#a46dc2",
+        "#4c3b43",
+        "#f6f7ff",
+        "#c3cad9",
+        "#85889c",
+        "#dfb9f2",
+        "#382251",
+        "#686275"
+      ],
+      "bounds": [
+        3,
+        2,
+        28,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "nativeRefinements": [],
+      "sha256": "f2bced9a13b88c801da7c0b315681460fada699b1f8f52d7fcc03b9cbe2cd900",
+      "sourceGuide": {
+        "sha256": "b0da7b225e686904055aaba74a080694f1e14556df4760cb55ba2b436710d135",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 125,
+          "y": 82,
+          "w": 1034,
+          "h": 1122
+        },
+        "removedRawComponents": [],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink"
+      },
+      "prompt": "ONE original polished commercial RPG PIXEL ART equipment icon for UP Class Online, original all-ages fantasy not any existing franchise. Transparent background, no frame/text/floor shadow. Coarse crisp 32x32 native pixels enlarged as square blocks, large readable object, two-pixel empty margin all around. Cool one-pixel near-black outline #1c1725 and inner lower-right shadow #33283f. Three or four discrete tones per material from upper left, no blur, smooth gradients, dithering or antialiasing. Dark plum fabric must show a readable medium purple shade against black outline. Empty clothes with no wearer or face. No skulls, real bones or religious marks. No floating particles in this design guide; exact controlled particles are placed later on the native grid.\nRARE: one SHORT BLACK fantasy metal knife, diagonal45 tip upper-right, black-leather handle lower-left. Curved edge has one thin attached VIOLET highlight INSIDE the black metal boundary, SILVER rounded fang-shaped guard, one small violet gem on guard, silver fittings. No external magical halo, glow or sparkles. No hand. Distinct short knife silhouette, not long sword.",
+      "check": {
+        "pipeline": "exact x32 ->32x32",
+        "fullRGBA": true,
+        "pixels": 1048576,
+        "binaryAlpha": true,
+        "margin": 2,
+        "outline": "#1c1725",
+        "innerShadow": "#33283f"
+      },
+      "futureOnHero": {
+        "planned": true,
+        "iconSetsDesign": true,
+        "fileStem": "off_knife_shadow"
+      },
+      "selected": false,
+      "integrated": false,
+      "componentSizes": [
+        271
+      ]
+    },
+    {
+      "id": 8,
+      "key": "hood_shadow",
+      "rarity": "rare",
+      "set": "shadowFang",
+      "onHero": "hat_hood_shadow.png",
+      "subject": "SAME as actualN21 reference hood: DARK VIOLET charcoal SLOUCH HOOD with soft crown extending/slouching BACKLEFT, asymmetrical pointedfold, EMPTY shadowed opening facingright3/4, BRIGHT VIOLET rimtrim downfrontopening. NOeyes/face/hair/head/skin. Violetcloth3–4tones keepsactualmaincolors. Catalogsilverstitch is thinattachedseamonly, NO inventedgem/brooch. RARE NOhalo/ambientglow/particles.",
+      "file": "icon_gear_hood_shadow.png",
+      "path": "art/incoming/icon_gear_hood_shadow.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 8,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#48374d",
+        "#2d212f",
+        "#c3cad9",
+        "#1d151f",
+        "#8e727b",
+        "#953ddb"
+      ],
+      "bounds": [
+        2,
+        3,
+        29,
+        28
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "nativeRefinements": [
+        {
+          "reason": "Match viewed actual N21 charcoal-violet cloth and vivid violet front rim; no invented gem.",
+          "actualPalette": [
+            "#2d212f",
+            "#48374d",
+            "#503d55",
+            "#953ddb",
+            "#9f40e4"
+          ]
+        }
+      ],
+      "sha256": "99820f55b4eee404efb7e0a5cadb9f2463b1168da3eb9397e3cef045ca7e89a9",
+      "sourceGuide": {
+        "sha256": "c7e75f705e3c6d1f2ecc93b76fce258bed0c27b3426de7b209aecc308bacb6b8",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 53,
+          "y": 111,
+          "w": 1148,
+          "h": 1071
+        },
+        "removedRawComponents": [],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink"
+      },
+      "prompt": "ONE original polished commercial RPG PIXEL ART equipment icon for UP Class Online, original all-ages fantasy not any existing franchise. Transparent background, no frame/text/floor shadow. Coarse crisp 32x32 native pixels enlarged as square blocks, large readable object, two-pixel empty margin all around. Cool one-pixel near-black outline #1c1725 and inner lower-right shadow #33283f. Three or four discrete tones per material from upper left, no blur, smooth gradients, dithering or antialiasing. Dark plum fabric must show a readable medium purple shade against black outline. Empty clothes with no wearer or face. No skulls, real bones or religious marks. No floating particles in this design guide; exact controlled particles are placed later on the native grid.\nRARE close-up of our on-body hood: DARK CHARCOAL VIOLET soft cloth hood with SLOUCHED crown extending BACK to the LEFT, gentle asymmetrical folded peak, opening faces RIGHT in three-quarter angle. Front opening is deep black EMPTY VOID, NO eyes/hair/skin. BRIGHT VIOLET narrow fabric RIM follows the front opening all the way down. Three/four dark-violet cloth fold tones. Thin silver stitch only on seam. Absolutely NO gem, brooch, head, ornament, halo or particles. Low slouchy hood silhouette with a broad soft back-left fold, not a tall point or wizard hat.",
+      "check": {
+        "pipeline": "exact x32 ->32x32",
+        "fullRGBA": true,
+        "pixels": 1048576,
+        "binaryAlpha": true,
+        "margin": 2,
+        "outline": "#1c1725",
+        "innerShadow": "#33283f"
+      },
+      "n21Reference": {
+        "file": "hat_hood_shadow.png",
+        "path": "art/incoming/hat_hood_shadow.png",
+        "present": true,
+        "reviewed": true,
+        "planned": false,
+        "sha256": "f7735addcbbe8f55b4189c18220de1ce5a9333ebebba2cf5856ed765808ef458",
+        "precedence": "Actual same-item silhouette/main colours/gem colour take precedence over catalogue; no unrelated alias."
+      },
+      "selected": false,
+      "integrated": false,
+      "componentSizes": [
+        537
+      ]
+    },
+    {
+      "id": 9,
+      "key": "vest_shadow",
+      "rarity": "epic",
+      "set": "shadowFang",
+      "onHero": null,
+      "subject": "Empty close-fitting DARK VIOLET leather VEST front-on3/4, TWO CROSSED BLACK STRAPS acrosschest with SILVER buckles, silverfang-shaped rounded fittings. Richdarkplumfabric readablefromoutline. EPIC glowingvioletpiping ONLY alongedges withcrisp1pxpaleviolethalo, EXACTLY3smallcontrolledPURPLEsparkles. No body/head/bones/demonface.",
+      "file": "icon_gear_vest_shadow.png",
+      "path": "art/incoming/icon_gear_vest_shadow.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 14,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#a46dc2",
+        "#252230",
+        "#dfb9f2",
+        "#382251",
+        "#644078",
+        "#4c4d61",
+        "#444052",
+        "#c3cad9",
+        "#85889c",
+        "#f6f7ff",
+        "#4c3b43",
+        "#686275"
+      ],
+      "bounds": [
+        3,
+        2,
+        28,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [
+        {
+          "x": 3,
+          "y": 6,
+          "radius": 0,
+          "core": "#dfb9f2",
+          "arms": null
+        },
+        {
+          "x": 28,
+          "y": 15,
+          "radius": 0,
+          "core": "#dfb9f2",
+          "arms": null
+        },
+        {
+          "x": 5,
+          "y": 27,
+          "radius": 0,
+          "core": "#dfb9f2",
+          "arms": null
+        }
+      ],
+      "nativeRefinements": [
+        {
+          "reason": "Reinforce two crossed black leather chest straps and four attached silver buckles from the source design, without changing silhouette.",
+          "changedPixels": 56,
+          "coordinates": [
+            [
+              10,
+              9
+            ],
+            [
+              20,
+              9
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              11,
+              10
+            ],
+            [
+              19,
+              10
+            ],
+            [
+              20,
+              10
+            ],
+            [
+              21,
+              10
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              11,
+              11
+            ],
+            [
+              12,
+              11
+            ],
+            [
+              18,
+              11
+            ],
+            [
+              19,
+              11
+            ],
+            [
+              20,
+              11
+            ],
+            [
+              21,
+              11
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              13,
+              12
+            ],
+            [
+              17,
+              12
+            ],
+            [
+              18,
+              12
+            ],
+            [
+              19,
+              12
+            ],
+            [
+              13,
+              13
+            ],
+            [
+              14,
+              13
+            ],
+            [
+              17,
+              13
+            ],
+            [
+              18,
+              13
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              15,
+              14
+            ],
+            [
+              16,
+              14
+            ],
+            [
+              17,
+              14
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              16,
+              15
+            ],
+            [
+              13,
+              16
+            ],
+            [
+              14,
+              16
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              17,
+              16
+            ],
+            [
+              12,
+              17
+            ],
+            [
+              13,
+              17
+            ],
+            [
+              14,
+              17
+            ],
+            [
+              17,
+              17
+            ],
+            [
+              18,
+              17
+            ],
+            [
+              11,
+              18
+            ],
+            [
+              12,
+              18
+            ],
+            [
+              13,
+              18
+            ],
+            [
+              18,
+              18
+            ],
+            [
+              19,
+              18
+            ],
+            [
+              10,
+              19
+            ],
+            [
+              11,
+              19
+            ],
+            [
+              12,
+              19
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              20,
+              19
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              11,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              21,
+              20
+            ],
+            [
+              10,
+              21
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              21,
+              21
+            ]
+          ]
+        }
+      ],
+      "sha256": "e75493029ed76ee705d8fcab20fda9ec9c90b9bd30f4199e226c6868bfea4eec",
+      "sourceGuide": {
+        "sha256": "0c18dc977522abd8c0a78f7ff6e8548b8fdf17260dcf810fb1f3feeb3eec85ef",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 216,
+          "y": 64,
+          "w": 814,
+          "h": 1153
+        },
+        "removedRawComponents": [],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink"
+      },
+      "prompt": "ONE original polished commercial RPG PIXEL ART equipment icon for UP Class Online, original all-ages fantasy not any existing franchise. Transparent background, no frame/text/floor shadow. Coarse crisp 32x32 native pixels enlarged as square blocks, large readable object, two-pixel empty margin all around. Cool one-pixel near-black outline #1c1725 and inner lower-right shadow #33283f. Three or four discrete tones per material from upper left, no blur, smooth gradients, dithering or antialiasing. Dark plum fabric must show a readable medium purple shade against black outline. Empty clothes with no wearer or face. No skulls, real bones or religious marks. No floating particles in this design guide; exact controlled particles are placed later on the native grid.\nEPIC: an EMPTY close-fitting DARK VIOLET leather sleeveless vest, front-on slight three-quarter angle. TWO CROSSED BLACK leather straps across chest forming a clear X, SILVER buckles at strap ends, a few rounded silver fang-shaped fittings, readable medium plum folds on dark leather. Thin vivid violet glowing edge piping with a hard ONE-PIXEL pale-violet attached halo, no soft fog or ambient aura. No people, skin or giant gemstones. No floating sparkles in guide.",
+      "check": {
+        "pipeline": "exact x32 ->32x32",
+        "fullRGBA": true,
+        "pixels": 1048576,
+        "binaryAlpha": true,
+        "margin": 2,
+        "outline": "#1c1725",
+        "innerShadow": "#33283f"
+      },
+      "selected": false,
+      "integrated": false,
+      "componentSizes": [
+        434,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": 10,
+      "key": "boots_soft",
+      "rarity": "rare",
+      "set": "shadowFang",
+      "onHero": null,
+      "subject": "PAIR DARK SOFT-SOLED BOOTS side-on3/4 onebehindother, BLACK leather with VIOLET clothbandwrappings, small SILVER roundedfangbuckles and onetinyvioletinsetonfrontboot. Softroundedtoes/soles, clothcleanfolds. RARE sharp violetmaterialedgehighlightinsideborder only NOexternalhalo/glow/particles/floorshadow.",
+      "file": "icon_gear_boots_soft.png",
+      "path": "art/incoming/icon_gear_boots_soft.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 13,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#4c4d61",
+        "#252230",
+        "#686275",
+        "#644078",
+        "#4c3b43",
+        "#a46dc2",
+        "#382251",
+        "#c3cad9",
+        "#85889c",
+        "#444052",
+        "#f6f7ff"
+      ],
+      "bounds": [
+        3,
+        2,
+        28,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "nativeRefinements": [],
+      "sha256": "05cdfb52f06606fabee6a5b2549f92e6931c2bed15fa43aaf24b1e3d1ccc72a0",
+      "sourceGuide": {
+        "sha256": "a31c4b2b07c0fc52274546012559ff2c7aba07d3cd504a74687b98874a047efe",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 107,
+          "y": 106,
+          "w": 1041,
+          "h": 1110
+        },
+        "removedRawComponents": [],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink"
+      },
+      "prompt": "ONE original polished commercial RPG PIXEL ART equipment icon for UP Class Online, original all-ages fantasy not any existing franchise. Transparent background, no frame/text/floor shadow. Coarse crisp 32x32 native pixels enlarged as square blocks, large readable object, two-pixel empty margin all around. Cool one-pixel near-black outline #1c1725 and inner lower-right shadow #33283f. Three or four discrete tones per material from upper left, no blur, smooth gradients, dithering or antialiasing. Dark plum fabric must show a readable medium purple shade against black outline. Empty clothes with no wearer or face. No skulls, real bones or religious marks. No floating particles in this design guide; exact controlled particles are placed later on the native grid.\nRARE: a PAIR of DARK soft-soled leather boots, both toes face RIGHT in three-quarter side view, one boot slightly behind the other. BLACK leather with clear VIOLET cloth wrapping bands at shafts/ankles, small plain silver buckles and a tiny violet inset on front boot. Rounded toes, soft flat soles. Purple materials clearly readable against outline. NO external glow, halo, particles, floor shadow or human feet.",
+      "check": {
+        "pipeline": "exact x32 ->32x32",
+        "fullRGBA": true,
+        "pixels": 1048576,
+        "binaryAlpha": true,
+        "margin": 2,
+        "outline": "#1c1725",
+        "innerShadow": "#33283f"
+      },
+      "selected": false,
+      "integrated": false,
+      "componentSizes": [
+        528
+      ]
+    },
+    {
+      "id": 11,
+      "key": "dagger_twin",
+      "rarity": "epic",
+      "set": "shadowFang",
+      "onHero": null,
+      "subject": "TWO CURVED SILVER FANG DAGGERS CROSSED as readableX, onebladeupperleft/otherupperright, TWO BLACK LEATHER HANDLES below crossing. Bothsilverblades andbothblackhandlesmustclearlyseparate. Roundedtoyfang-shaped bladesnotbones, silverguards. Explicit paircrossed exception tosingleweapon45direction. EPIC violetglowingbladeedge withattachedcrisp1pxpalehalo, EXACTLY3smallcontrolledPURPLEsparkles. NOredhandles/no skull/demonface.",
+      "file": "icon_gear_dagger_twin.png",
+      "path": "art/incoming/icon_gear_dagger_twin.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 13,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#dfb9f2",
+        "#33283f",
+        "#f6f7ff",
+        "#85889c",
+        "#c3cad9",
+        "#686275",
+        "#4c4d61",
+        "#644078",
+        "#a46dc2",
+        "#8e727b",
+        "#4c3b43",
+        "#252230"
+      ],
+      "bounds": [
+        2,
+        2,
+        28,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [
+        {
+          "x": 7,
+          "y": 2,
+          "radius": 0,
+          "core": "#dfb9f2",
+          "arms": null
+        },
+        {
+          "x": 28,
+          "y": 15,
+          "radius": 0,
+          "core": "#dfb9f2",
+          "arms": null
+        },
+        {
+          "x": 2,
+          "y": 23,
+          "radius": 0,
+          "core": "#dfb9f2",
+          "arms": null
+        }
+      ],
+      "nativeRefinements": [],
+      "sha256": "9eaf1fb65c9e3b560cbb55220ba98d72bc04bb69799eee68c222e999aa9a24a7",
+      "sourceGuide": {
+        "sha256": "82c9475ba9ef127c0613416d5704eb56e127d014472d62151412e1a1a14e5720",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 88,
+          "y": 77,
+          "w": 1078,
+          "h": 1142
+        },
+        "removedRawComponents": [],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink"
+      },
+      "prompt": "ONE original polished commercial RPG PIXEL ART equipment icon for UP Class Online, original all-ages fantasy not any existing franchise. Transparent background, no frame/text/floor shadow. Coarse crisp 32x32 native pixels enlarged as square blocks, large readable object, two-pixel empty margin all around. Cool one-pixel near-black outline #1c1725 and inner lower-right shadow #33283f. Three or four discrete tones per material from upper left, no blur, smooth gradients, dithering or antialiasing. Dark plum fabric must show a readable medium purple shade against black outline. Empty clothes with no wearer or face. No skulls, real bones or religious marks. No floating particles in this design guide; exact controlled particles are placed later on the native grid.\nEPIC: EXACTLY TWO CURVED SILVER fantasy metal daggers CROSSED as a clear X. Two broad separate SILVER blades fan upward, one to upper-left and one to upper-right, and TWO separate BLACK leather handles angle down below crossing. Rounded stylized fang curves made of STEEL, silver guards. Violet edge sheen with hard ONE-PIXEL pale-violet attached halo on metal only, no soft fog. No hands or skulls, not actual animal teeth. No floating sparkles in guide. Both blade shapes and both handles remain distinct at 32 pixels.",
+      "check": {
+        "pipeline": "exact x32 ->32x32",
+        "fullRGBA": true,
+        "pixels": 1048576,
+        "binaryAlpha": true,
+        "margin": 2,
+        "outline": "#1c1725",
+        "innerShadow": "#33283f"
+      },
+      "futureOnHero": {
+        "planned": true,
+        "iconSetsDesign": true,
+        "fileStem": "wpn_dagger_twin"
+      },
+      "selected": false,
+      "integrated": false,
+      "componentSizes": [
+        427,
+        1,
+        1,
+        1
+      ]
     }
-  ]
+  ],
+  "first6Freeze": {
+    "unchanged": true,
+    "baselineCommit": "4e2ab1c",
+    "files": [
+      {
+        "file": "icon_gear_dagger_bat.png",
+        "path": "art/incoming/icon_gear_dagger_bat.png",
+        "sha256": "5dd344f7a589546750b5c5ec203b8c7d21558d1dfef5d4b55677d7e27201ff6f"
+      },
+      {
+        "file": "icon_gear_knife_bat.png",
+        "path": "art/incoming/icon_gear_knife_bat.png",
+        "sha256": "7f51eb9e01e40914ed5826616ddf948fef20a66f97f386e7cd6baa6144c299ce"
+      },
+      {
+        "file": "icon_gear_hood_bat.png",
+        "path": "art/incoming/icon_gear_hood_bat.png",
+        "sha256": "ebfdb6514caa22b2c5f1c5d687b36d31c140cf4c3a40fb109472c528beb85f3b"
+      },
+      {
+        "file": "icon_gear_vest_bat.png",
+        "path": "art/incoming/icon_gear_vest_bat.png",
+        "sha256": "b2b6593604632a72209d225f7c13b1936b7460ab72efe0f849857e34ab8f8df3"
+      },
+      {
+        "file": "icon_gear_boots_bat.png",
+        "path": "art/incoming/icon_gear_boots_bat.png",
+        "sha256": "1f410097ffbbadfa779bfa445f93d6629a0a4b85dfd2185b2941192e30b66be7"
+      },
+      {
+        "file": "icon_gear_dagger_fang.png",
+        "path": "art/incoming/icon_gear_dagger_fang.png",
+        "sha256": "b757345fbd99281b810396c2426b1d7606b0f537431de47662ce083e1aa4fa10"
+      }
+    ]
+  },
+  "provenance": {
+    "originalGuideCount": 11,
+    "newBuiltInCallsThisResumption": 10,
+    "resumedExistingSuccessfulGuides": 1,
+    "externalReferences": "N19 approved project originals and complete text prompts only; six external owner references not present, no stock or third-party shapes copied."
+  },
+  "finalReview": {
+    "all11OpenedAsNativeContactSheetsAndFinalPreview": true,
+    "first6UnchangedFromCommit": "4e2ab1c",
+    "actualN21HoodShadowColourMatch": true,
+    "rareNoFloatingComponents": true,
+    "epicComponentProof": "vest_shadow [434,1,1,1], dagger_twin [427,1,1,1]: one body plus exactly3 controlled purple dots each"
+  }
 }
