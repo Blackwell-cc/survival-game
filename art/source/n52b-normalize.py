@@ -9,7 +9,14 @@ for extra in sorted((ROOT/'art/source').glob('n52b-generation-g*.json')):
 ALPHA=(0,64,128,192,255)
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 assets=[]
+overridePath=ROOT/'art/source/n52c-overrides.json'
+overrides={a['file']:a for a in json.loads(overridePath.read_text(encoding='utf-8'))['assets']} if overridePath.exists() else {}
 for spec in plan['assets']:
+    if spec['file'] in overrides:
+        approved=overrides[spec['file']]
+        assert digest(ROOT/approved['path'])==approved['sha256'], 'N52c fixed asset changed: rerun n52c-normalize.py, never restore rejected generation'
+        assets.append(approved)
+        continue
     rawpath=SOURCE/spec['source']
     if not rawpath.exists(): raise FileNotFoundError(rawpath)
     raw=Image.open(rawpath).convert('RGBA')
@@ -69,5 +76,6 @@ for spec in plan['assets']:
         assets[-1]['provenance']['discardedOpaqueDraft']=dict(filename=spec['discardedOpaqueDraft'],sha256=digest(SOURCE/spec['discardedOpaqueDraft']),reason='White rectangular matte found in actual additive GIF; corrected by built-in image_gen before handoff')
     if spec.get('alphaEnvelope'):assets[-1]['provenance']['alphaEnvelope']=spec['alphaEnvelope']
 manifest=dict(task='N52b',date='2026-12-05',complete=len(assets)==25,frostCastComplete=len(assets)>=16,expectedFiles=25,generatedFiles=len(assets),countDiscrepancy=plan['countDiscrepancy'],source='art/source/n52b-normalize.py',assets=assets,referencePolicy=plan['referencePolicy'],preview=dict(status=f'{len(assets)}/25 partial handoff; only available generated textures rendered'),validation=dict(pipeline='pending',visual='pending'))
+if overrides:manifest['ownerReview']=dict(task='N52c',status='approved-with-fixes; fixes recorded in art/source/n52c-overrides.json',fixedFiles=list(overrides),fireFirst6='fullRGBA identical to owner-approved six frames')
 (ROOT/'docs/art-previews/n52-mage-vfx.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps([dict(file=a['file'],cell=a['cell'],frames=a['frameCount'],colors=a['colors'],alpha=a['alphaSteps']) for a in assets],indent=2))
