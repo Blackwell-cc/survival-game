@@ -1340,6 +1340,868 @@
         "stdout": "> game-online@0.0.1 art\n> node tools/pixelate.mjs --in=art/.scratch/n50-g3/expanded/wardrobe_tent --out=art/.scratch/n50-g3/converted/wardrobe_tent --min-grid=220\n\nOK   prop_town_wardrobe_tent.png: 780x660 is an exact x3 pixel grid -> 260x220, unchanged otherwise\n\n1 converted, 0 failed -> art/.scratch/n50-g3/converted/wardrobe_tent"
       },
       "canonicalCountByHelper": 0
+    },
+    {
+      "key": "stall_red",
+      "status": "native-candidate",
+      "nativePath": "art/source/n50-g3-pixels/prop_town_stall_red.png",
+      "plannedTarget": "art/incoming/prop_town_stall_red.png",
+      "sha256": "9eb7a51688ba0d2e527e03a2666639904fbf69e77ec162441d5cfaf045c0dbc6",
+      "grid": [
+        200,
+        180
+      ],
+      "world": [
+        100,
+        90
+      ],
+      "scale": 3,
+      "colorLimit": 48,
+      "pin": 9,
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          100,
+          178
+        ],
+        "frontBaseRow": 178,
+        "doorCentre": null,
+        "doorBase": null,
+        "chimneyTop": null,
+        "lanterns": [
+          [
+            20,
+            95
+          ]
+        ],
+        "windowLights": [],
+        "gatePassage": null,
+        "blockingFootprint": {
+          "x": 26,
+          "y": 164,
+          "width": 144,
+          "depth": 15,
+          "bottom": 179,
+          "anchor": [
+            100,
+            178
+          ]
+        },
+        "sourceLandmarks": {
+          "doorCentre": null,
+          "doorBase": null,
+          "chimneyTop": null,
+          "lanterns": [
+            [
+              159,
+              618
+            ]
+          ],
+          "windowLights": [],
+          "counterCentre": [
+            656,
+            844
+          ],
+          "footprint": [
+            199,
+            1030,
+            1057,
+            1114
+          ]
+        },
+        "method": "Manual landmarks visually located on new own raster, transformed into fitted native grid; light/door points verified opaque body pixels",
+        "counterCentre": [
+          102,
+          133
+        ],
+        "interaction": [
+          102,
+          178
+        ]
+      },
+      "bodyBounds": [
+        10,
+        4,
+        187,
+        178
+      ],
+      "visibleShadowBounds": [
+        157,
+        155,
+        188,
+        177
+      ],
+      "visibleBlackShadowPixels": 310,
+      "bodyBlackPixels": 0,
+      "frontBase": 178,
+      "palette": [
+        "#000000",
+        "#384c32",
+        "#392925",
+        "#4c4447",
+        "#536733",
+        "#553b29",
+        "#572a29",
+        "#625650",
+        "#71853c",
+        "#73656b",
+        "#744325",
+        "#75502f",
+        "#7d3328",
+        "#817166",
+        "#8b7059",
+        "#916334",
+        "#91a451",
+        "#9b3f2a",
+        "#9c8b7a",
+        "#ad7839",
+        "#adba64",
+        "#b28f6b",
+        "#b7a38d",
+        "#b87121",
+        "#b94e2d",
+        "#c4934a",
+        "#caa47c",
+        "#cbb69f",
+        "#cf6032",
+        "#d7aa60",
+        "#dcba92",
+        "#df773b",
+        "#e7a52d",
+        "#e8cda8",
+        "#ec9149",
+        "#ef9daf",
+        "#f0ac60",
+        "#f2ddbd",
+        "#f3d4cc",
+        "#f5cb54",
+        "#f5edc9",
+        "#fae69c"
+      ],
+      "colors": 42,
+      "alpha": "0/255",
+      "provenance": {
+        "guide": "art/source/n50-g3-guides/stall_red-guide.png",
+        "guideSha256": "d6cca4f2fb037ee52b5952ada66ab4fc97b88d88c7a2757475a214816c75d6b9",
+        "tool": "builtin-imagegen",
+        "freshRasterOnly": true,
+        "conceptPixelsUsed": false
+      },
+      "sourceSize": [
+        1322,
+        1190
+      ],
+      "sourceCrop": [
+        102,
+        73,
+        1172,
+        1122
+      ],
+      "sourceCleanup": {
+        "alphaThreshold": 180,
+        "mainBodyPixels": 934092,
+        "enclosedDarkCavities": 5737,
+        "sourceShadowPixels": 10867,
+        "discardedOtherComponents": true,
+        "lowAlphaMatteRemoved": true
+      },
+      "fit": {
+        "uniform": true,
+        "factor": 0.16666666666666666,
+        "placement": [
+          10,
+          4,
+          179,
+          175
+        ]
+      },
+      "validation": {
+        "command": "npm run art -- --in=art/.scratch/n50-g3/expanded/stall_red --out=art/.scratch/n50-g3/converted/stall_red --min-grid=180",
+        "exitCode": 0,
+        "returnedGrid": [
+          200,
+          180
+        ],
+        "fullExpandedPixelsCompared": 324000,
+        "pipelineRGBA": "identical to native candidate",
+        "exactWholeNumberExpansion": true,
+        "stdout": "> game-online@0.0.1 art\n> node tools/pixelate.mjs --in=art/.scratch/n50-g3/expanded/stall_red --out=art/.scratch/n50-g3/converted/stall_red --min-grid=180\n\nOK   prop_town_stall_red.png: 600x540 is an exact x3 pixel grid -> 200x180, unchanged otherwise\n\n1 converted, 0 failed -> art/.scratch/n50-g3/converted/stall_red"
+      },
+      "canonicalCountByHelper": 0
+    },
+    {
+      "key": "stall_blue",
+      "status": "native-candidate",
+      "nativePath": "art/source/n50-g3-pixels/prop_town_stall_blue.png",
+      "plannedTarget": "art/incoming/prop_town_stall_blue.png",
+      "sha256": "8127897909007cf6a1d0fbf35864b287e6fdc6d26a2220954f74b13f33589ac4",
+      "grid": [
+        200,
+        180
+      ],
+      "world": [
+        100,
+        90
+      ],
+      "scale": 3,
+      "colorLimit": 48,
+      "pin": 10,
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          100,
+          178
+        ],
+        "frontBaseRow": 178,
+        "doorCentre": null,
+        "doorBase": null,
+        "chimneyTop": null,
+        "lanterns": [],
+        "windowLights": [],
+        "gatePassage": null,
+        "blockingFootprint": {
+          "x": 28,
+          "y": 160,
+          "width": 149,
+          "depth": 18,
+          "bottom": 178,
+          "anchor": [
+            100,
+            178
+          ]
+        },
+        "sourceLandmarks": {
+          "doorCentre": null,
+          "doorBase": null,
+          "chimneyTop": null,
+          "lanterns": [],
+          "windowLights": [],
+          "counterCentre": [
+            643,
+            800
+          ],
+          "footprint": [
+            252,
+            955,
+            1030,
+            1043
+          ]
+        },
+        "method": "Manual landmarks visually located on new own raster, transformed into fitted native grid; light/door points verified opaque body pixels",
+        "counterCentre": [
+          102,
+          130
+        ],
+        "interaction": [
+          102,
+          178
+        ]
+      },
+      "bodyBounds": [
+        8,
+        4,
+        186,
+        178
+      ],
+      "visibleShadowBounds": [
+        160,
+        153,
+        191,
+        177
+      ],
+      "visibleBlackShadowPixels": 309,
+      "bodyBlackPixels": 0,
+      "frontBase": 178,
+      "palette": [
+        "#000000",
+        "#293650",
+        "#384c32",
+        "#392925",
+        "#3b4f79",
+        "#4c4447",
+        "#4c6393",
+        "#553b29",
+        "#572a29",
+        "#617cb0",
+        "#625650",
+        "#73656b",
+        "#744325",
+        "#75502f",
+        "#7893bf",
+        "#817166",
+        "#8b7059",
+        "#916334",
+        "#91a451",
+        "#9bb0ce",
+        "#9c8b7a",
+        "#ad7839",
+        "#b28f6b",
+        "#b7a38d",
+        "#b87121",
+        "#bb527c",
+        "#c4934a",
+        "#c5d1db",
+        "#caa47c",
+        "#cbb69f",
+        "#d7aa60",
+        "#dcba92",
+        "#dd7599",
+        "#deccb4",
+        "#e7a52d",
+        "#e8cda8",
+        "#ef9daf",
+        "#f2ddbd",
+        "#f3d4cc",
+        "#f5cb54",
+        "#f5edc9",
+        "#fae69c"
+      ],
+      "colors": 42,
+      "alpha": "0/255",
+      "provenance": {
+        "guide": "art/source/n50-g3-guides/stall_blue-guide.png",
+        "guideSha256": "d8b0a8e0fd632af108fcefafa5f2fa87af36babb4f7640b8873217ea03242920",
+        "tool": "builtin-imagegen",
+        "freshRasterOnly": true,
+        "conceptPixelsUsed": false
+      },
+      "sourceSize": [
+        1322,
+        1190
+      ],
+      "sourceCrop": [
+        148,
+        137,
+        1111,
+        1054
+      ],
+      "sourceCleanup": {
+        "alphaThreshold": 180,
+        "mainBodyPixels": 713800,
+        "enclosedDarkCavities": 21002,
+        "sourceShadowPixels": 8164,
+        "discardedOtherComponents": true,
+        "lowAlphaMatteRemoved": true
+      },
+      "fit": {
+        "uniform": true,
+        "factor": 0.1906318082788671,
+        "placement": [
+          8,
+          4,
+          184,
+          175
+        ]
+      },
+      "validation": {
+        "command": "npm run art -- --in=art/.scratch/n50-g3/expanded/stall_blue --out=art/.scratch/n50-g3/converted/stall_blue --min-grid=180",
+        "exitCode": 0,
+        "returnedGrid": [
+          200,
+          180
+        ],
+        "fullExpandedPixelsCompared": 324000,
+        "pipelineRGBA": "identical to native candidate",
+        "exactWholeNumberExpansion": true,
+        "stdout": "> game-online@0.0.1 art\n> node tools/pixelate.mjs --in=art/.scratch/n50-g3/expanded/stall_blue --out=art/.scratch/n50-g3/converted/stall_blue --min-grid=180\n\nOK   prop_town_stall_blue.png: 600x540 is an exact x3 pixel grid -> 200x180, unchanged otherwise\n\n1 converted, 0 failed -> art/.scratch/n50-g3/converted/stall_blue"
+      },
+      "canonicalCountByHelper": 0
+    },
+    {
+      "key": "stall_green",
+      "status": "native-candidate",
+      "nativePath": "art/source/n50-g3-pixels/prop_town_stall_green.png",
+      "plannedTarget": "art/incoming/prop_town_stall_green.png",
+      "sha256": "2a6621e2f32ea0b3db768270e6e1b1497a93a5c0d4ae91557ce144616f5efae2",
+      "grid": [
+        200,
+        180
+      ],
+      "world": [
+        100,
+        90
+      ],
+      "scale": 3,
+      "colorLimit": 48,
+      "pin": 11,
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          100,
+          178
+        ],
+        "frontBaseRow": 178,
+        "doorCentre": null,
+        "doorBase": null,
+        "chimneyTop": null,
+        "lanterns": [],
+        "windowLights": [],
+        "gatePassage": null,
+        "blockingFootprint": {
+          "x": 19,
+          "y": 160,
+          "width": 147,
+          "depth": 18,
+          "bottom": 178,
+          "anchor": [
+            100,
+            178
+          ]
+        },
+        "sourceLandmarks": {
+          "doorCentre": null,
+          "doorBase": null,
+          "chimneyTop": null,
+          "lanterns": [],
+          "windowLights": [],
+          "counterCentre": [
+            600,
+            856
+          ],
+          "footprint": [
+            150,
+            987,
+            966,
+            1080
+          ]
+        },
+        "method": "Manual landmarks visually located on new own raster, transformed into fitted native grid; light/door points verified opaque body pixels",
+        "counterCentre": [
+          100,
+          137
+        ],
+        "interaction": [
+          100,
+          178
+        ]
+      },
+      "bodyBounds": [
+        7,
+        8,
+        180,
+        178
+      ],
+      "visibleShadowBounds": [
+        157,
+        152,
+        192,
+        177
+      ],
+      "visibleBlackShadowPixels": 331,
+      "bodyBlackPixels": 0,
+      "frontBase": 178,
+      "palette": [
+        "#000000",
+        "#34482c",
+        "#384c32",
+        "#392925",
+        "#49612d",
+        "#4c4447",
+        "#536733",
+        "#553b29",
+        "#572a29",
+        "#625650",
+        "#637b32",
+        "#71853c",
+        "#73656b",
+        "#744325",
+        "#75502f",
+        "#80933c",
+        "#817166",
+        "#8b7059",
+        "#916334",
+        "#91a451",
+        "#9c8b7a",
+        "#a0ad50",
+        "#ad7839",
+        "#adba64",
+        "#b28f6b",
+        "#b7a38d",
+        "#b87121",
+        "#bdc36b",
+        "#c4934a",
+        "#caa47c",
+        "#cbb69f",
+        "#d6d89a",
+        "#d7aa60",
+        "#dcba92",
+        "#deccb4",
+        "#e7a52d",
+        "#e8cda8",
+        "#f2ddbd",
+        "#f3d4cc",
+        "#f5cb54",
+        "#f5edc9",
+        "#fae69c"
+      ],
+      "colors": 42,
+      "alpha": "0/255",
+      "provenance": {
+        "guide": "art/source/n50-g3-guides/stall_green-guide.png",
+        "guideSha256": "ac2e490cfd7832482b471bf9691326bbd2c633c1c70475bcc66e3b05dbc29d91",
+        "tool": "builtin-imagegen",
+        "freshRasterOnly": true,
+        "conceptPixelsUsed": false
+      },
+      "sourceSize": [
+        1322,
+        1190
+      ],
+      "sourceCrop": [
+        81,
+        136,
+        1122,
+        1095
+      ],
+      "sourceCleanup": {
+        "alphaThreshold": 180,
+        "mainBodyPixels": 774696,
+        "enclosedDarkCavities": 42219,
+        "sourceShadowPixels": 9890,
+        "discardedOtherComponents": true,
+        "lowAlphaMatteRemoved": true
+      },
+      "fit": {
+        "uniform": true,
+        "factor": 0.1785028790786948,
+        "placement": [
+          7,
+          8,
+          186,
+          171
+        ]
+      },
+      "validation": {
+        "command": "npm run art -- --in=art/.scratch/n50-g3/expanded/stall_green --out=art/.scratch/n50-g3/converted/stall_green --min-grid=180",
+        "exitCode": 0,
+        "returnedGrid": [
+          200,
+          180
+        ],
+        "fullExpandedPixelsCompared": 324000,
+        "pipelineRGBA": "identical to native candidate",
+        "exactWholeNumberExpansion": true,
+        "stdout": "> game-online@0.0.1 art\n> node tools/pixelate.mjs --in=art/.scratch/n50-g3/expanded/stall_green --out=art/.scratch/n50-g3/converted/stall_green --min-grid=180\n\nOK   prop_town_stall_green.png: 600x540 is an exact x3 pixel grid -> 200x180, unchanged otherwise\n\n1 converted, 0 failed -> art/.scratch/n50-g3/converted/stall_green"
+      },
+      "canonicalCountByHelper": 0
+    },
+    {
+      "key": "quest_board",
+      "status": "native-candidate",
+      "nativePath": "art/source/n50-g3-pixels/prop_town_quest_board.png",
+      "plannedTarget": "art/incoming/prop_town_quest_board.png",
+      "sha256": "9ee2ef99cf8578cb64d0d0c20057fe790c52fc5d55068ce2d1294f5991583723",
+      "grid": [
+        140,
+        160
+      ],
+      "world": [
+        70,
+        80
+      ],
+      "scale": 3,
+      "colorLimit": 24,
+      "pin": 8,
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          70,
+          158
+        ],
+        "frontBaseRow": 158,
+        "doorCentre": null,
+        "doorBase": null,
+        "chimneyTop": null,
+        "lanterns": [],
+        "windowLights": [],
+        "gatePassage": null,
+        "blockingFootprint": {
+          "x": 21,
+          "y": 143,
+          "width": 85,
+          "depth": 16,
+          "bottom": 159,
+          "anchor": [
+            70,
+            158
+          ]
+        },
+        "sourceLandmarks": {
+          "doorCentre": null,
+          "doorBase": null,
+          "chimneyTop": null,
+          "lanterns": [],
+          "windowLights": [],
+          "noticeCentre": [
+            515,
+            834
+          ],
+          "footprint": [
+            181,
+            1170,
+            854,
+            1289
+          ]
+        },
+        "method": "Manual landmarks visually located on new own raster, transformed into fitted native grid; light/door points verified opaque body pixels",
+        "noticeCentre": [
+          63,
+          101
+        ],
+        "interaction": [
+          63,
+          158
+        ]
+      },
+      "bodyBounds": [
+        7,
+        6,
+        124,
+        158
+      ],
+      "visibleShadowBounds": [
+        106,
+        147,
+        132,
+        157
+      ],
+      "visibleBlackShadowPixels": 177,
+      "bodyBlackPixels": 0,
+      "frontBase": 158,
+      "palette": [
+        "#000000",
+        "#392925",
+        "#553b29",
+        "#572a29",
+        "#744325",
+        "#75502f",
+        "#7d3328",
+        "#8b7059",
+        "#916334",
+        "#ad7839",
+        "#b28f6b",
+        "#b87121",
+        "#b94e2d",
+        "#c4934a",
+        "#caa47c",
+        "#d7aa60",
+        "#dcba92",
+        "#df773b",
+        "#e7a52d",
+        "#e8cda8",
+        "#f2ddbd",
+        "#f5cb54",
+        "#fae69c"
+      ],
+      "colors": 23,
+      "alpha": "0/255",
+      "provenance": {
+        "guide": "art/source/n50-g3-guides/quest_board-guide.png",
+        "guideSha256": "ff6cce0f0340b5e30abc72781b4a1021f7b057069b17d8e583857c9a40900818",
+        "tool": "builtin-imagegen",
+        "freshRasterOnly": true,
+        "conceptPixelsUsed": false
+      },
+      "sourceSize": [
+        1173,
+        1341
+      ],
+      "sourceCrop": [
+        69,
+        74,
+        1073,
+        1291
+      ],
+      "sourceCleanup": {
+        "alphaThreshold": 180,
+        "mainBodyPixels": 776889,
+        "enclosedDarkCavities": 2345,
+        "sourceShadowPixels": 10569,
+        "discardedOtherComponents": true,
+        "lowAlphaMatteRemoved": true
+      },
+      "fit": {
+        "uniform": true,
+        "factor": 0.1253731343283582,
+        "placement": [
+          7,
+          6,
+          126,
+          153
+        ]
+      },
+      "validation": {
+        "command": "npm run art -- --in=art/.scratch/n50-g3/expanded/quest_board --out=art/.scratch/n50-g3/converted/quest_board --min-grid=140",
+        "exitCode": 0,
+        "returnedGrid": [
+          140,
+          160
+        ],
+        "fullExpandedPixelsCompared": 201600,
+        "pipelineRGBA": "identical to native candidate",
+        "exactWholeNumberExpansion": true,
+        "stdout": "> game-online@0.0.1 art\n> node tools/pixelate.mjs --in=art/.scratch/n50-g3/expanded/quest_board --out=art/.scratch/n50-g3/converted/quest_board --min-grid=140\n\nOK   prop_town_quest_board.png: 420x480 is an exact x3 pixel grid -> 140x160, unchanged otherwise\n\n1 converted, 0 failed -> art/.scratch/n50-g3/converted/quest_board"
+      },
+      "canonicalCountByHelper": 0
+    },
+    {
+      "key": "market_board",
+      "status": "native-candidate",
+      "nativePath": "art/source/n50-g3-pixels/prop_town_market_board.png",
+      "plannedTarget": "art/incoming/prop_town_market_board.png",
+      "sha256": "dbabea08eb17503a97228846b326626e9f3773242339e8f75a7be9fd85111d40",
+      "grid": [
+        140,
+        160
+      ],
+      "world": [
+        70,
+        80
+      ],
+      "scale": 3,
+      "colorLimit": 24,
+      "pin": 12,
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          70,
+          158
+        ],
+        "frontBaseRow": 158,
+        "doorCentre": null,
+        "doorBase": null,
+        "chimneyTop": null,
+        "lanterns": [],
+        "windowLights": [],
+        "gatePassage": null,
+        "blockingFootprint": {
+          "x": 15,
+          "y": 141,
+          "width": 102,
+          "depth": 18,
+          "bottom": 159,
+          "anchor": [
+            70,
+            158
+          ]
+        },
+        "sourceLandmarks": {
+          "doorCentre": null,
+          "doorBase": null,
+          "chimneyTop": null,
+          "lanterns": [],
+          "windowLights": [],
+          "noticeCentre": [
+            494,
+            668
+          ],
+          "footprint": [
+            156,
+            1118,
+            940,
+            1250
+          ]
+        },
+        "method": "Manual landmarks visually located on new own raster, transformed into fitted native grid; light/door points verified opaque body pixels",
+        "noticeCentre": [
+          59,
+          83
+        ],
+        "interaction": [
+          59,
+          158
+        ]
+      },
+      "bodyBounds": [
+        7,
+        12,
+        116,
+        158
+      ],
+      "visibleShadowBounds": [
+        87,
+        137,
+        132,
+        157
+      ],
+      "visibleBlackShadowPixels": 382,
+      "bodyBlackPixels": 0,
+      "frontBase": 158,
+      "palette": [
+        "#000000",
+        "#392925",
+        "#553b29",
+        "#572a29",
+        "#744325",
+        "#75502f",
+        "#7d3328",
+        "#8b7059",
+        "#916334",
+        "#ad7839",
+        "#b28f6b",
+        "#b87121",
+        "#b94e2d",
+        "#c4934a",
+        "#caa47c",
+        "#d7aa60",
+        "#dcba92",
+        "#df773b",
+        "#e7a52d",
+        "#e8cda8",
+        "#f2ddbd",
+        "#f5cb54",
+        "#fae69c"
+      ],
+      "colors": 23,
+      "alpha": "0/255",
+      "provenance": {
+        "guide": "art/source/n50-g3-guides/market_board-guide.png",
+        "guideSha256": "91287b7ea9e4a27177888eb5c4d5da94794aa0b60ecc89a8d9bf9dd62e355344",
+        "tool": "builtin-imagegen",
+        "freshRasterOnly": true,
+        "conceptPixelsUsed": false
+      },
+      "sourceSize": [
+        1173,
+        1341
+      ],
+      "sourceCrop": [
+        93,
+        115,
+        1069,
+        1257
+      ],
+      "sourceCleanup": {
+        "alphaThreshold": 180,
+        "mainBodyPixels": 694019,
+        "enclosedDarkCavities": 1782,
+        "sourceShadowPixels": 22442,
+        "discardedOtherComponents": true,
+        "lowAlphaMatteRemoved": true
+      },
+      "fit": {
+        "uniform": true,
+        "factor": 0.12896622313203684,
+        "placement": [
+          7,
+          12,
+          126,
+          147
+        ]
+      },
+      "validation": {
+        "command": "npm run art -- --in=art/.scratch/n50-g3/expanded/market_board --out=art/.scratch/n50-g3/converted/market_board --min-grid=140",
+        "exitCode": 0,
+        "returnedGrid": [
+          140,
+          160
+        ],
+        "fullExpandedPixelsCompared": 201600,
+        "pipelineRGBA": "identical to native candidate",
+        "exactWholeNumberExpansion": true,
+        "stdout": "> game-online@0.0.1 art\n> node tools/pixelate.mjs --in=art/.scratch/n50-g3/expanded/market_board --out=art/.scratch/n50-g3/converted/market_board --min-grid=140\n\nOK   prop_town_market_board.png: 420x480 is an exact x3 pixel grid -> 140x160, unchanged otherwise\n\n1 converted, 0 failed -> art/.scratch/n50-g3/converted/market_board"
+      },
+      "canonicalCountByHelper": 0
     }
   ]
 }
