@@ -1,13 +1,13 @@
 {
   "task": "N27",
   "date": "2026-12-05",
-  "status": "partial delivery; production continues",
+  "status": "complete; awaiting Claude import",
   "ownerStyleApproval": "N19 approved 2026-12-05: ผ่าน ผลิตเลย; style only",
   "sourcePrompt": "art/prompts/37-gear-icons-mushroom-mage.md",
   "commonRules": "art/prompts/33-gear-icons-style.md",
   "method": "Separate built-in image_gen original guide per item then deterministic JS 32x32 pixel normalization; no third-party imagery copied.",
   "totalRequired": 11,
-  "delivered": 6,
+  "delivered": 11,
   "selected": false,
   "integrated": false,
   "preview": {
@@ -413,6 +413,402 @@
         "sha256": "615279986054282f3b27582b2688cfb2f4a24ad0667ff6bc49a83bad0f21b8a3"
       },
       "specNotes": "N21 purple shaft/gold bands/pink tip supersede older catalog silver shaft; cyan is a tiny gem facet, no floating spores. Rarity rule: drifting/floating spores rendered as attached inset material marks only, no external particles."
+    },
+    {
+      "id": 95,
+      "key": "tome_spore",
+      "rarity": "rare",
+      "set": "sporeCourt",
+      "onHero": null,
+      "subject": "CLOSED thick PURPLE spell tome slight3/4, SILVER corner fittings and dark plum spine, cream page block. One faceted CYAN mushroom-shaped clasp at fore-edge with pink facet and white shine. Tiny attached inset spore marks on cover. RARE no text/halo/floating spores/particles.",
+      "file": "icon_gear_tome_spore.png",
+      "path": "art/incoming/icon_gear_tome_spore.png",
+      "source": "built-in image_gen original individual item guide; JS native pixel normalization",
+      "guideSha256": "3368a144a07df4a6fc1064da378dda8c84ee8a80166020beb99e7f479aff201a",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "crop": {
+        "x": 147,
+        "y": 106,
+        "w": 1004,
+        "h": 1063
+      },
+      "discardedRawComponents": [],
+      "discardedNativeComponents": [],
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "bounds": [
+        2,
+        2,
+        28,
+        29
+      ],
+      "colors": 19,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#9180a9",
+        "#ffffff",
+        "#b7b6c8",
+        "#6c7791",
+        "#e1dad7",
+        "#8d3dbf",
+        "#7a417d",
+        "#d97ffb",
+        "#853cb7",
+        "#beada1",
+        "#f3e2be",
+        "#4f226e",
+        "#833bb5",
+        "#8139ae",
+        "#5d2685",
+        "#275577",
+        "#33d0d7"
+      ],
+      "sparkles": [],
+      "sha256": "49fe2b013405431ab912beac0ac372f7d4a507354027e49367b2232d86076379",
+      "prompt": "Pixel art RPG item icon in polished commercial style matching N19 reference (pixel density/shading/finish only, do not copy its shapes). ORIGINAL chunky readable one icon on coarse32x32 grid enlarged32x to1024. Bold1px cool ink#1c1725, lower-right inner shadow#33283f, light upper-left3–4 crisp tones/material, no AA/blur/dithering/gradient. Fill26-28pixels with ALL opaque within2..29. Transparent background. No frame,slot,circle,text,watermark,floor shadow. Allages cute cool. Weapons45deg grip lower-left/head upper-right. Clothes/hats empty invisible wearer. Boots pair. <=20colors. After N19 reference is actual SAME N21 item, preserve its shape/maincolors polished closeup.\nSubject and rarity constraints:\nCLOSED thick PURPLE spell tome slight3/4, SILVER corner fittings and dark plum spine, cream page block. One faceted CYAN mushroom-shaped clasp at fore-edge with pink facet and white shine. Tiny attached inset spore marks on cover. RARE no text/halo/floating spores/particles.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "specNotes": "Catalog shape and set palette followed. Rarity rule: drifting/floating spores rendered as attached inset material marks only, no external particles."
+    },
+    {
+      "id": 96,
+      "key": "hat_spore",
+      "rarity": "rare",
+      "set": "sporeCourt",
+      "onHero": "hat_spore.png",
+      "subject": "SAME as actual N21: PURPLE wizard HAT cone strongly bent LEFT, wide asymmetric purple brim, GOLD band and small CYAN gem in gold setting right-front. Lilac highlights. Preserve floppy wizard cone instead of generic catalog mushroom dome/silver. Tiny cyan inset mushroom-like cloth spots only. RARE no head/face/glow/floating spores/particles.",
+      "file": "icon_gear_hat_spore.png",
+      "path": "art/incoming/icon_gear_hat_spore.png",
+      "source": "built-in image_gen original individual item guide; JS native pixel normalization",
+      "guideSha256": "6ca9b8d9bb03f481637d9e2b1d2dca948c3068e1a56570db7a3510332bb99c18",
+      "sourceSize": [
+        1263,
+        1245
+      ],
+      "crop": {
+        "x": 39,
+        "y": 310,
+        "w": 1184,
+        "h": 762
+      },
+      "discardedRawComponents": [],
+      "discardedNativeComponents": [],
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "bounds": [
+        2,
+        6,
+        29,
+        24
+      ],
+      "colors": 18,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#dda6fb",
+        "#8d3fb5",
+        "#8c40b3",
+        "#8a3db2",
+        "#8b3fb2",
+        "#561e73",
+        "#5c227a",
+        "#8b3db1",
+        "#29bdc0",
+        "#ffffff",
+        "#fcc917",
+        "#087c83",
+        "#fbbc0e",
+        "#d48302",
+        "#6f2b5f",
+        "#8036a7"
+      ],
+      "sparkles": [],
+      "sha256": "279c49b8aabe58aefde8311932783a8e462b568c065e3dbfc25d9f5472c77048",
+      "prompt": "Pixel art RPG item icon in polished commercial style matching N19 reference (pixel density/shading/finish only, do not copy its shapes). ORIGINAL chunky readable one icon on coarse32x32 grid enlarged32x to1024. Bold1px cool ink#1c1725, lower-right inner shadow#33283f, light upper-left3–4 crisp tones/material, no AA/blur/dithering/gradient. Fill26-28pixels with ALL opaque within2..29. Transparent background. No frame,slot,circle,text,watermark,floor shadow. Allages cute cool. Weapons45deg grip lower-left/head upper-right. Clothes/hats empty invisible wearer. Boots pair. <=20colors. After N19 reference is actual SAME N21 item, preserve its shape/maincolors polished closeup.\nSubject and rarity constraints:\nSAME as actual N21: PURPLE wizard HAT cone strongly bent LEFT, wide asymmetric purple brim, GOLD band and small CYAN gem in gold setting right-front. Lilac highlights. Preserve floppy wizard cone instead of generic catalog mushroom dome/silver. Tiny cyan inset mushroom-like cloth spots only. RARE no head/face/glow/floating spores/particles.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "n21Reference": {
+        "file": "art/incoming/hat_spore.png",
+        "presentAtDelivery": true,
+        "reviewed": true,
+        "sha256": "e3e929699ffaac2757c530d5934a1928086a1bf36d3e3f10817680cd0f8b1f52"
+      },
+      "specNotes": "N21 floppy left-bent purple wizard cone/gold band/cyan gem supersede catalog mushroom dome/silver trim. No floating spores. Rarity rule: drifting/floating spores rendered as attached inset material marks only, no external particles."
+    },
+    {
+      "id": 97,
+      "key": "cloak_spore",
+      "rarity": "epic",
+      "set": "sporeCourt",
+      "onHero": null,
+      "subject": "Empty PURPLE-BROWN flowing CLOAK front-on3/4, dark plum central opening, SILVER clasp/purple lining, TWO small CYAN-PINK mushrooms on shoulders. Pale teal inset spore dots. EPIC glowing shoulder caps with crisp1px pale halo. Exactly3tiny teal floating spore light dots inside frame. Moderate glow more saturated than N19, no bloom/body/face.",
+      "file": "icon_gear_cloak_spore.png",
+      "path": "art/incoming/icon_gear_cloak_spore.png",
+      "source": "built-in image_gen original individual item guide; JS native pixel normalization",
+      "guideSha256": "4c95015c26699c0871a35df691891f4b0f3f53aba5dbbf5b48c39d4ebd39b341",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "crop": {
+        "x": 70,
+        "y": 61,
+        "w": 1116,
+        "h": 1153
+      },
+      "discardedRawComponents": [
+        1554,
+        1334,
+        1314
+      ],
+      "discardedNativeComponents": [],
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "bounds": [
+        2,
+        2,
+        28,
+        29
+      ],
+      "colors": 19,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#ffffff",
+        "#965251",
+        "#5c2a36",
+        "#b83ece",
+        "#6fe3d6",
+        "#904d4e",
+        "#5f2b39",
+        "#692465",
+        "#27d2d8",
+        "#1d4455",
+        "#942eac",
+        "#d6eddd",
+        "#933970",
+        "#be7fcd",
+        "#b66f68",
+        "#582833",
+        "#ddd0bf"
+      ],
+      "sparkles": [
+        {
+          "x": 4,
+          "y": 7,
+          "radius": 0,
+          "shape": "teal spore dot"
+        },
+        {
+          "x": 28,
+          "y": 14,
+          "radius": 0,
+          "shape": "teal spore dot"
+        },
+        {
+          "x": 2,
+          "y": 29,
+          "radius": 0,
+          "shape": "teal spore dot"
+        }
+      ],
+      "sha256": "0ce49782598395290d31a8c464de6c96b01ab60908b42c58ab5f08e544fee5bc",
+      "prompt": "Pixel art RPG item icon in polished commercial style matching N19 reference (pixel density/shading/finish only, do not copy its shapes). ORIGINAL chunky readable one icon on coarse32x32 grid enlarged32x to1024. Bold1px cool ink#1c1725, lower-right inner shadow#33283f, light upper-left3–4 crisp tones/material, no AA/blur/dithering/gradient. Fill26-28pixels with ALL opaque within2..29. Transparent background. No frame,slot,circle,text,watermark,floor shadow. Allages cute cool. Weapons45deg grip lower-left/head upper-right. Clothes/hats empty invisible wearer. Boots pair. <=20colors. After N19 reference is actual SAME N21 item, preserve its shape/maincolors polished closeup.\nSubject and rarity constraints:\nEmpty PURPLE-BROWN flowing CLOAK front-on3/4, dark plum central opening, SILVER clasp/purple lining, TWO small CYAN-PINK mushrooms on shoulders. Pale teal inset spore dots. EPIC glowing shoulder caps with crisp1px pale halo. Exactly3tiny teal floating spore light dots inside frame. Moderate glow more saturated than N19, no bloom/body/face.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "specNotes": "Catalog shape and set palette followed."
+    },
+    {
+      "id": 98,
+      "key": "boots_wind",
+      "rarity": "rare",
+      "set": "sporeCourt",
+      "onHero": null,
+      "subject": "PAIR TEAL boots side-on3/4 one behind other, darker teal swirl insets, purple cuff piping/SILVER fittings, PALE FEATHER at EACH cuff. One small cyan-pink gem clasp on front boot. RARE crisp bright leather and metal, no halo/floating spores/particles/floor/shadow.",
+      "file": "icon_gear_boots_wind.png",
+      "path": "art/incoming/icon_gear_boots_wind.png",
+      "source": "built-in image_gen original individual item guide; JS native pixel normalization",
+      "guideSha256": "b7469b7a4e0417736e473f36f44d72e8abd8c411718e4c65c828e34bc6b65fe1",
+      "sourceSize": [
+        1261,
+        1247
+      ],
+      "crop": {
+        "x": 97,
+        "y": 41,
+        "w": 1097,
+        "h": 1170
+      },
+      "discardedRawComponents": [],
+      "discardedNativeComponents": [],
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "bounds": [
+        3,
+        2,
+        28,
+        29
+      ],
+      "colors": 19,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#ffffff",
+        "#f1e3d3",
+        "#b1a2af",
+        "#cc71e5",
+        "#a26bb4",
+        "#4c2f6a",
+        "#784099",
+        "#ceb7df",
+        "#8679a0",
+        "#682b91",
+        "#096274",
+        "#1eb7b1",
+        "#0e4255",
+        "#08858f",
+        "#48dcd9",
+        "#6b6995",
+        "#11a5a6"
+      ],
+      "sparkles": [],
+      "sha256": "2789fbb073b469911029a9f6353618b6d6e2085ec7cab057cc393b68684986c8",
+      "prompt": "Pixel art RPG item icon in polished commercial style matching N19 reference (pixel density/shading/finish only, do not copy its shapes). ORIGINAL chunky readable one icon on coarse32x32 grid enlarged32x to1024. Bold1px cool ink#1c1725, lower-right inner shadow#33283f, light upper-left3–4 crisp tones/material, no AA/blur/dithering/gradient. Fill26-28pixels with ALL opaque within2..29. Transparent background. No frame,slot,circle,text,watermark,floor shadow. Allages cute cool. Weapons45deg grip lower-left/head upper-right. Clothes/hats empty invisible wearer. Boots pair. <=20colors. After N19 reference is actual SAME N21 item, preserve its shape/maincolors polished closeup.\nSubject and rarity constraints:\nPAIR TEAL boots side-on3/4 one behind other, darker teal swirl insets, purple cuff piping/SILVER fittings, PALE FEATHER at EACH cuff. One small cyan-pink gem clasp on front boot. RARE crisp bright leather and metal, no halo/floating spores/particles/floor/shadow.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "specNotes": "Catalog shape and set palette followed. Rarity rule: drifting/floating spores rendered as attached inset material marks only, no external particles."
+    },
+    {
+      "id": 99,
+      "key": "staff_arcane",
+      "rarity": "epic",
+      "set": "sporeCourt",
+      "onHero": "wpn_staff_arcane.png",
+      "subject": "SAME as actual N21: long straight DEEP BLUE staff shaft, small GOLD bands, two CURVED GOLD PRONGS cradling VIOLET faceted gem/white shine. Purple butt cap. Two-handed45deg lower-left to upper-right corner-to-corner. No twistedwood/silverclaws/blueorb. Tiny cyan-pink set inlay. EPIC violet gem1px lilac halo and exactly3small TEAL spore dots floating. Moderate bright glow shape clear.",
+      "file": "icon_gear_staff_arcane.png",
+      "path": "art/incoming/icon_gear_staff_arcane.png",
+      "source": "built-in image_gen original individual item guide; JS native pixel normalization",
+      "guideSha256": "245757078ef2d3588de7967f8d35ddd0629effbf8e3d606a7b1895d1297c71e9",
+      "sourceSize": [
+        1261,
+        1247
+      ],
+      "crop": {
+        "x": 89,
+        "y": 86,
+        "w": 1121,
+        "h": 1126
+      },
+      "discardedRawComponents": [
+        5021,
+        4099,
+        3964
+      ],
+      "discardedNativeComponents": [],
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "bounds": [
+        2,
+        2,
+        29,
+        29
+      ],
+      "colors": 18,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#ffffff",
+        "#ebd3fd",
+        "#be7b04",
+        "#d093fb",
+        "#6110bc",
+        "#fcc404",
+        "#fdf4aa",
+        "#cc70fb",
+        "#861bf1",
+        "#b072e2",
+        "#6fe3d6",
+        "#e7a903",
+        "#154cf7",
+        "#154df9",
+        "#174ef7",
+        "#174ff9"
+      ],
+      "sparkles": [
+        {
+          "x": 4,
+          "y": 7,
+          "radius": 0,
+          "shape": "teal spore dot"
+        },
+        {
+          "x": 28,
+          "y": 14,
+          "radius": 0,
+          "shape": "teal spore dot"
+        },
+        {
+          "x": 9,
+          "y": 27,
+          "radius": 0,
+          "shape": "teal spore dot"
+        }
+      ],
+      "sha256": "1dd2fd989c86755e6590b2ed94f1f34edd2b5674db8c464c4bcb328c3bd6e536",
+      "prompt": "Pixel art RPG item icon in polished commercial style matching N19 reference (pixel density/shading/finish only, do not copy its shapes). ORIGINAL chunky readable one icon on coarse32x32 grid enlarged32x to1024. Bold1px cool ink#1c1725, lower-right inner shadow#33283f, light upper-left3–4 crisp tones/material, no AA/blur/dithering/gradient. Fill26-28pixels with ALL opaque within2..29. Transparent background. No frame,slot,circle,text,watermark,floor shadow. Allages cute cool. Weapons45deg grip lower-left/head upper-right. Clothes/hats empty invisible wearer. Boots pair. <=20colors. After N19 reference is actual SAME N21 item, preserve its shape/maincolors polished closeup.\nSubject and rarity constraints:\nSAME as actual N21: long straight DEEP BLUE staff shaft, small GOLD bands, two CURVED GOLD PRONGS cradling VIOLET faceted gem/white shine. Purple butt cap. Two-handed45deg lower-left to upper-right corner-to-corner. No twistedwood/silverclaws/blueorb. Tiny cyan-pink set inlay. EPIC violet gem1px lilac halo and exactly3small TEAL spore dots floating. Moderate bright glow shape clear.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "n21Reference": {
+        "file": "art/incoming/wpn_staff_arcane.png",
+        "presentAtDelivery": true,
+        "reviewed": true,
+        "sha256": "510a26b960ce9ce3102ba255d797515a77d766b856a37b2b5f43a9cb1ceab80d"
+      },
+      "specNotes": "N21 straight deep-blue shaft/gold curved prongs/violet gem preserved; no twisted wood, silver claw or blue orb."
     }
   ]
 }
