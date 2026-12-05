@@ -19,3 +19,11 @@ Axe now has move4 short-stomp weight phases and attack4 anticipate/windup/releas
 Motion-config uses a single scale for all frames in each state: move.325; attack104/375. Both propose nominal104native body/52world, with natural crouch/compression rather than per-frame fit/scale. The transparent source-guide pack uses stable256cell/origin[128,224] to allow all lifted/extended axes without cropping or shrinking body; this is a safe inspection canvas, not a final Code/canonical contract. Each pose has actual source rig/head/grip/edge-emitter/foot references; points are hand-selected and snapped to opaque source pixels. Never borrowed HERO5 anchors.
 
 Run axe/build-motion-proof.py to compose the native/rig contacts, dark+grass FHD-scale crop and actual decoded inspectionGIF4x140ms. Runtime timing is pending; no damage/balance values or runtime integration claimed. Brute motion/FX follow in the next batch.
+
+## Motion checkpoint2
+
+Brute move4 and punchattack4 are authored by image_gen with original raw bytes/prompts/provenance. Torch stays behind IMAGE LEFT shoulder; attack fist is IMAGE RIGHT throughout. Motion shifts belly/hip/shoulders, two short-step contacts/passings; attack is anticipate/windup/release/recover with a connected extended right arm. No static-body wiggle or procedural body warping.
+
+Actual sources1261x1247 and1312x1199,2x2layout; bottomattackleft fist crosses nominalmidline, so complete source crops are hand-annotated in motion-config.json without cutting any limb. Uniform scales move160/560 and attack160/510 target nominal160native/80world, allow real posecompression, and are never per-frame fit scales. Stable256sourceguidecanvas/origin[128,224] is a provisional safe inspection space. Actual head/activefist/knuckle-emitter/freefist/torchcup/feet are manually selected on the new pixels and snapped to opacity.
+
+All4body sheets/16poses now supplied. Separate authored plume/torch and small attackskill source layers follow; runtime timing still pending, inspectionGIF140ms only.
