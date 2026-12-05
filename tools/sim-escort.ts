@@ -15,7 +15,7 @@
  */
 import { World } from '../src/sim/world';
 import { TUNE } from '../src/sim/objectives';
-import { guardTarget, isClassId, kitFor, pickCard, resolveStage, steer } from './bot-lib';
+import { gearFor, guardTarget, isClassId, pickCard, resolveStage, steer } from './bot-lib';
 
 const [, , runsArg = '6', stagesArg = 'meadow-3,meadow-4,mushroom-3,mushroom-4', modesArg = 'guard,ignore', classArg = 'warrior'] = process.argv;
 const runs = Math.max(1, Number(runsArg) || 6);
@@ -47,7 +47,7 @@ interface Outcome {
 function run(stageId: string, mode: string, seed: number): Outcome {
   const { stage, recommendedLevel, zoneStage } = resolveStage(stageId);
   const level = recommendedLevel ?? 1;
-  const world = new World({ stage, seed, spawnRadius: 600, classId, charLevel: level, gear: zoneStage ? kitFor(zoneStage, classId) : undefined });
+  const world = new World({ stage, seed, spawnRadius: 600, classId, charLevel: level, gear: zoneStage ? gearFor(zoneStage, classId) : undefined });
   world.autoCast = true;
   const objective = world.objective;
   let half = -1;

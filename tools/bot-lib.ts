@@ -1,6 +1,7 @@
 /**
  * The balance bot's brain, shared by tools/sim-bot.ts (one stage, many runs) and tools/sim-zones.ts (every zone stage).
- * It plays whole runs of src/sim with no screen: kites crowds, dodges warning circles, spore orbs, wolf lanes and arrows,
+ * It plays whole runs of src/sim with no screen: kites crowds, dodges warning circles, spore orbs, wolf lanes, arrows and the
+ * slimes' tells (a crouching slime's line, a swelling boom slime, a spat glob's landing ring),
  * grabs nearby gems, drinks a potion when hurt, and picks level-up cards with a simple priority. It is not a good player,
  * so read the numbers against each other (and against the targets in docs/03-stages-monsters.md), not as a promise.
  */
@@ -45,7 +46,7 @@ export function steer(world: World): void {
     }
   }
   for (const h of world.hazards) {
-    if (h.kind === 'spore' || h.dps > 0) {
+    if (h.kind === 'spore' || h.dps > 0 || (h.slow ?? 0) > 0) {
       const dx = p.x - h.x;
       const dy = p.y - h.y;
       const d = Math.hypot(dx, dy) || 1;
@@ -88,6 +89,41 @@ export function steer(world: World): void {
     if (along < 0 || along > 260) continue;
     const cross = rx * e.dirY - ry * e.dirX;
     if (Math.abs(cross) > 40) continue;
+    const side = cross >= 0 ? 1 : -1;
+    ax += e.dirY * side * 3;
+    ay += -e.dirX * side * 3;
+  }
+  // Slimes (src/sim/slime.ts): leave a spat glob's landing ring, run from a swelling boom slime, step off a crouching slime's line.
+  for (const g of world.globs) {
+    // Only when it is about to land, and keep going the way the hero faces when it is right underfoot (no blind run).
+    if (g.time - g.t > 0.55) continue;
+    const dx = p.x - g.tx;
+    const dy = p.y - g.ty;
+    const d = Math.hypot(dx, dy);
+    if (d >= g.splash + 20) continue;
+    const ux = d > 4 ? dx / d : p.faceX;
+    const uy = d > 4 ? dy / d : p.faceY;
+    ax += ux * 2.5;
+    ay += uy * 2.5;
+  }
+  for (const e of world.enemies) {
+    const ai = e.def.ai;
+    if (!e.alive || e.act !== 1 || ai?.kind !== 'slime' || !ai.attack) continue;
+    const rx = p.x - e.x;
+    const ry = p.y - e.y;
+    if (ai.attack.kind === 'boom') {
+      const d = Math.hypot(rx, ry) || 1;
+      if (d < ai.attack.radius * Math.sqrt(e.scale) + 40) {
+        ax += (rx / d) * 4;
+        ay += (ry / d) * 4;
+      }
+      continue;
+    }
+    if (ai.attack.kind !== 'bump') continue;
+    const along = rx * e.dirX + ry * e.dirY;
+    if (along < 0 || along > ai.attack.leapSpeed * ai.attack.leapTime + 40) continue;
+    const cross = rx * e.dirY - ry * e.dirX;
+    if (Math.abs(cross) > 34) continue;
     const side = cross >= 0 ? 1 : -1;
     ax += e.dirY * side * 3;
     ay += -e.dirX * side * 3;
@@ -285,6 +321,9 @@ export interface Result {
   minHpRatio: number;
   failedBy: 'objective' | null;
   objectiveRatio: number | null;
+  /** The most monsters on the field at once, and the average over the second half of the wave (before the boss). */
+  peakMonsters: number;
+  avgMonsters: number;
 }
 
 export interface PlayOptions {
@@ -304,6 +343,9 @@ export function play(opts: PlayOptions): Result {
   let minHp = 1;
   let bossReachedAt = -1;
   let bossHp = 1;
+  let peakMonsters = 0;
+  let sumMonsters = 0;
+  let samples = 0;
   for (let i = 0; i < STEP_LIMIT && (world.phase === 'playing' || world.phase === 'choosing'); i++) {
     if (world.phase === 'choosing') {
       world.choose(pickCard(world));
@@ -318,11 +360,16 @@ export function play(opts: PlayOptions): Result {
     world.step();
     opts.onStep?.(world, hpBefore, i);
     minHp = Math.min(minHp, world.player.hp / world.player.maxHp);
+    peakMonsters = Math.max(peakMonsters, world.enemyCount);
+    if (!world.boss && world.time >= opts.stage.bossAt * 0.5) {
+      sumMonsters += world.enemyCount;
+      samples++;
+    }
     if (world.boss && bossReachedAt < 0) bossReachedAt = world.time;
     if (world.boss) bossHp = Math.max(0, world.boss.enemy.hp / world.boss.enemy.maxHp);
   }
   const s = world.summary();
-  return { won: s.won, time: s.time, level: s.level, kills: s.kills, bossHpRatio: bossHp, bossReachedAt, minHpRatio: minHp, failedBy: s.failedBy, objectiveRatio: s.objectiveRatio };
+  return { won: s.won, time: s.time, level: s.level, kills: s.kills, bossHpRatio: bossHp, bossReachedAt, minHpRatio: minHp, failedBy: s.failedBy, objectiveRatio: s.objectiveRatio, peakMonsters, avgMonsters: samples ? sumMonsters / samples : 0 };
 }
 
 /**
@@ -333,19 +380,98 @@ export function applyEnvSteps(stage: ZoneStage): void {
   const def = stage.def as unknown as { monsterHpMul?: number; monsterDmgMul?: number };
   if (process.env.HPSTEP !== undefined) def.monsterHpMul = 1 + Number(process.env.HPSTEP) * (stage.index - 1);
   if (process.env.DMGSTEP !== undefined) def.monsterDmgMul = 1 + Number(process.env.DMGSTEP) * (stage.index - 1);
+  // MIGHT=0.3 makes every monster that much "mightier" on top of the stage's own number (touch damage times it, HP times its square root).
+  if (process.env.MIGHT !== undefined) {
+    const m = Number(process.env.MIGHT) || 1;
+    def.monsterHpMul = (def.monsterHpMul ?? 1) * Math.sqrt(m);
+    def.monsterDmgMul = (def.monsterDmgMul ?? 1) * m;
+  }
 }
 
 /**
- * The win rate the balance bot should reach on each stage with a character at the stage's recommended level and NO gear
- * (GEAR=none): the targets of docs/03-stages-monsters.md. A player with gear or a better hand than the bot wins clearly more.
+ * What gear the bot wears (the GEAR environment variable of the tools):
+ *   none     nothing at all (a new character).
+ *   plain    the meadow's plain set for the class (Common/Good pieces, tier 1, +3 on average) with plain legs and a ring: what a
+ *            player has after farming the first stages for a while.
+ *   special  the zone's next step up: on a meadow stage the meadow's special set (Rare, tier 1, +5); on a mushroom stage the
+ *            mushroom's plain set (Good, tier 2, +3). What a player has after farming the zone and the one before it.
+ * (kit and -1/+1: the older "typical player" kit of `kitFor`, still used by tools/sim-bot.ts.)
  */
-const WIN_TARGETS: Record<string, readonly number[]> = {
-  meadow: [0.92, 0.9, 0.85, 0.8, 0.45, 0.72, 0.7, 0.66, 0.62, 0.35],
-  mushroom: [0.85, 0.8, 0.74, 0.7, 0.42, 0.68, 0.64, 0.6, 0.57, 0.33],
+export type Loadout = 'none' | 'plain' | 'special';
+export const LOADOUTS: readonly Loadout[] = ['none', 'plain', 'special'];
+export function isLoadout(value: unknown): value is Loadout {
+  return value === 'none' || value === 'plain' || value === 'special';
+}
+
+/**
+ * The win rate the balance bot should reach on each stage with a character at the stage's recommended level, for each loadout
+ * (the targets of docs/03-stages-monsters.md). The owner's playtest said: a character with no gear should find the late stages
+ * hard enough to go back and farm items first; the zone's own gear should make them about even.
+ */
+const WIN_TARGETS: Record<Loadout, Record<string, readonly number[]>> = {
+  none: {
+    meadow: [0.85, 0.8, 0.72, 0.55, 0.3, 0.38, 0.33, 0.27, 0.22, 0.1],
+    mushroom: [0.14, 0.13, 0.12, 0.11, 0.08, 0.09, 0.08, 0.07, 0.06, 0.04],
+  },
+  plain: {
+    meadow: [0.97, 0.95, 0.92, 0.85, 0.6, 0.68, 0.62, 0.58, 0.52, 0.45],
+    mushroom: [0.55, 0.52, 0.48, 0.4, 0.3, 0.28, 0.25, 0.22, 0.2, 0.16],
+  },
+  special: {
+    meadow: [0.99, 0.98, 0.97, 0.94, 0.8, 0.85, 0.82, 0.8, 0.78, 0.75],
+    mushroom: [0.85, 0.8, 0.72, 0.62, 0.5, 0.5, 0.46, 0.42, 0.38, 0.35],
+  },
 };
 
-export function targetFor(stage: ZoneStage): number {
-  return WIN_TARGETS[stage.zone]?.[stage.index - 1] ?? 0.7;
+/** The loadout each stage's own balance is tuned for (tools/tune-zones.ts): the one a player is likely to wear there. */
+export function primaryLoadout(stage: ZoneStage): Loadout {
+  if (stage.zone === 'meadow') return stage.index === 10 ? 'plain' : 'none';
+  return stage.index <= 4 ? 'plain' : 'special';
+}
+
+export function targetFor(stage: ZoneStage, loadout: Loadout = primaryLoadout(stage)): number {
+  return WIN_TARGETS[loadout][stage.zone]?.[stage.index - 1] ?? 0.5;
+}
+
+/** Piece lists per loadout step and class: the five class pieces, then legs and a ring. */
+const SET_KITS: Record<'meadowPlain' | 'meadowSpecial' | 'mushroomPlain', Record<ClassId, readonly GearBaseId[]>> = {
+  meadowPlain: {
+    warrior: ['swordIron', 'shieldWood', 'helmIron', 'armorIron', 'bootsIron', 'greavesIron', 'ringGuardian'],
+    mage: ['wandOak', 'spellbook', 'hatCloth', 'robeCloth', 'bootsApprentice', 'pantsCloth', 'ringRuby'],
+  },
+  meadowSpecial: {
+    warrior: ['swordKnight', 'shieldTower', 'helmCaravan', 'armorCaravan', 'bootsCaravan', 'greavesPlate', 'ringSun'],
+    mage: ['wandCrystal', 'tomeArcane', 'hatWizard', 'robeArcane', 'bootsSage', 'pantsTraveler', 'ringEmerald'],
+  },
+  mushroomPlain: {
+    warrior: ['swordFang', 'shieldHide', 'helmHide', 'armorHide', 'bootsHide', 'greavesMoss', 'ringSapphire'],
+    mage: ['wandTwig', 'spellbookMoss', 'capMushroom', 'robeMoss', 'bootsMoss', 'pantsRanger', 'ringBat'],
+  },
+};
+
+/** The stats of a loadout at a zone stage (no random extra stats on the pieces, so a real player's gear is a little stronger; set bonuses count). */
+export function loadoutStats(stage: ZoneStage, classId: ClassId, loadout: Loadout): FullStats | undefined {
+  if (loadout === 'none') return undefined;
+  const mushroom = stage.zone === 'mushroom';
+  const spec =
+    loadout === 'plain'
+      ? { kit: SET_KITS.meadowPlain, tier: 1, rarity: 'good' as RarityId, plus: 3 }
+      : mushroom
+        ? { kit: SET_KITS.mushroomPlain, tier: 2, rarity: 'good' as RarityId, plus: 3 }
+        : { kit: SET_KITS.meadowSpecial, tier: 1, rarity: 'rare' as RarityId, plus: 5 };
+  const items: GearItem[] = spec.kit[classId].map((base, i) => ({ id: `kit${i}`, base, tier: spec.tier, rarity: spec.rarity, plus: spec.plus, subs: [] }));
+  return sumStats(items);
+}
+
+/**
+ * The gear for a run: GEAR=none|plain|special picks a loadout, GEAR=primary the stage's own (tools/tune-zones.ts), and GEAR left out
+ * or any number the older typical-player kit (kitFor).
+ */
+export function gearFor(stage: ZoneStage, classId: ClassId): FullStats | undefined {
+  const mode = process.env.GEAR ?? 'none';
+  if (isLoadout(mode)) return loadoutStats(stage, classId, mode);
+  if (mode === 'primary') return loadoutStats(stage, classId, primaryLoadout(stage));
+  return kitFor(stage, classId);
 }
 
 /** The pieces a class wears, in the order a player fills the slots: weapon, left hand, head, body, then legs, feet, ring. */
@@ -363,7 +489,6 @@ const NEXT_RARITY: Record<RarityId, RarityId> = { common: 'good', good: 'rare', 
  * GEAR=none in the environment plays with no gear at all; GEAR=-1 or GEAR=+1 takes the kit of a stage earlier or later.
  */
 export function kitFor(stage: ZoneStage, classId: ClassId): FullStats | undefined {
-  if (process.env.GEAR === 'none') return undefined;
   const shift = Number(process.env.GEAR ?? 0) || 0;
   const n = Math.max(1, Math.min(10, stage.index + shift));
   const zoneNo = Math.max(1, ZONES.findIndex((z) => z.id === stage.zone) + 1);

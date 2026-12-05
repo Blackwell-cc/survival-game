@@ -1,4 +1,4 @@
-import { GEAR, GEAR_IDS, MATERIAL_ICON_FILES, type GearBase, type SlotId } from '../data/gear';
+import { GEAR, GEAR_IDS, MATERIAL_ICON_FILES, RARITY_IDS, type GearBase, type RarityId, type SlotId } from '../data/gear';
 import { ITEM_SLOT_KEYS } from '../data/rarityLook';
 
 /**
@@ -11,6 +11,22 @@ import { ITEM_SLOT_KEYS } from '../data/rarityLook';
 
 /** Reward chest for boss stages (N9 items 18–19). Until it exists the gold chest sprites stand in. */
 export const REWARD_CHEST = { closed: 'prop_chest_reward_closed', open: 'prop_chest_reward_open' } as const;
+
+/**
+ * Reward chests by rarity (N39, docs/07-ui.md "หีบรางวัล"): 40×40, closed and open, the same size and spot so they swap
+ * cleanly. The result screen shows the one of the best rarity the run earned.
+ */
+export const RARITY_CHEST: Record<RarityId, { closed: string; open: string }> = Object.fromEntries(
+  RARITY_IDS.map((id) => [id, { closed: `ui_chest_${id}_closed`, open: `ui_chest_${id}_open` }]),
+) as Record<RarityId, { closed: string; open: string }>;
+
+/** Texture keys and pixel size of the chest to show: the rarity chest, else the N9 boss chest, else the gold stand-in. */
+export function chestLook(rarity: RarityId): { closed: string; open: string; size: number } {
+  const tier = RARITY_CHEST[rarity];
+  if (hasArt(tier.closed) && hasArt(tier.open)) return { ...tier, size: 40 };
+  if (hasArt(REWARD_CHEST.closed) && hasArt(REWARD_CHEST.open)) return { ...REWARD_CHEST, size: 64 };
+  return { closed: 'chestGold', open: 'chestGoldOpen', size: 48 };
+}
 
 /** Empty-slot shadows for the character window (N9): shown on a free equipment slot, replaced by the item's icon when worn. */
 export const SLOT_SHADOW: Record<SlotId, string> = {
@@ -29,6 +45,7 @@ export const OPTIONAL_ART: readonly string[] = [
   ...GEAR_IDS.filter((id) => GEAR[id].iconFallback).map((id) => GEAR[id].icon),
   REWARD_CHEST.closed,
   REWARD_CHEST.open,
+  ...Object.values(RARITY_CHEST).flatMap((c) => [c.closed, c.open]),
   ...Object.values(SLOT_SHADOW),
 ];
 

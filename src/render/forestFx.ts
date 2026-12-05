@@ -24,7 +24,7 @@ export function drawForestGroundFx(g: Phaser.GameObjects.Graphics, world: World,
     if (!h.kind) continue;
     const fade = Math.min(1, h.life / 0.6);
     if (h.kind === 'spore') drawSporeCloud(g, h.x, h.y, h.radius, fade, clock, h.life);
-    else drawPoisonPatch(g, h.x, h.y, h.radius, fade, clock, h.life);
+    else if (h.kind === 'poison') drawPoisonPatch(g, h.x, h.y, h.radius, fade, clock, h.life);
   }
   for (const e of world.enemies) {
     if (!isWindingUp(e)) continue;

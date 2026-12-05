@@ -42,6 +42,20 @@ export const ICON = {
   sprout: svg('<path d="M12 21v-8"/><path d="M12 13c0-4 2.8-6.5 7-6.5 0 4-2.8 6.5-7 6.5z"/><path d="M12 15c0-3.3-2.3-5.5-6-5.5 0 3.3 2.3 5.5 6 5.5z"/>', false),
   bag: svg('<path d="M8.5 7V5.8A3.5 3.5 0 0 1 12 2.3a3.5 3.5 0 0 1 3.5 3.5V7h1.7c1.5 0 2.4 1 2.6 2.3l1 8.5c.2 1.7-.9 3.2-2.6 3.2H5.8c-1.7 0-2.8-1.5-2.6-3.2l1-8.5C4.4 8 5.3 7 6.8 7zm2.3 0h2.4V5.8a1.2 1.2 0 0 0-2.4 0z"/>'),
   globe: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>', false),
+  sound: svg('<path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'),
+  soundOff: svg('<path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'),
+  music: svg('<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>', false),
+  picture: svg('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 17l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.8"/>', false),
+  pad: svg('<path d="M7 7h10a5 5 0 0 1 5 5v1a4 4 0 0 1-7 2.6L14 14h-4l-1 1.6A4 4 0 0 1 2 13v-1a5 5 0 0 1 5-5z"/><path d="M7 10v4M5 12h4"/>', false),
+  key: svg('<circle cx="7.5" cy="14.5" r="4"/><path d="M10.5 11.5 20 2M16 6l3 3M14 8l2 2"/>', false),
+  expand: svg('<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>', false),
+  map: svg('<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>', false),
+  scroll: svg('<path d="M6 3h11a3 3 0 0 1 3 3v1h-4"/><path d="M16 6v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-1h10v1a3 3 0 0 0 3 3"/><path d="M6 3a3 3 0 0 0-3 3v0"/><path d="M8 9h5M8 13h5"/>', false),
+  friends: svg('<circle cx="8" cy="8" r="3.4"/><circle cx="16.5" cy="9" r="2.8"/><path d="M1.5 20c.6-3.8 3.2-6 6.5-6s5.9 2.2 6.5 6z"/><path d="M15 14.2c.5-.1 1-.2 1.5-.2 2.8 0 5 1.9 5.5 5.2h-5.6"/>'),
+  flag: svg('<path d="M5 21V3"/><path d="M5 4h12l-2.5 4L17 12H5"/>', false),
+  chat: svg('<path d="M4 5h16v11H9l-5 4z"/>', false),
+  chevron: svg('<path d="M6 9l6 6 6-6"/>', false),
+  menu: svg('<path d="M4 6h16M4 12h16M4 18h16"/>', false),
 } as const satisfies { [K in InfoIcon]: string } & Record<string, string>;
 
 export type IconName = keyof typeof ICON;

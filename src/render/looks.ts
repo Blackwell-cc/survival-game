@@ -46,6 +46,9 @@ export interface MonsterLook {
 const BASE_LOOK: Record<Exclude<MonsterId, MiniBossId>, MonsterLook> = {
   slimeGreen: { key: 'slimeGreenMove', frames: 2, fps: 4, originY: 46 / 48 },
   slimePoison: { key: 'slimePoisonMove', frames: 2, fps: 4, originY: 46 / 48 },
+  // Code-drawn stand-ins (recoloured green slime, src/render/slimeArt.ts) until Codex's painted sheets land (art/prompts/50-slime-family-motion.md).
+  slimeSticky: { key: 'mon_slime_sticky_move_2f', frames: 2, fps: 3.5, originY: 46 / 48 },
+  slimeBoom: { key: 'mon_slime_boom_move_2f', frames: 2, fps: 5, originY: 46 / 48 },
   kingSlime: { key: 'bossSlimeKingMove', frames: 2, fps: 2.5, originY: 155 / 160, jump: 'bossSlimeKingJump' },
   // Map 2. originY = (lowest painted row + 1) / cell: mushroom 45/48, bat 40/48, wolf 58/64, queen 154/160.
   mushroom: { key: 'mon_mushroom_move_2f', frames: 2, fps: 3.5, originY: 46 / 48 },
@@ -82,6 +85,8 @@ export const MONSTER_LOOK: Record<MonsterId, MonsterLook> = { ...BASE_LOOK, ...M
 const BASE_ICON: Record<Exclude<MonsterId, MiniBossId>, string> = {
   slimeGreen: 'tex-icon-slime-green',
   slimePoison: 'tex-icon-slime-poison',
+  slimeSticky: 'tex-icon-slime-sticky',
+  slimeBoom: 'tex-icon-slime-boom',
   kingSlime: 'tex-icon-crown',
   mushroom: 'tex-icon-mushroom',
   bat: 'tex-icon-bat',
@@ -103,6 +108,8 @@ export const MONSTER_ICON: Record<MonsterId, string> = {
 const BASE_SPLASH: Record<Exclude<MonsterId, MiniBossId>, number[]> = {
   slimeGreen: [0x7ee05a, 0x4fbf3a, 0xc8f7b0],
   slimePoison: [0xb070e0, 0x8040b0, 0xe3c2ff],
+  slimeSticky: [0x4fc9c4, 0x23808f, 0xc6fff6],
+  slimeBoom: [0xff8a3d, 0xffd23a, 0xfff0c0],
   kingSlime: [0x7ee05a, 0xffd34d, 0xffffff],
   mushroom: [0xd8534a, 0xf5e6c8, 0x9a3a3a],
   bat: [0x6a4a8a, 0x3a2a5a, 0xb59ad6],
