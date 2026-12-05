@@ -27,10 +27,10 @@ def main():
    if ww>188 or hh>184:raise ValueError(f'{st} {i} wrong scale/fit: {ww}x{hh}')
    small=crop.resize((ww,hh),Image.Resampling.LANCZOS);small.putalpha(small.getchannel('A').point(lambda a:255 if a>=128 else 0))
    bx=96-ww//2 if 'pivotX' not in c else round(96-(c['pivotX'][i]-box[0])*scale)
-   by=(185 if st=='showcase' else 168)-hh+1+c.get('bob',[0]*n)[i]
+   by=c.get('topAlign',(185 if st=='showcase' else 168)-hh+1)+c.get('bob',[0]*n)[i]
    if bx<2 or bx+ww>190 or by<2:raise ValueError(f'Clipped {st} {i}: {bx},{by},{ww},{hh}')
    im=Image.new('RGBA',(192,192));im.paste(small,(bx,by));fs.append(im);pl.append([bx,by,ww,hh])
-   pr.append({'cellIndex':i,'sourceFile':fp.relative_to(ROOT).as_posix(),'sourceFileSha256':sha(fp),'sourceTile':rect,'sourceAlphaBounds':box,'rawPose':rp.relative_to(ROOT).as_posix(),'rawPoseSha256':sha(rp),'scale':scale,'placement':[bx,by]})
+   pr.append({'cellIndex':i,'sourceFile':fp.relative_to(ROOT).as_posix(),'sourceFileSha256':sha(fp),'sourcePrompt':(SOURCE/(override.get('prompt',st+'.prompt.txt') if override else st+'.prompt.txt')).relative_to(ROOT).as_posix(),'sourceTile':rect,'sourceAlphaBounds':box,'rawPose':rp.relative_to(ROOT).as_posix(),'rawPoseSha256':sha(rp),'scale':scale,'placement':[bx,by]})
   poses[st]=fs;placements[st]=pl
   prov[st]={'raw':path.relative_to(ROOT).as_posix(),'sha256':sha(path),'prompt':(SOURCE/f'{st}.prompt.txt').relative_to(ROOT).as_posix(),'promptSha256':sha(SOURCE/f'{st}.prompt.txt'),'frames':pr}
  pixels=[p[:3] for fs in poses.values() for im in fs for p in im.get_flattened_data() if p[3]]
