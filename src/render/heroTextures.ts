@@ -85,7 +85,7 @@ function artPixels(file: string): SheetPixels | null {
 
 const GEAR_ART: GearArt = {
   weapon: (id) => artPixels(weaponArtFile(id)),
-  hat: (id) => artPixels(hatArtFile(id)),
+  hat: (id, classId) => artPixels(`${hatArtFile(id)}_${classId}`) ?? artPixels(hatArtFile(id)),
   offhand: (id) => artPixels(offhandArtFile(id)),
 };
 

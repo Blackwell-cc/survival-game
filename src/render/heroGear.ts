@@ -41,7 +41,8 @@ export const OFFHAND_ART = { w: 24, h: 24, gripX: 12, gripY: 12 } as const;
 /** Delivered art for a look, or null to use the code-drawn stand-in. */
 export interface GearArt {
   weapon(id: WeaponLookId): SheetPixels | null;
-  hat(id: HatLookId): SheetPixels | null;
+  /** A class's own version of the hat (`hat_<look>_<class>.png`) wins over the shared one. */
+  hat(id: HatLookId, classId: ClassId): SheetPixels | null;
   offhand(id: OffhandLookId): SheetPixels | null;
 }
 
@@ -271,7 +272,7 @@ export function composeGear(input: ComposeInput): SheetPixels {
       const by = rig.brim[1] + hdy;
       const look = HAT_LOOKS[hat];
       if (HAT_HIDES_HAIR[look.shape]) hideHairAbove(out, src, map, width, f, by, clothes.outline);
-      const sprite = art.hat(hat) ?? hatSprite(hat);
+      const sprite = art.hat(hat, classId) ?? hatSprite(hat);
       stamp(out, width, f, sprite, bx - HAT_ART.brimX, by - HAT_ART.brimY, 'over');
     }
 
