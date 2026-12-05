@@ -1,0 +1,376 @@
+{
+  "task": "N42",
+  "date": "2026-12-05",
+  "image": [
+    1920,
+    1080
+  ],
+  "panel": [
+    960,
+    540
+  ],
+  "scale": 1,
+  "method": "Composed comparison using native repository assets and the N42 placement guide; not a gameplay capture",
+  "newAssets": 30,
+  "baseWeightsBefore": [
+    0.45,
+    0.35,
+    0.2
+  ],
+  "baseWeightsAfter": [
+    0.6,
+    0.4,
+    0
+  ],
+  "baseReason": "Exclude legacy bright flower specks in tile_grass_c from the new calm ground; new flowers obey luminance cap",
+  "actors": {
+    "field": {
+      "hero": [
+        480,
+        300
+      ],
+      "slimes": [
+        [
+          360,
+          290
+        ],
+        [
+          600,
+          220
+        ],
+        [
+          580,
+          360
+        ]
+      ],
+      "gems": [
+        [
+          450,
+          325
+        ],
+        [
+          470,
+          323
+        ],
+        [
+          500,
+          320
+        ],
+        [
+          525,
+          338
+        ],
+        [
+          550,
+          335
+        ]
+      ]
+    },
+    "road": {
+      "hero": [
+        420,
+        315
+      ],
+      "slimes": [
+        [
+          340,
+          345
+        ],
+        [
+          610,
+          330
+        ],
+        [
+          565,
+          245
+        ]
+      ],
+      "gems": [
+        [
+          450,
+          325
+        ],
+        [
+          470,
+          330
+        ],
+        [
+          490,
+          320
+        ],
+        [
+          535,
+          320
+        ],
+        [
+          565,
+          345
+        ]
+      ],
+      "wagon": [
+        520,
+        300
+      ]
+    }
+  },
+  "fieldPatches": [
+    [
+      "sungrass_a",
+      300,
+      220
+    ],
+    [
+      "sungrass_b",
+      680,
+      180
+    ],
+    [
+      "lushgrass_a",
+      190,
+      310
+    ],
+    [
+      "clover_a",
+      530,
+      390
+    ],
+    [
+      "flowers_a",
+      480,
+      150
+    ],
+    [
+      "dirt_a",
+      760,
+      430
+    ],
+    [
+      "dirt_b",
+      280,
+      470
+    ],
+    [
+      "sungrass_a",
+      860,
+      330
+    ]
+  ],
+  "roadPatches": [
+    [
+      "sungrass_b",
+      200,
+      180
+    ],
+    [
+      "clover_a",
+      480,
+      145
+    ],
+    [
+      "lushgrass_a",
+      700,
+      210
+    ],
+    [
+      "dirt_b",
+      260,
+      445
+    ],
+    [
+      "dirt_a",
+      830,
+      390
+    ],
+    [
+      "flowers_a",
+      540,
+      435
+    ],
+    [
+      "sungrass_a",
+      100,
+      390
+    ],
+    [
+      "clover_a",
+      900,
+      130
+    ]
+  ],
+  "fieldProps": [
+    [
+      "tree_oak",
+      190,
+      300
+    ],
+    [
+      "bush_berry",
+      145,
+      325
+    ],
+    [
+      "tall_grass",
+      220,
+      328
+    ],
+    [
+      "stump",
+      160,
+      340
+    ],
+    [
+      "boulders",
+      760,
+      400
+    ],
+    [
+      "bush_flowering",
+      710,
+      418
+    ],
+    [
+      "tall_grass",
+      805,
+      418
+    ],
+    [
+      "log",
+      785,
+      450
+    ]
+  ],
+  "roadProps": [
+    [
+      "tree_birch",
+      700,
+      210
+    ],
+    [
+      "bush_berry",
+      745,
+      235
+    ],
+    [
+      "tall_grass",
+      675,
+      245
+    ],
+    [
+      "boulders",
+      850,
+      430
+    ],
+    [
+      "fence_broken",
+      880,
+      370
+    ],
+    [
+      "hay_bale",
+      800,
+      420
+    ],
+    [
+      "tall_grass",
+      800,
+      445
+    ],
+    [
+      "signpost",
+      280,
+      350
+    ],
+    [
+      "reeds",
+      42,
+      495
+    ],
+    [
+      "reeds",
+      194,
+      498
+    ]
+  ],
+  "treelineStride": 200,
+  "treelinePaintedOverlap": 40,
+  "treelineSideStride": 70,
+  "treelineSideAnchorX": -65,
+  "treelineBackRingOffset": 28,
+  "treelineBackRingTint": 0.78,
+  "cloudAlpha": 0.08,
+  "roadComposite": {
+    "spacing": 36,
+    "jitter": 2,
+    "grassPalette": [
+      "#3e7d36",
+      "#448439",
+      "#4a8c3a",
+      "#50913f",
+      "#579744"
+    ],
+    "passes": [
+      "all grass-colour pixels of all stamps",
+      "all remaining opaque pixels of all stamps"
+    ],
+    "reason": "Keep overlapping grass fringes underneath the shared dirt road centre"
+  },
+  "referenceHashes": {
+    "public/assets/tile_grass_a.png": "85a510919ecc230dc8df59f837c4b74f2d3f36aef9612ebcd0c9ab14944b98e3",
+    "public/assets/tile_grass_b.png": "5e508bf7ad08d387031abfd0da97a28f4303e2c98a9aabaad9abb8235c7b36a4",
+    "art/incoming/tile_patch_md_sungrass_a.png": "95958e5741dab3161a9ced3a6e2db17d5c7c5de0b2054df006a123974b2cdb9f",
+    "art/incoming/tile_patch_md_sungrass_b.png": "7e137a0769877897627f23be58c1f1a3e38db8eca18ca5a6f8ed21d136cee137",
+    "art/incoming/tile_patch_md_lushgrass_a.png": "441a14335f9abede5d5c96fc5942cad0a8ea8a8d75482b6d297f3ed4454bb90b",
+    "art/incoming/tile_patch_md_clover_a.png": "d4d23478d85a41b280c3b0f85162e65642fddf4aa0016e6334ce492ac7715fe6",
+    "art/incoming/tile_patch_md_flowers_a.png": "e97bab62c2418486ddbec76c7c1fae22aafe5f87d0acfa14e106798dd9aa85df",
+    "art/incoming/tile_patch_md_dirt_a.png": "08232fdf3c3a974f5e4d35597ebb1189696f5f72d5c99f07efd55ffac1e65269",
+    "art/incoming/tile_patch_md_dirt_b.png": "cbfb73f5a7c6e456d9f0540b1d22ff00426aa55c0f741c0656c82978a3a6f91a",
+    "public/assets/tile_grass_dark.png": "60563237871124070f2f67f786d039c86741271b33bef5daa71647f009d48c6b",
+    "art/incoming/prop_md_treeline_a.png": "9fd954cd4e46a95efeaf06118d3162450443f69f48177d82d9376ab3fbdfb2ba",
+    "art/incoming/prop_md_treeline_b.png": "cb52a4ef5fc6296b78dcae5c54260396a6a8cc70741a90991d979198afe1f5c2",
+    "art/incoming/tile_decal_md_twigs.png": "6cfc9a7a0f69a72eb578c7906e930c34fa663b4fe5ba0df2bcf430291e6d821c",
+    "art/incoming/tile_decal_md_daisies.png": "b2fe488dc57671477dad7e7f9dc3615f598753bf3a636702e82b11f2fadca87f",
+    "art/incoming/tile_decal_md_pebbles_path.png": "017518e6882db8ba8a6e3786cb353088f9e058daf0f62801909167a79ee12e3d",
+    "art/incoming/tile_decal_md_shrooms_tiny.png": "e66269ba13b3e107c3415290c7e1f44eb3370a7fca3317300213ecf5d78f630d",
+    "art/incoming/prop_md_tree_oak.png": "bccd7efe03c06219a5278652cab328060ebe1a3db85e8f657041155f34926a5c",
+    "art/incoming/prop_md_bush_berry.png": "85d1005e4e9516668e06ff98d63f5bbb6e6d41060a12ee12c0fc677437a42fcf",
+    "art/incoming/prop_md_tall_grass.png": "6214929a5242412fef79f7d7c2a1612b5d86c542303093deb0f6d28b86accab3",
+    "art/incoming/prop_md_stump.png": "d2b8856df723c04d4b908c7999cf0b75f04bcefc4f87cc0e86f062bda3db1935",
+    "art/incoming/prop_md_boulders.png": "9dde129897c1bc6f2c44775b39ab368d3acbd57e7a295a98e48950d0a6e93eba",
+    "art/incoming/prop_md_bush_flowering.png": "a084536643cdf308f78cff9e364e5e1c8c52fafcb36ead1adfeb0a8631a08079",
+    "art/incoming/prop_md_log.png": "005115db15534d1d511f37b182aae743fbb01d63529894e4b7b8f09f0dc4ef85",
+    "public/assets/mon_slime_green_move_2f.png": "f30decdd42186b5cf87ca23233836e88d1af9e1b58e8cc1c7581c59d8629c58d",
+    "public/assets/hero_warrior_default_idle_2f.png": "927d362dea5cbdaed08a5a5b3d7fd5f50d80b6f2bf8b891cbb233df9cfe49fc1",
+    "art/incoming/tile_fx_md_cloud_shadow.png": "13103c8fa69d8d26ac0278c13cc554db70df8381315ea9fc2c308f96b04a5b34",
+    "art/incoming/tile_road_md_a.png": "3098ad43f5b0dc82d279499779040ae201034df0da0420678497e55e78327721",
+    "art/incoming/tile_road_md_c.png": "66876ce863c6fbc9a89ee88fc524963a510de59c2b19e1249bafcfbee98fed82",
+    "art/incoming/tile_road_md_b.png": "e5066ae82e92c36b53b1392ea8bd70f45f8e92209f0d5234dcc0dff7f18dad9b",
+    "public/assets/prop_pond.png": "1445e0ab6a35b45f171bf21d8c2228904aa99afdb7a2cf4e7f54cf00edc05b2c",
+    "art/incoming/prop_md_tree_birch.png": "18d713f944980f8ea68c73676995c0678927bee6b536db9465d4bd25c86b2981",
+    "art/incoming/prop_md_signpost.png": "7c1c0a9dd287b48695e9ae7e59fb393f6e766596a9439c948036e1cfdffd7a45",
+    "art/incoming/prop_md_fence_broken.png": "a7c8138b4bf9a0088b7567958cfccc37af5fd39686f5b1474e1715fc9aadf4c5",
+    "art/incoming/prop_md_hay_bale.png": "6d530584d7487f5db6f3392fbbbc6dfa05a757a8132290676052beb710720bd0",
+    "art/incoming/prop_md_reeds.png": "ed91f9841354b10af6f9f5a30fc5d578abe39788758679e2eb7550416f982332",
+    "public/assets/prop_caravan_wagon_move_2f.png": "e4c5e75f39eeb7e0bd28877a044535d8481a42cf9098839ea9b187c5f1386272",
+    "public/assets/tile_grass_c.png": "1e8fa5c3ef4fac56c819d84597c26ec0683b7286f0481b8d47b5a92aa47f9cb7",
+    "public/assets/tile_decal_grass_tuft.png": "e3fcb5a731b988085f3547910a6f33ca69a534303f1dac3183b2f9df89f6480a",
+    "public/assets/tile_decal_pebbles.png": "4b6915314d38c71524632c0f907d624178c3fe687390d56e5e8215480588d347",
+    "public/assets/tile_decal_leaves.png": "58eced25eb1cae316014a1a0455ac5aeab060baf7c206a61e053e96c1cdab972",
+    "public/assets/prop_tree_pine_a.png": "a5976dd1b062f1bf2fb77b02a12d01af296dded688d20a1103029ecc795347fc",
+    "public/assets/prop_bush.png": "05920a793ee7c2415601f4e385a416e44f8ff7e2ea8cfb6d1b8eee43ba7ac87a",
+    "public/assets/prop_grass_tuft.png": "7514b3d135a213e8b806cc4f6a5e5cb8f1ab8bf17c7b03362005e78f9869f5eb",
+    "public/assets/prop_rock_small.png": "a500526dc17e84530eaf6d95a70ff75afc6c27eda33be134a8386482a6bdbf25",
+    "public/assets/prop_tree_round.png": "15be1838883798e9eb6ff044896fbbf6a81b701426981024ad8ecf5a6b8c0d9e",
+    "public/assets/prop_rock_big.png": "a503f812579739e0cd4524046734f7247dfe297cce919397da57a0bbfbadeecc",
+    "public/assets/prop_fence.png": "7dd02234f4199c282d584f63c86575e464fcc9c7262f4f6da2b2cf9c58ce2c0d"
+  },
+  "gemSource": {
+    "file": "src/render/textures.ts",
+    "sha256": "8962bfda3637ff95a1b3b49ee63fd059ddc16fa35374085d18da5c6481acaf1a",
+    "rows": "GEM_ROWS",
+    "native": [
+      7,
+      9
+    ]
+  },
+  "outputSha256": "949a3783e6ad2913b35132d8c4eba5576526cd47a1e8c4347e4c7e56308012b4"
+}
