@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 500,
+  "totalSelectedFiles": 506,
   "tasks": [
     {
       "id": "X3",
@@ -594,6 +594,19 @@
       "notes": "docs/art-previews/n42-stage-kit.md",
       "usageCounts": {
         "ready-to-integrate": 30
+      }
+    },
+    {
+      "id": "N45",
+      "title": "สไลม์หนืด สไลม์ระเบิด และเอฟเฟกต์เมือก",
+      "phase": 1,
+      "count": 6,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "preview": "docs/art-previews/n45-slime-sticky-boom-fx.png",
+      "animation": "docs/art-previews/n45-slime-sticky-boom-fx.gif",
+      "notes": "docs/art-previews/n45-slime-sticky-boom-fx.md",
+      "usageCounts": {
+        "ready-to-integrate": 6
       }
     }
   ],
@@ -16936,6 +16949,138 @@
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets ครบ 30 ขนาดตรง prompt ทุกไฟล์ · ยังไม่ใส่ในเกมจนถึงขั้นแผนที่เมือง (ลำดับเจ้าของ: UI → แผนที่เมือง → พื้นทุ่งหญ้า) · กติกาการวางอยู่ใน docs/art-previews/n42-stage-kit.md · ภาพจำลองก่อน/หลัง docs/art-previews/n42-stage-meadow-mockup.png",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 404cfdd, 04625f5, 9383dd6 and 7cb9806 (last 8 props, roads redrawn, before/after mock-up). Kit sheet: docs/art-previews/n42-stage-kit-sheet.png."
+      }
+    },
+    {
+      "task": "N45",
+      "file": "art/incoming/mon_slime_sticky_hop_8f.png",
+      "sha256": "89e08a7f992bda5eab635820d3f4ffac6e64fb170f1508b8b661187b776e2fcb",
+      "sourceSize": [
+        384,
+        48
+      ],
+      "nativeGrid": [
+        384,
+        48
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "runtimeTarget": "public/assets/mon_slime_sticky_hop_8f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "slime family motion, src/render/slimeArt.ts",
+        "notes": "Artist delivery checked at native size; runtime import and playtest not verified by this task"
+      }
+    },
+    {
+      "task": "N45",
+      "file": "art/incoming/mon_slime_sticky_attack_6f.png",
+      "sha256": "5f33e046bebe3a1097271de6dc38f595a82f92e21177eff599a9b7614e092f2e",
+      "sourceSize": [
+        288,
+        48
+      ],
+      "nativeGrid": [
+        288,
+        48
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "runtimeTarget": "public/assets/mon_slime_sticky_attack_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "slime family motion, src/render/slimeArt.ts",
+        "notes": "Artist delivery checked at native size; runtime import and playtest not verified by this task"
+      }
+    },
+    {
+      "task": "N45",
+      "file": "art/incoming/mon_slime_sticky_hurt_2f.png",
+      "sha256": "972222c9104938d3dbd0127c31f396200bb4ac598eddde97890ace3ca7f28554",
+      "sourceSize": [
+        96,
+        48
+      ],
+      "nativeGrid": [
+        96,
+        48
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "runtimeTarget": "public/assets/mon_slime_sticky_hurt_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "slime family motion, src/render/slimeArt.ts",
+        "notes": "Artist delivery checked at native size; runtime import and playtest not verified by this task"
+      }
+    },
+    {
+      "task": "N45",
+      "file": "art/incoming/mon_slime_sticky_death_6f.png",
+      "sha256": "07464b7c2d3583d7b84a69ceb7d4b582429c9d29f3ccfefd9efad50672a1e454",
+      "sourceSize": [
+        288,
+        48
+      ],
+      "nativeGrid": [
+        288,
+        48
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "runtimeTarget": "public/assets/mon_slime_sticky_death_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "slime family motion, src/render/slimeArt.ts",
+        "notes": "Artist delivery checked at native size; runtime import and playtest not verified by this task"
+      }
+    },
+    {
+      "task": "N45",
+      "file": "art/incoming/mon_slime_boom_hop_8f.png",
+      "sha256": "26c3ef2e9d12285e2ccb82862a8164f1735761f1470e771d725c175d22c3bd2b",
+      "sourceSize": [
+        384,
+        48
+      ],
+      "nativeGrid": [
+        384,
+        48
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "runtimeTarget": "public/assets/mon_slime_boom_hop_8f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "slime family motion, src/render/slimeArt.ts",
+        "notes": "Artist delivery checked at native size; runtime import and playtest not verified by this task"
+      }
+    },
+    {
+      "task": "N45",
+      "file": "art/incoming/mon_slime_boom_attack_6f.png",
+      "sha256": "566f5ea001637b4382c59d159f5f1b8084b3ce0a0ce9ae9894bd81c41e95ba02",
+      "sourceSize": [
+        288,
+        48
+      ],
+      "nativeGrid": [
+        288,
+        48
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "runtimeTarget": "public/assets/mon_slime_boom_attack_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "slime family motion, src/render/slimeArt.ts",
+        "notes": "Artist delivery checked at native size; runtime import and playtest not verified by this task"
       }
     }
   ]
