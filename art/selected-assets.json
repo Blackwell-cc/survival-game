@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 539,
+  "totalSelectedFiles": 545,
   "tasks": [
     {
       "id": "X3",
@@ -627,13 +627,13 @@
       "id": "N45",
       "title": "สไลม์หนืด สไลม์ระเบิด และเอฟเฟกต์เมือก (ชุดแรก 6/12: หนืดครบ 4 ท่า ระเบิดกระโดด+พองตัว)",
       "phase": 1,
-      "count": 6,
+      "count": 12,
       "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
       "preview": "docs/art-previews/n45-slime-sticky-boom-fx.png",
       "animation": "docs/art-previews/n45-slime-sticky-boom-fx.gif",
       "notes": "docs/art-previews/n45-slime-sticky-boom-fx.md",
       "usageCounts": {
-        "integrated-code-referenced": 6
+        "integrated-code-referenced": 12
       }
     },
     {
@@ -17858,6 +17858,8 @@
       ],
       "mode": "native-sheet",
       "upscaleFactor": 1,
+      "cellSize": 48,
+      "frames": 8,
       "runtimeTarget": "public/assets/mon_slime_sticky_hop_8f.png",
       "runtimeSnapshot": {
         "size": [
@@ -17890,6 +17892,8 @@
       ],
       "mode": "native-sheet",
       "upscaleFactor": 1,
+      "cellSize": 48,
+      "frames": 6,
       "runtimeTarget": "public/assets/mon_slime_sticky_attack_6f.png",
       "runtimeSnapshot": {
         "size": [
@@ -17922,6 +17926,8 @@
       ],
       "mode": "native-sheet",
       "upscaleFactor": 1,
+      "cellSize": 48,
+      "frames": 2,
       "runtimeTarget": "public/assets/mon_slime_sticky_hurt_2f.png",
       "runtimeSnapshot": {
         "size": [
@@ -17954,6 +17960,8 @@
       ],
       "mode": "native-sheet",
       "upscaleFactor": 1,
+      "cellSize": 48,
+      "frames": 6,
       "runtimeTarget": "public/assets/mon_slime_sticky_death_6f.png",
       "runtimeSnapshot": {
         "size": [
@@ -17986,6 +17994,8 @@
       ],
       "mode": "native-sheet",
       "upscaleFactor": 1,
+      "cellSize": 48,
+      "frames": 8,
       "runtimeTarget": "public/assets/mon_slime_boom_hop_8f.png",
       "runtimeSnapshot": {
         "size": [
@@ -18018,6 +18028,8 @@
       ],
       "mode": "native-sheet",
       "upscaleFactor": 1,
+      "cellSize": 48,
+      "frames": 6,
       "runtimeTarget": "public/assets/mon_slime_boom_attack_6f.png",
       "runtimeSnapshot": {
         "size": [
@@ -18026,6 +18038,168 @@
         ],
         "sha256": "566f5ea001637b4382c59d159f5f1b8084b3ce0a0ce9ae9894bd81c41e95ba02"
       },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดแผ่นตามชื่อเอง (src/render/slimeArt.ts) ไม่ต้องแก้โค้ด · Claude เปิดเกม 2026-12-05: โหลดเป็น spritesheet ครบ 6 แผ่น เฟรมถูก · ยังไม่ได้เห็นสไลม์หนืด/ระเบิดในด่าน · ที่เหลือของ N45 (ระเบิดเจ็บ/ละลาย เอฟเฟกต์เมือก) รอ Codex",
+        "notes": "Delivered and registered by Codex (7200c08, 6 of 12); imported to public/assets by the art-codex Claude session 2026-12-05 (native sheets copied unchanged).",
+        "referenceKind": "optional-file",
+        "evidence": "src/render/slimeArt.ts:39, src/render/slimeArt.ts:74, src/scenes/BootScene.ts:44, src/render/slimeMotion.ts:65",
+        "integrationRevision": "7200c08"
+      }
+    },
+    {
+      "task": "N45",
+      "file": "art/incoming/mon_slime_boom_hurt_2f.png",
+      "sha256": "c99a283af22b4815831e78cefabcdbf020ee277f83cbbb70bd68c53c0577876f",
+      "sourceSize": [
+        96,
+        48
+      ],
+      "nativeGrid": [
+        96,
+        48
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "cellSize": 48,
+      "frames": 2,
+      "runtimeTarget": "public/assets/mon_slime_boom_hurt_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดแผ่นตามชื่อเอง (src/render/slimeArt.ts) ไม่ต้องแก้โค้ด · Claude เปิดเกม 2026-12-05: โหลดเป็น spritesheet ครบ 6 แผ่น เฟรมถูก · ยังไม่ได้เห็นสไลม์หนืด/ระเบิดในด่าน · ที่เหลือของ N45 (ระเบิดเจ็บ/ละลาย เอฟเฟกต์เมือก) รอ Codex",
+        "notes": "Delivered and registered by Codex (7200c08, 6 of 12); imported to public/assets by the art-codex Claude session 2026-12-05 (native sheets copied unchanged).",
+        "referenceKind": "optional-file",
+        "evidence": "src/render/slimeArt.ts:39, src/render/slimeArt.ts:74, src/scenes/BootScene.ts:44, src/render/slimeMotion.ts:65",
+        "integrationRevision": "7200c08"
+      }
+    },
+    {
+      "task": "N45",
+      "file": "art/incoming/mon_slime_boom_death_6f.png",
+      "sha256": "dacb6bc7b42c8b36a73793b3d1cd596204d8c846b6bfe135b6cf8f1853fa0a0a",
+      "sourceSize": [
+        288,
+        48
+      ],
+      "nativeGrid": [
+        288,
+        48
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "cellSize": 48,
+      "frames": 6,
+      "runtimeTarget": "public/assets/mon_slime_boom_death_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดแผ่นตามชื่อเอง (src/render/slimeArt.ts) ไม่ต้องแก้โค้ด · Claude เปิดเกม 2026-12-05: โหลดเป็น spritesheet ครบ 6 แผ่น เฟรมถูก · ยังไม่ได้เห็นสไลม์หนืด/ระเบิดในด่าน · ที่เหลือของ N45 (ระเบิดเจ็บ/ละลาย เอฟเฟกต์เมือก) รอ Codex",
+        "notes": "Delivered and registered by Codex (7200c08, 6 of 12); imported to public/assets by the art-codex Claude session 2026-12-05 (native sheets copied unchanged).",
+        "referenceKind": "optional-file",
+        "evidence": "src/render/slimeArt.ts:39, src/render/slimeArt.ts:74, src/scenes/BootScene.ts:44, src/render/slimeMotion.ts:65",
+        "integrationRevision": "7200c08"
+      }
+    },
+    {
+      "task": "N45",
+      "file": "art/incoming/fx_slime_glob_toxic_4f.png",
+      "sha256": "d10f7afce584b84b9dfdccca3aa58d2d4536badcb1491f41d032cdf9136d4b5f",
+      "sourceSize": [
+        192,
+        48
+      ],
+      "nativeGrid": [
+        192,
+        48
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "cellSize": 48,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_slime_glob_toxic_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดแผ่นตามชื่อเอง (src/render/slimeArt.ts) ไม่ต้องแก้โค้ด · Claude เปิดเกม 2026-12-05: โหลดเป็น spritesheet ครบ 6 แผ่น เฟรมถูก · ยังไม่ได้เห็นสไลม์หนืด/ระเบิดในด่าน · ที่เหลือของ N45 (ระเบิดเจ็บ/ละลาย เอฟเฟกต์เมือก) รอ Codex",
+        "notes": "Delivered and registered by Codex (7200c08, 6 of 12); imported to public/assets by the art-codex Claude session 2026-12-05 (native sheets copied unchanged).",
+        "referenceKind": "optional-file",
+        "evidence": "src/render/slimeArt.ts:39, src/render/slimeArt.ts:74, src/scenes/BootScene.ts:44, src/render/slimeMotion.ts:65",
+        "integrationRevision": "7200c08"
+      }
+    },
+    {
+      "task": "N45",
+      "file": "art/incoming/fx_slime_puddle_toxic_4f.png",
+      "sha256": "901a23ef93ca38e6d03e356601d9eca3e7123f797dee4b7a9623dfce9363f196",
+      "sourceSize": [
+        384,
+        96
+      ],
+      "nativeGrid": [
+        384,
+        96
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "cellSize": 96,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_slime_puddle_toxic_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดแผ่นตามชื่อเอง (src/render/slimeArt.ts) ไม่ต้องแก้โค้ด · Claude เปิดเกม 2026-12-05: โหลดเป็น spritesheet ครบ 6 แผ่น เฟรมถูก · ยังไม่ได้เห็นสไลม์หนืด/ระเบิดในด่าน · ที่เหลือของ N45 (ระเบิดเจ็บ/ละลาย เอฟเฟกต์เมือก) รอ Codex",
+        "notes": "Delivered and registered by Codex (7200c08, 6 of 12); imported to public/assets by the art-codex Claude session 2026-12-05 (native sheets copied unchanged).",
+        "referenceKind": "optional-file",
+        "evidence": "src/render/slimeArt.ts:39, src/render/slimeArt.ts:74, src/scenes/BootScene.ts:44, src/render/slimeMotion.ts:65",
+        "integrationRevision": "7200c08"
+      }
+    },
+    {
+      "task": "N45",
+      "file": "art/incoming/fx_slime_puddle_goo_4f.png",
+      "sha256": "c00469596fafedb9c1ba159c4bfcf8efe8bf0ae4654bdd5b2acaf92a9340a98b",
+      "sourceSize": [
+        384,
+        96
+      ],
+      "nativeGrid": [
+        384,
+        96
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "cellSize": 96,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_slime_puddle_goo_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดแผ่นตามชื่อเอง (src/render/slimeArt.ts) ไม่ต้องแก้โค้ด · Claude เปิดเกม 2026-12-05: โหลดเป็น spritesheet ครบ 6 แผ่น เฟรมถูก · ยังไม่ได้เห็นสไลม์หนืด/ระเบิดในด่าน · ที่เหลือของ N45 (ระเบิดเจ็บ/ละลาย เอฟเฟกต์เมือก) รอ Codex",
+        "notes": "Delivered and registered by Codex (7200c08, 6 of 12); imported to public/assets by the art-codex Claude session 2026-12-05 (native sheets copied unchanged).",
+        "referenceKind": "optional-file",
+        "evidence": "src/render/slimeArt.ts:39, src/render/slimeArt.ts:74, src/scenes/BootScene.ts:44, src/render/slimeMotion.ts:65",
+        "integrationRevision": "7200c08"
+      }
+    },
+    {
+      "task": "N45",
+      "file": "art/incoming/fx_slime_boom_8f.png",
+      "sha256": "cd885d71dc43c9a4d9cd68d40318a0f1618a28be44e510da3ac18a17a6ab68a6",
+      "sourceSize": [
+        768,
+        96
+      ],
+      "nativeGrid": [
+        768,
+        96
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "cellSize": 96,
+      "frames": 8,
+      "runtimeTarget": "public/assets/fx_slime_boom_8f.png",
       "selection": "current-canonical",
       "usage": {
         "status": "integrated-code-referenced",
