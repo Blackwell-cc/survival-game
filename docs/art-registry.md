@@ -58,7 +58,7 @@
 | N49 พื้นเมือง HD คมขึ้น 2 เท่า (35 PNG / 37 รายการ ครบ · แปลงเข้า public/assets ครบ · รอประกอบหมู่บ้านใหม่) | 35 | 2 | 35 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n49-town-ground.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N51 ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 · ใช้ในเกมแล้ว) | 16 | 1 | 16 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n51-hero-hd-sheets.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N50 ตึกและของตกแต่งหมู่บ้าน HD (ครบ 55/55 แปลงเข้า public/assets แล้ว · ยังไม่ใส่ในเมือง) | 55 | 2 | 55 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n50-village-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N52b เอฟเฟกต์ Mage รอบสอง: น้ำแข็งและร่าย 16/25 เจ้าของผ่านแล้ว · แก้ 3 ไฟล์ (N52c) · ชุดไฟกำลังทำ | 16 | 2 | 16 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) · [GIF](art-previews/n52-mage-vfx-frost.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N52b เอฟเฟกต์ Mage รอบสอง: น้ำแข็ง/ร่าย16 เจ้าของผ่าน · แก้N52c3ไฟล์แล้ว · ชุดไฟ9กำลังทำ | 16 | 2 | 16 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) · [GIF](art-previews/n52-mage-vfx-frost.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -1074,7 +1074,7 @@
 | [prop_town_market_rug.png](../art/incoming/prop_town_market_rug.png) | 120×80 | `75e630027c12` | พร้อมให้ Claude นำเข้า |
 | [prop_town_signpost.png](../art/incoming/prop_town_signpost.png) | 68×112 | `55f44b8d33ce` | พร้อมให้ Claude นำเข้า |
 
-### N52b — เอฟเฟกต์ Mage รอบสอง: น้ำแข็งและร่าย 16/25 เจ้าของผ่านแล้ว · แก้ 3 ไฟล์ (N52c) · ชุดไฟกำลังทำ
+### N52b — เอฟเฟกต์ Mage รอบสอง: น้ำแข็ง/ร่าย16 เจ้าของผ่าน · แก้N52c3ไฟล์แล้ว · ชุดไฟ9กำลังทำ
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n52-mage-vfx.md)
 
@@ -1083,15 +1083,15 @@
 | [fx_frost_shard_8f.png](../art/incoming/fx_frost_shard_8f.png) | 512×64 | `c1ebb760b5f7` | พร้อมให้ Claude นำเข้า |
 | [fx_frost_shard_big_8f.png](../art/incoming/fx_frost_shard_big_8f.png) | 768×96 | `61e95f36d5f8` | พร้อมให้ Claude นำเข้า |
 | [fx_frost_lance_max_8f.png](../art/incoming/fx_frost_lance_max_8f.png) | 1024×128 | `31afad1a0f7a` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_aura_8f.png](../art/incoming/fx_frost_aura_8f.png) | 1536×192 | `9f4c8c5af857` | พร้อมให้ Claude นำเข้า |
+| [fx_frost_aura_8f.png](../art/incoming/fx_frost_aura_8f.png) | 1536×192 | `d5c55546ba09` | พร้อมให้ Claude นำเข้า |
 | [fx_cast_circle_frost_1f.png](../art/incoming/fx_cast_circle_frost_1f.png) | 128×128 | `50132c069d2b` | พร้อมให้ Claude นำเข้า |
 | [fx_cast_circle_fire_1f.png](../art/incoming/fx_cast_circle_fire_1f.png) | 128×128 | `aa43b828e663` | พร้อมให้ Claude นำเข้า |
 | [fx_cast_orb_frost_8f.png](../art/incoming/fx_cast_orb_frost_8f.png) | 512×64 | `e114bb76f1b1` | พร้อมให้ Claude นำเข้า |
 | [fx_cast_orb_fire_8f.png](../art/incoming/fx_cast_orb_fire_8f.png) | 512×64 | `915106c8f143` | พร้อมให้ Claude นำเข้า |
 | [fx_cast_burst_frost_12f.png](../art/incoming/fx_cast_burst_frost_12f.png) | 2304×192 | `c0805883bbd0` | พร้อมให้ Claude นำเข้า |
-| [fx_cast_burst_fire_12f.png](../art/incoming/fx_cast_burst_fire_12f.png) | 2304×192 | `23456fd6ac71` | พร้อมให้ Claude นำเข้า |
+| [fx_cast_burst_fire_12f.png](../art/incoming/fx_cast_burst_fire_12f.png) | 2304×192 | `549cbfc0ddb7` | พร้อมให้ Claude นำเข้า |
 | [fx_frost_trail_8f.png](../art/incoming/fx_frost_trail_8f.png) | 768×96 | `f368979c1769` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_halo_max_8f.png](../art/incoming/fx_frost_halo_max_8f.png) | 2048×256 | `e33853bfe502` | พร้อมให้ Claude นำเข้า |
+| [fx_frost_halo_max_8f.png](../art/incoming/fx_frost_halo_max_8f.png) | 2048×256 | `023207cfa9ba` | พร้อมให้ Claude นำเข้า |
 | [fx_frost_summon_12f.png](../art/incoming/fx_frost_summon_12f.png) | 2304×192 | `ea965f9ee71f` | พร้อมให้ Claude นำเข้า |
 | [fx_frost_shatter_12f.png](../art/incoming/fx_frost_shatter_12f.png) | 1152×96 | `f4291c10166f` | พร้อมให้ Claude นำเข้า |
 | [fx_frost_freeze_8f.png](../art/incoming/fx_frost_freeze_8f.png) | 768×96 | `80c5361def58` | พร้อมให้ Claude นำเข้า |
