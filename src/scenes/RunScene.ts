@@ -95,6 +95,14 @@ interface FloatingNumber {
  * rate and draws whatever state it is in. Two cameras: the world camera follows the hero at a fixed
  * scale (see VIEW_HEIGHT) and smoothPixelArt keeps the pixels clean; the HUD camera draws screen-space UI on top.
  */
+/** An EXP gem's picture: its own tier, else by value (gems from chests). */
+/** Pixels past the screen's edge where a monster is still drawn (a big monster's size, and the camera's next step). */
+const HORDE_CULL_MARGIN = 140;
+
+function gemTier(g: { value: number; tier?: 0 | 1 | 2 }): 0 | 1 | 2 {
+  return g.tier ?? (g.value >= 10 ? 2 : g.value >= 2 ? 1 : 0);
+}
+
 export class RunScene extends Phaser.Scene {
   private world!: World;
   private hud!: RunHud;
@@ -116,6 +124,8 @@ export class RunScene extends Phaser.Scene {
   private objectiveFx: ObjectiveFx | null = null;
   private heroLook: HeroLook = CLASS_LOOK.warrior;
   private enemySprites: Phaser.GameObjects.Image[] = [];
+  /** The tint each enemy sprite wears now (0 none, 1 hit flash, 2 slowed, 3 elite, 4 enraged boss), so it is only set when it changes. */
+  private enemyTint: number[] = [];
   private enemyShadows: Phaser.GameObjects.Image[] = [];
   private shotSprites: Phaser.GameObjects.Image[] = [];
   private pickupSprites: Phaser.GameObjects.Image[] = [];
@@ -132,6 +142,7 @@ export class RunScene extends Phaser.Scene {
   /** Dim edges and drifting spores of the darker maps; null on the bright ones. */
   private ambience: ForestAmbience | null = null;
   private redZoneFx: RedZoneFx | null = null;
+  private redWarnings = 0;
   /** Item words that pop up together stack instead of covering each other. */
   private labelStack = 0;
   private lastLabelAt = -1;
@@ -164,6 +175,7 @@ export class RunScene extends Phaser.Scene {
   create(data: RunData = {}): void {
     // The scene object is reused on restart, so reset every field here rather than in initialisers.
     this.enemySprites = [];
+    this.enemyTint = [];
     this.enemyShadows = [];
     this.shotSprites = [];
     this.pickupSprites = [];
@@ -762,7 +774,8 @@ export class RunScene extends Phaser.Scene {
         case 'redZone':
           if (event.phase === 'warn') {
             this.redZoneFx?.warn(event.secs);
-            this.hud.showBanner(t('banner.redZoneWarn', { s: event.secs }), COLOR.danger);
+            // No seconds in the warning: a short line that changes from one Red Zone to the next.
+            this.hud.showBanner(t(`banner.redZoneWarn${(this.redWarnings++ % 3) + 1}`), COLOR.danger);
             sfx.play('alarm');
           } else if (event.phase === 'start') {
             this.redZoneFx?.start();
@@ -896,6 +909,13 @@ export class RunScene extends Phaser.Scene {
   private drawEnemies(alpha: number, heroX: number): void {
     const enemies = this.world.enemies;
     const boss = this.world.boss;
+    // A big horde: the monsters outside the screen (plus a margin for their size and the camera's next step) are not drawn or updated at all.
+    const view = this.cameras.main.worldView;
+    const left = view.x - HORDE_CULL_MARGIN;
+    const right = view.right + HORDE_CULL_MARGIN;
+    const top = view.y - HORDE_CULL_MARGIN;
+    const bottom = view.bottom + HORDE_CULL_MARGIN;
+    const culling = view.width > 0 && enemies.length > 60;
     for (let i = 0; i < enemies.length; i++) {
       const e = enemies[i];
       let sprite = this.enemySprites[i];
@@ -906,6 +926,11 @@ export class RunScene extends Phaser.Scene {
         sprite = this.inWorld(this.add.image(0, 0, look.key, 0));
         this.enemySprites[i] = sprite;
         this.enemyShadows[i] = shadow;
+      }
+      if (culling && (e.x < left || e.x > right || e.y < top || e.y > bottom)) {
+        sprite.setVisible(false);
+        shadow.setVisible(false);
+        continue;
       }
       // The Mushroom Queen swaps to her casting sheet mid-spell; the sheets carry the hop, and each monster runs out of step.
       const brain = boss !== null && boss.enemy === e ? boss : null;
@@ -971,11 +996,16 @@ export class RunScene extends Phaser.Scene {
         .setDepth(y)
         .setScale(sx, sy)
         .setFlipX(heroX < x);
-      if (e.flash > 0) sprite.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
-      else if (e.slow > 0) sprite.setTint(0xa8dcff).setTintMode(Phaser.TintModes.MULTIPLY);
-      else if (e.elite) sprite.setTint(ELITE_TINT).setTintMode(Phaser.TintModes.MULTIPLY);
-      else if (brain?.angry) sprite.setTint(0xff9a9a).setTintMode(Phaser.TintModes.MULTIPLY);
-      else sprite.clearTint().setTintMode(Phaser.TintModes.MULTIPLY);
+      // The tint is only touched when it changes (a horde of hundreds that mostly wear none).
+      const tint = e.flash > 0 ? 1 : e.slow > 0 ? 2 : e.elite ? 3 : brain?.angry ? 4 : 0;
+      if (this.enemyTint[i] !== tint) {
+        this.enemyTint[i] = tint;
+        if (tint === 1) sprite.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
+        else if (tint === 2) sprite.setTint(0xa8dcff).setTintMode(Phaser.TintModes.MULTIPLY);
+        else if (tint === 3) sprite.setTint(ELITE_TINT).setTintMode(Phaser.TintModes.MULTIPLY);
+        else if (tint === 4) sprite.setTint(0xff9a9a).setTintMode(Phaser.TintModes.MULTIPLY);
+        else sprite.clearTint().setTintMode(Phaser.TintModes.MULTIPLY);
+      }
       const shadowScale = ((e.radius * 2.2) / 24) * (1 - Math.min(0.5, e.z / 300) - (hover > 0 ? 0.15 : 0));
       shadow.setVisible(true).setPosition(x, y + e.radius * 0.6).setScale(shadowScale, shadowScale * 1.1);
     }
@@ -1013,7 +1043,7 @@ export class RunScene extends Phaser.Scene {
       const sprite = this.pickupSprites[i] ?? (this.pickupSprites[i] = this.inWorld(this.add.image(0, 0, TEX.gemSmall)));
       const item = g.kind !== 'gem' && g.kind !== 'heart';
       const key =
-        g.kind === 'gem' ? (g.value >= 10 ? TEX.gemBig : g.value >= 2 ? TEX.gemMid : TEX.gemSmall) : g.kind === 'heart' ? TEX.heart : itemTexture(g.kind);
+        g.kind === 'gem' ? (gemTier(g) === 2 ? TEX.gemBig : gemTier(g) === 1 ? TEX.gemMid : TEX.gemSmall) : g.kind === 'heart' ? TEX.heart : itemTexture(g.kind);
       if (sprite.texture.key !== key) sprite.setTexture(key);
       // Items bob higher and slower than gems, so they stand out on the grass.
       const bob = g.pulled ? 0 : item ? Math.sin(this.clock * 3 + i) * 2.5 - 3 : Math.sin(this.clock * 4 + i) * 1.5;
@@ -1021,7 +1051,7 @@ export class RunScene extends Phaser.Scene {
         .setVisible(true)
         .setPosition(lerp(g.prevX, g.x, alpha), lerp(g.prevY, g.y, alpha) - 4 + bob)
         .setDepth(item ? DEPTH.item : DEPTH.pickup)
-        .setScale(item ? 1 : g.kind === 'gem' && g.value >= 10 ? 1.5 : 1);
+        .setScale(item ? 1 : g.kind === 'gem' && gemTier(g) === 2 ? 1.5 : 1);
     }
     for (let i = pickups.length; i < this.pickupSprites.length; i++) this.pickupSprites[i].setVisible(false);
   }

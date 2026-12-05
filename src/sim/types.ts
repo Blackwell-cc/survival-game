@@ -158,6 +158,8 @@ export interface Pickup extends Moving {
   alive: boolean;
   kind: PickupKind;
   value: number;
+  /** An EXP gem's picture: 0 small, 1 mid, 2 big (older code without it: by value). */
+  tier?: 0 | 1 | 2;
   /** Flying toward the hero. */
   pulled: boolean;
   pullSpeed: number;
