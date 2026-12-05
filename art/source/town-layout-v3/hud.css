@@ -1,0 +1,62 @@
+/* Design recipe only. Adapt the existing hub DOM + callbacks; do not load alongside old HUD positions. */
+.town-hud-v3 {
+  --hub-bg: #111722;
+  --hub-gold: #e9b851;
+  --hub-text: #fff0d0;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  color: var(--hub-text);
+  font-family: Prompt, Tahoma, sans-serif;
+}
+.town-hud-v3 .panel {
+  background: var(--hub-bg);
+  border: 2px solid var(--hub-gold);
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 2px #614329, 0 3px 0 #281e1b;
+  /* Prefer existing k-ui_hud_plate / k-ui_chat_panel / kit9slice when installed. */
+}
+.town-hud-v3 :is(button, a, input, [role=dialog]) { pointer-events: auto; }
+.town-hud-v3 button {
+  min-width: 44px;
+  min-height: 44px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.town-hud-v3 button:focus-visible { outline: 3px solid #ffe2a0; outline-offset: 3px; }
+.town-hud-v3 button:disabled { cursor: default; }
+.town-hud-v3 img { image-rendering: pixelated; object-fit: contain; }
+.town-hud-v3 .player { position: absolute; top: max(16px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); width: 330px; }
+.town-hud-v3 .location { position: absolute; top: 16px; right: 16px; width: 280px; }
+.town-hud-v3 .minimap { position: absolute; top: 82px; right: 16px; width: 204px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
+.town-hud-v3 .log { position: absolute; bottom: max(16px, env(safe-area-inset-bottom)); left: 16px; width: min(310px, 24vw); max-height: 180px; overflow: auto; }
+.town-hud-v3 .skills { position: absolute; bottom: max(16px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; gap: 8px; padding: 10px; }
+.town-hud-v3 .skills button { width: 56px; height: 64px; }
+.town-hud-v3 .menu { position: absolute; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); display: flex; gap: 8px; padding: 8px; }
+.town-hud-v3 .menu button { width: 66px; min-height: 70px; }
+.town-hud-v3 .menu-overflow { display: none; }
+@media (max-width: 1500px) {
+  .town-hud-v3 .menu { bottom: 108px; }
+  .town-hud-v3 .log { width: 270px; max-height: 120px; }
+  .town-hud-v3 .skills { bottom: 16px; }
+}
+@media (max-width: 1023px) {
+  .town-hud-v3 .player { width: 275px; }
+  .town-hud-v3 .minimap { width: 150px; top: 74px; }
+  .town-hud-v3 .log { display: none; } /* Keep a separate 44px Show log button with aria-expanded. */
+  .town-hud-v3 .menu { display: none; }
+  .town-hud-v3 .menu-overflow { display: block; position: absolute; right: 16px; bottom: 112px; }
+}
+@media (max-width: 599px) {
+  .town-hud-v3 .player { width: 222px; left: 8px; top: max(8px, env(safe-area-inset-top)); }
+  .town-hud-v3 .location { right: 8px; top: 116px; width: 150px; }
+  .town-hud-v3 .minimap { display: none; } /* 44px minimap toggle opens overlay; no tiny scaled hit target. */
+  .town-hud-v3 .skills { left: auto; right: 8px; transform: none; max-width: calc(100vw - 152px); flex-wrap: wrap; justify-content: flex-end; }
+  .town-hud-v3 .skills button { width: 44px; height: 48px; }
+  .town-hud-v3 .menu-overflow { top: max(8px, env(safe-area-inset-top)); right: 8px; bottom: auto; }
+  /* Left-bottom 144x144 reserved for existing joystick. Do not place chat/menu over it. */
+}
+@media (prefers-reduced-motion: reduce) {
+  .town-hud-v3 *, .town-hud-v3 *::before, .town-hud-v3 *::after { animation: none !important; transition: none !important; }
+}

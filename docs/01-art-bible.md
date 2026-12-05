@@ -1,5 +1,7 @@
 # คู่มืออาร์ต (Art Bible)
 
+> **ขอบเขตเมือง Hub · เจ้าของเลือก 2026-12-06:** ผังและ HUD ใช้ reference ใหม่ใน `art/source/town-layout-v3/references/owner-town-layout-ui.png` เป็นหลัก ดู `docs/art-previews/town-layout-v3-handoff.md` ใช้ชิ้น N49/N50/MAP ที่มีอยู่และสี/ขนาดเดิม คง current HERO5-v2 body150native /draw0.5 /ground[96,169] /camera1.6875≈127screenpx ภาพรวมเมืองต้องระบุว่า zoom-to-fit ห้ามย่อฮีโร่เพื่อจำลองเห็นทั้งเมืองเท่ารูปเรฟ ไม่ถือว่าผู้ใช้เลือกชื่อ ค่า stat ตัวละครใหม่ หรือสไตล์นี้สำหรับทุกโปรเจกต์
+
 > ใช้กับทุกภาพในเกม ทั้งที่ AI สร้างและที่คนวาด · ร่างที่ 1 · 2026-12-03
 
 ## สไตล์โดยรวม
