@@ -410,19 +410,20 @@ button.gp-cell:hover {
   color: var(--card-ink);
   text-align: center;
 }
+/* The idle sheet's frames in one row: --frames of them, looping every --loop (set by gearPanels.ts). */
 .gp-hero-sprite {
   width: 128px;
   height: 128px;
   background-repeat: no-repeat;
-  background-size: 200% 100%;
+  background-size: calc(var(--frames, 2) * 100%) 100%;
   image-rendering: pixelated;
-  animation: gp-idle 1s steps(1) infinite;
+  animation: gp-idle var(--loop, 1s) steps(var(--frames, 2), jump-none) infinite;
 }
 @keyframes gp-idle {
-  0% {
+  from {
     background-position: 0 0;
   }
-  50% {
+  to {
     background-position: 100% 0;
   }
 }

@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { isClassId } from '../data/classes';
 import type { HubPlayerView } from '../net/hubProtocol';
 import { HUB_SEND_RATE } from '../net/hubProtocol';
-import { fitHeroSprite, registerHeroLook } from './heroTextures';
+import { fitHeroSprite, heroShadowScale, registerHeroLook } from './heroTextures';
 import { TEX } from './textures';
 import { textStyle } from './ui';
 
@@ -34,6 +34,8 @@ interface Remote {
   label: Phaser.GameObjects.Text;
   idle: string;
   run: string;
+  /** The name sits this many px above the feet: just over the head or hat. */
+  labelLift: number;
   snaps: Snap[];
   /** Our clock minus the sender's, from the fastest update seen so far; null until the first move. */
   offset: number | null;
@@ -57,17 +59,19 @@ export class RemotePlayers {
     this.remove(id);
     const classId = isClassId(player.classId) ? player.classId : 'warrior';
     const look = registerHeroLook(this.scene, classId, player.look);
-    const shadow = this.scene.add.image(player.x, player.y - 1, TEX.shadow).setDepth(this.depth.shadow).setScale(34 / 24, 1.2);
+    const [shadowX, shadowY] = heroShadowScale(look);
+    const shadow = this.scene.add.image(player.x, player.y - 1, TEX.shadow).setDepth(this.depth.shadow).setScale(shadowX, shadowY);
+    const labelLift = Math.round(look.height + 2);
     const sprite = fitHeroSprite(this.scene.add.sprite(player.x, player.y, look.idle, 0), look).setDepth(player.y - 0.5).setFlipX(player.faceX < 0);
     sprite.play(player.moving ? look.run : look.idle);
     const label = this.scene.add
-      .text(player.x, player.y - 48, player.name, textStyle(11, '#ffffff', '600', { stroke: '#1d2a3a', strokeThickness: 3 }))
+      .text(player.x, player.y - labelLift, player.name, textStyle(11, '#ffffff', '600', { stroke: '#1d2a3a', strokeThickness: 3 }))
       .setOrigin(0.5, 1)
       .setDepth(this.depth.label)
       .setResolution(this.resolution);
     const now = performance.now();
     const snap = { t: now, x: player.x, y: player.y, faceX: player.faceX, moving: player.moving };
-    this.players.set(id, { sprite, shadow, label, idle: look.idle, run: look.run, snaps: [snap], offset: null, heard: now });
+    this.players.set(id, { sprite, shadow, label, idle: look.idle, run: look.run, labelLift, snaps: [snap], offset: null, heard: now });
   }
 
   move(id: string, player: HubPlayerView): void {
@@ -137,7 +141,7 @@ export class RemotePlayers {
       // Half a step behind: on the same spot our own hero is drawn in front.
       remote.sprite.setPosition(x, y).setDepth(y - 0.5).setFlipX(face.faceX < 0);
       remote.shadow.setPosition(x, y - 1);
-      remote.label.setPosition(Math.round(x), Math.round(y - 48));
+      remote.label.setPosition(Math.round(x), Math.round(y - remote.labelLift));
     }
   }
 

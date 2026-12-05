@@ -19,7 +19,7 @@ import { ForestAmbience, drawForestGroundFx, drawForestTopFx } from '../render/f
 import { RunHud, type CharGain, type ResultExtra } from '../render/hud';
 import { kitScale } from '../render/uikit';
 import { ELITE_TINT, MONSTER_LOOK, SKILL_SOUND, type HeroLook } from '../render/looks';
-import { fitHeroSprite, registerHeroLook } from '../render/heroTextures';
+import { fitHeroSprite, heroShadowScale, registerHeroLook, sheetInfo } from '../render/heroTextures';
 import { DEFAULT_APPEARANCE } from '../data/appearance';
 import { duckMusic, playMusic, stopMusic } from '../render/music';
 import { ObjectiveFx } from '../render/objectiveFx';
@@ -67,11 +67,20 @@ const VIEW_HEIGHT = 640;
 const VIEW_MIN_WIDTH = 440;
 
 /** What the title (later: character select) passes when it starts a run. */
-/** Skill kinds that show the hero's attack pose; auras, orbiting blades and dashes don't. */
-const ATTACK_POSE = new Set<SkillKind>(['arc', 'nova', 'projectile', 'chain', 'meteor', 'buff', 'shield']);
-/** How long the 3-frame attack pose shows (16 fps), and the least time between two of them. */
-const ATTACK_POSE_TIME = 0.19;
-const ATTACK_GAP = 0.45;
+/**
+ * Skill kinds that show the hero's swing or strike, and the ones that show the spell cast (HERO5 has both, art/prompts/58);
+ * auras, orbiting blades and dashes show neither.
+ */
+const ATTACK_POSE = new Set<SkillKind>(['arc', 'nova', 'projectile']);
+const CAST_POSE = new Set<SkillKind>(['chain', 'meteor', 'buff', 'shield']);
+/**
+ * The least time between two poses, so quick skills don't freeze the run cycle. A pose starts on its second frame:
+ * the skill has already fired, so the wind-up is skipped and the release shows at once.
+ */
+const ATTACK_GAP = 0.6;
+const POSE_START_FRAME = 1;
+/** A lost run shows its results after the hero's fall (6 frames at 10 fps) has played. */
+const DEATH_RESULTS_DELAY_MS = 900;
 /** The hurt pose shows while the post-hit safety time is above this (it starts at HIT_SAFETY). */
 const HURT_POSE_FROM = 0.3;
 
@@ -172,10 +181,11 @@ export class RunScene extends Phaser.Scene {
   private shadowsOn = true;
   private shownPhase: Phase = 'playing';
   private clock = 0;
-  /** The attack pose plays until this clock time; `attackStart` restarts it from frame 0. */
+  /** The attack or cast pose plays until this clock time; `attackStart` restarts it. */
   private attackUntil = 0;
   private attackReadyAt = 0;
   private attackStart = false;
+  private attackPose: 'attack' | 'cast' = 'attack';
   private zoom = 1;
   /** Testing override from ?zoom=N, to compare hero sizes. */
   private forcedZoom = 0;
@@ -266,11 +276,12 @@ export class RunScene extends Phaser.Scene {
     this.groundFx = this.inWorld(this.add.graphics()).setDepth(DEPTH.groundFx);
     this.topFx = this.inWorld(this.add.graphics()).setDepth(DEPTH.topFx);
     this.bars = this.inWorld(this.add.graphics()).setDepth(DEPTH.bars);
-    this.heroShadow = this.inWorld(this.add.image(0, 0, TEX.shadow)).setDepth(DEPTH.shadow).setScale(34 / 24, 1.2);
     // The character's own sprites from character creation (src/render/heroTextures.ts), else the class's own look.
-    // HD sheets are drawn at half size (fitHeroSprite): same size in the world, sharper on screen.
+    // The HERO5 sheets are drawn at half size (fitHeroSprite): 75 world px tall, the size the owner picked.
     this.heroLook = data.look ?? registerHeroLook(this, this.runData.classId, DEFAULT_APPEARANCE);
     const look = this.heroLook;
+    const [shadowX, shadowY] = heroShadowScale(look);
+    this.heroShadow = this.inWorld(this.add.image(0, 0, TEX.shadow)).setDepth(DEPTH.shadow).setScale(shadowX, shadowY);
     this.hero = fitHeroSprite(this.inWorld(this.add.sprite(0, 0, look.idle, 0)), look);
     this.hero.play(look.idle);
     this.heroGhost = fitHeroSprite(this.inWorld(this.add.sprite(0, 0, look.idle, 0)), look)
@@ -722,7 +733,10 @@ export class RunScene extends Phaser.Scene {
       const { save, newBest, loot } = recordRun(summary);
       stopMusic(1200);
       sfx.play(summary.won ? 'victory' : 'defeat');
-      this.hud.showResults(summary, save, newBest, this.charGain(summary, levelBefore), loot, this.zoneResult(summary));
+      const show = () => this.hud.showResults(summary, save, newBest, this.charGain(summary, levelBefore), loot, this.zoneResult(summary));
+      // A lost run lets the hero's fall play first.
+      if (summary.won) show();
+      else this.time.delayedCall(DEATH_RESULTS_DELAY_MS, show);
     }
   }
 
@@ -761,9 +775,13 @@ export class RunScene extends Phaser.Scene {
         case 'cast': {
           const sound = SKILL_SOUND[event.skill];
           if (sound) sfx.play(sound);
-          // Swing or cast pose (Codex N6), at most every ATTACK_GAP s so many quick skills don't freeze the run cycle.
-          if (ATTACK_POSE.has(SKILLS[event.skill].kind) && this.clock >= this.attackReadyAt) {
-            this.attackUntil = this.clock + ATTACK_POSE_TIME;
+          // Swing or cast pose, at most every ATTACK_GAP s so many quick skills don't freeze the run cycle.
+          const kind = SKILLS[event.skill].kind;
+          const pose = ATTACK_POSE.has(kind) ? 'attack' : CAST_POSE.has(kind) ? 'cast' : null;
+          if (pose && this.clock >= this.attackReadyAt) {
+            const { frames, fps } = sheetInfo(this.runData.classId, pose);
+            this.attackPose = pose;
+            this.attackUntil = this.clock + Math.max(1, frames - POSE_START_FRAME) / fps;
             this.attackReadyAt = this.clock + ATTACK_GAP;
             this.attackStart = true;
           }
@@ -902,26 +920,29 @@ export class RunScene extends Phaser.Scene {
     const p = this.world.player;
     const look = this.heroLook;
     // The sheets carry the breathing and the run bob, so the sprite only switches animation and flips.
-    // A hit shows the hurt pose for a moment, a skill shows the attack pose, otherwise run or idle.
+    // A hit shows the hurt pose for a moment, a skill the attack or cast pose, otherwise run or idle; a lost run
+    // plays the fall once and stays down.
     const playing = this.world.phase === 'playing';
+    const dead = this.world.phase === 'lost';
     const hurt = playing && p.invulnerable > HURT_POSE_FROM;
     const attacking = playing && this.clock < this.attackUntil;
-    const anim = hurt ? look.hurt : attacking ? look.attack : p.moving && playing ? look.run : look.idle;
-    if (anim === look.attack && this.attackStart) {
-      this.hero.play(anim);
+    const pose = this.attackPose === 'cast' ? look.cast : look.attack;
+    const anim = dead ? look.death : hurt ? look.hurt : attacking ? pose : p.moving && playing ? look.run : look.idle;
+    if (anim === pose && this.attackStart) {
+      this.hero.play({ key: anim, startFrame: POSE_START_FRAME });
       this.attackStart = false;
     } else if (this.hero.anims.currentAnim?.key !== anim) this.hero.play(anim);
-    if (this.world.phase === 'playing' && !this.paused) this.hero.anims.resume();
+    if ((playing && !this.paused) || dead) this.hero.anims.resume();
     else this.hero.anims.pause();
     if (p.faceX < -0.1) this.hero.setFlipX(true);
     else if (p.faceX > 0.1) this.hero.setFlipX(false);
     this.hero.setPosition(hx, hy + 6).setDepth(hy);
-    const justHit = p.invulnerable > 0.38;
+    const justHit = !dead && p.invulnerable > 0.38;
     if (justHit) this.hero.setTint(0xff6b6b).setTintMode(Phaser.TintModes.FILL);
     else if (p.slowTime > 0) this.hero.setTint(0xb48cff).setTintMode(Phaser.TintModes.MULTIPLY);
     else if (look.tint !== null) this.hero.setTint(look.tint).setTintMode(Phaser.TintModes.MULTIPLY);
     else this.hero.clearTint().setTintMode(Phaser.TintModes.MULTIPLY);
-    const blink = p.invulnerable > 0 && Math.sin(this.clock * 50) > 0 ? 0.45 : 1;
+    const blink = !dead && p.invulnerable > 0 && Math.sin(this.clock * 50) > 0 ? 0.45 : 1;
     this.hero.setAlpha(blink);
     this.heroShadow.setPosition(hx, hy + 5);
   }

@@ -7,7 +7,7 @@ import type { ZoneStage } from '../data/zones';
 import { skillDescKey, skillNameKey, type SkillId } from '../data/skills';
 import { onLangChange, t } from '../i18n';
 import { skillIconUrl } from '../render/assets';
-import { heroRig, heroSheets } from '../render/heroTextures';
+import { heroHead, heroRig, heroSheets } from '../render/heroTextures';
 import { gearStats } from '../sim/bag';
 import { charLevelFromExp } from '../sim/charLevel';
 import { wornGearLook } from '../sim/gearLook';
@@ -18,7 +18,7 @@ import { fmtCount, pixelIcon } from './gearUi';
 import { ICON } from './icons';
 import { hasTalk, talkDialog } from './talkDialog';
 import { artIcon, kitArt } from './kit';
-import { heroBust, heroResolution } from './preview';
+import { headSquare, heroBust, heroResolution, smoothIfHd } from './preview';
 import { settingsDialog, type SettingsTab } from './settingsDialog';
 import { WorldMapUi, type WorldMapFocus } from './worldMap';
 import './hub.css';
@@ -730,11 +730,21 @@ export class HubUi {
 }
 
 /**
- * The hero's head in a 30×30 game-pixel square, cut from the dressed idle sheet (the same cache the scene draws).
- * On the HD sheets the canvas keeps every sheet pixel (60×60); CSS sets the shown size.
+ * The hero's head cut from the dressed idle sheet (the same cache the scene draws): a 30×30 game-pixel square on the
+ * 64 px sheets, the measured head with its hat on HERO5. The canvas keeps every sheet pixel; CSS sets the shown size.
  */
 function faceCanvas(c: Character): HTMLCanvasElement {
   const sheet = heroSheets(c.classId, c.look, wornGearLook(c.bag)).idle;
+  if (heroHead(c.classId)) {
+    const { x, y, size } = headSquare(c.classId, 0.92);
+    const canvas = h('canvas', { class: 'pixel', width: size, height: size });
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(sheet, x, y, size, size, 0, 0, size, size);
+    }
+    return smoothIfHd(canvas, c.classId);
+  }
   const r = heroResolution(c.classId);
   const size = 30 * r;
   const canvas = h('canvas', { class: 'pixel', width: size, height: size });

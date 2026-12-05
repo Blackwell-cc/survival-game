@@ -1022,6 +1022,23 @@
   border-radius: 50%;
   border: 2px dashed rgba(59, 36, 20, 0.55);
 }
+.m-looks-later {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.m-looks-later svg {
+  flex: none;
+}
+.m-opt-list.locked {
+  opacity: 0.45;
+  filter: grayscale(0.6);
+  pointer-events: none;
+}
 .m-opt-tools {
   display: flex;
   gap: 8px;

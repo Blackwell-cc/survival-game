@@ -38,7 +38,7 @@ export function stripColors(classId: ClassId, set: ColorSet): readonly string[] 
 }
 
 /** Lines over the drawn-in weapon, per frame. The hand that holds it is left out (it stays, holding the new one). */
-export const STRIP: Record<ClassId, Record<HeroAnim, readonly (readonly StripLine[])[]>> = {
+export const STRIP: Record<ClassId, Partial<Record<HeroAnim, readonly (readonly StripLine[])[]>>> = {
   warrior: {
     idle: [
       [[43.5, 30, 49.5, 16, 3.2, 'blade'], [41, 31, 47, 35, 1.5, 'hilt'], [39, 39, 41, 41, 1.3, 'hilt']],

@@ -20,7 +20,7 @@ import type { ZoneId, ZoneStage, ZoneStageId } from '../data/zones';
 import { onLangChange, t } from '../i18n';
 import { HubOnline } from '../net/hubOnline';
 import { PROP_ORIGIN_Y, SHEET_ORIGIN_Y } from '../render/assets';
-import { fitHeroSprite, registerHeroLook, useSceneSheets } from '../render/heroTextures';
+import { fitHeroSprite, heroShadowScale, registerHeroLook, useSceneSheets } from '../render/heroTextures';
 import { CHIMNEY, FOUNTAIN_BOWL, FOUNTAIN_POOL, LAMP_LIGHT, hubKey, isHubArt, makeHubArt } from '../render/hubArt';
 import { addHubGround } from '../render/hubGround';
 import { duckMusic, playMusic } from '../render/music';
@@ -300,7 +300,7 @@ export class HubScene extends Phaser.Scene {
 
     const look = registerHeroLook(this, character.classId, character.look, wornGearLook(character.bag));
     this.heroAnims = { idle: look.idle, run: look.run };
-    this.heroShadow = this.add.image(0, 0, TEX.shadow).setDepth(DEPTH.shadow).setScale(34 / 24, 1.2);
+    this.heroShadow = this.add.image(0, 0, TEX.shadow).setDepth(DEPTH.shadow).setScale(...heroShadowScale(look));
     this.hero = fitHeroSprite(this.add.sprite(this.world.x, this.world.y, look.idle, 0), look);
     this.hero.play(look.idle);
     this.hero.setFlipX(this.world.faceX < 0);
@@ -418,8 +418,8 @@ export class HubScene extends Phaser.Scene {
   }
 
   /** An NPC's anims and how to stand its sprite: class bodies may be the HD sheets, drawn at half size. */
-  private npcAnims(look: NpcLook): Anims & { scale: number; originY: number } {
-    if (look.body === 'novice') return { idle: 'hub-novice-idle', run: 'hub-novice-run', scale: 1, originY: SHEET_ORIGIN_Y };
+  private npcAnims(look: NpcLook): Anims & { scale: number; originY: number; height: number } {
+    if (look.body === 'novice') return { idle: 'hub-novice-idle', run: 'hub-novice-run', scale: 1, originY: SHEET_ORIGIN_Y, height: 46 };
     return registerHeroLook(this, look.body, { ...DEFAULT_APPEARANCE, ...look.appearance });
   }
 
@@ -452,7 +452,8 @@ export class HubScene extends Phaser.Scene {
       const anims = this.npcAnims(walker.look);
       const [fx, fy] = walker.from;
       const [tx, ty] = walker.to;
-      const shadow = this.add.image(fx, fy - 1, TEX.shadow).setDepth(DEPTH.shadow).setScale(30 / 24, 1.1);
+      const [shadowX, shadowY] = heroShadowScale(anims);
+      const shadow = this.add.image(fx, fy - 1, TEX.shadow).setDepth(DEPTH.shadow).setScale((shadowX * 30) / 34, (shadowY * 1.1) / 1.2);
       const sprite = this.add.sprite(fx, fy, anims.run, 0).setOrigin(0.5, anims.originY).setScale(anims.scale).setDepth(fy).setFlipX(tx < fx);
       sprite.play(anims.run);
       const speed = 52;
