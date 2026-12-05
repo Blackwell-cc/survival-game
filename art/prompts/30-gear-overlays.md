@@ -40,9 +40,11 @@ Drawn **upright**: blade tip or staff head pointing straight up, handle down. Th
 ## Hats (16) · `hat_<look>.png`
 Seen from the same 3/4 front-right angle as the hero. The front brim centre (where the hat meets the forehead) is pixel (16, 22). A hat must cover the standard head of the Master Plan: about 22 px wide (columns 5–27) and 12 px tall above the brim (rows 10–22).
 
-**Height limit (changed 2026-12-05 ~15:00, read before drawing any hat):** every pixel of every hat stays inside **rows 9–31** of the 32×32 canvas, at most 13 rows above the brim row 22. **Nothing in rows 0–8.** The N20 Mage head reaches the top of its 64×64 frame (brim on frame row 13), so anything in canvas rows 0–8 would be cut off on the Mage, and `hat_cloth` is the Mage's default hat. Because the skull still fills rows 10–22:
-- **Pointed hats** (`hat_cloth`, `hat_wizard`, `hat_spore`) don't rise: the soft tip folds back over the back of the head, toward the left, in about columns 2–10, rows 9–13.
-- **Horns and feathers** (`hat_helm_horned`, `hat_feather`, `hat_moon`, the brimmed hats) sweep back, not up. Crown points and the tiara stay short.
+**Height limit (corrected 2026-12-05, read before drawing any hat):** every pixel of every hat, outline included, stays inside **rows 10–31** of the 32×32 canvas, at most 12 rows above the brim row 22. **Nothing in rows 0–9.** This is the same as the standard skull above (rows 10–22): the skull is also the ceiling. The N20 Mage head reaches the top of its 64×64 frame (brim on frame row 12), so anything in canvas rows 0–9 would be cut off on the Mage, and `hat_cloth` is the Mage's default hat.
+
+**Keep the eyes clear:** the brim's lower edge across the forehead, outline included, stays at row 24 or above. The Mage's eyes start 3 rows below the brim point (the Warrior's too), so a brim that drops lower covers them. Hoods, veils and band tails hang at the sides and back of the head, not across the eyes. Because the skull fills the whole height:
+- **Pointed hats** (`hat_cloth`, `hat_wizard`, `hat_spore`) don't rise: the soft tip folds back over the back of the head, toward the left, in about columns 2–10, rows 10–15.
+- **Horns and feathers** (`hat_helm_horned`, `hat_feather`, `hat_moon`, the brimmed hats) sweep back, not up, and stay inside rows 10 and below. Crown points and the tiara stay short.
 - Hoods, veils and band tails may still hang down to row 31.
 The Warrior has more room above his head, but one hat set that fits both classes is simpler, so no per-class files are needed for height. The paper-doll chat is reshaping the code-drawn placeholder hats to the same limit. Hats that cover the head (helmets, hoods, the mushroom cap, pointed hats, the brimmed hat) hide the hair above the brim; the game erases that hair itself. Headbands, the circlet and the crown sit on the hair, so draw only the band or ring.
 
@@ -53,7 +55,7 @@ The Warrior has more room above his head, but one hat set that fits both classes
 | `hat_helm_iron.png` | Iron Helm (Warrior) | plain | Round grey iron helmet with short cheek guards and a row of rivets along the rim. |
 | `hat_helm_horned.png` | Horned Helm (Warrior) | trimmed | Steel helmet with two short curved cream horns and a thin gold rim. If the N19 style test helm has been approved, follow its design. |
 | `hat_helm_caravan.png` | Caravan Guard Helm (Caravan Guard set) | plain | Bronze-brown open helmet with a blue cloth band around it (the set's blue). |
-| `hat_cloth.png` | Cloth Hat (Mage) | plain | **The purple pointed wizard hat in the Mage's current sheets**, redrawn on this grid (wide brim, soft point folded back over the back of the head within rows 9–13, brown band). It replaces that hat once N20 is in, so match it closely. |
+| `hat_cloth.png` | Cloth Hat (Mage) | plain | **The purple pointed wizard hat in the Mage's current sheets**, redrawn on this grid (wide brim, soft point folded back over the back of the head within rows 10–15, brown band). It replaces that hat once N20 is in, so match it closely. |
 | `hat_wizard.png` | Wizard Hat (Mage) | trimmed | Deep-blue pointed hat with a wide brim, a gold band and a small gold star buckle. |
 | `hat_headband_leather.png` | Leather Headband (all) | plain | Brown leather band around the forehead, tied at the back with two short tails. |
 | `hat_headband_bandit.png` | Meadow Bandit Headband (Meadow Bandit set) | plain | Moss-green cloth bandana tied at the back, knot and two tails. |
@@ -102,10 +104,12 @@ The paper-doll chat added looks for the new Mushroom Forest Warrior and Mage set
 ## Preview
 `docs/art-previews/n21-gear-overlays.png` at ×6 on `#7aa05a`:
 - the 13 weapons upright in a row, each with its grip pixel marked by a small cyan cross;
-- the 16 hats on the Warrior **and** on the Mage base idle frame 0 (the N20 sheets), each hat's (16, 22) placed on the class's brim point: Warrior 30,20 · **Mage 31,13** (measured on the N20 Mage idle frame 0, confirmed by the paper-doll chat). Draw the 64×64 frame edge in the preview so any hat pixel cut off on the Mage is visible. Show any `hat_<look>_<class>.png` next to its shared version;
+- the 16 hats on the Warrior **and** on the Mage base idle frame 0 (the N20 sheets), each hat's (16, 22) placed on the class's brim point: Warrior 30,20 · **Mage 31,12** (measured on the N20 Mage idle frame 0 and corrected by the paper-doll chat so the brim clears the eyes). Draw the 64×64 frame edge in the preview so any hat pixel cut off on the Mage is visible. Show any `hat_<look>_<class>.png` next to its shared version;
 - the 2 shields on the Warrior idle frame 0 at the shield centre (21.5, 37.5);
 - one row with each weapon held in the Warrior or Mage idle frame 0: rotate the weapon by the frame's angle (Warrior 26°, Mage -4°, clockwise from up) around its grip and put the grip on the hand point (Warrior 42,36 · Mage 16,29), nearest-neighbour.
 Plus a short `docs/art-previews/n21-gear-overlays.md` with colours per file, anything off-spec, and every class-specific hat you made and why.
+
+Keep adding to `docs/art-previews/n21-gear-overlays.json`: every asset entry needs `file`, `grid` (logical size, e.g. [32, 32]) and `scale` (4). Claude added `"scale": 4` to the 13 weapon entries on 2026-12-05; keep it when you rewrite the file.
 
 ## Steps for Codex
 1. Work on `codex/night-art` in `D:\UPCLASS-CODEX`: `git fetch origin`, merge `origin/auto/v0.2.0`.

@@ -244,7 +244,7 @@ export function bagPanel(ctx: GearCtx): HTMLElement {
         cell = itemCell(item, tip, { size: 40, selected: selection?.kind === 'slot' && selection.slot === slot, onclick: () => pick({ kind: 'slot', slot }) });
       } else if (slot === 'leftHand' && leftHandBlocked(bag)) {
         const right = wornItem(bag, 'rightHand');
-        cell = h('div', { class: 'gp-cell empty held' }, right ? gearIcon(GEAR[right.base], 40) : null, h('span', { class: 'gp-slot-note' }, '2H'));
+        cell = h('div', { class: 'gp-cell empty held' }, right ? gearIcon(GEAR[right.base], 40) : null, h('span', { class: 'gp-slot-note' }, t('gear.twoHandShort')));
       } else {
         cell = emptySlot(slot, t(slotNameKey(slot)));
       }
