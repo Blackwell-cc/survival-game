@@ -2,7 +2,7 @@ from pathlib import Path
 from PIL import Image,ImageSequence,ImageFilter
 import json,hashlib,subprocess,numpy as np,sys
 from hash_policy import digest,utf8_lf,TEXT_POLICY,BINARY_POLICY
-R=Path('.');O=R/'docs/art-previews';m=json.loads((O/'map-scene-kit.json').read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();result={};sourceBindings=[]
+R=Path('.');O=R/'docs/art-previews';m=json.loads((O/'map-scene-kit.json').read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();result={};sourceBindings=[];hero_runtime=json.loads((O/'hero5-runtime-v2.json').read_text(encoding='utf-8-sig'))
 assert len(m['expectedMapAssets24'])==24 and m['availableMapAssets']==24
 for s in m['sources']:
  p=s['path']
@@ -22,7 +22,7 @@ for view in ['plaza','gate']:
  assert g.size==(960,540) and Path(a['path']).stat().st_size<8*1024*1024 and sum(dur)==a['totalDurationMs'];static=[]
  for p in m['placements'][view]:
   if not p.get('hero'):continue
-  src=Image.open(R/'art/incoming'/f'hero_{p["hero"]}_default_idle_4f.png').convert('RGBA').crop((0,0,192,192)).resize((162,162),Image.Resampling.BILINEAR);mask=Image.new('L',(1920,1080));x,y=p['screenAnchor'];mask.paste(src.getchannel('A'),(round(x-96*.84375),round(y-169*.84375)));mask=mask.resize((960,540),Image.Resampling.BILINEAR).filter(ImageFilter.MinFilter(3));core=np.asarray(mask)==255;assert core.sum()>200
+  src=Image.open(R/hero_runtime['classes'][p['hero']]['states']['idle']['file']).convert('RGBA').crop((0,0,192,192)).resize((162,162),Image.Resampling.BILINEAR);mask=Image.new('L',(1920,1080));x,y=p['screenAnchor'];mask.paste(src.getchannel('A'),(round(x-96*.84375),round(y-169*.84375)));mask=mask.resize((960,540),Image.Resampling.BILINEAR).filter(ImageFilter.MinFilter(3));core=np.asarray(mask)==255;assert core.sum()>200
   diffs=[int(np.any(frames[i][core]!=frames[0][core],axis=1).sum()) for i in range(len(frames))];assert max(diffs)==0,(view,p['hero'],diffs);static.append(dict(hero=p['hero'],unchangedOpaqueCorePixels=int(core.sum()),differentPixelsAllFrames=max(diffs)))
  assert all(x['diagnosticRadius12Clear'] for x in m['geometry'][view]['actors']);assert not m['geometry'][view]['laneViolations'];assert all(x['destinationOutsideAllBlockers'] for x in m['geometry'][view]['approaches']);result[view]=dict(encodedFrames=len(frames),durationsMs=dur,totalMs=sum(dur),gifSha256=sha(Path(a['path'])),gifBytes=Path(a['path']).stat().st_size,stationaryHeroCoreProof=static,laneViolations=0,approachDestinationsOutsideBlockers=True)
 if '--expect-final-reject' in sys.argv:

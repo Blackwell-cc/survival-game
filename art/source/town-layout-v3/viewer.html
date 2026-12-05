@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UP Class · Town Hub v3 design review</title>
+<style>
+:root{color-scheme:dark;font-family:Tahoma,sans-serif;background:#111722;color:#fff0d0}body{margin:0}header{padding:16px 20px;border-bottom:1px solid #e9b851;position:sticky;top:0;background:#111722;z-index:1}h1{font-size:20px;margin:0 0 8px}p{margin:8px 0;font-size:14px;color:#c4cccf}nav{display:flex;gap:8px;flex-wrap:wrap}button,a{color:#fff0d0}button{font:inherit;min-height:44px;padding:8px 16px;border:1px solid #d5aa54;background:#23283a;border-radius:4px;cursor:pointer}button[aria-pressed=true]{background:#6a4b22}button:focus-visible,a:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}.stage{overflow:auto;padding:16px}img{display:block;width:100%;max-width:1920px;height:auto;margin:auto;image-rendering:pixelated}.native img{width:1920px;max-width:none}output{display:inline-block;margin-left:12px;font-size:14px;color:#83d9ee}footer{padding:16px 20px}a{margin-right:16px}
+</style>
+<header><h1>ผังเมืองและ HUD v3 · ตามแนวทางที่เจ้าของเลือก</h1>
+<p>ภาพประกอบจากชิ้นจริงสำหรับส่งฝั่งโค้ด — ยังไม่ใช่เกมที่ deploy แล้ว · overview ย่อทั้งเมือง / gameplay รักษาตัวละครประมาณ127pxบน Full HD</p>
+<nav aria-label="มุมตรวจแบบ"><button data-view="overview" aria-pressed="true">ภาพรวมเมือง</button><button data-view="gameplay" aria-pressed="false">มุมเล่นจริง + HUD</button><button data-view="south" aria-pressed="false">ตลาด / ประตูใต้</button><button data-view="geometry" aria-pressed="false">ทางเดิน / ชน</button><button id="native" aria-pressed="false">ดูไฟล์ 1:1</button></nav>
+<output id="coord" aria-live="off">ชี้ภาพรวมเพื่อดู world coordinates</output></header>
+<main class="stage" id="stage"><img id="view" src="../../../docs/art-previews/town-layout-v3-overview.png" alt="ภาพรวมเมืองใหม่พร้อมผังตามภาพอ้างอิง"></main>
+<footer><a href="../../../docs/art-previews/town-layout-v3.json">ข้อมูลพิกัดและสเปก JSON</a><a href="../../../docs/art-previews/town-layout-v3-handoff.md">รายการนำลงเกมให้ Code</a><a href="references/owner-town-layout-ui.png">ภาพอ้างอิงเจ้าของ (ไม่ใช่ asset เกม)</a></footer>
+<script>
+let active='overview';const img=document.querySelector('#view'),stage=document.querySelector('#stage'),out=document.querySelector('#coord');
+const cams={overview:{s:[1920,1440],c:[1200,1070],z:.7},geometry:{s:[1920,1440],c:[1200,1070],z:.7},gameplay:{s:[1920,1080],c:[1200,990],z:1.6875},south:{s:[1920,1080],c:[1200,1470],z:1.6875}};
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{active=b.dataset.view;img.src='../../../docs/art-previews/town-layout-v3-'+active+'.png';img.alt=b.textContent+' · ภาพออกแบบ ยังไม่ใช่ runtime';document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));out.textContent='มุม '+b.textContent;});
+document.querySelector('#native').onclick=function(){const on=stage.classList.toggle('native');this.setAttribute('aria-pressed',String(on));};
+img.onpointermove=e=>{const r=img.getBoundingClientRect(),c=cams[active],px=(e.clientX-r.left)*c.s[0]/r.width,py=(e.clientY-r.top)*c.s[1]/r.height;out.textContent=`World x ${Math.round((px-c.s[0]/2)/c.z+c.c[0])} · y ${Math.round((py-c.s[1]/2)/c.z+c.c[1])} · ${active}`;};
+</script></html>

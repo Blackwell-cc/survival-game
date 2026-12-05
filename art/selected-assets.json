@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 708,
+  "totalSelectedFiles": 740,
   "tasks": [
     {
       "id": "X3",
@@ -623,19 +623,6 @@
       }
     },
     {
-      "id": "N47",
-      "title": "ตัวละคร HD ต้นแบบ N47 — ภาพโชว์ถูกแทนด้วย HERO5; รอนำเข้ารุ่นใหม่",
-      "phase": 1,
-      "count": 1,
-      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
-      "initialDeliveryCommit": "0dee9f3",
-      "preview": "docs/art-previews/n47-hero-hd-pilot.png",
-      "notes": "docs/art-previews/n47-hero-hd-pilot.md",
-      "usageCounts": {
-        "ready-to-integrate": 1
-      }
-    },
-    {
       "id": "N49",
       "title": "พื้นเมือง HD35PNG — MAP-TEXปรับพื้น/รอยต่อ12แล้ว; รอประกอบแมพใหม่",
       "phase": 2,
@@ -646,19 +633,6 @@
       "notes": "docs/art-previews/n49-town-ground.md",
       "usageCounts": {
         "ready-to-integrate": 35
-      }
-    },
-    {
-      "id": "N51",
-      "title": "ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 · ใช้ในเกมแล้ว)",
-      "phase": 1,
-      "count": 16,
-      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
-      "initialDeliveryCommit": "8f26a73",
-      "preview": "docs/art-previews/n51-hero-hd-sheets.png",
-      "notes": "docs/art-previews/n51-hero-hd-sheets.md",
-      "usageCounts": {
-        "integrated-code-referenced": 16
       }
     },
     {
@@ -726,6 +700,33 @@
       "notes": "docs/art-previews/map-poi-kit.md",
       "usageCounts": {
         "ready-to-integrate": 5
+      }
+    },
+    {
+      "id": "HERO5",
+      "title": "ตัวละครหลักทั้ง5 HERO5 native192 — เดินก้าวสั้นv2ตามที่เจ้าของผ่าน +ยืนนิ่ง ครบ35PNG",
+      "phase": 1,
+      "count": 35,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "5da2426",
+      "preview": "docs/art-previews/hero5-walk-v2-party.png",
+      "animation": "docs/art-previews/hero5-walk-v2-party.gif",
+      "notes": "docs/art-previews/hero5-walk-v2-handoff.md",
+      "usageCounts": {
+        "ready-to-integrate": 35
+      }
+    },
+    {
+      "id": "N54-LEGEND",
+      "title": "ชุดตำนาน Warrior/Mage ที่เจ้าของเลือก — ส่งแล้ว14/20ไฟล์",
+      "phase": 2,
+      "count": 14,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "preview": "docs/art-previews/n54-legend-hero-effects.png",
+      "animation": "docs/art-previews/n54-legend-hero-effects.gif",
+      "notes": "docs/art-previews/n54-code-handoff.md",
+      "usageCounts": {
+        "ready-to-integrate": 14
       }
     }
   ],
@@ -18335,37 +18336,6 @@
       }
     },
     {
-      "task": "N47",
-      "file": "art/incoming/hero_warrior_default_showcase.png",
-      "sha256": "645bbcdcfaa9bab385bb8443030fdf761c6913992590467eaa54346bc8f03db2",
-      "sourceSize": [
-        960,
-        960
-      ],
-      "nativeGrid": [
-        192,
-        192
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 5,
-      "cellSize": 192,
-      "frames": 1,
-      "runtimeTarget": "public/assets/hero_warrior_default_showcase.png",
-      "runtimeSnapshot": {
-        "size": [
-          192,
-          192
-        ],
-        "sha256": "28fafdfc0c734de64088401c0a79c58a797554d58aabf27fe4825ac4005df3ae"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "ready-to-integrate",
-        "description": "ไฟล์ปัจจุบันเป็น HERO5 Warrior showcase ที่เจ้าของเลือก identity ใหม่และHeadตรวจแล้ว; รอนำเข้าตามHERO5 integration handoff ไม่ใช้หลักฐานN47เก่าเป็นการยืนยันรุ่นนี้",
-        "notes": "Current source SHA645bbcdcfaa9bab385bb8443030fdf761c6913992590467eaa54346bc8f03db2. Historical N47 approval/integration fba54a8 and old source SHA c5f4083c48aa4ec260961e129129a7e003085b64df1ab2268f6044aa1a12402e remain in defaultUsage/Git history; they do not certify the replacement HERO5 pixels. Whole35 art delivery fa11746; code handoff docs/art-previews/hero5-integration.md. No new owner approval gate."
-      }
-    },
-    {
       "task": "N49",
       "file": "art/incoming/tile_town_grass_a.png",
       "sha256": "4f091fe8dcceacbc38db0415e2e9cc7ac7c25b56e4f565b287dc934028b08e5b",
@@ -19378,550 +19348,6 @@
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets ครบ 35 ไฟล์ ขนาดตรง prompt (น้ำ water_3f เป็นแผ่น 3 เฟรม ช่อง 128) · รอบแก้หินปู หินอุ่น ดิน ทราย 9 ชิ้นผ่านการตรวจของแชตหลัก (5599504) · ยังไม่ใส่ในหมู่บ้าน แชตหลักจะต่อพร้อมผังหมู่บ้านใหม่ (N48)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 02dc9df, ef53ada, 5ca4b36, a96e9bd (9 revisions), 9a13099, d535923 (cracks, pebbles, shadows, banks) and 5a1a9a1 (native 384x128 water sheet). Codex head review: n49-town-ground-gameview.png, -compare.png, -atlas.png."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_warrior_default_idle_2f.png",
-      "sha256": "a7855d801f8304548d03f8dbbf4eaccb614e1de0971685d8d7bb0fc6679c6af9",
-      "sourceSize": [
-        256,
-        128
-      ],
-      "nativeGrid": [
-        256,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 2,
-      "runtimeTarget": "public/assets/hero_warrior_default_idle_2f.png",
-      "runtimeSnapshot": {
-        "size": [
-          256,
-          128
-        ],
-        "sha256": "a7855d801f8304548d03f8dbbf4eaccb614e1de0971685d8d7bb0fc6679c6af9"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_warrior_default_run_4f.png",
-      "sha256": "8d38709a8f5e69eeac0ee2f52881806e649510a3039ed5cd2d8b7f06b555cb85",
-      "sourceSize": [
-        512,
-        128
-      ],
-      "nativeGrid": [
-        512,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 4,
-      "runtimeTarget": "public/assets/hero_warrior_default_run_4f.png",
-      "runtimeSnapshot": {
-        "size": [
-          512,
-          128
-        ],
-        "sha256": "8d38709a8f5e69eeac0ee2f52881806e649510a3039ed5cd2d8b7f06b555cb85"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_warrior_default_attack_3f.png",
-      "sha256": "8213128aab30bb6197250315d88c01f1400cb1b2d5b1e4b6da23ae58a2cd44fe",
-      "sourceSize": [
-        384,
-        128
-      ],
-      "nativeGrid": [
-        384,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 3,
-      "runtimeTarget": "public/assets/hero_warrior_default_attack_3f.png",
-      "runtimeSnapshot": {
-        "size": [
-          384,
-          128
-        ],
-        "sha256": "8213128aab30bb6197250315d88c01f1400cb1b2d5b1e4b6da23ae58a2cd44fe"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_warrior_default_hurt_1f.png",
-      "sha256": "2e75f4730624144700b1db9c76c29f574fdc6c2e59315ce699c77cc75eede22c",
-      "sourceSize": [
-        128,
-        128
-      ],
-      "nativeGrid": [
-        128,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 1,
-      "runtimeTarget": "public/assets/hero_warrior_default_hurt_1f.png",
-      "runtimeSnapshot": {
-        "size": [
-          128,
-          128
-        ],
-        "sha256": "2e75f4730624144700b1db9c76c29f574fdc6c2e59315ce699c77cc75eede22c"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_warrior_base_idle_2f.png",
-      "sha256": "3a758c7eba7e3f9fb120a0523f6c078eb7a3365d137f3849de5b6d358fa7e61d",
-      "sourceSize": [
-        256,
-        128
-      ],
-      "nativeGrid": [
-        256,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 2,
-      "runtimeTarget": "public/assets/hero_warrior_base_idle_2f.png",
-      "runtimeSnapshot": {
-        "size": [
-          256,
-          128
-        ],
-        "sha256": "3a758c7eba7e3f9fb120a0523f6c078eb7a3365d137f3849de5b6d358fa7e61d"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_warrior_base_run_4f.png",
-      "sha256": "fe9de8f32a9f8e612c403dc23f9e6940f8f76dcef56eb6287bab454fc037705b",
-      "sourceSize": [
-        512,
-        128
-      ],
-      "nativeGrid": [
-        512,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 4,
-      "runtimeTarget": "public/assets/hero_warrior_base_run_4f.png",
-      "runtimeSnapshot": {
-        "size": [
-          512,
-          128
-        ],
-        "sha256": "fe9de8f32a9f8e612c403dc23f9e6940f8f76dcef56eb6287bab454fc037705b"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_warrior_base_attack_3f.png",
-      "sha256": "3cbdcbd1faa6ba274dd8db25095b1d15ba904c1d38cac45c484d5a27e2bfa160",
-      "sourceSize": [
-        384,
-        128
-      ],
-      "nativeGrid": [
-        384,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 3,
-      "runtimeTarget": "public/assets/hero_warrior_base_attack_3f.png",
-      "runtimeSnapshot": {
-        "size": [
-          384,
-          128
-        ],
-        "sha256": "3cbdcbd1faa6ba274dd8db25095b1d15ba904c1d38cac45c484d5a27e2bfa160"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_warrior_base_hurt_1f.png",
-      "sha256": "cc98065c82de0afd5c807432edfc686f2ce5880a471be56f219a20b576b519e7",
-      "sourceSize": [
-        128,
-        128
-      ],
-      "nativeGrid": [
-        128,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 1,
-      "runtimeTarget": "public/assets/hero_warrior_base_hurt_1f.png",
-      "runtimeSnapshot": {
-        "size": [
-          128,
-          128
-        ],
-        "sha256": "cc98065c82de0afd5c807432edfc686f2ce5880a471be56f219a20b576b519e7"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_mage_default_idle_2f.png",
-      "sha256": "46d52a008aa418de89ee89a228ab5ed1c00eafabe4b79f9e07c7b24cc0b12b11",
-      "sourceSize": [
-        256,
-        128
-      ],
-      "nativeGrid": [
-        256,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 2,
-      "runtimeTarget": "public/assets/hero_mage_default_idle_2f.png",
-      "runtimeSnapshot": {
-        "size": [
-          256,
-          128
-        ],
-        "sha256": "46d52a008aa418de89ee89a228ab5ed1c00eafabe4b79f9e07c7b24cc0b12b11"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_mage_default_run_4f.png",
-      "sha256": "f2be866022ef0c1492d6fd77e1ce707dc6cb252f7a0286718b423b270648cf2e",
-      "sourceSize": [
-        512,
-        128
-      ],
-      "nativeGrid": [
-        512,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 4,
-      "runtimeTarget": "public/assets/hero_mage_default_run_4f.png",
-      "runtimeSnapshot": {
-        "size": [
-          512,
-          128
-        ],
-        "sha256": "f2be866022ef0c1492d6fd77e1ce707dc6cb252f7a0286718b423b270648cf2e"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_mage_default_attack_3f.png",
-      "sha256": "259e30f8970bc64db108d791d5c6a847547b7a14f68a3a738df27968dd6d3f23",
-      "sourceSize": [
-        384,
-        128
-      ],
-      "nativeGrid": [
-        384,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 3,
-      "runtimeTarget": "public/assets/hero_mage_default_attack_3f.png",
-      "runtimeSnapshot": {
-        "size": [
-          384,
-          128
-        ],
-        "sha256": "259e30f8970bc64db108d791d5c6a847547b7a14f68a3a738df27968dd6d3f23"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_mage_default_hurt_1f.png",
-      "sha256": "b6a06423040c2022cd2bfe95bf3d40d2cf1b6d80c2fa21b0c663858e55060b0d",
-      "sourceSize": [
-        128,
-        128
-      ],
-      "nativeGrid": [
-        128,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 1,
-      "runtimeTarget": "public/assets/hero_mage_default_hurt_1f.png",
-      "runtimeSnapshot": {
-        "size": [
-          128,
-          128
-        ],
-        "sha256": "b6a06423040c2022cd2bfe95bf3d40d2cf1b6d80c2fa21b0c663858e55060b0d"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_mage_base_idle_2f.png",
-      "sha256": "5272a3bd0dcb45e3736fc15d39ead4e810fd2bbdb00967c6b4b79037d8290025",
-      "sourceSize": [
-        256,
-        128
-      ],
-      "nativeGrid": [
-        256,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 2,
-      "runtimeTarget": "public/assets/hero_mage_base_idle_2f.png",
-      "runtimeSnapshot": {
-        "size": [
-          256,
-          128
-        ],
-        "sha256": "5272a3bd0dcb45e3736fc15d39ead4e810fd2bbdb00967c6b4b79037d8290025"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_mage_base_run_4f.png",
-      "sha256": "c90c35d8a8885912d24182da9d556bd11b7065ca6a3b61c4816db38a979797aa",
-      "sourceSize": [
-        512,
-        128
-      ],
-      "nativeGrid": [
-        512,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 4,
-      "runtimeTarget": "public/assets/hero_mage_base_run_4f.png",
-      "runtimeSnapshot": {
-        "size": [
-          512,
-          128
-        ],
-        "sha256": "c90c35d8a8885912d24182da9d556bd11b7065ca6a3b61c4816db38a979797aa"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_mage_base_attack_3f.png",
-      "sha256": "e7ee688db59a75edd6029f7014b1a1c4d3cf8ac535f8961a31272d057843bf76",
-      "sourceSize": [
-        384,
-        128
-      ],
-      "nativeGrid": [
-        384,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 3,
-      "runtimeTarget": "public/assets/hero_mage_base_attack_3f.png",
-      "runtimeSnapshot": {
-        "size": [
-          384,
-          128
-        ],
-        "sha256": "e7ee688db59a75edd6029f7014b1a1c4d3cf8ac535f8961a31272d057843bf76"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      }
-    },
-    {
-      "task": "N51",
-      "file": "art/incoming/hero_mage_base_hurt_1f.png",
-      "sha256": "4dd21a1eb063129d1be77083ee343854fdfb6b816d3cf9a3c89f311c747a306b",
-      "sourceSize": [
-        128,
-        128
-      ],
-      "nativeGrid": [
-        128,
-        128
-      ],
-      "mode": "native-sheet",
-      "upscaleFactor": 1,
-      "cellSize": 128,
-      "frames": 1,
-      "runtimeTarget": "public/assets/hero_mage_base_hurt_1f.png",
-      "runtimeSnapshot": {
-        "size": [
-          128,
-          128
-        ],
-        "sha256": "4dd21a1eb063129d1be77083ee343854fdfb6b816d3cf9a3c89f311c747a306b"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
       }
     },
     {
@@ -22969,6 +22395,1210 @@
         "status": "ready-to-integrate",
         "description": "Headตรวจภาพ/converterครบ5แล้ว รอClaudeนำเข้าตามanchorsใหม่ แยกจากownerapprovalผัง",
         "notes": "Claude review 2026-12-06 (MAP-POI G2, 0c15c98): pass. Exact sizes (gate 384x320 x3, waystone 128x192 x3, FX 256x8 / 256x12 / 128x8 native), clean 2 px edges, unique frames, gate passage clear. Sun emblem only, no crosses. Created/selected and published only; not integrated in game code. Map-scene proofs are simulated placement, not runtime and not an owner-approved layout. MAP-POI total8 complete: new5 here; replacement board/fountain/water3 in N50. Native props384x320/128x192 exact3; FX256x8/256x12/128x8 COPY, per-frame worldSize=cell*0.5. Passage208x183 alpha0 with two pier colliders; centre never blocking. Ground FX under actors; waystone glint above stone body/below actors, sun[67,59]. Compact3.3MB art staging, not runtime. Source/preview SHA-bound head QA; art/created/selected distinct from owner layout approval and integration."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_warrior_default_idle_2f.png",
+      "sha256": "28e67d8ecd748a4c0d44b42326e4c9939da8c738aa961c200806f383413c9849",
+      "sourceSize": [
+        384,
+        192
+      ],
+      "nativeGrid": [
+        384,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 2,
+      "runtimeTarget": "public/assets/hero_warrior_default_idle_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          256,
+          128
+        ],
+        "sha256": "a7855d801f8304548d03f8dbbf4eaccb614e1de0971685d8d7bb0fc6679c6af9"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_warrior_default_run_4f.png",
+      "sha256": "3627d9a25b84910d9eb4bf06f1aad6d7431e68cbc23c09d859b0feeae077208f",
+      "sourceSize": [
+        768,
+        192
+      ],
+      "nativeGrid": [
+        768,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 4,
+      "runtimeTarget": "public/assets/hero_warrior_default_run_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          512,
+          128
+        ],
+        "sha256": "8d38709a8f5e69eeac0ee2f52881806e649510a3039ed5cd2d8b7f06b555cb85"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_warrior_default_attack_6f.png",
+      "sha256": "5a928071dc36c087dd0f26ad5a6a5400025f475ed71b485017b2e0ab06482aae",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_warrior_default_attack_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_warrior_default_cast_6f.png",
+      "sha256": "ad738aba7f0f5a780904bb3907aa6f5b64e4d30d12dbd3acaadc08d5b0bdb6b1",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_warrior_default_cast_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_warrior_default_hurt_2f.png",
+      "sha256": "c09aa5f15a3e6df1f0a051db82f4379791138c0d04d059c510f7dffeb6b7f72d",
+      "sourceSize": [
+        384,
+        192
+      ],
+      "nativeGrid": [
+        384,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 2,
+      "runtimeTarget": "public/assets/hero_warrior_default_hurt_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_warrior_default_death_6f.png",
+      "sha256": "c3263ed9c7fdaa3a9d4b8d448be45c2e8c14824dfea7af0ba8c73182270858aa",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_warrior_default_death_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_warrior_default_showcase.png",
+      "sha256": "645bbcdcfaa9bab385bb8443030fdf761c6913992590467eaa54346bc8f03db2",
+      "sourceSize": [
+        960,
+        960
+      ],
+      "nativeGrid": [
+        192,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 5,
+      "cellSize": 192,
+      "frames": 1,
+      "runtimeTarget": "public/assets/hero_warrior_default_showcase.png",
+      "runtimeSnapshot": {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "28fafdfc0c734de64088401c0a79c58a797554d58aabf27fe4825ac4005df3ae"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_archer_default_idle_2f.png",
+      "sha256": "6c602e02b5f311e13bb43e7f0b90f6bb7cf63379816598f96d41e796be6e7911",
+      "sourceSize": [
+        384,
+        192
+      ],
+      "nativeGrid": [
+        384,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 2,
+      "runtimeTarget": "public/assets/hero_archer_default_idle_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_archer_default_run_4f.png",
+      "sha256": "679b28fc33324add6f949f887e1f9c3a266df3098c8e61a2ad24209de893ff1f",
+      "sourceSize": [
+        768,
+        192
+      ],
+      "nativeGrid": [
+        768,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 4,
+      "runtimeTarget": "public/assets/hero_archer_default_run_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_archer_default_attack_6f.png",
+      "sha256": "c83f3e321e15db9b9ff9d92facb14c729f6263323d7d3553155742ae17a7a20f",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_archer_default_attack_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_archer_default_cast_6f.png",
+      "sha256": "2a28e2a205be91104ade9d01c783f3194f7b5c217db90ce2727c133c63da897e",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_archer_default_cast_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_archer_default_hurt_2f.png",
+      "sha256": "4e5545bf7412915668e09cf9a90b2ff580f66d1eb9ada3572f19e52e876f0648",
+      "sourceSize": [
+        384,
+        192
+      ],
+      "nativeGrid": [
+        384,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 2,
+      "runtimeTarget": "public/assets/hero_archer_default_hurt_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_archer_default_death_6f.png",
+      "sha256": "c7015d3d55e7a1a7a82d4601729af3181f6f7029bf4015a2ca42b5e89bef24da",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_archer_default_death_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_archer_default_showcase.png",
+      "sha256": "19fd55316841c21db00489876cf1ef4bf7ed391801d9228ebe88bb59d6c8086e",
+      "sourceSize": [
+        960,
+        960
+      ],
+      "nativeGrid": [
+        192,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 5,
+      "cellSize": 192,
+      "frames": 1,
+      "runtimeTarget": "public/assets/hero_archer_default_showcase.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_assassin_default_idle_2f.png",
+      "sha256": "30e82891b9ed92608b343d1a412feed524852c8fed654dafd523ac269c24205b",
+      "sourceSize": [
+        384,
+        192
+      ],
+      "nativeGrid": [
+        384,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 2,
+      "runtimeTarget": "public/assets/hero_assassin_default_idle_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_assassin_default_run_4f.png",
+      "sha256": "2ac59e44e6f8854b73dc85b7289c701415ea3b271cbf43e69815c5d0577323a4",
+      "sourceSize": [
+        768,
+        192
+      ],
+      "nativeGrid": [
+        768,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 4,
+      "runtimeTarget": "public/assets/hero_assassin_default_run_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_assassin_default_attack_6f.png",
+      "sha256": "2eac7dcd1b03905d9592ff0b68e47236f1181b5e2bf9e83a9159730cd8ab15c4",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_assassin_default_attack_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_assassin_default_cast_6f.png",
+      "sha256": "98e5ccbdd5cf509acb228d902c4d2956286c73280829b6d9dffd5345457e6489",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_assassin_default_cast_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_assassin_default_hurt_2f.png",
+      "sha256": "4785acd69554f9d6dd60a53326654c26deb13fedbd997494bd329ed4cbfd236d",
+      "sourceSize": [
+        384,
+        192
+      ],
+      "nativeGrid": [
+        384,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 2,
+      "runtimeTarget": "public/assets/hero_assassin_default_hurt_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_assassin_default_death_6f.png",
+      "sha256": "47ed3ecfd44a1d5eefed1edb92387b56f642d77fde2490dca06b09c791d72e69",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_assassin_default_death_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_assassin_default_showcase.png",
+      "sha256": "ebf548b674e0da5515f5b65d1f5db717675d0f1d32458c3b4297a1ce3662cc34",
+      "sourceSize": [
+        960,
+        960
+      ],
+      "nativeGrid": [
+        192,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 5,
+      "cellSize": 192,
+      "frames": 1,
+      "runtimeTarget": "public/assets/hero_assassin_default_showcase.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_cleric_default_idle_2f.png",
+      "sha256": "e6f69533ab8f8d15f6cd6d783e69bf68709447a98851535a77764815e4d85ab9",
+      "sourceSize": [
+        384,
+        192
+      ],
+      "nativeGrid": [
+        384,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 2,
+      "runtimeTarget": "public/assets/hero_cleric_default_idle_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_cleric_default_run_4f.png",
+      "sha256": "16ce3edd0e4d4ba182688664e3f340b78dc7bb2dd1dc32d40e2cbad4cf0269a5",
+      "sourceSize": [
+        768,
+        192
+      ],
+      "nativeGrid": [
+        768,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 4,
+      "runtimeTarget": "public/assets/hero_cleric_default_run_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_cleric_default_attack_6f.png",
+      "sha256": "f1e22a0deea31ea44806e792d752cb5de04237cdb8956d3276da37b6e6bc0021",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_cleric_default_attack_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_cleric_default_cast_6f.png",
+      "sha256": "2b5565b77521808e6b82a8e11dfe5722483ce301838929541adc6c798a027c4a",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_cleric_default_cast_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_cleric_default_hurt_2f.png",
+      "sha256": "f579bf2cc25cf6c7c287cdfec4a89a9e31add1e4e31f64c7c1c7e9b7029c766f",
+      "sourceSize": [
+        384,
+        192
+      ],
+      "nativeGrid": [
+        384,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 2,
+      "runtimeTarget": "public/assets/hero_cleric_default_hurt_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_cleric_default_death_6f.png",
+      "sha256": "fb9a7a233874b86a85205e81bf9058aaea45cba3772c26c7b3e62311cd60c6ff",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_cleric_default_death_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_cleric_default_showcase.png",
+      "sha256": "050d7a7d96edfa2b996b259161b06806570823b6119dc370460f9894e5c9c727",
+      "sourceSize": [
+        960,
+        960
+      ],
+      "nativeGrid": [
+        192,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 5,
+      "cellSize": 192,
+      "frames": 1,
+      "runtimeTarget": "public/assets/hero_cleric_default_showcase.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_mage_default_idle_2f.png",
+      "sha256": "0ff7862cac754a5d27b5013e7f91cd4b7fc2d8dba9d9bebb58d94ca370efa7f3",
+      "sourceSize": [
+        384,
+        192
+      ],
+      "nativeGrid": [
+        384,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 2,
+      "runtimeTarget": "public/assets/hero_mage_default_idle_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          256,
+          128
+        ],
+        "sha256": "46d52a008aa418de89ee89a228ab5ed1c00eafabe4b79f9e07c7b24cc0b12b11"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_mage_default_run_4f.png",
+      "sha256": "81445d51d1c00ead85cf88dcd5902cde86636b7d88b7c791dda5d6a05ff84521",
+      "sourceSize": [
+        768,
+        192
+      ],
+      "nativeGrid": [
+        768,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 4,
+      "runtimeTarget": "public/assets/hero_mage_default_run_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          512,
+          128
+        ],
+        "sha256": "f2be866022ef0c1492d6fd77e1ce707dc6cb252f7a0286718b423b270648cf2e"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_mage_default_attack_6f.png",
+      "sha256": "acf34ba10638c789f3e689ca4c5cd2de3a53d327bd934327c51b35404e8302ee",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_mage_default_attack_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_mage_default_cast_6f.png",
+      "sha256": "217ad8629a691b974035e583f0452a121f4a3c39193445e4bcb551a134973457",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_mage_default_cast_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_mage_default_hurt_2f.png",
+      "sha256": "fc324ddb32865c11db831f3c146aa18130140de3a963201f0723344aeb0102c8",
+      "sourceSize": [
+        384,
+        192
+      ],
+      "nativeGrid": [
+        384,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 2,
+      "runtimeTarget": "public/assets/hero_mage_default_hurt_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_mage_default_death_6f.png",
+      "sha256": "75086a39184f3f9ce21a7d5072ca3aee7ba5d7c7107128de972abf9f0823b5ed",
+      "sourceSize": [
+        1152,
+        192
+      ],
+      "nativeGrid": [
+        1152,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_mage_default_death_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "HERO5",
+      "file": "art/incoming/hero_mage_default_showcase.png",
+      "sha256": "c28290a0e1c3d71d7f2fb9c0a4f2da773d8e63f3c7f72ad4fbe825fc8feb0355",
+      "sourceSize": [
+        960,
+        960
+      ],
+      "nativeGrid": [
+        192,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 5,
+      "cellSize": 192,
+      "frames": 1,
+      "runtimeTarget": "public/assets/hero_mage_default_showcase.png",
+      "runtimeSnapshot": {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "412151de35fc76b46ce7998d03976304727aa9966b989dd80d8a10427e41ee60"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/hero_warrior_legendary_idle_2f.png",
+      "sha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+      "sourceSize": [
+        512,
+        256
+      ],
+      "nativeGrid": [
+        512,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 2,
+      "runtimeTarget": "public/assets/hero_warrior_legendary_idle_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical14/20; full set incomplete, do not activate yet.",
+        "notes": "Actual plan/runtime manifest declares missing body states and Codeadapter/attachment pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/hero_warrior_legendary_run_4f.png",
+      "sha256": "965243f4262a3261f6c48bf564690992654a01764084516cba4ac11b19e939d7",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/hero_warrior_legendary_run_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical14/20; full set incomplete, do not activate yet.",
+        "notes": "Actual plan/runtime manifest declares missing body states and Codeadapter/attachment pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/hero_warrior_legendary_attack_6f.png",
+      "sha256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+      "sourceSize": [
+        1536,
+        256
+      ],
+      "nativeGrid": [
+        1536,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_warrior_legendary_attack_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical14/20; full set incomplete, do not activate yet.",
+        "notes": "Actual plan/runtime manifest declares missing body states and Codeadapter/attachment pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/hero_mage_legendary_idle_2f.png",
+      "sha256": "aab99c43ea096f1043ba47d26e4abeaf2e2e583d80e458fef7f881c2044a2100",
+      "sourceSize": [
+        512,
+        256
+      ],
+      "nativeGrid": [
+        512,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 2,
+      "runtimeTarget": "public/assets/hero_mage_legendary_idle_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical14/20; full set incomplete, do not activate yet.",
+        "notes": "Actual plan/runtime manifest declares missing body states and Codeadapter/attachment pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/hero_mage_legendary_run_4f.png",
+      "sha256": "c4a5f0ba7c584a0b3857c7563465445023aa37ec3a698f1cb0925f96df440703",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/hero_mage_legendary_run_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical14/20; full set incomplete, do not activate yet.",
+        "notes": "Actual plan/runtime manifest declares missing body states and Codeadapter/attachment pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/hero_mage_legendary_attack_6f.png",
+      "sha256": "b13b6cb4f6f2031ddf34379998748e0ba3e311fd378caad7806d855e9074837c",
+      "sourceSize": [
+        1536,
+        256
+      ],
+      "nativeGrid": [
+        1536,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 6,
+      "runtimeTarget": "public/assets/hero_mage_legendary_attack_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical14/20; full set incomplete, do not activate yet.",
+        "notes": "Actual plan/runtime manifest declares missing body states and Codeadapter/attachment pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/fx_legend_ground_circle_4f.png",
+      "sha256": "168c663e3b6af13437202918d1a93e3dac9ce8aa9702822aeb16888e91d145ac",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_ground_circle_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical14/20; full set incomplete, do not activate yet.",
+        "notes": "Actual plan/runtime manifest declares missing body states and Codeadapter/attachment pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/fx_legend_warrior_dragon_spirit_4f.png",
+      "sha256": "356de2083c21af62f449680d7814d28a0e25433b687b244f91d640a883b64bb4",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_dragon_spirit_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical14/20; full set incomplete, do not activate yet.",
+        "notes": "Actual plan/runtime manifest declares missing body states and Codeadapter/attachment pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/fx_legend_warrior_weapon_flame_4f.png",
+      "sha256": "30fd4d79b88a1cd598a715583650fe8aa7c8114d6c2ef72b832809dc5a153324",
+      "sourceSize": [
+        512,
+        128
+      ],
+      "nativeGrid": [
+        512,
+        128
+      ],
+      "mode": "native-sheet",
+      "cellSize": 128,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_weapon_flame_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical14/20; full set incomplete, do not activate yet.",
+        "notes": "Actual plan/runtime manifest declares missing body states and Codeadapter/attachment pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/fx_legend_mage_halo_ribbons_4f.png",
+      "sha256": "412a47f26c6fdb57afb9ef58037a7f4fe1daac85f2103359935f29642be706b7",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_halo_ribbons_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical14/20; full set incomplete, do not activate yet.",
+        "notes": "Actual plan/runtime manifest declares missing body states and Codeadapter/attachment pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/fx_legend_mage_crystals_4f.png",
+      "sha256": "86a2939181eb02bbf874c859883e2f812bba68c26d41395b40a18911f0cff9b4",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_crystals_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical14/20; full set incomplete, do not activate yet.",
+        "notes": "Actual plan/runtime manifest declares missing body states and Codeadapter/attachment pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/fx_legend_mage_book_4f.png",
+      "sha256": "729c5787940f19db2932cfbedbfbbf6596c4afdbb57a2acdf424187827607f03",
+      "sourceSize": [
+        512,
+        128
+      ],
+      "nativeGrid": [
+        512,
+        128
+      ],
+      "mode": "native-sheet",
+      "cellSize": 128,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_book_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical14/20; full set incomplete, do not activate yet.",
+        "notes": "Actual plan/runtime manifest declares missing body states and Codeadapter/attachment pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/fx_legend_mage_staff_flame_4f.png",
+      "sha256": "bd78cb439503586ccdc536428207acb9d29a1ebf83314af010970577b7e40321",
+      "sourceSize": [
+        512,
+        128
+      ],
+      "nativeGrid": [
+        512,
+        128
+      ],
+      "mode": "native-sheet",
+      "cellSize": 128,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_staff_flame_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical14/20; full set incomplete, do not activate yet.",
+        "notes": "Actual plan/runtime manifest declares missing body states and Codeadapter/attachment pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+      }
+    },
+    {
+      "task": "N54-LEGEND",
+      "file": "art/incoming/fx_legend_embers_4f.png",
+      "sha256": "31dd0e3a769c6cef4be1d4afb7d313fde6d619fd183596d28077fff90f925687",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_embers_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected max-level legendary set: checked canonical14/20; full set incomplete, do not activate yet.",
+        "notes": "Actual plan/runtime manifest declares missing body states and Codeadapter/attachment pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
       }
     }
   ]

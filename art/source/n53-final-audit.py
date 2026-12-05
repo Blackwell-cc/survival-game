@@ -22,7 +22,8 @@ for skill in m['preview']:
   assert im.size==(a['cell']*a['frameCount'],a['cell']);fullPixels+=im.width*im.height
   assert sha(ROOT/a['provenance']['sourcePath'])==a['provenance']['sourceSha256']
   results.append(dict(file=a['file'],frames=a['frameCount'],sha256=a['sha256'],pipeline='Per-skill npm COPY, PNG bytes and full RGBA exact'))
- for p,h in sm['preview']['sourceHashes'].items():assert sha(ROOT/p)==h,p
+ for p,h in sm['preview']['sourceHashes'].items():
+  policy=sm['preview'].get('sourceHashPolicies',{}).get(p,'sha256-bytes');actual=hashlib.sha256((ROOT/p).read_text(encoding='utf-8-sig').encode('utf-8')).hexdigest() if policy=='sha256-utf8-lf' else sha(ROOT/p);assert actual==h,p
  gif=ROOT/sm['preview']['gif'];assert gif.stat().st_size==sm['preview']['bytes'] and gif.stat().st_size<8*1024*1024
 baseline=read(ROOT/'art/source/n53e-generation-inputs.json')
 assert all(sha(ROOT/'art/incoming'/p)==h for p,h in baseline['n52Before'].items())

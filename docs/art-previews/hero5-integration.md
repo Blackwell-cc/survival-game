@@ -1,5 +1,7 @@
 # HERO5 integration handoff
 
+**Current owner-approved locomotion supersedes the older motion contract below.** Use [HERO5 walk v2 handoff](hero5-walk-v2-handoff.md) and `hero5-runtime-v2.json` for the current35 assets: idle2 held still / run4 A-pass-B-pass160ms, ground origin[96,169], draw0.5. The owner approved Mage v2 and authorized the four-class rollout plus actual code integration/upload. Do not activate the old idle4/run8 or old128N51 appearance masks. The rest of this document records the earlier full-pack handoff for historical/source context.
+
 The owner selected these exact five character designs and explicitly chose the larger120–130px on-screen height shown in the gameplay reference. Art source of truth: `art/source/hero5/plan.json`, prompt58, the two owner-supplied references, and the per-class `hero5-<class>.json` measured manifests. Initial identity previews are not proof that all animation states or runtime integration are finished.
 
 ## Required presentation contract

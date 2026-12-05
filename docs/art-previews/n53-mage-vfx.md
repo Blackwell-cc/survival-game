@@ -1,5 +1,7 @@
 # N53 — เอฟเฟกต์จอมเวทส่วนที่เหลือ
 
+ภาพตรวจปัจจุบันผูก HERO5 v2 จาก e449650: quietidle2 เฟรม0 + cast6, groundOrigin[96,169], scale0.5 ไม่ใช้ oldidle4/8run. Headเปิด actualGIFครบ8สกิลหลังrebind; ตรวจ960encodedframes/sourcebindingsและ27canonicalSHAเดิมผ่าน ไม่มีสร้างFXใหม่หรืออ้างruntime. หลักฐาน `n53-proof-rebind-qa.json` แทนsnapshotภาพตรวจเก่าด้านล่าง.
+
 สถานะล่าสุด 2026-12-06: ผลิตครบ27/27PNG251/251เฟรม พร้อมGIF8สกิล ผลรวม `n53-final-qa.json` ผ่าน7,782,400RGBAพิกเซล Claude ตรวจผ่านครบ27/27แล้วตามprompt57/AUTOba2c49a รอแชทหลักแปลงและใส่เกม ข้อมูลรายbatchด้านล่างเป็นประวัติส่งงาน; โล่ใช้ฉบับN53eที่Claude54c08aeผ่านแล้ว และBlinkใช้NORMALpreviewฉบับ0a70eae นโยบายปัจจุบันชิ้นม่วง/ฟ้าใช้NORMALบนหญ้าตามprompt57 แม้proofBolt/ChainฉบับแรกยังแสดงADD ไม่อ้างนำเข้าruntimeหรืออนุมัติโมชั่นฮีโร่ใหม่
 
 ผลิตต่อจากสไตล์ A2 ที่เจ้าของผ่านแล้ว เป้าหมาย 27 แผ่น native /251 เฟรม ตาม prompt57 PartB ที่หัวหน้าปรับชื่อให้ตรงเมื่อ 2026-12-06 คอมมิต 276dd5b ส่งทีละสกิล ไม่สร้างชื่อเก่าซ้ำใน incoming ชื่อเดิมสำหรับเทียบอยู่ใน `art/source/n53-generation-inputs.json`

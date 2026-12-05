@@ -84,23 +84,31 @@
         "groundScreen": 750,
         "fullImageTopLeft": [
           291.0025,
-          639.52275
+          639.435
         ],
-        "integerNearestSample": true,
+        "sampling": "premultiplied bilinear, true float scale/placement",
         "roundingToleranceScreenPixels": 1
       },
       "hero": {
-        "file": "art/incoming/hero_warrior_default_idle_4f.png",
-        "sha256": "519ec701b46bca71cdc525bab0a798120316b5cd585ba2038578aa463001b705",
+        "file": "art/incoming/hero_warrior_default_idle_2f.png",
+        "sha256": "28e67d8ecd748a4c0d44b42326e4c9939da8c738aa961c200806f383413c9849",
+        "sourceSnapshot": "art/source/n54/guardians/references/hero-warrior-idle-v2.png",
+        "sourceCommit": "e449650b97f074054edd8bc33ee315d51faedf5c",
+        "manifest": "docs/art-previews/hero5-runtime-v2.json",
+        "manifestSnapshot": "art/source/n54/guardians/references/hero5-runtime-v2.json",
+        "manifestSha256": "fde572b71daffbd2709c8b15d9f12a8d7a398f98e9e098b3a46eb6fd39902fd8",
         "frame": 0,
-        "nativeCell": 192,
+        "frameRgbaSha256": "e4c82a62304365ef687c262841de8269ccf347a288a5667967c007cc027c110f",
+        "state": "approved v2 quiet idle2 neutral0",
         "bodyNative": 150,
-        "drawScale": 0.5,
         "origin": [
           96,
           169
         ],
+        "drawScale": 0.5,
+        "cameraScale": 1.6875,
         "bodyScreen": 126.5625,
+        "nativeCell": 192,
         "rasterSize": [
           162,
           162
@@ -112,7 +120,22 @@
     "partBReady": false,
     "canonical": false,
     "runtimeIntegrated": false,
-    "sourceProduction": "concept source ready for head/owner review"
+    "sourceProduction": "concept source ready for head/owner review",
+    "attackConcept": {
+      "name": "Searing Crescent",
+      "thaiName": "คมจันทร์เผาผลาญ",
+      "description": "กวาดง้าวเป็นคมทอง–ม่วง แต้มปลาย teal ก่อนแตกเป็นประกาย",
+      "source": "art/source/n54/guardians/raw-fx/melee-a-attack.png",
+      "sha256": "7d7a6f5a2dda673e538b605b4d83101af57d49730c094c9497ec11cc45b60d38",
+      "beats": [
+        "gather",
+        "release / main attack",
+        "break-up / fade"
+      ],
+      "layer": "separate transparent FX only; never baked into body",
+      "partBReady": false,
+      "noCombatBalanceSpecified": true
+    }
   },
   {
     "key": "melee-a-captain",
@@ -200,23 +223,31 @@
         "groundScreen": 750,
         "fullImageTopLeft": [
           749.6456310679612,
-          583.0194174757281
+          582.8883495145631
         ],
-        "integerNearestSample": true,
+        "sampling": "premultiplied bilinear, true float scale/placement",
         "roundingToleranceScreenPixels": 1
       },
       "hero": {
-        "file": "art/incoming/hero_warrior_default_idle_4f.png",
-        "sha256": "519ec701b46bca71cdc525bab0a798120316b5cd585ba2038578aa463001b705",
+        "file": "art/incoming/hero_warrior_default_idle_2f.png",
+        "sha256": "28e67d8ecd748a4c0d44b42326e4c9939da8c738aa961c200806f383413c9849",
+        "sourceSnapshot": "art/source/n54/guardians/references/hero-warrior-idle-v2.png",
+        "sourceCommit": "e449650b97f074054edd8bc33ee315d51faedf5c",
+        "manifest": "docs/art-previews/hero5-runtime-v2.json",
+        "manifestSnapshot": "art/source/n54/guardians/references/hero5-runtime-v2.json",
+        "manifestSha256": "fde572b71daffbd2709c8b15d9f12a8d7a398f98e9e098b3a46eb6fd39902fd8",
         "frame": 0,
-        "nativeCell": 192,
+        "frameRgbaSha256": "e4c82a62304365ef687c262841de8269ccf347a288a5667967c007cc027c110f",
+        "state": "approved v2 quiet idle2 neutral0",
         "bodyNative": 150,
-        "drawScale": 0.5,
         "origin": [
           96,
           169
         ],
+        "drawScale": 0.5,
+        "cameraScale": 1.6875,
         "bodyScreen": 126.5625,
+        "nativeCell": 192,
         "rasterSize": [
           162,
           162
@@ -228,7 +259,22 @@
     "partBReady": false,
     "canonical": false,
     "runtimeIntegrated": false,
-    "sourceProduction": "concept source ready for head/owner review"
+    "sourceProduction": "concept source ready for head/owner review",
+    "attackConcept": {
+      "name": "Bastion Pulse",
+      "thaiName": "คลื่นปราการสุริยะ",
+      "description": "รวมแสงแล้วส่งวงโค้งทอง–teal ต่ำไปตามพื้น แกนกลางโปร่ง",
+      "source": "art/source/n54/guardians/raw-fx/melee-a-captain-attack.png",
+      "sha256": "f2a092b01250a5f82a36908aeebe4f417dacf19f089db0e72f955c363cd46660",
+      "beats": [
+        "gather",
+        "release / main attack",
+        "break-up / fade"
+      ],
+      "layer": "separate transparent FX only; never baked into body",
+      "partBReady": false,
+      "noCombatBalanceSpecified": true
+    }
   },
   {
     "key": "melee-b",
@@ -315,23 +361,31 @@
         "groundScreen": 750,
         "fullImageTopLeft": [
           1255.0267857142858,
-          653.1696428571429
+          653.0892857142857
         ],
-        "integerNearestSample": true,
+        "sampling": "premultiplied bilinear, true float scale/placement",
         "roundingToleranceScreenPixels": 1
       },
       "hero": {
-        "file": "art/incoming/hero_warrior_default_idle_4f.png",
-        "sha256": "519ec701b46bca71cdc525bab0a798120316b5cd585ba2038578aa463001b705",
+        "file": "art/incoming/hero_warrior_default_idle_2f.png",
+        "sha256": "28e67d8ecd748a4c0d44b42326e4c9939da8c738aa961c200806f383413c9849",
+        "sourceSnapshot": "art/source/n54/guardians/references/hero-warrior-idle-v2.png",
+        "sourceCommit": "e449650b97f074054edd8bc33ee315d51faedf5c",
+        "manifest": "docs/art-previews/hero5-runtime-v2.json",
+        "manifestSnapshot": "art/source/n54/guardians/references/hero5-runtime-v2.json",
+        "manifestSha256": "fde572b71daffbd2709c8b15d9f12a8d7a398f98e9e098b3a46eb6fd39902fd8",
         "frame": 0,
-        "nativeCell": 192,
+        "frameRgbaSha256": "e4c82a62304365ef687c262841de8269ccf347a288a5667967c007cc027c110f",
+        "state": "approved v2 quiet idle2 neutral0",
         "bodyNative": 150,
-        "drawScale": 0.5,
         "origin": [
           96,
           169
         ],
+        "drawScale": 0.5,
+        "cameraScale": 1.6875,
         "bodyScreen": 126.5625,
+        "nativeCell": 192,
         "rasterSize": [
           162,
           162
@@ -343,6 +397,728 @@
     "partBReady": false,
     "canonical": false,
     "runtimeIntegrated": false,
-    "sourceProduction": "concept source ready for head/owner review"
+    "sourceProduction": "concept source ready for head/owner review",
+    "attackConcept": {
+      "name": "Needleblade Wake",
+      "thaiName": "รอยคมแทงวายุ",
+      "description": "รวมคมม่วงเป็นเส้นแทง teal ไปด้านหน้า แล้วแตกเป็นริ้วแสง",
+      "source": "art/source/n54/guardians/raw-fx/melee-b-attack.png",
+      "sha256": "02f476884611d994b5adeed01ed9eb37650b3ca630c5088adcbbb01bda70c34f",
+      "beats": [
+        "gather",
+        "release / main attack",
+        "break-up / fade"
+      ],
+      "layer": "separate transparent FX only; never baked into body",
+      "partBReady": false,
+      "noCombatBalanceSpecified": true
+    }
+  },
+  {
+    "key": "melee-b-captain",
+    "role": 1,
+    "option": "b",
+    "variant": "captain",
+    "name": "Tempestblade Marshal",
+    "thaiName": "จอมพิทักษ์ดาบวายุ",
+    "description": "Layered slate collar + luminous twin-edge sword",
+    "bestDragon": "B storm; deep violet court with teal skill accents; compatible A/C",
+    "worldBody": 80,
+    "futureCell": 96,
+    "bodyMeasure": {
+      "top": 114,
+      "groundX": 485,
+      "description": "main helmet dome to boot soles; excludes lateral fins and sword",
+      "bottom": 1207,
+      "height": 1094
+    },
+    "palette": [
+      "#26293e",
+      "#55546d",
+      "#928fa8",
+      "#ebd4a2",
+      "#304354",
+      "#534b88",
+      "#819aff"
+    ],
+    "prompt": "Use case: identity-preserve. Edit target: OUR OWN original Tempestblade Vigil melee-b guardian. Create its matching CAPTAIN VARIANT, ONE complete isolated character on true RGBA transparent canvas. Preserve original lean angular silhouette, closed pointed blue-eyed helmet with two short lateral sweptbackfinplates, slate-grey/deepindigo segmented ceramic-metal armour, champagnegoldtrim/petroltealundercloth/asymmetricindigobackcape, original bluefacet broad GREATSWORD held diagonallydownacrossfront. Rankupgrade: a faceted gold-edged collar, three overlapping angular shoulderpanels, two short separate navybackmantle strips, extra bluegemset on gauntlets/kneeguards, and a broader splitspine greatsword with two smallerfloating-looking but physicallyinset goldfacets alongcentre. More premium crafted joinery/blueglints, not random giantspikes. Headshape/crown remains armoured knight, nohumanface. Body intended80worldpx instead of52 fornormal, preserve stance and3/4frontRIGHTcamera warmtopleftlighting/coolshadows. Fine rich PIXEL ART clustered materials/crispedges, no blur/globalblackoutline. Entireweaponandboots fullyinside10%clearborder, no castshadow/scenery/text/labels/matte/checkerboard/hero/normalrankinset; onlythiscaptain. Allages/nogore/skulls/realreligioussymbols; ownsun8short raysonly. Reference is own original, nofranchise motifs.",
+    "editTarget": "art/source/n54/guardians/raw/melee-b.png",
+    "generatorOutputPath": "C:/Users/Phanu/.codex/generated_images/01a245e0-013a-7861-b6c5-abb738db0184/exec-59463554-8e2b-421e-b039-55c846fd3d96.png",
+    "source": "art/source/n54/guardians/raw/melee-b-captain.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "sourceSize": [
+      1229,
+      1280
+    ],
+    "sourceSha256": "c19bf62a0d50c475859fa4007a896a8c1cb8fc4fe664b1ecf11ddeeb42634baa",
+    "sourceBoundsAlpha128": {
+      "x": 172,
+      "y": 59,
+      "right": 1091,
+      "bottom": 1207,
+      "w": 920,
+      "h": 1149,
+      "pixels": 437333
+    },
+    "sourceCrop": [
+      172,
+      59,
+      920,
+      1149
+    ],
+    "paletteMeaning": "curated material ramp; each swatch is an actual nearest source pixel, not a final quantized palette",
+    "proof": {
+      "camera": {
+        "screen": [
+          1920,
+          1080
+        ],
+        "worldHeight": 640,
+        "worldScale": 1.6875
+      },
+      "bodyWorld": 80,
+      "expectedBodyScreen": 135,
+      "sourcePixelsPerScreenPixel": 8.103703703703705,
+      "sourceToScreenScale": 0.12340036563071298,
+      "rasterSize": [
+        152,
+        158
+      ],
+      "bodySourceBounds": {
+        "top": 114,
+        "bottom": 1207,
+        "height": 1094,
+        "guide": "artist-selected main helmet/body top to lowest opaque boot; excludes weapon and decorative crest"
+      },
+      "groundAnchorSource": [
+        485,
+        1207
+      ],
+      "render": {
+        "bodyTopIdeal": 615,
+        "groundScreen": 750,
+        "fullImageTopLeft": [
+          1714.1508226691042,
+          600.9323583180987
+        ],
+        "sampling": "premultiplied bilinear, true float scale/placement",
+        "roundingToleranceScreenPixels": 1
+      },
+      "hero": {
+        "file": "art/incoming/hero_warrior_default_idle_2f.png",
+        "sha256": "28e67d8ecd748a4c0d44b42326e4c9939da8c738aa961c200806f383413c9849",
+        "sourceSnapshot": "art/source/n54/guardians/references/hero-warrior-idle-v2.png",
+        "sourceCommit": "e449650b97f074054edd8bc33ee315d51faedf5c",
+        "manifest": "docs/art-previews/hero5-runtime-v2.json",
+        "manifestSnapshot": "art/source/n54/guardians/references/hero5-runtime-v2.json",
+        "manifestSha256": "fde572b71daffbd2709c8b15d9f12a8d7a398f98e9e098b3a46eb6fd39902fd8",
+        "frame": 0,
+        "frameRgbaSha256": "e4c82a62304365ef687c262841de8269ccf347a288a5667967c007cc027c110f",
+        "state": "approved v2 quiet idle2 neutral0",
+        "bodyNative": 150,
+        "origin": [
+          96,
+          169
+        ],
+        "drawScale": 0.5,
+        "cameraScale": 1.6875,
+        "bodyScreen": 126.5625,
+        "nativeCell": 192,
+        "rasterSize": [
+          162,
+          162
+        ]
+      }
+    },
+    "bodyGuide": "art/source/n54/guardians/melee-b-captain-body-guide.png",
+    "ownerChoice": null,
+    "partBReady": false,
+    "canonical": false,
+    "runtimeIntegrated": false,
+    "sourceProduction": "concept source ready for head/owner review",
+    "attackConcept": {
+      "name": "Twinwake Rift",
+      "thaiName": "รอยแยกคมคู่",
+      "description": "สองคมโค้ง teal–ม่วงกวาดออก ก่อนแตกเป็นแสง",
+      "source": "art/source/n54/guardians/raw-fx/melee-b-captain-attack.png",
+      "sha256": "e55bd120198e97047cc11b429f0357d389edc8b641b2dd7a6b2188a92dc868b8",
+      "beats": [
+        "gather",
+        "release / main attack",
+        "break-up / fade"
+      ],
+      "layer": "separate transparent FX only; never baked into body",
+      "partBReady": false,
+      "noCombatBalanceSpecified": true
+    }
+  },
+  {
+    "key": "swarm-a",
+    "role": 2,
+    "option": "a",
+    "variant": "normal",
+    "name": "Cinderwing Skimmer",
+    "thaiName": "เดรกปีกอัคคี",
+    "description": "Compact plum-wing drake / forged gold scales",
+    "bestDragon": "A ember; teal-violet spit ties to latest deep-violet dragon mood; compatible B/C",
+    "worldBody": 36,
+    "futureCell": 48,
+    "bodyMeasure": {
+      "top": 350,
+      "groundX": 850,
+      "description": "main skull crown to lowest foreclaw/sole; excludes wing tips, tail and crest",
+      "bottom": 974,
+      "height": 625
+    },
+    "palette": [
+      "#292239",
+      "#573c60",
+      "#81516f",
+      "#d99161",
+      "#f4cf8b",
+      "#a53f68",
+      "#9574b4"
+    ],
+    "prompt": "Use case: stylized-concept. Original UP Class Online late-game DRAGON COURT GUARDIAN character CONCEPT, not canonical sprite. Premium detailed PIXEL ART fantasy enemy, polished shaped materials, layered gold trim, gemstones, crisp clustered shading and fine intentional pixels; same detailed craft finish as own HERO5, but an ORIGINAL enemy identity. Three-quarter FRONT view facing RIGHT, head slightly turned right, complete full-body idle battle-ready stance, warm top-left light/cool local shadows, contained silhouette and at least8% blank TRANSPARENT border. Real RGBA alpha0 backdrop, no ground scenery, no cast ground shadow, no pedestal, no scene; only character+held equipment. No text/labels/letters/numbers/UI/checkerboard/matte. No pure black outline, use dark local material hue; no blur. All-ages armour fully modest, no gore/blood/corpse/skull motif. Not religious/priest/cultist, no real religious symbols, only our own SUN CIRCLE WITH EIGHT SHORT RAYS if emblem needed. No franchise/recognisable existing monster or armour design. Obsidian/slate/indigo/gold coherent family but distinctive role silhouette; small eyes/gem glow, no huge opaque aura. Body premium readable big masses, medium material clusters, restrained fine detail. ONE character design only, no turnarounds/collage/insets. ROLE2a SWARM: a SMALL WINGED DRAKE, tentative 'Cinderwing Skimmer'. Premium fast little dragon-court creature, NOT a fullsizeboss. Broad compact lowbody, strongshortreptilelegs withgoldenclawtips, a broadshort snout and brightambereyes, ONE tinybackward sweptfin crest (nohumanhelmet/nohorncrown). Obsidian-violet overlapping scales, warmplum wingmembranes, subtle ember-orange seams, champagnegold armoured shoulder/saddleplates shaped like three overlapping crescents. Tinygold eight-raySUNmedallion fastenedonthechestharness, notrider. Two wide sweptback BATLIKE membranewings heldslightlyup/behind body, bigclearwindowsbetweenwingfingers withrichpurple/maroontranslucentmembraneclustering. Long curlingtail ends in a small gold-edgedleaffin, NO fireball/aura/effect. Mainbodyin3/4frontRIGHT view, readytohop/lunge forward, two frontlegs andtwo rearlegs anatomicallycoherent, clawsallinsidecanvas. Small butformidable expensiveelite, notcheapcuteeyeblob, NOT a babyversionofanyknownfranchisedragon. Entirebody/wings/tailinsidespacious8%transparentmargins; wingsnotcropped, no groundshadow. Bodytarget36worldpixels headtofeet excludingwingtips/tail/crest. Richreadablescaleclusters/pristinegoldtrim, nobusybaroquedetails. Oneoriginaldrakeonly.",
+    "editPrompt": "Use case: background-extraction. Edit target: THIS EXACT OWN original Cinderwing Skimmer drake concept. Keep this same drake identity, face, eye, scales, gold armour/sunharness, plumwingmembranes, completefourlegs/claws, tail, pose and lighting. ONLY remove the unwanted brown/violet vignette BACKGROUND and all surrounding atmosphericglow/ground haze from every emptyspace, betweenwings/fingers/legs/tail and outside body, replacingit with ACTUAL RGBA alpha0. NO dark/black/white/grey matte, NO paintedcheckerboard, NO ambientcanvas. Keepwingmembranes themselves opaque/semitransparent as originallydrawn, and preservebodydetail. Reframe the completeisolatedcutout with generous10%cleartransparentborder onALLsides; keepALLwingtips/tailfin/claws uncut, don't cropanything. No addedshadow/floor/object/labels. Output oneisolated drakeonly on true transparency. Do not redrawthecreatureoraddneweffects.",
+    "editTarget": "art/source/n54/guardians/raw/swarm-a-background-draft.png",
+    "generatorOutputPath": "C:/Users/Phanu/.codex/generated_images/01a245e0-013a-7861-b6c5-abb738db0184/exec-8697cdf0-6878-48c4-8797-63fad0ffe6bc.png",
+    "history": [
+      {
+        "source": "art/source/n54/guardians/raw/swarm-a-background-draft.png",
+        "generatorOutputPath": "C:/Users/Phanu/.codex/generated_images/01a245e0-013a-7861-b6c5-abb738db0184/exec-f6024d03-6cfe-48d2-9129-5cc595d14cb8.png",
+        "prompt": "Use case: stylized-concept. Original UP Class Online late-game DRAGON COURT GUARDIAN character CONCEPT, not canonical sprite. Premium detailed PIXEL ART fantasy enemy, polished shaped materials, layered gold trim, gemstones, crisp clustered shading and fine intentional pixels; same detailed craft finish as own HERO5, but an ORIGINAL enemy identity. Three-quarter FRONT view facing RIGHT, head slightly turned right, complete full-body idle battle-ready stance, warm top-left light/cool local shadows, contained silhouette and at least8% blank TRANSPARENT border. Real RGBA alpha0 backdrop, no ground scenery, no cast ground shadow, no pedestal, no scene; only character+held equipment. No text/labels/letters/numbers/UI/checkerboard/matte. No pure black outline, use dark local material hue; no blur. All-ages armour fully modest, no gore/blood/corpse/skull motif. Not religious/priest/cultist, no real religious symbols, only our own SUN CIRCLE WITH EIGHT SHORT RAYS if emblem needed. No franchise/recognisable existing monster or armour design. Obsidian/slate/indigo/gold coherent family but distinctive role silhouette; small eyes/gem glow, no huge opaque aura. Body premium readable big masses, medium material clusters, restrained fine detail. ONE character design only, no turnarounds/collage/insets. ROLE2a SWARM: a SMALL WINGED DRAKE, tentative 'Cinderwing Skimmer'. Premium fast little dragon-court creature, NOT a fullsizeboss. Broad compact lowbody, strongshortreptilelegs withgoldenclawtips, a broadshort snout and brightambereyes, ONE tinybackward sweptfin crest (nohumanhelmet/nohorncrown). Obsidian-violet overlapping scales, warmplum wingmembranes, subtle ember-orange seams, champagnegold armoured shoulder/saddleplates shaped like three overlapping crescents. Tinygold eight-raySUNmedallion fastenedonthechestharness, notrider. Two wide sweptback BATLIKE membranewings heldslightlyup/behind body, bigclearwindowsbetweenwingfingers withrichpurple/maroontranslucentmembraneclustering. Long curlingtail ends in a small gold-edgedleaffin, NO fireball/aura/effect. Mainbodyin3/4frontRIGHT view, readytohop/lunge forward, two frontlegs andtwo rearlegs anatomicallycoherent, clawsallinsidecanvas. Small butformidable expensiveelite, notcheapcuteeyeblob, NOT a babyversionofanyknownfranchisedragon. Entirebody/wings/tailinsidespacious8%transparentmargins; wingsnotcropped, no groundshadow. Bodytarget36worldpixels headtofeet excludingwingtips/tail/crest. Richreadablescaleclusters/pristinegoldtrim, nobusybaroquedetails. Oneoriginaldrakeonly.",
+        "reason": "initial source retained; same-design isolation/detail refinement selected. Both files contain genuine alpha0; no opaque-matte claim."
+      },
+      {
+        "source": "art/source/n54/guardians/raw/swarm-a-background-edit-draft.png",
+        "generatorOutputPath": "C:/Users/Phanu/.codex/generated_images/01a245e0-013a-7861-b6c5-abb738db0184/exec-8697cdf0-6878-48c4-8797-63fad0ffe6bc.png",
+        "prompt": "Use case: background-extraction. Edit target: THIS EXACT OWN original Cinderwing Skimmer drake concept. Keep this same drake identity, face, eye, scales, gold armour/sunharness, plumwingmembranes, completefourlegs/claws, tail, pose and lighting. ONLY remove the unwanted brown/violet vignette BACKGROUND and all surrounding atmosphericglow/ground haze from every emptyspace, betweenwings/fingers/legs/tail and outside body, replacingit with ACTUAL RGBA alpha0. NO dark/black/white/grey matte, NO paintedcheckerboard, NO ambientcanvas. Keepwingmembranes themselves opaque/semitransparent as originallydrawn, and preservebodydetail. Reframe the completeisolatedcutout with generous10%cleartransparentborder onALLsides; keepALLwingtips/tailfin/claws uncut, don't cropanything. No addedshadow/floor/object/labels. Output oneisolated drakeonly on true transparency. Do not redrawthecreatureoraddneweffects.",
+        "reason": "byte-identical isolation-refinement snapshot, preserved from interrupted task; selected as swarm-a.png"
+      }
+    ],
+    "source": "art/source/n54/guardians/raw/swarm-a.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "sourceSha256": "f91d9afe5497469d39ee4239d9cda5e9e724f902f8f550ef4de590f36c90e683",
+    "sourceBoundsAlpha128": {
+      "x": 24,
+      "y": 17,
+      "right": 1485,
+      "bottom": 974,
+      "w": 1462,
+      "h": 958,
+      "pixels": 649433
+    },
+    "sourceCrop": [
+      24,
+      17,
+      1462,
+      958
+    ],
+    "paletteMeaning": "curated material ramp; each swatch is an actual nearest source pixel, not a final quantized palette",
+    "proof": {
+      "camera": {
+        "screen": [
+          1920,
+          1080
+        ],
+        "worldHeight": 640,
+        "worldScale": 1.6875
+      },
+      "bodyWorld": 36,
+      "expectedBodyScreen": 60.75,
+      "sourcePixelsPerScreenPixel": 10.2880658436214,
+      "sourceToScreenScale": 0.0972,
+      "rasterSize": [
+        149,
+        100
+      ],
+      "bodySourceBounds": {
+        "top": 350,
+        "bottom": 974,
+        "height": 625,
+        "guide": "artist-selected main helmet/body top to lowest opaque boot; excludes weapon and decorative crest"
+      },
+      "groundAnchorSource": [
+        850,
+        974
+      ],
+      "render": {
+        "bodyTopIdeal": 1489.25,
+        "groundScreen": 1550,
+        "fullImageTopLeft": [
+          251.38,
+          1455.23
+        ],
+        "sampling": "premultiplied bilinear, true float scale/placement",
+        "roundingToleranceScreenPixels": 1
+      },
+      "hero": {
+        "file": "art/incoming/hero_warrior_default_idle_2f.png",
+        "sha256": "28e67d8ecd748a4c0d44b42326e4c9939da8c738aa961c200806f383413c9849",
+        "sourceSnapshot": "art/source/n54/guardians/references/hero-warrior-idle-v2.png",
+        "sourceCommit": "e449650b97f074054edd8bc33ee315d51faedf5c",
+        "manifest": "docs/art-previews/hero5-runtime-v2.json",
+        "manifestSnapshot": "art/source/n54/guardians/references/hero5-runtime-v2.json",
+        "manifestSha256": "fde572b71daffbd2709c8b15d9f12a8d7a398f98e9e098b3a46eb6fd39902fd8",
+        "frame": 0,
+        "frameRgbaSha256": "e4c82a62304365ef687c262841de8269ccf347a288a5667967c007cc027c110f",
+        "state": "approved v2 quiet idle2 neutral0",
+        "bodyNative": 150,
+        "origin": [
+          96,
+          169
+        ],
+        "drawScale": 0.5,
+        "cameraScale": 1.6875,
+        "bodyScreen": 126.5625,
+        "nativeCell": 192,
+        "rasterSize": [
+          162,
+          162
+        ]
+      }
+    },
+    "bodyGuide": "art/source/n54/guardians/swarm-a-body-guide.png",
+    "ownerChoice": null,
+    "partBReady": false,
+    "canonical": false,
+    "runtimeIntegrated": false,
+    "sourceProduction": "concept source ready for head/owner review",
+    "attackConcept": {
+      "name": "Gloam Cinder Spit",
+      "thaiName": "ลูกไฟอัคคีสนธยา",
+      "description": "อมไฟ teal แล้วพ่นลูกไฟหางม่วง แตกเป็นสะเก็ด",
+      "source": "art/source/n54/guardians/raw-fx/swarm-a-attack.png",
+      "sha256": "84faa03ebb08c4efe027de6c185f0981d54ace36783363c1d3e053b9a8330988",
+      "beats": [
+        "gather",
+        "release / main attack",
+        "break-up / fade"
+      ],
+      "layer": "separate transparent FX only; never baked into body",
+      "partBReady": false,
+      "noCombatBalanceSpecified": true
+    }
+  },
+  {
+    "key": "swarm-b",
+    "role": 2,
+    "option": "b",
+    "variant": "normal",
+    "name": "Slatefin Darter",
+    "thaiName": "เดรกปีกศิลาวายุ",
+    "description": "Slender slate drake / teal wing-vein glints",
+    "bestDragon": "B storm; latest violet/teal dragon court; compatible A/C",
+    "worldBody": 36,
+    "futureCell": 48,
+    "bodyMeasure": {
+      "top": 388,
+      "groundX": 980,
+      "description": "main skull crown to lowest hind sole; excludes raised wings, cheek fins and tail",
+      "bottom": 964,
+      "height": 577
+    },
+    "palette": [
+      "#27243b",
+      "#4c435e",
+      "#7c708b",
+      "#b59fc6",
+      "#e4be79",
+      "#244951",
+      "#3ad7cb"
+    ],
+    "prompt": "Use case: stylized-concept. Original UP Class Online late-game DRAGON COURT GUARDIAN character CONCEPT, not canonical sprite. Premium detailed PIXEL ART fantasy enemy, polished shaped materials, layered gold trim, gemstones, crisp clustered shading and fine intentional pixels; same detailed craft finish as own HERO5, but an ORIGINAL enemy identity. Three-quarter FRONT view facing RIGHT, head slightly turned right, complete full-body idle battle-ready stance, warm top-left light/cool local shadows, contained silhouette and at least8% blank TRANSPARENT border. Real RGBA alpha0 backdrop, no ground scenery, no cast ground shadow, no pedestal, no scene; only character+held equipment. No text/labels/letters/numbers/UI/checkerboard/matte. No pure black outline, use dark local material hue; no blur. All-ages armour fully modest, no gore/blood/corpse/skull motif. Not religious/priest/cultist, no real religious symbols, only our own SUN CIRCLE WITH EIGHT SHORT RAYS if emblem needed. No franchise/recognisable existing monster or armour design. Obsidian/slate/indigo/gold coherent family but distinctive role silhouette; small eyes/gem glow, no huge opaque aura. Body premium readable big masses, medium material clusters, restrained fine detail. ONE character design only, no turnarounds/collage/insets. ROLE2b SWARM: a SMALL WINGED DRAKE, tentative 'Slatefin Darter'. An original contrasting slendersilhouette: narrowangularreptilesnout, brightviolet/ice-blueeyes, slate-blue/smokyindigoscalehide, palepewter segmentedbelly, minimalnarrowgoldarmor ringsacrossshoulderroots andtailbase. Two longbackward sweptFEATHERLESS crystal-likefinwings with three narrow membranepanels each: smokyblue-purpleclear membranes edgedwiththinbrassstruts, noiceprojectiles detached. Shorttwo frontlegs tuckedbattle-ready, muscularhindlegs angledforward, sleeklongtail sweepsbehind ending in anopen forkeddiamond-shapedfin. Headhas TWOsmall flat lateralcheekfins, nohorncrown/helmet; a littlegold8raysun clasponits upperchest strap. Premiumforgedslate scaleswithcoolvioletshade andtinygoldbevels, polishedwingfingerjoints, no hugeglow. ThreequarterfrontRIGHT, crouchedforwardlean asif abouttodart but feetvisiblecomplete. Body36worldpx excludingwingtips/tailfins, definitely smallerthanhero, roleclearlyswarmingfastdrake. Keepwings/tailfullvisibleandseparatedfrombody, 10%cleartransparentborder onALLsides. No groundshadow/surroundinglight/scenery/no human/rider. ONEoriginaldrakeonly, notarecolourofoptiona: slenderbeakishreptileface andspearwingarchitecture. LATEST PROJECT DIRECTION: deep restrained mysterious violet court with TEAL FIRE. Keep body slate/deepviolet, give eyes/wing-vein glints a bright restrained TEAL #35e3c0/#8bfff1 instead of iceblue; smalltealfireglints alonggoldwristbands, NOT broad aura orbackgroundwash. No attached attackflames inthisbodycutout; the attackFX will be separate. This is an originalsmall drake, NEVERcopyreference multiheadedboss faces/horns/skulls.",
+    "generatorOutputPath": "C:/Users/Phanu/.codex/generated_images/01a245e0-013a-7861-b6c5-abb738db0184/exec-13f8a50b-a49e-4142-aba4-e109844838f9.png",
+    "source": "art/source/n54/guardians/raw/swarm-b.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "sourceSha256": "4f934ee75f2b078fbcfe72b69a2889cdb31eb175011dc27b4cf0792a91b3f376",
+    "sourceBoundsAlpha128": {
+      "x": 84,
+      "y": 49,
+      "right": 1420,
+      "bottom": 964,
+      "w": 1337,
+      "h": 916,
+      "pixels": 430359
+    },
+    "sourceCrop": [
+      84,
+      49,
+      1337,
+      916
+    ],
+    "paletteMeaning": "curated material ramp; each swatch is an actual nearest source pixel, not a final quantized palette",
+    "proof": {
+      "camera": {
+        "screen": [
+          1920,
+          1080
+        ],
+        "worldHeight": 640,
+        "worldScale": 1.6875
+      },
+      "bodyWorld": 36,
+      "expectedBodyScreen": 60.75,
+      "sourcePixelsPerScreenPixel": 9.497942386831276,
+      "sourceToScreenScale": 0.10528596187175043,
+      "rasterSize": [
+        162,
+        108
+      ],
+      "bodySourceBounds": {
+        "top": 388,
+        "bottom": 964,
+        "height": 577,
+        "guide": "artist-selected main helmet/body top to lowest opaque boot; excludes weapon and decorative crest"
+      },
+      "groundAnchorSource": [
+        980,
+        964
+      ],
+      "render": {
+        "bodyTopIdeal": 1489.25,
+        "groundScreen": 1550,
+        "fullImageTopLeft": [
+          710.8197573656846,
+          1448.3990467937608
+        ],
+        "sampling": "premultiplied bilinear, true float scale/placement",
+        "roundingToleranceScreenPixels": 1
+      },
+      "hero": {
+        "file": "art/incoming/hero_warrior_default_idle_2f.png",
+        "sha256": "28e67d8ecd748a4c0d44b42326e4c9939da8c738aa961c200806f383413c9849",
+        "sourceSnapshot": "art/source/n54/guardians/references/hero-warrior-idle-v2.png",
+        "sourceCommit": "e449650b97f074054edd8bc33ee315d51faedf5c",
+        "manifest": "docs/art-previews/hero5-runtime-v2.json",
+        "manifestSnapshot": "art/source/n54/guardians/references/hero5-runtime-v2.json",
+        "manifestSha256": "fde572b71daffbd2709c8b15d9f12a8d7a398f98e9e098b3a46eb6fd39902fd8",
+        "frame": 0,
+        "frameRgbaSha256": "e4c82a62304365ef687c262841de8269ccf347a288a5667967c007cc027c110f",
+        "state": "approved v2 quiet idle2 neutral0",
+        "bodyNative": 150,
+        "origin": [
+          96,
+          169
+        ],
+        "drawScale": 0.5,
+        "cameraScale": 1.6875,
+        "bodyScreen": 126.5625,
+        "nativeCell": 192,
+        "rasterSize": [
+          162,
+          162
+        ]
+      }
+    },
+    "bodyGuide": "art/source/n54/guardians/swarm-b-body-guide.png",
+    "ownerChoice": null,
+    "partBReady": false,
+    "canonical": false,
+    "runtimeIntegrated": false,
+    "sourceProduction": "concept source ready for head/owner review",
+    "attackConcept": {
+      "name": "Slipstream Talons",
+      "thaiName": "คมกรงเล็บวายุ",
+      "description": "รวมเส้นลมแล้วส่งคมคู่ teal–ม่วง แตกเป็นริ้วแสง",
+      "source": "art/source/n54/guardians/raw-fx/swarm-b-attack.png",
+      "sha256": "61cac7f38681c042c2c28bd2f2cf12f7bc779516baabb05614c307ddac24fe5f",
+      "beats": [
+        "gather",
+        "release / main attack",
+        "break-up / fade"
+      ],
+      "layer": "separate transparent FX only; never baked into body",
+      "partBReady": false,
+      "noCombatBalanceSpecified": true
+    }
+  },
+  {
+    "key": "ranged-a",
+    "role": 3,
+    "option": "a",
+    "variant": "normal",
+    "name": "Gloam Brazier Warden",
+    "thaiName": "ผู้คุมกระถางเพลิงสนธยา",
+    "description": "Broad obsidian emberkeeper / teal brazier staff",
+    "bestDragon": "Latest deep-violet / teal-fire court, A ember or B storm; compatible C",
+    "worldBody": 52,
+    "futureCell": 64,
+    "bodyMeasure": {
+      "top": 252,
+      "groundX": 557,
+      "description": "main domed helmet top to lowest boot; excludes small top gem, staff and its accessory flame",
+      "bottom": 1248,
+      "height": 997
+    },
+    "palette": [
+      "#26223b",
+      "#514163",
+      "#8b64a3",
+      "#e9bd6b",
+      "#aa653a",
+      "#376d75",
+      "#33ddc3"
+    ],
+    "prompt": "Use case: stylized-concept. Original UP Class Online late-game DRAGON COURT GUARDIAN character CONCEPT, not canonical sprite. Premium detailed PIXEL ART fantasy enemy, polished shaped materials, layered gold trim, gemstones, crisp clustered shading and fine intentional pixels; same detailed craft finish as own HERO5, but an ORIGINAL enemy identity. Three-quarter FRONT view facing RIGHT, head slightly turned right, complete full-body idle battle-ready stance, warm top-left light/cool local shadows, contained silhouette and at least8% blank TRANSPARENT border. Real RGBA alpha0 backdrop, no ground scenery, no cast ground shadow, no pedestal, no scene; only character+held equipment. No text/labels/letters/numbers/UI/checkerboard/matte. No pure black outline, use dark local material hue; no blur. All-ages armour fully modest, no gore/blood/corpse/skull motif. Not religious/priest/cultist, no real religious symbols, only our own SUN CIRCLE WITH EIGHT SHORT RAYS if emblem needed. No franchise/recognisable existing monster or armour design. Obsidian/slate/indigo/gold coherent family but distinctive role silhouette; small eyes/gem glow, no huge opaque aura. Body premium readable big masses, medium material clusters, restrained fine detail. ONE character design only, no turnarounds/collage/insets. ROLE3a RANGED: an original 'Gloam Brazier Warden', a WALKING ARMOURED EMBERKEEPER construct, NOT priest/cultist/robedhuman. Short broad armoured torso under a domed smoothobsidian enclosedhelmet with horizontal TEAL gemeyeslit; nohumanoidface/skull. Deepviolet layeredscale shoulderpanels, broad forearmgauntlets, sturdyvisibleplatedshins/boots. Goldmetal banding withonegoldSUN8short rayclasp onwidebelt; darkplum splitfronttabard onlytowaist/thigh, nohoodorfullrobe. One handholds a longoffset BRAZIER STAFF: a bent forged gold/blackmetalshank supporting a SMALL OPEN HEXAGONAL CUP of TEAL FLAME withlavendervioletoutertips, tinyclearflametonguesnotbigfireball; stafftopinside10%margin. Other palm isopen atwaist asifdirectingashmotes butNO attackprojectilebakedin. Silhouettewidebrazier-head aboveleftshoulder andvisiblelegs; body52worldpx, head-to-solemainaxisdistinctfromstaff. Materialsforgediron/obsidianhammeredgold, cool violetshading/teal gemglints, quietpremiumdetail. ThreequarterfrontRIGHTneutralready stance, completefullcutout, 10%transparentmarginALLsides. Keepheldbrazierflamecompactcharacteraccessory, attackVFX separate. No skulls/horns/hood/religion/hoodedpriest/staffcross. ONEoriginalwardenonly.",
+    "generatorOutputPath": "C:/Users/Phanu/.codex/generated_images/01a245e0-013a-7861-b6c5-abb738db0184/exec-c98bd5c7-b4ae-4571-a744-6a850325c1da.png",
+    "source": "art/source/n54/guardians/raw/ranged-a.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "sourceSize": [
+      1218,
+      1291
+    ],
+    "sourceSha256": "6f893ca1fa8507de4332dccd1782dfe04f67c45a133dbf43f8fd4a6827c4be3b",
+    "sourceBoundsAlpha128": {
+      "x": 58,
+      "y": 24,
+      "right": 1171,
+      "bottom": 1248,
+      "w": 1114,
+      "h": 1225,
+      "pixels": 580796
+    },
+    "sourceCrop": [
+      58,
+      24,
+      1114,
+      1225
+    ],
+    "paletteMeaning": "curated material ramp; each swatch is an actual nearest source pixel, not a final quantized palette",
+    "proof": {
+      "camera": {
+        "screen": [
+          1920,
+          1080
+        ],
+        "worldHeight": 640,
+        "worldScale": 1.6875
+      },
+      "bodyWorld": 52,
+      "expectedBodyScreen": 87.75,
+      "sourcePixelsPerScreenPixel": 11.361823361823362,
+      "sourceToScreenScale": 0.08801404212637914,
+      "rasterSize": [
+        107,
+        114
+      ],
+      "bodySourceBounds": {
+        "top": 252,
+        "bottom": 1248,
+        "height": 997,
+        "guide": "artist-selected main helmet/body top to lowest opaque boot; excludes weapon and decorative crest"
+      },
+      "groundAnchorSource": [
+        557,
+        1248
+      ],
+      "render": {
+        "bodyTopIdeal": 1462.25,
+        "groundScreen": 1550,
+        "fullImageTopLeft": [
+          1244.9761785356068,
+          1440.0704613841524
+        ],
+        "sampling": "premultiplied bilinear, true float scale/placement",
+        "roundingToleranceScreenPixels": 1
+      },
+      "hero": {
+        "file": "art/incoming/hero_warrior_default_idle_2f.png",
+        "sha256": "28e67d8ecd748a4c0d44b42326e4c9939da8c738aa961c200806f383413c9849",
+        "sourceSnapshot": "art/source/n54/guardians/references/hero-warrior-idle-v2.png",
+        "sourceCommit": "e449650b97f074054edd8bc33ee315d51faedf5c",
+        "manifest": "docs/art-previews/hero5-runtime-v2.json",
+        "manifestSnapshot": "art/source/n54/guardians/references/hero5-runtime-v2.json",
+        "manifestSha256": "fde572b71daffbd2709c8b15d9f12a8d7a398f98e9e098b3a46eb6fd39902fd8",
+        "frame": 0,
+        "frameRgbaSha256": "e4c82a62304365ef687c262841de8269ccf347a288a5667967c007cc027c110f",
+        "state": "approved v2 quiet idle2 neutral0",
+        "bodyNative": 150,
+        "origin": [
+          96,
+          169
+        ],
+        "drawScale": 0.5,
+        "cameraScale": 1.6875,
+        "bodyScreen": 126.5625,
+        "nativeCell": 192,
+        "rasterSize": [
+          162,
+          162
+        ]
+      }
+    },
+    "bodyGuide": "art/source/n54/guardians/ranged-a-body-guide.png",
+    "ownerChoice": null,
+    "partBReady": false,
+    "canonical": false,
+    "runtimeIntegrated": false,
+    "sourceProduction": "concept source ready for head/owner review",
+    "attackConcept": {
+      "name": "Brazier Bloom",
+      "thaiName": "เพลิงกระถางผลิบาน",
+      "description": "รวมลูกไฟ teal แล้วระเบิดเป็นลิ้นไฟโค้งต่ำ แตกเป็นถ่านแสง",
+      "source": "art/source/n54/guardians/raw-fx/ranged-a-attack.png",
+      "sha256": "92756736857eafe3983d091e07f04b35a3886381cc0297eec4b5b76ab4122f04",
+      "beats": [
+        "gather",
+        "release / main attack",
+        "break-up / fade"
+      ],
+      "layer": "separate transparent FX only; never baked into body",
+      "partBReady": false,
+      "noCombatBalanceSpecified": true
+    }
+  },
+  {
+    "key": "ranged-b",
+    "role": 3,
+    "option": "b",
+    "variant": "normal",
+    "name": "Shardcoil Censer",
+    "thaiName": "ผู้ส่งเพลิงขดผลึก",
+    "description": "Slender armoured construct / open ember focus",
+    "bestDragon": "B storm or C crystal; compatible latest violet/teal court and A",
+    "worldBody": 52,
+    "futureCell": 64,
+    "bodyMeasure": {
+      "top": 17,
+      "groundX": 428,
+      "description": "integral kite helmet tip to lowest boot; no separate crest; excludes extended focus frame",
+      "bottom": 1364,
+      "height": 1348
+    },
+    "palette": [
+      "#28253c",
+      "#53536a",
+      "#8c8297",
+      "#e7bb6a",
+      "#40787f",
+      "#8a59ba",
+      "#42dcbe"
+    ],
+    "prompt": "Use case: stylized-concept. Original UP Class Online late-game DRAGON COURT GUARDIAN character CONCEPT, not canonical sprite. Premium detailed PIXEL ART fantasy enemy, polished shaped materials, layered gold trim, gemstones, crisp clustered shading and fine intentional pixels; same detailed craft finish as own HERO5, but an ORIGINAL enemy identity. Three-quarter FRONT view facing RIGHT, head slightly turned right, complete full-body idle battle-ready stance, warm top-left light/cool local shadows, contained silhouette and at least8% blank TRANSPARENT border. Real RGBA alpha0 backdrop, no ground scenery, no cast ground shadow, no pedestal, no scene; only character+held equipment. No text/labels/letters/numbers/UI/checkerboard/matte. No pure black outline, use dark local material hue; no blur. All-ages armour fully modest, no gore/blood/corpse/skull motif. Not religious/priest/cultist, no real religious symbols, only our own SUN CIRCLE WITH EIGHT SHORT RAYS if emblem needed. No franchise/recognisable existing monster or armour design. Obsidian/slate/indigo/gold coherent family but distinctive role silhouette; small eyes/gem glow, no huge opaque aura. Body premium readable big masses, medium material clusters, restrained fine detail. ONE character design only, no turnarounds/collage/insets. ROLE3b RANGED: an original 'Shardcoil Censer', a SLENDER FLOATING CASTER CONSTRUCT, nothuman/priest/cultist. Faceless angular INVERTED KITE shaped obsidian faceplate with TWO small brightteal gemeyes andslateviolet layeredcollar, flankedbytwo shortgoldcurvedsidefins (nohorns). Bodyan armoured artificer withindigo/navy segmentedchest/forearmbands, shortasymmetric darkteal tunicpanelsand visible PLATED BOOTS lightlytouchingground, nofullrobe/hood. Longthin articulatedarms holda RECTANGULAR OPENLOOP GOLD FRAME atchest/viewerright, suspendedwithin it a smallrhombic TEALcoal/ember-crystal withtwo small violetflametongues; notbook/religiouscross. Itaimsfocusedtealflamebolts throughthisopenframe, but NO projectile/attackaura bakedintobodycutout. Coppergold filigree onlyfunctionaljoints/insetbevels, two violetgemonkneebands, ownSUN8short raychestclasp. Readablydifferentfrombroadbrazierwarden: taller narrowshoulders/lightfeet + geometricopenfocusframe insteadofstaffcup. Darkrestrained mysteriousdeepvioletbody withtealgreenhighlights, polishedslatesurfacesrichshading, threequarterfrontRIGHT. Mainbody52worldpx fromhelmetdometobootsole excludingframefinial; allpartsinside10%clearmargin; realtransparentcutout, noambientwash/ground/scenery. ONEoriginalenemyconceptonly.",
+    "generatorOutputPath": "C:/Users/Phanu/.codex/generated_images/01a245e0-013a-7861-b6c5-abb738db0184/exec-99dbc47f-4a56-4459-bc01-c80b8e5a5e1d.png",
+    "source": "art/source/n54/guardians/raw/ranged-b.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "sourceSize": [
+      1126,
+      1397
+    ],
+    "sourceSha256": "aaa31aaf231480a6a405b948acc1bf029bb508ba74669d7a9a51306d42f3ca31",
+    "sourceBoundsAlpha128": {
+      "x": 211,
+      "y": 17,
+      "right": 975,
+      "bottom": 1364,
+      "w": 765,
+      "h": 1348,
+      "pixels": 354557
+    },
+    "sourceCrop": [
+      211,
+      17,
+      765,
+      1348
+    ],
+    "paletteMeaning": "curated material ramp; each swatch is an actual nearest source pixel, not a final quantized palette",
+    "proof": {
+      "camera": {
+        "screen": [
+          1920,
+          1080
+        ],
+        "worldHeight": 640,
+        "worldScale": 1.6875
+      },
+      "bodyWorld": 52,
+      "expectedBodyScreen": 87.75,
+      "sourcePixelsPerScreenPixel": 15.36182336182336,
+      "sourceToScreenScale": 0.06509643916913947,
+      "rasterSize": [
+        73,
+        91
+      ],
+      "bodySourceBounds": {
+        "top": 17,
+        "bottom": 1364,
+        "height": 1348,
+        "guide": "artist-selected main helmet/body top to lowest opaque boot; excludes weapon and decorative crest"
+      },
+      "groundAnchorSource": [
+        428,
+        1364
+      ],
+      "render": {
+        "bodyTopIdeal": 1462.25,
+        "groundScreen": 1550,
+        "fullImageTopLeft": [
+          1746.1387240356082,
+          1461.1433605341247
+        ],
+        "sampling": "premultiplied bilinear, true float scale/placement",
+        "roundingToleranceScreenPixels": 1
+      },
+      "hero": {
+        "file": "art/incoming/hero_warrior_default_idle_2f.png",
+        "sha256": "28e67d8ecd748a4c0d44b42326e4c9939da8c738aa961c200806f383413c9849",
+        "sourceSnapshot": "art/source/n54/guardians/references/hero-warrior-idle-v2.png",
+        "sourceCommit": "e449650b97f074054edd8bc33ee315d51faedf5c",
+        "manifest": "docs/art-previews/hero5-runtime-v2.json",
+        "manifestSnapshot": "art/source/n54/guardians/references/hero5-runtime-v2.json",
+        "manifestSha256": "fde572b71daffbd2709c8b15d9f12a8d7a398f98e9e098b3a46eb6fd39902fd8",
+        "frame": 0,
+        "frameRgbaSha256": "e4c82a62304365ef687c262841de8269ccf347a288a5667967c007cc027c110f",
+        "state": "approved v2 quiet idle2 neutral0",
+        "bodyNative": 150,
+        "origin": [
+          96,
+          169
+        ],
+        "drawScale": 0.5,
+        "cameraScale": 1.6875,
+        "bodyScreen": 126.5625,
+        "nativeCell": 192,
+        "rasterSize": [
+          162,
+          162
+        ]
+      }
+    },
+    "bodyGuide": "art/source/n54/guardians/ranged-b-body-guide.png",
+    "ownerChoice": null,
+    "partBReady": false,
+    "canonical": false,
+    "runtimeIntegrated": false,
+    "sourceProduction": "concept source ready for head/owner review",
+    "attackConcept": {
+      "name": "Prism Thread",
+      "thaiName": "สายเพลิงปริซึม",
+      "description": "รวมประกายสี่ทิศแล้วส่งหอกแสง teal พันขดม่วง แตกเป็นผลึกแสง",
+      "source": "art/source/n54/guardians/raw-fx/ranged-b-attack.png",
+      "sha256": "4b4ec5ac9feb99caa655ecd3e5c1ec3a61854ab7d4ca92068a2ea8521eb5ebc5",
+      "beats": [
+        "gather",
+        "release / main attack",
+        "break-up / fade"
+      ],
+      "layer": "separate transparent FX only; never baked into body",
+      "partBReady": false,
+      "noCombatBalanceSpecified": true
+    }
   }
 ]

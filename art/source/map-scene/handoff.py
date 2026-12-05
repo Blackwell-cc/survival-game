@@ -5,7 +5,7 @@ def write_handoff(m,OUT):
  status='FINAL source guard passed; scene awaits independent visual review' if m['finalGuard'] and m['complete'] else 'PARTIAL source checkpoint; final source guard has not passed'
  text=f'''# MAP-SCENE — {status}
 
-This is an actual-asset art composition, not runtime footage, gameplay testing or an owner-approved town layout. No canonical art, runtime code, registry or shared map metadata was edited. No new hero motion is proposed. Existing HERO5 long-stride/run and swaying-idle feedback remains with the deputy; only exact neutral idle frame0 is held here.
+This is an actual-asset art composition, not runtime footage, gameplay testing or an owner-approved town layout. No canonical art, runtime code, registry or shared map metadata was edited. No new hero motion is proposed. Current HERO5 v2 uses the owner-approved classic4-timeline walk and quietidle2; only exact current neutral idle frame0 is held here, read from hero5-runtime-v2.json.
 
 Plaza: four real house fronts (inn, blue house, potion shop, green cottage), market/rest/garden islands, fountain with two rim spills, board apron, mature tree groups and the four new decorative pieces. Gate: clear208native passage, two separate piers, waystone, grove/ruin clusters and authored idle→open→settle light. No old pale N49 grass mats or old mismatched road stamps are used. A current input24 inventory and exact placed/unplaced N50 lists are in map-scene-kit.json.
 
@@ -15,7 +15,7 @@ Plaza: four real house fronts (inn, blue house, potion shop, green cottage), mar
 - MAP-POI: docs/art-previews/map-poi-kit.json, authoritative8, current sourceSHA/body anchors/water/gate passage/light offsets/colliders. Replacement anchors override older N49/N50 values.
 - Remaining N50: docs/art-previews/n50-village-kit.json plus art/source/n50-plan.json, exact55; reused buildings retain cream plaster/dark timber/roof family.
 - Camera:1920×1080, world height640, worldScale1.6875, source art draw0.5, native-to-screen0.84375. Exact local camera world origin[0,0] is proposed only. Display sampling is bilinear; canonical/native pixels are unchanged.
-- HERO5: native192 body150, origin[96,169], neutral frame0, body75world/126.5625screen. All hero source SHA are bound to current head QA.
+- HERO5: native192 body150, origin[96,169], neutral frame0, body75world/126.5625screen. All hero source SHA are bound to current hero5-runtime-v2.json, not old idle4 sheets.
 
 ## Replacement contract (15 files)
 
