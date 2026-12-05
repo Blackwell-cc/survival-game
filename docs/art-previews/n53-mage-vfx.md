@@ -79,3 +79,7 @@ COPY3/3 binary/RGBAเต็ม589,824พิกเซล/36unique/64RGB/5allowed
 ## N53e — แก้โล่ล่าสุด แทนรายละเอียดโล่ฉบับแรกด้านบน
 
 แก้เฉพาะ Break12f และ Max8f ให้กลางใส โดมMaxตรงBubble รายละเอียด/ภาพเทียบครบ20เฟรม/ผลQAอยู่ที่ [n53e-shield.md](n53e-shield.md) GIFโล่ลิงก์เดิมเปลี่ยนเป็น128×50ms/871,270ไบต์ พร้อม NORMALหญ้า/neutralidle0 และ anchors/scales ใหม่ตาม handoff นี้ ข้อมูลblend/ขนาดGIF/anchorsในย่อหน้าส่งโล่ครั้งแรกเป็นประวัติก่อนแก้ สองไฟล์ยังneeds-revisionรอClaudeตรวจ ไม่เพิ่มจำนวนรวม19/27/178เฟรม
+
+## Blink — ปรับเฉพาะ preview ตาม blend ล่าสุด
+
+PNGเดิมทั้ง3ไบต์ตรง03da2b5 ไม่สร้างภาพใหม่ ภาพ/GIF/nativeลิงก์เดิมปรับม่วง/ฟ้าเป็น NORMALบนหญ้า (ADDเฉพาะแกนขาวร้อน25%) และตรวจ ADDพื้นมืด จึงไม่ใช้ข้อมูลLIGHT/ADDหญ้าในย่อหน้าประวัติวาร์ปด้านบน GIFใหม่128×50ms/601,088ไบต์ decodeครบ sourceSHA/589,824RGBAยังผ่าน เปิดnative36และdecoded18/28/44/58/74/96/110/124แล้ว neutralHERO5idle0/cast6/ghostphaseเดิม ไม่runtimeclaim
