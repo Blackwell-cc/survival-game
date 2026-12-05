@@ -89,77 +89,26 @@ export function tierDef(tier: number): TierDef {
 // ---------------------------------------------------------------- the items
 
 export type GearBaseId =
-  | 'swordIron' | 'greatswordIron' | 'wandOak' | 'staffOak'
-  | 'shieldWood' | 'spellbook'
-  | 'helmIron' | 'hatCloth' | 'headbandLeather'
-  | 'armorIron' | 'robeCloth' | 'tunicLeather'
-  | 'greavesIron' | 'pantsCloth'
-  | 'bootsIron' | 'bootsLeather'
-  | 'ringRuby' | 'ringSapphire'
-  // Zone 1 set pieces (src/data/sets.ts) and stage-exclusive rares (docs/06 "ชุดเซต", "ความหายาก").
-  | 'helmCaravan' | 'armorCaravan' | 'bootsCaravan'
-  | 'daggerBandit' | 'headbandBandit' | 'ringBandit'
-  | 'swordSlime' | 'staffSlime' | 'cloakWagon' | 'hatChief' | 'clubChief' | 'ringWolf'
-  // Rares and starter pieces for every class (docs/06 "ของแรร์ทุกคลาส").
-  | 'bowShort'
-  | 'quiverLeather'
-  | 'hoodLeather'
-  | 'daggerIron'
-  | 'knifeParry'
-  | 'maceWood'
-  | 'bucklerSun'
-  | 'robeLinen'
-  | 'ringEmerald'
-  | 'ringMoon'
-  | 'ringGuardian'
-  | 'ringSpore'
-  | 'circletSilver'
-  | 'capMushroom'
-  | 'cloakForest'
-  | 'cloakSpore'
-  | 'pantsTraveler'
-  | 'greavesMoss'
-  | 'bootsSwift'
-  | 'bootsWind'
-  | 'crownSlime'
-  | 'veilQueen'
-  | 'bootsAlpha'
-  | 'coatChief'
-  | 'swordKnight'
-  | 'shieldTower'
-  | 'helmHorned'
-  | 'greavesPlate'
-  | 'armorPlate'
-  | 'axeBattle'
-  | 'greatswordSun'
-  | 'wandCrystal'
-  | 'tomeArcane'
-  | 'hatWizard'
-  | 'pantsSilk'
-  | 'robeArcane'
-  | 'staffArcane'
-  | 'staffStar'
-  | 'bowLong'
-  | 'quiverHunter'
-  | 'hatFeather'
-  | 'pantsRanger'
-  | 'vestRanger'
-  | 'bowHunter'
-  | 'bowFeather'
-  | 'daggerSteel'
-  | 'knifeThrowing'
-  | 'hoodShadow'
-  | 'bootsSoft'
-  | 'vestShadow'
-  | 'daggerTwin'
-  | 'daggerShadow'
-  | 'maceIron'
-  | 'shieldHoly'
-  | 'hoodSun'
-  | 'pantsBlessed'
-  | 'robeHoly'
-  | 'hammerHoly'
-  | 'hammerSun';
+  | 'swordIron' | 'shieldWood' | 'helmIron' | 'armorIron' | 'bootsIron' | 'greatswordIron' | 'swordKnight'
+  | 'shieldTower' | 'helmCaravan' | 'armorCaravan' | 'bootsCaravan' | 'greatswordSun' | 'wandOak' | 'spellbook'
+  | 'hatCloth' | 'robeCloth' | 'bootsApprentice' | 'staffOak' | 'wandCrystal' | 'tomeArcane' | 'hatWizard'
+  | 'robeArcane' | 'bootsSage' | 'staffStar' | 'bowShort' | 'quiverLeather' | 'hoodLeather' | 'vestScout'
+  | 'bootsScout' | 'bowHunter' | 'quiverHunter' | 'hatFeather' | 'vestRanger' | 'bootsRanger' | 'bowFeather'
+  | 'daggerBandit' | 'knifeParry' | 'headbandBandit' | 'vestBandit' | 'bootsBandit' | 'daggerSteel' | 'knifeThrowing'
+  | 'hoodHighway' | 'vestHighway' | 'bootsHighway' | 'daggerShadow' | 'maceWood' | 'bucklerSun' | 'hoodAcolyte'
+  | 'robeLinen' | 'bootsAcolyte' | 'maceIron' | 'shieldHoly' | 'hoodSun' | 'robeHoly' | 'bootsPriest' | 'hammerSun'
+  | 'headbandLeather' | 'tunicLeather' | 'bootsLeather' | 'pantsCloth' | 'ringRuby' | 'greavesIron' | 'ringGuardian'
+  | 'pantsBandit' | 'ringBandit' | 'pantsTraveler' | 'ringEmerald' | 'greavesPlate' | 'ringSun' | 'swordSlime'
+  | 'staffSlime' | 'crownSlime' | 'cloakWagon' | 'hatChief' | 'clubChief' | 'coatChief' | 'swordFang' | 'shieldHide'
+  | 'helmHide' | 'armorHide' | 'bootsHide' | 'swordAlpha' | 'shieldAlpha' | 'helmHorned' | 'armorPlate'
+  | 'bootsWarden' | 'axeBattle' | 'wandTwig' | 'spellbookMoss' | 'capMushroom' | 'robeMoss' | 'bootsMoss'
+  | 'wandSpore' | 'tomeSpore' | 'hatSpore' | 'cloakSpore' | 'bootsWind' | 'staffArcane' | 'bowMoss' | 'quiverMoss'
+  | 'hoodMoss' | 'cloakForest' | 'bootsTracker' | 'bowMoon' | 'quiverMoon' | 'hatMoon' | 'vestMoon' | 'bootsSwift'
+  | 'bowLong' | 'daggerBat' | 'knifeBat' | 'hoodBat' | 'vestBat' | 'bootsBat' | 'daggerFang' | 'knifeShadow'
+  | 'hoodShadow' | 'vestShadow' | 'bootsSoft' | 'daggerTwin' | 'maceMoss' | 'bucklerMoss' | 'hoodHealer'
+  | 'robeHealer' | 'bootsHealer' | 'maceGlow' | 'shieldGlow' | 'circletSilver' | 'robeGlow' | 'bootsGlow'
+  | 'hammerHoly' | 'greavesMoss' | 'ringSapphire' | 'pantsRanger' | 'ringBat' | 'pantsSilk' | 'ringMoon'
+  | 'pantsBlessed' | 'ringSpore' | 'pantsWolf' | 'ringWolf' | 'veilQueen' | 'bootsAlpha';
 
 /**
  * Classes gear can be limited to. Only warrior and mage are playable (ClassId); archer, assassin and cleric are
@@ -195,116 +144,219 @@ export interface GearBase {
   sell: number;
 }
 
-/** The starter set of the Slime Field (docs/06 "ชุดของเริ่มต้น"): Warrior, Mage and class-free pieces. */
+/** Every piece of gear, grouped by zone and set (docs/06-items-economy.md "ชุดเซต และแคตตาล็อกของ"). Sets: src/data/sets.ts. */
 export const GEAR: Record<GearBaseId, GearBase> = {
-  swordIron: { id: 'swordIron', slot: 'rightHand', icon: 'icon_gear_sword_iron', classes: ['warrior'], main: { atk: 3 }, sell: 8 },
-  greatswordIron: { id: 'greatswordIron', slot: 'rightHand', icon: 'icon_gear_greatsword_iron', classes: ['warrior'], twoHanded: true, main: { atk: 5.5 }, sell: 12 },
-  wandOak: { id: 'wandOak', slot: 'rightHand', icon: 'icon_gear_wand_oak', classes: ['mage'], main: { atk: 3 }, sell: 8 },
-  staffOak: { id: 'staffOak', slot: 'rightHand', icon: 'icon_gear_staff_oak', classes: ['mage'], twoHanded: true, main: { atk: 5.5 }, sell: 12 },
-  shieldWood: { id: 'shieldWood', slot: 'leftHand', icon: 'icon_gear_shield_wood', classes: ['warrior'], main: { def: 8 }, sell: 8 },
-  spellbook: { id: 'spellbook', slot: 'leftHand', icon: 'icon_gear_spellbook', classes: ['mage'], main: { cdr: 0.04 }, sell: 8 },
-  helmIron: { id: 'helmIron', slot: 'head', icon: 'icon_gear_helm_iron', classes: ['warrior'], main: { hp: 16, def: 2 }, sell: 6 },
-  hatCloth: { id: 'hatCloth', slot: 'head', icon: 'icon_gear_hat_cloth', classes: ['mage'], main: { hp: 10, cdr: 0.02 }, sell: 6 },
-  headbandLeather: { id: 'headbandLeather', slot: 'head', icon: 'icon_gear_headband_leather', classes: null, main: { hp: 12 }, sell: 5 },
-  armorIron: { id: 'armorIron', slot: 'body', icon: 'icon_gear_armor_iron', classes: ['warrior'], main: { hp: 22, def: 6 }, sell: 10 },
-  robeCloth: { id: 'robeCloth', slot: 'body', icon: 'icon_gear_robe_cloth', classes: ['mage'], main: { hp: 15, def: 2 }, sell: 10 },
-  tunicLeather: { id: 'tunicLeather', slot: 'body', icon: 'icon_gear_tunic_leather', classes: null, main: { hp: 18, def: 4 }, sell: 8 },
-  greavesIron: { id: 'greavesIron', slot: 'legs', icon: 'icon_gear_greaves_iron', classes: ['warrior'], main: { def: 5, hp: 8 }, sell: 7 },
-  pantsCloth: { id: 'pantsCloth', slot: 'legs', icon: 'icon_gear_pants_cloth', classes: null, main: { def: 3, hp: 6 }, sell: 5 },
-  bootsIron: { id: 'bootsIron', slot: 'feet', icon: 'icon_gear_boots_iron', classes: ['warrior'], main: { speed: 3, def: 2 }, sell: 7 },
-  bootsLeather: { id: 'bootsLeather', slot: 'feet', icon: 'icon_gear_boots_leather', classes: null, main: { speed: 5 }, sell: 5 },
-  ringRuby: { id: 'ringRuby', slot: 'ring', icon: 'icon_gear_ring_ruby', classes: null, main: { crit: 0.03 }, sell: 12 },
-  ringSapphire: { id: 'ringSapphire', slot: 'ring', icon: 'icon_gear_ring_sapphire', classes: null, main: { magnet: 0.15 }, sell: 12 },
+  // ================================================================ Dawn Meadow (tier 1)
 
-  // Caravan Guard set (escort stages). Class-free for now: every class gets the set bonuses.
-  helmCaravan: { id: 'helmCaravan', slot: 'head', icon: 'icon_gear_helm_caravan', iconFallback: 'icon_gear_helm_iron', set: 'caravanGuard', classes: null, main: { hp: 14, def: 3 }, sell: 8 },
-  armorCaravan: { id: 'armorCaravan', slot: 'body', icon: 'icon_gear_armor_caravan', iconFallback: 'icon_gear_armor_iron', set: 'caravanGuard', classes: null, main: { hp: 20, def: 5 }, sell: 12 },
-  bootsCaravan: { id: 'bootsCaravan', slot: 'feet', icon: 'icon_gear_boots_caravan', iconFallback: 'icon_gear_boots_iron', set: 'caravanGuard', classes: null, main: { speed: 3, def: 3 }, sell: 8 },
-  // Meadow Bandit set (bandit stages). The dagger will be limited to the dagger classes when they exist.
-  daggerBandit: { id: 'daggerBandit', slot: 'rightHand', icon: 'icon_gear_dagger_bandit', iconFallback: 'icon_gear_sword_iron', set: 'meadowBandit', classes: null, main: { atk: 3, crit: 0.01 }, sell: 10 },
-  headbandBandit: { id: 'headbandBandit', slot: 'head', icon: 'icon_gear_headband_bandit', iconFallback: 'icon_gear_headband_leather', set: 'meadowBandit', classes: null, main: { hp: 8, crit: 0.02 }, sell: 8 },
-  ringBandit: { id: 'ringBandit', slot: 'ring', icon: 'icon_gear_ring_bandit', iconFallback: 'icon_gear_ring_ruby', set: 'meadowBandit', classes: null, main: { crit: 0.015, magnet: 0.1 }, sell: 14 },
+  // Recruit Iron Set: plain, warrior
+  swordIron: { id: 'swordIron', slot: 'rightHand', icon: 'icon_gear_sword_iron', set: 'ironRecruit', classes: ['warrior'], main: { atk: 3 }, sell: 8 },
+  shieldWood: { id: 'shieldWood', slot: 'leftHand', icon: 'icon_gear_shield_wood', set: 'ironRecruit', classes: ['warrior'], main: { def: 8 }, sell: 8 },
+  helmIron: { id: 'helmIron', slot: 'head', icon: 'icon_gear_helm_iron', set: 'ironRecruit', classes: ['warrior'], main: { hp: 16, def: 2 }, sell: 6 },
+  armorIron: { id: 'armorIron', slot: 'body', icon: 'icon_gear_armor_iron', set: 'ironRecruit', classes: ['warrior'], main: { hp: 22, def: 6 }, sell: 10 },
+  bootsIron: { id: 'bootsIron', slot: 'feet', icon: 'icon_gear_boots_iron', set: 'ironRecruit', classes: ['warrior'], main: { speed: 3, def: 2 }, sell: 7 },
+  greatswordIron: { id: 'greatswordIron', slot: 'rightHand', icon: 'icon_gear_greatsword_iron', set: 'ironRecruit', classes: ['warrior'], twoHanded: true, main: { atk: 5.5 }, sell: 12 },
 
-  // Stage-exclusive rares (one per stage, they drop nowhere else; src/data/drops.ts "exclusive").
-  swordSlime: { id: 'swordSlime', slot: 'rightHand', icon: 'icon_gear_sword_slime', iconFallback: 'icon_gear_sword_iron', classes: ['warrior'], main: { atk: 3.6, hp: 10 }, sell: 16 },
-  staffSlime: { id: 'staffSlime', slot: 'rightHand', icon: 'icon_gear_staff_slime', iconFallback: 'icon_gear_staff_oak', classes: ['mage'], twoHanded: true, main: { atk: 6, cdr: 0.02 }, sell: 18 },
-  cloakWagon: { id: 'cloakWagon', slot: 'body', icon: 'icon_gear_cloak_wagon', iconFallback: 'icon_gear_tunic_leather', classes: null, main: { hp: 16, def: 3, speed: 2 }, sell: 14 },
-  hatChief: { id: 'hatChief', slot: 'head', icon: 'icon_gear_hat_chief', iconFallback: 'icon_gear_hat_cloth', classes: null, main: { hp: 12, atk: 1.2, crit: 0.01 }, sell: 14 },
-  clubChief: { id: 'clubChief', slot: 'rightHand', icon: 'icon_gear_club_chief', iconFallback: 'icon_gear_greatsword_iron', classes: ['warrior'], twoHanded: true, main: { atk: 6.2, hp: 8 }, sell: 18 },
-  // The Wolf Alpha's own rare (mushroom zone stage 5).
-  ringWolf: { id: 'ringWolf', slot: 'ring', icon: 'icon_gear_ring_wolf', iconFallback: 'icon_gear_ring_ruby', classes: null, main: { crit: 0.025, speed: 3 }, sell: 16 },
-  // Archer, Assassin and Cleric starter pieces (common/good, in the stage pools): the classes are not playable yet, this is prep so the pools already have something for them.
-  bowShort: { id: 'bowShort', slot: 'rightHand', icon: 'icon_gear_bow_short', iconFallback: 'icon_gear_staff_oak', classes: ['archer'], twoHanded: true, main: { atk: 5.5 }, sell: 12 },
-  quiverLeather: { id: 'quiverLeather', slot: 'leftHand', icon: 'icon_gear_quiver_leather', iconFallback: 'icon_gear_shield_wood', classes: ['archer'], main: { crit: 0.03, speed: 2 }, sell: 8 },
-  hoodLeather: { id: 'hoodLeather', slot: 'head', icon: 'icon_gear_hood_leather', iconFallback: 'icon_gear_headband_leather', classes: ['archer', 'assassin'], main: { hp: 11, speed: 2 }, sell: 6 },
-  daggerIron: { id: 'daggerIron', slot: 'rightHand', icon: 'icon_gear_dagger_iron', iconFallback: 'icon_gear_dagger_bandit', classes: ['assassin'], main: { atk: 2.6, crit: 0.02 }, sell: 8 },
-  knifeParry: { id: 'knifeParry', slot: 'leftHand', icon: 'icon_gear_knife_parry', iconFallback: 'icon_gear_dagger_bandit', classes: ['assassin'], main: { atk: 1.2, crit: 0.02 }, sell: 8 },
-  maceWood: { id: 'maceWood', slot: 'rightHand', icon: 'icon_gear_mace_wood', iconFallback: 'icon_gear_sword_iron', classes: ['cleric'], main: { atk: 3, hp: 4 }, sell: 8 },
-  bucklerSun: { id: 'bucklerSun', slot: 'leftHand', icon: 'icon_gear_buckler_sun', iconFallback: 'icon_gear_shield_wood', classes: ['cleric'], main: { def: 6, hp: 8 }, sell: 8 },
-  robeLinen: { id: 'robeLinen', slot: 'body', icon: 'icon_gear_robe_linen', iconFallback: 'icon_gear_robe_cloth', classes: ['cleric'], main: { hp: 20, def: 3 }, sell: 10 },
+  // Caravan Captain Set: special, warrior
+  swordKnight: { id: 'swordKnight', slot: 'rightHand', icon: 'icon_gear_sword_knight', iconFallback: 'icon_gear_sword_iron', set: 'caravanGuard', classes: ['warrior'], main: { atk: 4 }, sell: 16 },
+  shieldTower: { id: 'shieldTower', slot: 'leftHand', icon: 'icon_gear_shield_tower', iconFallback: 'icon_gear_shield_wood', set: 'caravanGuard', classes: ['warrior'], main: { def: 13, hp: 10 }, sell: 18 },
+  helmCaravan: { id: 'helmCaravan', slot: 'head', icon: 'icon_gear_helm_caravan', set: 'caravanGuard', classes: ['warrior'], main: { hp: 14, def: 3 }, sell: 8 },
+  armorCaravan: { id: 'armorCaravan', slot: 'body', icon: 'icon_gear_armor_caravan', set: 'caravanGuard', classes: ['warrior'], main: { hp: 20, def: 5 }, sell: 12 },
+  bootsCaravan: { id: 'bootsCaravan', slot: 'feet', icon: 'icon_gear_boots_caravan', set: 'caravanGuard', classes: ['warrior'], main: { speed: 3, def: 3 }, sell: 8 },
+  greatswordSun: { id: 'greatswordSun', slot: 'rightHand', icon: 'icon_gear_greatsword_sun', iconFallback: 'icon_gear_greatsword_iron', set: 'caravanGuard', classes: ['warrior'], twoHanded: true, main: { atk: 8.6, crit: 0.02 }, sell: 70 },
 
-  // Rares any class can wear, and the stage legendaries (src/data/drops.ts "rares").
-  ringEmerald: { id: 'ringEmerald', slot: 'ring', icon: 'icon_gear_ring_emerald', iconFallback: 'icon_gear_ring_sapphire', classes: null, main: { hp: 22 }, sell: 18 },
-  ringMoon: { id: 'ringMoon', slot: 'ring', icon: 'icon_gear_ring_moon', iconFallback: 'icon_gear_ring_sapphire', classes: null, main: { cdr: 0.035, speed: 2 }, sell: 30 },
-  ringGuardian: { id: 'ringGuardian', slot: 'ring', icon: 'icon_gear_ring_guardian', iconFallback: 'icon_gear_ring_ruby', classes: null, main: { def: 5, hp: 10 }, sell: 16 },
-  ringSpore: { id: 'ringSpore', slot: 'ring', icon: 'icon_gear_ring_spore', iconFallback: 'icon_gear_ring_sapphire', classes: null, main: { hp: 16, magnet: 0.2, cdr: 0.02 }, sell: 30 },
-  circletSilver: { id: 'circletSilver', slot: 'head', icon: 'icon_gear_circlet_silver', iconFallback: 'icon_gear_headband_leather', classes: null, main: { hp: 16, cdr: 0.03 }, sell: 28 },
-  capMushroom: { id: 'capMushroom', slot: 'head', icon: 'icon_gear_cap_mushroom', iconFallback: 'icon_gear_hat_cloth', classes: null, main: { hp: 18, def: 3 }, sell: 14 },
-  cloakForest: { id: 'cloakForest', slot: 'body', icon: 'icon_gear_cloak_forest', iconFallback: 'icon_gear_tunic_leather', classes: null, main: { hp: 18, def: 3, speed: 4 }, sell: 16 },
-  cloakSpore: { id: 'cloakSpore', slot: 'body', icon: 'icon_gear_cloak_spore', iconFallback: 'icon_gear_tunic_leather', classes: null, main: { hp: 22, def: 4, magnet: 0.1 }, sell: 30 },
-  pantsTraveler: { id: 'pantsTraveler', slot: 'legs', icon: 'icon_gear_pants_traveler', iconFallback: 'icon_gear_pants_cloth', classes: null, main: { def: 4, hp: 9, speed: 2 }, sell: 14 },
-  greavesMoss: { id: 'greavesMoss', slot: 'legs', icon: 'icon_gear_greaves_moss', iconFallback: 'icon_gear_greaves_iron', classes: null, main: { def: 6, hp: 12 }, sell: 16 },
-  bootsSwift: { id: 'bootsSwift', slot: 'feet', icon: 'icon_gear_boots_swift', iconFallback: 'icon_gear_boots_leather', classes: null, main: { speed: 9 }, sell: 16 },
-  bootsWind: { id: 'bootsWind', slot: 'feet', icon: 'icon_gear_boots_wind', iconFallback: 'icon_gear_boots_leather', classes: null, main: { speed: 8, cdr: 0.02 }, sell: 30 },
+  // Meadow Apprentice Set: plain, mage
+  wandOak: { id: 'wandOak', slot: 'rightHand', icon: 'icon_gear_wand_oak', set: 'apprentice', classes: ['mage'], main: { atk: 3 }, sell: 8 },
+  spellbook: { id: 'spellbook', slot: 'leftHand', icon: 'icon_gear_spellbook', set: 'apprentice', classes: ['mage'], main: { cdr: 0.04 }, sell: 8 },
+  hatCloth: { id: 'hatCloth', slot: 'head', icon: 'icon_gear_hat_cloth', set: 'apprentice', classes: ['mage'], main: { hp: 10, cdr: 0.02 }, sell: 6 },
+  robeCloth: { id: 'robeCloth', slot: 'body', icon: 'icon_gear_robe_cloth', set: 'apprentice', classes: ['mage'], main: { hp: 15, def: 2 }, sell: 10 },
+  bootsApprentice: { id: 'bootsApprentice', slot: 'feet', icon: 'icon_gear_boots_apprentice', iconFallback: 'icon_gear_boots_leather', set: 'apprentice', classes: ['mage'], main: { speed: 3, cdr: 0.01 }, sell: 5 },
+  staffOak: { id: 'staffOak', slot: 'rightHand', icon: 'icon_gear_staff_oak', set: 'apprentice', classes: ['mage'], twoHanded: true, main: { atk: 5.5 }, sell: 12 },
+
+  // Dawn Sage Set: special, mage
+  wandCrystal: { id: 'wandCrystal', slot: 'rightHand', icon: 'icon_gear_wand_crystal', iconFallback: 'icon_gear_wand_oak', set: 'dawnSage', classes: ['mage'], main: { atk: 3.8, cdr: 0.02 }, sell: 16 },
+  tomeArcane: { id: 'tomeArcane', slot: 'leftHand', icon: 'icon_gear_tome_arcane', iconFallback: 'icon_gear_spellbook', set: 'dawnSage', classes: ['mage'], main: { cdr: 0.07, hp: 6 }, sell: 18 },
+  hatWizard: { id: 'hatWizard', slot: 'head', icon: 'icon_gear_hat_wizard', iconFallback: 'icon_gear_hat_cloth', set: 'dawnSage', classes: ['mage'], main: { hp: 14, cdr: 0.04 }, sell: 16 },
+  robeArcane: { id: 'robeArcane', slot: 'body', icon: 'icon_gear_robe_arcane', iconFallback: 'icon_gear_robe_cloth', set: 'dawnSage', classes: ['mage'], main: { hp: 24, def: 4, cdr: 0.03 }, sell: 30 },
+  bootsSage: { id: 'bootsSage', slot: 'feet', icon: 'icon_gear_boots_sage', iconFallback: 'icon_gear_boots_leather', set: 'dawnSage', classes: ['mage'], main: { speed: 5, cdr: 0.02 }, sell: 16 },
+  staffStar: { id: 'staffStar', slot: 'rightHand', icon: 'icon_gear_staff_star', iconFallback: 'icon_gear_staff_oak', set: 'dawnSage', classes: ['mage'], twoHanded: true, main: { atk: 8.4, cdr: 0.05 }, sell: 70 },
+
+  // Meadow Scout Set: plain, archer
+  bowShort: { id: 'bowShort', slot: 'rightHand', icon: 'icon_gear_bow_short', iconFallback: 'icon_gear_staff_oak', set: 'meadowScout', classes: ['archer'], main: { atk: 3, crit: 0.01 }, sell: 12 },
+  quiverLeather: { id: 'quiverLeather', slot: 'leftHand', icon: 'icon_gear_quiver_leather', iconFallback: 'icon_gear_shield_wood', set: 'meadowScout', classes: ['archer'], main: { crit: 0.03, speed: 2 }, sell: 8 },
+  hoodLeather: { id: 'hoodLeather', slot: 'head', icon: 'icon_gear_hood_leather', iconFallback: 'icon_gear_headband_leather', set: 'meadowScout', classes: ['archer'], main: { hp: 11, speed: 2 }, sell: 6 },
+  vestScout: { id: 'vestScout', slot: 'body', icon: 'icon_gear_vest_scout', iconFallback: 'icon_gear_tunic_leather', set: 'meadowScout', classes: ['archer'], main: { hp: 16, speed: 2 }, sell: 8 },
+  bootsScout: { id: 'bootsScout', slot: 'feet', icon: 'icon_gear_boots_scout', iconFallback: 'icon_gear_boots_leather', set: 'meadowScout', classes: ['archer'], main: { speed: 4 }, sell: 5 },
+
+  // Sunfeather Ranger Set: special, archer
+  bowHunter: { id: 'bowHunter', slot: 'rightHand', icon: 'icon_gear_bow_hunter', iconFallback: 'icon_gear_staff_oak', set: 'sunfeather', classes: ['archer'], main: { atk: 4, crit: 0.02 }, sell: 28 },
+  quiverHunter: { id: 'quiverHunter', slot: 'leftHand', icon: 'icon_gear_quiver_hunter', iconFallback: 'icon_gear_shield_wood', set: 'sunfeather', classes: ['archer'], main: { crit: 0.05, speed: 3 }, sell: 18 },
+  hatFeather: { id: 'hatFeather', slot: 'head', icon: 'icon_gear_hat_feather', iconFallback: 'icon_gear_headband_leather', set: 'sunfeather', classes: ['archer'], main: { hp: 12, crit: 0.02, speed: 2 }, sell: 16 },
+  vestRanger: { id: 'vestRanger', slot: 'body', icon: 'icon_gear_vest_ranger', iconFallback: 'icon_gear_tunic_leather', set: 'sunfeather', classes: ['archer'], main: { hp: 20, def: 4, speed: 3 }, sell: 30 },
+  bootsRanger: { id: 'bootsRanger', slot: 'feet', icon: 'icon_gear_boots_ranger', iconFallback: 'icon_gear_boots_leather', set: 'sunfeather', classes: ['archer'], main: { speed: 7, crit: 0.015 }, sell: 16 },
+  bowFeather: { id: 'bowFeather', slot: 'rightHand', icon: 'icon_gear_bow_feather', iconFallback: 'icon_gear_staff_oak', set: 'sunfeather', classes: ['archer'], twoHanded: true, main: { atk: 8.4, crit: 0.04, speed: 3 }, sell: 70 },
+
+  // Meadow Bandit Set: plain, assassin
+  daggerBandit: { id: 'daggerBandit', slot: 'rightHand', icon: 'icon_gear_dagger_bandit', set: 'meadowBandit', classes: ['assassin'], main: { atk: 3, crit: 0.01 }, sell: 10 },
+  knifeParry: { id: 'knifeParry', slot: 'leftHand', icon: 'icon_gear_knife_parry', iconFallback: 'icon_gear_dagger_bandit', set: 'meadowBandit', classes: ['assassin'], main: { atk: 1.2, crit: 0.02 }, sell: 8 },
+  headbandBandit: { id: 'headbandBandit', slot: 'head', icon: 'icon_gear_headband_bandit', set: 'meadowBandit', classes: ['assassin'], main: { hp: 8, crit: 0.02 }, sell: 8 },
+  vestBandit: { id: 'vestBandit', slot: 'body', icon: 'icon_gear_vest_bandit', iconFallback: 'icon_gear_tunic_leather', set: 'meadowBandit', classes: ['assassin'], main: { hp: 15, def: 2, speed: 2 }, sell: 8 },
+  bootsBandit: { id: 'bootsBandit', slot: 'feet', icon: 'icon_gear_boots_bandit', iconFallback: 'icon_gear_boots_leather', set: 'meadowBandit', classes: ['assassin'], main: { speed: 4, crit: 0.01 }, sell: 5 },
+
+  // Highwayman Set: special, assassin
+  daggerSteel: { id: 'daggerSteel', slot: 'rightHand', icon: 'icon_gear_dagger_steel', iconFallback: 'icon_gear_dagger_bandit', set: 'highwayman', classes: ['assassin'], main: { atk: 3.2, crit: 0.03 }, sell: 16 },
+  knifeThrowing: { id: 'knifeThrowing', slot: 'leftHand', icon: 'icon_gear_knife_throwing', iconFallback: 'icon_gear_dagger_bandit', set: 'highwayman', classes: ['assassin'], main: { atk: 1.4, crit: 0.03 }, sell: 18 },
+  hoodHighway: { id: 'hoodHighway', slot: 'head', icon: 'icon_gear_hood_highway', iconFallback: 'icon_gear_headband_leather', set: 'highwayman', classes: ['assassin'], main: { hp: 13, crit: 0.03, speed: 2 }, sell: 16 },
+  vestHighway: { id: 'vestHighway', slot: 'body', icon: 'icon_gear_vest_highway', iconFallback: 'icon_gear_tunic_leather', set: 'highwayman', classes: ['assassin'], main: { hp: 19, def: 3, speed: 3, crit: 0.02 }, sell: 30 },
+  bootsHighway: { id: 'bootsHighway', slot: 'feet', icon: 'icon_gear_boots_highway', iconFallback: 'icon_gear_boots_leather', set: 'highwayman', classes: ['assassin'], main: { speed: 8, crit: 0.02 }, sell: 16 },
+  daggerShadow: { id: 'daggerShadow', slot: 'rightHand', icon: 'icon_gear_dagger_shadow', iconFallback: 'icon_gear_dagger_bandit', set: 'highwayman', classes: ['assassin'], twoHanded: true, main: { atk: 7.6, crit: 0.06, speed: 4 }, sell: 70 },
+
+  // Chapel Acolyte Set: plain, cleric
+  maceWood: { id: 'maceWood', slot: 'rightHand', icon: 'icon_gear_mace_wood', iconFallback: 'icon_gear_sword_iron', set: 'chapelAcolyte', classes: ['cleric'], main: { atk: 3, hp: 4 }, sell: 8 },
+  bucklerSun: { id: 'bucklerSun', slot: 'leftHand', icon: 'icon_gear_buckler_sun', iconFallback: 'icon_gear_shield_wood', set: 'chapelAcolyte', classes: ['cleric'], main: { def: 6, hp: 8 }, sell: 8 },
+  hoodAcolyte: { id: 'hoodAcolyte', slot: 'head', icon: 'icon_gear_hood_acolyte', iconFallback: 'icon_gear_hat_cloth', set: 'chapelAcolyte', classes: ['cleric'], main: { hp: 12, def: 1 }, sell: 6 },
+  robeLinen: { id: 'robeLinen', slot: 'body', icon: 'icon_gear_robe_linen', iconFallback: 'icon_gear_robe_cloth', set: 'chapelAcolyte', classes: ['cleric'], main: { hp: 20, def: 3 }, sell: 10 },
+  bootsAcolyte: { id: 'bootsAcolyte', slot: 'feet', icon: 'icon_gear_boots_acolyte', iconFallback: 'icon_gear_boots_leather', set: 'chapelAcolyte', classes: ['cleric'], main: { speed: 3, hp: 6 }, sell: 5 },
+
+  // Sunrise Priest Set: special, cleric
+  maceIron: { id: 'maceIron', slot: 'rightHand', icon: 'icon_gear_mace_iron', iconFallback: 'icon_gear_sword_iron', set: 'sunriseCleric', classes: ['cleric'], main: { atk: 3.6, hp: 6 }, sell: 16 },
+  shieldHoly: { id: 'shieldHoly', slot: 'leftHand', icon: 'icon_gear_shield_holy', iconFallback: 'icon_gear_shield_wood', set: 'sunriseCleric', classes: ['cleric'], main: { def: 11, hp: 14 }, sell: 18 },
+  hoodSun: { id: 'hoodSun', slot: 'head', icon: 'icon_gear_hood_sun', iconFallback: 'icon_gear_hat_cloth', set: 'sunriseCleric', classes: ['cleric'], main: { hp: 18, def: 2, cdr: 0.02 }, sell: 16 },
+  robeHoly: { id: 'robeHoly', slot: 'body', icon: 'icon_gear_robe_holy', iconFallback: 'icon_gear_robe_cloth', set: 'sunriseCleric', classes: ['cleric'], main: { hp: 28, def: 5, cdr: 0.02 }, sell: 30 },
+  bootsPriest: { id: 'bootsPriest', slot: 'feet', icon: 'icon_gear_boots_priest', iconFallback: 'icon_gear_boots_leather', set: 'sunriseCleric', classes: ['cleric'], main: { speed: 4, hp: 14, def: 2 }, sell: 16 },
+  hammerSun: { id: 'hammerSun', slot: 'rightHand', icon: 'icon_gear_hammer_sun', iconFallback: 'icon_gear_greatsword_iron', set: 'sunriseCleric', classes: ['cleric'], twoHanded: true, main: { atk: 8, hp: 20, cdr: 0.03 }, sell: 70 },
+
+  // Wanderer Set: plain, any class
+  headbandLeather: { id: 'headbandLeather', slot: 'head', icon: 'icon_gear_headband_leather', set: 'wanderer', classes: null, main: { hp: 12 }, sell: 5 },
+  tunicLeather: { id: 'tunicLeather', slot: 'body', icon: 'icon_gear_tunic_leather', set: 'wanderer', classes: null, main: { hp: 18, def: 4 }, sell: 8 },
+  bootsLeather: { id: 'bootsLeather', slot: 'feet', icon: 'icon_gear_boots_leather', set: 'wanderer', classes: null, main: { speed: 5 }, sell: 5 },
+  pantsCloth: { id: 'pantsCloth', slot: 'legs', icon: 'icon_gear_pants_cloth', set: 'wanderer', classes: null, main: { def: 3, hp: 6 }, sell: 5 },
+  ringRuby: { id: 'ringRuby', slot: 'ring', icon: 'icon_gear_ring_ruby', set: 'wanderer', classes: null, main: { crit: 0.03 }, sell: 12 },
+
+  // Road Guard Set: plain, any class
+  greavesIron: { id: 'greavesIron', slot: 'legs', icon: 'icon_gear_greaves_iron', set: 'roadGuard', classes: null, main: { def: 5, hp: 8 }, sell: 7 },
+  ringGuardian: { id: 'ringGuardian', slot: 'ring', icon: 'icon_gear_ring_guardian', iconFallback: 'icon_gear_ring_ruby', set: 'roadGuard', classes: null, main: { def: 5, hp: 10 }, sell: 16 },
+
+  // Bandit's Take Set: plain, any class
+  pantsBandit: { id: 'pantsBandit', slot: 'legs', icon: 'icon_gear_pants_bandit', iconFallback: 'icon_gear_pants_cloth', set: 'banditTake', classes: null, main: { def: 3, hp: 6, speed: 1 }, sell: 6 },
+  ringBandit: { id: 'ringBandit', slot: 'ring', icon: 'icon_gear_ring_bandit', set: 'banditTake', classes: null, main: { crit: 0.015, magnet: 0.1 }, sell: 14 },
+
+  // Sun Traveller Set: special, any class
+  pantsTraveler: { id: 'pantsTraveler', slot: 'legs', icon: 'icon_gear_pants_traveler', iconFallback: 'icon_gear_pants_cloth', set: 'sunTraveler', classes: null, main: { def: 4, hp: 9, speed: 2 }, sell: 14 },
+  ringEmerald: { id: 'ringEmerald', slot: 'ring', icon: 'icon_gear_ring_emerald', iconFallback: 'icon_gear_ring_sapphire', set: 'sunTraveler', classes: null, main: { hp: 22 }, sell: 18 },
+
+  // Golden Guard Set: special, any class
+  greavesPlate: { id: 'greavesPlate', slot: 'legs', icon: 'icon_gear_greaves_plate', iconFallback: 'icon_gear_greaves_iron', set: 'goldenGuard', classes: null, main: { def: 8, hp: 12 }, sell: 18 },
+  ringSun: { id: 'ringSun', slot: 'ring', icon: 'icon_gear_ring_sun', iconFallback: 'icon_gear_ring_ruby', set: 'goldenGuard', classes: null, main: { atk: 1.2, hp: 14 }, sell: 30 },
+
+  // Stage and boss pieces (no set): drop in one stage only
+  swordSlime: { id: 'swordSlime', slot: 'rightHand', icon: 'icon_gear_sword_slime', classes: ['warrior'], main: { atk: 3.6, hp: 10 }, sell: 16 },
+  staffSlime: { id: 'staffSlime', slot: 'rightHand', icon: 'icon_gear_staff_slime', classes: ['mage'], twoHanded: true, main: { atk: 6, cdr: 0.02 }, sell: 18 },
   crownSlime: { id: 'crownSlime', slot: 'head', icon: 'icon_gear_crown_slime', iconFallback: 'icon_gear_helm_caravan', classes: null, main: { hp: 30, def: 4, atk: 1 }, sell: 70 },
-  veilQueen: { id: 'veilQueen', slot: 'head', icon: 'icon_gear_veil_queen', iconFallback: 'icon_gear_hat_cloth', classes: null, main: { hp: 28, cdr: 0.05, def: 3 }, sell: 70 },
-  bootsAlpha: { id: 'bootsAlpha', slot: 'feet', icon: 'icon_gear_boots_alpha', iconFallback: 'icon_gear_boots_iron', classes: null, main: { speed: 10, crit: 0.02, hp: 10 }, sell: 70 },
+  cloakWagon: { id: 'cloakWagon', slot: 'body', icon: 'icon_gear_cloak_wagon', classes: null, main: { hp: 16, def: 3, speed: 2 }, sell: 14 },
+  hatChief: { id: 'hatChief', slot: 'head', icon: 'icon_gear_hat_chief', classes: null, main: { hp: 12, atk: 1.2, crit: 0.01 }, sell: 14 },
+  clubChief: { id: 'clubChief', slot: 'rightHand', icon: 'icon_gear_club_chief', classes: ['warrior'], twoHanded: true, main: { atk: 6.2, hp: 8 }, sell: 18 },
   coatChief: { id: 'coatChief', slot: 'body', icon: 'icon_gear_coat_chief', iconFallback: 'icon_gear_armor_iron', classes: null, main: { hp: 34, def: 8, atk: 1 }, sell: 70 },
 
-  // Warrior rares (rare to legendary, each drops from the stages listed in docs/06 "ของแรร์ทุกคลาส").
-  swordKnight: { id: 'swordKnight', slot: 'rightHand', icon: 'icon_gear_sword_knight', iconFallback: 'icon_gear_sword_iron', classes: ['warrior'], main: { atk: 4 }, sell: 16 },
-  shieldTower: { id: 'shieldTower', slot: 'leftHand', icon: 'icon_gear_shield_tower', iconFallback: 'icon_gear_shield_wood', classes: ['warrior'], main: { def: 13, hp: 10 }, sell: 18 },
-  helmHorned: { id: 'helmHorned', slot: 'head', icon: 'icon_gear_helm_horned', iconFallback: 'icon_gear_helm_iron', classes: ['warrior'], main: { hp: 22, def: 4 }, sell: 16 },
-  greavesPlate: { id: 'greavesPlate', slot: 'legs', icon: 'icon_gear_greaves_plate', iconFallback: 'icon_gear_greaves_iron', classes: ['warrior'], main: { def: 8, hp: 12 }, sell: 18 },
-  armorPlate: { id: 'armorPlate', slot: 'body', icon: 'icon_gear_armor_plate', iconFallback: 'icon_gear_armor_iron', classes: ['warrior'], main: { hp: 32, def: 10 }, sell: 30 },
-  axeBattle: { id: 'axeBattle', slot: 'rightHand', icon: 'icon_gear_axe_battle', iconFallback: 'icon_gear_greatsword_iron', classes: ['warrior'], twoHanded: true, main: { atk: 7 }, sell: 28 },
-  greatswordSun: { id: 'greatswordSun', slot: 'rightHand', icon: 'icon_gear_greatsword_sun', iconFallback: 'icon_gear_greatsword_iron', classes: ['warrior'], twoHanded: true, main: { atk: 8.6, crit: 0.02 }, sell: 70 },
+  // ================================================================ Mushroom Forest (tier 2)
 
-  // Mage rares.
-  wandCrystal: { id: 'wandCrystal', slot: 'rightHand', icon: 'icon_gear_wand_crystal', iconFallback: 'icon_gear_wand_oak', classes: ['mage'], main: { atk: 3.8, cdr: 0.02 }, sell: 16 },
-  tomeArcane: { id: 'tomeArcane', slot: 'leftHand', icon: 'icon_gear_tome_arcane', iconFallback: 'icon_gear_spellbook', classes: ['mage'], main: { cdr: 0.07, hp: 6 }, sell: 18 },
-  hatWizard: { id: 'hatWizard', slot: 'head', icon: 'icon_gear_hat_wizard', iconFallback: 'icon_gear_hat_cloth', classes: ['mage'], main: { hp: 14, cdr: 0.04 }, sell: 16 },
-  pantsSilk: { id: 'pantsSilk', slot: 'legs', icon: 'icon_gear_pants_silk', iconFallback: 'icon_gear_pants_cloth', classes: ['mage'], main: { def: 3, hp: 10, cdr: 0.02 }, sell: 16 },
-  robeArcane: { id: 'robeArcane', slot: 'body', icon: 'icon_gear_robe_arcane', iconFallback: 'icon_gear_robe_cloth', classes: ['mage'], main: { hp: 24, def: 4, cdr: 0.03 }, sell: 30 },
-  staffArcane: { id: 'staffArcane', slot: 'rightHand', icon: 'icon_gear_staff_arcane', iconFallback: 'icon_gear_staff_oak', classes: ['mage'], twoHanded: true, main: { atk: 7, cdr: 0.03 }, sell: 28 },
-  staffStar: { id: 'staffStar', slot: 'rightHand', icon: 'icon_gear_staff_star', iconFallback: 'icon_gear_staff_oak', classes: ['mage'], twoHanded: true, main: { atk: 8.4, cdr: 0.05 }, sell: 70 },
+  // Wolfhide Set: plain, warrior
+  swordFang: { id: 'swordFang', slot: 'rightHand', icon: 'icon_gear_sword_fang', iconFallback: 'icon_gear_sword_iron', set: 'wolfHide', classes: ['warrior'], main: { atk: 3.2 }, sell: 10 },
+  shieldHide: { id: 'shieldHide', slot: 'leftHand', icon: 'icon_gear_shield_hide', iconFallback: 'icon_gear_shield_wood', set: 'wolfHide', classes: ['warrior'], main: { def: 9, hp: 4 }, sell: 10 },
+  helmHide: { id: 'helmHide', slot: 'head', icon: 'icon_gear_helm_hide', iconFallback: 'icon_gear_helm_iron', set: 'wolfHide', classes: ['warrior'], main: { hp: 17, def: 2 }, sell: 8 },
+  armorHide: { id: 'armorHide', slot: 'body', icon: 'icon_gear_armor_hide', iconFallback: 'icon_gear_armor_iron', set: 'wolfHide', classes: ['warrior'], main: { hp: 23, def: 6 }, sell: 12 },
+  bootsHide: { id: 'bootsHide', slot: 'feet', icon: 'icon_gear_boots_hide', iconFallback: 'icon_gear_boots_iron', set: 'wolfHide', classes: ['warrior'], main: { speed: 4, def: 2 }, sell: 8 },
 
-  // Archer rares (class not playable yet).
-  bowLong: { id: 'bowLong', slot: 'rightHand', icon: 'icon_gear_bow_long', iconFallback: 'icon_gear_staff_oak', classes: ['archer'], twoHanded: true, main: { atk: 6.3 }, sell: 20 },
-  quiverHunter: { id: 'quiverHunter', slot: 'leftHand', icon: 'icon_gear_quiver_hunter', iconFallback: 'icon_gear_shield_wood', classes: ['archer'], main: { crit: 0.05, speed: 3 }, sell: 18 },
-  hatFeather: { id: 'hatFeather', slot: 'head', icon: 'icon_gear_hat_feather', iconFallback: 'icon_gear_headband_leather', classes: ['archer'], main: { hp: 12, crit: 0.02, speed: 2 }, sell: 16 },
-  pantsRanger: { id: 'pantsRanger', slot: 'legs', icon: 'icon_gear_pants_ranger', iconFallback: 'icon_gear_pants_cloth', classes: ['archer'], main: { def: 4, hp: 8, speed: 3 }, sell: 16 },
-  vestRanger: { id: 'vestRanger', slot: 'body', icon: 'icon_gear_vest_ranger', iconFallback: 'icon_gear_tunic_leather', classes: ['archer'], main: { hp: 20, def: 4, speed: 3 }, sell: 30 },
-  bowHunter: { id: 'bowHunter', slot: 'rightHand', icon: 'icon_gear_bow_hunter', iconFallback: 'icon_gear_staff_oak', classes: ['archer'], twoHanded: true, main: { atk: 6.8, crit: 0.02 }, sell: 28 },
-  bowFeather: { id: 'bowFeather', slot: 'rightHand', icon: 'icon_gear_bow_feather', iconFallback: 'icon_gear_staff_oak', classes: ['archer'], twoHanded: true, main: { atk: 8.4, crit: 0.04, speed: 3 }, sell: 70 },
+  // Alpha Warden Set: special, warrior
+  swordAlpha: { id: 'swordAlpha', slot: 'rightHand', icon: 'icon_gear_sword_alpha', iconFallback: 'icon_gear_sword_iron', set: 'alphaWarden', classes: ['warrior'], main: { atk: 4.2, hp: 8 }, sell: 18 },
+  shieldAlpha: { id: 'shieldAlpha', slot: 'leftHand', icon: 'icon_gear_shield_alpha', iconFallback: 'icon_gear_shield_wood', set: 'alphaWarden', classes: ['warrior'], main: { def: 13, hp: 12 }, sell: 20 },
+  helmHorned: { id: 'helmHorned', slot: 'head', icon: 'icon_gear_helm_horned', iconFallback: 'icon_gear_helm_iron', set: 'alphaWarden', classes: ['warrior'], main: { hp: 22, def: 4 }, sell: 16 },
+  armorPlate: { id: 'armorPlate', slot: 'body', icon: 'icon_gear_armor_plate', iconFallback: 'icon_gear_armor_iron', set: 'alphaWarden', classes: ['warrior'], main: { hp: 32, def: 10 }, sell: 30 },
+  bootsWarden: { id: 'bootsWarden', slot: 'feet', icon: 'icon_gear_boots_warden', iconFallback: 'icon_gear_boots_iron', set: 'alphaWarden', classes: ['warrior'], main: { speed: 5, def: 4, hp: 8 }, sell: 18 },
+  axeBattle: { id: 'axeBattle', slot: 'rightHand', icon: 'icon_gear_axe_battle', iconFallback: 'icon_gear_greatsword_iron', set: 'alphaWarden', classes: ['warrior'], twoHanded: true, main: { atk: 7 }, sell: 28 },
 
-  // Assassin rares (class not playable yet).
-  daggerSteel: { id: 'daggerSteel', slot: 'rightHand', icon: 'icon_gear_dagger_steel', iconFallback: 'icon_gear_dagger_bandit', classes: ['assassin'], main: { atk: 3.2, crit: 0.03 }, sell: 16 },
-  knifeThrowing: { id: 'knifeThrowing', slot: 'leftHand', icon: 'icon_gear_knife_throwing', iconFallback: 'icon_gear_dagger_bandit', classes: ['assassin'], main: { atk: 1.4, crit: 0.03 }, sell: 18 },
-  hoodShadow: { id: 'hoodShadow', slot: 'head', icon: 'icon_gear_hood_shadow', iconFallback: 'icon_gear_headband_leather', classes: ['assassin'], main: { hp: 12, crit: 0.03, speed: 2 }, sell: 16 },
-  bootsSoft: { id: 'bootsSoft', slot: 'feet', icon: 'icon_gear_boots_soft', iconFallback: 'icon_gear_boots_leather', classes: ['assassin'], main: { speed: 8, crit: 0.02 }, sell: 16 },
-  vestShadow: { id: 'vestShadow', slot: 'body', icon: 'icon_gear_vest_shadow', iconFallback: 'icon_gear_tunic_leather', classes: ['assassin'], main: { hp: 18, def: 3, speed: 4, crit: 0.02 }, sell: 30 },
-  daggerTwin: { id: 'daggerTwin', slot: 'rightHand', icon: 'icon_gear_dagger_twin', iconFallback: 'icon_gear_dagger_bandit', classes: ['assassin'], main: { atk: 4.2, crit: 0.04, speed: 2 }, sell: 28 },
-  daggerShadow: { id: 'daggerShadow', slot: 'rightHand', icon: 'icon_gear_dagger_shadow', iconFallback: 'icon_gear_dagger_bandit', classes: ['assassin'], main: { atk: 5, crit: 0.06, speed: 4 }, sell: 70 },
+  // Glowcap Set: plain, mage
+  wandTwig: { id: 'wandTwig', slot: 'rightHand', icon: 'icon_gear_wand_twig', iconFallback: 'icon_gear_wand_oak', set: 'glowcap', classes: ['mage'], main: { atk: 3, cdr: 0.01 }, sell: 9 },
+  spellbookMoss: { id: 'spellbookMoss', slot: 'leftHand', icon: 'icon_gear_spellbook_moss', iconFallback: 'icon_gear_spellbook', set: 'glowcap', classes: ['mage'], main: { cdr: 0.045 }, sell: 9 },
+  capMushroom: { id: 'capMushroom', slot: 'head', icon: 'icon_gear_cap_mushroom', iconFallback: 'icon_gear_hat_cloth', set: 'glowcap', classes: ['mage'], main: { hp: 18, def: 3 }, sell: 14 },
+  robeMoss: { id: 'robeMoss', slot: 'body', icon: 'icon_gear_robe_moss', iconFallback: 'icon_gear_robe_cloth', set: 'glowcap', classes: ['mage'], main: { hp: 16, def: 2 }, sell: 10 },
+  bootsMoss: { id: 'bootsMoss', slot: 'feet', icon: 'icon_gear_boots_moss', iconFallback: 'icon_gear_boots_leather', set: 'glowcap', classes: ['mage'], main: { speed: 3, hp: 6 }, sell: 5 },
 
-  // Cleric rares (class not playable yet).
-  maceIron: { id: 'maceIron', slot: 'rightHand', icon: 'icon_gear_mace_iron', iconFallback: 'icon_gear_sword_iron', classes: ['cleric'], main: { atk: 3.6, hp: 6 }, sell: 16 },
-  shieldHoly: { id: 'shieldHoly', slot: 'leftHand', icon: 'icon_gear_shield_holy', iconFallback: 'icon_gear_shield_wood', classes: ['cleric'], main: { def: 11, hp: 14 }, sell: 18 },
-  hoodSun: { id: 'hoodSun', slot: 'head', icon: 'icon_gear_hood_sun', iconFallback: 'icon_gear_hat_cloth', classes: ['cleric'], main: { hp: 18, def: 2, cdr: 0.02 }, sell: 16 },
-  pantsBlessed: { id: 'pantsBlessed', slot: 'legs', icon: 'icon_gear_pants_blessed', iconFallback: 'icon_gear_pants_cloth', classes: ['cleric'], main: { hp: 14, def: 4 }, sell: 16 },
-  robeHoly: { id: 'robeHoly', slot: 'body', icon: 'icon_gear_robe_holy', iconFallback: 'icon_gear_robe_cloth', classes: ['cleric'], main: { hp: 28, def: 5, cdr: 0.02 }, sell: 30 },
-  hammerHoly: { id: 'hammerHoly', slot: 'rightHand', icon: 'icon_gear_hammer_holy', iconFallback: 'icon_gear_greatsword_iron', classes: ['cleric'], twoHanded: true, main: { atk: 6.6, hp: 12 }, sell: 28 },
-  hammerSun: { id: 'hammerSun', slot: 'rightHand', icon: 'icon_gear_hammer_sun', iconFallback: 'icon_gear_greatsword_iron', classes: ['cleric'], twoHanded: true, main: { atk: 8, hp: 20, cdr: 0.03 }, sell: 70 },
+  // Spore Court Set: special, mage
+  wandSpore: { id: 'wandSpore', slot: 'rightHand', icon: 'icon_gear_wand_spore', iconFallback: 'icon_gear_wand_oak', set: 'sporeCourt', classes: ['mage'], main: { atk: 3.8, cdr: 0.025 }, sell: 18 },
+  tomeSpore: { id: 'tomeSpore', slot: 'leftHand', icon: 'icon_gear_tome_spore', iconFallback: 'icon_gear_spellbook', set: 'sporeCourt', classes: ['mage'], main: { cdr: 0.07, hp: 8 }, sell: 20 },
+  hatSpore: { id: 'hatSpore', slot: 'head', icon: 'icon_gear_hat_spore', iconFallback: 'icon_gear_hat_cloth', set: 'sporeCourt', classes: ['mage'], main: { hp: 15, cdr: 0.04, magnet: 0.05 }, sell: 18 },
+  cloakSpore: { id: 'cloakSpore', slot: 'body', icon: 'icon_gear_cloak_spore', iconFallback: 'icon_gear_tunic_leather', set: 'sporeCourt', classes: ['mage'], main: { hp: 22, def: 4, magnet: 0.1 }, sell: 30 },
+  bootsWind: { id: 'bootsWind', slot: 'feet', icon: 'icon_gear_boots_wind', iconFallback: 'icon_gear_boots_leather', set: 'sporeCourt', classes: ['mage'], main: { speed: 8, cdr: 0.02 }, sell: 30 },
+  staffArcane: { id: 'staffArcane', slot: 'rightHand', icon: 'icon_gear_staff_arcane', iconFallback: 'icon_gear_staff_oak', set: 'sporeCourt', classes: ['mage'], twoHanded: true, main: { atk: 7, cdr: 0.03 }, sell: 28 },
+
+  // Moss Tracker Set: plain, archer
+  bowMoss: { id: 'bowMoss', slot: 'rightHand', icon: 'icon_gear_bow_moss', iconFallback: 'icon_gear_staff_oak', set: 'mossTracker', classes: ['archer'], main: { atk: 3, crit: 0.01 }, sell: 9 },
+  quiverMoss: { id: 'quiverMoss', slot: 'leftHand', icon: 'icon_gear_quiver_moss', iconFallback: 'icon_gear_shield_wood', set: 'mossTracker', classes: ['archer'], main: { crit: 0.03, speed: 2 }, sell: 8 },
+  hoodMoss: { id: 'hoodMoss', slot: 'head', icon: 'icon_gear_hood_moss', iconFallback: 'icon_gear_headband_leather', set: 'mossTracker', classes: ['archer'], main: { hp: 12, speed: 2 }, sell: 6 },
+  cloakForest: { id: 'cloakForest', slot: 'body', icon: 'icon_gear_cloak_forest', iconFallback: 'icon_gear_tunic_leather', set: 'mossTracker', classes: ['archer'], main: { hp: 18, def: 3, speed: 4 }, sell: 16 },
+  bootsTracker: { id: 'bootsTracker', slot: 'feet', icon: 'icon_gear_boots_tracker', iconFallback: 'icon_gear_boots_leather', set: 'mossTracker', classes: ['archer'], main: { speed: 5 }, sell: 6 },
+
+  // Moonbow Ranger Set: special, archer
+  bowMoon: { id: 'bowMoon', slot: 'rightHand', icon: 'icon_gear_bow_moon', iconFallback: 'icon_gear_staff_oak', set: 'moonbow', classes: ['archer'], main: { atk: 4.2, crit: 0.02 }, sell: 18 },
+  quiverMoon: { id: 'quiverMoon', slot: 'leftHand', icon: 'icon_gear_quiver_moon', iconFallback: 'icon_gear_shield_wood', set: 'moonbow', classes: ['archer'], main: { crit: 0.05, speed: 3 }, sell: 20 },
+  hatMoon: { id: 'hatMoon', slot: 'head', icon: 'icon_gear_hat_moon', iconFallback: 'icon_gear_headband_leather', set: 'moonbow', classes: ['archer'], main: { hp: 14, crit: 0.025, speed: 2 }, sell: 18 },
+  vestMoon: { id: 'vestMoon', slot: 'body', icon: 'icon_gear_vest_moon', iconFallback: 'icon_gear_tunic_leather', set: 'moonbow', classes: ['archer'], main: { hp: 21, def: 4, speed: 3 }, sell: 30 },
+  bootsSwift: { id: 'bootsSwift', slot: 'feet', icon: 'icon_gear_boots_swift', iconFallback: 'icon_gear_boots_leather', set: 'moonbow', classes: ['archer'], main: { speed: 9 }, sell: 16 },
+  bowLong: { id: 'bowLong', slot: 'rightHand', icon: 'icon_gear_bow_long', iconFallback: 'icon_gear_staff_oak', set: 'moonbow', classes: ['archer'], twoHanded: true, main: { atk: 6.3 }, sell: 20 },
+
+  // Batwing Rogue Set: plain, assassin
+  daggerBat: { id: 'daggerBat', slot: 'rightHand', icon: 'icon_gear_dagger_bat', iconFallback: 'icon_gear_dagger_bandit', set: 'batWing', classes: ['assassin'], main: { atk: 2.8, crit: 0.02 }, sell: 9 },
+  knifeBat: { id: 'knifeBat', slot: 'leftHand', icon: 'icon_gear_knife_bat', iconFallback: 'icon_gear_dagger_bandit', set: 'batWing', classes: ['assassin'], main: { atk: 1.2, crit: 0.02 }, sell: 9 },
+  hoodBat: { id: 'hoodBat', slot: 'head', icon: 'icon_gear_hood_bat', iconFallback: 'icon_gear_headband_leather', set: 'batWing', classes: ['assassin'], main: { hp: 11, speed: 2, crit: 0.01 }, sell: 6 },
+  vestBat: { id: 'vestBat', slot: 'body', icon: 'icon_gear_vest_bat', iconFallback: 'icon_gear_tunic_leather', set: 'batWing', classes: ['assassin'], main: { hp: 16, def: 3, speed: 2 }, sell: 8 },
+  bootsBat: { id: 'bootsBat', slot: 'feet', icon: 'icon_gear_boots_bat', iconFallback: 'icon_gear_boots_leather', set: 'batWing', classes: ['assassin'], main: { speed: 5 }, sell: 6 },
+
+  // Shadow Fang Set: special, assassin
+  daggerFang: { id: 'daggerFang', slot: 'rightHand', icon: 'icon_gear_dagger_fang', iconFallback: 'icon_gear_dagger_bandit', set: 'shadowFang', classes: ['assassin'], main: { atk: 3.6, crit: 0.03 }, sell: 18 },
+  knifeShadow: { id: 'knifeShadow', slot: 'leftHand', icon: 'icon_gear_knife_shadow', iconFallback: 'icon_gear_dagger_bandit', set: 'shadowFang', classes: ['assassin'], main: { atk: 1.5, crit: 0.03 }, sell: 20 },
+  hoodShadow: { id: 'hoodShadow', slot: 'head', icon: 'icon_gear_hood_shadow', iconFallback: 'icon_gear_headband_leather', set: 'shadowFang', classes: ['assassin'], main: { hp: 12, crit: 0.03, speed: 2 }, sell: 16 },
+  vestShadow: { id: 'vestShadow', slot: 'body', icon: 'icon_gear_vest_shadow', iconFallback: 'icon_gear_tunic_leather', set: 'shadowFang', classes: ['assassin'], main: { hp: 18, def: 3, speed: 4, crit: 0.02 }, sell: 30 },
+  bootsSoft: { id: 'bootsSoft', slot: 'feet', icon: 'icon_gear_boots_soft', iconFallback: 'icon_gear_boots_leather', set: 'shadowFang', classes: ['assassin'], main: { speed: 8, crit: 0.02 }, sell: 16 },
+  daggerTwin: { id: 'daggerTwin', slot: 'rightHand', icon: 'icon_gear_dagger_twin', iconFallback: 'icon_gear_dagger_bandit', set: 'shadowFang', classes: ['assassin'], twoHanded: true, main: { atk: 6.3, crit: 0.04, speed: 2 }, sell: 28 },
+
+  // Moss Healer Set: plain, cleric
+  maceMoss: { id: 'maceMoss', slot: 'rightHand', icon: 'icon_gear_mace_moss', iconFallback: 'icon_gear_sword_iron', set: 'mossHealer', classes: ['cleric'], main: { atk: 3, hp: 5 }, sell: 9 },
+  bucklerMoss: { id: 'bucklerMoss', slot: 'leftHand', icon: 'icon_gear_buckler_moss', iconFallback: 'icon_gear_shield_wood', set: 'mossHealer', classes: ['cleric'], main: { def: 6, hp: 9 }, sell: 9 },
+  hoodHealer: { id: 'hoodHealer', slot: 'head', icon: 'icon_gear_hood_healer', iconFallback: 'icon_gear_hat_cloth', set: 'mossHealer', classes: ['cleric'], main: { hp: 13, def: 1, cdr: 0.01 }, sell: 6 },
+  robeHealer: { id: 'robeHealer', slot: 'body', icon: 'icon_gear_robe_healer', iconFallback: 'icon_gear_robe_cloth', set: 'mossHealer', classes: ['cleric'], main: { hp: 21, def: 3 }, sell: 10 },
+  bootsHealer: { id: 'bootsHealer', slot: 'feet', icon: 'icon_gear_boots_healer', iconFallback: 'icon_gear_boots_leather', set: 'mossHealer', classes: ['cleric'], main: { speed: 3, hp: 8 }, sell: 5 },
+
+  // Glowlight Saint Set: special, cleric
+  maceGlow: { id: 'maceGlow', slot: 'rightHand', icon: 'icon_gear_mace_glow', iconFallback: 'icon_gear_sword_iron', set: 'glowSaint', classes: ['cleric'], main: { atk: 3.8, hp: 7 }, sell: 18 },
+  shieldGlow: { id: 'shieldGlow', slot: 'leftHand', icon: 'icon_gear_shield_glow', iconFallback: 'icon_gear_shield_wood', set: 'glowSaint', classes: ['cleric'], main: { def: 11, hp: 15 }, sell: 20 },
+  circletSilver: { id: 'circletSilver', slot: 'head', icon: 'icon_gear_circlet_silver', iconFallback: 'icon_gear_headband_leather', set: 'glowSaint', classes: ['cleric'], main: { hp: 16, cdr: 0.03 }, sell: 28 },
+  robeGlow: { id: 'robeGlow', slot: 'body', icon: 'icon_gear_robe_glow', iconFallback: 'icon_gear_robe_cloth', set: 'glowSaint', classes: ['cleric'], main: { hp: 28, def: 5, cdr: 0.02 }, sell: 30 },
+  bootsGlow: { id: 'bootsGlow', slot: 'feet', icon: 'icon_gear_boots_glow', iconFallback: 'icon_gear_boots_leather', set: 'glowSaint', classes: ['cleric'], main: { speed: 5, hp: 12, def: 2 }, sell: 18 },
+  hammerHoly: { id: 'hammerHoly', slot: 'rightHand', icon: 'icon_gear_hammer_holy', iconFallback: 'icon_gear_greatsword_iron', set: 'glowSaint', classes: ['cleric'], twoHanded: true, main: { atk: 6.6, hp: 12 }, sell: 28 },
+
+  // Moss Trail Set: plain, any class
+  greavesMoss: { id: 'greavesMoss', slot: 'legs', icon: 'icon_gear_greaves_moss', iconFallback: 'icon_gear_greaves_iron', set: 'mossTrail', classes: null, main: { def: 6, hp: 12 }, sell: 16 },
+  ringSapphire: { id: 'ringSapphire', slot: 'ring', icon: 'icon_gear_ring_sapphire', set: 'mossTrail', classes: null, main: { magnet: 0.15 }, sell: 12 },
+
+  // Forest Runner Set: plain, any class
+  pantsRanger: { id: 'pantsRanger', slot: 'legs', icon: 'icon_gear_pants_ranger', iconFallback: 'icon_gear_pants_cloth', set: 'forestRunner', classes: null, main: { def: 4, hp: 8, speed: 3 }, sell: 16 },
+  ringBat: { id: 'ringBat', slot: 'ring', icon: 'icon_gear_ring_bat', iconFallback: 'icon_gear_ring_ruby', set: 'forestRunner', classes: null, main: { crit: 0.02, speed: 3 }, sell: 12 },
+
+  // Moonlit Path Set: special, any class
+  pantsSilk: { id: 'pantsSilk', slot: 'legs', icon: 'icon_gear_pants_silk', iconFallback: 'icon_gear_pants_cloth', set: 'moonlitPath', classes: null, main: { def: 3, hp: 10, cdr: 0.02 }, sell: 16 },
+  ringMoon: { id: 'ringMoon', slot: 'ring', icon: 'icon_gear_ring_moon', iconFallback: 'icon_gear_ring_sapphire', set: 'moonlitPath', classes: null, main: { cdr: 0.035, speed: 2 }, sell: 30 },
+
+  // Spore Bloom Set: special, any class
+  pantsBlessed: { id: 'pantsBlessed', slot: 'legs', icon: 'icon_gear_pants_blessed', iconFallback: 'icon_gear_pants_cloth', set: 'sporeBloom', classes: null, main: { hp: 14, def: 4 }, sell: 16 },
+  ringSpore: { id: 'ringSpore', slot: 'ring', icon: 'icon_gear_ring_spore', iconFallback: 'icon_gear_ring_sapphire', set: 'sporeBloom', classes: null, main: { hp: 16, magnet: 0.2, cdr: 0.02 }, sell: 30 },
+
+  // Alpha's Pack Set: special, any class
+  pantsWolf: { id: 'pantsWolf', slot: 'legs', icon: 'icon_gear_pants_wolf', iconFallback: 'icon_gear_pants_cloth', set: 'alphaPack', classes: null, main: { def: 5, hp: 10, speed: 2 }, sell: 16 },
+  ringWolf: { id: 'ringWolf', slot: 'ring', icon: 'icon_gear_ring_wolf', set: 'alphaPack', classes: null, main: { crit: 0.025, speed: 3 }, sell: 16 },
+
+  // Stage and boss pieces (no set): drop in one stage only
+  veilQueen: { id: 'veilQueen', slot: 'head', icon: 'icon_gear_veil_queen', iconFallback: 'icon_gear_hat_cloth', classes: null, main: { hp: 28, cdr: 0.05, def: 3 }, sell: 70 },
+  bootsAlpha: { id: 'bootsAlpha', slot: 'feet', icon: 'icon_gear_boots_alpha', iconFallback: 'icon_gear_boots_iron', classes: null, main: { speed: 10, crit: 0.02, hp: 10 }, sell: 70 },
 };
 
 export const GEAR_IDS = Object.keys(GEAR) as GearBaseId[];
