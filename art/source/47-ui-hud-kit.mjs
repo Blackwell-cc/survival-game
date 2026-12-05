@@ -55,6 +55,15 @@ function hudPlate(){const p=panel(48,24,{ornament:false});for(const[x,y]of[[42,5
 function fill(base,hi,shade){const p=new Pixels(8,6,base);p.rect(0,0,8,1,hi);p.rect(0,5,8,1,shade);return p;}
 function track(){const p=new Pixels(32,8);p.round(0,C.ink,3);p.round(1,C.shade,2);p.round(2,C.inset,1);p.rect(4,1,24,1,C.gold);p.rect(4,2,24,1,C.ink);return p;}
 function skillbar(){const p=panel(64,32,{ornament:false});p.rect(5,5,54,22,C.woodDark);p.rect(6,6,52,20,C.dark);for(const x of[5,58]){p.rect(x,7,1,18,C.gold);rivet(p,x,8);rivet(p,x,23);}return p;}
+function menu(state=0){const p=panel(32,32,{ornament:false,pressed:state===2,face:state===1?'#3d3452':state===2?C.inset:C.dark});if(state===1)for(let i=0;i<p.rgba.length;i+=4){if(!p.rgba[i+3])continue;const hex='#'+Buffer.from(p.rgba.subarray(i,i+3)).toString('hex');const next=({[C.brass]:C.shade,[C.shade]:C.gold,[C.gold]:C.hi,[C.hi]:C.cream})[hex];if(next)p.rgba.set(rgba(next),i);}gem(p,5,5);gem(p,26,5);return p;}
+function minimap(){const p=new Pixels(64,64);p.ellipse(32,33,30,30,C.ink);p.ellipse(32,33,29,29,C.brass);p.ellipse(32,33,28,28,C.gold);for(let y=4;y<63;y++)for(let x=3;x<62;x++){const r=(x-32)**2+(y-33)**2;if(r>=27**2&&r<=28**2)p.put(x,y,x+y<65?C.hi:C.shade);}p.ellipse(32,33,26,26,C.ink);p.ellipse(32,33,25,25,null);for(const[x,y]of[[21,7],[43,7],[57,22],[57,44],[43,59],[21,59],[7,44],[7,22]])rivet(p,x,y);for(let y=0;y<=10;y++)for(let x=27;x<=37;x++)if(Math.abs(x-32)+Math.abs(y-5)<=3||x===32||y===5){p.put(x,y,C.ink);if(Math.abs(x-32)+Math.abs(y-5)<=2||(x===32&&y>0&&y<10)||(y===5&&x>27&&x<37))p.put(x,y,x+y<37?C.hi:C.gold);}return p;}
+function pill(){const p=new Pixels(32,12);p.round(0,C.ink,5);p.round(1,C.brass,4);p.round(2,C.gold,3);p.round(3,C.ink,2);p.round(4,C.inset,1);p.rect(6,1,20,1,C.hi);return p;}
+function chat(){const p=new Pixels(32,32);p.round(0,C.ink,2);p.round(1,C.shade,1);p.round(2,C.ink,0);p.round(3,C.inset,0);for(const[ox,oy,sx,sy]of[[0,0,1,1],[31,0,-1,1],[0,31,1,-1],[31,31,-1,-1]])for(let i=2;i<=6;i++){p.put(ox+sx*i,oy+sy*2,C.gold);p.put(ox+sx*2,oy+sy*i,C.gold);}return p;}
+function header(){const p=new Pixels(96,24);p.rect(11,2,74,20,C.ink);p.rect(12,3,72,18,C.brass);p.rect(12,3,72,1,C.hi);p.rect(13,4,70,16,C.gold);p.rect(14,5,68,14,C.woodDark);p.rect(15,6,66,12,C.wood);p.rect(15,6,66,1,C.woodHi);for(const side of[0,1]){const X=x=>side?95-x:x;for(let y=4;y<=19;y++)for(let x=3;x<=14;x++){const dx=Math.abs(x-8),dy=Math.abs(y-11);if(dx+Math.max(0,dy-4)<8)p.put(X(x),y,C.ink);}for(let y=5;y<=18;y++)for(let x=5;x<=12;x++)p.put(X(x),y,y===5?C.hi:y===18?C.brass:C.gold);for(let y=7;y<=16;y++)for(let x=7;x<=11;x++)p.put(X(x),y,C.wood);for(const[x,y]of[[8,8],[9,8],[10,9],[10,10],[9,11],[8,11]])p.put(X(x),y,C.woodDark);rivet(p,side?78:17,7);rivet(p,side?78:17,16);}return p;}
+function roundButton(){const p=new Pixels(24,24);p.ellipse(11.5,11.5,11.5,11.5,C.ink);p.ellipse(11.5,11.5,10.5,10.5,C.brass);p.ellipse(11.5,11.5,9.5,9.5,C.gold);p.ellipse(11.5,11.5,8.5,8.5,C.ink);p.ellipse(11.5,11.5,7.5,7.5,C.dark);for(const[x,y]of[[6,3],[4,5],[3,7],[9,2]])p.put(x,y,C.hi);return p;}
+function toggle(on){const p=new Pixels(24,12);p.round(0,C.ink,5);p.round(1,on?C.greenDark:C.deep,4);p.round(2,on?C.green:C.face,3);const cx=on?18:5;p.ellipse(cx,5.5,5,5,C.ink);p.ellipse(cx,5,4,4,C.brass);p.ellipse(cx,4.5,3,3,C.gold);p.put(cx-1,3,C.hi);p.put(cx,3,C.hi);return p;}
+function slider(){const p=track();p.rect(4,3,24,2,C.ink);p.rect(4,5,24,1,C.deep);return p;}
+function knob(){const p=new Pixels(12,14);for(let y=0;y<14;y++)for(let x=0;x<12;x++){if(Math.abs(x-5.5)/5.5+Math.abs(y-6.5)/6.5<=1){p.put(x,y,C.ink);if(Math.abs(x-5.5)/4.2+Math.abs(y-6.5)/5.2<=1)p.put(x,y,x+y<12?C.hi:C.shade);if(Math.abs(x-5.5)/2.7+Math.abs(y-6.5)/3.7<=1)p.put(x,y,C.gold);}}return p;}
 
 const items=[
   {key:'ui_hud_portrait',scale:16,p:portrait(),slice:null,note:'Transparent 28px clear face inside 30px dark inner ring; separate empty level socket.'},
@@ -65,6 +74,18 @@ const items=[
   {key:'ui_bar_fill_mp',scale:32,p:fill(C.blue,C.blueHi,C.blueDark),horizontalFill:true},
   {key:'ui_bar_track',scale:24,p:track(),slice:{left:4,right:4,top:0,bottom:0}},
   {key:'ui_skillbar',scale:12,p:skillbar(),slice:10},
+  {key:'ui_menu_btn',scale:24,p:menu(),slice:8},
+  {key:'ui_menu_btn_hover',scale:24,p:menu(1),slice:8},
+  {key:'ui_menu_btn_pressed',scale:24,p:menu(2),slice:8},
+  {key:'ui_minimap_frame',scale:12,p:minimap(),slice:null,note:'Transparent inner map circle; eight rivets and abstract compass star, no lettering.'},
+  {key:'ui_pill',scale:24,p:pill(),slice:{left:6,right:6,top:0,bottom:0}},
+  {key:'ui_chat_panel',scale:24,p:chat(),slice:8},
+  {key:'ui_window_header',scale:8,p:header(),slice:{left:24,right:24,top:0,bottom:0}},
+  {key:'ui_round_btn',scale:32,p:roundButton(),slice:null},
+  {key:'ui_toggle_off',scale:32,p:toggle(false),slice:null},
+  {key:'ui_toggle_on',scale:32,p:toggle(true),slice:null},
+  {key:'ui_slider_track',scale:24,p:slider(),slice:{left:4,right:4,top:0,bottom:0}},
+  {key:'ui_slider_knob',scale:32,p:knob(),slice:null},
 ];
 
 const crcTable=Uint32Array.from({length:256},(_,n)=>{let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0;});
