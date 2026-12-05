@@ -1,5 +1,6 @@
 import type { Appearance } from '../data/appearance';
 import type { ClassId } from '../data/classes';
+import { NO_GEAR_LOOK, type GearLook } from '../data/gearLooks';
 import { heroSheets, sheetInfo } from '../render/heroTextures';
 
 const FRAME = 64;
@@ -90,9 +91,10 @@ export class HeroPreview {
     this.canvas.style.height = `${this.canvas.height * scale}px`;
   }
 
-  show(classId: ClassId, look: Appearance): void {
+  /** Shows a character with its looks and worn gear (a new character has none: the class's own gear). */
+  show(classId: ClassId, look: Appearance, gear: GearLook = NO_GEAR_LOOK): void {
     this.classId = classId;
-    this.sheets = heroSheets(classId, look);
+    this.sheets = heroSheets(classId, look, gear);
     this.draw();
     this.start();
   }
@@ -157,7 +159,7 @@ export class HeroPreview {
 }
 
 /** A still bust of the character (head and shoulders) for the lobby slots. */
-export function heroBust(classId: ClassId, look: Appearance): HTMLCanvasElement {
+export function heroBust(classId: ClassId, look: Appearance, gear: GearLook = NO_GEAR_LOOK): HTMLCanvasElement {
   const canvas = document.createElement('canvas');
   canvas.width = 36;
   canvas.height = 36;
@@ -165,7 +167,7 @@ export function heroBust(classId: ClassId, look: Appearance): HTMLCanvasElement 
   const ctx = canvas.getContext('2d');
   if (ctx) {
     ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(heroSheets(classId, look).idle, 14, classId === 'mage' ? 2 : 6, 36, 36, 0, 0, 36, 36);
+    ctx.drawImage(heroSheets(classId, look, gear).idle, 14, classId === 'mage' ? 2 : 6, 36, 36, 0, 0, 36, 36);
   }
   return canvas;
 }

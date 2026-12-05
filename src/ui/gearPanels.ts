@@ -28,6 +28,7 @@ import { setNameKey, type SetId } from '../data/sets';
 import { POTION } from '../data/items';
 import { t } from '../i18n';
 import { SHEETS } from '../render/assets';
+import { heroSheets } from '../render/heroTextures';
 import { CLASS_LOOK } from '../render/looks';
 import * as sfx from '../render/sfx';
 import {
@@ -49,6 +50,7 @@ import {
   wornItems,
 } from '../sim/bag';
 import { mainStats, reqLevel, sellValue, setProgress, wearProblem, type GearItem } from '../sim/gear';
+import { wornGearLook } from '../sim/gearLook';
 import { dropTable, type DropEntry } from '../sim/loot';
 import { Rng } from '../sim/rng';
 import { h, iconEl } from './dom';
@@ -173,13 +175,29 @@ type Selection = { kind: 'item'; id: string } | { kind: 'slot'; slot: SlotId } |
 /** Selling something good or enhanced asks twice. */
 const needsSellConfirm = (item: GearItem): boolean => item.plus > 0 || RARITY_ORDER.get(item.rarity)! >= RARITY_ORDER.get('rare')!;
 
-/** The character on the left: its picture standing in a frame, with its level and class. */
+const idleUrls = new WeakMap<HTMLCanvasElement, string>();
+
+/** The character's idle sheet with its looks and worn gear, as an image URL (the class sheet if it can't be drawn). */
+function heroIdleUrl(c: Character): string {
+  try {
+    const sheet = heroSheets(c.classId, c.look, wornGearLook(c.bag)).idle;
+    let url = idleUrls.get(sheet);
+    if (!url) {
+      url = sheet.toDataURL();
+      idleUrls.set(sheet, url);
+    }
+    return url;
+  } catch {
+    return SHEETS[CLASS_LOOK[c.classId].idle].url;
+  }
+}
+
+/** The character on the left: its picture standing in a frame, wearing its gear, with its level and class. */
 function heroEl(c: Character): HTMLElement {
-  const sheet = SHEETS[CLASS_LOOK[c.classId].idle];
   return h(
     'div',
     { class: 'gp-hero' },
-    h('div', { class: 'gp-hero-sprite', style: `background-image:url(${sheet.url})`, 'aria-hidden': 'true' }),
+    h('div', { class: 'gp-hero-sprite', style: `background-image:url(${heroIdleUrl(c)})`, 'aria-hidden': 'true' }),
     h('div', { class: 'gp-hero-name' }, c.name),
     h('div', { class: 'gp-hero-lv' }, `${t(classNameKey(c.classId))} · ${t('menu.lv', { n: charLevel(c) })}`),
   );

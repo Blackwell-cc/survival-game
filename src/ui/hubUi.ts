@@ -26,6 +26,8 @@ export interface HubUiHooks {
   soundOn(): boolean;
   toggleSound(): void;
   click(): void;
+  /** Worn gear may have changed (equip, take off, sell): the hero should show it. */
+  gearChanged(): void;
 }
 
 const SOUND_ON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
@@ -296,7 +298,15 @@ export class HubUi {
   }
 
   private gearCtx(): GearCtx {
-    return { account: this.who.account, characterId: this.who.characterId, close: () => this.close(), changed: () => this.refreshCoins() };
+    return {
+      account: this.who.account,
+      characterId: this.who.characterId,
+      close: () => this.close(),
+      changed: () => {
+        this.refreshCoins();
+        this.hooks.gearChanged();
+      },
+    };
   }
 
   private show(content: HTMLElement, kind = 'dialog'): void {

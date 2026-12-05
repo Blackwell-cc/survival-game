@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import type { Character } from '../characters';
 import { setActiveCharacter } from '../characters';
-import { setSheetSource } from '../render/heroTextures';
+import { useSceneSheets } from '../render/heroTextures';
 import { CLASS_LOOK } from '../render/looks';
 import { playMusic } from '../render/music';
 import * as sfx from '../render/sfx';
@@ -64,7 +64,7 @@ export class TitleScene extends Phaser.Scene {
 
   create(): void {
     makeRunTextures(this);
-    setSheetSource((key) => this.textures.get(key).getSourceImage() as HTMLImageElement);
+    useSceneSheets(this);
     this.drawField();
     this.scale.on(Phaser.Scale.Events.RESIZE, this.drawField, this);
     this.menu = new Menu({
