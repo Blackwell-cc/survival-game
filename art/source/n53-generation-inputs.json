@@ -1,0 +1,557 @@
+{
+  "task": "N53",
+  "date": "2026-12-05",
+  "status": "read-only preparation; no canonical production until N52b25/25 published",
+  "required": 27,
+  "dependency": {
+    "task": "N52b",
+    "requiredFiles": 25,
+    "observedFiles": 21,
+    "observedRevision": "0b161fb"
+  },
+  "prompt": "art/prompts/57-mage-skill-vfx.md PartB + latestA2 rules",
+  "namingDecision": "PartB still lists round1 suffixes2/4/6/10. The latest queue requires all A2 rules:8-frame loops,12–16-frame bursts and1-frame stills. Proposed suffixes below encode the actual upgraded counts; no existing runtime consumers were found for these old N53 keys. Recheck prompt before production; preserve an explicit legacy-name mapping for Claude integration.",
+  "ownerReferencePolicy": "Read D:/GAME ONLINE/art/references/ref_vfx_* only for energy, rhythm and density. No external reference images copied or passed as shape inputs; use only own approved N52b pieces for finish consistency.",
+  "assets": [
+    {
+      "skill": "bolt",
+      "legacyName": "fx_bolt_4f",
+      "file": "fx_bolt_8f.png",
+      "cell": 64,
+      "frames": 8,
+      "layout": [
+        4,
+        2
+      ],
+      "element": "arcane",
+      "kind": "light",
+      "timing": "loop",
+      "fit": [
+        56,
+        32
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "bolt",
+      "legacyName": "fx_bolt_hit_6f",
+      "file": "fx_bolt_hit_12f.png",
+      "cell": 64,
+      "frames": 12,
+      "layout": [
+        4,
+        3
+      ],
+      "element": "arcane",
+      "kind": "light",
+      "timing": "burst",
+      "fit": [
+        58,
+        58
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "bolt",
+      "legacyName": "fx_bolt_max_4f",
+      "file": "fx_bolt_max_8f.png",
+      "cell": 96,
+      "frames": 8,
+      "layout": [
+        4,
+        2
+      ],
+      "element": "arcane",
+      "kind": "light",
+      "timing": "loop",
+      "fit": [
+        88,
+        60
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "bolt",
+      "legacyName": "fx_cast_orb_arcane_6f",
+      "file": "fx_cast_orb_arcane_8f.png",
+      "cell": 64,
+      "frames": 8,
+      "layout": [
+        4,
+        2
+      ],
+      "element": "arcane",
+      "kind": "light",
+      "timing": "charge",
+      "fit": [
+        56,
+        56
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "chain",
+      "legacyName": "fx_spark_hit_6f",
+      "file": "fx_spark_hit_12f.png",
+      "cell": 64,
+      "frames": 12,
+      "layout": [
+        4,
+        3
+      ],
+      "element": "storm",
+      "kind": "light",
+      "timing": "burst",
+      "fit": [
+        58,
+        58
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "chain",
+      "legacyName": "fx_spark_hit_max_6f",
+      "file": "fx_spark_hit_max_12f.png",
+      "cell": 96,
+      "frames": 12,
+      "layout": [
+        4,
+        3
+      ],
+      "element": "storm-max",
+      "kind": "light",
+      "timing": "burst",
+      "fit": [
+        90,
+        90
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "chain",
+      "legacyName": "fx_cast_orb_storm_6f",
+      "file": "fx_cast_orb_storm_8f.png",
+      "cell": 64,
+      "frames": 8,
+      "layout": [
+        4,
+        2
+      ],
+      "element": "storm",
+      "kind": "light",
+      "timing": "charge",
+      "fit": [
+        56,
+        56
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "meteor",
+      "legacyName": "fx_meteor_4f",
+      "file": "fx_meteor_8f.png",
+      "cell": 128,
+      "frames": 8,
+      "layout": [
+        4,
+        2
+      ],
+      "element": "fire",
+      "kind": "solid",
+      "timing": "loop",
+      "fit": [
+        116,
+        116
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "meteor",
+      "legacyName": "fx_meteor_target.png",
+      "file": "fx_meteor_target_1f.png",
+      "cell": 256,
+      "frames": 1,
+      "layout": [
+        1,
+        1
+      ],
+      "element": "fire",
+      "kind": "light",
+      "timing": "still",
+      "fit": [
+        240,
+        160
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "meteor",
+      "legacyName": "fx_meteor_impact_10f",
+      "file": "fx_meteor_impact_12f.png",
+      "cell": 256,
+      "frames": 12,
+      "layout": [
+        4,
+        3
+      ],
+      "element": "fire",
+      "kind": "solid",
+      "timing": "burst",
+      "fit": [
+        244,
+        244
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "meteor",
+      "legacyName": "fx_meteor_crater.png",
+      "file": "fx_meteor_crater_1f.png",
+      "cell": 128,
+      "frames": 1,
+      "layout": [
+        1,
+        1
+      ],
+      "element": "fire",
+      "kind": "solid",
+      "timing": "still",
+      "fit": [
+        116,
+        80
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "meteor",
+      "legacyName": "fx_meteor_max_4f",
+      "file": "fx_meteor_max_8f.png",
+      "cell": 192,
+      "frames": 8,
+      "layout": [
+        4,
+        2
+      ],
+      "element": "blue-fire",
+      "kind": "solid",
+      "timing": "loop",
+      "fit": [
+        180,
+        180
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "meteor",
+      "legacyName": "fx_meteor_max_impact_10f",
+      "file": "fx_meteor_max_impact_16f.png",
+      "cell": 256,
+      "frames": 16,
+      "layout": [
+        4,
+        4
+      ],
+      "element": "blue-fire",
+      "kind": "solid",
+      "timing": "burst",
+      "fit": [
+        244,
+        244
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "shield",
+      "legacyName": "fx_shield_bubble_6f",
+      "file": "fx_shield_bubble_8f.png",
+      "cell": 192,
+      "frames": 8,
+      "layout": [
+        4,
+        2
+      ],
+      "element": "arcane-ice",
+      "kind": "light",
+      "timing": "loop",
+      "fit": [
+        178,
+        172
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "shield",
+      "legacyName": "fx_shield_break_8f",
+      "file": "fx_shield_break_12f.png",
+      "cell": 192,
+      "frames": 12,
+      "layout": [
+        4,
+        3
+      ],
+      "element": "arcane-ice",
+      "kind": "mixed",
+      "timing": "burst",
+      "fit": [
+        180,
+        180
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "shield",
+      "legacyName": "fx_shield_max_6f",
+      "file": "fx_shield_max_8f.png",
+      "cell": 192,
+      "frames": 8,
+      "layout": [
+        4,
+        2
+      ],
+      "element": "arcane-ice",
+      "kind": "mixed",
+      "timing": "loop",
+      "fit": [
+        180,
+        180
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "blink",
+      "legacyName": "fx_blink_out_6f",
+      "file": "fx_blink_out_12f.png",
+      "cell": 128,
+      "frames": 12,
+      "layout": [
+        4,
+        3
+      ],
+      "element": "arcane",
+      "kind": "light",
+      "timing": "burst",
+      "fit": [
+        116,
+        116
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "blink",
+      "legacyName": "fx_blink_in_6f",
+      "file": "fx_blink_in_12f.png",
+      "cell": 128,
+      "frames": 12,
+      "layout": [
+        4,
+        3
+      ],
+      "element": "arcane",
+      "kind": "light",
+      "timing": "burst",
+      "fit": [
+        116,
+        116
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "blink",
+      "legacyName": "fx_blink_ghost_max_4f",
+      "file": "fx_blink_ghost_max_12f.png",
+      "cell": 128,
+      "frames": 12,
+      "layout": [
+        4,
+        3
+      ],
+      "element": "ice",
+      "kind": "mixed",
+      "timing": "burst",
+      "fit": [
+        116,
+        116
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "lance",
+      "legacyName": "fx_icelance_2f",
+      "file": "fx_icelance_8f.png",
+      "cell": 128,
+      "frames": 8,
+      "layout": [
+        4,
+        2
+      ],
+      "element": "ice",
+      "kind": "solid",
+      "timing": "loop",
+      "fit": [
+        118,
+        48
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "lance",
+      "legacyName": "fx_icelance_max_2f",
+      "file": "fx_icelance_max_8f.png",
+      "cell": 192,
+      "frames": 8,
+      "layout": [
+        4,
+        2
+      ],
+      "element": "ice",
+      "kind": "mixed",
+      "timing": "loop",
+      "fit": [
+        180,
+        94
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "lance",
+      "legacyName": "fx_icelance_trail.png",
+      "file": "fx_icelance_trail_1f.png",
+      "cell": 64,
+      "frames": 1,
+      "layout": [
+        1,
+        1
+      ],
+      "element": "ice",
+      "kind": "light",
+      "timing": "still",
+      "fit": [
+        60,
+        30
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "storm",
+      "legacyName": "fx_storm_cloud_4f",
+      "file": "fx_storm_cloud_8f.png",
+      "cell": 160,
+      "frames": 8,
+      "layout": [
+        4,
+        2
+      ],
+      "element": "storm",
+      "kind": "solid",
+      "timing": "loop",
+      "fit": [
+        148,
+        130
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "storm",
+      "legacyName": "fx_storm_strike_6f",
+      "file": "fx_storm_strike_12f.png",
+      "cell": 256,
+      "frames": 12,
+      "layout": [
+        4,
+        3
+      ],
+      "element": "storm",
+      "kind": "light",
+      "timing": "burst",
+      "fit": [
+        190,
+        244
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "storm",
+      "legacyName": "fx_storm_strike_max_6f",
+      "file": "fx_storm_strike_max_12f.png",
+      "cell": 256,
+      "frames": 12,
+      "layout": [
+        4,
+        3
+      ],
+      "element": "storm-max",
+      "kind": "light",
+      "timing": "burst",
+      "fit": [
+        244,
+        244
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "moments",
+      "legacyName": "fx_maxform_pillar_8f",
+      "file": "fx_maxform_pillar_12f.png",
+      "cell": 256,
+      "frames": 12,
+      "layout": [
+        4,
+        3
+      ],
+      "element": "gold",
+      "kind": "light",
+      "timing": "burst",
+      "fit": [
+        216,
+        244
+      ],
+      "source": null,
+      "prompt": null
+    },
+    {
+      "skill": "moments",
+      "legacyName": "fx_levelup_ring_6f",
+      "file": "fx_levelup_ring_12f.png",
+      "cell": 192,
+      "frames": 12,
+      "layout": [
+        4,
+        3
+      ],
+      "element": "gold",
+      "kind": "light",
+      "timing": "burst",
+      "fit": [
+        180,
+        180
+      ],
+      "source": null,
+      "prompt": null
+    }
+  ]
+}
