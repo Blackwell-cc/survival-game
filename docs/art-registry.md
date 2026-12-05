@@ -59,7 +59,7 @@
 | N51 ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 · ใช้ในเกมแล้ว) | 16 | 1 | 16 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n51-hero-hd-sheets.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N50 ตึกหมู่บ้าน N50 55 PNG — MAP-POIปรับบอร์ด/น้ำพุ/น้ำ3แล้ว; รอนำเข้ารุ่นใหม่ | 55 | 2 | 55 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-poi-native-atlas.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N52b เอฟเฟกต์ Mage รอบสองครบ25/25: น้ำแข็ง/ร่าย16และไฟ5เจ้าของผ่าน · Claudeผ่านอีก3 ขอบแสง และแสงร้อนN52d | 25 | 2 | 25 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) · [GIF](art-previews/n52-mage-vfx-frost.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N53 เอฟเฟกต์ Mage ส่วนที่เหลือ N53 — 22/27 ไฟล์ | 22 | 2 | 20 พร้อมให้ Claude นำเข้า / 2 รอแก้ตามที่ตรวจ | [ดูภาพ](art-previews/n53-bolt.png) · [GIF](art-previews/n53-bolt.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N53 เอฟเฟกต์ Mage ส่วนที่เหลือ N53 — 22/27 ไฟล์ | 22 | 2 | 22 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n53-bolt.png) · [GIF](art-previews/n53-bolt.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | MAP-TEX ของตกแต่งแมพใหม่ — มอส ใบไม้ และซากหิน 4 PNG | 4 | 2 | 4 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-tex-additions-backgrounds.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | MAP-POI ประตูผ่านโซนและหลักนำทาง — 5 PNG (น้ำพุ/บอร์ด3ไฟล์แทนใน N50) | 5 | 2 | 5 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-poi-gate-native-atlas.png) · [GIF](art-previews/map-poi-gate-staged-compact.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
@@ -1129,8 +1129,8 @@
 | [fx_meteor_max_8f.png](../art/incoming/fx_meteor_max_8f.png) | 1536×192 | `c6a3dd7a6e94` | พร้อมให้ Claude นำเข้า |
 | [fx_meteor_max_impact_16f.png](../art/incoming/fx_meteor_max_impact_16f.png) | 4096×256 | `76709cd9b54f` | พร้อมให้ Claude นำเข้า |
 | [fx_shield_bubble_8f.png](../art/incoming/fx_shield_bubble_8f.png) | 1536×192 | `abcafa1d5b24` | พร้อมให้ Claude นำเข้า |
-| [fx_shield_break_12f.png](../art/incoming/fx_shield_break_12f.png) | 2304×192 | `1a10d9fa9036` | รอแก้ตามที่ตรวจ |
-| [fx_shield_max_8f.png](../art/incoming/fx_shield_max_8f.png) | 1536×192 | `90ed6aeabe4c` | รอแก้ตามที่ตรวจ |
+| [fx_shield_break_12f.png](../art/incoming/fx_shield_break_12f.png) | 2304×192 | `1a10d9fa9036` | พร้อมให้ Claude นำเข้า |
+| [fx_shield_max_8f.png](../art/incoming/fx_shield_max_8f.png) | 1536×192 | `90ed6aeabe4c` | พร้อมให้ Claude นำเข้า |
 | [fx_blink_out_12f.png](../art/incoming/fx_blink_out_12f.png) | 1536×128 | `12e4e4d4b13c` | พร้อมให้ Claude นำเข้า |
 | [fx_blink_in_12f.png](../art/incoming/fx_blink_in_12f.png) | 1536×128 | `68f5b8ce2d1b` | พร้อมให้ Claude นำเข้า |
 | [fx_blink_ghost_max_12f.png](../art/incoming/fx_blink_ghost_max_12f.png) | 1536×128 | `3e454e523a6c` | พร้อมให้ Claude นำเข้า |
