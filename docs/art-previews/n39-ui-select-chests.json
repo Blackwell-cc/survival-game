@@ -1,0 +1,381 @@
+{
+  "task": "N39",
+  "date": "2026-12-05",
+  "sourcePrompt": "art/prompts/49-ui-select-chests.md",
+  "source": "art/source/49-ui-select-chests.mjs",
+  "method": "Original code-native pixel drawings extending X9 brass/wood/indigo; no image generation or external reference images used.",
+  "selected": false,
+  "integrated": false,
+  "totalRequired": 15,
+  "delivered": 7,
+  "preview": {
+    "file": "docs/art-previews/n39-ui-select-chests.png",
+    "mockup": [
+      1280,
+      720
+    ],
+    "chestScales": [
+      1,
+      3
+    ],
+    "heroFile": "public/assets/hero_mage_default_idle_2f.png",
+    "heroFrame": [
+      0,
+      0,
+      64,
+      64
+    ],
+    "heroScale": 3,
+    "heroFootAnchor": [
+      655,
+      510
+    ],
+    "heroBaseline": 54,
+    "pedestalOrigin": [
+      463,
+      462
+    ]
+  },
+  "rules": {
+    "commonGoodOpen": "No glow, no particles: tier rarity prohibition overrides general open-state wording.",
+    "rareOpen": "Blue light only inside mouth; no floating particles.",
+    "epic": "Violet glowing gem and3 sparkles, open rays remain attached to mouth.",
+    "legendary": "Gold warm outline, original sun8short rays,ruby inlays,6sparkles andattachedaura."
+  },
+  "assets": [
+    {
+      "file": "ui_select_pedestal.png",
+      "path": "art/incoming/ui_select_pedestal.png",
+      "grid": [
+        96,
+        32
+      ],
+      "scale": 8,
+      "output": [
+        768,
+        256
+      ],
+      "slice": null,
+      "edgeMode": "stretch uniform edges",
+      "colors": 9,
+      "colorLimit": 16,
+      "palette": [
+        "#9dabb8",
+        "#c0c9cb",
+        "#fff0b5",
+        "#ffd166",
+        "#b8862a",
+        "#79889b",
+        "#1c1725",
+        "#596279",
+        "#3c4056"
+      ],
+      "sparkles": [],
+      "glow": false,
+      "source": "art/source/49-ui-select-chests.mjs",
+      "sha256": "7a668b435019b9e1bd61ea45244b707d3e3e0bd4ebf200be766113c17c47077e",
+      "heroFootAnchor": [
+        48,
+        12
+      ],
+      "pipelineGrid": [
+        96,
+        32
+      ],
+      "pipelineNativeFactor": 1,
+      "pipelineRGBAIdenticalProportional": true,
+      "exactPixelsChecked": 196608,
+      "binaryAlpha": true,
+      "sourceSha256": "90e93a589526728d4a93e7293ab198867a36b8d9cc7de2c093755010348ae3e8"
+    },
+    {
+      "file": "ui_select_card.png",
+      "path": "art/incoming/ui_select_card.png",
+      "grid": [
+        48,
+        24
+      ],
+      "scale": 16,
+      "output": [
+        768,
+        384
+      ],
+      "slice": {
+        "left": 8,
+        "right": 8,
+        "top": 8,
+        "bottom": 8
+      },
+      "edgeMode": "stretch uniform edges",
+      "colors": 9,
+      "colorLimit": 16,
+      "palette": [
+        "#1c1725",
+        "#a77740",
+        "#b8862a",
+        "#ffd166",
+        "#6b4426",
+        "#fff0b5",
+        "#dbc5a2",
+        "#493023",
+        "#fbf3e2"
+      ],
+      "sparkles": [],
+      "glow": false,
+      "source": "art/source/49-ui-select-chests.mjs",
+      "sha256": "7cfbef531d69c55018ed94b83204ab6a8da04ed92466d8ebf5d03ee8b4ed31e9",
+      "pipelineGrid": [
+        48,
+        24
+      ],
+      "pipelineNativeFactor": 1,
+      "pipelineRGBAIdenticalProportional": true,
+      "exactPixelsChecked": 294912,
+      "binaryAlpha": true,
+      "sourceSha256": "90e93a589526728d4a93e7293ab198867a36b8d9cc7de2c093755010348ae3e8",
+      "sliceCheck": {
+        "flatCenter": true,
+        "uniformEdges": true
+      }
+    },
+    {
+      "file": "ui_select_card_on.png",
+      "path": "art/incoming/ui_select_card_on.png",
+      "grid": [
+        48,
+        24
+      ],
+      "scale": 16,
+      "output": [
+        768,
+        384
+      ],
+      "slice": {
+        "left": 8,
+        "right": 8,
+        "top": 8,
+        "bottom": 8
+      },
+      "edgeMode": "stretch uniform edges",
+      "colors": 12,
+      "colorLimit": 16,
+      "palette": [
+        "#1c1725",
+        "#a77740",
+        "#b8862a",
+        "#ffd166",
+        "#fff0b5",
+        "#493023",
+        "#fbf3e2",
+        "#e0fbff",
+        "#dbc5a2",
+        "#725029",
+        "#65c8e2",
+        "#2885a4"
+      ],
+      "sparkles": [],
+      "glow": false,
+      "source": "art/source/49-ui-select-chests.mjs",
+      "sha256": "4aa961b252817d750ca79b282d0fc60d2a0831979d4e1fd69646c6d6f6742a68",
+      "pipelineGrid": [
+        48,
+        24
+      ],
+      "pipelineNativeFactor": 1,
+      "pipelineRGBAIdenticalProportional": true,
+      "exactPixelsChecked": 294912,
+      "binaryAlpha": true,
+      "sourceSha256": "90e93a589526728d4a93e7293ab198867a36b8d9cc7de2c093755010348ae3e8",
+      "sliceCheck": {
+        "flatCenter": true,
+        "uniformEdges": true
+      }
+    },
+    {
+      "file": "ui_select_card_empty.png",
+      "path": "art/incoming/ui_select_card_empty.png",
+      "grid": [
+        48,
+        24
+      ],
+      "scale": 16,
+      "output": [
+        768,
+        384
+      ],
+      "slice": {
+        "left": 8,
+        "right": 8,
+        "top": 8,
+        "bottom": 8
+      },
+      "edgeMode": "tile repeating dashed edge",
+      "colors": 5,
+      "colorLimit": 16,
+      "palette": [
+        "#1c1725",
+        "#1a1526",
+        "#b8862a",
+        "#ffd166",
+        "#725029"
+      ],
+      "sparkles": [],
+      "glow": false,
+      "source": "art/source/49-ui-select-chests.mjs",
+      "sha256": "01c66737c7dcb6a19a3e3f59c802cff762ad74fd05c60c9a628973e2090f03f2",
+      "pipelineGrid": [
+        48,
+        24
+      ],
+      "pipelineNativeFactor": 1,
+      "pipelineRGBAIdenticalProportional": true,
+      "exactPixelsChecked": 294912,
+      "binaryAlpha": true,
+      "sourceSha256": "90e93a589526728d4a93e7293ab198867a36b8d9cc7de2c093755010348ae3e8",
+      "sliceCheck": {
+        "flatCenter": true,
+        "edgePeriod": 4,
+        "dashLength": 2,
+        "gapLength": 2,
+        "horizontalRepeatSpan": 32,
+        "verticalRepeatSpan": 8,
+        "cssBorderImageRepeat": "repeat or round; never stretch"
+      }
+    },
+    {
+      "file": "ui_plus.png",
+      "path": "art/incoming/ui_plus.png",
+      "grid": [
+        12,
+        12
+      ],
+      "scale": 32,
+      "output": [
+        384,
+        384
+      ],
+      "slice": null,
+      "edgeMode": "stretch uniform edges",
+      "colors": 4,
+      "colorLimit": 16,
+      "palette": [
+        "#1c1725",
+        "#fff0b5",
+        "#b8862a",
+        "#ffd166"
+      ],
+      "sparkles": [],
+      "glow": false,
+      "source": "art/source/49-ui-select-chests.mjs",
+      "sha256": "6739a141abc1f35e1cb7f9f96bea8a75a2bfc8d97c01e447582898a4a2b6cfaa",
+      "pipelineGrid": [
+        24,
+        24
+      ],
+      "pipelineNativeFactor": 2,
+      "pipelineRGBAIdenticalProportional": true,
+      "exactPixelsChecked": 147456,
+      "binaryAlpha": true,
+      "sourceSha256": "90e93a589526728d4a93e7293ab198867a36b8d9cc7de2c093755010348ae3e8"
+    },
+    {
+      "file": "ui_chest_common_closed.png",
+      "path": "art/incoming/ui_chest_common_closed.png",
+      "grid": [
+        40,
+        40
+      ],
+      "scale": 16,
+      "output": [
+        640,
+        640
+      ],
+      "slice": null,
+      "edgeMode": "stretch uniform edges",
+      "colors": 9,
+      "colorLimit": 24,
+      "palette": [
+        "#1c1725",
+        "#a4774a",
+        "#d3a36b",
+        "#795034",
+        "#3d4250",
+        "#a6b4bf",
+        "#d8e1e4",
+        "#697383",
+        "#493023"
+      ],
+      "sparkles": [],
+      "glow": false,
+      "source": "art/source/49-ui-select-chests.mjs",
+      "sha256": "7fa378b2c7aa99e4dfbc0e253f49de32b8f040dce1fd71d25428c72c39fd00e0",
+      "bodyAnchor": [
+        5,
+        21,
+        35,
+        36
+      ],
+      "baseline": 36,
+      "facing": "three-quarter left",
+      "pipelineGrid": [
+        40,
+        40
+      ],
+      "pipelineNativeFactor": 1,
+      "pipelineRGBAIdenticalProportional": true,
+      "exactPixelsChecked": 409600,
+      "binaryAlpha": true,
+      "sourceSha256": "90e93a589526728d4a93e7293ab198867a36b8d9cc7de2c093755010348ae3e8"
+    },
+    {
+      "file": "ui_chest_common_open.png",
+      "path": "art/incoming/ui_chest_common_open.png",
+      "grid": [
+        40,
+        40
+      ],
+      "scale": 16,
+      "output": [
+        640,
+        640
+      ],
+      "slice": null,
+      "edgeMode": "stretch uniform edges",
+      "colors": 10,
+      "colorLimit": 24,
+      "palette": [
+        "#1c1725",
+        "#493023",
+        "#d3a36b",
+        "#a4774a",
+        "#795034",
+        "#a6b4bf",
+        "#697383",
+        "#d8e1e4",
+        "#2d232a",
+        "#3d4250"
+      ],
+      "sparkles": [],
+      "glow": false,
+      "source": "art/source/49-ui-select-chests.mjs",
+      "sha256": "53ecc1bd329d70e42d63c4d9c678c601f29c9f58021a1d1ab94e253b483726a5",
+      "bodyAnchor": [
+        5,
+        21,
+        35,
+        36
+      ],
+      "baseline": 36,
+      "facing": "three-quarter left",
+      "pipelineGrid": [
+        40,
+        40
+      ],
+      "pipelineNativeFactor": 1,
+      "pipelineRGBAIdenticalProportional": true,
+      "exactPixelsChecked": 409600,
+      "binaryAlpha": true,
+      "sourceSha256": "90e93a589526728d4a93e7293ab198867a36b8d9cc7de2c093755010348ae3e8"
+    }
+  ]
+}
