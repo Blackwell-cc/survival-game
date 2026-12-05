@@ -17,3 +17,5 @@
 ตารางจังหวะและขอบเขตทุกเฟรมอยู่ใน manifest. ลำดับhop0rest1gather2takeoff3rise4apex5fall6impact7rebound. Jump6มีanticipationและimpact. Death8ยุบละลาย/ตาหาย/มงกุฎกระดอนตกบนเมือก. ใช้โทนมงกุฎ amber/gold ตามภาพเดิม ไม่ยึดสีแดงที่เครื่องสร้างหลุดมาในร่าง
 
 ตรวจ pipeline --out scratch ต้อง copied unchanged ทุกแผ่น และfullRGBA/PNGhashตรง ภาพเดิมmove2f/jump2fไม่เปลี่ยน ไม่แก้src/tools/public/assets/docs/tasks/registry/status. ยังไม่อ้างว่าเกมนำเข้าแล้ว. ไม่มีข้อยกเว้นรูปแบบที่ทราบ
+
+แก้QAเฉพาะ death index2: ใช้ built-in edit ลดตัวเมือกเหลือ45pxสูง เป็นเมือกย้วยต่อจากframe1 คงมงกุฎที่ลอยเดิมทั้ง1041pixels อีก27bodyframesและ4bodyPNGเหมือนc98a097ทุกไบต์ ตรวจhashอัตโนมัติจากart/source/n46-g1-preservation.json

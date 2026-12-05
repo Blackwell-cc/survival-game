@@ -684,18 +684,25 @@
           "h": 129,
           "right": 153,
           "bottom": 154,
-          "opaquePixels": 10862,
+          "opaquePixels": 5547,
           "sourceCrop": [
-            25,
-            64,
-            395,
-            343
+            49,
+            867,
+            1162,
+            361
           ],
           "sourceCell": [
-            443,
-            443
+            1254,
+            1254
           ],
-          "sha256": "b02dbe6305b18c0513eb0495169eee894b57d509fad0cec7e2d33d7938210484"
+          "targetedEdit": {
+            "sourceSha256": "5c04c35649c4c4380c48de6865f548d299407f31a4b1700baa30d598df5b5f96",
+            "bodyHeight": 45,
+            "crownSource": "art/source/n46-death-frame2-crown.png",
+            "crownSha256": "d6a6476fb1ed18f1ffab7a4f0df48799c19825c1a7019a31b7453314e213b396",
+            "crownPreservedPixels": 1041
+          },
+          "sha256": "416e01027b920c7990b7a1e2243ef027b1c43a917ba04010cfa9e31ebbffa59a"
         },
         {
           "index": 3,
@@ -814,7 +821,7 @@
       "sourceMode": "built-in image_gen",
       "sourcePrompt": "art/source/n46-generation-inputs.json",
       "sourceSha256": "51c7cfac114f26521f24c76f5b4af7674a172ca8706b6bc12644ae90b54f94f0",
-      "sha256": "5ceb76e0a8270ae018a3177a28eac945d28ef7bb968e0be7dbd3214fe0d99923",
+      "sha256": "59c7d15be32a64bfb1537bbee2cfd805ec8a7f84a67a550adfdc52b60a5bfff3",
       "validation": {
         "pipeline": "copied unchanged",
         "fullRgbaEqual": true,
@@ -834,5 +841,13 @@
     "gifFrameDelayMs": 100,
     "gifScale": 2
   },
-  "limitations": []
+  "limitations": [],
+  "targetedRevision": {
+    "base": "c98a097",
+    "changedBodyFrame": "death index2 only",
+    "bodyHeight": 45,
+    "otherBodyFramesByteIdentical": 27,
+    "otherBodySheetsPngByteIdentical": 4,
+    "crownPixelsPreserved": 1041
+  }
 }
