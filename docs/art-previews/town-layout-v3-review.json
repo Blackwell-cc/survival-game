@@ -1,0 +1,48 @@
+{
+  "task": "HUB-LAYOUT-UI-v3",
+  "date": "2026-12-06",
+  "reviewer": "Codex deputy / root",
+  "ownerDirectionSelected": true,
+  "ownerReviewedTheseNewPreviews": false,
+  "runtimeIntegrationClaimed": false,
+  "designStatus": "ready-for-Code-implementation",
+  "counts": {
+    "sources": 79,
+    "placements": 349,
+    "routes": 15,
+    "spots": 10
+  },
+  "bindings": {
+    "layoutSha256": "790c5413795506beb0a2b9ce6e11dc8f17a1b8ef44ca4f2305d6de7179963c52",
+    "ownerReferenceSha256": "5481443b63b8116b861dc280ae9860132cfaa3c8e430abd9e3e2451a60b38e15",
+    "sourceCodeLf": {
+      "art/source/town-layout-v3/build.py": "c5c3701967ede5cf17cf180d9636d0773c4457a850959c9aec1136c44d514b0f",
+      "art/source/town-layout-v3/audit.py": "a6cfae5a10453e3fd5217ad21575fb055db04d7fd300b9eeecb2846d24d095a9"
+    }
+  },
+  "checks": [
+    "selected source SHAs and native integer grids",
+    "all 4 preview hashes, dimensions and opaque output",
+    "349 unique placement IDs",
+    "15 route centre corridors clear radius12 from source physical cores",
+    "10 interaction spots + player clear radius12",
+    "river crossings dry-carved at causeway + bridge corridor",
+    "north and south gates retain 2 piers and 100+world width opening",
+    "current HERO5 idle2 manifest hash binding and body127screen pixels",
+    "project-specific explicit owner direction separated from assistant implementation"
+  ],
+  "visualReview": {
+    "overview": "Opened full image: correct district ordering, central ring, clear gate approaches, original roof colors retained",
+    "gameplay": "Opened full image: current Mage body at127screen, labels and navy/gold HUD readable, water overlay positioned on authored upper/lower bowl",
+    "south": "Opened full image: separate market banks leave centre avenue and south gate clear",
+    "geometry": "Opened full image: source footprint cores stay off marked movement routes; guild side routes avoid hall"
+  },
+  "notTested": [
+    "runtime physics/camera follow",
+    "height-aware east bridge adapter",
+    "functional HUD in browser/mobile",
+    "Code integration or deployed URL"
+  ],
+  "pipeline": "No new canonical pixels: no conversion/registry mutation required; unchanged source assets only",
+  "reproduce": "py -3.11 art/source/town-layout-v3/audit.py"
+}

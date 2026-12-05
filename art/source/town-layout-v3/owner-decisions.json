@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-06",
+  "project": "UP Class Online / town Hub only",
+  "reference": {
+    "path": "art/source/town-layout-v3/references/owner-town-layout-ui.png",
+    "sha256": "5481443b63b8116b861dc280ae9860132cfaa3c8e430abd9e3e2451a60b38e15",
+    "shippingAsset": false
+  },
+  "ownerExplicit": [
+    "Use this placement/layout as the main guide for the town interior",
+    "Reuse existing textures/assets",
+    "Decorate with gardens and landmarks",
+    "Aim for the elevated three-quarter camera feel, adapt to current scale",
+    "Use this image as the main UI reference",
+    "Make the change; no additional concept-selection round requested"
+  ],
+  "assistantImplementation": [
+    "Keep existing front-three-quarter 2D assets and ground-foot y-sort; no synthetic isometric reprojection",
+    "Use N48 target world 2400x2200 / inner town 1800x1400; current code is still older 3000x3400 and must migrate atomically",
+    "Current HERO5 body remains 150 native * 0.5 draw * 1.6875 camera = 126.5625 screen pixels",
+    "Full-town overview is zoom-to-fit, not actual playing scale",
+    "Keep current asset materials, colors and dimensions; north guild + bell form the civic skyline",
+    "Use existing waystone as a visual crystal landmark; preserve north gate as world-map interaction",
+    "No available waterfall/statue asset is fabricated by copying reference pixels"
+  ],
+  "notSelected": [
+    "Town of Asterion name",
+    "Reference level/HP/MP values",
+    "Reference characters or building pixels",
+    "New chat/party/guild/mail/teleport game mechanics",
+    "N54 dragon arena or other projects"
+  ],
+  "status": {
+    "ownerDirection": "selected",
+    "designArtifacts": "concrete layout and HUD handoff",
+    "runtime": "pending Claude Code implementation and deployed proof"
+  }
+}
