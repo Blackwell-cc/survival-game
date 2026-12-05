@@ -1,6 +1,6 @@
 # HERO5 — owner-selected five heroes, 2026-12-05
 
-The owner explicitly requests the exact five characters in the newly attached party image as the new main-character identities, with the same clothing, colours, proportions and textured pixel finish. This replaces the previous red-armour Warrior / old Mage identity for this task. This is an art/animation request; it does not invent combat balance for the three classes not implemented yet.
+The owner explicitly requests the exact five characters in the newly attached party image as the new main-character identities, with the same clothing, colours, proportions and textured pixel finish. The owner also explicitly selected the larger in-game size of the second reference, approximately120–130screen pixels tall on Full HD. This replaces the previous red-armour Warrior / old Mage identity and the old78screen-pixel height for this task. This is an art/animation request; it does not invent combat balance for the three classes not implemented yet.
 
 ## Sources and precedence
 
@@ -26,19 +26,19 @@ Five class packs. Each has one showcase plus six default-body sheets: **35 PNGs,
 | File (replace `<class>`) | Native output | Poses | Motion |
 |---|---:|---:|---|
 | `hero_<class>_default_showcase.png` | 192×192 integer ×5 | 1 | Same new person/design as sheets, high-detail standing pose; body approximately176px, feet row185. |
-| `hero_<class>_default_idle_4f.png` | 512×128 | 4 | Gentle breath; cloth/hair follow through; seamless loop. |
-| `hero_<class>_default_run_8f.png` | 1024×128 | 8 | Two complete opposing leg steps, contact/down/pass/up for both sides; visible knees, arm counter-swing and cape/robe inertia; seamless loop. |
-| `hero_<class>_default_attack_6f.png` | 768×128 | 6 | Two anticipation, two contact/release, two recovery poses. Warrior sword/shield, Archer draw/release bow, Assassin alternating daggers, Cleric staff/book release, Mage staff release. |
-| `hero_<class>_default_cast_6f.png` | 768×128 | 6 | Charge→release→recover, class-appropriate gesture, clear emitter positions. Do not bake a large effect over the character. |
-| `hero_<class>_default_hurt_2f.png` | 256×128 | 2 | Distinct recoil and guard/recovery; no palette-flash substitute. |
-| `hero_<class>_default_death_6f.png` | 768×128 | 6 | Lose balance, kneel, collapse and settle; all ages, no blood. Last frame holds. |
+| `hero_<class>_default_idle_4f.png` | 768×192 | 4 | Gentle breath; cloth/hair follow through; seamless loop. |
+| `hero_<class>_default_run_8f.png` | 1536×192 | 8 | Two complete opposing leg steps, contact/down/pass/up for both sides; visible knees, arm counter-swing and cape/robe inertia; seamless loop. |
+| `hero_<class>_default_attack_6f.png` | 1152×192 | 6 | Two anticipation, two contact/release, two recovery poses. Warrior sword/shield, Archer draw/release bow, Assassin alternating daggers, Cleric staff/book release, Mage staff release. |
+| `hero_<class>_default_cast_6f.png` | 1152×192 | 6 | Charge→release→recover, class-appropriate gesture, clear emitter positions. Do not bake a large effect over the character. |
+| `hero_<class>_default_hurt_2f.png` | 384×192 | 2 | Distinct recoil and guard/recovery; no palette-flash substitute. |
+| `hero_<class>_default_death_6f.png` | 1152×192 | 6 | Lose balance, kneel, collapse and settle; all ages, no blood. Last frame holds. |
 
 Use `warrior`, `archer`, `assassin`, `cleric`, `mage`. Current runtime only implements Warrior/Mage and four old states. Keep smooth 4/8/6/2 sheets and cast/death as genuine art with metadata; do not claim the game already loads them. The deputy coordinates integration with the code lead. Do not alter runtime, tools, public/assets, registry, existing N51 metadata or other workers' files.
 
 ## Pixel and pose rules
 
-- Square cells128×128, native sheet resolution, alpha only0/255, transparent background. No opaque backing, baked ellipse shadow, text, border or watermark.
-- About92px tall in neutral pose; feet baseline108, x-centre64. Weapons and hats must fit with at least2 transparent pixels to the cell edges. Run body may bob1–2px; retain an explicit ground pivot. Death art may be shorter/wider because the body lies down; ground pivot remains meaningful.
+- Square cells192×192, native sheet resolution, alpha only0/255, transparent background. No opaque backing, baked ellipse shadow, text, border or watermark. The existing pipeline already accepts192-square sheets.
+- About150px tall in neutral pose; feet baseline168, x-centre96. Drawing at0.5 gives75world pixels; the640world-high Full HD camera gives126.5625screen pixels, matching the owner's explicit size choice. Weapons and hats must fit with at least2 transparent pixels to the cell edges. Run body may bob1–3px; retain an explicit ground pivot. Death art may be shorter/wider because the body lies down; ground pivot remains meaningful.
 - Three-quarter front facing right. Same face, hat, costume, palette, body volume and weapon design throughout every class pack. Match the attached textured, finely shaded pixel finish; thin local dark outlines, no white halo or coarse old46px redraw.
 - At most64 opaque colours per class pack, shared stable palette across its sheets. Preserve multiple tones per material; do not flatten the reference to toy-like blocks. Up to64 supersedes the old32-colour character limit for this owner-requested visual replacement.
 - Use image_gen for the rendered pose artwork. Scripts may crop, pack, resize to the common grid, quantize consistently, derive metadata, validate and preview. They must not replace the requested artwork with procedural stick figures or simple geometric poses.

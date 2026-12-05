@@ -1,0 +1,893 @@
+{
+  "task": "HERO5",
+  "schemaVersion": 2,
+  "ownerDecision": "Exact five characters from the supplied party image; larger in-game size matching the supplied gameplay image.",
+  "classes": [
+    "warrior",
+    "archer",
+    "assassin",
+    "cleric",
+    "mage"
+  ],
+  "plannedCount": 35,
+  "animationPoses": 160,
+  "reference": [
+    {
+      "file": "art/source/hero5/references/owner-five-heroes.png",
+      "sha256": "9086556e59b12dd274605f604c6fb194823f1fe78a839cc6bbacfeb0652c5d14"
+    },
+    {
+      "file": "art/source/hero5/references/owner-gameplay-scale.png",
+      "sha256": "3fab16002e90c4d776e6233ff5eb9dc155edd0bb154f1ed7734c4b5ba50a6f57"
+    }
+  ],
+  "pixelRules": {
+    "cell": 192,
+    "neutralBodyHeight": 150,
+    "groundPivot": [
+      96,
+      168
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "maxOpaqueColorsPerClass": 64,
+    "noBakedGroundShadow": true
+  },
+  "display": {
+    "worldCameraHeight": 640,
+    "screen": [
+      1920,
+      1080
+    ],
+    "worldScale": 1.6875,
+    "artDrawScale": 0.5,
+    "artToScreenScale": 0.84375,
+    "neutralBodyScreenPx": 126.5625,
+    "origin": [
+      0.5,
+      0.8802083333333334
+    ]
+  },
+  "states": {
+    "idle": {
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "run": {
+      "frames": 8,
+      "fps": 12,
+      "loop": true
+    },
+    "attack": {
+      "frames": 6,
+      "fps": 15,
+      "loop": false,
+      "releaseFrames": [
+        2,
+        3
+      ]
+    },
+    "cast": {
+      "frames": 6,
+      "fps": 15,
+      "loop": false,
+      "releaseFrames": [
+        2,
+        3
+      ]
+    },
+    "hurt": {
+      "frames": 2,
+      "fps": 10,
+      "loop": false
+    },
+    "death": {
+      "frames": 6,
+      "fps": 10,
+      "loop": false,
+      "holdLast": true
+    }
+  },
+  "assets": [
+    {
+      "classId": "warrior",
+      "state": "showcase",
+      "file": "hero_warrior_default_showcase.png",
+      "grid": [
+        192,
+        192
+      ],
+      "integerScale": 5,
+      "output": [
+        960,
+        960
+      ],
+      "poses": 1
+    },
+    {
+      "classId": "warrior",
+      "state": "idle",
+      "file": "hero_warrior_default_idle_4f.png",
+      "grid": [
+        768,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        768,
+        192
+      ],
+      "poses": 4,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    {
+      "classId": "warrior",
+      "state": "run",
+      "file": "hero_warrior_default_run_8f.png",
+      "grid": [
+        1536,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        1536,
+        192
+      ],
+      "poses": 8,
+      "frames": 8,
+      "fps": 12,
+      "loop": true
+    },
+    {
+      "classId": "warrior",
+      "state": "attack",
+      "file": "hero_warrior_default_attack_6f.png",
+      "grid": [
+        1152,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        1152,
+        192
+      ],
+      "poses": 6,
+      "frames": 6,
+      "fps": 15,
+      "loop": false,
+      "releaseFrames": [
+        2,
+        3
+      ]
+    },
+    {
+      "classId": "warrior",
+      "state": "cast",
+      "file": "hero_warrior_default_cast_6f.png",
+      "grid": [
+        1152,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        1152,
+        192
+      ],
+      "poses": 6,
+      "frames": 6,
+      "fps": 15,
+      "loop": false,
+      "releaseFrames": [
+        2,
+        3
+      ]
+    },
+    {
+      "classId": "warrior",
+      "state": "hurt",
+      "file": "hero_warrior_default_hurt_2f.png",
+      "grid": [
+        384,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        384,
+        192
+      ],
+      "poses": 2,
+      "frames": 2,
+      "fps": 10,
+      "loop": false
+    },
+    {
+      "classId": "warrior",
+      "state": "death",
+      "file": "hero_warrior_default_death_6f.png",
+      "grid": [
+        1152,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        1152,
+        192
+      ],
+      "poses": 6,
+      "frames": 6,
+      "fps": 10,
+      "loop": false,
+      "holdLast": true
+    },
+    {
+      "classId": "archer",
+      "state": "showcase",
+      "file": "hero_archer_default_showcase.png",
+      "grid": [
+        192,
+        192
+      ],
+      "integerScale": 5,
+      "output": [
+        960,
+        960
+      ],
+      "poses": 1
+    },
+    {
+      "classId": "archer",
+      "state": "idle",
+      "file": "hero_archer_default_idle_4f.png",
+      "grid": [
+        768,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        768,
+        192
+      ],
+      "poses": 4,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    {
+      "classId": "archer",
+      "state": "run",
+      "file": "hero_archer_default_run_8f.png",
+      "grid": [
+        1536,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        1536,
+        192
+      ],
+      "poses": 8,
+      "frames": 8,
+      "fps": 12,
+      "loop": true
+    },
+    {
+      "classId": "archer",
+      "state": "attack",
+      "file": "hero_archer_default_attack_6f.png",
+      "grid": [
+        1152,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        1152,
+        192
+      ],
+      "poses": 6,
+      "frames": 6,
+      "fps": 15,
+      "loop": false,
+      "releaseFrames": [
+        2,
+        3
+      ]
+    },
+    {
+      "classId": "archer",
+      "state": "cast",
+      "file": "hero_archer_default_cast_6f.png",
+      "grid": [
+        1152,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        1152,
+        192
+      ],
+      "poses": 6,
+      "frames": 6,
+      "fps": 15,
+      "loop": false,
+      "releaseFrames": [
+        2,
+        3
+      ]
+    },
+    {
+      "classId": "archer",
+      "state": "hurt",
+      "file": "hero_archer_default_hurt_2f.png",
+      "grid": [
+        384,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        384,
+        192
+      ],
+      "poses": 2,
+      "frames": 2,
+      "fps": 10,
+      "loop": false
+    },
+    {
+      "classId": "archer",
+      "state": "death",
+      "file": "hero_archer_default_death_6f.png",
+      "grid": [
+        1152,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        1152,
+        192
+      ],
+      "poses": 6,
+      "frames": 6,
+      "fps": 10,
+      "loop": false,
+      "holdLast": true
+    },
+    {
+      "classId": "assassin",
+      "state": "showcase",
+      "file": "hero_assassin_default_showcase.png",
+      "grid": [
+        192,
+        192
+      ],
+      "integerScale": 5,
+      "output": [
+        960,
+        960
+      ],
+      "poses": 1
+    },
+    {
+      "classId": "assassin",
+      "state": "idle",
+      "file": "hero_assassin_default_idle_4f.png",
+      "grid": [
+        768,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        768,
+        192
+      ],
+      "poses": 4,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    {
+      "classId": "assassin",
+      "state": "run",
+      "file": "hero_assassin_default_run_8f.png",
+      "grid": [
+        1536,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        1536,
+        192
+      ],
+      "poses": 8,
+      "frames": 8,
+      "fps": 12,
+      "loop": true
+    },
+    {
+      "classId": "assassin",
+      "state": "attack",
+      "file": "hero_assassin_default_attack_6f.png",
+      "grid": [
+        1152,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        1152,
+        192
+      ],
+      "poses": 6,
+      "frames": 6,
+      "fps": 15,
+      "loop": false,
+      "releaseFrames": [
+        2,
+        3
+      ]
+    },
+    {
+      "classId": "assassin",
+      "state": "cast",
+      "file": "hero_assassin_default_cast_6f.png",
+      "grid": [
+        1152,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        1152,
+        192
+      ],
+      "poses": 6,
+      "frames": 6,
+      "fps": 15,
+      "loop": false,
+      "releaseFrames": [
+        2,
+        3
+      ]
+    },
+    {
+      "classId": "assassin",
+      "state": "hurt",
+      "file": "hero_assassin_default_hurt_2f.png",
+      "grid": [
+        384,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        384,
+        192
+      ],
+      "poses": 2,
+      "frames": 2,
+      "fps": 10,
+      "loop": false
+    },
+    {
+      "classId": "assassin",
+      "state": "death",
+      "file": "hero_assassin_default_death_6f.png",
+      "grid": [
+        1152,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        1152,
+        192
+      ],
+      "poses": 6,
+      "frames": 6,
+      "fps": 10,
+      "loop": false,
+      "holdLast": true
+    },
+    {
+      "classId": "cleric",
+      "state": "showcase",
+      "file": "hero_cleric_default_showcase.png",
+      "grid": [
+        192,
+        192
+      ],
+      "integerScale": 5,
+      "output": [
+        960,
+        960
+      ],
+      "poses": 1
+    },
+    {
+      "classId": "cleric",
+      "state": "idle",
+      "file": "hero_cleric_default_idle_4f.png",
+      "grid": [
+        768,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        768,
+        192
+      ],
+      "poses": 4,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    {
+      "classId": "cleric",
+      "state": "run",
+      "file": "hero_cleric_default_run_8f.png",
+      "grid": [
+        1536,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        1536,
+        192
+      ],
+      "poses": 8,
+      "frames": 8,
+      "fps": 12,
+      "loop": true
+    },
+    {
+      "classId": "cleric",
+      "state": "attack",
+      "file": "hero_cleric_default_attack_6f.png",
+      "grid": [
+        1152,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        1152,
+        192
+      ],
+      "poses": 6,
+      "frames": 6,
+      "fps": 15,
+      "loop": false,
+      "releaseFrames": [
+        2,
+        3
+      ]
+    },
+    {
+      "classId": "cleric",
+      "state": "cast",
+      "file": "hero_cleric_default_cast_6f.png",
+      "grid": [
+        1152,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        1152,
+        192
+      ],
+      "poses": 6,
+      "frames": 6,
+      "fps": 15,
+      "loop": false,
+      "releaseFrames": [
+        2,
+        3
+      ]
+    },
+    {
+      "classId": "cleric",
+      "state": "hurt",
+      "file": "hero_cleric_default_hurt_2f.png",
+      "grid": [
+        384,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        384,
+        192
+      ],
+      "poses": 2,
+      "frames": 2,
+      "fps": 10,
+      "loop": false
+    },
+    {
+      "classId": "cleric",
+      "state": "death",
+      "file": "hero_cleric_default_death_6f.png",
+      "grid": [
+        1152,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        1152,
+        192
+      ],
+      "poses": 6,
+      "frames": 6,
+      "fps": 10,
+      "loop": false,
+      "holdLast": true
+    },
+    {
+      "classId": "mage",
+      "state": "showcase",
+      "file": "hero_mage_default_showcase.png",
+      "grid": [
+        192,
+        192
+      ],
+      "integerScale": 5,
+      "output": [
+        960,
+        960
+      ],
+      "poses": 1
+    },
+    {
+      "classId": "mage",
+      "state": "idle",
+      "file": "hero_mage_default_idle_4f.png",
+      "grid": [
+        768,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        768,
+        192
+      ],
+      "poses": 4,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    {
+      "classId": "mage",
+      "state": "run",
+      "file": "hero_mage_default_run_8f.png",
+      "grid": [
+        1536,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        1536,
+        192
+      ],
+      "poses": 8,
+      "frames": 8,
+      "fps": 12,
+      "loop": true
+    },
+    {
+      "classId": "mage",
+      "state": "attack",
+      "file": "hero_mage_default_attack_6f.png",
+      "grid": [
+        1152,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        1152,
+        192
+      ],
+      "poses": 6,
+      "frames": 6,
+      "fps": 15,
+      "loop": false,
+      "releaseFrames": [
+        2,
+        3
+      ]
+    },
+    {
+      "classId": "mage",
+      "state": "cast",
+      "file": "hero_mage_default_cast_6f.png",
+      "grid": [
+        1152,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        1152,
+        192
+      ],
+      "poses": 6,
+      "frames": 6,
+      "fps": 15,
+      "loop": false,
+      "releaseFrames": [
+        2,
+        3
+      ]
+    },
+    {
+      "classId": "mage",
+      "state": "hurt",
+      "file": "hero_mage_default_hurt_2f.png",
+      "grid": [
+        384,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        384,
+        192
+      ],
+      "poses": 2,
+      "frames": 2,
+      "fps": 10,
+      "loop": false
+    },
+    {
+      "classId": "mage",
+      "state": "death",
+      "file": "hero_mage_default_death_6f.png",
+      "grid": [
+        1152,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "integerScale": 1,
+      "output": [
+        1152,
+        192
+      ],
+      "poses": 6,
+      "frames": 6,
+      "fps": 10,
+      "loop": false,
+      "holdLast": true
+    }
+  ],
+  "integration": {
+    "currentClasses": [
+      "warrior",
+      "mage"
+    ],
+    "currentStates": [
+      "idle",
+      "run",
+      "attack",
+      "hurt"
+    ],
+    "newAssetsAreNotRuntimeEvidence": true,
+    "oldN51RigMustNotBeReused": true,
+    "oldRegisterScale64DividedByCellIsWrongForThisPack": true,
+    "codeOwner": "Claude / code lead",
+    "artOwner": "Codex deputy and two producers"
+  }
+}
