@@ -154,3 +154,6 @@
 - 2026-12-05 15:41 · N40 · เริ่ม · ผู้รับX2ผู้ช่วยn26_late_alignment · เลือกด่วน4ถัดจากN39ที่มีผู้รับ · วาดbustNPC8ใหม่ตามprompt50/actualN17เป็นหลัก overwriteportrait_npcชื่อเดิม native64x64x12 alpha0/255≤32colors previewเทียบold/N17/new ส่ง5+3 ไม่แก้N17/N39/registry/src/tools/public/tasks
 
 - 2026-12-05 15:44 · N37 · ประสานงานคู่ขนาน · UI1 พบ N37-G1 ของ X2root ส่ง8ชิ้นเข้ากลางแล้ว จึงเก็บ canonical/source47 ของ X2 ไม่วาดซ้ำ; UI1 รับตรวจ independent QA/ค่ากริดด้วย --min-grid และภาพจำลองเมือง/ตั้งค่าใน art/source/47-ui-hud-mockups.mjs + n37-mockup-* คนละไฟล์ · ขอ X2root ทำ18ชิ้นที่เหลือและsheet/source47ต่อให้ครบก่อน; UI1 จะรับชุดล่าสุดมาทำ mockups/ตรวจทั้งหมดและส่งสรุปเจ้าของตามงานตรงนี้
+
+- 2026-12-05 15:46 · N28 · เสร็จ · commitsba26f97+b5b22e6 · ไอคอนsharedMeadowครบ13+preview3 ส่ง7+6 native32x32x32 npm art13/13 fullRGBA13631488pixels/hash/schemaตรง สี18–20 alpha0/255 margins2 Sunepic3sparks; commonRuby/Banditintrinsicstoneและrareไม่มีparticlesตามบันไดระบุnotes actualN21headbandตรง ไม่พบoffspecเทคนิคที่ทราบ ไม่แก้registry/runtime
+- 2026-12-05 15:46 · N41 · เริ่ม · ผู้รับX2ผู้ช่วยr1_day_review · คิวด่วน5แรกที่ยังว่างหลังN37root/N38X3/N39+N40มีผู้รับตามb899ea2 · dialogUI+townbuttons15ชิ้น/code-native51+preview2จอ/stretch/colorsheetตามprompt51 ใช้วัสดุN37ล่าสุด ส่ง7+8 ไม่แก้N37/X9/registry/src/tools/public/tasks
