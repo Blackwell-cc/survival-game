@@ -10,7 +10,7 @@
 | ui_select_card.png | 48×24 / ×16 | 9 / 16 | 8 ทุกด้าน · stretch | 48×24 |
 | ui_select_card_on.png | 48×24 / ×16 | 12 / 16 | 8 ทุกด้าน · stretch | 48×24 |
 | ui_select_card_empty.png | 48×24 / ×16 | 5 / 16 | 8 ทุกด้าน · repeat | 48×24 |
-| ui_plus.png | 12×12 / ×32 | 4 / 16 | — | 24×24 |
+| ui_plus.png | 12×12 / ×32 | 4 / 16 | — | 12×12 |
 | ui_chest_common_closed.png | 40×40 / ×16 | 9 / 24 | — | 40×40 |
 | ui_chest_common_open.png | 40×40 / ×16 | 10 / 24 | — | 40×40 |
 | ui_chest_good_closed.png | 40×40 / ×16 | 11 / 24 | — | 40×40 |
@@ -30,6 +30,6 @@
 
 หีบทุกระดับใช้รูปทรงฐานเดียวกันและจุดanchor[5,21,35,36] เส้นฐานy36 มุม3/4หันซ้าย แบบเปิดเปลี่ยนฝา/ปากหีบโดยไม่เลื่อนตัวฐาน ตามบันไดความหายาก common/good แม้เปิดก็ไม่มีแสงหรืออนุภาค (ข้อห้ามtierมีลำดับเหนือข้อความopenทั่วไป) rareมีแสงฟ้าภายในปากหีบเท่านั้น ไม่มีอนุภาคภายนอก epicมีอัญมณีม่วงเรืองกับ3ประกาย legendaryมีทอง ทับทิม ดวงอาทิตย์8รัศมี ขอบแสงอุ่น/auraแข็งและ6ประกาย เก็บพิกัดประกายใน JSON
 
-รัน npm run art -- --out=art/.scratch/n39/check ครบ15ภาพ ผ่านexactgridทุกไฟล์ ตรวจRGBAทุกพิกเซลPNGขยายตรงnativeทั้งหมด และผลpipelineตรงRGBAแบบสัดส่วนทุกพิกเซล ui_plus12×12×32 ถูกตัวตรวจ MIN_GRID16 ตรวจพบเป็น24×24×16 ซึ่งเป็นnativeขยาย2ตรงทุกพิกเซล ไม่ทำให้ทรงหรือสีเปลี่ยน การนำไปใช้ให้ยึดgrid/scaleต้นฉบับและpipelineGridในJSON หรือใช้ --min-grid=12 เมื่อต้องการ12×12 ไม่แก้tools
+รัน npm run art -- --out=art/.scratch/n39/check ครบ15ภาพ ผ่านexactgridทุกไฟล์ ตรวจRGBAทุกพิกเซลPNGขยายตรงnativeทั้งหมด และผลpipelineตรงRGBAแบบสัดส่วนทุกพิกเซล Claude เพิ่ม ui_plus ใน THIN_GRIDS ของ tools ใน 66da1dc แล้ว root รันซ้ำได้ exact x32 →12×12 ตามโจทย์ ผล RGBA ตรงและภาพต้นฉบับไม่เปลี่ยน ตอนส่งชุดแรกเคยได้24×24 (native×2) ซึ่งสี/รูปทรงตรงทุกพิกเซล; ข้อจำกัดนี้ถูกแก้โดย Claude ไม่ได้แก้ tools ในงาน Codex
 
 [JSON](n39-ui-select-chests.json) เก็บ bare filename/path/grid/scale/slice/palette/sourcehash/outputhash/ผลRGBAจริง รัน source โดยระบุชื่อassetไม่รวม.pngเพื่อสร้างเฉพาะชิ้น หรือไม่ระบุเพื่อสร้าง15ภาพใหม่ทั้งหมด ไม่แก้src tools public/assets registry tasks coord หรือไฟล์ของงานอื่น Claudeลงทะเบียนและรวมเข้าเกมภายหลัง

@@ -1,12 +1,12 @@
 {
   "task": "N40",
   "date": "2026-12-05",
-  "status": "partial5of8; remaining3 production continues",
+  "status": "complete; awaiting Claude import",
   "sourcePrompt": "art/prompts/50-npc-portraits-redo.md",
   "identityPrecedence": "Actual N17 idle frame0 wins over old N14 and old text whenever identity details differ.",
   "method": "Original built-in image_gen per NPC; no external art, old N14 only for comparative preview; exact64px native finishing and x12 RGBA export.",
   "totalRequired": 8,
-  "delivered": 5,
+  "delivered": 8,
   "selected": false,
   "integrated": false,
   "preview": {
@@ -16,7 +16,7 @@
     "n17Frame0Scale": 4,
     "newScale": 3,
     "phoneRowScale": 2,
-    "pendingShown": true
+    "pendingShown": false
   },
   "assets": [
     {
@@ -529,6 +529,313 @@
         "oldPreviewOnly": "old N14 native preview in scratch; historical canonical retained in Git only"
       },
       "prompt": "Original UP Class Online professional pixel-art dialog NPC portrait. Use the reference ONLY as the same character identity: hairstyle, hair colour, skin tone, clothing, job accessory. Draw a NEW highly polished HEAD-AND-SHOULDERS BUST, NOT a full-body sprite and NOT an upscale. Native 64x64 pixel art, clearly hand-placed square pixels; exact 12x upscale is intended later. One near-black cool 1px outline #1c1725, 3-4 discrete shading tones per material with top-left light, <=32 total visible colours, no muddy dithering. Face about 28-34 of the 64 pixels WIDE. Round dimensional head, friendly expressive large readable eyes, BOTH EYES VISIBLE with tiny white catchlights, three-quarter turn FACING RIGHT, NO side profile, no beak nose or protruding mouth: nose and lips must be drawn INSIDE the rounded cheek contour. Head fills upper 2/3 of frame, visible modest shoulders/chest below; bust is CUT FLAT across the entire bottom edge at row63 with the clothing continuing beyond frame, NOT rounded off above the bottom. Character top/hair inside frame, transparent background outside silhouette, no panel/frame/lettering/numbers/text/halo/glow. Cute but cool, all ages, original fantasy character not based on other IP.\nCHARACTER: Female wardrobe stylist: PINK/MAGENTA high ponytail sweeping toward left/back, warm light skin, modest fitted PINK AND CREAM outfit with GOLD buttons, cream puff sleeves and maroon-pink bodice as N17. Playful bright open-eyed smile (keep BOTH eyes visible rather than wink), large round catchlight eyes. Same pink ponytail and outfit as N17; no scissors required and no invented headwear.",
+      "method": "Built-in image_gen original new bust from actual N17 identity reference; nearest discrete64px normalization, limited native head proportion adjustment and explicit pupil catchlights; no old-beak geometry reused.",
+      "faceWidthApprox": 28,
+      "faceWidthMeasure": "approximate widest face including ear and rounded cheek, visually reviewed at native and x3"
+    },
+    {
+      "key": "merchant",
+      "file": "portrait_npc_merchant.png",
+      "path": "art/incoming/portrait_npc_merchant.png",
+      "grid": [
+        64,
+        64
+      ],
+      "scale": 12,
+      "output": [
+        768,
+        768
+      ],
+      "colors": 28,
+      "palette": [
+        "#1c1725",
+        "#5f7f59",
+        "#95ad75",
+        "#4c6d4e",
+        "#32513f",
+        "#223d34",
+        "#714033",
+        "#e6a35c",
+        "#ac663c",
+        "#482928",
+        "#e59e6c",
+        "#e7a06e",
+        "#e19962",
+        "#89513c",
+        "#b77556",
+        "#d38857",
+        "#956045",
+        "#513b2f",
+        "#817657",
+        "#e0b693",
+        "#fbeacd",
+        "#ffffff",
+        "#f6daaf",
+        "#9b563b",
+        "#fbe4bd",
+        "#d9ae89",
+        "#fce6bf",
+        "#bfa173"
+      ],
+      "bounds": [
+        1,
+        4,
+        62,
+        63
+      ],
+      "bustCropRow": 63,
+      "catchlights": [
+        [
+          32,
+          27
+        ],
+        [
+          41,
+          26
+        ]
+      ],
+      "sourceGuide": {
+        "sha256": "c1a44a2484954785818782d849a16ea6948a4c4119aab867b480dd9f46863b54",
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 74,
+          "y": 42,
+          "w": 1108,
+          "h": 1192
+        },
+        "faceHeadHorizontalAdjustment": 1,
+        "resampling": "constrained 62x60 shoulder portrait into 64x64; discrete nearest pixel sampling, palette median-cut30, shared1px outline, binaryalpha"
+      },
+      "sha256": "63bd71d81d4bb31f381a4876c43607afd4d0f2e565b7126d7db9464b7c7d792b",
+      "exactPixelsChecked": 589824,
+      "pipelineRGBAIdentical": true,
+      "alpha": [
+        0,
+        255
+      ],
+      "sourceNPC": {
+        "file": "art/incoming/npc_merchant_idle_2f.png",
+        "sha256": "693e05102d70cad24bb5d28072a71256b199c724a59061ec4f720069f892a47a",
+        "reviewed": true
+      },
+      "replacedN14": {
+        "sha256": "e045c12985d98d3e76ed7b9de25c245308c24767e53d2a3203a1dbb685ebfd22",
+        "grid": [
+          48,
+          48
+        ],
+        "scale": 16,
+        "oldPreviewOnly": "old N14 native preview in scratch; historical canonical retained in Git only"
+      },
+      "prompt": "Original UP Class Online professional pixel-art dialog NPC portrait. Use the reference ONLY as the same character identity: hairstyle, hair colour, skin tone, clothing, job accessory. Draw a NEW highly polished HEAD-AND-SHOULDERS BUST, NOT a full-body sprite and NOT an upscale. Native 64x64 pixel art, clearly hand-placed square pixels; exact 12x upscale is intended later. One near-black cool 1px outline #1c1725, 3-4 discrete shading tones per material with top-left light, <=32 total visible colours, no muddy dithering. Face about 28-34 of the 64 pixels WIDE. Round dimensional head, friendly expressive large readable eyes, BOTH EYES VISIBLE with tiny white catchlights, three-quarter turn FACING RIGHT, NO side profile, no beak nose or protruding mouth: nose and lips must be drawn INSIDE the rounded cheek contour. Head fills upper 2/3 of frame, visible modest shoulders/chest below; bust is CUT FLAT across the entire bottom edge at row63 with the clothing continuing beyond frame, NOT rounded off above the bottom. Character top/hair inside frame, transparent background outside silhouette, no panel/frame/lettering/numbers/text/halo/glow. Cute but cool, all ages, original fantasy character not based on other IP.\nCLOSEUP PRIORITY: make the face itself 30-32 pixels wide within64, big round cheek silhouette and both eyes visible; don't use a tiny full-body head. Keep all hair/hat inside frame. Fill lower row with a flat cut of shoulders/clothing.\nCHARACTER: Middle-aged male village market merchant matching N17 reference: GREEN soft cloth cap with short bill, short brown/dark hair, neat BROWN MOUSTACHE under nose, warm tan skin, GREEN VEST over modest CREAM rolled-sleeve shirt with brown leather details. Holds a small brown COIN PURSE near chest, brass/gold clasp. Friendly salesman grin inside rounded cheeks; both big eyes visible. No protruding beak, no beard beyond the moustache. Keep N17 green/brown/cream identity.",
+      "method": "Built-in image_gen original new bust from actual N17 identity reference; nearest discrete64px normalization, limited native head proportion adjustment and explicit pupil catchlights; no old-beak geometry reused.",
+      "faceWidthApprox": 30,
+      "faceWidthMeasure": "approximate widest face including ear and rounded cheek, visually reviewed at native and x3"
+    },
+    {
+      "key": "elder",
+      "file": "portrait_npc_elder.png",
+      "path": "art/incoming/portrait_npc_elder.png",
+      "grid": [
+        64,
+        64
+      ],
+      "scale": 12,
+      "output": [
+        768,
+        768
+      ],
+      "colors": 28,
+      "palette": [
+        "#1c1725",
+        "#b6b5c7",
+        "#c6c5cf",
+        "#f8f3e7",
+        "#a5a5b9",
+        "#9998a8",
+        "#986742",
+        "#f5bf91",
+        "#dea278",
+        "#a2704c",
+        "#c48d5b",
+        "#6b6981",
+        "#f4e8d1",
+        "#86869b",
+        "#43333c",
+        "#d8d5d5",
+        "#675e67",
+        "#494559",
+        "#f8c296",
+        "#c7b8a0",
+        "#855a3a",
+        "#bfb4a5",
+        "#938373",
+        "#5e413a",
+        "#866d5b",
+        "#ffffff",
+        "#edc9a7",
+        "#d5af8d"
+      ],
+      "bounds": [
+        1,
+        4,
+        62,
+        63
+      ],
+      "bustCropRow": 63,
+      "catchlights": [
+        [
+          34,
+          26
+        ],
+        [
+          43,
+          25
+        ]
+      ],
+      "sourceGuide": {
+        "sha256": "2f25ffb8f8e30dca40e774052193168121771deda0e881057dcd878698a6cd5e",
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 13,
+          "y": 66,
+          "w": 1229,
+          "h": 1172
+        },
+        "faceHeadHorizontalAdjustment": 1,
+        "resampling": "constrained 62x60 shoulder portrait into 64x64; discrete nearest pixel sampling, palette median-cut30, shared1px outline, binaryalpha"
+      },
+      "sha256": "b1cb3be9e7555956b8535ab4b7957f33335accd85e6f57acbd9c78997dfe1a21",
+      "exactPixelsChecked": 589824,
+      "pipelineRGBAIdentical": true,
+      "alpha": [
+        0,
+        255
+      ],
+      "sourceNPC": {
+        "file": "art/incoming/npc_elder_idle_2f.png",
+        "sha256": "a22e3bebe90e2515ae82520518922dc70b7b76cf9e357fa35b1b0d7e787cd293",
+        "reviewed": true
+      },
+      "replacedN14": {
+        "sha256": "7871cfd54172aba6bd69508e760839b5d392b321f824be82705319a31d6060e5",
+        "grid": [
+          48,
+          48
+        ],
+        "scale": 16,
+        "oldPreviewOnly": "old N14 native preview in scratch; historical canonical retained in Git only"
+      },
+      "prompt": "Original UP Class Online professional pixel-art dialog NPC portrait. Use the reference ONLY as the same character identity: hairstyle, hair colour, skin tone, clothing, job accessory. Draw a NEW highly polished HEAD-AND-SHOULDERS BUST, NOT a full-body sprite and NOT an upscale. Native 64x64 pixel art, clearly hand-placed square pixels; exact 12x upscale is intended later. One near-black cool 1px outline #1c1725, 3-4 discrete shading tones per material with top-left light, <=32 total visible colours, no muddy dithering. Face about 28-34 of the 64 pixels WIDE. Round dimensional head, friendly expressive large readable eyes, BOTH EYES VISIBLE with tiny white catchlights, three-quarter turn FACING RIGHT, NO side profile, no beak nose or protruding mouth: nose and lips must be drawn INSIDE the rounded cheek contour. Head fills upper 2/3 of frame, visible modest shoulders/chest below; bust is CUT FLAT across the entire bottom edge at row63 with the clothing continuing beyond frame, NOT rounded off above the bottom. Character top/hair inside frame, transparent background outside silhouette, no panel/frame/lettering/numbers/text/halo/glow. Cute but cool, all ages, original fantasy character not based on other IP.\nCLOSEUP PRIORITY: make the face itself 30-32 pixels wide within64, big round cheek silhouette and both eyes visible; don't use a tiny full-body head. Keep all hair/hat inside frame. Fill lower row with a flat cut of shoulders/clothing.\nCHARACTER: Older male village elder matching N17 reference: LONG WHITE SILVER HAIR and LONG WHITE BEARD, fair warm aged skin, modest CREAM ROBE with subtle muted brown/gold edging, WOODEN STAFF with simple crooked curved top along right edge. Wise and calm soft smile, kind eyes BOTH VISIBLE AND OPEN with white catchlight; nose drawn inside cheek not sticking past. Face still readable and 30px wide under white brows. No pointed wizard hat, no religious symbol, no glowing orb.",
+      "method": "Built-in image_gen original new bust from actual N17 identity reference; nearest discrete64px normalization, limited native head proportion adjustment and explicit pupil catchlights; no old-beak geometry reused.",
+      "faceWidthApprox": 29,
+      "faceWidthMeasure": "approximate widest face including ear and rounded cheek, visually reviewed at native and x3"
+    },
+    {
+      "key": "innkeeper",
+      "file": "portrait_npc_innkeeper.png",
+      "path": "art/incoming/portrait_npc_innkeeper.png",
+      "grid": [
+        64,
+        64
+      ],
+      "scale": 12,
+      "output": [
+        768,
+        768
+      ],
+      "colors": 29,
+      "palette": [
+        "#1c1725",
+        "#884f38",
+        "#da996d",
+        "#784634",
+        "#e49f74",
+        "#eaaa7d",
+        "#683f32",
+        "#91563c",
+        "#673e31",
+        "#643c2f",
+        "#a86a46",
+        "#b2714a",
+        "#a25f40",
+        "#90543a",
+        "#472d2c",
+        "#94573c",
+        "#58362d",
+        "#ca875b",
+        "#df9a6f",
+        "#674035",
+        "#efb084",
+        "#ba9376",
+        "#f3b78c",
+        "#c4b096",
+        "#ffffff",
+        "#fae9d3",
+        "#faeedb",
+        "#d9c1a5",
+        "#f3dfc6"
+      ],
+      "bounds": [
+        1,
+        4,
+        62,
+        63
+      ],
+      "bustCropRow": 63,
+      "catchlights": [
+        [
+          33,
+          30
+        ],
+        [
+          42,
+          29
+        ]
+      ],
+      "sourceGuide": {
+        "sha256": "00a189f88588cf8e331c7cef7dea9a705466bfad84946d9c0498877a1fb97162",
+        "sourceSize": [
+          1261,
+          1247
+        ],
+        "crop": {
+          "x": 73,
+          "y": 14,
+          "w": 1114,
+          "h": 1220
+        },
+        "faceHeadHorizontalAdjustment": 1,
+        "resampling": "constrained 62x60 shoulder portrait into 64x64; discrete nearest pixel sampling, palette median-cut30, shared1px outline, binaryalpha"
+      },
+      "sha256": "dbed8295d256f36d6f4d85a0462627f4263c58e4ab5e06189131c7c31344f6bc",
+      "exactPixelsChecked": 589824,
+      "pipelineRGBAIdentical": true,
+      "alpha": [
+        0,
+        255
+      ],
+      "sourceNPC": {
+        "file": "art/incoming/npc_innkeeper_idle_2f.png",
+        "sha256": "e55c0e887da04f8f29dbcf6b3ea0ae33df8b41b864bc6a694b12329a50fe9d1d",
+        "reviewed": true
+      },
+      "replacedN14": {
+        "sha256": "54423c5cac5845dbdea3ab3f600e28b2fc5de5fbd4732aa931818d70748e7d55",
+        "grid": [
+          48,
+          48
+        ],
+        "scale": 16,
+        "oldPreviewOnly": "old N14 native preview in scratch; historical canonical retained in Git only"
+      },
+      "prompt": "Original UP Class Online professional pixel-art dialog NPC portrait. Use the reference ONLY as the same character identity: hairstyle, hair colour, skin tone, clothing, job accessory. Draw a NEW highly polished HEAD-AND-SHOULDERS BUST, NOT a full-body sprite and NOT an upscale. Native 64x64 pixel art, clearly hand-placed square pixels; exact 12x upscale is intended later. One near-black cool 1px outline #1c1725, 3-4 discrete shading tones per material with top-left light, <=32 total visible colours, no muddy dithering. Face about 28-34 of the 64 pixels WIDE. Round dimensional head, friendly expressive large readable eyes, BOTH EYES VISIBLE with tiny white catchlights, three-quarter turn FACING RIGHT, NO side profile, no beak nose or protruding mouth: nose and lips must be drawn INSIDE the rounded cheek contour. Head fills upper 2/3 of frame, visible modest shoulders/chest below; bust is CUT FLAT across the entire bottom edge at row63 with the clothing continuing beyond frame, NOT rounded off above the bottom. Character top/hair inside frame, transparent background outside silhouette, no panel/frame/lettering/numbers/text/halo/glow. Cute but cool, all ages, original fantasy character not based on other IP.\nCLOSEUP PRIORITY: make the face itself 30-32 pixels wide within64, big round cheek silhouette and both eyes visible; don't use a tiny full-body head. Keep all hair/hat inside frame. Fill lower row with a flat cut of shoulders/clothing.\nCHARACTER: Female innkeeper matching N17 reference: warm BROWN HAIR in a large BUN at back/upper-left, warm light tan skin, BROWN DRESS with cream/white modest collar and sleeves, WHITE/C REAM APRON. Holds a plain WOODEN MUG with handle beside her chest on right. Warm welcoming soft open-eyed smile. Both catchlight eyes visible, round cheeks, no beak profile. Same N17 bun hairstyle and natural brown/cream outfit, no invented hat or jewellery.",
       "method": "Built-in image_gen original new bust from actual N17 identity reference; nearest discrete64px normalization, limited native head proportion adjustment and explicit pupil catchlights; no old-beak geometry reused.",
       "faceWidthApprox": 28,
       "faceWidthMeasure": "approximate widest face including ear and rounded cheek, visually reviewed at native and x3"

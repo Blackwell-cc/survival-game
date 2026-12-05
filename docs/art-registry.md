@@ -633,7 +633,7 @@
 | [ui_button_danger.png](../art/incoming/ui_button_danger.png) | 48×16 | `d21b96a8d369` | พร้อมให้ Claude นำเข้า |
 | [ui_button_danger_pressed.png](../art/incoming/ui_button_danger_pressed.png) | 48×16 | `7c940219acdc` | พร้อมให้ Claude นำเข้า |
 | [ui_tab.png](../art/incoming/ui_tab.png) | 48×16 | `9f884306727b` | พร้อมให้ Claude นำเข้า |
-| [ui_tab_active.png](../art/incoming/ui_tab_active.png) | 48×16 | `d4d6a05c27c3` | พร้อมให้ Claude นำเข้า |
+| [ui_tab_active.png](../art/incoming/ui_tab_active.png) | 48×16 | `ee6fa01bfc27` | พร้อมให้ Claude นำเข้า |
 
 ### N38 — ไอคอนเมนู ตั้งค่า และ HUD แบบวัตถุมีสี (ครบ 26)
 
