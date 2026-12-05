@@ -1,6 +1,6 @@
 {
   "task": "N50",
-  "created": 7,
+  "created": 13,
   "plannedCount": 55,
   "countNote": "Queue says approximately56; exact current prompt55B has55 named PNG. No unrequested extra asset added. Root confirmed55.",
   "sourcePlan": "art/source/n50-plan.json",
@@ -78,7 +78,7 @@
         }
       },
       "path": "art/incoming/prop_town_house_red.png",
-      "status": "root style PASS; published3301e2c; canonical frozen",
+      "status": "root checked and published; canonical frozen before FrameB",
       "sha256": "73aca3a3899fd96c999c45c636b8c2af3686eacabdd9de5794db1f490cd0c6e5",
       "colors": 44,
       "palette": [
@@ -328,7 +328,7 @@
         }
       },
       "path": "art/incoming/prop_town_bell_tower.png",
-      "status": "created; root batch review",
+      "status": "root checked and published; canonical frozen before FrameB",
       "sha256": "2fbd0e0187f690a190d2ba5fb89e787a9cd9bbbf1eb1e725cd44c7ab7bbf8205",
       "colors": 41,
       "palette": [
@@ -557,7 +557,7 @@
       },
       "requiredPassageWidth": 208,
       "path": "art/incoming/prop_town_gate_north.png",
-      "status": "created; root batch review",
+      "status": "root checked and published; canonical frozen before FrameB",
       "sha256": "99be4a29c6847f23ea5734ccc2e1cf600112f9bb87d624cc5eb20986161e2971",
       "colors": 37,
       "palette": [
@@ -801,7 +801,7 @@
       },
       "requiredPassageWidth": 208,
       "path": "art/incoming/prop_town_gate_south.png",
-      "status": "created; root batch review",
+      "status": "root checked and published; canonical frozen before FrameB",
       "sha256": "dd7a6d0e547ebdcf70299beabb2cf3b9e1f8af9de6ca843a13eea726865a418f",
       "colors": 36,
       "palette": [
@@ -990,7 +990,7 @@
       },
       "wrap": "LR",
       "path": "art/incoming/prop_town_wall_h.png",
-      "status": "created; root batch review",
+      "status": "root checked and published; canonical frozen before FrameB",
       "sha256": "eddcce702bf18dc70ef84a095b511863391c13abbc7738dc4941376f10c0da2c",
       "colors": 17,
       "palette": [
@@ -1140,7 +1140,7 @@
       },
       "wrap": "TB",
       "path": "art/incoming/prop_town_wall_v.png",
-      "status": "created; root batch review",
+      "status": "root checked and published; canonical frozen before FrameB",
       "sha256": "adae9c9c46049266dc6c1b94de4bf009eb8e50b4d0aa8476415952022cce00ad",
       "colors": 17,
       "palette": [
@@ -1284,7 +1284,7 @@
         }
       },
       "path": "art/incoming/prop_town_wall_corner.png",
-      "status": "created; root batch review",
+      "status": "root checked and published; canonical frozen before FrameB",
       "sha256": "d47906050eb30e9af41d3595370fc6a21443c01857aa7a584302832c9a8e7b31",
       "colors": 37,
       "palette": [
@@ -1403,9 +1403,1155 @@
       },
       "renderedShadowOpacity": 0.2,
       "pipelineArgs": []
+    },
+    {
+      "key": "wall_water",
+      "file": "prop_town_wall_water.png",
+      "worldSize": [
+        96,
+        70
+      ],
+      "grid": [
+        192,
+        140
+      ],
+      "scale": 3,
+      "colorLimit": 24,
+      "pin": "wall",
+      "group": "town-frame",
+      "description": "Horizontal crenellated wall with low river arch.",
+      "conceptWorldAnchor": null,
+      "anchors": {
+        "units": "nativeGridPixels",
+        "doorCentre": null,
+        "chimneyTop": null,
+        "lanterns": [],
+        "windowLights": [],
+        "gatePassage": null,
+        "origin": [
+          96,
+          138
+        ],
+        "frontBaseRow": 138,
+        "wrap": "LR",
+        "sharedWall": "prop_town_wall_h.png",
+        "wallConnections": {
+          "left": [
+            0,
+            138
+          ],
+          "right": [
+            191,
+            138
+          ]
+        },
+        "riverFlowPassage": {
+          "x": 40,
+          "y": 92,
+          "width": 112,
+          "height": 48,
+          "worldWidth": 56,
+          "fullyTransparent": true
+        },
+        "blockingFootprint": {
+          "kind": "two-river-piers-no-collider-across-flow",
+          "boxes": [
+            {
+              "x": 0,
+              "y": 100,
+              "width": 40,
+              "depth": 39
+            },
+            {
+              "x": 152,
+              "y": 100,
+              "width": 40,
+              "depth": 39
+            }
+          ],
+          "flowHole": {
+            "x": 40,
+            "width": 112
+          },
+          "width": 192,
+          "depth": 39,
+          "bottom": 139
+        }
+      },
+      "wrap": "LR",
+      "path": "art/incoming/prop_town_wall_water.png",
+      "status": "created; root batch review",
+      "sha256": "bb83f80be1f14455195f9a59c7dc6629e47452b88abfb5290c4a53a923a68edb",
+      "colors": 17,
+      "palette": [
+        "#392925",
+        "#4f4a47",
+        "#625650",
+        "#75502f",
+        "#b28f6b",
+        "#d7aa60",
+        "#b7a38d",
+        "#938273",
+        "#c4934a",
+        "#deccb4",
+        "#cbb69f",
+        "#8b7059",
+        "#ead9be",
+        "#75665c",
+        "#817166",
+        "#a39280",
+        "#000000"
+      ],
+      "guide": "art/source/n50-wall_water-guide.png",
+      "guideSHA256": "ede4c173cf2e35680e94fe40bb7cf562e9540706183be242c9b7a8cba9f3c724",
+      "prompt": "Use-case stylized-concept. Brand NEW detached original crisp raster PIXEL ART asset for UP Class Online, built fresh; our supplied OWN approved N48 village and finished N50 pieces are IDENTITY/STYLE reference only, never crop/paste or trace concept pixels. Genuine transparent background. Warm sunrise light upper-left. Game top-down3/4FRONT camera, front ground base horizontal at bottomcentre. HD2nativepixels/world, native1pixel local-colour dark outline, clean4-5 material ramps, no antialiasing/blur/white sticker border. Up to48colours (24where stated). NO letters/numbers/text, no characters/monsters/animals or extra scene, no island/ground slab/grass floor. Keep all extremities fully in canvas. Pureblack#000000 reserved only for a SHORT floor shadow cast down-right with room within canvas; all body outlines/crevices are coloured dark hues, never pureblack. Root-approved red cottage defines warm material/pixel detail level.\nNative192x140grid coversworld96x70; SAME HEIGHT/material/stone scale as reference N50wall_h128x140, but1.5timeswider. ONE horizontal stone WALL TILE with crenellated parapet, exactly THREE merlon periods64native across width, extendsleft-right seamless withNO endcaps or towers. A LOW rounded stone arch in the centre where river flows underneath; its opening is genuinely TRANSPARENT to the canvas bottom, widthabout112native=56world, stone piers~40native each. Top stone masonry above arch intact, NO water/river/grass painted in asset and NO black void in opening. Keep wall tall for its width (192wide×140high), not an ultra-wide lowstrip. No roofs/banners/lamps. Pureblack shadow onlyunder solid piers outside opening. Match warmgrey-beige masonry of wall_h exactly,≤24colours.",
+      "bodyBounds": [
+        0,
+        0,
+        191,
+        138
+      ],
+      "shadowMaskBounds": [
+        0,
+        139,
+        191,
+        139
+      ],
+      "visibleShadowBounds": [
+        0,
+        139,
+        191,
+        139
+      ],
+      "visibleBlackShadowPixels": 60,
+      "bodyBlackPixels": 0,
+      "finishing": {
+        "key": "wall_water",
+        "source": "art/source/n50-wall_water-guide.png",
+        "sourceSize": [
+          1470,
+          1070
+        ],
+        "sourceCrop": [
+          23,
+          33,
+          1446,
+          1026
+        ],
+        "sourceCleanup": {
+          "allAlphaPixels": 1023006,
+          "mainBodyPixels": 1015689,
+          "enclosedCavityPixels": 0,
+          "shadowPixels": 3372,
+          "discardedOtherComponents": true
+        },
+        "grid": [
+          192,
+          140
+        ],
+        "scale": 3,
+        "colorLimit": 24,
+        "bodyBounds": [
+          0,
+          0,
+          191,
+          138
+        ],
+        "visibleShadowBounds": [
+          0,
+          139,
+          191,
+          139
+        ],
+        "frontBase": 138,
+        "fit": {
+          "nativeTile": true,
+          "axis": "LR",
+          "sharedBorder": "prop_town_wall_h.png",
+          "sharedMerlonPeriod": 64,
+          "sharedTopBand": [
+            0,
+            39
+          ],
+          "method": "Fresh generated arch raster, native112px flow calibration; published wallH masonry/cap border and min-error cuts16..31, no seam averaging"
+        },
+        "gateCalibration": null,
+        "waterFlow": {
+          "x": 40,
+          "y": 92,
+          "width": 112,
+          "height": 48,
+          "worldWidth": 56,
+          "clearAlpha": true,
+          "sourceWidth": 87,
+          "reason": "N48 low river inlet arch within96world wall piece,56world water opening leaves20world stone piers each side"
+        },
+        "sha256": "bb83f80be1f14455195f9a59c7dc6629e47452b88abfb5290c4a53a923a68edb"
+      },
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": []
+    },
+    {
+      "key": "fountain",
+      "file": "prop_town_fountain.png",
+      "worldSize": [
+        200,
+        150
+      ],
+      "grid": [
+        400,
+        300
+      ],
+      "scale": 3,
+      "colorLimit": 48,
+      "pin": 7,
+      "group": "town-frame",
+      "description": "Two tiers, pots on basin rim, still basin water; no mosaic, falling water separate.",
+      "conceptWorldAnchor": [
+        1200,
+        950
+      ],
+      "anchors": {
+        "units": "nativeGridPixels",
+        "doorCentre": null,
+        "chimneyTop": null,
+        "lanterns": [],
+        "windowLights": [],
+        "gatePassage": null,
+        "origin": [
+          200,
+          298
+        ],
+        "frontBaseRow": 298,
+        "groundBasinCenter": [
+          200,
+          243
+        ],
+        "basinWaterCenter": [
+          200,
+          199
+        ],
+        "upperBowlWaterCenter": [
+          200,
+          108
+        ],
+        "spoutPoint": [
+          200,
+          79
+        ],
+        "waterOverlayOrigin": [
+          136,
+          71
+        ],
+        "waterOverlay": {
+          "file": "prop_town_fountain_water_3f.png",
+          "origin": [
+            136,
+            71
+          ],
+          "frameSize": [
+            128,
+            128
+          ],
+          "localSpout": [
+            64,
+            8
+          ],
+          "globalSpout": [
+            200,
+            79
+          ],
+          "localUpperPoolLanding": [
+            64,
+            37
+          ],
+          "sideEmitters": [
+            [
+              148,
+              123
+            ],
+            [
+              252,
+              123
+            ]
+          ],
+          "lowerPoolImpacts": [
+            [
+              160,
+              187
+            ],
+            [
+              240,
+              187
+            ]
+          ]
+        },
+        "sunEmblem": {
+          "centre": [
+            200,
+            40
+          ],
+          "rayCount": 8,
+          "style": "circle with8short rays; lower ray meets finial stem"
+        },
+        "mosaicAlignment": {
+          "align": "groundBasinCenter to N49mosaic centre, not bottomfront origin",
+          "originOffsetFromMosaicCentre": [
+            0,
+            55
+          ]
+        },
+        "blockingFootprint": {
+          "kind": "ground-ellipse-bounds",
+          "x": 43,
+          "y": 188,
+          "width": 314,
+          "depth": 111,
+          "bottom": 299,
+          "ellipse": {
+            "cx": 200,
+            "cy": 243,
+            "rx": 157,
+            "ry": 55
+          }
+        }
+      },
+      "path": "art/incoming/prop_town_fountain.png",
+      "status": "created; root batch review",
+      "sha256": "5368debbf6162b06124690e33e17507e984edc65e51130c30d1a38b487cf76a9",
+      "colors": 43,
+      "palette": [
+        "#572a29",
+        "#916334",
+        "#b87121",
+        "#e7a52d",
+        "#f5cb54",
+        "#744325",
+        "#d7aa60",
+        "#fae69c",
+        "#392925",
+        "#c4934a",
+        "#75502f",
+        "#f5edc9",
+        "#ad7839",
+        "#553b29",
+        "#caa47c",
+        "#e8cda8",
+        "#8b7059",
+        "#b28f6b",
+        "#f2ddbd",
+        "#f0f2df",
+        "#dcba92",
+        "#9c8b7a",
+        "#73656b",
+        "#625650",
+        "#4c4447",
+        "#817166",
+        "#384c32",
+        "#b7a38d",
+        "#416b7f",
+        "#4d8291",
+        "#649daa",
+        "#cbb69f",
+        "#83b9bf",
+        "#deccb4",
+        "#f3d4cc",
+        "#71853c",
+        "#91a451",
+        "#adba64",
+        "#536733",
+        "#bb527c",
+        "#dd7599",
+        "#ef9daf",
+        "#000000"
+      ],
+      "guide": "art/source/n50-fountain-guide.png",
+      "guideSHA256": "dbdfe9ef3d97cd14b2842565550661a80113742a146c11b3a9bac91fea2c7b82",
+      "prompt": "Use-case stylized-concept. Brand NEW detached original crisp raster PIXEL ART asset for UP Class Online, built fresh; our supplied OWN approved N48 village and finished N50 pieces are IDENTITY/STYLE reference only, never crop/paste or trace concept pixels. Genuine transparent background. Warm sunrise light upper-left. Game top-down3/4FRONT camera, front ground base horizontal at bottomcentre. HD2nativepixels/world, native1pixel local-colour dark outline, clean4-5 material ramps, no antialiasing/blur/white sticker border. Up to48colours (24where stated). NO letters/numbers/text, no characters/monsters/animals or extra scene, no island/ground slab/grass floor. Keep all extremities fully in canvas. Pureblack#000000 reserved only for a SHORT floor shadow cast down-right with room within canvas; all body outlines/crevices are coloured dark hues, never pureblack. Root-approved red cottage defines warm material/pixel detail level.\nNative400x300grid/world200x150. Pin07 central PLAZA FOUNTAIN: broad round warmgrey-beige STONE BASIN with TWO TIERS and a slender central column, flower pots of pink/cream/yellow blooms integrated along the outer basin RIM, little golden SUN DISC finial(circle with8SHORT rays, not long wheelspokes). Still muted turquoise water in basin and small upper bowl. The TOP WATER SPOUT beneath the finial is DRY in this STATIC base: NO falling streams/jets/droplets anywhere, because a separate animation sheet will be laid over it. No mosaic, tiled disc, ground or floor! N49 supplies sunmosaic separately. Whole circular basin and all pots visible. Not an isometricgroundisland. Leave short pureblack floor shadowdown-right, frontbasinrimbase ends last2rows. Same elegant two-tier shape as N48 approvedplaza, warm calm stone with detailed clean HDpixel tesserae, no text.",
+      "bodyBounds": [
+        32,
+        6,
+        366,
+        298
+      ],
+      "shadowMaskBounds": [
+        213,
+        249,
+        349,
+        297
+      ],
+      "visibleShadowBounds": [
+        213,
+        249,
+        349,
+        297
+      ],
+      "visibleBlackShadowPixels": 820,
+      "bodyBlackPixels": 0,
+      "finishing": {
+        "key": "fountain",
+        "source": "art/source/n50-fountain-guide.png",
+        "sourceSize": [
+          1448,
+          1086
+        ],
+        "sourceCrop": [
+          149,
+          43,
+          1298,
+          1055
+        ],
+        "sourceCleanup": {
+          "allAlphaPixels": 646245,
+          "mainBodyPixels": 633742,
+          "enclosedCavityPixels": 3,
+          "shadowPixels": 9981,
+          "discardedOtherComponents": true
+        },
+        "grid": [
+          400,
+          300
+        ],
+        "scale": 3,
+        "colorLimit": 48,
+        "bodyBounds": [
+          32,
+          6,
+          366,
+          298
+        ],
+        "visibleShadowBounds": [
+          213,
+          249,
+          349,
+          297
+        ],
+        "frontBase": 298,
+        "fit": {
+          "uniform": true,
+          "factor": 0.2912142152023692,
+          "placement": [
+            32,
+            6,
+            335,
+            295
+          ]
+        },
+        "gateCalibration": null,
+        "waterFlow": null,
+        "sha256": "5368debbf6162b06124690e33e17507e984edc65e51130c30d1a38b487cf76a9"
+      },
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": []
+    },
+    {
+      "key": "fountain_water_3f",
+      "file": "prop_town_fountain_water_3f.png",
+      "worldSize": [
+        64,
+        64
+      ],
+      "grid": [
+        384,
+        128
+      ],
+      "scale": 1,
+      "colorLimit": 24,
+      "pin": 7,
+      "group": "town-frame",
+      "frames": 3,
+      "frameGrid": [
+        128,
+        128
+      ],
+      "description": "Separate falling water from top spout;3native128square frames, transparent around water.",
+      "anchors": {
+        "units": "nativeGridPixels",
+        "doorCentre": null,
+        "chimneyTop": null,
+        "lanterns": [],
+        "windowLights": [],
+        "gatePassage": null,
+        "origin": [
+          64,
+          8
+        ],
+        "frontBaseRow": null,
+        "noGroundFoot": true,
+        "effectRole": "airborne-water-overlay-no-floor-shadow",
+        "spoutPoint": [
+          64,
+          8
+        ],
+        "emitterAnchors": [
+          [
+            64,
+            8
+          ],
+          [
+            12,
+            52
+          ],
+          [
+            116,
+            52
+          ]
+        ],
+        "upperPoolLanding": [
+          64,
+          37
+        ],
+        "impactPoints": [
+          [
+            24,
+            116
+          ],
+          [
+            104,
+            116
+          ]
+        ],
+        "blockingFootprint": null
+      },
+      "frameInfo": {
+        "count": 3,
+        "grid": [
+          128,
+          128
+        ]
+      },
+      "effectRole": "airborne-water-overlay-no-ground-shadow",
+      "path": "art/incoming/prop_town_fountain_water_3f.png",
+      "status": "created; root batch review",
+      "sha256": "5094e9cf1fe3a394fefc53642b2e22b1a3281bc52666778dd78cab864b5110c1",
+      "colors": 13,
+      "palette": [
+        "#416b7f",
+        "#d5e8dc",
+        "#98c9cb",
+        "#5c94a2",
+        "#add7d4",
+        "#83b9bf",
+        "#649daa",
+        "#4d8291",
+        "#365d73",
+        "#75abb4",
+        "#c3e3db",
+        "#e5efe1",
+        "#f0f2df"
+      ],
+      "guide": "art/source/n50-fountain_water_3f-guide.png",
+      "guideSHA256": "23f9417a3e430242b21c008fcde5671113a4c32494dbd505d2f61e9847b4b873",
+      "prompt": "Use-case stylized-concept. BRAND NEW ORIGINAL PIXEL ART WATER-FLOW FX DESIGN for UP Class Online. Reference is our own STATIC FOUNTAIN identity/colour ONLY, NOT an edit target. DO NOT draw the fountain or any stone, column, bowls, sun, flowers, rim, floor, pedestal or background. Draw ONLY detached muted turquoise/blue-white WATER on GENUINE TRANSPARENT background, no black or grey shadow anywhere. This will overlay the static fountain. One complete SINGLE keypose design, NOT a sprite sheet; later code derives3native keyposes.\nIntended NATIVE128x128pixel grid atHD2pixels/world. The main small TOP SPOUT emitter is FIXED at native(64,8), a thin sparkling centre stream drops toaround(64,52). Two narrow WATER SPILLS start at approx(12,52) and(116,52) (the separate upper-bowl rim will be behind them), falling in gentle curves tolowerimpactpoints(24,116) and(104,116), where a few small flat oval ripple/splash streaks spread. A handful of isolated droplets around lowerstreams, preserve these intentional droplets in transparency; no frothy cloud or giant spray. Leave4pxtransparent margin all edges and spout visible, clean complete effect in squarecanvas.\nQuiet original fantasy RPG HDpixelart style, crisp native pixel clusters, ≤18colours, muted skyteal water #416b7f #4d8291 #649daa #83b9bf with palecream-white tiny highlights #d5e8dc, never neon. Upper-left light. No antialiasing, blur, glowhalo, black outline, external sticker border or checkerboard painted in. No text/numbers/characters. The empty transparent areas between the three streams MUST stay transparent. Water emitter anchors do not wander, only flowing texture/ripples/droplets will animate.",
+      "bodyBounds": [
+        7,
+        7,
+        376,
+        120
+      ],
+      "shadowMaskBounds": [
+        384,
+        128,
+        -1,
+        -1
+      ],
+      "visibleShadowBounds": null,
+      "visibleBlackShadowPixels": 0,
+      "bodyBlackPixels": 0,
+      "finishing": {
+        "key": "fountain_water_3f",
+        "source": "art/source/n50-fountain_water_3f-guide.png",
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "grid": [
+          384,
+          128
+        ],
+        "scale": 1,
+        "colorLimit": 24,
+        "frameInfo": {
+          "count": 3,
+          "grid": [
+            128,
+            128
+          ],
+          "origins": [
+            [
+              0,
+              0
+            ],
+            [
+              128,
+              0
+            ],
+            [
+              256,
+              0
+            ]
+          ]
+        },
+        "bodyBounds": [
+          7,
+          7,
+          376,
+          120
+        ],
+        "visibleShadowBounds": null,
+        "frontBase": null,
+        "role": "airborne water FX - no ground shadow; static fountain owns floor shadow",
+        "sourceCleanup": {
+          "removedBlackAndCyanMattePixels": 111827,
+          "semanticComponents": 36,
+          "intentionalDropletComponentsRetained": 20,
+          "noLargestComponentFilter": true
+        },
+        "fit": {
+          "nativeFrame": true,
+          "centralFlowVerticalCalibration": 0.56,
+          "sideEmitterCalibration": "start12/116 at52, impact24/104 at116",
+          "phaseTextureShiftPx": 3,
+          "rippleScale": [
+            1,
+            1.08,
+            1.16
+          ],
+          "dropletMotionPx": [
+            0,
+            2,
+            4
+          ]
+        },
+        "anchors": {
+          "spout": [
+            64,
+            8
+          ],
+          "upperPoolLanding": [
+            64,
+            37
+          ],
+          "sideEmitters": [
+            [
+              12,
+              52
+            ],
+            [
+              116,
+              52
+            ]
+          ],
+          "impacts": [
+            [
+              24,
+              116
+            ],
+            [
+              104,
+              116
+            ]
+          ]
+        },
+        "poseDeltas": [
+          1090,
+          1048,
+          1147
+        ],
+        "palette": [
+          "#365d73",
+          "#416b7f",
+          "#4d8291",
+          "#5c94a2",
+          "#649daa",
+          "#75abb4",
+          "#83b9bf",
+          "#98c9cb",
+          "#add7d4",
+          "#c3e3db",
+          "#d5e8dc",
+          "#e5efe1",
+          "#f0f2df"
+        ],
+        "sha256": "5094e9cf1fe3a394fefc53642b2e22b1a3281bc52666778dd78cab864b5110c1"
+      },
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": []
+    },
+    {
+      "key": "tree_mushroom",
+      "file": "prop_town_tree_mushroom.png",
+      "worldSize": [
+        150,
+        190
+      ],
+      "grid": [
+        300,
+        380
+      ],
+      "scale": 3,
+      "colorLimit": 48,
+      "pin": "edges",
+      "group": "town-frame",
+      "description": "Giant red spotted mushroom tree, title-screen identity.",
+      "conceptWorldAnchor": null,
+      "anchors": {
+        "units": "nativeGridPixels",
+        "doorCentre": null,
+        "chimneyTop": null,
+        "lanterns": [],
+        "windowLights": [],
+        "gatePassage": null,
+        "origin": [
+          150,
+          378
+        ],
+        "frontBaseRow": 378,
+        "blockingFootprint": {
+          "x": 63,
+          "y": 335,
+          "width": 158,
+          "depth": 44,
+          "bottom": 379,
+          "sourceRootSpan": [
+            26,
+            257
+          ],
+          "policy": "conservative trunk/root core; excludes canopy,longdecorative roots andshadow"
+        }
+      },
+      "path": "art/incoming/prop_town_tree_mushroom.png",
+      "status": "created; root batch review",
+      "sha256": "8dfaa4de35cdff6cbf60ef543cd14dd720f2a646500fa223be8059ca656ce60b",
+      "colors": 32,
+      "palette": [
+        "#392925",
+        "#572a29",
+        "#7d3328",
+        "#9b3f2a",
+        "#ec9149",
+        "#df773b",
+        "#916334",
+        "#b87121",
+        "#e7a52d",
+        "#f0ac60",
+        "#b94e2d",
+        "#cf6032",
+        "#f5cb54",
+        "#fae69c",
+        "#f2ddbd",
+        "#e8cda8",
+        "#dcba92",
+        "#c4934a",
+        "#d7aa60",
+        "#ad7839",
+        "#b28f6b",
+        "#caa47c",
+        "#8b7059",
+        "#75502f",
+        "#deccb4",
+        "#553b29",
+        "#9c8b7a",
+        "#cbb69f",
+        "#869c50",
+        "#b7a38d",
+        "#a1b15e",
+        "#000000"
+      ],
+      "guide": "art/source/n50-tree_mushroom-guide.png",
+      "guideSHA256": "f7b492d1ee599624fb100f4577f5206cb8a87d536802d522a3dc1d7d5cd85853",
+      "prompt": "Use-case stylized-concept. Brand NEW detached original crisp raster PIXEL ART asset for UP Class Online, built fresh; our supplied OWN approved N48 village and finished N50 pieces are IDENTITY/STYLE reference only, never crop/paste or trace concept pixels. Genuine transparent background. Warm sunrise light upper-left. Game top-down3/4FRONT camera, front ground base horizontal at bottomcentre. HD2nativepixels/world, native1pixel local-colour dark outline, clean4-5 material ramps, no antialiasing/blur/white sticker border. Up to48colours (24where stated). NO letters/numbers/text, no characters/monsters/animals or extra scene, no island/ground slab/grass floor. Keep all extremities fully in canvas. Pureblack#000000 reserved only for a SHORT floor shadow cast down-right with room within canvas; all body outlines/crevices are coloured dark hues, never pureblack. Root-approved red cottage defines warm material/pixel detail level.\nNative300x380grid/world150x190. A GIANT MUSHROOM TREE from the approved village/title-screen forest identity: one broad rounded red-orange cap with irregular cream spots, softly fluted warmcream sturdy stalk, layered gills visible belowcap, small mossy roots at its foot. It is a large environmental shadeTREE, not a monster, NO FACE, eyes or mouth. No mushrooms with faces, no weapons, no other plants around it, no grassy island. Detailed clean crisp pixel clusters, modest light-cream cap highlightsupperleft, bodycolours calm slightly muted, darklocal outline. Fullcap and all roots inframe, short floor shadowdown-right pureblack only.",
+      "bodyBounds": [
+        7,
+        54,
+        292,
+        378
+      ],
+      "shadowMaskBounds": [
+        189,
+        362,
+        225,
+        373
+      ],
+      "visibleShadowBounds": [
+        189,
+        362,
+        225,
+        373
+      ],
+      "visibleBlackShadowPixels": 196,
+      "bodyBlackPixels": 0,
+      "finishing": {
+        "key": "tree_mushroom",
+        "source": "art/source/n50-tree_mushroom-guide.png",
+        "sourceSize": [
+          1114,
+          1411
+        ],
+        "sourceCrop": [
+          47,
+          148,
+          1061,
+          1301
+        ],
+        "sourceCleanup": {
+          "allAlphaPixels": 695581,
+          "mainBodyPixels": 689355,
+          "enclosedCavityPixels": 0,
+          "shadowPixels": 2462,
+          "discardedOtherComponents": true
+        },
+        "grid": [
+          300,
+          380
+        ],
+        "scale": 3,
+        "colorLimit": 48,
+        "bodyBounds": [
+          7,
+          54,
+          292,
+          378
+        ],
+        "visibleShadowBounds": [
+          189,
+          362,
+          225,
+          373
+        ],
+        "frontBase": 378,
+        "fit": {
+          "uniform": true,
+          "factor": 0.2817733990147783,
+          "placement": [
+            7,
+            54,
+            286,
+            325
+          ]
+        },
+        "gateCalibration": null,
+        "waterFlow": null,
+        "sha256": "8dfaa4de35cdff6cbf60ef543cd14dd720f2a646500fa223be8059ca656ce60b"
+      },
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": []
+    },
+    {
+      "key": "tree_oak",
+      "file": "prop_town_tree_oak.png",
+      "worldSize": [
+        140,
+        170
+      ],
+      "grid": [
+        280,
+        340
+      ],
+      "scale": 3,
+      "colorLimit": 48,
+      "pin": "plaza",
+      "group": "town-frame",
+      "description": "Shade oak with yellow-green foliage.",
+      "conceptWorldAnchor": null,
+      "anchors": {
+        "units": "nativeGridPixels",
+        "doorCentre": null,
+        "chimneyTop": null,
+        "lanterns": [],
+        "windowLights": [],
+        "gatePassage": null,
+        "origin": [
+          140,
+          338
+        ],
+        "frontBaseRow": 338,
+        "blockingFootprint": {
+          "x": 94,
+          "y": 307,
+          "width": 79,
+          "depth": 32,
+          "bottom": 339,
+          "sourceRootSpan": [
+            76,
+            191
+          ],
+          "policy": "conservative trunk/root core; excludes canopy,longdecorative roots andshadow"
+        }
+      },
+      "path": "art/incoming/prop_town_tree_oak.png",
+      "status": "created; root batch review",
+      "sha256": "e39f50c85a19dc48f37077018bba92d8ef22dadd0d484d86f70ba31f1162f158",
+      "colors": 29,
+      "palette": [
+        "#572a29",
+        "#ad7839",
+        "#e7a52d",
+        "#c4934a",
+        "#f5cb54",
+        "#916334",
+        "#304c35",
+        "#fae69c",
+        "#5b7a42",
+        "#4b6b3d",
+        "#718b49",
+        "#3d5b39",
+        "#869c50",
+        "#75502f",
+        "#b87121",
+        "#d7aa60",
+        "#1f3329",
+        "#392925",
+        "#553b29",
+        "#a1b15e",
+        "#7d3328",
+        "#9b3f2a",
+        "#b94e2d",
+        "#cf6032",
+        "#df773b",
+        "#8b7059",
+        "#ec9149",
+        "#f0ac60",
+        "#000000"
+      ],
+      "guide": "art/source/n50-tree_oak-guide.png",
+      "guideSHA256": "320376aab6c91f5f07980e7869009709e3394a830ea99e191c846d91a3090552",
+      "prompt": "Use-case stylized-concept. Brand NEW detached original crisp raster PIXEL ART asset for UP Class Online, built fresh; our supplied OWN approved N48 village and finished N50 pieces are IDENTITY/STYLE reference only, never crop/paste or trace concept pixels. Genuine transparent background. Warm sunrise light upper-left. Game top-down3/4FRONT camera, front ground base horizontal at bottomcentre. HD2nativepixels/world, native1pixel local-colour dark outline, clean4-5 material ramps, no antialiasing/blur/white sticker border. Up to48colours (24where stated). NO letters/numbers/text, no characters/monsters/animals or extra scene, no island/ground slab/grass floor. Keep all extremities fully in canvas. Pureblack#000000 reserved only for a SHORT floor shadow cast down-right with room within canvas; all body outlines/crevices are coloured dark hues, never pureblack. Root-approved red cottage defines warm material/pixel detail level.\nNative280x340grid/world140x170. PLAZA SHADE OAK matching approvedN48: lush broad rounded clustered canopy of YELLOW-GREEN and muted golden-olive leaves, a warm brown branching trunk visibly supports canopy, small roots at base. Detailed nativepixel leafclusters but clean large calm canopy masses, not speckle/noise, no giant brightshine. No face, no lamp/bench/flowers/pots tiedtoit, no ground patch. Single complete detachedtree, all canopy edge androots visible, short pureblack projected floor shadowdown-right. Keep the darkoutlinelocalgreen, notblack.",
+      "bodyBounds": [
+        7,
+        47,
+        272,
+        338
+      ],
+      "shadowMaskBounds": [
+        187,
+        321,
+        205,
+        332
+      ],
+      "visibleShadowBounds": [
+        187,
+        321,
+        205,
+        332
+      ],
+      "visibleBlackShadowPixels": 110,
+      "bodyBlackPixels": 0,
+      "finishing": {
+        "key": "tree_oak",
+        "source": "art/source/n50-tree_oak-guide.png",
+        "sourceSize": [
+          1137,
+          1383
+        ],
+        "sourceCrop": [
+          11,
+          55,
+          1123,
+          1275
+        ],
+        "sourceCleanup": {
+          "allAlphaPixels": 766488,
+          "mainBodyPixels": 766475,
+          "enclosedCavityPixels": 9284,
+          "shadowPixels": 1681,
+          "discardedOtherComponents": true
+        },
+        "grid": [
+          280,
+          340
+        ],
+        "scale": 3,
+        "colorLimit": 48,
+        "bodyBounds": [
+          7,
+          47,
+          272,
+          338
+        ],
+        "visibleShadowBounds": [
+          187,
+          321,
+          205,
+          332
+        ],
+        "frontBase": 338,
+        "fit": {
+          "uniform": true,
+          "factor": 0.2389937106918239,
+          "placement": [
+            7,
+            47,
+            266,
+            292
+          ]
+        },
+        "gateCalibration": null,
+        "waterFlow": null,
+        "sha256": "e39f50c85a19dc48f37077018bba92d8ef22dadd0d484d86f70ba31f1162f158"
+      },
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": []
+    },
+    {
+      "key": "tree_pine",
+      "file": "prop_town_tree_pine.png",
+      "worldSize": [
+        80,
+        140
+      ],
+      "grid": [
+        160,
+        280
+      ],
+      "scale": 3,
+      "colorLimit": 48,
+      "pin": "edges",
+      "group": "town-frame",
+      "description": "Forest-edge pine.",
+      "conceptWorldAnchor": null,
+      "anchors": {
+        "units": "nativeGridPixels",
+        "doorCentre": null,
+        "chimneyTop": null,
+        "lanterns": [],
+        "windowLights": [],
+        "gatePassage": null,
+        "origin": [
+          80,
+          278
+        ],
+        "frontBaseRow": 278,
+        "blockingFootprint": {
+          "x": 60,
+          "y": 247,
+          "width": 33,
+          "depth": 32,
+          "bottom": 279,
+          "sourceRootSpan": [
+            53,
+            100
+          ],
+          "policy": "conservative trunk/root core; excludes canopy,longdecorative roots andshadow"
+        }
+      },
+      "path": "art/incoming/prop_town_tree_pine.png",
+      "status": "created; root batch review",
+      "sha256": "0be846bff93ce20082774a46baa54aeef071de43c7dda41f0848acf307ba4eb7",
+      "colors": 30,
+      "palette": [
+        "#572a29",
+        "#f5cb54",
+        "#75502f",
+        "#c4934a",
+        "#d7aa60",
+        "#fae69c",
+        "#e7a52d",
+        "#869c50",
+        "#718b49",
+        "#5b7a42",
+        "#553b29",
+        "#3d5b39",
+        "#ad7839",
+        "#a1b15e",
+        "#4b6b3d",
+        "#8b7059",
+        "#916334",
+        "#392925",
+        "#304c35",
+        "#1f3329",
+        "#bbc579",
+        "#7d3328",
+        "#9b3f2a",
+        "#b94e2d",
+        "#b87121",
+        "#cf6032",
+        "#df773b",
+        "#ec9149",
+        "#f0ac60",
+        "#000000"
+      ],
+      "guide": "art/source/n50-tree_pine-guide.png",
+      "guideSHA256": "f2bf624adbe4bd15e4951d4854eba8dddf04679f94da4a7dfe726bf75d840ba5",
+      "prompt": "Use-case stylized-concept. Brand NEW detached original crisp raster PIXEL ART asset for UP Class Online, built fresh; our supplied OWN approved N48 village and finished N50 pieces are IDENTITY/STYLE reference only, never crop/paste or trace concept pixels. Genuine transparent background. Warm sunrise light upper-left. Game top-down3/4FRONT camera, front ground base horizontal at bottomcentre. HD2nativepixels/world, native1pixel local-colour dark outline, clean4-5 material ramps, no antialiasing/blur/white sticker border. Up to48colours (24where stated). NO letters/numbers/text, no characters/monsters/animals or extra scene, no island/ground slab/grass floor. Keep all extremities fully in canvas. Pureblack#000000 reserved only for a SHORT floor shadow cast down-right with room within canvas; all body outlines/crevices are coloured dark hues, never pureblack. Root-approved red cottage defines warm material/pixel detail level.\nNative160x280grid/world80x140. A slender forest-edge PINE TREE, dense layered darksage/olive green needle boughs with upper-left lighter tips, warm brown central trunk and a few small roots. Same ownfantasyforest identity as N48, but a new clean standalone nativeHDsprite. NO face, ornaments, gifts/snow, no grassfloor. Natural triangularcanopy with3-4 overlapping bough tiers, not a geometric flat icon. Fulltip androots visible, bodybase ends last2rows, short pureblack floor shadowdown-right only.",
+      "bodyBounds": [
+        17,
+        4,
+        142,
+        278
+      ],
+      "shadowMaskBounds": [
+        98,
+        269,
+        115,
+        277
+      ],
+      "visibleShadowBounds": [
+        98,
+        269,
+        115,
+        277
+      ],
+      "visibleBlackShadowPixels": 83,
+      "bodyBlackPixels": 0,
+      "finishing": {
+        "key": "tree_pine",
+        "source": "art/source/n50-tree_pine-guide.png",
+        "sourceSize": [
+          948,
+          1659
+        ],
+        "sourceCrop": [
+          118,
+          47,
+          821,
+          1579
+        ],
+        "sourceCleanup": {
+          "allAlphaPixels": 492101,
+          "mainBodyPixels": 492027,
+          "enclosedCavityPixels": 73,
+          "shadowPixels": 2601,
+          "discardedOtherComponents": true
+        },
+        "grid": [
+          160,
+          280
+        ],
+        "scale": 3,
+        "colorLimit": 48,
+        "bodyBounds": [
+          17,
+          4,
+          142,
+          278
+        ],
+        "visibleShadowBounds": [
+          98,
+          269,
+          115,
+          277
+        ],
+        "frontBase": 278,
+        "fit": {
+          "uniform": true,
+          "factor": 0.17938682322243965,
+          "placement": [
+            17,
+            4,
+            126,
+            275
+          ]
+        },
+        "gateCalibration": null,
+        "waterFlow": null,
+        "sha256": "0be846bff93ce20082774a46baa54aeef071de43c7dda41f0848acf307ba4eb7"
+      },
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": []
     }
   ],
-  "styleReview": "Redhouse style anchor root PASS and published3301e2c; new frameA6 submitted for root review. N48 owner-approved identity; no runtime integration claim.",
+  "styleReview": "Root-approved redhouse3301e2c and FrameA8d02e29 remain frozen; new FrameB6 submitted for root review; no runtime integration claim.",
   "preview": {
     "pair": "n50-house-red-scale.png",
     "nativeGridScale": 1,
@@ -1472,6 +2618,201 @@
       "requiredPassageNative": 208,
       "requiredPassageWorld": 104,
       "shadowOpacity": 0.2
+    },
+    "nativeAtlasPacking": [
+      {
+        "file": "prop_town_bell_tower.png",
+        "at": [
+          20,
+          60
+        ],
+        "nativeGrid": [
+          240,
+          600
+        ],
+        "scale": 1
+      },
+      {
+        "file": "prop_town_gate_north.png",
+        "at": [
+          284,
+          60
+        ],
+        "nativeGrid": [
+          520,
+          440
+        ],
+        "scale": 1
+      },
+      {
+        "file": "prop_town_gate_south.png",
+        "at": [
+          828,
+          60
+        ],
+        "nativeGrid": [
+          480,
+          400
+        ],
+        "scale": 1
+      },
+      {
+        "file": "prop_town_tree_mushroom.png",
+        "at": [
+          1332,
+          60
+        ],
+        "nativeGrid": [
+          300,
+          380
+        ],
+        "scale": 1
+      },
+      {
+        "file": "prop_town_tree_oak.png",
+        "at": [
+          20,
+          710
+        ],
+        "nativeGrid": [
+          280,
+          340
+        ],
+        "scale": 1
+      },
+      {
+        "file": "prop_town_house_red.png",
+        "at": [
+          324,
+          710
+        ],
+        "nativeGrid": [
+          300,
+          320
+        ],
+        "scale": 1,
+        "heroAt": [
+          654,
+          920
+        ]
+      },
+      {
+        "file": "prop_town_fountain.png",
+        "at": [
+          848,
+          710
+        ],
+        "nativeGrid": [
+          400,
+          300
+        ],
+        "scale": 1
+      },
+      {
+        "file": "prop_town_tree_pine.png",
+        "at": [
+          1272,
+          710
+        ],
+        "nativeGrid": [
+          160,
+          280
+        ],
+        "scale": 1
+      },
+      {
+        "file": "prop_town_wall_v.png",
+        "at": [
+          1456,
+          710
+        ],
+        "nativeGrid": [
+          56,
+          192
+        ],
+        "scale": 1
+      },
+      {
+        "file": "prop_town_wall_corner.png",
+        "at": [
+          1536,
+          710
+        ],
+        "nativeGrid": [
+          140,
+          180
+        ],
+        "scale": 1
+      },
+      {
+        "file": "prop_town_wall_h.png",
+        "at": [
+          1700,
+          710
+        ],
+        "nativeGrid": [
+          128,
+          140
+        ],
+        "scale": 1
+      },
+      {
+        "file": "prop_town_wall_water.png",
+        "at": [
+          20,
+          1100
+        ],
+        "nativeGrid": [
+          192,
+          140
+        ],
+        "scale": 1
+      },
+      {
+        "file": "prop_town_fountain_water_3f.png",
+        "at": [
+          236,
+          1100
+        ],
+        "nativeGrid": [
+          384,
+          128
+        ],
+        "scale": 1
+      }
+    ],
+    "fountainOverlay": {
+      "threePoses": "n50-fountain-overlay-3poses.png",
+      "loop": "n50-fountain-overlay.gif",
+      "nativeStatic": [
+        400,
+        300
+      ],
+      "effectCell": [
+        128,
+        128
+      ],
+      "effectOrigin": [
+        136,
+        71
+      ],
+      "spout": [
+        200,
+        79
+      ],
+      "groundBasinCenter": [
+        200,
+        243
+      ],
+      "basinWaterCenter": [
+        200,
+        199
+      ],
+      "upperPool": [
+        200,
+        108
+      ],
+      "floorShadowOpacity": 0.2
     }
   },
   "references": [
@@ -1504,11 +2845,11 @@
   "previews": [
     {
       "file": "n50-village-kit.png",
-      "sha256": "c4df15a2ceae3afe0e4da22c94a5a248ceb39e2fc657a82265df1968b8c5ef30"
+      "sha256": "21831077a9d836ef08f06bd4a68ff647c67b44b86cfff51b421b2d17e15afbcc"
     },
     {
       "file": "n50-native-atlas.png",
-      "sha256": "55e4b5215db62fde97d9ee7c1683d2c16c49c89df068b92b68f06096fde4974e"
+      "sha256": "976f7e28409f53eadeadfa8d638b18818fb00ef97ea154b6a6e7d7cdf18b2a99"
     },
     {
       "file": "n50-wall-wrap.png",
@@ -1525,7 +2866,20 @@
     {
       "file": "n50-house-red-gameview.png",
       "sha256": "f0cbfc7e6196751682d90114ec00d585fc209e081b5f73a60645729d332a4d75"
+    },
+    {
+      "file": "n50-fountain-overlay-3poses.png",
+      "sha256": "673c83f6175b528c3417b66076f3e166a09055d7108925f0d02bf74c8063b98c"
+    },
+    {
+      "file": "n50-fountain-overlay.gif",
+      "sha256": "e8b310eec046c06ffd1d037e6676173cc27ec62f73b43400da5a1ef506056266"
+    },
+    {
+      "file": "n50-wall-water-wrap.png",
+      "sha256": "46fefde39dda8cf97ebf6355410a4146b1353473b9187f46a680bee765f6bc4a"
     }
   ],
-  "validationReport": "art/source/n50-validation.json"
+  "validationReport": "art/source/n50-validation.json",
+  "builtinCalls": 13
 }
