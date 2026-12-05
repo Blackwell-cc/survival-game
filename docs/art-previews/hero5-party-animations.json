@@ -4,8 +4,8 @@
   "status": "final",
   "final": true,
   "sourceRoot": "D:\\UPCLASS-SUPPORT",
-  "sourceGitHead": "d803023fe99eed4561f113385e5fa217194083d5",
-  "recordedAtBangkok": "2026-12-05T23:55:48.918575+07:00",
+  "sourceGitHead": "39091bc46656c002da1aec12cc955b3fa5766464",
+  "recordedAtBangkok": "2026-12-06T00:11:28.083128+07:00",
   "targetCanonicalPngs": 35,
   "validCanonicalPngs": 35,
   "targetAnimationPoses": 160,
@@ -13437,27 +13437,164 @@
     {
       "file": "docs/art-previews/hero5-party-all-frames.png",
       "sha256": "af3589fd2d16a7a3897229d8a2d03297e5fafb7123d6a2505f9b523e8aa6a707"
+    },
+    {
+      "file": "docs/art-previews/hero5-party-detail.png",
+      "sha256": "5c2974d41403fcf3617af78fcd540a6868e02f7d5280a45a335742ef806eb7fd"
+    },
+    {
+      "file": "docs/art-previews/hero5-party-detail.gif",
+      "sha256": "d45680db2c0dcec1a9bd7805daf50545aff2f77a8cda316a9a12af495e7b59f1"
     }
   ],
-  "compositorSha256": "6092b5cecf7ef5f6a8a2be5300e0c3faa01c0e9b92300372e5cb1bd6baf63db4",
+  "compositorSha256": "699d2f741f8c490dc46a7672fb93dd6dbde611ed46a6b255e5cbf0451ef7510e",
+  "detailPreview": {
+    "dimensions": [
+      1920,
+      460
+    ],
+    "nativeCell": 192,
+    "integerScale": 2,
+    "renderedCell": [
+      384,
+      384
+    ],
+    "cellTop": 44,
+    "neutralBodyHeight": 300,
+    "sampling": "exact nearest-neighbour x2",
+    "actualGameSize": false,
+    "background": [
+      39,
+      43,
+      64,
+      255
+    ],
+    "labels": "small class/phase labels using Pillow bundled default font",
+    "encodedFrameCount": 44,
+    "encodedDurationsMs": [
+      170,
+      160,
+      170,
+      170,
+      160,
+      170,
+      170,
+      160,
+      90,
+      80,
+      80,
+      90,
+      80,
+      80,
+      90,
+      80,
+      80,
+      90,
+      80,
+      80,
+      90,
+      80,
+      80,
+      90,
+      60,
+      70,
+      70,
+      60,
+      70,
+      320,
+      60,
+      70,
+      70,
+      60,
+      70,
+      320,
+      100,
+      350,
+      100,
+      100,
+      100,
+      100,
+      100,
+      1300
+    ],
+    "usesSameTimelineAsFhd": true,
+    "gifPalette": "separate fixed256-colour display palette; detail PNG preserves exact opaque source pixels",
+    "opaqueSourcePixelsExactAt2x": true,
+    "measuredNeutralBodyHeights": [
+      300,
+      300,
+      300,
+      300,
+      300
+    ]
+  },
+  "gitNormalizedInputVerification": {
+    "allSourceTextGitExact": true,
+    "method": "read-only git hash-object --path clean result compared with the raw Git blob hash of working bytes",
+    "files": [
+      {
+        "file": "art/source/hero5/plan.json",
+        "gitBlobMatchesWorkingBytes": true,
+        "crBytes": 0
+      },
+      {
+        "file": "art/source/hero5/original-baseline.json",
+        "gitBlobMatchesWorkingBytes": true,
+        "crBytes": 0
+      },
+      {
+        "file": "docs/art-previews/hero5-visual-review.json",
+        "gitBlobMatchesWorkingBytes": true,
+        "crBytes": 0
+      },
+      {
+        "file": "docs/art-previews/hero5-warrior.json",
+        "gitBlobMatchesWorkingBytes": true,
+        "crBytes": 0
+      },
+      {
+        "file": "docs/art-previews/hero5-archer.json",
+        "gitBlobMatchesWorkingBytes": true,
+        "crBytes": 0
+      },
+      {
+        "file": "docs/art-previews/hero5-assassin.json",
+        "gitBlobMatchesWorkingBytes": true,
+        "crBytes": 0
+      },
+      {
+        "file": "docs/art-previews/hero5-cleric.json",
+        "gitBlobMatchesWorkingBytes": true,
+        "crBytes": 0
+      },
+      {
+        "file": "docs/art-previews/hero5-mage.json",
+        "gitBlobMatchesWorkingBytes": true,
+        "crBytes": 0
+      },
+      {
+        "file": "art/selected-assets.json",
+        "gitBlobMatchesWorkingBytes": true,
+        "crBytes": 0
+      }
+    ],
+    "ownTextWriters": "explicit newline LF"
+  },
   "guardVerification": {
-    "scriptSha256": "6092b5cecf7ef5f6a8a2be5300e0c3faa01c0e9b92300372e5cb1bd6baf63db4",
-    "method": "Injected read-only in-memory faults against actual canonical bytes; no source file changed",
+    "scriptSha256": "699d2f741f8c490dc46a7672fb93dd6dbde611ed46a6b255e5cbf0451ef7510e",
+    "method": "Read-only in-memory fault injection against actual canonical assets; no source files changed",
     "cases": [
       {
         "case": "missing canonical",
-        "passed": true,
-        "rejection": "archer/showcase:MISSING"
+        "passed": true
       },
       {
         "case": "metadata hash mismatch",
-        "passed": true,
-        "rejection": "archer/showcase:METADATA_HASH_MISMATCH_OR_MISSING"
+        "passed": true
       },
       {
-        "case": "unchanged old showcase hash",
-        "passed": true,
-        "rejection": "archer/showcase:UNCHANGED_PRE_HERO5_IDENTITY"
+        "case": "unchanged old showcase",
+        "passed": true
       }
     ]
   },
@@ -13467,7 +13604,6 @@
     "nativeAtlasCellsPixelExactVerified": 165,
     "animationPoseCoverageInGif": 160,
     "allFiveClassesEveryTimelineEvent": true,
-    "allEncodedGifFramesOpaque255": true,
     "stillMeasuredBodyHeights": [
       127,
       127,
@@ -13475,6 +13611,9 @@
       127,
       127
     ],
-    "visualReview": "Producer opened Full HD PNG, decoded six-state GIF montage and full native atlas; all five actual identities present, grounded shadows and body scale coherent; no missing/old assets or runtime-capture claim."
+    "fhdPngGifAndAtlasUnchangedFrom30a442c": true,
+    "detail2xOpaquePixelsExact": true,
+    "detailGifTimelineMatchesFhd": true,
+    "visualReview": "Producer opened final detail PNG and decoded run/cast/death detail GIF frames: exact x2 pixels, labels, all five identities and coherent motion, with no change to actual-game-size proof."
   }
 }
