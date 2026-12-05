@@ -4,15 +4,16 @@ from pathlib import Path
 import json,math,hashlib,subprocess,sys
 ROOT=Path(__file__).resolve().parents[2];skill=sys.argv[1];P=ROOT/'docs/art-previews'
 mp=P/('n53-'+skill+'-manifest.json');m=json.loads(mp.read_text(encoding='utf-8'));assets={a['file']:a for a in m['assets']};loaded={n:Image.open(ROOT/a['path']).convert('RGBA') for n,a in assets.items()}
-HD=.84375;WORLD=1.6875;FPS=20;N=128 if skill in ('meteor','shield') else 96
+HD=.84375;WORLD=1.6875;FPS=20;N=128 if skill in ('meteor','shield','blink') else 96
 runtimePath=ROOT/'docs/art-previews/hero5-runtime.json';runtime=json.loads(runtimePath.read_text(encoding='utf-8'))
 rig=runtime['classes']['mage']['states']['idle'];heroPath=ROOT/rig['file'];hero=Image.open(heroPath).convert('RGBA')
 assert hero.height==192 and hashlib.sha256(heroPath.read_bytes()).hexdigest()==rig['sha256']
 castRig=runtime['classes']['mage']['states']['cast'];castPath=ROOT/castRig['file'];castHero=Image.open(castPath).convert('RGBA');assert hashlib.sha256(castPath.read_bytes()).hexdigest()==castRig['sha256']
 dependencies=[]
-if skill in ('meteor','shield'):
- for n in (['fx_cast_orb_fire_8f.png'] if skill=='meteor' else ['fx_cast_orb_frost_8f.png','fx_bolt_hit_12f.png']):
-  path=ROOT/'art/incoming'/n;dependencies.append(path);loaded[n]=Image.open(path).convert('RGBA');assets[n]=dict(cell=64,frameCount=12 if 'hit' in n else 8)
+if skill in ('meteor','shield','blink'):
+ names=['fx_cast_orb_fire_8f.png'] if skill=='meteor' else ['fx_cast_orb_frost_8f.png','fx_bolt_hit_12f.png'] if skill=='shield' else ['fx_cast_orb_arcane_8f.png','fx_cast_circle_frost_1f.png']
+ for n in names:
+  path=ROOT/'art/incoming'/n;dependencies.append(path);loaded[n]=Image.open(path).convert('RGBA');im=loaded[n];assert im.width%im.height==0;assets[n]=dict(cell=im.height,frameCount=im.width//im.height)
 slimePath=ROOT/'public/assets/mon_slime_green_hop_8f.png';slime=Image.open(slimePath).convert('RGBA')
 grassPath=ROOT/'public/assets/tile_grass_a.png';grass=Image.open(grassPath).convert('RGB').resize((108,108),Image.Resampling.BILINEAR)
 background=Image.new('RGB',(1920,1080),'#1a1526')
@@ -103,17 +104,42 @@ def drawshield(p,t,j,cx,feet,origin,palm=None):
   dt=t-hit
   if 0<=dt<12:place(p,fx('fx_bolt_hit_12f.png',dt),cx+82,feet-60,HD*.45,True,.7)
  if 72<=t<96:place(p,fx('fx_shield_break_12f.png',(t-72)//2),cx,feet,HD*[1.4,1.55,1.7][j],opacity=min(1,(96-t)/5),anchor=(.5,166/192))
+def blinkPositions(offset,j):return offset+145,offset+145+[230,245,260][j]
+def blinkGround(p,t,j,offset,feet):
+ old,new=blinkPositions(offset,j)
+ if j>=1:
+  for x,start in [(old,16),(new,34)]:
+   if start<=t<start+24:place(p,fx('fx_cast_circle_frost_1f.png'),x,feet,HD*(1.3 if j==1 else 1.5),True,.65*min(1,(start+24-t)/5))
+ if j==2 and 32<=t<82:
+  i=((t-32)//7)%3 if t<64 else min(11,3+(t-64)//2)
+  place(p,fx('fx_blink_ghost_max_12f.png',i),old,feet,HD*1.45,opacity=min(1,(t-32)/6,(82-t)/4),anchor=(.5,112/128))
+def drawblink(p,t,j,origin,offset,feet,palm=None):
+ old,new=blinkPositions(offset,j)
+ if t<16:place(p,fx('fx_cast_orb_arcane_8f.png',t//2),*origin,HD,True,min(1,(t+1)/8))
+ if palm and 16<=t<24:place(p,fx('fx_cast_orb_arcane_8f.png',t),*palm,HD*.7,True,(24-t)/8)
+ for n,start,x in [('fx_blink_out_12f.png',16,old),('fx_blink_in_12f.png',34,new)]:
+  dt=t-start
+  if 0<=dt<24:place(p,fx(n,dt//2),x,feet,HD*(1.45 if j==0 else 1.6),True,anchor=(.5,106/128))
+ if j==1:
+  for x,start in [(old,32),(new,46)]:
+   dt=t-start
+   if 0<=dt<20:place(p,fx('fx_blink_ghost_max_12f.png',7+dt//4),x,feet,HD*1.35,opacity=min(.9,(20-dt)/5),anchor=(.5,112/128))
+ if j==2 and 84<=t<104:place(p,fx('fx_blink_ghost_max_12f.png',7+(t-84)//4),old,feet,HD*1.6,opacity=min(1,(104-t)/5),anchor=(.5,112/128))
 def render(t):
  p=background.copy();d=ImageDraw.Draw(p)
  for j in range(3):
-  offset=j*640;cx=offset+145;feet=645;hi=(t//4)%4;h=hero.crop((hi*192,0,(hi+1)*192,192));rr=rig['frames'][hi]
-  if skill in ('meteor','shield'):
+  offset=j*640;cx=offset+145;feet=645;hi=0;h=hero.crop((hi*192,0,(hi+1)*192,192));rr=rig['frames'][hi]
+  if skill in ('meteor','shield','blink'):
    if skill=='meteor':meteorGround(p,t,j,offset)
-   else:shieldGround(p,t,j,cx,feet)
+   elif skill=='shield':shieldGround(p,t,j,cx,feet)
+   else:
+    blinkGround(p,t,j,offset,feet)
+    if t>=34:cx=blinkPositions(offset,j)[1]
    if t<34:
     ci=0 if t<8 else 1 if t<16 else 2 if t<21 else 3 if t<26 else 4 if t<30 else 5
     h=castHero.crop((ci*192,0,(ci+1)*192,192));rr=castRig['frames'][ci]
-  place(p,h,cx,feet+(96-168)*HD,HD)
+  heroOpacity=1 if skill!='blink' or t<22 or t>=46 else max(0,(30-t)/8) if t<30 else min(1,max(0,(t-38)/8))
+  place(p,h,cx,feet+(96-168)*HD,HD,opacity=heroOpacity)
   emitter=next(e['point'] for e in rr['emitters'] if e['kind']=='staffGem');assert emitter==rr['gemCentre'];origin=(cx+(emitter[0]-96)*HD,feet+(emitter[1]-168)*HD)
   palm=next((e['point'] for e in rr['emitters'] if e['kind']=='palm'),None)
   palm=(cx+(palm[0]-96)*HD,feet+(palm[1]-168)*HD) if palm else None
@@ -124,35 +150,43 @@ def render(t):
    if skill=='shield':
     sx=cx+115+45*abs(math.sin((t-36)*math.pi/12)) if 28<=t<72 else offset+420-(121*t/28) if t<28 else min(offset+420,cx+115+(t-72)*4)
     sy=feet
+   if skill=='blink':sx=offset+535;sy=feet
    sc=slime.height;si=(t//4+k)%8;sp=slime.crop((si*sc,0,(si+1)*sc,sc));place(p,sp,sx,sy+(24-45)*WORLD,WORLD);targets.append((sx,sy+(24-45)*WORLD))
   if skill=='bolt':drawbolt(p,t,j,origin,targets[0])
   elif skill=='chain':drawchain(p,t,j,origin,targets)
   elif skill=='meteor':drawmeteor(p,t,j,origin,offset,palm)
   elif skill=='shield':drawshield(p,t,j,cx,feet,origin,palm)
+  elif skill=='blink':drawblink(p,t,j,origin,offset,feet,palm)
   else:raise ValueError('Preview not yet implemented: '+skill)
   d.rectangle((offset,0,offset+640,62),fill='#1a1526');d.text((offset+20,18),['LV 1','LV 3','MAX FORM'][j]+' / '+skill.upper(),font=font,fill='#e8ddff');d.line((offset,0,offset,1080),fill='#756486',width=2)
- d.rectangle((0,1026,1920,1080),fill='#1a1526');d.text((24,1044),'N53 / actual HERO5 192px rig / '+('WARNING > FALL > IMPACT > CRATER' if skill=='meteor' else 'CHARGE > SHIELD LOOP > CONTACT TEST > SHATTER' if skill=='shield' else 'CHARGE > RELEASE > IMPACT > CLEAR'),font=small,fill='#e8ddff')
+ d.rectangle((0,1026,1920,1080),fill='#1a1526');d.text((24,1044),'N53 / actual HERO5 192px rig / '+('WARNING > FALL > IMPACT > CRATER' if skill=='meteor' else 'CHARGE > SHIELD LOOP > CONTACT TEST > SHATTER' if skill=='shield' else 'CHARGE > VANISH > ARRIVE > ICE AFTERIMAGE' if skill=='blink' else 'CHARGE > RELEASE > IMPACT > CLEAR'),font=small,fill='#e8ddff')
  return p
 work=ROOT/'art/.scratch/n53-preview'/skill;work.mkdir(parents=True,exist_ok=True)
 for t in range(N):render(t).resize((960,540),Image.Resampling.LANCZOS).save(work/f'{t:03}.png')
 gif=P/('n53-'+skill+'.gif')
 subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-framerate',str(FPS),'-i',str(work/'%03d.png'),'-filter_complex','[0:v]split[a][b];[a]palettegen=max_colors=256:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=3','-loop','0',str(gif)],check=True)
 assert gif.stat().st_size<=8*1024*1024
-render(51 if skill=='bolt' else 50 if skill=='meteor' else 48 if skill=='shield' else 34).save(P/('n53-'+skill+'.png'))
-g=Image.open(gif);indices=[10,25,42,51,64,88];contact=Image.new('RGB',(1920,1620),'#1a1526')
+render(51 if skill=='bolt' else 50 if skill in ('meteor','blink') else 48 if skill=='shield' else 34).save(P/('n53-'+skill+'.png'))
+g=Image.open(gif);indices=[18,28,44,58,74,96,110,124] if skill=='blink' else [10,25,42,51,64,88];contact=Image.new('RGB',(1920,540*math.ceil(len(indices)/2)),'#1a1526')
 for k,i in enumerate(indices):g.seek(i);contact.paste(g.convert('RGB'),((k%2)*960,(k//2)*540))
 contact.save(P/('n53-'+skill+'-decoded.png'))
 m['preview']=dict(gif=str(gif.relative_to(ROOT)).replace('\\','/'),gifSize=[960,540],composeSize=[1920,1080],frames=N,fps=FPS,bytes=gif.stat().st_size,hdScale=HD,worldScale=WORLD,heroCell=192,heroGroundPivot=[96,168],heroRig='art/source/hero5/mage/idle-finishing.json',sourceHashes={str(p.relative_to(ROOT)).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest() for p in [heroPath,slimePath,grassPath]},decodedFrames=indices,chainConnectors='code drawn per prompt; all impact and charge bodies are generated textures',timeline=dict(charge=[0,15],release=[16,42] if skill=='bolt' else [24,48],impact=[43,66] if skill=='bolt' else [24,71],clear=[72,95]))
 m['preview']['heroRig']='docs/art-previews/hero5-runtime.json'
-m['preview']['heroEmitterKinds']=['staffGem','palm'] if skill in ('meteor','shield') else ['staffGem']
+m['preview']['heroIdleFrame']=0
+m['preview']['motionNote']='Composition uses neutral idle0 and actual cast6 rig; no new idle/run motion proposal or runtime claim. Owner motion revision is handled separately.'
+m['preview']['heroEmitterKinds']=['staffGem','palm'] if skill in ('meteor','shield','blink') else ['staffGem']
 m['preview']['sourceHashes'][str(runtimePath.relative_to(ROOT)).replace('\\','/')]=hashlib.sha256(runtimePath.read_bytes()).hexdigest()
-if skill in ('meteor','shield'):
+if skill in ('meteor','shield','blink'):
  for p in [castPath]+dependencies:m['preview']['sourceHashes'][str(p.relative_to(ROOT)).replace('\\','/')]=hashlib.sha256(p.read_bytes()).hexdigest()
  m['preview']['heroStatesUsed']=['idle','cast']
  if skill=='meteor':
   m['preview']['timeline']=dict(warning=[0,39],fall=[18,39],primaryImpact=[40,71],maxFollowupImpacts=[50,57,64],flamesClear=[96,127],craterAftermath=[64,127])
   m['preview']['anchors']=dict(meteorHead=[.25,.8],impactGround=[.5,.86],craterCentre=[.5,.5],maxFollowupScale=.42)
- else:
+ elif skill=='shield':
   m['preview']['timeline']=dict(charge=[0,15],shieldLoop=[16,71],contactTests=[36,48,60],shatter=[72,95],clear=[96,127])
   m['preview']['anchors']=dict(bubbleGround=[96,156],maxGround=[96,169],breakGround=[96,166],loopScales=[1.18,1.3,1.2],breakScales=[1.4,1.55,1.7],groundSplitRow=146)
+ else:
+  m['preview']['timeline']=dict(charge=[0,15],out=[16,39],heroFadeOut=[22,30],inBurst=[34,57],heroFadeIn=[38,46],maxGhostHold=[32,63],maxGhostCrackShatter=[64,81],maxSecondBurst=[84,103],clear=[104,127])
+  m['preview']['iceBurstSourceFrames']=[7,8,9,10,11]
+  m['preview']['anchors']=dict(outInGround=[64,106],ghostGround=[64,112],ghostScale=1.45,outInScales=[1.45,1.6,1.6],teleportDistance=[230,245,260])
 mp.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(m['preview'],indent=2))
