@@ -1,4 +1,8 @@
-# N54 Part A ownership, assigned after N53 source batches
+# N54 ownership and latest direct owner decisions
+
+**LATEST OWNER OVERRIDE:** read art/source/n54/owner-decisions.json first. X1 already owns A5 in legend-heroes, and owner has now selected the attached two legendary looks directly; stop a/b alternatives. W1 never started A5 and must not duplicate X1. Owner dragon reference arrived directly via X1; Head opened it. A1 no longer waits for the filename alone, but W1 stays idle until a global helper slot returns. Earlier assignment sections below are historical wherever they differ. All other N54 PartB gates remain.
+
+**Round2 overrides (AUTOe37673b): A1 WAIT owner dragon refs, which W1 checked are absent. A2/A3/A5 proceed. W1 now takes A5 below, no dragon generation.** A1 scale/attack scope follows latest complete prompt, not the earlier200–260 rough length. No PartB until real owner choice and Claude ready queue. A3 can show honest background/hero/guardian partials while the dragon design is waiting; never invent a placeholder living dragon and call A1 complete.
 
 Read the complete art/prompts/61-dragon-lair-prologue.md, AGENTS.md, current art bible/UI/registry, and this lead-plan.json. Part A preview art only, owner choice is null. Never begin Part B, incoming, registry, converter edits or gameplay work. Keep only current task-owned files; preserve other branches and untracked scratch. Existing source branches remain in history. Built-in image_gen per character/variant, original source bytes and exact prompts/provenance. No traced/copied external character/place; our own HERO5 reference is for pixel material consistency only, never replace hero identity. Real sun emblem only; all ages.
 
@@ -14,6 +18,8 @@ Use separate original generated source per design/variant (same-design normal/ca
 
 ## W1 — N54-A1 dragons
 
+**BLOCKED ON REFERENCES, do not generate.** Measurement-only template55ddf02 is not a dragon option. The following first-brief plan is superseded wherever round2 prompt differs: after refs arrive, body4–5hero heights, wings300–360world, ultimate plus three attack thumbnails per option. Head will record restart when references exist.
+
 After both moment sources are delivered, use D:/UPCLASS-W1 on a new codex/w1-n54-dragons branch from latest origin/codex/night-art. Own ONLY art/source/n54/dragons/** and docs/art-previews/n54-dragon-options.png, n54-dragon-*.json/png. Separate W1 start must be published before work. No independent push; local batches to head, no extra helpers. Do not edit W2 guardians or Head arena/A4 files.
 
 Create three clearly different ORIGINAL bosses, A ancient ember/obsidian/molten-gold horn crown; B storm/dark slate/indigo/violet wing membranes; C your contrasting pale-crystal direction with an independently designed anatomy/silhouette, not a recolour. Full complete body in three-quarter front facing right, top-left material lighting, premium pixel clusters matching own HERO5. Awe and scale, all ages, no copied franchise dragon, skull/gore or religious symbols. Use built-in image_gen per original dragon design, and use a targeted edit for an ultimate rearing/charging pose of the SAME inspected original dragon where needed. All exact raw/prompts/reference-role/SHA retained. Do not construct creatures from scripted shapes or crop another reference creature.
@@ -25,3 +31,15 @@ Deliver n54-dragon-options.png with A/B/C labels, game-scale comparison, bigger 
 ## Head — N54-A3/A4
 
 art/source/n54/arena/**, lead-plan/assignment and docs/art-previews/n54-lair-mood.png, n54-concept.md and final combined handoff. Two arena concepts use generated ORIGINAL backdrops and actual neutral HERO5 plus own N54 concept creatures from W1/W2; no fake runtime claim. Do not edit worker-produced source/options files. Final owner choice is requested only when A1/A2/A3/A4 are concrete and published.
+
+## W1 — N54-A5 legendary Warrior/Mage concept sets (active round2 scope)
+
+Use a new codex/w1-n54-legend-sets branch from latest origin/codex/night-art in existing D:/UPCLASS-W1 after A1 wait is recorded. Own ONLY art/source/n54/legend/** and docs/art-previews/n54-legend-hero.png plus n54-legend-*.json/png/gif. Keep A1 template as a past branch; don't edit the dragon, guardian or arena prefixes. Head writes A4 notes. No new helper, no independent push. Local checked batches, head reviews/publishes.
+
+Read current prompt A5 completely. Four ORIGINAL concepts: Warrior a/b and Mage a/b, every visible body slot legendary and full enhancement. Preserve each actual HERO5 face/hair, class, body proportions, native192/body150/ground168 reference; use own inspected neutral0 and owner-five-heroes as identity/style evidence. Warrior heavy armour+sword+shield, Mage robe+staff with chosen offhand book/orb or two-handed staff. All-ages covered outfits, gold/material/gem richness, own eight-ray sun only. Fire is power gear earned by play, not a gameplay-boost gacha item.
+
+Each is one full-body cover concept over the HERO5 base, not individual-slot alignment and not canonical animation. Effects remain separate layers: burning ground rune/low-clear-centre circle, flame along weapon, mantle/outfit flame aura, floating embers. a gold-orange fire, b a clearly different fire ramp such as white-gold with blue core (still recognisable flowing fire, not ice shards). Existing own approved N52 textures may be reused read-only in a concept if suitable, with exact source/frame/transform bindings. Generate missing visual bodies with builtinimage_gen; no scripted flame geometry, recolouring ice into fire or painting over source hero pixels to fake a cover. Keep each raw, exact prompt, reference roles, layer crops/placement and SHA; fully separate concept cover and flame overlay outputs so head can inspect without effects.
+
+Show before/after at true FHD game scale (body126.5625screen) beside actual same-class neutral HERO5, a clearly labelled2x detail, once over a dark lair floor and once over actual meadow grass. Use Head's arena/lair-a.raw.png as a readonly floor source if available, or #1a1526 diagnostic with clear label until provided. Neutral static pose only; current rejected idle/run must not be animated here. Phone-size effects must not hide face/body or nearby enemies. Do not enlarge the aura by silently changing hero body scale. Source/cell layout for concept is flexible; no final palette/COPY claims.
+
+Send checked Warrior a/b batch first, then Mage a/b; don't hold four until everything is ready. Metadata should include exact source/layers/body bounds/ground anchors/world/display scale and original concept name/material notes for head A4. No incoming/registry/runtime/PartB, no owner-selected claims. PartB sheet counts/converter and legendary combat balance are Claude's later work; this task only creates concrete options.
