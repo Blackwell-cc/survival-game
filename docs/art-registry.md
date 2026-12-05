@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 633 ไฟล์ใน 51 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-05 (Asia/Bangkok) · 644 ไฟล์ใน 51 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -58,7 +58,7 @@
 | N49 พื้นเมือง HD คมขึ้น 2 เท่า (35 PNG / 37 รายการ ครบ · แปลงเข้า public/assets ครบ · รอประกอบหมู่บ้านใหม่) | 35 | 2 | 35 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n49-town-ground.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N51 ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 · ใช้ในเกมแล้ว) | 16 | 1 | 16 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n51-hero-hd-sheets.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N52 เอฟเฟกต์สกิลจอมเวทนำร่อง (28/28 ไฟล์ · รอเจ้าของดู) | 28 | 1 | 28 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N50 ตึกและของตกแต่งหมู่บ้าน HD (13/55 แปลงแล้ว: บ้านแดง หอระฆัง ประตู กำแพง 4 แบบ น้ำพุ ต้นไม้ 3 · ยังไม่ใส่ในเมือง) | 13 | 2 | 13 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n50-village-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N50 ตึกและของตกแต่งหมู่บ้าน HD (24/55 แปลงแล้ว: บ้านแดง โครงเมือง น้ำพุ ต้นไม้ ร้านค้า/กิลด์ แผงตลาด ป้ายประกาศ · ยังไม่ใส่ในเมือง) | 24 | 2 | 24 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n50-village-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -70,7 +70,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 633 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 644 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -1047,7 +1047,7 @@
 | [fx_frost_hit_6f.png](../art/incoming/fx_frost_hit_6f.png) | 384×64 | `e20fead74a47` | พร้อมให้ Claude นำเข้า |
 | [fx_frost_spikes_6f.png](../art/incoming/fx_frost_spikes_6f.png) | 768×128 | `bcf11947e545` | พร้อมให้ Claude นำเข้า |
 
-### N50 — ตึกและของตกแต่งหมู่บ้าน HD (13/55 แปลงแล้ว: บ้านแดง หอระฆัง ประตู กำแพง 4 แบบ น้ำพุ ต้นไม้ 3 · ยังไม่ใส่ในเมือง)
+### N50 — ตึกและของตกแต่งหมู่บ้าน HD (24/55 แปลงแล้ว: บ้านแดง โครงเมือง น้ำพุ ต้นไม้ ร้านค้า/กิลด์ แผงตลาด ป้ายประกาศ · ยังไม่ใส่ในเมือง)
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n50-village-kit.md)
 
@@ -1066,6 +1066,17 @@
 | [prop_town_tree_oak.png](../art/incoming/prop_town_tree_oak.png) | 280×340 | `e39f50c85a19` | พร้อมให้ Claude นำเข้า |
 | [prop_town_tree_pine.png](../art/incoming/prop_town_tree_pine.png) | 160×280 | `0be846bff93c` | พร้อมให้ Claude นำเข้า |
 | [prop_town_wall_water.png](../art/incoming/prop_town_wall_water.png) | 192×140 | `bb83f80be1f1` | พร้อมให้ Claude นำเข้า |
+| [prop_town_class_hall.png](../art/incoming/prop_town_class_hall.png) | 560×460 | `2b0813778b71` | พร้อมให้ Claude นำเข้า |
+| [prop_town_guild_house.png](../art/incoming/prop_town_guild_house.png) | 400×380 | `44540890b44a` | พร้อมให้ Claude นำเข้า |
+| [prop_town_inn.png](../art/incoming/prop_town_inn.png) | 440×380 | `8973959bb8dd` | พร้อมให้ Claude นำเข้า |
+| [prop_town_potion_shop.png](../art/incoming/prop_town_potion_shop.png) | 340×360 | `9673c8e85258` | พร้อมให้ Claude นำเข้า |
+| [prop_town_smithy.png](../art/incoming/prop_town_smithy.png) | 440×360 | `2921e6174d69` | พร้อมให้ Claude นำเข้า |
+| [prop_town_wardrobe_tent.png](../art/incoming/prop_town_wardrobe_tent.png) | 260×220 | `469f4074cb12` | พร้อมให้ Claude นำเข้า |
+| [prop_town_stall_red.png](../art/incoming/prop_town_stall_red.png) | 200×180 | `fe439f85c426` | พร้อมให้ Claude นำเข้า |
+| [prop_town_stall_blue.png](../art/incoming/prop_town_stall_blue.png) | 200×180 | `9992df9cad9f` | พร้อมให้ Claude นำเข้า |
+| [prop_town_stall_green.png](../art/incoming/prop_town_stall_green.png) | 200×180 | `652f28c27609` | พร้อมให้ Claude นำเข้า |
+| [prop_town_quest_board.png](../art/incoming/prop_town_quest_board.png) | 140×160 | `7d887164edff` | พร้อมให้ Claude นำเข้า |
+| [prop_town_market_board.png](../art/incoming/prop_town_market_board.png) | 140×160 | `2a386f6bef4d` | พร้อมให้ Claude นำเข้า |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 
