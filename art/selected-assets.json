@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 700,
+  "totalSelectedFiles": 703,
   "tasks": [
     {
       "id": "X3",
@@ -690,15 +690,15 @@
     },
     {
       "id": "N53",
-      "title": "เอฟเฟกต์ Mage ส่วนที่เหลือ N53 — 19/27 ไฟล์",
+      "title": "เอฟเฟกต์ Mage ส่วนที่เหลือ N53 — 22/27 ไฟล์",
       "phase": 2,
-      "count": 19,
+      "count": 22,
       "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
       "preview": "docs/art-previews/n53-bolt.png",
       "animation": "docs/art-previews/n53-bolt.gif",
       "notes": "docs/art-previews/n53-mage-vfx.md",
       "usageCounts": {
-        "ready-to-integrate": 17,
+        "ready-to-integrate": 20,
         "needs-revision": 2
       }
     },
@@ -22459,7 +22459,7 @@
     {
       "task": "N53",
       "file": "art/incoming/fx_shield_break_12f.png",
-      "sha256": "044dd6675d280ece93dbdc4cc5e99f53b5c142b182848cf452eb279c5d9691b4",
+      "sha256": "1a10d9fa90367fba5906080795418523ae8e98b149de061b1a063b2d13d9df8a",
       "sourceSize": [
         2304,
         192
@@ -22483,7 +22483,7 @@
     {
       "task": "N53",
       "file": "art/incoming/fx_shield_max_8f.png",
-      "sha256": "00343a6d958e8cbd77ba26662419a117ca9644167ed58318ad44610622269ab9",
+      "sha256": "90ed6aeabe4c48ecb7700971de09f3a190cabf0ba40361057ba395ac3d253718",
       "sourceSize": [
         1536,
         192
@@ -22574,6 +22574,78 @@
         "status": "ready-to-integrate",
         "description": "เงาน้ำแข็งร่างเต็ม — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
         "notes": "Claude review 2026-12-06 (blink): pass. 12 unique frames, 128 cells, clean edges. Ice Mage afterimage shattering into shards; NORMAL on grass and dark reads clearly. Silhouette follows the HERO5 Mage identity."
+      }
+    },
+    {
+      "task": "N53",
+      "file": "art/incoming/fx_icelance_8f.png",
+      "sha256": "41ee93d1a860e4801cea8199e3ab9b3d6382bfc1d8e9d0a476aff0e9c8deaee3",
+      "sourceSize": [
+        1024,
+        128
+      ],
+      "nativeGrid": [
+        1024,
+        128
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "cellSize": 128,
+      "frames": 8,
+      "runtimeTarget": "public/assets/fx_icelance_8f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
+        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. No claim that owner or Claude has reviewed these new pieces."
+      }
+    },
+    {
+      "task": "N53",
+      "file": "art/incoming/fx_icelance_max_8f.png",
+      "sha256": "0350ebc2cd6289a55c939d923088627b145431d981dd31576f8ad810c8206ef2",
+      "sourceSize": [
+        1536,
+        192
+      ],
+      "nativeGrid": [
+        1536,
+        192
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 8,
+      "runtimeTarget": "public/assets/fx_icelance_max_8f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
+        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. No claim that owner or Claude has reviewed these new pieces."
+      }
+    },
+    {
+      "task": "N53",
+      "file": "art/incoming/fx_icelance_trail_1f.png",
+      "sha256": "e798920c6afd21996e33a59cbd7f30ff2e7d3a648aa83121defcc296561bf4d9",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "nativeGrid": [
+        64,
+        64
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "cellSize": 64,
+      "frames": 1,
+      "runtimeTarget": "public/assets/fx_icelance_trail_1f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
+        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. No claim that owner or Claude has reviewed these new pieces."
       }
     },
     {
