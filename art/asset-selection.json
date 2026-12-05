@@ -1377,20 +1377,22 @@
       }
     },
     {
-      "id": "N1c",
-      "title": "NPC หมู่บ้าน 8 ตัว",
+      "id": "N17",
+      "title": "NPC หมู่บ้าน 8 ตัว (วาดใหม่)",
       "phase": 2,
       "pr": 16,
-      "preview": "docs/art-previews/n1c-hub-npcs.png",
-      "notes": "docs/art-previews/n1c-hub-npcs.md",
-      "manifest": "docs/art-previews/n1c-hub-npcs.json",
+      "preview": "docs/art-previews/n17-npc-sprites-redo.png",
+      "animation": "docs/art-previews/n17-npc-sprites-redo.gif",
+      "notes": "docs/art-previews/n17-npc-sprites-redo.md",
+      "manifest": "docs/art-previews/n17-npc-sprites-redo.json",
       "mode": "native-sheet",
-      "prompt": "art/prompts/10-hub-village.md",
+      "prompt": "art/prompts/26-npc-sprites-redo.md",
+      "replaces": "N1c (same filenames; the old sheets and art/source/10-hub-npcs.mjs remain in Git history only)",
       "defaultUsage": {
         "status": "ready-to-integrate",
-        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
+        "description": "2026-12-05: วาดใหม่แทน N1c ชื่อไฟล์เดิม"
       },
-      "initialDeliveryCommit": "d72362fce649616a7ffbcae5f831332e69255f79",
+      "initialDeliveryCommit": "e71624e",
       "files": [
         "npc_guard_idle_2f.png",
         "npc_apothecary_idle_2f.png",
@@ -1404,75 +1406,67 @@
       "usageOverrides": {
         "npc_guard_idle_2f.png": {
           "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/scenes/HubScene.ts:83, src/data/hub.ts:322, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:242, src/scenes/HubScene.ts:403, src/scenes/HubScene.ts:411",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
+          "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
+          "evidence": "src/scenes/HubScene.ts:83, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
+          "integrationRevision": "45338ec",
           "referenceKind": "dynamic",
-          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a; owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
         },
         "npc_apothecary_idle_2f.png": {
           "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/scenes/HubScene.ts:84, src/data/hub.ts:323, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:242, src/scenes/HubScene.ts:403, src/scenes/HubScene.ts:411",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
+          "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
+          "evidence": "src/scenes/HubScene.ts:84, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
+          "integrationRevision": "45338ec",
           "referenceKind": "dynamic",
-          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a; owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
         },
         "npc_trainer_idle_2f.png": {
           "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/scenes/HubScene.ts:85, src/data/hub.ts:325, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:242, src/scenes/HubScene.ts:403, src/scenes/HubScene.ts:411",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
+          "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
+          "evidence": "src/scenes/HubScene.ts:85, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
+          "integrationRevision": "45338ec",
           "referenceKind": "dynamic",
-          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a; owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
         },
         "npc_blacksmith_idle_2f.png": {
           "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/scenes/HubScene.ts:86, src/data/hub.ts:326, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:242, src/scenes/HubScene.ts:403, src/scenes/HubScene.ts:411",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
+          "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
+          "evidence": "src/scenes/HubScene.ts:86, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
+          "integrationRevision": "45338ec",
           "referenceKind": "dynamic",
-          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a; owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
         },
         "npc_stylist_idle_2f.png": {
           "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/scenes/HubScene.ts:87, src/data/hub.ts:327, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:242, src/scenes/HubScene.ts:403, src/scenes/HubScene.ts:411",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
+          "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
+          "evidence": "src/scenes/HubScene.ts:87, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
+          "integrationRevision": "45338ec",
           "referenceKind": "dynamic",
-          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a; owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
         },
         "npc_merchant_idle_2f.png": {
           "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/scenes/HubScene.ts:88, src/data/hub.ts:329, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:242, src/scenes/HubScene.ts:403, src/scenes/HubScene.ts:411",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
+          "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
+          "evidence": "src/scenes/HubScene.ts:88, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
+          "integrationRevision": "45338ec",
           "referenceKind": "dynamic",
-          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a; owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
         },
         "npc_elder_idle_2f.png": {
           "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/scenes/HubScene.ts:89, src/data/hub.ts:331, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:242, src/scenes/HubScene.ts:403, src/scenes/HubScene.ts:411",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
+          "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
+          "evidence": "src/scenes/HubScene.ts:89, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
+          "integrationRevision": "45338ec",
           "referenceKind": "dynamic",
-          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a; owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
         },
         "npc_innkeeper_idle_2f.png": {
           "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/scenes/HubScene.ts:90, src/data/hub.ts:332, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:242, src/scenes/HubScene.ts:403, src/scenes/HubScene.ts:411",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
+          "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
+          "evidence": "src/scenes/HubScene.ts:90, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
+          "integrationRevision": "45338ec",
           "referenceKind": "dynamic",
-          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a; owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
         }
       }
     },
@@ -2586,6 +2580,62 @@
           "auditEvidence": "art/source/night/integration-evidence.json",
           "referenceKind": "dynamic",
           "notes": "Static code/data audit only; no browser/network/playtest was performed."
+        }
+      }
+    },
+    {
+      "id": "N18",
+      "title": "ปลายทางคุ้มกันเกวียน + สิ่งที่ต้องป้องกัน 3 สภาพ",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n18-escort-defend-props.png",
+      "notes": "docs/art-previews/n18-escort-defend-props.md",
+      "manifest": "docs/art-previews/n18-escort-defend-props.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/27-escort-goal-defend-core.md",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "2026-12-05: ส่งใน codex/night-art"
+      },
+      "initialDeliveryCommit": "ef657dd",
+      "files": [
+        "prop_escort_goal_meadow.png",
+        "prop_escort_goal_mushroom.png",
+        "prop_defend_core_meadow_3f.png",
+        "prop_defend_core_mushroom_3f.png"
+      ],
+      "usageOverrides": {
+        "prop_escort_goal_meadow.png": {
+          "status": "integrated-code-referenced",
+          "description": "โค้ดด่านคุ้มกัน/ป้องกันโหลดไฟล์นี้ถ้ามี (ไม่มีก็ใช้ภาพสำรองที่วาดในโค้ด)",
+          "evidence": "src/render/zoneArt.ts:40, src/render/zoneArt.ts:56, src/render/objectiveFx.ts:123, src/render/objectiveArt.ts:21",
+          "integrationRevision": "45338ec",
+          "referenceKind": "optional-file",
+          "notes": "Goals 192x192 (x4 source), origin y 187/192; cores three 128x128 frames, origin y 123/128, frame by HP (>50%, >25%, else). Static code check plus pipeline check; dev server 2026-12-05 loaded all four as image files (not the code stand-ins). Not playtested inside an escort or defend stage."
+        },
+        "prop_escort_goal_mushroom.png": {
+          "status": "integrated-code-referenced",
+          "description": "โค้ดด่านคุ้มกัน/ป้องกันโหลดไฟล์นี้ถ้ามี (ไม่มีก็ใช้ภาพสำรองที่วาดในโค้ด)",
+          "evidence": "src/render/zoneArt.ts:41, src/render/zoneArt.ts:56, src/render/objectiveFx.ts:123, src/render/objectiveArt.ts:21",
+          "integrationRevision": "45338ec",
+          "referenceKind": "optional-file",
+          "notes": "Goals 192x192 (x4 source), origin y 187/192; cores three 128x128 frames, origin y 123/128, frame by HP (>50%, >25%, else). Static code check plus pipeline check; dev server 2026-12-05 loaded all four as image files (not the code stand-ins). Not playtested inside an escort or defend stage."
+        },
+        "prop_defend_core_meadow_3f.png": {
+          "status": "integrated-code-referenced",
+          "description": "โค้ดด่านคุ้มกัน/ป้องกันโหลดไฟล์นี้ถ้ามี (ไม่มีก็ใช้ภาพสำรองที่วาดในโค้ด)",
+          "evidence": "src/render/zoneArt.ts:33, src/render/zoneArt.ts:53, src/render/objectiveFx.ts:131, src/render/objectiveArt.ts:28",
+          "integrationRevision": "45338ec",
+          "referenceKind": "optional-file",
+          "notes": "Goals 192x192 (x4 source), origin y 187/192; cores three 128x128 frames, origin y 123/128, frame by HP (>50%, >25%, else). Static code check plus pipeline check; dev server 2026-12-05 loaded all four as image files (not the code stand-ins). Not playtested inside an escort or defend stage."
+        },
+        "prop_defend_core_mushroom_3f.png": {
+          "status": "integrated-code-referenced",
+          "description": "โค้ดด่านคุ้มกัน/ป้องกันโหลดไฟล์นี้ถ้ามี (ไม่มีก็ใช้ภาพสำรองที่วาดในโค้ด)",
+          "evidence": "src/render/zoneArt.ts:34, src/render/zoneArt.ts:53, src/render/objectiveFx.ts:131, src/render/objectiveArt.ts:28",
+          "integrationRevision": "45338ec",
+          "referenceKind": "optional-file",
+          "notes": "Goals 192x192 (x4 source), origin y 187/192; cores three 128x128 frames, origin y 123/128, frame by HP (>50%, >25%, else). Static code check plus pipeline check; dev server 2026-12-05 loaded all four as image files (not the code stand-ins). Not playtested inside an escort or defend stage."
         }
       }
     }

@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // N14 — original native pixel portraits of the selected N1c villagers.
-// Read the palette data only; never import or execute the N1c asset generator.
+// Palette data lives in 23-npc-portrait-palettes.mjs (the old N1c generator was removed by N17).
 // Run at repo root. --limit=6 emits the first checkpoint; omit for all eight.
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 const codec=fs.readFileSync('tools/pixelate.mjs','utf8').replace(/main\(\); \/\/ last[^\n]*/,'export {readPng,writePng};');
 const {readPng,writePng}=await import('data:text/javascript;base64,'+Buffer.from(codec).toString('base64'));
-const paletteData=fs.readFileSync('art/source/10-hub-npcs.mjs','utf8').match(/const palettes=(\{[\s\S]*?\n\});/);
+const paletteData=fs.readFileSync('art/source/23-npc-portrait-palettes.mjs','utf8').match(/const palettes=(\{[\s\S]*?\n\});/);
 assert(paletteData,'N1c palette data block');
 const {palettes}=await import('data:text/javascript;base64,'+Buffer.from('export const palettes='+paletteData[1]+';').toString('base64'));
 const rgba=c=>typeof c==='string'?[...c.slice(1).match(/../g).map(v=>parseInt(v,16)),255]:c;
