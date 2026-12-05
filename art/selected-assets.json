@@ -145,16 +145,15 @@
     },
     {
       "id": "N17",
-      "title": "NPC หมู่บ้าน 8 ตัว (วาดใหม่)",
+      "title": "NPC หมู่บ้าน 8 ตัว · สเกลและสไตล์ HERO5 (เจ้าของ 2026-12-06)",
       "phase": 2,
       "count": 8,
       "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
       "initialDeliveryCommit": "e71624e",
-      "preview": "docs/art-previews/n17-npc-sprites-redo.png",
-      "animation": "docs/art-previews/n17-npc-sprites-redo.gif",
-      "notes": "docs/art-previews/n17-npc-sprites-redo.md",
+      "preview": "docs/art-previews/town-reference-v4-npc-hero-native.png",
+      "notes": "docs/art-previews/town-reference-v4-handoff.md",
       "usageCounts": {
-        "integrated-code-referenced": 8
+        "ready-to-integrate": 8
       }
     },
     {
@@ -3595,17 +3594,17 @@
     {
       "task": "N17",
       "file": "art/incoming/npc_guard_idle_2f.png",
-      "sha256": "7964023a09c0dcb56e049500490407ed633b01d27aba82b716ade9e644634917",
+      "sha256": "6139459c92f70acf8457ab6c6afb0788add561578db45ce2030a76dc697ecb06",
       "sourceSize": [
-        128,
-        64
+        384,
+        192
       ],
       "nativeGrid": [
-        128,
-        64
+        384,
+        192
       ],
       "mode": "native-sheet",
-      "cellSize": 64,
+      "cellSize": 192,
       "frames": 2,
       "runtimeTarget": "public/assets/npc_guard_idle_2f.png",
       "runtimeSnapshot": {
@@ -3617,28 +3616,24 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "integrated-code-referenced",
-        "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-        "evidence": "src/scenes/HubScene.ts:83, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-        "integrationRevision": "45338ec",
-        "referenceKind": "dynamic",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+        "status": "ready-to-integrate",
+        "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
       }
     },
     {
       "task": "N17",
       "file": "art/incoming/npc_apothecary_idle_2f.png",
-      "sha256": "7c7a5d95a490ec22adad3cd6cc4a506801160daa9771b48c9a6158ea3c961983",
+      "sha256": "305395ef1685a8931100badd29d4942e73663ca485560dd4f83fbfd6a5149426",
       "sourceSize": [
-        128,
-        64
+        384,
+        192
       ],
       "nativeGrid": [
-        128,
-        64
+        384,
+        192
       ],
       "mode": "native-sheet",
-      "cellSize": 64,
+      "cellSize": 192,
       "frames": 2,
       "runtimeTarget": "public/assets/npc_apothecary_idle_2f.png",
       "runtimeSnapshot": {
@@ -3650,28 +3645,24 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "integrated-code-referenced",
-        "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-        "evidence": "src/scenes/HubScene.ts:84, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-        "integrationRevision": "45338ec",
-        "referenceKind": "dynamic",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+        "status": "ready-to-integrate",
+        "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
       }
     },
     {
       "task": "N17",
       "file": "art/incoming/npc_trainer_idle_2f.png",
-      "sha256": "4ac9531b907db967f588a51f46fe40308bea0d08a1f61d6a1f948f5cdc6d2cde",
+      "sha256": "0d0f9195ed69e98a624c6eaa592d0717390a85c55bb0732676abb3fccd1acbac",
       "sourceSize": [
-        128,
-        64
+        384,
+        192
       ],
       "nativeGrid": [
-        128,
-        64
+        384,
+        192
       ],
       "mode": "native-sheet",
-      "cellSize": 64,
+      "cellSize": 192,
       "frames": 2,
       "runtimeTarget": "public/assets/npc_trainer_idle_2f.png",
       "runtimeSnapshot": {
@@ -3683,28 +3674,24 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "integrated-code-referenced",
-        "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-        "evidence": "src/scenes/HubScene.ts:85, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-        "integrationRevision": "45338ec",
-        "referenceKind": "dynamic",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+        "status": "ready-to-integrate",
+        "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
       }
     },
     {
       "task": "N17",
       "file": "art/incoming/npc_blacksmith_idle_2f.png",
-      "sha256": "2dd4166d36e6c67b6d149ed9924962225292f83af2ca4491b2e07f479318106e",
+      "sha256": "9d37095cdd1aa09166776bbdc6de08ced9e85a41f69a0885b70ea5a5406edb3a",
       "sourceSize": [
-        128,
-        64
+        384,
+        192
       ],
       "nativeGrid": [
-        128,
-        64
+        384,
+        192
       ],
       "mode": "native-sheet",
-      "cellSize": 64,
+      "cellSize": 192,
       "frames": 2,
       "runtimeTarget": "public/assets/npc_blacksmith_idle_2f.png",
       "runtimeSnapshot": {
@@ -3716,28 +3703,24 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "integrated-code-referenced",
-        "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-        "evidence": "src/scenes/HubScene.ts:86, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-        "integrationRevision": "45338ec",
-        "referenceKind": "dynamic",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+        "status": "ready-to-integrate",
+        "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
       }
     },
     {
       "task": "N17",
       "file": "art/incoming/npc_stylist_idle_2f.png",
-      "sha256": "b99f32d8244a6e8506c3643ca234933729581378e1a67d2faaf3b79f415b17f0",
+      "sha256": "0af5ae68091237d4d1e1504d8ff57e35f0a78d808f34814bcaae4becba8fe96c",
       "sourceSize": [
-        128,
-        64
+        384,
+        192
       ],
       "nativeGrid": [
-        128,
-        64
+        384,
+        192
       ],
       "mode": "native-sheet",
-      "cellSize": 64,
+      "cellSize": 192,
       "frames": 2,
       "runtimeTarget": "public/assets/npc_stylist_idle_2f.png",
       "runtimeSnapshot": {
@@ -3749,28 +3732,24 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "integrated-code-referenced",
-        "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-        "evidence": "src/scenes/HubScene.ts:87, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-        "integrationRevision": "45338ec",
-        "referenceKind": "dynamic",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+        "status": "ready-to-integrate",
+        "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
       }
     },
     {
       "task": "N17",
       "file": "art/incoming/npc_merchant_idle_2f.png",
-      "sha256": "693e05102d70cad24bb5d28072a71256b199c724a59061ec4f720069f892a47a",
+      "sha256": "0b09bcb716ae755bb86166fde6d8c1de28503f10dc6ffb54a9ed50bc3bdf1cc4",
       "sourceSize": [
-        128,
-        64
+        384,
+        192
       ],
       "nativeGrid": [
-        128,
-        64
+        384,
+        192
       ],
       "mode": "native-sheet",
-      "cellSize": 64,
+      "cellSize": 192,
       "frames": 2,
       "runtimeTarget": "public/assets/npc_merchant_idle_2f.png",
       "runtimeSnapshot": {
@@ -3782,28 +3761,24 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "integrated-code-referenced",
-        "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-        "evidence": "src/scenes/HubScene.ts:88, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-        "integrationRevision": "45338ec",
-        "referenceKind": "dynamic",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+        "status": "ready-to-integrate",
+        "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
       }
     },
     {
       "task": "N17",
       "file": "art/incoming/npc_elder_idle_2f.png",
-      "sha256": "a22e3bebe90e2515ae82520518922dc70b7b76cf9e357fa35b1b0d7e787cd293",
+      "sha256": "4a287dab55b2241df1a4ca24e0997b5e10307b417832f4d60badafeeb1de5567",
       "sourceSize": [
-        128,
-        64
+        384,
+        192
       ],
       "nativeGrid": [
-        128,
-        64
+        384,
+        192
       ],
       "mode": "native-sheet",
-      "cellSize": 64,
+      "cellSize": 192,
       "frames": 2,
       "runtimeTarget": "public/assets/npc_elder_idle_2f.png",
       "runtimeSnapshot": {
@@ -3815,28 +3790,24 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "integrated-code-referenced",
-        "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-        "evidence": "src/scenes/HubScene.ts:89, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-        "integrationRevision": "45338ec",
-        "referenceKind": "dynamic",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+        "status": "ready-to-integrate",
+        "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
       }
     },
     {
       "task": "N17",
       "file": "art/incoming/npc_innkeeper_idle_2f.png",
-      "sha256": "e55c0e887da04f8f29dbcf6b3ea0ae33df8b41b864bc6a694b12329a50fe9d1d",
+      "sha256": "2c42718aac66b3e461e0190ada84d4e6d90398aa1f698e4ff1aca444d5a03b0d",
       "sourceSize": [
-        128,
-        64
+        384,
+        192
       ],
       "nativeGrid": [
-        128,
-        64
+        384,
+        192
       ],
       "mode": "native-sheet",
-      "cellSize": 64,
+      "cellSize": 192,
       "frames": 2,
       "runtimeTarget": "public/assets/npc_innkeeper_idle_2f.png",
       "runtimeSnapshot": {
@@ -3848,12 +3819,8 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "integrated-code-referenced",
-        "description": "HubScene โหลดไฟล์ชื่อเดิมอยู่แล้ว ไม่ต้องแก้โค้ด; Claude เปิดหมู่บ้านในเบราว์เซอร์ 2026-12-05 เห็น NPC ใหม่ยืนถูกที่และสลับเฟรม",
-        "evidence": "src/scenes/HubScene.ts:90, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:276",
-        "integrationRevision": "45338ec",
-        "referenceKind": "dynamic",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art d5aca4a (merchant face fix c1599b6); owner asked Codex directly for a classic-RPG look (head about 15 px, small eyes) instead of prompt 26's 19 px head."
+        "status": "ready-to-integrate",
+        "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
       }
     },
     {

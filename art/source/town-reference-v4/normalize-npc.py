@@ -48,4 +48,6 @@ m=dict(task='TOWN-REFERENCE-v4-NPC',ownerDate='2026-12-06',ownerRequirement='NPC
  assets=assets,animationClaim='8 authored neutral poses total. Two frame slots perNPC deliberately identical and held; no breathing/bobbing or fake multi-pose claim.',
  runtimeIntegrationClaimed=False)
 (OUT/'town-reference-v4-npc.json').write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
+registry=dict(task='TOWN-REFERENCE-v4-NPC',contractManifest='docs/art-previews/town-reference-v4-npc.json',assets=[dict(file=Path(a['file']).name,path=a['file'],size=[384,192],cell=192,frames=[dict(index=0,durationMs=1000),dict(index=1,durationMs=1000)],sha256=a['sha256'],authoredPoses=1,heldNeutral=True) for a in assets])
+(OUT/'town-reference-v4-npc-registry.json').write_text(json.dumps(registry,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
 print('Normalized NPCs:',len(assets),'native192/body150/origin96,169/64colours/held2')
