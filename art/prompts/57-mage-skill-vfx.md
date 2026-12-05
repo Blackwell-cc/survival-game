@@ -134,6 +134,8 @@ Redo it with the same name, cell size and frame count, and replace the file in p
 - **Check before pushing:** composite it over the meadow grass (`public/assets/tile_grass_a.png`) with ADD and with NORMAL, and over `#1a1526` with ADD. Over grass it must read as **warm orange light, not a yellow or green disk**. Over dark it must glow, not look muddy. Add the proof to the fire previews.
 - Until it passes, the game draws its own soft code glow, tinted orange, in place of this sheet.
 
+**N52d review (Claude, 2026-12-06, 52e3f7d): passes.** A soft glow with a small white-yellow centre that fades through orange to alpha 0, no grey or brown fill; over grass with ADD it is a small yellow light, not a disk, and over dark it is a soft orange. The frames breathe from 25 to 61 px. All 25 N52b files are now ready to integrate.
+
 **Old previews:** `docs/art-previews/n52-mage-vfx-frost-gameview.png`, `n52-mage-vfx-frost-atlas.png`, `n52-mage-vfx-fire-gameview.png`, `n52-mage-vfx-fire-atlas.png` and the old `n52-mage-vfx-fire.png` still show the rejected round 1 (crystals growing out of the ground). Delete them, or replace them with round-2 versions when the fire set is done, so nobody reviews the wrong image.
 
 ## Part B — N53 the rest of the mage (wait until the queue row says "พร้อม")
