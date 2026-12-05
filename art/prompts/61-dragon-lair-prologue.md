@@ -1,6 +1,6 @@
 # N54 — Prologue dragon lair: concept options first (Part A), production later (Part B)
 
-Owner request, 2026-12-06 (Claude main builder chat). New work for the prologue; it does not replace HERO5, N53, MAP-TEX or MAP-POI. Part A is ready now. **Part B must not start until the owner has chosen from Part A** and Claude has marked Part B ready in `coord/codex-queue.md`.
+Owner request, 2026-12-06 (Claude main builder chat). New work for the prologue; it does not replace HERO5, N53, MAP-TEX or MAP-POI. Part A is ready now. **Round 2 update (same day):** the owner added the legendary hero's full-gear look (new **A5**) and raised the dragon's size and power. **A1 now waits for the owner's own dragon reference images** (see A1); A2, A3 and A5 go ahead. **Part B must not start until the owner has chosen from Part A** and Claude has marked Part B ready in `coord/codex-queue.md`.
 
 ## The story this art serves (owner-approved plan)
 
@@ -18,6 +18,13 @@ When a new player creates a character, a short prologue plays before stage 1:
 - **The boss must be awe-inspiring.**
 - Codex designs and creates these characters.
 
+Round 2, same day:
+
+- The prologue hero is at the very top of the game: character level maxed (99, the game's cap) and every wearable slot filled with legendary gear at full enhancement. Nothing in the game is stronger.
+- The gear must look over the top: fire on the ground under the hero, flames coming off the weapon and gear, an outfit wrapped in fire. Every skill is at its max (legend form) and must look huge.
+- The dragon is level 100: as strong and as tough as the legendary hero, so the fight feels close. It is very big and uses many different attacks. Its HP must stand up to the hero's legendary damage (Claude tunes the numbers in code).
+- The owner will provide reference images of the dragon they want.
+
 This scene must read as clearly above the meadow and mushroom zones: richer materials, gold, glow, scale. It is also likely to become a promotional clip, so first impressions matter.
 
 ## Hard rules (AGENTS.md, docs/01-art-bible.md)
@@ -32,17 +39,20 @@ This scene must read as clearly above the meadow and mushroom zones: richer mate
 
 Preview images only. **Nothing in Part A is canonical art**: no files in `art/incoming/`, `public/assets/` or the selection registry.
 
-### A1. `docs/art-previews/n54-dragon-options.png` — three dragon bosses
+### A1. `docs/art-previews/n54-dragon-options.png` — three dragon bosses (waits for the owner's references)
 
-Three original designs, labelled A, B, C. For each:
+**Do not start A1 until the owner's dragon references exist** in `D:\GAME ONLINE\art\references\` named `ref_n54_dragon_*` (owner's main computer, read only; `art/references/README.md` lists what to take from each). If they are not there yet, do A2, A3 and A5 first and tell the owner in Thai that the dragon is waiting for their pictures. When they arrive, take only the overall feel (size, mood, kind of silhouette, colour direction). Never copy a design, face, horn layout, markings or pose. If a reference comes from another game or film, the result must not be recognisable as that creature.
+
+Three original designs, labelled A, B, C, built from the owner's references and clearly different from each other. For each:
 
 - a full-body pose at true game scale beside a HERO5 hero, and a larger detail view;
 - a small thumbnail of its **ultimate pose** (rearing up, charging a world-ending attack) so the 30% cutscene can be judged;
+- three small attack thumbnails from its move set (for example a fire-breath line, a wing gust, a tail sweep, fire raining from the sky, a diving charge, a roar that summons guardians);
 - palette swatches and a one-line concept.
 
-Scale: an end-game dragon, far bigger than the 160×160 stage bosses. Aim for a body about 4–5 times the hero's height (roughly 200–260 world px long), so it dominates the arena without leaving the screen. Show it in the 640 px tall camera frame once.
+Scale and power: a level-100 end-game dragon, as strong as the legendary hero and far bigger than the 160×160 stage bosses. The body is about 4–5 times the hero's height, and with wings spread it fills about half of the 640 px tall camera frame (roughly 300–360 world px across), while the hero still has room to fight around it. Show it in that camera frame once.
 
-Directions to explore (make them clearly different from each other):
+If the references leave the direction open, use these (make them clearly different from each other):
 
 - **A:** an ancient ember dragon: obsidian scales, molten-gold seams, a crown of horns.
 - **B:** a storm dragon: dark slate and indigo, violet lightning running through the wing membranes.
@@ -69,19 +79,34 @@ The walkable middle must stay calm and readable (hundreds of monsters and full-s
 
 ### A4. `docs/art-previews/n54-concept.md`
 
-One short paragraph per option, original name suggestions for the dragon and the guardians, and a list of what Part B would produce for each choice.
+One short paragraph per option (A1, A2, A3 and A5), original name suggestions for the dragon and the guardians, and a list of what Part B would produce for each choice.
+
+### A5. `docs/art-previews/n54-legend-hero.png` — the legendary hero look (Warrior and Mage)
+
+The player plays the prologue as the class they just created, at max level in full legendary gear. Only Warrior and Mage are playable now; the other three classes get their legendary sets when they open.
+
+For each class, two options (a, b):
+
+- the hero in a complete legendary set on every visible slot: weapon, off-hand (Warrior shield; Mage book or orb, or none with a two-handed staff), helmet or hat, armour or robe, legs and boots. Rings are not shown on the body. Gold trim, glowing gems, rich materials: clearly above anything from stages 1–2 and at home in the dragon lair;
+- **over-the-top fire effects, drawn as separate layers** so code can animate them: a burning rune circle on the ground under the feet, flames running along the weapon, a fire-wrapped mantle or outfit aura, and floating embers. Option a: gold-orange flame. Option b: a contrasting flame (for example white-gold with a blue core) that still reads as fire;
+- shown at true in-game size beside the normal HERO5 hero of the same class (before and after), plus a 2× detail view, once on a dark lair floor and once on meadow grass.
+
+Rules: the class stays recognisable (Warrior: heavy armour, sword and shield; Mage: robe and staff). Modest, all-ages outfits. The sun emblem is the only holy symbol. At phone size the effects must not hide the hero's body or the enemies around them, so keep the ground circle low in contrast at its centre.
+
+Draw each set as one full-body cover over the HERO5 base (the same cover technique the game uses for gacha outfits, docs/06-items-economy.md), so no per-slot alignment is needed. This is power gear from play, not a gacha item. Claude confirms the exact sheet list before Part B.
 
 ### Part A process
 
-1. Make A1–A3, check them yourself at 100% and at phone size, and write A4.
-2. Publish the previews to GitHub (`codex/night-art`, the head's normal flow) and report the three image links to the owner in Thai, in simple words: "เลือกมังกร A/B/C · องครักษ์แต่ละบทบาท a/b · บรรยากาศ A/B (ผสมได้)".
+1. Make A2, A3 and A5 now. Make A1 once the owner's dragon references are in `art/references/`. Check each at 100% and at phone size, and write A4.
+2. Publish the previews to GitHub (`codex/night-art`, the head's normal flow). Batches are fine (for example A3 first). Report the image links to the owner in Thai, in simple words: "เลือกมังกร A/B/C · องครักษ์แต่ละบทบาท a/b · บรรยากาศ A/B · ชุดตำนาน Warrior a/b และ Mage a/b (ผสมได้)".
 3. **Stop and wait.** Record only the owner's actual choice. If they ask for changes, revise the chosen option. Never guess a choice.
 
 ## Part B — production (draft, waits for the owner's choice)
 
-Claude confirms exact cell sizes and converter support before this is marked ready: `tools/pixelate.mjs` accepts sheet cells up to 256 today, and a double-density dragon of about 256 world px needs 512 cells, so Claude changes the converter first. Draft scope:
+Claude confirms exact cell sizes and converter support before this is marked ready: `tools/pixelate.mjs` accepts sheet cells up to 256 today. The round-2 dragon (about 300–360 world px across) is too large for one double-density sheet, so Claude picks single density, larger cells, or a dragon split into parts, and changes the converter first. Draft scope:
 
-- **Dragon boss sheets:** hover/idle 4f, move 4f, claw or bite 4f, breath charge 4f, ultimate (rear up and charge) 6f, hurt 2f. Double pixel density like HERO5.
+- **Dragon boss sheets:** hover/idle 4f, move 4f, claw or bite 4f, breath charge 4f, wing gust 4f, tail sweep 4f, roar/summon 4f, dive 4f, ultimate (rear up and charge) 6f, hurt 2f. Density and cells as Claude decides above.
+- **Legendary hero sets (Warrior and Mage, the chosen options):** full-body covers matching the delivered HERO5 frames (idle 2f, run 4f, attack 3f, hurt 1f), plus looping aura sheets: ground fire circle, weapon flame, mantle flame, embers.
 - **Guardians:** each chosen role with move 4f and attack 4f, plus the melee captain variant. Death is a burst of light done in code.
 - **Lair map:** ground tiles at double density (128 cells, tileable) and 12–16 edge props (pillars, statues, treasure piles, lava-crack decals, braziers) with the floor-shadow convention of MAP-TEX.
 - **Later, separate tasks:** the dragon's ultimate VFX, the hero dissolving into light, and the story frames (after the owner approves the story text).
