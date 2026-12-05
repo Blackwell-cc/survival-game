@@ -90,3 +90,7 @@ N52cR2Claudeผ่านแล้วตาม16e6bee; เจ้าของผ�
 ![Actual before/after54และ94](n52-mage-vfx-fire-floor-proof.png)
 
 ![Max94 closeupจากGIFจริง](n52-mage-vfx-fire-floor-max94.png)
+
+## N52d แก้แสงร้อน 2026-12-06
+
+ทับเฉพาะ fx_fire_glow_8f.png อีก24ไฟล์ SHAเดิมครบ ภาพ/GIFไฟหลักใช้ไฟล์ใหม่แล้ว ส่ง Claude ตรวจและคง needs-revision จนตรวจผ่าน ดู [หลักฐานก่อนหลังสามพื้นทุกเฟรม](n52-mage-vfx-n52d.md) ผลตรวจ final-qa เก่าเป็น snapshot ก่อนแก้ ให้ใช้ n52-mage-vfx-n52d.json สำหรับแสงร้อนปัจจุบัน
