@@ -3364,7 +3364,7 @@
       "prompt": "art/prompts/53-slime-family-motion.md",
       "defaultUsage": {
         "status": "integrated-code-referenced",
-        "description": "เกมโหลดแผ่นตามชื่อเอง (src/render/slimeArt.ts) ไม่ต้องแก้โค้ด · Claude เปิดเกม 2026-12-05: โหลดเป็น spritesheet ครบ 6 แผ่น เฟรมถูก · ยังไม่ได้เห็นสไลม์หนืด/ระเบิดในด่าน · ที่เหลือของ N45 (ระเบิดเจ็บ/ละลาย เอฟเฟกต์เมือก) รอ Codex",
+        "description": "Claude รายงานโหลด spritesheet 6 แผ่นแรกของ N45 ครบและเฟรมถูกจาก 7200c08; ยังไม่ได้เห็นสไลม์หนืด/ระเบิดในด่าน หลักฐานนี้ใช้กับ6แผ่นแรกเท่านั้น ชุดท้าย6แผ่นส่งครบใน89c3d81และใช้สถานะแยกรอนำเข้า",
         "notes": "Delivered and registered by Codex (7200c08, 6 of 12); imported to public/assets by the art-codex Claude session 2026-12-05 (native sheets copied unchanged).",
         "referenceKind": "optional-file",
         "evidence": "src/render/slimeArt.ts:39, src/render/slimeArt.ts:74, src/scenes/BootScene.ts:44, src/render/slimeMotion.ts:65",
@@ -3384,7 +3384,45 @@
         "fx_slime_puddle_goo_4f.png",
         "fx_slime_boom_8f.png"
       ],
-      "intendedUse": "slime family motion, src/render/slimeArt.ts"
+      "intendedUse": "slime family motion, src/render/slimeArt.ts",
+      "usageOverrides": {
+        "mon_slime_boom_hurt_2f.png": {
+          "status": "ready-to-integrate",
+          "description": "N45 ชุดท้าย 6 แผ่นจาก 89c3d81: หัวหน้าตรวจภาพ/pipeline/native/alpha/จุดอ้างอิง/GIF100msผ่าน พร้อมให้ Claude นำเข้า; หลักฐานนำเข้าเดิม7200c08ครอบคลุมเฉพาะ6แผ่นแรก",
+          "evidence": "docs/art-previews/n45-slime-sticky-boom-fx.json; art/prompts/53-slime-family-motion.md",
+          "referenceKind": "optional-file"
+        },
+        "mon_slime_boom_death_6f.png": {
+          "status": "ready-to-integrate",
+          "description": "N45 ชุดท้าย 6 แผ่นจาก 89c3d81: หัวหน้าตรวจภาพ/pipeline/native/alpha/จุดอ้างอิง/GIF100msผ่าน พร้อมให้ Claude นำเข้า; หลักฐานนำเข้าเดิม7200c08ครอบคลุมเฉพาะ6แผ่นแรก",
+          "evidence": "docs/art-previews/n45-slime-sticky-boom-fx.json; art/prompts/53-slime-family-motion.md",
+          "referenceKind": "optional-file"
+        },
+        "fx_slime_glob_toxic_4f.png": {
+          "status": "ready-to-integrate",
+          "description": "N45 ชุดท้าย 6 แผ่นจาก 89c3d81: หัวหน้าตรวจภาพ/pipeline/native/alpha/จุดอ้างอิง/GIF100msผ่าน พร้อมให้ Claude นำเข้า; หลักฐานนำเข้าเดิม7200c08ครอบคลุมเฉพาะ6แผ่นแรก",
+          "evidence": "docs/art-previews/n45-slime-sticky-boom-fx.json; art/prompts/53-slime-family-motion.md",
+          "referenceKind": "optional-file"
+        },
+        "fx_slime_puddle_toxic_4f.png": {
+          "status": "ready-to-integrate",
+          "description": "N45 ชุดท้าย 6 แผ่นจาก 89c3d81: หัวหน้าตรวจภาพ/pipeline/native/alpha/จุดอ้างอิง/GIF100msผ่าน พร้อมให้ Claude นำเข้า; หลักฐานนำเข้าเดิม7200c08ครอบคลุมเฉพาะ6แผ่นแรก",
+          "evidence": "docs/art-previews/n45-slime-sticky-boom-fx.json; art/prompts/53-slime-family-motion.md",
+          "referenceKind": "optional-file"
+        },
+        "fx_slime_puddle_goo_4f.png": {
+          "status": "ready-to-integrate",
+          "description": "N45 ชุดท้าย 6 แผ่นจาก 89c3d81: หัวหน้าตรวจภาพ/pipeline/native/alpha/จุดอ้างอิง/GIF100msผ่าน พร้อมให้ Claude นำเข้า; หลักฐานนำเข้าเดิม7200c08ครอบคลุมเฉพาะ6แผ่นแรก",
+          "evidence": "docs/art-previews/n45-slime-sticky-boom-fx.json; art/prompts/53-slime-family-motion.md",
+          "referenceKind": "optional-file"
+        },
+        "fx_slime_boom_8f.png": {
+          "status": "ready-to-integrate",
+          "description": "N45 ชุดท้าย 6 แผ่นจาก 89c3d81: หัวหน้าตรวจภาพ/pipeline/native/alpha/จุดอ้างอิง/GIF100msผ่าน พร้อมให้ Claude นำเข้า; หลักฐานนำเข้าเดิม7200c08ครอบคลุมเฉพาะ6แผ่นแรก",
+          "evidence": "docs/art-previews/n45-slime-sticky-boom-fx.json; art/prompts/53-slime-family-motion.md",
+          "referenceKind": "optional-file"
+        }
+      }
     },
     {
       "id": "N46",

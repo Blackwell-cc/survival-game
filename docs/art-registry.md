@@ -54,7 +54,7 @@
 | N42 ชุดตกแต่งด่านทุ่งหญ้า (ครบ 30: แผ่นหญ้า/ดิน 7 ทางดิน 3 ลายโรย 4 ต้นไม้ 2 พุ่มไม้ 2 หญ้าสูง กก ขอนไม้ ก้อนหิน กองหิน รั้วพัง ฟาง ป้ายทาง ตอไม้ แนวป่า 2 เงาเมฆ) | 30 | 2 | 30 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n42-stage-meadow-mockup.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N43 ชุดตกแต่งด่านป่าเห็ด (20/24: แผ่นพื้น 6 ทางเดิน 3 ลายโรย 4 ลำแสง ซุ้มราก ตอไม้เห็ดชั้น พุ่มมืด กกเรืองแสง ก้อนหิน เสาซาก) | 20 | 2 | 20 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n43-stage-kit-sheet.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N44 ครอบครัวสไลม์เขียวและพิษ: กระโดด โจมตี เจ็บ และละลาย (8 แผ่น 44 เฟรม) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n44-slime-family.png) · [GIF](art-previews/n44-slime-family.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N45 สไลม์หนืด สไลม์ระเบิด และเอฟเฟกต์เมือก (ชุดแรก 6/12: หนืดครบ 4 ท่า ระเบิดกระโดด+พองตัว) | 12 | 1 | 12 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n45-slime-sticky-boom-fx.png) · [GIF](art-previews/n45-slime-sticky-boom-fx.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N45 สไลม์หนืด สไลม์ระเบิด และเอฟเฟกต์เมือก (ชุดแรก 6/12: หนืดครบ 4 ท่า ระเบิดกระโดด+พองตัว) | 12 | 1 | 6 โค้ดโหลด/อ้างอิงแล้ว / 6 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n45-slime-sticky-boom-fx.png) · [GIF](art-previews/n45-slime-sticky-boom-fx.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N46 ราชาสไลม์: แอนิเมชันและเอฟเฟกต์เมือก | 8 | 2 | 8 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n46-king-slime.png) · [GIF](art-previews/n46-king-slime.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
@@ -936,12 +936,12 @@
 | [mon_slime_sticky_death_6f.png](../art/incoming/mon_slime_sticky_death_6f.png) | 288×48 | `07464b7c2d35` | โค้ดโหลด/อ้างอิงแล้ว |
 | [mon_slime_boom_hop_8f.png](../art/incoming/mon_slime_boom_hop_8f.png) | 384×48 | `26c3ef2e9d12` | โค้ดโหลด/อ้างอิงแล้ว |
 | [mon_slime_boom_attack_6f.png](../art/incoming/mon_slime_boom_attack_6f.png) | 288×48 | `566f5ea00163` | โค้ดโหลด/อ้างอิงแล้ว |
-| [mon_slime_boom_hurt_2f.png](../art/incoming/mon_slime_boom_hurt_2f.png) | 96×48 | `c99a283af22b` | โค้ดโหลด/อ้างอิงแล้ว |
-| [mon_slime_boom_death_6f.png](../art/incoming/mon_slime_boom_death_6f.png) | 288×48 | `dacb6bc7b42c` | โค้ดโหลด/อ้างอิงแล้ว |
-| [fx_slime_glob_toxic_4f.png](../art/incoming/fx_slime_glob_toxic_4f.png) | 192×48 | `d10f7afce584` | โค้ดโหลด/อ้างอิงแล้ว |
-| [fx_slime_puddle_toxic_4f.png](../art/incoming/fx_slime_puddle_toxic_4f.png) | 384×96 | `901a23ef93ca` | โค้ดโหลด/อ้างอิงแล้ว |
-| [fx_slime_puddle_goo_4f.png](../art/incoming/fx_slime_puddle_goo_4f.png) | 384×96 | `c00469596faf` | โค้ดโหลด/อ้างอิงแล้ว |
-| [fx_slime_boom_8f.png](../art/incoming/fx_slime_boom_8f.png) | 768×96 | `cd885d71dc43` | โค้ดโหลด/อ้างอิงแล้ว |
+| [mon_slime_boom_hurt_2f.png](../art/incoming/mon_slime_boom_hurt_2f.png) | 96×48 | `c99a283af22b` | พร้อมให้ Claude นำเข้า |
+| [mon_slime_boom_death_6f.png](../art/incoming/mon_slime_boom_death_6f.png) | 288×48 | `dacb6bc7b42c` | พร้อมให้ Claude นำเข้า |
+| [fx_slime_glob_toxic_4f.png](../art/incoming/fx_slime_glob_toxic_4f.png) | 192×48 | `d10f7afce584` | พร้อมให้ Claude นำเข้า |
+| [fx_slime_puddle_toxic_4f.png](../art/incoming/fx_slime_puddle_toxic_4f.png) | 384×96 | `901a23ef93ca` | พร้อมให้ Claude นำเข้า |
+| [fx_slime_puddle_goo_4f.png](../art/incoming/fx_slime_puddle_goo_4f.png) | 384×96 | `c00469596faf` | พร้อมให้ Claude นำเข้า |
+| [fx_slime_boom_8f.png](../art/incoming/fx_slime_boom_8f.png) | 768×96 | `cd885d71dc43` | พร้อมให้ Claude นำเข้า |
 
 ### N46 — ราชาสไลม์: แอนิเมชันและเอฟเฟกต์เมือก
 
