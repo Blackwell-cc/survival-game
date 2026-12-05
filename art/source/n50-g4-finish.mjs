@@ -40,7 +40,7 @@ house_green:{doorCentre:[316,935],doorBase:[316,1080],chimneyTop:[668,250],lante
 bridge:{lanterns:[[290,244],[1161,244],[177,466],[1280,466]],walkableDeck:[[85,726],[280,465],[500,414],[720,400],[940,414],[1160,465],[1370,726],[1370,755],[1160,548],[940,490],[720,476],[500,490],[280,548],[85,755]],railCollisions:[[[290,376],[500,330],[720,310],[940,330],[1161,376]],[[177,676],[400,582],[720,557],[1040,582],[1280,676]]],deckEntryPoints:[[85,740],[1360,740]]},
 dock:{boatCentre:[1250,580],boatBow:[1340,828],boatBounds:[1035,249,1475,876],dockEntry:[315,135],mooringPoints:[[287,301],[934,274],[296,600],[965,610]],walkableDeck:[[296,326],[925,326],[962,714],[283,714]]},
 well:{bucketCentre:[584,945],lanterns:[],windowLights:[]},
-windmill:{doorCentre:[499,1337],doorBase:[499,1443],windowLights:[[500,960]],sailCentre:[500,626],sailTips:[[151,202],[829,220],[163,992],[830,1028]]},
+windmill:{doorCentre:[499,1337],doorBase:[499,1443],windowLights:[[500,960]],sailCentre:[500,626],sailTips:[[88,183],[900,199],[88,1038],[882,1074]]},
 camp_tent:{doorCentre:[505,832],doorBase:[506,1027],pennant:[601,145],guyRopePegs:[[74,1000],[1181,820],[907,1064]]},
 camp_stall:{interaction:[700,1020],counterCentre:[700,889]},
 rock_group:{}
@@ -105,6 +105,7 @@ function finish(key){
  anchors.blockingFootprint=key==='bridge'?null:{x:bodyBounds[0]+Math.round((bodyBounds[2]-bodyBounds[0])*.10),y:H-1-depth,width:Math.round((bodyBounds[2]-bodyBounds[0])*.80),depth,bottom:H-1};
  if(key==='house_blue')anchors.blockingFootprint={x:31,y:277,width:231,depth:42,bottom:319};
  if(key==='house_green'){anchors.blockingFootprint={x:20,y:247,width:163,depth:32,bottom:279};anchors.additionalBlockers=[{part:'laundry pole only; cloth is not a wall',x:235,y:260,width:9,depth:11}];}
+ if(key==='camp_stall'){anchors.blockingFootprint={x:21,y:136,width:151,depth:23,bottom:159};anchors.interaction=[105,158];}
  if(key==='well')anchors.blockingFootprint={x:20,y:119,width:76,depth:20,bottom:139};
  if(key==='windmill')anchors.blockingFootprint={x:64,y:435,width:180,depth:44,bottom:479};
  if(key==='dock'){anchors.blockingFootprint=null;anchors.blockingFootprintNote='Deck is walkable; use mooring-post supports and separate boat bounds, not one filled rectangle across the deck.';anchors.postCollisions=anchors.mooringPoints.map(centre=>({shape:'circle',centre,radius:3}));anchors.boatPlacement={centre:anchors.boatCentre,bow:anchors.boatBow,bounds:anchors.boatBounds};}
@@ -121,11 +122,11 @@ function verify(keys){
  writeRows(all);
 }
 function preview(keys){
- const red=read('art/incoming/prop_town_house_red.png'),redN=area(red,300,320),heroSheet=read('art/style-test/n47/hero_warrior_default_idle_2f.png'),cols=3,cellW=700,cellH=560,out=new Raster(cellW*cols,cellH*Math.ceil(keys.length/cols),'#c9c6a8');
+ const red=read('art/incoming/prop_town_house_red.png'),redN=area(red,300,320),heroSheet=read('art/style-test/n47/hero_warrior_default_idle_2f.png'),cols=3,cellW=850,cellH=560,out=new Raster(cellW*cols,cellH*Math.ceil(keys.length/cols),'#c9c6a8');
  const put=(p,dx,dy,opacity=1)=>{for(let y=0;y<p.height;y++)for(let x=0;x<p.width;x++){const c=p.get(x,y);if(!c[3])continue;const xx=dx+x,yy=dy+y;if(xx<0||yy<0||xx>=out.width||yy>=out.height)continue;if(c[0]===0&&c[1]===0&&c[2]===0){const under=out.get(xx,yy);out.put(xx,yy,[...under.slice(0,3).map(v=>Math.round(v*.8)),255]);}else out.put(xx,yy,[c[0],c[1],c[2],255]);}};
  const hero=new Raster(128,128);for(let y=0;y<128;y++)for(let x=0;x<128;x++)hero.put(x,y,heroSheet.get(x,y));
- keys.forEach((key,i)=>{const c=read(DIR+'/prop_town_'+key+'.png'),sx=(i%cols)*cellW,sy=Math.floor(i/cols)*cellH,base=sy+510;out.rect(sx,base+1,cellW,2,'#817166');put(redN,sx+12,base-318);put(c,sx+340,base-(c.height-2));put(hero,sx+545,base-108);});
- write(SCR+'/candidates-native-review.png',out);console.log(SCR+'/candidates-native-review.png order: '+keys.join(','));
+ keys.forEach((key,i)=>{const c=read(DIR+'/prop_town_'+key+'.png'),sx=(i%cols)*cellW,sy=Math.floor(i/cols)*cellH,base=sy+510;out.rect(sx,base+1,cellW,2,'#817166');put(redN,sx+12,base-318);put(c,sx+340,base-(c.height-2));put(hero,sx+700,base-108);});
+ write(SCR+'/native-review-all9.png',out);console.log(SCR+'/native-review-all9.png order: '+keys.join(','));
 }
 const args=process.argv.slice(2),mode=args[0]?.startsWith('--')?args.shift():'finish',keys=args.length?args:order;
 if(mode==='--verify')verify(keys);else if(mode==='--preview')preview(keys);else for(const key of keys)finish(key);
