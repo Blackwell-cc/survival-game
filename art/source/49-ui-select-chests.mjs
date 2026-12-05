@@ -61,6 +61,15 @@ function chest(tier,open){const t=tiers[tier],b=t.body,m=t.metal,p=new Raster(40
  p.polygon(front,b[1],C.ink);p.polygon(side,b[0],C.ink);p.line(6,22,23,26,b[2]);p.line(26,26,33,22,b[1]);p.line(6,30,23,34,b[0]);p.line(27,33,33,30,b[2]);
  // Main front slats and side panels use broad, hard shading clusters.
  p.line(7,26,23,29,b[0]);p.line(7,29,23,32,b[2]);p.line(29,25,29,32,b[1]);p.line(32,23,32,31,b[1]);
+ if(tier==='epic'){
+   // Inset angular crystal facets deliberately replace oak-like horizontal grain.
+   p.polygon([[12,25],[20,27],[20,33],[12,31]],b[1]);
+   p.polygon([[12,25],[16,26],[20,33],[12,31]],b[2]);
+   p.line(12,25,18,27,b[3]);p.line(13,30,19,32,b[0]);
+   p.polygon([[27,26],[33,22],[33,30],[27,33]],b[1]);
+   p.polygon([[28,26],[33,23],[31,30],[28,32]],b[2]);
+   p.line(28,26,32,24,b[3]);
+ }
  if(t.cloth){p.polygon([[6,23],[24,27],[24,30],[6,26]],t.cloth[1]);p.line(7,23,23,27,t.cloth[2]);p.line(27,26,33,22,t.cloth[1],2);}
  // Two metal straps continue down the front in the same location at every tier.
  for(const x of [8,21]){p.polygon([[x,22],[x+3,23],[x+3,33],[x,32]],m[1],m[0]);p.line(x+1,23,x+1,31,m[2]);p.put(x+1,29,m[3]);}p.line(34,21,34,29,m[1]);
