@@ -3447,7 +3447,7 @@
     },
     {
       "id": "N49",
-      "title": "พื้นเมือง HD คมขึ้น 2 เท่า (35 PNG · ภาพครบ/รอบแก้9ผ่าน · น้ำรอปรับcanonicalเป็นnative384×128ตามpromptล่าสุด)",
+      "title": "พื้นเมือง HD คมขึ้น 2 เท่า (35 PNG / 37 รายการ · ภาพและตัวแปลงผ่านครบ · รอประกอบหมู่บ้านใหม่)",
       "phase": 2,
       "pr": 16,
       "preview": "docs/art-previews/n49-town-ground.png",
@@ -3531,9 +3531,9 @@
           "notes": "Head review: docs/art-previews/n49-town-ground-gameview.png, n49-town-ground-compare.png, n49-town-ground-atlas.png. Existing 28-file import evidence remains separate."
         },
         "tile_town_water_3f.png": {
-          "status": "needs-revision",
-          "description": "prompt56 updated by Claude5599504 requires canonical native384×128 scale1. Current1536×512 scale4 art is pixel-correct but sheet converter rejects it. Needs lossless native resave and manifest/source update by existing N49 producer; not runtime-integrated.",
-          "notes": "Head review: docs/art-previews/n49-town-ground-gameview.png, n49-town-ground-compare.png, n49-town-ground-atlas.png. Existing 28-file import evidence remains separate."
+          "status": "ready-to-integrate",
+          "description": "Native384×128 sheet, three128×128 cells delivered in5a1a9a1 per prompt56 revised5599504. Head npm art canonical COPY passes; full RGBA is identical to previous exact-x4 native pixels and converter output. Created and selected; runtime import and town integration not asserted.",
+          "notes": "Water-only converter-format blocker resolved; other34 canonical PNG unchanged. Head inspected atlas/gameview/compare and3-frame water preview; no visual redraw."
         }
       }
     },

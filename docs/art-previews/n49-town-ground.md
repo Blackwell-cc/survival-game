@@ -18,20 +18,19 @@
 
 ## ผลตรวจ
 
-ทุกPNGใช้alpha0/255 พาเลตสูงสุด24สี (≤32) ไฟล์expandedรวม10,837,504พิกเซลตรวจRGBAทุกบล็อกแล้วตรงกริด ทุกคู่variantวัสดุต่อLR/TBได้ ทุกคู่bankต่อLRได้ เงาดำล้วน#000000 wallแถวบนทึบ ทุกเฟรมน้ำต่อทุกคู่LR/TBได้ แอนิเมชันต่างกัน86/64/112จาก16,384nativepixelsต่อtransition จึงขยับเบาๆ
+ทุกPNGใช้alpha0/255 พาเลตสูงสุด24สี (≤32) ไฟล์ส่งจริงรวม10,100,224พิกเซลตรวจRGBAทุกบล็อกแล้วตรงกริด ทุกคู่variantวัสดุต่อLR/TBได้ ทุกคู่bankต่อLRได้ เงาดำล้วน#000000 wallแถวบนทึบ ทุกเฟรมน้ำต่อทุกคู่LR/TBได้ แอนิเมชันต่างกัน86/64/112จาก16,384nativepixelsต่อtransition จึงขยับเบาๆ
 
-**ผลpipelineตามจริง:** 32canonicalใช้คำสั่งปกติผ่านexactgrid, shadow_wallผ่านเมื่อเพิ่ม --min-grid=32 และshadow_blob --min-grid=48 รวม34/35canonicalผ่านตามflags น้ำcanonical1536×512ตรงสเปกแต่ตัวตรวจsheetเดิมปฏิเสธเพราะรองรับframeใหญ่สุด256 (ไฟล์นี้frame512expanded) จึงรันnative384×128ในscratch: COPY3frames128×128ผ่านและRGBAตรงcanonical×4ทุกพิกเซล ไม่ได้อ้าง35/35defaultผ่าน และไม่แก้toolsเพื่อหลบข้อจำกัด
+**ผลpipelineปัจจุบัน:** 32canonicalผ่านexactgrid และshadow2ไฟล์ผ่านด้วยmin-grid32/48ตามรายการ น้ำส่งnative384×128ตามprompt56ที่Claudeปรับในคิว19:52 จึงCOPY3frames128×128ผ่านจากcanonicalโดยตรง รวม35/35ไฟล์ส่งจริงผ่าน ไม่มีconverter blockerค้าง ไม่แก้toolsหรือruntime. ผลทดสอบ1536×512ที่เคยติดเก็บในประวัติGitและcoord/codex-status.mdเป็นหลักฐานก่อนปรับโจทย์
 
 ```powershell
 npm run art -- --out=art/.scratch/n49/check <ไฟล์canonicalทั่วไป>
 npm run art -- --min-grid=32 --out=art/.scratch/n49/check art/incoming/tile_town_shadow_wall.png
 npm run art -- --min-grid=48 --out=art/.scratch/n49/check art/incoming/tile_town_shadow_blob.png
-npm run art -- --out=art/.scratch/n49/water-expanded-check art/incoming/tile_town_water_3f.png # known FAIL
-npm run art -- --out=art/.scratch/n49/check art/.scratch/n49/native/tile_town_water_3f.png # COPY PASS
+npm run art -- --out=art/.scratch/n49/check art/incoming/tile_town_water_3f.png # COPY PASS native384x128
 node art/source/n49-audit.mjs
 ```
 
-## รอบแก้9ไฟล์ (ยังรอClaudeตรวจ)
+## รอบแก้9ไฟล์ (Claudeตรวจผ่านแล้ว5599504 ตามคิว19:52)
 
 หินcobble3/warm2ใช้offsettorusจากgeneratedbitmapเดิมและminimum-error rasterquiltingซ่อมแนวตัดด้วยเนื้อก้อนหินจริง ไม่มีlinear-averageบดเป็นstripeที่ขอบ ใช้templateขอบร่วมกับinteriorแต่ละvariant หินตลาดลดชมพูเป็นbeigeเทาอุ่นตามtitleBG ดิน/ทราย4ไฟล์ลบlow-frequencyvaluefieldsแล้วBมีhistogramสีเท่าAทั้งภาพ: meanDirtA/B145.3728843872, SandA/B191.4294071777 บน0–255 ต่างกัน<1e-10 เก็บsourceก่อนแก้9ภาพเพื่อเทียบ และอีก19ภาพคงhashทุกไบต์ หลังfinal7เข้ามา28ภาพก่อนหน้านี้ยังคงhashทุกไบต์
 
@@ -83,4 +82,4 @@ PromptครบและSHA256guide/canonicalอยู่ในJSONนี้ก�
 | tile_town_shadow_blob.png | 96×48 ×5 | 1 | none |
 | tile_town_bank_a.png | 128×64 ×4 | 16 | left-right exact RGBA edges |
 | tile_town_bank_b.png | 128×64 ×4 | 20 | left-right exact RGBA edges |
-| tile_town_water_3f.png | 384×128 ×4 | 6 | each frame LR+TB, compatible edges between all frames |
+| tile_town_water_3f.png | 384×128 ×1 | 6 | each frame LR+TB, compatible edges between all frames |
