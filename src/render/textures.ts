@@ -19,6 +19,8 @@ export const TEX = {
   wave: 'tex-wave',
   iconSlimeGreen: 'tex-icon-slime-green',
   iconSlimePoison: 'tex-icon-slime-poison',
+  iconSlimeSticky: 'tex-icon-slime-sticky',
+  iconSlimeBoom: 'tex-icon-slime-boom',
   iconCrown: 'tex-icon-crown',
 } as const;
 
@@ -77,6 +79,8 @@ export function makeRunTextures(scene: Phaser.Scene): void {
   ]);
   makePixelTexture(scene, TEX.iconSlimeGreen, SLIME_ICON, { o: '#173a1c', a: '#5ed36a', b: '#c8f7b0', c: '#2f8f3c', e: '#173a1c' });
   makePixelTexture(scene, TEX.iconSlimePoison, SLIME_ICON, { o: '#2a1238', a: '#a35ad6', b: '#e3c2ff', c: '#6a2f94', e: '#2a1238' });
+  makePixelTexture(scene, TEX.iconSlimeSticky, SLIME_ICON, { o: '#0f3340', a: '#4fc9c4', b: '#c6fff6', c: '#23808f', e: '#0f3340' });
+  makePixelTexture(scene, TEX.iconSlimeBoom, SLIME_ICON, { o: '#4a1608', a: '#ff8a3d', b: '#ffe0a0', c: '#c8461e', e: '#4a1608' });
   makePixelTexture(scene, TEX.iconCrown, CROWN_ICON, { o: '#4a2a08', y: '#ffc93d', h: '#fff1a8', r: '#e0504b' });
   makeRadial(scene, TEX.fireball, 11, [
     [5.6, '#7a2410'],

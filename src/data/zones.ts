@@ -418,10 +418,10 @@ const MEADOW_SPECS: readonly StageSpec[] = [
     ],
     rate: 0.4,
   },
-  // 3 Wagon Road: escort. The Road Warden meets the wagon at the end of the road.
+  // 3 Wagon Road: escort. The Road Warden meets the wagon at the end of the road. Sticky slimes join a third of the way in.
   {
     theme: 'escort', icon: 'escort', node: [132, 168], duration: 330, stageBoss: 'wardenSlime',
-    mix: [[0, { slimeGreen: 3, slimePoison: 1 }]],
+    mix: [[0, { slimeGreen: 3, slimePoison: 1 }], [0.35, { slimeGreen: 3, slimePoison: 1, slimeSticky: 1 }]],
     elites: [[0.45, 'slimeGreen']],
     reds: [
       { at: 0.3, len: 22, mul: 1.8, ring: ['slimeGreen', 12] },
@@ -431,10 +431,10 @@ const MEADOW_SPECS: readonly StageSpec[] = [
     rate: 0.42,
     objective: { kind: 'escort', path: ROAD_EAST, hp: 950, seconds: 330 },
   },
-  // 4 Windmill Farm: defend. The Glutton wants the farm's harvest.
+  // 4 Windmill Farm: defend. The Glutton wants the farm's harvest. Boom slimes arrive at 40%.
   {
     theme: 'defend', icon: 'defend', node: [172, 142], duration: 360, stageBoss: 'gluttonSlime',
-    mix: [[0, { slimeGreen: 2, slimePoison: 1 }]],
+    mix: [[0, { slimeGreen: 2, slimePoison: 1, slimeSticky: 1 }], [0.4, { slimeGreen: 2, slimePoison: 1, slimeSticky: 1, slimeBoom: 1 }]],
     elites: [[0.4, 'slimeGreen']],
     reds: [
       { at: 0.25, len: 24, mul: 2, ring: ['slimeGreen', 16] },
@@ -447,7 +447,7 @@ const MEADOW_SPECS: readonly StageSpec[] = [
   // 5 King Slime's Lair: a long wave, then the zone's first big boss.
   {
     theme: 'boss', icon: 'boss', node: [214, 168], duration: 600, stageBoss: 'kingSlime', boss: 'kingSlime',
-    mix: [[0, { slimeGreen: 3, slimePoison: 1 }], [0.5, { slimeGreen: 2, slimePoison: 2 }]],
+    mix: [[0, { slimeGreen: 3, slimePoison: 1, slimeSticky: 1 }], [0.5, { slimeGreen: 2, slimePoison: 2, slimeSticky: 1, slimeBoom: 1 }]],
     elites: [[0.35, 'slimePoison']],
     reds: [
       { at: 0.2, len: 26, mul: 2, ring: ['slimeGreen', 18] },

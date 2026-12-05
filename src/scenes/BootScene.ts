@@ -7,6 +7,7 @@ import { gearIconFiles, hasArt } from '../render/optionalArt';
 import { UI_KIT_KEYS, kitUrl } from '../render/uikit';
 import { FOREST_PROPS, FOREST_SHEETS } from '../render/forestAssets';
 import { loadZoneArt } from '../render/zoneArt';
+import { loadSlimeArt } from '../render/slimeArt';
 import { MONSTER_SHEETS, PIXEL_ICONS, SHEETS, SHEET_FRAME, SKILL_ICON_IDS, SPRITES, skillIconKey, skillIconUrl, type SheetKey } from '../render/assets';
 
 const FONT_TIMEOUT_MS = 2500;
@@ -39,6 +40,8 @@ export class BootScene extends Phaser.Scene {
     }
     // Zone stage art (bandits, the escort wagon, the Bandit Chief) is optional too (src/render/zoneArt.ts).
     loadZoneArt(this, present);
+    // The slime family's painted animation and effect sheets (src/render/slimeArt.ts): only the files Codex has delivered.
+    loadSlimeArt(this, present);
     for (const file of gearIconFiles()) this.load.image(file, `assets/${file}.png`);
     // Worn-gear art (docs/06 "แสดงของที่สวมบนตัวละคร"): weapon-free base sheets, weapons, hats, shields.
     for (const file of heroGearArtFiles(__PUBLIC_ASSETS__)) this.load.image(file, `assets/${file}.png`);

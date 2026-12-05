@@ -6,6 +6,7 @@ import { PASSIVES, type PassiveId } from '../data/passives';
 import { MAX_SKILL_LEVEL, SKILLS, skillStats, type SkillId } from '../data/skills';
 import { monsterArrivals, RED_WARN_SECONDS, swarmRateMul, type StageDef, type StageEvent } from '../data/stages';
 import { updateArrows, type Arrow } from './archer';
+import { updateGlobs, type Glob } from './slime';
 import { createBossBrain, updateBoss, type BossBrain } from './boss';
 import { personalPhase, steerEnemy } from './behaviour';
 import { DT } from './constants';
@@ -97,6 +98,8 @@ export class World {
   readonly projectiles: Projectile[] = [];
   /** Arrows shot by bandit archers (src/sim/archer.ts). */
   readonly arrows: Arrow[] = [];
+  /** Goo spat by poison slimes and rained by King Slime (src/sim/slime.ts). */
+  readonly globs: Glob[] = [];
   readonly pickups: Pickup[] = [];
   readonly hazards: Hazard[] = [];
   readonly strikes: Strike[] = [];
@@ -202,6 +205,7 @@ export class World {
     this.moveProjectiles();
     updateStrikes(this);
     updateArrows(this);
+    updateGlobs(this);
     this.updateHazards();
     this.touchPlayer();
     this.updatePickups();

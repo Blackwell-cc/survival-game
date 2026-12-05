@@ -24,6 +24,9 @@ import * as sfx from '../render/sfx';
 import { TEX, makeRunTextures } from '../render/textures';
 import { COLOR, textStyle } from '../render/ui';
 import { LIFT, Vfx } from '../render/vfx';
+import { makeSlimeArt } from '../render/slimeArt';
+import { SlimeFx } from '../render/slimeFx';
+import { slimePose } from '../render/slimeMotion';
 import { makeMiniBossArt, makeWolfAlphaArt, makeZoneArt } from '../render/zoneArt';
 import { recordRun } from '../save';
 import { loadSettings, saveSettings } from '../settings';
@@ -100,6 +103,8 @@ export class RunScene extends Phaser.Scene {
   private hud!: RunHud;
   private tips!: RunTips;
   private vfx!: Vfx;
+  /** The slime family's goo, globs and melting (src/render/slimeFx.ts). */
+  private slimeFx!: SlimeFx;
   private worldLayer!: Phaser.GameObjects.Layer;
   private hudCam!: Phaser.Cameras.Scene2D.Camera;
   private ground!: Phaser.GameObjects.TileSprite;
@@ -209,6 +214,7 @@ export class RunScene extends Phaser.Scene {
     makeForestArt(this, stage);
     makeWolfAlphaArt(this);
     makeMiniBossArt(this);
+    makeSlimeArt(this);
     const seed = urlNumber('seed', 1, 2 ** 31) ?? Math.floor(Math.random() * 2 ** 31);
     this.forcedZoom = urlNumber('zoom', 0.25, 6) ?? 0;
     const settings = loadSettings();
@@ -249,6 +255,7 @@ export class RunScene extends Phaser.Scene {
       .setDepth(DEPTH.topFx - 1)
       .setVisible(false);
     this.vfx = new Vfx(this, this.world, this.hero, (object) => this.inWorld(object));
+    this.slimeFx = new SlimeFx(this, this.world, this.vfx, (object) => this.inWorld(object));
 
     this.hud = new RunHud(this, (object) => this.cameras.main.ignore(object), {
       pick: (index) => this.pick(index),
@@ -709,6 +716,7 @@ export class RunScene extends Phaser.Scene {
   private handleEvents(events: SimEvent[]): void {
     let numbers = 0;
     for (const event of events) {
+      this.slimeFx.onEvent(event, this.world.player.x);
       switch (event.type) {
         case 'damage':
           if (event.target === 'player') {
@@ -857,6 +865,7 @@ export class RunScene extends Phaser.Scene {
     this.drawChestPointers(cx, cy, hx, hy);
     this.drawObjective(cx, cy, hx, hy, alpha, dt);
     this.drawGroundFx();
+    this.slimeFx.draw(alpha, dt, this.clock);
     this.drawTopFx();
     this.ambience?.update(this.clock, dt, cx, cy, this.zoom);
     for (const sail of this.sails) sail.setRotation(this.clock * 0.7);
@@ -896,6 +905,8 @@ export class RunScene extends Phaser.Scene {
   private drawEnemies(alpha: number, heroX: number): void {
     const enemies = this.world.enemies;
     const boss = this.world.boss;
+    // The sim time this frame shows (positions are drawn between the last two ticks), for the slimes' hops.
+    const simTime = this.world.time - (1 - alpha) * DT;
     for (let i = 0; i < enemies.length; i++) {
       const e = enemies[i];
       let sprite = this.enemySprites[i];
@@ -960,6 +971,14 @@ export class RunScene extends Phaser.Scene {
           }
         }
       }
+      // Slimes hop, squash and stretch, and show their attack's tell (src/render/slimeMotion.ts).
+      const pose = slimePose(this.textures, e, brain, look, simTime, this.clock);
+      if (pose) {
+        key = pose.key;
+        frame = pose.frame;
+        sx = e.scale * pose.sx;
+        sy = e.scale * pose.sy;
+      }
       // Bats fly: drawn above their foot point, bobbing; the shadow stays on the ground.
       const hover = look.hover ? look.hover * (1 + 0.18 * Math.sin(this.clock * 6 + e.id)) : 0;
       if (sprite.texture.key !== key) sprite.setTexture(key, frame);
@@ -967,16 +986,16 @@ export class RunScene extends Phaser.Scene {
       if (sprite.originY !== look.originY) sprite.setOrigin(0.5, look.originY);
       sprite
         .setVisible(true)
-        .setPosition(x, y + e.radius * 0.7 - e.z - hover)
+        .setPosition(x + (pose ? pose.jitter : 0), y + e.radius * 0.7 - e.z - hover - (pose ? pose.lift : 0))
         .setDepth(y)
         .setScale(sx, sy)
         .setFlipX(heroX < x);
-      if (e.flash > 0) sprite.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
+      if (e.flash > 0 || pose?.flash) sprite.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
       else if (e.slow > 0) sprite.setTint(0xa8dcff).setTintMode(Phaser.TintModes.MULTIPLY);
       else if (e.elite) sprite.setTint(ELITE_TINT).setTintMode(Phaser.TintModes.MULTIPLY);
       else if (brain?.angry) sprite.setTint(0xff9a9a).setTintMode(Phaser.TintModes.MULTIPLY);
       else sprite.clearTint().setTintMode(Phaser.TintModes.MULTIPLY);
-      const shadowScale = ((e.radius * 2.2) / 24) * (1 - Math.min(0.5, e.z / 300) - (hover > 0 ? 0.15 : 0));
+      const shadowScale = ((e.radius * 2.2) / 24) * (1 - Math.min(0.5, e.z / 300) - (hover > 0 ? 0.15 : 0)) * (pose ? pose.shadow : 1);
       shadow.setVisible(true).setPosition(x, y + e.radius * 0.6).setScale(shadowScale, shadowScale * 1.1);
     }
     for (let i = enemies.length; i < this.enemySprites.length; i++) {
