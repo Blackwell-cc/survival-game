@@ -161,6 +161,10 @@ function worldAnchors(a,p,origin){
   for(const key of ['lanterns','windowLights','doorLeafCentres'])if(a[key])q[key]=a[key].map(x=>worldPoint(x,p.worldAnchor,origin));
   if(a.gatePassage){const b=a.gatePassage;q.gatePassage={x:p.worldAnchor[0]+(b.x-origin[0])/2,y:p.worldAnchor[1]+(b.y-origin[1])/2,width:b.width/2,height:b.height/2,openingTopWorld:p.worldAnchor[1]+(b.openingTop-origin[1])/2};assert.equal(q.gatePassage.width,104,'gate must retain the 104world passage');}
   if(a.wallConnections)q.wallConnections=Object.fromEntries(Object.entries(a.wallConnections).map(([k,v])=>[k,worldPoint(v,p.worldAnchor,origin)]));
+  for(const k of ['walkableDeck','deckEntryPoints','mooringPoints','attachments'])if(Array.isArray(a[k]))q[k]=a[k].map(v=>Array.isArray(v)?worldPoint(v,p.worldAnchor,origin):v);
+  if(a.railCollisions)q.railCollisions=a.railCollisions.map(v=>({...v,points:v.points.map(t=>worldPoint(t,p.worldAnchor,origin)),radius:v.radius/2}));
+  if(a.postCollisions)q.postCollisions=a.postCollisions.map(v=>({...v,centre:worldPoint(v.centre,p.worldAnchor,origin),radius:v.radius/2}));
+  for(const k of ['boatCentre','boatBow','dockEntry'])if(a[k])q[k]=worldPoint(a[k],p.worldAnchor,origin);
   return q;
 }
 const drawn=[];
@@ -169,7 +173,7 @@ for(const p of placements){
   const origin=a.anchors.origin,base=a.anchors.frontBaseRow??origin[1];
   drawn.push({...p,a,originNative:origin,depthWorld:p.worldAnchor[1]+(base-origin[1])/2,
     topLeftNative:[Math.round(p.worldAnchor[0]*2-origin[0]),Math.round(p.worldAnchor[1]*2-origin[1])],
-    blockingFootprintWorld:worldFootprint(a.anchors.blockingFootprint,p,origin),anchorsWorld:worldAnchors(a.anchors,p,origin),layer:flatKeys.has(p.key)?'floor-prop':'body'});
+    blockingFootprintWorld:worldFootprint(a.anchors.blockingFootprint,p,origin),anchorsWorld:worldAnchors(a.anchors,p,origin),layer:a.anchors.noGroundFoot?'overhead':flatKeys.has(p.key)?'floor-prop':'body'});
 }
 // Water must attach to BOTH inspected spout anchors. Never guess a nozzle.
 const water=available.get('fountain_water_3f'),fountain=drawn.find(p=>p.key==='fountain');
@@ -275,7 +279,7 @@ function render(name,out){
     hs.rgba[k+3]=Math.round(blob.rgba[i+3]*.18);
   }
   over(canvas,hs,c.heroFoot[0]*2-24-origin[0],c.heroFoot[1]*2-9-origin[1]);
-  const queue=visible.filter(p=>p.layer!=='floor-prop').map(p=>({depth:p.depthWorld,id:p.id,tie:p.key==='wall_h'||p.key==='wall_v'?0:p.key==='wall_corner'?1:2,p:visibleRaster.get(p.id).body,x:p.topLeftNative[0],y:p.topLeftNative[1]}));
+  const queue=visible.filter(p=>p.layer!=='floor-prop').map(p=>({depth:p.layer==='overhead'?10000:p.depthWorld,id:p.id,tie:p.key==='wall_h'||p.key==='wall_v'?0:p.key==='wall_corner'?1:2,p:visibleRaster.get(p.id).body,x:p.topLeftNative[0],y:p.topLeftNative[1]}));
   queue.push({depth:c.heroFoot[1],id:'approved-N47-warrior',tie:3,p:hero,x:c.heroFoot[0]*2-64,y:c.heroFoot[1]*2-108});
   queue.sort((a,b)=>a.depth-b.depth||a.tie-b.tie||a.id.localeCompare(b.id));
   for(let i=1;i<queue.length;i++)assert(queue[i-1].depth<=queue[i].depth,'front-base depth order');
@@ -294,6 +298,7 @@ function render(name,out){
 const output=args.output||OUT;
 assert(output.endsWith('.png')&&(output===OUT||path.resolve(output).startsWith(path.resolve('art/.scratch')+path.sep)),'custom PNG output must stay in art/.scratch');
 const main=render(cameraName,output);
+if(!args.output)render('market',PREFIX+'n50-village-assembled-market.png');
 if(args.views==='scratch')for(const name of Object.keys(cameras))if(name!==cameraName)render(name,'art/.scratch/n50-assembled/'+name+'.png');
 const required=plan.assets.map(a=>a.key),instanced=new Set(drawn.map(p=>p.key));
 const unplaced=required.filter(k=>available.has(k)&&!instanced.has(k));
@@ -306,7 +311,7 @@ over(fixture,front,0,0);assert.deepEqual([...fixture.rgba],[210,90,45,255]);
 assert(![...inputs.keys()].some(f=>/n48-village.*\.png$/i.test(f)),'concept raster cannot be a compositing input');
 const report={task:'N50',role:'X1 independent actual-asset compositor; does not author canonical assets',schemaVersion:1,
   gitSnapshot:git('rev-parse','HEAD'),state:complete?'assembled-all-assets-awaiting-visual-review':'PARTIAL-NOT-A-COMPLETE-VILLAGE',
-  delivered:available.size,expected:55,missing,invalid,deferred,unplaced,notRuntimeCapture:true,ownerApproval:'N48 direction and N47 hero only; no N50 approval inferred',
+  final:complete,delivered:available.size,expected:55,missing,invalid,deferred,unplaced,notRuntimeCapture:true,ownerApproval:'N48 direction and N47 hero only; no N50 approval inferred',
   camera:{screen:SCREEN,worldHeight:640,worldScale:WORLD_SCALE,hdArtScale:HD_SCALE,native:NATIVE,originQuantizationWorldPx:.5,finalSampling:'bilinear after opaque ground/body and alpha-shadow compositing; no source image rescaling'},
   shadow:{blackReservedRGB:[0,0,0],opacity:SHADOW_ALPHA,renderOrder:'floor then exact-black cast-shadow masks, then y-sorted nonblack bodies/hero',softness:'hard native mask; smooth final display resample; no opaque black body pixels'},
   hero:{file:heroFile,sha256:sha(heroFile),frame:0,cell:[128,128],density:2,sourceBodyHeight:heroMax-heroMin+1,worldBodyHeight:(heroMax-heroMin+1)/2,screenBodyHeight:(heroMax-heroMin+1)*HD_SCALE,feet:[64,108]},
@@ -322,13 +327,13 @@ const report={task:'N50',role:'X1 independent actual-asset compositor; does not 
     'No runtime playtest, walk/collision test, NPC conversion or N50 art approval claimed.',
     'Bridge is a single canonical sprite: hero stands on the market apron. Front-rail traversal requires runtime occlusion logic or inspected masks.',
     'No smoke/lantern glow invented. Door/chimney/light positions are preserved as metadata for Claude; no game systems modified.',
-    'Only four assigned X1 files are published; optional fountain/market/home camera exports stay in ignored scratch until a final handoff requests them.',
+    'X1 publishes the compositor, fountain/main and market PNGs, JSON and MD. Other camera exports remain in scratch.',
   ]};
 const reportJson=args.output?output.replace(/\.png$/,'.json'):JSON_OUT;
 const reportMd=args.output?output.replace(/\.png$/,'.md'):MD_OUT;
 fs.mkdirSync(path.dirname(reportJson),{recursive:true});fs.writeFileSync(reportJson,JSON.stringify(report,null,2)+'\n');
 const rows=plan.assets.map(a=>`| ${a.file} | ${a.worldSize.join('×')} | ${available.has(a.key)?'พร้อมประกอบ':'ยังไม่ส่ง/ยังใช้ไม่ได้'} |`).join('\n');
-const md=`# N50 — ภาพเมืองจากชิ้นจริง (X1)\n\nสถานะ: **${complete?'มีชิ้นครบ รอตรวจภาพ':'ภาพตรวจบางส่วน '+available.size+'/55 — เมืองยังไม่ครบ'}** · มุมหลัก ${cameraName} · ไม่ใช่ภาพจับจากเกม\n\n![ภาพประกอบจาก canonical จริง](n50-village-assembled-gameview.png)\n\nภาพนี้อ่านเฉพาะ N50 ที่มี PNG และ SHA ตรง manifest, พื้น N49 ปัจจุบัน และ Warrior N47 ที่เจ้าของผ่าน ไม่มีตึกเก่า/ตึก placeholder และไม่เปิดภาพแนวคิด N48 เป็น raster input เพื่อคัดพิกเซล\n\n## สเกลและชั้นภาพ\n\n1920×1080 โลกสูง640px จึง world×1.6875 / HD×0.84375; ฮีโร่เซลล์128 เท้า64,108 ตัวสูง${heroMax-heroMin+1}native = ${(heroMax-heroMin+1)/2}world = ${(heroMax-heroMin+1)*HD_SCALE}screen px ขนาดตึกยึด plan ตารางเท่านั้น origin/front-base/footprint ใช้ค่าที่ผู้ผลิตตรวจจริง\n\nแยกพิกเซล #000000 ออกจาก body เป็นเงาดำ opacity0.2 วาดบนพื้นก่อนทุก body แล้วเรียง body/hero ตาม front-base โลก สีโปร่งใสถูกประกอบกับพื้นก่อนย่อแบบ bilinear จึงไม่แปะดำทึบและไม่สร้างขอบดำจาก RGB โปร่งใส ภาพสุดท้ายทึบ alpha255\n\n## การวางตามแบบ\n\nใช้ conceptWorldAnchor ของ plan ตาม pins01–24; หลายชิ้นใช้ pin23 จึงแยกเต็นท์/แผง/กองไฟในกลุ่มเดียวกัน กำแพงและของย่อยใช้ตำแหน่งซ้ำ/กลุ่มที่บันทึกใน JSON ทุก instance ขนาดจริงไม่ย่อให้ลงกรอบภาพ N48 เป็นแบบทิศและอารมณ์ที่ผ่านแล้ว แต่ภาพใกล้ประมาณเรขาคณิต จึงมีบาง landmark อยู่นอกกล้องจริงเมื่อยึดพิกัดตาราง ไม่เลื่อนตึกเงียบๆ เพื่อให้เหมือนภาพวาด\n\n## สร้างซ้ำ\n\n- \`node art/source/n50-assembled-preview.mjs\` เลือกมุมน้ำพุเมื่อชิ้นน้ำพุมาแล้ว; ระหว่างยังไม่มีใช้มุมเหนือเมื่อมีประตูและหอระฆัง มิฉะนั้นใช้บ้านแดง pin17\n- \`--camera=fountain\`, \`--camera=market\` หรือ \`--camera=homes\` รวม --camera=north และ --camera=south เลือกกล้องจริง โดยยังใช้ขนาดจอ/สเกลเดิม\n- \`--views=scratch\` สร้างภาพโซนอื่น1920×1080ที่ \`art/.scratch/n50-assembled/\` เพื่อให้หัวหน้าตรวจหรือประกอบท้ายแผ่นหลัก ภาพโซนที่ยังขาดชิ้นเป็น partial ตาม JSON เช่นกัน\n- \`--final\` จะ exit1 ถ้ายังขาดแม้1ไฟล์/anchor หรือมีไฟล์ผิดhash/grids ไม่แสดง PASS ครบ55\n- \`--output=art/.scratch/n50-assembled/custom.png\` ส่งภาพมุมที่เลือกไป scratch โดยไม่เขียนทับ PNG หลัก\n\n## ไฟล์ที่มีและที่รอ\n\n| canonical | ขนาดโลก | สถานะ |\n|---|---|---|\n${rows}\n\nพบ invalid ${invalid.length}, overlayรอanchor ${deferred.length}, มีไฟล์แต่ยังวางไม่ได้ ${unplaced.length} รายละเอียด/ตำแหน่งจริง/hash/front-base/footprint/depth order และภาพกล้องอยู่ใน [JSON](n50-assembled-view.json)\n\n${report.limitations.map(x=>'- '+x).join('\n')}\n\nX1 เขียนเฉพาะ compositor และ preview4ไฟล์นี้ ไม่แก้ art/incoming, main n50-village-kit.*, source ของผู้ผลิต, coord, registry, src, tools หรือ public/assets ผู้ผลิต n34 ทำ PNG ต่อ รองหัวหน้าจัดสถานะกลาง และ Claude ลงทะเบียน/นำเข้าเกม\n`;
+const md=`# N50 — ภาพเมืองจากชิ้นจริง (X1)\n\nสถานะ: **${complete?'มีชิ้นครบ รอตรวจภาพ':'ภาพตรวจบางส่วน '+available.size+'/55 — เมืองยังไม่ครบ'}** · มุมหลัก ${cameraName} · ไม่ใช่ภาพจับจากเกม\n\n![ภาพประกอบจาก canonical จริง](n50-village-assembled-gameview.png)\n\n![ตลาดและสะพานจากชิ้นจริง](n50-village-assembled-market.png)\n\nภาพนี้อ่านเฉพาะ N50 ที่มี PNG และ SHA ตรง manifest, พื้น N49 ปัจจุบัน และ Warrior N47 ที่เจ้าของผ่าน ไม่มีตึกเก่า/ตึก placeholder และไม่เปิดภาพแนวคิด N48 เป็น raster input เพื่อคัดพิกเซล\n\n## สเกลและชั้นภาพ\n\n1920×1080 โลกสูง640px จึง world×1.6875 / HD×0.84375; ฮีโร่เซลล์128 เท้า64,108 ตัวสูง${heroMax-heroMin+1}native = ${(heroMax-heroMin+1)/2}world = ${(heroMax-heroMin+1)*HD_SCALE}screen px ขนาดตึกยึด plan ตารางเท่านั้น origin/front-base/footprint ใช้ค่าที่ผู้ผลิตตรวจจริง\n\nแยกพิกเซล #000000 ออกจาก body เป็นเงาดำ opacity0.2 วาดบนพื้นก่อนทุก body แล้วเรียง body/hero ตาม front-base โลก สีโปร่งใสถูกประกอบกับพื้นก่อนย่อแบบ bilinear จึงไม่แปะดำทึบและไม่สร้างขอบดำจาก RGB โปร่งใส ภาพสุดท้ายทึบ alpha255\n\n## การวางตามแบบ\n\nใช้ conceptWorldAnchor ของ plan ตาม pins01–24; หลายชิ้นใช้ pin23 จึงแยกเต็นท์/แผง/กองไฟในกลุ่มเดียวกัน กำแพงและของย่อยใช้ตำแหน่งซ้ำ/กลุ่มที่บันทึกใน JSON ทุก instance ขนาดจริงไม่ย่อให้ลงกรอบภาพ N48 เป็นแบบทิศและอารมณ์ที่ผ่านแล้ว แต่ภาพใกล้ประมาณเรขาคณิต จึงมีบาง landmark อยู่นอกกล้องจริงเมื่อยึดพิกัดตาราง ไม่เลื่อนตึกเงียบๆ เพื่อให้เหมือนภาพวาด\n\n## สร้างซ้ำ\n\n- \`node art/source/n50-assembled-preview.mjs\` เลือกมุมน้ำพุเมื่อชิ้นน้ำพุมาแล้ว; ระหว่างยังไม่มีใช้มุมเหนือเมื่อมีประตูและหอระฆัง มิฉะนั้นใช้บ้านแดง pin17\n- \`--camera=fountain\`, \`--camera=market\` หรือ \`--camera=homes\` รวม --camera=north และ --camera=south เลือกกล้องจริง โดยยังใช้ขนาดจอ/สเกลเดิม\n- \`--views=scratch\` สร้างภาพโซนอื่น1920×1080ที่ \`art/.scratch/n50-assembled/\` เพื่อให้หัวหน้าตรวจหรือประกอบท้ายแผ่นหลัก ภาพโซนที่ยังขาดชิ้นเป็น partial ตาม JSON เช่นกัน\n- \`--final\` จะ exit1 ถ้ายังขาดแม้1ไฟล์/anchor หรือมีไฟล์ผิดhash/grids ไม่แสดง PASS ครบ55\n- \`--output=art/.scratch/n50-assembled/custom.png\` ส่งภาพมุมที่เลือกไป scratch โดยไม่เขียนทับ PNG หลัก\n\n## ไฟล์ที่มีและที่รอ\n\n| canonical | ขนาดโลก | สถานะ |\n|---|---|---|\n${rows}\n\nพบ invalid ${invalid.length}, overlayรอanchor ${deferred.length}, มีไฟล์แต่ยังวางไม่ได้ ${unplaced.length} รายละเอียด/ตำแหน่งจริง/hash/front-base/footprint/depth order และภาพกล้องอยู่ใน [JSON](n50-assembled-view.json)\n\n${report.limitations.map(x=>'- '+x).join('\n')}\n\nX1 เขียนเฉพาะ compositor และ preview5ไฟล์นี้ ไม่แก้ art/incoming, main n50-village-kit.*, source ของผู้ผลิต, coord, registry, src, tools หรือ public/assets ผู้ผลิต n34 ทำ PNG ต่อ รองหัวหน้าจัดสถานะกลาง และ Claude ลงทะเบียน/นำเข้าเกม\n`;
 fs.writeFileSync(reportMd,args.output?md.replace('](n50-village-assembled-gameview.png)',']('+path.basename(output)+')'):md);
 console.log(JSON.stringify({state:report.state,available:available.size,missing:missing.length,invalid,deferred,unplaced,camera:cameraName,output,visible:main.visibleUniqueAssets,sha256:main.sha256},null,2));
 if(Object.hasOwn(args,'final')&&!complete)process.exitCode=1;
