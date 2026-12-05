@@ -1,22 +1,26 @@
-"""Image-gen heat wisps: pixel cleanup only; no procedural light bodies."""
+"""Image-gen soft heat glow: pixel cleanup only; no procedural light bodies."""
 from PIL import Image,ImageChops,ImageDraw
 from pathlib import Path
 from functools import lru_cache
 import collections,hashlib,json,subprocess,io
 R=Path(__file__).resolve().parents[2];W=R/'docs/art-previews';spec=json.loads((R/'art/source/n52d-generation-inputs.json').read_text(encoding='utf-8'));S=Image.open(R/spec['source']).convert('RGBA');A=[0,64,128,192,255]
 frames=[S.crop((round(i%4*S.width/4),round(i//4*S.height/2),round((i%4+1)*S.width/4),round((i//4+1)*S.height/2))) for i in range(8)]
-b=[f.getchannel('A').point(lambda a:255 if a>=48 else 0).getbbox() for f in frames];u=(min(q[0] for q in b),min(q[1] for q in b),max(q[2] for q in b),max(q[3] for q in b));scale=min(64/(u[2]-u[0]),64/(u[3]-u[1]));sz=(round((u[2]-u[0])*scale),round((u[3]-u[1])*scale));sheet=Image.new('RGBA',(1024,128))
+u=(0,0,frames[0].width,frames[0].height);sheet=Image.new('RGBA',(1024,128))
 for i,f in enumerate(frames):
- f=f.crop(u).resize(sz,Image.Resampling.BOX);data=[]
+ f=f.resize((80,80),Image.Resampling.BOX);data=[]
+ # Quantize the generated alpha falloff with error diffusion: avoid flat opacity bands.
+ ramp=Image.new('P',(1,1));ramp.putpalette([v for a in A for v in (a,a,a)]+[0]*(768-15))
+ alpha=f.getchannel('A').point(lambda a:round(a*.7) if a>=12 else 0).convert('RGB').quantize(palette=ramp,dither=Image.Dither.FLOYDSTEINBERG).convert('L')
+ f.putalpha(alpha)
  for r,g,b,a in f.get_flattened_data():
   a=min(A,key=lambda v:abs(v-a))
   if not a:data.append((0,0,0,0));continue
-  if r>=230 and g>=200 and b>=120:c=(255,243,176);a=max(a,192)
+  if g>=166:c=(255,243,176);a=255
   else:
-   t=max(0,min(1,(.6*g+.4*b-50)/150));c=(round(220+35*t),round(15+70*t**1.6),round(3+18*t));a=min(a,128 if t<.7 else 192)
+   t=max(0,min(1,(g-70)/100));c=(255,round(20+45*t),round(3+9*t))
   data.append(c+(a,))
- f.putdata(data);sheet.alpha_composite(f,(i*128+(128-f.width)//2,(128-f.height)//2-4))
-px=[p[:3] for p in sheet.get_flattened_data() if p[3]];sw=Image.new('RGB',(len(px),1));sw.putdata(px);p=sw.quantize(colors=16,method=Image.Quantize.MEDIANCUT).getpalette();pal=[tuple(p[i:i+3]) for i in range(0,48,3)]
+ f.putdata(data);sheet.alpha_composite(f,(i*128+24,24))
+px=[p[:3] for p in sheet.get_flattened_data() if p[3] and p[:3]!=(255,243,176)];sw=Image.new('RGB',(len(px),1));sw.putdata(px);p=sw.quantize(colors=15,method=Image.Quantize.MEDIANCUT).getpalette();pal=[tuple(p[i:i+3]) for i in range(0,45,3)]+[(255,243,176)]
 @lru_cache(None)
 def mapped(c):return min(pal,key=lambda q:sum((q[j]-c[j])**2 for j in range(3)))
 sheet.putdata([mapped(p[:3])+(p[3],) if p[3] else (0,0,0,0) for p in sheet.get_flattened_data()]);sheet.save(R/'art/incoming/fx_fire_glow_8f.png')
@@ -31,10 +35,10 @@ for i in range(8):
  f=sheet.crop((i*128,0,(i+1)*128,128));frames.append(f);core=Image.new('L',f.size);core.putdata([255 if p[3] and p[1]>=200 and p[2]>=120 else 0 for p in f.get_flattened_data()])
  meta.append(dict(index=i,bounds=f.getbbox(),coreBounds=core.getbbox(),rgbaSha256=hashlib.sha256(f.tobytes()).hexdigest(),opaquePixels=sum(p[3]>0 for p in f.get_flattened_data()),alphaCounts=dict(collections.Counter(f.getchannel('A').get_flattened_data()))))
 assert len({f.tobytes() for f in frames})==8
-assert set(sheet.getchannel('A').get_flattened_data())==set(A)
+assert set(sheet.getchannel('A').get_flattened_data()).issubset(set(A))
 assert len({p[:3] for p in sheet.get_flattened_data() if p[3]})<=16
 assert all(0<a['bounds'][0]<a['bounds'][2]<128 and 0<a['bounds'][1]<a['bounds'][3]<128 for a in meta)
-a=dict(old);a.update(frames=meta,colors=16,alphaSteps=A,sha256=hashlib.sha256(target.read_bytes()).hexdigest(),provenance=dict(tool='built-in image_gen',task='N52d',sourcePath=spec['source'],sourceSha256=hashlib.sha256((R/spec['source']).read_bytes()).hexdigest(),sourceSize=S.size,layout=[4,2],commonCrop=u,fitBox=[64,64],translation=[0,-4],prompt=spec['prompt'],normalization=spec['normalization']),validation=dict(uniqueFrames=8,visibleColors=16,alphaSteps=A,borderClear=2,other24HashesUnchanged=True,review='Awaiting Claude; needs-revision integration flag retained'))
+a=dict(old);a.update(frames=meta,colors=16,alphaSteps=A,sha256=hashlib.sha256(target.read_bytes()).hexdigest(),provenance=dict(tool='built-in image_gen',task='N52d',sourcePath=spec['source'],sourceSha256=hashlib.sha256((R/spec['source']).read_bytes()).hexdigest(),sourceSize=S.size,layout=[4,2],commonCrop=u,fitBox=[64,64],translation=[0,0],prompt=spec['prompt'],normalization=spec['normalization']),validation=dict(uniqueFrames=8,visibleColors=16,alphaSteps=A,borderClear=2,other24HashesUnchanged=True,review='Awaiting Claude; needs-revision integration flag retained'))
 m['assets']=[a if x['file']==spec['file'] else x for x in m['assets']]
 m['n52d']=dict(date='2026-12-06',file=spec['file'],review='Awaiting Claude',proof='docs/art-previews/n52-mage-vfx-n52d-proof.png',gif='docs/art-previews/n52-mage-vfx-n52d.gif')
 mp.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

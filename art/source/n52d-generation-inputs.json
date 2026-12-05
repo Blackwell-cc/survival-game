@@ -14,13 +14,13 @@
   ],
   "translation": [
     0,
-    -4
+    0
   ],
   "kind": "light",
   "element": "fire",
   "peakFrame": 3,
   "source": "art/source/n52d-raw/heat-light-guide.png",
-  "prompt": "Use case: precise-object-edit. New corrected 8-frame HEAT-LIGHT glow for our OWN UP Class Online. Reference1 is the rejected red filled-disk sheet: REMOVE the filleddisk. Reference2 is our OWN approved icy aura: take ONLY its clear emptyspace/sparse translucentwisps quality, NOT itsring/circleform andNOTbluecolour. Make ORANGE HEATLIGHT around a smallhotcentre, no body/fireball/explosion/smoke. EXACT4equalcolumns x2equalrows squarecells, EIGHTframesrowmajor, TRUEALPHAtransparentbackground/gutters, no checkerboardpaint/blackorwhitematte/text/labels/grid. Finalnative128cells. Eachglow roughly64pxwide, smallwarmwhite-yellow#fff3b0 centre10pxwide, then 4-6 SHORTTAPERED CURLING RIBBONS OF ORANGEREDLIGHT emanatinglooselyfromcentre, separated by LARGE FULLY TRANSPARENT GAPS. About60-70% ofthe64pxfootprintisALPHA0: NO broadroundgradientdisk, no filledmistwash, no continuousouterring, no hardedge. Wispsfadefromhotorange nearcentre to deepredorangefainttips throughalpha192/128/64→0, RGBsaturated #ff4d12/#e8501e/#ffa63a. Centreisnotlarge; white-yellowonlysmall10pxcentre. Finepixel-art8-16shadingtones, organicsoftlightfalloffwithhardfinalpixels, NO blurfilter. Framespulse/flickercoherentlywithsamepivot:thinwispscurl/waver, shrink/reform, seamlessloop8distinctphases. Aim WARM ORANGELIGHT when ADD overGREENGRASS orDARKpurple, notbroadYELLOW/GREENdisk. No grey/beige/brown/peachfill. MustlooklikeheatILLUMINATION not solidorangepuddleorblob. Do not add stars, sparks, flamestructure, scenery, shadows, symbols orborroweddesign. Deliveroneimageall8matchingposes, fullyuncroppedwithgenerousblankmargins.",
+  "prompt": "Use case: game VFX production sprite-sheet. Original UP Class Online pixel-art WARM HEAT GLOW, exactly EIGHT animation frames in 4 columns by 2 rows of equal square cells, transparent canvas with real alpha and generous blank margins. This is illumination ONLY: a tiny round white-yellow #fff3b0 core, about10px wide at final128cell resolution, surrounded by a soft irregular orange glow fading to red-orange at the edges then fully alpha0. Entire glow about64px wide inside128cell. Mostly translucent64 and128 alpha;192 near centre,255 only tiny core. Light's gradient must be smooth in VISUAL ENERGY but made of fine crisp pixel steps and 8-16 warm hues. Show a SMALL BRIGHT CORE with a SUBTLE FAINT ORANGE AIR-HALO around it, not an opaque body. No spokes, no pinwheel, no three curved arms, no rays, no star, no spiral, no circle outline. No large flat opacity disk. The halo is loose/soft with gently irregular outer contour, soft low-alpha granularity that dissipates, not a defined ring. Use saturated orange #ffa63a near centre and #e8501e faint outer light; no beige/brown/grey/pink/green/blue. The white-yellow occupies only the10px core, not the halo. 8 coherent pulse phases (small→medium→large→medium→small) with subtly changing lopsided soft orange falloff, same fixed pivot and no movement. Must read like warm orange LIGHT on grass when added, not a yellow-green disk or a solid fireball. Render truly semi-transparent coloured light on actual TRANSPARENT background; no matte/painted checkerboard, no black square, no scenery, characters, text, numbers, grids, borders, ground/shadow. Deliver all8frames in one 4x2 sheet, evenly spaced. Light has no dark outline. This replaces a rejected filled-disk glow and a rejected sparse 3-arm pinwheel; make a softly fading heat aura instead.",
   "baselineRevision": "a264d5a",
   "baselineSha256": "198cca27a5370e6aba50ad93046ff4292e936f558fb43a929667f9c626370728",
   "discardedDrafts": [
@@ -31,8 +31,16 @@
     {
       "source": "exec-551dc801-3e27-4b4c-87c5-98b0d1406f3c.png",
       "reason": "Sparse false-matte residue and remaining filled glow; not selected"
+    },
+    {
+      "source": "exec-37792db6-3b6e-4297-bdfb-8339c9035c7d.png",
+      "reason": "Head draft feedback: sparse curved spokes read as pinwheel rather than soft heat light; not final"
     }
   ],
-  "normalization": "Only generated wisp shapes. Common crop, BOX native resample; warm fire colour grading, noncore alpha capped128/192, alpha snapped0/64/128/192/255, shared16RGB palette, fixed centre translation. No scripted glow/fire body geometry.",
-  "reviewStatus": "Revised; awaiting Claude review. Preserve needs-revision integration flag until Claude checks."
+  "normalization": "Generated soft heat falloff; fixed equal-cell BOX resample80px; warm fire RGB grading, shared15RGB plus preserved #fff3b0 core, generated alpha scaled0.7 and error-diffused to0/64/128/192/255 (core255). No procedural masks or light-body geometry.",
+  "reviewStatus": "Revised; awaiting Claude review. Preserve needs-revision integration flag until Claude checks.",
+  "nativeResample": [
+    80,
+    80
+  ]
 }
