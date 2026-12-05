@@ -1,0 +1,127 @@
+{
+  "task": "N54 A5",
+  "selection": "owner-selected two designs relayed by Head",
+  "phase": "static separation proof; animation and effects in progress",
+  "runtimeCapture": false,
+  "classes": {
+    "warrior": {
+      "raw": "art/source/n54/legend-heroes/raw/warrior-selected.png",
+      "rawSha256": "77b618c1d61bb4fb36975afc902767d49c83126af939b1e5573ba1d92c5bd5eb",
+      "rawSize": [
+        1312,
+        1199
+      ],
+      "calibration": {
+        "rawBodyTop": 27,
+        "rawFootPixelRow": 1100,
+        "rawGroundCentreX": 849
+      },
+      "reductionScale": 0.13966480446927373,
+      "footRoundingAdjustment": 1,
+      "nativeCell": [
+        256,
+        256
+      ],
+      "groundOrigin": [
+        128,
+        169
+      ],
+      "bodyHeight": 150,
+      "bodyScreenFHD": 126.5625,
+      "drawScale": 0.5,
+      "status": "selected wardrobe static source; 256-square cover proposal, NOT final animation rig",
+      "path": "art/source/n54/legend-heroes/warrior-static-cover.png",
+      "sha256": "9212dcc99590e469738d915be2c1c4f113c431e19617d7a6a26e752a629fea87",
+      "visibleBounds": [
+        17,
+        20,
+        175,
+        169
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "opaqueColours": 64
+    },
+    "mage": {
+      "raw": "art/source/n54/legend-heroes/raw/mage-selected.png",
+      "rawSha256": "4580d4f76f89eca6d16bbeb4b7bd3f73afdfb623ad9bc0d30a8872042bef9110",
+      "rawSize": [
+        1230,
+        1278
+      ],
+      "calibration": {
+        "rawBodyTop": 70,
+        "rawFootPixelRow": 1209,
+        "rawGroundCentreX": 588
+      },
+      "reductionScale": 0.13157894736842105,
+      "footRoundingAdjustment": 0,
+      "nativeCell": [
+        256,
+        256
+      ],
+      "groundOrigin": [
+        128,
+        169
+      ],
+      "bodyHeight": 150,
+      "bodyScreenFHD": 126.5625,
+      "drawScale": 0.5,
+      "status": "selected wardrobe static source; 256-square cover proposal, NOT final animation rig",
+      "path": "art/source/n54/legend-heroes/mage-static-cover.png",
+      "sha256": "95c601bd679e789ba9d5024e900e1510f6ef7a06791f525106e41696bb013a98",
+      "visibleBounds": [
+        76,
+        16,
+        200,
+        169
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "opaqueColours": 63
+    }
+  },
+  "floorProofs": {
+    "dark": {
+      "source": "art/incoming/tile_town_cobble_c.png",
+      "sha256": "6d679f60dab6afe7fe9ea90461f851ca348913457cd83315bb3402c2c9c40643",
+      "brightness": 0.36,
+      "note": "floor readability proof; not N54 arena art"
+    },
+    "grass": {
+      "source": "art/incoming/tile_town_grass_a.png",
+      "sha256": "4f091fe8dcceacbc38db0415e2e9cc7ac7c25b56e4f565b287dc934028b08e5b",
+      "brightness": 1,
+      "note": "floor readability proof; not N54 arena art"
+    }
+  },
+  "bodySizeProof": {
+    "native": 150,
+    "drawScale": 0.5,
+    "cameraScale": 1.6875,
+    "screen": 126.5625
+  },
+  "knownLimits": [
+    "Static only; no final frame rig yet.",
+    "256-square staging avoids clipping greatsword; proposed cover origin128,169 needs runtime manifest support.",
+    "Effects/book are planned separate layers, not present in this first body-only proof."
+  ],
+  "outputs": [
+    {
+      "file": "n54-legend-hero.png",
+      "sha256": "5cd524baef81a7b1ecc01aeac104dc1aa16f8580758fd57e10d8010dce71e758"
+    },
+    {
+      "file": "n54-legend-hero-body-detail.png",
+      "sha256": "a3e5fb213a489c302e9d383ffb9e313ff7544a47a080cf080e3f411d6ee4565f"
+    },
+    {
+      "file": "n54-legend-hero-phone.png",
+      "sha256": "7375119199ae75fd6f68aebe1b23a8ba239ab8d053a943ca4991e38c48ec04f7"
+    }
+  ]
+}
