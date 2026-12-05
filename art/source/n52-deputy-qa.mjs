@@ -18,8 +18,9 @@ const specs = [
   ['fx_fireball_max_4f.png',128,4],['fx_fireball_max_explode_10f.png',256,10],
   ['fx_fire_ground_4f.png',128,4],['fx_fire_scorch.png',128,128,4]
 ];
-const results=[], inputRoot=process.argv[2]||'.';
-for(const [name,a,b,scale] of specs){
+const results=[], inputRoot=process.argv.slice(2).find(a=>!a.startsWith('--'))||'.';
+const selectedSpecs=process.argv.includes('--frost')?specs.slice(0,22):specs;
+for(const [name,a,b,scale] of selectedSpecs){
   const file=`${inputRoot}/art/incoming/${name}`;
   if(!fs.existsSync(file)){results.push({file,status:'missing'});continue;}
   const p=read(file),sheet=scale===undefined,frames=sheet?b:1,w=sheet?a*b:a*scale,h=sheet?a:b*scale;
@@ -48,3 +49,4 @@ for(const [name,a,b,scale] of specs){
 fs.mkdirSync('art/.scratch/deputy-n52',{recursive:true});
 fs.writeFileSync('art/.scratch/deputy-n52/review.json',JSON.stringify({results},null,2)+'\n');
 console.log(JSON.stringify({passed:results.filter(r=>r.status==='pass').length,missing:results.filter(r=>r.status==='missing').map(r=>r.file)}));
+assert(results.every(r=>r.status==='pass'),'N52 files are missing from the requested scope.');
