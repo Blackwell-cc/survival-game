@@ -1,6 +1,6 @@
 {
   "task": "N50",
-  "created": 24,
+  "created": 29,
   "plannedCount": 55,
   "countNote": "Queue says approximately56; exact current prompt55B has55 named PNG. No unrequested extra asset added. Root confirmed55.",
   "sourcePlan": "art/source/n50-plan.json",
@@ -78,7 +78,7 @@
         }
       },
       "path": "art/incoming/prop_town_house_red.png",
-      "status": "root checked/published before G3last5; canonical SHA frozen",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "73aca3a3899fd96c999c45c636b8c2af3686eacabdd9de5794db1f490cd0c6e5",
       "colors": 44,
       "palette": [
@@ -247,6 +247,450 @@
       "pipelineArgs": []
     },
     {
+      "key": "house_blue",
+      "file": "prop_town_house_blue.png",
+      "worldSize": [
+        150,
+        160
+      ],
+      "grid": [
+        300,
+        320
+      ],
+      "scale": 3,
+      "colorLimit": 48,
+      "pin": 18,
+      "group": "river-homes",
+      "description": "Same cottage family with blue slate roof and different door/windows.",
+      "conceptWorldAnchor": [
+        1690,
+        1360
+      ],
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          150,
+          318
+        ],
+        "frontBaseRow": 318,
+        "doorCentre": [
+          184,
+          262
+        ],
+        "doorBase": [
+          184,
+          305
+        ],
+        "chimneyTop": [
+          208,
+          29
+        ],
+        "lanterns": [
+          [
+            140,
+            237
+          ]
+        ],
+        "windowLights": [
+          [
+            125,
+            147
+          ],
+          [
+            84,
+            251
+          ]
+        ],
+        "blockingFootprint": {
+          "x": 31,
+          "y": 277,
+          "width": 231,
+          "depth": 42,
+          "bottom": 319
+        }
+      },
+      "path": "art/incoming/prop_town_house_blue.png",
+      "status": "created; root batch review",
+      "sha256": "e6eff0e66255fb6bbb743f8edee9550a69b2b8333f689b1c59dc740ecb7df952",
+      "colors": 42,
+      "palette": [
+        "#572a29",
+        "#ad7839",
+        "#c4934a",
+        "#d7aa60",
+        "#b7a38d",
+        "#916334",
+        "#dcba92",
+        "#fae69c",
+        "#f5cb54",
+        "#e8cda8",
+        "#f2ddbd",
+        "#744325",
+        "#75502f",
+        "#817166",
+        "#9c8b7a",
+        "#625650",
+        "#f0ac60",
+        "#553b29",
+        "#4c4447",
+        "#f5edc9",
+        "#263346",
+        "#34465f",
+        "#465b7b",
+        "#9bb0c7",
+        "#7792b0",
+        "#5b7394",
+        "#392925",
+        "#cbb69f",
+        "#e7a52d",
+        "#b87121",
+        "#9b3f2a",
+        "#deccb4",
+        "#f3d4cc",
+        "#7d3328",
+        "#bb527c",
+        "#dd7599",
+        "#ef9daf",
+        "#71853c",
+        "#536733",
+        "#91a451",
+        "#384c32",
+        "#000000"
+      ],
+      "guide": "art/source/n50-g4-guides/house_blue-guide.png",
+      "guideSHA256": "26cb635eb62ad7a341dc9d7a069e1f2075e7e7088667decd4f51efa5239fe44b",
+      "prompt": "Use-case: stylized-concept. Create a BRAND NEW original detached raster PIXEL ART game asset for UP Class Online. Our approved N48 village images and finished N50 red cottage visible in context are ONLY identity/material/style references; NEVER crop, paste, trace or reuse their pixels, never reproduce the scene. Fresh new object raster.\nGenuine transparent background with real alpha, NOT a checkerboard painted into the image. Game camera top-down THREE-QUARTER FRONT, visible roof/deck top planes, slight right side, front base generally horizontal. Warm sunrise light from UPPER LEFT. Crisp detailed small pixel-looking volumes, thin local-dark-hue outlines, four or five clean shading steps per material, restrained coherent palette matching N50 red cottage: cream plaster, warm dark honey-brown timber, warm grey-beige masonry, golden lantern light. No blurry paint, no white sticker outline.\nEntire requested object intact in frame. No arbitrary isometric diamond floor slab. No scene, ground plane, grass, paving, water backdrop, neighbours, people, animals, text, letters, numbers, logos or real religious symbols. Transparent holes stay transparent. Leave clear canvas space RIGHT for a short cast floor shadow down-right; shadow is optional raw guide structure for the producer to finalize. Any pure black #000000 belongs ONLY to the FLOOR SHADOW, never body outlines/doors/windows/crevices: use very dark local brown/blue/grey instead. Front foundation base near bottom centre. Preserve the table aspect ratio in the full canvas; a raw guide may be higher resolution and richer in colour for native sampling, but final producer grid/palette stated below is authoritative.\nSPECIFIC ASSET house_blue — pin18. A compact TWO-STOREY COTTAGE, ground floor plus inhabited attic, same family/proportions/material richness as the approved red cottage, NOT a mansion. World150x160; final native grid300x320; final stored scale3; at most48 colours in final. Full canvas aspect15:16. Cottage body approximately270x310 native px; native base row318, x150. Blue slate gabled roof with individual crisp blue-grey tiles, warm cream plaster and dark timber framing, grey-beige stone foundation, one stone chimney. Distinguish architecture from red house: lower wooden rounded-top door on RIGHT with a small diamond upper inset and stone surround; lower-left PAIRED slender warm windows beneath one flower box of pink/cream flowers; centred attic window has two narrow arched panes and no shutters. One modest lit brass lantern beside the door. No exterior loose props beyond the required attached flowerbox. Whole chimney/roof/base visible, small margins above/left, about20 native px room right for short floor shadow. Straight horizontal front foundation base, only slight right wall visible.",
+      "bodyBounds": [
+        9,
+        24,
+        283,
+        318
+      ],
+      "shadowMaskBounds": [
+        235,
+        281,
+        283,
+        317
+      ],
+      "visibleShadowBounds": [
+        235,
+        281,
+        283,
+        317
+      ],
+      "visibleBlackShadowPixels": 751,
+      "bodyBlackPixels": 0,
+      "finishing": {
+        "key": "house_blue",
+        "source": "art/source/n50-g4-guides/house_blue-guide.png",
+        "sourceSize": [
+          1214,
+          1295
+        ],
+        "sourceCrop": [
+          43,
+          34,
+          1145,
+          1216
+        ],
+        "sourceCleanup": {
+          "alphaCutoff": 200,
+          "sourceDimensions": [
+            1214,
+            1295
+          ],
+          "keptPixels": 927992,
+          "floorPixels": 12345,
+          "minimumComponentPixels": 92,
+          "transparentOpenings": "preserved; never flood-fill alpha holes",
+          "floorRule": [
+            0.78,
+            0.82,
+            27
+          ]
+        },
+        "grid": [
+          300,
+          320
+        ],
+        "scale": 3,
+        "colorLimit": 48,
+        "bodyBounds": [
+          9,
+          24,
+          283,
+          318
+        ],
+        "visibleShadowBounds": [
+          235,
+          281,
+          283,
+          317
+        ],
+        "frontBase": 318,
+        "fit": {
+          "crop": [
+            43,
+            34,
+            1145,
+            1216
+          ],
+          "factor": 0.24932003626473254,
+          "offset": [
+            9,
+            24
+          ],
+          "sampleSize": [
+            275,
+            295
+          ],
+          "uniform": true
+        },
+        "method": "Accepted exact native candidate after own visual/shape/palette/black/anchor review; no regenerated or cropped concept pixels; exact integer expansion",
+        "provenance": {
+          "generation": "art/source/n50-g4-generation.json",
+          "nativeCandidate": "art/source/n50-g4-pixels/prop_town_house_blue.png",
+          "nativeSHA256": "f736f72d1eeacf77f32e19d4cd69e995bc7fed8b9dbacaa346bdc254da290102",
+          "guideSHA256": "26cb635eb62ad7a341dc9d7a069e1f2075e7e7088667decd4f51efa5239fe44b",
+          "finisher": "art/source/n50-g4-finish.mjs",
+          "finisherSHA256": "032e215867ed11c5b259c31c36086238f856910495172d142432551c8bdb5a5e"
+        },
+        "sha256": "e6eff0e66255fb6bbb743f8edee9550a69b2b8333f689b1c59dc740ecb7df952"
+      },
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": []
+    },
+    {
+      "key": "house_green",
+      "file": "prop_town_house_green.png",
+      "worldSize": [
+        130,
+        140
+      ],
+      "grid": [
+        260,
+        280
+      ],
+      "scale": 3,
+      "colorLimit": 48,
+      "pin": 19,
+      "group": "river-homes",
+      "description": "Smaller green roof cottage, side laundry line.",
+      "conceptWorldAnchor": [
+        1850,
+        1380
+      ],
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          130,
+          278
+        ],
+        "frontBaseRow": 278,
+        "doorCentre": [
+          70,
+          237
+        ],
+        "doorBase": [
+          70,
+          268
+        ],
+        "chimneyTop": [
+          145,
+          91
+        ],
+        "lanterns": [
+          [
+            40,
+            211
+          ]
+        ],
+        "windowLights": [
+          [
+            92,
+            162
+          ],
+          [
+            126,
+            228
+          ]
+        ],
+        "laundryLine": [
+          [
+            173,
+            215
+          ],
+          [
+            242,
+            207
+          ]
+        ],
+        "blockingFootprint": {
+          "x": 20,
+          "y": 247,
+          "width": 163,
+          "depth": 32,
+          "bottom": 279
+        },
+        "additionalBlockers": [
+          {
+            "part": "laundry pole only; cloth is not a wall",
+            "x": 235,
+            "y": 260,
+            "width": 9,
+            "depth": 11
+          }
+        ]
+      },
+      "path": "art/incoming/prop_town_house_green.png",
+      "status": "created; root batch review",
+      "sha256": "75ed633b13cb80eec538b4a56e0fbfeaf869ec79d952e98e5575e5f1b959d6ed",
+      "colors": 39,
+      "palette": [
+        "#572a29",
+        "#384c32",
+        "#536733",
+        "#8f9d36",
+        "#71853c",
+        "#b6ba5a",
+        "#91a451",
+        "#392925",
+        "#c8c878",
+        "#f5cb54",
+        "#625650",
+        "#9c8b7a",
+        "#d7aa60",
+        "#dcba92",
+        "#e8cda8",
+        "#b7a38d",
+        "#916334",
+        "#817166",
+        "#553b29",
+        "#4c4447",
+        "#75502f",
+        "#c4934a",
+        "#f2ddbd",
+        "#ad7839",
+        "#7d3328",
+        "#744325",
+        "#9b3f2a",
+        "#b87121",
+        "#e7a52d",
+        "#fae69c",
+        "#f0ac60",
+        "#cbb69f",
+        "#f5edc9",
+        "#bb527c",
+        "#dd7599",
+        "#ef9daf",
+        "#deccb4",
+        "#f3d4cc",
+        "#000000"
+      ],
+      "guide": "art/source/n50-g4-guides/house_green-guide.png",
+      "guideSHA256": "3bc114d1ca6f7048a18bb865fbb77c8120197cfe965d78f872ca02279bb8516c",
+      "prompt": "Use-case: stylized-concept. Create a BRAND NEW original detached raster PIXEL ART game asset for UP Class Online. Our approved N48 village images and finished N50 red cottage visible in context are ONLY identity/material/style references; NEVER crop, paste, trace or reuse their pixels, never reproduce the scene. Fresh new object raster.\nGenuine transparent background with real alpha, NOT a checkerboard painted into the image. Game camera top-down THREE-QUARTER FRONT, visible roof/deck top planes, slight right side, front base generally horizontal. Warm sunrise light from UPPER LEFT. Crisp detailed small pixel-looking volumes, thin local-dark-hue outlines, four or five clean shading steps per material, restrained coherent palette matching N50 red cottage: cream plaster, warm dark honey-brown timber, warm grey-beige masonry, golden lantern light. No blurry paint, no white sticker outline.\nEntire requested object intact in frame. No arbitrary isometric diamond floor slab. No scene, ground plane, grass, paving, water backdrop, neighbours, people, animals, text, letters, numbers, logos or real religious symbols. Transparent holes stay transparent. Leave clear canvas space RIGHT for a short cast floor shadow down-right; shadow is optional raw guide structure for the producer to finalize. Any pure black #000000 belongs ONLY to the FLOOR SHADOW, never body outlines/doors/windows/crevices: use very dark local brown/blue/grey instead. Front foundation base near bottom centre. Preserve the table aspect ratio in the full canvas; a raw guide may be higher resolution and richer in colour for native sampling, but final producer grid/palette stated below is authoritative.\nSPECIFIC ASSET house_green — pin19. ONE compact smaller home cottage of the approved N50 family, with low ground floor and a modest inhabited attic. World130x140; final native grid260x280; final stored scale3; final palette48 colours max. Full canvas aspect13:14. Roof is rich moss/leaf GREEN tiled gable, NOT blue or red. Cream plaster, warm dark timber framing, warm grey-beige stone foundation, tiny stone chimney. A simple wooden arched door and one warmly lit ground window with attached small flowerbox, one tiny attic opening. IMPORTANT an attached SIDE LAUNDRY LINE: rope tied from right side timber to a small freestanding wooden pole, holding three modest cream/lavender/soft pink cloths without symbols, all within this one sprite; laundry/pole must not be cropped or overlap the house door. Keep line as a compact integrated extension, not a fence. Entire house and laundry fit native approx240x270px, native front foundation base row278 bottomcentre x130. Room for short floor shadow on right. No lawn, ground slab, other houses, garden bed, people, loose market props, writing or logos. Same top-down three-quarter front camera, only slight right wall visible, horizontal front foundation base. Crisp fine pixel roof tiles, wood grain and stone joints, local dark outlines.",
+      "bodyBounds": [
+        8,
+        69,
+        245,
+        278
+      ],
+      "shadowMaskBounds": [
+        168,
+        252,
+        252,
+        276
+      ],
+      "visibleShadowBounds": [
+        168,
+        252,
+        252,
+        276
+      ],
+      "visibleBlackShadowPixels": 689,
+      "bodyBlackPixels": 0,
+      "finishing": {
+        "key": "house_green",
+        "source": "art/source/n50-g4-guides/house_green-guide.png",
+        "sourceSize": [
+          1208,
+          1302
+        ],
+        "sourceCrop": [
+          24,
+          149,
+          1139,
+          1132
+        ],
+        "sourceCleanup": {
+          "alphaCutoff": 200,
+          "sourceDimensions": [
+            1208,
+            1302
+          ],
+          "keptPixels": 661753,
+          "floorPixels": 15410,
+          "minimumComponentPixels": 66,
+          "transparentOpenings": "preserved; never flood-fill alpha holes",
+          "floorRule": [
+            0.64,
+            0.77,
+            28
+          ]
+        },
+        "grid": [
+          260,
+          280
+        ],
+        "scale": 3,
+        "colorLimit": 48,
+        "bodyBounds": [
+          8,
+          69,
+          245,
+          278
+        ],
+        "visibleShadowBounds": [
+          168,
+          252,
+          252,
+          276
+        ],
+        "frontBase": 278,
+        "fit": {
+          "crop": [
+            24,
+            149,
+            1139,
+            1132
+          ],
+          "factor": 0.2132616487455197,
+          "offset": [
+            8,
+            69
+          ],
+          "sampleSize": [
+            238,
+            210
+          ],
+          "uniform": true
+        },
+        "method": "Accepted exact native candidate after own visual/shape/palette/black/anchor review; no regenerated or cropped concept pixels; exact integer expansion",
+        "provenance": {
+          "generation": "art/source/n50-g4-generation.json",
+          "nativeCandidate": "art/source/n50-g4-pixels/prop_town_house_green.png",
+          "nativeSHA256": "5f36420cf608ca4549d615d5f3f3d7aa022bd14756edb98ba8c54da30b57f35d",
+          "guideSHA256": "3bc114d1ca6f7048a18bb865fbb77c8120197cfe965d78f872ca02279bb8516c",
+          "finisher": "art/source/n50-g4-finish.mjs",
+          "finisherSHA256": "032e215867ed11c5b259c31c36086238f856910495172d142432551c8bdb5a5e"
+        },
+        "sha256": "75ed633b13cb80eec538b4a56e0fbfeaf869ec79d952e98e5575e5f1b959d6ed"
+      },
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": []
+    },
+    {
       "key": "inn",
       "file": "prop_town_inn.png",
       "worldSize": [
@@ -380,7 +824,7 @@
         ]
       },
       "path": "art/incoming/prop_town_inn.png",
-      "status": "root checked/published before G3last5; canonical SHA frozen",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "8973959bb8dd4d2d4d3a154babeed8efad096ab630567223bf6eee1c121b775b",
       "colors": 45,
       "palette": [
@@ -619,7 +1063,7 @@
         ]
       },
       "path": "art/incoming/prop_town_potion_shop.png",
-      "status": "root checked/published before G3last5; canonical SHA frozen",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "9673c8e8525866de8631a5d20d80e3dbe0430106373497ea59cfdb9eadbd6767",
       "colors": 48,
       "palette": [
@@ -869,7 +1313,7 @@
         ]
       },
       "path": "art/incoming/prop_town_smithy.png",
-      "status": "root checked/published before G3last5; canonical SHA frozen",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "2921e6174d696ac62a2cc695eaefaae03c51691bcb62f47ad614568c718d2b9e",
       "colors": 45,
       "palette": [
@@ -1164,7 +1608,7 @@
         ]
       },
       "path": "art/incoming/prop_town_class_hall.png",
-      "status": "root checked/published before G3last5; canonical SHA frozen",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "2b0813778b71bbd2be3e29d0ca9c39207a271e2d2c9d4e7d0a7186a4656e0036",
       "colors": 45,
       "palette": [
@@ -1401,7 +1845,7 @@
         ]
       },
       "path": "art/incoming/prop_town_guild_house.png",
-      "status": "root checked/published before G3last5; canonical SHA frozen",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "44540890b44abce042626053b6dd404e61e3c39880d1ae6be631c41447264edb",
       "colors": 44,
       "palette": [
@@ -1619,7 +2063,7 @@
         }
       },
       "path": "art/incoming/prop_town_bell_tower.png",
-      "status": "root checked/published before G3last5; canonical SHA frozen",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "2fbd0e0187f690a190d2ba5fb89e787a9cd9bbbf1eb1e725cd44c7ab7bbf8205",
       "colors": 41,
       "palette": [
@@ -1848,7 +2292,7 @@
       },
       "requiredPassageWidth": 208,
       "path": "art/incoming/prop_town_gate_north.png",
-      "status": "root checked/published before G3last5; canonical SHA frozen",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "99be4a29c6847f23ea5734ccc2e1cf600112f9bb87d624cc5eb20986161e2971",
       "colors": 37,
       "palette": [
@@ -2092,7 +2536,7 @@
       },
       "requiredPassageWidth": 208,
       "path": "art/incoming/prop_town_gate_south.png",
-      "status": "root checked/published before G3last5; canonical SHA frozen",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "dd7a6d0e547ebdcf70299beabb2cf3b9e1f8af9de6ca843a13eea726865a418f",
       "colors": 36,
       "palette": [
@@ -2281,7 +2725,7 @@
       },
       "wrap": "LR",
       "path": "art/incoming/prop_town_wall_h.png",
-      "status": "root checked/published before G3last5; canonical SHA frozen",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "eddcce702bf18dc70ef84a095b511863391c13abbc7738dc4941376f10c0da2c",
       "colors": 17,
       "palette": [
@@ -2431,7 +2875,7 @@
       },
       "wrap": "TB",
       "path": "art/incoming/prop_town_wall_v.png",
-      "status": "root checked/published before G3last5; canonical SHA frozen",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "adae9c9c46049266dc6c1b94de4bf009eb8e50b4d0aa8476415952022cce00ad",
       "colors": 17,
       "palette": [
@@ -2575,7 +3019,7 @@
         }
       },
       "path": "art/incoming/prop_town_wall_corner.png",
-      "status": "root checked/published before G3last5; canonical SHA frozen",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "d47906050eb30e9af41d3595370fc6a21443c01857aa7a584302832c9a8e7b31",
       "colors": 37,
       "palette": [
@@ -2771,7 +3215,7 @@
       },
       "wrap": "LR",
       "path": "art/incoming/prop_town_wall_water.png",
-      "status": "root checked/published before G3last5; canonical SHA frozen",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "bb83f80be1f14455195f9a59c7dc6629e47452b88abfb5290c4a53a923a68edb",
       "colors": 17,
       "palette": [
@@ -2966,7 +3410,7 @@
         ]
       },
       "path": "art/incoming/prop_town_wardrobe_tent.png",
-      "status": "root checked/published before G3last5; canonical SHA frozen",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "469f4074cb1261fd7a9b1b31a1ab8bb7d2b9155c377fa1dc8edef993f0abc255",
       "colors": 37,
       "palette": [
@@ -3177,7 +3621,7 @@
         ]
       },
       "path": "art/incoming/prop_town_stall_red.png",
-      "status": "created; root batch review",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "fe439f85c426787cb9b07eb8c4c9103a7c93cedc11dacd5f3b65f6ac4c989ba2",
       "colors": 42,
       "palette": [
@@ -3383,7 +3827,7 @@
         ]
       },
       "path": "art/incoming/prop_town_stall_blue.png",
-      "status": "created; root batch review",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "9992df9cad9f003ef500c6eb4651b970d9e82d06a3b042a6864d8c54a730baab",
       "colors": 42,
       "palette": [
@@ -3589,7 +4033,7 @@
         ]
       },
       "path": "art/incoming/prop_town_stall_green.png",
-      "status": "created; root batch review",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "652f28c276091264cdd720a260f79e68bc18042fd15ea6c1b3731f1a0692411f",
       "colors": 42,
       "palette": [
@@ -3795,7 +4239,7 @@
         ]
       },
       "path": "art/incoming/prop_town_quest_board.png",
-      "status": "created; root batch review",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "7d887164edff5529362a8c66e730872a4e61b6c45f1a01d88ccab572ba563508",
       "colors": 23,
       "palette": [
@@ -3982,7 +4426,7 @@
         ]
       },
       "path": "art/incoming/prop_town_market_board.png",
-      "status": "created; root batch review",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "2a386f6bef4dc60f4fa70eb0ad290552abb977789e37cc7cbfc3bc7e76a6f6ee",
       "colors": 23,
       "palette": [
@@ -4223,7 +4667,7 @@
         }
       },
       "path": "art/incoming/prop_town_fountain.png",
-      "status": "root checked/published before G3last5; canonical SHA frozen",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "5368debbf6162b06124690e33e17507e984edc65e51130c30d1a38b487cf76a9",
       "colors": 43,
       "palette": [
@@ -4428,7 +4872,7 @@
       },
       "effectRole": "airborne-water-overlay-no-ground-shadow",
       "path": "art/incoming/prop_town_fountain_water_3f.png",
-      "status": "root checked/published before G3last5; canonical SHA frozen",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "5094e9cf1fe3a394fefc53642b2e22b1a3281bc52666778dd78cab864b5110c1",
       "colors": 13,
       "palette": [
@@ -4585,6 +5029,753 @@
       "pipelineArgs": []
     },
     {
+      "key": "bridge",
+      "file": "prop_town_bridge.png",
+      "worldSize": [
+        180,
+        110
+      ],
+      "grid": [
+        360,
+        220
+      ],
+      "scale": 3,
+      "colorLimit": 48,
+      "pin": 13,
+      "group": "river-homes",
+      "description": "Arched wooden river bridge, two railings and end-post lanterns.",
+      "conceptWorldAnchor": [
+        1980,
+        1050
+      ],
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          180,
+          218
+        ],
+        "frontBaseRow": 218,
+        "lanterns": [
+          [
+            72,
+            78
+          ],
+          [
+            277,
+            78
+          ],
+          [
+            46,
+            130
+          ],
+          [
+            305,
+            130
+          ]
+        ],
+        "walkableDeck": [
+          [
+            24,
+            191
+          ],
+          [
+            70,
+            129
+          ],
+          [
+            122,
+            117
+          ],
+          [
+            173,
+            114
+          ],
+          [
+            225,
+            117
+          ],
+          [
+            277,
+            129
+          ],
+          [
+            326,
+            191
+          ],
+          [
+            326,
+            198
+          ],
+          [
+            277,
+            149
+          ],
+          [
+            225,
+            135
+          ],
+          [
+            173,
+            132
+          ],
+          [
+            122,
+            135
+          ],
+          [
+            70,
+            149
+          ],
+          [
+            24,
+            198
+          ]
+        ],
+        "railCollisions": [
+          {
+            "shape": "polyline",
+            "points": [
+              [
+                72,
+                109
+              ],
+              [
+                122,
+                98
+              ],
+              [
+                173,
+                93
+              ],
+              [
+                225,
+                98
+              ],
+              [
+                277,
+                109
+              ]
+            ],
+            "radius": 3,
+            "blocksMovement": true
+          },
+          {
+            "shape": "polyline",
+            "points": [
+              [
+                46,
+                179
+              ],
+              [
+                98,
+                157
+              ],
+              [
+                173,
+                151
+              ],
+              [
+                249,
+                157
+              ],
+              [
+                305,
+                179
+              ]
+            ],
+            "radius": 3,
+            "blocksMovement": true
+          }
+        ],
+        "deckEntryPoints": [
+          [
+            24,
+            194
+          ],
+          [
+            324,
+            194
+          ]
+        ],
+        "blockingFootprint": null,
+        "blockingFootprintNote": "No filled bridge-body rectangle. Use the two rail collision polygons only; walkableDeck stays open."
+      },
+      "path": "art/incoming/prop_town_bridge.png",
+      "status": "created; root batch review",
+      "sha256": "90db0e915beec59c690147fdd7ef48648223755bcef57fbe806f769b02afe0b8",
+      "colors": 23,
+      "palette": [
+        "#572a29",
+        "#392925",
+        "#fae69c",
+        "#f5cb54",
+        "#b87121",
+        "#e7a52d",
+        "#916334",
+        "#f0ac60",
+        "#9b3f2a",
+        "#c4934a",
+        "#7d3328",
+        "#744325",
+        "#75502f",
+        "#553b29",
+        "#dcba92",
+        "#f5edc9",
+        "#e8cda8",
+        "#ad7839",
+        "#d7aa60",
+        "#817166",
+        "#b7a38d",
+        "#9c8b7a",
+        "#000000"
+      ],
+      "guide": "art/source/n50-g4-guides/bridge-guide.png",
+      "guideSHA256": "47e84caea792f3baaa2fd62e531a819003572ea2abba00df76763940437c3cc5",
+      "prompt": "Use-case: stylized-concept. Create a BRAND NEW original detached raster PIXEL ART game asset for UP Class Online. Our approved N48 village images and finished N50 red cottage visible in context are ONLY identity/material/style references; NEVER crop, paste, trace or reuse their pixels, never reproduce the scene. Fresh new object raster.\nGenuine transparent background with real alpha, NOT a checkerboard painted into the image. Game camera top-down THREE-QUARTER FRONT, visible roof/deck top planes, slight right side, front base generally horizontal. Warm sunrise light from UPPER LEFT. Crisp detailed small pixel-looking volumes, thin local-dark-hue outlines, four or five clean shading steps per material, restrained coherent palette matching N50 red cottage: cream plaster, warm dark honey-brown timber, warm grey-beige masonry, golden lantern light. No blurry paint, no white sticker outline.\nEntire requested object intact in frame. No arbitrary isometric diamond floor slab. No scene, ground plane, grass, paving, water backdrop, neighbours, people, animals, text, letters, numbers, logos or real religious symbols. Transparent holes stay transparent. Leave clear canvas space RIGHT for a short cast floor shadow down-right; shadow is optional raw guide structure for the producer to finalize. Any pure black #000000 belongs ONLY to the FLOOR SHADOW, never body outlines/doors/windows/crevices: use very dark local brown/blue/grey instead. Front foundation base near bottom centre. Preserve the table aspect ratio in the full canvas; a raw guide may be higher resolution and richer in colour for native sampling, but final producer grid/palette stated below is authoritative.\nSPECIFIC ASSET bridge — pin13. ONE small arched wooden river bridge, crossing LEFT TO RIGHT horizontally, matching approved N48 golden timber bridge identity in proportions/material only. World180x110; final native grid360x220; stored scale3; final palette48 colours max. Full canvas aspect18:11 landscape. Crisp honey-brown plank DECK rises gently at centre then lowers to the two ends; walkable deck surface clearly visible from top-down three-quarter FRONT. TWO COMPLETE CURVED RAILINGS, one along near side and one along far side, each has upright balusters/endposts and two rails following the arch. Four structural end posts, each with one attached small warm-lit brass lantern on top. Timber supports beneath centre are visible. Make readable detached sprite, left and right deck entry ends intact and open. No water, banks, stone abutments, grass, pavement, ground slab, surrounding lamps, people or foliage; transparent empty openings below arch and through railings. Body fits approx330x205 nativepx with modest margin left/top and room right for short down-right floor shadow. Native frontmost lower foot near row218. No text, symbols, signs, numbers. Clean thin local-dark brown outline, warm upper-left light, gold-brown timber in four/five shade steps, warm lit lantern glass. Bridge intact, no cropped post or lantern.",
+      "bodyBounds": [
+        10,
+        59,
+        340,
+        218
+      ],
+      "shadowMaskBounds": [
+        207,
+        206,
+        356,
+        217
+      ],
+      "visibleShadowBounds": [
+        207,
+        206,
+        356,
+        217
+      ],
+      "visibleBlackShadowPixels": 277,
+      "bodyBlackPixels": 0,
+      "finishing": {
+        "key": "bridge",
+        "source": "art/source/n50-g4-guides/bridge-guide.png",
+        "sourceSize": [
+          1605,
+          980
+        ],
+        "sourceCrop": [
+          24,
+          165,
+          1433,
+          846
+        ],
+        "sourceCleanup": {
+          "alphaCutoff": 200,
+          "sourceDimensions": [
+            1605,
+            980
+          ],
+          "keptPixels": 577838,
+          "floorPixels": 0,
+          "minimumComponentPixels": 57,
+          "transparentOpenings": "preserved; never flood-fill alpha holes",
+          "floorRule": [
+            0.7,
+            0.65,
+            26
+          ]
+        },
+        "grid": [
+          360,
+          220
+        ],
+        "scale": 3,
+        "colorLimit": 48,
+        "bodyBounds": [
+          10,
+          59,
+          340,
+          218
+        ],
+        "visibleShadowBounds": [
+          207,
+          206,
+          356,
+          217
+        ],
+        "frontBase": 218,
+        "fit": {
+          "crop": [
+            24,
+            165,
+            1433,
+            846
+          ],
+          "factor": 0.2347517730496454,
+          "offset": [
+            10,
+            59
+          ],
+          "sampleSize": [
+            331,
+            160
+          ],
+          "uniform": true
+        },
+        "method": "Accepted exact native candidate after own visual/shape/palette/black/anchor review; no regenerated or cropped concept pixels; exact integer expansion",
+        "provenance": {
+          "generation": "art/source/n50-g4-generation.json",
+          "nativeCandidate": "art/source/n50-g4-pixels/prop_town_bridge.png",
+          "nativeSHA256": "26eb9edca4cad130673fe5c3e7a972f2177c549a437d841dee4f9bb9ca1924a1",
+          "guideSHA256": "47e84caea792f3baaa2fd62e531a819003572ea2abba00df76763940437c3cc5",
+          "finisher": "art/source/n50-g4-finish.mjs",
+          "finisherSHA256": "032e215867ed11c5b259c31c36086238f856910495172d142432551c8bdb5a5e"
+        },
+        "sha256": "90db0e915beec59c690147fdd7ef48648223755bcef57fbe806f769b02afe0b8"
+      },
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": []
+    },
+    {
+      "key": "dock",
+      "file": "prop_town_dock.png",
+      "worldSize": [
+        120,
+        70
+      ],
+      "grid": [
+        240,
+        140
+      ],
+      "scale": 3,
+      "colorLimit": 48,
+      "pin": 14,
+      "group": "river-homes",
+      "description": "Small timber dock with rowing boat.",
+      "conceptWorldAnchor": [
+        1930,
+        1280
+      ],
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          120,
+          138
+        ],
+        "frontBaseRow": 138,
+        "boatCentre": [
+          185,
+          89
+        ],
+        "boatBow": [
+          199,
+          127
+        ],
+        "boatBounds": [
+          152,
+          38,
+          220,
+          134
+        ],
+        "dockEntry": [
+          42,
+          21
+        ],
+        "mooringPoints": [
+          [
+            38,
+            46
+          ],
+          [
+            137,
+            42
+          ],
+          [
+            40,
+            92
+          ],
+          [
+            142,
+            93
+          ]
+        ],
+        "walkableDeck": [
+          [
+            40,
+            50
+          ],
+          [
+            136,
+            50
+          ],
+          [
+            141,
+            109
+          ],
+          [
+            38,
+            109
+          ]
+        ],
+        "blockingFootprint": null,
+        "blockingFootprintNote": "Deck is walkable; use mooring-post supports and separate boat bounds, not one filled rectangle across the deck.",
+        "postCollisions": [
+          {
+            "shape": "circle",
+            "centre": [
+              38,
+              46
+            ],
+            "radius": 3
+          },
+          {
+            "shape": "circle",
+            "centre": [
+              137,
+              42
+            ],
+            "radius": 3
+          },
+          {
+            "shape": "circle",
+            "centre": [
+              40,
+              92
+            ],
+            "radius": 3
+          },
+          {
+            "shape": "circle",
+            "centre": [
+              142,
+              93
+            ],
+            "radius": 3
+          }
+        ],
+        "boatPlacement": {
+          "centre": [
+            185,
+            89
+          ],
+          "bow": [
+            199,
+            127
+          ],
+          "bounds": [
+            152,
+            38,
+            220,
+            134
+          ]
+        }
+      },
+      "path": "art/incoming/prop_town_dock.png",
+      "status": "created; root batch review",
+      "sha256": "3be53067de7e3d44831500f6eb1f05b38682c2c4f7fa92dbc2dd607c85111aa0",
+      "colors": 27,
+      "palette": [
+        "#572a29",
+        "#392925",
+        "#e7a52d",
+        "#b87121",
+        "#f0ac60",
+        "#c4934a",
+        "#f5cb54",
+        "#916334",
+        "#e8cda8",
+        "#d7aa60",
+        "#9b3f2a",
+        "#7d3328",
+        "#744325",
+        "#75502f",
+        "#553b29",
+        "#ad7839",
+        "#fae69c",
+        "#dcba92",
+        "#f5edc9",
+        "#625650",
+        "#f2ddbd",
+        "#b7a38d",
+        "#9c8b7a",
+        "#817166",
+        "#4c4447",
+        "#cbb69f",
+        "#000000"
+      ],
+      "guide": "art/source/n50-g4-guides/dock-guide.png",
+      "guideSHA256": "c793ed24d93b48c00b28b05cdf90c4a9055562a5d4120e364f0d3ade676b0e6f",
+      "prompt": "Use-case: stylized-concept. Create a BRAND NEW original detached raster PIXEL ART game asset for UP Class Online. Our approved N48 village images and finished N50 red cottage visible in context are ONLY identity/material/style references; NEVER crop, paste, trace or reuse their pixels, never reproduce the scene. Fresh new object raster.\nGenuine transparent background with real alpha, NOT a checkerboard painted into the image. Game camera top-down THREE-QUARTER FRONT, visible roof/deck top planes, slight right side, front base generally horizontal. Warm sunrise light from UPPER LEFT. Crisp detailed small pixel-looking volumes, thin local-dark-hue outlines, four or five clean shading steps per material, restrained coherent palette matching N50 red cottage: cream plaster, warm dark honey-brown timber, warm grey-beige masonry, golden lantern light. No blurry paint, no white sticker outline.\nEntire requested object intact in frame. No arbitrary isometric diamond floor slab. No scene, ground plane, grass, paving, water backdrop, neighbours, people, animals, text, letters, numbers, logos or real religious symbols. Transparent holes stay transparent. Leave clear canvas space RIGHT for a short cast floor shadow down-right; shadow is optional raw guide structure for the producer to finalize. Any pure black #000000 belongs ONLY to the FLOOR SHADOW, never body outlines/doors/windows/crevices: use very dark local brown/blue/grey instead. Front foundation base near bottom centre. Preserve the table aspect ratio in the full canvas; a raw guide may be higher resolution and richer in colour for native sampling, but final producer grid/palette stated below is authoritative.\nSPECIFIC ASSET dock — pin14. ONE small timber river dock with ONE rowing boat tethered beside it, an integrated detached game sprite. World120x70; native final grid240x140; stored scale3; final palette48 colours max. Full canvas aspect12:7 landscape. Match approved N48 river dock identity only: small golden/honey-brown rectangular wooden plank landing seen from game top-down3/4 front, short entrance at back-left, four stout round timber mooring posts at corners, clean plank joints, a short rope coil on dock. Rowing boat alongside RIGHT side is clearly a simple wooden ROWBOAT, small pointed bow, curved hull, two bench seats, ONE pair of oars resting inside, rope tying it to dock. Boat long axis roughly front-back with bow toward lower right; entire boat and all posts/oars intact in frame. Object cluster fills approx215x125 native px, frontmost base near row138, bottomcentre x120; leave a little right/down shadow room. No water/waves/ripples, riverbank, grass, paving, ground slab, barrels/crates, fish, people, signage or extra boats. Transparent gaps around and between dock and boat. Crisp fine pixel planks, wood grain, rope strands, local-dark brown outlines and warm top-left light. Detached object only.",
+      "bodyBounds": [
+        16,
+        5,
+        217,
+        138
+      ],
+      "shadowMaskBounds": [
+        80,
+        107,
+        223,
+        137
+      ],
+      "visibleShadowBounds": [
+        80,
+        107,
+        223,
+        137
+      ],
+      "visibleBlackShadowPixels": 817,
+      "bodyBlackPixels": 0,
+      "finishing": {
+        "key": "dock",
+        "source": "art/source/n50-g4-guides/dock-guide.png",
+        "sourceSize": [
+          1642,
+          958
+        ],
+        "sourceCrop": [
+          142,
+          31,
+          1462,
+          907
+        ],
+        "sourceCleanup": {
+          "alphaCutoff": 200,
+          "sourceDimensions": [
+            1642,
+            958
+          ],
+          "keptPixels": 716003,
+          "floorPixels": 41345,
+          "minimumComponentPixels": 71,
+          "transparentOpenings": "preserved; never flood-fill alpha holes",
+          "floorRule": [
+            0.34,
+            0.6,
+            23
+          ]
+        },
+        "grid": [
+          240,
+          140
+        ],
+        "scale": 3,
+        "colorLimit": 48,
+        "bodyBounds": [
+          16,
+          5,
+          217,
+          138
+        ],
+        "visibleShadowBounds": [
+          80,
+          107,
+          223,
+          137
+        ],
+        "frontBase": 138,
+        "fit": {
+          "crop": [
+            142,
+            31,
+            1462,
+            907
+          ],
+          "factor": 0.15279361459521096,
+          "offset": [
+            16,
+            5
+          ],
+          "sampleSize": [
+            202,
+            134
+          ],
+          "uniform": true
+        },
+        "method": "Accepted exact native candidate after own visual/shape/palette/black/anchor review; no regenerated or cropped concept pixels; exact integer expansion",
+        "provenance": {
+          "generation": "art/source/n50-g4-generation.json",
+          "nativeCandidate": "art/source/n50-g4-pixels/prop_town_dock.png",
+          "nativeSHA256": "df2b84ef47c835f2b124f8677399448e797cffc599e3ce343b4a9cc809913b78",
+          "guideSHA256": "c793ed24d93b48c00b28b05cdf90c4a9055562a5d4120e364f0d3ade676b0e6f",
+          "finisher": "art/source/n50-g4-finish.mjs",
+          "finisherSHA256": "032e215867ed11c5b259c31c36086238f856910495172d142432551c8bdb5a5e"
+        },
+        "sha256": "3be53067de7e3d44831500f6eb1f05b38682c2c4f7fa92dbc2dd607c85111aa0"
+      },
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": []
+    },
+    {
+      "key": "well",
+      "file": "prop_town_well.png",
+      "worldSize": [
+        60,
+        70
+      ],
+      "grid": [
+        120,
+        140
+      ],
+      "scale": 3,
+      "colorLimit": 24,
+      "pin": 20,
+      "group": "river-homes",
+      "description": "Small roofed stone well.",
+      "conceptWorldAnchor": [
+        1690,
+        1490
+      ],
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          60,
+          138
+        ],
+        "frontBaseRow": 138,
+        "bucketCentre": [
+          66,
+          99
+        ],
+        "lanterns": [],
+        "windowLights": [],
+        "blockingFootprint": {
+          "x": 20,
+          "y": 119,
+          "width": 76,
+          "depth": 20,
+          "bottom": 139
+        }
+      },
+      "path": "art/incoming/prop_town_well.png",
+      "status": "created; root batch review",
+      "sha256": "30672a1e92cde6df0137b433fa254475468800a972979096ff2dcc0edfd57b1e",
+      "colors": 23,
+      "palette": [
+        "#572a29",
+        "#f0ac60",
+        "#df773b",
+        "#392925",
+        "#e8cda8",
+        "#9b3f2a",
+        "#b94e2d",
+        "#7d3328",
+        "#c4934a",
+        "#553b29",
+        "#75502f",
+        "#f2ddbd",
+        "#916334",
+        "#d7aa60",
+        "#dcba92",
+        "#9c8b7a",
+        "#625650",
+        "#b7a38d",
+        "#817166",
+        "#4c4447",
+        "#cbb69f",
+        "#f5edc9",
+        "#000000"
+      ],
+      "guide": "art/source/n50-g4-guides/well-guide.png",
+      "guideSHA256": "d71a7d521a39405754ef36aef0632dfc77e9b0155948d5619ad11bebba589915",
+      "prompt": "Use-case: stylized-concept. Create a BRAND NEW original detached raster PIXEL ART game asset for UP Class Online. Our approved N48 village images and finished N50 red cottage visible in context are ONLY identity/material/style references; NEVER crop, paste, trace or reuse their pixels, never reproduce the scene. Fresh new object raster.\nGenuine transparent background with real alpha, NOT a checkerboard painted into the image. Game camera top-down THREE-QUARTER FRONT, visible roof/deck top planes, slight right side, front base generally horizontal. Warm sunrise light from UPPER LEFT. Crisp detailed small pixel-looking volumes, thin local-dark-hue outlines, four or five clean shading steps per material, restrained coherent palette matching N50 red cottage: cream plaster, warm dark honey-brown timber, warm grey-beige masonry, golden lantern light. No blurry paint, no white sticker outline.\nEntire requested object intact in frame. No arbitrary isometric diamond floor slab. No scene, ground plane, grass, paving, water backdrop, neighbours, people, animals, text, letters, numbers, logos or real religious symbols. Transparent holes stay transparent. Leave clear canvas space RIGHT for a short cast floor shadow down-right; shadow is optional raw guide structure for the producer to finalize. Any pure black #000000 belongs ONLY to the FLOOR SHADOW, never body outlines/doors/windows/crevices: use very dark local brown/blue/grey instead. Front foundation base near bottom centre. Preserve the table aspect ratio in the full canvas; a raw guide may be higher resolution and richer in colour for native sampling, but final producer grid/palette stated below is authoritative.\nSPECIFIC ASSET well — pin20. ONE small roofed stone village well, detached original sprite. World60x70; native final grid120x140; stored scale3; final palette24 colours max. Full canvas aspect6:7 portrait. Low ROUND/CIRCULAR well ring built of warm grey-beige stone blocks, visible thick top rim and deep dark local-blue/brown cavity (never pure black), two stout warm timber uprights support a SMALL red-orange terracotta tiled gable roof. A plain wooden crossbar with a rope descending toward a single little wooden bucket at rim height. N48 home-cluster well identity, same roof tile/timber/stone material family as finished N50 red cottage. Top-down three-quarter FRONT camera, slightly visible right side, full roof, supports and stone base intact; no giant ornate pavilion. Body occupies approx105x132 nativepx, native lowest front stone row138, x60. Modest clear top/left margins and room right for short down-right floor shadow. No water backdrop, grass, ground slab, garden/flowers, other props, characters, text, icons or symbols. Readable small 24-colour final design with crisp masonry, roof tiles and wood joints, one-pixel local-dark outlines, warm upper-left light. Real transparent background and holes beneath the roof.",
+      "bodyBounds": [
+        6,
+        5,
+        109,
+        138
+      ],
+      "shadowMaskBounds": [
+        95,
+        120,
+        105,
+        131
+      ],
+      "visibleShadowBounds": [
+        95,
+        120,
+        105,
+        131
+      ],
+      "visibleBlackShadowPixels": 84,
+      "bodyBlackPixels": 0,
+      "finishing": {
+        "key": "well",
+        "source": "art/source/n50-g4-guides/well-guide.png",
+        "sourceSize": [
+          1161,
+          1354
+        ],
+        "sourceCrop": [
+          55,
+          111,
+          976,
+          1295
+        ],
+        "sourceCleanup": {
+          "alphaCutoff": 200,
+          "sourceDimensions": [
+            1161,
+            1354
+          ],
+          "keptPixels": 702580,
+          "floorPixels": 7147,
+          "minimumComponentPixels": 70,
+          "transparentOpenings": "preserved; never flood-fill alpha holes",
+          "floorRule": [
+            0.72,
+            0.78,
+            20
+          ]
+        },
+        "grid": [
+          120,
+          140
+        ],
+        "scale": 3,
+        "colorLimit": 24,
+        "bodyBounds": [
+          6,
+          5,
+          109,
+          138
+        ],
+        "visibleShadowBounds": [
+          95,
+          120,
+          105,
+          131
+        ],
+        "frontBase": 138,
+        "fit": {
+          "crop": [
+            55,
+            111,
+            976,
+            1295
+          ],
+          "factor": 0.11279826464208242,
+          "offset": [
+            6,
+            5
+          ],
+          "sampleSize": [
+            104,
+            134
+          ],
+          "uniform": true
+        },
+        "method": "Accepted exact native candidate after own visual/shape/palette/black/anchor review; no regenerated or cropped concept pixels; exact integer expansion",
+        "provenance": {
+          "generation": "art/source/n50-g4-generation.json",
+          "nativeCandidate": "art/source/n50-g4-pixels/prop_town_well.png",
+          "nativeSHA256": "9171faa6664cf942aa6a4c6a566b43a858d58328f0038fdcb284c1c1fa976745",
+          "guideSHA256": "d71a7d521a39405754ef36aef0632dfc77e9b0155948d5619ad11bebba589915",
+          "finisher": "art/source/n50-g4-finish.mjs",
+          "finisherSHA256": "032e215867ed11c5b259c31c36086238f856910495172d142432551c8bdb5a5e"
+        },
+        "sha256": "30672a1e92cde6df0137b433fa254475468800a972979096ff2dcc0edfd57b1e"
+      },
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": []
+    },
+    {
       "key": "tree_mushroom",
       "file": "prop_town_tree_mushroom.png",
       "worldSize": [
@@ -4627,7 +5818,7 @@
         }
       },
       "path": "art/incoming/prop_town_tree_mushroom.png",
-      "status": "root checked/published before G3last5; canonical SHA frozen",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "8dfaa4de35cdff6cbf60ef543cd14dd720f2a646500fa223be8059ca656ce60b",
       "colors": 32,
       "palette": [
@@ -4786,7 +5977,7 @@
         }
       },
       "path": "art/incoming/prop_town_tree_oak.png",
-      "status": "root checked/published before G3last5; canonical SHA frozen",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "e39f50c85a19dc48f37077018bba92d8ef22dadd0d484d86f70ba31f1162f158",
       "colors": 29,
       "palette": [
@@ -4942,7 +6133,7 @@
         }
       },
       "path": "art/incoming/prop_town_tree_pine.png",
-      "status": "root checked/published before G3last5; canonical SHA frozen",
+      "status": "root checked/published beforeG4; canonical SHA frozen",
       "sha256": "0be846bff93ce20082774a46baa54aeef071de43c7dda41f0848acf307ba4eb7",
       "colors": 30,
       "palette": [
@@ -5057,7 +6248,7 @@
       "pipelineArgs": []
     }
   ],
-  "styleReview": "Root checked/published first19 through7dccaf7; G3last5 submitted for root QA; no runtime integration claim.",
+  "styleReview": "First24 root checked/published through89862b8; G4first5 submitted for root review; no runtime integration claim.",
   "preview": {
     "pair": "n50-house-red-scale.png",
     "nativeGridScale": 1,
@@ -5263,10 +6454,22 @@
         ]
       },
       {
-        "file": "prop_town_fountain.png",
+        "file": "prop_town_house_blue.png",
         "at": [
           1312,
           1140
+        ],
+        "nativeGrid": [
+          300,
+          320
+        ],
+        "scale": 1
+      },
+      {
+        "file": "prop_town_fountain.png",
+        "at": [
+          20,
+          1550
         ],
         "nativeGrid": [
           400,
@@ -5275,10 +6478,22 @@
         "scale": 1
       },
       {
+        "file": "prop_town_house_green.png",
+        "at": [
+          444,
+          1550
+        ],
+        "nativeGrid": [
+          260,
+          280
+        ],
+        "scale": 1
+      },
+      {
         "file": "prop_town_tree_pine.png",
         "at": [
-          1736,
-          1140
+          728,
+          1550
         ],
         "nativeGrid": [
           160,
@@ -5289,7 +6504,7 @@
       {
         "file": "prop_town_wardrobe_tent.png",
         "at": [
-          20,
+          912,
           1550
         ],
         "nativeGrid": [
@@ -5299,9 +6514,21 @@
         "scale": 1
       },
       {
+        "file": "prop_town_bridge.png",
+        "at": [
+          1196,
+          1550
+        ],
+        "nativeGrid": [
+          360,
+          220
+        ],
+        "scale": 1
+      },
+      {
         "file": "prop_town_wall_v.png",
         "at": [
-          304,
+          1580,
           1550
         ],
         "nativeGrid": [
@@ -5313,7 +6540,7 @@
       {
         "file": "prop_town_wall_corner.png",
         "at": [
-          384,
+          1660,
           1550
         ],
         "nativeGrid": [
@@ -5325,8 +6552,8 @@
       {
         "file": "prop_town_stall_red.png",
         "at": [
-          548,
-          1550
+          20,
+          1900
         ],
         "nativeGrid": [
           200,
@@ -5337,8 +6564,8 @@
       {
         "file": "prop_town_stall_blue.png",
         "at": [
-          772,
-          1550
+          244,
+          1900
         ],
         "nativeGrid": [
           200,
@@ -5349,8 +6576,8 @@
       {
         "file": "prop_town_stall_green.png",
         "at": [
-          996,
-          1550
+          468,
+          1900
         ],
         "nativeGrid": [
           200,
@@ -5361,8 +6588,8 @@
       {
         "file": "prop_town_quest_board.png",
         "at": [
-          1220,
-          1550
+          692,
+          1900
         ],
         "nativeGrid": [
           140,
@@ -5373,8 +6600,8 @@
       {
         "file": "prop_town_market_board.png",
         "at": [
-          1384,
-          1550
+          856,
+          1900
         ],
         "nativeGrid": [
           140,
@@ -5385,8 +6612,8 @@
       {
         "file": "prop_town_wall_h.png",
         "at": [
-          1548,
-          1550
+          1020,
+          1900
         ],
         "nativeGrid": [
           128,
@@ -5397,8 +6624,8 @@
       {
         "file": "prop_town_wall_water.png",
         "at": [
-          1700,
-          1550
+          1172,
+          1900
         ],
         "nativeGrid": [
           192,
@@ -5407,10 +6634,34 @@
         "scale": 1
       },
       {
+        "file": "prop_town_dock.png",
+        "at": [
+          1388,
+          1900
+        ],
+        "nativeGrid": [
+          240,
+          140
+        ],
+        "scale": 1
+      },
+      {
+        "file": "prop_town_well.png",
+        "at": [
+          1652,
+          1900
+        ],
+        "nativeGrid": [
+          120,
+          140
+        ],
+        "scale": 1
+      },
+      {
         "file": "prop_town_fountain_water_3f.png",
         "at": [
           20,
-          1820
+          2130
         ],
         "nativeGrid": [
           384,
@@ -5483,11 +6734,11 @@
   "previews": [
     {
       "file": "n50-village-kit.png",
-      "sha256": "f9f8b6409600cf47062d234299a0cfc481f3f2e9fb6927d49cd8fe185ec478b3"
+      "sha256": "9fb8cb8cdc1158887c2a5173202019b4711e463e6d2b5e93b479540e3153a617"
     },
     {
       "file": "n50-native-atlas.png",
-      "sha256": "1ead1723251dc30218d0a8ab2a5d6f4f946cf1a47237078ac014afdbbb17f9e3"
+      "sha256": "227fe5313c10e152728635fcdff83d8c0a2ce7697e57f48bcfa45f98be37594d"
     },
     {
       "file": "n50-wall-wrap.png",
@@ -5519,20 +6770,19 @@
     }
   ],
   "validationReport": "art/source/n50-validation.json",
-  "builtinCalls": 24,
+  "builtinCalls": 29,
   "supportAcceptance": {
-    "source": "art/source/n50-g3-candidates.json",
-    "generation": "art/source/n50-g3-generation.json",
-    "script": "art/source/n50-adopt.mjs",
+    "source": "art/source/n50-g4-candidates.json",
+    "generation": "art/source/n50-g4-generation.json",
+    "script": "art/source/n50-adopt.mjs --group=g4",
     "newlyAcceptedKeys": [
-      "stall_red",
-      "stall_blue",
-      "stall_green",
-      "quest_board",
-      "market_board"
+      "house_blue",
+      "house_green",
+      "bridge",
+      "dock",
+      "well"
     ],
     "freshBuiltinRasterPerFile": true,
-    "noRepeatedGeneration": true,
-    "completeG3Count": 11
+    "noRepeatedGeneration": true
   }
 }

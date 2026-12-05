@@ -31,6 +31,11 @@ const PAL={
   vegetable_patch:['#392925','#553b29','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#384c32','#536733','#71853c','#91a451','#adba64','#d3d78a','#9b3f2a','#b94e2d','#cf6032','#df773b','#ec9149','#e7a52d','#f5cb54','#fae69c'],
   chicken_coop:['#392925','#572a29','#7d3328','#9b3f2a','#b94e2d','#cf6032','#df773b','#ec9149','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#b28f6b','#caa47c','#dcba92','#e8cda8','#f2ddbd','#625650','#817166','#b7a38d','#e7a52d','#f5cb54'],
   inn_table_set:['#392925','#553b29','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#b28f6b','#caa47c','#dcba92','#e8cda8','#b87121','#e7a52d','#f5cb54'],
+  market_rug:['#392925','#572a29','#7d3328','#9b3f2a','#b94e2d','#cf6032','#df773b','#ec9149','#744325','#916334','#ad7839','#c4934a','#d7aa60','#b87121','#e7a52d','#f5cb54','#fae69c','#e8cda8','#f2ddbd'],
+  signpost:['#392925','#572a29','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#b28f6b','#caa47c','#dcba92','#625650','#817166','#9c8b7a','#b7a38d','#cbb69f','#deccb4','#b87121','#e7a52d','#f5cb54','#fae69c','#f5edc9','#b94e2d'],
+  lantern_string:['#392925','#572a29','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#b87121','#e7a52d','#f5cb54','#fae69c','#f5edc9','#b28f6b','#dcba92'],
+  fence_h:['#392925','#553b29','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#b28f6b','#caa47c','#dcba92','#4f4a47','#817166','#b7a38d'],
+  fence_v:['#392925','#553b29','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#b28f6b','#caa47c','#dcba92','#4f4a47','#817166','#b7a38d'],
 };
 const CONFIG={
   lamp_post:{foot:[17,110,19,9],lanterns:[[12,39]],floorRule:'source mauve-grey cast shadow below lower85% removed by local material rule',visual:'Complete slender lamp, brass/glass and stone foot; native silhouette and warm upper-left materials inspected.'},
@@ -49,6 +54,11 @@ const CONFIG={
   vegetable_patch:{foot:[8,75,104,20],floorStart:.25,floorRule:'mauve-grey external guide floor shadow removed behind the full shallow bed below lower25%; warm wood and green plants retained',visual:'Separate framed vegetable garden, four cabbages and four carrots retained as two readable rows. Only the soil bed and frame, no fence or landscape.'},
   chicken_coop:{foot:[15,95,90,24],floorStart:.7,floorRule:'mauve-grey external guide floor shadow removed below lower70%; warm foundation stones retained',visual:'Small raised cream/timber chicken coop with terracotta roof, straw in plain doorway, ramp and four stone-supported legs. No birds, eggs, lettering or surroundings baked in. Footprint covers legs and ramp, excludes roof.'},
   inn_table_set:{foot:[8,69,104,26],floorStart:.65,floorRule:'mauve-grey external guide floor shadow removed below lower65%; all three disconnected furniture components retained',visual:'One round plank inn table in three-quarter view and EXACTLY TWO separate matching stools, one on each side. No third stool, dishes, writing or people; uniform fit preserves the round tabletop projection.'},
+  market_rug:{foot:[6,40,108,39],floorStart:.1,blocking:false,floorRule:'mauve-grey external guide floor shadow removed along the complete shallow carpet edge; red/gold weave retained',shadowMethod:'flat carpet thickness floor-shadow from native floor silhouette shifted3right1down, front contact last2rows left clear by design; no black above rug',visual:'Flat red market carpet, gold trim, tassels and original eight-ray sun picture. No letters/numbers. Carpet is walkable floor decoration; footprint box is coverage, not a collision blocker.'},
+  signpost:{foot:[13,101,42,10],floorStart:.85,lanterns:[[22,35]],floorRule:'mauve-grey external guide floor shadow removed below lower85%',visual:'Timber signpost with EXACTLY THREE BLANK arrow boards, small cap, brass fasteners and one warm lantern; stone foot. No writing or number-like marks on arrows.'},
+  lantern_string:{overhead:true,floorStart:1,lanterns:[[29,32],[59,36],[92,32]],floorRule:'no floor was baked into source; all three lamps and entire rope retained',shadowMethod:'proposed contained floor projection of native hanging silhouette: +3x, height flattened into rows39..40 with40% binary coverage threshold; rope-only upper band omitted as subpixel so three clean lamp projections remain; independent of overhead attachment/collision anchors',visual:'Three amber lanterns on one hanging rope, no posts or ground collider. Proposed flattened floor-shadow is supplied for parent/Head review; overhead groundOrigin/blockingFootprint are null.'},
+  fence_h:{wrap:'LR',floorStart:0,floorRule:'external mauve-grey source floor shadow removed throughout tile; all warm timber retained',shadowMethod:'short contained down-right floor wedges adjacent to each actual post at rows57..60; no shadow from raised rails and no ground slab',visual:'Continuous two-rail timber fence with two complete posts per120px tile, rails cross left/right boundaries with no endcaps. Native repeated4times and exact LR RGBA boundary checked.'},
+  fence_v:{wrap:'TB',floorStart:0,floorRule:'external mauve-grey source floor shadow removed throughout tile; all warm timber retained',shadowMethod:'periodic rightward4px/downward2px floor projection of fence floor strip; wraps TB with the tile, body occluded; intentional tiled boundary contact documented',visual:'North-south timber fence retains generated narrow continuous spine and repeated post/rail projections; no top/bottom endcaps. Native repeated4times and exact TB RGBA boundary checked; diagonal rail wings are source geometry.'},
 };
 
 function components(mask,w,h){
@@ -93,11 +103,11 @@ function sampleUniform(source,W,H,f){
 }
 
 function localOutline(p,pal,wrap=null){
-  const out=copy(p),has=(x,y)=>{if(wrap==='LR')x=(x+p.width)%p.width;if(wrap==='TB')y=(y+p.height)%p.height;return x>=0&&y>=0&&x<p.width&&y<p.height&&p.get(x,y)[3];};
+  const coolSteel=pal.some(c=>c[0]===57&&c[1]===60&&c[2]===79),out=copy(p),has=(x,y)=>{if(wrap==='LR')x=(x+p.width)%p.width;if(wrap==='TB')y=(y+p.height)%p.height;return x>=0&&y>=0&&x<p.width&&y<p.height&&p.get(x,y)[3];};
   for(let y=0;y<p.height;y++)for(let x=0;x<p.width;x++){
     const c=p.get(x,y);if(!c[3]||has(x-1,y)&&has(x+1,y)&&has(x,y-1)&&has(x,y+1))continue;
     const[r,g,b]=c;let edge='#392925';
-    if(b>r*1.04&&b>g*1.03)edge='#393c4f';else if(g>r*1.08)edge='#384c32';else if(r>g*1.15&&g>b*1.35)edge='#75502f';else if(Math.max(r,g,b)-Math.min(r,g,b)<48)edge='#625650';else if(r>g*1.25)edge='#572a29';
+    if(coolSteel&&b>r*1.04&&b>g*1.03)edge='#393c4f';else if(g>r*1.08)edge='#384c32';else if(r>g*1.15&&g>b*1.35)edge='#75502f';else if(Math.max(r,g,b)-Math.min(r,g,b)<48)edge='#625650';else if(r>g*1.25)edge='#572a29';
     const target=color(edge),luma=q=>q[0]*.30+q[1]*.59+q[2]*.11;
     out.put(x,y,luma(c)<luma(target)?c:nearest(target,pal));
   }return out;
@@ -112,7 +122,20 @@ function fitBody(clean,a,pal){
   return{body:localOutline(out,pal),fit:{uniform:true,scale:f,sourceCrop:clean.sourceCrop,placement:[ox,oy],sampledSize:[sw,sh],method:'alpha-coverage square-footprint uniform sampling, hard24-colour material ramps,1nativepixel local dark outline'}};
 }
 
-function makeShadow(body,foot){
+function makeShadow(body,foot,key){
+  if(key==='lantern_string'){
+    const s=new Raster(body.width,body.height),b=bounds(body),dx=Math.min(3,body.width-2-b[2]);assert(dx>0);
+    for(let band=1;band<3;band++){const y0=b[1]+Math.floor(band*(b[3]-b[1]+1)/3),y1=b[1]+Math.floor((band+1)*(b[3]-b[1]+1)/3),yy=body.height-6+band;
+      for(let x=b[0];x<=b[2];x++){let covered=0;for(let y=y0;y<y1;y++)if(body.get(x,y)[3])covered++;if(covered/(y1-y0)>=.4&&!body.get(x+dx,yy)[3])s.put(x+dx,yy,'#000000');}}
+    return s;
+  }
+  if(key==='market_rug'){
+    const s=new Raster(body.width,body.height);
+    // A flat carpet casts a tiny thickness shadow, down-right from its own floor
+    // silhouette. Keep the front contact clear on the last2 rows by design.
+    for(let y=0;y<body.height-4;y++)for(let x=0;x<body.width-4;x++)if(body.get(x,y)[3]&&!body.get(x+3,y+1)[3])s.put(x+3,y+1,'#000000');
+    return s;
+  }
   const shadow=new Raster(body.width,body.height),[x,y,w,d]=foot,dx=Math.min(body.width-2-(x+w-1),8,Math.max(3,Math.round(w*.22))),dy=Math.min(body.height-3-y,5,Math.max(2,Math.round(d*.25)));
   // Short down-right projection from the REAR floor edge. Its displacement is chosen
   // to fit the available margins before rasterizing; no off-canvas mask is cropped.
@@ -123,9 +146,39 @@ function makeShadow(body,foot){
 }
 
 function floorFootprint(body,cfg){
-  const y=cfg.foot[1];let left=body.width,right=-1;
+  const y=cfg.blocking===false?bounds(body)[1]:cfg.foot[1];let left=body.width,right=-1;
   for(let yy=y;yy<body.height;yy++)for(let x=0;x<body.width;x++)if(body.get(x,yy)[3]){left=Math.min(left,x);right=Math.max(right,x);}
   assert(right>=left,'actual body footprint must exist');return[left,y,right-left+1,body.height-1-y];
+}
+
+function runs(flags){const out=[];let start=-1;for(let i=0;i<=flags.length;i++){if(flags[i]&&start<0)start=i;if(!flags[i]&&start>=0){out.push([start,i-1]);start=-1;}}return out;}
+function finishFence(clean,a,pal){
+  const horizontal=a.key==='fence_h',[W,H]=a.grid,p=clean.body,flags=[];
+  if(horizontal){for(let x=0;x<p.width;x++){let top=p.height;for(let y=0;y<p.height;y++)if(p.get(x,y)[3]){top=y;break;}flags.push(top<p.height*.14);}}
+  else{for(let y=0;y<p.height;y++){let right=-1;for(let x=0;x<p.width;x++)if(p.get(x,y)[3])right=x;flags.push(right>=p.width*.88);}}
+  const postRuns=runs(flags).filter(r=>r[1]-r[0]>3),centres=postRuns.map(r=>(r[0]+r[1])/2);assert(centres.length>=3,'fence guide requires3 discernible posts');
+  const spacing=(centres[2]-centres[0])/2,span=Math.round(spacing*2),axisLength=horizontal?p.width:p.height;
+  const start=Math.max(0,Math.min(axisLength-span,Math.round(centres[0]+spacing/2))),window=new Raster(horizontal?span:p.width,horizontal?p.height:span);
+  for(let y=0;y<window.height;y++)for(let x=0;x<window.width;x++)window.put(x,y,p.get(x+(horizontal?start:0),y+(horizontal?0:start)));
+  const f=(horizontal?W:H)/span,sw=horizontal?W:Math.ceil(window.width*f),sh=horizontal?Math.ceil(window.height*f):H,sampled=sampleUniform(window,sw,sh,f),raw=new Raster(W,H),b=bounds(sampled),ox=horizontal?0:Math.round(W/2-(b[0]+b[2])/2),oy=horizontal?H-2-b[3]:0;
+  assert(horizontal?sh<H-1:sw<W-8,'uniform fence material must fit cross axis');
+  for(let y=0;y<sh;y++)for(let x=0;x<sw;x++)if(sampled.get(x,y)[3])raw.put(x+ox,y+oy,nearest(sampled.get(x,y),pal));
+  let body=localOutline(raw,pal,horizontal?'LR':'TB');
+  if(horizontal)for(let y=0;y<H;y++)body.put(W-1,y,body.get(0,y));else for(let x=0;x<W;x++)body.put(x,H-1,body.get(x,0));
+  const shadow=new Raster(W,H);let foot;
+  if(horizontal){
+    const baseRuns=runs(Array.from({length:W},(_,x)=>body.get(x,H-2)[3]>0));assert.equal(baseRuns.length,2,'H tile contains exactly2 complete ground posts');
+    for(const [l,r]of baseRuns){
+      const cx=(l+r)/2;for(let y=H-7;y<=H-4;y++){let right=r;for(let x=Math.max(0,Math.floor(cx-16));x<=Math.min(W-1,Math.ceil(cx+16));x++)if(body.get(x,y)[3])right=Math.max(right,x);for(let d=1;d<=y-(H-7)+2;d++)shadow.put(right+d,y,'#000000');}
+    }
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(body.get(x,y)[3])shadow.put(x,y,null);
+    foot=[0,H-8,W,7];
+  }else{
+    for(let y=0;y<H;y++){let right=-1;for(let x=0;x<W;x++)if(body.get(x,y)[3])right=x;for(let d=1;d<=4;d++)if(right>=0&&right+d<W-1&&!body.get(right+d,(y+2)%H)[3])shadow.put(right+d,(y+2)%H,'#000000');}
+    const core=Array.from({length:W},(_,x)=>{let n=0;for(let y=0;y<H;y++)if(body.get(x,y)[3])n++;return n/H>.92;});const rr=runs(core).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]))[0];assert(rr,'V continuous timber spine');foot=[rr[0],0,rr[1]-rr[0]+3,H];
+  }
+  if(horizontal)for(let y=0;y<H;y++)shadow.put(W-1,y,shadow.get(0,y));else for(let x=0;x<W;x++)shadow.put(x,H-1,shadow.get(x,0));
+  return{body,shadow,foot,fit:{uniform:true,scale:f,sourcePostRuns:postRuns,sourcePostSpacing:spacing,sourceWindow:{axis:horizontal?'LR':'TB',start,span,sourceCrop:clean.sourceCrop},placement:[ox,oy],method:'own fresh guide sampled uniformly to two-post period; cropped only along intended tile axis; wrapped1pixel local outline; exact identical edge pixels from same original rail bitmap',tileEdgeException:horizontal?'Intentional LR rail/outline connection reaches canvas edges; no endcaps. Ground posts remain last2rows.':'Intentional TB continuous fence spine and periodic floor shadow reach canvas edges; bottom ground origin uses last row; no top/bottom endcaps.'}};
 }
 
 function inspect(p){
@@ -153,17 +206,24 @@ function finish(key){
   const source=fs.existsSync(g.guide)?g.guide:path.join(PRODUCER,g.guide);if(!fs.existsSync(source)){console.log(`MISSING ${key}: no guide PNG`);return{missing:key};}
   assert(CONFIG[key]&&PAL[key],`${key} requires source visual review and native material/anchor configuration`);
   const sourceSHA=sha(source);assert.equal(sourceSHA,g.sha256,'raw source hash must match X1 record');
-  const clean=sourceBody(source,key),pal=PAL[key].map(c=>color(c).slice(0,3)),parts=fitBody(clean,a,pal),cfg=CONFIG[key],body=parts.body,foot=floorFootprint(body,cfg),shadow=makeShadow(body,foot),p=copy(shadow);paste(p,body);
+  const clean=sourceBody(source,key),pal=PAL[key].map(c=>color(c).slice(0,3)),cfg=CONFIG[key],parts=cfg.wrap?finishFence(clean,a,pal):fitBody(clean,a,pal),body=parts.body,foot=cfg.overhead?null:parts.foot||floorFootprint(body,cfg),shadow=parts.shadow||makeShadow(body,foot,key),p=copy(shadow);paste(p,body);
   const info=inspect(p);assert(info.colourCount<=a.colorLimit);assert.deepEqual(info.alpha,[0,255]);assert(info.blackShadowPixels>0,'floor shadow required');
-  const bb=bounds(body),sb=bounds(shadow);assert.equal(bb[3],a.grid[1]-2);assert(bb[0]>0&&bb[1]>0&&bb[2]<a.grid[0]-1);assert(sb[0]>0&&sb[1]>0&&sb[2]<a.grid[0]-1&&sb[3]<a.grid[1]-1);
+  const bb=bounds(body),sb=bounds(shadow),base=cfg.wrap==='TB'?a.grid[1]-1:a.grid[1]-2;
+  assert.equal(bb[3],base);
+  if(cfg.wrap==='LR')assert(bb[0]===0&&bb[2]===a.grid[0]-1&&bb[1]>0);
+  else if(cfg.wrap==='TB')assert(bb[1]===0&&bb[0]>0&&bb[2]<a.grid[0]-1);
+  else assert(bb[0]>0&&bb[1]>0&&bb[2]<a.grid[0]-1);
+  assert(sb[0]>0&&sb[2]<a.grid[0]-1&&(cfg.wrap==='TB'||sb[1]>0&&sb[3]<a.grid[1]-1));
+  let seamQA=null;
+  if(cfg.wrap){const len=cfg.wrap==='LR'?p.height:p.width;for(let i=0;i<len;i++)assert.deepEqual(cfg.wrap==='LR'?p.get(0,i):p.get(i,0),cfg.wrap==='LR'?p.get(p.width-1,i):p.get(i,p.height-1));seamQA={axis:cfg.wrap,boundaryRGBAEqual:true,comparedPixelPairs:len,repeatCount:4,exception:parts.fit.tileEdgeException};}
   const nativePath=`${OUT}/${a.file}`;write(nativePath,p);write(`${SCRATCH}/masks/${key}-body.png`,body);write(`${SCRATCH}/masks/${key}-shadow.png`,shadow);write(`${SCRATCH}/zoom/${key}.png`,scale(p,4));
-  const test=pipeline(a,p),[fx,fy,fw,fd]=foot;
+  const test=pipeline(a,p),[fx,fy,fw,fd]=foot||[0,0,0,0];
   return{...a,nativePath,plannedTarget:`art/incoming/${a.file}`,sha256:sha(nativePath),status:'native candidate',canonical:false,acceptance:'requires n34 importer + independent X4 QA; no owner approval or runtime integration claimed',
-    anchors:{units:'nativeGridPixels',origin:[Math.floor(a.grid[0]/2),a.grid[1]-2],groundOrigin:[Math.floor(a.grid[0]/2),a.grid[1]-2],frontBaseRow:a.grid[1]-2,lanterns:cfg.lanterns||[],windowLights:[],blockingFootprint:{x:fx,y:fy,width:fw,depth:fd,bottom:fy+fd}},
+    anchors:{units:'nativeGridPixels',origin:[Math.floor(a.grid[0]/2),base],groundOrigin:cfg.overhead?null:[cfg.wrap==='TB'?Math.round(fx+(fw-1)/2):Math.floor(a.grid[0]/2),base],frontBaseRow:base,lanterns:cfg.lanterns||[],windowLights:[],blockingFootprint:cfg.overhead?null:{x:fx,y:fy,width:fw,depth:fd,bottom:fy+fd,...(cfg.blocking===false?{blocking:false,reason:'walkable floor decoration'}:{})},...(cfg.overhead?{attachmentPoints:[[bb[0]+1,bb[1]+1],[bb[2]-1,bb[1]+1]],overheadBounds:bb,anchorNote:'local placement origin at lowest lamp; overhead rope attaches to external scene supports. Floor projection is visual shadow only, not a collider.'}:{})},
     bodyBounds:bb,visibleShadowBounds:sb,nativePalette:info.palette,nativeColourCount:info.colourCount,nativeAlpha:info.alpha,blackShadowPixels:info.blackShadowPixels,bodyBlackPixels:0,
     rawGuide:{guide:g.guide,sha256:sourceSHA,sourceKind:g.sourceKind,sourceSize:clean.sourceSize,prompt:g.prompt,referenceRole:g.referenceRole,refs:g.refs,generationRecordSHA256:sha(generationPath)},
-    processing:{...clean.cleanup,...parts.fit,floorSourceCleanup:cfg.floorRule,shadow:'exact pureblack binary mask projected down-right from rear floor edge of measured base footprint; displacement fits real margins before rasterizing; occluded by opaque body, never in body',outline:'1 native pixel local dark hue, no black',dither:false,blur:false},
-    pipelineQA:test,visualQA:{status:'inspected candidate; independent X4/n34 review pending',notes:cfg.visual,scaleProof:`${SCRATCH}/native-atlas.png`,noClippedBody:true,noClippedShadow:true,approvedConceptPixelsUsed:false}};
+    processing:{...clean.cleanup,...parts.fit,floorSourceCleanup:cfg.floorRule,shadow:cfg.shadowMethod||'exact pureblack binary mask projected down-right from rear floor edge of measured base footprint; displacement fits real margins before rasterizing; occluded by opaque body, never in body',outline:'1 native pixel local dark hue, no black',dither:false,blur:false},
+    pipelineQA:test,seamQA,visualQA:{status:cfg.overhead?'proposed overhead floor projection; parent/Head review pending':'inspected candidate; independent X4/n34 review pending',notes:cfg.visual,scaleProof:`${SCRATCH}/native-atlas.png`,noClippedBody:true,noClippedShadow:true,approvedConceptPixelsUsed:false}};
 }
 
 function atlas(assets){

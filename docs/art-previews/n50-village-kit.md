@@ -1,58 +1,61 @@
-# N50 หมู่บ้าน HD — 24/55 PNG
+# N50 หมู่บ้าน HD — 29/55 PNG
 
-First19เผยแพร่และrootตรวจผ่านแล้ว (style3301e2c / FrameA8d02e29 / FrameB230ae53 / G3first6 7dccaf7). ชุดใหม่G3last5คือ stall_red/blue/green + quest_board/market_board ตรวจรับจากnativecandidateที่ทีมสร้างไว้ด้วยbuiltin image_genแยกfileใหม่ ไม่generateซ้ำ ไม่crop/pasteconcept และไม่เปลี่ยน19canonicalก่อนหน้า
+First24เผยแพร่และrootตรวจผ่านแล้ว (ล่าสุด89862b8). ชุดใหม่G4first5: house_blue/house_green/bridge/dock/well รับจากnativecandidateoriginalbuiltinที่ทีมเตรียมไว้ ตรวจguide/nativeSHAก่อนexpand ไม่generateซ้ำ ไม่cropconcept ทุก24canonicalเดิมคงSHAทุกไบต์ ไม่แตะruntime/status/registry
 
-รายชื่อจริงprompt55Bมี55PNG (queueใช้ราว56เป็นประมาณการ). World/native/scale/capครบใน art/source/n50-plan.json. ยังไม่อ้างintegratedในเกมหรือN50ownerapproval
+## ภาพตรวจ
 
-## ภาพตรวจและสเกล
+[Kitรวม](n50-village-kit.png) · [nativeatlas1×ทุกชิ้น](n50-native-atlas.png) มีWarriorN47approved92native/46worldข้างบ้านแดงbaselineเดียวกันตามnativeAtlasPackingในJSON · [gateFullHD](n50-gate-passage-gameview.png) world640สูง/×1.6875/HD×0.84375 · [wallH/V](n50-wall-wrap.png) / [H–water–H](n50-wall-water-wrap.png) / [fountain3poses](n50-fountain-overlay-3poses.png) / [GIF](n50-fountain-overlay.gif)
 
-- [Nativeatlas1×ทุกชิ้น](n50-native-atlas.png): shaderแสดงpureblackshadowopacity0.2บนN49grass มีWarriorN47approvedข้างhouseแดงที่baselineเดียวกัน ดูตำแหน่งnativeAtlasPackingในJSON
-- [Kitรวม](n50-village-kit.png) / [ประตูFullHD](n50-gate-passage-gameview.png): โลกสูง640px world×1.6875 / HD×0.84375, N47ตัว92native=46world=77.625screenpx
-- [H/Vต่อจริง](n50-wall-wrap.png) / [H–riverwall–H](n50-wall-water-wrap.png) / [น้ำพุ3poses](n50-fountain-overlay-3poses.png) / [GIF](n50-fountain-overlay.gif)
-- ภาพเหล่านี้ยังเป็นscale/geometryproofของkit ไม่ใช่rebuildเมืองN48ครบ (ทำเมื่อครบkit)
+ภาพยังเป็นkitproof ไม่ใช่rebuildN48ครบซึ่งทำเมื่อจบ55ชิ้น ไม่มีการอ้างintegratedในเกม
 
-## G3shops/plazaครบ11ชิ้น
+## G4first5
 
-Innmoon/porch/flowers, purpleapothecary+bottlewindow, smithyforge+anvilsign, blueclasshall+sunwindow/banners2, lockedguild+closedshutters+blankbanner, purplegoldtent+mirror/hangerตรงN48ที่ผ่านแล้ว ไม่มีrow21tables/gardenฝังเกินโจทย์ Guide/pixelcandidate/provenanceอยู่art/source/n50-g3-*; ตรวจguideSHAและcandidateSHAก่อนexpandตามgrid2×จริงทุกfile ใช้n50-adopt.mjsรับเฉพาะkeyที่rootปลดตามลำดับ; รอบล่าสุด5key. Door/chimney/lantern/windows/forge/mirror landmarksตามnativepixelsตรวจทึบบนbodyแล้ว; blockingfootprintsอยู่ในcanvas
+บ้านblueหลังคาสเลต/ประตูขวา/windowpairต่างจากred, บ้านgreenเล็กกว่าพร้อมlaundrylineในcanvas, สะพานโค้ง4lanterns/2rails, dockพร้อมrowingboat/oars/mooringposts, roofedstonewell+bucket ตรงN48ที่ผ่านแล้ว World/native/scaleใช้prompt55B: blue300×320×3, green260×280×3, bridge360×220×3,dock240×140×3,well120×140×3; caps48/24
 
-## Geometryที่ตรวจแล้ว
+Bridgeและdock **blockingFootprint=null** โดยตั้งใจ ห้ามfilledboxปิดทางเดิน ใช้bridge railCollisions2polylinesและwalkableDeck/entryPoints; dockใช้postCollisionscircles+boatBoundsแยกจากwalkableDeck. Boatcentre/bow/entry/moorings, bucketcentre, laundryendpoints, doors/chimney/lightsเป็นnativepointsจริงตรวจbodyalphaแล้ว รวม28จุดชุดนี้ และfootprintทุกแบบอยู่ในcanvas
 
-- Gates2กว้าง208native=104worldจริง, lower96rowsโปร่ง19968pixelsต่อประตู; ใช้collisionสองpiersห้ามboxรวมปิดช่อง
-- WallH/Vต่อRGBAทุกขอบ; H–waterทุก4crosspairs×140rowsตรงทุกค่า ทั้งstonecoursesและcap64period ไม่มีseamfog. Riverflowrect[40,92,112,48]native=56worldเปิดalpha0ไม่มีblackvoid เหลือpiers20worldในชิ้น96world
-- FountaingroundBasinCenter[200,243]ต้องalignN49mosaiccentre, originbottomfront[200,298]ต่ำกว่า55native. Spout[200,79], overlayorigin[136,71]+local[64,8]ตรงกัน. WaterFXtotalgrid384×128scale1/frameInfo3×128 ไม่ขยาย, emitters3จุดนิ่ง, posesต่างจริง1090/1048/1147pixels, เก็บsemanticdroplets20componentsและไม่มีgroundblackshadow (staticbaseมีแล้ว)
-- ทุกbodyไม่มี#000000; pureblackใช้เฉพาะfloor-shadow. Alpha0/255, caps48building/24small; outline1nativepixelเฉดวัสดุ แสงซ้ายบน; วัตถุตั้งพื้นฐานท้าย2แถว ส่วนwalltile/airborneFXมีroleexceptionระบุJSON
+## Geometry/FXเดิมที่คงไว้
 
-## Checksและประกอบซ้ำ
+Gates2ช่อง208native=104worldโปร่งจริง lower96rows19968pixelsแต่ละประตู. WallH/VและH–water4crosspairs×140rowsRGBAตรงกัน, riverflowrect[40,92,112,48]native=56worldเปิดalpha0ไม่มีblackvoid เหลือpiers20world
 
-Current24PNG รวม13,957,520expandedpixels เปรียบเทียบทุกRGBAblockกับnativeและpipelineแล้ว; รายงานart/source/n50-validation.json (node art/source/n50-audit.mjs). ชุดใหม่5 npm run art exact×3ผ่านทั้งหมด. WallVใช้--min-grid=56ระบุคืน56×192โดยชัดเจน (ตัวแปลงปัจจุบันMIN_GRID16); น้ำFXnativeCOPY3×128ผ่าน. ไม่มีการแก้tools/runtime/status/registry
+FountaingroundBasinCenter[200,243]alignN49mosaiccentreไม่ใช่originbottomfront[200,298]; spout[200,79], overlayorigin[136,71]+local[64,8]. WaterFXtotal384×128scale1 frameInfo3×128,3emittersนิ่ง/3posesต่างจริง ไม่มีgroundblackshadowเพราะstaticbaseมีแล้ว เก็บintentionaldroplets20components. RoleexceptionsของFX/walltilesระบุJSON
 
-Sourcecommands: n50-normalize.mjs(house), n50-finish.mjs(keysFrameA/Bstatic), n50-effects.mjs(water3f), n50-adopt.mjs(keysG3), n50-preview.mjs และn50-audit.mjs. Metadataรายfileมีpalette/guideSHA/canonicalSHA/actualanchors/finishingmethod; rawguidesไม่ใช่selectedruntimeassets
+## Checksและsource
 
-| ไฟล์ | Native ×scale | สี/cap | bodybounds | visibleblackpixels |
-|---|---|---|---|---|
-| prop_town_house_red.png | 300×320 ×3 | 44/48 | 14,31,283,318 | 495 |
-| prop_town_inn.png | 440×380 ×2 | 45/48 | 13,4,415,378 | 856 |
-| prop_town_potion_shop.png | 340×360 ×3 | 48/48 | 7,17,332,358 | 848 |
-| prop_town_smithy.png | 440×360 ×2 | 45/48 | 7,14,418,358 | 982 |
-| prop_town_class_hall.png | 560×460 ×2 | 45/48 | 7,27,542,458 | 539 |
-| prop_town_guild_house.png | 400×380 ×3 | 44/48 | 7,38,389,378 | 619 |
-| prop_town_bell_tower.png | 240×600 ×2 | 41/48 | 13,5,211,598 | 146 |
-| prop_town_gate_north.png | 520×440 ×2 | 37/48 | 7,4,497,438 | 354 |
-| prop_town_gate_south.png | 480×400 ×2 | 36/48 | 6,26,468,398 | 161 |
-| prop_town_wall_h.png | 128×140 ×3 | 17/24 | 0,0,127,138 | 128 |
-| prop_town_wall_v.png | 56×192 ×3 | 17/24 | 7,0,44,191 | 768 |
-| prop_town_wall_corner.png | 140×180 ×3 | 37/48 | 27,4,110,178 | 49 |
-| prop_town_wall_water.png | 192×140 ×3 | 17/24 | 0,0,191,138 | 60 |
-| prop_town_wardrobe_tent.png | 260×220 ×3 | 37/48 | 10,4,224,218 | 506 |
-| prop_town_stall_red.png | 200×180 ×3 | 42/48 | 10,4,187,178 | 310 |
-| prop_town_stall_blue.png | 200×180 ×3 | 42/48 | 8,4,186,178 | 309 |
-| prop_town_stall_green.png | 200×180 ×3 | 42/48 | 7,8,180,178 | 331 |
-| prop_town_quest_board.png | 140×160 ×3 | 23/24 | 7,6,124,158 | 177 |
-| prop_town_market_board.png | 140×160 ×3 | 23/24 | 7,12,116,158 | 382 |
-| prop_town_fountain.png | 400×300 ×3 | 43/48 | 32,6,366,298 | 820 |
-| prop_town_fountain_water_3f.png | 384×128 ×1 | 13/24 | 7,7,376,120 | 0 |
-| prop_town_tree_mushroom.png | 300×380 ×3 | 32/48 | 7,54,292,378 | 196 |
-| prop_town_tree_oak.png | 280×340 ×3 | 29/48 | 7,47,272,338 | 110 |
-| prop_town_tree_pine.png | 160×280 ×3 | 30/48 | 17,4,142,278 | 83 |
+Current29PNG =16,643,120expandedpixels ตรวจทุกRGBAblock/pipeline/native/alpha0,255/caps/bodyBlack0แล้ว รายงานart/source/n50-validation.json. ชุดใหม่5npm run artผ่านexact×3ทั้งหมด สี42/39/23/27/23; shadows#000000เฉพาะfloorขวาล่าง bodyoutline1pxlocalhueไม่ใช้black. Canonical sourcegroundshadowแสดงopacity0.2ในpreview
 
-G3last5: แผงแดงผลไม้/น้ำเงินผ้า/เขียวเครื่องมือต่างกันตามN48; questboardมีหลังคา/marketboardเป็นeasel กระดาษเปล่าไม่มีletters. Counter/noticecentresและfloor-shadowตรวจจากnativecandidateจริง cap48stalls/24boards หน้าต่าง/ประตูไม่เติมเมื่อไม่มี. Old19SHAคงเดิม; n50-validation.jsonรายงาน24PNG/13,957,520expandedpixels.
+Sourceart/source/n50-g4-generation.json/candidates.json/finish.mjs/pixels/ มีprovenanceและrawguideใหม่. รับcanonicalด้วย n50-adopt.mjs --group=g4 <approvedkeys>; n50-preview.mjs stagingkitJSON/MD/mainPNGก่อนpublishfinalbundleเท่านั้น และn50-audit.mjsตรวจครบ. WallVexplicit--min-grid56เป็นflagที่ระบุกริด ไม่ใช่ข้อจำกัดMIN_GRID16เดิม
+
+รายชื่อ55จริงตามtable (queueราว56เป็นประมาณการ) และworld/native/scale/capครบn50-plan.json Actualanchors/palette/guideSHA/canonicalSHA/finishingอยู่JSONรายfile
+
+| ไฟล์ | Native ×scale | สี/cap | visibleblackpixels |
+|---|---|---|---|
+| prop_town_house_red.png | 300×320 ×3 | 44/48 | 495 |
+| prop_town_house_blue.png | 300×320 ×3 | 42/48 | 751 |
+| prop_town_house_green.png | 260×280 ×3 | 39/48 | 689 |
+| prop_town_inn.png | 440×380 ×2 | 45/48 | 856 |
+| prop_town_potion_shop.png | 340×360 ×3 | 48/48 | 848 |
+| prop_town_smithy.png | 440×360 ×2 | 45/48 | 982 |
+| prop_town_class_hall.png | 560×460 ×2 | 45/48 | 539 |
+| prop_town_guild_house.png | 400×380 ×3 | 44/48 | 619 |
+| prop_town_bell_tower.png | 240×600 ×2 | 41/48 | 146 |
+| prop_town_gate_north.png | 520×440 ×2 | 37/48 | 354 |
+| prop_town_gate_south.png | 480×400 ×2 | 36/48 | 161 |
+| prop_town_wall_h.png | 128×140 ×3 | 17/24 | 128 |
+| prop_town_wall_v.png | 56×192 ×3 | 17/24 | 768 |
+| prop_town_wall_corner.png | 140×180 ×3 | 37/48 | 49 |
+| prop_town_wall_water.png | 192×140 ×3 | 17/24 | 60 |
+| prop_town_wardrobe_tent.png | 260×220 ×3 | 37/48 | 506 |
+| prop_town_stall_red.png | 200×180 ×3 | 42/48 | 310 |
+| prop_town_stall_blue.png | 200×180 ×3 | 42/48 | 309 |
+| prop_town_stall_green.png | 200×180 ×3 | 42/48 | 331 |
+| prop_town_quest_board.png | 140×160 ×3 | 23/24 | 177 |
+| prop_town_market_board.png | 140×160 ×3 | 23/24 | 382 |
+| prop_town_fountain.png | 400×300 ×3 | 43/48 | 820 |
+| prop_town_fountain_water_3f.png | 384×128 ×1 | 13/24 | 0 |
+| prop_town_bridge.png | 360×220 ×3 | 23/48 | 277 |
+| prop_town_dock.png | 240×140 ×3 | 27/48 | 817 |
+| prop_town_well.png | 120×140 ×3 | 23/24 | 84 |
+| prop_town_tree_mushroom.png | 300×380 ×3 | 32/48 | 196 |
+| prop_town_tree_oak.png | 280×340 ×3 | 29/48 | 110 |
+| prop_town_tree_pine.png | 160×280 ×3 | 30/48 | 83 |
