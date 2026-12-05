@@ -1,0 +1,1135 @@
+{
+  "task": "MAP-POI",
+  "date": "2026-12-06",
+  "complete": false,
+  "delivered": 3,
+  "total": 8,
+  "prompt": "art/prompts/59-map-texture-and-landmarks.md",
+  "sources": "art/source/map-poi/",
+  "production": "created awaiting head QA",
+  "ownerApproval": "new composition/layout pending owner review",
+  "integration": "not claimed",
+  "heroContract": {
+    "nativeCell": 192,
+    "neutralBodyHeight": 150,
+    "drawScale": 0.5,
+    "origin": [
+      0.5,
+      0.8802083333333334
+    ],
+    "fullHdBodyPixels": 126.5625,
+    "sourceRevision": "fa11746 / 6a0a61a"
+  },
+  "assets": [
+    {
+      "file": "prop_town_quest_board.png",
+      "path": "art/incoming/prop_town_quest_board.png",
+      "key": "board",
+      "grid": [
+        140,
+        160
+      ],
+      "size": [
+        420,
+        480
+      ],
+      "scale": 3,
+      "worldSize": [
+        70,
+        80
+      ],
+      "origin": [
+        70,
+        158
+      ],
+      "baseRow": 158,
+      "bodyBounds": {
+        "x": 4,
+        "y": 8,
+        "right": 135,
+        "bottom": 158,
+        "w": 132,
+        "h": 151,
+        "pixels": 11594
+      },
+      "shadowBounds": {
+        "x": 34,
+        "y": 151,
+        "right": 123,
+        "bottom": 157,
+        "w": 90,
+        "h": 7,
+        "pixels": 50
+      },
+      "shadowMethod": "Contained binary pure-black lower-silhouette projection down-right, composited beneath generated body",
+      "source": "art/source/map-poi/raw/board.png",
+      "sourceSha256": "2bfa29fc9e6051dd9fcb291b718accb565ee418086cdf9157a4321799492f4da",
+      "sourceSize": [
+        1173,
+        1341
+      ],
+      "sourceCrop": [
+        102,
+        107,
+        970,
+        1113
+      ],
+      "fit": {
+        "uniform": true,
+        "factor": 0.1360824742268041,
+        "placement": [
+          4,
+          8,
+          132,
+          151
+        ]
+      },
+      "replaces": {
+        "path": "art/incoming/prop_town_quest_board.png",
+        "source": "incoming baseline",
+        "previousSha256": "7d887164edff5529362a8c66e730872a4e61b6c45f1a01d88ccab572ba563508"
+      },
+      "colors": 47,
+      "palette": [
+        "#000000",
+        "#2a120c",
+        "#3c140d",
+        "#3e251d",
+        "#411b0d",
+        "#542210",
+        "#572317",
+        "#5b3021",
+        "#6c2914",
+        "#702d1f",
+        "#753415",
+        "#754335",
+        "#7b391e",
+        "#8f3919",
+        "#967b65",
+        "#9b491a",
+        "#9f4627",
+        "#a95728",
+        "#aa714c",
+        "#b55823",
+        "#bd5b2b",
+        "#c25c24",
+        "#c3824d",
+        "#c7956d",
+        "#c86a28",
+        "#d16f29",
+        "#d7772b",
+        "#d9995f",
+        "#de572f",
+        "#de7e2c",
+        "#e0af7b",
+        "#e28434",
+        "#e3842b",
+        "#eac299",
+        "#f2a412",
+        "#f5c686",
+        "#f5cd9d",
+        "#f6be77",
+        "#f77d3b",
+        "#f7a048",
+        "#f8cf96",
+        "#fad49c",
+        "#fbbf5b",
+        "#fbd9a4",
+        "#fbdeb1",
+        "#fbe8c1",
+        "#fcdcab"
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "blackPixels": 50,
+      "bounds": {
+        "x": 4,
+        "y": 8,
+        "right": 135,
+        "bottom": 158,
+        "w": 132,
+        "h": 151,
+        "pixels": 11644
+      },
+      "anchors": {
+        "interactionApproach": {
+          "point": [
+            70,
+            158
+          ],
+          "approach": "from below the board; leave clear front apron"
+        },
+        "noticeCentre": [
+          70,
+          98
+        ],
+        "colliders": [
+          {
+            "x": 24,
+            "y": 144,
+            "width": 92,
+            "height": 15
+          }
+        ],
+        "lightEmitters": []
+      },
+      "sha256": "c79befb2d00d784cb9d260dcdc4e1a751245d9e1066a908db1deb3c5ca4fcd3d",
+      "validation": {
+        "pipeline": "exact x3 pixel grid",
+        "nativeRgbaIdentical": true,
+        "fullUpscaledRgbaIdentical": true,
+        "bodyBlackPixels": 0,
+        "shadowBlackOnly": true,
+        "baseRow": 158
+      }
+    },
+    {
+      "file": "prop_town_fountain.png",
+      "path": "art/incoming/prop_town_fountain.png",
+      "key": "fountain",
+      "grid": [
+        400,
+        300
+      ],
+      "size": [
+        1200,
+        900
+      ],
+      "scale": 3,
+      "worldSize": [
+        200,
+        150
+      ],
+      "origin": [
+        200,
+        298
+      ],
+      "baseRow": 298,
+      "bodyBounds": {
+        "x": 21,
+        "y": 5,
+        "right": 377,
+        "bottom": 298,
+        "w": 357,
+        "h": 294,
+        "pixels": 60620
+      },
+      "shadowBounds": {
+        "x": 31,
+        "y": 284,
+        "right": 387,
+        "bottom": 297,
+        "w": 357,
+        "h": 14,
+        "pixels": 850
+      },
+      "shadowMethod": "Contained binary pure-black lower-silhouette projection down-right, composited beneath generated body",
+      "source": "art/source/map-poi/raw/fountain.png",
+      "sourceSha256": "13d185257a2a9457e589a737b93453ffc65e425e7e8e023c0534a6aa3bc5b70b",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "sourceCrop": [
+        157,
+        64,
+        1132,
+        931
+      ],
+      "fit": {
+        "uniform": true,
+        "factor": 0.3157894736842105,
+        "placement": [
+          21,
+          5,
+          357,
+          294
+        ]
+      },
+      "replaces": {
+        "path": "art/incoming/prop_town_fountain.png",
+        "source": "incoming baseline",
+        "previousSha256": "5368debbf6162b06124690e33e17507e984edc65e51130c30d1a38b487cf76a9"
+      },
+      "colors": 47,
+      "palette": [
+        "#000000",
+        "#1e8190",
+        "#1f545d",
+        "#217887",
+        "#29909a",
+        "#2d8990",
+        "#356161",
+        "#35797a",
+        "#381f09",
+        "#443a0f",
+        "#447467",
+        "#47a29d",
+        "#4f260a",
+        "#593c15",
+        "#693512",
+        "#6f4f18",
+        "#774f2f",
+        "#8f917b",
+        "#935120",
+        "#947141",
+        "#948623",
+        "#956543",
+        "#9f612a",
+        "#a47857",
+        "#a97248",
+        "#b28641",
+        "#b48058",
+        "#b78864",
+        "#c58e65",
+        "#cb762b",
+        "#d08d46",
+        "#d09969",
+        "#d09b71",
+        "#da9951",
+        "#dca372",
+        "#dfa879",
+        "#e6ac69",
+        "#e7b485",
+        "#e8ae73",
+        "#ecb47b",
+        "#f0b73b",
+        "#f3bc87",
+        "#f8cc98",
+        "#fbd5ab",
+        "#fbe8c7",
+        "#fcddb2",
+        "#fdfaf0"
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "blackPixels": 850,
+      "bounds": {
+        "x": 21,
+        "y": 5,
+        "right": 387,
+        "bottom": 298,
+        "w": 367,
+        "h": 294,
+        "pixels": 61470
+      },
+      "anchors": {
+        "groundBasinCenter": [
+          200,
+          252
+        ],
+        "basinWaterCenter": [
+          200,
+          201
+        ],
+        "upperBowlWaterCenter": [
+          200,
+          99
+        ],
+        "spoutPoint": [
+          200,
+          72
+        ],
+        "waterOverlayOrigin": [
+          136,
+          64
+        ],
+        "waterOverlay": {
+          "file": "prop_town_fountain_water_3f.png",
+          "frameSize": [
+            128,
+            128
+          ],
+          "origin": [
+            136,
+            64
+          ],
+          "localSpout": [
+            64,
+            8
+          ],
+          "globalSpout": [
+            200,
+            72
+          ],
+          "upperLandingCentre": [
+            200,
+            99
+          ],
+          "sideEmitters": [
+            [
+              148,
+              116
+            ],
+            [
+              252,
+              116
+            ]
+          ],
+          "lowerPoolImpacts": [
+            [
+              142,
+              180
+            ],
+            [
+              258,
+              180
+            ]
+          ],
+          "occlusion": "central stone and finial occlude water except physical spout pixel"
+        },
+        "colliders": [
+          {
+            "kind": "ellipse",
+            "cx": 200,
+            "cy": 252,
+            "rx": 169,
+            "ry": 46
+          }
+        ],
+        "interactionApproach": {
+          "point": [
+            200,
+            298
+          ],
+          "approach": "front and both sides outside basin ellipse"
+        },
+        "lightEmitters": []
+      },
+      "sha256": "f53f150a55974064e0a65acb2ca3fd201b3e0a2651e8652f632dd7064f249dd7",
+      "validation": {
+        "pipeline": "exact x3 pixel grid",
+        "nativeRgbaIdentical": true,
+        "fullUpscaledRgbaIdentical": true,
+        "bodyBlackPixels": 0,
+        "shadowBlackOnly": true,
+        "baseRow": 298
+      }
+    },
+    {
+      "file": "prop_town_fountain_water_3f.png",
+      "path": "art/incoming/prop_town_fountain_water_3f.png",
+      "key": "water",
+      "grid": [
+        384,
+        128
+      ],
+      "size": [
+        384,
+        128
+      ],
+      "scale": 1,
+      "cell": 128,
+      "frameCount": 3,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "continuous flow / small ripple",
+          "authoredSourceCell": [
+            0,
+            0,
+            724,
+            724
+          ],
+          "alignment": [
+            {
+              "name": "central",
+              "sourceEmitter": [
+                360,
+                48
+              ],
+              "sourceImpact": [
+                360,
+                220
+              ],
+              "targetEmitter": [
+                64,
+                8
+              ],
+              "targetImpact": [
+                64,
+                35
+              ],
+              "scale": [
+                0.32,
+                0.1569767441860465
+              ]
+            },
+            {
+              "name": "left",
+              "sourceEmitter": [
+                42,
+                278
+              ],
+              "sourceImpact": [
+                150,
+                650
+              ],
+              "targetEmitter": [
+                12,
+                52
+              ],
+              "targetImpact": [
+                6,
+                116
+              ],
+              "scale": [
+                -0.05555555555555555,
+                0.17204301075268819
+              ]
+            },
+            {
+              "name": "right",
+              "sourceEmitter": [
+                675,
+                280
+              ],
+              "sourceImpact": [
+                570,
+                650
+              ],
+              "targetEmitter": [
+                116,
+                52
+              ],
+              "targetImpact": [
+                122,
+                116
+              ],
+              "scale": [
+                -0.05714285714285714,
+                0.17297297297297298
+              ]
+            }
+          ],
+          "colors": 47,
+          "palette": [
+            "#046d76",
+            "#066168",
+            "#06737d",
+            "#087a83",
+            "#097f88",
+            "#09848d",
+            "#128188",
+            "#138c94",
+            "#1a9297",
+            "#1b888f",
+            "#1d9ba2",
+            "#219398",
+            "#299399",
+            "#299fa4",
+            "#31a1a4",
+            "#32a8ad",
+            "#339699",
+            "#3aa6aa",
+            "#3bb0b2",
+            "#46b4b5",
+            "#47abab",
+            "#49b1af",
+            "#4eb8b7",
+            "#54adaa",
+            "#54b7b4",
+            "#54baba",
+            "#5bb9b7",
+            "#5cc0bc",
+            "#67bbb9",
+            "#68c2bf",
+            "#6bb5af",
+            "#75c2b8",
+            "#75c8c3",
+            "#88c7b9",
+            "#88cbc5",
+            "#96cdbf",
+            "#a4d2bf",
+            "#b5d8bd",
+            "#c5ddbb",
+            "#c6e1c9",
+            "#d9e5c0",
+            "#d9ebd0",
+            "#e7e9c4",
+            "#eaf0d5",
+            "#f2efc4",
+            "#f4f2d0",
+            "#f7f7e0"
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 2,
+            "y": 8,
+            "right": 125,
+            "bottom": 118,
+            "w": 124,
+            "h": 111,
+            "pixels": 313
+          },
+          "sha256": "3bcf86a6967eeb1a8c39434fcd04363c12ef9ffe53e784d062bbbbb599bf5df0"
+        },
+        {
+          "index": 1,
+          "phase": "beaded drops / expanded splashes",
+          "authoredSourceCell": [
+            724,
+            0,
+            724,
+            724
+          ],
+          "alignment": [
+            {
+              "name": "central",
+              "sourceEmitter": [
+                360,
+                48
+              ],
+              "sourceImpact": [
+                360,
+                220
+              ],
+              "targetEmitter": [
+                64,
+                8
+              ],
+              "targetImpact": [
+                64,
+                35
+              ],
+              "scale": [
+                0.32,
+                0.1569767441860465
+              ]
+            },
+            {
+              "name": "left",
+              "sourceEmitter": [
+                47,
+                280
+              ],
+              "sourceImpact": [
+                150,
+                650
+              ],
+              "targetEmitter": [
+                12,
+                52
+              ],
+              "targetImpact": [
+                6,
+                116
+              ],
+              "scale": [
+                -0.05825242718446602,
+                0.17297297297297298
+              ]
+            },
+            {
+              "name": "right",
+              "sourceEmitter": [
+                673,
+                280
+              ],
+              "sourceImpact": [
+                570,
+                650
+              ],
+              "targetEmitter": [
+                116,
+                52
+              ],
+              "targetImpact": [
+                122,
+                116
+              ],
+              "scale": [
+                -0.05825242718446602,
+                0.17297297297297298
+              ]
+            }
+          ],
+          "colors": 48,
+          "palette": [
+            "#046d76",
+            "#066168",
+            "#06737d",
+            "#087a83",
+            "#097f88",
+            "#09848d",
+            "#128188",
+            "#138c94",
+            "#1a9297",
+            "#1b888f",
+            "#1d9ba2",
+            "#219398",
+            "#299399",
+            "#299fa4",
+            "#31a1a4",
+            "#32a8ad",
+            "#339699",
+            "#3aa6aa",
+            "#3bb0b2",
+            "#46b4b5",
+            "#47abab",
+            "#49b1af",
+            "#4eb8b7",
+            "#54adaa",
+            "#54b7b4",
+            "#54baba",
+            "#5bb9b7",
+            "#5cc0bc",
+            "#67bbb9",
+            "#68c2bf",
+            "#6bb5af",
+            "#75c2b8",
+            "#75c8c3",
+            "#88c7b9",
+            "#88cbc5",
+            "#96cdbf",
+            "#a4d2bf",
+            "#b5d8bd",
+            "#b8ddc9",
+            "#c5ddbb",
+            "#c6e1c9",
+            "#d9e5c0",
+            "#d9ebd0",
+            "#e7e9c4",
+            "#eaf0d5",
+            "#f2efc4",
+            "#f4f2d0",
+            "#f7f7e0"
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 2,
+            "y": 8,
+            "right": 125,
+            "bottom": 117,
+            "w": 124,
+            "h": 110,
+            "pixels": 346
+          },
+          "sha256": "c8b0638967827bcf97b4463bd89165fc3600edc268949f76bb9c116d3799de41"
+        },
+        {
+          "index": 2,
+          "phase": "reconnect / thinner spreading ripples",
+          "authoredSourceCell": [
+            1448,
+            0,
+            724,
+            724
+          ],
+          "alignment": [
+            {
+              "name": "central",
+              "sourceEmitter": [
+                360,
+                48
+              ],
+              "sourceImpact": [
+                360,
+                220
+              ],
+              "targetEmitter": [
+                64,
+                8
+              ],
+              "targetImpact": [
+                64,
+                35
+              ],
+              "scale": [
+                0.32,
+                0.1569767441860465
+              ]
+            },
+            {
+              "name": "left",
+              "sourceEmitter": [
+                49,
+                280
+              ],
+              "sourceImpact": [
+                150,
+                650
+              ],
+              "targetEmitter": [
+                12,
+                52
+              ],
+              "targetImpact": [
+                6,
+                116
+              ],
+              "scale": [
+                -0.0594059405940594,
+                0.17297297297297298
+              ]
+            },
+            {
+              "name": "right",
+              "sourceEmitter": [
+                673,
+                280
+              ],
+              "sourceImpact": [
+                570,
+                650
+              ],
+              "targetEmitter": [
+                116,
+                52
+              ],
+              "targetImpact": [
+                122,
+                116
+              ],
+              "scale": [
+                -0.05825242718446602,
+                0.17297297297297298
+              ]
+            }
+          ],
+          "colors": 47,
+          "palette": [
+            "#046d76",
+            "#066168",
+            "#06737d",
+            "#087a83",
+            "#097f88",
+            "#09848d",
+            "#128188",
+            "#138c94",
+            "#1a9297",
+            "#1b888f",
+            "#1d9ba2",
+            "#219398",
+            "#299399",
+            "#299fa4",
+            "#32a8ad",
+            "#339699",
+            "#3aa6aa",
+            "#3bb0b2",
+            "#46b4b5",
+            "#47abab",
+            "#49b1af",
+            "#4eb8b7",
+            "#54adaa",
+            "#54b7b4",
+            "#54baba",
+            "#5bb9b7",
+            "#5cc0bc",
+            "#67bbb9",
+            "#68c2bf",
+            "#6bb5af",
+            "#75c2b8",
+            "#75c8c3",
+            "#88c7b9",
+            "#88cbc5",
+            "#96cdbf",
+            "#a4d2bf",
+            "#b5d8bd",
+            "#b8ddc9",
+            "#c5ddbb",
+            "#c6e1c9",
+            "#d9e5c0",
+            "#d9ebd0",
+            "#e7e9c4",
+            "#eaf0d5",
+            "#f2efc4",
+            "#f4f2d0",
+            "#f7f7e0"
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 3,
+            "y": 8,
+            "right": 125,
+            "bottom": 117,
+            "w": 123,
+            "h": 110,
+            "pixels": 276
+          },
+          "sha256": "e412dd6844f6ec6224d393ab5d65edb64733a41cd7d9a6142fcd37f7c70e2e57"
+        }
+      ],
+      "colors": 48,
+      "palette": [
+        "#046d76",
+        "#066168",
+        "#06737d",
+        "#087a83",
+        "#097f88",
+        "#09848d",
+        "#128188",
+        "#138c94",
+        "#1a9297",
+        "#1b888f",
+        "#1d9ba2",
+        "#219398",
+        "#299399",
+        "#299fa4",
+        "#31a1a4",
+        "#32a8ad",
+        "#339699",
+        "#3aa6aa",
+        "#3bb0b2",
+        "#46b4b5",
+        "#47abab",
+        "#49b1af",
+        "#4eb8b7",
+        "#54adaa",
+        "#54b7b4",
+        "#54baba",
+        "#5bb9b7",
+        "#5cc0bc",
+        "#67bbb9",
+        "#68c2bf",
+        "#6bb5af",
+        "#75c2b8",
+        "#75c8c3",
+        "#88c7b9",
+        "#88cbc5",
+        "#96cdbf",
+        "#a4d2bf",
+        "#b5d8bd",
+        "#b8ddc9",
+        "#c5ddbb",
+        "#c6e1c9",
+        "#d9e5c0",
+        "#d9ebd0",
+        "#e7e9c4",
+        "#eaf0d5",
+        "#f2efc4",
+        "#f4f2d0",
+        "#f7f7e0"
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "blackPixels": 0,
+      "bounds": {
+        "x": 2,
+        "y": 8,
+        "right": 381,
+        "bottom": 118,
+        "w": 380,
+        "h": 111,
+        "pixels": 935
+      },
+      "source": "art/source/map-poi/raw/water.png",
+      "sourceSha256": "d1fa42a7a8326c08711d0d94d1432f142cc01fb0422ab216255cd66550375f8d",
+      "sha256": "463d4801c7492d8887983f9f3232ead490aa0ef166f8cd04ba7385f92ed12e6d",
+      "replaces": {
+        "path": "art/incoming/prop_town_fountain_water_3f.png",
+        "source": "incoming baseline",
+        "previousSha256": "5094e9cf1fe3a394fefc53642b2e22b1a3281bc52666778dd78cab864b5110c1"
+      },
+      "origin": [
+        64,
+        8
+      ],
+      "noGroundFoot": true,
+      "colliders": [],
+      "lightEmitters": [],
+      "timingsMs": [
+        120,
+        120,
+        120
+      ],
+      "occlusion": "Central stone/finial material occludes water except the physical spout pixel. Side impacts moved outward onto actual lower pool surface.",
+      "anchors": {
+        "localSpout": [
+          64,
+          8
+        ],
+        "localUpperLandingCentre": [
+          64,
+          35
+        ],
+        "sideEmitters": [
+          [
+            12,
+            52
+          ],
+          [
+            116,
+            52
+          ]
+        ],
+        "impacts": [
+          [
+            6,
+            116
+          ],
+          [
+            122,
+            116
+          ]
+        ],
+        "fountainOverlayOrigin": [
+          136,
+          64
+        ],
+        "globalSpout": [
+          200,
+          72
+        ],
+        "globalUpperLandingCentre": [
+          200,
+          99
+        ],
+        "globalSideEmitters": [
+          [
+            148,
+            116
+          ],
+          [
+            252,
+            116
+          ]
+        ],
+        "globalImpacts": [
+          [
+            142,
+            180
+          ],
+          [
+            258,
+            180
+          ]
+        ]
+      },
+      "validation": {
+        "pipeline": "copied unchanged",
+        "nativeRgbaIdentical": true,
+        "pngByteIdentical": true,
+        "frameUnique": true,
+        "emitterAligned": true
+      }
+    }
+  ],
+  "preview": {
+    "nativeAtlas": "docs/art-previews/map-poi-native-atlas.png",
+    "hero5Scale": "docs/art-previews/map-poi-hero5-scale.png",
+    "fountainPhases": "docs/art-previews/map-poi-fountain-phases.png",
+    "waterAnchors": "docs/art-previews/map-poi-water-anchors.png",
+    "plaza": "docs/art-previews/map-poi-plaza-fullhd.png",
+    "animation": "docs/art-previews/map-poi-plaza.gif",
+    "gif": {
+      "frames": 3,
+      "delayMs": 120,
+      "size": [
+        1920,
+        1080
+      ],
+      "colors": 256,
+      "bytes": 3995301
+    },
+    "frameTimingsMs": [
+      120,
+      120,
+      120
+    ],
+    "status": "partial art composition; new layout awaits owner review",
+    "inputs": [
+      {
+        "file": "art/incoming/hero_warrior_default_idle_4f.png",
+        "sha256": "519ec701b46bca71cdc525bab0a798120316b5cd585ba2038578aa463001b705",
+        "role": "actual HERO5 final native192 idle4f; read only"
+      },
+      {
+        "file": "art/incoming/hero_archer_default_idle_4f.png",
+        "sha256": "e720a19a7acc3836294e7089e27674b8e6ef3d4323a5c01f55d307037d1dcbff",
+        "role": "actual HERO5 final native192 idle4f; read only"
+      },
+      {
+        "file": "art/incoming/hero_assassin_default_idle_4f.png",
+        "sha256": "8e71f6cf04c577a4156edd7142a752b817d8e3508a49528ea5a68b70394a36c0",
+        "role": "actual HERO5 final native192 idle4f; read only"
+      },
+      {
+        "file": "art/incoming/hero_cleric_default_idle_4f.png",
+        "sha256": "c8f3b8c41565815a2a0910d4c3ecbdd30802b1d34cf2dd52c21d4fc55c05d65a",
+        "role": "actual HERO5 final native192 idle4f; read only"
+      },
+      {
+        "file": "art/incoming/hero_mage_default_idle_4f.png",
+        "sha256": "c468927602a9eeb93fcadd7aaf1c66ebd8c75a950c962149e92a10a6e91487a0",
+        "role": "actual HERO5 final native192 idle4f; read only"
+      },
+      {
+        "file": "D:/UPCLASS-W1/art/incoming/tile_town_grass_a.png",
+        "sha256": "4f091fe8dcceacbc38db0415e2e9cc7ac7c25b56e4f565b287dc934028b08e5b",
+        "role": "MAP-TEX W1 draft read-only floor for composition; no layout approval"
+      },
+      {
+        "file": "D:/UPCLASS-W1/art/incoming/tile_town_cobble_a.png",
+        "sha256": "0af595661a8821604ffb2097edd2deffd219927bc839a33bce07008d08d25000",
+        "role": "MAP-TEX W1 draft read-only floor for composition; no layout approval"
+      },
+      {
+        "file": "art/incoming/prop_town_house_green.png",
+        "sha256": "75ed633b13cb80eec538b4a56e0fbfeaf869ec79d952e98e5575e5f1b959d6ed",
+        "role": "read-only N50 placement asset"
+      },
+      {
+        "file": "art/incoming/prop_town_house_red.png",
+        "sha256": "73aca3a3899fd96c999c45c636b8c2af3686eacabdd9de5794db1f490cd0c6e5",
+        "role": "read-only N50 placement asset"
+      },
+      {
+        "file": "art/incoming/prop_town_tree_pine.png",
+        "sha256": "0be846bff93ce20082774a46baa54aeef071de43c7dda41f0848acf307ba4eb7",
+        "role": "read-only N50 placement asset"
+      },
+      {
+        "file": "art/incoming/prop_town_flower_bed.png",
+        "sha256": "182a6193c43d3092bb33f7fd74ed53d8f7907781af4dc9696146ef0e7d87ab2c",
+        "role": "read-only N50 placement asset"
+      },
+      {
+        "file": "art/incoming/prop_town_tree_oak.png",
+        "sha256": "e39f50c85a19dc48f37077018bba92d8ef22dadd0d484d86f70ba31f1162f158",
+        "role": "read-only N50 placement asset"
+      },
+      {
+        "file": "art/incoming/prop_town_bench.png",
+        "sha256": "c26b7e703a0202301d21c9084924635db6e5fbf2170e5431349316cc86a31927",
+        "role": "read-only N50 placement asset"
+      }
+    ],
+    "actualGifDecoded": {
+      "decoder": "Windows System.Drawing actual encoded GIF",
+      "frames": 3,
+      "size": [
+        1920,
+        1080
+      ],
+      "delaysMs": [
+        120,
+        120,
+        120
+      ],
+      "differentPixelsFromPhase0": [
+        458,
+        352
+      ],
+      "sha256": "2dcee6d2f13f7aad5fc490c99df1555404a2163eacf9a68296b03f974a5d15d6"
+    }
+  }
+}
