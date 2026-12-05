@@ -13,6 +13,7 @@ import type { Appearance, EyeColor, HairColor, SkinTone } from '../data/appearan
  * Ponytail, long hair and face details are small pixel stamps drawn at points on the reference frame.
  */
 
+/** Frame size of the standard sheets; every table here is measured on them. */
 export const FRAME = 64;
 
 export interface SheetPixels {
@@ -82,6 +83,22 @@ const CLASS_PARTS: Record<ClassId, ClassParts> = {
   },
 };
 
+/**
+ * The same tables for the sharper 128 px sheets (docs/01 "ภาพคมขึ้น 2 เท่า"): the HD art has its own colors and
+ * proportions, so the 64 px tables can't be doubled. Filled in once Codex's N51 sheets exist; until then a class
+ * on HD sheets keeps the class art's own look (no recolor) instead of recoloring the wrong pixels.
+ */
+const CLASS_PARTS_HD: Partial<Record<ClassId, ClassParts>> = {};
+
+function partsFor(classId: ClassId, cell: number): ClassParts | undefined {
+  return cell === FRAME ? CLASS_PARTS[classId] : cell === FRAME * 2 ? CLASS_PARTS_HD[classId] : undefined;
+}
+
+/** True when a character's looks (skin, hair, eyes, hair style, face) can be drawn on this class's `cell` px sheets. */
+export function hasLookParts(classId: ClassId, cell: number): boolean {
+  return partsFor(classId, cell) !== undefined;
+}
+
 /** Four slots each: deep shadow, shadow, base, light. */
 export const SKIN_RAMPS: Record<Exclude<SkinTone, 'default'>, readonly string[]> = {
   porcelain: ['#d99a8a', '#f2c2b0', '#ffe4d6', '#fff4ec'],
@@ -133,22 +150,32 @@ function classSlotColor(classId: ClassId, part: Part, slot: number): string {
 
 type Shift = readonly [dx: number, dy: number];
 
+/** A box measured on 64 px frames, covering the same pixels on frames `k` times bigger. */
+export function scaleBox(box: Box, k: number): Box {
+  return k === 1 ? box : [box[0] * k, box[1] * k, box[2] * k + k - 1, box[3] * k + k - 1];
+}
+
 const hex = (data: Uint8ClampedArray, i: number): string =>
   '#' + ((1 << 24) | (data[i] << 16) | (data[i + 1] << 8) | data[i + 2]).toString(16).slice(1);
 
 /**
  * How far the head moved in each frame of `sheet` compared to the reference frame (frame 0 of `ref`):
- * the shift where the most head pixels land on the same color.
+ * the shift where the most head pixels land on the same color. Both sheets have `cell` px frames; on sheets
+ * without their own table the 64 px head box and search range are scaled up.
  */
-export function findShifts(classId: ClassId, ref: SheetPixels, sheet: SheetPixels): Shift[] {
-  const [x0, y0, x1, y1] = CLASS_PARTS[classId].head;
+export function findShifts(classId: ClassId, ref: SheetPixels, sheet: SheetPixels, cell = FRAME): Shift[] {
+  const k = cell / FRAME;
+  const head = partsFor(classId, cell)?.head ?? scaleBox(CLASS_PARTS[classId].head, k);
+  const [x0, y0, x1, y1] = head;
+  const reachX = Math.round(12 * k);
+  const reachY = Math.round(6 * k);
   const shifts: Shift[] = [];
-  const frames = Math.floor(sheet.width / FRAME);
+  const frames = Math.floor(sheet.width / cell);
   for (let f = 0; f < frames; f++) {
     let best: Shift = [0, 0];
     let bestScore = -Infinity;
-    for (let dy = -6; dy <= 6; dy++) {
-      for (let dx = -12; dx <= 12; dx++) {
+    for (let dy = -reachY; dy <= reachY; dy++) {
+      for (let dx = -reachX; dx <= reachX; dx++) {
         let score = 0;
         for (let y = y0; y <= y1; y++) {
           for (let x = x0; x <= x1; x++) {
@@ -156,8 +183,8 @@ export function findShifts(classId: ClassId, ref: SheetPixels, sheet: SheetPixel
             if (ref.data[ri + 3] === 0) continue;
             const tx = x + dx;
             const ty = y + dy;
-            if (tx < 0 || ty < 0 || tx >= FRAME || ty >= FRAME) continue;
-            const si = (ty * sheet.width + f * FRAME + tx) * 4;
+            if (tx < 0 || ty < 0 || tx >= cell || ty >= cell) continue;
+            const si = (ty * sheet.width + f * cell + tx) * 4;
             if (sheet.data[si + 3] === 0) continue;
             if (ref.data[ri] === sheet.data[si] && ref.data[ri + 1] === sheet.data[si + 1] && ref.data[ri + 2] === sheet.data[si + 2]) score++;
           }
@@ -188,16 +215,18 @@ export interface PartMap {
   shifts: Shift[];
 }
 
-export function buildPartMap(classId: ClassId, sheet: SheetPixels, shifts: Shift[]): PartMap {
+/** Skin, hair and eye pixels of a sheet with `cell` px frames (none found when the class has no table for that size). */
+export function buildPartMap(classId: ClassId, sheet: SheetPixels, shifts: Shift[], cell = FRAME): PartMap {
   const part = new Uint8Array(sheet.width * sheet.height);
   const slot = new Uint8Array(sheet.width * sheet.height);
+  const rules = partsFor(classId, cell)?.rules ?? [];
   for (let f = 0; f < shifts.length; f++) {
     const [dx, dy] = shifts[f];
-    for (const rule of CLASS_PARTS[classId].rules) {
+    for (const rule of rules) {
       const [x0, y0, x1, y1] = rule.box;
-      for (let y = Math.max(0, y0 + dy); y <= Math.min(FRAME - 1, y1 + dy); y++) {
-        for (let x = Math.max(0, x0 + dx); x <= Math.min(FRAME - 1, x1 + dx); x++) {
-          const p = y * sheet.width + f * FRAME + x;
+      for (let y = Math.max(0, y0 + dy); y <= Math.min(cell - 1, y1 + dy); y++) {
+        for (let x = Math.max(0, x0 + dx); x <= Math.min(cell - 1, x1 + dx); x++) {
+          const p = y * sheet.width + f * cell + x;
           if (part[p] !== 0 || sheet.data[p * 4 + 3] === 0) continue;
           const s = rule.slots[hex(sheet.data, p * 4)];
           if (s === undefined) continue;
@@ -243,10 +272,15 @@ function put(data: Uint8ClampedArray, i: number, color: string, alpha = 255): vo
   data[i + 2] = Math.round(data[i + 2] * (1 - a) + b * a);
 }
 
-/** Returns a recolored copy of `sheet` with the chosen look. */
-export function paintLook(classId: ClassId, sheet: SheetPixels, map: PartMap, look: Appearance): SheetPixels {
-  const parts = CLASS_PARTS[classId];
+/**
+ * Returns a recolored copy of `sheet` (`cell` px frames) with the chosen look. A class without a table for that
+ * size keeps its own look. Stamps are measured in 64 px frame pixels and drawn `cell / 64` times bigger.
+ */
+export function paintLook(classId: ClassId, sheet: SheetPixels, map: PartMap, look: Appearance, cell = FRAME): SheetPixels {
   const data = new Uint8ClampedArray(sheet.data);
+  const parts = partsFor(classId, cell);
+  if (!parts) return { width: sheet.width, height: sheet.height, data };
+  const k = Math.max(1, Math.round(cell / FRAME));
   const skinRamp = look.skin === 'default' ? null : SKIN_RAMPS[look.skin];
   const hairRamp = look.hairColor === 'default' ? null : HAIR_RAMPS[look.hairColor];
   const eyeRamp = look.eyeColor === 'default' ? null : EYE_RAMPS[look.eyeColor];
@@ -263,21 +297,26 @@ export function paintLook(classId: ClassId, sheet: SheetPixels, map: PartMap, lo
   map.shifts.forEach(([dx, dy], f) => {
     if (stamp) {
       // Behind the character: only fill empty pixels, so the head and body cover the stamp.
-      const ox = parts.nape[0] + dx + stamp.at[0];
-      const oy = parts.nape[1] + dy + stamp.at[1];
+      const ox = parts.nape[0] + dx + stamp.at[0] * k;
+      const oy = parts.nape[1] + dy + stamp.at[1] * k;
       stamp.rows.forEach((row, ry) => {
         for (let rx = 0; rx < row.length; rx++) {
           const c = row[rx];
-          const x = ox + rx;
-          const y = oy + ry;
-          if (c === '.' || x < 0 || y < 0 || x >= FRAME || y >= FRAME) continue;
-          const i = (y * sheet.width + f * FRAME + x) * 4;
-          if (data[i + 3] !== 0) continue;
-          put(data, i, c === 'o' ? parts.outline : hairColors[Number(c)]);
+          if (c === '.') continue;
+          for (let by = 0; by < k; by++) {
+            for (let bx = 0; bx < k; bx++) {
+              const x = ox + rx * k + bx;
+              const y = oy + ry * k + by;
+              if (x < 0 || y < 0 || x >= cell || y >= cell) continue;
+              const i = (y * sheet.width + f * cell + x) * 4;
+              if (data[i + 3] !== 0) continue;
+              put(data, i, c === 'o' ? parts.outline : hairColors[Number(c)]);
+            }
+          }
         }
       });
     }
-    paintFace(data, sheet.width, f, parts.cheek[0] + dx, parts.cheek[1] + dy, parts.farCheek, look, map, skinRamp);
+    paintFace(data, sheet.width, f, cell, k, parts.cheek[0] + dx, parts.cheek[1] + dy, parts.farCheek, look, map, skinRamp);
   });
   return { width: sheet.width, height: sheet.height, data };
 }
@@ -287,6 +326,8 @@ function paintFace(
   data: Uint8ClampedArray,
   width: number,
   frame: number,
+  cell: number,
+  k: number,
   cx: number,
   cy: number,
   far: number,
@@ -305,11 +346,15 @@ function paintFace(
     dots.push([0, 0, '#fff4e0', 255], [1, 0, '#e9c9a0', 255], [2, 0, '#fff4e0', 255], [1, -1, '#fff4e0', 255]);
   }
   for (const [ox, oy, color, alpha] of dots) {
-    const x = cx + ox;
-    const y = cy + oy;
-    if (x < 0 || y < 0 || x >= FRAME || y >= FRAME) continue;
-    const p = y * width + frame * FRAME + x;
-    if (map.part[p] !== PART_CODE.skin) continue;
-    put(data, p * 4, color, alpha);
+    for (let by = 0; by < k; by++) {
+      for (let bx = 0; bx < k; bx++) {
+        const x = cx + ox * k + bx;
+        const y = cy + oy * k + by;
+        if (x < 0 || y < 0 || x >= cell || y >= cell) continue;
+        const p = y * width + frame * cell + x;
+        if (map.part[p] !== PART_CODE.skin) continue;
+        put(data, p * 4, color, alpha);
+      }
+    }
   }
 }
