@@ -1,6 +1,6 @@
 {
   "PNG": 35,
-  "fullExpandedPixels": 10837504,
+  "fullSourcePixels": 10100224,
   "allBinaryAlpha": true,
   "paletteMax": 24,
   "baseVariantPairEdges": "all LR+TB PASS",
@@ -16,8 +16,10 @@
   "canonicalPipeline": {
     "standardExactGrids": 32,
     "perFileGridFlags": 2,
-    "expandedWaterUnsupported": 1,
-    "nativeWaterCopy": "3frames128x128 unchanged, full RGBA matches expanded x4"
+    "nativeWaterCopy": 1,
+    "canonicalPassed": 35,
+    "canonicalFailed": 0,
+    "note": "Water delivered native384x128 per updated prompt56; COPY3frames128x128 unchanged."
   },
   "assets": [
     {
@@ -400,10 +402,10 @@
         384,
         128
       ],
-      "scale": 4,
+      "scale": 1,
       "colors": 6,
-      "sha256": "72b2a7a3fe2c256645e86acde17cb1c1785e858fc224726399ffb86b7c15e4f8",
-      "pipelineRGBA": "identical native output (native COPY workaround; canonical expanded rejected)"
+      "sha256": "ec5a5fee86d8d1060081f5d2c522c05d11d697904160d58504bc19fdd863a2b6",
+      "pipelineRGBA": "identical native output (native COPY3frames128x128)"
     }
   ]
 }
