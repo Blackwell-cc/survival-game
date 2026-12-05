@@ -6,7 +6,7 @@ import { gearLookKey, hatArtFile, NO_GEAR_LOOK, offhandArtFile, weaponArtFile, t
 import { SHEETS, SHEET_FRAME, sheetOriginY } from './assets';
 import { composeGear, type GearArt } from './heroGear';
 import { sheetRig } from './heroRigHd';
-import { buildPartMap, findShifts, hasLookParts, paintLook, type PartMap, type SheetPixels } from './heroStyle';
+import { buildPartMap, findShifts, hasLookParts, overlayPartMap, paintLook, type PartMap, type SheetPixels } from './heroStyle';
 import { CLASS_LOOK, type HeroLook } from './looks';
 
 /**
@@ -149,23 +149,25 @@ function classData(classId: ClassId): ClassCache {
   const paint = hasLookParts(classId, cell);
   // heroBridge only knows the weapons drawn into the 64 px sheets, so the HD class sheets keep their own gear.
   const dress = base || cell === SHEET_FRAME;
-  // Every frame's head is found by matching it against idle frame 0 (or read from Codex's HD table), so the looks
-  // and the hat follow the head in every pose.
-  const maps =
-    paint || dress
-      ? (Object.fromEntries(
-          ANIMS.map((anim) => [anim, buildPartMap(classId, sheets[anim], shifts[anim] ?? findShifts(classId, sheets.idle, sheets[anim], cell), cell)]),
-        ) as Record<Anim, PartMap>)
-      : null;
+  // Every frame's head is found by matching it against idle frame 0, so the looks follow the head in every pose. On HD
+  // sheets the hat and clothes follow Codex's brim table instead: it tracks the hat line, not a face that leans (the
+  // Mage's attack drops its face about 7 px and its brim 1), so the looks keep the matched shifts (lookShifts).
+  const mapFor = (anim: Anim): PartMap => {
+    const table = shifts[anim];
+    const found = !table || paint ? findShifts(classId, sheets.idle, sheets[anim], cell) : table;
+    const map = buildPartMap(classId, sheets[anim], found, cell, anim);
+    return table ? { ...map, shifts: table, lookShifts: found } : map;
+  };
+  const maps = paint || dress ? (Object.fromEntries(ANIMS.map((anim) => [anim, mapFor(anim)])) as Record<Anim, PartMap>) : null;
   const ownSheets =
     base && cell > SHEET_FRAME && own.every((image) => image.height === cell)
       ? (Object.fromEntries(ANIMS.map((anim, i) => [anim, readPixels(own[i])])) as Record<Anim, SheetPixels>)
       : null;
+  // The class sheets are the base sheets with the class's own gear drawn on top: the base map, kept to the pixels
+  // they share (plus what the table allows on redrawn ones), recolors skin, hair and eyes without touching the hat or sword.
   const ownMaps =
-    ownSheets && paint
-      ? (Object.fromEntries(
-          ANIMS.map((anim) => [anim, buildPartMap(classId, ownSheets[anim], shifts[anim] ?? findShifts(classId, ownSheets.idle, ownSheets[anim], cell), cell)]),
-        ) as Record<Anim, PartMap>)
+    ownSheets && paint && maps
+      ? (Object.fromEntries(ANIMS.map((anim) => [anim, overlayPartMap(classId, maps[anim], sheets[anim], ownSheets[anim], cell, anim)])) as Record<Anim, PartMap>)
       : null;
   const ownHd = ownSheets ? { sheets: ownSheets, maps: ownMaps } : null;
   cached = { cell, sheets, maps, base, paint, dress, rig, own: ownHd };

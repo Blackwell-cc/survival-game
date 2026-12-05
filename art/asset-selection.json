@@ -3347,7 +3347,7 @@
     },
     {
       "id": "N51",
-      "title": "ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 แปลงแล้ว · รอแชตหลักเช็กในเกม)",
+      "title": "ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 · ใช้ในเกมแล้ว)",
       "phase": 1,
       "pr": 16,
       "preview": "docs/art-previews/n51-hero-hd-sheets.png",
@@ -3356,9 +3356,12 @@
       "mode": "native-sheet",
       "prompt": "art/prompts/54-hero-hd.md",
       "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets ครบ 16 แผ่น (แผ่นละ 128×128 ต่อเฟรม เท้าแถว 108 · Mage แบบปกติสูง 104 เพราะหมวก แชตหลักรับได้) ทับแผ่น 64 เดิม · โค้ด paper-doll รองรับช่อง 128 รวมเข้า auto แล้ว (b8edfda) · จุดมือ/หัวทั้งสองคลาสอ่านจาก docs/art-previews/n51-hero-hd-sheets.json ผ่าน vite.config.ts · แชตหลักจะเปิดเกมเช็กแล้วบอกผลก่อนเปลี่ยนเป็น \"ใช้ในเกม\"",
-        "notes": "Owner approved N47 and said \"รวมเลย\" for the paper-doll merge; main session asked the art-codex Claude session to convert the Warrior 8 on 2026-12-05. Redraws of N6, N20 files (old 64 px sheets kept in Git history). Mage sources moved from {\"hero_mage_default_attack_3f.png\":\"N6\",\"hero_mage_default_hurt_1f.png\":\"N6\",\"hero_mage_base_idle_2f.png\":\"N20\",\"hero_mage_base_run_4f.png\":\"N20\",\"hero_mage_base_attack_3f.png\":\"N20\",\"hero_mage_base_hurt_1f.png\":\"N20\"}. Retired groups emptied by these redraws: N6 (ท่าโจมตีและโดนตี Warrior Mage); N20 (ตัวฮีโร่แบบไม่มีอาวุธ Warrior + Mage (ระบบชุดแต่งตัว))."
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
+        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
+        "integrationRevision": "2136f96",
+        "referenceKind": "direct",
+        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
       },
       "initialDeliveryCommit": "8f26a73",
       "files": [

@@ -1,5 +1,6 @@
 import type { ClassId } from '../data/classes';
 import type { Appearance, EyeColor, HairColor, SkinTone } from '../data/appearance';
+import type { HeroAnim } from '../data/heroAnchors';
 
 /**
  * Character creation looks, drawn onto the class sprite sheets pixel by pixel. No Phaser and no DOM:
@@ -30,11 +31,23 @@ interface PartRule {
   part: Part;
   /** Inclusive, in reference-frame pixels. */
   box: Box;
-  /** Source color → ramp slot. Colors not listed are left alone. */
+  /** Source color → ramp slot (half slots on a `half` table). Colors not listed are left alone. */
   slots: Readonly<Record<string, number>>;
+  /**
+   * On a class sheet drawn as the base sheet plus gear (overlayPartMap): which of `slots` this rule also claims where
+   * the class sheet redrew a pixel ('all', or a list of colors the gear never uses). Without it, redrawn pixels are gear.
+   */
+  redrawn?: 'all' | readonly string[];
+  /** Only on these anims' sheets (a pose drawn too differently for the shared boxes); every anim when left out. */
+  anims?: readonly HeroAnim[];
 }
 
 interface ClassParts {
+  /**
+   * Slots count in half steps (0, 1 = halfway between ramp slots 0 and 1, 2 = slot 1, …): the HD art shades hair and
+   * skin with about twice as many tones as the ramps have, so the in-between tones get a blend of their two neighbours.
+   */
+  half?: boolean;
   /** Area of the reference frame used to find the head in other frames. */
   head: Box;
   /** Eye rules first: the first rule that claims a pixel wins. */
@@ -84,11 +97,72 @@ const CLASS_PARTS: Record<ClassId, ClassParts> = {
 };
 
 /**
- * The same tables for the sharper 128 px sheets (docs/01 "ภาพคมขึ้น 2 เท่า"): the HD art has its own colors and
- * proportions, so the 64 px tables can't be doubled. Filled in once Codex's N51 sheets exist; until then a class
- * on HD sheets keeps the class art's own look (no recolor) instead of recoloring the wrong pixels.
+ * The same tables for the sharper 128 px sheets (docs/01 "ภาพคมขึ้น 2 เท่า"), measured on Codex's N51 base idle
+ * frame 0: the HD art has its own colors and proportions, so the 64 px tables can't be doubled. Slots are half steps
+ * (`half`). Every HD frame of a class uses one 32-color palette, and the class sheets are the base sheets with the
+ * sword, shield, staff or hat drawn on top, so the base sheets' map also serves them (maskPartMap). A class without a
+ * table here keeps the art's own look on HD sheets instead of recoloring the wrong pixels.
  */
-const CLASS_PARTS_HD: Partial<Record<ClassId, ClassParts>> = {};
+const WARRIOR_HD_HAIR = { '#5c2a2b': 0, '#593333': 0, '#6c3833': 1, '#834639': 2, '#99513e': 3, '#b75343': 4, '#c7734e': 5, '#e59e55': 6, '#f3b160': 6, '#fac08a': 6 };
+
+const CLASS_PARTS_HD: Partial<Record<ClassId, ClassParts>> = {
+  warrior: {
+    half: true,
+    head: [43, 17, 80, 50],
+    rules: [
+      { part: 'eyes', box: [60, 40, 73, 43], slots: { '#a27566': 2, '#73616f': 1, '#472e35': 0, '#624a54': 0 } },
+      // The face below the fringe; the fringe's light tips are hair, the forehead between them is skin.
+      { part: 'skin', box: [52, 36, 74, 52], slots: { '#fac08a': 4, '#eedfc9': 6 } },
+      // Cheek, mouth and chin shading share the hair's warm tones, so only below the fringe; the light ones from the
+      // eye row down (the attack pose lights its eyes with them).
+      { part: 'skin', box: [56, 39, 74, 52], slots: { '#e59e55': 3, '#f3b160': 3 } },
+      { part: 'skin', box: [56, 43, 74, 52], slots: { '#d4c1ba': 5, '#c7734e': 2, '#b75343': 2, '#99513e': 1, '#834639': 1, '#593333': 0 } },
+      // The near-black strand lines are the outline and stay; the art uses the skin color as the hair's top light. The
+      // crown, then the side locks: their box stops short of where the attack pose raises its glove and shoulder plate
+      // (leather and gold in the hair's tones), and of the hurt pose's fist past the hair's right tips (x 80).
+      { part: 'hair', box: [44, 16, 80, 34], slots: WARRIOR_HD_HAIR },
+      { part: 'hair', box: [47, 35, 80, 45], slots: WARRIOR_HD_HAIR },
+      // The hurt pose turns the head toward the viewer and its side locks hang further left, where other poses hold the glove.
+      { part: 'hair', box: [40, 28, 53, 51], slots: WARRIOR_HD_HAIR, anims: ['hurt'] },
+    ],
+    outline: '#3f1f24',
+    hairRamp: ['#5c2a2b', '#834639', '#b75343', '#e59e55'],
+    nape: [48, 38],
+    cheek: [61, 45],
+    farCheek: 5,
+  },
+  mage: {
+    half: true,
+    head: [48, 13, 79, 43],
+    rules: [
+      // The hatted sheets redraw the face, eyes and fringe under the brim (shaded), so those rules also claim redrawn pixels.
+      { part: 'eyes', box: [62, 26, 76, 29], slots: { '#6f537d': 2, '#755d87': 2, '#60476d': 1, '#554164': 1, '#473654': 0 }, redrawn: 'all' },
+      // Face with the ear (the hat band shares its colors but sits above this box), the raised hand with its forearm,
+      // and the low hand (strict: the staff passes through it).
+      {
+        part: 'skin',
+        box: [54, 22, 78, 37],
+        slots: { '#dda688': 4, '#d58f62': 3, '#a16653': 2, '#8e5542': 1, '#72433c': 1, '#7a4c4f': 1, '#613a3b': 0 },
+        redrawn: 'all',
+      },
+      { part: 'skin', box: [78, 24, 103, 56], slots: { '#dda688': 4, '#d58f62': 3, '#a16653': 2, '#8e5542': 1, '#72433c': 1, '#613a3b': 0 } },
+      { part: 'skin', box: [32, 34, 47, 67], slots: { '#dda688': 4, '#d58f62': 3, '#a16653': 2, '#8e5542': 1, '#72433c': 1, '#613a3b': 0 } },
+      // Silver hair; the robe starts below row 31. The hat shares the darker tones, so only the two light ones are
+      // claimed on redrawn pixels.
+      {
+        part: 'hair',
+        box: [44, 12, 84, 31],
+        slots: { '#dcc9ca': 5, '#a68da2': 3, '#755d87': 2, '#6f537d': 1, '#60476d': 1, '#554164': 0, '#4f3b5c': 0, '#473654': 0 },
+        redrawn: ['#dcc9ca', '#a68da2'],
+      },
+    ],
+    outline: '#36263f',
+    hairRamp: ['#60476d', '#755d87', '#a68da2', '#dcc9ca'],
+    nape: [49, 28],
+    cheek: [64, 30],
+    farCheek: 5,
+  },
+};
 
 function partsFor(classId: ClassId, cell: number): ClassParts | undefined {
   return cell === FRAME ? CLASS_PARTS[classId] : cell === FRAME * 2 ? CLASS_PARTS_HD[classId] : undefined;
@@ -212,14 +286,23 @@ export interface PartMap {
   part: Uint8Array;
   /** Per pixel: ramp slot of the part. */
   slot: Uint8Array;
+  /** How far the head moved in each frame: hats and clothes follow it (heroGear). */
   shifts: Shift[];
+  /** Where the looks were found in each frame when that differs from `shifts`: ponytail, long hair and face details follow it. */
+  lookShifts?: Shift[];
+}
+
+/** The class's rules for `cell` px sheets of one anim (all anims' rules when `anim` is left out). */
+function rulesFor(classId: ClassId, cell: number, anim?: HeroAnim): readonly PartRule[] {
+  const rules = partsFor(classId, cell)?.rules ?? [];
+  return rules.filter((rule) => !rule.anims || !anim || rule.anims.includes(anim));
 }
 
 /** Skin, hair and eye pixels of a sheet with `cell` px frames (none found when the class has no table for that size). */
-export function buildPartMap(classId: ClassId, sheet: SheetPixels, shifts: Shift[], cell = FRAME): PartMap {
+export function buildPartMap(classId: ClassId, sheet: SheetPixels, shifts: Shift[], cell = FRAME, anim?: HeroAnim): PartMap {
   const part = new Uint8Array(sheet.width * sheet.height);
   const slot = new Uint8Array(sheet.width * sheet.height);
-  const rules = partsFor(classId, cell)?.rules ?? [];
+  const rules = rulesFor(classId, cell, anim);
   for (let f = 0; f < shifts.length; f++) {
     const [dx, dy] = shifts[f];
     for (const rule of rules) {
@@ -239,6 +322,45 @@ export function buildPartMap(classId: ClassId, sheet: SheetPixels, shifts: Shift
   return { part, slot, shifts };
 }
 
+/**
+ * `map` (found on `from`) for a sheet that is `from` with things drawn on top, such as the HD class sheets: the base
+ * sheets plus the sword, shield, staff or hat. Pixels the two sheets share keep their part, so a hat that shares a color
+ * with the hair under it is never recolored. Pixels the sheet drew differently are claimed only by rules that allow it
+ * (PartRule.redrawn): the Mage's face and light fringe, shaded again under the brim. Sheets of different sizes share nothing.
+ */
+export function overlayPartMap(classId: ClassId, map: PartMap, from: SheetPixels, to: SheetPixels, cell = FRAME, anim?: HeroAnim): PartMap {
+  const part = new Uint8Array(map.part.length);
+  const slot = new Uint8Array(map.slot.length);
+  const result: PartMap = { part, slot, shifts: map.shifts, lookShifts: map.lookShifts };
+  if (from.width !== to.width || from.height !== to.height) return result;
+  const same = (i: number) => to.data[i + 3] !== 0 && to.data[i] === from.data[i] && to.data[i + 1] === from.data[i + 1] && to.data[i + 2] === from.data[i + 2];
+  for (let p = 0; p < part.length; p++) {
+    if (map.part[p] === 0 || !same(p * 4)) continue;
+    part[p] = map.part[p];
+    slot[p] = map.slot[p];
+  }
+  const rules = rulesFor(classId, cell, anim).filter((rule) => rule.redrawn);
+  (map.lookShifts ?? map.shifts).forEach(([dx, dy], f) => {
+    for (const rule of rules) {
+      const [x0, y0, x1, y1] = rule.box;
+      for (let y = Math.max(0, y0 + dy); y <= Math.min(cell - 1, y1 + dy); y++) {
+        for (let x = Math.max(0, x0 + dx); x <= Math.min(cell - 1, x1 + dx); x++) {
+          const p = y * to.width + f * cell + x;
+          const i = p * 4;
+          if (part[p] !== 0 || to.data[i + 3] === 0 || same(i)) continue;
+          const color = hex(to.data, i);
+          if (rule.redrawn !== 'all' && !rule.redrawn?.includes(color)) continue;
+          const s = rule.slots[color];
+          if (s === undefined) continue;
+          part[p] = PART_CODE[rule.part];
+          slot[p] = s;
+        }
+      }
+    }
+  });
+  return result;
+}
+
 // ---------------------------------------------------------------------------------------------------
 // Drawing a look
 
@@ -256,6 +378,21 @@ const rgb = (color: string): [number, number, number] => {
   const n = parseInt(color.slice(1), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 };
+
+/** A ramp with a 50/50 blend between each two neighbours, so half-step slots index it directly. */
+function halfRamp(ramp: readonly string[] | null): readonly string[] | null {
+  if (!ramp) return null;
+  const out: string[] = [];
+  ramp.forEach((color, i) => {
+    if (i > 0) {
+      const a = rgb(ramp[i - 1]);
+      const b = rgb(color);
+      out.push('#' + ((1 << 24) | (Math.round((a[0] + b[0]) / 2) << 16) | (Math.round((a[1] + b[1]) / 2) << 8) | Math.round((a[2] + b[2]) / 2)).toString(16).slice(1));
+    }
+    out.push(color);
+  });
+  return out;
+}
 
 function put(data: Uint8ClampedArray, i: number, color: string, alpha = 255): void {
   const [r, g, b] = rgb(color);
@@ -284,17 +421,18 @@ export function paintLook(classId: ClassId, sheet: SheetPixels, map: PartMap, lo
   const skinRamp = look.skin === 'default' ? null : SKIN_RAMPS[look.skin];
   const hairRamp = look.hairColor === 'default' ? null : HAIR_RAMPS[look.hairColor];
   const eyeRamp = look.eyeColor === 'default' ? null : EYE_RAMPS[look.eyeColor];
+  const ramps = [null, parts.half ? halfRamp(skinRamp) : skinRamp, parts.half ? halfRamp(hairRamp) : hairRamp, parts.half ? halfRamp(eyeRamp) : eyeRamp];
   const total = sheet.width * sheet.height;
   for (let p = 0; p < total; p++) {
     const code = map.part[p];
     if (code === 0) continue;
-    const ramp = code === 1 ? skinRamp : code === 2 ? hairRamp : eyeRamp;
+    const ramp = ramps[code];
     if (ramp) put(data, p * 4, ramp[Math.min(map.slot[p], ramp.length - 1)]);
   }
 
   const hairColors = hairRamp ?? parts.hairRamp;
   const stamp = look.hairStyle === 'ponytail' ? PONYTAIL : look.hairStyle === 'long' ? LONG_HAIR : null;
-  map.shifts.forEach(([dx, dy], f) => {
+  (map.lookShifts ?? map.shifts).forEach(([dx, dy], f) => {
     if (stamp) {
       // Behind the character: only fill empty pixels, so the head and body cover the stamp.
       const ox = parts.nape[0] + dx + stamp.at[0] * k;
