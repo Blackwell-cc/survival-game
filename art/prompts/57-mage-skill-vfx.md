@@ -116,6 +116,7 @@ Redo these 3 files with the same names, cell sizes and frame counts. Replace the
   1. Frames 4–6 still carry a translucent grey-brown layer inside the swirl. Over grass it shows as tan or green-brown. Remove that layer and keep the bright flame arcs, rays and ring on a clear background.
   2. Frame 6 (full swirl) jumps to frame 7 (scattered embers). In frame 7, show the swirl arcs breaking apart into large embers, so the burst visibly flies apart.
   3. The embers in frames 9–12 are 1 px and vanish. Keep them 2–4 px, bright white-yellow at the core, and fade them through the alpha steps rather than shrinking them to dots.
+- **Round 2 (19974d3) passes:** frames 4–8 are clean flame arcs breaking into embers. One small leftover to do together with the fire set (same file, in place): the outer halo of frames 1–3 is still a grey-brown rim that looks muddy on dark maps. Make it a warm orange glow that fades by alpha, like the arcs in frames 4–6.
 - The game draws the fire burst with normal blending plus a separate additive glow at its core. Additive light over green grass turns orange into yellow-green, so check the proof over grass with NORMAL blending.
 
 **Old previews:** `docs/art-previews/n52-mage-vfx-frost-gameview.png`, `n52-mage-vfx-frost-atlas.png`, `n52-mage-vfx-fire-gameview.png`, `n52-mage-vfx-fire-atlas.png` and the old `n52-mage-vfx-fire.png` still show the rejected round 1 (crystals growing out of the ground). Delete them, or replace them with round-2 versions when the fire set is done, so nobody reviews the wrong image.
