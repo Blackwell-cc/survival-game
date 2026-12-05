@@ -77,7 +77,7 @@ function drawCrystal(size){let p;if(size==='small'){p=new Pixels(32,48);crystal(
 if(!process.argv.includes('--preview-only')&&(arg==='frost-a'||arg==='all')){
  save('fx_frost_rune_lv1.png',[drawFrostRune(1)],{grid:[384,384],scale:2,kind:'light',element:'frost',group:'frost-a',notes:'Single thin ring with small alternating ticks; empty centre.'});
  for(const lv of [3,'max'])for(const inner of [false,true])save('fx_frost_rune_'+(lv===3?'lv3':'max')+(inner?'_inner':'')+'.png',[drawFrostRune(lv,inner)],{grid:inner?[256,256]:[384,384],scale:inner?3:2,kind:'light',element:'frost',group:'frost-a',notes:inner?'Separate inner texture for counterrotation.':'Six-fold snowflake boughs; max adds crystal points, layered abstract marks and limited gold.'});
- for(const size of ['small','mid','max']){const name=size==='max'?'fx_frost_spire_max.png':'fx_frost_crystal_'+size+'.png',p=drawCrystal(size);save(name,[p],{grid:[p.width,p.height],scale:size==='small'?8:size==='mid'?6:4,kind:'solid',element:'frost',group:'frost-a',notes:'Standing faceted cluster, elemental1px outline; ground anchor bottom-centre at last2rows. Max gold-white tip glint.'});}
+ for(const size of ['small','mid','max']){const name=size==='max'?'fx_frost_spire_max.png':'fx_frost_crystal_'+size+'.png',p=drawCrystal(size);save(name,[p],{grid:[p.width,p.height],scale:size==='small'?8:size==='mid'?6:4,kind:'solid',element:'frost',group:'frost-a',notes:'Standing faceted cluster, elemental1px outline; ground anchor at actual lowest opaque native row. Max gold-white tip glint.'});}
 }
 
 function borderPolygon(p,points,fill,edge=ICE[0]){const m=new Pixels(p.width,p.height);m.polygon(points,fill);const inside=(x,y)=>x>=0&&y>=0&&x<m.width&&y<m.height&&m.rgba[(y*m.width+x)*4+3];for(let y=0;y<m.height;y++)for(let x=0;x<m.width;x++)if(inside(x,y))p.put(x,y,!inside(x-1,y)||!inside(x+1,y)||!inside(x,y-1)||!inside(x,y+1)?edge:fill);return m;}
@@ -109,7 +109,63 @@ if(!process.argv.includes('--preview-only')&&(arg==='frost-b'||arg==='all')){
  save('fx_frost_ground.png',[drawFrostGround()],{grid:[128,128],scale:4,kind:'solid',element:'frost',group:'frost-b',notes:'Ground anchor64,64; ragged rime plates and six branching cracks, transparent gaps.'});
 }
 
-// Additional frost and fire groups are added below as separate production batches.
+const SMOKE=['#2c2533','#4a3f4f','#6b5a66'];
+function fillMasked(p,mask,shape,c){const t=new Pixels(p.width,p.height);t.polygon(shape,c);for(let y=0;y<p.height;y++)for(let x=0;x<p.width;x++){const i=(y*p.width+x)*4;if(t.rgba[i+3]&&mask.rgba[i+3]&&mask.rgba[i-4+3]&&mask.rgba[i+4+3]&&mask.rgba[i-p.width*4+3]&&mask.rgba[i+p.width*4+3])p.put(x,y,t.rgba.subarray(i,i+4));}}
+function drawFireball(fi,max=false){const p=new Pixels(max?128:96,max?128:96);if(!max){const shapes=[[[89,47],[84,31],[70,25],[52,31],[43,25],[31,30],[16,20],[23,37],[7,43],[25,49],[14,66],[35,62],[42,74],[52,66],[70,72],[84,62]],[[89,49],[84,32],[70,26],[54,31],[37,20],[39,33],[20,29],[8,20],[18,40],[5,48],[29,52],[19,72],[38,64],[51,73],[69,72],[84,62]],[[90,48],[83,30],[70,24],[55,30],[39,27],[21,14],[26,34],[9,32],[20,47],[5,58],[26,59],[21,76],[42,63],[54,69],[70,72],[84,62]],[[89,46],[84,30],[70,25],[53,31],[41,18],[38,35],[15,25],[23,42],[5,48],[27,53],[14,67],[37,61],[45,74],[56,67],[71,71],[85,60]]],mask=borderPolygon(p,shapes[fi],FIRE[2],FIRE[0]);
+ fillMasked(p,mask,[[18,43+fi%2*4],[42,40],[35,31],[57,36],[68,29],[82,38],[84,52],[75,65],[60,64],[41,56],[29,61],[36,49]],FIRE[3]);
+ fillMasked(p,mask,[[31,46],[53,42],[63,33],[75,35],[82,45],[79,58],[68,64],[56,58],[46,57],[51,49]],FIRE[4]);
+ p.ellipse(69,48,10,13,FIRE[5]);p.ellipse(71,46,6,9,FIRE[6]);p.line(47,47+fi%2,61,46,FIRE[5],2);
+ }else{const wave=[0,4,-3,2][fi],shape=[[5,61+wave],[35,53],[26,35+wave],[51,40],[43,9+wave],[67,29],[83,35],[101,39],[115,61],[111,81],[96,93],[74,92],[48,117-wave],[53,94],[28,103-wave],[43,82],[21,83],[34,72]],mask=borderPolygon(p,shape,FIRE[2],FIRE[0]);
+ fillMasked(p,mask,[[15,63],[51,57],[42,42],[64,45],[53,23+wave],[77,42],[92,40],[108,56],[107,75],[93,87],[73,83],[57,104-wave],[62,81],[42,91],[52,72]],FIRE[3]);
+ fillMasked(p,mask,[[33,63],[67,53],[62,39],[81,48],[95,46],[105,61],[101,78],[83,84],[69,77],[61,93],[65,72]],FIRE[4]);
+ p.ellipse(88,64,17,20,FIRE[5]);p.ellipse(91,62,11,14,FIRE[6]);p.line(53,64-wave*.2,79,63,FIRE[5],3);p.line(69,43,59,29+wave,FIRE[5],2);p.line(70,83,59,101-wave,FIRE[5],2);
+ }
+ return p;}
+function smokePuff(p,x,y,r,seed=0){const pts=[];for(let i=0;i<14;i++){const a=i*Math.PI/7,rr=r*(i%2?.87:1)+(i%3-1)*2;pts.push([x+Math.cos(a)*rr,y+Math.sin(a)*rr*.82]);}borderPolygon(p,pts,SMOKE[1],SMOKE[0]);const hi=new Pixels(p.width,p.height);hi.polygon([[x-r*.65,y],[x-r*.55,y-r*.4],[x,y-r*.62],[x+r*.4,y-r*.3],[x+r*.15,y-r*.03],[x-r*.2,y+r*.12]],SMOKE[2]);for(let yy=0;yy<p.height;yy++)for(let xx=0;xx<p.width;xx++){const i=(yy*p.width+xx)*4;if(hi.rgba[i+3]&&p.rgba[i+3]&&p.rgba[i]!==44)p.put(xx,yy,SMOKE[2]);}}
+function ember(p,x,y,r=2,a=0){const mask=borderPolygon(p,[[x-r,y],[x,y-r*1.7],[x+r,y],[x,y+r]],FIRE[3],FIRE[0]);if(r>2)p.line(x,y-r+1,x,y,FIRE[5]);}
+function fireBloom(p,cx,base,w,h,phase=0,white=true){const pts=[[cx-w*.5,base-h*.14],[cx-w*.46,base-h*.46],[cx-w*.35,base-h*.66],[cx-w*.32,base-h*.42],[cx-w*.16,base-h*.88],[cx-w*.06,base-h*.64],[cx+w*.02,base-h],[cx+w*.14,base-h*.63],[cx+w*.28,base-h*.84],[cx+w*.31,base-h*.47],[cx+w*.44,base-h*.6],[cx+w*.5,base-h*.24],[cx+w*.38,base],[cx+w*.08,base+h*.06],[cx-w*.24,base+h*.02]],mask=borderPolygon(p,pts,FIRE[2],FIRE[0]);
+ fillMasked(p,mask,[[cx-w*.38,base-h*.12],[cx-w*.27,base-h*.51],[cx-w*.17,base-h*.37],[cx-w*.05,base-h*.72],[cx+w*.04,base-h*.45],[cx+w*.2,base-h*.66],[cx+w*.29,base-h*.33],[cx+w*.4,base-h*.18],[cx+w*.2,base-h*.01],[cx-w*.12,base]],FIRE[3]);
+ fillMasked(p,mask,[[cx-w*.24,base-h*.1],[cx-w*.15,base-h*.32],[cx-w*.08,base-h*.25],[cx+w*.01,base-h*.6],[cx+w*.12,base-h*.3],[cx+w*.22,base-h*.4],[cx+w*.27,base-h*.13],[cx+w*.07,base-h*.01]],FIRE[4]);
+ if(white){fillMasked(p,mask,[[cx-w*.11,base-h*.06],[cx-w*.09,base-h*.21],[cx+w*.01,base-h*.39],[cx+w*.06,base-h*.22],[cx+w*.13,base-h*.1],[cx+w*.04,base-h*.015]],FIRE[5]);fillMasked(p,mask,[[cx-w*.04,base-h*.05],[cx+w*.015,base-h*.25],[cx+w*.06,base-h*.07]],FIRE[6]);}}
+function flash(p,cx,cy,r,n=8){const pts=[];for(let i=0;i<n*2;i++){const rr=i%2?r*.18:r,a=-Math.PI/2+i*Math.PI/n;pts.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr]);}borderPolygon(p,pts,FIRE[5],FIRE[0]);star(p,cx,cy,r*.65,4,FIRE[6],.23);diamond(p,cx,cy,r*.18,r*.21,FIRE[6]);}
+function flameRing(p,cx,cy,rx,ry,phase=0){p.ring(cx,cy,rx,FIRE[0],6,ry);p.ring(cx,cy,rx,FIRE[3],4,ry);p.ring(cx,cy,rx-1,FIRE[4],1,Math.max(1,ry-1));for(let i=0;i<9;i++){const a=i*Math.PI*2/9,xx=cx+Math.cos(a)*rx,yy=cy+Math.sin(a)*ry,h=10+(i+phase)%3*5;fireBloom(p,xx,yy,12,h,phase,false);}}
+function fireDome(p,cx,base,w,h){const cap=(width,height,y)=>{const pts=[[cx-width/2,y]];for(let i=1;i<16;i++){const a=Math.PI+i*Math.PI/16,bulge=(i===5||i===11)?height*.06:0;pts.push([cx+Math.cos(a)*width/2,y+Math.sin(a)*height-bulge]);}pts.push([cx+width/2,y],[cx+width*.24,y+height*.04],[cx-width*.26,y+height*.025]);return pts;},mask=borderPolygon(p,cap(w,h,base),FIRE[2],FIRE[0]);fillMasked(p,mask,cap(w*.88,h*.82,base-3),FIRE[3]);fillMasked(p,mask,cap(w*.67,h*.61,base-5),FIRE[4]);fillMasked(p,mask,cap(w*.38,h*.37,base-7),FIRE[5]);fillMasked(p,mask,cap(w*.19,h*.23,base-8),FIRE[6]);}
+
+function drawFireExplosion(fi,max=false){const n=max?256:192,p=new Pixels(n,n),cx=n/2,cy=n/2,base=max?177:134;
+ if(!max){
+  if(fi===0)flash(p,cx,cy,36,8);
+  if(fi===1)fireBloom(p,cx,base-15,79,66,fi);
+  if(fi===2)fireBloom(p,cx,base,131,113,fi);
+  if(fi===3){for(const s of [[49,61,23],[137,54,25],[158,90,20]])smokePuff(p,...s,fi);fireBloom(p,cx,base+2,142,119,fi);for(let i=0;i<7;i++){const a=i*Math.PI*2/7;ember(p,cx+Math.cos(a)*76,cy+Math.sin(a)*68,3);}}
+  if(fi===4){for(const s of [[47,65,28],[133,49,30],[155,91,24],[73,40,23]])smokePuff(p,...s,fi);fireBloom(p,cx,base+4,103,82,fi,false);for(let i=0;i<7;i++){const a=i*Math.PI*2/7+.2;ember(p,cx+Math.cos(a)*84,cy+Math.sin(a)*78,3);}}
+  if(fi===5){for(const s of [[43,62,23],[125,40,26],[154,79,22],[88,89,31]])smokePuff(p,...s,fi);fireBloom(p,cx,base,63,38,fi,false);for(const [x,y]of [[25,112],[172,114],[104,19],[55,154]])ember(p,x,y,2);}
+  if(fi===6){for(const s of [[39,56,17],[127,35,20],[157,77,16],[82,91,18],[105,118,14]])smokePuff(p,...s,fi);for(const [x,y]of [[20,120],[174,105],[106,18]])ember(p,x,y,2);}
+  if(fi===7){for(const s of [[36,49,9],[133,29,11],[159,69,8]])smokePuff(p,...s,fi);ember(p,103,110,2);ember(p,70,126,1);}
+ }else{
+  if(fi===0)flash(p,cx,cy,56,8);
+  if(fi===1){fireDome(p,cx,base-15,112,73);p.ring(cx,base-12,68,FIRE[4],2,18);}
+  if(fi===2){fireDome(p,cx,base,196,137);flameRing(p,cx,base-2,92,27,fi);}
+  if(fi===3){for(const s of [[48,96,26],[201,89,25],[62,48,21]])smokePuff(p,...s,fi);fireBloom(p,cx,base+3,187,100,fi);fireBloom(p,cx+3,base-14,77,151,fi);flameRing(p,cx,base+2,106,30,fi);for(const [x,y]of [[19,109],[235,122],[68,26],[190,26]])ember(p,x,y,4);}
+  if(fi===4){for(const s of [[40,91,30],[205,79,29],[75,43,27],[174,37,24]])smokePuff(p,...s,fi);fireBloom(p,cx,base,118,145,fi);flameRing(p,cx,base+6,108,31,fi);for(let i=0;i<10;i++){const a=i*Math.PI/5;ember(p,cx+Math.cos(a)*116,cy+Math.sin(a)*103,3);}}
+  if(fi===5){for(const s of [[41,89,29],[208,75,26],[74,40,25],[175,35,26],[128,69,28]])smokePuff(p,...s,fi);fireBloom(p,cx,base+1,80,90,fi,false);flameRing(p,cx,base+4,106,29,fi);for(const [x,y]of [[21,160],[236,154],[33,40],[226,34]])ember(p,x,y,3);}
+  if(fi===6){for(const s of [[36,84,23],[213,68,21],[68,32,21],[180,29,22],[124,75,26]])smokePuff(p,...s,fi);for(const [x,y]of [[53,171],[105,187],[156,183],[202,162]])fireBloom(p,x,y,20,27+(x%3)*5,fi,false);p.ring(cx,base,92,FIRE[2],2,24,.4,2.8);}
+  if(fi===7){for(const s of [[29,76,17],[220,59,16],[61,24,15],[188,23,16],[123,66,18],[166,120,15]])smokePuff(p,...s,fi);for(const [x,y]of [[38,161],[99,188],[171,182],[220,144]])ember(p,x,y,3);}
+  if(fi===8){for(const s of [[25,66,11],[224,49,10],[56,18,10],[191,17,10],[121,56,12]])smokePuff(p,...s,fi);for(const [x,y]of [[60,157],[155,177],[210,129]])ember(p,x,y,2);}
+  if(fi===9){smokePuff(p,121,47,7,fi);smokePuff(p,195,15,6,fi);ember(p,75,151,1);ember(p,167,165,2);ember(p,206,117,1);}
+ }
+ return p;}
+function drawScorch(){const p=new Pixels(128,128),pts=[];for(let i=0;i<24;i++){const a=i*Math.PI/12,r=45+5*Math.sin(i*1.9)+3*(i%2);pts.push([64+Math.cos(a)*r,67+Math.sin(a)*r*.55]);}borderPolygon(p,pts,SMOKE[1],SMOKE[0]);p.ellipse(64,67,31,14,SMOKE[0]);for(let i=0;i<7;i++){const a=i*Math.PI*2/7;p.line(64,67,64+Math.cos(a)*35,67+Math.sin(a)*18,FIRE[1]);}for(const [x,y,r]of [[41,60,2],[78,72,2],[66,57,1],[88,65,2],[48,77,1],[59,71,1]])ember(p,x,y,r);return p;}
+function drawFireGround(fi){const p=drawScorch();const tongues=[[29,66,17,25],[47,76,19,29],[68,62,20,34],[91,69,19,27],[75,80,15,20]];for(let i=0;i<tongues.length;i++){const [x,y,w,h]=tongues[i],delta=((i+fi)%4-1)*4;fireBloom(p,x+((fi+i)%2?2:-1),y,w,Math.max(12,h+delta),fi,false);}for(let i=0;i<3;i++)ember(p,32+i*28+fi*2,37+((i+fi)%3)*5,2);return p;}
+if(!process.argv.includes('--preview-only')&&(arg==='fire'||arg==='all')){
+ save('fx_fireball_4f.png',Array.from({length:4},(_,i)=>drawFireball(i)),{kind:'solid',element:'fire',group:'fire',phases:['upper fork flame','split left tail','low tail curl','high tongue rebound'],peakFrame:2,notes:'Faces right. Four separately drawn tail contours around white-yellow head.'});
+ save('fx_fireball_explode_8f.png',Array.from({length:8},(_,i)=>drawFireExplosion(i)),{kind:'solid',element:'fire',group:'fire',phases:['white contact flash','fire bloom opening','full angular bloom','licking flames and smoke','fire retracts embers fly','low flame smoke islands','smoke breaks apart','last smoke chips and embers'],peakFrame:3});
+ save('fx_fireball_max_4f.png',Array.from({length:4},(_,i)=>drawFireball(i,true)),{kind:'solid',element:'fire',group:'fire',phases:['white-gold core two wings','upper wing unfurls','lower wing flares','wings recoil'],peakFrame:1,notes:'New winged design with long tail, not enlarged normal fireball.'});
+ save('fx_fireball_max_explode_10f.png',Array.from({length:10},(_,i)=>drawFireExplosion(i,true)),{kind:'solid',element:'fire',group:'fire',phases:['large gold-white flash','dome forms','broad fire dome','short central pillar and ground ring','pillar retracts ring flares','flame ring and smoke lobes','ring breaks into low tongues','separated smoke and embers','small smoke fragments','last embers'],peakFrame:3});
+ save('fx_fire_ground_4f.png',Array.from({length:4},(_,i)=>drawFireGround(i)),{kind:'solid',element:'fire',group:'fire',phases:['left tongues high','centre flare','right tongues rise','low staggered flame'],peakFrame:1,notes:'Looping low flame on centred scorched oval; ground anchor64,64.'});
+ save('fx_fire_scorch.png',[drawScorch()],{grid:[128,128],scale:4,kind:'solid',element:'fire',group:'fire',notes:'Ragged scorch oval with coal cracks and small glowing embers; ground anchor64,64.'});
+}
+
+// All28 PartA files are original code-drawn pixel assets.
 
 // Review bitmap labels reuse the project's own original tiny UI alphabet.
 const art=fs.readFileSync('art/source/08-gear-icons.mjs','utf8'),gs=art.indexOf('const glyphs='),ge=art.indexOf('\nconst preview=',gs);
@@ -122,7 +178,7 @@ function makeCastPreview(){const d=new Pixels(1240,780,'#1a1526');text(d,'N52 CA
  const scene=floor(1190,220),heroFile=fs.existsSync('art/style-test/n47/hero_mage_default_idle_2f.png')?'art/style-test/n47/hero_mage_default_idle_2f.png':'public/assets/hero_mage_default_idle_2f.png',pilot=heroFile.includes('style-test'),cell=pilot?128:64,h=crop(readPng(heroFile),0,0,cell,cell),k=pilot?.84375:1.6875,feet=pilot?[64,108]:[32,54];
  for(let j=0;j<4;j++){const e=['frost','fire','arcane','storm'][j],cx=140+j*290,cy=162,a=manifest.assets.find(x=>x.file==='fx_cast_circle_'+e+'.png');if(a)blit(scene,native(a),cx-54,cy-54,.84375,'add',.55);blit(scene,h,cx-feet[0]*k,cy-feet[1]*k,k);const orb=manifest.assets.find(x=>x.file==='fx_cast_orb_'+e+'_6f.png');if(orb)blit(scene,native(orb,4),cx-27-27,cy-60-27,.84375,'add',.8);text(scene,e,cx-35,189,1,'#ffffff');}
  blit(d,scene,24,531);text(d,pilot?'N47 APPROVED HD PILOT - REVIEW COMPOSITE':'CURRENT MAGE - SCALE 1.6875',24,510,1);writePng('docs/art-previews/n52-mage-vfx-frost.png',d.width,d.height,d.rgba);manifest.previewMage={path:heroFile,sha256:sha(heroFile),pilotUnapproved:false,pilotApproval:pilot?'owner-approved-2026-12-05-20:20':'not-applicable',runtimeIntegration:pilot?'HD pilot sheet runtime integration not asserted':'current runtime source',cell,scale:k,feet};}
-function atlas(assets,w=1920){const placements=[];let x=24,y=65,row=0;for(const a of assets){const p=a.frameCount>1?readPng(a.path):native(a),pw=Math.max(p.width,a.file.length*6+8);if(x+pw>w-24){x=24;y+=row+34;row=0;}placements.push({a,p,x,y});x+=pw+24;row=Math.max(row,p.height+23);}const d=new Pixels(w,y+row+28,'#1a1526');text(d,'N52 FROST AND CAST - EACH PIXEL AT NATIVE 1X',24,20,2);for(const {a,p,x,y}of placements){text(d,a.file.replace('fx_','').replace('.png','').replaceAll('_','-'),x,y,1);blit(d,p,x,y+18);}return d;}
+function atlas(assets,w=1920,title='N52 FROST AND CAST - EACH PIXEL AT NATIVE 1X'){const placements=[];let x=24,y=65,row=0;for(const a of assets){const p=a.frameCount>1?readPng(a.path):native(a),pw=Math.max(p.width,a.file.length*6+8);if(x+pw>w-24){x=24;y+=row+34;row=0;}placements.push({a,p,x,y});x+=pw+24;row=Math.max(row,p.height+23);}const d=new Pixels(w,y+row+28,'#1a1526');text(d,title,24,20,2);for(const {a,p,x,y}of placements){text(d,a.file.replace('fx_','').replace('.png','').replaceAll('_','-'),x,y,1);blit(d,p,x,y+18);}return d;}
 function frostGameView(t=0){const d=new Pixels(1920,1080),base=readPng('public/assets/tile_grass_a.png');for(let y=0;y<1080;y+=108)for(let x=0;x<1920;x+=108)blitSmooth(d,base,x,y,1.6875);const mageSource=manifest.previewMage.path,mageCell=manifest.previewMage.cell,mage=crop(readPng(mageSource),0,0,mageCell,mageCell),mk=manifest.previewMage.scale,mageFeet=manifest.previewMage.feet;
  const find=f=>manifest.assets.find(x=>x.file===f),smallSlime=fs.existsSync('public/assets/mon_slime_green_hop_8f.png')?'public/assets/mon_slime_green_hop_8f.png':'public/assets/mon_slime_green_move_2f.png',slime=crop(readPng(smallSlime),0,0,48,48),gems=find('fx_frost_gem_6f.png'),flakeFiles=['fx_frost_flake_a.png','fx_frost_flake_b.png','fx_frost_flake_c.png'].map(find),spikes=find('fx_frost_spikes_6f.png'),freeze=find('fx_frost_freeze_4f.png');
  const levels=[{name:'LV 1 - FROST RING',lv:1,r:80,n:6,solid:'fx_frost_crystal_small.png'},{name:'LV 3 - DOUBLE SNOWFLAKE',lv:3,r:100,n:8,solid:'fx_frost_crystal_mid.png'},{name:'MAX - FROST DOMAIN',lv:'max',r:135,n:10,solid:'fx_frost_spire_max.png'}],panels=[];
@@ -132,7 +188,7 @@ function frostGameView(t=0){const d=new Pixels(1920,1080),base=readPng('public/a
   if(v.lv!==1&&inner){const is=rs*(v.lv===3?1.04:1.1);blitSmooth(d,native(inner),cx-128*is,cy-128*is,is,'add',.7);}
   const crystalAsset=find(v.solid),cp=native(crystalAsset),anchors=[];
   for(let i=0;i<v.n;i++){const angle=i*Math.PI*2/v.n+.19,px=cx+Math.cos(angle)*r,py=cy+Math.sin(angle)*r;anchors.push({px,py,angle});}
-  const crystalAt=o=>blitSmooth(d,cp,o.px-cp.width*.84375/2,o.py-(cp.height-2)*.84375,.84375);
+  const crystalAt=o=>blitSmooth(d,cp,o.px-cp.width*.84375/2,o.py-crystalAsset.frames[0].bounds[3]*.84375,.84375);
   anchors.filter(o=>Math.sin(o.angle)<0).forEach(crystalAt);
   const monsters=[[-52,35],[58,27],[-29,-67],[52,-53]];
   for(let mi=0;mi<monsters.length;mi++){const [wx,wy]=monsters[mi],mx=cx+wx*1.6875,my=cy+wy*1.6875;blitSmooth(d,slime,mx-24*1.6875,my-45*1.6875,1.6875);if(panel===2&&freeze&&mi<2)blitSmooth(d,native(freeze,1),mx-48*.84375,my-83*.84375,.84375,'normal',.62);}
@@ -146,9 +202,24 @@ function frostGameView(t=0){const d=new Pixels(1920,1080),base=readPng('public/a
  }
  manifest.frostPreview={file:'docs/art-previews/n52-mage-vfx-frost-gameview.png',size:[1920,1080],worldScale:1.6875,hdArtScale:.84375,lightBlend:'additive',monstersSource:smallSlime,panels,notGameplayCapture:true};return d;}
 function makeFrostPreview(){const current=manifest.assets.filter(x=>x.group!=='fire'),a=atlas(current),g=frostGameView(),d=new Pixels(1920,a.height+g.height+25,'#1a1526');blit(d,a,0,0);blit(d,g,0,a.height+25);writePng('docs/art-previews/n52-mage-vfx-frost.png',d.width,d.height,d.rgba);writePng('docs/art-previews/n52-mage-vfx-frost-atlas.png',a.width,a.height,a.rgba);writePng('docs/art-previews/n52-mage-vfx-frost-gameview.png',g.width,g.height,g.rgba);}
+function fireGameView(){const d=new Pixels(1920,1080),base=readPng('public/assets/tile_grass_a.png');for(let y=0;y<1080;y+=108)for(let x=0;x<1920;x+=108)blitSmooth(d,base,x,y,1.6875);const find=f=>manifest.assets.find(a=>a.file===f),mage=crop(readPng(manifest.previewMage.path),0,0,manifest.previewMage.cell,manifest.previewMage.cell),mk=manifest.previewMage.scale,mf=manifest.previewMage.feet,slimeFile=fs.existsSync('public/assets/mon_slime_green_hop_8f.png')?'public/assets/mon_slime_green_hop_8f.png':'public/assets/mon_slime_green_move_2f.png',slime=crop(readPng(slimeFile),0,0,48,48),stages=['CHARGE','RELEASE','IMPACT','AFTERMATH'],rows=[];
+ for(let row=0;row<2;row++){const max=row===1,oy=row*540;d.rect(0,oy,1920,2,'#34453a');text(d,max?'MAX - WHITE GOLD CORE':'LV 1 - FIREBALL',24,oy+18,2,'#ffffff');for(let stage=0;stage<4;stage++){const ox=stage*480,mx=ox+96,my=oy+355,tx=ox+411,ty=oy+354;if(stage)d.rect(ox,oy+2,2,538,'#34453a');text(d,stages[stage],ox+24,oy+53,2,'#ffffff');
+   if(stage===0){const circle=native(find('fx_cast_circle_fire.png'));blitSmooth(d,circle,mx-54,my-54,.84375,'add',.55);}
+   if(stage===3){const scorch=native(find('fx_fire_scorch.png'));blitSmooth(d,scorch,ox+306-54,oy+350-54,.84375);if(max)blitSmooth(d,native(find('fx_fire_ground_4f.png'),1),ox+306-54,oy+350-54,.84375);else{const smoke=native(find('fx_fireball_explode_8f.png'),6);blitSmooth(d,smoke,ox+306-81,oy+288-81,.84375);}}
+   blitSmooth(d,slime,tx-24*1.6875,ty-45*1.6875,1.6875);
+   if(stage===1){const a=find(max?'fx_fireball_max_4f.png':'fx_fireball_4f.png'),p=native(a,1);blitSmooth(d,p,ox+286-p.width*.84375/2,oy+285-p.height*.84375/2,.84375);}
+   if(stage===2){const a=find(max?'fx_fireball_max_explode_10f.png':'fx_fireball_explode_8f.png'),p=native(a,a.peakFrame);blitSmooth(d,p,ox+306-p.width*.84375/2,oy+285-p.height*.84375/2,.84375);}
+   blitSmooth(d,mage,mx-mf[0]*mk,my-mf[1]*mk,mk);
+   if(stage===0||stage===1){const orb=native(find('fx_cast_orb_fire_6f.png'),stage===0?4:5);blitSmooth(d,orb,mx-27-27,my-60-27,.84375,'add',stage===0?.8:.7);}
+   text(d,max?(stage===2?'PILLAR - FIRE RING - SMOKE':stage===1?'TWO FLAME WINGS - WHITE GOLD CORE':stage===3?'LOW FLAME LOOP AND SCORCH':'RUNE AND STAFF TIP GATHER'):(stage===2?'ANGULAR BLOOM - SMOKE - EMBERS':stage===1?'ROUND CORE - FLICKERING LEFT TAIL':stage===3?'BREAKING SMOKE AND SCORCH':'RUNE AND STAFF TIP GATHER'),ox+24,oy+460,1,'#ffffff');text(d,'SAME MAGE SCALE - WORLD X1.6875',ox+24,oy+486,1,'#e6fbff');
+  }rows.push({level:max?'max':1,stages,projectile:max?'fx_fireball_max_4f.png':'fx_fireball_4f.png',impact:max?'fx_fireball_max_explode_10f.png':'fx_fireball_explode_8f.png',peakFrame:3});}
+ manifest.firePreview={file:'docs/art-previews/n52-mage-vfx-fire-gameview.png',size:[1920,1080],worldScale:1.6875,hdArtScale:.84375,normalBlend:'normal',chargeLightBlend:'additive',mageSource:manifest.previewMage.path,slimeSource:slimeFile,rows,notGameplayCapture:true};return d;}
+function makeFirePreview(){const assets=manifest.assets.filter(a=>a.group==='fire'||a.file==='fx_cast_circle_fire.png'||a.file==='fx_cast_orb_fire_6f.png'),a=atlas(assets,2608,'N52 FIRE - NATIVE 1X - ALL FRAMES'),g=fireGameView(),d=new Pixels(2608,a.height+g.height+25,'#1a1526');blit(d,a,0,0);blit(d,g,344,a.height+25);writePng('docs/art-previews/n52-mage-vfx-fire.png',d.width,d.height,d.rgba);writePng('docs/art-previews/n52-mage-vfx-fire-atlas.png',a.width,a.height,a.rgba);writePng('docs/art-previews/n52-mage-vfx-fire-gameview.png',g.width,g.height,g.rgba);}
 manifest.assets.sort((a,b)=>a.group.localeCompare(b.group)||a.file.localeCompare(b.file));
 makeCastPreview();
 if(manifest.assets.some(a=>a.file==='fx_frost_rune_lv1.png'))makeFrostPreview();
+if(manifest.assets.some(a=>a.file==='fx_fireball_4f.png'))makeFirePreview();
+for(const a of manifest.assets){const w=a.cell||a.grid[0],h=a.cell||a.grid[1];a.centre=[w/2,h/2];a.runtimeBlend=a.kind==='light'?'additive':'normal';if(/crystal_small|crystal_mid|spire_max/.test(a.file))a.groundAnchor=[w/2,a.frames[0].bounds[3]];if(a.file==='fx_frost_spikes_6f.png')a.groundAnchor=[64,64];if(a.file==='fx_frost_freeze_4f.png')a.monsterFootAnchor=[48,83];if(/frost_ground|fire_ground|fire_scorch/.test(a.file))a.groundAnchor=[64,64];if(a.file==='fx_fireball_4f.png')a.projectileHead=[69,48];if(a.file==='fx_fireball_max_4f.png')a.projectileHead=[88,64];}
 manifest.productionComplete=manifest.assets.length===28;
 manifest.reviewState='owner approval pending; not integrated';
 fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,2)+'\n');
@@ -172,6 +243,7 @@ ${hasFrost?'- [Atlas พิกเซล native1×](n52-mage-vfx-frost-atlas.png)
 - แสงหลักซ้ายบน ผลึกแต่ละก้อนวาดfacetซ้ายสว่าง/ขวามืด ลูกแสงชาร์จมี6keyposes: sparks→streams→seed/orbit→elemental core→charged aura→release flash ไม่ได้ย่อขยายภาพเดียว
 - ${hasFrost?'Lv1 วงบางและผลึกเล็ก6กลุ่ม; Lv3 เพิ่มลายหิมะหกfold วงในแยกหมุนสวน ผลึก8กลุ่ม; Max มีวงหลายชั้น ลายผลึกและทองเล็กน้อย ยอดน้ำแข็งสูง10แท่ง':'วงน้ำแข็งและผลึกอยู่ในชุดส่งถัดไป'}
 - ${hasFrostB?'เม็ดผลึกหมุน6มุม มีglintย้ายfacet, เกล็ดหิมะ3รูป, หนามพุ่ง/ค้าง/แตก, ก้อนแช่แข็งมีขอบและกลางโปร่ง, hitกับfrost groundครบ':'เม็ดผลึก เกล็ดหิมะ หนาม ก้อนแช่แข็ง hit และfrost groundยังอยู่ในชุดถัดไป ภาพMaxปัจจุบันเป็นขั้นประกอบระหว่างผลิต'}
+- ${hasFire?'ลูกไฟปกติ4รูปหาง; ร่างเต็มเป็นแกนขาวทองและปีกเปลวไฟ2ข้าง ระเบิดร่างเต็ม10เฟรมแยกflash→dome→pillar→ground ring→smoke/embers ชัด ไฟใช้6tonesรวมขอบและควันใช้3tonesของตัวเอง; สร้างfireground4เฟรมกับscorchแยก':'ลูกไฟทั้ง6ไฟล์จะผลิตหลังส่งfrost/castครบ22ไฟล์ก่อนตามลำดับในprompt'}
 
 ${hasFrost?'เกมจำลองตั้งรัศมี80/100/135worldpx และworld×1.6875 แต่ละpanel640×1080 ใช้Mage/สไลม์4ตัวตำแหน่งเดียวกันเพื่อเทียบความชัด วงจูนจากรัศมีเส้นนอกในnativetextureให้ได้screenradiusเป้าหมาย (ไฟล์runeเองออกแบบให้ย่อขยายตามเลเวลได้) ผลึกHD×0.84375; ศูนย์วง/เท้าMageอยู่จุดเดียวกัน ไม่ใช่gameplaycapture\n':''}
 ## รายการไฟล์

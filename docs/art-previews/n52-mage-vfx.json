@@ -51,7 +51,12 @@
         "rgba": "source and pipeline pixel exact",
         "alpha": "0/255",
         "framesUnique": true
-      }
+      },
+      "centre": [
+        64,
+        64
+      ],
+      "runtimeBlend": "additive"
     },
     {
       "file": "fx_cast_circle_fire.png",
@@ -99,7 +104,12 @@
         "rgba": "source and pipeline pixel exact",
         "alpha": "0/255",
         "framesUnique": true
-      }
+      },
+      "centre": [
+        64,
+        64
+      ],
+      "runtimeBlend": "additive"
     },
     {
       "file": "fx_cast_circle_frost.png",
@@ -146,7 +156,12 @@
         "rgba": "source and pipeline pixel exact",
         "alpha": "0/255",
         "framesUnique": true
-      }
+      },
+      "centre": [
+        64,
+        64
+      ],
+      "runtimeBlend": "additive"
     },
     {
       "file": "fx_cast_circle_storm.png",
@@ -194,7 +209,12 @@
         "rgba": "source and pipeline pixel exact",
         "alpha": "0/255",
         "framesUnique": true
-      }
+      },
+      "centre": [
+        64,
+        64
+      ],
+      "runtimeBlend": "additive"
     },
     {
       "file": "fx_cast_orb_fire_6f.png",
@@ -302,7 +322,12 @@
         "rgba": "source and pipeline pixel exact",
         "alpha": "0/255",
         "framesUnique": true
-      }
+      },
+      "centre": [
+        32,
+        32
+      ],
+      "runtimeBlend": "additive"
     },
     {
       "file": "fx_cast_orb_frost_6f.png",
@@ -410,6 +435,663 @@
         "rgba": "source and pipeline pixel exact",
         "alpha": "0/255",
         "framesUnique": true
+      },
+      "centre": [
+        32,
+        32
+      ],
+      "runtimeBlend": "additive"
+    },
+    {
+      "file": "fx_fire_ground_4f.png",
+      "path": "art/incoming/fx_fire_ground_4f.png",
+      "kind": "solid",
+      "element": "fire",
+      "group": "fire",
+      "grid": [
+        512,
+        128
+      ],
+      "scale": 1,
+      "cell": 128,
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "left tongues high",
+          "opaquePixels": 3874,
+          "bounds": [
+            14,
+            28,
+            114,
+            94
+          ],
+          "rgbaSha256": "90c07275b3643c46634ce85da45caff581f7ba4eb6756a77e877cc899f498693"
+        },
+        {
+          "index": 1,
+          "phase": "centre flare",
+          "opaquePixels": 3898,
+          "bounds": [
+            14,
+            24,
+            114,
+            94
+          ],
+          "rgbaSha256": "98c4edf084850015de44ba851c31d0ab4520707c5c348409903c672e112feaf0"
+        },
+        {
+          "index": 2,
+          "phase": "right tongues rise",
+          "opaquePixels": 3824,
+          "bounds": [
+            14,
+            34,
+            114,
+            94
+          ],
+          "rgbaSha256": "a28f3656e13e2677538306da34bad78a17527c1c9ab536ee9ab220fd4c732627"
+        },
+        {
+          "index": 3,
+          "phase": "low staggered flame",
+          "opaquePixels": 3882,
+          "bounds": [
+            14,
+            32,
+            114,
+            94
+          ],
+          "rgbaSha256": "1cb712fffdb8aaf3c7a352c6af930cda105a4fedcf0dadeaca2fb6e755b8fe9d"
+        }
+      ],
+      "peakFrame": 1,
+      "colors": 7,
+      "palette": [
+        "#5a1e1e",
+        "#f05a28",
+        "#ff9a2e",
+        "#ffd34d",
+        "#2c2533",
+        "#4a3f4f",
+        "#b8301e"
+      ],
+      "size": [
+        512,
+        128
+      ],
+      "sha256": "b6c02b857ee1a3d51614a43a0825b8f0979f577d27fe6539ff946f80bc0fb69f",
+      "notes": "Looping low flame on centred scorched oval; ground anchor64,64.",
+      "centre": [
+        64,
+        64
+      ],
+      "runtimeBlend": "normal",
+      "groundAnchor": [
+        64,
+        64
+      ],
+      "qa": {
+        "pipeline": "passed exact integer grid or native COPY",
+        "rgba": "source and pipeline pixel exact",
+        "alpha": "0/255",
+        "framesUnique": true
+      }
+    },
+    {
+      "file": "fx_fire_scorch.png",
+      "path": "art/incoming/fx_fire_scorch.png",
+      "kind": "solid",
+      "element": "fire",
+      "group": "fire",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "cell": null,
+      "frameCount": 1,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "static",
+          "opaquePixels": 3678,
+          "bounds": [
+            14,
+            40,
+            114,
+            94
+          ],
+          "rgbaSha256": "9b2d14b6b3c59c56ecc3644595d9dab378d4136852e54a2ac474f0947a442549"
+        }
+      ],
+      "peakFrame": 0,
+      "colors": 5,
+      "palette": [
+        "#2c2533",
+        "#4a3f4f",
+        "#b8301e",
+        "#5a1e1e",
+        "#ff9a2e"
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "2d636b6ae7910ce155b1003f54680d01a5752a993105c76275a87cf5aae21122",
+      "notes": "Ragged scorch oval with coal cracks and small glowing embers; ground anchor64,64.",
+      "centre": [
+        64,
+        64
+      ],
+      "runtimeBlend": "normal",
+      "groundAnchor": [
+        64,
+        64
+      ],
+      "qa": {
+        "pipeline": "passed exact integer grid or native COPY",
+        "rgba": "source and pipeline pixel exact",
+        "alpha": "0/255",
+        "framesUnique": true
+      }
+    },
+    {
+      "file": "fx_fireball_4f.png",
+      "path": "art/incoming/fx_fireball_4f.png",
+      "kind": "solid",
+      "element": "fire",
+      "group": "fire",
+      "grid": [
+        384,
+        96
+      ],
+      "scale": 1,
+      "cell": 96,
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "upper fork flame",
+          "opaquePixels": 2681,
+          "bounds": [
+            7,
+            21,
+            88,
+            73
+          ],
+          "rgbaSha256": "4be1e39c6ba1c2a92c3f13d918fcf337e75acdd0c7caf44f92c4cc2e9ff9bd1e"
+        },
+        {
+          "index": 1,
+          "phase": "split left tail",
+          "opaquePixels": 2756,
+          "bounds": [
+            5,
+            21,
+            88,
+            72
+          ],
+          "rgbaSha256": "ae1f5bcf4b8c64b915d0a149f3e38f190be7d2fa5f1a8d32d1b8d5d379113aa0"
+        },
+        {
+          "index": 2,
+          "phase": "low tail curl",
+          "opaquePixels": 2895,
+          "bounds": [
+            5,
+            15,
+            89,
+            75
+          ],
+          "rgbaSha256": "7bc7f984e6cd927cc0188cc2a9eb2b3659e15a1caf68213414e096ed87237dd1"
+        },
+        {
+          "index": 3,
+          "phase": "high tongue rebound",
+          "opaquePixels": 2628,
+          "bounds": [
+            5,
+            19,
+            88,
+            73
+          ],
+          "rgbaSha256": "03fd1eb00c5fe18bc0ff01c3b49596c288fd51937e224c180290db3c779d3e74"
+        }
+      ],
+      "peakFrame": 2,
+      "colors": 6,
+      "palette": [
+        "#5a1e1e",
+        "#f05a28",
+        "#ff9a2e",
+        "#ffd34d",
+        "#fff3b0",
+        "#ffffff"
+      ],
+      "size": [
+        384,
+        96
+      ],
+      "sha256": "06c2a756816f1ff159591633550f2c63520fc0a4213e1df14984080f477eaf98",
+      "notes": "Faces right. Four separately drawn tail contours around white-yellow head.",
+      "centre": [
+        48,
+        48
+      ],
+      "runtimeBlend": "normal",
+      "projectileHead": [
+        69,
+        48
+      ],
+      "qa": {
+        "pipeline": "passed exact integer grid or native COPY",
+        "rgba": "source and pipeline pixel exact",
+        "alpha": "0/255",
+        "framesUnique": true
+      }
+    },
+    {
+      "file": "fx_fireball_explode_8f.png",
+      "path": "art/incoming/fx_fireball_explode_8f.png",
+      "kind": "solid",
+      "element": "fire",
+      "group": "fire",
+      "grid": [
+        1536,
+        192
+      ],
+      "scale": 1,
+      "cell": 192,
+      "frameCount": 8,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "white contact flash",
+          "opaquePixels": 746,
+          "bounds": [
+            60,
+            61,
+            131,
+            131
+          ],
+          "rgbaSha256": "5d173f6c7bf9878bac8083e227c6784e63fe76515dada174eeefba793d8ad8fa"
+        },
+        {
+          "index": 1,
+          "phase": "fire bloom opening",
+          "opaquePixels": 3353,
+          "bounds": [
+            57,
+            55,
+            135,
+            122
+          ],
+          "rgbaSha256": "a048a04c078d6c0ef52924fb4a9bcbc1e9668ebd5f8c1489a46ba9e7d5385432"
+        },
+        {
+          "index": 2,
+          "phase": "full angular bloom",
+          "opaquePixels": 9509,
+          "bounds": [
+            31,
+            23,
+            161,
+            140
+          ],
+          "rgbaSha256": "f25a42e592c532624151cb38bc1168ed43b98ae5ad868dc0db9c8a0bd689d0d5"
+        },
+        {
+          "index": 3,
+          "phase": "licking flames and smoke",
+          "opaquePixels": 12864,
+          "bounds": [
+            25,
+            18,
+            175,
+            165
+          ],
+          "rgbaSha256": "646e354b6b799ffee3be468d76cb49003b89f4f348d8246c2184a1eeb4275b4c"
+        },
+        {
+          "index": 4,
+          "phase": "fire retracts embers fly",
+          "opaquePixels": 11362,
+          "bounds": [
+            12,
+            14,
+            181,
+            169
+          ],
+          "rgbaSha256": "fc3e1ad523432c1c59a7955b12d7ff0e21a0cae8c8b7981e255bf145c0b6d8e1"
+        },
+        {
+          "index": 5,
+          "phase": "low flame smoke islands",
+          "opaquePixels": 7081,
+          "bounds": [
+            21,
+            16,
+            173,
+            155
+          ],
+          "rgbaSha256": "28c2df2cfbf02c2013c7e3cdfddd8a0e79bab75ad3c3cbb2b294833f228df97f"
+        },
+        {
+          "index": 6,
+          "phase": "smoke breaks apart",
+          "opaquePixels": 3130,
+          "bounds": [
+            18,
+            15,
+            175,
+            129
+          ],
+          "rgbaSha256": "b2ecd99693813ed40ffcd1210490bc2f53e6fc84ec3a57e058af2fc076b089dc"
+        },
+        {
+          "index": 7,
+          "phase": "last smoke chips and embers",
+          "opaquePixels": 562,
+          "bounds": [
+            27,
+            20,
+            165,
+            126
+          ],
+          "rgbaSha256": "a3fd9b764c34f805cf6e90009dacf536d6b116f1f928497534f8a6c23dafdceb"
+        }
+      ],
+      "peakFrame": 3,
+      "colors": 9,
+      "palette": [
+        "#5a1e1e",
+        "#ff9a2e",
+        "#fff3b0",
+        "#2c2533",
+        "#f05a28",
+        "#4a3f4f",
+        "#6b5a66",
+        "#ffd34d",
+        "#ffffff"
+      ],
+      "size": [
+        1536,
+        192
+      ],
+      "sha256": "0be5792e6181a89262ef079a4511be48e2c6070ac3b7f04020c9782075c84b5d",
+      "notes": "",
+      "centre": [
+        96,
+        96
+      ],
+      "runtimeBlend": "normal",
+      "qa": {
+        "pipeline": "passed exact integer grid or native COPY",
+        "rgba": "source and pipeline pixel exact",
+        "alpha": "0/255",
+        "framesUnique": true
+      }
+    },
+    {
+      "file": "fx_fireball_max_4f.png",
+      "path": "art/incoming/fx_fireball_max_4f.png",
+      "kind": "solid",
+      "element": "fire",
+      "group": "fire",
+      "grid": [
+        512,
+        128
+      ],
+      "scale": 1,
+      "cell": 128,
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "white-gold core two wings",
+          "opaquePixels": 5232,
+          "bounds": [
+            5,
+            10,
+            114,
+            116
+          ],
+          "rgbaSha256": "fed62ffb3ae5379457d60943015304b51025968cf1d60a27dfd1a6100d9a255a"
+        },
+        {
+          "index": 1,
+          "phase": "upper wing unfurls",
+          "opaquePixels": 5099,
+          "bounds": [
+            5,
+            14,
+            114,
+            112
+          ],
+          "rgbaSha256": "fbec2025f5848723fc7ea1e9494bb3250eaffa0f3b9740297ba8058ff8382c4c"
+        },
+        {
+          "index": 2,
+          "phase": "lower wing flares",
+          "opaquePixels": 5330,
+          "bounds": [
+            5,
+            7,
+            114,
+            118
+          ],
+          "rgbaSha256": "ec7fee4d355a80650bc8e9b89b1493b71aa81165059f82eeb6bb6428f3583881"
+        },
+        {
+          "index": 3,
+          "phase": "wings recoil",
+          "opaquePixels": 5168,
+          "bounds": [
+            5,
+            12,
+            114,
+            114
+          ],
+          "rgbaSha256": "bd3f4e3406e1e8edd33abfaa8ae0ced08a0d8f562057118bb71dbbb136b05ef3"
+        }
+      ],
+      "peakFrame": 1,
+      "colors": 6,
+      "palette": [
+        "#5a1e1e",
+        "#f05a28",
+        "#ff9a2e",
+        "#fff3b0",
+        "#ffd34d",
+        "#ffffff"
+      ],
+      "size": [
+        512,
+        128
+      ],
+      "sha256": "b817697461f5903b1b0e6b4bdc76f740f4b495d8eadf85c3d9931b9272676e96",
+      "notes": "New winged design with long tail, not enlarged normal fireball.",
+      "centre": [
+        64,
+        64
+      ],
+      "runtimeBlend": "normal",
+      "projectileHead": [
+        88,
+        64
+      ],
+      "qa": {
+        "pipeline": "passed exact integer grid or native COPY",
+        "rgba": "source and pipeline pixel exact",
+        "alpha": "0/255",
+        "framesUnique": true
+      }
+    },
+    {
+      "file": "fx_fireball_max_explode_10f.png",
+      "path": "art/incoming/fx_fireball_max_explode_10f.png",
+      "kind": "solid",
+      "element": "fire",
+      "group": "fire",
+      "grid": [
+        2560,
+        256
+      ],
+      "scale": 1,
+      "cell": 256,
+      "frameCount": 10,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "large gold-white flash",
+          "opaquePixels": 1786,
+          "bounds": [
+            72,
+            73,
+            183,
+            183
+          ],
+          "rgbaSha256": "0c4f83dc9113685a7645cb9f4645fb063546619ae398b4e87897555f3b3844c4"
+        },
+        {
+          "index": 1,
+          "phase": "dome forms",
+          "opaquePixels": 6832,
+          "bounds": [
+            59,
+            90,
+            197,
+            183
+          ],
+          "rgbaSha256": "9a0fa3ae7540a3805024de8740512ed2ec89e294827710144c2b095534682d7b"
+        },
+        {
+          "index": 2,
+          "phase": "broad fire dome",
+          "opaquePixels": 22704,
+          "bounds": [
+            30,
+            41,
+            225,
+            202
+          ],
+          "rgbaSha256": "9372a53d6074e38a25a204f85a68b52eb00367c2178ea176167986cdf0da4ec7"
+        },
+        {
+          "index": 3,
+          "phase": "short central pillar and ground ring",
+          "opaquePixels": 20174,
+          "bounds": [
+            15,
+            15,
+            239,
+            209
+          ],
+          "rgbaSha256": "996754f1e6166c9ad8ce1bfcb36d73d6a4a64813868c0ba921812d691f9c68fc"
+        },
+        {
+          "index": 4,
+          "phase": "pillar retracts ring flares",
+          "opaquePixels": 19267,
+          "bounds": [
+            9,
+            18,
+            246,
+            228
+          ],
+          "rgbaSha256": "8725f4de3c6f80e93aaef1c4928ff4323fd7492e108ed7aa2883449f0719f29f"
+        },
+        {
+          "index": 5,
+          "phase": "flame ring and smoke lobes",
+          "opaquePixels": 14188,
+          "bounds": [
+            14,
+            15,
+            239,
+            210
+          ],
+          "rgbaSha256": "49f57a8fd9ea1baadf0cd1cf1b175244aa8a5266c7fa9b6556bf7ac4af6d13e3"
+        },
+        {
+          "index": 6,
+          "phase": "ring breaks into low tongues",
+          "opaquePixels": 7181,
+          "bounds": [
+            14,
+            12,
+            231,
+            201
+          ],
+          "rgbaSha256": "3f62352c80bd0628aa08f0e4b711c760186fe42aaaf0524aa5cc287ecd7042a8"
+        },
+        {
+          "index": 7,
+          "phase": "separated smoke and embers",
+          "opaquePixels": 3425,
+          "bounds": [
+            13,
+            11,
+            233,
+            190
+          ],
+          "rgbaSha256": "e01ff75e278cc6aeb30225b097f57229cc38b71a2d4c63e2689021268a1301f6"
+        },
+        {
+          "index": 8,
+          "phase": "small smoke fragments",
+          "opaquePixels": 1204,
+          "bounds": [
+            14,
+            9,
+            231,
+            178
+          ],
+          "rgbaSha256": "d39e8c2261755b8680d9d291f9b6a01641921249b27c7f059854f6bec1e21079"
+        },
+        {
+          "index": 9,
+          "phase": "last embers",
+          "opaquePixels": 186,
+          "bounds": [
+            74,
+            10,
+            206,
+            166
+          ],
+          "rgbaSha256": "07990b628f83837467e1ac005bc5a64ddea1527fa378e26c9007afa71a4e86b7"
+        }
+      ],
+      "peakFrame": 3,
+      "colors": 9,
+      "palette": [
+        "#2c2533",
+        "#4a3f4f",
+        "#6b5a66",
+        "#5a1e1e",
+        "#ff9a2e",
+        "#f05a28",
+        "#fff3b0",
+        "#ffd34d",
+        "#ffffff"
+      ],
+      "size": [
+        2560,
+        256
+      ],
+      "sha256": "ccd3fc85cb9de1fea69757dedcb084b12d5e6f0ba9f1dac27a89f6591d9579b6",
+      "notes": "",
+      "centre": [
+        128,
+        128
+      ],
+      "runtimeBlend": "normal",
+      "qa": {
+        "pipeline": "passed exact integer grid or native COPY",
+        "rgba": "source and pipeline pixel exact",
+        "alpha": "0/255",
+        "framesUnique": true
       }
     },
     {
@@ -453,13 +1135,22 @@
         432
       ],
       "sha256": "0134f9d47e6c04ebd397a4714fe5ffd87597ba820b19054a9f2e7706f30bdfaf",
-      "notes": "Standing faceted cluster, elemental1px outline; ground anchor bottom-centre at last2rows. Max gold-white tip glint.",
+      "notes": "Standing faceted cluster, elemental1px outline; ground anchor bottom-centre at actual lowest opaque native row. Max gold-white tip glint.",
       "qa": {
         "pipeline": "passed exact integer grid or native COPY",
         "rgba": "source and pipeline pixel exact",
         "alpha": "0/255",
         "framesUnique": true
-      }
+      },
+      "centre": [
+        24,
+        36
+      ],
+      "runtimeBlend": "normal",
+      "groundAnchor": [
+        24,
+        69
+      ]
     },
     {
       "file": "fx_frost_crystal_small.png",
@@ -502,13 +1193,22 @@
         384
       ],
       "sha256": "6e05ddef61812099b3ad37aa698a26d0189c487f7c4d47586a0bbd0d2d924791",
-      "notes": "Standing faceted cluster, elemental1px outline; ground anchor bottom-centre at last2rows. Max gold-white tip glint.",
+      "notes": "Standing faceted cluster, elemental1px outline; ground anchor bottom-centre at actual lowest opaque native row. Max gold-white tip glint.",
       "qa": {
         "pipeline": "passed exact integer grid or native COPY",
         "rgba": "source and pipeline pixel exact",
         "alpha": "0/255",
         "framesUnique": true
-      }
+      },
+      "centre": [
+        16,
+        24
+      ],
+      "runtimeBlend": "normal",
+      "groundAnchor": [
+        16,
+        45
+      ]
     },
     {
       "file": "fx_frost_rune_lv1.png",
@@ -555,7 +1255,12 @@
         "rgba": "source and pipeline pixel exact",
         "alpha": "0/255",
         "framesUnique": true
-      }
+      },
+      "centre": [
+        192,
+        192
+      ],
+      "runtimeBlend": "additive"
     },
     {
       "file": "fx_frost_rune_lv3_inner.png",
@@ -602,7 +1307,12 @@
         "rgba": "source and pipeline pixel exact",
         "alpha": "0/255",
         "framesUnique": true
-      }
+      },
+      "centre": [
+        128,
+        128
+      ],
+      "runtimeBlend": "additive"
     },
     {
       "file": "fx_frost_rune_lv3.png",
@@ -649,7 +1359,12 @@
         "rgba": "source and pipeline pixel exact",
         "alpha": "0/255",
         "framesUnique": true
-      }
+      },
+      "centre": [
+        192,
+        192
+      ],
+      "runtimeBlend": "additive"
     },
     {
       "file": "fx_frost_rune_max_inner.png",
@@ -697,7 +1412,12 @@
         "rgba": "source and pipeline pixel exact",
         "alpha": "0/255",
         "framesUnique": true
-      }
+      },
+      "centre": [
+        128,
+        128
+      ],
+      "runtimeBlend": "additive"
     },
     {
       "file": "fx_frost_rune_max.png",
@@ -746,7 +1466,12 @@
         "rgba": "source and pipeline pixel exact",
         "alpha": "0/255",
         "framesUnique": true
-      }
+      },
+      "centre": [
+        192,
+        192
+      ],
+      "runtimeBlend": "additive"
     },
     {
       "file": "fx_frost_spire_max.png",
@@ -791,13 +1516,22 @@
         512
       ],
       "sha256": "fc3d12b850a423e6de52642de53f45a3608ddabe770d888eb09319a84fa22fa6",
-      "notes": "Standing faceted cluster, elemental1px outline; ground anchor bottom-centre at last2rows. Max gold-white tip glint.",
+      "notes": "Standing faceted cluster, elemental1px outline; ground anchor bottom-centre at actual lowest opaque native row. Max gold-white tip glint.",
       "qa": {
         "pipeline": "passed exact integer grid or native COPY",
         "rgba": "source and pipeline pixel exact",
         "alpha": "0/255",
         "framesUnique": true
-      }
+      },
+      "centre": [
+        32,
+        64
+      ],
+      "runtimeBlend": "normal",
+      "groundAnchor": [
+        32,
+        125
+      ]
     },
     {
       "file": "fx_frost_flake_a.png",
@@ -843,7 +1577,12 @@
         "rgba": "source and pipeline pixel exact",
         "alpha": "0/255",
         "framesUnique": true
-      }
+      },
+      "centre": [
+        12,
+        12
+      ],
+      "runtimeBlend": "additive"
     },
     {
       "file": "fx_frost_flake_b.png",
@@ -890,7 +1629,12 @@
         "rgba": "source and pipeline pixel exact",
         "alpha": "0/255",
         "framesUnique": true
-      }
+      },
+      "centre": [
+        12,
+        12
+      ],
+      "runtimeBlend": "additive"
     },
     {
       "file": "fx_frost_flake_c.png",
@@ -937,7 +1681,12 @@
         "rgba": "source and pipeline pixel exact",
         "alpha": "0/255",
         "framesUnique": true
-      }
+      },
+      "centre": [
+        12,
+        12
+      ],
+      "runtimeBlend": "additive"
     },
     {
       "file": "fx_frost_freeze_4f.png",
@@ -1022,7 +1771,16 @@
         "rgba": "source and pipeline pixel exact",
         "alpha": "0/255",
         "framesUnique": true
-      }
+      },
+      "centre": [
+        48,
+        48
+      ],
+      "runtimeBlend": "normal",
+      "monsterFootAnchor": [
+        48,
+        83
+      ]
     },
     {
       "file": "fx_frost_gem_6f.png",
@@ -1131,7 +1889,12 @@
         "rgba": "source and pipeline pixel exact",
         "alpha": "0/255",
         "framesUnique": true
-      }
+      },
+      "centre": [
+        24,
+        24
+      ],
+      "runtimeBlend": "normal"
     },
     {
       "file": "fx_frost_ground.png",
@@ -1180,7 +1943,16 @@
         "rgba": "source and pipeline pixel exact",
         "alpha": "0/255",
         "framesUnique": true
-      }
+      },
+      "centre": [
+        64,
+        64
+      ],
+      "runtimeBlend": "normal",
+      "groundAnchor": [
+        64,
+        64
+      ]
     },
     {
       "file": "fx_frost_hit_6f.png",
@@ -1288,7 +2060,12 @@
         "rgba": "source and pipeline pixel exact",
         "alpha": "0/255",
         "framesUnique": true
-      }
+      },
+      "centre": [
+        32,
+        32
+      ],
+      "runtimeBlend": "normal"
     },
     {
       "file": "fx_frost_spikes_6f.png",
@@ -1397,7 +2174,16 @@
         "rgba": "source and pipeline pixel exact",
         "alpha": "0/255",
         "framesUnique": true
-      }
+      },
+      "centre": [
+        64,
+        64
+      ],
+      "runtimeBlend": "normal",
+      "groundAnchor": [
+        64,
+        64
+      ]
     }
   ],
   "previewMage": {
@@ -1413,7 +2199,7 @@
       108
     ]
   },
-  "productionComplete": false,
+  "productionComplete": true,
   "reviewState": "owner approval pending; not integrated",
   "batches": {
     "cast": {
@@ -1436,6 +2222,13 @@
       "pipeline": "8/8 passed",
       "independentRgbaPixels": 878080,
       "colors": "2–5",
+      "visual": "Opened native atlas and game-view composite; distinct poses and readable actors."
+    },
+    "fire": {
+      "files": 6,
+      "pipeline": "6/6 passed",
+      "independentRgbaPixels": 1380352,
+      "colors": "5–9",
       "visual": "Opened native atlas and game-view composite; distinct poses and readable actors."
     }
   },
@@ -1494,5 +2287,54 @@
       }
     ],
     "notGameplayCapture": true
+  },
+  "firePreview": {
+    "file": "docs/art-previews/n52-mage-vfx-fire-gameview.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "worldScale": 1.6875,
+    "hdArtScale": 0.84375,
+    "normalBlend": "normal",
+    "chargeLightBlend": "additive",
+    "mageSource": "art/style-test/n47/hero_mage_default_idle_2f.png",
+    "slimeSource": "public/assets/mon_slime_green_hop_8f.png",
+    "rows": [
+      {
+        "level": 1,
+        "stages": [
+          "CHARGE",
+          "RELEASE",
+          "IMPACT",
+          "AFTERMATH"
+        ],
+        "projectile": "fx_fireball_4f.png",
+        "impact": "fx_fireball_explode_8f.png",
+        "peakFrame": 3
+      },
+      {
+        "level": "max",
+        "stages": [
+          "CHARGE",
+          "RELEASE",
+          "IMPACT",
+          "AFTERMATH"
+        ],
+        "projectile": "fx_fireball_max_4f.png",
+        "impact": "fx_fireball_max_explode_10f.png",
+        "peakFrame": 3
+      }
+    ],
+    "notGameplayCapture": true
+  },
+  "finalCheck": {
+    "assetCount": 28,
+    "framesIncludingSingles": 81,
+    "independentRgbaPixels": 6659072,
+    "maxColours": 9,
+    "clippedFrameBorders": [],
+    "first22CanonicalHashes": "unchanged from published frost/cast batches",
+    "optionalGif": "not yet generated"
   }
 }
