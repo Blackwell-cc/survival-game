@@ -69,13 +69,13 @@ def render(t):
     exname='fx_fireball_max_explode_16f.png' if j==2 else 'fx_fireball_explode_14f.png';count=assets[exname]['frameCount'];f=dt//2
     # Generated inferno sheet has a shared grounded base; anchor it to the actual target's ground.
     explosionAnchor=(.5,.9) if j==2 else (.5,.5)
+    if 'fx_fire_scorch_1f.png' in assets and j==2 and 20<=dt<60:
+     place(p,fx('fx_fire_scorch_1f.png'),targetX,targetY+8,HD,opacity=min(.65,(60-dt)/12))
+    if 'fx_fire_ground_8f.png' in assets and j==2 and 10<=dt<48:
+     place(p,fx('fx_fire_ground_8f.png',t),targetX,targetY,HD,opacity=min(1,(48-dt)/10),yscale=.8)
     if f<count:
      if 'fx_fire_glow_8f.png' in assets:place(p,fx('fx_fire_glow_8f.png',t),targetX,targetY+8,HD*1.7,light=True,opacity=.35)
      place(p,fx(exname,f),targetX,targetY,HD*(1.12 if j==2 else 1),opacity=.87 if j<2 else .78,anchor=explosionAnchor)
-    if 'fx_fire_ground_8f.png' in assets and j==2 and 10<=dt<48:
-     place(p,fx('fx_fire_ground_8f.png',t),targetX,targetY,HD,opacity=min(1,(48-dt)/10),yscale=.8)
-    if 'fx_fire_scorch_1f.png' in assets and j==2 and 20<=dt<60:
-     place(p,fx('fx_fire_scorch_1f.png'),targetX,targetY+8,HD,opacity=min(.65,(60-dt)/12))
     # Additional aftermath smoke is a real generated animated puff, moved upward and faded.
     if 18<=dt<50:
      sf=min(7,(dt-18)//4);opacity=min(.65,(50-dt)/16)
@@ -91,7 +91,7 @@ for t in range(N):render(t).save(OUT/f'{t:03}.png')
 gif=ROOT/'docs/art-previews/n52-mage-vfx-fire.gif'
 subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-framerate',str(FPS),'-i',str(OUT/'%03d.png'),'-filter_complex','[0:v]split[a][b];[a]palettegen=max_colors=256:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=3','-loop','0',str(gif)],check=True)
 assert gif.stat().st_size<=8*1024*1024
-g=Image.open(gif);indices=[6,10,25,44,54,64,78,100];contact=Image.new('RGB',(1920,2160),'#1a1526')
+g=Image.open(gif);indices=[8,10,13,14,19,25,44,54,64,78,94,104] if len(assets)==25 else [6,10,25,44,54,64,78,100];contact=Image.new('RGB',(1920,540*math.ceil(len(indices)/2)),'#1a1526')
 for k,idx in enumerate(indices):g.seek(idx);contact.paste(g.convert('RGB'),((k%2)*960,(k//2)*540))
 contact.save('docs/art-previews/n52-mage-vfx-fire-decoded.png')
 aa=[a for a in m['assets'] if a['file'].startswith(('fx_fire','fx_cast_')) and (a['element']=='fire')]

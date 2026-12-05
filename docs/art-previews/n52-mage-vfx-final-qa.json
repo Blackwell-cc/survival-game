@@ -1,0 +1,235 @@
+{
+  "task": "N52b final25",
+  "assets": 25,
+  "frostCast": 16,
+  "fire": 9,
+  "rgbaPixels": 5479424,
+  "sourceRawG5": [
+    {
+      "file": "fx_fire_glow_8f.png",
+      "source": "art/source/n52b-raw-g5/exec-62df5548-ae0a-4022-bf4b-4307042f5148.png",
+      "sourceSha256": "ed428cecec675afb21c10f6eb6eb50634a0f87e4132ae08104908676fcc436d6"
+    },
+    {
+      "file": "fx_fire_ember_6f.png",
+      "source": "art/source/n52b-raw-g5/exec-1433a34d-e10c-4365-aa9a-8d46bb0403ce.png",
+      "sourceSha256": "c36c87977d89b8ab579ea82f739ee571fa4757c6c9e352894514ad7232d29a86"
+    },
+    {
+      "file": "fx_fire_ground_8f.png",
+      "source": "art/source/n52b-raw-g5/exec-50d1ed5e-7405-490a-be6e-f53b1f85d38a.png",
+      "sourceSha256": "460960ccfaaa295a8a40593f157571ab05cf0b2404134bdb656dcdc95dd0ce62"
+    },
+    {
+      "file": "fx_fire_scorch_1f.png",
+      "source": "art/source/n52b-raw-g5/exec-383c5265-9af0-4e0d-8181-8d04f29d950c.png",
+      "sourceSha256": "3cb8ec6e05d2329318365df449990e3bdad3785425fa30794704ae648c96935e"
+    }
+  ],
+  "rimCleanup": {
+    "task": "N52b final rim cleanup per Claude16e6bee",
+    "sourcePath": "art/source/n52b-fire-rim-before.png",
+    "sourceSha256": "c527f965ff482933e51b41c08b5b2c8e029d26596033d474c42aec23fb6ffa63",
+    "outputSha256": "6f632e4657d58bba3a6161cf0cf63a84577df6b52b03e34687b24e7d5e78e776",
+    "changedFrameIndices": [
+      0,
+      1,
+      2
+    ],
+    "changedPixelsByFrame": [
+      858,
+      4062,
+      6003
+    ],
+    "frames4to12": "fullRGBA byte-identical to R2c527f965",
+    "geometry": "existing pixel support, alpha and flare/ray/ring positions unchanged; only brown partial-alpha halo RGB changed",
+    "colorRule": "existing beige/brown RGB only at alpha64/128/192 mapped to existing warmorange252,156,64; opaque255 flare/core/ray pixels unchanged; no new pixels",
+    "warmRamp": [
+      [
+        252,
+        156,
+        64
+      ]
+    ],
+    "alphaRule": "original alpha0/64/128/192/255 retained exactly, halo fades through its existing64/128/192 steps",
+    "first3RgbaBefore": [
+      "45de4ec50e25dbcb6ed75adcfcfa1ed21bdcf9f045488476c2a3e96dafe13e29",
+      "9836e4bee47f064a508077c1ce9fd1f75d170e520cfcca4d1541f7e6d5eabd8a",
+      "983fb06cea6bbdc17963b48c9df2a69020104ffcba13f5f1ab7c0e7c187709c0"
+    ],
+    "first3RgbaAfter": [
+      "57019034705d8b675a135eae8551e10d50c0debcdff1f77bd96dbe78177a7506",
+      "82e47ca7572fec5b3ba2198f25678e345f412ace664d987359e3aae1251d79d4",
+      "2e8007ea99c4a998fded20a7d6631c48ff2bd62d0b8486561e3ee2cae50d0bca"
+    ]
+  },
+  "unchanged": {
+    "published15": true,
+    "G4Five": true,
+    "fireFrames4to12": true,
+    "fireAlphaAndOpaqueFlare": true
+  },
+  "legacy28Removed": [
+    {
+      "file": "fx_cast_circle_arcane.png",
+      "sha256": "1ec744a8cac5d64c7bac71398e072f4296309020d2c6210348085cea99be0bd9"
+    },
+    {
+      "file": "fx_cast_circle_fire.png",
+      "sha256": "6a75973e0038bbe194b86929c8289cfb1958c63290b7c9d4c4b4b1a99dbcc462"
+    },
+    {
+      "file": "fx_cast_circle_frost.png",
+      "sha256": "aa8d9faddc6d7ebd09171a9a0772111f9ded01be30a71e6d88501c6babcefdc2"
+    },
+    {
+      "file": "fx_cast_circle_storm.png",
+      "sha256": "d1de4ca7ede3f8b20d4df84231ef852b28294ff9e0e9f21b4c20f30523abc2de"
+    },
+    {
+      "file": "fx_cast_orb_fire_6f.png",
+      "sha256": "3fdda9f59b8df6522b7f1cfbb91488abe4e787b8e163f35471eaafdae6307532"
+    },
+    {
+      "file": "fx_cast_orb_frost_6f.png",
+      "sha256": "c405491453540d3843ac9220a7428d2a4db944728290947b61c5597cfe4ccbcc"
+    },
+    {
+      "file": "fx_frost_crystal_mid.png",
+      "sha256": "0134f9d47e6c04ebd397a4714fe5ffd87597ba820b19054a9f2e7706f30bdfaf"
+    },
+    {
+      "file": "fx_frost_crystal_small.png",
+      "sha256": "6e05ddef61812099b3ad37aa698a26d0189c487f7c4d47586a0bbd0d2d924791"
+    },
+    {
+      "file": "fx_frost_flake_a.png",
+      "sha256": "79ba51cd0bc7a5c0595ebc5170e7b7013f1a539c97c81861e6166c085ea16247"
+    },
+    {
+      "file": "fx_frost_flake_b.png",
+      "sha256": "afda00ace82951b99a57dc5ffb40c761b2e952cc77321abe3001cbcf8540e397"
+    },
+    {
+      "file": "fx_frost_flake_c.png",
+      "sha256": "50548644b313e633486668608a6b73ba756b83767fd2c3a3afb9fd2ee5b95bc3"
+    },
+    {
+      "file": "fx_frost_freeze_4f.png",
+      "sha256": "41dfd30e451fb19f09eca7f3d7df21ab5d18bc6a99d1e30a627be6daa248bd04"
+    },
+    {
+      "file": "fx_frost_gem_6f.png",
+      "sha256": "629ca871a511fb2fa282516f9f771d234d8807d08ee042e750dbe95ca36b538e"
+    },
+    {
+      "file": "fx_frost_ground.png",
+      "sha256": "d3ac1f32cba512fe83ba40955bad8a9eec6987fbf61a6f031dbdbc733795df0b"
+    },
+    {
+      "file": "fx_frost_hit_6f.png",
+      "sha256": "e20fead74a47504ea8578d4cf4af217eb07384b897808ee7812116df425afd75"
+    },
+    {
+      "file": "fx_frost_rune_lv1.png",
+      "sha256": "9d6af07239844430b535ba614e5f76b83afcc1e7885cffa54d30290909f69bdf"
+    },
+    {
+      "file": "fx_frost_rune_lv3_inner.png",
+      "sha256": "940b1d4d1fe8a2439cf1e60efeb81ae0f7e49376a81d70466e0d32fe2b88b6ec"
+    },
+    {
+      "file": "fx_frost_rune_lv3.png",
+      "sha256": "fc2f461090555bc424dae584cefaed5e878e9118adeff2a333d7787439ad3d60"
+    },
+    {
+      "file": "fx_frost_rune_max_inner.png",
+      "sha256": "ae0f27d7dc4e799cfb9322ded1fece55a0b1d636bc919c4d513193b5ff5067ba"
+    },
+    {
+      "file": "fx_frost_rune_max.png",
+      "sha256": "5fef5294da68e48b3d1b518b17dee10e72f2f747ddf9c3ff4c5295395de6544d"
+    },
+    {
+      "file": "fx_frost_spikes_6f.png",
+      "sha256": "bcf11947e54513e3c07e514e9527bf2fdd9d6af3c0b6dae3d013cb4d485ae645"
+    },
+    {
+      "file": "fx_frost_spire_max.png",
+      "sha256": "fc3d12b850a423e6de52642de53f45a3608ddabe770d888eb09319a84fa22fa6"
+    },
+    {
+      "file": "fx_fire_ground_4f.png",
+      "sha256": "b6c02b857ee1a3d51614a43a0825b8f0979f577d27fe6539ff946f80bc0fb69f"
+    },
+    {
+      "file": "fx_fire_scorch.png",
+      "sha256": "2d636b6ae7910ce155b1003f54680d01a5752a993105c76275a87cf5aae21122"
+    },
+    {
+      "file": "fx_fireball_4f.png",
+      "sha256": "06c2a756816f1ff159591633550f2c63520fc0a4213e1df14984080f477eaf98"
+    },
+    {
+      "file": "fx_fireball_explode_8f.png",
+      "sha256": "0be5792e6181a89262ef079a4511be48e2c6070ac3b7f04020c9782075c84b5d"
+    },
+    {
+      "file": "fx_fireball_max_4f.png",
+      "sha256": "b817697461f5903b1b0e6b4bdc76f740f4b495d8eadf85c3d9931b9272676e96"
+    },
+    {
+      "file": "fx_fireball_max_explode_10f.png",
+      "sha256": "ccd3fc85cb9de1fea69757dedcb084b12d5e6f0ba9f1dac27a89f6591d9579b6"
+    }
+  ],
+  "unrelatedFx7Preserved": [
+    {
+      "file": "fx_king_slam_6f.png",
+      "sha256": "25d93029a566d7b60829baa283713dbfb2d4cbfec3c96486df8b83220bb6574c"
+    },
+    {
+      "file": "fx_slime_boom_8f.png",
+      "sha256": "cd885d71dc43c9a4d9cd68d40318a0f1618a28be44e510da3ac18a17a6ab68a6"
+    },
+    {
+      "file": "fx_slime_glob_green_4f.png",
+      "sha256": "801cf9dc4c07352a3985b37ff6af0b27053765fdf7bf4e38916ad82e2738587b"
+    },
+    {
+      "file": "fx_slime_glob_toxic_4f.png",
+      "sha256": "d10f7afce584b84b9dfdccca3aa58d2d4536badcb1491f41d032cdf9136d4b5f"
+    },
+    {
+      "file": "fx_slime_puddle_goo_4f.png",
+      "sha256": "c00469596fafedb9c1ba159c4bfcf8efe8bf0ae4654bdd5b2acaf92a9340a98b"
+    },
+    {
+      "file": "fx_slime_puddle_green_4f.png",
+      "sha256": "8b8b1a462d22492ce3dd64062ac889b37ae09f9d7c41683781e08550476ea2b8"
+    },
+    {
+      "file": "fx_slime_puddle_toxic_4f.png",
+      "sha256": "901a23ef93ca38e6d03e356601d9eca3e7123f797dee4b7a9623dfce9363f196"
+    }
+  ],
+  "gifs": [
+    {
+      "path": "docs/art-previews/n52-mage-vfx-frost.gif",
+      "frames": 96,
+      "uniformMs": 50,
+      "bytes": 2960858,
+      "sha256": "22e9fd2fba20fd444c0034c29b0007c0aa0c6d5adc51c79f068d02287934f1fb"
+    },
+    {
+      "path": "docs/art-previews/n52-mage-vfx-fire.gif",
+      "frames": 112,
+      "uniformMs": 50,
+      "bytes": 1888464,
+      "sha256": "fb2e36cf08f4b76be12b62c712f523b9ba47ada900d7175dfdcd9aab17926594"
+    }
+  ],
+  "blends": "frost light ADD; fireburst NORMAL body plus separate centralcore ADD; fire solid NORMAL; glow/ember ADD",
+  "provenance": "all bodies drawn by built-in image_gen in complete matching sheets; normalization only; ground matte corrected by built-in image_gen edit; raw/prompt/layout/sourcehash/componentmapping in art/source/n52b* and n52c*",
+  "status": "complete art handoff; owner approved frost/fire5, final4 need Claude review per5017208; awaiting lead QA, no runtime integration claim"
+}
