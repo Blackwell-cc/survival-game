@@ -221,7 +221,6 @@ export const ITEM_WEAPON: Partial<Record<GearBaseId, WeaponLookId>> = {
   staffArcane: 'staff_arcane',
   staffStar: 'staff_star',
   daggerBandit: 'dagger_bandit',
-  daggerIron: 'dagger_iron',
   daggerSteel: 'dagger_steel',
   daggerTwin: 'dagger_twin',
   daggerShadow: 'dagger_shadow',
