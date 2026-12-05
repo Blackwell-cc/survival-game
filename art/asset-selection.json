@@ -3514,6 +3514,31 @@
           "notes": "Redo per art/prompts/57-mage-skill-vfx.md \"Part A2 fix 2 — N52d\": soft glow fading to alpha 0 at the edge, small white-yellow centre, orange and deep orange-red outer band, no grey/brown fill, about 64 px wide, flickering loop; proof over grass ADD/NORMAL and dark ADD. The game uses its own orange code glow until it passes. N52d final candidate 2026-12-06 replaces rejected three-spoke draft: image_gen soft heat falloff, 16RGB, maximum footprint61px, core4-10px pulse (peak10x9), generated alpha error-diffused0/64/128/192/255. Proof docs/art-previews/n52-mage-vfx-n52d.md; awaiting Claude verification, needs-revision retained."
         }
       }
+    },
+    {
+      "id": "N53",
+      "phase": 2,
+      "preview": "docs/art-previews/n53-bolt.png",
+      "animation": "docs/art-previews/n53-bolt.gif",
+      "notes": "docs/art-previews/n53-mage-vfx.md",
+      "manifest": "docs/art-previews/n53-mage-vfx.json",
+      "mode": "native-sheet",
+      "prompt": "art/prompts/57-mage-skill-vfx.md",
+      "title": "เอฟเฟกต์ Mage ส่วนที่เหลือ N53 — 7/27 ไฟล์",
+      "files": [
+        "fx_bolt_8f.png",
+        "fx_bolt_hit_12f.png",
+        "fx_bolt_max_8f.png",
+        "fx_cast_orb_arcane_8f.png",
+        "fx_spark_hit_12f.png",
+        "fx_spark_hit_max_12f.png",
+        "fx_cast_orb_storm_8f.png"
+      ],
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
+        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. No claim that owner or Claude has reviewed these new pieces."
+      }
     }
   ]
 }
