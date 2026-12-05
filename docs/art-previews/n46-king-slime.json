@@ -1,0 +1,853 @@
+{
+  "date": "2026-12-05",
+  "task": "N46",
+  "complete": false,
+  "delivered": 5,
+  "total": 8,
+  "sourceMode": "Built-in image_gen original King contact sheets; native nearest-cell sampling and existing King palette; no upscaling in delivered sheets",
+  "prompt": "art/prompts/53-slime-family-motion.md",
+  "source": "art/source/n46-normalize.mjs",
+  "references": [
+    {
+      "file": "public/assets/mon_slime_green_move_2f.png",
+      "sha256": "f30decdd42186b5cf87ca23233836e88d1af9e1b58e8cc1c7581c59d8629c58d"
+    },
+    {
+      "file": "public/assets/mon_slime_poison_move_2f.png",
+      "sha256": "022c6cf0146e4ad9d7442ba780951e093091bd56602980df8cc0e1811c030aa2"
+    },
+    {
+      "file": "public/assets/boss_slime_king_move_2f.png",
+      "sha256": "3296e1e4a63312e1435fb093efb854c3e9b23a3cd2e72c8a9d42de2c05715a37"
+    },
+    {
+      "file": "public/assets/boss_slime_king_jump_2f.png",
+      "sha256": "e15b5402c9834d36097c0ec7af8c2fffb6530f695d1d981678a90bb94ca81032"
+    }
+  ],
+  "palette": [
+    "#484216",
+    "#082f0f",
+    "#fcf8e5",
+    "#bccb13",
+    "#cbf753",
+    "#d2f77a",
+    "#d38105",
+    "#a0ea2b",
+    "#b3f22a",
+    "#5ac71f",
+    "#80dd1c",
+    "#539435",
+    "#92e71e",
+    "#23a341",
+    "#75dc1e",
+    "#067546",
+    "#58c038",
+    "#02432a",
+    "#7be429",
+    "#5dd948",
+    "#016557",
+    "#057862",
+    "#0baa95",
+    "#e8ffb2"
+  ],
+  "assets": [
+    {
+      "file": "boss_slime_king_hop_8f.png",
+      "path": "art/incoming/boss_slime_king_hop_8f.png",
+      "grid": [
+        1280,
+        160
+      ],
+      "size": [
+        1280,
+        160
+      ],
+      "scale": 1,
+      "cell": 160,
+      "frameCount": 8,
+      "frames": [
+        {
+          "index": 0,
+          "beat": "rest",
+          "x": 8,
+          "y": 29,
+          "w": 144,
+          "h": 126,
+          "right": 151,
+          "bottom": 154,
+          "opaquePixels": 12246,
+          "sourceCrop": [
+            25,
+            84,
+            368,
+            321
+          ],
+          "sourceCell": [
+            443,
+            443
+          ],
+          "sha256": "3c2319a64f2847985446efa6b37cfa9cc8bd286a849e423774bc321f9d23ae6f"
+        },
+        {
+          "index": 1,
+          "beat": "gather",
+          "x": 6,
+          "y": 44,
+          "w": 148,
+          "h": 111,
+          "right": 153,
+          "bottom": 154,
+          "opaquePixels": 10506,
+          "sourceCrop": [
+            27,
+            115,
+            388,
+            290
+          ],
+          "sourceCell": [
+            443,
+            443
+          ],
+          "sha256": "b063e22d19adffe5d5c5ff34b62daf06d6a507ddc6fd49fb76b441c3b30a2ac2"
+        },
+        {
+          "index": 2,
+          "beat": "take-off",
+          "x": 17,
+          "y": 6,
+          "w": 126,
+          "h": 149,
+          "right": 142,
+          "bottom": 154,
+          "opaquePixels": 12582,
+          "sourceCrop": [
+            66,
+            20,
+            313,
+            384
+          ],
+          "sourceCell": [
+            443,
+            443
+          ],
+          "sha256": "cd1972be0c66a95002e66ed1e3ffeb8b2fda3b757593351d8b5ffb04efe53794"
+        },
+        {
+          "index": 3,
+          "beat": "rising",
+          "x": 12,
+          "y": 19,
+          "w": 136,
+          "h": 136,
+          "right": 147,
+          "bottom": 154,
+          "opaquePixels": 12432,
+          "sourceCrop": [
+            54,
+            48,
+            344,
+            343
+          ],
+          "sourceCell": [
+            443,
+            443
+          ],
+          "sha256": "982256e9707106a7faa4c75772c3e62868ec2bc466473f93b9000543cf8b8cbb"
+        },
+        {
+          "index": 4,
+          "beat": "apex",
+          "x": 8,
+          "y": 36,
+          "w": 144,
+          "h": 119,
+          "right": 151,
+          "bottom": 154,
+          "opaquePixels": 11551,
+          "sourceCrop": [
+            28,
+            91,
+            374,
+            309
+          ],
+          "sourceCell": [
+            443,
+            443
+          ],
+          "sha256": "ae150078e75018ae060ffe67e8951282a93393d71347f2aa50954ae3deb4255c"
+        },
+        {
+          "index": 5,
+          "beat": "falling",
+          "x": 13,
+          "y": 23,
+          "w": 134,
+          "h": 132,
+          "right": 146,
+          "bottom": 154,
+          "opaquePixels": 12083,
+          "sourceCrop": [
+            59,
+            82,
+            329,
+            324
+          ],
+          "sourceCell": [
+            443,
+            443
+          ],
+          "sha256": "7dcfd30bfdf411ca1ce8b210345eaa01b78dc5770c32d5834048188e1c2992a9"
+        },
+        {
+          "index": 6,
+          "beat": "impact",
+          "x": 3,
+          "y": 71,
+          "w": 154,
+          "h": 84,
+          "right": 156,
+          "bottom": 154,
+          "opaquePixels": 8128,
+          "sourceCrop": [
+            12,
+            183,
+            422,
+            229
+          ],
+          "sourceCell": [
+            443,
+            443
+          ],
+          "sha256": "9e915f3fe84a39ff288eeef5158d508c18186e816a96f715ffaaa67f6f37244c"
+        },
+        {
+          "index": 7,
+          "beat": "rebound",
+          "x": 5,
+          "y": 39,
+          "w": 149,
+          "h": 116,
+          "right": 153,
+          "bottom": 154,
+          "opaquePixels": 11215,
+          "sourceCrop": [
+            36,
+            110,
+            380,
+            295
+          ],
+          "sourceCell": [
+            443,
+            443
+          ],
+          "sha256": "e6c597b265b5708bac466315b5223aa1eb67da3a0c24f977cd1c99dfb29a2a4e"
+        }
+      ],
+      "colors": 24,
+      "baseline": 154,
+      "alpha": "0/255",
+      "sourceMode": "built-in image_gen",
+      "sourcePrompt": "art/source/n46-generation-inputs.json",
+      "sourceSha256": "709a8623494b519a638728eaed6d83e3e4744f574af69e4196432de764692b21",
+      "sha256": "fa8d737fe935063358b9667a29c9923b90d7ce13a4857b6582c3aa92f13785dc",
+      "validation": {
+        "pipeline": "copied unchanged",
+        "fullRgbaEqual": true,
+        "fullPngByteEqual": true,
+        "frameDistinct": true,
+        "bodyBaseline": 154
+      }
+    },
+    {
+      "file": "boss_slime_king_jump_6f.png",
+      "path": "art/incoming/boss_slime_king_jump_6f.png",
+      "grid": [
+        960,
+        160
+      ],
+      "size": [
+        960,
+        160
+      ],
+      "scale": 1,
+      "cell": 160,
+      "frameCount": 6,
+      "frames": [
+        {
+          "index": 0,
+          "beat": "crouch",
+          "x": 6,
+          "y": 45,
+          "w": 148,
+          "h": 110,
+          "right": 153,
+          "bottom": 154,
+          "opaquePixels": 11016,
+          "sourceCrop": [
+            62,
+            142,
+            411,
+            306
+          ],
+          "sourceCell": [
+            512,
+            512
+          ],
+          "sha256": "6ac6f52c93de707b7e0ed2d8aa42524f28f75963027be84380cdd0887d29ffa1"
+        },
+        {
+          "index": 1,
+          "beat": "deep crouch",
+          "x": 3,
+          "y": 62,
+          "w": 153,
+          "h": 93,
+          "right": 155,
+          "bottom": 154,
+          "opaquePixels": 9284,
+          "sourceCrop": [
+            42,
+            185,
+            432,
+            263
+          ],
+          "sourceCell": [
+            512,
+            512
+          ],
+          "sha256": "ca0e4023af0443b178409faf1e137842bc702118208a1164a5476330e6099d71"
+        },
+        {
+          "index": 2,
+          "beat": "take-off",
+          "x": 17,
+          "y": 10,
+          "w": 126,
+          "h": 145,
+          "right": 142,
+          "bottom": 154,
+          "opaquePixels": 12724,
+          "sourceCrop": [
+            82,
+            37,
+            358,
+            413
+          ],
+          "sourceCell": [
+            512,
+            512
+          ],
+          "sha256": "0654eba16973392154227c01801d04efd3f63047d0ac5397d34ac33ddb5be21b"
+        },
+        {
+          "index": 3,
+          "beat": "apex / crown lift",
+          "x": 8,
+          "y": 6,
+          "w": 144,
+          "h": 149,
+          "right": 151,
+          "bottom": 154,
+          "opaquePixels": 14764,
+          "sourceCrop": [
+            65,
+            44,
+            383,
+            407
+          ],
+          "sourceCell": [
+            512,
+            512
+          ],
+          "sha256": "5eb961ce3f8297e20fb9f574fe0807f652ded91de1e1ba65e5ad8abbb0d2aad1"
+        },
+        {
+          "index": 4,
+          "beat": "falling",
+          "x": 14,
+          "y": 15,
+          "w": 132,
+          "h": 140,
+          "right": 145,
+          "bottom": 154,
+          "opaquePixels": 10834,
+          "sourceCrop": [
+            46,
+            57,
+            466,
+            394
+          ],
+          "sourceCell": [
+            512,
+            512
+          ],
+          "sha256": "01694b0b205c2c9066a467a0df40fdea08d9871a47ff4dfaf428e73e37ed5fa6"
+        },
+        {
+          "index": 5,
+          "beat": "slam / side goo",
+          "x": 3,
+          "y": 74,
+          "w": 154,
+          "h": 81,
+          "right": 156,
+          "bottom": 154,
+          "opaquePixels": 7625,
+          "sourceCrop": [
+            0,
+            199,
+            491,
+            258
+          ],
+          "sourceCell": [
+            512,
+            512
+          ],
+          "sha256": "2c26372fbfc9acb925900e17a2e7266b2838adad6cc3e1922bf07d101d4f54cf"
+        }
+      ],
+      "colors": 23,
+      "baseline": 154,
+      "alpha": "0/255",
+      "sourceMode": "built-in image_gen",
+      "sourcePrompt": "art/source/n46-generation-inputs.json",
+      "sourceSha256": "629957ea3151cf4e5eee7aebd6a21efbb3423f3aec832f240f5cf342710f0387",
+      "sha256": "369ee8e031e254f367b633c705b6d07e02a60bf3685fb314fc0f67fd6269f93f",
+      "validation": {
+        "pipeline": "copied unchanged",
+        "fullRgbaEqual": true,
+        "fullPngByteEqual": true,
+        "frameDistinct": true,
+        "bodyBaseline": 154
+      }
+    },
+    {
+      "file": "boss_slime_king_roar_4f.png",
+      "path": "art/incoming/boss_slime_king_roar_4f.png",
+      "grid": [
+        640,
+        160
+      ],
+      "size": [
+        640,
+        160
+      ],
+      "scale": 1,
+      "cell": 160,
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "beat": "puff up",
+          "x": 8,
+          "y": 35,
+          "w": 144,
+          "h": 120,
+          "right": 151,
+          "bottom": 154,
+          "opaquePixels": 12274,
+          "sourceCrop": [
+            18,
+            54,
+            591,
+            492
+          ],
+          "sourceCell": [
+            627,
+            627
+          ],
+          "sha256": "9c9d168756a6c096b3759c4835594f1e9d0412b460a373ea0d05bafe56411705"
+        },
+        {
+          "index": 1,
+          "beat": "roar / tilted crown",
+          "x": 5,
+          "y": 32,
+          "w": 150,
+          "h": 123,
+          "right": 154,
+          "bottom": 154,
+          "opaquePixels": 13168,
+          "sourceCrop": [
+            19,
+            65,
+            590,
+            484
+          ],
+          "sourceCell": [
+            627,
+            627
+          ],
+          "sha256": "e34e960b38076f7b73dd3e096e015ab1d003877278bc33303b20dfbd627001f8"
+        },
+        {
+          "index": 2,
+          "beat": "roar / ripple",
+          "x": 4,
+          "y": 22,
+          "w": 152,
+          "h": 133,
+          "right": 155,
+          "bottom": 154,
+          "opaquePixels": 13957,
+          "sourceCrop": [
+            23,
+            41,
+            586,
+            514
+          ],
+          "sourceCell": [
+            627,
+            627
+          ],
+          "sha256": "36785114c33086da064e23cdebf0a518d19cb27d8c918df3d72b7520ce1c5fdf"
+        },
+        {
+          "index": 3,
+          "beat": "settle angry",
+          "x": 8,
+          "y": 38,
+          "w": 144,
+          "h": 117,
+          "right": 151,
+          "bottom": 154,
+          "opaquePixels": 11682,
+          "sourceCrop": [
+            19,
+            72,
+            585,
+            477
+          ],
+          "sourceCell": [
+            627,
+            627
+          ],
+          "sha256": "d47ee1894a18f200ee6684bb82e8fd0c0410b78efa5198d88860a4704141e301"
+        }
+      ],
+      "colors": 24,
+      "baseline": 154,
+      "alpha": "0/255",
+      "sourceMode": "built-in image_gen",
+      "sourcePrompt": "art/source/n46-generation-inputs.json",
+      "sourceSha256": "eb2c609c3669ef6158dfec3b77525a8505b27c92aef09beed698c530cb1e9c30",
+      "sha256": "bea1cf58c527af578fd6cc7d5d31f43c030b8c19364edb213d6d9212e6e0c372",
+      "validation": {
+        "pipeline": "copied unchanged",
+        "fullRgbaEqual": true,
+        "fullPngByteEqual": true,
+        "frameDistinct": true,
+        "bodyBaseline": 154
+      }
+    },
+    {
+      "file": "boss_slime_king_hurt_2f.png",
+      "path": "art/incoming/boss_slime_king_hurt_2f.png",
+      "grid": [
+        320,
+        160
+      ],
+      "size": [
+        320,
+        160
+      ],
+      "scale": 1,
+      "cell": 160,
+      "frameCount": 2,
+      "frames": [
+        {
+          "index": 0,
+          "beat": "hit / squeezed eyes / flash",
+          "x": 3,
+          "y": 57,
+          "w": 154,
+          "h": 98,
+          "right": 156,
+          "bottom": 154,
+          "opaquePixels": 9780,
+          "sourceCrop": [
+            51,
+            294,
+            795,
+            505
+          ],
+          "sourceCell": [
+            887,
+            887
+          ],
+          "sha256": "8b60fb28ea352be3765b7ace7d0ca8d38bf54e75e65e6fc8ee35ee9fe7d7c317"
+        },
+        {
+          "index": 1,
+          "beat": "rebound",
+          "x": 9,
+          "y": 47,
+          "w": 142,
+          "h": 108,
+          "right": 150,
+          "bottom": 154,
+          "opaquePixels": 10250,
+          "sourceCrop": [
+            54,
+            223,
+            757,
+            576
+          ],
+          "sourceCell": [
+            887,
+            887
+          ],
+          "sha256": "e3c0c33cc6aff42cce1db4385b0defbe8455315546e887e5017827dcf3d49424"
+        }
+      ],
+      "colors": 24,
+      "baseline": 154,
+      "alpha": "0/255",
+      "sourceMode": "built-in image_gen",
+      "sourcePrompt": "art/source/n46-generation-inputs.json",
+      "sourceSha256": "462ec74536fd97d69d8e4b998e4a3902251403155cf909ef5933ce93b6585c46",
+      "sha256": "ad26883082351a591c459c0c2918ac6e6b80bf4aa1072571b3a82c80b65270c9",
+      "validation": {
+        "pipeline": "copied unchanged",
+        "fullRgbaEqual": true,
+        "fullPngByteEqual": true,
+        "frameDistinct": true,
+        "bodyBaseline": 154
+      }
+    },
+    {
+      "file": "boss_slime_king_death_8f.png",
+      "path": "art/incoming/boss_slime_king_death_8f.png",
+      "grid": [
+        1280,
+        160
+      ],
+      "size": [
+        1280,
+        160
+      ],
+      "scale": 1,
+      "cell": 160,
+      "frameCount": 8,
+      "frames": [
+        {
+          "index": 0,
+          "beat": "hit squash / eyes closing",
+          "x": 5,
+          "y": 47,
+          "w": 150,
+          "h": 108,
+          "right": 154,
+          "bottom": 154,
+          "opaquePixels": 10482,
+          "sourceCrop": [
+            24,
+            134,
+            406,
+            273
+          ],
+          "sourceCell": [
+            443,
+            443
+          ],
+          "sha256": "5619cffb145d8e4d45f3ffd90aec46fbdbaea39625068b8c4ff377f85df60eeb"
+        },
+        {
+          "index": 1,
+          "beat": "sagging / eyes closed",
+          "x": 6,
+          "y": 55,
+          "w": 148,
+          "h": 100,
+          "right": 153,
+          "bottom": 154,
+          "opaquePixels": 9736,
+          "sourceCrop": [
+            25,
+            73,
+            397,
+            334
+          ],
+          "sourceCell": [
+            443,
+            443
+          ],
+          "sha256": "c253b3e454b278497bb2273e7c889e8cb49c4383888e1a7e9be354c905ddf941"
+        },
+        {
+          "index": 2,
+          "beat": "melting drips / crown pop",
+          "x": 6,
+          "y": 26,
+          "w": 148,
+          "h": 129,
+          "right": 153,
+          "bottom": 154,
+          "opaquePixels": 5547,
+          "sourceCrop": [
+            49,
+            867,
+            1162,
+            361
+          ],
+          "sourceCell": [
+            1254,
+            1254
+          ],
+          "targetedEdit": {
+            "sourceSha256": "5c04c35649c4c4380c48de6865f548d299407f31a4b1700baa30d598df5b5f96",
+            "bodyHeight": 45,
+            "crownSource": "art/source/n46-death-frame2-crown.png",
+            "crownSha256": "d6a6476fb1ed18f1ffab7a4f0df48799c19825c1a7019a31b7453314e213b396",
+            "crownPreservedPixels": 1041
+          },
+          "sha256": "416e01027b920c7990b7a1e2243ef027b1c43a917ba04010cfa9e31ebbffa59a"
+        },
+        {
+          "index": 3,
+          "beat": "puddle / crown falls",
+          "x": 6,
+          "y": 63,
+          "w": 148,
+          "h": 92,
+          "right": 153,
+          "bottom": 154,
+          "opaquePixels": 6291,
+          "sourceCrop": [
+            12,
+            155,
+            411,
+            256
+          ],
+          "sourceCell": [
+            443,
+            443
+          ],
+          "sha256": "6ff31979663228744bea027f57df871189830255ad0b073c2d3be7f52627e3af"
+        },
+        {
+          "index": 4,
+          "beat": "smaller puddle / crown contact",
+          "x": 10,
+          "y": 97,
+          "w": 140,
+          "h": 58,
+          "right": 149,
+          "bottom": 154,
+          "opaquePixels": 3812,
+          "sourceCrop": [
+            23,
+            235,
+            393,
+            163
+          ],
+          "sourceCell": [
+            443,
+            443
+          ],
+          "sha256": "7e7d41e87039c3831318a81c571340b1df372fc242ec04fd96557677f597c588"
+        },
+        {
+          "index": 5,
+          "beat": "thin stain / crown bounce",
+          "x": 15,
+          "y": 89,
+          "w": 130,
+          "h": 66,
+          "right": 144,
+          "bottom": 154,
+          "opaquePixels": 2931,
+          "sourceCrop": [
+            40,
+            213,
+            364,
+            185
+          ],
+          "sourceCell": [
+            443,
+            443
+          ],
+          "sha256": "a803415425df288d789c0f4523a86659561404411ed3e343a5c64a803ebfa0c0"
+        },
+        {
+          "index": 6,
+          "beat": "thin stain / crown lands",
+          "x": 20,
+          "y": 114,
+          "w": 120,
+          "h": 41,
+          "right": 139,
+          "bottom": 154,
+          "opaquePixels": 1864,
+          "sourceCrop": [
+            34,
+            270,
+            372,
+            128
+          ],
+          "sourceCell": [
+            443,
+            443
+          ],
+          "sha256": "dd20d53c0c17a5dd4062e72a8d8beb618480b9c4b42e81dd4ebcfce3ec137e61"
+        },
+        {
+          "index": 7,
+          "beat": "thin stain / resting crown",
+          "x": 24,
+          "y": 118,
+          "w": 112,
+          "h": 37,
+          "right": 135,
+          "bottom": 154,
+          "opaquePixels": 1728,
+          "sourceCrop": [
+            48,
+            291,
+            323,
+            106
+          ],
+          "sourceCell": [
+            443,
+            443
+          ],
+          "sha256": "0a380dc42cb9eb1598154cc775a81dfe15f5652e0a73283412f0ec935a5039ed"
+        }
+      ],
+      "colors": 24,
+      "baseline": 154,
+      "alpha": "0/255",
+      "sourceMode": "built-in image_gen",
+      "sourcePrompt": "art/source/n46-generation-inputs.json",
+      "sourceSha256": "51c7cfac114f26521f24c76f5b4af7674a172ca8706b6bc12644ae90b54f94f0",
+      "sha256": "59c7d15be32a64bfb1537bbee2cfd805ec8a7f84a67a550adfdc52b60a5bfff3",
+      "validation": {
+        "pipeline": "copied unchanged",
+        "fullRgbaEqual": true,
+        "fullPngByteEqual": true,
+        "frameDistinct": true,
+        "bodyBaseline": 154
+      }
+    }
+  ],
+  "integrated": false,
+  "preview": {
+    "file": "docs/art-previews/n46-king-slime.png",
+    "scale": 4,
+    "ground": "#7aa05a",
+    "baseline154Guide": true,
+    "gif": "docs/art-previews/n46-king-slime.gif",
+    "gifFrameDelayMs": 100,
+    "gifScale": 2
+  },
+  "limitations": [],
+  "targetedRevision": {
+    "base": "c98a097",
+    "changedBodyFrame": "death index2 only",
+    "bodyHeight": 45,
+    "otherBodyFramesByteIdentical": 27,
+    "otherBodySheetsPngByteIdentical": 4,
+    "crownPixelsPreserved": 1041
+  }
+}
