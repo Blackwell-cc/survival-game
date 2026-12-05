@@ -624,7 +624,7 @@
     },
     {
       "id": "N47",
-      "title": "ตัวละคร HD ต้นแบบ (ผ่านแล้ว · ภาพโชว์ Warrior ใหม่ใช้ในเกม · ชุดยืน/วิ่งรอ N51)",
+      "title": "ตัวละคร HD ต้นแบบ N47 — ภาพโชว์ถูกแทนด้วย HERO5; รอนำเข้ารุ่นใหม่",
       "phase": 1,
       "count": 1,
       "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
@@ -632,7 +632,7 @@
       "preview": "docs/art-previews/n47-hero-hd-pilot.png",
       "notes": "docs/art-previews/n47-hero-hd-pilot.md",
       "usageCounts": {
-        "integrated-code-referenced": 1
+        "ready-to-integrate": 1
       }
     },
     {
@@ -18334,12 +18334,9 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "integrated-code-referenced",
-        "description": "เจ้าของผ่าน N47 แล้ว (\"ผ่าน ทำครบชุดเลย\") · แชทหลักนำภาพโชว์ Warrior ใหม่ไปทับไฟล์เดิมใน public/assets ใช้ในหน้าสร้างและหน้าเลือกตัวละครทันที · ไฟล์ยืน/วิ่ง 4 แผ่นใน art/style-test/n47 ยังไม่เลือก รอชุดเต็ม N51",
-        "evidence": "src/ui/createScreen.ts:25, src/ui/createScreen.ts:32, src/ui/lobbyScreen.ts:17",
-        "integrationRevision": "fba54a8",
-        "referenceKind": "direct",
-        "notes": "Owner approval relayed by the main session 2026-12-05 (fba54a8). Registered by the art-codex Claude session."
+        "status": "ready-to-integrate",
+        "description": "ไฟล์ปัจจุบันเป็น HERO5 Warrior showcase ที่เจ้าของเลือก identity ใหม่และHeadตรวจแล้ว; รอนำเข้าตามHERO5 integration handoff ไม่ใช้หลักฐานN47เก่าเป็นการยืนยันรุ่นนี้",
+        "notes": "Current source SHA645bbcdcfaa9bab385bb8443030fdf761c6913992590467eaa54346bc8f03db2. Historical N47 approval/integration fba54a8 and old source SHA c5f4083c48aa4ec260961e129129a7e003085b64df1ab2268f6044aa1a12402e remain in defaultUsage/Git history; they do not certify the replacement HERO5 pixels. Whole35 art delivery fa11746; code handoff docs/art-previews/hero5-integration.md. No new owner approval gate."
       }
     },
     {
