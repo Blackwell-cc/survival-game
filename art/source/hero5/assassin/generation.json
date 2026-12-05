@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "class": "assassin",
+  "date": "2026-12-05",
+  "execution": "built-in image_gen only; no API/CLI/stock/font",
+  "referenceRoles": [
+    {
+      "path": "art/source/hero5/references/owner-five-heroes.png",
+      "sha256": "9086556e59b12dd274605f604c6fb194823f1fe78a839cc6bbacfeb0652c5d14",
+      "role": "authoritative owner-selected identities"
+    },
+    {
+      "path": "art/source/hero5/references/owner-gameplay-scale.png",
+      "sha256": "3fab16002e90c4d776e6233ff5eb9dc155edd0bb154f1ed7734c4b5ba50a6f57",
+      "role": "scale/readability only"
+    }
+  ],
+  "rawSources": [
+    {
+      "source": "art/source/hero5/assassin/attack.raw.png",
+      "sha256": "31001b816471630e1fbe627dd58a4cc12dc1ac915881e8c241bef336371f3f9f",
+      "kind": "builtin-image_gen",
+      "fullPrompt": "art/source/hero5/assassin/attack.prompt.txt",
+      "promptSha256": "7204fa3ff0aa1f0b025560a62169a2e7264b7bd133fdaec44d1b6cc0c05f38d5"
+    },
+    {
+      "source": "art/source/hero5/assassin/cast.raw.png",
+      "sha256": "ef7297ea4eac14009a13aab270fa4313f36e5ecaa2fd04e91ef53ca4cd598d4f",
+      "kind": "builtin-image_gen",
+      "fullPrompt": "art/source/hero5/assassin/cast.prompt.txt",
+      "promptSha256": "b542588c3b2716d41746776639cf95bb8ee2decec54424c95a2d0a379a54e9f9"
+    },
+    {
+      "source": "art/source/hero5/assassin/death.raw.png",
+      "sha256": "9fb394e493f48d208caae3b8b3bd1fefc3b9e86d3de789c21e1c60d86905dd0a",
+      "kind": "builtin-image_gen",
+      "fullPrompt": "art/source/hero5/assassin/death.prompt.txt",
+      "promptSha256": "96d171c4ad57ab5022f34c693ef92afdbc02fb7164497885d4b5cc0f678bb304"
+    },
+    {
+      "source": "art/source/hero5/assassin/hurt.raw.png",
+      "sha256": "c357b418ff06b35cad9e6a3b4f36d35886dc8bb5425e4dd36d3df5328686b466",
+      "kind": "builtin-image_gen",
+      "fullPrompt": "art/source/hero5/assassin/hurt.prompt.txt",
+      "promptSha256": "9573c990a03c51f9352b55741e6ef4d6c0cd9254c6247fbc977438c2f865fd97"
+    },
+    {
+      "source": "art/source/hero5/assassin/idle.raw.png",
+      "sha256": "6b6ca8ee4d0f44c9097fb16a2b810aa8524942b448e69b8cb4846b59ada6fa59",
+      "kind": "builtin-image_gen",
+      "fullPrompt": "art/source/hero5/assassin/idle.prompt.txt",
+      "promptSha256": "7fda097d416fc6fb501e65ec2c519a398bfb5af1cdfd52438dbee4940179041b"
+    },
+    {
+      "source": "art/source/hero5/assassin/run.raw.png",
+      "sha256": "50bcf4b130f9046a215ff352e27306613237335477a75aa81dfb759781c4f2ba",
+      "kind": "builtin-image_gen",
+      "fullPrompt": "art/source/hero5/assassin/run.prompt.txt",
+      "promptSha256": "cc8ea38e86a600588db734f99e3bf709ed4f465073a7a62911bc5171af41c9dc"
+    },
+    {
+      "source": "art/source/hero5/assassin/showcase.raw.png",
+      "sha256": "c16f6661ae6fade84badfc135659c3094e15e40d89dda9d42ae364577e268834",
+      "kind": "builtin-image_gen",
+      "fullPrompt": "art/source/hero5/assassin/showcase.prompt.txt",
+      "promptSha256": "3c8406faafd8ce3b6cbf1c676131482fc9b52b416dc85071d1589ecb1e069ee5"
+    }
+  ],
+  "rawRetention": "Full image_gen RGBA source plus individual full-resolution source-tile crops retained. Repackable.",
+  "allowedNormalization": [
+    "alpha threshold",
+    "crop",
+    "resize",
+    "shared palette quantization",
+    "pack"
+  ],
+  "canonicalSelection": "Exactly seven existing named assets replaced for requested identity, no alternate active versions. Registry handled by deputy/code lead."
+}
