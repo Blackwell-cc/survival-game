@@ -75,6 +75,9 @@ const rawAnchors={
  inn:{doorCentre:[560,935],doorBase:[560,1040],chimneyTop:[300,91],lanterns:[[657,861]],windowLights:[[283,470],[610,488],[954,470],[284,857],[853,857]],footprint:[140,1010,1040,1105]},
  potion_shop:{doorCentre:[334,979],doorBase:[334,1130],chimneyTop:[308,113],lanterns:[[471,850]],windowLights:[[565,565]],footprint:[175,1060,1000,1190]},
  smithy:{doorCentre:[478,895],doorBase:[478,1030],chimneyTop:[343,102],lanterns:[[584,793]],windowLights:[[280,792]],forgeLight:[780,855],footprint:[147,967,1180,1060]},
+ class_hall:{doorCentre:[639,921],doorBase:[639,1040],chimneyTop:[380,121],lanterns:[[479,839],[800,839]],windowLights:[[642,455],[574,606],[730,606],[231,685],[1066,685],[233,900],[1060,900]],footprint:[112,1000,1250,1092]},
+ guild_house:{doorCentre:[584,950],doorBase:[584,1080],chimneyTop:[312,121],lanterns:[[411,871],[746,871]],windowLights:[],footprint:[110,1060,1090,1142]},
+ wardrobe_tent:{doorCentre:[569,843],doorBase:[569,1015],chimneyTop:null,lanterns:[],windowLights:[],mirrorCentre:[835,900],footprint:[149,944,1073,1075]},
 };
 function mapAnchors(key,clean,fit,body){
  const r=rawAnchors[key];assert(r,`raw landmarks missing ${key}`);const[ox,oy]=fit.placement,[cx,cy]=clean.crop,f=fit.factor;
@@ -82,7 +85,7 @@ function mapAnchors(key,clean,fit,body){
   if(body.get(x,y)[3])return[x,y];for(let d=1;d<9;d++)for(let yy=y-d;yy<=y+d;yy++)for(let xx=x-d;xx<=x+d;xx++)if(xx>=0&&yy>=0&&xx<body.width&&yy<body.height&&body.get(xx,yy)[3])return[xx,yy];throw Error(`${key} anchor not on body ${xy}`);};
  const fp=r.footprint,l=Math.round((fp[0]-cx)*f+ox),t=Math.round((fp[1]-cy)*f+oy),right=Math.round((fp[2]-cx)*f+ox),bottom=Math.min(body.height-1,Math.round((fp[3]-cy)*f+oy));
  const a={units:'nativeGridPixels',origin:[body.width/2,body.height-2],frontBaseRow:body.height-2,doorCentre:point(r.doorCentre),doorBase:point(r.doorBase),chimneyTop:point(r.chimneyTop),lanterns:(r.lanterns||[]).map(point),windowLights:(r.windowLights||[]).map(point),gatePassage:null,blockingFootprint:{x:l,y:t,width:right-l+1,depth:bottom-t+1,bottom:bottom+1,anchor:[body.width/2,body.height-2]},sourceLandmarks:r,method:'Manual landmarks visually located on new own raster, transformed into fitted native grid; light/door points verified opaque body pixels'};
- if(r.forgeLight)a.forgeLight=point(r.forgeLight);a.interaction=[a.doorCentre?.[0]??body.width/2,body.height-2];return a;
+ if(r.forgeLight)a.forgeLight=point(r.forgeLight);if(r.mirrorCentre)a.mirrorCentre=point(r.mirrorCentre);a.interaction=[a.doorCentre?.[0]??body.width/2,body.height-2];return a;
 }
 function stats(p){
  const colors=new Set();let black=0,opaque=0;for(let i=0;i<p.rgba.length;i+=4){const c=p.rgba.subarray(i,i+4);assert(c[3]===0||c[3]===255,'binary alpha');if(c[3]){opaque++;colors.add(hex(c));if(c[0]===0&&c[1]===0&&c[2]===0)black++;}else assert(c[0]===0&&c[1]===0&&c[2]===0,'transparent RGB zero');}
