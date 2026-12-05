@@ -1,0 +1,396 @@
+{
+  "task": "N43",
+  "date": "2026-12-05",
+  "image": [
+    1920,
+    1080
+  ],
+  "panel": [
+    960,
+    540
+  ],
+  "scale": 1,
+  "method": "Composed native repository-asset comparison, not a gameplay capture",
+  "newAssets": 24,
+  "baseWeights": [
+    0.6,
+    0.4
+  ],
+  "actors": {
+    "trail": {
+      "hero": [
+        480,
+        300
+      ],
+      "mushrooms": [
+        [
+          360,
+          278
+        ],
+        [
+          600,
+          230
+        ],
+        [
+          580,
+          360
+        ]
+      ],
+      "gems": [
+        [
+          450,
+          325
+        ],
+        [
+          470,
+          323
+        ],
+        [
+          500,
+          320
+        ],
+        [
+          525,
+          338
+        ],
+        [
+          550,
+          335
+        ]
+      ]
+    },
+    "pond": {
+      "hero": [
+        440,
+        300
+      ],
+      "mushrooms": [
+        [
+          340,
+          345
+        ],
+        [
+          610,
+          330
+        ],
+        [
+          565,
+          245
+        ]
+      ],
+      "gems": [
+        [
+          450,
+          325
+        ],
+        [
+          470,
+          330
+        ],
+        [
+          490,
+          320
+        ],
+        [
+          535,
+          320
+        ],
+        [
+          565,
+          345
+        ]
+      ]
+    }
+  },
+  "trailPatches": [
+    [
+      "moss_a",
+      180,
+      150
+    ],
+    [
+      "moss_b",
+      630,
+      150
+    ],
+    [
+      "leaves_a",
+      350,
+      430
+    ],
+    [
+      "roots_a",
+      800,
+      405
+    ],
+    [
+      "glowmoss_a",
+      470,
+      180
+    ],
+    [
+      "puddle_a",
+      130,
+      430
+    ],
+    [
+      "moss_a",
+      680,
+      470
+    ],
+    [
+      "moss_b",
+      900,
+      230
+    ]
+  ],
+  "pondPatches": [
+    [
+      "moss_b",
+      200,
+      160
+    ],
+    [
+      "leaves_a",
+      470,
+      160
+    ],
+    [
+      "glowmoss_a",
+      710,
+      205
+    ],
+    [
+      "roots_a",
+      790,
+      430
+    ],
+    [
+      "moss_a",
+      220,
+      445
+    ],
+    [
+      "puddle_a",
+      520,
+      440
+    ],
+    [
+      "leaves_a",
+      900,
+      130
+    ],
+    [
+      "moss_b",
+      90,
+      330
+    ]
+  ],
+  "trailProps": [
+    [
+      "root_arch",
+      210,
+      206
+    ],
+    [
+      "shelf_stump",
+      160,
+      230
+    ],
+    [
+      "bush_dark",
+      255,
+      235
+    ],
+    [
+      "rocks",
+      770,
+      435
+    ],
+    [
+      "shelf_stump",
+      720,
+      455
+    ],
+    [
+      "bush_dark",
+      820,
+      462
+    ],
+    [
+      "ruin_wall",
+      765,
+      490
+    ],
+    [
+      "signpost",
+      290,
+      228
+    ]
+  ],
+  "pondProps": [
+    [
+      "ruin_pillar",
+      770,
+      190
+    ],
+    [
+      "ruin_wall",
+      815,
+      205
+    ],
+    [
+      "bush_dark",
+      725,
+      220
+    ],
+    [
+      "shelf_stump",
+      775,
+      235
+    ],
+    [
+      "root_arch",
+      740,
+      445
+    ],
+    [
+      "rocks",
+      795,
+      465
+    ],
+    [
+      "bush_dark",
+      695,
+      465
+    ],
+    [
+      "glow_reeds",
+      98,
+      430
+    ],
+    [
+      "glow_reeds",
+      150,
+      448
+    ],
+    [
+      "glow_reeds",
+      236,
+      430
+    ],
+    [
+      "signpost",
+      285,
+      222
+    ]
+  ],
+  "treelineStride": 200,
+  "treelinePaintedOverlap": 40,
+  "treelineSideStride": 50,
+  "treelineSideAnchorX": -50,
+  "treelineBackRingOffset": 28,
+  "treelineBackRingTint": 0.78,
+  "lightshaftAlpha": 0.3,
+  "lightshaftBlend": "ADD",
+  "lightshaftPositions": [
+    [
+      350,
+      65
+    ],
+    [
+      630,
+      110
+    ],
+    [
+      780,
+      330
+    ]
+  ],
+  "roadComposite": {
+    "spacing": 36,
+    "curveSpacing": 32,
+    "jitter": 2,
+    "mossPalette": [
+      "#293f33",
+      "#2c4436",
+      "#2f4a3a",
+      "#35503e",
+      "#3b5742",
+      "#435d48"
+    ],
+    "passes": [
+      "moss-palette pixels of ALL stamps",
+      "remaining opaque pixels of ALL stamps"
+    ],
+    "sharedCentre": {
+      "rect": [
+        24,
+        29,
+        17,
+        7
+      ],
+      "color": "#453e34"
+    },
+    "minCentreDirtWidth": 36,
+    "ordinaryWeights": {
+      "a": 0.7,
+      "b": 0.3,
+      "c": 0
+    },
+    "forestTrailWeights": {
+      "a": 0.6,
+      "b": 0.25,
+      "c": 0.15
+    }
+  },
+  "referenceHashes": {
+    "public/assets/tile_forest_a.png": "8b1d723ee1a44443a33371f5c1e38238dcf2add49c29494d42b303ae2319dc9e",
+    "public/assets/tile_forest_b.png": "226c8a4145006c79ff3f3fd6cc8329f981fb07de47a5d6e7fd4b84c31de7c2a0",
+    "art/incoming/tile_patch_mf_moss_a.png": "0a10df8de7d393f498636bae03eb6508501cfd32a6b5e4ce4a9d89e00d2c069d",
+    "art/incoming/tile_patch_mf_moss_b.png": "4d10327c333909f9c46994f623172ca20957d6f86e1526d0661e3a6044416e18",
+    "art/incoming/tile_patch_mf_leaves_a.png": "411ea089916dfeacb134ec9bbf5ae8c8a2cbadebfd64e20a50d5567735a0c18a",
+    "art/incoming/tile_patch_mf_roots_a.png": "fcbe5cd9a7b74fa0b9319afe223ac024ad8c59342ced644134eb5993a79ef959",
+    "art/incoming/tile_patch_mf_glowmoss_a.png": "d5e8cb616ad2f414c18327ecc35f12e69c62ea133bc452dbaf0c2d42ba67911f",
+    "art/incoming/tile_patch_mf_puddle_a.png": "57b1266e61ec183b61dcee903ca119d56c2a34e7132a099f5bf61ef93af55139",
+    "art/incoming/tile_road_mf_a.png": "a17a8465c7b1ff698add516ddbd48f01df33b74925a467f15b417daab22770a9",
+    "art/incoming/tile_road_mf_b.png": "50f48f8caf000081da781de8c48aa3a0b8723f3e58148112c41b30c7fc867213",
+    "art/incoming/tile_road_mf_c.png": "f48648fd1d4191edb6a2b027ccc39a42884cb2b450ceafe5a0986c28bfd73c75",
+    "art/incoming/prop_mf_treeline_a.png": "5f870af828cdaf3abea68b4e245b7229b27e6698f43700e5e28a274ca27f9c71",
+    "art/incoming/prop_mf_treeline_b.png": "7675b54cc7dbf6e7e0e2c23f6ecafd1a49af51be2c1286c3ce961822b6b46b6a",
+    "art/incoming/tile_decal_mf_twigs.png": "58d741ab329b8d748a35f3c54308027dd1b15247ab86ed35621f0d8fb9652073",
+    "art/incoming/tile_decal_mf_shrooms_tiny.png": "4492cc591bd4c09b0e96ee7baa9c4440510b1c0ca44d7f7a4ba670003faf8656",
+    "art/incoming/tile_decal_mf_pebbles_moss.png": "a1d30d564466ed1bf7a8d60290581789cf74852bfdba595653c99ec3a1293650",
+    "art/incoming/tile_decal_mf_spores.png": "2ce0d82b9b4aa9a7c86ce4e22c3129b135a3be8076b1eaaea334bf847ab3ec1d",
+    "art/incoming/prop_mf_root_arch.png": "b36ca7f06d2103d30a6559a560dfba88b5fc3bd05eab63f3b440e68383ea72ab",
+    "art/incoming/prop_mf_signpost.png": "814d0f172406b54660c70581c0e915e2838bd5c87f2db100a74060862b58d705",
+    "art/incoming/prop_mf_shelf_stump.png": "4583dfb445dd8e6db71e61d40619f4b4133d9f7f1ed890d536a4c95aab89736d",
+    "art/incoming/prop_mf_bush_dark.png": "e7da70a0d18327fdb8b2c245a6e7e2dbc4771f1f04f7a38380015b1f0a6de02d",
+    "art/incoming/prop_mf_rocks.png": "382b4d8a10e3f910621f17c994a760ca5e7ba1abb396640b6fff949a053081ff",
+    "art/incoming/prop_mf_ruin_wall.png": "da21ffaad92392c509b871c039128291dea8e7edccdf1eb68db47508cd7b375a",
+    "public/assets/mon_mushroom_move_2f.png": "5e506747b7e957b71ce7d1e8b7e216b745c35710f3881f626362d7dea282bffb",
+    "public/assets/hero_warrior_default_idle_2f.png": "927d362dea5cbdaed08a5a5b3d7fd5f50d80b6f2bf8b891cbb233df9cfe49fc1",
+    "art/incoming/tile_fx_mf_lightshaft.png": "633b81837e73c9bb29fcd34b88b58044e7cc7fc63b5ac4fb5abad29fd0a5468a",
+    "public/assets/prop_mf_glow_pond.png": "e6d54f098dc8cfb545bcad192cf7fa4f8ac18321ee97ffbd94e45932e4acf704",
+    "art/incoming/prop_mf_ruin_pillar.png": "aa3aa17c78d235d7cd81755e0a1424792291314bae0799360e41ce57316429d7",
+    "art/incoming/prop_mf_glow_reeds.png": "5d2ce3118e624e309dc62395bd476fcea4f979a6512e40ec9ab651699e57d496",
+    "public/assets/prop_mf_tree_dark.png": "89614eb016af2596ce8c29bcc8bd18afe0d670d6e3acc84a43d623da63c24c50",
+    "public/assets/prop_mf_fern.png": "b6ba393b25d2f86ab7d710df79e1af056ce152888827d20d0958205c07fb4f52",
+    "public/assets/prop_mf_log.png": "df1fcf0b64dcb438416137b633d93a29f6a7cf4436847d22e276fc32f2e4a363",
+    "public/assets/prop_mf_rock_mossy.png": "0568dda9d86fa33bc921be71d42f53559dfd89f8bf43261875c65efd47ebcb86",
+    "public/assets/prop_mf_stump.png": "47b64a5871dad7a16211108c9ac513576986617922b12ac2db469952fa609260",
+    "public/assets/prop_mf_mushroom_cluster.png": "8c15b6264a92e7fc0c235816237584e9fba13153abaaa8493fd34f68fd98e3c5",
+    "public/assets/prop_mf_tree_dark_b.png": "58231daa5027384122e14c6c7c19381dfe72064dc591156119ed775d25f8279f"
+  },
+  "gemSource": {
+    "file": "src/render/textures.ts",
+    "sha256": "8962bfda3637ff95a1b3b49ee63fd059ddc16fa35374085d18da5c6481acaf1a",
+    "rows": "GEM_ROWS",
+    "native": [
+      7,
+      9
+    ]
+  },
+  "outputSha256": "264cd8a5ca839925d5ea1c85f7e8be6287c153b018338265b410255e96288fd0",
+  "keepClearCheck": "all new prop foot positions >=120px from hero; >=48px from road centre"
+}
