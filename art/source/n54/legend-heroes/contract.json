@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "task": "N54 A5 owner-selected legendary covers",
+  "status": "selected identities; static separation and animation contract preparation",
+  "ownerSelectionEvidence": {
+    "reference": "codex-clipboard-399ae6a1-bd8a-4eb0-b793-4096e9d55bd3.png",
+    "reportedBy": "Head Codex, direct owner selection relayed 2026-12-06",
+    "warrior": "purple-black/gold armour, greatsword, no shield, dragon spirit",
+    "mage": "purple-black/gold robes, ring staff, floating sun book, halo/ribbons/crystals"
+  },
+  "baseMotionContract": {
+    "confirmedBy": "support Codex 2026-12-06",
+    "cell": [192, 192],
+    "neutralBodyHeight": 150,
+    "footPixelRow": 168,
+    "groundOrigin": [96, 169],
+    "phaserOrigin": [0.5, 0.8802083333333334],
+    "drawScale": 0.5,
+    "worldToScreenFHD": 1.6875,
+    "neutralBodyScreenFHD": 126.5625,
+    "idle": {"frames": 2, "fps": 1, "compatibilityFramesIdentical": true},
+    "run": {"frames": 4, "phases": ["A", "passing", "B", "passing"], "frameMs": 160},
+    "attack": {"frames": 6},
+    "cast": {"frames": 6},
+    "hurt": {"frames": 2},
+    "death": {"frames": 6},
+    "productionGate": "Use actual updated base frame SHA and rig before deriving covers; never old 8-frame run or rigid v1."
+  },
+  "legendaryCoverCanvasProposal": {
+    "confirmedAsProposalBy": "Head Codex 2026-12-06; runtime contract not yet published",
+    "cell": [256, 256],
+    "groundOrigin": [128, 169],
+    "normalizedOrigin": [0.5, 0.66015625],
+    "drawScale": 0.5,
+    "bodyHeight": 150,
+    "reason": "Keep selected greatsword without cropping or shrinking actor. Base remains192."
+  },
+  "layerPlan": [
+    {"key": "ground_fire", "role": "below actor; low-contrast clear centre; gold/violet elliptical circle, no letters"},
+    {"key": "warrior_dragon_spirit", "role": "behind body; gold/violet spectral spiral, no solid dragon body"},
+    {"key": "warrior_weapon_flame", "role": "attached to sword edge; separate from cover"},
+    {"key": "mage_halo_ribbons", "role": "behind body; gold/violet ring halo and flowing ribbons"},
+    {"key": "mage_crystals", "role": "orbiting violet crystal particles, clear central corridor"},
+    {"key": "mage_book", "role": "floating separate grimoire, own circle/eight-ray sun, no letters"},
+    {"key": "mage_staff_flame", "role": "attached to staff gem; violet core and warm gold sparks"},
+    {"key": "embers", "role": "sparse front/back floating gold/violet sparks"}
+  ],
+  "boundaries": "Only own n54 legend-heroes sources and n54-legend-hero previews. No base HERO5 edits, no registry, no incoming, no runtime integration claim.",
+  "otherN54PartB": "Dragon/minion/lair production remains gated by owner selection and Claude queue readiness."
+}

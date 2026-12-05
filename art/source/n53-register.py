@@ -18,6 +18,6 @@ if group is None:
 group['title']=f"เอฟเฟกต์ Mage ส่วนที่เหลือ N53 — {len(assets)}/27 ไฟล์"
 group['pr']=16
 group['files']=[a['file'] for a in assets]
-group['defaultUsage']=dict(status='ready-to-integrate',description='ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime',notes='27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. No claim that owner or Claude has reviewed these new pieces.')
+group['defaultUsage']=dict(status='ready-to-integrate',description='ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime',notes='27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration.')
 path.write_text(json.dumps(selection,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps(dict(generated=len(assets),expected=27,frames=manifest['totalFrames'])))

@@ -1,0 +1,88 @@
+[
+  {
+    "key": "warrior-selected",
+    "raw": "raw/warrior-selected.png",
+    "prompt": "Use case: stylized-concept / identity-preserve. Generate ONE transparent full-body legendary WARRIOR sprite cover for original UP Class Online.\nImage1 is the owner's SELECTED legendary wardrobe: reproduce the LEFT warrior's blackened dark-purple armour, intricate gold trims, violet faceted gems, swept black-brown hair, gold spiked open diadem, ornate armoured shoulders, long dark-purple split cape, plated legs and golden boots, enormous purple-black/gold greatsword angled DOWN LEFT in his right hand (left of image). NO SHIELD. Preserve the silhouette and all equipment details of that selected outfit. Image2 is own HERO5 proportion/face reference: same youthful face, brown eyes and cute-but-cool proportions, 3/4 front facing right. This is a new full-body rendering of the selected design, not a crop.\nONLY the warrior BODY AND SWORD. Remove ALL dragon spirit, flames, particles, floor circle, effects, background, border, text and UI from image1. These will be separate animation layers. No glow silhouette, floor or shadow. The violet gems can have bright facets but no detached effects. Relaxed quiet neutral stance with feet under the body, sword hand and free gloved hand both visible. Sword does not touch boots. Entire character and sword inside transparent margins.\nPremium textured crisp pixel-art clusters, top-left light, local dark coloured outlines, game sprite finish, NOT smooth vector or painting. Readable at body150native pixels. Only game own sun circle with eight short rays where a symbol is necessary. No real religious symbols/skulls/gore. Genuine alpha. No writing.",
+    "references": [
+      "owner-selected-399ae6a1",
+      "identity/warrior-reference.png"
+    ],
+    "tool": "builtin image_gen",
+    "transparent": true,
+    "inspected": true,
+    "notes": "Selected wardrobe; body and sword only, no shield; all VFX separated."
+  },
+  {
+    "key": "mage-selected",
+    "raw": "raw/mage-selected.png",
+    "prompt": "Use case: stylized-concept / identity-preserve. Generate ONE transparent full-body legendary MAGE sprite cover for original UP Class Online.\nImage1 is the owner's SELECTED legendary wardrobe: reproduce the RIGHT mage's blackened dark-purple full robes and elegant gold angular embroidery, ornate layered pauldrons with violet gems, pointed drooping purple-black broad-brim mage hat with gold band and violet faceted jewel, black-brown hair, plated golden boots. Tall gold-black staff in his left hand (right side of image), staff head circular segmented golden ring around a brilliant violet faceted diamond. Free right hand open left of image. Image2 is the game's own HERO5 face/proportion reference: same youthful brown-haired face, brown eyes and cute-but-cool head/body proportions. Same 3/4 front facing right.\nOnly BODY, CLOTHES and STAFF: all inside transparent margins. Remove book, halo, ribbons, orbiting crystals, floating sparks, circle and glow/effects from image1. Book and ALL effects will be separate animation layers, not baked in. No background, border, UI, labels, floor, shadow or emissive haze. The staff gem may have bright white-violet facets but no detached glow.\nQuiet neutral pose, both feet under the body, robe silhouette clear and rich, face unobscured. Premium textured pixel-art clusters, dark local outlines, top-left light, crisp game sprite finish readable at150pixel body, no smooth vector geometry. Modest all-ages. Only circle with eight short sun rays on required emblems, no real religious symbols, letters, skulls or gore. Genuine alpha. Do not crop/copy the reference pixels: freshly render the same selected wardrobe.",
+    "references": [
+      "owner-selected-399ae6a1",
+      "identity/mage-reference.png"
+    ],
+    "tool": "builtin image_gen",
+    "transparent": true,
+    "inspected": true,
+    "notes": "Selected body/staff only; book and all effects separate."
+  },
+  {
+    "key": "warrior-dragon-spirit",
+    "raw": "raw/warrior-dragon-spirit.png",
+    "prompt": "Use case: stylized-concept. One transparent 4-frame game VFX SPRITE SHEET, evenly spaced 2 columns by2 rows, each square frame same size with empty transparent gutters. Original UP Class Online selected legendary WARRIOR dragon-spirit aura only. Input1 is owner's selected design: extract the idea of the LEFT warrior's giant GOLD/VIOLET SPECTRAL DRAGON spiralling upwards behind him, then freshly draw it. Do not include the human, sword, ground circle, backdrop, labels or border.\nA single incorporeal serpentine flame-dragon spirit, elegant gold bright edge, deep violet flame core, horns and open dragon face turned right at upper-right, body curving down then up left as a tall S spiral. Its central lower half must remain mostly transparent to allow a hero's head/body to read in front. Curved flame ribbons and wispy gold/violet tail, no solid flesh, skeletal details or gore. No external IP. Four successive coherent LOOP phases of the SAME aura silhouette and placement: head and major coil stable, fire tongues/ribbon tips flicker and flow. NOT four different creatures. Crisp premium pixel-art cluster texture, no smoke fog. Bright but restrained fine outlines. True alpha, no black background, no checkerboard baked. Each effect fully contained in its own cell with transparent margins. No text, numbers or symbols.",
+    "references": [
+      "owner-selected-399ae6a1"
+    ],
+    "tool": "builtin image_gen",
+    "transparentRequested": true,
+    "layout": "2x2, four loop keyframes",
+    "status": "raw generated, alpha and packing QA pending"
+  },
+  {
+    "key": "ground-fire",
+    "raw": "raw/ground-fire.png",
+    "prompt": "Use case: stylized-concept. Original UP Class Online legendary FIRE GROUND CIRCLE only, selected owner's gold/violet fire theme in input reference. Genuine transparent background. Single4-frame VFX sprite sheet, equal2x2cells with clear empty gutters and 8%transparent padding INSIDE EVERY CELL, all four effects same size and centre.\nIn each cell: a thin tilted ground-plane ellipse viewed3/4 top down, double gold rim with violet fire tongues on outer perimeter. Purely decorative short geometric ticks and the game's own circle+eight-short-rays sun medallion at front edge, NO rune letters/text/numbers/religious glyphs. Clear transparent low-contrast centre wide enough for hero feet, no solid disk, no hero/object or shadows. Four successive LOOP phases: same circle geometry stationary, flame tips flicker/advance smoothly round perimeter, gold/violet accents exchange. Ellipse2.6timeswiderthanheight. Bright gold fine rim, purple inner flames, small sparks at edges only, no fog or opaqueblaze. Crisp premium game pixel art, colored local outlines. No backdrop, border, gridlines, labels, character or dragon. This layer must not obscure enemies inside centre.",
+    "references": [
+      "owner-selected-399ae6a1"
+    ],
+    "tool": "builtin image_gen",
+    "transparentRequested": true,
+    "layout": "2x2, four loop keyframes",
+    "status": "raw generated, alpha and packing QA pending"
+  },
+  {
+    "key": "mage-halo-ribbons",
+    "raw": "raw/mage-halo-ribbons.png",
+    "prompt": "Use case: stylized-concept. Make a genuine transparent four-frame 2x2 sprite sheet of ONE game VFX layer: MAGE GOLD-VIOLET HALO AND RIBBONS for original UP Class Online. Input reference is selected legendary wardrobe/effect identity, right mage. Freshly redraw the large delicate golden circular halo behind the mage with a small gold eight-ray sun at top, plus two curling luminous gold/violet ribbons orbiting from upper-left to lower-right. No writing or rune letters. No human, clothes, staff, book, crystals, ground circle, floor, environment, border, shadow or UI.\nFour sequential coherent LOOP frames of same ring and ribbon positions: the fine halo mostly steady, ribbon ends flow and flicker as travelling light. Leave a broad clear transparent vertical centre where the hero body will go. Thin gold metal-light arcs, violet inner rim, warm bright gold highlights, not a solid disk or portal wall. Upper circular halo subtly3/4 perspective, no cross or religious symbol. Premium crisp pixel-art effects, detailed but readable, no broad fog. Equal2x2cell layout, 10% transparent padding within EACH cell, clear blank gutters, no effects crossing cells. All four exact same scale and central anchor. True alpha, not coloured backdrop.",
+    "references": [
+      "owner-selected-399ae6a1"
+    ],
+    "tool": "builtin image_gen",
+    "transparentRequested": true,
+    "layout": "2x2, four loop keyframes",
+    "status": "raw generated, alpha and packing QA pending"
+  },
+  {
+    "key": "mage-book",
+    "raw": "raw/mage-book.png",
+    "prompt": "Use case: stylized-concept. ONE transparent four-frame 2x2 sprite sheet of the selected legendary MAGE'S FLOATING BOOK for original UP Class Online. Image1 owner-selected reference, RIGHT floating grimoire only. Freshly draw a thick purple-black open magic tome floating at3/4frontview, gold hard cover bevels and gold clasp/corners, creamy page block, luminous violet crystal at top hinge, game's own emblem on front-facing purple cover: simple gold CIRCLE WITH EIGHT SHORT SUN RAYS. No cross, letters, page writing or rune text.\nFour successive LOOP phases of same book: gentle rise/fall and a few turning pages; book orientation, emblem and size stay consistent. This is independent book prop/VFX with a few small violet flame wisps directly around corners, NO large aura and NO halo ribbons/crystalfield/circle. No human, mage, hand, staff, background, floor, shadow, border, labels. Four equal square cells in2x2,10%transparent padding percell, ample blank gutters. Premium detailed crisp pixel-art clustered material shading, gold metal edges, violet velvet cover, top-left light, dark local outlines. Genuine alpha transparent background, no bakedcheckerboard or black matte. Every book fully contained.",
+    "references": [
+      "owner-selected-399ae6a1"
+    ],
+    "tool": "builtin image_gen",
+    "transparentRequested": true,
+    "layout": "2x2, four loop keyframes",
+    "status": "raw generated, alpha and packing QA pending"
+  },
+  {
+    "key": "warrior-weapon-flame",
+    "raw": "raw/warrior-weapon-flame.png",
+    "prompt": "Use case: stylized-concept. Transparent four-frame 2x2 game VFX sprite sheet. ONLY GOLD/VIOLET FLAMES for the legendary warrior's enormous greatsword in owner-selected image LEFT. No sword geometry, hero, grip, gems, circle, dragon, halo, text or backdrop. This is a detachable fire overlay, not a new weapon.\nEach frame: a long narrow diagonal sweep of fire pointing down-left from upper-right, orientation45degrees like the blade, jagged gold outer licking tongues and violet core, transparent central strip where the sword blade will remain readable underneath. Flame band runs along both long edges and wraps around pointed tip at lower-left. It must read as hot FIRE, not ice or lightning. Upper-right region near hand mostly empty to avoid obscuring fingers. Four sequential coherent loop phases, same shape/angle/attachment, flickering outward fire tongues and travelling gold sparks. Low smoke, no broad opaque blast. Premium crisp pixel-art cluster texture, no vector curves or fog. Four equal square cells, generous12%insidepadding and empty gutters. Genuine alpha with no black/coloured matte.",
+    "references": [
+      "owner-selected-399ae6a1"
+    ],
+    "tool": "builtin image_gen",
+    "transparentRequested": true,
+    "layout": "2x2, four loop keyframes",
+    "status": "raw generated; packed source phase preview"
+  }
+]
