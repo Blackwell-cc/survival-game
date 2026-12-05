@@ -56,7 +56,7 @@
 | N46 ราชาสไลม์: แอนิเมชัน 5 แผ่น + เอฟเฟกต์ 3 (กระแทกพื้น ก้อนเมือกเขียว แอ่งเขียว) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n46-king-slime.png) · [GIF](art-previews/n46-king-slime.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N47 ตัวละคร HD ต้นแบบ (ผ่านแล้ว · ภาพโชว์ Warrior ใหม่ใช้ในเกม · ชุดยืน/วิ่งรอ N51) | 1 | 1 | 1 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n47-hero-hd-pilot.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N49 พื้นเมือง HD คมขึ้น 2 เท่า (35 PNG / 37 รายการ ครบ · แปลงเข้า public/assets ครบ · รอประกอบหมู่บ้านใหม่) | 35 | 2 | 35 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n49-town-ground.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N51 ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 แปลงแล้ว · รอแชตหลักเช็กในเกม) | 16 | 1 | 16 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n51-hero-hd-sheets.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N51 ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 · ใช้ในเกมแล้ว) | 16 | 1 | 16 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n51-hero-hd-sheets.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N52 เอฟเฟกต์สกิลจอมเวทนำร่อง (28/28 ไฟล์ · รอเจ้าของดู) | 28 | 1 | 28 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N50 ตึกและของตกแต่งหมู่บ้าน HD (7/55 แปลงแล้ว: บ้านแดง หอระฆัง ประตูเหนือ/ใต้ กำแพง 3 แบบ · ยังไม่ใส่ในเมือง) | 7 | 2 | 7 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n50-village-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
@@ -989,28 +989,28 @@
 | [tile_town_bank_b.png](../art/incoming/tile_town_bank_b.png) | 128×64 | `e108a430120e` | พร้อมให้ Claude นำเข้า |
 | [tile_town_water_3f.png](../art/incoming/tile_town_water_3f.png) | 384×128 | `ec5a5fee86d8` | พร้อมให้ Claude นำเข้า |
 
-### N51 — ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 แปลงแล้ว · รอแชตหลักเช็กในเกม)
+### N51 — ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 · ใช้ในเกมแล้ว)
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n51-hero-hd-sheets.md)
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [hero_warrior_default_idle_2f.png](../art/incoming/hero_warrior_default_idle_2f.png) | 256×128 | `a7855d801f83` | พร้อมให้ Claude นำเข้า |
-| [hero_warrior_default_run_4f.png](../art/incoming/hero_warrior_default_run_4f.png) | 512×128 | `8d38709a8f5e` | พร้อมให้ Claude นำเข้า |
-| [hero_warrior_default_attack_3f.png](../art/incoming/hero_warrior_default_attack_3f.png) | 384×128 | `8213128aab30` | พร้อมให้ Claude นำเข้า |
-| [hero_warrior_default_hurt_1f.png](../art/incoming/hero_warrior_default_hurt_1f.png) | 128×128 | `2e75f4730624` | พร้อมให้ Claude นำเข้า |
-| [hero_warrior_base_idle_2f.png](../art/incoming/hero_warrior_base_idle_2f.png) | 256×128 | `3a758c7eba7e` | พร้อมให้ Claude นำเข้า |
-| [hero_warrior_base_run_4f.png](../art/incoming/hero_warrior_base_run_4f.png) | 512×128 | `fe9de8f32a9f` | พร้อมให้ Claude นำเข้า |
-| [hero_warrior_base_attack_3f.png](../art/incoming/hero_warrior_base_attack_3f.png) | 384×128 | `3cbdcbd1faa6` | พร้อมให้ Claude นำเข้า |
-| [hero_warrior_base_hurt_1f.png](../art/incoming/hero_warrior_base_hurt_1f.png) | 128×128 | `cc98065c82de` | พร้อมให้ Claude นำเข้า |
-| [hero_mage_default_idle_2f.png](../art/incoming/hero_mage_default_idle_2f.png) | 256×128 | `46d52a008aa4` | พร้อมให้ Claude นำเข้า |
-| [hero_mage_default_run_4f.png](../art/incoming/hero_mage_default_run_4f.png) | 512×128 | `f2be866022ef` | พร้อมให้ Claude นำเข้า |
-| [hero_mage_default_attack_3f.png](../art/incoming/hero_mage_default_attack_3f.png) | 384×128 | `259e30f8970b` | พร้อมให้ Claude นำเข้า |
-| [hero_mage_default_hurt_1f.png](../art/incoming/hero_mage_default_hurt_1f.png) | 128×128 | `b6a06423040c` | พร้อมให้ Claude นำเข้า |
-| [hero_mage_base_idle_2f.png](../art/incoming/hero_mage_base_idle_2f.png) | 256×128 | `5272a3bd0dcb` | พร้อมให้ Claude นำเข้า |
-| [hero_mage_base_run_4f.png](../art/incoming/hero_mage_base_run_4f.png) | 512×128 | `c90c35d8a888` | พร้อมให้ Claude นำเข้า |
-| [hero_mage_base_attack_3f.png](../art/incoming/hero_mage_base_attack_3f.png) | 384×128 | `e7ee688db59a` | พร้อมให้ Claude นำเข้า |
-| [hero_mage_base_hurt_1f.png](../art/incoming/hero_mage_base_hurt_1f.png) | 128×128 | `4dd21a1eb063` | พร้อมให้ Claude นำเข้า |
+| [hero_warrior_default_idle_2f.png](../art/incoming/hero_warrior_default_idle_2f.png) | 256×128 | `a7855d801f83` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hero_warrior_default_run_4f.png](../art/incoming/hero_warrior_default_run_4f.png) | 512×128 | `8d38709a8f5e` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hero_warrior_default_attack_3f.png](../art/incoming/hero_warrior_default_attack_3f.png) | 384×128 | `8213128aab30` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hero_warrior_default_hurt_1f.png](../art/incoming/hero_warrior_default_hurt_1f.png) | 128×128 | `2e75f4730624` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hero_warrior_base_idle_2f.png](../art/incoming/hero_warrior_base_idle_2f.png) | 256×128 | `3a758c7eba7e` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hero_warrior_base_run_4f.png](../art/incoming/hero_warrior_base_run_4f.png) | 512×128 | `fe9de8f32a9f` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hero_warrior_base_attack_3f.png](../art/incoming/hero_warrior_base_attack_3f.png) | 384×128 | `3cbdcbd1faa6` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hero_warrior_base_hurt_1f.png](../art/incoming/hero_warrior_base_hurt_1f.png) | 128×128 | `cc98065c82de` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hero_mage_default_idle_2f.png](../art/incoming/hero_mage_default_idle_2f.png) | 256×128 | `46d52a008aa4` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hero_mage_default_run_4f.png](../art/incoming/hero_mage_default_run_4f.png) | 512×128 | `f2be866022ef` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hero_mage_default_attack_3f.png](../art/incoming/hero_mage_default_attack_3f.png) | 384×128 | `259e30f8970b` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hero_mage_default_hurt_1f.png](../art/incoming/hero_mage_default_hurt_1f.png) | 128×128 | `b6a06423040c` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hero_mage_base_idle_2f.png](../art/incoming/hero_mage_base_idle_2f.png) | 256×128 | `5272a3bd0dcb` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hero_mage_base_run_4f.png](../art/incoming/hero_mage_base_run_4f.png) | 512×128 | `c90c35d8a888` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hero_mage_base_attack_3f.png](../art/incoming/hero_mage_base_attack_3f.png) | 384×128 | `e7ee688db59a` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hero_mage_base_hurt_1f.png](../art/incoming/hero_mage_base_hurt_1f.png) | 128×128 | `4dd21a1eb063` | โค้ดโหลด/อ้างอิงแล้ว |
 
 ### N52 — เอฟเฟกต์สกิลจอมเวทนำร่อง (28/28 ไฟล์ · รอเจ้าของดู)
 
