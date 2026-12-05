@@ -1,6 +1,6 @@
 # N52 — เอฟเฟกต์จอมเวทนำร่อง
 
-วาดพิกเซลต้นฉบับด้วยสคริปต์ art/source/57-mage-skill-vfx.mjs ส่งแล้ว **14/28 ไฟล์** (promptนับ26รายการและมี frost hit/ground ที่ไม่ใส่เลขอีก2ไฟล์) ยังรอเจ้าของดู ไม่อ้างว่าใช้ในเกมแล้ว ไม่แก้ registry หรือ runtime
+วาดพิกเซลต้นฉบับด้วยสคริปต์ art/source/57-mage-skill-vfx.mjs ส่งแล้ว **22/28 ไฟล์** (promptนับ26รายการและมี frost hit/ground ที่ไม่ใส่เลขอีก2ไฟล์) ยังรอเจ้าของดู ไม่อ้างว่าใช้ในเกมแล้ว ไม่แก้ registry หรือ runtime
 
 ## ภาพตรวจงาน
 
@@ -16,7 +16,7 @@
 - Solid: ผลึก น้ำแข็ง ไฟ ควัน และพื้น มีเส้นขอบ1พิกเซลสีเข้มของธาตุ ภาพจริงมี alpha0/255 เท่านั้น ไม่มีblur/noise/dither การย่อเนียนหรือโปร่งบางในภาพเกมจำลองเป็นขั้นประกอบภาพ ไม่อยู่ในcanonical
 - แสงหลักซ้ายบน ผลึกแต่ละก้อนวาดfacetซ้ายสว่าง/ขวามืด ลูกแสงชาร์จมี6keyposes: sparks→streams→seed/orbit→elemental core→charged aura→release flash ไม่ได้ย่อขยายภาพเดียว
 - Lv1 วงบางและผลึกเล็ก6กลุ่ม; Lv3 เพิ่มลายหิมะหกfold วงในแยกหมุนสวน ผลึก8กลุ่ม; Max มีวงหลายชั้น ลายผลึกและทองเล็กน้อย ยอดน้ำแข็งสูง10แท่ง
-- เม็ดผลึก เกล็ดหิมะ หนาม ก้อนแช่แข็ง hit และfrost groundยังอยู่ในชุดถัดไป ภาพMaxปัจจุบันเป็นขั้นประกอบระหว่างผลิต
+- เม็ดผลึกหมุน6มุม มีglintย้ายfacet, เกล็ดหิมะ3รูป, หนามพุ่ง/ค้าง/แตก, ก้อนแช่แข็งมีขอบและกลางโปร่ง, hitกับfrost groundครบ
 
 เกมจำลองตั้งรัศมี80/100/135worldpx และworld×1.6875 แต่ละpanel640×1080 ใช้Mage/สไลม์4ตัวตำแหน่งเดียวกันเพื่อเทียบความชัด วงจูนจากรัศมีเส้นนอกในnativetextureให้ได้screenradiusเป้าหมาย (ไฟล์runeเองออกแบบให้ย่อขยายตามเลเวลได้) ผลึกHD×0.84375; ศูนย์วง/เท้าMageอยู่จุดเดียวกัน ไม่ใช่gameplaycapture
 
@@ -38,6 +38,14 @@
 | fx_frost_rune_max_inner.png | 256×256 ×3 | 1 | 4 | light | 0 |
 | fx_frost_rune_max.png | 384×384 ×2 | 1 | 5 | light | 0 |
 | fx_frost_spire_max.png | 64×128 ×4 | 1 | 7 | solid | 0 |
+| fx_frost_flake_a.png | 24×24 ×16 | 1 | 2 | light | 0 |
+| fx_frost_flake_b.png | 24×24 ×16 | 1 | 3 | light | 0 |
+| fx_frost_flake_c.png | 24×24 ×16 | 1 | 3 | light | 0 |
+| fx_frost_freeze_4f.png | cell 96 | 4 | 5 | solid | 1 |
+| fx_frost_gem_6f.png | cell 48 | 6 | 5 | solid | 4 |
+| fx_frost_ground.png | 128×128 ×4 | 1 | 5 | solid | 0 |
+| fx_frost_hit_6f.png | cell 64 | 6 | 4 | solid | 2 |
+| fx_frost_spikes_6f.png | cell 128 | 6 | 5 | solid | 2 |
 
 เฟรมเริ่มนับ0 และ phase/bounds/จำนวนพิกเซลของแต่ละเฟรม รวมทั้ง palette และSHA256 อยู่ใน [n52-mage-vfx.json](n52-mage-vfx.json) ไฟล์sheetเป็นnativeไม่ขยาย ส่วนsingleเป็นกริดขยายจำนวนเต็มตามตารางโจทย์
 
@@ -45,5 +53,6 @@
 
 - cast: 6ไฟล์ / 6/6 passed; independentRGBA 1097728พิกเซล; Opened native atlas and N47 Mage charge composite; four motifs and charge-to-release poses distinct.
 - frost-a: 8ไฟล์ / 8/8 passed; independentRGBA 3302912พิกเซล; Opened native atlas and game-view composite; distinct poses and readable actors.
+- frost-b: 8ไฟล์ / 8/8 passed; independentRGBA 878080พิกเซล; Opened native atlas and game-view composite; distinct poses and readable actors.
 
 ทุกไฟล์ที่ส่งตรวจด้วย npm run art -- --out=art/.scratch/n52/<batch>-check เฉพาะไฟล์ชุดนั้น ตรวจRGBAต้นฉบับกับpipelineทุกพิกเซล alpha0/255 palette≤32/hash/uniqueframes เปิดดูatlasและภาพgameviewแล้ว การชาร์จเป็นภาพประกอบจังหวะ ไม่เปลี่ยนคูลดาวน์/ดาเมจ ไม่สร้างN53ก่อนคิวพร้อม
