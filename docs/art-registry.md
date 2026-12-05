@@ -250,7 +250,7 @@
 | [npc_trainer_idle_2f.png](../art/incoming/npc_trainer_idle_2f.png) | 128×64 | `4ac9531b907d` | โค้ดโหลด/อ้างอิงแล้ว |
 | [npc_blacksmith_idle_2f.png](../art/incoming/npc_blacksmith_idle_2f.png) | 128×64 | `2dd4166d36e6` | โค้ดโหลด/อ้างอิงแล้ว |
 | [npc_stylist_idle_2f.png](../art/incoming/npc_stylist_idle_2f.png) | 128×64 | `b99f32d8244a` | โค้ดโหลด/อ้างอิงแล้ว |
-| [npc_merchant_idle_2f.png](../art/incoming/npc_merchant_idle_2f.png) | 128×64 | `bbb9ff971b83` | โค้ดโหลด/อ้างอิงแล้ว |
+| [npc_merchant_idle_2f.png](../art/incoming/npc_merchant_idle_2f.png) | 128×64 | `693e05102d70` | โค้ดโหลด/อ้างอิงแล้ว |
 | [npc_elder_idle_2f.png](../art/incoming/npc_elder_idle_2f.png) | 128×64 | `a22e3bebe90e` | โค้ดโหลด/อ้างอิงแล้ว |
 | [npc_innkeeper_idle_2f.png](../art/incoming/npc_innkeeper_idle_2f.png) | 128×64 | `e55c0e887da0` | โค้ดโหลด/อ้างอิงแล้ว |
 
