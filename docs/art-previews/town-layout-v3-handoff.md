@@ -1,5 +1,7 @@
 # HUB-LAYOUT-UI v3 — owner-selected town arrangement and HUD
 
+> **STOP / OWNER REJECTED V3 — 2026-12-06:** เจ้าของดูภาพชุดนี้แล้วไม่ผ่าน ต้องการตรงภาพ reference 100% ทั้งกรอบ ไอคอน ครอป ตำแหน่ง สัดส่วน NPC และภาพเมือง ไม่ใช่แผนผังจากชิ้นเดิมห่างๆ **ยกเลิกคำสั่งนำ v3 ลงเกม** รวมถึงความต่างที่อนุโลมไว้ด้านล่าง ข้อมูลนี้เก็บเป็นประวัติเท่านั้น งานแก้คือ `town-reference-v4` จาก source image โดยตรง ไม่ต้องถามเจ้าของเลือก v3 ซ้ำ ภาพต้นฉบับมีไฟล์เดียว ไม่มี UI/building layers ตามคำตอบเจ้าของล่าสุด งาน HERO5 motion-v2/code deployment เดิมยังต้องทำต่อ
+
 เจ้าของสั่ง 2026-12-06 ให้ปรับเมืองตามภาพ `art/source/town-layout-v3/references/owner-town-layout-ui.png` และเลือก interface ในภาพเป็นหลัก ใช้ textures/props เดิมได้ รักษาสเกลขณะเล่นและปรับมุมกล้องให้ใกล้ภาพ ไม่ได้ขอรอบเลือกแนวคิดใหม่ **ให้ Claude Code นำไปทำจริงต่อได้เลย** งานนี้ไม่ใช่ N54 arena และไม่ยกเลิก HERO5 motion-v2 integration/deploy ที่สั่งไว้ก่อนหน้า
 
 ## ไฟล์พร้อมใช้
