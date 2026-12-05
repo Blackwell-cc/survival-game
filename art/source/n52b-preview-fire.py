@@ -26,6 +26,11 @@ def place(dst,src,x,y,scale=1,angle=0,light=False,opacity=1,anchor=(.5,.5),yscal
  else:dst.paste(src,(x,y),src)
 def volley(j):return [[0],[-.22,0,.22],[-.40,-.20,0,.20,.40]][j]
 
+def slime_floor(sprite,centreY):
+ # Match place(): round the actual resized sprite's top before applying its native feet row.
+ h=round(sprite.height*WORLD);top=round(centreY-h*.5);feetRow=sprite.getchannel('A').getbbox()[3]-1
+ return top+feetRow*h/sprite.height
+
 def cast_core(src):
  # R2 contract: NORMAL burst body, ADD only its separate source white-yellow central core.
  f=src.copy();pix=f.load()
@@ -35,17 +40,25 @@ def cast_core(src):
    if math.dist((x,y),(96,96))>24 or not(red>=245 and g>=225 and b>=150):pix[x,y]=(0,0,0,0)
    else:pix[x,y]=(red,g,b,round(a*.28))
  return f
-def render(t):
+def render(t,compose=False,scorch=True):
  p=bg.copy();d=ImageDraw.Draw(p)
  for j,label in enumerate(['LV 1 - 1 FIREBALL','LV 3 - 3 FIREBALLS','MAX - 5 INFERNO FIREBALLS']):
   px=j*640;d.rectangle((px,0,px+639,70),fill='#1a1526');d.text((px+20,22),label,font=font,fill='#fff3b0')
   if j:d.line((px,0,px,1080),fill='#3d4e47',width=2)
  for j in range(3):
   panel=j*640;cx=panel+155;feet=650;body=feet-40;origin=(cx+76,body-14);targetX=panel+490
-  # Canonical target slimes at the fan endpoints.
+  # Floor/decal pass happens before actors. Impact-centre coordinates remain unchanged.
+  targets=[]
   for k,angle in enumerate(volley(j)):
    targetY=origin[1]+math.tan(angle)*(targetX-origin[0]);sp='poison' if k%2 else 'green';sheet=slime[sp];frame=(t+k*2)%8
-   sprite=sheet.crop((frame*48,0,(frame+1)*48,48));place(p,sprite,targetX,targetY-12,WORLD)
+   sprite=sheet.crop((frame*48,0,(frame+1)*48,48));floorY=slime_floor(sprite,targetY-12);targets.append((sprite,targetY,floorY))
+   dt=t-(38+k);exname='fx_fireball_max_explode_16f.png' if j==2 else 'fx_fireball_explode_14f.png'
+   if scorch and 'fx_fire_scorch_1f.png' in assets and j==2 and 20<=dt<60:
+    place(p,fx('fx_fire_scorch_1f.png'),targetX,floorY,HD,opacity=min(.65,(60-dt)/12))
+   if dt>=0 and dt//2<assets[exname]['frameCount'] and 'fx_fire_glow_8f.png' in assets:
+    place(p,fx('fx_fire_glow_8f.png',t),targetX,floorY,HD*1.7,light=True,opacity=.35)
+  # Actors cover ground decals; their opaque faces and bodies cannot be tinted by scorch.
+  for sprite,targetY,floorY in targets:place(p,sprite,targetX,targetY-12,WORLD)
   place(p,mage,cx,feet+(64-108)*HD,HD)
   charge=max(0,min(1,t/3,(12-t)/6))
   place(p,fx('fx_cast_circle_fire_1f.png'),cx,feet+4,HD,light=True,opacity=charge*.8,yscale=.55)
@@ -55,7 +68,7 @@ def render(t):
    place(p,burst,bx,by,HD,opacity=.8)
    place(p,cast_core(burst),bx,by,HD,light=True,opacity=.8)
   for k,angle in enumerate(volley(j)):
-   launch=12+k;impact=38+k;targetY=origin[1]+math.tan(angle)*(targetX-origin[0]);name='fx_fireball_max_8f.png' if j==2 else 'fx_fireball_8f.png'
+   launch=12+k;impact=38+k;sprite,targetY,floorY=targets[k];name='fx_fireball_max_8f.png' if j==2 else 'fx_fireball_8f.png'
    if launch<=t<impact:
     u=(t-launch)/(impact-launch);x=origin[0]+(targetX-origin[0])*u;y=origin[1]+(targetY-origin[1])*u
     if 'fx_fire_glow_8f.png' in assets:place(p,fx('fx_fire_glow_8f.png',t),x,y+16,HD,light=True,opacity=.4)
@@ -69,13 +82,10 @@ def render(t):
     exname='fx_fireball_max_explode_16f.png' if j==2 else 'fx_fireball_explode_14f.png';count=assets[exname]['frameCount'];f=dt//2
     # Generated inferno sheet has a shared grounded base; anchor it to the actual target's ground.
     explosionAnchor=(.5,.9) if j==2 else (.5,.5)
-    if 'fx_fire_scorch_1f.png' in assets and j==2 and 20<=dt<60:
-     place(p,fx('fx_fire_scorch_1f.png'),targetX,targetY+8,HD,opacity=min(.65,(60-dt)/12))
     if 'fx_fire_ground_8f.png' in assets and j==2 and 10<=dt<48:
-     place(p,fx('fx_fire_ground_8f.png',t),targetX,targetY,HD,opacity=min(1,(48-dt)/10),yscale=.8)
+     place(p,fx('fx_fire_ground_8f.png',t),targetX,floorY,HD,opacity=min(1,(48-dt)/10),yscale=.8)
     if f<count:
-     if 'fx_fire_glow_8f.png' in assets:place(p,fx('fx_fire_glow_8f.png',t),targetX,targetY+8,HD*1.7,light=True,opacity=.35)
-     place(p,fx(exname,f),targetX,targetY,HD*(1.12 if j==2 else 1),opacity=.87 if j<2 else .78,anchor=explosionAnchor)
+     place(p,fx(exname,f),targetX,floorY if j==2 else targetY,HD*(1.12 if j==2 else 1),opacity=.87 if j<2 else .78,anchor=explosionAnchor)
     # Additional aftermath smoke is a real generated animated puff, moved upward and faded.
     if 18<=dt<50:
      sf=min(7,(dt-18)//4);opacity=min(.65,(50-dt)/16)
@@ -86,7 +96,7 @@ def render(t):
       place(p,fx('fx_fire_ember_6f.png',t+e),ex,ey,HD,light=True,opacity=max(0,.7-dt/50))
  d=ImageDraw.Draw(p);d.rectangle((0,1036,1920,1080),fill='#1a1526')
  d.text((24,1046),f'N52b {len(assets)} / 25 - CHARGE / RELEASE / VOLLEY 1 - 3 - 5 / EXPLOSIONS / RISING SMOKE FADE',font=small,fill='#ffe0aa')
- return p.resize((960,540),Image.Resampling.LANCZOS)
+ return p if compose else p.resize((960,540),Image.Resampling.LANCZOS)
 for t in range(N):render(t).save(OUT/f'{t:03}.png')
 gif=ROOT/'docs/art-previews/n52-mage-vfx-fire.gif'
 subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-framerate',str(FPS),'-i',str(OUT/'%03d.png'),'-filter_complex','[0:v]split[a][b];[a]palettegen=max_colors=256:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=3','-loop','0',str(gif)],check=True)

@@ -82,3 +82,11 @@ FinalGIFไฟแสดงcharge→NORMALburst+separatecoreADD→volley1/3/5→n
 ลบlegacyincoming28ไฟล์แล้ว: frost/cast22+fire6 ตามwhitelist เก็บรายชื่อ/hashในsource ไม่แตะFXslime/king7ที่ตรวจSHAเดิมครบ FullCOPY25/25, RGBA/hash/alpha/64RGB/margin2/frameuniqueและGIF2ชุดuniform50msผ่าน รายละเอียดผลตรวจในn52-mage-vfx-final-qa.json
 
 N52cR2Claudeผ่านแล้วตาม16e6bee; เจ้าของผ่านfire5แรกตาม5017208และคงโทนควัน ชุดสุดท้าย4ไฟล์กับrimcleanupส่งหัวหน้า/Claudeตรวจต่อ ตามคิวล่าสุด ไม่อ้างนำเข้าruntime N53คิวพร้อมหลังG5จบแล้ว แต่W1ยังไม่ได้ทำN53ในชุดนี้
+
+## Preview floor/layers correction
+
+แก้เฉพาะcompositor: scorchและgroundglowลงพื้นก่อนactors วัดfloorจากactualslimefeetrow45โดยใช้ตำแหน่งหลังrendererrounding (ประมาณhitY+23.44composepx) Lowfire/Maxpillar anchor0.5,0.9วางบนfloorนี้ คงvolley/normalexplosionhitcentreเดิม หลังsmokefade94ใบหน้าและgreen-purplebodyไม่ถูกdecalย้อม ยืนยันopaqueactorpixelsเปลี่ยน0เมื่อเปิด/ปิดscorch ต้นฉบับ25PNGกับfrostpreviewSHAเดิมครบ ไม่pipeline25ซ้ำ
+
+![Actual before/after54และ94](n52-mage-vfx-fire-floor-proof.png)
+
+![Max94 closeupจากGIFจริง](n52-mage-vfx-fire-floor-max94.png)
