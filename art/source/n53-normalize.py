@@ -16,6 +16,7 @@ for spec in plan['assets']:
  frames=[raw.crop((round(i%cols*raw.width/cols),round(i//cols*raw.height/rows),round((i%cols+1)*raw.width/cols),round((i//cols+1)*raw.height/rows))) for i in range(count)]
  boxes=[f.getchannel('A').point(lambda a:255 if a>=48 else 0).getbbox() for f in frames];valid=[b for b in boxes if b]
  union=(min(b[0] for b in valid),min(b[1] for b in valid),max(b[2] for b in valid),max(b[3] for b in valid))
+ if spec.get('preserveCell'):union=(0,0,frames[0].width,frames[0].height)
  scale=min(spec['fit'][0]/(union[2]-union[0]),spec['fit'][1]/(union[3]-union[1]));size=(round((union[2]-union[0])*scale),round((union[3]-union[1])*scale))
  sheet=Image.new('RGBA',(cell*count,cell))
  for i,f in enumerate(frames):
@@ -47,14 +48,17 @@ grass=Image.open(ROOT/'public/assets/tile_grass_a.png').convert('RGBA')
 W=max(a['cell']*a['frameCount']*2 for a in assets)+160;H=sum(a['cell']*4+56 for a in assets)
 proof=Image.new('RGB',(W,H),'#1a1526');draw=ImageDraw.Draw(proof);y=0
 for a in assets:
- draw.text((8,y+4),a['file']+' | all frames 2x / dark ADD then grass ADD',fill='white');sheet=Image.open(ROOT/a['path']).convert('RGBA');c=a['cell'];y+=28
+ blend='ADD' if a['kind']=='light' else 'NORMAL'
+ draw.text((8,y+4),a['file']+' | all frames 2x / dark '+blend+' then grass '+blend,fill='white');sheet=Image.open(ROOT/a['path']).convert('RGBA');c=a['cell'];y+=28
  for row in range(2):
   for i in range(a['frameCount']):
    f=sheet.crop((i*c,0,(i+1)*c,c));bg=Image.new('RGBA',(c,c),'#1a1526')
    if row:
     for gy in range(0,c,64):
      for gx in range(0,c,64):bg.alpha_composite(grass,(gx,gy))
-   light=Image.new('RGB',f.size);light.paste(f.convert('RGB'),(0,0),f.getchannel('A'));p=ImageChops.add(bg.convert('RGB'),light)
+   if a['kind']=='light':
+    light=Image.new('RGB',f.size);light.paste(f.convert('RGB'),(0,0),f.getchannel('A'));p=ImageChops.add(bg.convert('RGB'),light)
+   else:bg.alpha_composite(f);p=bg.convert('RGB')
    proof.paste(p.resize((c*2,c*2),Image.Resampling.NEAREST),(160+i*c*2,y+row*c*2))
  y+=c*4+28
 proof.save(PREVIEW/(prefix+'-native.png'))
