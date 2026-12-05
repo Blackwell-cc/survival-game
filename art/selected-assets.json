@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 647,
+  "totalSelectedFiles": 653,
   "tasks": [
     {
       "id": "X3",
@@ -672,6 +672,20 @@
       "notes": "docs/art-previews/n50-village-kit.md",
       "usageCounts": {
         "ready-to-integrate": 55
+      }
+    },
+    {
+      "id": "N52b",
+      "title": "เอฟเฟกต์ Mage รอบสอง 6/25: ผลึกโคจร ออรา และวงร่าย · รอเจ้าของดู",
+      "phase": 2,
+      "count": 6,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "fcf1aed6d4aa017e4c3b287acf6761f018cce209",
+      "preview": "docs/art-previews/n52-mage-vfx-frost.png",
+      "animation": "docs/art-previews/n52-mage-vfx-frost.gif",
+      "notes": "docs/art-previews/n52-mage-vfx.md",
+      "usageCounts": {
+        "ready-to-integrate": 6
       }
     }
   ],
@@ -21466,6 +21480,150 @@
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets ครบ 55 ไฟล์แล้ว ขนาด 2 เท่าของขนาดโลกในโจทย์ 55 (เช่นบ้านแดง 150×160 → 300×320 · หอระฆัง 120×300 → 240×600) ยังไม่ใส่ในเมือง แชตหลักจะวางผังเมืองใหม่ใน hub.ts เอง · Codex หัวหน้าตรวจผ่าน (เจ้าของผ่าน N48 แล้ว ไม่ต้องรอเจ้าของอีกรอบ)",
         "notes": "N48 owner approval is recorded in prompt55; this head art review is not an additional owner approval. Existing producer n34 continues batches under prompt55 without waiting for a new owner response. Converted by the art-codex Claude session 2026-12-05 from codex/night-art 3301e2c (red house) 8d02e29 (bell tower, gates, walls) 230ae53 (river wall, fountain + 3-frame water, three trees), 7dccaf7 (class hall, guild house, inn, potion shop, smithy, wardrobe tent), 89862b8 (three market stalls, quest and market boards), 58f594a (blue and green houses, bridge, dock, well), 4b93bb3 (camp tent, camp stall, 3-frame campfire, rock group, windmill), 9e56dd8 and a2dfca9 (14 small props) and 01e8da8 (last 7: chicken coop, fences, inn table set, lantern string, market rug, signpost)."
+      }
+    },
+    {
+      "task": "N52b",
+      "file": "art/incoming/fx_frost_shard_8f.png",
+      "sha256": "c1ebb760b5f7e091dd840fa7a000fc7cadac75285343e91dcea7895f6e8ebae9",
+      "sourceSize": [
+        512,
+        64
+      ],
+      "nativeGrid": [
+        512,
+        64
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "cellSize": 64,
+      "frames": 8,
+      "runtimeTarget": "public/assets/fx_frost_shard_8f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "หัวหน้าตรวจชุดแรก6ไฟล์แล้ว รอเจ้าของดูสไตล์รอบสอง ยังไม่ครบชุดน้ำแข็ง16/รวม25 และยังไม่อ้างนำเข้าเกม",
+        "notes": "Owner review pending. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1; old physical assets removed only when replacement stage is complete."
+      }
+    },
+    {
+      "task": "N52b",
+      "file": "art/incoming/fx_frost_shard_big_8f.png",
+      "sha256": "61e95f36d5f863495e9983b489de6f92effb1c1f36fc0155e71fcfe8c246cba4",
+      "sourceSize": [
+        768,
+        96
+      ],
+      "nativeGrid": [
+        768,
+        96
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "cellSize": 96,
+      "frames": 8,
+      "runtimeTarget": "public/assets/fx_frost_shard_big_8f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "หัวหน้าตรวจชุดแรก6ไฟล์แล้ว รอเจ้าของดูสไตล์รอบสอง ยังไม่ครบชุดน้ำแข็ง16/รวม25 และยังไม่อ้างนำเข้าเกม",
+        "notes": "Owner review pending. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1; old physical assets removed only when replacement stage is complete."
+      }
+    },
+    {
+      "task": "N52b",
+      "file": "art/incoming/fx_frost_lance_max_8f.png",
+      "sha256": "31afad1a0f7ae92518580854def865f230d9f6e7bc20ee1e37e3007ce95c867e",
+      "sourceSize": [
+        1024,
+        128
+      ],
+      "nativeGrid": [
+        1024,
+        128
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "cellSize": 128,
+      "frames": 8,
+      "runtimeTarget": "public/assets/fx_frost_lance_max_8f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "หัวหน้าตรวจชุดแรก6ไฟล์แล้ว รอเจ้าของดูสไตล์รอบสอง ยังไม่ครบชุดน้ำแข็ง16/รวม25 และยังไม่อ้างนำเข้าเกม",
+        "notes": "Owner review pending. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1; old physical assets removed only when replacement stage is complete."
+      }
+    },
+    {
+      "task": "N52b",
+      "file": "art/incoming/fx_frost_aura_8f.png",
+      "sha256": "9f4c8c5af8573f4bea87246af8f6e39ed66d289168164115252a350cb7ba7fd4",
+      "sourceSize": [
+        1536,
+        192
+      ],
+      "nativeGrid": [
+        1536,
+        192
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "cellSize": 192,
+      "frames": 8,
+      "runtimeTarget": "public/assets/fx_frost_aura_8f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "หัวหน้าตรวจชุดแรก6ไฟล์แล้ว รอเจ้าของดูสไตล์รอบสอง ยังไม่ครบชุดน้ำแข็ง16/รวม25 และยังไม่อ้างนำเข้าเกม",
+        "notes": "Owner review pending. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1; old physical assets removed only when replacement stage is complete."
+      }
+    },
+    {
+      "task": "N52b",
+      "file": "art/incoming/fx_cast_circle_frost_1f.png",
+      "sha256": "50132c069d2bf30e74769172dc03dd5b457b35e30806e6425c68fb4989763c77",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeGrid": [
+        128,
+        128
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "cellSize": 128,
+      "frames": 1,
+      "runtimeTarget": "public/assets/fx_cast_circle_frost_1f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "หัวหน้าตรวจชุดแรก6ไฟล์แล้ว รอเจ้าของดูสไตล์รอบสอง ยังไม่ครบชุดน้ำแข็ง16/รวม25 และยังไม่อ้างนำเข้าเกม",
+        "notes": "Owner review pending. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1; old physical assets removed only when replacement stage is complete."
+      }
+    },
+    {
+      "task": "N52b",
+      "file": "art/incoming/fx_cast_circle_fire_1f.png",
+      "sha256": "aa43b828e6636f4ad0fc2dd96a044461133fa20bfad417214ded32678b032efa",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeGrid": [
+        128,
+        128
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "cellSize": 128,
+      "frames": 1,
+      "runtimeTarget": "public/assets/fx_cast_circle_fire_1f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "หัวหน้าตรวจชุดแรก6ไฟล์แล้ว รอเจ้าของดูสไตล์รอบสอง ยังไม่ครบชุดน้ำแข็ง16/รวม25 และยังไม่อ้างนำเข้าเกม",
+        "notes": "Owner review pending. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1; old physical assets removed only when replacement stage is complete."
       }
     }
   ]
