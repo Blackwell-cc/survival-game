@@ -1,0 +1,593 @@
+{
+  "task": "N38",
+  "date": "2026-12-05",
+  "status": "partial handoff",
+  "created": 8,
+  "required": 26,
+  "integrated": false,
+  "sourceMode": "built-in image_gen; one original image per icon; deterministic native-grid normalization",
+  "reference": "N19 approved preview; four external UI images inspected read-only, never copied or traced",
+  "preview": {
+    "dark": "#241d38",
+    "parchment": "#fbf3e2",
+    "scales": [
+      1,
+      3
+    ],
+    "additionalSize": 24,
+    "dock": [
+      2,
+      4,
+      2
+    ]
+  },
+  "assets": [
+    {
+      "file": "icon_menu_character.png",
+      "subject": "Front-facing steel knight helmet; short red plume; gold sun on brow.",
+      "sourcePrompt": "Use case: stylized-concept. Original UP Class Online fantasy RPG menu object icon. N19 approved style: TRUE 32x32 pixel art logical grid, displayed large, crisp hard square pixels, no antialiasing or blur. One chunky readable object centered within 28x28 pixels with 2 clear pixels at all sides. 1-pixel cool almost-black #1c1725 outline and inner bottom-right #33283f shadow. 3-4 discrete shades per material, upper-left lighting, bright metal specular pixels. Maximum 20 opaque colors. Bright main colors readable on dark purple #241d38 at 24px and 32px. Genuine transparent background. NO backing tile, circle, frame, floor shadow, text, letters, numbers, watermark or stock icon shape. Original drawing, no tracing. Subject: Front-facing steel knight helmet; short red plume; gold sun on brow.",
+      "path": "art/incoming/icon_menu_character.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 19,
+      "palette": [
+        "#170f1f",
+        "#1c1725",
+        "#30263d",
+        "#33283f",
+        "#47405b",
+        "#72738c",
+        "#8b8da6",
+        "#9fa1ba",
+        "#b26e13",
+        "#b9bad2",
+        "#c20a20",
+        "#cecee1",
+        "#da971f",
+        "#f7f7fa",
+        "#fb6666",
+        "#fc3842",
+        "#fcc62c",
+        "#fcf8c9",
+        "#fee85b"
+      ],
+      "bounds": [
+        6,
+        2,
+        24,
+        29
+      ],
+      "opaquePixels": 367,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "1993f7334207864c56464d5ff6ecc04f1d7086bbf91b7c7f10f9d4ccb0900d19",
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "sourceCrop": [
+          240,
+          47,
+          774,
+          1160
+        ],
+        "method": "Alpha >=192; nearest-cell sampling into centered 28px box; reserved cool outline and lower-right inner shadow; 18 interior color clusters; exact x32 nearest upscaling"
+      },
+      "validation": {
+        "pipeline": "exact x32 pixel grid -> 32x32",
+        "rgbaEqual": true,
+        "rgbaPixelsCompared": 1024,
+        "colorsPass": true,
+        "boundsPass": true,
+        "alphaPass": true
+      }
+    },
+    {
+      "file": "icon_menu_bag.png",
+      "subject": "Brown leather adventurer backpack with broad flap, brass square buckle, two chunky side pockets and a sage green rolled blanket strapped across its top. Slight three quarter view.",
+      "sourcePrompt": "Use case: stylized-concept. Original UP Class Online fantasy RPG menu object icon. N19 approved style: TRUE 32x32 pixel art logical grid, displayed large, crisp hard square pixels, no antialiasing or blur. One chunky readable object centered within 28x28 pixels with 2 clear pixels at all sides. 1-pixel cool almost-black #1c1725 outline and inner bottom-right #33283f shadow. 3-4 discrete shades per material, upper-left lighting, bright metal specular pixels. Maximum 20 opaque colors. Bright main colors readable on dark purple #241d38 at 24px and 32px. Genuine transparent background. NO backing tile, circle, frame, floor shadow, text, letters, numbers, watermark or stock icon shape. Original drawing, no tracing. Subject: Brown leather adventurer backpack with broad flap, brass square buckle, two chunky side pockets and a sage green rolled blanket strapped across its top. Slight three quarter view.",
+      "path": "art/incoming/icon_menu_bag.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 20,
+      "palette": [
+        "#09020a",
+        "#180e1a",
+        "#1c1725",
+        "#33283f",
+        "#35452a",
+        "#4a211f",
+        "#59272b",
+        "#61723d",
+        "#853c2b",
+        "#8e9e5c",
+        "#aa5434",
+        "#c26b40",
+        "#cdd890",
+        "#ce931a",
+        "#d8aa91",
+        "#e5aa24",
+        "#ee9c5e",
+        "#f9ca3a",
+        "#fbcf79",
+        "#fbfbfa"
+      ],
+      "bounds": [
+        3,
+        2,
+        28,
+        29
+      ],
+      "opaquePixels": 579,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "b9a3cd9f23d44ca4894f4197467aaf27ee98609ae21b4439d5f9ad813382ed7e",
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "sourceCrop": [
+          128,
+          119,
+          988,
+          1059
+        ],
+        "method": "Alpha >=192; nearest-cell sampling into centered 28px box; reserved cool outline and lower-right inner shadow; 18 interior color clusters; exact x32 nearest upscaling"
+      },
+      "validation": {
+        "pipeline": "exact x32 pixel grid -> 32x32",
+        "rgbaEqual": true,
+        "rgbaPixelsCompared": 1024,
+        "colorsPass": true,
+        "boundsPass": true,
+        "alphaPass": true
+      }
+    },
+    {
+      "file": "icon_menu_skills.png",
+      "subject": "Closed purple spellbook seen at slight three quarter angle, gold metal corners, cream page edge, single glowing GOLD FOUR POINT STAR centered on cover. No other marks.",
+      "sourcePrompt": "Use case: stylized-concept. Original UP Class Online fantasy RPG menu object icon. N19 approved style: TRUE 32x32 pixel art logical grid, displayed large, crisp hard square pixels, no antialiasing or blur. One chunky readable object centered within 28x28 pixels with 2 clear pixels at all sides. 1-pixel cool almost-black #1c1725 outline and inner bottom-right #33283f shadow. 3-4 discrete shades per material, upper-left lighting, bright metal specular pixels. Maximum 20 opaque colors. Bright main colors readable on dark purple #241d38 at 24px and 32px. Genuine transparent background. NO backing tile, circle, frame, floor shadow, text, letters, numbers, watermark or stock icon shape. Original drawing, no tracing. Subject: Closed purple spellbook seen at slight three quarter angle, gold metal corners, cream page edge, single glowing GOLD FOUR POINT STAR centered on cover. No other marks.",
+      "path": "art/incoming/icon_menu_skills.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 20,
+      "palette": [
+        "#1b1022",
+        "#1c1725",
+        "#33283f",
+        "#3f1350",
+        "#4f0e68",
+        "#5d1181",
+        "#7b18a5",
+        "#804123",
+        "#b43ee2",
+        "#b66200",
+        "#bb8d63",
+        "#d5ac7d",
+        "#d78502",
+        "#efcf9e",
+        "#f2ab05",
+        "#f5bdfb",
+        "#fbc003",
+        "#fce5b0",
+        "#fcea2f",
+        "#fefdf7"
+      ],
+      "bounds": [
+        2,
+        2,
+        29,
+        29
+      ],
+      "opaquePixels": 642,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "4da087a3f4f51fdba12561545cb4bfbe30f67bbeaf64d77439d874cdb96a8ae1",
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "sourceCrop": [
+          129,
+          156,
+          1005,
+          994
+        ],
+        "method": "Alpha >=192; nearest-cell sampling into centered 28px box; reserved cool outline and lower-right inner shadow; 18 interior color clusters; exact x32 nearest upscaling"
+      },
+      "validation": {
+        "pipeline": "exact x32 pixel grid -> 32x32",
+        "rgbaEqual": true,
+        "rgbaPixelsCompared": 1024,
+        "colorsPass": true,
+        "boundsPass": true,
+        "alphaPass": true
+      }
+    },
+    {
+      "file": "icon_menu_worldmap.png",
+      "subject": "Half-unrolled cream parchment map, curled scroll edges, simple small GREEN land silhouette, short dotted RED trail and one small red flag pin. No writing.",
+      "sourcePrompt": "Use case: stylized-concept. Original UP Class Online fantasy RPG menu object icon. N19 approved style: TRUE 32x32 pixel art logical grid, displayed large, crisp hard square pixels, no antialiasing or blur. One chunky readable object centered within 28x28 pixels with 2 clear pixels at all sides. 1-pixel cool almost-black #1c1725 outline and inner bottom-right #33283f shadow. 3-4 discrete shades per material, upper-left lighting, bright metal specular pixels. Maximum 20 opaque colors. Bright main colors readable on dark purple #241d38 at 24px and 32px. Genuine transparent background. NO backing tile, circle, frame, floor shadow, text, letters, numbers, watermark or stock icon shape. Original drawing, no tracing. Subject: Half-unrolled cream parchment map, curled scroll edges, simple small GREEN land silhouette, short dotted RED trail and one small red flag pin. No writing.",
+      "path": "art/incoming/icon_menu_worldmap.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 20,
+      "palette": [
+        "#1c1725",
+        "#1d1320",
+        "#224b1d",
+        "#33283f",
+        "#372231",
+        "#3c6c24",
+        "#519328",
+        "#7d4a4b",
+        "#8dc640",
+        "#909d74",
+        "#b77250",
+        "#d2f76f",
+        "#d89c6b",
+        "#e5051a",
+        "#ed271e",
+        "#edbf8b",
+        "#f9d096",
+        "#fce8c0",
+        "#fefcfc",
+        "#ff624f"
+      ],
+      "bounds": [
+        2,
+        3,
+        29,
+        28
+      ],
+      "opaquePixels": 499,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "0528a29ad435ac8274194d7c4327438285e44421ed1f39427194ad418c7342ce",
+      "normalization": {
+        "sourceSize": [
+          1247,
+          1261
+        ],
+        "sourceCrop": [
+          70,
+          128,
+          1091,
+          1012
+        ],
+        "method": "Alpha >=192; nearest-cell sampling into centered 28px box; reserved cool outline and lower-right inner shadow; 18 interior color clusters; exact x32 nearest upscaling"
+      },
+      "validation": {
+        "pipeline": "exact x32 pixel grid -> 32x32",
+        "rgbaEqual": true,
+        "rgbaPixelsCompared": 1024,
+        "colorsPass": true,
+        "boundsPass": true,
+        "alphaPass": true
+      }
+    },
+    {
+      "file": "icon_menu_quests.png",
+      "subject": "Cream rolled scroll tied with a RED ribbon. A yellow faceted exclamation-SHAPED GEM pendant hangs on the ribbon: elongated gold crystal and a separate small diamond below it, as jewelry, never typography.",
+      "sourcePrompt": "Use case: stylized-concept. Original UP Class Online fantasy RPG menu object icon. N19 approved style: TRUE 32x32 pixel art logical grid, displayed large, crisp hard square pixels, no antialiasing or blur. One chunky readable object centered within 28x28 pixels with 2 clear pixels at all sides. 1-pixel cool almost-black #1c1725 outline and inner bottom-right #33283f shadow. 3-4 discrete shades per material, upper-left lighting, bright metal specular pixels. Maximum 20 opaque colors. Bright main colors readable on dark purple #241d38 at 24px and 32px. Genuine transparent background. NO backing tile, circle, frame, floor shadow, text, letters, numbers, watermark or stock icon shape. Original drawing, no tracing. Subject: Cream rolled scroll tied with a RED ribbon. A yellow faceted exclamation-SHAPED GEM pendant hangs on the ribbon: elongated gold crystal and a separate small diamond below it, as jewelry, never typography.",
+      "path": "art/incoming/icon_menu_quests.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 20,
+      "palette": [
+        "#11030a",
+        "#1c1725",
+        "#240f1b",
+        "#33283f",
+        "#493039",
+        "#64011d",
+        "#7b5057",
+        "#9e6b69",
+        "#a00423",
+        "#ba8971",
+        "#d7a982",
+        "#e5132c",
+        "#ea9401",
+        "#f5cf9f",
+        "#fb293f",
+        "#fc455b",
+        "#fc7f99",
+        "#fcd803",
+        "#fcebc8",
+        "#fdfcfa"
+      ],
+      "bounds": [
+        2,
+        2,
+        29,
+        28
+      ],
+      "opaquePixels": 344,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "a2ad59ef856d82cbfd32b288dcce7ae9f683bc0f3d6562f31ccb48695be82943",
+      "normalization": {
+        "sourceSize": [
+          1263,
+          1246
+        ],
+        "sourceCrop": [
+          65,
+          78,
+          1132,
+          1107
+        ],
+        "method": "Alpha >=192; nearest-cell sampling into centered 28px box; reserved cool outline and lower-right inner shadow; 18 interior color clusters; exact x32 nearest upscaling"
+      },
+      "validation": {
+        "pipeline": "exact x32 pixel grid -> 32x32",
+        "rgbaEqual": true,
+        "rgbaPixelsCompared": 1024,
+        "colorsPass": true,
+        "boundsPass": true,
+        "alphaPass": true
+      }
+    },
+    {
+      "file": "icon_menu_friends.png",
+      "subject": "Two cute cheerful round faces SIDE BY SIDE, brown-haired face left and BLOND face right, simple eyes and smiles, small PINK HEART between them. Chunky faces, no bodies, no frame.",
+      "sourcePrompt": "Use case: stylized-concept. Original UP Class Online fantasy RPG menu object icon. N19 approved style: TRUE 32x32 pixel art logical grid, displayed large, crisp hard square pixels, no antialiasing or blur. One chunky readable object centered within 28x28 pixels with 2 clear pixels at all sides. 1-pixel cool almost-black #1c1725 outline and inner bottom-right #33283f shadow. 3-4 discrete shades per material, upper-left lighting, bright metal specular pixels. Maximum 20 opaque colors. Bright main colors readable on dark purple #241d38 at 24px and 32px. Genuine transparent background. NO backing tile, circle, frame, floor shadow, text, letters, numbers, watermark or stock icon shape. Original drawing, no tracing. Subject: Two cute cheerful round faces SIDE BY SIDE, brown-haired face left and BLOND face right, simple eyes and smiles, small PINK HEART between them. Chunky faces, no bodies, no frame.",
+      "path": "art/incoming/icon_menu_friends.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 20,
+      "palette": [
+        "#190f1b",
+        "#1c1725",
+        "#2e151c",
+        "#33283f",
+        "#773222",
+        "#95442b",
+        "#a65032",
+        "#ac4d16",
+        "#c26319",
+        "#cf937c",
+        "#dcaf92",
+        "#eb8b1b",
+        "#efb84d",
+        "#f56483",
+        "#fab52d",
+        "#fba06c",
+        "#fccbaa",
+        "#fdce48",
+        "#fdec7c",
+        "#fefefd"
+      ],
+      "bounds": [
+        3,
+        9,
+        29,
+        22
+      ],
+      "opaquePixels": 264,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "75807842656a9c801fdba018ef750b12798151b83a83e505f341531aa463429e",
+      "normalization": {
+        "sourceSize": [
+          1536,
+          1024
+        ],
+        "sourceCrop": [
+          39,
+          177,
+          1458,
+          723
+        ],
+        "method": "Alpha >=192; nearest-cell sampling into centered 28px box; reserved cool outline and lower-right inner shadow; 18 interior color clusters; exact x32 nearest upscaling"
+      },
+      "validation": {
+        "pipeline": "exact x32 pixel grid -> 32x32",
+        "rgbaEqual": true,
+        "rgbaPixelsCompared": 1024,
+        "colorsPass": true,
+        "boundsPass": true,
+        "alphaPass": true
+      }
+    },
+    {
+      "file": "icon_menu_guild.png",
+      "subject": "Royal BLUE pennant banner hanging on a short GOLD pole, centered gold SUN emblem: a gold circle and eight short rays. Original simple banner silhouette, no letters, no religious symbol.",
+      "sourcePrompt": "Use case: stylized-concept. Original UP Class Online fantasy RPG menu object icon. N19 approved style: TRUE 32x32 pixel art logical grid, displayed large, crisp hard square pixels, no antialiasing or blur. One chunky readable object centered within 28x28 pixels with 2 clear pixels at all sides. 1-pixel cool almost-black #1c1725 outline and inner bottom-right #33283f shadow. 3-4 discrete shades per material, upper-left lighting, bright metal specular pixels. Maximum 20 opaque colors. Bright main colors readable on dark purple #241d38 at 24px and 32px. Genuine transparent background. NO backing tile, circle, frame, floor shadow, text, letters, numbers, watermark or stock icon shape. Original drawing, no tracing. Subject: Royal BLUE pennant banner hanging on a short GOLD pole, centered gold SUN emblem: a gold circle and eight short rays. Original simple banner silhouette, no letters, no religious symbol.",
+      "path": "art/incoming/icon_menu_guild.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 20,
+      "palette": [
+        "#0118ca",
+        "#011ba0",
+        "#011db1",
+        "#0224c1",
+        "#0a0d6f",
+        "#0b47f1",
+        "#191321",
+        "#1b6cfa",
+        "#1c1725",
+        "#33283f",
+        "#4793fc",
+        "#54a0fc",
+        "#a85601",
+        "#c67000",
+        "#e79c01",
+        "#f2ab01",
+        "#fbc90b",
+        "#fbe65d",
+        "#fce136",
+        "#fdfdfb"
+      ],
+      "bounds": [
+        2,
+        2,
+        28,
+        29
+      ],
+      "opaquePixels": 461,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "cb6edac88bb3eda1fb19245142f52a0dd51cdd5e7036a7484ecca08ad7cb544a",
+      "normalization": {
+        "sourceSize": [
+          1261,
+          1247
+        ],
+        "sourceCrop": [
+          132,
+          134,
+          997,
+          1035
+        ],
+        "method": "Alpha >=192; nearest-cell sampling into centered 28px box; reserved cool outline and lower-right inner shadow; 18 interior color clusters; exact x32 nearest upscaling"
+      },
+      "validation": {
+        "pipeline": "exact x32 pixel grid -> 32x32",
+        "rgbaEqual": true,
+        "rgbaPixelsCompared": 1024,
+        "colorsPass": true,
+        "boundsPass": true,
+        "alphaPass": true
+      }
+    },
+    {
+      "file": "icon_menu_settings.png",
+      "subject": "Chunky BRASS cogwheel with eight broad teeth, saturated sapphire BLUE GEM in center with a tiny white glint. Slight three quarter depth, gold top left highlights.",
+      "sourcePrompt": "Use case: stylized-concept. Original UP Class Online fantasy RPG menu object icon. N19 approved style: TRUE 32x32 pixel art logical grid, displayed large, crisp hard square pixels, no antialiasing or blur. One chunky readable object centered within 28x28 pixels with 2 clear pixels at all sides. 1-pixel cool almost-black #1c1725 outline and inner bottom-right #33283f shadow. 3-4 discrete shades per material, upper-left lighting, bright metal specular pixels. Maximum 20 opaque colors. Bright main colors readable on dark purple #241d38 at 24px and 32px. Genuine transparent background. NO backing tile, circle, frame, floor shadow, text, letters, numbers, watermark or stock icon shape. Original drawing, no tracing. Subject: Chunky BRASS cogwheel with eight broad teeth, saturated sapphire BLUE GEM in center with a tiny white glint. Slight three quarter depth, gold top left highlights.",
+      "path": "art/incoming/icon_menu_settings.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 20,
+      "palette": [
+        "#001ff8",
+        "#0042fb",
+        "#011084",
+        "#0519b3",
+        "#0866fb",
+        "#1a131d",
+        "#1c1725",
+        "#2cb1fa",
+        "#33283f",
+        "#391c15",
+        "#533039",
+        "#643612",
+        "#a65c13",
+        "#dd9318",
+        "#f3b11a",
+        "#fbc722",
+        "#fbe84b",
+        "#fcf162",
+        "#fcf5af",
+        "#fcfcfc"
+      ],
+      "bounds": [
+        2,
+        2,
+        28,
+        29
+      ],
+      "opaquePixels": 527,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "15d1113fc56414bf040b00ad3162e37ea633759f19214cacb6f871e8926fac70",
+      "normalization": {
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "sourceCrop": [
+          105,
+          94,
+          1051,
+          1071
+        ],
+        "method": "Alpha >=192; nearest-cell sampling into centered 28px box; reserved cool outline and lower-right inner shadow; 18 interior color clusters; exact x32 nearest upscaling"
+      },
+      "validation": {
+        "pipeline": "exact x32 pixel grid -> 32x32",
+        "rgbaEqual": true,
+        "rgbaPixelsCompared": 1024,
+        "colorsPass": true,
+        "boundsPass": true,
+        "alphaPass": true
+      }
+    }
+  ]
+}
