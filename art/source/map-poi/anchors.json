@@ -1,0 +1,99 @@
+{
+  "board": {
+    "interactionApproach": {
+      "point": [
+        70,
+        158
+      ],
+      "approach": "from below the board; leave clear front apron"
+    },
+    "noticeCentre": [
+      70,
+      98
+    ],
+    "colliders": [
+      {
+        "x": 24,
+        "y": 144,
+        "width": 92,
+        "height": 15
+      }
+    ],
+    "lightEmitters": []
+  },
+  "fountain": {
+    "groundBasinCenter": [
+      200,
+      252
+    ],
+    "basinWaterCenter": [
+      200,
+      201
+    ],
+    "upperBowlWaterCenter": [
+      200,
+      99
+    ],
+    "waterOverlayOrigin": [
+      136,
+      64
+    ],
+    "waterOverlay": {
+      "file": "prop_town_fountain_water_3f.png",
+      "frameSize": [
+        128,
+        128
+      ],
+      "origin": [
+        136,
+        64
+      ],
+      "rimSpouts": [
+        [
+          148,
+          116
+        ],
+        [
+          252,
+          116
+        ]
+      ],
+      "upperRippleGeometry": {
+        "centre": [
+          200,
+          99
+        ],
+        "occludedCentre": true
+      },
+      "lowerPoolImpacts": [
+        [
+          142,
+          180
+        ],
+        [
+          258,
+          180
+        ]
+      ],
+      "occlusion": "Rim spills and upper pool ripples only; no central emitter or forced pixel on stone"
+    },
+    "colliders": [
+      {
+        "kind": "ellipse",
+        "cx": 200,
+        "cy": 252,
+        "rx": 169,
+        "ry": 46
+      }
+    ],
+    "interactionApproach": {
+      "point": [
+        200,
+        298
+      ],
+      "approach": "front and both sides outside basin ellipse"
+    },
+    "lightEmitters": [],
+    "centralWaterEmitter": null
+  }
+}

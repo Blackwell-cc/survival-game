@@ -7,3 +7,13 @@ Opened native6, random3×3 mixes at seeds19/72/143, native HERO5 comparison and 
 Pipeline6/6 passed exact4×→native128, source/outputRGBA verified across1,572,864 incoming pixels and98,304 output pixels. FullHD proof uses actual HERO5 idle4f192 sprites from support read-only, native body150×draw0.5×world1.6875=126.5625 screen pixels. Four actual authored idle phases are encoded at180ms and decoded for inspection. N50 house/trees are reused read-only. No registry/runtime edits or integration claim.
 
 Pending four additions: transparent moss fringe, leaf litter, original ruined wall and broken pillar. Production6/10; publication pending lead review. Full metadata, anchors, replacements, colour count, SHA and diagnostics: map-tex-kit.json. Independent audit: map-tex-g1-qa.json.
+
+## Batch2 — four additions, original request10/10
+
+Added transparent native192 moss fringe and leaf litter (exact4x), native320x240 ruined wall and native160x240 broken roadside pier (exact3x). Moss initial draft contained unrequested masonry; built-in edit removed every stone and kept only authored foliage, with both raw stages/editprompt retained. All4 bodies come from individual builtinimagegen calls. Cleanup removes low-alpha haze/red antialias fringe, crops/resamples real generated texture, reduces palettes and aligns grids. No decorative geometry or new shadow shapes were scripted.
+
+Ground overlays32RGB, props48RGB, all binaryalpha. Nativebody base row238 for both props. Pureblack restricted to raw contactshadow texels remapped at bottom-right (wall bounds144,233,306,239; pillar72,233,134,237). Material outlines remain coloured. Ground origins/bodybounds/shadowbounds/conservative blocker excluding foliage/shadow are in JSON. Ground patches have true alpha0 holes and no collider.
+
+Pipeline4/4 exactgrid unchanged. FullRGBA2,216,448 incoming and188,928 native/output pixels audited; original6 tileSHA remain c751745exact. Opened all4 native assets plus all4 on actualgrass/cobble/dark, all10 nativecontact, FullHD composed art and actualencoded4phase idle GIF decoded3. Heroes stay legible; stone/foliage details fit HERO5. Canonical PNGs contain no text. Composition path uses only real generated tile pixels plus a simulated placement mask; it is not a runtime screenshot or owner-approved layout. Partial transition stamps will receive a separately authorized matching extension; no old N49 stamps are reused here.
+
+Current production original request10/10, publication pending head. Extra6 compatibility replacements not begun before head prompt/claim. Source/provenance/hash exact in map-tex-kit.json, technical audit map-tex-g2-qa.json. No registry/runtime/shared metadata modified.
