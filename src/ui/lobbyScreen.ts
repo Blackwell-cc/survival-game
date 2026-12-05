@@ -13,7 +13,8 @@ import { ICON } from './icons';
 import { artIcon, kitArt } from './kit';
 import { powerScore, totalStats } from '../sim/power';
 import { accountChip, clock, fitScale, fitStage, iconButton, type MenuApi } from './menu';
-import { HeroPreview, heroBust, PREVIEW_FEET_Y, PREVIEW_SIZE } from './preview';
+import { HeroPreview, heroBust, PREVIEW_SIZE } from './preview';
+import { SHOWCASE_FEET_Y, showcaseUrl } from './createScreen';
 
 /** Character select: the account's characters, the chosen one up close, settings, and the way into a run. */
 export function lobbyScreen(menu: MenuApi): HTMLElement {
@@ -70,34 +71,56 @@ export function lobbyScreen(menu: MenuApi): HTMLElement {
   let center: HTMLElement;
   let right: HTMLElement | null = null;
   if (chosen) {
-    // Codex's stone dais (N39) when delivered; until then the preview draws its own small pedestal.
+    // The class showcase on Codex's stone dais (N39). Blowing the 46 px run sprite up to this size turned it into
+    // blocks (owner, 2026-12-05), so the stage shows the 192 px showcase until the 2x run sheets arrive
+    // (art/prompts/54-hero-hd.md); then it goes back to the live preview at x2, which also shows worn gear.
+    // Without the dais art it keeps the old preview with its own small pedestal.
     const pedestalArt = kitArt('ui_select_pedestal');
-    const preview = new HeroPreview(previewScale(), !pedestalArt);
-    preview.show(chosen.classId, chosen.look, wornGearLook(chosen.bag));
-    const pedestal = pedestalArt ? h('img', { class: 'm-pedestal pixel', src: pedestalArt, alt: '', draggable: 'false' }) : null;
     const level = charLevelFromExp(chosen.exp);
     const report = chosen.lastRun && !chosen.lastRun.seen ? lastRunReport(chosen) : null;
     if (report) markLastRunSeen(account, chosen.id);
-    const stage = h('div', { class: `m-stage${pedestal ? ' has-pedestal' : ''}` }, pedestal, preview.canvas);
-    center = h(
-      'section',
-      { class: 'm-center' },
-      report,
-      h('div', { class: 'm-banner' }, chosen.name),
-      stage,
-      h(
+    let stage: HTMLElement;
+    let tools: HTMLElement;
+    let size: { w: number; h: number; min: number; max: number };
+    let guess: () => number;
+    let scaleStage: (s: number) => void;
+    if (pedestalArt) {
+      const pedestal = h('img', { class: 'm-pedestal pixel', src: pedestalArt, alt: '', draggable: 'false' });
+      const art = h('img', { class: 'm-showcase pixel', src: showcaseUrl(chosen.classId), alt: chosen.name, draggable: 'false' });
+      let flipped = false;
+      stage = h('div', { class: 'm-stage has-pedestal' }, pedestal, art);
+      tools = h(
+        'div',
+        { class: 'm-stage-tools' },
+        h('button', { class: 'm-btn small', onclick: () => art.classList.toggle('flip', (flipped = !flipped)) }, iconEl(ICON.flip, 18), t('menu.preview.turn')),
+      );
+      // The dais is drawn 1.5x the showcase scale (whole pixels) so it is a little wider than the hero;
+      // its top face centre (row PEDESTAL_TOP) sits under the showcase feet.
+      const daisScale = (s: number) => Math.max(1, Math.round(s * 1.5));
+      scaleStage = (s: number) => {
+        art.style.width = art.style.height = `${192 * s}px`;
+        const d = daisScale(s);
+        pedestal.style.cssText = `width:${96 * d}px;margin-top:${SHOWCASE_FEET_Y * s - PEDESTAL_TOP * d}px`;
+      };
+      size = { w: 192, h: SHOWCASE_FEET_Y + 26, min: 1, max: 2 };
+      guess = () => fitScale(window.innerWidth - 40, window.innerHeight * 0.48, size.w, size.h, 1, 2);
+    } else {
+      const preview = new HeroPreview(previewScale(), true);
+      preview.show(chosen.classId, chosen.look, wornGearLook(chosen.bag));
+      stage = h('div', { class: 'm-stage' }, preview.canvas);
+      tools = h(
         'div',
         { class: 'm-stage-tools' },
         h('button', { class: 'm-btn small', onclick: () => preview.toggleAnim() }, iconEl(ICON.run, 18), t('menu.preview.anim')),
         h('button', { class: 'm-btn small', onclick: () => preview.toggleFlip() }, iconEl(ICON.flip, 18), t('menu.preview.turn')),
-      ),
-    );
-    const scaleStage = (s: number) => {
-      preview.setScale(s);
-      // The dais is 96×32 art pixels; its top face centre (row PEDESTAL_TOP) sits under the hero's feet.
-      if (pedestal) pedestal.style.cssText = `width:${96 * s}px;margin-top:${(PREVIEW_FEET_Y - PEDESTAL_TOP) * s}px`;
-    };
-    fitStage(menu, center, stage, { ...PREVIEW_SIZE, min: 2, max: 6 }, previewScale, scaleStage);
+      );
+      scaleStage = (s: number) => preview.setScale(s);
+      size = { ...PREVIEW_SIZE, min: 2, max: 6 };
+      guess = previewScale;
+    }
+    center = h('section', { class: 'm-center' }, report, h('div', { class: 'm-banner' }, chosen.name), stage, tools);
+    scaleStage(guess());
+    fitStage(menu, center, stage, size, guess, scaleStage);
     right = characterPanel(menu, chosen, level);
   } else {
     center = h(

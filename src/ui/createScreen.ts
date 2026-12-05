@@ -28,6 +28,13 @@ const SHOWCASE: Record<ClassId, string> = {
 /** Silhouette for classes without art yet. */
 const SHOWCASE_PLACEHOLDER = 'assets/hero_novice_default_showcase.png';
 
+/** The class's big 192 px showcase art (the select screen stands it on the stone dais too). */
+export function showcaseUrl(classId: ClassId): string {
+  return SHOWCASE[classId] ?? SHOWCASE_PLACEHOLDER;
+}
+/** Lowest row of the showcase figures' feet (warrior 185, mage 183), for standing them on the dais. */
+export const SHOWCASE_FEET_Y = 184;
+
 /** Where the head sits on each 192 px showcase, for the class list portraits. */
 const PORTRAIT_OFFSET: Record<string, string> = {
   warrior: '-56px -18px',

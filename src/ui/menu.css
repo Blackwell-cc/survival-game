@@ -1575,6 +1575,15 @@ html.k-ui_select_card_empty #menu .m-card.empty {
   image-rendering: pixelated;
   pointer-events: none;
 }
+/* The class showcase standing on the dais (select screen); grid-area keeps it in the dais' cell, centred. */
+.m-stage.has-pedestal > .m-showcase {
+  grid-area: 1 / 1;
+  align-self: start;
+  image-rendering: pixelated;
+}
+.m-showcase.flip {
+  transform: scaleX(-1);
+}
 .m-tree-root .m-emblem.art,
 .m-tree-root .m-emblem.art img {
   width: 36px;
