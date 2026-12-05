@@ -1,0 +1,696 @@
+{
+  "task": "N50",
+  "group": "river-homes",
+  "expectedCount": 9,
+  "status": "native candidates only; n34 controls canonical import and batch order",
+  "assets": [
+    {
+      "key": "house_blue",
+      "status": "native-candidate",
+      "candidateNote": "native candidate, not canonical",
+      "nativePath": "art/source/n50-g4-pixels/prop_town_house_blue.png",
+      "candidate": "art/source/n50-g4-pixels/prop_town_house_blue.png",
+      "plannedTarget": "art/incoming/prop_town_house_blue.png",
+      "worldSize": [
+        150,
+        160
+      ],
+      "world": [
+        150,
+        160
+      ],
+      "grid": [
+        300,
+        320
+      ],
+      "scale": 3,
+      "colorLimit": 48,
+      "pin": 18,
+      "guide": "art/source/n50-g4-guides/house_blue-guide.png",
+      "guideSHA256": "26cb635eb62ad7a341dc9d7a069e1f2075e7e7088667decd4f51efa5239fe44b",
+      "sha256": "f736f72d1eeacf77f32e19d4cd69e995bc7fed8b9dbacaa346bdc254da290102",
+      "tool": "builtin-imagegen source + native pixel finishing",
+      "finishing": {
+        "sourceCleanup": {
+          "alphaCutoff": 200,
+          "sourceDimensions": [
+            1214,
+            1295
+          ],
+          "keptPixels": 927992,
+          "floorPixels": 12345,
+          "minimumComponentPixels": 92,
+          "transparentOpenings": "preserved; never flood-fill alpha holes",
+          "floorRule": [
+            0.78,
+            0.82,
+            27
+          ]
+        },
+        "uniformTransform": {
+          "crop": [
+            43,
+            34,
+            1145,
+            1216
+          ],
+          "factor": 0.24932003626473254,
+          "offset": [
+            9,
+            24
+          ],
+          "sampleSize": [
+            275,
+            295
+          ],
+          "uniform": true
+        },
+        "localOutline": "exactly1 native inner silhouette pixel, local dark hue, body never pureblack",
+        "shadow": "Own guide floor shade classified only lower-right; exact black floor-only. Minimal silhouette-footprint projection if original alpha left no visible shadow."
+      },
+      "bodyBounds": [
+        9,
+        24,
+        283,
+        318
+      ],
+      "visibleShadowBounds": [
+        235,
+        281,
+        283,
+        317
+      ],
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          150,
+          318
+        ],
+        "frontBaseRow": 318,
+        "doorCentre": [
+          184,
+          262
+        ],
+        "doorBase": [
+          184,
+          305
+        ],
+        "chimneyTop": [
+          208,
+          29
+        ],
+        "lanterns": [
+          [
+            140,
+            237
+          ]
+        ],
+        "windowLights": [
+          [
+            125,
+            147
+          ],
+          [
+            84,
+            251
+          ]
+        ],
+        "blockingFootprint": {
+          "x": 31,
+          "y": 277,
+          "width": 231,
+          "depth": 42,
+          "bottom": 319
+        }
+      },
+      "qa": {
+        "nativeDimensions": [
+          300,
+          320
+        ],
+        "colors": 42,
+        "palette": [
+          "#572a29",
+          "#ad7839",
+          "#c4934a",
+          "#d7aa60",
+          "#b7a38d",
+          "#916334",
+          "#dcba92",
+          "#fae69c",
+          "#f5cb54",
+          "#e8cda8",
+          "#f2ddbd",
+          "#744325",
+          "#75502f",
+          "#817166",
+          "#9c8b7a",
+          "#625650",
+          "#f0ac60",
+          "#553b29",
+          "#4c4447",
+          "#f5edc9",
+          "#263346",
+          "#34465f",
+          "#465b7b",
+          "#9bb0c7",
+          "#7792b0",
+          "#5b7394",
+          "#392925",
+          "#cbb69f",
+          "#e7a52d",
+          "#b87121",
+          "#9b3f2a",
+          "#deccb4",
+          "#f3d4cc",
+          "#7d3328",
+          "#bb527c",
+          "#dd7599",
+          "#ef9daf",
+          "#71853c",
+          "#536733",
+          "#91a451",
+          "#384c32",
+          "#000000"
+        ],
+        "alpha": "0/255 only",
+        "bodyBlackPixels": 0,
+        "visibleBlackFloorShadowPixels": 751,
+        "frontBase": 318,
+        "roundTrip": {
+          "status": "PASS",
+          "command": "npm run art -- --min-grid=300 --out=art/.scratch/n50-g4/roundtrip art/.scratch/n50-g4/expanded/prop_town_house_blue.png",
+          "exactRGBA": true,
+          "dimensions": [
+            300,
+            320
+          ],
+          "sourceScale": 3,
+          "checkedAt": "2026-12-05T13:53:57.974Z"
+        },
+        "visualReview": {
+          "status": "PASS source-author review; independent X4/n34 review pending",
+          "viewed": "art/.scratch/n50-g4/candidates-native-review.png",
+          "comparison": "Native1x beside canonical N50 red house and approved N47 Warrior; shared baseline",
+          "findings": "Blue slate roof, distinct right door/twin windows and chimney/lantern/flowerbox intact; same material family.",
+          "checkedAt": "2026-12-05T13:54:14.415Z"
+        }
+      },
+      "createdAt": "2026-12-05T13:53:53.612Z"
+    },
+    {
+      "key": "house_green",
+      "status": "native-candidate",
+      "candidateNote": "native candidate, not canonical",
+      "nativePath": "art/source/n50-g4-pixels/prop_town_house_green.png",
+      "candidate": "art/source/n50-g4-pixels/prop_town_house_green.png",
+      "plannedTarget": "art/incoming/prop_town_house_green.png",
+      "worldSize": [
+        130,
+        140
+      ],
+      "world": [
+        130,
+        140
+      ],
+      "grid": [
+        260,
+        280
+      ],
+      "scale": 3,
+      "colorLimit": 48,
+      "pin": 19,
+      "guide": "art/source/n50-g4-guides/house_green-guide.png",
+      "guideSHA256": "3bc114d1ca6f7048a18bb865fbb77c8120197cfe965d78f872ca02279bb8516c",
+      "sha256": "5f36420cf608ca4549d615d5f3f3d7aa022bd14756edb98ba8c54da30b57f35d",
+      "tool": "builtin-imagegen source + native pixel finishing",
+      "finishing": {
+        "sourceCleanup": {
+          "alphaCutoff": 200,
+          "sourceDimensions": [
+            1208,
+            1302
+          ],
+          "keptPixels": 661753,
+          "floorPixels": 15410,
+          "minimumComponentPixels": 66,
+          "transparentOpenings": "preserved; never flood-fill alpha holes",
+          "floorRule": [
+            0.64,
+            0.77,
+            28
+          ]
+        },
+        "uniformTransform": {
+          "crop": [
+            24,
+            149,
+            1139,
+            1132
+          ],
+          "factor": 0.2132616487455197,
+          "offset": [
+            8,
+            69
+          ],
+          "sampleSize": [
+            238,
+            210
+          ],
+          "uniform": true
+        },
+        "localOutline": "exactly1 native inner silhouette pixel, local dark hue, body never pureblack",
+        "shadow": "Own guide floor shade classified only lower-right; exact black floor-only. Minimal silhouette-footprint projection if original alpha left no visible shadow."
+      },
+      "bodyBounds": [
+        8,
+        69,
+        245,
+        278
+      ],
+      "visibleShadowBounds": [
+        168,
+        252,
+        252,
+        276
+      ],
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          130,
+          278
+        ],
+        "frontBaseRow": 278,
+        "doorCentre": [
+          70,
+          237
+        ],
+        "doorBase": [
+          70,
+          268
+        ],
+        "chimneyTop": [
+          145,
+          91
+        ],
+        "lanterns": [
+          [
+            40,
+            211
+          ]
+        ],
+        "windowLights": [
+          [
+            92,
+            162
+          ],
+          [
+            126,
+            228
+          ]
+        ],
+        "laundryLine": [
+          [
+            173,
+            215
+          ],
+          [
+            242,
+            207
+          ]
+        ],
+        "blockingFootprint": {
+          "x": 20,
+          "y": 247,
+          "width": 163,
+          "depth": 32,
+          "bottom": 279
+        },
+        "additionalBlockers": [
+          {
+            "part": "laundry pole only; cloth is not a wall",
+            "x": 235,
+            "y": 260,
+            "width": 9,
+            "depth": 11
+          }
+        ]
+      },
+      "qa": {
+        "nativeDimensions": [
+          260,
+          280
+        ],
+        "colors": 39,
+        "palette": [
+          "#572a29",
+          "#384c32",
+          "#536733",
+          "#8f9d36",
+          "#71853c",
+          "#b6ba5a",
+          "#91a451",
+          "#392925",
+          "#c8c878",
+          "#f5cb54",
+          "#625650",
+          "#9c8b7a",
+          "#d7aa60",
+          "#dcba92",
+          "#e8cda8",
+          "#b7a38d",
+          "#916334",
+          "#817166",
+          "#553b29",
+          "#4c4447",
+          "#75502f",
+          "#c4934a",
+          "#f2ddbd",
+          "#ad7839",
+          "#7d3328",
+          "#744325",
+          "#9b3f2a",
+          "#b87121",
+          "#e7a52d",
+          "#fae69c",
+          "#f0ac60",
+          "#cbb69f",
+          "#f5edc9",
+          "#bb527c",
+          "#dd7599",
+          "#ef9daf",
+          "#deccb4",
+          "#f3d4cc",
+          "#000000"
+        ],
+        "alpha": "0/255 only",
+        "bodyBlackPixels": 0,
+        "visibleBlackFloorShadowPixels": 689,
+        "frontBase": 278,
+        "roundTrip": {
+          "status": "PASS",
+          "command": "npm run art -- --min-grid=260 --out=art/.scratch/n50-g4/roundtrip art/.scratch/n50-g4/expanded/prop_town_house_green.png",
+          "exactRGBA": true,
+          "dimensions": [
+            260,
+            280
+          ],
+          "sourceScale": 3,
+          "checkedAt": "2026-12-05T13:53:58.021Z"
+        },
+        "visualReview": {
+          "status": "PASS source-author review; independent X4/n34 review pending",
+          "viewed": "art/.scratch/n50-g4/candidates-native-review.png",
+          "comparison": "Native1x beside canonical N50 red house and approved N47 Warrior; shared baseline",
+          "findings": "Smaller cottage and complete side laundry line/pole intact; house footprint excludes laundry span, separate pole blocker.",
+          "checkedAt": "2026-12-05T13:54:14.416Z"
+        }
+      },
+      "createdAt": "2026-12-05T13:53:54.684Z"
+    },
+    {
+      "key": "bridge",
+      "status": "native-candidate",
+      "candidateNote": "native candidate, not canonical",
+      "nativePath": "art/source/n50-g4-pixels/prop_town_bridge.png",
+      "candidate": "art/source/n50-g4-pixels/prop_town_bridge.png",
+      "plannedTarget": "art/incoming/prop_town_bridge.png",
+      "worldSize": [
+        180,
+        110
+      ],
+      "world": [
+        180,
+        110
+      ],
+      "grid": [
+        360,
+        220
+      ],
+      "scale": 3,
+      "colorLimit": 48,
+      "pin": 13,
+      "guide": "art/source/n50-g4-guides/bridge-guide.png",
+      "guideSHA256": "47e84caea792f3baaa2fd62e531a819003572ea2abba00df76763940437c3cc5",
+      "sha256": "26eb9edca4cad130673fe5c3e7a972f2177c549a437d841dee4f9bb9ca1924a1",
+      "tool": "builtin-imagegen source + native pixel finishing",
+      "finishing": {
+        "sourceCleanup": {
+          "alphaCutoff": 200,
+          "sourceDimensions": [
+            1605,
+            980
+          ],
+          "keptPixels": 577838,
+          "floorPixels": 0,
+          "minimumComponentPixels": 57,
+          "transparentOpenings": "preserved; never flood-fill alpha holes",
+          "floorRule": [
+            0.7,
+            0.65,
+            26
+          ]
+        },
+        "uniformTransform": {
+          "crop": [
+            24,
+            165,
+            1433,
+            846
+          ],
+          "factor": 0.2347517730496454,
+          "offset": [
+            10,
+            59
+          ],
+          "sampleSize": [
+            331,
+            160
+          ],
+          "uniform": true
+        },
+        "localOutline": "exactly1 native inner silhouette pixel, local dark hue, body never pureblack",
+        "shadow": "Own guide floor shade classified only lower-right; exact black floor-only. Minimal silhouette-footprint projection if original alpha left no visible shadow."
+      },
+      "bodyBounds": [
+        10,
+        59,
+        340,
+        218
+      ],
+      "visibleShadowBounds": [
+        207,
+        206,
+        356,
+        217
+      ],
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          180,
+          218
+        ],
+        "frontBaseRow": 218,
+        "lanterns": [
+          [
+            72,
+            78
+          ],
+          [
+            277,
+            78
+          ],
+          [
+            46,
+            130
+          ],
+          [
+            305,
+            130
+          ]
+        ],
+        "walkableDeck": [
+          [
+            24,
+            191
+          ],
+          [
+            70,
+            129
+          ],
+          [
+            122,
+            117
+          ],
+          [
+            173,
+            114
+          ],
+          [
+            225,
+            117
+          ],
+          [
+            277,
+            129
+          ],
+          [
+            326,
+            191
+          ],
+          [
+            326,
+            198
+          ],
+          [
+            277,
+            149
+          ],
+          [
+            225,
+            135
+          ],
+          [
+            173,
+            132
+          ],
+          [
+            122,
+            135
+          ],
+          [
+            70,
+            149
+          ],
+          [
+            24,
+            198
+          ]
+        ],
+        "railCollisions": [
+          {
+            "shape": "polyline",
+            "points": [
+              [
+                72,
+                109
+              ],
+              [
+                122,
+                98
+              ],
+              [
+                173,
+                93
+              ],
+              [
+                225,
+                98
+              ],
+              [
+                277,
+                109
+              ]
+            ],
+            "radius": 3,
+            "blocksMovement": true
+          },
+          {
+            "shape": "polyline",
+            "points": [
+              [
+                46,
+                179
+              ],
+              [
+                98,
+                157
+              ],
+              [
+                173,
+                151
+              ],
+              [
+                249,
+                157
+              ],
+              [
+                305,
+                179
+              ]
+            ],
+            "radius": 3,
+            "blocksMovement": true
+          }
+        ],
+        "deckEntryPoints": [
+          [
+            24,
+            194
+          ],
+          [
+            324,
+            194
+          ]
+        ],
+        "blockingFootprint": null,
+        "blockingFootprintNote": "No filled bridge-body rectangle. Use the two rail collision polygons only; walkableDeck stays open."
+      },
+      "qa": {
+        "nativeDimensions": [
+          360,
+          220
+        ],
+        "colors": 23,
+        "palette": [
+          "#572a29",
+          "#392925",
+          "#fae69c",
+          "#f5cb54",
+          "#b87121",
+          "#e7a52d",
+          "#916334",
+          "#f0ac60",
+          "#9b3f2a",
+          "#c4934a",
+          "#7d3328",
+          "#744325",
+          "#75502f",
+          "#553b29",
+          "#dcba92",
+          "#f5edc9",
+          "#e8cda8",
+          "#ad7839",
+          "#d7aa60",
+          "#817166",
+          "#b7a38d",
+          "#9c8b7a",
+          "#000000"
+        ],
+        "alpha": "0/255 only",
+        "bodyBlackPixels": 0,
+        "visibleBlackFloorShadowPixels": 277,
+        "frontBase": 218,
+        "roundTrip": {
+          "status": "PASS",
+          "command": "npm run art -- --min-grid=220 --out=art/.scratch/n50-g4/roundtrip art/.scratch/n50-g4/expanded/prop_town_bridge.png",
+          "exactRGBA": true,
+          "dimensions": [
+            360,
+            220
+          ],
+          "sourceScale": 3,
+          "checkedAt": "2026-12-05T13:53:58.058Z"
+        },
+        "visualReview": {
+          "status": "PASS source-author review; independent X4/n34 review pending",
+          "viewed": "art/.scratch/n50-g4/candidates-native-review.png",
+          "comparison": "Native1x beside canonical N50 red house and approved N47 Warrior; shared baseline",
+          "findings": "Both railings, all4 lanterns and under-arch alpha intact. Curved deck polygon and separate rail polylines supplied; no filled bridge blocking rectangle.",
+          "checkedAt": "2026-12-05T13:54:14.416Z"
+        }
+      },
+      "createdAt": "2026-12-05T13:53:55.705Z"
+    }
+  ]
+}
