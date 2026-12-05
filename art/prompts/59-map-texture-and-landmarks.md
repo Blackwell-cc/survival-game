@@ -22,7 +22,7 @@ Use built-in image_gen for new visual bodies and textured surfaces, one asset/sh
 
 Do not edit src/, tools/, public/assets/, docs/tasks.md, registry files, queue, other workers' source/manifests or N53/HERO5 files. Do not write D:/GAME ONLINE. Local references can be read only. Head handles selection/registry/integration records and publication after review. Preserve unrelated untracked scratch work.
 
-## MAP-TEX — W1, 10 PNGs
+## MAP-TEX — W1, 16 PNGs (10 original scope + 6 compatibility replacements)
 
 Own only these incoming files, `art/source/map-tex/*`, `docs/art-previews/map-tex-*` and `docs/art-previews/map-tex-kit.json/md`.
 
@@ -40,6 +40,18 @@ Ground tiles/patches: binary alpha, ≤32 visible RGB per file. Props: binary al
 Deliver a native contact sheet, random3×3 tile mixes for at least three seeds (including a/b edges and corners), a native quiet-floor/HERO5 comparison, and one Full HD environment composition using real kit assets and real HERO5. Existing N50 buildings/trees/props may be reused read-only. Clearly label partial compositions until the intended assets exist. Record anchors, world size (native×0.5), palette, SHA and what each file replaces. Match variant brightness in the interior as well as the edge; inspect visually, not just edge equality.
 
 Send the first six tile replacements together after proper checks; then the four additions. Do not hold the first checked batch until the entire set finishes.
+
+### G3 compatibility after the four additions — head review, 2026-12-06
+
+The new six base tiles are richer and darker than the old N49 surfaces. The head opened the old edge pieces and found that their pale flat grass and larger stone grain would read as pasted patches beside the new tiles. Finish these six replacements in place as a third batch, using the new grass/cobble as material references; this is necessary compatibility work within the owner's map refresh, not a second floor style.
+
+| File | Native grid / incoming enlargement | Requirement |
+|---|---|---|
+| tile_town_road_stamp_a/b/c.png | 128×128, exact ×4 | Irregular cobble path stamps with transparent ragged stone/fringe boundaries; stone size, palette, shading and grain match the new cobble. Blended centres do not form different-colour islands. |
+| tile_town_patch_grass_over_a/b.png | 192×192, exact ×4 | Organic grass/moss creeping over stone, matching the new grass material; broken alpha0 edge, small clumps and holes, no pale flat leaf-shaped mat. |
+| tile_town_patch_shade.png | 192×192, exact ×4 | Cooler/darker shaded lawn variation, same fine grass finish, irregular transparent fringe. It must blend into the new base instead of standing out as an unrelated blob. |
+
+Keep the same binary alpha/32RGB/exact-grid rules. New source artwork through built-in image_gen, followed by normal palette/alpha/grid cleanup. No collider on these ground pieces. Show overlaid new path/grass pieces on all three base variants at native1×, plus a composed HERO5 walking-route proof with irregular edges. Preserve the six approved base tiles. Head logs/pushes this scope extension before the worker starts it; W1 finishes G2 first, then G3, with no fourth helper.
 
 ## MAP-POI — W2, 8 PNGs
 
