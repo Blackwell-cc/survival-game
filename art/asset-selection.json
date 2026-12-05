@@ -3447,7 +3447,7 @@
     },
     {
       "id": "N49",
-      "title": "พื้นเมือง HD คมขึ้น 2 เท่า (35 PNG / 37 รายการ · ภาพและตัวแปลงผ่านครบ · รอประกอบหมู่บ้านใหม่)",
+      "title": "พื้นเมือง HD คมขึ้น 2 เท่า (35 PNG / 37 รายการ ครบ · แปลงเข้า public/assets ครบ · รอประกอบหมู่บ้านใหม่)",
       "phase": 2,
       "pr": 16,
       "preview": "docs/art-previews/n49-town-ground.png",
@@ -3457,8 +3457,8 @@
       "prompt": "art/prompts/56-town-ground-hd.md",
       "defaultUsage": {
         "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว ขนาดตรง prompt · หญ้า 3 ดินร่วน ลานโมเสก และรอบแก้หินปู หินอุ่น ดิน ทราย 9 ชิ้นผ่านการตรวจของแชตหลัก (5599504) · ยังไม่ใส่ในหมู่บ้าน แชตหลักจะต่อพร้อมผังหมู่บ้านใหม่ (N48)",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 02dc9df, ef53ada, 5ca4b36 (road/path stamps, grass overlays), a96e9bd (9 revisions) and 9a13099 (patches, puddle, decals)."
+        "description": "แปลงเข้า public/assets ครบ 35 ไฟล์ ขนาดตรง prompt (น้ำ water_3f เป็นแผ่น 3 เฟรม ช่อง 128) · รอบแก้หินปู หินอุ่น ดิน ทราย 9 ชิ้นผ่านการตรวจของแชตหลัก (5599504) · ยังไม่ใส่ในหมู่บ้าน แชตหลักจะต่อพร้อมผังหมู่บ้านใหม่ (N48)",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 02dc9df, ef53ada, 5ca4b36, a96e9bd (9 revisions), 9a13099, d535923 (cracks, pebbles, shadows, banks) and 5a1a9a1 (native 384x128 water sheet). Codex head review: n49-town-ground-gameview.png, -compare.png, -atlas.png."
       },
       "initialDeliveryCommit": "02dc9df",
       "files": [
@@ -3498,44 +3498,7 @@
         "tile_town_bank_b.png",
         "tile_town_water_3f.png"
       ],
-      "intendedUse": "Town ground at 2 image pixels per world pixel; 128x128 grid covers 64x64 world pixels",
-      "usageOverrides": {
-        "tile_town_decal_cracks.png": {
-          "status": "ready-to-integrate",
-          "description": "Created in d535923; head independently passed exact-grid converter and full RGBA comparison. Canonical selected; no runtime import or game integration asserted.",
-          "notes": "Head review: docs/art-previews/n49-town-ground-gameview.png, n49-town-ground-compare.png, n49-town-ground-atlas.png. Existing 28-file import evidence remains separate."
-        },
-        "tile_town_decal_pebbles.png": {
-          "status": "ready-to-integrate",
-          "description": "Created in d535923; head independently passed exact-grid converter and full RGBA comparison. Canonical selected; no runtime import or game integration asserted.",
-          "notes": "Head review: docs/art-previews/n49-town-ground-gameview.png, n49-town-ground-compare.png, n49-town-ground-atlas.png. Existing 28-file import evidence remains separate."
-        },
-        "tile_town_shadow_wall.png": {
-          "status": "ready-to-integrate",
-          "description": "Created in d535923; head independently passed exact-grid converter and full RGBA comparison. Canonical selected; no runtime import or game integration asserted.",
-          "notes": "Head review: docs/art-previews/n49-town-ground-gameview.png, n49-town-ground-compare.png, n49-town-ground-atlas.png. Existing 28-file import evidence remains separate."
-        },
-        "tile_town_shadow_blob.png": {
-          "status": "ready-to-integrate",
-          "description": "Created in d535923; head independently passed exact-grid converter and full RGBA comparison. Canonical selected; no runtime import or game integration asserted.",
-          "notes": "Head review: docs/art-previews/n49-town-ground-gameview.png, n49-town-ground-compare.png, n49-town-ground-atlas.png. Existing 28-file import evidence remains separate."
-        },
-        "tile_town_bank_a.png": {
-          "status": "ready-to-integrate",
-          "description": "Created in d535923; head independently passed exact-grid converter and full RGBA comparison. Canonical selected; no runtime import or game integration asserted.",
-          "notes": "Head review: docs/art-previews/n49-town-ground-gameview.png, n49-town-ground-compare.png, n49-town-ground-atlas.png. Existing 28-file import evidence remains separate."
-        },
-        "tile_town_bank_b.png": {
-          "status": "ready-to-integrate",
-          "description": "Created in d535923; head independently passed exact-grid converter and full RGBA comparison. Canonical selected; no runtime import or game integration asserted.",
-          "notes": "Head review: docs/art-previews/n49-town-ground-gameview.png, n49-town-ground-compare.png, n49-town-ground-atlas.png. Existing 28-file import evidence remains separate."
-        },
-        "tile_town_water_3f.png": {
-          "status": "ready-to-integrate",
-          "description": "Native384×128 sheet, three128×128 cells delivered in5a1a9a1 per prompt56 revised5599504. Head npm art canonical COPY passes; full RGBA is identical to previous exact-x4 native pixels and converter output. Created and selected; runtime import and town integration not asserted.",
-          "notes": "Water-only converter-format blocker resolved; other34 canonical PNG unchanged. Head inspected atlas/gameview/compare and3-frame water preview; no visual redraw."
-        }
-      }
+      "intendedUse": "Town ground at 2 image pixels per world pixel; 128x128 grid covers 64x64 world pixels"
     },
     {
       "id": "N52",
