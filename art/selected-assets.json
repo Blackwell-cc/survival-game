@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 386,
+  "totalSelectedFiles": 394,
   "tasks": [
     {
       "id": "X3",
@@ -279,19 +279,6 @@
       }
     },
     {
-      "id": "N14",
-      "title": "รูปหน้า NPC หมู่บ้านสำหรับกล่องคุย (เหลือ 3: พ่อค้า ผู้เฒ่า เจ้าของโรงเตี๊ยม · อีก 5 วาดใหม่ใน N40)",
-      "phase": 2,
-      "count": 3,
-      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
-      "initialDeliveryCommit": "ea8ba614353dca09e70b390f0e74b461ee37198b",
-      "preview": "docs/art-previews/n14-npc-portraits.png",
-      "notes": "docs/art-previews/n14-npc-portraits.md",
-      "usageCounts": {
-        "integrated-code-referenced": 3
-      }
-    },
-    {
       "id": "N15",
       "title": "บอสหมาป่าจ่าฝูง ท่าวิ่งและหอน",
       "phase": 2,
@@ -492,28 +479,28 @@
     },
     {
       "id": "N40",
-      "title": "รูปหน้า NPC วาดใหม่ให้ตรงตัว N17 (ชุดแรก 5/8: ยาม คนขายยา ครูฝึก ช่างตีเหล็ก ช่างแต่งตัว)",
+      "title": "รูปหน้า NPC วาดใหม่ให้ตรงตัว N17 (ครบ 8/8: ยาม คนขายยา ครูฝึก ช่างตีเหล็ก ช่างแต่งตัว พ่อค้า ผู้เฒ่า เจ้าของโรงเตี๊ยม)",
       "phase": 2,
-      "count": 5,
+      "count": 8,
       "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
       "initialDeliveryCommit": "5208d2d",
       "preview": "docs/art-previews/n40-npc-portraits-redo.png",
       "notes": "docs/art-previews/n40-npc-portraits-redo.md",
       "usageCounts": {
-        "integrated-code-referenced": 5
+        "integrated-code-referenced": 8
       }
     },
     {
       "id": "N41",
-      "title": "หน้าต่างคุยกับ NPC + ชุดปุ่มของเมือง (ชุดแรก 7/15: กรอบ ป้ายชื่อ กรอบรูปหน้า ปุ่มหลัก 3 สภาพ ปุ่มรอง)",
+      "title": "หน้าต่างคุยกับ NPC + ชุดปุ่มของเมือง (ครบ 15/15: กรอบ ป้ายชื่อ กรอบรูปหน้า ปุ่มหลัก/รอง 3 สภาพ ปุ่มปิด หัวข้อ 3 สภาพ โน้ตสรุป ลูกศรอ่านต่อ)",
       "phase": 2,
-      "count": 7,
+      "count": 15,
       "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
       "initialDeliveryCommit": "b090b25",
       "preview": "docs/art-previews/n41-dialog-ui.png",
       "notes": "docs/art-previews/n41-dialog-ui.md",
       "usageCounts": {
-        "ready-to-integrate": 7
+        "ready-to-integrate": 15
       }
     }
   ],
@@ -6240,105 +6227,6 @@
         "auditEvidence": "art/source/night/integration-evidence.json",
         "referenceKind": "dynamic",
         "notes": "Static code/data audit only; no browser/network/playtest was performed."
-      }
-    },
-    {
-      "task": "N14",
-      "file": "art/incoming/portrait_npc_merchant.png",
-      "sha256": "e045c12985d98d3e76ed7b9de25c245308c24767e53d2a3203a1dbb685ebfd22",
-      "sourceSize": [
-        768,
-        768
-      ],
-      "nativeGrid": [
-        48,
-        48
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 16,
-      "runtimeTarget": "public/assets/portrait_npc_merchant.png",
-      "runtimeSnapshot": {
-        "size": [
-          48,
-          48
-        ],
-        "sha256": "d12f3523b6da88ecb085b67d422cf0a142eb0baa22fbddd25d5e4f99c2cb830f"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-        "evidence": "src/ui/hubUi.ts:62, src/data/hub.ts:329, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "dynamic",
-        "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
-      }
-    },
-    {
-      "task": "N14",
-      "file": "art/incoming/portrait_npc_elder.png",
-      "sha256": "7871cfd54172aba6bd69508e760839b5d392b321f824be82705319a31d6060e5",
-      "sourceSize": [
-        768,
-        768
-      ],
-      "nativeGrid": [
-        48,
-        48
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 16,
-      "runtimeTarget": "public/assets/portrait_npc_elder.png",
-      "runtimeSnapshot": {
-        "size": [
-          48,
-          48
-        ],
-        "sha256": "510dbb70868b3b7f38d09b6f9d547aa7152f39ce5140cc2f4d008e9df398d096"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-        "evidence": "src/ui/hubUi.ts:63, src/data/hub.ts:331, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "dynamic",
-        "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
-      }
-    },
-    {
-      "task": "N14",
-      "file": "art/incoming/portrait_npc_innkeeper.png",
-      "sha256": "54423c5cac5845dbdea3ab3f600e28b2fc5de5fbd4732aa931818d70748e7d55",
-      "sourceSize": [
-        768,
-        768
-      ],
-      "nativeGrid": [
-        48,
-        48
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 16,
-      "runtimeTarget": "public/assets/portrait_npc_innkeeper.png",
-      "runtimeSnapshot": {
-        "size": [
-          48,
-          48
-        ],
-        "sha256": "f0b81879d5df3643303bc8dc49accfd1ca57378e622d29be673f5f85538f66c7"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-        "evidence": "src/ui/hubUi.ts:64, src/data/hub.ts:332, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "dynamic",
-        "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
       }
     },
     {
@@ -12718,11 +12606,11 @@
       "selection": "current-canonical",
       "usage": {
         "status": "integrated-code-referenced",
-        "description": "กล่องคุยในหมู่บ้านโหลด portrait_npc_<id>.png ตามชื่อเดิม (ไม่ต้องแก้โค้ด) · Claude เปิดหมู่บ้าน 2026-12-05 คุยกับ NPC ครบ 8 ตัว: 5 ตัวนี้ขึ้นรูปใหม่ 64×64 (ภาพหน้าจอช่างตีเหล็ก) อีก 3 ตัวยังเป็นรูปเก่า 48×48",
+        "description": "กล่องคุยในหมู่บ้านโหลด portrait_npc_<id>.png ตามชื่อเดิม (ไม่ต้องแก้โค้ด) · Claude เปิดหมู่บ้าน 2026-12-05 คุยกับ NPC ครบ 8 ตัว ทุกตัวขึ้นรูปใหม่ 64×64 (ภาพหน้าจอผู้ใหญ่บ้าน)",
         "evidence": "src/ui/hubUi.ts:59, src/ui/hubUi.ts:62, src/ui/hub.css:353",
-        "integrationRevision": "b090b25",
+        "integrationRevision": "1c5360e",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5208d2d (5 of 8). Replaced the N14 files in place under the same names; older versions stay in Git history."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5208d2d (5 of 8) and 1c5360e (last 3). Replaced the N14 files in place under the same names; the N14 group is retired and older versions stay in Git history."
       }
     },
     {
@@ -12750,11 +12638,11 @@
       "selection": "current-canonical",
       "usage": {
         "status": "integrated-code-referenced",
-        "description": "กล่องคุยในหมู่บ้านโหลด portrait_npc_<id>.png ตามชื่อเดิม (ไม่ต้องแก้โค้ด) · Claude เปิดหมู่บ้าน 2026-12-05 คุยกับ NPC ครบ 8 ตัว: 5 ตัวนี้ขึ้นรูปใหม่ 64×64 (ภาพหน้าจอช่างตีเหล็ก) อีก 3 ตัวยังเป็นรูปเก่า 48×48",
+        "description": "กล่องคุยในหมู่บ้านโหลด portrait_npc_<id>.png ตามชื่อเดิม (ไม่ต้องแก้โค้ด) · Claude เปิดหมู่บ้าน 2026-12-05 คุยกับ NPC ครบ 8 ตัว ทุกตัวขึ้นรูปใหม่ 64×64 (ภาพหน้าจอผู้ใหญ่บ้าน)",
         "evidence": "src/ui/hubUi.ts:59, src/ui/hubUi.ts:62, src/ui/hub.css:353",
-        "integrationRevision": "b090b25",
+        "integrationRevision": "1c5360e",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5208d2d (5 of 8). Replaced the N14 files in place under the same names; older versions stay in Git history."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5208d2d (5 of 8) and 1c5360e (last 3). Replaced the N14 files in place under the same names; the N14 group is retired and older versions stay in Git history."
       }
     },
     {
@@ -12782,11 +12670,11 @@
       "selection": "current-canonical",
       "usage": {
         "status": "integrated-code-referenced",
-        "description": "กล่องคุยในหมู่บ้านโหลด portrait_npc_<id>.png ตามชื่อเดิม (ไม่ต้องแก้โค้ด) · Claude เปิดหมู่บ้าน 2026-12-05 คุยกับ NPC ครบ 8 ตัว: 5 ตัวนี้ขึ้นรูปใหม่ 64×64 (ภาพหน้าจอช่างตีเหล็ก) อีก 3 ตัวยังเป็นรูปเก่า 48×48",
+        "description": "กล่องคุยในหมู่บ้านโหลด portrait_npc_<id>.png ตามชื่อเดิม (ไม่ต้องแก้โค้ด) · Claude เปิดหมู่บ้าน 2026-12-05 คุยกับ NPC ครบ 8 ตัว ทุกตัวขึ้นรูปใหม่ 64×64 (ภาพหน้าจอผู้ใหญ่บ้าน)",
         "evidence": "src/ui/hubUi.ts:59, src/ui/hubUi.ts:62, src/ui/hub.css:353",
-        "integrationRevision": "b090b25",
+        "integrationRevision": "1c5360e",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5208d2d (5 of 8). Replaced the N14 files in place under the same names; older versions stay in Git history."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5208d2d (5 of 8) and 1c5360e (last 3). Replaced the N14 files in place under the same names; the N14 group is retired and older versions stay in Git history."
       }
     },
     {
@@ -12814,11 +12702,11 @@
       "selection": "current-canonical",
       "usage": {
         "status": "integrated-code-referenced",
-        "description": "กล่องคุยในหมู่บ้านโหลด portrait_npc_<id>.png ตามชื่อเดิม (ไม่ต้องแก้โค้ด) · Claude เปิดหมู่บ้าน 2026-12-05 คุยกับ NPC ครบ 8 ตัว: 5 ตัวนี้ขึ้นรูปใหม่ 64×64 (ภาพหน้าจอช่างตีเหล็ก) อีก 3 ตัวยังเป็นรูปเก่า 48×48",
+        "description": "กล่องคุยในหมู่บ้านโหลด portrait_npc_<id>.png ตามชื่อเดิม (ไม่ต้องแก้โค้ด) · Claude เปิดหมู่บ้าน 2026-12-05 คุยกับ NPC ครบ 8 ตัว ทุกตัวขึ้นรูปใหม่ 64×64 (ภาพหน้าจอผู้ใหญ่บ้าน)",
         "evidence": "src/ui/hubUi.ts:59, src/ui/hubUi.ts:62, src/ui/hub.css:353",
-        "integrationRevision": "b090b25",
+        "integrationRevision": "1c5360e",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5208d2d (5 of 8). Replaced the N14 files in place under the same names; older versions stay in Git history."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5208d2d (5 of 8) and 1c5360e (last 3). Replaced the N14 files in place under the same names; the N14 group is retired and older versions stay in Git history."
       }
     },
     {
@@ -12846,11 +12734,107 @@
       "selection": "current-canonical",
       "usage": {
         "status": "integrated-code-referenced",
-        "description": "กล่องคุยในหมู่บ้านโหลด portrait_npc_<id>.png ตามชื่อเดิม (ไม่ต้องแก้โค้ด) · Claude เปิดหมู่บ้าน 2026-12-05 คุยกับ NPC ครบ 8 ตัว: 5 ตัวนี้ขึ้นรูปใหม่ 64×64 (ภาพหน้าจอช่างตีเหล็ก) อีก 3 ตัวยังเป็นรูปเก่า 48×48",
+        "description": "กล่องคุยในหมู่บ้านโหลด portrait_npc_<id>.png ตามชื่อเดิม (ไม่ต้องแก้โค้ด) · Claude เปิดหมู่บ้าน 2026-12-05 คุยกับ NPC ครบ 8 ตัว ทุกตัวขึ้นรูปใหม่ 64×64 (ภาพหน้าจอผู้ใหญ่บ้าน)",
         "evidence": "src/ui/hubUi.ts:59, src/ui/hubUi.ts:62, src/ui/hub.css:353",
-        "integrationRevision": "b090b25",
+        "integrationRevision": "1c5360e",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5208d2d (5 of 8). Replaced the N14 files in place under the same names; older versions stay in Git history."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5208d2d (5 of 8) and 1c5360e (last 3). Replaced the N14 files in place under the same names; the N14 group is retired and older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N40",
+      "file": "art/incoming/portrait_npc_merchant.png",
+      "sha256": "63bd71d81d4bb31f381a4876c43607afd4d0f2e565b7126d7db9464b7c7d792b",
+      "sourceSize": [
+        768,
+        768
+      ],
+      "nativeGrid": [
+        64,
+        64
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 12,
+      "runtimeTarget": "public/assets/portrait_npc_merchant.png",
+      "runtimeSnapshot": {
+        "size": [
+          64,
+          64
+        ],
+        "sha256": "bdced25cfe04ff5f790ca0eb6f9d276ae63615e79e5e272feaecc0e620544237"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กล่องคุยในหมู่บ้านโหลด portrait_npc_<id>.png ตามชื่อเดิม (ไม่ต้องแก้โค้ด) · Claude เปิดหมู่บ้าน 2026-12-05 คุยกับ NPC ครบ 8 ตัว ทุกตัวขึ้นรูปใหม่ 64×64 (ภาพหน้าจอผู้ใหญ่บ้าน)",
+        "evidence": "src/ui/hubUi.ts:59, src/ui/hubUi.ts:62, src/ui/hub.css:353",
+        "integrationRevision": "1c5360e",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5208d2d (5 of 8) and 1c5360e (last 3). Replaced the N14 files in place under the same names; the N14 group is retired and older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N40",
+      "file": "art/incoming/portrait_npc_elder.png",
+      "sha256": "b1cb3be9e7555956b8535ab4b7957f33335accd85e6f57acbd9c78997dfe1a21",
+      "sourceSize": [
+        768,
+        768
+      ],
+      "nativeGrid": [
+        64,
+        64
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 12,
+      "runtimeTarget": "public/assets/portrait_npc_elder.png",
+      "runtimeSnapshot": {
+        "size": [
+          64,
+          64
+        ],
+        "sha256": "0e5ed7caea0eb5a89cd10305d007e9d6e296468761a271f784fbfca3a12a6985"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กล่องคุยในหมู่บ้านโหลด portrait_npc_<id>.png ตามชื่อเดิม (ไม่ต้องแก้โค้ด) · Claude เปิดหมู่บ้าน 2026-12-05 คุยกับ NPC ครบ 8 ตัว ทุกตัวขึ้นรูปใหม่ 64×64 (ภาพหน้าจอผู้ใหญ่บ้าน)",
+        "evidence": "src/ui/hubUi.ts:59, src/ui/hubUi.ts:62, src/ui/hub.css:353",
+        "integrationRevision": "1c5360e",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5208d2d (5 of 8) and 1c5360e (last 3). Replaced the N14 files in place under the same names; the N14 group is retired and older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N40",
+      "file": "art/incoming/portrait_npc_innkeeper.png",
+      "sha256": "dbed8295d256f36d6f4d85a0462627f4263c58e4ab5e06189131c7c31344f6bc",
+      "sourceSize": [
+        768,
+        768
+      ],
+      "nativeGrid": [
+        64,
+        64
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 12,
+      "runtimeTarget": "public/assets/portrait_npc_innkeeper.png",
+      "runtimeSnapshot": {
+        "size": [
+          64,
+          64
+        ],
+        "sha256": "c407c00170aa5aafaf25b1189d833d7e47473c15a182986a7610c4e9e67c5be0"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กล่องคุยในหมู่บ้านโหลด portrait_npc_<id>.png ตามชื่อเดิม (ไม่ต้องแก้โค้ด) · Claude เปิดหมู่บ้าน 2026-12-05 คุยกับ NPC ครบ 8 ตัว ทุกตัวขึ้นรูปใหม่ 64×64 (ภาพหน้าจอผู้ใหญ่บ้าน)",
+        "evidence": "src/ui/hubUi.ts:59, src/ui/hubUi.ts:62, src/ui/hub.css:353",
+        "integrationRevision": "1c5360e",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5208d2d (5 of 8) and 1c5360e (last 3). Replaced the N14 files in place under the same names; the N14 group is retired and older versions stay in Git history."
       }
     },
     {
@@ -12885,7 +12869,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt · รอแชต ui-overhaul ใส่แทน CSS ของกล่องคุย (border-image) พร้อมบทสนทนาแบบหัวข้อ+บทสรุป · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15). Topic rows, summary note, next arrow, secondary hover/pressed and disabled are still with Codex."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15) and d194b0d (last 8). Colours for the HTML text: docs/art-previews/n41-dialog-ui-colors.json."
       }
     },
     {
@@ -12920,7 +12904,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt · รอแชต ui-overhaul ใส่แทน CSS ของกล่องคุย (border-image) พร้อมบทสนทนาแบบหัวข้อ+บทสรุป · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15). Topic rows, summary note, next arrow, secondary hover/pressed and disabled are still with Codex."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15) and d194b0d (last 8). Colours for the HTML text: docs/art-previews/n41-dialog-ui-colors.json."
       }
     },
     {
@@ -12955,7 +12939,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt · รอแชต ui-overhaul ใส่แทน CSS ของกล่องคุย (border-image) พร้อมบทสนทนาแบบหัวข้อ+บทสรุป · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15). Topic rows, summary note, next arrow, secondary hover/pressed and disabled are still with Codex."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15) and d194b0d (last 8). Colours for the HTML text: docs/art-previews/n41-dialog-ui-colors.json."
       }
     },
     {
@@ -12990,7 +12974,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt · รอแชต ui-overhaul ใส่แทน CSS ของกล่องคุย (border-image) พร้อมบทสนทนาแบบหัวข้อ+บทสรุป · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15). Topic rows, summary note, next arrow, secondary hover/pressed and disabled are still with Codex."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15) and d194b0d (last 8). Colours for the HTML text: docs/art-previews/n41-dialog-ui-colors.json."
       }
     },
     {
@@ -13025,7 +13009,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt · รอแชต ui-overhaul ใส่แทน CSS ของกล่องคุย (border-image) พร้อมบทสนทนาแบบหัวข้อ+บทสรุป · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15). Topic rows, summary note, next arrow, secondary hover/pressed and disabled are still with Codex."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15) and d194b0d (last 8). Colours for the HTML text: docs/art-previews/n41-dialog-ui-colors.json."
       }
     },
     {
@@ -13060,7 +13044,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt · รอแชต ui-overhaul ใส่แทน CSS ของกล่องคุย (border-image) พร้อมบทสนทนาแบบหัวข้อ+บทสรุป · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15). Topic rows, summary note, next arrow, secondary hover/pressed and disabled are still with Codex."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15) and d194b0d (last 8). Colours for the HTML text: docs/art-previews/n41-dialog-ui-colors.json."
       }
     },
     {
@@ -13095,7 +13079,281 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt · รอแชต ui-overhaul ใส่แทน CSS ของกล่องคุย (border-image) พร้อมบทสนทนาแบบหัวข้อ+บทสรุป · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15). Topic rows, summary note, next arrow, secondary hover/pressed and disabled are still with Codex."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15) and d194b0d (last 8). Colours for the HTML text: docs/art-previews/n41-dialog-ui-colors.json."
+      }
+    },
+    {
+      "task": "N41",
+      "file": "art/incoming/ui_button_town_secondary_hover.png",
+      "sha256": "0f07f384fa6497240a5a7c04ff32a6502668e94e33ff71971d47d35caaa659a9",
+      "sourceSize": [
+        768,
+        256
+      ],
+      "nativeGrid": [
+        48,
+        16
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "runtimeTarget": "public/assets/ui_button_town_secondary_hover.png",
+      "runtimeSnapshot": {
+        "size": [
+          48,
+          16
+        ],
+        "sha256": "aed23cd3fbcb819c5410b6c9e971bfae8e0cc60cdff9955df4864a34bb1cdafb"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt · รอแชต ui-overhaul ใส่แทน CSS ของกล่องคุย (border-image) พร้อมบทสนทนาแบบหัวข้อ+บทสรุป · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15) and d194b0d (last 8). Colours for the HTML text: docs/art-previews/n41-dialog-ui-colors.json."
+      }
+    },
+    {
+      "task": "N41",
+      "file": "art/incoming/ui_button_town_secondary_pressed.png",
+      "sha256": "8441f16904958d64156d5e51149fbf2db9681deb03bf386e667779594bb21203",
+      "sourceSize": [
+        768,
+        256
+      ],
+      "nativeGrid": [
+        48,
+        16
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "runtimeTarget": "public/assets/ui_button_town_secondary_pressed.png",
+      "runtimeSnapshot": {
+        "size": [
+          48,
+          16
+        ],
+        "sha256": "7855ed73855acb8421305dbca68c53b6a8ef8f079b6d8c791085f1dff6ae671a"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt · รอแชต ui-overhaul ใส่แทน CSS ของกล่องคุย (border-image) พร้อมบทสนทนาแบบหัวข้อ+บทสรุป · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15) and d194b0d (last 8). Colours for the HTML text: docs/art-previews/n41-dialog-ui-colors.json."
+      }
+    },
+    {
+      "task": "N41",
+      "file": "art/incoming/ui_button_town_disabled.png",
+      "sha256": "fa60b6c6cefa8bd9afaad6507f92c878b7b03d81dcbcebbaeb65706a7930028d",
+      "sourceSize": [
+        768,
+        256
+      ],
+      "nativeGrid": [
+        48,
+        16
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "runtimeTarget": "public/assets/ui_button_town_disabled.png",
+      "runtimeSnapshot": {
+        "size": [
+          48,
+          16
+        ],
+        "sha256": "8768202f747dcd47baa6a0b36d5f9f619ddd838856568125419f791a49c5640f"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt · รอแชต ui-overhaul ใส่แทน CSS ของกล่องคุย (border-image) พร้อมบทสนทนาแบบหัวข้อ+บทสรุป · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15) and d194b0d (last 8). Colours for the HTML text: docs/art-previews/n41-dialog-ui-colors.json."
+      }
+    },
+    {
+      "task": "N41",
+      "file": "art/incoming/ui_dialog_choice.png",
+      "sha256": "31237858bd16a90bc9cdda45dc0ea76b51576433446623ad53448a67d35b1683",
+      "sourceSize": [
+        768,
+        192
+      ],
+      "nativeGrid": [
+        64,
+        16
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 12,
+      "slice": [
+        5,
+        6,
+        5,
+        14
+      ],
+      "runtimeTarget": "public/assets/ui_dialog_choice.png",
+      "runtimeSnapshot": {
+        "size": [
+          64,
+          16
+        ],
+        "sha256": "9b019613fcb511a24565c9580abc9e1ef9fc753af546c37ad9648b46d5a10b94"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt · รอแชต ui-overhaul ใส่แทน CSS ของกล่องคุย (border-image) พร้อมบทสนทนาแบบหัวข้อ+บทสรุป · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15) and d194b0d (last 8). Colours for the HTML text: docs/art-previews/n41-dialog-ui-colors.json."
+      }
+    },
+    {
+      "task": "N41",
+      "file": "art/incoming/ui_dialog_choice_hover.png",
+      "sha256": "1fd4520433e7505ef07e6468230184fde039d2b37dabf94ff1c4ea840b3e4b3d",
+      "sourceSize": [
+        768,
+        192
+      ],
+      "nativeGrid": [
+        64,
+        16
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 12,
+      "slice": [
+        5,
+        6,
+        5,
+        14
+      ],
+      "runtimeTarget": "public/assets/ui_dialog_choice_hover.png",
+      "runtimeSnapshot": {
+        "size": [
+          64,
+          16
+        ],
+        "sha256": "4f78070bed6e3cb2c1e76622874d558c4741c5007d7ea141ca06e280267a4ff7"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt · รอแชต ui-overhaul ใส่แทน CSS ของกล่องคุย (border-image) พร้อมบทสนทนาแบบหัวข้อ+บทสรุป · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15) and d194b0d (last 8). Colours for the HTML text: docs/art-previews/n41-dialog-ui-colors.json."
+      }
+    },
+    {
+      "task": "N41",
+      "file": "art/incoming/ui_dialog_choice_read.png",
+      "sha256": "901a1a49b5184fee78eeeb59d560ed4241ecfea0eb3ba5f57b2b58fa1073ba5b",
+      "sourceSize": [
+        768,
+        192
+      ],
+      "nativeGrid": [
+        64,
+        16
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 12,
+      "slice": [
+        5,
+        6,
+        5,
+        14
+      ],
+      "runtimeTarget": "public/assets/ui_dialog_choice_read.png",
+      "runtimeSnapshot": {
+        "size": [
+          64,
+          16
+        ],
+        "sha256": "f7fe4952fe65aed76aaed51719b0dc8e0e07e0562d5357ec447369a19332c71b"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt · รอแชต ui-overhaul ใส่แทน CSS ของกล่องคุย (border-image) พร้อมบทสนทนาแบบหัวข้อ+บทสรุป · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15) and d194b0d (last 8). Colours for the HTML text: docs/art-previews/n41-dialog-ui-colors.json."
+      }
+    },
+    {
+      "task": "N41",
+      "file": "art/incoming/ui_dialog_note.png",
+      "sha256": "cfa09d714f2c26e492b06745d467c17f65ced52e33cdebf18aace910e6b64d95",
+      "sourceSize": [
+        768,
+        768
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 24,
+      "slice": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "runtimeTarget": "public/assets/ui_dialog_note.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "bc3631eede2d1990ed1d814b4fbb74839ee9cdf7409fddc22c887694ff905baa"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt · รอแชต ui-overhaul ใส่แทน CSS ของกล่องคุย (border-image) พร้อมบทสนทนาแบบหัวข้อ+บทสรุป · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15) and d194b0d (last 8). Colours for the HTML text: docs/art-previews/n41-dialog-ui-colors.json."
+      }
+    },
+    {
+      "task": "N41",
+      "file": "art/incoming/ui_dialog_next.png",
+      "sha256": "e57c2c11385158ae0c68ccd73bf353b3b14cc263d37fe339c95c196c7dbb74c8",
+      "sourceSize": [
+        384,
+        384
+      ],
+      "nativeGrid": [
+        16,
+        16
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 24,
+      "runtimeTarget": "public/assets/ui_dialog_next.png",
+      "runtimeSnapshot": {
+        "size": [
+          16,
+          16
+        ],
+        "sha256": "5f297dc76a680624c97f61e8bcc188956caffa681937070d2c4aad995ae2b1dd"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt · รอแชต ui-overhaul ใส่แทน CSS ของกล่องคุย (border-image) พร้อมบทสนทนาแบบหัวข้อ+บทสรุป · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15) and d194b0d (last 8). Colours for the HTML text: docs/art-previews/n41-dialog-ui-colors.json."
       }
     }
   ]
