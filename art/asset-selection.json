@@ -3872,6 +3872,37 @@
         "hero_assassin_default_showcase.png",
         "hero_cleric_default_showcase.png"
       ]
+    },
+    {
+      "id": "N55",
+      "title": "ไอคอนพาสซีฟใหม่ 3 อัน (เกราะแกร่ง สายตาคม ใฝ่รู้) — ใช้ในเกมแล้ว",
+      "phase": 1,
+      "pr": 16,
+      "preview": "docs/art-previews/n55-passive-icons.png",
+      "notes": "docs/art-previews/n55-passive-icons.md",
+      "prompt": "art/prompts/62-passive-icons-round7.md",
+      "mode": "raw-pixel-art",
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "conversionArgs": [
+        "--colors=12"
+      ],
+      "initialDeliveryCommit": "28dd4c5",
+      "files": [
+        "icon_passive_guard.png",
+        "icon_passive_focus.png",
+        "icon_passive_wisdom.png"
+      ],
+      "defaultUsage": {
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในเกมแล้ว: การ์ดเลเวลอัปและหน้าหยุดเกมแสดงไอคอนของพาสซีฟเกราะแกร่ง สายตาคม ใฝ่รู้ แทนไอคอนอุปกรณ์ที่ยืมมา (โหลดผ่าน icon_passive_<id>)",
+        "evidence": "src/data/passives.ts:31, src/render/assets.ts:167, src/render/assets.ts:194",
+        "integrationRevision": "auto/v0.2.0 (Claude main, 2026-12-06)",
+        "referenceKind": "pattern",
+        "notes": "Claude review 2026-12-06 (N55, 28dd4c5/e291b10): pass. Match the seven X3 icons in outline, shading and size; three distinct main colours (teal-silver buckler with 8-ray sun emblem, gold eye with red diamond pupil, purple book with cyan EXP gem). No cross, no text. Converted with node tools/pixelate.mjs --colors=12 (REQUIRED for these three); public/assets PNGs are byte-identical to Codex's checked native SHA in docs/art-previews/n55-passive-icons.json. Created/published and converted only; not integrated in game code. Integrated by Claude main 2026-12-06: the borrowed gear icons were removed from src/data/passives.ts, so passiveIconKey() gives icon_passive_<id> and the asset list loads these three PNGs."
+      }
     }
   ]
 }
