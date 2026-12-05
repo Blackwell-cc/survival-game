@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 259 ไฟล์ใน 29 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-05 (Asia/Bangkok) · 293 ไฟล์ใน 31 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -11,7 +11,7 @@
 | X3 ไอคอนความสามารถติดตัวและของในรอบ | 11 | 1 | 11 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/x3-passive-item-icons.png) | [#8](https://github.com/Blackwell-cc/survival-game/pull/8) |
 | X6 แผ่นเฟรมสไลม์และราชาสไลม์ | 4 | 1 | 4 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/x6-slime-monster-frames.png) · [GIF](art-previews/x6-slime-animation.gif) | [#12](https://github.com/Blackwell-cc/survival-game/pull/12) |
 | X7 โลโก้และตราประจำคลาส | 7 | 1 | 7 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/x7-logo-emblems.png) | [#11](https://github.com/Blackwell-cc/survival-game/pull/11) |
-| X8 ไอคอนของสวมใส่ วัตถุดิบ และเหรียญ | 18 | 2 | 18 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/x8-gear-material-icons.png) | [#10](https://github.com/Blackwell-cc/survival-game/pull/10) |
+| X8 ไอคอนของสวมใส่ วัตถุดิบ และเหรียญ | 13 | 2 | 13 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/x8-gear-material-icons.png) | [#10](https://github.com/Blackwell-cc/survival-game/pull/10) |
 | X9 ชุดชิ้นส่วน UI kit | 16 | 1 | 15 โค้ดโหลด/อ้างอิงแล้ว / 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/x9-ui-kit.png) | [#9](https://github.com/Blackwell-cc/survival-game/pull/9) |
 | N5 พื้นแมปต่อกันได้และลวดลายโรย | 14 | 1 | 13 โค้ดโหลด/อ้างอิงแล้ว / 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n5-ground-tiles.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N7 พื้นหลังหน้าแรกยามรุ่งอรุณ | 1 | 1 | 1 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n7-title-background.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
@@ -23,7 +23,7 @@
 | N9 ชิ้นส่วน UI กระเป๋า ไอเทมและหีบรางวัล | 19 | 2 | 14 โค้ดโหลด/อ้างอิงแล้ว / 5 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n9-item-ui.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N8 แผนที่โซนทุ่งหญ้า หมุดและสัญลักษณ์ด่าน | 12 | 2 | 10 โค้ดโหลด/อ้างอิงแล้ว / 2 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n8-zone-meadow.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N10 โจร หัวหน้าโจรและเกวียนคุ้มกัน | 6 | 2 | 6 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n10-bandits-caravan.png) · [GIF](art-previews/n10-bandits-caravan.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N11 ของชุดเซต ของแรร์และวัตถุดิบโซน1 | 11 | 2 | 10 โค้ดโหลด/อ้างอิงแล้ว / 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n11-set-gear-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N11 ของชุดเซต ของแรร์และวัตถุดิบโซน1 | 10 | 2 | 9 โค้ดโหลด/อ้างอิงแล้ว / 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n11-set-gear-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N1b รั้วเมืองและของตกแต่งหมู่บ้าน | 11 | 2 | 11 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n1b-hub-props.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N12 ไอคอนสกิลเลเวล8และ10 | 4 | 1 | 4 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n12-skill-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N6 ท่าโจมตีและโดนตี Warrior Mage | 4 | 1 | 4 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n6-hero-action-frames.png) · [GIF](art-previews/n6-hero-action-frames.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
@@ -33,10 +33,12 @@
 | N16 วัตถุดิบป่าเห็ด หมวกเห็ด ปีกค้างคาว สปอร์ราชินี | 3 | 2 | 3 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n16-forest-materials.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N18 ปลายทางคุ้มกันเกวียน + สิ่งที่ต้องป้องกัน 3 สภาพ | 4 | 2 | 4 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n18-escort-defend-props.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N20 ตัวฮีโร่แบบไม่มีอาวุธ Warrior + Mage (ระบบชุดแต่งตัว) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n20-hero-base-sheets.png) · [GIF](art-previews/n20-hero-base-sheets.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N21 ของสวมบนตัวฮีโร่: อาวุธ 13 + หมวกชุดแรก 8 (โล่และของเซตป่าเห็ดยังมาไม่ครบ) | 21 | 2 | 21 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n21-gear-overlays.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N21 ของสวมบนตัวฮีโร่: อาวุธ 17 + หมวก 18 + โล่ 4 (ครบชุดที่จำเป็น 39/39) | 39 | 2 | 39 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n21-gear-overlays.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N22 บอสประจำด่านเขตทุ่งหญ้า 8 ตัว (ภาพวาดแทนตัวขยายสีย้อม) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n22-stage-bosses-meadow.png) · [GIF](art-previews/n22-stage-bosses-meadow.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N23 บอสประจำด่านเขตป่าเห็ด (ชุดแรก 4/8) | 4 | 2 | 4 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n23-stage-bosses-mushroom.png) · [GIF](art-previews/n23-stage-bosses-mushroom.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N24 ไอคอนของสวมใส่สไตล์ใหม่ นักรบเขตทุ่งหญ้า (ครบ 14) | 14 | 2 | 14 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n24-gear-icons-meadow-warrior.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N26 ไอคอนของสวมใส่สไตล์ใหม่ นักรบเขตป่าเห็ด (ชุดแรก 6/11) | 6 | 2 | 6 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n26-gear-icons-mushroom-warrior.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N25 ไอคอนของสวมใส่สไตล์ใหม่ จอมเวทเขตทุ่งหญ้า (ครบ 13) | 13 | 2 | 13 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n25-gear-icons-meadow-mage.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N26 ไอคอนของสวมใส่สไตล์ใหม่ นักรบเขตป่าเห็ด (ครบ 11) | 11 | 2 | 11 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n26-gear-icons-mushroom-warrior.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -48,7 +50,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 259 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 293 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -104,12 +106,7 @@
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [icon_gear_wand_oak.png](../art/incoming/icon_gear_wand_oak.png) | 32×32 | `17a2645070fa` | โค้ดโหลด/อ้างอิงแล้ว |
-| [icon_gear_staff_oak.png](../art/incoming/icon_gear_staff_oak.png) | 32×32 | `94045219f6fe` | โค้ดโหลด/อ้างอิงแล้ว |
-| [icon_gear_spellbook.png](../art/incoming/icon_gear_spellbook.png) | 32×32 | `129dfba3c34e` | โค้ดโหลด/อ้างอิงแล้ว |
-| [icon_gear_hat_cloth.png](../art/incoming/icon_gear_hat_cloth.png) | 32×32 | `babb79fbc0dd` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_headband_leather.png](../art/incoming/icon_gear_headband_leather.png) | 32×32 | `ebd7cd45fa6e` | โค้ดโหลด/อ้างอิงแล้ว |
-| [icon_gear_robe_cloth.png](../art/incoming/icon_gear_robe_cloth.png) | 32×32 | `cbaa5c5badbc` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_tunic_leather.png](../art/incoming/icon_gear_tunic_leather.png) | 32×32 | `eb65b2814000` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_greaves_iron.png](../art/incoming/icon_gear_greaves_iron.png) | 32×32 | `5ce59e0ce368` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_pants_cloth.png](../art/incoming/icon_gear_pants_cloth.png) | 32×32 | `db90bf477f0e` | โค้ดโหลด/อ้างอิงแล้ว |
@@ -320,7 +317,6 @@
 | [icon_gear_dagger_bandit.png](../art/incoming/icon_gear_dagger_bandit.png) | 32×32 | `05e744622ae9` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_headband_bandit.png](../art/incoming/icon_gear_headband_bandit.png) | 32×32 | `ebed5783656f` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_ring_bandit.png](../art/incoming/icon_gear_ring_bandit.png) | 32×32 | `d038e1df0931` | โค้ดโหลด/อ้างอิงแล้ว |
-| [icon_gear_staff_slime.png](../art/incoming/icon_gear_staff_slime.png) | 32×32 | `0844308e0b38` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_ring_wolf.png](../art/incoming/icon_gear_ring_wolf.png) | 32×32 | `008b405059b6` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_cloak_wagon.png](../art/incoming/icon_gear_cloak_wagon.png) | 32×32 | `26d39d66ddff` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_hat_chief.png](../art/incoming/icon_gear_hat_chief.png) | 32×32 | `8cc895bc2b3a` | โค้ดโหลด/อ้างอิงแล้ว |
@@ -440,7 +436,7 @@
 | [hero_mage_base_attack_3f.png](../art/incoming/hero_mage_base_attack_3f.png) | 192×64 | `406360ac9214` | โค้ดโหลด/อ้างอิงแล้ว |
 | [hero_mage_base_hurt_1f.png](../art/incoming/hero_mage_base_hurt_1f.png) | 64×64 | `aea562602c9e` | โค้ดโหลด/อ้างอิงแล้ว |
 
-### N21 — ของสวมบนตัวฮีโร่: อาวุธ 13 + หมวกชุดแรก 8 (โล่และของเซตป่าเห็ดยังมาไม่ครบ)
+### N21 — ของสวมบนตัวฮีโร่: อาวุธ 17 + หมวก 18 + โล่ 4 (ครบชุดที่จำเป็น 39/39)
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n21-gear-overlays.md)
 
@@ -467,6 +463,24 @@
 | [hat_headband_leather.png](../art/incoming/hat_headband_leather.png) | 32×32 | `ec01d2e3dff0` | โค้ดโหลด/อ้างอิงแล้ว |
 | [hat_headband_bandit.png](../art/incoming/hat_headband_bandit.png) | 32×32 | `6bea3a92bb77` | โค้ดโหลด/อ้างอิงแล้ว |
 | [hat_circlet_silver.png](../art/incoming/hat_circlet_silver.png) | 32×32 | `7af3a4e02b0c` | โค้ดโหลด/อ้างอิงแล้ว |
+| [wpn_sword_alpha.png](../art/incoming/wpn_sword_alpha.png) | 24×48 | `c28a85547f7c` | โค้ดโหลด/อ้างอิงแล้ว |
+| [wpn_sword_fang.png](../art/incoming/wpn_sword_fang.png) | 24×48 | `0d6229edb991` | โค้ดโหลด/อ้างอิงแล้ว |
+| [wpn_wand_spore.png](../art/incoming/wpn_wand_spore.png) | 24×48 | `615279986054` | โค้ดโหลด/อ้างอิงแล้ว |
+| [wpn_wand_twig.png](../art/incoming/wpn_wand_twig.png) | 24×48 | `d93b70d8648e` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hat_cap_mushroom.png](../art/incoming/hat_cap_mushroom.png) | 32×32 | `ab4a668c22d1` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hat_chief.png](../art/incoming/hat_chief.png) | 32×32 | `575f5144ef9a` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hat_crown_slime.png](../art/incoming/hat_crown_slime.png) | 32×32 | `138d5c7cad61` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hat_feather.png](../art/incoming/hat_feather.png) | 32×32 | `0ee959b591ef` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hat_helm_hide.png](../art/incoming/hat_helm_hide.png) | 32×32 | `38e11bc33953` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hat_hood_leather.png](../art/incoming/hat_hood_leather.png) | 32×32 | `d8e2800568ff` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hat_hood_shadow.png](../art/incoming/hat_hood_shadow.png) | 32×32 | `f7735addcbbe` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hat_hood_sun.png](../art/incoming/hat_hood_sun.png) | 32×32 | `133ac2d2d057` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hat_spore.png](../art/incoming/hat_spore.png) | 32×32 | `e3e929699ffa` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hat_veil_queen.png](../art/incoming/hat_veil_queen.png) | 32×32 | `0136be0e947f` | โค้ดโหลด/อ้างอิงแล้ว |
+| [off_shield_alpha.png](../art/incoming/off_shield_alpha.png) | 24×24 | `38017d478d57` | โค้ดโหลด/อ้างอิงแล้ว |
+| [off_shield_hide.png](../art/incoming/off_shield_hide.png) | 24×24 | `9cceb28c9558` | โค้ดโหลด/อ้างอิงแล้ว |
+| [off_shield_tower.png](../art/incoming/off_shield_tower.png) | 24×24 | `0781cc673088` | โค้ดโหลด/อ้างอิงแล้ว |
+| [off_shield_wood.png](../art/incoming/off_shield_wood.png) | 24×24 | `75e9d8321ce1` | โค้ดโหลด/อ้างอิงแล้ว |
 
 ### N22 — บอสประจำด่านเขตทุ่งหญ้า 8 ตัว (ภาพวาดแทนตัวขยายสีย้อม)
 
@@ -482,6 +496,17 @@
 | [boss_bandit_captain_move_2f.png](../art/incoming/boss_bandit_captain_move_2f.png) | 320×160 | `a3fd4513d899` | โค้ดโหลด/อ้างอิงแล้ว |
 | [boss_bandit_ambusher_move_2f.png](../art/incoming/boss_bandit_ambusher_move_2f.png) | 320×160 | `dae01c77fb85` | โค้ดโหลด/อ้างอิงแล้ว |
 | [boss_bandit_brute_move_2f.png](../art/incoming/boss_bandit_brute_move_2f.png) | 320×160 | `bc26bd4be048` | โค้ดโหลด/อ้างอิงแล้ว |
+
+### N23 — บอสประจำด่านเขตป่าเห็ด (ชุดแรก 4/8)
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/n23-stage-bosses-mushroom.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [boss_elder_mushroom_move_2f.png](../art/incoming/boss_elder_mushroom_move_2f.png) | 320×160 | `23365e85c24e` | โค้ดโหลด/อ้างอิงแล้ว |
+| [boss_giant_mushroom_move_2f.png](../art/incoming/boss_giant_mushroom_move_2f.png) | 320×160 | `d1243c700f9b` | โค้ดโหลด/อ้างอิงแล้ว |
+| [boss_glow_guardian_move_2f.png](../art/incoming/boss_glow_guardian_move_2f.png) | 320×160 | `1e663677a586` | โค้ดโหลด/อ้างอิงแล้ว |
+| [boss_sporekeeper_move_2f.png](../art/incoming/boss_sporekeeper_move_2f.png) | 320×160 | `bf73607aa1ce` | โค้ดโหลด/อ้างอิงแล้ว |
 
 ### N24 — ไอคอนของสวมใส่สไตล์ใหม่ นักรบเขตทุ่งหญ้า (ครบ 14)
 
@@ -504,7 +529,27 @@
 | [icon_gear_sword_slime.png](../art/incoming/icon_gear_sword_slime.png) | 32×32 | `30af25d9696d` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_club_chief.png](../art/incoming/icon_gear_club_chief.png) | 32×32 | `30d03665d69e` | โค้ดโหลด/อ้างอิงแล้ว |
 
-### N26 — ไอคอนของสวมใส่สไตล์ใหม่ นักรบเขตป่าเห็ด (ชุดแรก 6/11)
+### N25 — ไอคอนของสวมใส่สไตล์ใหม่ จอมเวทเขตทุ่งหญ้า (ครบ 13)
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/n25-gear-icons-meadow-mage.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [icon_gear_wand_oak.png](../art/incoming/icon_gear_wand_oak.png) | 32×32 | `b29b6afa572a` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_wand_crystal.png](../art/incoming/icon_gear_wand_crystal.png) | 32×32 | `9045c2cb5138` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_staff_oak.png](../art/incoming/icon_gear_staff_oak.png) | 32×32 | `6c9e5780369b` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_staff_slime.png](../art/incoming/icon_gear_staff_slime.png) | 32×32 | `53436285d2a6` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_staff_star.png](../art/incoming/icon_gear_staff_star.png) | 32×32 | `34d625d7630c` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_hat_cloth.png](../art/incoming/icon_gear_hat_cloth.png) | 32×32 | `10b78404c6e6` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_hat_wizard.png](../art/incoming/icon_gear_hat_wizard.png) | 32×32 | `16421e271597` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_robe_cloth.png](../art/incoming/icon_gear_robe_cloth.png) | 32×32 | `31a6a6debfd5` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_robe_arcane.png](../art/incoming/icon_gear_robe_arcane.png) | 32×32 | `3c06e3894e2b` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_boots_apprentice.png](../art/incoming/icon_gear_boots_apprentice.png) | 32×32 | `6ba91fc77dc7` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_boots_sage.png](../art/incoming/icon_gear_boots_sage.png) | 32×32 | `cff095c77770` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_spellbook.png](../art/incoming/icon_gear_spellbook.png) | 32×32 | `ddc27852c06d` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_tome_arcane.png](../art/incoming/icon_gear_tome_arcane.png) | 32×32 | `aacd8cdf259b` | โค้ดโหลด/อ้างอิงแล้ว |
+
+### N26 — ไอคอนของสวมใส่สไตล์ใหม่ นักรบเขตป่าเห็ด (ครบ 11)
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n26-gear-icons-mushroom-warrior.md)
 
@@ -516,6 +561,11 @@
 | [icon_gear_armor_hide.png](../art/incoming/icon_gear_armor_hide.png) | 32×32 | `cf661a8d761f` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_boots_hide.png](../art/incoming/icon_gear_boots_hide.png) | 32×32 | `d1dea139576c` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_sword_alpha.png](../art/incoming/icon_gear_sword_alpha.png) | 32×32 | `6a9dd2698f43` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_helm_horned.png](../art/incoming/icon_gear_helm_horned.png) | 32×32 | `3940a9965324` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_armor_plate.png](../art/incoming/icon_gear_armor_plate.png) | 32×32 | `0d857c820b27` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_boots_warden.png](../art/incoming/icon_gear_boots_warden.png) | 32×32 | `36f1fcb4de9f` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_axe_battle.png](../art/incoming/icon_gear_axe_battle.png) | 32×32 | `f960633d170f` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_shield_alpha.png](../art/incoming/icon_gear_shield_alpha.png) | 32×32 | `695702c4babf` | โค้ดโหลด/อ้างอิงแล้ว |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 
