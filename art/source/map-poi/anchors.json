@@ -34,10 +34,6 @@
       200,
       99
     ],
-    "spoutPoint": [
-      200,
-      72
-    ],
     "waterOverlayOrigin": [
       136,
       64
@@ -52,19 +48,7 @@
         136,
         64
       ],
-      "localSpout": [
-        64,
-        8
-      ],
-      "globalSpout": [
-        200,
-        72
-      ],
-      "upperLandingCentre": [
-        200,
-        99
-      ],
-      "sideEmitters": [
+      "rimSpouts": [
         [
           148,
           116
@@ -74,6 +58,13 @@
           116
         ]
       ],
+      "upperRippleGeometry": {
+        "centre": [
+          200,
+          99
+        ],
+        "occludedCentre": true
+      },
       "lowerPoolImpacts": [
         [
           142,
@@ -84,7 +75,7 @@
           180
         ]
       ],
-      "occlusion": "central stone and finial occlude water except physical spout pixel"
+      "occlusion": "Rim spills and upper pool ripples only; no central emitter or forced pixel on stone"
     },
     "colliders": [
       {
@@ -102,6 +93,7 @@
       ],
       "approach": "front and both sides outside basin ellipse"
     },
-    "lightEmitters": []
+    "lightEmitters": [],
+    "centralWaterEmitter": null
   }
 }

@@ -330,10 +330,6 @@
           200,
           99
         ],
-        "spoutPoint": [
-          200,
-          72
-        ],
         "waterOverlayOrigin": [
           136,
           64
@@ -348,19 +344,7 @@
             136,
             64
           ],
-          "localSpout": [
-            64,
-            8
-          ],
-          "globalSpout": [
-            200,
-            72
-          ],
-          "upperLandingCentre": [
-            200,
-            99
-          ],
-          "sideEmitters": [
+          "rimSpouts": [
             [
               148,
               116
@@ -370,6 +354,13 @@
               116
             ]
           ],
+          "upperRippleGeometry": {
+            "centre": [
+              200,
+              99
+            ],
+            "occludedCentre": true
+          },
           "lowerPoolImpacts": [
             [
               142,
@@ -380,7 +371,7 @@
               180
             ]
           ],
-          "occlusion": "central stone and finial occlude water except physical spout pixel"
+          "occlusion": "Rim spills and upper pool ripples only; no central emitter or forced pixel on stone"
         },
         "colliders": [
           {
@@ -398,7 +389,8 @@
           ],
           "approach": "front and both sides outside basin ellipse"
         },
-        "lightEmitters": []
+        "lightEmitters": [],
+        "centralWaterEmitter": null
       },
       "sha256": "f53f150a55974064e0a65acb2ca3fd201b3e0a2651e8652f632dd7064f249dd7",
       "validation": {
@@ -437,23 +429,20 @@
           ],
           "alignment": [
             {
-              "name": "central",
-              "sourceEmitter": [
+              "name": "upper-pool-ripples",
+              "sourceReference": [
                 360,
                 48
               ],
-              "sourceImpact": [
+              "sourceRippleCentre": [
                 360,
                 220
               ],
-              "targetEmitter": [
-                64,
-                8
-              ],
-              "targetImpact": [
+              "targetRippleCentre": [
                 64,
                 35
               ],
+              "centralFlowOccluded": true,
               "scale": [
                 0.32,
                 0.1569767441860465
@@ -506,55 +495,54 @@
               ]
             }
           ],
-          "colors": 47,
+          "colors": 46,
           "palette": [
-            "#046d76",
-            "#066168",
+            "#05676e",
             "#06737d",
             "#087a83",
             "#097f88",
             "#09848d",
             "#128188",
             "#138c94",
-            "#1a9297",
-            "#1b888f",
+            "#1a898f",
+            "#1a9397",
             "#1d9ba2",
-            "#219398",
-            "#299399",
-            "#299fa4",
+            "#219399",
+            "#299ea3",
             "#31a1a4",
             "#32a8ad",
             "#339699",
             "#3aa6aa",
-            "#3bb0b2",
-            "#46b4b5",
-            "#47abab",
+            "#3bafb2",
+            "#47abaa",
+            "#48b2b3",
             "#49b1af",
-            "#4eb8b7",
+            "#4bb9b9",
             "#54adaa",
             "#54b7b4",
             "#54baba",
-            "#5bb9b7",
-            "#5cc0bc",
+            "#5bb8b7",
+            "#5bbfbc",
+            "#66c2bf",
             "#67bbb9",
-            "#68c2bf",
             "#6bb5af",
+            "#72c4c2",
             "#75c2b8",
-            "#75c8c3",
-            "#88c7b9",
-            "#88cbc5",
-            "#96cdbf",
-            "#a4d2bf",
-            "#b5d8bd",
+            "#77cac4",
+            "#86c7b9",
+            "#86ccc5",
+            "#96cbbe",
+            "#9fd2bf",
+            "#b3d8bc",
+            "#c4e1ca",
             "#c5ddbb",
-            "#c6e1c9",
-            "#d9e5c0",
-            "#d9ebd0",
-            "#e7e9c4",
-            "#eaf0d5",
-            "#f2efc4",
-            "#f4f2d0",
-            "#f7f7e0"
+            "#d7e4c0",
+            "#d8ead0",
+            "#e5e9c4",
+            "#e9f0d4",
+            "#f1efc4",
+            "#f3f1d0",
+            "#f7f7df"
           ],
           "alpha": [
             0,
@@ -563,14 +551,14 @@
           "blackPixels": 0,
           "bounds": {
             "x": 2,
-            "y": 8,
+            "y": 22,
             "right": 125,
             "bottom": 118,
             "w": 124,
-            "h": 111,
-            "pixels": 313
+            "h": 97,
+            "pixels": 312
           },
-          "sha256": "3bcf86a6967eeb1a8c39434fcd04363c12ef9ffe53e784d062bbbbb599bf5df0"
+          "sha256": "5da1ec8567f8f47251831e7a2ba220f337ce71395b2711859e711ee84132ea22"
         },
         {
           "index": 1,
@@ -583,23 +571,20 @@
           ],
           "alignment": [
             {
-              "name": "central",
-              "sourceEmitter": [
+              "name": "upper-pool-ripples",
+              "sourceReference": [
                 360,
                 48
               ],
-              "sourceImpact": [
+              "sourceRippleCentre": [
                 360,
                 220
               ],
-              "targetEmitter": [
-                64,
-                8
-              ],
-              "targetImpact": [
+              "targetRippleCentre": [
                 64,
                 35
               ],
+              "centralFlowOccluded": true,
               "scale": [
                 0.32,
                 0.1569767441860465
@@ -654,54 +639,54 @@
           ],
           "colors": 48,
           "palette": [
-            "#046d76",
-            "#066168",
+            "#05676e",
             "#06737d",
             "#087a83",
             "#097f88",
             "#09848d",
             "#128188",
             "#138c94",
-            "#1a9297",
-            "#1b888f",
+            "#1a898f",
+            "#1a9397",
             "#1d9ba2",
-            "#219398",
-            "#299399",
-            "#299fa4",
+            "#219399",
+            "#289198",
+            "#299ea3",
             "#31a1a4",
             "#32a8ad",
             "#339699",
             "#3aa6aa",
-            "#3bb0b2",
-            "#46b4b5",
-            "#47abab",
+            "#3bafb2",
+            "#47abaa",
+            "#48b2b3",
             "#49b1af",
-            "#4eb8b7",
+            "#4bb9b9",
             "#54adaa",
             "#54b7b4",
             "#54baba",
-            "#5bb9b7",
-            "#5cc0bc",
+            "#5bb8b7",
+            "#5bbfbc",
+            "#66c2bf",
             "#67bbb9",
-            "#68c2bf",
             "#6bb5af",
+            "#72c4c2",
             "#75c2b8",
-            "#75c8c3",
-            "#88c7b9",
-            "#88cbc5",
-            "#96cdbf",
-            "#a4d2bf",
-            "#b5d8bd",
-            "#b8ddc9",
+            "#77cac4",
+            "#86c7b9",
+            "#86ccc5",
+            "#96cbbe",
+            "#9fd2bf",
+            "#b3d8bc",
+            "#b5dcc7",
+            "#c4e1ca",
             "#c5ddbb",
-            "#c6e1c9",
-            "#d9e5c0",
-            "#d9ebd0",
-            "#e7e9c4",
-            "#eaf0d5",
-            "#f2efc4",
-            "#f4f2d0",
-            "#f7f7e0"
+            "#d7e4c0",
+            "#d8ead0",
+            "#e5e9c4",
+            "#e9f0d4",
+            "#f1efc4",
+            "#f3f1d0",
+            "#f7f7df"
           ],
           "alpha": [
             0,
@@ -710,14 +695,14 @@
           "blackPixels": 0,
           "bounds": {
             "x": 2,
-            "y": 8,
+            "y": 23,
             "right": 125,
             "bottom": 117,
             "w": 124,
-            "h": 110,
-            "pixels": 346
+            "h": 95,
+            "pixels": 345
           },
-          "sha256": "c8b0638967827bcf97b4463bd89165fc3600edc268949f76bb9c116d3799de41"
+          "sha256": "1e01ea9013d16ce74cea99c5d61492490d5cd0a3700e20d83a7860f98fc1560b"
         },
         {
           "index": 2,
@@ -730,23 +715,20 @@
           ],
           "alignment": [
             {
-              "name": "central",
-              "sourceEmitter": [
+              "name": "upper-pool-ripples",
+              "sourceReference": [
                 360,
                 48
               ],
-              "sourceImpact": [
+              "sourceRippleCentre": [
                 360,
                 220
               ],
-              "targetEmitter": [
-                64,
-                8
-              ],
-              "targetImpact": [
+              "targetRippleCentre": [
                 64,
                 35
               ],
+              "centralFlowOccluded": true,
               "scale": [
                 0.32,
                 0.1569767441860465
@@ -801,53 +783,53 @@
           ],
           "colors": 47,
           "palette": [
-            "#046d76",
-            "#066168",
+            "#05676e",
             "#06737d",
             "#087a83",
             "#097f88",
             "#09848d",
             "#128188",
             "#138c94",
-            "#1a9297",
-            "#1b888f",
+            "#1a898f",
+            "#1a9397",
             "#1d9ba2",
-            "#219398",
-            "#299399",
-            "#299fa4",
+            "#219399",
+            "#289198",
+            "#299ea3",
             "#32a8ad",
             "#339699",
             "#3aa6aa",
-            "#3bb0b2",
-            "#46b4b5",
-            "#47abab",
+            "#3bafb2",
+            "#47abaa",
+            "#48b2b3",
             "#49b1af",
-            "#4eb8b7",
+            "#4bb9b9",
             "#54adaa",
             "#54b7b4",
             "#54baba",
-            "#5bb9b7",
-            "#5cc0bc",
+            "#5bb8b7",
+            "#5bbfbc",
+            "#66c2bf",
             "#67bbb9",
-            "#68c2bf",
             "#6bb5af",
+            "#72c4c2",
             "#75c2b8",
-            "#75c8c3",
-            "#88c7b9",
-            "#88cbc5",
-            "#96cdbf",
-            "#a4d2bf",
-            "#b5d8bd",
-            "#b8ddc9",
+            "#77cac4",
+            "#86c7b9",
+            "#86ccc5",
+            "#96cbbe",
+            "#9fd2bf",
+            "#b3d8bc",
+            "#b5dcc7",
+            "#c4e1ca",
             "#c5ddbb",
-            "#c6e1c9",
-            "#d9e5c0",
-            "#d9ebd0",
-            "#e7e9c4",
-            "#eaf0d5",
-            "#f2efc4",
-            "#f4f2d0",
-            "#f7f7e0"
+            "#d7e4c0",
+            "#d8ead0",
+            "#e5e9c4",
+            "#e9f0d4",
+            "#f1efc4",
+            "#f3f1d0",
+            "#f7f7df"
           ],
           "alpha": [
             0,
@@ -856,66 +838,66 @@
           "blackPixels": 0,
           "bounds": {
             "x": 3,
-            "y": 8,
+            "y": 25,
             "right": 125,
             "bottom": 117,
             "w": 123,
-            "h": 110,
-            "pixels": 276
+            "h": 93,
+            "pixels": 275
           },
-          "sha256": "e412dd6844f6ec6224d393ab5d65edb64733a41cd7d9a6142fcd37f7c70e2e57"
+          "sha256": "d717bba0c877b3a278fc699decbe98d84dfaeb2ef5debd4d5dc380f4ff6915ac"
         }
       ],
       "colors": 48,
       "palette": [
-        "#046d76",
-        "#066168",
+        "#05676e",
         "#06737d",
         "#087a83",
         "#097f88",
         "#09848d",
         "#128188",
         "#138c94",
-        "#1a9297",
-        "#1b888f",
+        "#1a898f",
+        "#1a9397",
         "#1d9ba2",
-        "#219398",
-        "#299399",
-        "#299fa4",
+        "#219399",
+        "#289198",
+        "#299ea3",
         "#31a1a4",
         "#32a8ad",
         "#339699",
         "#3aa6aa",
-        "#3bb0b2",
-        "#46b4b5",
-        "#47abab",
+        "#3bafb2",
+        "#47abaa",
+        "#48b2b3",
         "#49b1af",
-        "#4eb8b7",
+        "#4bb9b9",
         "#54adaa",
         "#54b7b4",
         "#54baba",
-        "#5bb9b7",
-        "#5cc0bc",
+        "#5bb8b7",
+        "#5bbfbc",
+        "#66c2bf",
         "#67bbb9",
-        "#68c2bf",
         "#6bb5af",
+        "#72c4c2",
         "#75c2b8",
-        "#75c8c3",
-        "#88c7b9",
-        "#88cbc5",
-        "#96cdbf",
-        "#a4d2bf",
-        "#b5d8bd",
-        "#b8ddc9",
+        "#77cac4",
+        "#86c7b9",
+        "#86ccc5",
+        "#96cbbe",
+        "#9fd2bf",
+        "#b3d8bc",
+        "#b5dcc7",
+        "#c4e1ca",
         "#c5ddbb",
-        "#c6e1c9",
-        "#d9e5c0",
-        "#d9ebd0",
-        "#e7e9c4",
-        "#eaf0d5",
-        "#f2efc4",
-        "#f4f2d0",
-        "#f7f7e0"
+        "#d7e4c0",
+        "#d8ead0",
+        "#e5e9c4",
+        "#e9f0d4",
+        "#f1efc4",
+        "#f3f1d0",
+        "#f7f7df"
       ],
       "alpha": [
         0,
@@ -924,24 +906,24 @@
       "blackPixels": 0,
       "bounds": {
         "x": 2,
-        "y": 8,
+        "y": 22,
         "right": 381,
         "bottom": 118,
         "w": 380,
-        "h": 111,
-        "pixels": 935
+        "h": 97,
+        "pixels": 932
       },
       "source": "art/source/map-poi/raw/water.png",
       "sourceSha256": "d1fa42a7a8326c08711d0d94d1432f142cc01fb0422ab216255cd66550375f8d",
-      "sha256": "463d4801c7492d8887983f9f3232ead490aa0ef166f8cd04ba7385f92ed12e6d",
+      "sha256": "cd5c781d11ccacd9f193a8ee86d13c111950718edce55c300e148c9875ee0f28",
       "replaces": {
         "path": "art/incoming/prop_town_fountain_water_3f.png",
         "source": "incoming baseline",
         "previousSha256": "5094e9cf1fe3a394fefc53642b2e22b1a3281bc52666778dd78cab864b5110c1"
       },
       "origin": [
-        64,
-        8
+        0,
+        0
       ],
       "noGroundFoot": true,
       "colliders": [],
@@ -951,17 +933,9 @@
         120,
         120
       ],
-      "occlusion": "Central stone/finial material occludes water except the physical spout pixel. Side impacts moved outward onto actual lower pool surface.",
+      "occlusion": "Rim spills only. All central stone/finial material occludes upper spray. No central water emitter, no exception pixels. Side impacts land on actual lower pool surface.",
       "anchors": {
-        "localSpout": [
-          64,
-          8
-        ],
-        "localUpperLandingCentre": [
-          64,
-          35
-        ],
-        "sideEmitters": [
+        "rimSpouts": [
           [
             12,
             52
@@ -971,6 +945,13 @@
             52
           ]
         ],
+        "upperRippleGeometry": {
+          "centre": [
+            64,
+            35
+          ],
+          "occludedCentre": true
+        },
         "impacts": [
           [
             6,
@@ -985,15 +966,7 @@
           136,
           64
         ],
-        "globalSpout": [
-          200,
-          72
-        ],
-        "globalUpperLandingCentre": [
-          200,
-          99
-        ],
-        "globalSideEmitters": [
+        "globalRimSpouts": [
           [
             148,
             116
@@ -1003,6 +976,13 @@
             116
           ]
         ],
+        "globalUpperRippleGeometry": {
+          "centre": [
+            200,
+            99
+          ],
+          "occludedCentre": true
+        },
         "globalImpacts": [
           [
             142,
@@ -1012,14 +992,16 @@
             258,
             180
           ]
-        ]
+        ],
+        "centralWaterEmitter": null
       },
       "validation": {
         "pipeline": "copied unchanged",
         "nativeRgbaIdentical": true,
         "pngByteIdentical": true,
         "frameUnique": true,
-        "emitterAligned": true
+        "rimSpoutsAligned": true,
+        "noFalseCentralEmitter": true
       }
     }
   ],
@@ -1038,7 +1020,7 @@
         1080
       ],
       "colors": 256,
-      "bytes": 3995301
+      "bytes": 4048436
     },
     "frameTimingsMs": [
       120,
@@ -1081,6 +1063,16 @@
         "file": "D:/UPCLASS-W1/art/incoming/tile_town_cobble_a.png",
         "sha256": "0af595661a8821604ffb2097edd2deffd219927bc839a33bce07008d08d25000",
         "role": "MAP-TEX W1 draft read-only floor for composition; no layout approval"
+      },
+      {
+        "file": "D:/UPCLASS-LEAD/art/source/map-tex/native/tile_town_patch_moss_edge.png",
+        "sha256": "79865666f5f3748f6b20bab12d8ada8950ed717cdb43a2f0e12119a401a98934",
+        "role": "MAP-TEX new authored draft fringe/litter read only"
+      },
+      {
+        "file": "D:/UPCLASS-LEAD/art/source/map-tex/native/tile_town_patch_leaf_litter.png",
+        "sha256": "623385a3759d0469f54bdc5aeb76a82f68b95cc89e3af61d3d8abeaac794a88b",
+        "role": "MAP-TEX new authored draft fringe/litter read only"
       },
       {
         "file": "art/incoming/prop_town_house_green.png",
@@ -1126,10 +1118,16 @@
         120
       ],
       "differentPixelsFromPhase0": [
-        458,
-        352
+        451,
+        351
       ],
-      "sha256": "2dcee6d2f13f7aad5fc490c99df1555404a2163eacf9a68296b03f974a5d15d6"
+      "sha256": "5b0e69c986f044b6c93cd3be226066f9bc56c87e1b402aea2188666691c30cdf"
     }
+  },
+  "revision": {
+    "g1Base": "dbca972",
+    "body2PngsUnchanged": true,
+    "water": "rim spills and upper pool ripples only; no false central water emitter or forced pixel",
+    "proof": "new MAP-TEX moss/leaf read only; removed old N49 grass-over patches"
   }
 }

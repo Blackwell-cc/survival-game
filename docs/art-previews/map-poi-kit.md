@@ -12,6 +12,6 @@
 
 Props47สีรวมfloorblack1สี alpha0/255 ทุกบล็อก×3ตรงกริด ผ่านpipelineและfullRGBA bodyไม่มีblack เงาfloorแบนลงขวาจากlower silhouetteอยู่ใต้bodyและไม่เกินกริด มีbody/shadowbounds+colliders+groundoriginในJSON น้ำnative384×128 COPYunchanged3เฟรมจริงไม่ซ้ำbinaryalpha≤48สี sourceกลุ่มน้ำถูกจัดalignตามspout/emitter/impactจากผิวน้ำจริง
 
-น้ำพุ: spout200,72 upperpoolripplecentre200,99; sides148/252,116ลงที่142/258,180 ขยับออกจากฐานแกนหินเพื่อให้landingอยู่บนbluegreenpoolจริง ไม่ไหลทับsun/centralstone (occlusionmaskตามbodyจริง). Waterorigin136,64 localspout64,8 ทุกframeopaquepixelตรงanchor น้ำเงา/การโต้ตอบใหม่ไม่มี runtimeยังไม่อ้างนำเข้า
+น้ำพุ: rimspouts148/252,116ลงที่142/258,180 และupperpoolripplesศูนย์เรขาคณิต200,99ที่แกนหินบังกลาง ขยับออกจากฐานแกนหินเพื่อให้landingอยู่บนbluegreenpoolจริง ไม่ไหลทับsun/centralstone (occlusionmaskตามbodyจริง). Watertop-left136,64 localrimspouts12/116,52 ทุกframeopaquepixelตรงanchor ไม่มีcentraljet/exceptionpixelบนหิน น้ำเงา/การโต้ตอบใหม่ไม่มี runtimeยังไม่อ้างนำเข้า
 
 บอร์ดกระดาษว่าง5ใบ ไม่มีอักษรและตราศาสนา ใช้sun8ray วัสดุไม้หินเป็นoriginal ไม่cropเรฟ/หัวหน้าคอนเซ็ปต์ลงasset. พื้นในplazaproofเป็นMAP-TEXW1draftอ่านอย่างเดียวตามhash ไม่ถือว่าอนุมัติผัง/เลือกพื้นใหม่โดยเจ้าของ หัวหน้าตรวจและลงทะเบียน/เผยแพร่ตามprompt59 แล้วClaudeค่อยประกอบเกม
