@@ -1,0 +1,51 @@
+{
+  "key": "wall_v",
+  "source": "art/source/n50-wall_v-guide.png",
+  "sourceSize": [
+    724,
+    2172
+  ],
+  "sourceCrop": [
+    182,
+    225,
+    544,
+    2147
+  ],
+  "sourceCleanup": {
+    "allAlphaPixels": 603342,
+    "mainBodyPixels": 602413,
+    "enclosedCavityPixels": 0,
+    "shadowPixels": 958,
+    "discardedOtherComponents": true
+  },
+  "grid": [
+    56,
+    192
+  ],
+  "scale": 3,
+  "colorLimit": 24,
+  "bodyBounds": [
+    7,
+    0,
+    44,
+    191
+  ],
+  "visibleShadowBounds": [
+    45,
+    0,
+    48,
+    191
+  ],
+  "frontBase": 191,
+  "fit": {
+    "nativeTile": true,
+    "uniformMaterialScale": 0.12121212121212122,
+    "materialSourceWidth": 44,
+    "materialCrop": "Own new generated raster sampled uniformly to Hwallheight or Vwallwidth then centre-cropped along tile axis; H uses complete cap bitmap repeated at64px period, V side parapet alpha cut32px period; masonry source remains original raster, no concept crop",
+    "axis": "TB",
+    "method": "half-period source raster offset, minimum-error seam cut using intact original centre pixels, exact connection pixels; no colour averaging",
+    "tileEdgeException": "Continuous wall/floor-shadow connection reaches tiled canvas boundary intentionally; no standalone endcaps."
+  },
+  "gateCalibration": null,
+  "sha256": "adae9c9c46049266dc6c1b94de4bf009eb8e50b4d0aa8476415952022cce00ad"
+}
