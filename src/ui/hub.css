@@ -1497,3 +1497,30 @@ html #hub-online.offline {
     font-size: 11px;
   }
 }
+
+/* Mail / gift side buttons (only drawn while something waits behind them, src/ui/hubUi.ts sideButtons). */
+.hud-side {
+  grid-column: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: auto;
+}
+.hud-side .hud-round {
+  position: relative;
+}
+.hud-side-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #d8343a;
+  box-shadow: 0 0 0 2px #241d38;
+  color: #fff;
+  font: 600 11px/18px Prompt, sans-serif;
+  text-align: center;
+}

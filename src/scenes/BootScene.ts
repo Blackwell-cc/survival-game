@@ -3,7 +3,7 @@ import { GROUND_TILE_KEYS, groundTileUrl } from '../render/groundTiles';
 import { makePendingSkillIcons } from '../render/pendingSkillIcons';
 import { ITEM_SLOT_KEYS } from '../data/rarityLook';
 import { heroGearArtFiles } from '../render/heroTextures';
-import { gearIconFiles, hasArt } from '../render/optionalArt';
+import { RARITY_CHEST, gearIconFiles, hasArt } from '../render/optionalArt';
 import { UI_KIT_KEYS, kitUrl } from '../render/uikit';
 import { FOREST_PROPS, FOREST_SHEETS } from '../render/forestAssets';
 import { loadZoneArt } from '../render/zoneArt';
@@ -43,7 +43,7 @@ export class BootScene extends Phaser.Scene {
     // Worn-gear art (docs/06 "แสดงของที่สวมบนตัวละคร"): weapon-free base sheets, weapons, hats, shields.
     for (const file of heroGearArtFiles(__PUBLIC_ASSETS__)) this.load.image(file, `assets/${file}.png`);
     // Optional art (src/render/optionalArt.ts): only what has been delivered.
-    for (const key of [...ITEM_SLOT_KEYS, 'prop_chest_reward_closed', 'prop_chest_reward_open']) if (hasArt(key)) this.load.image(key, `assets/${key}.png`);
+    for (const key of [...ITEM_SLOT_KEYS, 'prop_chest_reward_closed', 'prop_chest_reward_open', ...Object.values(RARITY_CHEST).flatMap((c) => [c.closed, c.open])]) if (hasArt(key)) this.load.image(key, `assets/${key}.png`);
   }
 
   create(): void {

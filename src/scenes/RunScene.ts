@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { REWARD_CHEST, hasArt } from '../render/optionalArt';
 import { CLASSES, isClassId, type ClassId } from '../data/classes';
 import { itemGotKey, type ChestKind } from '../data/items';
 import { DECOR } from '../data/maps';
@@ -787,6 +788,7 @@ export class RunScene extends Phaser.Scene {
         case 'bossDown':
           this.hud.showBanner(t('banner.bossDownNamed', { name: t(monsterNameKey(this.world.stage.boss)) }));
           sfx.play('slam');
+          this.dropBossChest();
           break;
         case 'bossAngry':
           this.hud.showBanner(t('banner.bossAngry', { name: t(monsterNameKey(this.world.stage.boss)) }), COLOR.danger, true);
@@ -1187,6 +1189,25 @@ export class RunScene extends Phaser.Scene {
       this.chestTargets.push({ x: at.x, y: at.y, gold: prop.kind === 'gold' });
     }
     this.hud.drawChestPointers(this.chestTargets, toScreen(hx, hy - 16));
+  }
+
+  /**
+   * The fallen boss leaves its reward chest on the ground (display only: the loot is rolled when the run ends and the
+   * chest is opened on the result screen, docs/06-items-economy.md "หน้ารางวัลหลังจบด่าน").
+   */
+  private dropBossChest(): void {
+    const boss = this.world.boss?.enemy;
+    if (!boss) return;
+    const key = hasArt(REWARD_CHEST.closed) ? REWARD_CHEST.closed : 'chestGold';
+    if (!this.textures.exists(key)) return;
+    const { x, y } = boss;
+    const glow = this.inWorld(this.add.circle(x, y - 14, 30, 0xffd166, 0.28)).setDepth(y - 1);
+    this.tweens.add({ targets: glow, scale: 1.35, alpha: 0.12, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    const chest = this.inWorld(this.add.image(x, y - 70, key)).setOrigin(0.5, 0.95).setDepth(y).setAlpha(0);
+    if (key === 'chestGold') chest.setScale(1.25);
+    // It pops up out of the boss and lands with a bounce.
+    this.tweens.add({ targets: chest, alpha: 1, duration: 120 });
+    this.tweens.add({ targets: chest, y, duration: 520, ease: 'Bounce.easeOut', onComplete: () => sfx.play('chestSpawn') });
   }
 
   /** The opened chest stays a moment, lid up, then fades away. */

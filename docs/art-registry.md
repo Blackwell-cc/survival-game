@@ -45,9 +45,9 @@
 | N31 ไอคอนของสวมใส่สไตล์ใหม่ นักฆ่าเขตทุ่งหญ้า (ครบ 11) | 11 | 2 | 11 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n31-gear-icons-meadow-assassin.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N32 ไอคอนของสวมใส่สไตล์ใหม่ นักบวชเขตทุ่งหญ้า (ชุดแรก 6/11) | 6 | 2 | 6 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n32-gear-icons-meadow-cleric.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N33 ไอคอนของสวมใส่สไตล์ใหม่ นักธนูเขตป่าเห็ด (ชุดแรก 6/11) | 6 | 2 | 6 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n33-gear-icons-mushroom-archer.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N37 ชุด UI รอบใหม่: HUD ในเมือง หน้าต่าง ปุ่มตั้งค่า (ครบ 26) | 26 | 2 | 23 โค้ดโหลด/อ้างอิงแล้ว / 3 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n37-ui-hud-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N37 ชุด UI รอบใหม่: HUD ในเมือง หน้าต่าง ปุ่มตั้งค่า (ครบ 26) | 26 | 2 | 25 โค้ดโหลด/อ้างอิงแล้ว / 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n37-ui-hud-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N38 ไอคอนเมนู ตั้งค่า และ HUD แบบวัตถุมีสี (ครบ 26) | 26 | 2 | 22 โค้ดโหลด/อ้างอิงแล้ว / 4 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n38-ui-menu-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N39 หน้าเลือกตัวละครและหีบรางวัล (ครบ 15: แท่นหิน การ์ด 3 แบบ ปุ่มบวก หีบ 5 ระดับปิด/เปิด) | 15 | 2 | 5 โค้ดโหลด/อ้างอิงแล้ว / 10 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n39-ui-select-chests.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N39 หน้าเลือกตัวละครและหีบรางวัล (ครบ 15: แท่นหิน การ์ด 3 แบบ ปุ่มบวก หีบ 5 ระดับปิด/เปิด) | 15 | 2 | 15 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n39-ui-select-chests.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N40 รูปหน้า NPC วาดใหม่ให้ตรงตัว N17 (ครบ 8/8: ยาม คนขายยา ครูฝึก ช่างตีเหล็ก ช่างแต่งตัว พ่อค้า ผู้เฒ่า เจ้าของโรงเตี๊ยม) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n40-npc-portraits-redo.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N41 หน้าต่างคุยกับ NPC + ชุดปุ่มของเมือง (ครบ 15/15: กรอบ ป้ายชื่อ กรอบรูปหน้า ปุ่มหลัก/รอง 3 สภาพ ปุ่มปิด หัวข้อ 3 สภาพ โน้ตสรุป ลูกศรอ่านต่อ) | 15 | 2 | 15 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n41-dialog-ui.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N42 ชุดตกแต่งด่านทุ่งหญ้า (22/30: แผ่นหญ้า/ดิน 7 แผ่นทางดิน 3 ลายโรย 4 ต้นโอ๊ก ต้นเบิร์ช พุ่มไม้ 2 หญ้าสูง กก ขอนไม้ เงาเมฆ) | 22 | 2 | 22 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n42-stage-kit-sheet.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
@@ -702,8 +702,8 @@
 | [ui_toggle_on.png](../art/incoming/ui_toggle_on.png) | 24×12 | `31d48c86c689` | โค้ดโหลด/อ้างอิงแล้ว |
 | [ui_slider_track.png](../art/incoming/ui_slider_track.png) | 32×8 | `813e532a127b` | โค้ดโหลด/อ้างอิงแล้ว |
 | [ui_slider_knob.png](../art/incoming/ui_slider_knob.png) | 12×14 | `9023cc2a4d9a` | โค้ดโหลด/อ้างอิงแล้ว |
-| [ui_check_off.png](../art/incoming/ui_check_off.png) | 12×12 | `b554611e7896` | พร้อมให้ Claude นำเข้า |
-| [ui_check_on.png](../art/incoming/ui_check_on.png) | 12×12 | `72905ff9a46b` | พร้อมให้ Claude นำเข้า |
+| [ui_check_off.png](../art/incoming/ui_check_off.png) | 12×12 | `b554611e7896` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_check_on.png](../art/incoming/ui_check_on.png) | 12×12 | `72905ff9a46b` | โค้ดโหลด/อ้างอิงแล้ว |
 | [ui_button_danger.png](../art/incoming/ui_button_danger.png) | 48×16 | `d21b96a8d369` | โค้ดโหลด/อ้างอิงแล้ว |
 | [ui_button_danger_pressed.png](../art/incoming/ui_button_danger_pressed.png) | 48×16 | `7c940219acdc` | โค้ดโหลด/อ้างอิงแล้ว |
 | [ui_tab.png](../art/incoming/ui_tab.png) | 48×16 | `9f884306727b` | โค้ดโหลด/อ้างอิงแล้ว |
@@ -753,16 +753,16 @@
 | [ui_select_card_on.png](../art/incoming/ui_select_card_on.png) | 48×24 | `4aa961b25281` | โค้ดโหลด/อ้างอิงแล้ว |
 | [ui_select_card_empty.png](../art/incoming/ui_select_card_empty.png) | 48×24 | `01c66737c7dc` | โค้ดโหลด/อ้างอิงแล้ว |
 | [ui_plus.png](../art/incoming/ui_plus.png) | 12×12 | `6739a141abc1` | โค้ดโหลด/อ้างอิงแล้ว |
-| [ui_chest_common_closed.png](../art/incoming/ui_chest_common_closed.png) | 40×40 | `7fa378b2c7aa` | พร้อมให้ Claude นำเข้า |
-| [ui_chest_common_open.png](../art/incoming/ui_chest_common_open.png) | 40×40 | `53ecc1bd329d` | พร้อมให้ Claude นำเข้า |
-| [ui_chest_good_closed.png](../art/incoming/ui_chest_good_closed.png) | 40×40 | `ed422197cbb4` | พร้อมให้ Claude นำเข้า |
-| [ui_chest_good_open.png](../art/incoming/ui_chest_good_open.png) | 40×40 | `23d097a26dd0` | พร้อมให้ Claude นำเข้า |
-| [ui_chest_rare_closed.png](../art/incoming/ui_chest_rare_closed.png) | 40×40 | `228771c6a4d9` | พร้อมให้ Claude นำเข้า |
-| [ui_chest_rare_open.png](../art/incoming/ui_chest_rare_open.png) | 40×40 | `0317ac41d2a6` | พร้อมให้ Claude นำเข้า |
-| [ui_chest_epic_closed.png](../art/incoming/ui_chest_epic_closed.png) | 40×40 | `8043324f9d2e` | พร้อมให้ Claude นำเข้า |
-| [ui_chest_epic_open.png](../art/incoming/ui_chest_epic_open.png) | 40×40 | `73a9dbab0572` | พร้อมให้ Claude นำเข้า |
-| [ui_chest_legendary_closed.png](../art/incoming/ui_chest_legendary_closed.png) | 40×40 | `3fd01c44de0b` | พร้อมให้ Claude นำเข้า |
-| [ui_chest_legendary_open.png](../art/incoming/ui_chest_legendary_open.png) | 40×40 | `56031901999c` | พร้อมให้ Claude นำเข้า |
+| [ui_chest_common_closed.png](../art/incoming/ui_chest_common_closed.png) | 40×40 | `7fa378b2c7aa` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_chest_common_open.png](../art/incoming/ui_chest_common_open.png) | 40×40 | `53ecc1bd329d` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_chest_good_closed.png](../art/incoming/ui_chest_good_closed.png) | 40×40 | `ed422197cbb4` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_chest_good_open.png](../art/incoming/ui_chest_good_open.png) | 40×40 | `23d097a26dd0` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_chest_rare_closed.png](../art/incoming/ui_chest_rare_closed.png) | 40×40 | `228771c6a4d9` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_chest_rare_open.png](../art/incoming/ui_chest_rare_open.png) | 40×40 | `0317ac41d2a6` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_chest_epic_closed.png](../art/incoming/ui_chest_epic_closed.png) | 40×40 | `8043324f9d2e` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_chest_epic_open.png](../art/incoming/ui_chest_epic_open.png) | 40×40 | `73a9dbab0572` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_chest_legendary_closed.png](../art/incoming/ui_chest_legendary_closed.png) | 40×40 | `3fd01c44de0b` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_chest_legendary_open.png](../art/incoming/ui_chest_legendary_open.png) | 40×40 | `56031901999c` | โค้ดโหลด/อ้างอิงแล้ว |
 
 ### N40 — รูปหน้า NPC วาดใหม่ให้ตรงตัว N17 (ครบ 8/8: ยาม คนขายยา ครูฝึก ช่างตีเหล็ก ช่างแต่งตัว พ่อค้า ผู้เฒ่า เจ้าของโรงเตี๊ยม)
 

@@ -44,7 +44,15 @@ export interface HubUiHooks {
   click(): void;
   /** Worn gear may have changed (equip, take off, sell): the hero should show it. */
   gearChanged(): void;
+  /**
+   * Mail and gifts waiting for the player (docs/07-ui.md "ปุ่มกลมข้างจอ"). A side button shows only when its count is above
+   * zero and `openInbox` exists: no fake buttons. Neither system exists yet, so the village passes neither.
+   */
+  inbox?(): { mail: number; gift: number };
+  openInbox?(kind: InboxKind): void;
 }
+
+export type InboxKind = 'mail' | 'gift';
 
 /** Minimap scale: world px per minimap px. */
 const MINI = 14;
@@ -242,6 +250,33 @@ export class HubUi {
         artIcon('icon_menu_worldmap', ICON.map, 22),
       ),
       this.miniView,
+      this.sideButtons(),
+    );
+  }
+
+  /** Round mail / gift buttons under the minimap, each only while something is waiting behind it. */
+  private sideButtons(): HTMLElement | null {
+    const counts = this.hooks.inbox?.();
+    const open = this.hooks.openInbox;
+    if (!counts || !open) return null;
+    const kinds = (['mail', 'gift'] as const).filter((kind) => counts[kind] > 0);
+    if (kinds.length === 0) return null;
+    return h(
+      'div',
+      { class: 'hud-side' },
+      kinds.map((kind) =>
+        h(
+          'button',
+          {
+            class: `hud-round hud-side-${kind}`,
+            'aria-label': `${t(`hud.side.${kind}`)} (${counts[kind]})`,
+            title: t(`hud.side.${kind}`),
+            onclick: () => (this.hooks.click(), open(kind)),
+          },
+          artIcon(`icon_menu_${kind}`, kind === 'mail' ? ICON.scroll : ICON.star, 22),
+          h('span', { class: 'hud-side-count' }, counts[kind] > 99 ? '99+' : String(counts[kind])),
+        ),
+      ),
     );
   }
 
@@ -665,6 +700,7 @@ export class HubUi {
     this.panel.remove();
     this.panel = null;
     this.panelKind = '';
+    this.root.classList.remove('has-window');
     this.hooks.closed();
   }
 
@@ -689,6 +725,8 @@ export class HubUi {
     const panel = wrap ? h('div', { class: 'hub-overlay', onclick: (e: Event) => e.target === panel && this.close() }, content) : content;
     this.panel = panel;
     this.root.append(panel);
+    // Floating tools (the testing-only admin button) step aside while a window is up.
+    this.root.classList.add('has-window');
   }
 }
 

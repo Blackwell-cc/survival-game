@@ -133,6 +133,25 @@ export function settingsDialog(ctx: SettingsCtx): HTMLElement {
     return button;
   };
 
+  /** Checkbox for a list of yes/no choices (N37 ui_check_on/off when delivered, else drawn in CSS). */
+  const check = (label: string, current: () => boolean, set: (on: boolean) => void) => {
+    const button = h('button', { class: 'set-check', role: 'checkbox', 'aria-label': label });
+    const draw = () => {
+      const on = current();
+      const art = kitArt(on ? 'ui_check_on' : 'ui_check_off');
+      button.classList.toggle('on', on);
+      button.setAttribute('aria-checked', String(on));
+      button.replaceChildren(art ? h('img', { class: 'pixel', src: art, alt: '' }) : on ? iconEl(ICON.check, 20) : '');
+    };
+    button.addEventListener('click', () => {
+      set(!current());
+      ctx.click();
+      draw();
+    });
+    draw();
+    return button;
+  };
+
   /** 0–100% slider: a pixel track and knob over an invisible native range input (keyboard and screen readers). */
   const slider = (label: string, get: () => number, set: (v: number) => void) => {
     const fill = h('i', { class: 'set-slider-fill' });
@@ -196,8 +215,8 @@ export function settingsDialog(ctx: SettingsCtx): HTMLElement {
           (quality) => saveSettings({ quality }),
         ),
       ),
-      row(null, t('set.shake'), t('set.shakeNote'), toggle(t('set.shake'), () => settings().shake, (shake) => saveSettings({ shake }))),
-      row(null, t('set.numbers'), t('set.numbersNote'), toggle(t('set.numbers'), () => settings().damageNumbers, (damageNumbers) => saveSettings({ damageNumbers }))),
+      row(null, t('set.shake'), t('set.shakeNote'), check(t('set.shake'), () => settings().shake, (shake) => saveSettings({ shake }))),
+      row(null, t('set.numbers'), t('set.numbersNote'), check(t('set.numbers'), () => settings().damageNumbers, (damageNumbers) => saveSettings({ damageNumbers }))),
       canFullscreen()
         ? row({ file: 'icon_set_fullscreen', svg: ICON.expand }, t('set.fullscreen'), null, toggle(t('set.fullscreen'), isFullscreen, (on) => setFullscreen(on)))
         : h('p', { class: 'set-note' }, t('set.noFullscreen')),
