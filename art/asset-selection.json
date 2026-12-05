@@ -3432,13 +3432,13 @@
       "manifest": "docs/art-previews/n49-town-ground.json",
       "mode": "exact-grid",
       "prompt": "art/prompts/56-town-ground-hd.md",
-      "initialDeliveryCommit": "02dc9df",
-      "intendedUse": "Town ground at 2 image pixels per world pixel; 128x128 grid covers 64x64 world pixels",
       "defaultUsage": {
         "status": "ready-to-integrate",
-        "description": "N49 HD2x พื้นเมืองชุดแรก14/35PNG ตรวจโดยหัวหน้าผ่าน; base128x128แสดงที่64x64world, mosaic384แสดง192world ยังไม่มีหลักฐานว่าเกมใช้ชุดนี้แล้ว",
+        "description": "แปลงเข้า public/assets แล้ว ขนาดตรง prompt (128×128 · ลานโมเสก 384×384) · ยังไม่ใส่ในหมู่บ้าน แชตหลักจะต่อพร้อมผังหมู่บ้านใหม่ (N48) · หัวหน้าตรวจ14ไฟล์/pipeline/RGBA/รอยต่อ62edgejoinsผ่าน ความหนาแน่น2imagepxต่อ1world",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 02dc9df (first 7) and ef53ada (next 7).",
         "evidence": "art/prompts/56-town-ground-hd.md; docs/art-previews/n49-town-ground.json"
       },
+      "initialDeliveryCommit": "02dc9df",
       "files": [
         "tile_town_grass_a.png",
         "tile_town_grass_b.png",
@@ -3454,7 +3454,8 @@
         "tile_town_sand_b.png",
         "tile_town_soil_a.png",
         "tile_town_plaza_mosaic.png"
-      ]
+      ],
+      "intendedUse": "Town ground at 2 image pixels per world pixel; 128x128 grid covers 64x64 world pixels"
     }
   ]
 }
