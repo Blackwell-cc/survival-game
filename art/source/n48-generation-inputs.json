@@ -1,0 +1,82 @@
+{
+  "task": "N48",
+  "tool": "builtin image_gen",
+  "identityReference": "public/assets/ui_title_bg.png",
+  "requests": [
+    {
+      "file": "n48-village-concept.png",
+      "generated": "art/.scratch/n48/overview-generated.png",
+      "prompt": "Create ONE original review concept image for the pixel-art RPG UP Class Online, whole new compact village. Output exactly 1920x1440, 4:3 landscape. The provided local title-screen image is an IDENTITY/MATERIAL/PALETTE reference only: use its warm sunrise, grey stone rounded-tower walls, red-orange roofs, gently fresh greenery, east river, distant windmill and giant mushroom forest. Do not reproduce its perspective or composition.\nCamera: NORTH UP, high top-down 3/4 orthographic game camera, zoomed out to include the ENTIRE rectangular walled town, all districts, short southern forest path and starter camp outside. NOT isometric diamond, not low cinematic horizon. The rectangular town's horizontal north/south walls should run almost horizontally. Town wall about 1800 wide by1400 deep world pixels, surrounding map2400x2200. Compact cozy density but broad clear walking routes. Front faces visible on south-facing buildings. Draw refined HD PIXEL ART: many small hard-edged square colour clusters, fine material facets and 1pixel local dark outlines, detailed tiled roofs/timber/stone, no painterly blur/3D/vector. Warm sunlight from UPPER LEFT only, grounded down-right shadows.\n\nExact north-up layout:\nNORTH centre: open adventure gate with two round stone towers, open passage, small map icon board, guard. Immediately below/left of gate the tall SUN BELL TOWER: golden bell, pointed red roof, original circle with eight short rays, no real religious symbol.\nNORTH-WEST: blue-roof CLASS TRAINING HALL, sand training yard with3dummies/weapon rack, trainer. NORTH-EAST: PLAYER GUILD HOUSE, shuttered windows and blank banner.\nCENTRE: large rounded cobble FOUNTAIN PLAZA, calm light-grey pavement, circular gold-and-terracotta eight-short-ray sun mosaic around a two-tier fountain. Open space around fountain for30–50 small players. Elder, quest noticeboard, benches and2shade oaks on edges. Two irregular cobble avenues cross at plaza, north-south and west-east; small earth side paths branch.\nWEST: CRAFT QUARTER, chunky stone smithy open orange-glowing forge/anvil sign/sooty packed-earth forecourt; potion shop purple roof and bottle picture sign beside herb garden. Signs pictures only.\nEAST: MARKET, exactly3striped awning stalls red/blue/green with fruit/fabric/tools, player-market paper board, warm reddish cobbles and rugs. River flows NORTH TO SOUTH just INSIDE the east wall. Wooden footbridge crosses eastward from market to east-bank promenade, little dock and rowboat just south of bridge, east wall BEYOND river. Do not put river on west.\nSOUTH centre touching southern plaza edge: warm porch INN with crescent-moon picture sign, NOT large moon in sky. SOUTHWEST purple/gold wardrobe tent with mirror/hanger icon. SOUTHEAST clustered3homes red/blue/green roof, well, vegetable beds, chicken coop and3chickens, laundry.\nSOUTH wall open stone gate, short400world-pixel meandering forest path to tiny newcomer camp outside bottom. Outside NORTHWEST wall a windmill on hill. At outside SOUTHWEST/SOUTHEAST forest edge a few giant red-cap mushroom trees.\nClutter in meaningful groups: barrels/crates next toshops, flower boxes, chimney smoke, planters, lanterns, laundry. No lettering, labels, numbers, pins, HUD, watermark, huge banners, gameplay effects or combat. Calm slightly desaturated mid-value ground, people brighter. No copied existing-game building/layout. No churches/crosses. Deliver a polished buildable village-design overview, every district clearly visible."
+    },
+    {
+      "file": "n48-village-concept.png",
+      "kind": "targeted-edit",
+      "prompt": "EDIT ONLY these two small details in this existing whole-village concept. Keep the SAME composition, every building position/size, all people, walls, north-up camera, camp, river, stalls, crops, pixel-art style and lighting unchanged.\n1. PLAYER GUILD HOUSE is the large red-orange-roof building in NORTH-EAST, directly north of the three red/blue/green market stalls. Make it visibly LOCKED: close ALL its wooden window shutters with dark brown planks and close its front double door. KEEP the large cream hangingbanner totallyblank, no lettering or icon, no lock symbol floating. Don't alter otherhouses.\n2. The central plaza fountain MOSAIC has eight very long pointed golden compass spikes. Shorten these into EIGHT SHORT SUN RAYS attachedaroundthecircularring, eachaboutone-thirdthecurrentlength. Keepfountain andrings unchanged. SunBellTower sun alreadyokay.\nNo other edits. Exact same image canvas/framing. DetailedHDpixelart hard squareclusters no blur/no words."
+    },
+    {
+      "file": "n48-village-gameview.png",
+      "kind": "generation",
+      "prompt": "Create ONE 1920x1080 landscape HD-pixel-art game-camera concept for UP Class Online. This is a CLOSE IN-GAME VIEW of the fountain plaza in the provided village OVERVIEW, not a different village. Keep all architecture/materials/placement identities from reference1: round fountain on eight-ray gold/terracotta mosaic, north-left stone Sun Bell Tower with orange pointed roof and golden bell, west smithy red-orange roof with anvil picture sign, west-south purple-roof potion cottage/herb garden, south inn red roof with crescent picture sign, east market3red/blue/green awnings. Reference2 title screen is palette/identity only.\nCamera north up, top-down 3/4 orthographic game view, NOT isometric rotated grid, NOT perspective horizon. Show only approx1138worldpx width by640worldpx height, centred at fountain (mapcamera scale1.6875 atFullHD). The mosaic diameter is192worldpx →324screenpx. The fountain is200worldpx wide→337screenpx. Tall bell tower120worldpx wide and300high→203x506screenpx, visible at TOP of view partly cut by top edge; nearby shop fronts170–220worldpx→287–371screenpx wide. Leave a broad calm open plaza for30–50characters. Buildings at edges, not miniatures. A human NPC body46worldpx→78screenpx high. No giant characters, no HUD, no text or lettering.\nComposition: fountain/mosaic slightlyleftofcentre, quest paper-board and friendlyelder on the plaza rightedge, wooden benches/shadeoak at northeast/westedge, fronts of smithy left/potion southwest/inn bottomedge in same design. Only glimpse edge of eastmarket rightward. Two irregular cobble avenues cross at plaza and earthsidepaths run toshops. Eight SHORT golden sunrays around mosaic, notcompasslongspikes. Sun emblem original circle8shortrays. One warm sunrise UL light, everybuilding/tree casts down-right grounded shadow. Ground midvalue warmgrey/beige lowcontrast with moss/grass-overgrown edges and subtlewornstones, people/props brightest. Charming lived-in details: herb pots, groupedbarrels, flowerboxes, smoke, lanterns. Pictureicons only on signs. Draw crisp refined small-square HDpixel clusters, finebutreadable stone/timber/tile facets, no smoothpainting or vector/3D rendering.\nCRITICAL: Do not draw a main player character; leave an empty 100x120screenpx patch on bottom-centre plaza (justsouth of fountain) for the actual game Warrior sprite to be composited later. A small elder withwhitebeard/tealrobe standingbyboard is allowed. No blackcross/religioussymbols, no copied existing-gamearchitecture. Exact1920x1080, fullbleed, no frame or watermark."
+    },
+    {
+      "file": "n48-village-gameview.png",
+      "kind": "targeted-edit",
+      "prompt": "Edit only the same two design details in this existing FOUNTAIN CAMERA concept. Preserve camera/layout/fountain/people/shop placement, style/pixels and all other content.\n1. The big red-orange roof guildhouse at UPPER RIGHT behind the3marketawnings must visibly LOCKED. Close ALL its window shutters with darkbrownplanks and close frontdouble-door. Keep hanging cream banner totally blank (nowriting/symbol). Do not close smithy/potion/inn.\n2. Central mosaic has eightverylong pointedcompassspikes. Make EIGHT SHORT SUNRAYS about one-third their currentlength. Keep circle/rings/fountain.\nDo not change any other building, avoid blur and painterly style. Maintain same wide16:9 canvas and composition. No words/HUD."
+    },
+    {
+      "file": "n48-village-market.png",
+      "kind": "generation",
+      "prompt": "Create ONE 1920x1080 landscape Full-HD pixel-art game-camera review concept for UP Class Online: the MARKET and EAST RIVER BRIDGE from the provided village overview. Reference1 is the same village exact architecture/layout identity; reference2 is the accepted fountain close view STYLE, detaildensity, camera scale. Preserve buildingdesigns. Original gameIP.\nCamera NORTH UP, topdown3/4 orthographic like a2D RPG, straight horizontal east-west paths not diamond isometric. View is approx1138worldpxwide by640high, scale1.6875screen/world, with buildings at leftedge andriver onrightthird. Three marketstalls100worldpxwideeach→169screenpx each, humans46worldpx→78screenpx high. Refined hard-edge HDpixel clusters smallsquares, detailedmaterials/localdarkoutlines, no blur/painterly/vector/3D.\nExact layout: upper-left visible front of the red-orange-roof shuttered PLAYER GUILD HOUSE fromoverview, blankcream hangingbanner, no writing. Centre-left MARKET has exactly3stalls in arow RED / BLUE / GREEN striped awnings, fruit / foldedfabric / tools, warm reddishcobbles and rugs, player-market woodenboard withblankpinnedpapers towardlowerleft. Their fronts face south/camera. Barrel/crateclusters atedges. River flows NORTH TO SOUTH alongRIGHTthird justINSIDE eastgreystonewall. Wall withroundedwatchtower sits atFAR RIGHT beyond eastbank, not between stalls andriver. A substantial WOODENFOOTBRIDGE runs WEST-EAST acrossriver midright:180worldpxlong=304screenpx withbothrailings and clearlywalkable centre. Eastbankpromenade beyondit leadingtosmallgarden besidewall. Smallwoodendock androwboat SOUTH ofbridge. Riverblue/teal withsmallgentleripples, stone/grassbanks. No waterfalls. Leftedge perhaps glimpse fountain avenue, bottomleft cottagefront/vegetablegarden. Bridge/dock separatedandnotoccluding eachother.\nEveryobject has one warm upper-leftsunlight and down-rightgroundshadow. Groundcalm midvalue slightlydesaturatedwarmpalette, herbs/flowerboxes/smoke/laundry/lanterns picture-onlysigns. Marketstalltrimred/blue/green matched tooverview. No letterforms, numbers, names, HUD, watermark, logo. People few matchingstoryagefriendlysmallNPCs, optionalnocharacters; reserve empty120x120px walkablecobblepatch nearbridge WESTentry lowercentre for actual Warrior overlay. No mainhero generated. No existing-gamearchitecture, no realreligioussymbols. NOT whole-town overview; closein-camera view. Exact1920x1080 fullbleed."
+    },
+    {
+      "file": "n48-village-market.png",
+      "kind": "targeted-edit",
+      "prompt": "Small targeted edit in the provided MARKET concept image: ONLY the PLAYER GUILD HOUSE across the TOP-LEFT quadrant, above the3marketawnings, red-orangeroof, creamblankbanner. Close its woodenWINDOWSHUTTERS and itsfrontdoor so the guild isvisiblylocked. Keepbannerblank. Keepbothwindowsanddoor insideTHATbuilding closed. Preserve EVERYOTHERpixel/feature in the rest of the image, especially all3MARKETSTALLS muststayOPENwithfruit/fabric/tools! Homesmuststayunchanged! No woodenplanksorboards anywhereelse.\nPreserve composition, camera, all NPCs, fountainedge, riverbridge/dock, styles, pixelart, colors, light. No addedlockicon or words. Same wide16:9 canvas."
+    }
+  ],
+  "generatedInputs": [
+    {
+      "name": "overview-generated",
+      "workingPath": "art/.scratch/n48/overview-generated.png",
+      "sha256": "bafd6d7e4f66b74e01c15c5f187e6338ce76ba5ce6fbb3d7b8ea08e203c95027",
+      "preservedIn": "Selected requested regions are saved in art/source/n48-guides/overview.png; discarded imagegen changes remain scratch only."
+    },
+    {
+      "name": "overview-edited",
+      "workingPath": "art/.scratch/n48/overview-edited.png",
+      "sha256": "9238b4acf2381ecdd6b628d1faa5d43e2280ca243e7f5e59bf5a439b717079d9",
+      "preservedIn": "Selected requested regions are saved in art/source/n48-guides/overview.png; discarded imagegen changes remain scratch only."
+    },
+    {
+      "name": "gameview-generated",
+      "workingPath": "art/.scratch/n48/gameview-generated.png",
+      "sha256": "112144fe06de44475081299c0fa17142723181b782e40da593e48d2368ec540b",
+      "preservedIn": "Selected requested regions are saved in art/source/n48-guides/gameview.png; discarded imagegen changes remain scratch only."
+    },
+    {
+      "name": "gameview-edited",
+      "workingPath": "art/.scratch/n48/gameview-edited.png",
+      "sha256": "ad8139cca05053cb737b8d15855f8590deebdce725635d98d9dc795f2d28438d",
+      "preservedIn": "Selected requested regions are saved in art/source/n48-guides/gameview.png; discarded imagegen changes remain scratch only."
+    },
+    {
+      "name": "market-generated",
+      "workingPath": "art/.scratch/n48/market-generated.png",
+      "sha256": "c59b69c39a278eeb37ab5f5061f753c24cd697de7082e1985f64c4104d4d9ec8",
+      "preservedIn": "Selected requested regions are saved in art/source/n48-guides/market.png; discarded imagegen changes remain scratch only."
+    },
+    {
+      "name": "market-edited",
+      "workingPath": "art/.scratch/n48/market-edited.png",
+      "sha256": "32b53cf17a38b8fecac10a47b4e271a269aa2118613e4059fdda4d88a8c34cc6",
+      "preservedIn": "Selected requested regions are saved in art/source/n48-guides/market.png; discarded imagegen changes remain scratch only."
+    }
+  ],
+  "compositing": {
+    "script": "art/source/n48-village-preview.mjs",
+    "selectedGuides": "art/source/n48-guides/",
+    "rationale": "Targeted edits changed unrelated areas, so only guild/mosaic rectangles were selected; original open markets preserved. Overview quest board and close-view Warrior use existing own game sprites.",
+    "references": "Only project-owned ui_title_bg and the new original overview/gameview; no third-party reference files used.",
+    "onePixelEditCanvasDifference": "Gameview edit returned1671x941 vs1672x941 original; selected rectangles use unchanged top-left coordinate system; no stretching."
+  }
+}
