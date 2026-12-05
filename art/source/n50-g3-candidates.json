@@ -1,0 +1,685 @@
+{
+  "task": "N50",
+  "group": "shops-plaza",
+  "expectedCount": 11,
+  "status": "native-candidate",
+  "note": "Native pixel candidates only. n34 reviews, expands, imports and validates canonical assets in required group order.",
+  "assets": [
+    {
+      "key": "inn",
+      "status": "native-candidate",
+      "nativePath": "art/source/n50-g3-pixels/prop_town_inn.png",
+      "plannedTarget": "art/incoming/prop_town_inn.png",
+      "sha256": "ba214291de12558535433129f32c5f0542c78458135c9b87b5fb2cc16ed2f83e",
+      "grid": [
+        440,
+        380
+      ],
+      "world": [
+        220,
+        190
+      ],
+      "scale": 2,
+      "colorLimit": 48,
+      "pin": 16,
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          220,
+          378
+        ],
+        "frontBaseRow": 378,
+        "doorCentre": [
+          199,
+          316
+        ],
+        "doorBase": [
+          199,
+          354
+        ],
+        "chimneyTop": [
+          105,
+          12
+        ],
+        "lanterns": [
+          [
+            234,
+            289
+          ]
+        ],
+        "windowLights": [
+          [
+            99,
+            148
+          ],
+          [
+            217,
+            155
+          ],
+          [
+            341,
+            148
+          ],
+          [
+            100,
+            288
+          ],
+          [
+            305,
+            288
+          ]
+        ],
+        "gatePassage": null,
+        "blockingFootprint": {
+          "x": 48,
+          "y": 343,
+          "width": 325,
+          "depth": 35,
+          "bottom": 378,
+          "anchor": [
+            220,
+            378
+          ]
+        },
+        "sourceLandmarks": {
+          "doorCentre": [
+            560,
+            935
+          ],
+          "doorBase": [
+            560,
+            1040
+          ],
+          "chimneyTop": [
+            300,
+            91
+          ],
+          "lanterns": [
+            [
+              657,
+              861
+            ]
+          ],
+          "windowLights": [
+            [
+              283,
+              470
+            ],
+            [
+              610,
+              488
+            ],
+            [
+              954,
+              470
+            ],
+            [
+              284,
+              857
+            ],
+            [
+              853,
+              857
+            ]
+          ],
+          "footprint": [
+            140,
+            1010,
+            1040,
+            1105
+          ]
+        },
+        "method": "Manual landmarks visually located on new own raster, transformed into fitted native grid; light/door points verified opaque body pixels",
+        "interaction": [
+          199,
+          378
+        ]
+      },
+      "bodyBounds": [
+        13,
+        4,
+        415,
+        378
+      ],
+      "visibleShadowBounds": [
+        357,
+        344,
+        425,
+        377
+      ],
+      "visibleBlackShadowPixels": 856,
+      "bodyBlackPixels": 0,
+      "frontBase": 378,
+      "palette": [
+        "#000000",
+        "#384c32",
+        "#392925",
+        "#4c4447",
+        "#536733",
+        "#553b29",
+        "#572a29",
+        "#625650",
+        "#71853c",
+        "#73656b",
+        "#744325",
+        "#75502f",
+        "#7d3328",
+        "#817166",
+        "#8b7059",
+        "#916334",
+        "#91a451",
+        "#9b3f2a",
+        "#9c8b7a",
+        "#ad7839",
+        "#adba64",
+        "#b28f6b",
+        "#b7a38d",
+        "#b87121",
+        "#b94e2d",
+        "#bb527c",
+        "#c4934a",
+        "#caa47c",
+        "#cbb69f",
+        "#cf6032",
+        "#d7aa60",
+        "#dcba92",
+        "#dd7599",
+        "#deccb4",
+        "#df773b",
+        "#e7a52d",
+        "#e8cda8",
+        "#ec9149",
+        "#ef9daf",
+        "#f0ac60",
+        "#f2ddbd",
+        "#f3d4cc",
+        "#f5cb54",
+        "#f5edc9",
+        "#fae69c"
+      ],
+      "colors": 45,
+      "alpha": "0/255",
+      "provenance": {
+        "guide": "art/source/n50-g3-guides/inn-guide.png",
+        "guideSha256": "e67d45feb5457231bd5be367360fe36f3ec358b83519b5dfb490288e1de9cde9",
+        "tool": "builtin-imagegen",
+        "freshRasterOnly": true,
+        "conceptPixelsUsed": false
+      },
+      "sourceSize": [
+        1346,
+        1169
+      ],
+      "sourceCrop": [
+        44,
+        70,
+        1188,
+        1109
+      ],
+      "sourceCleanup": {
+        "alphaThreshold": 180,
+        "mainBodyPixels": 899172,
+        "enclosedDarkCavities": 3276,
+        "sourceShadowPixels": 6471,
+        "discardedOtherComponents": true,
+        "lowAlphaMatteRemoved": true
+      },
+      "fit": {
+        "uniform": true,
+        "factor": 0.3605769230769231,
+        "placement": [
+          13,
+          4,
+          413,
+          375
+        ]
+      },
+      "validation": {
+        "command": "npm run art -- --in=art/.scratch/n50-g3/expanded/inn --out=art/.scratch/n50-g3/converted/inn --min-grid=380",
+        "exitCode": 0,
+        "returnedGrid": [
+          440,
+          380
+        ],
+        "fullExpandedPixelsCompared": 668800,
+        "pipelineRGBA": "identical to native candidate",
+        "exactWholeNumberExpansion": true,
+        "stdout": "> game-online@0.0.1 art\n> node tools/pixelate.mjs --in=art/.scratch/n50-g3/expanded/inn --out=art/.scratch/n50-g3/converted/inn --min-grid=380\n\nOK   prop_town_inn.png: 880x760 is an exact x2 pixel grid -> 440x380, unchanged otherwise\n\n1 converted, 0 failed -> art/.scratch/n50-g3/converted/inn"
+      },
+      "canonicalCountByHelper": 0
+    },
+    {
+      "key": "potion_shop",
+      "status": "native-candidate",
+      "nativePath": "art/source/n50-g3-pixels/prop_town_potion_shop.png",
+      "plannedTarget": "art/incoming/prop_town_potion_shop.png",
+      "sha256": "30e7f281019ec802586dbb5c88572c6176b929f91b6173d1e2040de5e050c2af",
+      "grid": [
+        340,
+        360
+      ],
+      "world": [
+        170,
+        180
+      ],
+      "scale": 3,
+      "colorLimit": 48,
+      "pin": 6,
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          170,
+          358
+        ],
+        "frontBaseRow": 358,
+        "doorCentre": [
+          90,
+          292
+        ],
+        "doorBase": [
+          90,
+          338
+        ],
+        "chimneyTop": [
+          82,
+          28
+        ],
+        "lanterns": [
+          [
+            132,
+            252
+          ]
+        ],
+        "windowLights": [
+          [
+            161,
+            165
+          ]
+        ],
+        "gatePassage": null,
+        "blockingFootprint": {
+          "x": 42,
+          "y": 316,
+          "width": 252,
+          "depth": 41,
+          "bottom": 357,
+          "anchor": [
+            170,
+            358
+          ]
+        },
+        "sourceLandmarks": {
+          "doorCentre": [
+            334,
+            979
+          ],
+          "doorBase": [
+            334,
+            1130
+          ],
+          "chimneyTop": [
+            308,
+            113
+          ],
+          "lanterns": [
+            [
+              471,
+              850
+            ]
+          ],
+          "windowLights": [
+            [
+              565,
+              565
+            ]
+          ],
+          "footprint": [
+            175,
+            1060,
+            1000,
+            1190
+          ]
+        },
+        "method": "Manual landmarks visually located on new own raster, transformed into fitted native grid; light/door points verified opaque body pixels",
+        "interaction": [
+          90,
+          358
+        ]
+      },
+      "bodyBounds": [
+        7,
+        17,
+        332,
+        358
+      ],
+      "visibleShadowBounds": [
+        266,
+        307,
+        331,
+        357
+      ],
+      "visibleBlackShadowPixels": 848,
+      "bodyBlackPixels": 0,
+      "frontBase": 358,
+      "palette": [
+        "#000000",
+        "#285766",
+        "#384c32",
+        "#392925",
+        "#427e93",
+        "#452d4e",
+        "#4c4447",
+        "#536733",
+        "#553b29",
+        "#572a29",
+        "#62355f",
+        "#625650",
+        "#69a5bb",
+        "#71853c",
+        "#73656b",
+        "#744325",
+        "#75502f",
+        "#7f417c",
+        "#817166",
+        "#8b7059",
+        "#8fc9d5",
+        "#916334",
+        "#91a451",
+        "#9a519b",
+        "#9c8b7a",
+        "#ad7839",
+        "#adba64",
+        "#b28f6b",
+        "#b36ab2",
+        "#b7a38d",
+        "#b87121",
+        "#bb527c",
+        "#c4934a",
+        "#ca86c4",
+        "#caa47c",
+        "#cbb69f",
+        "#d7aa60",
+        "#dcba92",
+        "#dd7599",
+        "#deccb4",
+        "#e7a52d",
+        "#e8cda8",
+        "#ef9daf",
+        "#f2ddbd",
+        "#f3d4cc",
+        "#f5cb54",
+        "#f5edc9",
+        "#fae69c"
+      ],
+      "colors": 48,
+      "alpha": "0/255",
+      "provenance": {
+        "guide": "art/source/n50-g3-guides/potion_shop-guide.png",
+        "guideSha256": "32fcc23953ab313d2c7cacd581a3ee6e99e85e992e0ee48a64778e16239e5d71",
+        "tool": "builtin-imagegen",
+        "freshRasterOnly": true,
+        "conceptPixelsUsed": false
+      },
+      "sourceSize": [
+        1218,
+        1292
+      ],
+      "sourceCrop": [
+        61,
+        78,
+        1130,
+        1200
+      ],
+      "sourceCleanup": {
+        "alphaThreshold": 180,
+        "mainBodyPixels": 896648,
+        "enclosedDarkCavities": 16638,
+        "sourceShadowPixels": 9077,
+        "discardedOtherComponents": true,
+        "lowAlphaMatteRemoved": true
+      },
+      "fit": {
+        "uniform": true,
+        "factor": 0.30467289719626167,
+        "placement": [
+          7,
+          17,
+          326,
+          342
+        ]
+      },
+      "validation": {
+        "command": "npm run art -- --in=art/.scratch/n50-g3/expanded/potion_shop --out=art/.scratch/n50-g3/converted/potion_shop --min-grid=340",
+        "exitCode": 0,
+        "returnedGrid": [
+          340,
+          360
+        ],
+        "fullExpandedPixelsCompared": 1101600,
+        "pipelineRGBA": "identical to native candidate",
+        "exactWholeNumberExpansion": true,
+        "stdout": "> game-online@0.0.1 art\n> node tools/pixelate.mjs --in=art/.scratch/n50-g3/expanded/potion_shop --out=art/.scratch/n50-g3/converted/potion_shop --min-grid=340\n\nOK   prop_town_potion_shop.png: 1020x1080 is an exact x3 pixel grid -> 340x360, unchanged otherwise\n\n1 converted, 0 failed -> art/.scratch/n50-g3/converted/potion_shop"
+      },
+      "canonicalCountByHelper": 0
+    },
+    {
+      "key": "smithy",
+      "status": "native-candidate",
+      "nativePath": "art/source/n50-g3-pixels/prop_town_smithy.png",
+      "plannedTarget": "art/incoming/prop_town_smithy.png",
+      "sha256": "dc7b58dee27d6be33b1005ec4da822175ab3c91038b02b7ea2b31661c66bcf9f",
+      "grid": [
+        440,
+        360
+      ],
+      "world": [
+        220,
+        180
+      ],
+      "scale": 2,
+      "colorLimit": 48,
+      "pin": 5,
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          220,
+          358
+        ],
+        "frontBaseRow": 358,
+        "doorCentre": [
+          151,
+          302
+        ],
+        "doorBase": [
+          151,
+          349
+        ],
+        "chimneyTop": [
+          104,
+          26
+        ],
+        "lanterns": [
+          [
+            188,
+            266
+          ]
+        ],
+        "windowLights": [
+          [
+            82,
+            266
+          ]
+        ],
+        "gatePassage": null,
+        "blockingFootprint": {
+          "x": 36,
+          "y": 327,
+          "width": 360,
+          "depth": 33,
+          "bottom": 360,
+          "anchor": [
+            220,
+            358
+          ]
+        },
+        "sourceLandmarks": {
+          "doorCentre": [
+            478,
+            895
+          ],
+          "doorBase": [
+            478,
+            1030
+          ],
+          "chimneyTop": [
+            343,
+            102
+          ],
+          "lanterns": [
+            [
+              584,
+              793
+            ]
+          ],
+          "windowLights": [
+            [
+              280,
+              792
+            ]
+          ],
+          "forgeLight": [
+            780,
+            855
+          ],
+          "footprint": [
+            147,
+            967,
+            1180,
+            1060
+          ]
+        },
+        "method": "Manual landmarks visually located on new own raster, transformed into fitted native grid; light/door points verified opaque body pixels",
+        "forgeLight": [
+          256,
+          288
+        ],
+        "interaction": [
+          151,
+          358
+        ]
+      },
+      "bodyBounds": [
+        7,
+        14,
+        418,
+        358
+      ],
+      "visibleShadowBounds": [
+        369,
+        306,
+        432,
+        357
+      ],
+      "visibleBlackShadowPixels": 982,
+      "bodyBlackPixels": 0,
+      "frontBase": 358,
+      "palette": [
+        "#000000",
+        "#384c32",
+        "#392925",
+        "#4c4447",
+        "#536733",
+        "#553b29",
+        "#572a29",
+        "#625650",
+        "#71853c",
+        "#73656b",
+        "#744325",
+        "#75502f",
+        "#7d3328",
+        "#817166",
+        "#8b7059",
+        "#916334",
+        "#91a451",
+        "#9b3f2a",
+        "#9c8b7a",
+        "#ad7839",
+        "#adba64",
+        "#b28f6b",
+        "#b7a38d",
+        "#b87121",
+        "#b94e2d",
+        "#bb527c",
+        "#c4934a",
+        "#caa47c",
+        "#cbb69f",
+        "#cf6032",
+        "#d7aa60",
+        "#dcba92",
+        "#dd7599",
+        "#deccb4",
+        "#df773b",
+        "#e7a52d",
+        "#e8cda8",
+        "#ec9149",
+        "#ef9daf",
+        "#f0ac60",
+        "#f2ddbd",
+        "#f3d4cc",
+        "#f5cb54",
+        "#f5edc9",
+        "#fae69c"
+      ],
+      "colors": 45,
+      "alpha": "0/255",
+      "provenance": {
+        "guide": "art/source/n50-g3-guides/smithy-guide.png",
+        "guideSha256": "780670d0e91e4e33d266dfd966325a1b80ab086135dc87f4a39eb610e53a6aa7",
+        "tool": "builtin-imagegen",
+        "freshRasterOnly": true,
+        "conceptPixelsUsed": false
+      },
+      "sourceSize": [
+        1386,
+        1135
+      ],
+      "sourceCrop": [
+        63,
+        68,
+        1287,
+        1059
+      ],
+      "sourceCleanup": {
+        "alphaThreshold": 180,
+        "mainBodyPixels": 885777,
+        "enclosedDarkCavities": 16504,
+        "sourceShadowPixels": 8151,
+        "discardedOtherComponents": true,
+        "lowAlphaMatteRemoved": true
+      },
+      "fit": {
+        "uniform": true,
+        "factor": 0.34775510204081633,
+        "placement": [
+          7,
+          14,
+          426,
+          345
+        ]
+      },
+      "validation": {
+        "command": "npm run art -- --in=art/.scratch/n50-g3/expanded/smithy --out=art/.scratch/n50-g3/converted/smithy --min-grid=360",
+        "exitCode": 0,
+        "returnedGrid": [
+          440,
+          360
+        ],
+        "fullExpandedPixelsCompared": 633600,
+        "pipelineRGBA": "identical to native candidate",
+        "exactWholeNumberExpansion": true,
+        "stdout": "> game-online@0.0.1 art\n> node tools/pixelate.mjs --in=art/.scratch/n50-g3/expanded/smithy --out=art/.scratch/n50-g3/converted/smithy --min-grid=360\n\nOK   prop_town_smithy.png: 880x720 is an exact x2 pixel grid -> 440x360, unchanged otherwise\n\n1 converted, 0 failed -> art/.scratch/n50-g3/converted/smithy"
+      },
+      "canonicalCountByHelper": 0
+    }
+  ]
+}
