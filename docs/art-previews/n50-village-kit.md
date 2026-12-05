@@ -1,85 +1,100 @@
-# N50 หมู่บ้าน HD — 41/55 PNG
+# N50 หมู่บ้าน HD — ชุดภาพครบ55/55 PNG
 
-First34เผยแพร่และrootตรวจผ่านแล้ว (ล่าสุด4b93bb3). ชุดใหม่G5first7: lamp_post/bench/planter/flower_bed/herb_garden_bed/barrel_group/crate_group รับoriginalbuiltin nativecandidateเดิม ตรวจguide/nativeSHAก่อนขยาย ไม่generateซ้ำ ทุก34canonicalเดิมคงSHAทุกไบต์ ไม่แตะruntime/status/registry
+First48เผยแพร่และrootตรวจผ่านแล้ว (ล่าสุดa2dfca9); final7ส่งrootตรวจ. N48concept/gameview/marketเป็นidentityที่เจ้าของผ่านแล้ว แต่ไม่อ้างว่าเจ้าของอนุมัติN50หรือเชื่อมruntimeแล้ว งานนี้ส่งcanonical+nativekit+metadataให้ผู้ประกอบเมืองใช้จริง ภาพrebuildเมืองเป็นnamespace n50-assembled*ที่อีกทีมรับผิดชอบหลังcanonical55เผยแพร่
 
-## ภาพตรวจ
+ตาราง55Bมี55PNGจริง (คิวใช้คำว่าราว56): houseanchor1+frame12+shops11+riverhomes10+small21 ไม่เติมphantomasset. **แหล่งที่มา54builtin rasterguides+1originalscriptasset**: campfire_3fเป็นoriginalnativeสคริปต์ตามข้อยกเว้นที่rootอนุญาต ไม่มีbuiltinguideและไม่อ้าง55builtin. ทุกguideใหม่ต่อrequestedasset/design ไม่crop/pasteconcept ไม่stock ไม่ลอกIPอื่น; generation/source/guideSHA/finisherSHA/actualpalette/anchorsแยกในJSON
 
-[Kitรวม](n50-village-kit.png) · [nativeatlas1×ทุกชิ้น](n50-native-atlas.png) มีWarriorN47approved92native/46worldข้างบ้านแดงbaselineเดียวกันตามnativeAtlasPackingในJSON · [gateFullHD](n50-gate-passage-gameview.png) world640สูง/×1.6875/HD×0.84375 · [wallH/V](n50-wall-wrap.png) / [H–water–H](n50-wall-water-wrap.png) / [fountain3poses](n50-fountain-overlay-3poses.png) / [GIF](n50-fountain-overlay.gif)
+## ภาพตรวจและสเกล
 
-ภาพยังเป็นkitproof ไม่ใช่rebuildN48ครบซึ่งทำเมื่อจบ55ชิ้น ไม่มีการอ้างintegratedในเกม
+[Nativeatlas1×ครบ55](n50-native-atlas.png) มีWarriorN47approvedตัว92native=46worldข้างบ้านแดงbaselineเดียวกัน ดูnativeAtlasPackingในJSON · [Kitรวม](n50-village-kit.png) · [บ้านแดงคู่Warrior](n50-house-red-scale.png) · [gateFullHD](n50-gate-passage-gameview.png) · [wallH/Vต่อจริง](n50-wall-wrap.png) · [H–riverwall–H](n50-wall-water-wrap.png) · [fountain3poses](n50-fountain-overlay-3poses.png) / [GIF](n50-fountain-overlay.gif) · [fence3×](n50-fence-wrap.png)
 
-## G4first5
+FullHDproof1920×1080ใช้worldheight640: native2276×1280ลงsample.84375bilinear (=world×1.6875); N47body92native=>77.625screenpx. ภาพkitเหล่านี้ไม่แทนภาพN48ที่rebuildครบทั้งเมือง Canonicalshadow#000000ทึบแสดงopacity.2ในpreview แสงซ้ายบน/outline1nativepixelเฉดเข้มlocalไม่ใช้blackบนbody
 
-บ้านblueหลังคาสเลต/ประตูขวา/windowpairต่างจากred, บ้านgreenเล็กกว่าพร้อมlaundrylineในcanvas, สะพานโค้ง4lanterns/2rails, dockพร้อมrowingboat/oars/mooringposts, roofedstonewell+bucket ตรงN48ที่ผ่านแล้ว World/native/scaleใช้prompt55B: blue300×320×3, green260×280×3, bridge360×220×3,dock240×140×3,well120×140×3; caps48/24
+## Geometryและanchorsสำหรับประกอบ
 
-Bridgeและdock **blockingFootprint=null** โดยตั้งใจ ห้ามfilledboxปิดทางเดิน ใช้bridge railCollisions2polylinesและwalkableDeck/entryPoints; dockใช้postCollisionscircles+boatBoundsแยกจากwalkableDeck. Boatcentre/bow/entry/moorings, bucketcentre, laundryendpoints, doors/chimney/lightsเป็นnativepointsจริงตรวจbodyalphaแล้ว รวม28จุดชุดนี้ และfootprintทุกแบบอยู่ในcanvas
+- NativeHD=2×world; canonical×3ทั่วไป/×2เมื่อmaxgrid>400. Sheetsnative×1: fountain384×128=3cells128; campfire192×64=3cells64. Unitsทุกanchorเป็นnativepixels; campfireorigin[32,62]รายcellไม่ใช่sheetcentre96
+- GatesN/Sช่อง208native=104worldโปร่งจริง lower96rows19968pixelsต่อประตู; collisionแยกpiersไม่filledboxปิดทาง. NorthdoorLeafขวา[372,348]ตามpatchปัจจุบัน
+- WallH/VและfenceH/Vต่อRGBAทุกขอบ LR/TBจริง เป็นtileexceptionห้ามเพิ่มpaddingตรงขอบต่อ. H–water4crosspairs×140rowsตรงทุกRGBA; waterrect[40,92,112,48]native=56worldalpha0 ไม่มีblackvoid
+- Fountain groundBasinCenter[200,243]ต้องalignN49mosaiccentre ไม่ใช่originbottomfront[200,298]. Spout[200,79], overlayorigin[136,71]+local[64,8]. FountainFX3emittersนิ่ง/posesต่างจริง เก็บintentionaldroplets20components ไม่มีfloorblackเพราะstaticbaseมีแล้ว
+- Campfire3nativeposesต่าง469/411/483pixels; stoneband59–62นิ่งทุกRGBA, visiblewood43pixelsที่ไม่ถูกเปลวไฟบังนิ่ง. Origin/ฐาน62, fireLight[32,45], smokeTopByFrame[33,12]/[39,10]/[31,8]คือfutureFXemitters ไม่ใช่ควันเทาที่วาดติดมา. black37pixelsต่อcell/111ทั้งsheet; proofn50-campfire-proof.json
+- Bridge/dock blockingFootprint=nullเพื่อไม่ปิดwalkabledeck ใช้railCollisions2polylines/postcircles/boatBoundsแยก; boat/bucket/laundry/door/chimney/windows/lanternsเป็นnativepointsจริง
+- Final7: coop/tables/rug/sign/string/fences. Rugwalkable=trueและblocking=false; lanternstringoverheadgroundOrigin=null/attachmentPoints[8,10],[113,10]/blockingFootprint=null. FenceVbase119เป็นrepeat-edgeexceptionไม่ย้ายfootแถวท้าย. Signboards/papers/bannerไม่มีtext
 
-## Geometry/FXเดิมที่คงไว้
+ทุกbodyไม่มี#000000; pureblackเฉพาะfloor-shadowลงขวาล่าง เก็บในcanvas; alpha0/255/caps48buildings24small. Frontbaseท้าย2rows ยกเว้นairbornewaterFXซึ่งไม่มีgroundbaseและrepeatwalls/fencesใช้tileanchors. Footprintsไม่รวมcanopy/roof/shadow และแยกwalkable/overheadตามบทบาท
 
-Gates2ช่อง208native=104worldโปร่งจริง lower96rows19968pixelsแต่ละประตู. WallH/VและH–water4crosspairs×140rowsRGBAตรงกัน, riverflowrect[40,92,112,48]native=56worldเปิดalpha0ไม่มีblackvoid เหลือpiers20world
+## Checks
 
-FountaingroundBasinCenter[200,243]alignN49mosaiccentreไม่ใช่originbottomfront[200,298]; spout[200,79], overlayorigin[136,71]+local[64,8]. WaterFXtotal384×128scale1 frameInfo3×128,3emittersนิ่ง/3posesต่างจริง ไม่มีgroundblackshadowเพราะstaticbaseมีแล้ว เก็บintentionaldroplets20components. RoleexceptionsของFX/walltilesระบุJSON
+Current55PNG=19,663,376expandedpixels ตรวจทุกRGBAblock/native/pipeline/hash/alpha/caps/bodyBlack0; first48SHAคงทุกไบต์ตามn50-frozen-first48.json. Last7npmrunartผ่านexact×3ทุกภาพ สี24/12/15/18/14/10/11ไม่เกิน24. Water/CampfireCOPY3squarecells; WallVexplicit--min-grid=56ระบุกริด ไม่ใช่ข้อจำกัดMIN_GRID16เดิม. ดูart/source/n50-validation.json. ไม่มีการแก้tools/runtime/status/registry
 
-## Checksและsource
+## ประกอบpreviewและตรวจซ้ำจากcanonical
 
-Current41PNG =18,564,944expandedpixels ตรวจทุกRGBAblock/pipeline/native/alpha0,255/caps/bodyBlack0แล้ว รายงานart/source/n50-validation.json. ชุดใหม่7npm run artผ่านexact×3: lamp52×120, bench120×60, planter64×68, flower120×60, herb120×80, barrel112×88, crate112×88 สี23/10/23/22/24/15/14ไม่เกิน24ทุกไฟล์; shadows#000000เฉพาะfloorขวาล่าง bodyoutline1pxlocalhueไม่ใช้black. Canonical sourcegroundshadowแสดงopacity0.2ในpreview
+รันจากrepo rootโดยมีnpmdependenciesแล้ว คำสั่งเหล่านี้คืนscratchnative/masksจากcanonicalที่ตรวจSHA สร้างpipelineoutputsในscratch และสร้างpreview/manifestfinalbundleเท่านั้น ไม่generateguideหรือเขียนruntime
 
-Sourceart/source/n50-g4-generation.json/candidates.json/finish.mjs/pixels/ มีprovenanceและrawguideใหม่. รับcanonicalด้วย n50-adopt.mjs --group=g4 <approvedkeys>; n50-preview.mjs stagingkitJSON/MD/mainPNGก่อนpublishfinalbundleเท่านั้น และn50-audit.mjsตรวจครบ. WallVexplicit--min-grid56เป็นflagที่ระบุกริด ไม่ใช่ข้อจำกัดMIN_GRID16เดิม
+~~~powershell
+node art/source/n50-restore-preview-native.mjs
+node art/source/n50-check-kit.mjs
+node art/source/n50-preview.mjs
+node art/source/n50-audit.mjs
+~~~
 
-รายชื่อ55จริงตามtable (queueราว56เป็นประมาณการ) และworld/native/scale/capครบn50-plan.json Actualanchors/palette/guideSHA/canonicalSHA/finishingอยู่JSONรายfile
+check-kitเรียกpixelate55fileตามmanifestและแยกWallVflag56; ไม่ใช้globงานอื่น. Restorepreviewคืนเฉพาะvisiblebody/blackmaskจากcanonical ไม่มีการเปลี่ยนcanonical. Sourcefinishingสำหรับแก้ภาพภายหลัง: n50-normalize.mjs(house), n50-finish.mjs(FrameA/B), n50-effects.mjs(fountain3f), n50-g3/g4/g5-finish.mjs(ต้นฉบับsupport), n50-adopt.mjs(รับexactcandidateเฉพาะkey), n50-g4-campfire.mjs+n50-adopt-campfire.mjs(originalscript). ห้ามสั่งregeneratecanonicalที่freezeแล้วโดยไม่มีงานแก้ใหม่
 
-| ไฟล์ | Native ×scale | สี/cap | visibleblackpixels |
-|---|---|---|---|
-| prop_town_house_red.png | 300×320 ×3 | 44/48 | 495 |
-| prop_town_house_blue.png | 300×320 ×3 | 42/48 | 751 |
-| prop_town_house_green.png | 260×280 ×3 | 39/48 | 689 |
-| prop_town_inn.png | 440×380 ×2 | 45/48 | 856 |
-| prop_town_potion_shop.png | 340×360 ×3 | 48/48 | 848 |
-| prop_town_smithy.png | 440×360 ×2 | 45/48 | 982 |
-| prop_town_class_hall.png | 560×460 ×2 | 45/48 | 539 |
-| prop_town_guild_house.png | 400×380 ×3 | 44/48 | 619 |
-| prop_town_bell_tower.png | 240×600 ×2 | 41/48 | 146 |
-| prop_town_gate_north.png | 520×440 ×2 | 37/48 | 354 |
-| prop_town_gate_south.png | 480×400 ×2 | 36/48 | 161 |
-| prop_town_wall_h.png | 128×140 ×3 | 17/24 | 128 |
-| prop_town_wall_v.png | 56×192 ×3 | 17/24 | 768 |
-| prop_town_wall_corner.png | 140×180 ×3 | 37/48 | 49 |
-| prop_town_wall_water.png | 192×140 ×3 | 17/24 | 60 |
-| prop_town_wardrobe_tent.png | 260×220 ×3 | 37/48 | 506 |
-| prop_town_stall_red.png | 200×180 ×3 | 42/48 | 310 |
-| prop_town_stall_blue.png | 200×180 ×3 | 42/48 | 309 |
-| prop_town_stall_green.png | 200×180 ×3 | 42/48 | 331 |
-| prop_town_quest_board.png | 140×160 ×3 | 23/24 | 177 |
-| prop_town_market_board.png | 140×160 ×3 | 23/24 | 382 |
-| prop_town_fountain.png | 400×300 ×3 | 43/48 | 820 |
-| prop_town_fountain_water_3f.png | 384×128 ×1 | 13/24 | 0 |
-| prop_town_bridge.png | 360×220 ×3 | 23/48 | 277 |
-| prop_town_dock.png | 240×140 ×3 | 27/48 | 817 |
-| prop_town_well.png | 120×140 ×3 | 23/24 | 84 |
-| prop_town_windmill.png | 320×480 ×2 | 35/48 | 1117 |
-| prop_town_tree_mushroom.png | 300×380 ×3 | 32/48 | 196 |
-| prop_town_tree_oak.png | 280×340 ×3 | 29/48 | 110 |
-| prop_town_tree_pine.png | 160×280 ×3 | 30/48 | 83 |
-| prop_town_lamp_post.png | 52×120 ×3 | 23/24 | 6 |
-| prop_town_bench.png | 120×60 ×3 | 10/24 | 161 |
-| prop_town_planter.png | 64×68 ×3 | 23/24 | 7 |
-| prop_town_flower_bed.png | 120×60 ×3 | 22/24 | 10 |
-| prop_town_herb_garden_bed.png | 120×80 ×3 | 24/24 | 15 |
-| prop_town_barrel_group.png | 112×88 ×3 | 15/24 | 13 |
-| prop_town_crate_group.png | 112×88 ×3 | 14/24 | 18 |
-| prop_town_camp_tent.png | 240×200 ×3 | 26/48 | 568 |
-| prop_town_camp_stall.png | 200×160 ×3 | 26/48 | 403 |
-| prop_town_campfire_3f.png | 192×64 ×1 | 22/24 | 111 |
-| prop_town_rock_group.png | 120×80 ×3 | 22/24 | 30 |
+## รายการ55ภาพ
 
-## G4last5 และแหล่งที่มาตามจริง
-
-Windmillสี่ใบพัด/ประตู, camp_tentผ้าใบและpennants, camp_stallโครงไม้, rockgroupหินแสงซ้ายบน ใช้nativecandidateเดิมขยายexactตามtable. สถานะG4เผยแพร่34PNG:33builtin rasterguides +1originalscriptasset (campfire_3f). ไม่อ้างeveryassetbuiltin; script art/source/n50-g4-campfire.mjs กับcandidateSHAอยู่finishingJSON
-
-Campfireสามnative64×64มีstone/logsupportนิ่ง ฐานหน้า62ทุกเฟรม; flame/sparksสามposesต่างจริง. fireLight[32,45]คงที่และsmokeTopByFrame[33,12]/[39,10]/[31,8]เป็นจุดให้futureFXemit ไม่ได้วาดควันเทาติดbody. Origin[32,62]รายcell ไม่ใช้sheetcentre96. Floorblack37pixelsต่อframe/111ทั้งsheet แสดงopacity.2 ไม่มีglowลงพื้นนอกsprite. blockingFootprintรายcellไม่ใช้sheetwidth192. หลักฐานcampfireแยกอยู่n50-campfire-proof.json
-
-## G5first7 — พร็อพเล็ก
-
-Current41PNGมี40builtin rasterguides+1originalscriptcampfire ทุก7ภาพใหม่cap24และoutline1nativepixelเฉดวัสดุ แสงซ้ายบน เงาพื้นpureblackลงขวาล่าง แสดงopacity.2ในpreview: lampเสาเหล็ก/โคมทองอำพัน, benchไม้, planterกระถางดอกไม้, flowerbedขอบหิน, herbbedผักสมุนไพร, barrelgroupถังไม้, crategroupลังไม้ ไม่ฝังNPCหรืออักษร. Actualorigin/groundOrigin/frontBaseRow/footprint/lanternอยู่JSON nativegridpixelsและตรวจlandmarkทึบจริง ไม่มีtextหรือพื้นสี่เหลี่ยมติดมา
-
-Source n50-g5-generation.json/candidates.json/finish.mjs/pixels/ ใช้freshguidesที่ทีมสร้างไว้ รับexactcandidateผ่านn50-adopt.mjs --group=g5; หลักฐานsourceSHA/finisherSHAแยกรายfile. ไม่อ้างownerอนุมัติN50หรือintegratedruntime. Baseline34SHAอยู่n50-frozen-first34.json
+| ไฟล์ | world | Native ×scale | สี/cap | visibleblackpixels |
+|---|---|---|---|---|
+| prop_town_house_red.png | 150×160 | 300×320 ×3 | 44/48 | 495 |
+| prop_town_house_blue.png | 150×160 | 300×320 ×3 | 42/48 | 751 |
+| prop_town_house_green.png | 130×140 | 260×280 ×3 | 39/48 | 689 |
+| prop_town_inn.png | 220×190 | 440×380 ×2 | 45/48 | 856 |
+| prop_town_potion_shop.png | 170×180 | 340×360 ×3 | 48/48 | 848 |
+| prop_town_smithy.png | 220×180 | 440×360 ×2 | 45/48 | 982 |
+| prop_town_class_hall.png | 280×230 | 560×460 ×2 | 45/48 | 539 |
+| prop_town_guild_house.png | 200×190 | 400×380 ×3 | 44/48 | 619 |
+| prop_town_bell_tower.png | 120×300 | 240×600 ×2 | 41/48 | 146 |
+| prop_town_gate_north.png | 260×220 | 520×440 ×2 | 37/48 | 354 |
+| prop_town_gate_south.png | 240×200 | 480×400 ×2 | 36/48 | 161 |
+| prop_town_wall_h.png | 64×70 | 128×140 ×3 | 17/24 | 128 |
+| prop_town_wall_v.png | 28×96 | 56×192 ×3 | 17/24 | 768 |
+| prop_town_wall_corner.png | 70×90 | 140×180 ×3 | 37/48 | 49 |
+| prop_town_wall_water.png | 96×70 | 192×140 ×3 | 17/24 | 60 |
+| prop_town_wardrobe_tent.png | 130×110 | 260×220 ×3 | 37/48 | 506 |
+| prop_town_stall_red.png | 100×90 | 200×180 ×3 | 42/48 | 310 |
+| prop_town_stall_blue.png | 100×90 | 200×180 ×3 | 42/48 | 309 |
+| prop_town_stall_green.png | 100×90 | 200×180 ×3 | 42/48 | 331 |
+| prop_town_quest_board.png | 70×80 | 140×160 ×3 | 23/24 | 177 |
+| prop_town_market_board.png | 70×80 | 140×160 ×3 | 23/24 | 382 |
+| prop_town_fountain.png | 200×150 | 400×300 ×3 | 43/48 | 820 |
+| prop_town_fountain_water_3f.png | 64×64 | 384×128 ×1 | 13/24 | 0 |
+| prop_town_bridge.png | 180×110 | 360×220 ×3 | 23/48 | 277 |
+| prop_town_dock.png | 120×70 | 240×140 ×3 | 27/48 | 817 |
+| prop_town_well.png | 60×70 | 120×140 ×3 | 23/24 | 84 |
+| prop_town_windmill.png | 160×240 | 320×480 ×2 | 35/48 | 1117 |
+| prop_town_tree_mushroom.png | 150×190 | 300×380 ×3 | 32/48 | 196 |
+| prop_town_tree_oak.png | 140×170 | 280×340 ×3 | 29/48 | 110 |
+| prop_town_tree_pine.png | 80×140 | 160×280 ×3 | 30/48 | 83 |
+| prop_town_lamp_post.png | 26×60 | 52×120 ×3 | 23/24 | 6 |
+| prop_town_bench.png | 60×30 | 120×60 ×3 | 10/24 | 161 |
+| prop_town_planter.png | 32×34 | 64×68 ×3 | 23/24 | 7 |
+| prop_town_flower_bed.png | 60×30 | 120×60 ×3 | 22/24 | 10 |
+| prop_town_herb_garden_bed.png | 60×40 | 120×80 ×3 | 24/24 | 15 |
+| prop_town_barrel_group.png | 56×44 | 112×88 ×3 | 15/24 | 13 |
+| prop_town_crate_group.png | 56×44 | 112×88 ×3 | 14/24 | 18 |
+| prop_town_sacks.png | 44×30 | 88×60 ×3 | 18/24 | 15 |
+| prop_town_hay_bale.png | 48×36 | 96×72 ×3 | 12/24 | 16 |
+| prop_town_hand_cart.png | 60×48 | 120×96 ×3 | 17/24 | 301 |
+| prop_town_training_dummy.png | 30×56 | 60×112 ×3 | 14/24 | 13 |
+| prop_town_weapon_rack.png | 60×54 | 120×108 ×3 | 22/24 | 20 |
+| prop_town_anvil.png | 40×30 | 80×60 ×3 | 21/24 | 18 |
+| prop_town_vegetable_patch.png | 60×48 | 120×96 ×3 | 23/24 | 21 |
+| prop_town_chicken_coop.png | 60×60 | 120×120 ×3 | 24/24 | 87 |
+| prop_town_inn_table_set.png | 60×48 | 120×96 ×3 | 12/24 | 130 |
+| prop_town_market_rug.png | 60×40 | 120×80 ×3 | 15/24 | 158 |
+| prop_town_signpost.png | 34×56 | 68×112 ×3 | 18/24 | 8 |
+| prop_town_lantern_string.png | 60×22 | 120×44 ×3 | 14/24 | 39 |
+| prop_town_fence_h.png | 60×32 | 120×64 ×3 | 10/24 | 28 |
+| prop_town_fence_v.png | 26×60 | 52×120 ×3 | 11/24 | 460 |
+| prop_town_camp_tent.png | 120×100 | 240×200 ×3 | 26/48 | 568 |
+| prop_town_camp_stall.png | 100×80 | 200×160 ×3 | 26/48 | 403 |
+| prop_town_campfire_3f.png | 32×32 | 192×64 ×1 | 22/24 | 111 |
+| prop_town_rock_group.png | 60×40 | 120×80 ×3 | 22/24 | 30 |
