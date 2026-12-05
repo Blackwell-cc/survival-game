@@ -8,18 +8,24 @@ import type { SoundId } from './sfx';
  * How game things look on screen. Kept out of src/data so the rules stay drawing-free.
  */
 export interface HeroLook {
-  idle: SheetKey;
-  run: SheetKey;
+  /** Texture and animation keys (the same key for both), made by registerHeroLook (src/render/heroTextures.ts). */
+  idle: string;
+  run: string;
   /** Plays once when the hero uses a skill (Codex N6). */
-  attack: SheetKey;
+  attack: string;
   /** Shown for a moment when the hero is hit (Codex N6). */
-  hurt: SheetKey;
+  hurt: string;
   tint: number | null;
+  /** Drawn at this scale: 1 for 64 px frames, 0.5 for the sharper 128 px frames (docs/01 "ภาพคมขึ้น 2 เท่า"). */
+  scale: number;
+  /** Origin Y that stands the lowest foot pixel on the sprite's position. */
+  originY: number;
 }
 
-export const CLASS_LOOK: Record<ClassId, HeroLook> = {
-  warrior: { idle: 'heroWarriorIdle', run: 'heroWarriorRun', attack: 'heroWarriorAttack', hurt: 'heroWarriorHurt', tint: null },
-  mage: { idle: 'heroMageIdle', run: 'heroMageRun', attack: 'heroMageAttack', hurt: 'heroMageHurt', tint: null },
+/** A class's own sheets as the Boot scene loads them: what every character look of the class is drawn from. */
+export const CLASS_LOOK: Record<ClassId, Record<'idle' | 'run' | 'attack' | 'hurt', SheetKey>> = {
+  warrior: { idle: 'heroWarriorIdle', run: 'heroWarriorRun', attack: 'heroWarriorAttack', hurt: 'heroWarriorHurt' },
+  mage: { idle: 'heroMageIdle', run: 'heroMageRun', attack: 'heroMageAttack', hurt: 'heroMageHurt' },
 };
 
 /**

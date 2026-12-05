@@ -2,13 +2,12 @@ import { signOut } from '../account';
 import type { Character, LootReport } from '../characters';
 import { characterById, charLevel } from '../characters';
 import { CLASSES } from '../data/classes';
-import { HERO_RIG } from '../data/heroAnchors';
 import { GATE_X, HUB_H, HUB_GROUND, HUB_LAYOUT, HUB_SPOTS, HUB_W, TOWN, type HubSpotId } from '../data/hub';
 import type { ZoneStage } from '../data/zones';
 import { skillDescKey, skillNameKey, type SkillId } from '../data/skills';
 import { onLangChange, t } from '../i18n';
 import { skillIconUrl } from '../render/assets';
-import { heroSheets } from '../render/heroTextures';
+import { heroRig, heroSheets } from '../render/heroTextures';
 import { gearStats } from '../sim/bag';
 import { charLevelFromExp } from '../sim/charLevel';
 import { wornGearLook } from '../sim/gearLook';
@@ -19,7 +18,7 @@ import { fmtCount, pixelIcon } from './gearUi';
 import { ICON } from './icons';
 import { hasTalk, talkDialog } from './talkDialog';
 import { artIcon, kitArt } from './kit';
-import { heroBust } from './preview';
+import { heroBust, heroResolution } from './preview';
 import { settingsDialog, type SettingsTab } from './settingsDialog';
 import { WorldMapUi, type WorldMapFocus } from './worldMap';
 import './hub.css';
@@ -730,18 +729,22 @@ export class HubUi {
   }
 }
 
-/** The hero's head in a 30×30 square, cut from the dressed idle sheet (the same cache the scene draws). */
+/**
+ * The hero's head in a 30×30 game-pixel square, cut from the dressed idle sheet (the same cache the scene draws).
+ * On the HD sheets the canvas keeps every sheet pixel (60×60); CSS sets the shown size.
+ */
 function faceCanvas(c: Character): HTMLCanvasElement {
-  const SIZE = 30;
-  const canvas = h('canvas', { class: 'pixel', width: SIZE, height: SIZE });
+  const sheet = heroSheets(c.classId, c.look, wornGearLook(c.bag)).idle;
+  const r = heroResolution(c.classId);
+  const size = 30 * r;
+  const canvas = h('canvas', { class: 'pixel', width: size, height: size });
   const ctx = canvas.getContext('2d');
   if (!ctx) return canvas;
   ctx.imageSmoothingEnabled = false;
-  const sheet = heroSheets(c.classId, c.look, wornGearLook(c.bag)).idle;
-  const rig = HERO_RIG[c.classId];
-  const sx = Math.round(rig.brim[0] - SIZE / 2);
-  const sy = Math.max(0, rig.neckY + 5 - SIZE);
-  ctx.drawImage(sheet, sx, sy, SIZE, SIZE, 0, 0, SIZE, SIZE);
+  const rig = heroRig(c.classId);
+  const sx = Math.round(rig.brim[0] - size / 2);
+  const sy = Math.max(0, rig.neckY + 5 * r - size);
+  ctx.drawImage(sheet, sx, sy, size, size, 0, 0, size, size);
   return canvas;
 }
 

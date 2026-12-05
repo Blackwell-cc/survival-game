@@ -8,7 +8,7 @@ import { MAX_SKILL_LEVEL, SKILLS, skillNameKey, type SkillId, type SkillKind } f
 import { stageById, stageTitleKey } from '../data/stages';
 import { nextZoneStage, zoneStageById, type ZoneStage } from '../data/zones';
 import { t } from '../i18n';
-import { DECOR_LOOK, PROP_ORIGIN_Y, SHEET_ORIGIN_Y, WINDMILL_HUB, itemTexture, type SpriteKey } from '../render/assets';
+import { DECOR_LOOK, PROP_ORIGIN_Y, WINDMILL_HUB, itemTexture, type SpriteKey } from '../render/assets';
 import { playBossIntro } from '../render/bossIntro';
 import { alphaPose as alphaPoseOf } from '../sim/alpha';
 import { RunTips } from '../render/tips';
@@ -18,7 +18,9 @@ import { RedZoneFx } from '../render/redZoneFx';
 import { ForestAmbience, drawForestGroundFx, drawForestTopFx } from '../render/forestFx';
 import { RunHud, type CharGain, type ResultExtra } from '../render/hud';
 import { kitScale } from '../render/uikit';
-import { CLASS_LOOK, ELITE_TINT, MONSTER_LOOK, SKILL_SOUND, type HeroLook } from '../render/looks';
+import { ELITE_TINT, MONSTER_LOOK, SKILL_SOUND, type HeroLook } from '../render/looks';
+import { fitHeroSprite, registerHeroLook } from '../render/heroTextures';
+import { DEFAULT_APPEARANCE } from '../data/appearance';
 import { duckMusic, playMusic, stopMusic } from '../render/music';
 import { ObjectiveFx } from '../render/objectiveFx';
 import * as sfx from '../render/sfx';
@@ -128,7 +130,7 @@ export class RunScene extends Phaser.Scene {
   private zoneStage: ZoneStage | null = null;
   /** Draws the wagon, farm or raid camp of a themed stage (null on plain stages). */
   private objectiveFx: ObjectiveFx | null = null;
-  private heroLook: HeroLook = CLASS_LOOK.warrior;
+  private heroLook!: HeroLook;
   private enemySprites: Phaser.GameObjects.Image[] = [];
   /** The tint each enemy sprite wears now (0 none, 1 hit flash, 2 slowed, 3 elite, 4 enraged boss), so it is only set when it changes. */
   private enemyTint: number[] = [];
@@ -265,13 +267,13 @@ export class RunScene extends Phaser.Scene {
     this.topFx = this.inWorld(this.add.graphics()).setDepth(DEPTH.topFx);
     this.bars = this.inWorld(this.add.graphics()).setDepth(DEPTH.bars);
     this.heroShadow = this.inWorld(this.add.image(0, 0, TEX.shadow)).setDepth(DEPTH.shadow).setScale(34 / 24, 1.2);
-    // The character's own sprites from character creation (src/render/heroTextures.ts), else the class art.
-    this.heroLook = data.look ?? CLASS_LOOK[this.runData.classId];
+    // The character's own sprites from character creation (src/render/heroTextures.ts), else the class's own look.
+    // HD sheets are drawn at half size (fitHeroSprite): same size in the world, sharper on screen.
+    this.heroLook = data.look ?? registerHeroLook(this, this.runData.classId, DEFAULT_APPEARANCE);
     const look = this.heroLook;
-    this.hero = this.inWorld(this.add.sprite(0, 0, look.idle, 0)).setOrigin(0.5, SHEET_ORIGIN_Y);
+    this.hero = fitHeroSprite(this.inWorld(this.add.sprite(0, 0, look.idle, 0)), look);
     this.hero.play(look.idle);
-    this.heroGhost = this.inWorld(this.add.sprite(0, 0, look.idle, 0))
-      .setOrigin(0.5, SHEET_ORIGIN_Y)
+    this.heroGhost = fitHeroSprite(this.inWorld(this.add.sprite(0, 0, look.idle, 0)), look)
       .setDepth(DEPTH.topFx - 1)
       .setVisible(false);
     this.vfx = new Vfx(this, this.world, this.hero, (object) => this.inWorld(object));

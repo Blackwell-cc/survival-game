@@ -403,10 +403,12 @@ for (const item of Object.values(GEAR)) {
 /**
  * What a hero shows. null = nothing worn there (or a piece with no look yet), which shows the class's own look:
  * CLASS_GEAR_LOOK below. The run, the village and the previews all draw from this.
+ * offhand 'none': an empty left hand next to a worn weapon (a two-hander, or just no shield), so the class's
+ * own shield doesn't show either.
  */
 export interface GearLook {
   weapon: WeaponLookId | null;
-  offhand: OffhandLookId | null;
+  offhand: OffhandLookId | 'none' | null;
   hat: HatLookId | null;
   body: OutfitLookId | null;
   legs: OutfitLookId | null;
@@ -436,7 +438,7 @@ export function cleanGearLook(value: unknown): GearLook {
   const v = (typeof value === 'object' && value !== null ? value : {}) as Record<string, unknown>;
   return {
     weapon: pick<WeaponLookId>(WEAPON_LOOKS, v.weapon),
-    offhand: pick<OffhandLookId>(OFFHAND_LOOKS, v.offhand),
+    offhand: v.offhand === 'none' ? 'none' : pick<OffhandLookId>(OFFHAND_LOOKS, v.offhand),
     hat: pick<HatLookId>(HAT_LOOKS, v.hat),
     body: pick<OutfitLookId>(OUTFIT_LOOKS, v.body),
     legs: pick<OutfitLookId>(OUTFIT_LOOKS, v.legs),

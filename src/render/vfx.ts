@@ -418,6 +418,7 @@ export class Vfx {
     sprite
       .setTexture(hero.texture.key, hero.frame.name)
       .setOrigin(hero.originX, hero.originY)
+      .setScale(hero.scaleX, hero.scaleY)
       .setPosition(x, y)
       .setFlipX(hero.flipX)
       .setDepth(hero.depth - 1)
