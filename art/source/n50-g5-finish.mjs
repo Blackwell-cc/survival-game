@@ -23,6 +23,10 @@ const PAL={
   barrel_group:['#392925','#553b29','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#b28f6b','#caa47c','#dcba92','#4c4447','#625650','#8b7059','#b7a38d','#b87121','#e7a52d'],
   crate_group:['#392925','#553b29','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#b28f6b','#caa47c','#dcba92','#4f4a47','#817166','#b7a38d'],
   sacks:['#392925','#553b29','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#8b7059','#b28f6b','#caa47c','#dcba92','#e8cda8','#f2ddbd','#b87121','#e7a52d','#f5cb54','#fae69c'],
+  hay_bale:['#392925','#553b29','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#b87121','#e7a52d','#f5cb54','#fae69c','#f5edc9','#dcba92'],
+  hand_cart:['#392925','#553b29','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#b28f6b','#caa47c','#dcba92','#e8cda8','#4c4447','#625650','#817166','#b7a38d','#b87121','#e7a52d'],
+  training_dummy:['#392925','#553b29','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#b28f6b','#caa47c','#dcba92','#e8cda8','#f2ddbd','#b87121','#e7a52d','#f5cb54','#fae69c','#f5edc9'],
+  weapon_rack:['#392925','#553b29','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#4c4447','#625650','#817166','#9c8b7a','#b7a38d','#cbb69f','#ead9be','#b87121','#e7a52d','#f5cb54','#dcba92','#e8cda8','#f2ddbd'],
 };
 const CONFIG={
   lamp_post:{foot:[17,110,19,9],lanterns:[[12,39]],floorRule:'source mauve-grey cast shadow below lower85% removed by local material rule',visual:'Complete slender lamp, brass/glass and stone foot; native silhouette and warm upper-left materials inspected.'},
@@ -33,6 +37,10 @@ const CONFIG={
   barrel_group:{foot:[10,72,92,15],floorStart:.7,floorRule:'mauve-grey external guide floor shadow removed below lower70%',visual:'Exactly three fresh wooden barrels, one large rear, one smaller upright and one lying at front; metal hoops and rivets.'},
   crate_group:{foot:[10,71,92,16],floorStart:.65,floorRule:'mauve-grey external guide floor shadow removed below lower65%',visual:'Three plank supply crates with diagonal braces and small metal corner/rivet details. No labels or symbols.'},
   sacks:{foot:[9,45,70,14],floorStart:.65,floorRule:'mauve-grey external guide floor shadow removed below lower65%',visual:'Three woven supply sacks, two tied with rope and one open grain sack. No readable marks; fine source weave filtered to native clusters.'},
+  hay_bale:{foot:[8,55,80,16],floorStart:.65,floorRule:'mauve-grey external guide floor shadow removed below lower65%',visual:'One rectangular golden dry hay bale with exactly two brown rope bindings, visible straw tufts retained as clean native clusters.'},
+  hand_cart:{foot:[8,74,104,21],floorStart:.55,floorRule:'desaturated external guide floor shadow removed below lower55%; warm iron/wood silhouette retained',visual:'Empty wooden handcart with two spoked wheels and two long handles. Handles form the low front contact; floor footprint includes wheel and resting handles, excludes raised cart box.'},
+  training_dummy:{foot:[9,97,42,14],floorStart:.85,floorRule:'mauve-grey external guide floor shadow removed below lower85%',visual:'Simple timber crossbar/post training dummy wrapped in straw and plain burlap, no face or marks. Blocking box contains only wooden stand, excludes horizontal arms.'},
+  weapon_rack:{foot:[8,90,104,17],floorStart:.75,floorRule:'mauve-grey external guide floor shadow removed below lower75%; warm steel blades retained',visual:'Timber training rack with exactly two swords, a wooden staff and round wooden shield. No writing; sharp steel highlights and brass fittings retained.'},
 };
 
 function components(mask,w,h){
