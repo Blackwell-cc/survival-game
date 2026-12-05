@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-06 (Asia/Bangkok) · 749 ไฟล์ใน 55 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-06 (Asia/Bangkok) · 759 ไฟล์ใน 56 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -63,6 +63,7 @@
 | HERO5 ตัวละครหลักทั้ง5 HERO5 native192 — เดินก้าวสั้นv2ตามที่เจ้าของผ่าน +ยืนนิ่ง ครบ35PNG | 35 | 1 | 35 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/hero5-walk-v2-party.png) · [GIF](art-previews/hero5-walk-v2-party.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N54-LEGEND ชุดตำนาน Warrior/Mage ที่เจ้าของเลือก — ส่งแล้ว20/20ไฟล์ | 20 | 2 | 20 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-legend-hero-effects.png) · [GIF](art-previews/n54-legend-hero-effects.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N55 ไอคอนพาสซีฟใหม่ 3 อัน (เกราะแกร่ง สายตาคม ใฝ่รู้) — แปลงแล้ว ยังไม่ใส่ในเกม | 3 | 1 | 3 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n55-passive-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N54-MINIONS มอนสเตอร์รังมังกร4ตัวตามภาพที่เจ้าของเลือก — 10/20ไฟล์ | 10 | 2 | 10 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-selected-monsters-identity.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -74,7 +75,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 749 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 759 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -1214,6 +1215,23 @@
 | [icon_passive_guard.png](../art/incoming/icon_passive_guard.png) | 32×32 | `630c0dc6577f` | พร้อมให้ Claude นำเข้า |
 | [icon_passive_focus.png](../art/incoming/icon_passive_focus.png) | 32×32 | `669520711227` | พร้อมให้ Claude นำเข้า |
 | [icon_passive_wisdom.png](../art/incoming/icon_passive_wisdom.png) | 32×32 | `60a3293f2d8d` | พร้อมให้ Claude นำเข้า |
+
+### N54-MINIONS — มอนสเตอร์รังมังกร4ตัวตามภาพที่เจ้าของเลือก — 10/20ไฟล์
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/n54-minions-handoff.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [mon_lair_axe_idle_2f.png](../art/incoming/mon_lair_axe_idle_2f.png) | 512×256 | `c0d28b0c4ab8` | พร้อมให้ Claude นำเข้า |
+| [mon_lair_axe_move_4f.png](../art/incoming/mon_lair_axe_move_4f.png) | 1024×256 | `264ffdfe2595` | พร้อมให้ Claude นำเข้า |
+| [mon_lair_axe_attack_4f.png](../art/incoming/mon_lair_axe_attack_4f.png) | 1024×256 | `0b08eea609c4` | พร้อมให้ Claude นำเข้า |
+| [mon_lair_brute_idle_2f.png](../art/incoming/mon_lair_brute_idle_2f.png) | 512×256 | `4a35e6617e63` | พร้อมให้ Claude นำเข้า |
+| [mon_lair_brute_move_4f.png](../art/incoming/mon_lair_brute_move_4f.png) | 1024×256 | `2ba896875399` | พร้อมให้ Claude นำเข้า |
+| [mon_lair_brute_attack_4f.png](../art/incoming/mon_lair_brute_attack_4f.png) | 1024×256 | `8904fb1d68f8` | พร้อมให้ Claude นำเข้า |
+| [fx_lair_axe_plume_4f.png](../art/incoming/fx_lair_axe_plume_4f.png) | 384×96 | `d979880a2811` | พร้อมให้ Claude นำเข้า |
+| [fx_lair_axe_strike_4f.png](../art/incoming/fx_lair_axe_strike_4f.png) | 512×128 | `70f9bb68fe15` | พร้อมให้ Claude นำเข้า |
+| [fx_lair_brute_torch_4f.png](../art/incoming/fx_lair_brute_torch_4f.png) | 256×64 | `3db5c8dcf89e` | พร้อมให้ Claude นำเข้า |
+| [fx_lair_brute_punch_4f.png](../art/incoming/fx_lair_brute_punch_4f.png) | 512×128 | `b7703ce16cf2` | พร้อมให้ Claude นำเข้า |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 

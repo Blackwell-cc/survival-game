@@ -1,0 +1,69 @@
+{
+  "task": "N54-M2 caster source motion Head review",
+  "sourceCommit": "1f4e608091e8934d558e238f7bee26f729bc6b88",
+  "sourceVisualPass": true,
+  "HeadOpened": [
+    "all8native2x frames",
+    "all8anchors",
+    "actualGIF4afterindependentdecode"
+  ],
+  "assets": [
+    {
+      "file": "art/source/n54/selected-monsters/caster/checkpoint/caster_move_4f.png",
+      "sha256": "f5a228ec3d9b49acebf1043462ac512014ab2df1041981f08e372e846310742a",
+      "cell": 128,
+      "colors": 64,
+      "COPY": true,
+      "PNGAndRGBAExact": true
+    },
+    {
+      "file": "art/source/n54/selected-monsters/caster/checkpoint/caster_attack_4f.png",
+      "sha256": "be7f9aada5a2d0b8db40071a3fce9b4b0ca16ece7d4f7141e5c779f90a7ce455",
+      "cell": 192,
+      "colors": 64,
+      "COPY": true,
+      "PNGAndRGBAExact": true
+    }
+  ],
+  "nativeRGBACompared": 212992,
+  "GIF": {
+    "file": "docs/art-previews/n54-selected-monsters-m2-caster-motion.gif",
+    "sha256": "2f667c3b22145dfd191d21501322e3d5731b395a3998418717f7eb411ec146ca",
+    "actualFrames": [
+      {
+        "index": 0,
+        "durationMs": 140,
+        "rgbaSha256": "8e0452bf27d22e4e86cd69d4d89becf0880a61e7ad0197d878e7c00f0537cd3c",
+        "maxInputRGBARoundoff": 1
+      },
+      {
+        "index": 1,
+        "durationMs": 140,
+        "rgbaSha256": "cb159eccfe1a6f94eeafe303e1b8fa3213acb7c2f3802a73d6864714d3277f4b",
+        "maxInputRGBARoundoff": 1
+      },
+      {
+        "index": 2,
+        "durationMs": 140,
+        "rgbaSha256": "ce3c9059452c72c93eac76c3767e29617f4402cadf4f9fd7d9a6fbfcf915ea4d",
+        "maxInputRGBARoundoff": 1
+      },
+      {
+        "index": 3,
+        "durationMs": 140,
+        "rgbaSha256": "7897defe2a22493b983a91049002fbf137ad677d8bf589661630fc8a246257a4",
+        "maxInputRGBARoundoff": 1
+      }
+    ]
+  },
+  "notes": [
+    "MoveA shows image-right boot; correctedB image-left boot supports body and is distinct from passing. Hood/torso stay quiet with natural robe/weight changes.",
+    "Attack gathers, opens palm, extends release2 and recovers; staff and freehand remain anatomically continuous, U-brazier unchanged, no external flame baked.",
+    "Brazier aperture and world ground may intentionally be transparent. Opaque hand/grip/visibleboot anchors checked separately.",
+    "Pipeline2/2COPY tested against these SOURCE CANDIDATE names and128/192cells, not a claim final canonical incoming registered."
+  ],
+  "motionPass": true,
+  "runtimeTimingPending": true,
+  "canonical": false,
+  "runtimeIntegrated": false
+}

@@ -1,0 +1,3220 @@
+{
+  "task": "N54-MINIONS",
+  "schemaVersion": 1,
+  "ownerSelection": "The four lower-row monsters in owner-selected-stage-monsters.png; old8guardian/drake options rejected. DragonA/arenaA already selected.",
+  "expectedCanonical": 20,
+  "availableCanonical": 10,
+  "missingCanonical": [
+    "mon_lair_caster_idle_2f.png",
+    "mon_lair_caster_move_4f.png",
+    "mon_lair_caster_attack_4f.png",
+    "mon_lair_mounted_idle_2f.png",
+    "mon_lair_mounted_move_4f.png",
+    "mon_lair_mounted_attack_4f.png",
+    "fx_lair_caster_brazier_flame_4f.png",
+    "fx_lair_caster_palm_flame_4f.png",
+    "fx_lair_caster_projectile_4f.png",
+    "fx_lair_mounted_hoof_wake_4f.png"
+  ],
+  "complete": false,
+  "artReady": false,
+  "activationReady": false,
+  "CodeAdapterAcknowledged": false,
+  "runtimeIntegrated": false,
+  "display": {
+    "cell": 256,
+    "groundOrigin": [
+      128,
+      224
+    ],
+    "origin": [
+      0.5,
+      0.875
+    ],
+    "drawScale": 0.5,
+    "bodyReferences": {
+      "axe": 104,
+      "caster": 104,
+      "mountedExcludingBanner": 160,
+      "brute": 160
+    }
+  },
+  "characters": {
+    "axe": {
+      "bodyReferenceNative": 104,
+      "bodyWorld": 52,
+      "cell": 256,
+      "groundOrigin": [
+        128,
+        224
+      ],
+      "drawScale": 0.5,
+      "paletteRGB": [
+        [
+          248,
+          215,
+          172
+        ],
+        [
+          239,
+          191,
+          152
+        ],
+        [
+          238,
+          173,
+          136
+        ],
+        [
+          214,
+          171,
+          149
+        ],
+        [
+          221,
+          149,
+          155
+        ],
+        [
+          222,
+          148,
+          104
+        ],
+        [
+          203,
+          143,
+          135
+        ],
+        [
+          181,
+          142,
+          131
+        ],
+        [
+          200,
+          118,
+          165
+        ],
+        [
+          198,
+          120,
+          99
+        ],
+        [
+          182,
+          118,
+          127
+        ],
+        [
+          181,
+          104,
+          121
+        ],
+        [
+          170,
+          113,
+          117
+        ],
+        [
+          169,
+          99,
+          117
+        ],
+        [
+          147,
+          111,
+          106
+        ],
+        [
+          147,
+          97,
+          105
+        ],
+        [
+          191,
+          71,
+          144
+        ],
+        [
+          163,
+          76,
+          122
+        ],
+        [
+          152,
+          87,
+          106
+        ],
+        [
+          151,
+          66,
+          111
+        ],
+        [
+          137,
+          80,
+          121
+        ],
+        [
+          137,
+          81,
+          70
+        ],
+        [
+          132,
+          70,
+          94
+        ],
+        [
+          133,
+          56,
+          104
+        ],
+        [
+          119,
+          71,
+          87
+        ],
+        [
+          101,
+          72,
+          75
+        ],
+        [
+          113,
+          60,
+          85
+        ],
+        [
+          95,
+          59,
+          72
+        ],
+        [
+          103,
+          51,
+          98
+        ],
+        [
+          102,
+          51,
+          59
+        ],
+        [
+          90,
+          50,
+          72
+        ],
+        [
+          76,
+          49,
+          58
+        ],
+        [
+          186,
+          35,
+          113
+        ],
+        [
+          151,
+          32,
+          101
+        ],
+        [
+          121,
+          38,
+          90
+        ],
+        [
+          119,
+          23,
+          80
+        ],
+        [
+          85,
+          41,
+          82
+        ],
+        [
+          84,
+          41,
+          51
+        ],
+        [
+          88,
+          30,
+          67
+        ],
+        [
+          89,
+          17,
+          62
+        ],
+        [
+          69,
+          38,
+          69
+        ],
+        [
+          63,
+          32,
+          65
+        ],
+        [
+          65,
+          38,
+          40
+        ],
+        [
+          60,
+          31,
+          41
+        ],
+        [
+          58,
+          27,
+          59
+        ],
+        [
+          58,
+          27,
+          38
+        ],
+        [
+          59,
+          20,
+          46
+        ],
+        [
+          60,
+          11,
+          43
+        ],
+        [
+          44,
+          27,
+          37
+        ],
+        [
+          42,
+          22,
+          38
+        ],
+        [
+          40,
+          20,
+          36
+        ],
+        [
+          41,
+          18,
+          36
+        ],
+        [
+          31,
+          17,
+          27
+        ],
+        [
+          35,
+          13,
+          36
+        ],
+        [
+          33,
+          13,
+          23
+        ],
+        [
+          25,
+          12,
+          23
+        ],
+        [
+          19,
+          11,
+          17
+        ],
+        [
+          30,
+          7,
+          24
+        ],
+        [
+          18,
+          6,
+          17
+        ],
+        [
+          12,
+          7,
+          12
+        ],
+        [
+          13,
+          7,
+          7
+        ],
+        [
+          13,
+          3,
+          13
+        ],
+        [
+          8,
+          4,
+          9
+        ],
+        [
+          3,
+          0,
+          4
+        ]
+      ],
+      "states": {
+        "idle": {
+          "file": "art/incoming/mon_lair_axe_idle_2f.png",
+          "sha256": "c0d28b0c4ab8e0d99997a32fbeffd874189ed65fe8db45a75730b4f2a095aafc",
+          "cell": 256,
+          "frameCount": 2,
+          "frames": [
+            {
+              "index": 0,
+              "phase": "held-neutral",
+              "anchors": {
+                "head": [
+                  140,
+                  153
+                ],
+                "grip": [
+                  177,
+                  169
+                ],
+                "emitter": [
+                  186,
+                  88
+                ],
+                "claw": [
+                  64,
+                  222
+                ],
+                "plumeCrest": [
+                  125,
+                  120
+                ]
+              },
+              "anchorAlpha": {
+                "head": 255,
+                "grip": 255,
+                "emitter": 255,
+                "claw": 255,
+                "plumeCrest": 255
+              },
+              "groundOrigin": [
+                128,
+                224
+              ],
+              "visibleNativeBounds": [
+                51,
+                82,
+                200,
+                224
+              ],
+              "releasePoseArtOnly": false,
+              "sourceFile": "art/source/n54/selected-monsters/axe/body-neutral.guide.png",
+              "sourceSHA256": "47716ea1b026d189a57b1c046ba38cd74b506de2970f061aa6bfa643f7e6ae73",
+              "weaponAngleDegrees0UpCW": 6.34,
+              "rgbaSHA256": "db07288247d3028cc5116242a6fa776dfe1d45329f43f419e30ca23395c9f21f"
+            },
+            {
+              "index": 1,
+              "phase": "held-neutral",
+              "anchors": {
+                "head": [
+                  140,
+                  153
+                ],
+                "grip": [
+                  177,
+                  169
+                ],
+                "emitter": [
+                  186,
+                  88
+                ],
+                "claw": [
+                  64,
+                  222
+                ],
+                "plumeCrest": [
+                  125,
+                  120
+                ]
+              },
+              "anchorAlpha": {
+                "head": 255,
+                "grip": 255,
+                "emitter": 255,
+                "claw": 255,
+                "plumeCrest": 255
+              },
+              "groundOrigin": [
+                128,
+                224
+              ],
+              "visibleNativeBounds": [
+                51,
+                82,
+                200,
+                224
+              ],
+              "releasePoseArtOnly": false,
+              "sourceFile": "art/source/n54/selected-monsters/axe/body-neutral.guide.png",
+              "sourceSHA256": "47716ea1b026d189a57b1c046ba38cd74b506de2970f061aa6bfa643f7e6ae73",
+              "weaponAngleDegrees0UpCW": 6.34,
+              "rgbaSHA256": "db07288247d3028cc5116242a6fa776dfe1d45329f43f419e30ca23395c9f21f"
+            }
+          ],
+          "loop": true,
+          "heldNeutral": true,
+          "inspectionFrameMs": 1000,
+          "runtimeTimingConfirmed": false,
+          "releasePoseArtOnly": null
+        },
+        "move": {
+          "file": "art/incoming/mon_lair_axe_move_4f.png",
+          "sha256": "264ffdfe2595d1673802ce5f9ede88ad40ec5560000674b1aedbf158d7974577",
+          "cell": 256,
+          "frameCount": 4,
+          "frames": [
+            {
+              "index": 0,
+              "phase": "near-contact",
+              "anchors": {
+                "head": [
+                  152.5,
+                  155.65
+                ],
+                "grip": [
+                  184.025,
+                  168.325
+                ],
+                "emitter": [
+                  193.45000000000002,
+                  93.575
+                ],
+                "claw": [
+                  63.775,
+                  205.375
+                ],
+                "plumeCrest": [
+                  124.22500000000001,
+                  121.85
+                ]
+              },
+              "anchorAlpha": {
+                "head": 255,
+                "grip": 255,
+                "emitter": 255,
+                "claw": 255,
+                "plumeCrest": 255
+              },
+              "groundOrigin": [
+                128,
+                224
+              ],
+              "visibleNativeBounds": [
+                56,
+                80,
+                206,
+                224
+              ],
+              "releasePoseArtOnly": false,
+              "sourceFile": "art/source/n54/selected-monsters/axe/move-frame-0.guide.png",
+              "sourceSHA256": "aa7c36784a9c7aacf1ce22a65f74eb872434e509d8f68d96aa859a2a21748ab1",
+              "weaponAngleDegrees0UpCW": 7.186,
+              "rgbaSHA256": "e617a895e0184f0ff1c6153b7da4b82ada872696ddb96cd16ed94d2658acd172"
+            },
+            {
+              "index": 1,
+              "phase": "far-passing",
+              "anchors": {
+                "head": [
+                  135.325,
+                  146.875
+                ],
+                "grip": [
+                  170.1,
+                  154.675
+                ],
+                "emitter": [
+                  155.475,
+                  80.25
+                ],
+                "claw": [
+                  98.60000000000001,
+                  203.425
+                ],
+                "plumeCrest": [
+                  119.72500000000001,
+                  116.65
+                ]
+              },
+              "anchorAlpha": {
+                "head": 255,
+                "grip": 255,
+                "emitter": 255,
+                "claw": 255,
+                "plumeCrest": 255
+              },
+              "groundOrigin": [
+                128,
+                224
+              ],
+              "visibleNativeBounds": [
+                59,
+                77,
+                195,
+                224
+              ],
+              "releasePoseArtOnly": false,
+              "sourceFile": "art/source/n54/selected-monsters/axe/move-frame-1.guide.png",
+              "sourceSHA256": "8478494ceb2c1c03a6d5548b61688ce9687123dd3bd5b352a7bab624cd19d272",
+              "weaponAngleDegrees0UpCW": 348.883,
+              "rgbaSHA256": "17fd3d5d46f22c5339a1be2a034c212d4c1845a1ec6247038bda1600b29cb721"
+            },
+            {
+              "index": 2,
+              "phase": "far-contact",
+              "anchors": {
+                "head": [
+                  145.975,
+                  156.35000000000002
+                ],
+                "grip": [
+                  176.85,
+                  168.7
+                ],
+                "emitter": [
+                  178.15,
+                  90.375
+                ],
+                "claw": [
+                  64.075,
+                  197.625
+                ],
+                "plumeCrest": [
+                  126.15,
+                  121.575
+                ]
+              },
+              "anchorAlpha": {
+                "head": 255,
+                "grip": 255,
+                "emitter": 255,
+                "claw": 255,
+                "plumeCrest": 255
+              },
+              "groundOrigin": [
+                128,
+                224
+              ],
+              "visibleNativeBounds": [
+                53,
+                80,
+                202,
+                224
+              ],
+              "releasePoseArtOnly": false,
+              "sourceFile": "art/source/n54/selected-monsters/axe/move-frame-2.guide.png",
+              "sourceSHA256": "34f1c35b9d41d5ae679d7e6b444339371ebce97a0898e5ab87dbbb7abee99fc3",
+              "weaponAngleDegrees0UpCW": 0.951,
+              "rgbaSHA256": "dae27e9beb8ee59fd11c7cae42190c7286db82558a9f680d1cd01fb8c880bda1"
+            },
+            {
+              "index": 3,
+              "phase": "near-passing",
+              "anchors": {
+                "head": [
+                  139.9,
+                  156.35000000000002
+                ],
+                "grip": [
+                  173.375,
+                  168.375
+                ],
+                "emitter": [
+                  181.175,
+                  87.45
+                ],
+                "claw": [
+                  74,
+                  192
+                ],
+                "plumeCrest": [
+                  118.775,
+                  122.55000000000001
+                ]
+              },
+              "anchorAlpha": {
+                "head": 255,
+                "grip": 255,
+                "emitter": 255,
+                "claw": 255,
+                "plumeCrest": 255
+              },
+              "groundOrigin": [
+                128,
+                224
+              ],
+              "visibleNativeBounds": [
+                54,
+                80,
+                201,
+                223
+              ],
+              "releasePoseArtOnly": false,
+              "sourceFile": "art/source/n54/selected-monsters/axe/move-frame-3.guide.png",
+              "sourceSHA256": "759b3583a4af987a02494d0d9fbae8bcb7dcb7c4b33c160e9c292a2b31ffb497",
+              "weaponAngleDegrees0UpCW": 5.505,
+              "rgbaSHA256": "22f7209794720f96320db60987553a5f249357ceeaf35927cf0f083d6d2d70e7"
+            }
+          ],
+          "loop": true,
+          "heldNeutral": false,
+          "inspectionFrameMs": 140,
+          "runtimeTimingConfirmed": false,
+          "releasePoseArtOnly": null
+        },
+        "attack": {
+          "file": "art/incoming/mon_lair_axe_attack_4f.png",
+          "sha256": "0b08eea609c4f35b94703845b5612b683b306bf2546aea10521c86fb78c15d23",
+          "cell": 256,
+          "frameCount": 4,
+          "frames": [
+            {
+              "index": 0,
+              "phase": "anticipate",
+              "anchors": {
+                "head": [
+                  139.49599999999998,
+                  167.22666666666666
+                ],
+                "grip": [
+                  167.784,
+                  157.51999999999998
+                ],
+                "emitter": [
+                  179.70933333333332,
+                  89.29599999999999
+                ],
+                "claw": [
+                  74,
+                  221
+                ],
+                "plumeCrest": [
+                  129.78933333333333,
+                  129.78666666666666
+                ]
+              },
+              "anchorAlpha": {
+                "head": 255,
+                "grip": 255,
+                "emitter": 255,
+                "claw": 255,
+                "plumeCrest": 255
+              },
+              "groundOrigin": [
+                128,
+                224
+              ],
+              "visibleNativeBounds": [
+                58,
+                83,
+                193,
+                226
+              ],
+              "releasePoseArtOnly": false,
+              "sourceFile": "art/source/n54/selected-monsters/axe/attack-frame-0.guide.png",
+              "sourceSHA256": "b4d315714371362c03af8a4261defd901e893e0db007a9cd97f80385c80d8d6d",
+              "weaponAngleDegrees0UpCW": 9.915,
+              "rgbaSHA256": "f403a6017a15a55dafcd0c6bac547abe0990af8496e37806cb9caa011e396efa"
+            },
+            {
+              "index": 1,
+              "phase": "windup",
+              "anchors": {
+                "head": [
+                  141.94133333333332,
+                  136.88799999999998
+                ],
+                "grip": [
+                  161.90933333333334,
+                  116.64266666666666
+                ],
+                "emitter": [
+                  110.32533333333333,
+                  71.992
+                ],
+                "claw": [
+                  70,
+                  185
+                ],
+                "plumeCrest": [
+                  130,
+                  121
+                ]
+              },
+              "anchorAlpha": {
+                "head": 255,
+                "grip": 255,
+                "emitter": 255,
+                "claw": 255,
+                "plumeCrest": 255
+              },
+              "groundOrigin": [
+                128,
+                224
+              ],
+              "visibleNativeBounds": [
+                46,
+                70,
+                193,
+                224
+              ],
+              "releasePoseArtOnly": false,
+              "sourceFile": "art/source/n54/selected-monsters/axe/attack-frame-1.guide.png",
+              "sourceSHA256": "3b24f7a6b38911a53a5759c2f3839664edf7023da881730bc857eceb20b922a8",
+              "weaponAngleDegrees0UpCW": 310.879,
+              "rgbaSHA256": "28715bc0ca63a1c4c697c53656191403d5ea843e970132fefda87c75f375686d"
+            },
+            {
+              "index": 2,
+              "phase": "release",
+              "anchors": {
+                "head": [
+                  130.35199999999998,
+                  157.54399999999998
+                ],
+                "grip": [
+                  161.136,
+                  171.688
+                ],
+                "emitter": [
+                  219.09866666666665,
+                  204.69066666666666
+                ],
+                "claw": [
+                  64,
+                  219
+                ],
+                "plumeCrest": [
+                  114.26666666666667,
+                  117.88533333333334
+                ]
+              },
+              "anchorAlpha": {
+                "head": 255,
+                "grip": 255,
+                "emitter": 255,
+                "claw": 255,
+                "plumeCrest": 255
+              },
+              "groundOrigin": [
+                128,
+                224
+              ],
+              "visibleNativeBounds": [
+                44,
+                116,
+                223,
+                233
+              ],
+              "releasePoseArtOnly": true,
+              "sourceFile": "art/source/n54/selected-monsters/axe/attack-frame-2.guide.png",
+              "sourceSHA256": "7be7232fbcc80cbe446ff99cdc7252c2c121b638f2210abbaf948d239096fdef",
+              "weaponAngleDegrees0UpCW": 119.656,
+              "rgbaSHA256": "899584358df9f3d8bcf0afa1f885c09c2bdf6718c33588825e0400bd31c0c6f1"
+            },
+            {
+              "index": 3,
+              "phase": "recover",
+              "anchors": {
+                "head": [
+                  139.73066666666665,
+                  157.8213333333333
+                ],
+                "grip": [
+                  166.90933333333334,
+                  171.13333333333333
+                ],
+                "emitter": [
+                  207.4,
+                  172.51999999999998
+                ],
+                "claw": [
+                  78.44,
+                  217.72533333333334
+                ],
+                "plumeCrest": [
+                  124.2,
+                  125.928
+                ]
+              },
+              "anchorAlpha": {
+                "head": 255,
+                "grip": 255,
+                "emitter": 255,
+                "claw": 255,
+                "plumeCrest": 255
+              },
+              "groundOrigin": [
+                128,
+                224
+              ],
+              "visibleNativeBounds": [
+                47,
+                122,
+                211,
+                226
+              ],
+              "releasePoseArtOnly": false,
+              "sourceFile": "art/source/n54/selected-monsters/axe/attack-frame-3.guide.png",
+              "sourceSHA256": "3e8c78b54d68892a5eacee5319307926a5c813cb76fe0b13dcda6587668b40d0",
+              "weaponAngleDegrees0UpCW": 91.961,
+              "rgbaSHA256": "699fa51dfa1ede82716dc4d3510e13f33042739365ec228c9ff94e4a699108b6"
+            }
+          ],
+          "loop": false,
+          "heldNeutral": false,
+          "inspectionFrameMs": 140,
+          "runtimeTimingConfirmed": false,
+          "releasePoseArtOnly": 2
+        }
+      }
+    },
+    "brute": {
+      "bodyReferenceNative": 160,
+      "bodyWorld": 80,
+      "cell": 256,
+      "groundOrigin": [
+        128,
+        224
+      ],
+      "drawScale": 0.5,
+      "paletteRGB": [
+        [
+          248,
+          227,
+          193
+        ],
+        [
+          239,
+          197,
+          168
+        ],
+        [
+          230,
+          175,
+          175
+        ],
+        [
+          224,
+          158,
+          181
+        ],
+        [
+          212,
+          168,
+          172
+        ],
+        [
+          211,
+          151,
+          182
+        ],
+        [
+          115,
+          201,
+          176
+        ],
+        [
+          174,
+          154,
+          152
+        ],
+        [
+          208,
+          141,
+          189
+        ],
+        [
+          197,
+          138,
+          184
+        ],
+        [
+          209,
+          134,
+          137
+        ],
+        [
+          194,
+          131,
+          160
+        ],
+        [
+          187,
+          133,
+          157
+        ],
+        [
+          185,
+          122,
+          162
+        ],
+        [
+          175,
+          126,
+          142
+        ],
+        [
+          131,
+          129,
+          122
+        ],
+        [
+          188,
+          113,
+          144
+        ],
+        [
+          191,
+          94,
+          131
+        ],
+        [
+          170,
+          111,
+          150
+        ],
+        [
+          170,
+          94,
+          118
+        ],
+        [
+          161,
+          106,
+          150
+        ],
+        [
+          157,
+          106,
+          119
+        ],
+        [
+          157,
+          96,
+          135
+        ],
+        [
+          158,
+          82,
+          96
+        ],
+        [
+          145,
+          100,
+          120
+        ],
+        [
+          144,
+          92,
+          128
+        ],
+        [
+          140,
+          85,
+          131
+        ],
+        [
+          142,
+          80,
+          94
+        ],
+        [
+          129,
+          87,
+          109
+        ],
+        [
+          127,
+          77,
+          115
+        ],
+        [
+          118,
+          82,
+          100
+        ],
+        [
+          86,
+          88,
+          87
+        ],
+        [
+          184,
+          62,
+          157
+        ],
+        [
+          147,
+          65,
+          108
+        ],
+        [
+          163,
+          48,
+          139
+        ],
+        [
+          143,
+          46,
+          123
+        ],
+        [
+          120,
+          70,
+          113
+        ],
+        [
+          126,
+          66,
+          72
+        ],
+        [
+          123,
+          53,
+          94
+        ],
+        [
+          124,
+          38,
+          108
+        ],
+        [
+          107,
+          67,
+          104
+        ],
+        [
+          102,
+          60,
+          98
+        ],
+        [
+          99,
+          63,
+          72
+        ],
+        [
+          96,
+          55,
+          76
+        ],
+        [
+          94,
+          50,
+          88
+        ],
+        [
+          96,
+          49,
+          55
+        ],
+        [
+          99,
+          39,
+          85
+        ],
+        [
+          97,
+          30,
+          86
+        ],
+        [
+          78,
+          51,
+          71
+        ],
+        [
+          77,
+          41,
+          61
+        ],
+        [
+          63,
+          46,
+          59
+        ],
+        [
+          61,
+          37,
+          54
+        ],
+        [
+          67,
+          31,
+          65
+        ],
+        [
+          61,
+          32,
+          42
+        ],
+        [
+          50,
+          30,
+          46
+        ],
+        [
+          41,
+          28,
+          38
+        ],
+        [
+          50,
+          24,
+          44
+        ],
+        [
+          48,
+          18,
+          43
+        ],
+        [
+          33,
+          21,
+          32
+        ],
+        [
+          31,
+          14,
+          29
+        ],
+        [
+          23,
+          15,
+          22
+        ],
+        [
+          18,
+          10,
+          18
+        ],
+        [
+          15,
+          7,
+          15
+        ],
+        [
+          4,
+          3,
+          5
+        ]
+      ],
+      "states": {
+        "idle": {
+          "file": "art/incoming/mon_lair_brute_idle_2f.png",
+          "sha256": "4a35e6617e63b3ff3ee0434c848edbfb4ef2c2a4c60b6f3ae5311b9381e99428",
+          "cell": 256,
+          "frameCount": 2,
+          "frames": [
+            {
+              "index": 0,
+              "phase": "held-neutral",
+              "anchors": {
+                "head": [
+                  118,
+                  98
+                ],
+                "attackFist": [
+                  202,
+                  203
+                ],
+                "knuckleEmitter": [
+                  213,
+                  199
+                ],
+                "freeFist": [
+                  52,
+                  202
+                ],
+                "torchCup": [
+                  84,
+                  71
+                ]
+              },
+              "anchorAlpha": {
+                "head": 255,
+                "attackFist": 255,
+                "knuckleEmitter": 255,
+                "freeFist": 255,
+                "torchCup": 255
+              },
+              "groundOrigin": [
+                128,
+                224
+              ],
+              "visibleNativeBounds": [
+                37,
+                64,
+                222,
+                225
+              ],
+              "releasePoseArtOnly": false,
+              "sourceFile": "art/source/n54/selected-monsters/brute/body-neutral.guide.png",
+              "sourceSHA256": "ce4cb5c1f98b68c9256e5758e24b1da3a2b39228ffb5f02b9e4adaa562a5c3a3",
+              "rgbaSHA256": "fb5997ea55ee8a816e04d594279391449c4d011d1df0a8d3cb5a5c5bd78dec4b"
+            },
+            {
+              "index": 1,
+              "phase": "held-neutral",
+              "anchors": {
+                "head": [
+                  118,
+                  98
+                ],
+                "attackFist": [
+                  202,
+                  203
+                ],
+                "knuckleEmitter": [
+                  213,
+                  199
+                ],
+                "freeFist": [
+                  52,
+                  202
+                ],
+                "torchCup": [
+                  84,
+                  71
+                ]
+              },
+              "anchorAlpha": {
+                "head": 255,
+                "attackFist": 255,
+                "knuckleEmitter": 255,
+                "freeFist": 255,
+                "torchCup": 255
+              },
+              "groundOrigin": [
+                128,
+                224
+              ],
+              "visibleNativeBounds": [
+                37,
+                64,
+                222,
+                225
+              ],
+              "releasePoseArtOnly": false,
+              "sourceFile": "art/source/n54/selected-monsters/brute/body-neutral.guide.png",
+              "sourceSHA256": "ce4cb5c1f98b68c9256e5758e24b1da3a2b39228ffb5f02b9e4adaa562a5c3a3",
+              "rgbaSHA256": "fb5997ea55ee8a816e04d594279391449c4d011d1df0a8d3cb5a5c5bd78dec4b"
+            }
+          ],
+          "loop": true,
+          "heldNeutral": true,
+          "inspectionFrameMs": 1000,
+          "runtimeTimingConfirmed": false,
+          "releasePoseArtOnly": null
+        },
+        "move": {
+          "file": "art/incoming/mon_lair_brute_move_4f.png",
+          "sha256": "2ba89687539986383336ef59d79bb38309b59c81e28c0135bdac6e4bfcaea6ba",
+          "cell": 256,
+          "frameCount": 4,
+          "frames": [
+            {
+              "index": 0,
+              "phase": "near-contact",
+              "anchors": {
+                "head": [
+                  114.57142857142857,
+                  105.42857142857142
+                ],
+                "attackFist": [
+                  187.7142857142857,
+                  182.57142857142856
+                ],
+                "knuckleEmitter": [
+                  194.57142857142856,
+                  178.85714285714283
+                ],
+                "freeFist": [
+                  62.57142857142857,
+                  189.42857142857142
+                ],
+                "torchCup": [
+                  81.71428571428571,
+                  78.28571428571428
+                ]
+              },
+              "anchorAlpha": {
+                "head": 255,
+                "attackFist": 255,
+                "knuckleEmitter": 255,
+                "freeFist": 255,
+                "torchCup": 255
+              },
+              "groundOrigin": [
+                128,
+                224
+              ],
+              "visibleNativeBounds": [
+                46,
+                69,
+                211,
+                224
+              ],
+              "releasePoseArtOnly": false,
+              "sourceFile": "art/source/n54/selected-monsters/brute/move-frame-0.guide.png",
+              "sourceSHA256": "96dc6ced1392122fd4e27d0c26eb07cfb81f7cddf83b5571fd593ce15b27d6ec",
+              "rgbaSHA256": "1399ed4af3b85b3bfea50a4711be9bff3e2945000582f9688a0837c3565dd873"
+            },
+            {
+              "index": 1,
+              "phase": "far-passing",
+              "anchors": {
+                "head": [
+                  113.14285714285714,
+                  95.57142857142857
+                ],
+                "attackFist": [
+                  192.85714285714286,
+                  157.0
+                ],
+                "knuckleEmitter": [
+                  196.57142857142856,
+                  154.14285714285714
+                ],
+                "freeFist": [
+                  90.0,
+                  179.57142857142856
+                ],
+                "torchCup": [
+                  82.85714285714286,
+                  74.42857142857143
+                ]
+              },
+              "anchorAlpha": {
+                "head": 255,
+                "attackFist": 255,
+                "knuckleEmitter": 255,
+                "freeFist": 255,
+                "torchCup": 255
+              },
+              "groundOrigin": [
+                128,
+                224
+              ],
+              "visibleNativeBounds": [
+                54,
+                64,
+                208,
+                224
+              ],
+              "releasePoseArtOnly": false,
+              "sourceFile": "art/source/n54/selected-monsters/brute/move-frame-1.guide.png",
+              "sourceSHA256": "792baa36896b80d5a1e94a411c7690edb8928f20deef06293725b0b8bf97c841",
+              "rgbaSHA256": "4588be8b6bb66fae4f61b1f98695df0368b08cbe935d6b980ce7644c44dc3216"
+            },
+            {
+              "index": 2,
+              "phase": "far-contact",
+              "anchors": {
+                "head": [
+                  119.28571428571428,
+                  103.0
+                ],
+                "attackFist": [
+                  187.28571428571428,
+                  183.28571428571428
+                ],
+                "knuckleEmitter": [
+                  194.14285714285714,
+                  177.85714285714283
+                ],
+                "freeFist": [
+                  64.71428571428571,
+                  182.71428571428572
+                ],
+                "torchCup": [
+                  84.14285714285714,
+                  69.85714285714286
+                ]
+              },
+              "anchorAlpha": {
+                "head": 255,
+                "attackFist": 255,
+                "knuckleEmitter": 255,
+                "freeFist": 255,
+                "torchCup": 255
+              },
+              "groundOrigin": [
+                128,
+                224
+              ],
+              "visibleNativeBounds": [
+                46,
+                62,
+                211,
+                223
+              ],
+              "releasePoseArtOnly": false,
+              "sourceFile": "art/source/n54/selected-monsters/brute/move-frame-2.guide.png",
+              "sourceSHA256": "e193667c7e8fa2d24f949f3b4e141367ad37c650a75c41c7134c216cf754fab1",
+              "rgbaSHA256": "c1f87e56a0c7842198d9c94abd34e8dc3923cff5eb4bd9edf2cba2f9486e96bf"
+            },
+            {
+              "index": 3,
+              "phase": "near-passing",
+              "anchors": {
+                "head": [
+                  118.28571428571428,
+                  92.28571428571428
+                ],
+                "attackFist": [
+                  194.57142857142856,
+                  168.0
+                ],
+                "knuckleEmitter": [
+                  199.7142857142857,
+                  164.57142857142856
+                ],
+                "freeFist": [
+                  83.42857142857142,
+                  165.71428571428572
+                ],
+                "torchCup": [
+                  84.0,
+                  70.28571428571428
+                ]
+              },
+              "anchorAlpha": {
+                "head": 255,
+                "attackFist": 255,
+                "knuckleEmitter": 255,
+                "freeFist": 255,
+                "torchCup": 255
+              },
+              "groundOrigin": [
+                128,
+                224
+              ],
+              "visibleNativeBounds": [
+                48,
+                61,
+                212,
+                224
+              ],
+              "releasePoseArtOnly": false,
+              "sourceFile": "art/source/n54/selected-monsters/brute/move-frame-3.guide.png",
+              "sourceSHA256": "acab45d435d94e0b7d71838203655ed368f569e65e1212b5c4b1d2d31dcb8664",
+              "rgbaSHA256": "4835bc3362cf175b11655ac2f636053feafd620a2ff9455faff3a5da0b63985f"
+            }
+          ],
+          "loop": true,
+          "heldNeutral": false,
+          "inspectionFrameMs": 140,
+          "runtimeTimingConfirmed": false,
+          "releasePoseArtOnly": null
+        },
+        "attack": {
+          "file": "art/incoming/mon_lair_brute_attack_4f.png",
+          "sha256": "8904fb1d68f87207407d568c758f25ee4fdd91eab8d1364e0ee950b89924b3f3",
+          "cell": 256,
+          "frameCount": 4,
+          "frames": [
+            {
+              "index": 0,
+              "phase": "anticipate",
+              "anchors": {
+                "head": [
+                  113.31372549019608,
+                  107.47058823529412
+                ],
+                "attackFist": [
+                  183.90196078431373,
+                  165.19607843137254
+                ],
+                "knuckleEmitter": [
+                  189.86274509803923,
+                  159.54901960784315
+                ],
+                "freeFist": [
+                  66.25490196078431,
+                  204.41176470588235
+                ],
+                "torchCup": [
+                  77.23529411764706,
+                  77.66666666666667
+                ]
+              },
+              "anchorAlpha": {
+                "head": 255,
+                "attackFist": 255,
+                "knuckleEmitter": 255,
+                "freeFist": 255,
+                "torchCup": 255
+              },
+              "groundOrigin": [
+                128,
+                224
+              ],
+              "visibleNativeBounds": [
+                39,
+                71,
+                208,
+                224
+              ],
+              "releasePoseArtOnly": false,
+              "sourceFile": "art/source/n54/selected-monsters/brute/attack-frame-0.guide.png",
+              "sourceSHA256": "d0dc0bf6b78d4df3e367bdfeb0f8afb851c6054ea42a623daabc396f93be4826",
+              "rgbaSHA256": "3cbaae080015633cbc4c59e03bf6894bbe53908ecab1e82550a4cec9095fdd28"
+            },
+            {
+              "index": 1,
+              "phase": "windup",
+              "anchors": {
+                "head": [
+                  115.74509803921569,
+                  93.92156862745098
+                ],
+                "attackFist": [
+                  175.66666666666666,
+                  100.50980392156862
+                ],
+                "knuckleEmitter": [
+                  170.64705882352942,
+                  92.0392156862745
+                ],
+                "freeFist": [
+                  73.3921568627451,
+                  198.39215686274508
+                ],
+                "torchCup": [
+                  73.3921568627451,
+                  74.7843137254902
+                ]
+              },
+              "anchorAlpha": {
+                "head": 255,
+                "attackFist": 255,
+                "knuckleEmitter": 255,
+                "freeFist": 255,
+                "torchCup": 255
+              },
+              "groundOrigin": [
+                128,
+                224
+              ],
+              "visibleNativeBounds": [
+                45,
+                61,
+                208,
+                224
+              ],
+              "releasePoseArtOnly": false,
+              "sourceFile": "art/source/n54/selected-monsters/brute/attack-frame-1.guide.png",
+              "sourceSHA256": "1eababb3f5f30478afbbd2c1b31d236ef27bc67743ef03604ea4c70df3195177",
+              "rgbaSHA256": "9beac305c561f0fcfe688ceabfc1fca0cb89eab7cc455bb8ac3eb9cec6722eb8"
+            },
+            {
+              "index": 2,
+              "phase": "release",
+              "anchors": {
+                "head": [
+                  142.70588235294116,
+                  106.01960784313725
+                ],
+                "attackFist": [
+                  220.19607843137254,
+                  117.31372549019608
+                ],
+                "knuckleEmitter": [
+                  230.23529411764704,
+                  110.09803921568627
+                ],
+                "freeFist": [
+                  66.15686274509804,
+                  188.2156862745098
+                ],
+                "torchCup": [
+                  74.31372549019608,
+                  70.25490196078431
+                ]
+              },
+              "anchorAlpha": {
+                "head": 255,
+                "attackFist": 255,
+                "knuckleEmitter": 255,
+                "freeFist": 255,
+                "torchCup": 255
+              },
+              "groundOrigin": [
+                128,
+                224
+              ],
+              "visibleNativeBounds": [
+                36,
+                62,
+                242,
+                224
+              ],
+              "releasePoseArtOnly": true,
+              "sourceFile": "art/source/n54/selected-monsters/brute/attack-frame-2.guide.png",
+              "sourceSHA256": "4395e25aef6a79ac0a4926e56ebf31e89072127bb0408f597145068139a124e2",
+              "rgbaSHA256": "f4f92bfcbaffb906ab978d62a7f54e36aedddf2cc6bb5ae0c7a04bc5d0f0c6e7"
+            },
+            {
+              "index": 3,
+              "phase": "recover",
+              "anchors": {
+                "head": [
+                  121.29411764705883,
+                  104.76470588235294
+                ],
+                "attackFist": [
+                  169.92156862745097,
+                  157.7843137254902
+                ],
+                "knuckleEmitter": [
+                  173.68627450980392,
+                  150.5686274509804
+                ],
+                "freeFist": [
+                  76.74509803921569,
+                  198.5686274509804
+                ],
+                "torchCup": [
+                  80.8235294117647,
+                  71.82352941176471
+                ]
+              },
+              "anchorAlpha": {
+                "head": 255,
+                "attackFist": 255,
+                "knuckleEmitter": 255,
+                "freeFist": 255,
+                "torchCup": 255
+              },
+              "groundOrigin": [
+                128,
+                224
+              ],
+              "visibleNativeBounds": [
+                38,
+                63,
+                208,
+                224
+              ],
+              "releasePoseArtOnly": false,
+              "sourceFile": "art/source/n54/selected-monsters/brute/attack-frame-3.guide.png",
+              "sourceSHA256": "561a8b7a2bdec47dbac6abb149b67c9b82f014869f16c0193386b8ec0fe7cbfe",
+              "rgbaSHA256": "3515f314bbc1b30babfc0c17353390ce9b85ad8aeeff4f5161566536074cfab6"
+            }
+          ],
+          "loop": false,
+          "heldNeutral": false,
+          "inspectionFrameMs": 140,
+          "runtimeTimingConfirmed": false,
+          "releasePoseArtOnly": 2
+        }
+      }
+    }
+  },
+  "effects": {
+    "axe-plume": {
+      "file": "art/incoming/fx_lair_axe_plume_4f.png",
+      "sha256": "d979880a2811118b509233f7bdbda4372c02c89f24a891397a3cbfd778df4df2",
+      "cell": 96,
+      "frameCount": 4,
+      "sourceOrigin": [
+        48,
+        82
+      ],
+      "targetBodyAnchor": "plumeCrest",
+      "loop": true,
+      "blend": "NORMAL for coloured artwork; isolated hot-core ADD optional",
+      "producerProofBlend": "ADD is a source preview, not required renderer setting",
+      "phaseBinding": "independent ambient loop",
+      "inspectionFrameMs": 140,
+      "runtimeTimingConfirmed": false
+    },
+    "axe-axestrike": {
+      "file": "art/incoming/fx_lair_axe_strike_4f.png",
+      "sha256": "70f9bb68fe15b22afd40e37744e34eb5a1471efcce5200f5fabfcf3578edf776",
+      "cell": 128,
+      "frameCount": 4,
+      "sourceOrigin": [
+        24,
+        64
+      ],
+      "targetBodyAnchor": "emitter",
+      "loop": false,
+      "blend": "NORMAL for coloured artwork; isolated hot-core ADD optional",
+      "producerProofBlend": "ADD is a source preview, not required renderer setting",
+      "phaseBinding": "attack4 phase0..3; align effect peak2 with body release pose2",
+      "inspectionFrameMs": 140,
+      "runtimeTimingConfirmed": false
+    },
+    "brute-torch": {
+      "file": "art/incoming/fx_lair_brute_torch_4f.png",
+      "sha256": "3db5c8dcf89e66c8c3f6925162cee3b0f4477eb9171485380984c3df9d0a6792",
+      "cell": 64,
+      "frameCount": 4,
+      "sourceOrigin": [
+        32,
+        54
+      ],
+      "targetBodyAnchor": "torchCup",
+      "loop": true,
+      "blend": "NORMAL for coloured artwork; isolated hot-core ADD optional",
+      "producerProofBlend": "ADD is a source preview, not required renderer setting",
+      "phaseBinding": "independent ambient loop",
+      "inspectionFrameMs": 140,
+      "runtimeTimingConfirmed": false
+    },
+    "brute-punchenergy": {
+      "file": "art/incoming/fx_lair_brute_punch_4f.png",
+      "sha256": "b7703ce16cf22faa22659dd37784250c5a25c23ee57275741f08696bd9ec9b70",
+      "cell": 128,
+      "frameCount": 4,
+      "sourceOrigin": [
+        48,
+        64
+      ],
+      "targetBodyAnchor": "knuckleEmitter",
+      "loop": false,
+      "blend": "NORMAL for coloured artwork; isolated hot-core ADD optional",
+      "producerProofBlend": "ADD is a source preview, not required renderer setting",
+      "phaseBinding": "attack4 phase0..3; align effect peak2 with body release pose2",
+      "inspectionFrameMs": 140,
+      "runtimeTimingConfirmed": false
+    }
+  },
+  "assets": [
+    {
+      "file": "mon_lair_axe_idle_2f.png",
+      "path": "art/incoming/mon_lair_axe_idle_2f.png",
+      "source": "art/source/n54/selected-monsters/finalized/mon_lair_axe_idle_2f.png",
+      "sha256": "c0d28b0c4ab8e0d99997a32fbeffd874189ed65fe8db45a75730b4f2a095aafc",
+      "kind": "body",
+      "monster": "axe",
+      "state": "idle",
+      "cell": 256,
+      "size": [
+        512,
+        256
+      ],
+      "frameCount": 2,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "held-neutral",
+          "anchors": {
+            "head": [
+              140,
+              153
+            ],
+            "grip": [
+              177,
+              169
+            ],
+            "emitter": [
+              186,
+              88
+            ],
+            "claw": [
+              64,
+              222
+            ],
+            "plumeCrest": [
+              125,
+              120
+            ]
+          },
+          "anchorAlpha": {
+            "head": 255,
+            "grip": 255,
+            "emitter": 255,
+            "claw": 255,
+            "plumeCrest": 255
+          },
+          "groundOrigin": [
+            128,
+            224
+          ],
+          "visibleNativeBounds": [
+            51,
+            82,
+            200,
+            224
+          ],
+          "releasePoseArtOnly": false,
+          "sourceFile": "art/source/n54/selected-monsters/axe/body-neutral.guide.png",
+          "sourceSHA256": "47716ea1b026d189a57b1c046ba38cd74b506de2970f061aa6bfa643f7e6ae73",
+          "weaponAngleDegrees0UpCW": 6.34,
+          "rgbaSHA256": "db07288247d3028cc5116242a6fa776dfe1d45329f43f419e30ca23395c9f21f"
+        },
+        {
+          "index": 1,
+          "phase": "held-neutral",
+          "anchors": {
+            "head": [
+              140,
+              153
+            ],
+            "grip": [
+              177,
+              169
+            ],
+            "emitter": [
+              186,
+              88
+            ],
+            "claw": [
+              64,
+              222
+            ],
+            "plumeCrest": [
+              125,
+              120
+            ]
+          },
+          "anchorAlpha": {
+            "head": 255,
+            "grip": 255,
+            "emitter": 255,
+            "claw": 255,
+            "plumeCrest": 255
+          },
+          "groundOrigin": [
+            128,
+            224
+          ],
+          "visibleNativeBounds": [
+            51,
+            82,
+            200,
+            224
+          ],
+          "releasePoseArtOnly": false,
+          "sourceFile": "art/source/n54/selected-monsters/axe/body-neutral.guide.png",
+          "sourceSHA256": "47716ea1b026d189a57b1c046ba38cd74b506de2970f061aa6bfa643f7e6ae73",
+          "weaponAngleDegrees0UpCW": 6.34,
+          "rgbaSHA256": "db07288247d3028cc5116242a6fa776dfe1d45329f43f419e30ca23395c9f21f"
+        }
+      ],
+      "sourceFrames": [
+        {
+          "file": "art/source/n54/selected-monsters/axe/body-neutral.guide.png",
+          "sha256": "47716ea1b026d189a57b1c046ba38cd74b506de2970f061aa6bfa643f7e6ae73"
+        },
+        {
+          "file": "art/source/n54/selected-monsters/axe/body-neutral.guide.png",
+          "sha256": "47716ea1b026d189a57b1c046ba38cd74b506de2970f061aa6bfa643f7e6ae73"
+        }
+      ],
+      "bodyPalettePolicy": "shared64RGB across neutral/move/attack; alpha threshold128; local existing shade replaces pureblack outer contours only",
+      "authoredPoseCount": 1,
+      "heldDuplicateIdle": true
+    },
+    {
+      "file": "mon_lair_axe_move_4f.png",
+      "path": "art/incoming/mon_lair_axe_move_4f.png",
+      "source": "art/source/n54/selected-monsters/finalized/mon_lair_axe_move_4f.png",
+      "sha256": "264ffdfe2595d1673802ce5f9ede88ad40ec5560000674b1aedbf158d7974577",
+      "kind": "body",
+      "monster": "axe",
+      "state": "move",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "near-contact",
+          "anchors": {
+            "head": [
+              152.5,
+              155.65
+            ],
+            "grip": [
+              184.025,
+              168.325
+            ],
+            "emitter": [
+              193.45000000000002,
+              93.575
+            ],
+            "claw": [
+              63.775,
+              205.375
+            ],
+            "plumeCrest": [
+              124.22500000000001,
+              121.85
+            ]
+          },
+          "anchorAlpha": {
+            "head": 255,
+            "grip": 255,
+            "emitter": 255,
+            "claw": 255,
+            "plumeCrest": 255
+          },
+          "groundOrigin": [
+            128,
+            224
+          ],
+          "visibleNativeBounds": [
+            56,
+            80,
+            206,
+            224
+          ],
+          "releasePoseArtOnly": false,
+          "sourceFile": "art/source/n54/selected-monsters/axe/move-frame-0.guide.png",
+          "sourceSHA256": "aa7c36784a9c7aacf1ce22a65f74eb872434e509d8f68d96aa859a2a21748ab1",
+          "weaponAngleDegrees0UpCW": 7.186,
+          "rgbaSHA256": "e617a895e0184f0ff1c6153b7da4b82ada872696ddb96cd16ed94d2658acd172"
+        },
+        {
+          "index": 1,
+          "phase": "far-passing",
+          "anchors": {
+            "head": [
+              135.325,
+              146.875
+            ],
+            "grip": [
+              170.1,
+              154.675
+            ],
+            "emitter": [
+              155.475,
+              80.25
+            ],
+            "claw": [
+              98.60000000000001,
+              203.425
+            ],
+            "plumeCrest": [
+              119.72500000000001,
+              116.65
+            ]
+          },
+          "anchorAlpha": {
+            "head": 255,
+            "grip": 255,
+            "emitter": 255,
+            "claw": 255,
+            "plumeCrest": 255
+          },
+          "groundOrigin": [
+            128,
+            224
+          ],
+          "visibleNativeBounds": [
+            59,
+            77,
+            195,
+            224
+          ],
+          "releasePoseArtOnly": false,
+          "sourceFile": "art/source/n54/selected-monsters/axe/move-frame-1.guide.png",
+          "sourceSHA256": "8478494ceb2c1c03a6d5548b61688ce9687123dd3bd5b352a7bab624cd19d272",
+          "weaponAngleDegrees0UpCW": 348.883,
+          "rgbaSHA256": "17fd3d5d46f22c5339a1be2a034c212d4c1845a1ec6247038bda1600b29cb721"
+        },
+        {
+          "index": 2,
+          "phase": "far-contact",
+          "anchors": {
+            "head": [
+              145.975,
+              156.35000000000002
+            ],
+            "grip": [
+              176.85,
+              168.7
+            ],
+            "emitter": [
+              178.15,
+              90.375
+            ],
+            "claw": [
+              64.075,
+              197.625
+            ],
+            "plumeCrest": [
+              126.15,
+              121.575
+            ]
+          },
+          "anchorAlpha": {
+            "head": 255,
+            "grip": 255,
+            "emitter": 255,
+            "claw": 255,
+            "plumeCrest": 255
+          },
+          "groundOrigin": [
+            128,
+            224
+          ],
+          "visibleNativeBounds": [
+            53,
+            80,
+            202,
+            224
+          ],
+          "releasePoseArtOnly": false,
+          "sourceFile": "art/source/n54/selected-monsters/axe/move-frame-2.guide.png",
+          "sourceSHA256": "34f1c35b9d41d5ae679d7e6b444339371ebce97a0898e5ab87dbbb7abee99fc3",
+          "weaponAngleDegrees0UpCW": 0.951,
+          "rgbaSHA256": "dae27e9beb8ee59fd11c7cae42190c7286db82558a9f680d1cd01fb8c880bda1"
+        },
+        {
+          "index": 3,
+          "phase": "near-passing",
+          "anchors": {
+            "head": [
+              139.9,
+              156.35000000000002
+            ],
+            "grip": [
+              173.375,
+              168.375
+            ],
+            "emitter": [
+              181.175,
+              87.45
+            ],
+            "claw": [
+              74,
+              192
+            ],
+            "plumeCrest": [
+              118.775,
+              122.55000000000001
+            ]
+          },
+          "anchorAlpha": {
+            "head": 255,
+            "grip": 255,
+            "emitter": 255,
+            "claw": 255,
+            "plumeCrest": 255
+          },
+          "groundOrigin": [
+            128,
+            224
+          ],
+          "visibleNativeBounds": [
+            54,
+            80,
+            201,
+            223
+          ],
+          "releasePoseArtOnly": false,
+          "sourceFile": "art/source/n54/selected-monsters/axe/move-frame-3.guide.png",
+          "sourceSHA256": "759b3583a4af987a02494d0d9fbae8bcb7dcb7c4b33c160e9c292a2b31ffb497",
+          "weaponAngleDegrees0UpCW": 5.505,
+          "rgbaSHA256": "22f7209794720f96320db60987553a5f249357ceeaf35927cf0f083d6d2d70e7"
+        }
+      ],
+      "sourceFrames": [
+        {
+          "file": "art/source/n54/selected-monsters/axe/move-frame-0.guide.png",
+          "sha256": "aa7c36784a9c7aacf1ce22a65f74eb872434e509d8f68d96aa859a2a21748ab1"
+        },
+        {
+          "file": "art/source/n54/selected-monsters/axe/move-frame-1.guide.png",
+          "sha256": "8478494ceb2c1c03a6d5548b61688ce9687123dd3bd5b352a7bab624cd19d272"
+        },
+        {
+          "file": "art/source/n54/selected-monsters/axe/move-frame-2.guide.png",
+          "sha256": "34f1c35b9d41d5ae679d7e6b444339371ebce97a0898e5ab87dbbb7abee99fc3"
+        },
+        {
+          "file": "art/source/n54/selected-monsters/axe/move-frame-3.guide.png",
+          "sha256": "759b3583a4af987a02494d0d9fbae8bcb7dcb7c4b33c160e9c292a2b31ffb497"
+        }
+      ],
+      "bodyPalettePolicy": "shared64RGB across neutral/move/attack; alpha threshold128; local existing shade replaces pureblack outer contours only",
+      "authoredPoseCount": 4,
+      "heldDuplicateIdle": false
+    },
+    {
+      "file": "mon_lair_axe_attack_4f.png",
+      "path": "art/incoming/mon_lair_axe_attack_4f.png",
+      "source": "art/source/n54/selected-monsters/finalized/mon_lair_axe_attack_4f.png",
+      "sha256": "0b08eea609c4f35b94703845b5612b683b306bf2546aea10521c86fb78c15d23",
+      "kind": "body",
+      "monster": "axe",
+      "state": "attack",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "anticipate",
+          "anchors": {
+            "head": [
+              139.49599999999998,
+              167.22666666666666
+            ],
+            "grip": [
+              167.784,
+              157.51999999999998
+            ],
+            "emitter": [
+              179.70933333333332,
+              89.29599999999999
+            ],
+            "claw": [
+              74,
+              221
+            ],
+            "plumeCrest": [
+              129.78933333333333,
+              129.78666666666666
+            ]
+          },
+          "anchorAlpha": {
+            "head": 255,
+            "grip": 255,
+            "emitter": 255,
+            "claw": 255,
+            "plumeCrest": 255
+          },
+          "groundOrigin": [
+            128,
+            224
+          ],
+          "visibleNativeBounds": [
+            58,
+            83,
+            193,
+            226
+          ],
+          "releasePoseArtOnly": false,
+          "sourceFile": "art/source/n54/selected-monsters/axe/attack-frame-0.guide.png",
+          "sourceSHA256": "b4d315714371362c03af8a4261defd901e893e0db007a9cd97f80385c80d8d6d",
+          "weaponAngleDegrees0UpCW": 9.915,
+          "rgbaSHA256": "f403a6017a15a55dafcd0c6bac547abe0990af8496e37806cb9caa011e396efa"
+        },
+        {
+          "index": 1,
+          "phase": "windup",
+          "anchors": {
+            "head": [
+              141.94133333333332,
+              136.88799999999998
+            ],
+            "grip": [
+              161.90933333333334,
+              116.64266666666666
+            ],
+            "emitter": [
+              110.32533333333333,
+              71.992
+            ],
+            "claw": [
+              70,
+              185
+            ],
+            "plumeCrest": [
+              130,
+              121
+            ]
+          },
+          "anchorAlpha": {
+            "head": 255,
+            "grip": 255,
+            "emitter": 255,
+            "claw": 255,
+            "plumeCrest": 255
+          },
+          "groundOrigin": [
+            128,
+            224
+          ],
+          "visibleNativeBounds": [
+            46,
+            70,
+            193,
+            224
+          ],
+          "releasePoseArtOnly": false,
+          "sourceFile": "art/source/n54/selected-monsters/axe/attack-frame-1.guide.png",
+          "sourceSHA256": "3b24f7a6b38911a53a5759c2f3839664edf7023da881730bc857eceb20b922a8",
+          "weaponAngleDegrees0UpCW": 310.879,
+          "rgbaSHA256": "28715bc0ca63a1c4c697c53656191403d5ea843e970132fefda87c75f375686d"
+        },
+        {
+          "index": 2,
+          "phase": "release",
+          "anchors": {
+            "head": [
+              130.35199999999998,
+              157.54399999999998
+            ],
+            "grip": [
+              161.136,
+              171.688
+            ],
+            "emitter": [
+              219.09866666666665,
+              204.69066666666666
+            ],
+            "claw": [
+              64,
+              219
+            ],
+            "plumeCrest": [
+              114.26666666666667,
+              117.88533333333334
+            ]
+          },
+          "anchorAlpha": {
+            "head": 255,
+            "grip": 255,
+            "emitter": 255,
+            "claw": 255,
+            "plumeCrest": 255
+          },
+          "groundOrigin": [
+            128,
+            224
+          ],
+          "visibleNativeBounds": [
+            44,
+            116,
+            223,
+            233
+          ],
+          "releasePoseArtOnly": true,
+          "sourceFile": "art/source/n54/selected-monsters/axe/attack-frame-2.guide.png",
+          "sourceSHA256": "7be7232fbcc80cbe446ff99cdc7252c2c121b638f2210abbaf948d239096fdef",
+          "weaponAngleDegrees0UpCW": 119.656,
+          "rgbaSHA256": "899584358df9f3d8bcf0afa1f885c09c2bdf6718c33588825e0400bd31c0c6f1"
+        },
+        {
+          "index": 3,
+          "phase": "recover",
+          "anchors": {
+            "head": [
+              139.73066666666665,
+              157.8213333333333
+            ],
+            "grip": [
+              166.90933333333334,
+              171.13333333333333
+            ],
+            "emitter": [
+              207.4,
+              172.51999999999998
+            ],
+            "claw": [
+              78.44,
+              217.72533333333334
+            ],
+            "plumeCrest": [
+              124.2,
+              125.928
+            ]
+          },
+          "anchorAlpha": {
+            "head": 255,
+            "grip": 255,
+            "emitter": 255,
+            "claw": 255,
+            "plumeCrest": 255
+          },
+          "groundOrigin": [
+            128,
+            224
+          ],
+          "visibleNativeBounds": [
+            47,
+            122,
+            211,
+            226
+          ],
+          "releasePoseArtOnly": false,
+          "sourceFile": "art/source/n54/selected-monsters/axe/attack-frame-3.guide.png",
+          "sourceSHA256": "3e8c78b54d68892a5eacee5319307926a5c813cb76fe0b13dcda6587668b40d0",
+          "weaponAngleDegrees0UpCW": 91.961,
+          "rgbaSHA256": "699fa51dfa1ede82716dc4d3510e13f33042739365ec228c9ff94e4a699108b6"
+        }
+      ],
+      "sourceFrames": [
+        {
+          "file": "art/source/n54/selected-monsters/axe/attack-frame-0.guide.png",
+          "sha256": "b4d315714371362c03af8a4261defd901e893e0db007a9cd97f80385c80d8d6d"
+        },
+        {
+          "file": "art/source/n54/selected-monsters/axe/attack-frame-1.guide.png",
+          "sha256": "3b24f7a6b38911a53a5759c2f3839664edf7023da881730bc857eceb20b922a8"
+        },
+        {
+          "file": "art/source/n54/selected-monsters/axe/attack-frame-2.guide.png",
+          "sha256": "7be7232fbcc80cbe446ff99cdc7252c2c121b638f2210abbaf948d239096fdef"
+        },
+        {
+          "file": "art/source/n54/selected-monsters/axe/attack-frame-3.guide.png",
+          "sha256": "3e8c78b54d68892a5eacee5319307926a5c813cb76fe0b13dcda6587668b40d0"
+        }
+      ],
+      "bodyPalettePolicy": "shared64RGB across neutral/move/attack; alpha threshold128; local existing shade replaces pureblack outer contours only",
+      "authoredPoseCount": 4,
+      "heldDuplicateIdle": false
+    },
+    {
+      "file": "mon_lair_brute_idle_2f.png",
+      "path": "art/incoming/mon_lair_brute_idle_2f.png",
+      "source": "art/source/n54/selected-monsters/finalized/mon_lair_brute_idle_2f.png",
+      "sha256": "4a35e6617e63b3ff3ee0434c848edbfb4ef2c2a4c60b6f3ae5311b9381e99428",
+      "kind": "body",
+      "monster": "brute",
+      "state": "idle",
+      "cell": 256,
+      "size": [
+        512,
+        256
+      ],
+      "frameCount": 2,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "held-neutral",
+          "anchors": {
+            "head": [
+              118,
+              98
+            ],
+            "attackFist": [
+              202,
+              203
+            ],
+            "knuckleEmitter": [
+              213,
+              199
+            ],
+            "freeFist": [
+              52,
+              202
+            ],
+            "torchCup": [
+              84,
+              71
+            ]
+          },
+          "anchorAlpha": {
+            "head": 255,
+            "attackFist": 255,
+            "knuckleEmitter": 255,
+            "freeFist": 255,
+            "torchCup": 255
+          },
+          "groundOrigin": [
+            128,
+            224
+          ],
+          "visibleNativeBounds": [
+            37,
+            64,
+            222,
+            225
+          ],
+          "releasePoseArtOnly": false,
+          "sourceFile": "art/source/n54/selected-monsters/brute/body-neutral.guide.png",
+          "sourceSHA256": "ce4cb5c1f98b68c9256e5758e24b1da3a2b39228ffb5f02b9e4adaa562a5c3a3",
+          "rgbaSHA256": "fb5997ea55ee8a816e04d594279391449c4d011d1df0a8d3cb5a5c5bd78dec4b"
+        },
+        {
+          "index": 1,
+          "phase": "held-neutral",
+          "anchors": {
+            "head": [
+              118,
+              98
+            ],
+            "attackFist": [
+              202,
+              203
+            ],
+            "knuckleEmitter": [
+              213,
+              199
+            ],
+            "freeFist": [
+              52,
+              202
+            ],
+            "torchCup": [
+              84,
+              71
+            ]
+          },
+          "anchorAlpha": {
+            "head": 255,
+            "attackFist": 255,
+            "knuckleEmitter": 255,
+            "freeFist": 255,
+            "torchCup": 255
+          },
+          "groundOrigin": [
+            128,
+            224
+          ],
+          "visibleNativeBounds": [
+            37,
+            64,
+            222,
+            225
+          ],
+          "releasePoseArtOnly": false,
+          "sourceFile": "art/source/n54/selected-monsters/brute/body-neutral.guide.png",
+          "sourceSHA256": "ce4cb5c1f98b68c9256e5758e24b1da3a2b39228ffb5f02b9e4adaa562a5c3a3",
+          "rgbaSHA256": "fb5997ea55ee8a816e04d594279391449c4d011d1df0a8d3cb5a5c5bd78dec4b"
+        }
+      ],
+      "sourceFrames": [
+        {
+          "file": "art/source/n54/selected-monsters/brute/body-neutral.guide.png",
+          "sha256": "ce4cb5c1f98b68c9256e5758e24b1da3a2b39228ffb5f02b9e4adaa562a5c3a3"
+        },
+        {
+          "file": "art/source/n54/selected-monsters/brute/body-neutral.guide.png",
+          "sha256": "ce4cb5c1f98b68c9256e5758e24b1da3a2b39228ffb5f02b9e4adaa562a5c3a3"
+        }
+      ],
+      "bodyPalettePolicy": "shared64RGB across neutral/move/attack; alpha threshold128; local existing shade replaces pureblack outer contours only",
+      "authoredPoseCount": 1,
+      "heldDuplicateIdle": true
+    },
+    {
+      "file": "mon_lair_brute_move_4f.png",
+      "path": "art/incoming/mon_lair_brute_move_4f.png",
+      "source": "art/source/n54/selected-monsters/finalized/mon_lair_brute_move_4f.png",
+      "sha256": "2ba89687539986383336ef59d79bb38309b59c81e28c0135bdac6e4bfcaea6ba",
+      "kind": "body",
+      "monster": "brute",
+      "state": "move",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "near-contact",
+          "anchors": {
+            "head": [
+              114.57142857142857,
+              105.42857142857142
+            ],
+            "attackFist": [
+              187.7142857142857,
+              182.57142857142856
+            ],
+            "knuckleEmitter": [
+              194.57142857142856,
+              178.85714285714283
+            ],
+            "freeFist": [
+              62.57142857142857,
+              189.42857142857142
+            ],
+            "torchCup": [
+              81.71428571428571,
+              78.28571428571428
+            ]
+          },
+          "anchorAlpha": {
+            "head": 255,
+            "attackFist": 255,
+            "knuckleEmitter": 255,
+            "freeFist": 255,
+            "torchCup": 255
+          },
+          "groundOrigin": [
+            128,
+            224
+          ],
+          "visibleNativeBounds": [
+            46,
+            69,
+            211,
+            224
+          ],
+          "releasePoseArtOnly": false,
+          "sourceFile": "art/source/n54/selected-monsters/brute/move-frame-0.guide.png",
+          "sourceSHA256": "96dc6ced1392122fd4e27d0c26eb07cfb81f7cddf83b5571fd593ce15b27d6ec",
+          "rgbaSHA256": "1399ed4af3b85b3bfea50a4711be9bff3e2945000582f9688a0837c3565dd873"
+        },
+        {
+          "index": 1,
+          "phase": "far-passing",
+          "anchors": {
+            "head": [
+              113.14285714285714,
+              95.57142857142857
+            ],
+            "attackFist": [
+              192.85714285714286,
+              157.0
+            ],
+            "knuckleEmitter": [
+              196.57142857142856,
+              154.14285714285714
+            ],
+            "freeFist": [
+              90.0,
+              179.57142857142856
+            ],
+            "torchCup": [
+              82.85714285714286,
+              74.42857142857143
+            ]
+          },
+          "anchorAlpha": {
+            "head": 255,
+            "attackFist": 255,
+            "knuckleEmitter": 255,
+            "freeFist": 255,
+            "torchCup": 255
+          },
+          "groundOrigin": [
+            128,
+            224
+          ],
+          "visibleNativeBounds": [
+            54,
+            64,
+            208,
+            224
+          ],
+          "releasePoseArtOnly": false,
+          "sourceFile": "art/source/n54/selected-monsters/brute/move-frame-1.guide.png",
+          "sourceSHA256": "792baa36896b80d5a1e94a411c7690edb8928f20deef06293725b0b8bf97c841",
+          "rgbaSHA256": "4588be8b6bb66fae4f61b1f98695df0368b08cbe935d6b980ce7644c44dc3216"
+        },
+        {
+          "index": 2,
+          "phase": "far-contact",
+          "anchors": {
+            "head": [
+              119.28571428571428,
+              103.0
+            ],
+            "attackFist": [
+              187.28571428571428,
+              183.28571428571428
+            ],
+            "knuckleEmitter": [
+              194.14285714285714,
+              177.85714285714283
+            ],
+            "freeFist": [
+              64.71428571428571,
+              182.71428571428572
+            ],
+            "torchCup": [
+              84.14285714285714,
+              69.85714285714286
+            ]
+          },
+          "anchorAlpha": {
+            "head": 255,
+            "attackFist": 255,
+            "knuckleEmitter": 255,
+            "freeFist": 255,
+            "torchCup": 255
+          },
+          "groundOrigin": [
+            128,
+            224
+          ],
+          "visibleNativeBounds": [
+            46,
+            62,
+            211,
+            223
+          ],
+          "releasePoseArtOnly": false,
+          "sourceFile": "art/source/n54/selected-monsters/brute/move-frame-2.guide.png",
+          "sourceSHA256": "e193667c7e8fa2d24f949f3b4e141367ad37c650a75c41c7134c216cf754fab1",
+          "rgbaSHA256": "c1f87e56a0c7842198d9c94abd34e8dc3923cff5eb4bd9edf2cba2f9486e96bf"
+        },
+        {
+          "index": 3,
+          "phase": "near-passing",
+          "anchors": {
+            "head": [
+              118.28571428571428,
+              92.28571428571428
+            ],
+            "attackFist": [
+              194.57142857142856,
+              168.0
+            ],
+            "knuckleEmitter": [
+              199.7142857142857,
+              164.57142857142856
+            ],
+            "freeFist": [
+              83.42857142857142,
+              165.71428571428572
+            ],
+            "torchCup": [
+              84.0,
+              70.28571428571428
+            ]
+          },
+          "anchorAlpha": {
+            "head": 255,
+            "attackFist": 255,
+            "knuckleEmitter": 255,
+            "freeFist": 255,
+            "torchCup": 255
+          },
+          "groundOrigin": [
+            128,
+            224
+          ],
+          "visibleNativeBounds": [
+            48,
+            61,
+            212,
+            224
+          ],
+          "releasePoseArtOnly": false,
+          "sourceFile": "art/source/n54/selected-monsters/brute/move-frame-3.guide.png",
+          "sourceSHA256": "acab45d435d94e0b7d71838203655ed368f569e65e1212b5c4b1d2d31dcb8664",
+          "rgbaSHA256": "4835bc3362cf175b11655ac2f636053feafd620a2ff9455faff3a5da0b63985f"
+        }
+      ],
+      "sourceFrames": [
+        {
+          "file": "art/source/n54/selected-monsters/brute/move-frame-0.guide.png",
+          "sha256": "96dc6ced1392122fd4e27d0c26eb07cfb81f7cddf83b5571fd593ce15b27d6ec"
+        },
+        {
+          "file": "art/source/n54/selected-monsters/brute/move-frame-1.guide.png",
+          "sha256": "792baa36896b80d5a1e94a411c7690edb8928f20deef06293725b0b8bf97c841"
+        },
+        {
+          "file": "art/source/n54/selected-monsters/brute/move-frame-2.guide.png",
+          "sha256": "e193667c7e8fa2d24f949f3b4e141367ad37c650a75c41c7134c216cf754fab1"
+        },
+        {
+          "file": "art/source/n54/selected-monsters/brute/move-frame-3.guide.png",
+          "sha256": "acab45d435d94e0b7d71838203655ed368f569e65e1212b5c4b1d2d31dcb8664"
+        }
+      ],
+      "bodyPalettePolicy": "shared64RGB across neutral/move/attack; alpha threshold128; local existing shade replaces pureblack outer contours only",
+      "authoredPoseCount": 4,
+      "heldDuplicateIdle": false
+    },
+    {
+      "file": "mon_lair_brute_attack_4f.png",
+      "path": "art/incoming/mon_lair_brute_attack_4f.png",
+      "source": "art/source/n54/selected-monsters/finalized/mon_lair_brute_attack_4f.png",
+      "sha256": "8904fb1d68f87207407d568c758f25ee4fdd91eab8d1364e0ee950b89924b3f3",
+      "kind": "body",
+      "monster": "brute",
+      "state": "attack",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "anticipate",
+          "anchors": {
+            "head": [
+              113.31372549019608,
+              107.47058823529412
+            ],
+            "attackFist": [
+              183.90196078431373,
+              165.19607843137254
+            ],
+            "knuckleEmitter": [
+              189.86274509803923,
+              159.54901960784315
+            ],
+            "freeFist": [
+              66.25490196078431,
+              204.41176470588235
+            ],
+            "torchCup": [
+              77.23529411764706,
+              77.66666666666667
+            ]
+          },
+          "anchorAlpha": {
+            "head": 255,
+            "attackFist": 255,
+            "knuckleEmitter": 255,
+            "freeFist": 255,
+            "torchCup": 255
+          },
+          "groundOrigin": [
+            128,
+            224
+          ],
+          "visibleNativeBounds": [
+            39,
+            71,
+            208,
+            224
+          ],
+          "releasePoseArtOnly": false,
+          "sourceFile": "art/source/n54/selected-monsters/brute/attack-frame-0.guide.png",
+          "sourceSHA256": "d0dc0bf6b78d4df3e367bdfeb0f8afb851c6054ea42a623daabc396f93be4826",
+          "rgbaSHA256": "3cbaae080015633cbc4c59e03bf6894bbe53908ecab1e82550a4cec9095fdd28"
+        },
+        {
+          "index": 1,
+          "phase": "windup",
+          "anchors": {
+            "head": [
+              115.74509803921569,
+              93.92156862745098
+            ],
+            "attackFist": [
+              175.66666666666666,
+              100.50980392156862
+            ],
+            "knuckleEmitter": [
+              170.64705882352942,
+              92.0392156862745
+            ],
+            "freeFist": [
+              73.3921568627451,
+              198.39215686274508
+            ],
+            "torchCup": [
+              73.3921568627451,
+              74.7843137254902
+            ]
+          },
+          "anchorAlpha": {
+            "head": 255,
+            "attackFist": 255,
+            "knuckleEmitter": 255,
+            "freeFist": 255,
+            "torchCup": 255
+          },
+          "groundOrigin": [
+            128,
+            224
+          ],
+          "visibleNativeBounds": [
+            45,
+            61,
+            208,
+            224
+          ],
+          "releasePoseArtOnly": false,
+          "sourceFile": "art/source/n54/selected-monsters/brute/attack-frame-1.guide.png",
+          "sourceSHA256": "1eababb3f5f30478afbbd2c1b31d236ef27bc67743ef03604ea4c70df3195177",
+          "rgbaSHA256": "9beac305c561f0fcfe688ceabfc1fca0cb89eab7cc455bb8ac3eb9cec6722eb8"
+        },
+        {
+          "index": 2,
+          "phase": "release",
+          "anchors": {
+            "head": [
+              142.70588235294116,
+              106.01960784313725
+            ],
+            "attackFist": [
+              220.19607843137254,
+              117.31372549019608
+            ],
+            "knuckleEmitter": [
+              230.23529411764704,
+              110.09803921568627
+            ],
+            "freeFist": [
+              66.15686274509804,
+              188.2156862745098
+            ],
+            "torchCup": [
+              74.31372549019608,
+              70.25490196078431
+            ]
+          },
+          "anchorAlpha": {
+            "head": 255,
+            "attackFist": 255,
+            "knuckleEmitter": 255,
+            "freeFist": 255,
+            "torchCup": 255
+          },
+          "groundOrigin": [
+            128,
+            224
+          ],
+          "visibleNativeBounds": [
+            36,
+            62,
+            242,
+            224
+          ],
+          "releasePoseArtOnly": true,
+          "sourceFile": "art/source/n54/selected-monsters/brute/attack-frame-2.guide.png",
+          "sourceSHA256": "4395e25aef6a79ac0a4926e56ebf31e89072127bb0408f597145068139a124e2",
+          "rgbaSHA256": "f4f92bfcbaffb906ab978d62a7f54e36aedddf2cc6bb5ae0c7a04bc5d0f0c6e7"
+        },
+        {
+          "index": 3,
+          "phase": "recover",
+          "anchors": {
+            "head": [
+              121.29411764705883,
+              104.76470588235294
+            ],
+            "attackFist": [
+              169.92156862745097,
+              157.7843137254902
+            ],
+            "knuckleEmitter": [
+              173.68627450980392,
+              150.5686274509804
+            ],
+            "freeFist": [
+              76.74509803921569,
+              198.5686274509804
+            ],
+            "torchCup": [
+              80.8235294117647,
+              71.82352941176471
+            ]
+          },
+          "anchorAlpha": {
+            "head": 255,
+            "attackFist": 255,
+            "knuckleEmitter": 255,
+            "freeFist": 255,
+            "torchCup": 255
+          },
+          "groundOrigin": [
+            128,
+            224
+          ],
+          "visibleNativeBounds": [
+            38,
+            63,
+            208,
+            224
+          ],
+          "releasePoseArtOnly": false,
+          "sourceFile": "art/source/n54/selected-monsters/brute/attack-frame-3.guide.png",
+          "sourceSHA256": "561a8b7a2bdec47dbac6abb149b67c9b82f014869f16c0193386b8ec0fe7cbfe",
+          "rgbaSHA256": "3515f314bbc1b30babfc0c17353390ce9b85ad8aeeff4f5161566536074cfab6"
+        }
+      ],
+      "sourceFrames": [
+        {
+          "file": "art/source/n54/selected-monsters/brute/attack-frame-0.guide.png",
+          "sha256": "d0dc0bf6b78d4df3e367bdfeb0f8afb851c6054ea42a623daabc396f93be4826"
+        },
+        {
+          "file": "art/source/n54/selected-monsters/brute/attack-frame-1.guide.png",
+          "sha256": "1eababb3f5f30478afbbd2c1b31d236ef27bc67743ef03604ea4c70df3195177"
+        },
+        {
+          "file": "art/source/n54/selected-monsters/brute/attack-frame-2.guide.png",
+          "sha256": "4395e25aef6a79ac0a4926e56ebf31e89072127bb0408f597145068139a124e2"
+        },
+        {
+          "file": "art/source/n54/selected-monsters/brute/attack-frame-3.guide.png",
+          "sha256": "561a8b7a2bdec47dbac6abb149b67c9b82f014869f16c0193386b8ec0fe7cbfe"
+        }
+      ],
+      "bodyPalettePolicy": "shared64RGB across neutral/move/attack; alpha threshold128; local existing shade replaces pureblack outer contours only",
+      "authoredPoseCount": 4,
+      "heldDuplicateIdle": false
+    },
+    {
+      "file": "fx_lair_axe_plume_4f.png",
+      "path": "art/incoming/fx_lair_axe_plume_4f.png",
+      "source": "art/source/n54/selected-monsters/axe/fx_plume_4f.png",
+      "sha256": "d979880a2811118b509233f7bdbda4372c02c89f24a891397a3cbfd778df4df2",
+      "kind": "FX",
+      "monster": "axe",
+      "effect": "plume",
+      "cell": 96,
+      "size": [
+        384,
+        96
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSHA256": "3c137d8673ac8813533f767b8c2b1d010da3072d87023ed5a8f3f43d05814ccf",
+          "bounds": [
+            33,
+            31,
+            65,
+            82
+          ]
+        },
+        {
+          "index": 1,
+          "rgbaSHA256": "c2485305034c010f53c93464a1309db166fe19130258d39f37084688f02e882d",
+          "bounds": [
+            30,
+            32,
+            65,
+            82
+          ]
+        },
+        {
+          "index": 2,
+          "rgbaSHA256": "b1348a31507084ea39685e30d42cb09f1c45f91070cd8e2c79ee8092358d533e",
+          "bounds": [
+            31,
+            34,
+            61,
+            82
+          ]
+        },
+        {
+          "index": 3,
+          "rgbaSHA256": "191febb0a43229ccccb60f7a0792b70b67d2deefedc96e0a6b939f11a0ce2aba",
+          "bounds": [
+            33,
+            33,
+            66,
+            82
+          ]
+        }
+      ]
+    },
+    {
+      "file": "fx_lair_axe_strike_4f.png",
+      "path": "art/incoming/fx_lair_axe_strike_4f.png",
+      "source": "art/source/n54/selected-monsters/axe/fx_axestrike_4f.png",
+      "sha256": "70f9bb68fe15b22afd40e37744e34eb5a1471efcce5200f5fabfcf3578edf776",
+      "kind": "FX",
+      "monster": "axe",
+      "effect": "axestrike",
+      "cell": 128,
+      "size": [
+        512,
+        128
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSHA256": "8a5bbc840608f6da6586494f67531f4bd35d8b80c6640fdf89a8a9df38ab0a63",
+          "bounds": [
+            16,
+            55,
+            33,
+            72
+          ]
+        },
+        {
+          "index": 1,
+          "rgbaSHA256": "37d542cfbc0bff8ed6362287eed33c7d4fe7f85de00704f352997c28d9c39a16",
+          "bounds": [
+            19,
+            40,
+            80,
+            84
+          ]
+        },
+        {
+          "index": 2,
+          "rgbaSHA256": "e7eda9c4c0967a1d2fbd2c599bd25a4e6df598d3fe2a1d20af828d2a46975785",
+          "bounds": [
+            18,
+            22,
+            96,
+            96
+          ]
+        },
+        {
+          "index": 3,
+          "rgbaSHA256": "e71970027d3ff63bac25577f5a0302f9c0cbfc85198bec4616492bee1e7f9c60",
+          "bounds": [
+            18,
+            30,
+            79,
+            89
+          ]
+        }
+      ]
+    },
+    {
+      "file": "fx_lair_brute_torch_4f.png",
+      "path": "art/incoming/fx_lair_brute_torch_4f.png",
+      "source": "art/source/n54/selected-monsters/brute/fx_torch_4f.png",
+      "sha256": "3db5c8dcf89e66c8c3f6925162cee3b0f4477eb9171485380984c3df9d0a6792",
+      "kind": "FX",
+      "monster": "brute",
+      "effect": "torch",
+      "cell": 64,
+      "size": [
+        256,
+        64
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSHA256": "6d633db7b0331388fc4d3d797402928d7e49dfc41d9f2e8c52a9fd490cbf5e3b",
+          "bounds": [
+            23,
+            22,
+            43,
+            54
+          ]
+        },
+        {
+          "index": 1,
+          "rgbaSHA256": "03f27b0ff8e489b29a57f9bf96afac547a52633c66302947039720a03f1ca6bd",
+          "bounds": [
+            19,
+            25,
+            40,
+            54
+          ]
+        },
+        {
+          "index": 2,
+          "rgbaSHA256": "ada6c7f8e84e1aaba945253807bf3b5a56f16e132c6c719babebf48c29f66c33",
+          "bounds": [
+            24,
+            23,
+            43,
+            54
+          ]
+        },
+        {
+          "index": 3,
+          "rgbaSHA256": "e1ba56a4c40770747a4b39ab351a90ae7c441a992e68ee4810843676b57e0291",
+          "bounds": [
+            22,
+            26,
+            45,
+            54
+          ]
+        }
+      ]
+    },
+    {
+      "file": "fx_lair_brute_punch_4f.png",
+      "path": "art/incoming/fx_lair_brute_punch_4f.png",
+      "source": "art/source/n54/selected-monsters/brute/fx_punchenergy_4f.png",
+      "sha256": "b7703ce16cf22faa22659dd37784250c5a25c23ee57275741f08696bd9ec9b70",
+      "kind": "FX",
+      "monster": "brute",
+      "effect": "punchenergy",
+      "cell": 128,
+      "size": [
+        512,
+        128
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSHA256": "a32c4b87521b86235ace73618c5dced9e3861a13fb947a270bd566bd81e26cdf",
+          "bounds": [
+            37,
+            50,
+            64,
+            75
+          ]
+        },
+        {
+          "index": 1,
+          "rgbaSHA256": "27c429a696fba46523ca5a5510b21422385e84680cbfd287b00fea29d8608a72",
+          "bounds": [
+            21,
+            39,
+            68,
+            85
+          ]
+        },
+        {
+          "index": 2,
+          "rgbaSHA256": "e44bd39456dedb29811ace6f66b533c7eee647d6f7039ac20491139115c80a55",
+          "bounds": [
+            23,
+            30,
+            95,
+            90
+          ]
+        },
+        {
+          "index": 3,
+          "rgbaSHA256": "bdf23b39d86c94a4de0bf5cc4cbac70fd69effc3af63746374dd215001570930",
+          "bounds": [
+            25,
+            33,
+            78,
+            85
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceBindings": [
+    {
+      "file": "docs/art-previews/n54-minions-batchM1.json",
+      "sha256": "2e837db2ed49f8a67096e256c100c40ad8ae8b45492894c23c3178c35ab0c683",
+      "hashPolicy": "sha256-utf8-lf"
+    }
+  ],
+  "bodyFinishing": "Source imagegen geometry preserved with threshold128; one shared64RGB palette per creature; transparent RGB cleared; no scripted character poses. Idle2 holds ONE authored neutral pose.",
+  "timing": "Inspection140ms is art review only. Code must connect real per-enemy state clocks/cooldowns and actual release event to measured pose2; no damage/stat values supplied by art.",
+  "integrationNotes": [
+    "Read actual cell/origin/drawScale and pose anchors. Do not use old48/64 monster origins or64/cell rescaling.",
+    "Ambient flame loops follow current measured head/torch/palm/staff anchors. Attack FX peak2 matches body release pose2, clears after one attack.",
+    "Mirror body plus all local FX around the common world ground. Do not flip particle UV without mirroring its anchor offset.",
+    "Coloured FX use NORMAL; an isolated hot-core ADD is optional. No whole-body ADD.",
+    "This selection is separate from completed legendary20/currentHERO5-v2/currenttownNPC192. Publication is not actual runtime/deployment."
+  ],
+  "preview": "docs/art-previews/n54-selected-monsters-identity.png",
+  "handoff": "docs/art-previews/n54-minions-handoff.md"
+}

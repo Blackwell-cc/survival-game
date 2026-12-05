@@ -1,0 +1,20 @@
+"""Merge reviewed canonical minion batches without changing other task selections."""
+from pathlib import Path
+import json,hashlib
+R=Path(__file__).resolve().parents[4];O=R/'docs/art-previews'
+def read(p):return json.loads(Path(p).read_text(encoding='utf-8-sig'))
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def write(p,d):Path(p).write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
+plan=read(Path(__file__).parent/'delivery-plan.json');assets=[];characters={};effects={};bindings=[]
+for part in sorted(O.glob('n54-minions-batchM[12].json')):
+ d=read(part);assets.extend(d['assets']);characters.update(d['characters']);effects.update(d['effects']);bindings.append({'file':part.relative_to(R).as_posix(),'sha256':hashlib.sha256(part.read_text(encoding='utf-8-sig').encode('utf8')).hexdigest(),'hashPolicy':'sha256-utf8-lf'})
+assert len({a['file'] for a in assets})==len(assets)
+for a in assets:assert sha(R/a['path'])==a['sha256']==sha(R/a['source']),a['file']
+expected=plan['files'];actual={a['file'] for a in assets};assert actual.issubset(set(expected));missing=[p for p in expected if p not in actual]
+m={'task':'N54-MINIONS','schemaVersion':1,'ownerSelection':'The four lower-row monsters in owner-selected-stage-monsters.png; old8guardian/drake options rejected. DragonA/arenaA already selected.','expectedCanonical':20,'availableCanonical':len(assets),'missingCanonical':missing,'complete':not missing,'artReady':not missing,'activationReady':False,'CodeAdapterAcknowledged':False,'runtimeIntegrated':False,'display':{'cell':256,'groundOrigin':[128,224],'origin':[.5,.875],'drawScale':.5,'bodyReferences':{'axe':104,'caster':104,'mountedExcludingBanner':160,'brute':160}},'characters':characters,'effects':effects,'assets':assets,'sourceBindings':bindings,'bodyFinishing':'Source imagegen geometry preserved with threshold128; one shared64RGB palette per creature; transparent RGB cleared; no scripted character poses. Idle2 holds ONE authored neutral pose.','timing':'Inspection140ms is art review only. Code must connect real per-enemy state clocks/cooldowns and actual release event to measured pose2; no damage/stat values supplied by art.','integrationNotes':['Read actual cell/origin/drawScale and pose anchors. Do not use old48/64 monster origins or64/cell rescaling.','Ambient flame loops follow current measured head/torch/palm/staff anchors. Attack FX peak2 matches body release pose2, clears after one attack.','Mirror body plus all local FX around the common world ground. Do not flip particle UV without mirroring its anchor offset.','Coloured FX use NORMAL; an isolated hot-core ADD is optional. No whole-body ADD.','This selection is separate from completed legendary20/currentHERO5-v2/currenttownNPC192. Publication is not actual runtime/deployment.'],'preview':'docs/art-previews/n54-selected-monsters-identity.png','handoff':'docs/art-previews/n54-minions-handoff.md'}
+write(O/'n54-minions-runtime.json',m)
+p=R/'art/asset-selection.json';cfg=read(p);g=next((g for g in cfg['groups'] if g['id']=='N54-MINIONS'),None)
+if g is None:
+ g={'id':'N54-MINIONS','phase':2,'pr':16,'mode':'native-sheet','manifest':'docs/art-previews/n54-minions-runtime.json','prompt':'art/source/n54/selected-monsters/delivery-plan.json','preview':'docs/art-previews/n54-selected-monsters-identity.png','notes':'docs/art-previews/n54-minions-handoff.md'};cfg['groups'].append(g)
+g.update({'title':f'มอนสเตอร์รังมังกร4ตัวตามภาพที่เจ้าของเลือก — {len(assets)}/20ไฟล์','files':[a['file'] for a in assets],'defaultUsage':{'status':'ready-to-integrate','description':f'Owner-selected lower-row four monsters; checked art{len(assets)}/20. '+('All art delivered; Code adapter/game verification pending.' if not missing else 'Partial set; missing files explicit in runtime manifest.'),'notes':'Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim.'}})
+write(p,cfg);print(json.dumps({'selectedCanonical':len(assets),'missing':len(missing),'roles':list(characters),'runtimeIntegrated':False}))

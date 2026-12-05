@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 749,
+  "totalSelectedFiles": 759,
   "tasks": [
     {
       "id": "X3",
@@ -739,6 +739,18 @@
       "notes": "docs/art-previews/n55-passive-icons.md",
       "usageCounts": {
         "ready-to-integrate": 3
+      }
+    },
+    {
+      "id": "N54-MINIONS",
+      "title": "มอนสเตอร์รังมังกร4ตัวตามภาพที่เจ้าของเลือก — 10/20ไฟล์",
+      "phase": 2,
+      "count": 10,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "preview": "docs/art-previews/n54-selected-monsters-identity.png",
+      "notes": "docs/art-previews/n54-minions-handoff.md",
+      "usageCounts": {
+        "ready-to-integrate": 10
       }
     }
   ],
@@ -23810,6 +23822,236 @@
         "status": "ready-to-integrate",
         "description": "สร้างและเผยแพร่แล้ว แปลงเข้า public/assets แล้ว (--colors=12) แต่โค้ดยังไม่โหลด รอแชตหลักเปลี่ยนไอคอนที่ยืมใน passives.ts",
         "notes": "Claude review 2026-12-06 (N55, 28dd4c5/e291b10): pass. Match the seven X3 icons in outline, shading and size; three distinct main colours (teal-silver buckler with 8-ray sun emblem, gold eye with red diamond pupil, purple book with cyan EXP gem). No cross, no text. Converted with node tools/pixelate.mjs --colors=12 (REQUIRED for these three); public/assets PNGs are byte-identical to Codex's checked native SHA in docs/art-previews/n55-passive-icons.json. Created/published and converted only; not integrated in game code."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/mon_lair_axe_idle_2f.png",
+      "sha256": "c0d28b0c4ab8e0d99997a32fbeffd874189ed65fe8db45a75730b4f2a095aafc",
+      "sourceSize": [
+        512,
+        256
+      ],
+      "nativeGrid": [
+        512,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 2,
+      "runtimeTarget": "public/assets/mon_lair_axe_idle_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art10/20. Partial set; missing files explicit in runtime manifest.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/mon_lair_axe_move_4f.png",
+      "sha256": "264ffdfe2595d1673802ce5f9ede88ad40ec5560000674b1aedbf158d7974577",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/mon_lair_axe_move_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art10/20. Partial set; missing files explicit in runtime manifest.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/mon_lair_axe_attack_4f.png",
+      "sha256": "0b08eea609c4f35b94703845b5612b683b306bf2546aea10521c86fb78c15d23",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/mon_lair_axe_attack_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art10/20. Partial set; missing files explicit in runtime manifest.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/mon_lair_brute_idle_2f.png",
+      "sha256": "4a35e6617e63b3ff3ee0434c848edbfb4ef2c2a4c60b6f3ae5311b9381e99428",
+      "sourceSize": [
+        512,
+        256
+      ],
+      "nativeGrid": [
+        512,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 2,
+      "runtimeTarget": "public/assets/mon_lair_brute_idle_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art10/20. Partial set; missing files explicit in runtime manifest.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/mon_lair_brute_move_4f.png",
+      "sha256": "2ba89687539986383336ef59d79bb38309b59c81e28c0135bdac6e4bfcaea6ba",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/mon_lair_brute_move_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art10/20. Partial set; missing files explicit in runtime manifest.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/mon_lair_brute_attack_4f.png",
+      "sha256": "8904fb1d68f87207407d568c758f25ee4fdd91eab8d1364e0ee950b89924b3f3",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/mon_lair_brute_attack_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art10/20. Partial set; missing files explicit in runtime manifest.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/fx_lair_axe_plume_4f.png",
+      "sha256": "d979880a2811118b509233f7bdbda4372c02c89f24a891397a3cbfd778df4df2",
+      "sourceSize": [
+        384,
+        96
+      ],
+      "nativeGrid": [
+        384,
+        96
+      ],
+      "mode": "native-sheet",
+      "cellSize": 96,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_lair_axe_plume_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art10/20. Partial set; missing files explicit in runtime manifest.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/fx_lair_axe_strike_4f.png",
+      "sha256": "70f9bb68fe15b22afd40e37744e34eb5a1471efcce5200f5fabfcf3578edf776",
+      "sourceSize": [
+        512,
+        128
+      ],
+      "nativeGrid": [
+        512,
+        128
+      ],
+      "mode": "native-sheet",
+      "cellSize": 128,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_lair_axe_strike_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art10/20. Partial set; missing files explicit in runtime manifest.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/fx_lair_brute_torch_4f.png",
+      "sha256": "3db5c8dcf89e66c8c3f6925162cee3b0f4477eb9171485380984c3df9d0a6792",
+      "sourceSize": [
+        256,
+        64
+      ],
+      "nativeGrid": [
+        256,
+        64
+      ],
+      "mode": "native-sheet",
+      "cellSize": 64,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_lair_brute_torch_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art10/20. Partial set; missing files explicit in runtime manifest.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/fx_lair_brute_punch_4f.png",
+      "sha256": "b7703ce16cf22faa22659dd37784250c5a25c23ee57275741f08696bd9ec9b70",
+      "sourceSize": [
+        512,
+        128
+      ],
+      "nativeGrid": [
+        512,
+        128
+      ],
+      "mode": "native-sheet",
+      "cellSize": 128,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_lair_brute_punch_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art10/20. Partial set; missing files explicit in runtime manifest.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
       }
     }
   ]

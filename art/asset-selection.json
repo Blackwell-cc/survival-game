@@ -3882,6 +3882,34 @@
         "description": "สร้างและเผยแพร่แล้ว แปลงเข้า public/assets แล้ว (--colors=12) แต่โค้ดยังไม่โหลด รอแชตหลักเปลี่ยนไอคอนที่ยืมใน passives.ts",
         "notes": "Claude review 2026-12-06 (N55, 28dd4c5/e291b10): pass. Match the seven X3 icons in outline, shading and size; three distinct main colours (teal-silver buckler with 8-ray sun emblem, gold eye with red diamond pupil, purple book with cyan EXP gem). No cross, no text. Converted with node tools/pixelate.mjs --colors=12 (REQUIRED for these three); public/assets PNGs are byte-identical to Codex's checked native SHA in docs/art-previews/n55-passive-icons.json. Created/published and converted only; not integrated in game code."
       }
+    },
+    {
+      "id": "N54-MINIONS",
+      "phase": 2,
+      "pr": 16,
+      "mode": "native-sheet",
+      "manifest": "docs/art-previews/n54-minions-runtime.json",
+      "prompt": "art/source/n54/selected-monsters/delivery-plan.json",
+      "preview": "docs/art-previews/n54-selected-monsters-identity.png",
+      "notes": "docs/art-previews/n54-minions-handoff.md",
+      "title": "มอนสเตอร์รังมังกร4ตัวตามภาพที่เจ้าของเลือก — 10/20ไฟล์",
+      "files": [
+        "mon_lair_axe_idle_2f.png",
+        "mon_lair_axe_move_4f.png",
+        "mon_lair_axe_attack_4f.png",
+        "mon_lair_brute_idle_2f.png",
+        "mon_lair_brute_move_4f.png",
+        "mon_lair_brute_attack_4f.png",
+        "fx_lair_axe_plume_4f.png",
+        "fx_lair_axe_strike_4f.png",
+        "fx_lair_brute_torch_4f.png",
+        "fx_lair_brute_punch_4f.png"
+      ],
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art10/20. Partial set; missing files explicit in runtime manifest.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
     }
   ]
 }
