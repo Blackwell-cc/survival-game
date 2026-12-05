@@ -8,6 +8,9 @@ export type MiniBossId =
 export type MonsterId =
   | 'slimeGreen'
   | 'slimePoison'
+  // The slime family's later members (docs/03-stages-monsters.md "ครอบครัวสไลม์"): sticky goo and the one that blows up.
+  | 'slimeSticky'
+  | 'slimeBoom'
   | 'kingSlime'
   // Map 2, Mushroom Forest (docs/03-stages-monsters.md)
   | 'mushroom'
@@ -37,19 +40,58 @@ export type MonsterAi =
   | { kind: 'wolf'; range: number; windup: number; lungeSpeed: number; lungeTime: number; recover: number; cooldown: number }
   | { kind: 'archer'; hold: number; near: number; range: number; windup: number; recover: number; cooldown: number; arrowSpeed: number; arrowLife: number }
   /** Bandit: in a raid stage it runs to a crate and flees with it at `fleeSpeed` times its speed (src/sim/objectives.ts); elsewhere it just chases. */
-  | { kind: 'raider'; fleeSpeed: number };
+  | { kind: 'raider'; fleeSpeed: number }
+  /** A slime: moves in hops and may have one attack (src/sim/slime.ts). */
+  | { kind: 'slime'; hop: SlimeHop; attack?: SlimeAttack };
 
-/** A cloud or puddle a monster leaves where it dies. */
+/**
+ * How a slime hops (src/sim/slime.ts): one hop takes `period` seconds; it spends the share `air` of that in the air, where it
+ * moves fast, and the rest squashed on the ground, where it creeps at `creep` times its speed (on average it still walks at its
+ * `speed`, so the fewer it creeps the faster it flies). `lift` is how high the drawing rises at the top of a hop, in px at scale 1
+ * (looks only: a slime in the air still touches).
+ */
+export interface SlimeHop {
+  period: number;
+  air: number;
+  creep: number;
+  lift: number;
+}
+
+/**
+ * A slime's attack (src/sim/slime.ts), each with a tell the player can read:
+ * - bump: within `range` px it squashes down for `windup` s, then leaps at the hero at `leapSpeed` px/s for `leapTime` s,
+ *   wobbles `recover` s and waits `cooldown` s. The leap hurts by touch, like any monster.
+ * - spit: between `near` and `range` px it stops and puffs up for `windup` s, then lobs a glob at where the hero stands. The
+ *   landing spot is marked while it flies; it splashes `splash` px for `damage` × its touch damage and leaves `puddle`.
+ * - boom: within `range` px it stops, swells and flashes for `fuse` s (a red circle shows the reach), then bursts: `damage` ×
+ *   its touch damage to a hero within `radius` px. It gives no EXP when it bursts by itself; killed first, it just pops.
+ */
+export type SlimeAttack =
+  | { kind: 'bump'; range: number; windup: number; leapSpeed: number; leapTime: number; recover: number; cooldown: number }
+  | { kind: 'spit'; near: number; range: number; windup: number; recover: number; cooldown: number; splash: number; damage: number; puddle: MonsterPuddle }
+  | { kind: 'boom'; range: number; fuse: number; radius: number; damage: number };
+
+/** A cloud or puddle a monster leaves where it dies (or where a spat glob lands). */
 export interface MonsterPuddle {
   radius: number;
   /** Damage per second to a hero standing in it (0 for a harmless cloud). */
   dps: number;
   life: number;
-  /** Share of the hero's speed taken away while inside (the mushroom's spore cloud). */
+  /** Share of the hero's speed taken away while inside (the mushroom's spore cloud, slime goo). */
   slow?: number;
-  /** How it is drawn. Plain puddles are drawn by RunScene, spore clouds by src/render/forestFx.ts. */
-  kind?: 'poison' | 'spore';
+  /**
+   * How it is drawn. Spore clouds and the Queen's poison by src/render/forestFx.ts; the slimes' purple `toxic` pools, teal sticky
+   * `goo` and the King's green `slime` goo by src/render/slimeFx.ts; plain puddles (left out) by RunScene.
+   */
+  kind?: PuddleKind;
 }
+
+export type PuddleKind = 'poison' | 'spore' | 'toxic' | 'goo' | 'slime';
+
+/** Every small slime hops like this unless it says otherwise; bosses hop slower and higher. */
+const HOP_SMALL: SlimeHop = { period: 0.62, air: 0.72, creep: 0.5, lift: 9 };
+const HOP_BOSS: SlimeHop = { period: 1.05, air: 0.6, creep: 0.5, lift: 14 };
+const SLIME_BOSS: MonsterAi = { kind: 'slime', hop: HOP_BOSS };
 
 /**
  * What a stage boss does (src/sim/miniboss.ts). It stomps after the hero like every boss and, every few seconds, stops to wind up
@@ -97,13 +139,35 @@ export interface MonsterDef {
 }
 
 export const MONSTERS: Record<MonsterId, MonsterDef> = {
-  // ---- map 1: Slime Field (a level 1 hero)
-  slimeGreen: { id: 'slimeGreen', hp: 10, speed: 46, damage: 7, radius: 12, xp: 1, knockResist: 0 },
-  slimePoison: {
-    id: 'slimePoison', hp: 17, speed: 52, damage: 9, radius: 12, xp: 2, knockResist: 0,
-    puddle: { radius: 24, dps: 10, life: 2.5 },
+  // ---- map 1: Slime Field (a level 1 hero). The slime family (docs/03-stages-monsters.md "ครอบครัวสไลม์"): every one hops, and
+  // each later one brings a new attack: green bumps, poison spits, sticky leaves goo that slows, boom blows up.
+  slimeGreen: {
+    id: 'slimeGreen', hp: 10, speed: 46, damage: 7, radius: 12, xp: 1, knockResist: 0,
+    ai: { kind: 'slime', hop: HOP_SMALL, attack: { kind: 'bump', range: 50, windup: 0.45, leapSpeed: 200, leapTime: 0.22, recover: 0.4, cooldown: 3.5 } },
   },
-  kingSlime: { id: 'kingSlime', hp: 2600, speed: 42, damage: 18, radius: 50, xp: 60, knockResist: 1, boss: true },
+  slimePoison: {
+    id: 'slimePoison', hp: 17, speed: 44, damage: 9, radius: 12, xp: 2, knockResist: 0,
+    puddle: { radius: 24, dps: 10, life: 2.5, kind: 'toxic' },
+    ai: {
+      kind: 'slime', hop: { period: 0.7, air: 0.7, creep: 0.5, lift: 8 },
+      attack: {
+        kind: 'spit', near: 80, range: 220, windup: 0.8, recover: 0.5, cooldown: 5.5, splash: 24, damage: 0.7,
+        puddle: { radius: 20, dps: 6, life: 1.8, kind: 'toxic' },
+      },
+    },
+  },
+  // Slow and chewy; bursts into teal goo that drags at the hero's feet.
+  slimeSticky: {
+    id: 'slimeSticky', hp: 26, speed: 38, damage: 8, radius: 13, xp: 2, knockResist: 0.25,
+    puddle: { radius: 28, dps: 0, life: 2.8, slow: 0.35, kind: 'goo' },
+    ai: { kind: 'slime', hop: { period: 0.9, air: 0.6, creep: 0.4, lift: 6 }, attack: { kind: 'bump', range: 46, windup: 0.55, leapSpeed: 160, leapTime: 0.26, recover: 0.5, cooldown: 4 } },
+  },
+  // Quick and jittery; runs up and blows itself up. Few at a time.
+  slimeBoom: {
+    id: 'slimeBoom', hp: 14, speed: 60, damage: 8, radius: 12, xp: 3, knockResist: 0, maxAlive: 6,
+    ai: { kind: 'slime', hop: { period: 0.46, air: 0.7, creep: 0.5, lift: 7 }, attack: { kind: 'boom', range: 46, fuse: 1, radius: 58, damage: 2.2 } },
+  },
+  kingSlime: { id: 'kingSlime', hp: 2600, speed: 42, damage: 18, radius: 50, xp: 60, knockResist: 1, boss: true, ai: { kind: 'slime', hop: { period: 1.15, air: 0.6, creep: 0.5, lift: 18 } } },
 
   // ---- map 2: Mushroom Forest (a level 10+ hero: about 5× the HP and 1.7× the damage of a slime)
   // Slow and tanky; bursts into a spore cloud that drags the hero down for a few seconds.
@@ -141,20 +205,20 @@ export const MONSTERS: Record<MonsterId, MonsterDef> = {
   // ---- stage bosses (src/sim/miniboss.ts). hp is the base; each stage scales it (bossHpMul and the stage's monsterHpMul in src/data/zones.ts).
   // Meadow
   bigSlime: {
-    id: 'bigSlime', hp: 280, speed: 40, damage: 16, radius: 40, xp: 30, knockResist: 1, boss: true,
+    id: 'bigSlime', hp: 280, speed: 40, damage: 16, radius: 40, xp: 30, knockResist: 1, boss: true, ai: SLIME_BOSS,
     mini: { base: 'slimeGreen', scale: 3.4, tint: null, blast: 'slime', slam: { radius: 88, damage: 1.7, start: 190 } },
   },
   toxicSlime: {
-    id: 'toxicSlime', hp: 360, speed: 42, damage: 19, radius: 40, xp: 36, knockResist: 1, boss: true,
-    puddle: { radius: 80, dps: 12, life: 3.5 },
+    id: 'toxicSlime', hp: 360, speed: 42, damage: 19, radius: 40, xp: 36, knockResist: 1, boss: true, ai: SLIME_BOSS,
+    puddle: { radius: 80, dps: 12, life: 3.5, kind: 'toxic' },
     mini: { base: 'slimePoison', scale: 3.4, tint: null, blast: 'slime', slam: { radius: 92, damage: 1.6, start: 190 }, call: { monster: 'slimePoison', count: [3, 4] } },
   },
   wardenSlime: {
-    id: 'wardenSlime', hp: 440, speed: 40, damage: 18, radius: 38, xp: 40, knockResist: 1, boss: true,
+    id: 'wardenSlime', hp: 440, speed: 40, damage: 18, radius: 38, xp: 40, knockResist: 1, boss: true, ai: SLIME_BOSS,
     mini: { base: 'slimeGreen', scale: 3.2, tint: 0x8fb4ff, blast: 'slime', call: { monster: 'slimeGreen', count: [4, 6] } },
   },
   gluttonSlime: {
-    id: 'gluttonSlime', hp: 560, speed: 36, damage: 21, radius: 43, xp: 46, knockResist: 1, boss: true,
+    id: 'gluttonSlime', hp: 560, speed: 36, damage: 21, radius: 43, xp: 46, knockResist: 1, boss: true, ai: SLIME_BOSS,
     mini: { base: 'slimePoison', scale: 3.6, tint: 0xffb872, blast: 'slime', slam: { radius: 105, damage: 1.7, start: 210 }, call: { monster: 'slimeGreen', count: [4, 5] } },
   },
   bristleWolf: {

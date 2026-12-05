@@ -1,7 +1,7 @@
 import type { ClassId } from '../data/classes';
 import type { ChestKind, CrateKind, ItemId } from '../data/items';
 import type { DecorKind, LandmarkId } from '../data/maps';
-import type { MonsterDef, MonsterId } from '../data/monsters';
+import type { MonsterDef, MonsterId, PuddleKind } from '../data/monsters';
 import type { PassiveId } from '../data/passives';
 import type { SkillId } from '../data/skills';
 
@@ -217,8 +217,8 @@ export interface Hazard {
   dps: number;
   life: number;
   maxLife: number;
-  /** What it is: a plain puddle when left out. Spore clouds and poison patches are drawn by src/render/forestFx.ts. */
-  kind?: 'poison' | 'spore';
+  /** What it is: a plain puddle when left out. Spore clouds and poison patches are drawn by src/render/forestFx.ts, slime goo by src/render/slimeFx.ts. */
+  kind?: PuddleKind;
   /** Share of speed it takes from a hero standing in it. */
   slow?: number;
 }
@@ -284,4 +284,9 @@ export type SimEvent =
   /** Something happened to the stage's objective: a bandit grabbed a crate, got away, or was stopped; the wagon or farm fell; the wagon arrived. */
   | { type: 'objective'; what: 'grab' | 'stolen' | 'saved' | 'failed' | 'done' | 'half' | 'low'; x: number; y: number }
   /** A stage without a boss was won by lasting to the end or by its objective. */
-  | { type: 'stageClear' };
+  | { type: 'stageClear' }
+  /** Slime goo hit the ground (a spat glob landing, a boom slime bursting): the renderer splashes it (src/render/slimeFx.ts). */
+  | { type: 'splat'; x: number; y: number; radius: number; tint: SlimeTint };
+
+/** The colours of slime goo: green (and the King), purple poison, teal sticky goo, the boom slime's orange. */
+export type SlimeTint = 'green' | 'toxic' | 'goo' | 'boom';

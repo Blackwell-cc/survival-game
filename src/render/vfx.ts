@@ -316,6 +316,28 @@ export class Vfx {
     });
   }
 
+  /**
+   * Slime goo hits the ground (src/render/slimeFx.ts): a flat ring of goo, droplets thrown up that fall back, and a soft glow
+   * of the goo's colour. `colors` are [main, dark, light]; `hot` adds embers (the boom slime).
+   */
+  gooSplash(x: number, y: number, radius: number, colors: readonly number[], hot = false): void {
+    const big = Math.sqrt(Math.max(1, radius / 26));
+    this.ring(x, y, colors[2], radius * 0.25, radius * 1.05, 0.32, 3 * big, 0.75);
+    this.ring(x, y, colors[0], radius * 0.15, radius * 0.8, 0.4, 5 * big, 0.55, 0.05);
+    this.burst({
+      count: Math.min(36, Math.round(10 * big + radius / 6)), x, y: y - 4, jitter: radius * 0.3, speed: [50 * big, 150 * big], rise: 110,
+      gravity: 420, life: [0.35, 0.7], size: [2, 4 + big], endSize: 0.5, colors: [...colors],
+    });
+    this.glow(x, y - 6, colors[0], radius * 0.9, 0.22, { alpha: 0.45 });
+    if (hot) {
+      this.burst({
+        count: 14, x, y: y - 8, jitter: radius * 0.2, speed: [90, 220], rise: 140, gravity: 300, life: [0.4, 0.8], size: [2, 2],
+        colors: [0xffe08a, 0xffb347, WHITE], add: true, shape: 'streak',
+      });
+      this.mark('scorch', x, y, radius * 0.7, 2.2, true);
+    }
+  }
+
   /** The hero drinks a potion: green light and bubbles rising. */
   potion(): void {
     const { x, y } = this.world.player;

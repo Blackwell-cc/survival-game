@@ -1,6 +1,7 @@
 /**
  * The balance bot's brain, shared by tools/sim-bot.ts (one stage, many runs) and tools/sim-zones.ts (every zone stage).
- * It plays whole runs of src/sim with no screen: kites crowds, dodges warning circles, spore orbs, wolf lanes and arrows,
+ * It plays whole runs of src/sim with no screen: kites crowds, dodges warning circles, spore orbs, wolf lanes, arrows and the
+ * slimes' tells (a crouching slime's line, a swelling boom slime, a spat glob's landing ring),
  * grabs nearby gems, drinks a potion when hurt, and picks level-up cards with a simple priority. It is not a good player,
  * so read the numbers against each other (and against the targets in docs/03-stages-monsters.md), not as a promise.
  */
@@ -45,7 +46,7 @@ export function steer(world: World): void {
     }
   }
   for (const h of world.hazards) {
-    if (h.kind === 'spore' || h.dps > 0) {
+    if (h.kind === 'spore' || h.dps > 0 || (h.slow ?? 0) > 0) {
       const dx = p.x - h.x;
       const dy = p.y - h.y;
       const d = Math.hypot(dx, dy) || 1;
@@ -88,6 +89,41 @@ export function steer(world: World): void {
     if (along < 0 || along > 260) continue;
     const cross = rx * e.dirY - ry * e.dirX;
     if (Math.abs(cross) > 40) continue;
+    const side = cross >= 0 ? 1 : -1;
+    ax += e.dirY * side * 3;
+    ay += -e.dirX * side * 3;
+  }
+  // Slimes (src/sim/slime.ts): leave a spat glob's landing ring, run from a swelling boom slime, step off a crouching slime's line.
+  for (const g of world.globs) {
+    // Only when it is about to land, and keep going the way the hero faces when it is right underfoot (no blind run).
+    if (g.time - g.t > 0.55) continue;
+    const dx = p.x - g.tx;
+    const dy = p.y - g.ty;
+    const d = Math.hypot(dx, dy);
+    if (d >= g.splash + 20) continue;
+    const ux = d > 4 ? dx / d : p.faceX;
+    const uy = d > 4 ? dy / d : p.faceY;
+    ax += ux * 2.5;
+    ay += uy * 2.5;
+  }
+  for (const e of world.enemies) {
+    const ai = e.def.ai;
+    if (!e.alive || e.act !== 1 || ai?.kind !== 'slime' || !ai.attack) continue;
+    const rx = p.x - e.x;
+    const ry = p.y - e.y;
+    if (ai.attack.kind === 'boom') {
+      const d = Math.hypot(rx, ry) || 1;
+      if (d < ai.attack.radius * Math.sqrt(e.scale) + 40) {
+        ax += (rx / d) * 4;
+        ay += (ry / d) * 4;
+      }
+      continue;
+    }
+    if (ai.attack.kind !== 'bump') continue;
+    const along = rx * e.dirX + ry * e.dirY;
+    if (along < 0 || along > ai.attack.leapSpeed * ai.attack.leapTime + 40) continue;
+    const cross = rx * e.dirY - ry * e.dirX;
+    if (Math.abs(cross) > 34) continue;
     const side = cross >= 0 ? 1 : -1;
     ax += e.dirY * side * 3;
     ay += -e.dirX * side * 3;
