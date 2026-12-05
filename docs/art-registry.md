@@ -56,7 +56,7 @@
 | N46 ราชาสไลม์: แอนิเมชัน 5 แผ่น + เอฟเฟกต์ 3 (กระแทกพื้น ก้อนเมือกเขียว แอ่งเขียว) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n46-king-slime.png) · [GIF](art-previews/n46-king-slime.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N47 ตัวละคร HD ต้นแบบ (ผ่านแล้ว · ภาพโชว์ Warrior ใหม่ใช้ในเกม · ชุดยืน/วิ่งรอ N51) | 1 | 1 | 1 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n47-hero-hd-pilot.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N49 พื้นเมือง HD คมขึ้น 2 เท่า (35 PNG / 37 รายการ ครบ · แปลงเข้า public/assets ครบ · รอประกอบหมู่บ้านใหม่) | 35 | 2 | 35 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n49-town-ground.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N51 ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 แผ่นแปลงแล้ว · Mage 8 แผ่นมาแล้วรอแปลง) | 16 | 1 | 16 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n51-hero-hd-sheets.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N51 ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 แปลงแล้ว · รอแชตหลักเช็กในเกม) | 16 | 1 | 16 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n51-hero-hd-sheets.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N52 เอฟเฟกต์สกิลจอมเวทนำร่อง (28/28 ไฟล์ · รอเจ้าของดู) | 28 | 1 | 28 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N50 ตึกและของตกแต่งหมู่บ้าน HD (บ้านแดงต้นแบบ 1/55 แปลงแล้ว · ยังไม่ใส่ในเมือง) | 1 | 2 | 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n50-village-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
@@ -989,7 +989,7 @@
 | [tile_town_bank_b.png](../art/incoming/tile_town_bank_b.png) | 128×64 | `e108a430120e` | พร้อมให้ Claude นำเข้า |
 | [tile_town_water_3f.png](../art/incoming/tile_town_water_3f.png) | 384×128 | `ec5a5fee86d8` | พร้อมให้ Claude นำเข้า |
 
-### N51 — ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 แผ่นแปลงแล้ว · Mage 8 แผ่นมาแล้วรอแปลง)
+### N51 — ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 แปลงแล้ว · รอแชตหลักเช็กในเกม)
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n51-hero-hd-sheets.md)
 

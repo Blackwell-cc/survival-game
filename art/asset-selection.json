@@ -3347,7 +3347,7 @@
     },
     {
       "id": "N51",
-      "title": "ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 แผ่นแปลงแล้ว · Mage 8 แผ่นมาแล้วรอแปลง)",
+      "title": "ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 แปลงแล้ว · รอแชตหลักเช็กในเกม)",
       "phase": 1,
       "pr": 16,
       "preview": "docs/art-previews/n51-hero-hd-sheets.png",
@@ -3357,7 +3357,7 @@
       "prompt": "art/prompts/54-hero-hd.md",
       "defaultUsage": {
         "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (แผ่นละ 128×128 ต่อเฟรม เท้าแถว 108) ทับแผ่น 64 เดิม · โค้ด paper-doll รองรับช่อง 128 รวมเข้า auto แล้ว (b8edfda) · จุดมือ/หัวอ่านจาก docs/art-previews/n51-hero-hd-sheets.json ผ่าน vite.config.ts · แชตหลักจะเปิดเกมเช็กแล้วบอกผลก่อนเปลี่ยนเป็น \"ใช้ในเกม\"",
+        "description": "แปลงเข้า public/assets ครบ 16 แผ่น (แผ่นละ 128×128 ต่อเฟรม เท้าแถว 108 · Mage แบบปกติสูง 104 เพราะหมวก แชตหลักรับได้) ทับแผ่น 64 เดิม · โค้ด paper-doll รองรับช่อง 128 รวมเข้า auto แล้ว (b8edfda) · จุดมือ/หัวทั้งสองคลาสอ่านจาก docs/art-previews/n51-hero-hd-sheets.json ผ่าน vite.config.ts · แชตหลักจะเปิดเกมเช็กแล้วบอกผลก่อนเปลี่ยนเป็น \"ใช้ในเกม\"",
         "notes": "Owner approved N47 and said \"รวมเลย\" for the paper-doll merge; main session asked the art-codex Claude session to convert the Warrior 8 on 2026-12-05. Redraws of N6, N20 files (old 64 px sheets kept in Git history). Mage sources moved from {\"hero_mage_default_attack_3f.png\":\"N6\",\"hero_mage_default_hurt_1f.png\":\"N6\",\"hero_mage_base_idle_2f.png\":\"N20\",\"hero_mage_base_run_4f.png\":\"N20\",\"hero_mage_base_attack_3f.png\":\"N20\",\"hero_mage_base_hurt_1f.png\":\"N20\"}. Retired groups emptied by these redraws: N6 (ท่าโจมตีและโดนตี Warrior Mage); N20 (ตัวฮีโร่แบบไม่มีอาวุธ Warrior + Mage (ระบบชุดแต่งตัว))."
       },
       "initialDeliveryCommit": "8f26a73",
@@ -3378,49 +3378,7 @@
         "hero_mage_base_run_4f.png",
         "hero_mage_base_attack_3f.png",
         "hero_mage_base_hurt_1f.png"
-      ],
-      "usageOverrides": {
-        "hero_mage_default_idle_2f.png": {
-          "status": "ready-to-integrate",
-          "description": "Codex ส่งแล้ว (6b8152d) ตรวจในโฟลเดอร์ชั่วคราวผ่าน (ช่อง 128 เท้าแถว 108) · ยังไม่แปลง: public/assets ยังเป็นแผ่น 64 เดิม รอแชตหลักสั่งหลังเช็ก Warrior ในเกม",
-          "notes": "Sources replaced in art/incoming by the codex/night-art merge; runtime file intentionally not converted yet."
-        },
-        "hero_mage_default_run_4f.png": {
-          "status": "ready-to-integrate",
-          "description": "Codex ส่งแล้ว (6b8152d) ตรวจในโฟลเดอร์ชั่วคราวผ่าน (ช่อง 128 เท้าแถว 108) · ยังไม่แปลง: public/assets ยังเป็นแผ่น 64 เดิม รอแชตหลักสั่งหลังเช็ก Warrior ในเกม",
-          "notes": "Sources replaced in art/incoming by the codex/night-art merge; runtime file intentionally not converted yet."
-        },
-        "hero_mage_default_attack_3f.png": {
-          "status": "ready-to-integrate",
-          "description": "Codex ส่งแล้ว (6b8152d) ตรวจในโฟลเดอร์ชั่วคราวผ่าน (ช่อง 128 เท้าแถว 108) · ยังไม่แปลง: public/assets ยังเป็นแผ่น 64 เดิม รอแชตหลักสั่งหลังเช็ก Warrior ในเกม",
-          "notes": "Sources replaced in art/incoming by the codex/night-art merge; runtime file intentionally not converted yet."
-        },
-        "hero_mage_default_hurt_1f.png": {
-          "status": "ready-to-integrate",
-          "description": "Codex ส่งแล้ว (6b8152d) ตรวจในโฟลเดอร์ชั่วคราวผ่าน (ช่อง 128 เท้าแถว 108) · ยังไม่แปลง: public/assets ยังเป็นแผ่น 64 เดิม รอแชตหลักสั่งหลังเช็ก Warrior ในเกม",
-          "notes": "Sources replaced in art/incoming by the codex/night-art merge; runtime file intentionally not converted yet."
-        },
-        "hero_mage_base_idle_2f.png": {
-          "status": "ready-to-integrate",
-          "description": "Codex ส่งแล้ว (6b8152d) ตรวจในโฟลเดอร์ชั่วคราวผ่าน (ช่อง 128 เท้าแถว 108) · ยังไม่แปลง: public/assets ยังเป็นแผ่น 64 เดิม รอแชตหลักสั่งหลังเช็ก Warrior ในเกม",
-          "notes": "Sources replaced in art/incoming by the codex/night-art merge; runtime file intentionally not converted yet."
-        },
-        "hero_mage_base_run_4f.png": {
-          "status": "ready-to-integrate",
-          "description": "Codex ส่งแล้ว (6b8152d) ตรวจในโฟลเดอร์ชั่วคราวผ่าน (ช่อง 128 เท้าแถว 108) · ยังไม่แปลง: public/assets ยังเป็นแผ่น 64 เดิม รอแชตหลักสั่งหลังเช็ก Warrior ในเกม",
-          "notes": "Sources replaced in art/incoming by the codex/night-art merge; runtime file intentionally not converted yet."
-        },
-        "hero_mage_base_attack_3f.png": {
-          "status": "ready-to-integrate",
-          "description": "Codex ส่งแล้ว (6b8152d) ตรวจในโฟลเดอร์ชั่วคราวผ่าน (ช่อง 128 เท้าแถว 108) · ยังไม่แปลง: public/assets ยังเป็นแผ่น 64 เดิม รอแชตหลักสั่งหลังเช็ก Warrior ในเกม",
-          "notes": "Sources replaced in art/incoming by the codex/night-art merge; runtime file intentionally not converted yet."
-        },
-        "hero_mage_base_hurt_1f.png": {
-          "status": "ready-to-integrate",
-          "description": "Codex ส่งแล้ว (6b8152d) ตรวจในโฟลเดอร์ชั่วคราวผ่าน (ช่อง 128 เท้าแถว 108) · ยังไม่แปลง: public/assets ยังเป็นแผ่น 64 เดิม รอแชตหลักสั่งหลังเช็ก Warrior ในเกม",
-          "notes": "Sources replaced in art/incoming by the codex/night-art merge; runtime file intentionally not converted yet."
-        }
-      }
+      ]
     },
     {
       "id": "N52",
