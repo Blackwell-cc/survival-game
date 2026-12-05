@@ -2,8 +2,8 @@
   "task": "N50",
   "role": "X1 independent actual-asset compositor; does not author canonical assets",
   "schemaVersion": 1,
-  "gitSnapshot": "dde50576182698cabab3666bf93cfed69a87c524",
-  "state": "assembled-all-55-assets-visually-inspected",
+  "gitSnapshot": "2ab9a20f61453e255574635559c5a1ca068002be",
+  "state": "assembled-all-assets-awaiting-visual-review",
   "final": "full",
   "complete": true,
   "delivered": 55,
@@ -1176,7 +1176,7 @@
     },
     {
       "file": "docs/art-previews/n50-village-kit.json",
-      "sha256": "4ecbd4aae080013cf1fdb17a052d60b3f2f7d8b1e85f1ba061a79f04eb8667e2",
+      "sha256": "5b060508d2884ccdbd2022a95ad5b63c4446443560d7aa0158c9610b17550127",
       "role": "metadata only"
     },
     {
@@ -1188,6 +1188,11 @@
       "file": "docs/art-previews/n48-village-concept.json",
       "sha256": "fa578326684f2643d25ee552a76e97cdebcd62e7c5ee9f2971f87f89b33a5cb0",
       "role": "metadata only"
+    },
+    {
+      "file": "art/source/n50-assembled-preview.mjs",
+      "sha256": "1895dcecff45384d4c9d371eef8576cafd9b73ff13bd4340b0c38655517c774d",
+      "role": "exact compositor source"
     },
     {
       "file": "tools/pixelate.mjs",
@@ -1568,17 +1573,12 @@
       "file": "art/incoming/tile_town_shadow_blob.png",
       "sha256": "ed5d41fad62b8df53441fe965a69b8318d6eab803c8f6efabe5fd4fb1a98a545",
       "role": "canonical pixel input"
-    },
-    {
-      "file": "art/source/n50-assembled-preview.mjs",
-      "sha256": "bd813fba8af72ba4ea6f3ea9811a9c07996d79f6e6fe6fcd2362999ad58aed42",
-      "role": "renderer source"
     }
   ],
   "main": {
     "name": "fountain",
     "file": "docs/art-previews/n50-village-assembled-gameview.png",
-    "sha256": "a07a0481bc743f91e510bca79134b5dfd702e75ac70e5593670cf4054d5485f3",
+    "sha256": "93439f3600fdbc2ba50471d964b881d362efada3185924b4e7a394300bef41e1",
     "screen": [
       1920,
       1080
@@ -1811,7 +1811,7 @@
     {
       "name": "fountain",
       "file": "docs/art-previews/n50-village-assembled-gameview.png",
-      "sha256": "a07a0481bc743f91e510bca79134b5dfd702e75ac70e5593670cf4054d5485f3",
+      "sha256": "93439f3600fdbc2ba50471d964b881d362efada3185924b4e7a394300bef41e1",
       "screen": [
         1920,
         1080
@@ -2043,7 +2043,7 @@
     {
       "name": "market",
       "file": "docs/art-previews/n50-village-assembled-market.png",
-      "sha256": "6ef5f72f36f1246d56a59988d0de429334455f8c80329bbcd694fbd86bb0c7f8",
+      "sha256": "a15a477cd5230f50e31063780580e9493fd134e703308abda07408e30f362c76",
       "screen": [
         1920,
         1080
@@ -2083,6 +2083,7 @@
         "fountain-17",
         "bridge-18",
         "dock-19",
+        "wall_v-92",
         "wall_v-93",
         "wall_v-94",
         "wall_v-95",
@@ -2090,7 +2091,6 @@
         "wall_v-97",
         "wall_v-98",
         "wall_v-99",
-        "wall_v-100",
         "tree_oak-108",
         "tree_oak-110",
         "tree_pine-119",
@@ -2144,7 +2144,7 @@
       ],
       "depthOrder": [
         {
-          "id": "wall_v-93",
+          "id": "wall_v-92",
           "depthWorld": 780
         },
         {
@@ -2156,7 +2156,7 @@
           "depthWorld": 855
         },
         {
-          "id": "wall_v-94",
+          "id": "wall_v-93",
           "depthWorld": 876
         },
         {
@@ -2196,7 +2196,7 @@
           "depthWorld": 950.01
         },
         {
-          "id": "wall_v-95",
+          "id": "wall_v-94",
           "depthWorld": 972
         },
         {
@@ -2216,7 +2216,7 @@
           "depthWorld": 1050
         },
         {
-          "id": "wall_v-96",
+          "id": "wall_v-95",
           "depthWorld": 1068
         },
         {
@@ -2240,7 +2240,7 @@
           "depthWorld": 1160
         },
         {
-          "id": "wall_v-97",
+          "id": "wall_v-96",
           "depthWorld": 1164
         },
         {
@@ -2256,7 +2256,7 @@
           "depthWorld": 1235
         },
         {
-          "id": "wall_v-98",
+          "id": "wall_v-97",
           "depthWorld": 1260
         },
         {
@@ -2264,7 +2264,7 @@
           "depthWorld": 1280
         },
         {
-          "id": "wall_v-99",
+          "id": "wall_v-98",
           "depthWorld": 1356
         },
         {
@@ -2296,12 +2296,1042 @@
           "depthWorld": 1430
         },
         {
-          "id": "wall_v-100",
+          "id": "wall_v-99",
           "depthWorld": 1452
         },
         {
           "id": "lantern_string-170",
           "depthWorld": 10000
+        }
+      ],
+      "heroFootInsideBlockingBoxes": [],
+      "emptyPlannedAssetsInView": []
+    },
+    {
+      "name": "north",
+      "file": "art/.scratch/n50-assembled/north.png",
+      "sha256": "17baed14bc5a9583fb2ed2085047e775c5be93f3d1dd3bc76dcf4a1f2b0a562e",
+      "screen": [
+        1920,
+        1080
+      ],
+      "worldScale": 1.6875,
+      "hdArtScale": 0.84375,
+      "nativeOrigin": [
+        1162,
+        140
+      ],
+      "worldBounds": [
+        581,
+        70,
+        1137.7777777777778,
+        640
+      ],
+      "purpose": "partial town frame, exact gate/tower scale and depth",
+      "heroFootWorld": [
+        1220,
+        405
+      ],
+      "heroBodyScreenHeight": 77.625,
+      "heroFootScreen": [
+        1078.3125,
+        565.3125
+      ],
+      "visibleInstances": [
+        "class_hall-6",
+        "guild_house-7",
+        "bell_tower-8",
+        "gate_north-9",
+        "wall_h-29",
+        "wall_h-30",
+        "wall_h-31",
+        "wall_h-32",
+        "wall_h-33",
+        "wall_h-34",
+        "wall_h-35",
+        "wall_h-36",
+        "wall_h-37",
+        "wall_h-38",
+        "wall_h-39",
+        "wall_h-40",
+        "wall_h-41",
+        "wall_h-42",
+        "wall_h-43",
+        "wall_h-44",
+        "tree_oak-107",
+        "tree_oak-108",
+        "flower_bed-138",
+        "flower_bed-139",
+        "flower_bed-140",
+        "barrel_group-146",
+        "training_dummy-157",
+        "training_dummy-158",
+        "fence_h-173",
+        "fence_h-174"
+      ],
+      "visibleUniqueAssets": [
+        "class_hall",
+        "guild_house",
+        "bell_tower",
+        "gate_north",
+        "wall_h",
+        "tree_oak",
+        "flower_bed",
+        "barrel_group",
+        "training_dummy",
+        "fence_h"
+      ],
+      "depthOrder": [
+        {
+          "id": "wall_h-29",
+          "depthWorld": 300
+        },
+        {
+          "id": "wall_h-30",
+          "depthWorld": 300
+        },
+        {
+          "id": "wall_h-31",
+          "depthWorld": 300
+        },
+        {
+          "id": "wall_h-32",
+          "depthWorld": 300
+        },
+        {
+          "id": "wall_h-33",
+          "depthWorld": 300
+        },
+        {
+          "id": "wall_h-34",
+          "depthWorld": 300
+        },
+        {
+          "id": "wall_h-35",
+          "depthWorld": 300
+        },
+        {
+          "id": "wall_h-36",
+          "depthWorld": 300
+        },
+        {
+          "id": "wall_h-37",
+          "depthWorld": 300
+        },
+        {
+          "id": "wall_h-38",
+          "depthWorld": 300
+        },
+        {
+          "id": "wall_h-39",
+          "depthWorld": 300
+        },
+        {
+          "id": "wall_h-40",
+          "depthWorld": 300
+        },
+        {
+          "id": "wall_h-41",
+          "depthWorld": 300
+        },
+        {
+          "id": "wall_h-42",
+          "depthWorld": 300
+        },
+        {
+          "id": "wall_h-43",
+          "depthWorld": 300
+        },
+        {
+          "id": "wall_h-44",
+          "depthWorld": 300
+        },
+        {
+          "id": "gate_north-9",
+          "depthWorld": 300
+        },
+        {
+          "id": "approved-N47-warrior",
+          "depthWorld": 405
+        },
+        {
+          "id": "bell_tower-8",
+          "depthWorld": 490
+        },
+        {
+          "id": "guild_house-7",
+          "depthWorld": 520
+        },
+        {
+          "id": "class_hall-6",
+          "depthWorld": 550
+        },
+        {
+          "id": "barrel_group-146",
+          "depthWorld": 565
+        },
+        {
+          "id": "training_dummy-157",
+          "depthWorld": 650
+        },
+        {
+          "id": "training_dummy-158",
+          "depthWorld": 650
+        },
+        {
+          "id": "fence_h-173",
+          "depthWorld": 710
+        },
+        {
+          "id": "fence_h-174",
+          "depthWorld": 710
+        },
+        {
+          "id": "tree_oak-107",
+          "depthWorld": 850
+        },
+        {
+          "id": "tree_oak-108",
+          "depthWorld": 855
+        }
+      ],
+      "heroFootInsideBlockingBoxes": [],
+      "emptyPlannedAssetsInView": []
+    },
+    {
+      "name": "south",
+      "file": "art/.scratch/n50-assembled/south.png",
+      "sha256": "26dd8e3a84238ad51e3907e88a858cab5442236aecb8f8da0467e5418b745531",
+      "screen": [
+        1920,
+        1080
+      ],
+      "worldScale": 1.6875,
+      "hdArtScale": 0.84375,
+      "nativeOrigin": [
+        1262,
+        2440
+      ],
+      "worldBounds": [
+        631,
+        1220,
+        1137.7777777777778,
+        640
+      ],
+      "purpose": "south gate and home edge, same true game scale",
+      "heroFootWorld": [
+        1200,
+        1690
+      ],
+      "heroBodyScreenHeight": 77.625,
+      "heroFootScreen": [
+        960.1875,
+        793.125
+      ],
+      "visibleInstances": [
+        "house_red-0",
+        "house_blue-1",
+        "inn-3",
+        "gate_south-10",
+        "well-20",
+        "wall_h-55",
+        "wall_h-56",
+        "wall_h-57",
+        "wall_h-58",
+        "wall_h-59",
+        "wall_h-60",
+        "wall_h-61",
+        "wall_h-62",
+        "wall_h-63",
+        "wall_h-64",
+        "wall_h-65",
+        "wall_h-66",
+        "wall_h-67",
+        "wall_h-68",
+        "wall_h-69",
+        "wall_h-70",
+        "tree_pine-120",
+        "lamp_post-128",
+        "lamp_post-129",
+        "flower_bed-141",
+        "herb_garden_bed-144",
+        "barrel_group-147",
+        "hay_bale-153",
+        "vegetable_patch-161",
+        "inn_table_set-164",
+        "inn_table_set-165",
+        "signpost-169",
+        "fence_h-175"
+      ],
+      "visibleUniqueAssets": [
+        "house_red",
+        "house_blue",
+        "inn",
+        "gate_south",
+        "well",
+        "wall_h",
+        "tree_pine",
+        "lamp_post",
+        "flower_bed",
+        "herb_garden_bed",
+        "barrel_group",
+        "hay_bale",
+        "vegetable_patch",
+        "inn_table_set",
+        "signpost",
+        "fence_h"
+      ],
+      "depthOrder": [
+        {
+          "id": "house_blue-1",
+          "depthWorld": 1360
+        },
+        {
+          "id": "house_red-0",
+          "depthWorld": 1360
+        },
+        {
+          "id": "barrel_group-147",
+          "depthWorld": 1405
+        },
+        {
+          "id": "inn-3",
+          "depthWorld": 1430
+        },
+        {
+          "id": "inn_table_set-164",
+          "depthWorld": 1470
+        },
+        {
+          "id": "inn_table_set-165",
+          "depthWorld": 1480
+        },
+        {
+          "id": "well-20",
+          "depthWorld": 1490
+        },
+        {
+          "id": "hay_bale-153",
+          "depthWorld": 1530
+        },
+        {
+          "id": "fence_h-175",
+          "depthWorld": 1545
+        },
+        {
+          "id": "lamp_post-128",
+          "depthWorld": 1590
+        },
+        {
+          "id": "lamp_post-129",
+          "depthWorld": 1590
+        },
+        {
+          "id": "wall_h-55",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-56",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-57",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-58",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-59",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-60",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-61",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-62",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-63",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-64",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-65",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-66",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-67",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-68",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-69",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-70",
+          "depthWorld": 1620
+        },
+        {
+          "id": "gate_south-10",
+          "depthWorld": 1620
+        },
+        {
+          "id": "approved-N47-warrior",
+          "depthWorld": 1690
+        },
+        {
+          "id": "signpost-169",
+          "depthWorld": 1700
+        },
+        {
+          "id": "tree_pine-120",
+          "depthWorld": 1920
+        }
+      ],
+      "heroFootInsideBlockingBoxes": [],
+      "emptyPlannedAssetsInView": []
+    },
+    {
+      "name": "market",
+      "file": "art/.scratch/n50-assembled/market.png",
+      "sha256": "a15a477cd5230f50e31063780580e9493fd134e703308abda07408e30f362c76",
+      "screen": [
+        1920,
+        1080
+      ],
+      "worldScale": 1.6875,
+      "hdArtScale": 0.84375,
+      "nativeOrigin": [
+        2422,
+        1480
+      ],
+      "worldBounds": [
+        1211,
+        740,
+        1137.7777777777778,
+        640
+      ],
+      "purpose": "market and bridge; hero stays on market apron, not a simulated rail crossing",
+      "heroFootWorld": [
+        1860,
+        1100
+      ],
+      "heroBodyScreenHeight": 77.625,
+      "heroFootScreen": [
+        1095.1875,
+        607.5
+      ],
+      "visibleInstances": [
+        "house_red-0",
+        "house_blue-1",
+        "house_green-2",
+        "inn-3",
+        "stall_red-12",
+        "stall_blue-13",
+        "stall_green-14",
+        "quest_board-15",
+        "market_board-16",
+        "fountain-17",
+        "bridge-18",
+        "dock-19",
+        "wall_v-92",
+        "wall_v-93",
+        "wall_v-94",
+        "wall_v-95",
+        "wall_v-96",
+        "wall_v-97",
+        "wall_v-98",
+        "wall_v-99",
+        "tree_oak-108",
+        "tree_oak-110",
+        "tree_pine-119",
+        "lamp_post-123",
+        "lamp_post-125",
+        "lamp_post-126",
+        "lamp_post-127",
+        "bench-131",
+        "planter-134",
+        "planter-135",
+        "planter-136",
+        "barrel_group-147",
+        "crate_group-149",
+        "sacks-152",
+        "hand_cart-155",
+        "market_rug-166",
+        "market_rug-167",
+        "market_rug-168",
+        "lantern_string-170",
+        "rock_group-181",
+        "rock_group-182",
+        "fountain-water-overlay"
+      ],
+      "visibleUniqueAssets": [
+        "house_red",
+        "house_blue",
+        "house_green",
+        "inn",
+        "stall_red",
+        "stall_blue",
+        "stall_green",
+        "quest_board",
+        "market_board",
+        "fountain",
+        "bridge",
+        "dock",
+        "wall_v",
+        "tree_oak",
+        "tree_pine",
+        "lamp_post",
+        "bench",
+        "planter",
+        "barrel_group",
+        "crate_group",
+        "sacks",
+        "hand_cart",
+        "market_rug",
+        "lantern_string",
+        "rock_group",
+        "fountain_water_3f"
+      ],
+      "depthOrder": [
+        {
+          "id": "wall_v-92",
+          "depthWorld": 780
+        },
+        {
+          "id": "lamp_post-123",
+          "depthWorld": 800
+        },
+        {
+          "id": "tree_oak-108",
+          "depthWorld": 855
+        },
+        {
+          "id": "wall_v-93",
+          "depthWorld": 876
+        },
+        {
+          "id": "bench-131",
+          "depthWorld": 895
+        },
+        {
+          "id": "planter-134",
+          "depthWorld": 895
+        },
+        {
+          "id": "stall_blue-13",
+          "depthWorld": 920
+        },
+        {
+          "id": "stall_green-14",
+          "depthWorld": 920
+        },
+        {
+          "id": "stall_red-12",
+          "depthWorld": 920
+        },
+        {
+          "id": "planter-136",
+          "depthWorld": 947
+        },
+        {
+          "id": "crate_group-149",
+          "depthWorld": 950
+        },
+        {
+          "id": "fountain-17",
+          "depthWorld": 950
+        },
+        {
+          "id": "fountain-water-overlay",
+          "depthWorld": 950.01
+        },
+        {
+          "id": "wall_v-94",
+          "depthWorld": 972
+        },
+        {
+          "id": "quest_board-15",
+          "depthWorld": 1030
+        },
+        {
+          "id": "lamp_post-126",
+          "depthWorld": 1040
+        },
+        {
+          "id": "lamp_post-127",
+          "depthWorld": 1040
+        },
+        {
+          "id": "bridge-18",
+          "depthWorld": 1050
+        },
+        {
+          "id": "wall_v-95",
+          "depthWorld": 1068
+        },
+        {
+          "id": "market_board-16",
+          "depthWorld": 1080
+        },
+        {
+          "id": "lamp_post-125",
+          "depthWorld": 1090
+        },
+        {
+          "id": "approved-N47-warrior",
+          "depthWorld": 1100
+        },
+        {
+          "id": "hand_cart-155",
+          "depthWorld": 1160
+        },
+        {
+          "id": "planter-135",
+          "depthWorld": 1160
+        },
+        {
+          "id": "wall_v-96",
+          "depthWorld": 1164
+        },
+        {
+          "id": "sacks-152",
+          "depthWorld": 1180
+        },
+        {
+          "id": "tree_oak-110",
+          "depthWorld": 1210
+        },
+        {
+          "id": "rock_group-181",
+          "depthWorld": 1235
+        },
+        {
+          "id": "wall_v-97",
+          "depthWorld": 1260
+        },
+        {
+          "id": "dock-19",
+          "depthWorld": 1280
+        },
+        {
+          "id": "wall_v-98",
+          "depthWorld": 1356
+        },
+        {
+          "id": "house_blue-1",
+          "depthWorld": 1360
+        },
+        {
+          "id": "house_red-0",
+          "depthWorld": 1360
+        },
+        {
+          "id": "rock_group-182",
+          "depthWorld": 1360
+        },
+        {
+          "id": "house_green-2",
+          "depthWorld": 1380
+        },
+        {
+          "id": "barrel_group-147",
+          "depthWorld": 1405
+        },
+        {
+          "id": "inn-3",
+          "depthWorld": 1430
+        },
+        {
+          "id": "tree_pine-119",
+          "depthWorld": 1430
+        },
+        {
+          "id": "wall_v-99",
+          "depthWorld": 1452
+        },
+        {
+          "id": "lantern_string-170",
+          "depthWorld": 10000
+        }
+      ],
+      "heroFootInsideBlockingBoxes": [],
+      "emptyPlannedAssetsInView": []
+    },
+    {
+      "name": "homes",
+      "file": "art/.scratch/n50-assembled/homes.png",
+      "sha256": "9a6515386bdbc89ff43aaf48b8658942d93902380891427a6545394537f45feb",
+      "screen": [
+        1920,
+        1080
+      ],
+      "worldScale": 1.6875,
+      "hdArtScale": 0.84375,
+      "nativeOrigin": [
+        1922,
+        1950
+      ],
+      "worldBounds": [
+        961,
+        975,
+        1137.7777777777778,
+        640
+      ],
+      "purpose": "partial red-house scale proof at pin17 without placeholders",
+      "heroFootWorld": [
+        1570,
+        1400
+      ],
+      "heroBodyScreenHeight": 77.625,
+      "heroFootScreen": [
+        1027.6875,
+        717.1875
+      ],
+      "visibleInstances": [
+        "house_red-0",
+        "house_blue-1",
+        "house_green-2",
+        "inn-3",
+        "gate_south-10",
+        "quest_board-15",
+        "market_board-16",
+        "bridge-18",
+        "dock-19",
+        "well-20",
+        "wall_h-60",
+        "wall_h-61",
+        "wall_h-62",
+        "wall_h-63",
+        "wall_h-64",
+        "wall_h-65",
+        "wall_h-66",
+        "wall_h-67",
+        "wall_h-68",
+        "wall_h-69",
+        "wall_h-70",
+        "wall_h-71",
+        "wall_h-72",
+        "wall_h-73",
+        "wall_h-74",
+        "wall_v-95",
+        "wall_v-96",
+        "wall_v-97",
+        "wall_v-98",
+        "wall_v-99",
+        "wall_v-100",
+        "wall_corner-104",
+        "wall_water-106",
+        "tree_oak-109",
+        "tree_oak-110",
+        "lamp_post-124",
+        "lamp_post-125",
+        "lamp_post-126",
+        "lamp_post-127",
+        "lamp_post-128",
+        "lamp_post-129",
+        "bench-132",
+        "planter-135",
+        "flower_bed-141",
+        "barrel_group-147",
+        "sacks-152",
+        "hay_bale-153",
+        "hay_bale-154",
+        "hand_cart-155",
+        "vegetable_patch-161",
+        "vegetable_patch-162",
+        "chicken_coop-163",
+        "inn_table_set-164",
+        "inn_table_set-165",
+        "fence_h-175",
+        "fence_h-176",
+        "fence_h-177",
+        "fence_v-180",
+        "rock_group-181",
+        "rock_group-182"
+      ],
+      "visibleUniqueAssets": [
+        "house_red",
+        "house_blue",
+        "house_green",
+        "inn",
+        "gate_south",
+        "quest_board",
+        "market_board",
+        "bridge",
+        "dock",
+        "well",
+        "wall_h",
+        "wall_v",
+        "wall_corner",
+        "wall_water",
+        "tree_oak",
+        "lamp_post",
+        "bench",
+        "planter",
+        "flower_bed",
+        "barrel_group",
+        "sacks",
+        "hay_bale",
+        "hand_cart",
+        "vegetable_patch",
+        "chicken_coop",
+        "inn_table_set",
+        "fence_h",
+        "fence_v",
+        "rock_group"
+      ],
+      "depthOrder": [
+        {
+          "id": "quest_board-15",
+          "depthWorld": 1030
+        },
+        {
+          "id": "lamp_post-126",
+          "depthWorld": 1040
+        },
+        {
+          "id": "lamp_post-127",
+          "depthWorld": 1040
+        },
+        {
+          "id": "bridge-18",
+          "depthWorld": 1050
+        },
+        {
+          "id": "lamp_post-124",
+          "depthWorld": 1060
+        },
+        {
+          "id": "wall_v-95",
+          "depthWorld": 1068
+        },
+        {
+          "id": "market_board-16",
+          "depthWorld": 1080
+        },
+        {
+          "id": "lamp_post-125",
+          "depthWorld": 1090
+        },
+        {
+          "id": "bench-132",
+          "depthWorld": 1120
+        },
+        {
+          "id": "tree_oak-109",
+          "depthWorld": 1130
+        },
+        {
+          "id": "hand_cart-155",
+          "depthWorld": 1160
+        },
+        {
+          "id": "planter-135",
+          "depthWorld": 1160
+        },
+        {
+          "id": "wall_v-96",
+          "depthWorld": 1164
+        },
+        {
+          "id": "sacks-152",
+          "depthWorld": 1180
+        },
+        {
+          "id": "tree_oak-110",
+          "depthWorld": 1210
+        },
+        {
+          "id": "rock_group-181",
+          "depthWorld": 1235
+        },
+        {
+          "id": "wall_v-97",
+          "depthWorld": 1260
+        },
+        {
+          "id": "dock-19",
+          "depthWorld": 1280
+        },
+        {
+          "id": "wall_v-98",
+          "depthWorld": 1356
+        },
+        {
+          "id": "house_blue-1",
+          "depthWorld": 1360
+        },
+        {
+          "id": "house_red-0",
+          "depthWorld": 1360
+        },
+        {
+          "id": "rock_group-182",
+          "depthWorld": 1360
+        },
+        {
+          "id": "house_green-2",
+          "depthWorld": 1380
+        },
+        {
+          "id": "approved-N47-warrior",
+          "depthWorld": 1400
+        },
+        {
+          "id": "barrel_group-147",
+          "depthWorld": 1405
+        },
+        {
+          "id": "inn-3",
+          "depthWorld": 1430
+        },
+        {
+          "id": "wall_v-99",
+          "depthWorld": 1452
+        },
+        {
+          "id": "inn_table_set-164",
+          "depthWorld": 1470
+        },
+        {
+          "id": "inn_table_set-165",
+          "depthWorld": 1480
+        },
+        {
+          "id": "fence_v-180",
+          "depthWorld": 1490
+        },
+        {
+          "id": "well-20",
+          "depthWorld": 1490
+        },
+        {
+          "id": "hay_bale-154",
+          "depthWorld": 1500
+        },
+        {
+          "id": "chicken_coop-163",
+          "depthWorld": 1515
+        },
+        {
+          "id": "hay_bale-153",
+          "depthWorld": 1530
+        },
+        {
+          "id": "fence_h-175",
+          "depthWorld": 1545
+        },
+        {
+          "id": "fence_h-176",
+          "depthWorld": 1545
+        },
+        {
+          "id": "fence_h-177",
+          "depthWorld": 1545
+        },
+        {
+          "id": "wall_v-100",
+          "depthWorld": 1548
+        },
+        {
+          "id": "lamp_post-128",
+          "depthWorld": 1590
+        },
+        {
+          "id": "lamp_post-129",
+          "depthWorld": 1590
+        },
+        {
+          "id": "wall_h-60",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-61",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-62",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-63",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-64",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-65",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-66",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-67",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-68",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-69",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-70",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-71",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-72",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-73",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_h-74",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_corner-104",
+          "depthWorld": 1620
+        },
+        {
+          "id": "gate_south-10",
+          "depthWorld": 1620
+        },
+        {
+          "id": "wall_water-106",
+          "depthWorld": 1620
         }
       ],
       "heroFootInsideBlockingBoxes": [],
@@ -9280,7 +10310,7 @@
         "clipWorld": [
           1308,
           -100,
-          2100,
+          1932,
           2300
         ],
         "originNative": [
@@ -9369,7 +10399,7 @@
         "clipWorld": [
           1308,
           -100,
-          2100,
+          1932,
           2300
         ],
         "originNative": [
@@ -9458,7 +10488,7 @@
         "clipWorld": [
           1308,
           -100,
-          2100,
+          1932,
           2300
         ],
         "originNative": [
@@ -9547,7 +10577,7 @@
         "clipWorld": [
           1308,
           -100,
-          2100,
+          1932,
           2300
         ],
         "originNative": [
@@ -9636,7 +10666,7 @@
         "clipWorld": [
           1308,
           -100,
-          2100,
+          1932,
           2300
         ],
         "originNative": [
@@ -9725,7 +10755,7 @@
         "clipWorld": [
           1308,
           -100,
-          2100,
+          1932,
           2300
         ],
         "originNative": [
@@ -9814,7 +10844,7 @@
         "clipWorld": [
           1308,
           -100,
-          2100,
+          1932,
           2300
         ],
         "originNative": [
@@ -9903,7 +10933,7 @@
         "clipWorld": [
           1308,
           -100,
-          2100,
+          1932,
           2300
         ],
         "originNative": [
@@ -9992,7 +11022,7 @@
         "clipWorld": [
           1308,
           -100,
-          2100,
+          1932,
           2300
         ],
         "originNative": [
@@ -10081,7 +11111,7 @@
         "clipWorld": [
           1308,
           -100,
-          2100,
+          1932,
           2300
         ],
         "originNative": [
@@ -10099,7 +11129,7 @@
             {
               "x": 1884,
               "y": 1610,
-              "width": 64,
+              "width": 48,
               "depth": 10.5
             }
           ]
@@ -10163,12 +11193,12 @@
         "id": "wall_h-73",
         "key": "wall_h",
         "worldAnchor": [
-          1980,
+          2060,
           1620
         ],
         "layoutSource": "64world repeat clipped at gate/river construction, never scaled",
         "clipWorld": [
-          1308,
+          2028,
           -100,
           2100,
           2300
@@ -10179,14 +11209,14 @@
         ],
         "depthWorld": 1620,
         "topLeftNative": [
-          3896,
+          4056,
           3102
         ],
         "blockingFootprintWorld": {
           "kind": "box",
           "boxes": [
             {
-              "x": 1948,
+              "x": 2028,
               "y": 1610,
               "width": 64,
               "depth": 10.5
@@ -10198,11 +11228,11 @@
           "windowLights": [],
           "wallConnections": {
             "left": [
-              1948,
+              2028,
               1620
             ],
             "right": [
-              2011.5,
+              2091.5,
               1620
             ]
           }
@@ -10252,12 +11282,12 @@
         "id": "wall_h-74",
         "key": "wall_h",
         "worldAnchor": [
-          2044,
+          2124,
           1620
         ],
         "layoutSource": "64world repeat clipped at gate/river construction, never scaled",
         "clipWorld": [
-          1308,
+          2028,
           -100,
           2100,
           2300
@@ -10268,16 +11298,16 @@
         ],
         "depthWorld": 1620,
         "topLeftNative": [
-          4024,
+          4184,
           3102
         ],
         "blockingFootprintWorld": {
           "kind": "box",
           "boxes": [
             {
-              "x": 2012,
+              "x": 2092,
               "y": 1610,
-              "width": 64,
+              "width": 8,
               "depth": 10.5
             }
           ]
@@ -10287,11 +11317,11 @@
           "windowLights": [],
           "wallConnections": {
             "left": [
-              2012,
+              2092,
               1620
             ],
             "right": [
-              2075.5,
+              2155.5,
               1620
             ]
           }
@@ -10338,96 +11368,7 @@
         }
       },
       {
-        "id": "wall_h-75",
-        "key": "wall_h",
-        "worldAnchor": [
-          2108,
-          1620
-        ],
-        "layoutSource": "64world repeat clipped at gate/river construction, never scaled",
-        "clipWorld": [
-          1308,
-          -100,
-          2100,
-          2300
-        ],
-        "originNative": [
-          64,
-          138
-        ],
-        "depthWorld": 1620,
-        "topLeftNative": [
-          4152,
-          3102
-        ],
-        "blockingFootprintWorld": {
-          "kind": "box",
-          "boxes": [
-            {
-              "x": 2076,
-              "y": 1610,
-              "width": 24,
-              "depth": 10.5
-            }
-          ]
-        },
-        "anchorsWorld": {
-          "lanterns": [],
-          "windowLights": [],
-          "wallConnections": {
-            "left": [
-              2076,
-              1620
-            ],
-            "right": [
-              2139.5,
-              1620
-            ]
-          }
-        },
-        "layer": "body",
-        "file": "art/incoming/prop_town_wall_h.png",
-        "sha256": "eddcce702bf18dc70ef84a095b511863391c13abbc7738dc4941376f10c0da2c",
-        "nativeOrigin": [
-          64,
-          138
-        ],
-        "frontBaseNative": 138,
-        "anchorsNative": {
-          "units": "nativeGridPixels",
-          "origin": [
-            64,
-            138
-          ],
-          "frontBaseRow": 138,
-          "doorCentre": null,
-          "chimneyTop": null,
-          "lanterns": [],
-          "windowLights": [],
-          "gatePassage": null,
-          "wallConnections": {
-            "left": [
-              0,
-              138
-            ],
-            "right": [
-              127,
-              138
-            ]
-          },
-          "blockingFootprint": {
-            "x": 0,
-            "y": 118,
-            "width": 128,
-            "depth": 21,
-            "bottom": 139
-          },
-          "wrap": "LR",
-          "tileEdgeException": "Shadow row139 touches canvas lower boundary intentionally for horizontal tiling; full shape is retained."
-        }
-      },
-      {
-        "id": "wall_v-76",
+        "id": "wall_v-75",
         "key": "wall_v",
         "worldAnchor": [
           300,
@@ -10465,6 +11406,89 @@
             "bottom": [
               299,
               396
+            ]
+          }
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_wall_v.png",
+        "sha256": "adae9c9c46049266dc6c1b94de4bf009eb8e50b4d0aa8476415952022cce00ad",
+        "nativeOrigin": [
+          28,
+          191
+        ],
+        "frontBaseNative": 191,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            28,
+            191
+          ],
+          "frontBaseRow": 191,
+          "doorCentre": null,
+          "chimneyTop": null,
+          "lanterns": [],
+          "windowLights": [],
+          "gatePassage": null,
+          "wallConnections": {
+            "top": [
+              26,
+              0
+            ],
+            "bottom": [
+              26,
+              191
+            ]
+          },
+          "blockingFootprint": {
+            "x": 7,
+            "y": 0,
+            "width": 38,
+            "depth": 192,
+            "bottom": 192
+          },
+          "wrap": "TB",
+          "tileEdgeException": "North-south wall and side floor-shadow continue through top/bottom tile boundary; frontbase row191."
+        }
+      },
+      {
+        "id": "wall_v-76",
+        "key": "wall_v",
+        "worldAnchor": [
+          300,
+          492
+        ],
+        "layoutSource": "96world repeat",
+        "originNative": [
+          28,
+          191
+        ],
+        "depthWorld": 492,
+        "topLeftNative": [
+          572,
+          793
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 289.5,
+              "y": 396.5,
+              "width": 19,
+              "depth": 96
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": [],
+          "wallConnections": {
+            "top": [
+              299,
+              396.5
+            ],
+            "bottom": [
+              299,
+              492
             ]
           }
         },
@@ -10514,89 +11538,6 @@
         "key": "wall_v",
         "worldAnchor": [
           300,
-          492
-        ],
-        "layoutSource": "96world repeat",
-        "originNative": [
-          28,
-          191
-        ],
-        "depthWorld": 492,
-        "topLeftNative": [
-          572,
-          793
-        ],
-        "blockingFootprintWorld": {
-          "kind": "box",
-          "boxes": [
-            {
-              "x": 289.5,
-              "y": 396.5,
-              "width": 19,
-              "depth": 96
-            }
-          ]
-        },
-        "anchorsWorld": {
-          "lanterns": [],
-          "windowLights": [],
-          "wallConnections": {
-            "top": [
-              299,
-              396.5
-            ],
-            "bottom": [
-              299,
-              492
-            ]
-          }
-        },
-        "layer": "body",
-        "file": "art/incoming/prop_town_wall_v.png",
-        "sha256": "adae9c9c46049266dc6c1b94de4bf009eb8e50b4d0aa8476415952022cce00ad",
-        "nativeOrigin": [
-          28,
-          191
-        ],
-        "frontBaseNative": 191,
-        "anchorsNative": {
-          "units": "nativeGridPixels",
-          "origin": [
-            28,
-            191
-          ],
-          "frontBaseRow": 191,
-          "doorCentre": null,
-          "chimneyTop": null,
-          "lanterns": [],
-          "windowLights": [],
-          "gatePassage": null,
-          "wallConnections": {
-            "top": [
-              26,
-              0
-            ],
-            "bottom": [
-              26,
-              191
-            ]
-          },
-          "blockingFootprint": {
-            "x": 7,
-            "y": 0,
-            "width": 38,
-            "depth": 192,
-            "bottom": 192
-          },
-          "wrap": "TB",
-          "tileEdgeException": "North-south wall and side floor-shadow continue through top/bottom tile boundary; frontbase row191."
-        }
-      },
-      {
-        "id": "wall_v-78",
-        "key": "wall_v",
-        "worldAnchor": [
-          300,
           588
         ],
         "layoutSource": "96world repeat",
@@ -10676,7 +11617,7 @@
         }
       },
       {
-        "id": "wall_v-79",
+        "id": "wall_v-78",
         "key": "wall_v",
         "worldAnchor": [
           300,
@@ -10759,7 +11700,7 @@
         }
       },
       {
-        "id": "wall_v-80",
+        "id": "wall_v-79",
         "key": "wall_v",
         "worldAnchor": [
           300,
@@ -10842,7 +11783,7 @@
         }
       },
       {
-        "id": "wall_v-81",
+        "id": "wall_v-80",
         "key": "wall_v",
         "worldAnchor": [
           300,
@@ -10925,7 +11866,7 @@
         }
       },
       {
-        "id": "wall_v-82",
+        "id": "wall_v-81",
         "key": "wall_v",
         "worldAnchor": [
           300,
@@ -11008,7 +11949,7 @@
         }
       },
       {
-        "id": "wall_v-83",
+        "id": "wall_v-82",
         "key": "wall_v",
         "worldAnchor": [
           300,
@@ -11091,7 +12032,7 @@
         }
       },
       {
-        "id": "wall_v-84",
+        "id": "wall_v-83",
         "key": "wall_v",
         "worldAnchor": [
           300,
@@ -11174,7 +12115,7 @@
         }
       },
       {
-        "id": "wall_v-85",
+        "id": "wall_v-84",
         "key": "wall_v",
         "worldAnchor": [
           300,
@@ -11257,7 +12198,7 @@
         }
       },
       {
-        "id": "wall_v-86",
+        "id": "wall_v-85",
         "key": "wall_v",
         "worldAnchor": [
           300,
@@ -11340,7 +12281,7 @@
         }
       },
       {
-        "id": "wall_v-87",
+        "id": "wall_v-86",
         "key": "wall_v",
         "worldAnchor": [
           300,
@@ -11423,7 +12364,7 @@
         }
       },
       {
-        "id": "wall_v-88",
+        "id": "wall_v-87",
         "key": "wall_v",
         "worldAnchor": [
           300,
@@ -11506,7 +12447,7 @@
         }
       },
       {
-        "id": "wall_v-89",
+        "id": "wall_v-88",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -11589,7 +12530,7 @@
         }
       },
       {
-        "id": "wall_v-90",
+        "id": "wall_v-89",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -11672,7 +12613,7 @@
         }
       },
       {
-        "id": "wall_v-91",
+        "id": "wall_v-90",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -11755,7 +12696,7 @@
         }
       },
       {
-        "id": "wall_v-92",
+        "id": "wall_v-91",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -11838,7 +12779,7 @@
         }
       },
       {
-        "id": "wall_v-93",
+        "id": "wall_v-92",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -11921,7 +12862,7 @@
         }
       },
       {
-        "id": "wall_v-94",
+        "id": "wall_v-93",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -12004,7 +12945,7 @@
         }
       },
       {
-        "id": "wall_v-95",
+        "id": "wall_v-94",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -12087,7 +13028,7 @@
         }
       },
       {
-        "id": "wall_v-96",
+        "id": "wall_v-95",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -12170,7 +13111,7 @@
         }
       },
       {
-        "id": "wall_v-97",
+        "id": "wall_v-96",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -12253,7 +13194,7 @@
         }
       },
       {
-        "id": "wall_v-98",
+        "id": "wall_v-97",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -12336,7 +13277,7 @@
         }
       },
       {
-        "id": "wall_v-99",
+        "id": "wall_v-98",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -12419,7 +13360,7 @@
         }
       },
       {
-        "id": "wall_v-100",
+        "id": "wall_v-99",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -12502,7 +13443,7 @@
         }
       },
       {
-        "id": "wall_v-101",
+        "id": "wall_v-100",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -12585,7 +13526,7 @@
         }
       },
       {
-        "id": "wall_corner-102",
+        "id": "wall_corner-101",
         "key": "wall_corner",
         "worldAnchor": [
           300,
@@ -12656,7 +13597,7 @@
         }
       },
       {
-        "id": "wall_corner-103",
+        "id": "wall_corner-102",
         "key": "wall_corner",
         "worldAnchor": [
           300,
@@ -12689,6 +13630,77 @@
             [
               298.5,
               1592.5
+            ]
+          ]
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_wall_corner.png",
+        "sha256": "d47906050eb30e9af41d3595370fc6a21443c01857aa7a584302832c9a8e7b31",
+        "nativeOrigin": [
+          70,
+          178
+        ],
+        "frontBaseNative": 178,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            70,
+            178
+          ],
+          "frontBaseRow": 178,
+          "doorCentre": null,
+          "chimneyTop": null,
+          "lanterns": [],
+          "windowLights": [
+            [
+              67,
+              123
+            ]
+          ],
+          "gatePassage": null,
+          "blockingFootprint": {
+            "x": 33,
+            "y": 151,
+            "width": 78,
+            "depth": 28,
+            "bottom": 179
+          }
+        }
+      },
+      {
+        "id": "wall_corner-103",
+        "key": "wall_corner",
+        "worldAnchor": [
+          2100,
+          300
+        ],
+        "layoutSource": "wall envelope corner",
+        "originNative": [
+          70,
+          178
+        ],
+        "depthWorld": 300,
+        "topLeftNative": [
+          4130,
+          422
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 2081.5,
+              "y": 286.5,
+              "width": 39,
+              "depth": 14
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": [
+            [
+              2098.5,
+              272.5
             ]
           ]
         },
@@ -12731,77 +13743,6 @@
         "key": "wall_corner",
         "worldAnchor": [
           2100,
-          300
-        ],
-        "layoutSource": "wall envelope corner",
-        "originNative": [
-          70,
-          178
-        ],
-        "depthWorld": 300,
-        "topLeftNative": [
-          4130,
-          422
-        ],
-        "blockingFootprintWorld": {
-          "kind": "box",
-          "boxes": [
-            {
-              "x": 2081.5,
-              "y": 286.5,
-              "width": 39,
-              "depth": 14
-            }
-          ]
-        },
-        "anchorsWorld": {
-          "lanterns": [],
-          "windowLights": [
-            [
-              2098.5,
-              272.5
-            ]
-          ]
-        },
-        "layer": "body",
-        "file": "art/incoming/prop_town_wall_corner.png",
-        "sha256": "d47906050eb30e9af41d3595370fc6a21443c01857aa7a584302832c9a8e7b31",
-        "nativeOrigin": [
-          70,
-          178
-        ],
-        "frontBaseNative": 178,
-        "anchorsNative": {
-          "units": "nativeGridPixels",
-          "origin": [
-            70,
-            178
-          ],
-          "frontBaseRow": 178,
-          "doorCentre": null,
-          "chimneyTop": null,
-          "lanterns": [],
-          "windowLights": [
-            [
-              67,
-              123
-            ]
-          ],
-          "gatePassage": null,
-          "blockingFootprint": {
-            "x": 33,
-            "y": 151,
-            "width": 78,
-            "depth": 28,
-            "bottom": 179
-          }
-        }
-      },
-      {
-        "id": "wall_corner-105",
-        "key": "wall_corner",
-        "worldAnchor": [
-          2100,
           1620
         ],
         "layoutSource": "wall envelope corner",
@@ -12869,7 +13810,7 @@
         }
       },
       {
-        "id": "wall_water-106",
+        "id": "wall_water-105",
         "key": "wall_water",
         "worldAnchor": [
           1980,
@@ -12913,6 +13854,120 @@
             "right": [
               2027.5,
               300
+            ]
+          }
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_wall_water.png",
+        "sha256": "bb83f80be1f14455195f9a59c7dc6629e47452b88abfb5290c4a53a923a68edb",
+        "nativeOrigin": [
+          96,
+          138
+        ],
+        "frontBaseNative": 138,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "doorCentre": null,
+          "chimneyTop": null,
+          "lanterns": [],
+          "windowLights": [],
+          "gatePassage": null,
+          "origin": [
+            96,
+            138
+          ],
+          "frontBaseRow": 138,
+          "wrap": "LR",
+          "sharedWall": "prop_town_wall_h.png",
+          "wallConnections": {
+            "left": [
+              0,
+              138
+            ],
+            "right": [
+              191,
+              138
+            ]
+          },
+          "riverFlowPassage": {
+            "x": 40,
+            "y": 92,
+            "width": 112,
+            "height": 48,
+            "worldWidth": 56,
+            "fullyTransparent": true
+          },
+          "blockingFootprint": {
+            "kind": "two-river-piers-no-collider-across-flow",
+            "boxes": [
+              {
+                "x": 0,
+                "y": 100,
+                "width": 40,
+                "depth": 39
+              },
+              {
+                "x": 152,
+                "y": 100,
+                "width": 40,
+                "depth": 39
+              }
+            ],
+            "flowHole": {
+              "x": 40,
+              "width": 112
+            },
+            "width": 192,
+            "depth": 39,
+            "bottom": 139
+          }
+        }
+      },
+      {
+        "id": "wall_water-106",
+        "key": "wall_water",
+        "worldAnchor": [
+          1980,
+          1620
+        ],
+        "layoutSource": "east river south-wall exit",
+        "originNative": [
+          96,
+          138
+        ],
+        "depthWorld": 1620,
+        "topLeftNative": [
+          3864,
+          3102
+        ],
+        "blockingFootprintWorld": {
+          "kind": "two-river-piers-no-collider-across-flow",
+          "boxes": [
+            {
+              "x": 1932,
+              "y": 1601,
+              "width": 20,
+              "depth": 19.5
+            },
+            {
+              "x": 2008,
+              "y": 1601,
+              "width": 20,
+              "depth": 19.5
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "lanterns": [],
+          "windowLights": [],
+          "wallConnections": {
+            "left": [
+              1932,
+              1620
+            ],
+            "right": [
+              2027.5,
+              1620
             ]
           }
         },
@@ -17018,44 +18073,44 @@
         "id": "lantern_string-170",
         "key": "lantern_string",
         "worldAnchor": [
-          1670,
-          815
+          1621,
+          884.5
         ],
         "layoutSource": "district cluster around approved pins; no concept pixel measurement",
         "originNative": [
           60,
           42
         ],
-        "depthWorld": 815,
+        "depthWorld": 884.5,
         "topLeftNative": [
-          3280,
-          1588
+          3182,
+          1727
         ],
         "blockingFootprintWorld": null,
         "anchorsWorld": {
           "lanterns": [
             [
-              1654.5,
-              810
+              1605.5,
+              879.5
             ],
             [
-              1669.5,
-              812
+              1620.5,
+              881.5
             ],
             [
-              1686,
-              810
+              1637,
+              879.5
             ]
           ],
           "windowLights": [],
           "attachmentPoints": [
             [
-              1644,
-              799
+              1595,
+              868.5
             ],
             [
-              1696.5,
-              799
+              1647.5,
+              868.5
             ]
           ]
         },
@@ -18849,7 +19904,7 @@
         "clipWorld": [
           1308,
           -100,
-          2100,
+          1932,
           2300
         ]
       },
@@ -18864,7 +19919,7 @@
         "clipWorld": [
           1308,
           -100,
-          2100,
+          1932,
           2300
         ]
       },
@@ -18879,7 +19934,7 @@
         "clipWorld": [
           1308,
           -100,
-          2100,
+          1932,
           2300
         ]
       },
@@ -18894,7 +19949,7 @@
         "clipWorld": [
           1308,
           -100,
-          2100,
+          1932,
           2300
         ]
       },
@@ -18909,7 +19964,7 @@
         "clipWorld": [
           1308,
           -100,
-          2100,
+          1932,
           2300
         ]
       },
@@ -18924,7 +19979,7 @@
         "clipWorld": [
           1308,
           -100,
-          2100,
+          1932,
           2300
         ]
       },
@@ -18939,7 +19994,7 @@
         "clipWorld": [
           1308,
           -100,
-          2100,
+          1932,
           2300
         ]
       },
@@ -18954,7 +20009,7 @@
         "clipWorld": [
           1308,
           -100,
-          2100,
+          1932,
           2300
         ]
       },
@@ -18969,7 +20024,7 @@
         "clipWorld": [
           1308,
           -100,
-          2100,
+          1932,
           2300
         ]
       },
@@ -18984,7 +20039,7 @@
         "clipWorld": [
           1308,
           -100,
-          2100,
+          1932,
           2300
         ]
       },
@@ -18992,12 +20047,12 @@
         "id": "wall_h-73",
         "key": "wall_h",
         "worldAnchor": [
-          1980,
+          2060,
           1620
         ],
         "layoutSource": "64world repeat clipped at gate/river construction, never scaled",
         "clipWorld": [
-          1308,
+          2028,
           -100,
           2100,
           2300
@@ -19007,38 +20062,32 @@
         "id": "wall_h-74",
         "key": "wall_h",
         "worldAnchor": [
-          2044,
+          2124,
           1620
         ],
         "layoutSource": "64world repeat clipped at gate/river construction, never scaled",
         "clipWorld": [
-          1308,
+          2028,
           -100,
           2100,
           2300
         ]
       },
       {
-        "id": "wall_h-75",
-        "key": "wall_h",
+        "id": "wall_v-75",
+        "key": "wall_v",
         "worldAnchor": [
-          2108,
-          1620
+          300,
+          396
         ],
-        "layoutSource": "64world repeat clipped at gate/river construction, never scaled",
-        "clipWorld": [
-          1308,
-          -100,
-          2100,
-          2300
-        ]
+        "layoutSource": "96world repeat"
       },
       {
         "id": "wall_v-76",
         "key": "wall_v",
         "worldAnchor": [
           300,
-          396
+          492
         ],
         "layoutSource": "96world repeat"
       },
@@ -19047,7 +20096,7 @@
         "key": "wall_v",
         "worldAnchor": [
           300,
-          492
+          588
         ],
         "layoutSource": "96world repeat"
       },
@@ -19056,7 +20105,7 @@
         "key": "wall_v",
         "worldAnchor": [
           300,
-          588
+          684
         ],
         "layoutSource": "96world repeat"
       },
@@ -19065,7 +20114,7 @@
         "key": "wall_v",
         "worldAnchor": [
           300,
-          684
+          780
         ],
         "layoutSource": "96world repeat"
       },
@@ -19074,7 +20123,7 @@
         "key": "wall_v",
         "worldAnchor": [
           300,
-          780
+          876
         ],
         "layoutSource": "96world repeat"
       },
@@ -19083,7 +20132,7 @@
         "key": "wall_v",
         "worldAnchor": [
           300,
-          876
+          972
         ],
         "layoutSource": "96world repeat"
       },
@@ -19092,7 +20141,7 @@
         "key": "wall_v",
         "worldAnchor": [
           300,
-          972
+          1068
         ],
         "layoutSource": "96world repeat"
       },
@@ -19101,7 +20150,7 @@
         "key": "wall_v",
         "worldAnchor": [
           300,
-          1068
+          1164
         ],
         "layoutSource": "96world repeat"
       },
@@ -19110,7 +20159,7 @@
         "key": "wall_v",
         "worldAnchor": [
           300,
-          1164
+          1260
         ],
         "layoutSource": "96world repeat"
       },
@@ -19119,7 +20168,7 @@
         "key": "wall_v",
         "worldAnchor": [
           300,
-          1260
+          1356
         ],
         "layoutSource": "96world repeat"
       },
@@ -19128,7 +20177,7 @@
         "key": "wall_v",
         "worldAnchor": [
           300,
-          1356
+          1452
         ],
         "layoutSource": "96world repeat"
       },
@@ -19137,21 +20186,12 @@
         "key": "wall_v",
         "worldAnchor": [
           300,
-          1452
-        ],
-        "layoutSource": "96world repeat"
-      },
-      {
-        "id": "wall_v-88",
-        "key": "wall_v",
-        "worldAnchor": [
-          300,
           1548
         ],
         "layoutSource": "96world repeat"
       },
       {
-        "id": "wall_v-89",
+        "id": "wall_v-88",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -19160,7 +20200,7 @@
         "layoutSource": "96world repeat"
       },
       {
-        "id": "wall_v-90",
+        "id": "wall_v-89",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -19169,7 +20209,7 @@
         "layoutSource": "96world repeat"
       },
       {
-        "id": "wall_v-91",
+        "id": "wall_v-90",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -19178,7 +20218,7 @@
         "layoutSource": "96world repeat"
       },
       {
-        "id": "wall_v-92",
+        "id": "wall_v-91",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -19187,7 +20227,7 @@
         "layoutSource": "96world repeat"
       },
       {
-        "id": "wall_v-93",
+        "id": "wall_v-92",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -19196,7 +20236,7 @@
         "layoutSource": "96world repeat"
       },
       {
-        "id": "wall_v-94",
+        "id": "wall_v-93",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -19205,7 +20245,7 @@
         "layoutSource": "96world repeat"
       },
       {
-        "id": "wall_v-95",
+        "id": "wall_v-94",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -19214,7 +20254,7 @@
         "layoutSource": "96world repeat"
       },
       {
-        "id": "wall_v-96",
+        "id": "wall_v-95",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -19223,7 +20263,7 @@
         "layoutSource": "96world repeat"
       },
       {
-        "id": "wall_v-97",
+        "id": "wall_v-96",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -19232,7 +20272,7 @@
         "layoutSource": "96world repeat"
       },
       {
-        "id": "wall_v-98",
+        "id": "wall_v-97",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -19241,7 +20281,7 @@
         "layoutSource": "96world repeat"
       },
       {
-        "id": "wall_v-99",
+        "id": "wall_v-98",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -19250,7 +20290,7 @@
         "layoutSource": "96world repeat"
       },
       {
-        "id": "wall_v-100",
+        "id": "wall_v-99",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -19259,7 +20299,7 @@
         "layoutSource": "96world repeat"
       },
       {
-        "id": "wall_v-101",
+        "id": "wall_v-100",
         "key": "wall_v",
         "worldAnchor": [
           2100,
@@ -19268,7 +20308,7 @@
         "layoutSource": "96world repeat"
       },
       {
-        "id": "wall_corner-102",
+        "id": "wall_corner-101",
         "key": "wall_corner",
         "worldAnchor": [
           300,
@@ -19277,11 +20317,20 @@
         "layoutSource": "wall envelope corner"
       },
       {
-        "id": "wall_corner-103",
+        "id": "wall_corner-102",
         "key": "wall_corner",
         "worldAnchor": [
           300,
           1620
+        ],
+        "layoutSource": "wall envelope corner"
+      },
+      {
+        "id": "wall_corner-103",
+        "key": "wall_corner",
+        "worldAnchor": [
+          2100,
+          300
         ],
         "layoutSource": "wall envelope corner"
       },
@@ -19290,27 +20339,27 @@
         "key": "wall_corner",
         "worldAnchor": [
           2100,
-          300
-        ],
-        "layoutSource": "wall envelope corner"
-      },
-      {
-        "id": "wall_corner-105",
-        "key": "wall_corner",
-        "worldAnchor": [
-          2100,
           1620
         ],
         "layoutSource": "wall envelope corner"
       },
       {
-        "id": "wall_water-106",
+        "id": "wall_water-105",
         "key": "wall_water",
         "worldAnchor": [
           1980,
           300
         ],
         "layoutSource": "east river north-wall entry"
+      },
+      {
+        "id": "wall_water-106",
+        "key": "wall_water",
+        "worldAnchor": [
+          1980,
+          1620
+        ],
+        "layoutSource": "east river south-wall exit"
       },
       {
         "id": "tree_oak-107",
@@ -19883,8 +20932,8 @@
         "id": "lantern_string-170",
         "key": "lantern_string",
         "worldAnchor": [
-          1670,
-          815
+          1621,
+          884.5
         ],
         "layoutSource": "district cluster around approved pins; no concept pixel measurement"
       },
@@ -20057,7 +21106,6 @@
         "basis": "actual nonblack lower-pier silhouettes; one-world-pixel overlap, wall behind gate"
       }
     },
-    "cameraCaveat": "Approved N48 close paintings approximate geometry. Numeric pin/table sizes take priority: not all landmarks fit the same exact 640world-high camera. Offscreen props are not shrunk or moved to imitate a painting.",
     "eastBankWalkwayWorld": [
       2038,
       320,
@@ -20069,7 +21117,8 @@
       240,
       96,
       1470
-    ]
+    ],
+    "cameraCaveat": "Approved N48 close paintings approximate geometry. Numeric pin/table sizes take priority: not all landmarks fit the same exact 640world-high camera. Offscreen props are not shrunk or moved to imitate a painting."
   },
   "checks": {
     "blackShadowAlphaFixture": "PASS: [200,160,120] -> [160,128,96] at opacity0.2",
@@ -20083,20 +21132,5 @@
     "Bridge is a single canonical sprite: hero stands on the market apron. Front-rail traversal requires runtime occlusion logic or inspected masks.",
     "No smoke/lantern glow invented. Door/chimney/light positions are preserved as metadata for Claude; no game systems modified.",
     "X1 publishes the compositor, fountain/main and market PNGs, JSON and MD. Other camera exports remain in scratch."
-  ],
-  "visualReview": {
-    "reviewer": "X1",
-    "status": "inspected actual final fountain and market PNGs",
-    "views": [
-      {
-        "file": "docs/art-previews/n50-village-assembled-gameview.png",
-        "sha256": "a07a0481bc743f91e510bca79134b5dfd702e75ac70e5593670cf4054d5485f3"
-      },
-      {
-        "file": "docs/art-previews/n50-village-assembled-market.png",
-        "sha256": "6ef5f72f36f1246d56a59988d0de429334455f8c80329bbcd694fbd86bb0c7f8"
-      }
-    ],
-    "notes": "World/table scale preserved; water attaches to spout, not floor; black floor shadows separate; fixed east-bank N49 walkway joins bridge entry. Numeric plan camera differs from painted N48 approximations; no NPCs or runtime playtest implied."
-  }
+  ]
 }
