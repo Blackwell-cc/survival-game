@@ -13,9 +13,13 @@ const CHOICES_PER_LEVEL = 3;
 /** While a slot is free, at least this many cards offer a new skill (if the skill set has that many left). */
 const MIN_NEW_SKILL_CARDS = 2;
 
-/** EXP needed to go from `level` to the next one. */
+/**
+ * EXP needed to go from `level` to the next one. Owner 2026-12-05: levels came too fast (Lv 30 and every skill maxed in a few
+ * minutes). The first levels cost about what they did (a new hero still grows fast), the cubic term makes the later ones slow:
+ * Lv 30 takes about 2.2 times the EXP it did, a stage of 10 minutes ends around Lv 22–27 (check with tools/sim-zones.ts).
+ */
 export function xpToNext(level: number): number {
-  return Math.floor(5 + level * 4 + level * level * 0.3);
+  return Math.floor(5 + level * 4 + level * level * 0.3 + level * level * level * 0.03);
 }
 
 /** Skill slots open at this in-run level. */

@@ -7,15 +7,26 @@ export type StageId = 'slimeField' | 'mushroomForest';
 export type StageEvent =
   /** A ring of monsters closing in from every side. */
   | { at: number; kind: 'ring'; monster: MonsterId; count: number }
-  /** One big, tough version of a monster. */
-  | { at: number; kind: 'elite'; monster: MonsterId };
+  /** One big, tough version of a monster, or `count` of them together (an elite pack). */
+  | { at: number; kind: 'elite'; monster: MonsterId; count?: number };
 
-/** A rush: monsters spawn rateMul times faster between `from` and `to` (drawn red on the progress bar). */
+/**
+ * A rush: monsters spawn rateMul times faster between `from` and `to` (drawn red on the progress bar).
+ * A `red` one is a Red Zone of the zone stages: a warning a few seconds before it starts, a red glow round the screen while it
+ * lasts, and `breather` seconds afterwards when the field is thinner than usual (BREATHER_RATE).
+ */
 export interface StageSwarm {
   from: number;
   to: number;
   rateMul: number;
+  red?: boolean;
+  breather?: number;
 }
+
+/** How many seconds before a Red Zone the warning appears. */
+export const RED_WARN_SECONDS = 6;
+/** The spawn rate during a Red Zone's breather, relative to normal. */
+export const BREATHER_RATE = 0.4;
 
 /** What a stage asks of the player (docs/03-stages-monsters.md "แผนที่โลก"); the two original maps are plain boss runs. */
 export type StageTheme = 'survive' | 'escort' | 'raid' | 'wolves' | 'defend' | 'boss' | 'bigBoss';
@@ -54,12 +65,16 @@ export interface StageDef {
   /** The boss's HP and drawing size multiplied (a tougher, bigger King Slime stands in for bosses that don't exist yet). */
   bossHpMul?: number;
   bossScale?: number;
-  /** Seconds into the run when the boss arrives; for stages with `winAt` it is that same time (the progress bar's end). */
+  /** Seconds into the run when the boss arrives (the progress bar's end). */
   bossAt: number;
-  /** The boss. Stages with `winAt` have none: this is only what the progress bar and banners show. */
+  /** The boss. Zone stages end with a stage boss (src/sim/miniboss.ts) or the zone's own boss (stages 5 and 10). */
   boss: MonsterId;
-  /** true: no boss fight; the run is won by lasting until `winAt` or by the objective. */
+  /** true: no boss fight; the run is won by lasting until `winAt` or by the objective (only the legacy tests use it). */
   noBoss?: boolean;
+  /** true: the boss does not come at `bossAt` but when the objective is done (the wagon arrives); then the fight decides the run. */
+  bossOnObjective?: boolean;
+  /** Spawn rate multiplier once the boss is on the field (the wave dies down so the fight is the main thing). */
+  bossFieldMul?: number;
   /** Spawns per second at a given second; values in between are blended. */
   spawnRate: readonly (readonly [seconds: number, perSecond: number])[];
   /** Which monsters spawn, from a given second onward (weights, not percentages). */
@@ -200,4 +215,13 @@ export function monsterArrivals(stage: StageDef): { at: number; monster: Monster
 /** The swarm going on at this second, if any. */
 export function swarmAt(stage: StageDef, seconds: number): StageSwarm | null {
   return stage.swarms.find((s) => seconds >= s.from && seconds < s.to) ?? null;
+}
+
+/** The factor on the spawn rate at this second: a swarm's rush, a Red Zone's breather afterwards, or 1. */
+export function swarmRateMul(stage: StageDef, seconds: number): number {
+  for (const s of stage.swarms) {
+    if (seconds >= s.from && seconds < s.to) return s.rateMul;
+    if (s.breather && seconds >= s.to && seconds < s.to + s.breather) return BREATHER_RATE;
+  }
+  return 1;
 }

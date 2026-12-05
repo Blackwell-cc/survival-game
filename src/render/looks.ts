@@ -1,5 +1,5 @@
 import type { ClassId } from '../data/classes';
-import type { MonsterId } from '../data/monsters';
+import { MINI_BOSS_IDS, MONSTERS, type MiniBossId, type MonsterId } from '../data/monsters';
 import type { SkillId } from '../data/skills';
 import type { MonsterSheetKey, SheetKey } from './assets';
 import type { SoundId } from './sfx';
@@ -43,7 +43,7 @@ export interface MonsterLook {
   hover?: number;
 }
 
-export const MONSTER_LOOK: Record<MonsterId, MonsterLook> = {
+const BASE_LOOK: Record<Exclude<MonsterId, MiniBossId>, MonsterLook> = {
   slimeGreen: { key: 'slimeGreenMove', frames: 2, fps: 4, originY: 46 / 48 },
   slimePoison: { key: 'slimePoisonMove', frames: 2, fps: 4, originY: 46 / 48 },
   kingSlime: { key: 'bossSlimeKingMove', frames: 2, fps: 2.5, originY: 155 / 160, jump: 'bossSlimeKingJump' },
@@ -62,8 +62,24 @@ export const MONSTER_LOOK: Record<MonsterId, MonsterLook> = {
   wolfAlpha: { key: 'boss_wolf_alpha_move_2f', frames: 2, fps: 5, originY: 155 / 160, cast: 'boss_wolf_alpha_howl_2f', portrait: { key: 'boss_wolf_alpha_howl_2f', frame: 1 } },
 };
 
+/** The painted sheet of a stage boss: `boss_<id in snake case>_move_2f` (320x160: two 160 px cells, feet on row 154). */
+export function miniBossSheetKey(id: MiniBossId): string {
+  return `boss_${id.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`)}_move_2f`;
+}
+
+/** A stage boss is drawn from its own 160 px sheet (a stand-in made from its base monster until the painted file lands, src/render/zoneArt.ts). */
+const MINI_LOOK = Object.fromEntries(
+  MINI_BOSS_IDS.map((id) => {
+    const base = BASE_LOOK[MONSTERS[id].mini?.base as Exclude<MonsterId, MiniBossId>];
+    const look: MonsterLook = { key: miniBossSheetKey(id as MiniBossId), frames: 2, fps: Math.max(2.5, base.fps * 0.6), originY: 155 / 160, hover: base.hover ? base.hover * 2 : undefined };
+    return [id, look];
+  }),
+) as Record<MiniBossId, MonsterLook>;
+
+export const MONSTER_LOOK: Record<MonsterId, MonsterLook> = { ...BASE_LOOK, ...MINI_LOOK };
+
 /** Icon on the run progress bar (code-drawn in textures.ts). The boss shows a crown. */
-export const MONSTER_ICON: Record<MonsterId, string> = {
+const BASE_ICON: Record<Exclude<MonsterId, MiniBossId>, string> = {
   slimeGreen: 'tex-icon-slime-green',
   slimePoison: 'tex-icon-slime-poison',
   kingSlime: 'tex-icon-crown',
@@ -77,8 +93,14 @@ export const MONSTER_ICON: Record<MonsterId, string> = {
   wolfAlpha: 'tex-icon-crown',
 };
 
+/** Every stage boss wears the crown on the progress bar. */
+export const MONSTER_ICON: Record<MonsterId, string> = {
+  ...BASE_ICON,
+  ...(Object.fromEntries(MINI_BOSS_IDS.map((id) => [id, 'tex-icon-crown'])) as Record<MiniBossId, string>),
+};
+
 /** Droplet colours when a monster pops (first one also tints its flash). */
-export const MONSTER_SPLASH: Record<MonsterId, number[]> = {
+const BASE_SPLASH: Record<Exclude<MonsterId, MiniBossId>, number[]> = {
   slimeGreen: [0x7ee05a, 0x4fbf3a, 0xc8f7b0],
   slimePoison: [0xb070e0, 0x8040b0, 0xe3c2ff],
   kingSlime: [0x7ee05a, 0xffd34d, 0xffffff],
@@ -90,6 +112,12 @@ export const MONSTER_SPLASH: Record<MonsterId, number[]> = {
   banditArcher: [0xc9a06a, 0xd8534a, 0x8a5a3a],
   banditChief: [0xb8503a, 0xffd34d, 0x8a5a3a],
   wolfAlpha: [0x9a9aa8, 0xffd23a, 0xd8d8e0],
+};
+
+/** A stage boss pops like the monster it is a big copy of. */
+export const MONSTER_SPLASH: Record<MonsterId, number[]> = {
+  ...BASE_SPLASH,
+  ...(Object.fromEntries(MINI_BOSS_IDS.map((id) => [id, BASE_SPLASH[MONSTERS[id].mini?.base as Exclude<MonsterId, MiniBossId>]])) as Record<MiniBossId, number[]>),
 };
 
 /** Multiply tint that marks an elite. */

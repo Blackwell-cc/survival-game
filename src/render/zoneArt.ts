@@ -1,4 +1,6 @@
 import Phaser from 'phaser';
+import { MINI_BOSS_IDS, MONSTERS, type MiniBossId } from '../data/monsters';
+import { MONSTER_LOOK, miniBossSheetKey } from './looks';
 import { Paint, toSheet, toTexture } from './paint';
 import { DEFEND_CELL, DEFEND_CORE, ESCORT_GOAL, GOAL_SIZE, makeObjectiveArt } from './objectiveArt';
 import { makePixelTexture } from './pixelTexture';
@@ -29,6 +31,8 @@ export const ZONE_SHEETS: readonly ZoneSheet[] = [
   // The Wolf Alpha (art/prompts/24-boss-wolf-alpha.md, N15): running and howling sheets, 160 px cells. Until Codex's files land, makeWolfAlphaArt draws stand-ins from the wolf.
   { key: 'boss_wolf_alpha_move_2f', cell: 160, frames: 2 },
   { key: 'boss_wolf_alpha_howl_2f', cell: 160, frames: 2 },
+  // The stage bosses (MonsterDef.mini): one 320x160 sheet each, `boss_<id>_move_2f`. makeMiniBossArt draws a stand-in from the base monster until the painted file lands.
+  ...MINI_BOSS_IDS.map((id): ZoneSheet => ({ key: miniBossSheetKey(id as MiniBossId), cell: 160, frames: 2 })),
   // What a defend stage protects: 3 frames of 128 px (intact, damaged, almost broken; feet row 122). Stand-ins: src/render/objectiveArt.ts.
   { key: DEFEND_CORE.meadow, cell: DEFEND_CELL, frames: 3 },
   { key: DEFEND_CORE.mushroom, cell: DEFEND_CELL, frames: 3 },
@@ -170,6 +174,57 @@ export function makeWolfAlphaArt(scene: Phaser.Scene): void {
       const x = i * cell + Math.round((cell - w * scale) / 2);
       const y = 155 - Math.round((h * 59) / 64) * scale;
       ctx.drawImage(frame.source.image as CanvasImageSource, frame.cutX, frame.cutY, w, h, x, y, w * scale, h * scale);
+    }
+    sheet.refresh();
+    for (let i = 0; i < 2; i++) sheet.add(i, 0, i * cell, 0, cell, cell);
+  }
+}
+
+/**
+ * Stand-ins for the stage bosses' sheets (feet on row 154 of the 160 px cell, like the painted ones): the base monster's own frames drawn
+ * `mini.scale` times as big and multiplied by `mini.tint`. Call after the forest art and makeZoneArt, which own the base sheets.
+ */
+export function makeMiniBossArt(scene: Phaser.Scene): void {
+  const textures = scene.textures;
+  const cell = 160;
+  for (const id of MINI_BOSS_IDS as MiniBossId[]) {
+    const key = miniBossSheetKey(id);
+    const mini = MONSTERS[id].mini;
+    if (!mini || textures.exists(key)) continue;
+    const baseLook = MONSTER_LOOK[mini.base];
+    if (!textures.exists(baseLook.key)) continue;
+    const base = textures.get(baseLook.key);
+    const baseFrames = Math.max(1, base.frameTotal - 1);
+    const sheet = textures.createCanvas(key, cell * 2, cell);
+    if (!sheet) continue;
+    const ctx = sheet.getContext();
+    const tint = mini.tint === null ? null : `#${mini.tint.toString(16).padStart(6, '0')}`;
+    for (let i = 0; i < 2; i++) {
+      // A base with one frame (the archer) gets a small bob on the second frame so the stand-in still walks.
+      const frame = base.get(baseFrames > 1 ? i % baseFrames : 0);
+      const w = frame.cutWidth;
+      const h = frame.cutHeight;
+      const scale = mini.scale * (baseFrames === 1 && i === 1 ? 0.97 : 1);
+      const dw = Math.round(w * scale);
+      const dh = Math.round(h * scale);
+      // The base's feet stand on row originY * h of its frame; the stand-in's go on row 155.
+      const dx = Math.round((cell - dw) / 2);
+      const dy = 155 - Math.round(baseLook.originY * h * scale);
+      const tmp = document.createElement('canvas');
+      tmp.width = cell;
+      tmp.height = cell;
+      const t = tmp.getContext('2d') as CanvasRenderingContext2D;
+      t.imageSmoothingEnabled = false;
+      const image = frame.source.image as CanvasImageSource;
+      t.drawImage(image, frame.cutX, frame.cutY, w, h, dx, dy, dw, dh);
+      if (tint) {
+        t.globalCompositeOperation = 'multiply';
+        t.fillStyle = tint;
+        t.fillRect(0, 0, cell, cell);
+        t.globalCompositeOperation = 'destination-in';
+        t.drawImage(image, frame.cutX, frame.cutY, w, h, dx, dy, dw, dh);
+      }
+      ctx.drawImage(tmp, i * cell, 0);
     }
     sheet.refresh();
     for (let i = 0; i < 2; i++) sheet.add(i, 0, i * cell, 0, cell, cell);

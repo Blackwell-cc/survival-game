@@ -27,11 +27,6 @@ export interface StageInfoOptions {
   onClose(): void;
 }
 
-function minutes(seconds: number): string {
-  const m = Math.max(1, Math.round(seconds / 60));
-  return t('si.minutes', { n: m });
-}
-
 function stars(count: number): HTMLElement {
   return h(
     'span',
@@ -84,8 +79,8 @@ export function buildStageInfo(opts: StageInfoOptions): HTMLElement {
         'div',
         { class: 'si-facts' },
         h('div', { class: `si-fact${underLevel ? ' warn' : ''}` }, h('small', {}, t('si.recommended')), h('b', {}, `Lv ${stage.recommendedLevel}`)),
-        h('div', { class: 'si-fact' }, h('small', {}, t('si.time')), h('b', {}, stage.boss ? t('si.untilBoss') : minutes(stage.durationSec))),
-        stage.boss ? h('div', { class: 'si-fact boss' }, h('small', {}, t('si.boss')), h('b', {}, t(monsterNameKey(stage.boss)))) : null,
+        h('div', { class: 'si-fact' }, h('small', {}, t('si.time')), h('b', {}, t('si.timeBoss', { n: Math.max(1, Math.round(stage.durationSec / 60)) }))),
+        h('div', { class: 'si-fact boss' }, h('small', {}, t('si.boss')), h('b', {}, t(monsterNameKey(stage.stageBoss)))),
       ),
       underLevel ? h('p', { class: 'si-warn' }, t('si.underLevel', { n: stage.recommendedLevel })) : null,
       h('div', { class: 'si-section' }, t('si.monsters')),

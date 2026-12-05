@@ -4,7 +4,7 @@ import { POTION } from '../data/items';
 import { monsterNameKey } from '../data/monsters';
 import { PASSIVES, PASSIVE_IDS, passiveDescKey, passiveNameKey, type PassiveId } from '../data/passives';
 import { MAX_SKILL_LEVEL, skillDescKey, skillNameKey, type SkillId } from '../data/skills';
-import { monsterArrivals, swarmAt, type StageDef } from '../data/stages';
+import { monsterArrivals, RED_WARN_SECONDS, swarmAt, type StageDef } from '../data/stages';
 import { t } from '../i18n';
 import type { SaveData } from '../save';
 import type { AppliedRewards } from '../sim/bag';
@@ -335,11 +335,13 @@ export class RunHud {
       }
     }
 
-    const label = now ? 'swarm' : !this.stage.noBoss && total - time <= 30 && time < total ? 'boss' : '';
+    const redSoon = this.stage.swarms.some((s) => s.red && time >= s.from - RED_WARN_SECONDS && time < s.from);
+    const label = now?.red ? 'red' : now ? 'swarm' : redSoon ? 'redSoon' : !this.stage.noBoss && total - time <= 30 && time < total ? 'boss' : '';
     if (label !== this.shown.label) {
       this.shown.label = label;
-      this.progressLabel.setText(label === 'swarm' ? t('hud.swarm') : label === 'boss' ? t('hud.bossSoon') : '');
-      this.progressLabel.setColor(label === 'swarm' ? COLOR.danger : COLOR.accent);
+      const keys: Record<string, string> = { red: 'hud.redZone', swarm: 'hud.swarm', redSoon: 'hud.redZoneSoon', boss: 'hud.bossSoon' };
+      this.progressLabel.setText(keys[label] ? t(keys[label]) : '');
+      this.progressLabel.setColor(label === 'boss' ? COLOR.accent : label === '' ? COLOR.accent : COLOR.danger);
     }
   }
 

@@ -1,6 +1,7 @@
 import { alphaChaseTime, createAlphaState, updateAlpha, type AlphaState } from './alpha';
 import { chiefChaseTime, createChiefState, updateChief, type ChiefState } from './chief';
 import { DT } from './constants';
+import { createMiniState, miniChaseTime, updateMini, type MiniState } from './miniboss';
 import { createQueenState, queenChaseTime, updateQueen, type QueenState } from './queen';
 import type { Enemy } from './types';
 import type { World } from './world';
@@ -11,6 +12,7 @@ import type { World } from './world';
  * Mushroom Queen (map 2, src/sim/queen.ts): walks, then stops to cast one of three telegraphed attacks.
  * Bandit Chief (meadow stage 10, src/sim/chief.ts): stomps, then stops to slam his club or call his gang.
  * Wolf Alpha (mushroom stage 5, src/sim/alpha.ts): prowls, then crouches to charge down a marked lane or howls to call the pack.
+ * Stage bosses (every other zone stage, src/sim/miniboss.ts): stomp, then stop to slam a marked circle or call their kin.
  * `state` is 'chase' while the boss walks by the normal rules; any other state means the boss moves itself.
  */
 export type BossState = 'chase' | 'windup' | 'jump' | 'cast';
@@ -31,6 +33,8 @@ export interface BossBrain {
   chief: ChiefState | null;
   /** Wolf Alpha only: his charge and howl state (the renderer reads it to pick the pose). Null for the others. */
   alpha: AlphaState | null;
+  /** Stage bosses only: their slam and call state (the renderer reads it to squash the sprite). Null for the others. */
+  mini: MiniState | null;
 }
 
 const CHASE_TIME = 3.8;
@@ -47,8 +51,9 @@ export function createBossBrain(enemy: Enemy): BossBrain {
   const queen = enemy.def.id === 'mushroomQueen' ? createQueenState() : null;
   const chief = enemy.def.id === 'banditChief' ? createChiefState() : null;
   const alpha = enemy.def.id === 'wolfAlpha' ? createAlphaState() : null;
-  const timer = queen ? queenChaseTime(queen) : chief ? chiefChaseTime(chief) : alpha ? alphaChaseTime(alpha) : CHASE_TIME;
-  return { enemy, state: 'chase', timer, fromX: 0, fromY: 0, toX: 0, toY: 0, angry: false, queen, chief, alpha };
+  const mini = enemy.def.mini ? createMiniState(enemy.def.mini) : null;
+  const timer = queen ? queenChaseTime(queen) : chief ? chiefChaseTime(chief) : alpha ? alphaChaseTime(alpha) : mini ? miniChaseTime(mini) : CHASE_TIME;
+  return { enemy, state: 'chase', timer, fromX: 0, fromY: 0, toX: 0, toY: 0, angry: false, queen, chief, alpha, mini };
 }
 
 export function updateBoss(world: World, brain: BossBrain): void {
@@ -64,6 +69,10 @@ export function updateBoss(world: World, brain: BossBrain): void {
   }
   if (brain.alpha) {
     updateAlpha(world, brain, brain.alpha);
+    return;
+  }
+  if (brain.mini) {
+    updateMini(world, brain, brain.mini);
     return;
   }
   brain.timer -= DT;

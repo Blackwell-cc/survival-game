@@ -261,6 +261,8 @@ export type SimEvent =
   | { type: 'bossAngry' }
   /** A swarm (red stretch of the progress bar) begins. */
   | { type: 'swarm' }
+  /** A Red Zone (zone stages): the warning `secs` before it, its start (`secs` = how long it lasts) and its end. */
+  | { type: 'redZone'; phase: 'warn' | 'start' | 'end'; secs: number }
   /** A new kind of monster starts to appear. */
   | { type: 'monsterArrive'; monster: MonsterId }
   | { type: 'bossDown' }
