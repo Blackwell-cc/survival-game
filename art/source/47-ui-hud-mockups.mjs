@@ -176,7 +176,7 @@ const hub=new Image(W,H);blit(hub,town,0,0);
 // Plate is behind the circular portrait. The narrow end is deliberately plain.
 piece(hub,'ui_hud_plate',72,20,2,292,100);
 circle(hub,64,58,29,29,C.dark);
-const head=crop(hero,18,3,24,24);masked(hub,scale(head,3),28,22,36,36,28,28);
+const head=crop(hero,18,7,24,24);masked(hub,scale(head,3),28,22,36,36,28,28);
 piece(hub,'ui_hud_portrait',24,22,2);
 piece(hub,'ui_hud_level',20,82,2);
 word(hub,30,96,12,4);
@@ -265,6 +265,7 @@ word(settings,312,600,76,3,'#8d735d');
 save('docs/art-previews/n37-mockup-settings.png',settings);
 
 const provenance={task:'N37',date:'2026-12-05',size:[W,H],method:'Actual PNG component assembly on integer display scales; placeholders are short bars, no fonts.',
+  portraitCrop:{source:'public/assets/hero_warrior_default_idle_2f.png',rect:[18,7,24,24],scale:3,maskCenter:[36,36],maskRadii:[28,28],reason:'Visual QA moved crop down4px from y3 so face and mouth remain inside the circle.'},
   background:{requested:'docs/art-previews/hub-village.png',kind:'asset contact sheet, not a screenshot',crop:[1000,300,80,60],resolution:[W,H],adaptation:'Clean grass crop from the requested file with existing canonical town pieces and tiled path; contact-sheet labels excluded. Not a runtime capture.'},
   goldenDone:'Four ruby FACE colors of existing ui_button_primary are tinted to X9 gold in the mockup only; original geometry and all source files unchanged.',
   inputs:[...inputs.values()],qa:{passed:qa.length,assets:qa,totalRawPixels:qa.reduce((sum,a)=>sum+a.checkedRawPixels,0),command:'npm run art -- --min-grid=6 --out=art/.scratch/n37-ui1/check '+expected.map(a=>'art/incoming/'+a[0]+'.png').join(' ')},placements,menuIcons:menuNames.map(name=>({name,present:fs.existsSync('art/incoming/icon_menu_'+name+'.png')})),
