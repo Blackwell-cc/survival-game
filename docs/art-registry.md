@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 346 ไฟล์ใน 35 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-05 (Asia/Bangkok) · 371 ไฟล์ใน 36 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -42,7 +42,8 @@
 | N27 ไอคอนของสวมใส่สไตล์ใหม่ จอมเวทเขตป่าเห็ด (ครบ 11) | 11 | 2 | 11 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n27-gear-icons-mushroom-mage.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N28 ไอคอนของสวมใส่สไตล์ใหม่ ทุกคลาสเขตทุ่งหญ้า (ครบ 13) | 13 | 2 | 13 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n28-gear-icons-meadow-shared.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N37 ชุด UI รอบใหม่: HUD ในเมือง หน้าต่าง ปุ่มตั้งค่า (ครบ 26) | 26 | 2 | 26 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n37-ui-hud-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N38 ไอคอนเมนูในเมืองแบบวัตถุมีสี (ชุดแรก 8/26: ตัวละคร กระเป๋า สกิล แผนที่โลก เควส เพื่อน กิลด์ ตั้งค่า) | 8 | 2 | 8 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n38-ui-menu-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N38 ไอคอนเมนู ตั้งค่า และ HUD แบบวัตถุมีสี (ครบ 26) | 26 | 2 | 26 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n38-ui-menu-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N39 หน้าเลือกตัวละครและหีบรางวัล (ชุดแรก 7: แท่นหิน การ์ด 3 แบบ ปุ่มบวก หีบธรรมดาปิด/เปิด) | 7 | 2 | 7 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n39-ui-select-chests.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -54,7 +55,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 346 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 371 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -637,7 +638,7 @@
 | [ui_tab.png](../art/incoming/ui_tab.png) | 48×16 | `9f884306727b` | พร้อมให้ Claude นำเข้า |
 | [ui_tab_active.png](../art/incoming/ui_tab_active.png) | 48×16 | `d4d6a05c27c3` | พร้อมให้ Claude นำเข้า |
 
-### N38 — ไอคอนเมนูในเมืองแบบวัตถุมีสี (ชุดแรก 8/26: ตัวละคร กระเป๋า สกิล แผนที่โลก เควส เพื่อน กิลด์ ตั้งค่า)
+### N38 — ไอคอนเมนู ตั้งค่า และ HUD แบบวัตถุมีสี (ครบ 26)
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n38-ui-menu-icons.md)
 
@@ -651,6 +652,38 @@
 | [icon_menu_friends.png](../art/incoming/icon_menu_friends.png) | 32×32 | `75807842656a` | พร้อมให้ Claude นำเข้า |
 | [icon_menu_guild.png](../art/incoming/icon_menu_guild.png) | 32×32 | `cb6edac88bb3` | พร้อมให้ Claude นำเข้า |
 | [icon_menu_settings.png](../art/incoming/icon_menu_settings.png) | 32×32 | `15d1113fc564` | พร้อมให้ Claude นำเข้า |
+| [icon_menu_mail.png](../art/incoming/icon_menu_mail.png) | 32×32 | `46ec267bc33b` | พร้อมให้ Claude นำเข้า |
+| [icon_menu_gift.png](../art/incoming/icon_menu_gift.png) | 32×32 | `edd087fbe506` | พร้อมให้ Claude นำเข้า |
+| [icon_menu_wardrobe.png](../art/incoming/icon_menu_wardrobe.png) | 32×32 | `65d0e6dddef2` | พร้อมให้ Claude นำเข้า |
+| [icon_menu_ranking.png](../art/incoming/icon_menu_ranking.png) | 32×32 | `00573ba774fd` | พร้อมให้ Claude นำเข้า |
+| [icon_menu_chat.png](../art/incoming/icon_menu_chat.png) | 32×32 | `19d6063f2fe4` | พร้อมให้ Claude นำเข้า |
+| [icon_set_sound_on.png](../art/incoming/icon_set_sound_on.png) | 32×32 | `5b4b68968ffc` | พร้อมให้ Claude นำเข้า |
+| [icon_set_sound_off.png](../art/incoming/icon_set_sound_off.png) | 32×32 | `8f9917465872` | พร้อมให้ Claude นำเข้า |
+| [icon_set_music.png](../art/incoming/icon_set_music.png) | 32×32 | `6be949d06538` | พร้อมให้ Claude นำเข้า |
+| [icon_set_graphics.png](../art/incoming/icon_set_graphics.png) | 32×32 | `0baf5bf0d8f4` | พร้อมให้ Claude นำเข้า |
+| [icon_set_language.png](../art/incoming/icon_set_language.png) | 32×32 | `f29c351b3957` | พร้อมให้ Claude นำเข้า |
+| [icon_set_gameplay.png](../art/incoming/icon_set_gameplay.png) | 32×32 | `70eb513ba112` | พร้อมให้ Claude นำเข้า |
+| [icon_set_account.png](../art/incoming/icon_set_account.png) | 32×32 | `2f28af1c9730` | พร้อมให้ Claude นำเข้า |
+| [icon_set_logout.png](../art/incoming/icon_set_logout.png) | 32×32 | `4c5b4e102ea1` | พร้อมให้ Claude นำเข้า |
+| [icon_set_fullscreen.png](../art/incoming/icon_set_fullscreen.png) | 32×32 | `9a3d74c080ac` | พร้อมให้ Claude นำเข้า |
+| [icon_hud_hp.png](../art/incoming/icon_hud_hp.png) | 32×32 | `a6df210bb1c7` | พร้อมให้ Claude นำเข้า |
+| [icon_hud_exp.png](../art/incoming/icon_hud_exp.png) | 32×32 | `1b48a60219b4` | พร้อมให้ Claude นำเข้า |
+| [icon_hud_power.png](../art/incoming/icon_hud_power.png) | 32×32 | `d5739fefa1fc` | พร้อมให้ Claude นำเข้า |
+| [icon_lock.png](../art/incoming/icon_lock.png) | 32×32 | `91759d4c29d2` | พร้อมให้ Claude นำเข้า |
+
+### N39 — หน้าเลือกตัวละครและหีบรางวัล (ชุดแรก 7: แท่นหิน การ์ด 3 แบบ ปุ่มบวก หีบธรรมดาปิด/เปิด)
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/n39-ui-select-chests.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [ui_select_pedestal.png](../art/incoming/ui_select_pedestal.png) | 96×32 | `7a668b435019` | พร้อมให้ Claude นำเข้า |
+| [ui_select_card.png](../art/incoming/ui_select_card.png) | 48×24 | `7cfbef531d69` | พร้อมให้ Claude นำเข้า |
+| [ui_select_card_on.png](../art/incoming/ui_select_card_on.png) | 48×24 | `4aa961b25281` | พร้อมให้ Claude นำเข้า |
+| [ui_select_card_empty.png](../art/incoming/ui_select_card_empty.png) | 48×24 | `01c66737c7dc` | พร้อมให้ Claude นำเข้า |
+| [ui_plus.png](../art/incoming/ui_plus.png) | 12×12 | `6739a141abc1` | พร้อมให้ Claude นำเข้า |
+| [ui_chest_common_closed.png](../art/incoming/ui_chest_common_closed.png) | 40×40 | `7fa378b2c7aa` | พร้อมให้ Claude นำเข้า |
+| [ui_chest_common_open.png](../art/incoming/ui_chest_common_open.png) | 40×40 | `53ecc1bd329d` | พร้อมให้ Claude นำเข้า |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 
