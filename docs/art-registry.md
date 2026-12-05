@@ -59,7 +59,7 @@
 | N51 ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 · ใช้ในเกมแล้ว) | 16 | 1 | 16 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n51-hero-hd-sheets.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N50 ตึกและของตกแต่งหมู่บ้าน HD (ครบ 55/55 แปลงเข้า public/assets แล้ว · ยังไม่ใส่ในเมือง) | 55 | 2 | 55 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n50-village-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N52b เอฟเฟกต์ Mage รอบสองครบ25/25: น้ำแข็ง/ร่าย16และไฟ5เจ้าของผ่าน · Claudeผ่านอีก3 ขอบแสง และแสงร้อนN52d | 25 | 2 | 25 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) · [GIF](art-previews/n52-mage-vfx-frost.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N53 เอฟเฟกต์ Mage ส่วนที่เหลือ N53 — 16/27 ไฟล์ | 16 | 2 | 16 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n53-bolt.png) · [GIF](art-previews/n53-bolt.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N53 เอฟเฟกต์ Mage ส่วนที่เหลือ N53 — 16/27 ไฟล์ | 16 | 2 | 14 พร้อมให้ Claude นำเข้า / 2 รอแก้ตามที่ตรวจ | [ดูภาพ](art-previews/n53-bolt.png) · [GIF](art-previews/n53-bolt.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -1127,8 +1127,8 @@
 | [fx_meteor_max_8f.png](../art/incoming/fx_meteor_max_8f.png) | 1536×192 | `c6a3dd7a6e94` | พร้อมให้ Claude นำเข้า |
 | [fx_meteor_max_impact_16f.png](../art/incoming/fx_meteor_max_impact_16f.png) | 4096×256 | `76709cd9b54f` | พร้อมให้ Claude นำเข้า |
 | [fx_shield_bubble_8f.png](../art/incoming/fx_shield_bubble_8f.png) | 1536×192 | `abcafa1d5b24` | พร้อมให้ Claude นำเข้า |
-| [fx_shield_break_12f.png](../art/incoming/fx_shield_break_12f.png) | 2304×192 | `044dd6675d28` | พร้อมให้ Claude นำเข้า |
-| [fx_shield_max_8f.png](../art/incoming/fx_shield_max_8f.png) | 1536×192 | `00343a6d958e` | พร้อมให้ Claude นำเข้า |
+| [fx_shield_break_12f.png](../art/incoming/fx_shield_break_12f.png) | 2304×192 | `044dd6675d28` | รอแก้ตามที่ตรวจ |
+| [fx_shield_max_8f.png](../art/incoming/fx_shield_max_8f.png) | 1536×192 | `00343a6d958e` | รอแก้ตามที่ตรวจ |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 
