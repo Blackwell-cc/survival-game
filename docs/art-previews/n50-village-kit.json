@@ -4249,167 +4249,186 @@
         ],
         "frontBaseRow": 158,
         "doorCentre": null,
-        "doorBase": null,
         "chimneyTop": null,
         "lanterns": [],
         "windowLights": [],
         "gatePassage": null,
+        "interactionApproach": {
+          "point": [
+            70,
+            158
+          ],
+          "approach": "from below the board; leave clear front apron"
+        },
+        "noticeCentre": [
+          70,
+          98
+        ],
+        "colliders": [
+          {
+            "x": 24,
+            "y": 144,
+            "width": 92,
+            "height": 15
+          }
+        ],
+        "lightEmitters": [],
+        "interaction": [
+          70,
+          158
+        ],
+        "interactionPointRole": "proximity anchor on prop, not a movement destination; keep actor outside the blocker when approaching",
         "blockingFootprint": {
-          "x": 21,
-          "y": 143,
-          "width": 85,
-          "depth": 16,
+          "x": 24,
+          "y": 144,
+          "width": 92,
+          "depth": 15,
           "bottom": 159,
           "anchor": [
             70,
             158
           ]
-        },
-        "sourceLandmarks": {
+        }
+      },
+      "path": "art/incoming/prop_town_quest_board.png",
+      "status": "MAP-POI head checked; new revision awaiting code import",
+      "sha256": "c79befb2d00d784cb9d260dcdc4e1a751245d9e1066a908db1deb3c5ca4fcd3d",
+      "colors": 47,
+      "palette": [
+        "#000000",
+        "#2a120c",
+        "#3c140d",
+        "#3e251d",
+        "#411b0d",
+        "#542210",
+        "#572317",
+        "#5b3021",
+        "#6c2914",
+        "#702d1f",
+        "#753415",
+        "#754335",
+        "#7b391e",
+        "#8f3919",
+        "#967b65",
+        "#9b491a",
+        "#9f4627",
+        "#a95728",
+        "#aa714c",
+        "#b55823",
+        "#bd5b2b",
+        "#c25c24",
+        "#c3824d",
+        "#c7956d",
+        "#c86a28",
+        "#d16f29",
+        "#d7772b",
+        "#d9995f",
+        "#de572f",
+        "#de7e2c",
+        "#e0af7b",
+        "#e28434",
+        "#e3842b",
+        "#eac299",
+        "#f2a412",
+        "#f5c686",
+        "#f5cd9d",
+        "#f6be77",
+        "#f77d3b",
+        "#f7a048",
+        "#f8cf96",
+        "#fad49c",
+        "#fbbf5b",
+        "#fbd9a4",
+        "#fbdeb1",
+        "#fbe8c1",
+        "#fcdcab"
+      ],
+      "tool": "built-in image_gen",
+      "guide": "art/source/map-poi/raw/board.png",
+      "guideSHA256": "2bfa29fc9e6051dd9fcb291b718accb565ee418086cdf9157a4321799492f4da",
+      "sourceScript": "art/source/map-poi/finish.mjs",
+      "sourceScriptSHA256": "57355ceef9ad9f321267a7933f7724d74d0ff5b6301532b6b9349d56cb83ca77",
+      "prompt": "Use case: stylized-concept. Generate a NEW ORIGINAL detached raster game asset for UP Class Online. Input reference images are our own approved N48 village and N50 red-house style/identity only. Never crop, trace, paste their pixels, or include the surrounding scene. Match the warm, detailed, crisp pixel-art-looking volumes of the red-house sprite: finely stepped roof tiles, cream plaster, warm dark timber beams, grey-beige stone masonry, tiny hard-edged material clusters and 4–5 shade steps per material. Original cute-but-cool all-ages fantasy town. Top-down three-quarter FRONT game view, slightly visible right wall, visible roof planes, horizontal front foundation base; no diamond isometric floor slab. Warm sunrise light upper-left. GENUINE TRANSPARENT BACKGROUND, isolated full object with margin, no lawn/grass/path/ground tile, no neighbour buildings, people, animals, sky or scenery. Thin local-dark-colour silhouette edges; no anti-aliasing, gradients, painterly blur, white sticker border. Pure black #000000 is reserved ONLY for a short cast FLOOR SHADOW down-right, never used inside the body, outlines, windows, door or crevices. Leave space toward right for that shadow, which stays inside canvas. Use dark warm brown/local material tones for body darks. Full roof and base fully visible. Ground/front base near bottom-centre, on penultimate native-grid row. No letters, numbers, words, scribbles, logo, watermark, frame, UI or real religious symbols. Any gold sun emblem must be a circle with exactly 8 SHORT rays. This is a source guide to normalize into native HD2x pixels; preserve the requested canvas aspect and proportions.\nSPECIFIC ASSET: PIN08 QUEST NOTICE BOARD. One upright warm wooden notice board on two timber legs, with a small RED-ORANGE terracotta tiled gable ROOF, visible upper roof plane and side depth, golden wood edging and brass corner hardware. Several pinned CREAM PAPER notices with completely BLANK faces, no ink/no markings/no writing. No roof sign/icon, no lantern, separate flowers, barrel, easel, person or ground slab. Simple strong silhouette in the red-house material family, with feet reaching near bottom.\nNative final grid 140×160 for world 70×80 (HD2x), final export scale×3. Preserve 140:160 canvas aspect, full object in frame, approximately 90% canvas width and 91% height with clear upper/left margin and shadow room right. Max 24 colours in eventual native asset.",
+      "bodyBounds": [
+        4,
+        8,
+        136,
+        159
+      ],
+      "shadowMaskBounds": [
+        34,
+        151,
+        124,
+        158
+      ],
+      "visibleShadowBounds": [
+        34,
+        151,
+        124,
+        158
+      ],
+      "visibleBlackShadowPixels": 50,
+      "bodyBlackPixels": 0,
+      "finishing": "MAP-POI measured current geometry; legacy N50 anchors stored in previousN50Revision, not active",
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": [],
+      "previousN50Revision": {
+        "sha256": "7d887164edff5529362a8c66e730872a4e61b6c45f1a01d88ccab572ba563508",
+        "anchors": {
+          "units": "nativeGridPixels",
+          "origin": [
+            70,
+            158
+          ],
+          "frontBaseRow": 158,
           "doorCentre": null,
           "doorBase": null,
           "chimneyTop": null,
           "lanterns": [],
           "windowLights": [],
+          "gatePassage": null,
+          "blockingFootprint": {
+            "x": 21,
+            "y": 143,
+            "width": 85,
+            "depth": 16,
+            "bottom": 159,
+            "anchor": [
+              70,
+              158
+            ]
+          },
+          "sourceLandmarks": {
+            "doorCentre": null,
+            "doorBase": null,
+            "chimneyTop": null,
+            "lanterns": [],
+            "windowLights": [],
+            "noticeCentre": [
+              515,
+              834
+            ],
+            "footprint": [
+              181,
+              1170,
+              854,
+              1289
+            ]
+          },
+          "method": "Manual landmarks visually located on new own raster, transformed into fitted native grid; light/door points verified opaque body pixels",
           "noticeCentre": [
-            515,
-            834
+            63,
+            101
           ],
-          "footprint": [
-            181,
-            1170,
-            854,
-            1289
+          "interaction": [
+            63,
+            158
           ]
         },
-        "method": "Manual landmarks visually located on new own raster, transformed into fitted native grid; light/door points verified opaque body pixels",
-        "noticeCentre": [
-          63,
-          101
-        ],
-        "interaction": [
-          63,
-          158
-        ]
+        "sourceRevision": "25f9ec6"
       },
-      "path": "art/incoming/prop_town_quest_board.png",
-      "status": "root checked/published01e8da8; canonical SHA frozen",
-      "sha256": "7d887164edff5529362a8c66e730872a4e61b6c45f1a01d88ccab572ba563508",
-      "colors": 23,
-      "palette": [
-        "#392925",
-        "#572a29",
-        "#d7aa60",
-        "#f5cb54",
-        "#e7a52d",
-        "#df773b",
-        "#b94e2d",
-        "#fae69c",
-        "#7d3328",
-        "#dcba92",
-        "#c4934a",
-        "#e8cda8",
-        "#b87121",
-        "#553b29",
-        "#744325",
-        "#ad7839",
-        "#75502f",
-        "#b28f6b",
-        "#916334",
-        "#caa47c",
-        "#8b7059",
-        "#f2ddbd",
-        "#000000"
-      ],
-      "tool": "builtin-imagegen",
-      "guide": "art/source/n50-g3-guides/quest_board-guide.png",
-      "guideSHA256": "ff6cce0f0340b5e30abc72781b4a1021f7b057069b17d8e583857c9a40900818",
-      "sourceScript": null,
-      "sourceScriptSHA256": null,
-      "prompt": "Use case: stylized-concept. Generate a NEW ORIGINAL detached raster game asset for UP Class Online. Input reference images are our own approved N48 village and N50 red-house style/identity only. Never crop, trace, paste their pixels, or include the surrounding scene. Match the warm, detailed, crisp pixel-art-looking volumes of the red-house sprite: finely stepped roof tiles, cream plaster, warm dark timber beams, grey-beige stone masonry, tiny hard-edged material clusters and 4–5 shade steps per material. Original cute-but-cool all-ages fantasy town. Top-down three-quarter FRONT game view, slightly visible right wall, visible roof planes, horizontal front foundation base; no diamond isometric floor slab. Warm sunrise light upper-left. GENUINE TRANSPARENT BACKGROUND, isolated full object with margin, no lawn/grass/path/ground tile, no neighbour buildings, people, animals, sky or scenery. Thin local-dark-colour silhouette edges; no anti-aliasing, gradients, painterly blur, white sticker border. Pure black #000000 is reserved ONLY for a short cast FLOOR SHADOW down-right, never used inside the body, outlines, windows, door or crevices. Leave space toward right for that shadow, which stays inside canvas. Use dark warm brown/local material tones for body darks. Full roof and base fully visible. Ground/front base near bottom-centre, on penultimate native-grid row. No letters, numbers, words, scribbles, logo, watermark, frame, UI or real religious symbols. Any gold sun emblem must be a circle with exactly 8 SHORT rays. This is a source guide to normalize into native HD2x pixels; preserve the requested canvas aspect and proportions.\nSPECIFIC ASSET: PIN08 QUEST NOTICE BOARD. One upright warm wooden notice board on two timber legs, with a small RED-ORANGE terracotta tiled gable ROOF, visible upper roof plane and side depth, golden wood edging and brass corner hardware. Several pinned CREAM PAPER notices with completely BLANK faces, no ink/no markings/no writing. No roof sign/icon, no lantern, separate flowers, barrel, easel, person or ground slab. Simple strong silhouette in the red-house material family, with feet reaching near bottom.\nNative final grid 140×160 for world 70×80 (HD2x), final export scale×3. Preserve 140:160 canvas aspect, full object in frame, approximately 90% canvas width and 91% height with clear upper/left margin and shadow room right. Max 24 colours in eventual native asset.",
-      "bodyBounds": [
-        7,
-        6,
-        124,
-        158
-      ],
-      "shadowMaskBounds": [
-        106,
-        147,
-        132,
-        157
-      ],
-      "visibleShadowBounds": [
-        106,
-        147,
-        132,
-        157
-      ],
-      "visibleBlackShadowPixels": 177,
-      "bodyBlackPixels": 0,
-      "finishing": {
-        "key": "quest_board",
-        "source": "art/source/n50-g3-guides/quest_board-guide.png",
-        "sourceSize": [
-          1173,
-          1341
-        ],
-        "sourceCrop": [
-          69,
-          74,
-          1073,
-          1291
-        ],
-        "sourceCleanup": {
-          "alphaThreshold": 180,
-          "mainBodyPixels": 776889,
-          "enclosedDarkCavities": 2345,
-          "sourceShadowPixels": 10569,
-          "discardedOtherComponents": true,
-          "lowAlphaMatteRemoved": true
-        },
-        "grid": [
-          140,
-          160
-        ],
-        "scale": 3,
-        "colorLimit": 24,
-        "bodyBounds": [
-          7,
-          6,
-          124,
-          158
-        ],
-        "visibleShadowBounds": [
-          106,
-          147,
-          132,
-          157
-        ],
-        "frontBase": 158,
-        "fit": {
-          "uniform": true,
-          "factor": 0.1253731343283582,
-          "placement": [
-            7,
-            6,
-            126,
-            153
-          ]
-        },
-        "method": "Accepted exact native candidate after own visual/shape/palette/black/anchor review; no regenerated or cropped concept pixels; exact integer expansion",
-        "provenance": {
-          "generation": "art/source/n50-g3-generation.json",
-          "nativeCandidate": "art/source/n50-g3-pixels/prop_town_quest_board.png",
-          "nativeSHA256": "9ee2ef99cf8578cb64d0d0c20057fe790c52fc5d55068ce2d1294f5991583723",
-          "guideSHA256": "ff6cce0f0340b5e30abc72781b4a1021f7b057069b17d8e583857c9a40900818",
-          "finisher": "art/source/n50-g3-finish.mjs",
-          "finisherSHA256": "aa203015cc6e3834cde44a3bff8141096b5b759cef14ffab2e744cd42118ac68"
-        },
-        "sha256": "7d887164edff5529362a8c66e730872a4e61b6c45f1a01d88ccab572ba563508"
-      },
-      "renderedShadowOpacity": 0.2,
-      "pipelineArgs": []
+      "currentRevisionTask": "MAP-POI",
+      "currentRevisionManifest": "docs/art-previews/map-poi-kit.json"
     },
     {
       "key": "market_board",
@@ -4623,239 +4642,311 @@
       ],
       "anchors": {
         "units": "nativeGridPixels",
-        "doorCentre": null,
-        "chimneyTop": null,
-        "lanterns": [],
-        "windowLights": [],
-        "gatePassage": null,
         "origin": [
           200,
           298
         ],
         "frontBaseRow": 298,
+        "doorCentre": null,
+        "chimneyTop": null,
+        "lanterns": [],
+        "windowLights": [],
+        "gatePassage": null,
         "groundBasinCenter": [
           200,
-          243
+          252
         ],
         "basinWaterCenter": [
           200,
-          199
+          201
         ],
         "upperBowlWaterCenter": [
           200,
-          108
-        ],
-        "spoutPoint": [
-          200,
-          79
+          99
         ],
         "waterOverlayOrigin": [
           136,
-          71
+          64
         ],
         "waterOverlay": {
           "file": "prop_town_fountain_water_3f.png",
-          "origin": [
-            136,
-            71
-          ],
           "frameSize": [
             128,
             128
           ],
-          "localSpout": [
-            64,
-            8
+          "origin": [
+            136,
+            64
           ],
-          "globalSpout": [
-            200,
-            79
-          ],
-          "localUpperPoolLanding": [
-            64,
-            37
-          ],
-          "sideEmitters": [
+          "rimSpouts": [
             [
               148,
-              123
+              116
             ],
             [
               252,
-              123
+              116
             ]
           ],
+          "upperRippleGeometry": {
+            "centre": [
+              200,
+              99
+            ],
+            "occludedCentre": true
+          },
           "lowerPoolImpacts": [
             [
-              160,
-              187
+              142,
+              180
             ],
             [
-              240,
-              187
+              258,
+              180
             ]
-          ]
-        },
-        "sunEmblem": {
-          "centre": [
-            200,
-            40
           ],
-          "rayCount": 8,
-          "style": "circle with8short rays; lower ray meets finial stem"
+          "occlusion": "Rim spills and upper pool ripples only; no central emitter or forced pixel on stone"
         },
-        "mosaicAlignment": {
-          "align": "groundBasinCenter to N49mosaic centre, not bottomfront origin",
-          "originOffsetFromMosaicCentre": [
-            0,
-            55
-          ]
+        "colliders": [
+          {
+            "kind": "ellipse",
+            "cx": 200,
+            "cy": 252,
+            "rx": 169,
+            "ry": 46
+          }
+        ],
+        "interactionApproach": {
+          "point": [
+            200,
+            298
+          ],
+          "approach": "front and both sides outside basin ellipse"
         },
+        "lightEmitters": [],
+        "centralWaterEmitter": null,
+        "interaction": [
+          200,
+          298
+        ],
+        "interactionPointRole": "proximity anchor on prop, not a movement destination; keep actor outside the blocker when approaching",
         "blockingFootprint": {
           "kind": "ground-ellipse-bounds",
-          "x": 43,
-          "y": 188,
-          "width": 314,
-          "depth": 111,
-          "bottom": 299,
+          "x": 31,
+          "y": 206,
+          "width": 338,
+          "depth": 92,
+          "bottom": 298,
           "ellipse": {
+            "kind": "ellipse",
             "cx": 200,
-            "cy": 243,
-            "rx": 157,
-            "ry": 55
+            "cy": 252,
+            "rx": 169,
+            "ry": 46
           }
+        },
+        "spoutPoint": null,
+        "mosaicAlignment": {
+          "align": "groundBasinCenter to N49 mosaic centre",
+          "originOffsetFromMosaicCentre": [
+            0,
+            46
+          ]
         }
       },
       "path": "art/incoming/prop_town_fountain.png",
-      "status": "root checked/published01e8da8; canonical SHA frozen",
-      "sha256": "5368debbf6162b06124690e33e17507e984edc65e51130c30d1a38b487cf76a9",
-      "colors": 43,
+      "status": "MAP-POI head checked; new revision awaiting code import",
+      "sha256": "f53f150a55974064e0a65acb2ca3fd201b3e0a2651e8652f632dd7064f249dd7",
+      "colors": 47,
       "palette": [
-        "#572a29",
-        "#916334",
-        "#b87121",
-        "#e7a52d",
-        "#f5cb54",
-        "#744325",
-        "#d7aa60",
-        "#fae69c",
-        "#392925",
-        "#c4934a",
-        "#75502f",
-        "#f5edc9",
-        "#ad7839",
-        "#553b29",
-        "#caa47c",
-        "#e8cda8",
-        "#8b7059",
-        "#b28f6b",
-        "#f2ddbd",
-        "#f0f2df",
-        "#dcba92",
-        "#9c8b7a",
-        "#73656b",
-        "#625650",
-        "#4c4447",
-        "#817166",
-        "#384c32",
-        "#b7a38d",
-        "#416b7f",
-        "#4d8291",
-        "#649daa",
-        "#cbb69f",
-        "#83b9bf",
-        "#deccb4",
-        "#f3d4cc",
-        "#71853c",
-        "#91a451",
-        "#adba64",
-        "#536733",
-        "#bb527c",
-        "#dd7599",
-        "#ef9daf",
-        "#000000"
+        "#000000",
+        "#1e8190",
+        "#1f545d",
+        "#217887",
+        "#29909a",
+        "#2d8990",
+        "#356161",
+        "#35797a",
+        "#381f09",
+        "#443a0f",
+        "#447467",
+        "#47a29d",
+        "#4f260a",
+        "#593c15",
+        "#693512",
+        "#6f4f18",
+        "#774f2f",
+        "#8f917b",
+        "#935120",
+        "#947141",
+        "#948623",
+        "#956543",
+        "#9f612a",
+        "#a47857",
+        "#a97248",
+        "#b28641",
+        "#b48058",
+        "#b78864",
+        "#c58e65",
+        "#cb762b",
+        "#d08d46",
+        "#d09969",
+        "#d09b71",
+        "#da9951",
+        "#dca372",
+        "#dfa879",
+        "#e6ac69",
+        "#e7b485",
+        "#e8ae73",
+        "#ecb47b",
+        "#f0b73b",
+        "#f3bc87",
+        "#f8cc98",
+        "#fbd5ab",
+        "#fbe8c7",
+        "#fcddb2",
+        "#fdfaf0"
       ],
-      "tool": "builtin-imagegen",
-      "guide": "art/source/n50-fountain-guide.png",
-      "guideSHA256": "dbdfe9ef3d97cd14b2842565550661a80113742a146c11b3a9bac91fea2c7b82",
-      "sourceScript": null,
-      "sourceScriptSHA256": null,
+      "tool": "built-in image_gen",
+      "guide": "art/source/map-poi/raw/fountain.png",
+      "guideSHA256": "13d185257a2a9457e589a737b93453ffc65e425e7e8e023c0534a6aa3bc5b70b",
+      "sourceScript": "art/source/map-poi/finish.mjs",
+      "sourceScriptSHA256": "57355ceef9ad9f321267a7933f7724d74d0ff5b6301532b6b9349d56cb83ca77",
       "prompt": "Use-case stylized-concept. Brand NEW detached original crisp raster PIXEL ART asset for UP Class Online, built fresh; our supplied OWN approved N48 village and finished N50 pieces are IDENTITY/STYLE reference only, never crop/paste or trace concept pixels. Genuine transparent background. Warm sunrise light upper-left. Game top-down3/4FRONT camera, front ground base horizontal at bottomcentre. HD2nativepixels/world, native1pixel local-colour dark outline, clean4-5 material ramps, no antialiasing/blur/white sticker border. Up to48colours (24where stated). NO letters/numbers/text, no characters/monsters/animals or extra scene, no island/ground slab/grass floor. Keep all extremities fully in canvas. Pureblack#000000 reserved only for a SHORT floor shadow cast down-right with room within canvas; all body outlines/crevices are coloured dark hues, never pureblack. Root-approved red cottage defines warm material/pixel detail level.\nNative400x300grid/world200x150. Pin07 central PLAZA FOUNTAIN: broad round warmgrey-beige STONE BASIN with TWO TIERS and a slender central column, flower pots of pink/cream/yellow blooms integrated along the outer basin RIM, little golden SUN DISC finial(circle with8SHORT rays, not long wheelspokes). Still muted turquoise water in basin and small upper bowl. The TOP WATER SPOUT beneath the finial is DRY in this STATIC base: NO falling streams/jets/droplets anywhere, because a separate animation sheet will be laid over it. No mosaic, tiled disc, ground or floor! N49 supplies sunmosaic separately. Whole circular basin and all pots visible. Not an isometricgroundisland. Leave short pureblack floor shadowdown-right, frontbasinrimbase ends last2rows. Same elegant two-tier shape as N48 approvedplaza, warm calm stone with detailed clean HDpixel tesserae, no text.",
       "bodyBounds": [
-        32,
-        6,
-        366,
-        298
+        21,
+        5,
+        378,
+        299
       ],
       "shadowMaskBounds": [
-        213,
-        249,
-        349,
-        297
+        31,
+        284,
+        388,
+        298
       ],
       "visibleShadowBounds": [
-        213,
-        249,
-        349,
-        297
+        31,
+        284,
+        388,
+        298
       ],
-      "visibleBlackShadowPixels": 820,
+      "visibleBlackShadowPixels": 850,
       "bodyBlackPixels": 0,
-      "finishing": {
-        "key": "fountain",
-        "source": "art/source/n50-fountain-guide.png",
-        "sourceSize": [
-          1448,
-          1086
-        ],
-        "sourceCrop": [
-          149,
-          43,
-          1298,
-          1055
-        ],
-        "sourceCleanup": {
-          "allAlphaPixels": 646245,
-          "mainBodyPixels": 633742,
-          "enclosedCavityPixels": 3,
-          "shadowPixels": 9981,
-          "discardedOtherComponents": true
-        },
-        "grid": [
-          400,
-          300
-        ],
-        "scale": 3,
-        "colorLimit": 48,
-        "bodyBounds": [
-          32,
-          6,
-          366,
-          298
-        ],
-        "visibleShadowBounds": [
-          213,
-          249,
-          349,
-          297
-        ],
-        "frontBase": 298,
-        "fit": {
-          "uniform": true,
-          "factor": 0.2912142152023692,
-          "placement": [
-            32,
-            6,
-            335,
-            295
-          ]
-        },
-        "gateCalibration": null,
-        "waterFlow": null,
-        "sha256": "5368debbf6162b06124690e33e17507e984edc65e51130c30d1a38b487cf76a9"
-      },
+      "finishing": "MAP-POI measured current geometry; legacy N50 anchors stored in previousN50Revision, not active",
       "renderedShadowOpacity": 0.2,
-      "pipelineArgs": []
+      "pipelineArgs": [],
+      "previousN50Revision": {
+        "sha256": "5368debbf6162b06124690e33e17507e984edc65e51130c30d1a38b487cf76a9",
+        "anchors": {
+          "units": "nativeGridPixels",
+          "doorCentre": null,
+          "chimneyTop": null,
+          "lanterns": [],
+          "windowLights": [],
+          "gatePassage": null,
+          "origin": [
+            200,
+            298
+          ],
+          "frontBaseRow": 298,
+          "groundBasinCenter": [
+            200,
+            243
+          ],
+          "basinWaterCenter": [
+            200,
+            199
+          ],
+          "upperBowlWaterCenter": [
+            200,
+            108
+          ],
+          "spoutPoint": [
+            200,
+            79
+          ],
+          "waterOverlayOrigin": [
+            136,
+            71
+          ],
+          "waterOverlay": {
+            "file": "prop_town_fountain_water_3f.png",
+            "origin": [
+              136,
+              71
+            ],
+            "frameSize": [
+              128,
+              128
+            ],
+            "localSpout": [
+              64,
+              8
+            ],
+            "globalSpout": [
+              200,
+              79
+            ],
+            "localUpperPoolLanding": [
+              64,
+              37
+            ],
+            "sideEmitters": [
+              [
+                148,
+                123
+              ],
+              [
+                252,
+                123
+              ]
+            ],
+            "lowerPoolImpacts": [
+              [
+                160,
+                187
+              ],
+              [
+                240,
+                187
+              ]
+            ]
+          },
+          "sunEmblem": {
+            "centre": [
+              200,
+              40
+            ],
+            "rayCount": 8,
+            "style": "circle with8short rays; lower ray meets finial stem"
+          },
+          "mosaicAlignment": {
+            "align": "groundBasinCenter to N49mosaic centre, not bottomfront origin",
+            "originOffsetFromMosaicCentre": [
+              0,
+              55
+            ]
+          },
+          "blockingFootprint": {
+            "kind": "ground-ellipse-bounds",
+            "x": 43,
+            "y": 188,
+            "width": 314,
+            "depth": 111,
+            "bottom": 299,
+            "ellipse": {
+              "cx": 200,
+              "cy": 243,
+              "rx": 157,
+              "ry": 55
+            }
+          }
+        },
+        "sourceRevision": "25f9ec6"
+      },
+      "currentRevisionTask": "MAP-POI",
+      "currentRevisionManifest": "docs/art-previews/map-poi-kit.json"
     },
     {
       "key": "fountain_water_3f",
@@ -4880,27 +4971,14 @@
       "description": "Separate falling water from top spout;3native128square frames, transparent around water.",
       "anchors": {
         "units": "nativeGridPixels",
-        "doorCentre": null,
-        "chimneyTop": null,
-        "lanterns": [],
-        "windowLights": [],
-        "gatePassage": null,
         "origin": [
-          64,
-          8
+          0,
+          0
         ],
         "frontBaseRow": null,
         "noGroundFoot": true,
-        "effectRole": "airborne-water-overlay-no-floor-shadow",
-        "spoutPoint": [
-          64,
-          8
-        ],
+        "blockingFootprint": null,
         "emitterAnchors": [
-          [
-            64,
-            8
-          ],
           [
             12,
             52
@@ -4910,54 +4988,558 @@
             52
           ]
         ],
-        "upperPoolLanding": [
-          64,
-          37
-        ],
-        "impactPoints": [
+        "spoutPoint": null,
+        "rimSpouts": [
           [
-            24,
+            12,
+            52
+          ],
+          [
+            116,
+            52
+          ]
+        ],
+        "upperRippleGeometry": {
+          "centre": [
+            64,
+            35
+          ],
+          "occludedCentre": true
+        },
+        "impacts": [
+          [
+            6,
             116
           ],
           [
-            104,
+            122,
             116
           ]
         ],
-        "blockingFootprint": null
+        "fountainOverlayOrigin": [
+          136,
+          64
+        ],
+        "globalRimSpouts": [
+          [
+            148,
+            116
+          ],
+          [
+            252,
+            116
+          ]
+        ],
+        "globalUpperRippleGeometry": {
+          "centre": [
+            200,
+            99
+          ],
+          "occludedCentre": true
+        },
+        "globalImpacts": [
+          [
+            142,
+            180
+          ],
+          [
+            258,
+            180
+          ]
+        ],
+        "centralWaterEmitter": null
       },
-      "frameInfo": {
-        "count": 3,
-        "grid": [
-          128,
-          128
-        ]
-      },
-      "effectRole": "airborne-water-overlay-no-ground-shadow",
-      "path": "art/incoming/prop_town_fountain_water_3f.png",
-      "status": "root checked/published01e8da8; canonical SHA frozen",
-      "sha256": "5094e9cf1fe3a394fefc53642b2e22b1a3281bc52666778dd78cab864b5110c1",
-      "colors": 13,
-      "palette": [
-        "#416b7f",
-        "#d5e8dc",
-        "#98c9cb",
-        "#5c94a2",
-        "#add7d4",
-        "#83b9bf",
-        "#649daa",
-        "#4d8291",
-        "#365d73",
-        "#75abb4",
-        "#c3e3db",
-        "#e5efe1",
-        "#f0f2df"
+      "frameInfo": [
+        {
+          "index": 0,
+          "phase": "continuous flow / small ripple",
+          "authoredSourceCell": [
+            0,
+            0,
+            724,
+            724
+          ],
+          "alignment": [
+            {
+              "name": "upper-pool-ripples",
+              "sourceReference": [
+                360,
+                48
+              ],
+              "sourceRippleCentre": [
+                360,
+                220
+              ],
+              "targetRippleCentre": [
+                64,
+                35
+              ],
+              "centralFlowOccluded": true,
+              "scale": [
+                0.32,
+                0.1569767441860465
+              ]
+            },
+            {
+              "name": "left",
+              "sourceEmitter": [
+                42,
+                278
+              ],
+              "sourceImpact": [
+                150,
+                650
+              ],
+              "targetEmitter": [
+                12,
+                52
+              ],
+              "targetImpact": [
+                6,
+                116
+              ],
+              "scale": [
+                -0.05555555555555555,
+                0.17204301075268819
+              ]
+            },
+            {
+              "name": "right",
+              "sourceEmitter": [
+                675,
+                280
+              ],
+              "sourceImpact": [
+                570,
+                650
+              ],
+              "targetEmitter": [
+                116,
+                52
+              ],
+              "targetImpact": [
+                122,
+                116
+              ],
+              "scale": [
+                -0.05714285714285714,
+                0.17297297297297298
+              ]
+            }
+          ],
+          "colors": 46,
+          "palette": [
+            "#05676e",
+            "#06737d",
+            "#087a83",
+            "#097f88",
+            "#09848d",
+            "#128188",
+            "#138c94",
+            "#1a898f",
+            "#1a9397",
+            "#1d9ba2",
+            "#219399",
+            "#299ea3",
+            "#31a1a4",
+            "#32a8ad",
+            "#339699",
+            "#3aa6aa",
+            "#3bafb2",
+            "#47abaa",
+            "#48b2b3",
+            "#49b1af",
+            "#4bb9b9",
+            "#54adaa",
+            "#54b7b4",
+            "#54baba",
+            "#5bb8b7",
+            "#5bbfbc",
+            "#66c2bf",
+            "#67bbb9",
+            "#6bb5af",
+            "#72c4c2",
+            "#75c2b8",
+            "#77cac4",
+            "#86c7b9",
+            "#86ccc5",
+            "#96cbbe",
+            "#9fd2bf",
+            "#b3d8bc",
+            "#c4e1ca",
+            "#c5ddbb",
+            "#d7e4c0",
+            "#d8ead0",
+            "#e5e9c4",
+            "#e9f0d4",
+            "#f1efc4",
+            "#f3f1d0",
+            "#f7f7df"
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 2,
+            "y": 22,
+            "right": 125,
+            "bottom": 118,
+            "w": 124,
+            "h": 97,
+            "pixels": 312
+          },
+          "sha256": "5da1ec8567f8f47251831e7a2ba220f337ce71395b2711859e711ee84132ea22"
+        },
+        {
+          "index": 1,
+          "phase": "beaded drops / expanded splashes",
+          "authoredSourceCell": [
+            724,
+            0,
+            724,
+            724
+          ],
+          "alignment": [
+            {
+              "name": "upper-pool-ripples",
+              "sourceReference": [
+                360,
+                48
+              ],
+              "sourceRippleCentre": [
+                360,
+                220
+              ],
+              "targetRippleCentre": [
+                64,
+                35
+              ],
+              "centralFlowOccluded": true,
+              "scale": [
+                0.32,
+                0.1569767441860465
+              ]
+            },
+            {
+              "name": "left",
+              "sourceEmitter": [
+                47,
+                280
+              ],
+              "sourceImpact": [
+                150,
+                650
+              ],
+              "targetEmitter": [
+                12,
+                52
+              ],
+              "targetImpact": [
+                6,
+                116
+              ],
+              "scale": [
+                -0.05825242718446602,
+                0.17297297297297298
+              ]
+            },
+            {
+              "name": "right",
+              "sourceEmitter": [
+                673,
+                280
+              ],
+              "sourceImpact": [
+                570,
+                650
+              ],
+              "targetEmitter": [
+                116,
+                52
+              ],
+              "targetImpact": [
+                122,
+                116
+              ],
+              "scale": [
+                -0.05825242718446602,
+                0.17297297297297298
+              ]
+            }
+          ],
+          "colors": 48,
+          "palette": [
+            "#05676e",
+            "#06737d",
+            "#087a83",
+            "#097f88",
+            "#09848d",
+            "#128188",
+            "#138c94",
+            "#1a898f",
+            "#1a9397",
+            "#1d9ba2",
+            "#219399",
+            "#289198",
+            "#299ea3",
+            "#31a1a4",
+            "#32a8ad",
+            "#339699",
+            "#3aa6aa",
+            "#3bafb2",
+            "#47abaa",
+            "#48b2b3",
+            "#49b1af",
+            "#4bb9b9",
+            "#54adaa",
+            "#54b7b4",
+            "#54baba",
+            "#5bb8b7",
+            "#5bbfbc",
+            "#66c2bf",
+            "#67bbb9",
+            "#6bb5af",
+            "#72c4c2",
+            "#75c2b8",
+            "#77cac4",
+            "#86c7b9",
+            "#86ccc5",
+            "#96cbbe",
+            "#9fd2bf",
+            "#b3d8bc",
+            "#b5dcc7",
+            "#c4e1ca",
+            "#c5ddbb",
+            "#d7e4c0",
+            "#d8ead0",
+            "#e5e9c4",
+            "#e9f0d4",
+            "#f1efc4",
+            "#f3f1d0",
+            "#f7f7df"
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 2,
+            "y": 23,
+            "right": 125,
+            "bottom": 117,
+            "w": 124,
+            "h": 95,
+            "pixels": 345
+          },
+          "sha256": "1e01ea9013d16ce74cea99c5d61492490d5cd0a3700e20d83a7860f98fc1560b"
+        },
+        {
+          "index": 2,
+          "phase": "reconnect / thinner spreading ripples",
+          "authoredSourceCell": [
+            1448,
+            0,
+            724,
+            724
+          ],
+          "alignment": [
+            {
+              "name": "upper-pool-ripples",
+              "sourceReference": [
+                360,
+                48
+              ],
+              "sourceRippleCentre": [
+                360,
+                220
+              ],
+              "targetRippleCentre": [
+                64,
+                35
+              ],
+              "centralFlowOccluded": true,
+              "scale": [
+                0.32,
+                0.1569767441860465
+              ]
+            },
+            {
+              "name": "left",
+              "sourceEmitter": [
+                49,
+                280
+              ],
+              "sourceImpact": [
+                150,
+                650
+              ],
+              "targetEmitter": [
+                12,
+                52
+              ],
+              "targetImpact": [
+                6,
+                116
+              ],
+              "scale": [
+                -0.0594059405940594,
+                0.17297297297297298
+              ]
+            },
+            {
+              "name": "right",
+              "sourceEmitter": [
+                673,
+                280
+              ],
+              "sourceImpact": [
+                570,
+                650
+              ],
+              "targetEmitter": [
+                116,
+                52
+              ],
+              "targetImpact": [
+                122,
+                116
+              ],
+              "scale": [
+                -0.05825242718446602,
+                0.17297297297297298
+              ]
+            }
+          ],
+          "colors": 47,
+          "palette": [
+            "#05676e",
+            "#06737d",
+            "#087a83",
+            "#097f88",
+            "#09848d",
+            "#128188",
+            "#138c94",
+            "#1a898f",
+            "#1a9397",
+            "#1d9ba2",
+            "#219399",
+            "#289198",
+            "#299ea3",
+            "#32a8ad",
+            "#339699",
+            "#3aa6aa",
+            "#3bafb2",
+            "#47abaa",
+            "#48b2b3",
+            "#49b1af",
+            "#4bb9b9",
+            "#54adaa",
+            "#54b7b4",
+            "#54baba",
+            "#5bb8b7",
+            "#5bbfbc",
+            "#66c2bf",
+            "#67bbb9",
+            "#6bb5af",
+            "#72c4c2",
+            "#75c2b8",
+            "#77cac4",
+            "#86c7b9",
+            "#86ccc5",
+            "#96cbbe",
+            "#9fd2bf",
+            "#b3d8bc",
+            "#b5dcc7",
+            "#c4e1ca",
+            "#c5ddbb",
+            "#d7e4c0",
+            "#d8ead0",
+            "#e5e9c4",
+            "#e9f0d4",
+            "#f1efc4",
+            "#f3f1d0",
+            "#f7f7df"
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 3,
+            "y": 25,
+            "right": 125,
+            "bottom": 117,
+            "w": 123,
+            "h": 93,
+            "pixels": 275
+          },
+          "sha256": "d717bba0c877b3a278fc699decbe98d84dfaeb2ef5debd4d5dc380f4ff6915ac"
+        }
       ],
-      "tool": "builtin-imagegen",
-      "guide": "art/source/n50-fountain_water_3f-guide.png",
-      "guideSHA256": "23f9417a3e430242b21c008fcde5671113a4c32494dbd505d2f61e9847b4b873",
-      "sourceScript": null,
-      "sourceScriptSHA256": null,
+      "effectRole": "two-rim-spills-and-occluded-upper-pool-ripples",
+      "path": "art/incoming/prop_town_fountain_water_3f.png",
+      "status": "MAP-POI head checked; new revision awaiting code import",
+      "sha256": "cd5c781d11ccacd9f193a8ee86d13c111950718edce55c300e148c9875ee0f28",
+      "colors": 48,
+      "palette": [
+        "#05676e",
+        "#06737d",
+        "#087a83",
+        "#097f88",
+        "#09848d",
+        "#128188",
+        "#138c94",
+        "#1a898f",
+        "#1a9397",
+        "#1d9ba2",
+        "#219399",
+        "#289198",
+        "#299ea3",
+        "#31a1a4",
+        "#32a8ad",
+        "#339699",
+        "#3aa6aa",
+        "#3bafb2",
+        "#47abaa",
+        "#48b2b3",
+        "#49b1af",
+        "#4bb9b9",
+        "#54adaa",
+        "#54b7b4",
+        "#54baba",
+        "#5bb8b7",
+        "#5bbfbc",
+        "#66c2bf",
+        "#67bbb9",
+        "#6bb5af",
+        "#72c4c2",
+        "#75c2b8",
+        "#77cac4",
+        "#86c7b9",
+        "#86ccc5",
+        "#96cbbe",
+        "#9fd2bf",
+        "#b3d8bc",
+        "#b5dcc7",
+        "#c4e1ca",
+        "#c5ddbb",
+        "#d7e4c0",
+        "#d8ead0",
+        "#e5e9c4",
+        "#e9f0d4",
+        "#f1efc4",
+        "#f3f1d0",
+        "#f7f7df"
+      ],
+      "tool": "built-in image_gen",
+      "guide": "art/source/map-poi/raw/water.png",
+      "guideSHA256": "d1fa42a7a8326c08711d0d94d1432f142cc01fb0422ab216255cd66550375f8d",
+      "sourceScript": "art/source/map-poi/water.mjs",
+      "sourceScriptSHA256": "a74910ff18e824703af848a1ad581ef5eef7c27d15387026b5853ea11004f428",
       "prompt": "Use-case stylized-concept. BRAND NEW ORIGINAL PIXEL ART WATER-FLOW FX DESIGN for UP Class Online. Reference is our own STATIC FOUNTAIN identity/colour ONLY, NOT an edit target. DO NOT draw the fountain or any stone, column, bowls, sun, flowers, rim, floor, pedestal or background. Draw ONLY detached muted turquoise/blue-white WATER on GENUINE TRANSPARENT background, no black or grey shadow anywhere. This will overlay the static fountain. One complete SINGLE keypose design, NOT a sprite sheet; later code derives3native keyposes.\nIntended NATIVE128x128pixel grid atHD2pixels/world. The main small TOP SPOUT emitter is FIXED at native(64,8), a thin sparkling centre stream drops toaround(64,52). Two narrow WATER SPILLS start at approx(12,52) and(116,52) (the separate upper-bowl rim will be behind them), falling in gentle curves tolowerimpactpoints(24,116) and(104,116), where a few small flat oval ripple/splash streaks spread. A handful of isolated droplets around lowerstreams, preserve these intentional droplets in transparency; no frothy cloud or giant spray. Leave4pxtransparent margin all edges and spout visible, clean complete effect in squarecanvas.\nQuiet original fantasy RPG HDpixelart style, crisp native pixel clusters, ≤18colours, muted skyteal water #416b7f #4d8291 #649daa #83b9bf with palecream-white tiny highlights #d5e8dc, never neon. Upper-left light. No antialiasing, blur, glowhalo, black outline, external sticker border or checkerboard painted in. No text/numbers/characters. The empty transparent areas between the three streams MUST stay transparent. Water emitter anchors do not wander, only flowing texture/ripples/droplets will animate.",
       "bodyBounds": [
         7,
@@ -4965,90 +5547,38 @@
         376,
         120
       ],
-      "shadowMaskBounds": [
-        384,
-        128,
-        -1,
-        -1
-      ],
+      "shadowMaskBounds": null,
       "visibleShadowBounds": null,
       "visibleBlackShadowPixels": 0,
       "bodyBlackPixels": 0,
-      "finishing": {
-        "key": "fountain_water_3f",
-        "source": "art/source/n50-fountain_water_3f-guide.png",
-        "sourceSize": [
-          1254,
-          1254
-        ],
-        "grid": [
-          384,
-          128
-        ],
-        "scale": 1,
-        "colorLimit": 24,
-        "frameInfo": {
-          "count": 3,
-          "grid": [
-            128,
-            128
-          ],
-          "origins": [
-            [
-              0,
-              0
-            ],
-            [
-              128,
-              0
-            ],
-            [
-              256,
-              0
-            ]
-          ]
-        },
-        "bodyBounds": [
-          7,
-          7,
-          376,
-          120
-        ],
-        "visibleShadowBounds": null,
-        "frontBase": null,
-        "role": "airborne water FX - no ground shadow; static fountain owns floor shadow",
-        "sourceCleanup": {
-          "removedBlackAndCyanMattePixels": 111827,
-          "semanticComponents": 36,
-          "intentionalDropletComponentsRetained": 20,
-          "noLargestComponentFilter": true
-        },
-        "fit": {
-          "nativeFrame": true,
-          "centralFlowVerticalCalibration": 0.56,
-          "sideEmitterCalibration": "start12/116 at52, impact24/104 at116",
-          "phaseTextureShiftPx": 3,
-          "rippleScale": [
-            1,
-            1.08,
-            1.16
-          ],
-          "dropletMotionPx": [
-            0,
-            2,
-            4
-          ]
-        },
+      "finishing": "MAP-POI measured current geometry; legacy N50 anchors stored in previousN50Revision, not active",
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": [],
+      "previousN50Revision": {
+        "sha256": "5094e9cf1fe3a394fefc53642b2e22b1a3281bc52666778dd78cab864b5110c1",
         "anchors": {
-          "spout": [
+          "units": "nativeGridPixels",
+          "doorCentre": null,
+          "chimneyTop": null,
+          "lanterns": [],
+          "windowLights": [],
+          "gatePassage": null,
+          "origin": [
             64,
             8
           ],
-          "upperPoolLanding": [
+          "frontBaseRow": null,
+          "noGroundFoot": true,
+          "effectRole": "airborne-water-overlay-no-floor-shadow",
+          "spoutPoint": [
             64,
-            37
+            8
           ],
-          "sideEmitters": [
+          "emitterAnchors": [
+            [
+              64,
+              8
+            ],
             [
               12,
               52
@@ -5058,7 +5588,11 @@
               52
             ]
           ],
-          "impacts": [
+          "upperPoolLanding": [
+            64,
+            37
+          ],
+          "impactPoints": [
             [
               24,
               116
@@ -5067,32 +5601,13 @@
               104,
               116
             ]
-          ]
+          ],
+          "blockingFootprint": null
         },
-        "poseDeltas": [
-          1090,
-          1048,
-          1147
-        ],
-        "palette": [
-          "#365d73",
-          "#416b7f",
-          "#4d8291",
-          "#5c94a2",
-          "#649daa",
-          "#75abb4",
-          "#83b9bf",
-          "#98c9cb",
-          "#add7d4",
-          "#c3e3db",
-          "#d5e8dc",
-          "#e5efe1",
-          "#f0f2df"
-        ],
-        "sha256": "5094e9cf1fe3a394fefc53642b2e22b1a3281bc52666778dd78cab864b5110c1"
+        "sourceRevision": "25f9ec6"
       },
-      "renderedShadowOpacity": 0.2,
-      "pipelineArgs": []
+      "currentRevisionTask": "MAP-POI",
+      "currentRevisionManifest": "docs/art-previews/map-poi-kit.json"
     },
     {
       "key": "bridge",
@@ -12645,5 +13160,17 @@
         ]
       }
     ]
+  },
+  "mapRefresh": {
+    "task": "MAP-POI",
+    "changedFiles": [
+      "prop_town_quest_board.png",
+      "prop_town_fountain.png",
+      "prop_town_fountain_water_3f.png"
+    ],
+    "unchanged52Against": "25f9ec6",
+    "currentPreview": "docs/art-previews/map-poi-native-atlas.png",
+    "currentManifest": "docs/art-previews/map-poi-kit.json",
+    "legacyPreviewNote": "N50 final kit was a previous55-art snapshot; new3 MAP-POI revisions are shown separately. No runtime import claim."
   }
 }

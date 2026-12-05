@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-06 (Asia/Bangkok) · 688 ไฟล์ใน 52 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-06 (Asia/Bangkok) · 692 ไฟล์ใน 53 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -59,7 +59,8 @@
 | N51 ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 · ใช้ในเกมแล้ว) | 16 | 1 | 16 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n51-hero-hd-sheets.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N50 ตึกและของตกแต่งหมู่บ้าน HD (ครบ 55/55 แปลงเข้า public/assets แล้ว · ยังไม่ใส่ในเมือง) | 55 | 2 | 55 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n50-village-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N52b เอฟเฟกต์ Mage รอบสองครบ25/25: น้ำแข็ง/ร่าย16และไฟ5เจ้าของผ่าน · Claudeผ่านอีก3 ขอบแสง และแสงร้อนN52d | 25 | 2 | 25 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) · [GIF](art-previews/n52-mage-vfx-frost.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N53 เอฟเฟกต์ Mage ส่วนที่เหลือ N53 — 16/27 ไฟล์ | 16 | 2 | 16 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n53-bolt.png) · [GIF](art-previews/n53-bolt.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N53 เอฟเฟกต์ Mage ส่วนที่เหลือ N53 — 16/27 ไฟล์ | 16 | 2 | 14 พร้อมให้ Claude นำเข้า / 2 รอแก้ตามที่ตรวจ | [ดูภาพ](art-previews/n53-bolt.png) · [GIF](art-previews/n53-bolt.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| MAP-TEX ของตกแต่งแมพใหม่ — มอส ใบไม้ และซากหิน 4 PNG | 4 | 2 | 4 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-tex-additions-backgrounds.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -71,7 +72,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 688 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 692 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -1026,8 +1027,8 @@
 | [prop_town_wall_h.png](../art/incoming/prop_town_wall_h.png) | 128×140 | `eddcce702bf1` | พร้อมให้ Claude นำเข้า |
 | [prop_town_wall_v.png](../art/incoming/prop_town_wall_v.png) | 56×192 | `adae9c9c4604` | พร้อมให้ Claude นำเข้า |
 | [prop_town_wall_corner.png](../art/incoming/prop_town_wall_corner.png) | 140×180 | `d47906050eb3` | พร้อมให้ Claude นำเข้า |
-| [prop_town_fountain.png](../art/incoming/prop_town_fountain.png) | 400×300 | `5368debbf616` | พร้อมให้ Claude นำเข้า |
-| [prop_town_fountain_water_3f.png](../art/incoming/prop_town_fountain_water_3f.png) | 384×128 | `5094e9cf1fe3` | พร้อมให้ Claude นำเข้า |
+| [prop_town_fountain.png](../art/incoming/prop_town_fountain.png) | 400×300 | `f53f150a5597` | พร้อมให้ Claude นำเข้า |
+| [prop_town_fountain_water_3f.png](../art/incoming/prop_town_fountain_water_3f.png) | 384×128 | `cd5c781d11cc` | พร้อมให้ Claude นำเข้า |
 | [prop_town_tree_mushroom.png](../art/incoming/prop_town_tree_mushroom.png) | 300×380 | `8dfaa4de35cd` | พร้อมให้ Claude นำเข้า |
 | [prop_town_tree_oak.png](../art/incoming/prop_town_tree_oak.png) | 280×340 | `e39f50c85a19` | พร้อมให้ Claude นำเข้า |
 | [prop_town_tree_pine.png](../art/incoming/prop_town_tree_pine.png) | 160×280 | `0be846bff93c` | พร้อมให้ Claude นำเข้า |
@@ -1041,7 +1042,7 @@
 | [prop_town_stall_red.png](../art/incoming/prop_town_stall_red.png) | 200×180 | `fe439f85c426` | พร้อมให้ Claude นำเข้า |
 | [prop_town_stall_blue.png](../art/incoming/prop_town_stall_blue.png) | 200×180 | `9992df9cad9f` | พร้อมให้ Claude นำเข้า |
 | [prop_town_stall_green.png](../art/incoming/prop_town_stall_green.png) | 200×180 | `652f28c27609` | พร้อมให้ Claude นำเข้า |
-| [prop_town_quest_board.png](../art/incoming/prop_town_quest_board.png) | 140×160 | `7d887164edff` | พร้อมให้ Claude นำเข้า |
+| [prop_town_quest_board.png](../art/incoming/prop_town_quest_board.png) | 140×160 | `c79befb2d00d` | พร้อมให้ Claude นำเข้า |
 | [prop_town_market_board.png](../art/incoming/prop_town_market_board.png) | 140×160 | `2a386f6bef4d` | พร้อมให้ Claude นำเข้า |
 | [prop_town_house_blue.png](../art/incoming/prop_town_house_blue.png) | 300×320 | `e6eff0e66255` | พร้อมให้ Claude นำเข้า |
 | [prop_town_house_green.png](../art/incoming/prop_town_house_green.png) | 260×280 | `75ed633b13cb` | พร้อมให้ Claude นำเข้า |
@@ -1127,8 +1128,19 @@
 | [fx_meteor_max_8f.png](../art/incoming/fx_meteor_max_8f.png) | 1536×192 | `c6a3dd7a6e94` | พร้อมให้ Claude นำเข้า |
 | [fx_meteor_max_impact_16f.png](../art/incoming/fx_meteor_max_impact_16f.png) | 4096×256 | `76709cd9b54f` | พร้อมให้ Claude นำเข้า |
 | [fx_shield_bubble_8f.png](../art/incoming/fx_shield_bubble_8f.png) | 1536×192 | `abcafa1d5b24` | พร้อมให้ Claude นำเข้า |
-| [fx_shield_break_12f.png](../art/incoming/fx_shield_break_12f.png) | 2304×192 | `044dd6675d28` | พร้อมให้ Claude นำเข้า |
-| [fx_shield_max_8f.png](../art/incoming/fx_shield_max_8f.png) | 1536×192 | `00343a6d958e` | พร้อมให้ Claude นำเข้า |
+| [fx_shield_break_12f.png](../art/incoming/fx_shield_break_12f.png) | 2304×192 | `044dd6675d28` | รอแก้ตามที่ตรวจ |
+| [fx_shield_max_8f.png](../art/incoming/fx_shield_max_8f.png) | 1536×192 | `00343a6d958e` | รอแก้ตามที่ตรวจ |
+
+### MAP-TEX — ของตกแต่งแมพใหม่ — มอส ใบไม้ และซากหิน 4 PNG
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/map-tex-kit.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [tile_town_patch_moss_edge.png](../art/incoming/tile_town_patch_moss_edge.png) | 192×192 | `7394abb3ea90` | พร้อมให้ Claude นำเข้า |
+| [tile_town_patch_leaf_litter.png](../art/incoming/tile_town_patch_leaf_litter.png) | 192×192 | `9b83afe22feb` | พร้อมให้ Claude นำเข้า |
+| [prop_env_ruined_wall_moss.png](../art/incoming/prop_env_ruined_wall_moss.png) | 320×240 | `d01da3f03885` | พร้อมให้ Claude นำเข้า |
+| [prop_env_broken_pillar_moss.png](../art/incoming/prop_env_broken_pillar_moss.png) | 160×240 | `211efe0a8443` | พร้อมให้ Claude นำเข้า |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 
