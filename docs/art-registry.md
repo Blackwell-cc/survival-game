@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 581 ไฟล์ใน 50 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-05 (Asia/Bangkok) · 603 ไฟล์ใน 51 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -58,6 +58,7 @@
 | N46 ราชาสไลม์: แอนิเมชัน 5 แผ่น + เอฟเฟกต์ 3 (กระแทกพื้น ก้อนเมือกเขียว แอ่งเขียว) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n46-king-slime.png) · [GIF](art-previews/n46-king-slime.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N47 ตัวละคร HD ต้นแบบ (ผ่านแล้ว · ภาพโชว์ Warrior ใหม่ใช้ในเกม · ชุดยืน/วิ่งรอ N51) | 1 | 1 | 1 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n47-hero-hd-pilot.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N49 พื้นเมือง HD คมขึ้น 2 เท่า (28/35 · หญ้า ดินร่วน ลานโมเสกผ่าน · หินปู ดิน ทราย แก้แล้วรอแชตหลักยืนยัน · แสตมป์ถนน หญ้าทับขอบ รอยสึก เงา เขม่า แอ่งน้ำ ของตกพื้นรอตรวจ · น้ำยังไม่มา) | 28 | 2 | 19 พร้อมให้ Claude นำเข้า / 9 รอแก้ตามที่ตรวจ | [ดูภาพ](art-previews/n49-town-ground.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N52 เอฟเฟกต์สกิลจอมเวทนำร่อง (22/28 ไฟล์ · รอเจ้าของดู) | 22 | 1 | 22 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -69,7 +70,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 581 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 603 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -1006,6 +1007,35 @@
 | [tile_town_decal_leaves.png](../art/incoming/tile_town_decal_leaves.png) | 48×48 | `23be2ce56ec1` | พร้อมให้ Claude นำเข้า |
 | [tile_town_decal_petals.png](../art/incoming/tile_town_decal_petals.png) | 48×48 | `2286f940f49f` | พร้อมให้ Claude นำเข้า |
 | [tile_town_decal_hay.png](../art/incoming/tile_town_decal_hay.png) | 48×48 | `5b41abf17f6b` | พร้อมให้ Claude นำเข้า |
+
+### N52 — เอฟเฟกต์สกิลจอมเวทนำร่อง (22/28 ไฟล์ · รอเจ้าของดู)
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/n52-mage-vfx.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [fx_cast_circle_arcane.png](../art/incoming/fx_cast_circle_arcane.png) | 128×128 | `1ec744a8cac5` | พร้อมให้ Claude นำเข้า |
+| [fx_cast_circle_fire.png](../art/incoming/fx_cast_circle_fire.png) | 128×128 | `6a75973e0038` | พร้อมให้ Claude นำเข้า |
+| [fx_cast_circle_frost.png](../art/incoming/fx_cast_circle_frost.png) | 128×128 | `aa8d9faddc6d` | พร้อมให้ Claude นำเข้า |
+| [fx_cast_circle_storm.png](../art/incoming/fx_cast_circle_storm.png) | 128×128 | `d1de4ca7ede3` | พร้อมให้ Claude นำเข้า |
+| [fx_cast_orb_fire_6f.png](../art/incoming/fx_cast_orb_fire_6f.png) | 384×64 | `3fdda9f59b8d` | พร้อมให้ Claude นำเข้า |
+| [fx_cast_orb_frost_6f.png](../art/incoming/fx_cast_orb_frost_6f.png) | 384×64 | `c40549145354` | พร้อมให้ Claude นำเข้า |
+| [fx_frost_crystal_mid.png](../art/incoming/fx_frost_crystal_mid.png) | 48×72 | `0134f9d47e6c` | พร้อมให้ Claude นำเข้า |
+| [fx_frost_crystal_small.png](../art/incoming/fx_frost_crystal_small.png) | 32×48 | `6e05ddef6181` | พร้อมให้ Claude นำเข้า |
+| [fx_frost_rune_lv1.png](../art/incoming/fx_frost_rune_lv1.png) | 384×384 | `9d6af0723984` | พร้อมให้ Claude นำเข้า |
+| [fx_frost_rune_lv3_inner.png](../art/incoming/fx_frost_rune_lv3_inner.png) | 256×256 | `940b1d4d1fe8` | พร้อมให้ Claude นำเข้า |
+| [fx_frost_rune_lv3.png](../art/incoming/fx_frost_rune_lv3.png) | 384×384 | `fc2f46109055` | พร้อมให้ Claude นำเข้า |
+| [fx_frost_rune_max_inner.png](../art/incoming/fx_frost_rune_max_inner.png) | 256×256 | `ae0f27d7dc4e` | พร้อมให้ Claude นำเข้า |
+| [fx_frost_rune_max.png](../art/incoming/fx_frost_rune_max.png) | 384×384 | `5fef5294da68` | พร้อมให้ Claude นำเข้า |
+| [fx_frost_spire_max.png](../art/incoming/fx_frost_spire_max.png) | 64×128 | `fc3d12b850a4` | พร้อมให้ Claude นำเข้า |
+| [fx_frost_flake_a.png](../art/incoming/fx_frost_flake_a.png) | 24×24 | `79ba51cd0bc7` | พร้อมให้ Claude นำเข้า |
+| [fx_frost_flake_b.png](../art/incoming/fx_frost_flake_b.png) | 24×24 | `afda00ace829` | พร้อมให้ Claude นำเข้า |
+| [fx_frost_flake_c.png](../art/incoming/fx_frost_flake_c.png) | 24×24 | `50548644b313` | พร้อมให้ Claude นำเข้า |
+| [fx_frost_freeze_4f.png](../art/incoming/fx_frost_freeze_4f.png) | 384×96 | `41dfd30e451f` | พร้อมให้ Claude นำเข้า |
+| [fx_frost_gem_6f.png](../art/incoming/fx_frost_gem_6f.png) | 288×48 | `629ca871a511` | พร้อมให้ Claude นำเข้า |
+| [fx_frost_ground.png](../art/incoming/fx_frost_ground.png) | 128×128 | `d3ac1f32cba5` | พร้อมให้ Claude นำเข้า |
+| [fx_frost_hit_6f.png](../art/incoming/fx_frost_hit_6f.png) | 384×64 | `e20fead74a47` | พร้อมให้ Claude นำเข้า |
+| [fx_frost_spikes_6f.png](../art/incoming/fx_frost_spikes_6f.png) | 768×128 | `bcf11947e545` | พร้อมให้ Claude นำเข้า |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 
