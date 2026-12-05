@@ -41,9 +41,9 @@
 | N26 ไอคอนของสวมใส่สไตล์ใหม่ นักรบเขตป่าเห็ด (ครบ 11) | 11 | 2 | 11 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n26-gear-icons-mushroom-warrior.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N27 ไอคอนของสวมใส่สไตล์ใหม่ จอมเวทเขตป่าเห็ด (ครบ 11) | 11 | 2 | 11 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n27-gear-icons-mushroom-mage.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N28 ไอคอนของสวมใส่สไตล์ใหม่ ทุกคลาสเขตทุ่งหญ้า (ครบ 13) | 13 | 2 | 13 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n28-gear-icons-meadow-shared.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N37 ชุด UI รอบใหม่: HUD ในเมือง หน้าต่าง ปุ่มตั้งค่า (ครบ 26) | 26 | 2 | 26 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n37-ui-hud-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N38 ไอคอนเมนู ตั้งค่า และ HUD แบบวัตถุมีสี (ครบ 26) | 26 | 2 | 26 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n38-ui-menu-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N39 หน้าเลือกตัวละครและหีบรางวัล (ชุดแรก 7: แท่นหิน การ์ด 3 แบบ ปุ่มบวก หีบธรรมดาปิด/เปิด) | 7 | 2 | 7 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n39-ui-select-chests.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N37 ชุด UI รอบใหม่: HUD ในเมือง หน้าต่าง ปุ่มตั้งค่า (ครบ 26) | 26 | 2 | 23 โค้ดโหลด/อ้างอิงแล้ว / 3 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n37-ui-hud-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N38 ไอคอนเมนู ตั้งค่า และ HUD แบบวัตถุมีสี (ครบ 26) | 26 | 2 | 22 โค้ดโหลด/อ้างอิงแล้ว / 4 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n38-ui-menu-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N39 หน้าเลือกตัวละครและหีบรางวัล (ชุดแรก 7: แท่นหิน การ์ด 3 แบบ ปุ่มบวก หีบธรรมดาปิด/เปิด) | 7 | 2 | 5 โค้ดโหลด/อ้างอิงแล้ว / 2 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n39-ui-select-chests.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -611,32 +611,32 @@
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [ui_hud_portrait.png](../art/incoming/ui_hud_portrait.png) | 40×40 | `568ae70461fc` | พร้อมให้ Claude นำเข้า |
-| [ui_hud_level.png](../art/incoming/ui_hud_level.png) | 16×16 | `df38b02fd92e` | พร้อมให้ Claude นำเข้า |
-| [ui_hud_plate.png](../art/incoming/ui_hud_plate.png) | 48×24 | `16dd27df50e7` | พร้อมให้ Claude นำเข้า |
-| [ui_bar_fill_hp.png](../art/incoming/ui_bar_fill_hp.png) | 8×6 | `a7477b0c4c57` | พร้อมให้ Claude นำเข้า |
-| [ui_bar_fill_exp.png](../art/incoming/ui_bar_fill_exp.png) | 8×6 | `6f2409b20b92` | พร้อมให้ Claude นำเข้า |
+| [ui_hud_portrait.png](../art/incoming/ui_hud_portrait.png) | 40×40 | `568ae70461fc` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_hud_level.png](../art/incoming/ui_hud_level.png) | 16×16 | `df38b02fd92e` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_hud_plate.png](../art/incoming/ui_hud_plate.png) | 48×24 | `16dd27df50e7` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_bar_fill_hp.png](../art/incoming/ui_bar_fill_hp.png) | 8×6 | `a7477b0c4c57` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_bar_fill_exp.png](../art/incoming/ui_bar_fill_exp.png) | 8×6 | `6f2409b20b92` | โค้ดโหลด/อ้างอิงแล้ว |
 | [ui_bar_fill_mp.png](../art/incoming/ui_bar_fill_mp.png) | 8×6 | `0804e85efef1` | พร้อมให้ Claude นำเข้า |
-| [ui_bar_track.png](../art/incoming/ui_bar_track.png) | 32×8 | `7c5a5f36c805` | พร้อมให้ Claude นำเข้า |
-| [ui_skillbar.png](../art/incoming/ui_skillbar.png) | 64×32 | `d50616925524` | พร้อมให้ Claude นำเข้า |
-| [ui_menu_btn.png](../art/incoming/ui_menu_btn.png) | 32×32 | `a2aba4a1822a` | พร้อมให้ Claude นำเข้า |
-| [ui_menu_btn_hover.png](../art/incoming/ui_menu_btn_hover.png) | 32×32 | `e5782030b2cf` | พร้อมให้ Claude นำเข้า |
-| [ui_menu_btn_pressed.png](../art/incoming/ui_menu_btn_pressed.png) | 32×32 | `673bded3df49` | พร้อมให้ Claude นำเข้า |
-| [ui_minimap_frame.png](../art/incoming/ui_minimap_frame.png) | 64×64 | `c94a37276431` | พร้อมให้ Claude นำเข้า |
-| [ui_pill.png](../art/incoming/ui_pill.png) | 32×12 | `cec1fe52af9f` | พร้อมให้ Claude นำเข้า |
-| [ui_chat_panel.png](../art/incoming/ui_chat_panel.png) | 32×32 | `0e844e734755` | พร้อมให้ Claude นำเข้า |
-| [ui_window_header.png](../art/incoming/ui_window_header.png) | 96×24 | `fb9eabc730f7` | พร้อมให้ Claude นำเข้า |
-| [ui_round_btn.png](../art/incoming/ui_round_btn.png) | 24×24 | `6693f6930049` | พร้อมให้ Claude นำเข้า |
-| [ui_toggle_off.png](../art/incoming/ui_toggle_off.png) | 24×12 | `43921f155096` | พร้อมให้ Claude นำเข้า |
-| [ui_toggle_on.png](../art/incoming/ui_toggle_on.png) | 24×12 | `31d48c86c689` | พร้อมให้ Claude นำเข้า |
-| [ui_slider_track.png](../art/incoming/ui_slider_track.png) | 32×8 | `813e532a127b` | พร้อมให้ Claude นำเข้า |
-| [ui_slider_knob.png](../art/incoming/ui_slider_knob.png) | 12×14 | `9023cc2a4d9a` | พร้อมให้ Claude นำเข้า |
+| [ui_bar_track.png](../art/incoming/ui_bar_track.png) | 32×8 | `7c5a5f36c805` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_skillbar.png](../art/incoming/ui_skillbar.png) | 64×32 | `d50616925524` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_menu_btn.png](../art/incoming/ui_menu_btn.png) | 32×32 | `a2aba4a1822a` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_menu_btn_hover.png](../art/incoming/ui_menu_btn_hover.png) | 32×32 | `e5782030b2cf` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_menu_btn_pressed.png](../art/incoming/ui_menu_btn_pressed.png) | 32×32 | `673bded3df49` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_minimap_frame.png](../art/incoming/ui_minimap_frame.png) | 64×64 | `c94a37276431` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_pill.png](../art/incoming/ui_pill.png) | 32×12 | `cec1fe52af9f` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_chat_panel.png](../art/incoming/ui_chat_panel.png) | 32×32 | `0e844e734755` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_window_header.png](../art/incoming/ui_window_header.png) | 96×24 | `fb9eabc730f7` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_round_btn.png](../art/incoming/ui_round_btn.png) | 24×24 | `6693f6930049` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_toggle_off.png](../art/incoming/ui_toggle_off.png) | 24×12 | `43921f155096` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_toggle_on.png](../art/incoming/ui_toggle_on.png) | 24×12 | `31d48c86c689` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_slider_track.png](../art/incoming/ui_slider_track.png) | 32×8 | `813e532a127b` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_slider_knob.png](../art/incoming/ui_slider_knob.png) | 12×14 | `9023cc2a4d9a` | โค้ดโหลด/อ้างอิงแล้ว |
 | [ui_check_off.png](../art/incoming/ui_check_off.png) | 12×12 | `b554611e7896` | พร้อมให้ Claude นำเข้า |
 | [ui_check_on.png](../art/incoming/ui_check_on.png) | 12×12 | `72905ff9a46b` | พร้อมให้ Claude นำเข้า |
-| [ui_button_danger.png](../art/incoming/ui_button_danger.png) | 48×16 | `d21b96a8d369` | พร้อมให้ Claude นำเข้า |
-| [ui_button_danger_pressed.png](../art/incoming/ui_button_danger_pressed.png) | 48×16 | `7c940219acdc` | พร้อมให้ Claude นำเข้า |
-| [ui_tab.png](../art/incoming/ui_tab.png) | 48×16 | `9f884306727b` | พร้อมให้ Claude นำเข้า |
-| [ui_tab_active.png](../art/incoming/ui_tab_active.png) | 48×16 | `d4d6a05c27c3` | พร้อมให้ Claude นำเข้า |
+| [ui_button_danger.png](../art/incoming/ui_button_danger.png) | 48×16 | `d21b96a8d369` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_button_danger_pressed.png](../art/incoming/ui_button_danger_pressed.png) | 48×16 | `7c940219acdc` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_tab.png](../art/incoming/ui_tab.png) | 48×16 | `9f884306727b` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_tab_active.png](../art/incoming/ui_tab_active.png) | 48×16 | `d4d6a05c27c3` | โค้ดโหลด/อ้างอิงแล้ว |
 
 ### N38 — ไอคอนเมนู ตั้งค่า และ HUD แบบวัตถุมีสี (ครบ 26)
 
@@ -644,32 +644,32 @@
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [icon_menu_character.png](../art/incoming/icon_menu_character.png) | 32×32 | `1993f7334207` | พร้อมให้ Claude นำเข้า |
-| [icon_menu_bag.png](../art/incoming/icon_menu_bag.png) | 32×32 | `b9a3cd9f23d4` | พร้อมให้ Claude นำเข้า |
-| [icon_menu_skills.png](../art/incoming/icon_menu_skills.png) | 32×32 | `4da087a3f4f5` | พร้อมให้ Claude นำเข้า |
-| [icon_menu_worldmap.png](../art/incoming/icon_menu_worldmap.png) | 32×32 | `0528a29ad435` | พร้อมให้ Claude นำเข้า |
-| [icon_menu_quests.png](../art/incoming/icon_menu_quests.png) | 32×32 | `a2ad59ef856d` | พร้อมให้ Claude นำเข้า |
-| [icon_menu_friends.png](../art/incoming/icon_menu_friends.png) | 32×32 | `75807842656a` | พร้อมให้ Claude นำเข้า |
-| [icon_menu_guild.png](../art/incoming/icon_menu_guild.png) | 32×32 | `cb6edac88bb3` | พร้อมให้ Claude นำเข้า |
-| [icon_menu_settings.png](../art/incoming/icon_menu_settings.png) | 32×32 | `15d1113fc564` | พร้อมให้ Claude นำเข้า |
+| [icon_menu_character.png](../art/incoming/icon_menu_character.png) | 32×32 | `1993f7334207` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_menu_bag.png](../art/incoming/icon_menu_bag.png) | 32×32 | `b9a3cd9f23d4` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_menu_skills.png](../art/incoming/icon_menu_skills.png) | 32×32 | `4da087a3f4f5` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_menu_worldmap.png](../art/incoming/icon_menu_worldmap.png) | 32×32 | `0528a29ad435` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_menu_quests.png](../art/incoming/icon_menu_quests.png) | 32×32 | `a2ad59ef856d` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_menu_friends.png](../art/incoming/icon_menu_friends.png) | 32×32 | `75807842656a` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_menu_guild.png](../art/incoming/icon_menu_guild.png) | 32×32 | `cb6edac88bb3` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_menu_settings.png](../art/incoming/icon_menu_settings.png) | 32×32 | `15d1113fc564` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_menu_mail.png](../art/incoming/icon_menu_mail.png) | 32×32 | `46ec267bc33b` | พร้อมให้ Claude นำเข้า |
 | [icon_menu_gift.png](../art/incoming/icon_menu_gift.png) | 32×32 | `edd087fbe506` | พร้อมให้ Claude นำเข้า |
 | [icon_menu_wardrobe.png](../art/incoming/icon_menu_wardrobe.png) | 32×32 | `65d0e6dddef2` | พร้อมให้ Claude นำเข้า |
 | [icon_menu_ranking.png](../art/incoming/icon_menu_ranking.png) | 32×32 | `00573ba774fd` | พร้อมให้ Claude นำเข้า |
-| [icon_menu_chat.png](../art/incoming/icon_menu_chat.png) | 32×32 | `19d6063f2fe4` | พร้อมให้ Claude นำเข้า |
-| [icon_set_sound_on.png](../art/incoming/icon_set_sound_on.png) | 32×32 | `5b4b68968ffc` | พร้อมให้ Claude นำเข้า |
-| [icon_set_sound_off.png](../art/incoming/icon_set_sound_off.png) | 32×32 | `8f9917465872` | พร้อมให้ Claude นำเข้า |
-| [icon_set_music.png](../art/incoming/icon_set_music.png) | 32×32 | `6be949d06538` | พร้อมให้ Claude นำเข้า |
-| [icon_set_graphics.png](../art/incoming/icon_set_graphics.png) | 32×32 | `0baf5bf0d8f4` | พร้อมให้ Claude นำเข้า |
-| [icon_set_language.png](../art/incoming/icon_set_language.png) | 32×32 | `f29c351b3957` | พร้อมให้ Claude นำเข้า |
-| [icon_set_gameplay.png](../art/incoming/icon_set_gameplay.png) | 32×32 | `70eb513ba112` | พร้อมให้ Claude นำเข้า |
-| [icon_set_account.png](../art/incoming/icon_set_account.png) | 32×32 | `2f28af1c9730` | พร้อมให้ Claude นำเข้า |
-| [icon_set_logout.png](../art/incoming/icon_set_logout.png) | 32×32 | `4c5b4e102ea1` | พร้อมให้ Claude นำเข้า |
-| [icon_set_fullscreen.png](../art/incoming/icon_set_fullscreen.png) | 32×32 | `9a3d74c080ac` | พร้อมให้ Claude นำเข้า |
-| [icon_hud_hp.png](../art/incoming/icon_hud_hp.png) | 32×32 | `a6df210bb1c7` | พร้อมให้ Claude นำเข้า |
-| [icon_hud_exp.png](../art/incoming/icon_hud_exp.png) | 32×32 | `1b48a60219b4` | พร้อมให้ Claude นำเข้า |
-| [icon_hud_power.png](../art/incoming/icon_hud_power.png) | 32×32 | `d5739fefa1fc` | พร้อมให้ Claude นำเข้า |
-| [icon_lock.png](../art/incoming/icon_lock.png) | 32×32 | `91759d4c29d2` | พร้อมให้ Claude นำเข้า |
+| [icon_menu_chat.png](../art/incoming/icon_menu_chat.png) | 32×32 | `19d6063f2fe4` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_set_sound_on.png](../art/incoming/icon_set_sound_on.png) | 32×32 | `5b4b68968ffc` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_set_sound_off.png](../art/incoming/icon_set_sound_off.png) | 32×32 | `8f9917465872` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_set_music.png](../art/incoming/icon_set_music.png) | 32×32 | `6be949d06538` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_set_graphics.png](../art/incoming/icon_set_graphics.png) | 32×32 | `0baf5bf0d8f4` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_set_language.png](../art/incoming/icon_set_language.png) | 32×32 | `f29c351b3957` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_set_gameplay.png](../art/incoming/icon_set_gameplay.png) | 32×32 | `70eb513ba112` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_set_account.png](../art/incoming/icon_set_account.png) | 32×32 | `2f28af1c9730` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_set_logout.png](../art/incoming/icon_set_logout.png) | 32×32 | `4c5b4e102ea1` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_set_fullscreen.png](../art/incoming/icon_set_fullscreen.png) | 32×32 | `9a3d74c080ac` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_hud_hp.png](../art/incoming/icon_hud_hp.png) | 32×32 | `a6df210bb1c7` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_hud_exp.png](../art/incoming/icon_hud_exp.png) | 32×32 | `1b48a60219b4` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_hud_power.png](../art/incoming/icon_hud_power.png) | 32×32 | `d5739fefa1fc` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_lock.png](../art/incoming/icon_lock.png) | 32×32 | `91759d4c29d2` | โค้ดโหลด/อ้างอิงแล้ว |
 
 ### N39 — หน้าเลือกตัวละครและหีบรางวัล (ชุดแรก 7: แท่นหิน การ์ด 3 แบบ ปุ่มบวก หีบธรรมดาปิด/เปิด)
 
@@ -677,11 +677,11 @@
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [ui_select_pedestal.png](../art/incoming/ui_select_pedestal.png) | 96×32 | `7a668b435019` | พร้อมให้ Claude นำเข้า |
-| [ui_select_card.png](../art/incoming/ui_select_card.png) | 48×24 | `7cfbef531d69` | พร้อมให้ Claude นำเข้า |
-| [ui_select_card_on.png](../art/incoming/ui_select_card_on.png) | 48×24 | `4aa961b25281` | พร้อมให้ Claude นำเข้า |
-| [ui_select_card_empty.png](../art/incoming/ui_select_card_empty.png) | 48×24 | `01c66737c7dc` | พร้อมให้ Claude นำเข้า |
-| [ui_plus.png](../art/incoming/ui_plus.png) | 12×12 | `6739a141abc1` | พร้อมให้ Claude นำเข้า |
+| [ui_select_pedestal.png](../art/incoming/ui_select_pedestal.png) | 96×32 | `7a668b435019` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_select_card.png](../art/incoming/ui_select_card.png) | 48×24 | `7cfbef531d69` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_select_card_on.png](../art/incoming/ui_select_card_on.png) | 48×24 | `4aa961b25281` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_select_card_empty.png](../art/incoming/ui_select_card_empty.png) | 48×24 | `01c66737c7dc` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_plus.png](../art/incoming/ui_plus.png) | 12×12 | `6739a141abc1` | โค้ดโหลด/อ้างอิงแล้ว |
 | [ui_chest_common_closed.png](../art/incoming/ui_chest_common_closed.png) | 40×40 | `7fa378b2c7aa` | พร้อมให้ Claude นำเข้า |
 | [ui_chest_common_open.png](../art/incoming/ui_chest_common_open.png) | 40×40 | `53ecc1bd329d` | พร้อมให้ Claude นำเข้า |
 

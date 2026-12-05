@@ -104,7 +104,32 @@ export const N39_PIECES = [
   ...CHEST_TIERS.flatMap((tier) => [`ui_chest_${tier}_closed`, `ui_chest_${tier}_open`]),
 ] as const;
 
-export type KitFile = (typeof X9_PIECES)[number] | (typeof N37_PIECES)[number] | (typeof N38_ICONS)[number] | (typeof N39_PIECES)[number] | `ui_class_${string}`;
+/** N41 talk window and town buttons (art/prompts/51-dialog-talk-window.md). */
+export const N41_PIECES = [
+  'ui_dialog_frame',
+  'ui_dialog_nameplate',
+  'ui_dialog_portrait_frame',
+  'ui_button_town_primary',
+  'ui_button_town_primary_hover',
+  'ui_button_town_primary_pressed',
+  'ui_button_town_secondary',
+  'ui_button_town_secondary_hover',
+  'ui_button_town_secondary_pressed',
+  'ui_button_town_disabled',
+  'ui_dialog_choice',
+  'ui_dialog_choice_hover',
+  'ui_dialog_choice_read',
+  'ui_dialog_note',
+  'ui_dialog_next',
+] as const;
+
+export type KitFile =
+  | (typeof X9_PIECES)[number]
+  | (typeof N37_PIECES)[number]
+  | (typeof N38_ICONS)[number]
+  | (typeof N39_PIECES)[number]
+  | (typeof N41_PIECES)[number]
+  | `ui_class_${string}`;
 
 const present = new Set(__PUBLIC_ASSETS__.filter((f) => f.endsWith('.png')).map((f) => f.slice(0, -4)));
 
@@ -121,7 +146,7 @@ export function kitArt(file: KitFile | string): string | null {
 /** Sets the CSS variables and <html> classes for every kit piece that exists. Safe to call twice. */
 export function installKit(): void {
   const root = document.documentElement;
-  for (const file of [...X9_PIECES, ...N37_PIECES, ...N39_PIECES, ...N38_ICONS]) {
+  for (const file of [...X9_PIECES, ...N37_PIECES, ...N39_PIECES, ...N38_ICONS, ...N41_PIECES]) {
     const url = kitArt(file);
     if (!url) continue;
     root.style.setProperty(`--k-${file}`, `url("${url}")`);

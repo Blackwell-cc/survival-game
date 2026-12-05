@@ -17,6 +17,7 @@ import { h, iconEl } from './dom';
 import { bagPanel, lootPanel, merchantPanel, potionPanel, smithPanel, type GearCtx } from './gearPanels';
 import { fmtCount, pixelIcon } from './gearUi';
 import { ICON } from './icons';
+import { hasTalk, talkDialog } from './talkDialog';
 import { artIcon, kitArt } from './kit';
 import { heroBust } from './preview';
 import { settingsDialog, type SettingsTab } from './settingsDialog';
@@ -51,7 +52,7 @@ const MINI = 14;
 const LOG_MAX = 40;
 
 /** What each place offers. `soon` = shown but not built yet (the phase it is planned for). */
-type Action = { key: string; soon?: true; run?: 'worldMap' | 'tip' | 'potion' | 'smith' | 'merchant' };
+type Action = { key: string; soon?: true; run?: 'worldMap' | 'potion' | 'smith' | 'merchant' };
 const ACTIONS: Record<HubSpotId, Action[]> = {
   guard: [{ key: 'hub.act.worldMap', run: 'worldMap' }],
   potion: [{ key: 'hub.act.buyPotion', run: 'potion' }],
@@ -61,10 +62,9 @@ const ACTIONS: Record<HubSpotId, Action[]> = {
   quest: [],
   trainer: [{ key: 'hub.act.promote', soon: true }],
   wardrobe: [{ key: 'hub.act.wardrobe', soon: true }],
-  elder: [{ key: 'hub.act.tip', run: 'tip' }],
+  elder: [],
   inn: [{ key: 'hub.act.rest', soon: true }],
 };
-const TIP_COUNT = 4;
 const SAMPLE_QUESTS = ['hub.quest.slimes', 'hub.quest.king', 'hub.quest.gems'];
 
 /** Codex's NPC portraits (art/prompts/23-npc-portraits.md, N14), shown in the talk box once the file exists. */
@@ -118,7 +118,6 @@ export class HubUi {
   private panelKind = '';
   private bannerTimer = 0;
   private toastTimer = 0;
-  private tip = 0;
   private heroAt: [number, number] = [GATE_X, TOWN.bottom];
   private log: { text: string; kind: LogKind }[] = [];
   private chatOpen = !isNarrow();
@@ -549,36 +548,6 @@ export class HubUi {
 
   /** Opens the dialog of a shopkeeper, board or townsperson. */
   openSpot(id: HubSpotId, character: Character): void {
-    const body: (HTMLElement | null)[] = [];
-    let text = t(`hub.npc.${id}.line`);
-    if (id === 'elder') text = t(`hub.tip.${this.tip}`);
-    if (id === 'quest') {
-      body.push(
-        h(
-          'ul',
-          { class: 'hub-list' },
-          SAMPLE_QUESTS.map((key) => h('li', {}, h('span', {}, t(key)), h('span', { class: 'hub-soon' }, t('hub.soon')))),
-        ),
-      );
-    }
-    if (id === 'trainer') {
-      const level = charLevel(character);
-      body.push(
-        h(
-          'ul',
-          { class: 'hub-list' },
-          CLASSES[character.classId].skills.map((s) =>
-            h(
-              'li',
-              { class: s.unlock <= level ? 'done' : 'locked' },
-              h('span', {}, t(skillNameKey(s.id))),
-              h('span', { class: 'hub-tag' }, s.unlock <= level ? t('hub.trainer.learned') : t('hub.trainer.at', { n: s.unlock })),
-            ),
-          ),
-        ),
-      );
-    }
-    const textEl = h('p', { class: 'hub-dialog-text' }, text);
     const actions = ACTIONS[id].map((action) => {
       if (action.soon) {
         return h('button', { class: 'hub-btn', disabled: true }, t(action.key), h('span', { class: 'hub-soon' }, t('hub.soon')));
@@ -593,26 +562,65 @@ export class HubUi {
             else if (action.run === 'potion') this.show(potionPanel(this.gearCtx()), 'shop');
             else if (action.run === 'smith') this.show(smithPanel(this.gearCtx()), 'shop');
             else if (action.run === 'merchant') this.show(merchantPanel(this.gearCtx()), 'shop');
-            else if (action.run === 'tip') {
-              this.tip = (this.tip + 1) % TIP_COUNT;
-              textEl.textContent = t(`hub.tip.${this.tip}`);
-              this.addLog(t(`hub.tip.${this.tip}`), 'tip');
-            }
           },
         },
         t(action.key),
       );
     });
     const portrait = npcPortrait(id);
+    // People talk (greeting → topics → what you learned → End talk); the quest and market boards are plain notices.
+    if (hasTalk(id)) {
+      this.show(
+        talkDialog({
+          npc: id,
+          characterId: character.id,
+          heroName: character.name,
+          portrait,
+          actions,
+          extra: (kind) => (kind === 'skills' ? this.trainerSkills(character) : null),
+          click: () => this.hooks.click(),
+          close: () => this.close(),
+          learned: (note) => this.addLog(note, 'tip'),
+        }),
+      );
+      return;
+    }
+    const body: (HTMLElement | null)[] = [];
+    if (id === 'quest') {
+      body.push(
+        h(
+          'ul',
+          { class: 'hub-list' },
+          SAMPLE_QUESTS.map((key) => h('li', {}, h('span', {}, t(key)), h('span', { class: 'hub-soon' }, t('hub.soon')))),
+        ),
+      );
+    }
     this.show(
       h(
         'div',
         { class: portrait ? 'hub-dialog has-portrait' : 'hub-dialog', role: 'dialog' },
         portrait ? h('img', { class: 'hub-dialog-portrait', src: portrait, alt: '' }) : null,
         h('div', { class: 'hub-dialog-head' }, h('span', { class: 'hub-dialog-name' }, t(`hub.npc.${id}.role`)), h('span', { class: 'hub-dialog-place' }, t(`hub.npc.${id}.place`))),
-        textEl,
+        h('p', { class: 'hub-dialog-text' }, t(`hub.npc.${id}.line`)),
         ...body,
         h('div', { class: 'hub-dialog-actions' }, ...actions, h('button', { class: 'hub-btn', onclick: () => this.close() }, t('hub.ui.bye'))),
+      ),
+    );
+  }
+
+  /** The trainer's list: every skill of the hero's class, learned or the level it unlocks at. */
+  private trainerSkills(character: Character): HTMLElement {
+    const level = charLevel(character);
+    return h(
+      'ul',
+      { class: 'hub-list' },
+      CLASSES[character.classId].skills.map((s) =>
+        h(
+          'li',
+          { class: s.unlock <= level ? 'done' : 'locked' },
+          h('span', {}, t(skillNameKey(s.id))),
+          h('span', { class: 'hub-tag' }, s.unlock <= level ? t('hub.trainer.learned') : t('hub.trainer.at', { n: s.unlock })),
+        ),
       ),
     );
   }

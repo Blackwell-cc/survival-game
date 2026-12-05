@@ -1480,6 +1480,15 @@ html.k-ui_select_card #menu .m-card {
 }
 html.k-ui_select_card_on #menu .m-card.on {
   border-image-source: var(--k-ui_select_card_on);
+  /* The art is parchment with a gold edge, so the red card's white text would vanish. */
+  color: var(--ink, #3b2414);
+  filter: drop-shadow(0 0 6px rgba(255, 209, 102, 0.75));
+}
+html.k-ui_select_card_on #menu .m-card.on .m-card-art {
+  background-color: rgba(107, 68, 38, 0.12);
+}
+html.k-ui_select_card_empty #menu .m-card.empty {
+  color: var(--k-brass);
 }
 html.k-ui_select_card_empty #menu .m-card.empty {
   border-style: solid;

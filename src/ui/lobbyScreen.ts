@@ -177,8 +177,8 @@ function lastRunReport(character: Character): HTMLElement | null {
   return h('div', { class: 'm-report', role: 'status' }, parts);
 }
 
-/** Row of the N39 pedestal art (96×32) where the hero's feet stand: the middle of its top face. */
-const PEDESTAL_TOP = 10;
+/** Row of the N39 pedestal art (96×32) where the hero's feet stand: the middle of its top face (row 15 of the delivered art). */
+const PEDESTAL_TOP = 15;
 
 const STAT_MAX = { hp: 200, atk: 20, def: 40, speed: 150, crit: 0.2, cdr: 0.3 };
 

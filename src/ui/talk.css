@@ -1,0 +1,363 @@
+/*
+ * The village talk window (src/ui/talkDialog.ts) and the town buttons.
+ * Every part has a CSS look first; Codex's N41 art (art/prompts/51-dialog-talk-window.md) replaces it when the file
+ * exists (src/ui/kit.ts sets html.k-<file> and --k-<file>). Art pixels are shown at 2×.
+ * Colours follow the N41 colour sheet: text #3b2414, soft #7a5a3e, name #fff6e6 on ruby, done green #5ad16a.
+ */
+.talk-wrap {
+  position: relative;
+  width: min(660px, 100%);
+  padding-top: 20px;
+  animation: hub-rise 0.22s ease-out;
+}
+.talk-wrap .hub-dialog.talk-window {
+  width: 100%;
+  max-height: calc(100dvh - 110px);
+  padding: 26px 22px 18px;
+  color: #3b2414;
+  animation: none;
+}
+
+/* ---------- speaker name plate (N41 ui_dialog_nameplate, slices 4/16) ---------- */
+.talk-nameplate {
+  position: absolute;
+  top: 0;
+  left: 22px;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  max-width: calc(100% - 44px);
+  min-height: 40px;
+  padding: 6px 22px 8px;
+  color: #fff6e6;
+  text-shadow: 0 2px 0 #6e1418;
+  border: 2px solid #ffd166;
+  border-radius: 10px;
+  background: linear-gradient(#cf3f37, #a8262b 60%, #8f1d22);
+  box-shadow: 0 0 0 2px #6e1418, 0 4px 0 #4a2c16;
+  white-space: nowrap;
+}
+.talk-nameplate b {
+  font-size: 19px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.talk-nameplate small {
+  font-size: 13px;
+  opacity: 0.85;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html.k-ui_dialog_nameplate .talk-nameplate {
+  border-style: solid;
+  border-width: 8px 32px;
+  border-color: transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  border-image: var(--k-ui_dialog_nameplate) 4 16 fill / 8px 32px stretch;
+  image-rendering: pixelated;
+  padding: 0 2px;
+  min-height: 0;
+}
+
+/* ---------- the window frame (N41 ui_dialog_frame, corner 12) ---------- */
+html.k-ui_dialog_frame .hub-dialog.talk-window {
+  border: 10px solid transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  border-image: var(--k-ui_dialog_frame) 12 fill / 24px stretch;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 8px 14px rgba(30, 18, 8, 0.45));
+}
+
+/* ---------- portrait + speech ---------- */
+.talk-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.talk-portrait {
+  position: relative;
+  flex: none;
+  width: 128px;
+  height: 128px;
+  padding: 6px;
+  border: 3px solid #6b4426;
+  border-radius: 12px;
+  background: radial-gradient(circle at 40% 35%, #fff6dc, #e9d3a6);
+  box-shadow: inset 0 0 0 2px #ffd166;
+}
+.talk-portrait-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+html.k-ui_dialog_portrait_frame .talk-portrait {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 12px;
+}
+html.k-ui_dialog_portrait_frame .talk-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 16px solid transparent;
+  border-image: var(--k-ui_dialog_portrait_frame) 8 / 16px stretch;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.talk-speech {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 96px;
+  padding: 2px 4px 26px 0;
+  cursor: pointer;
+}
+.talk-you {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-style: italic;
+  color: #7a5a3e;
+}
+.talk-text {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+.talk-next {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #a8262b;
+  animation: talk-bounce 0.9s ease-in-out infinite;
+}
+.talk-next img {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+}
+@keyframes talk-bounce {
+  50% {
+    transform: translateY(4px);
+  }
+}
+.talk-extra:not(:empty) {
+  margin-top: 10px;
+}
+/* The trainer's skill list: two compact columns so the topics stay in view. */
+.talk-extra .hub-list {
+  margin: 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+  gap: 4px 8px;
+}
+.talk-extra .hub-list li {
+  padding: 4px 10px;
+  font-size: 14px;
+}
+
+/* ---------- topics (N41 ui_dialog_choice: 5 top, 6 right, 5 bottom, 14 left) ---------- */
+.talk-topics-label {
+  margin: 14px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #7a5a3e;
+}
+.talk-topics {
+  display: grid;
+  gap: 6px;
+}
+.talk-topic {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 14px 6px 10px;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 600;
+  color: #3b2414;
+  border: 2px solid #e2cda2;
+  border-bottom-color: #b98a55;
+  border-radius: 10px;
+  background: #f3e3c3;
+}
+.talk-topic:hover:not(:disabled) {
+  background: #fde9b0;
+  border-color: #e5b648;
+}
+.talk-topic:disabled {
+  cursor: default;
+  color: #8a7a68;
+  background: rgba(243, 227, 195, 0.55);
+}
+.talk-topic-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: #fff;
+  background: radial-gradient(circle, #ffd166 40%, #b8862a 42%);
+}
+.talk-topic.read .talk-topic-mark {
+  background: #5ad16a;
+  box-shadow: 0 0 0 2px #2f8a3e;
+}
+html.k-ui_dialog_choice .talk-topic {
+  border-style: solid;
+  border-width: 10px 12px 10px 28px;
+  border-color: transparent;
+  border-radius: 0;
+  background: none;
+  border-image: var(--k-ui_dialog_choice) 5 6 5 14 fill / 10px 12px 10px 28px stretch;
+  image-rendering: pixelated;
+  padding: 0 4px;
+  min-height: 0;
+}
+html.k-ui_dialog_choice .talk-topic-mark {
+  display: none;
+}
+html.k-ui_dialog_choice_hover .talk-topic:hover:not(:disabled) {
+  background: none;
+  border-image-source: var(--k-ui_dialog_choice_hover);
+}
+html.k-ui_dialog_choice_read .talk-topic.read {
+  background: none;
+  border-image-source: var(--k-ui_dialog_choice_read);
+}
+
+/* ---------- the closing summary (N41 ui_dialog_note, corner 8) ---------- */
+.talk-note {
+  margin-top: 14px;
+  padding: 10px 14px 12px;
+  color: #2b4a40;
+  border: 2px solid #5ad16a;
+  border-radius: 8px;
+  background: #fffaf0;
+  box-shadow: 0 3px 0 rgba(43, 74, 64, 0.25);
+}
+.talk-note-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #b8862a;
+}
+.talk-note ul {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+html.k-ui_dialog_note .talk-note {
+  border: 14px solid transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  border-image: var(--k-ui_dialog_note) 8 fill / 16px stretch;
+  image-rendering: pixelated;
+  padding: 2px 4px 4px;
+}
+
+.talk-actions {
+  margin-top: 16px;
+}
+
+/* ---------- town buttons (N41 ui_button_town_*, corner 6): every village button, shops included ---------- */
+html.k-ui_button_town_secondary #hub-ui .hub-btn:not(.primary) {
+  border: 4px solid transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #3b2414;
+  border-image: var(--k-ui_button_town_secondary) 6 fill / 12px stretch;
+  image-rendering: pixelated;
+}
+html.k-ui_button_town_secondary_hover #hub-ui .hub-btn:not(.primary):hover:not(:disabled) {
+  filter: none;
+  border-image-source: var(--k-ui_button_town_secondary_hover);
+}
+html.k-ui_button_town_secondary_pressed #hub-ui .hub-btn:not(.primary):active:not(:disabled) {
+  border-image-source: var(--k-ui_button_town_secondary_pressed);
+}
+html.k-ui_button_town_primary #hub-ui .hub-btn.primary {
+  border: 4px solid transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #fff6e6;
+  text-shadow: 0 2px 0 #6e1418;
+  border-image: var(--k-ui_button_town_primary) 6 fill / 12px stretch;
+  image-rendering: pixelated;
+}
+html.k-ui_button_town_primary_hover #hub-ui .hub-btn.primary:hover:not(:disabled) {
+  filter: none;
+  border-image-source: var(--k-ui_button_town_primary_hover);
+}
+html.k-ui_button_town_primary_pressed #hub-ui .hub-btn.primary:active:not(:disabled) {
+  border-image-source: var(--k-ui_button_town_primary_pressed);
+}
+html.k-ui_button_town_disabled #hub-ui .hub-btn:disabled {
+  opacity: 1;
+  filter: none;
+  color: #8a7a68;
+  text-shadow: none;
+  border-image-source: var(--k-ui_button_town_disabled);
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 560px) {
+  .talk-wrap .hub-dialog.talk-window {
+    padding: 24px 14px 14px;
+  }
+  .talk-top {
+    gap: 10px;
+  }
+  .talk-portrait {
+    width: 80px;
+    height: 80px;
+    padding: 4px;
+  }
+  html.k-ui_dialog_portrait_frame .talk-portrait {
+    padding: 8px;
+  }
+  html.k-ui_dialog_portrait_frame .talk-portrait::after {
+    border-width: 12px;
+    border-image-width: 12px;
+  }
+  .talk-speech {
+    min-height: 80px;
+  }
+  .talk-text {
+    font-size: 15.5px;
+  }
+  .talk-nameplate b {
+    font-size: 17px;
+  }
+  .talk-topic {
+    font-size: 15px;
+  }
+  .talk-actions .hub-btn {
+    flex: 1 1 auto;
+  }
+}

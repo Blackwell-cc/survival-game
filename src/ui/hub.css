@@ -130,9 +130,18 @@
   height: 80px;
   pointer-events: none;
 }
+/* The N37 ring (40×40 at 2×) has its see-through hole at art x 7–34, y 5–32: the face fills exactly that. */
 html.k-ui_hud_portrait .hud-face {
-  inset: 12px;
+  inset: auto;
+  left: 15px;
+  top: 11px;
+  width: 56px;
+  height: 56px;
   box-shadow: none;
+}
+html.k-ui_hud_portrait .hud-face canvas {
+  width: 60px;
+  height: 60px;
 }
 html.k-ui_hud_portrait .hud-portrait::after {
   display: none;
@@ -527,6 +536,12 @@ html.k-ui_slot_skill .hud-skill::after {
   gap: 1px;
   color: #e8dcc4;
 }
+.hud-skill .hud-skill-lock img {
+  position: static;
+  width: 16px;
+  height: 16px;
+  border-radius: 0;
+}
 .hud-skill-lock .k-icon.svg {
   color: var(--k-brass);
 }
@@ -619,15 +634,16 @@ html.k-ui_menu_btn .hud-dock-btn {
   border-radius: 0;
   background: none !important;
   box-shadow: none;
-  border-image: var(--k-ui_menu_btn) 8 fill / 16px stretch;
+  /* !important: the stand-in's `border: … !important` shorthand would otherwise reset border-image. */
+  border-image: var(--k-ui_menu_btn) 8 fill / 16px stretch !important;
   image-rendering: pixelated;
 }
 html.k-ui_menu_btn_hover .hud-dock-btn:hover {
   filter: none;
-  border-image-source: var(--k-ui_menu_btn_hover);
+  border-image-source: var(--k-ui_menu_btn_hover) !important;
 }
 html.k-ui_menu_btn_pressed .hud-dock-btn:active {
-  border-image-source: var(--k-ui_menu_btn_pressed);
+  border-image-source: var(--k-ui_menu_btn_pressed) !important;
 }
 .hud-dock-ico {
   display: grid;
@@ -994,7 +1010,14 @@ html.k-ui_chat_panel .hud-chat {
     height: 60px;
   }
   html.k-ui_hud_portrait .hud-face {
-    inset: 9px;
+    left: 11px;
+    top: 9px;
+    width: 42px;
+    height: 42px;
+  }
+  html.k-ui_hud_portrait .hud-face canvas {
+    width: 46px;
+    height: 46px;
   }
   .hud-level {
     width: 28px;
@@ -1450,5 +1473,27 @@ html.k-ui_chat_panel .hud-chat {
 @media (max-width: 719px) {
   .hub-prompt {
     bottom: calc(max(8px, env(safe-area-inset-bottom)) + 116px);
+  }
+}
+
+/* The online tag (src/ui/onlineBadge.ts, online.css) sits beside the power chip, dressed like the HUD. */
+html #hub-online {
+  top: 108px;
+  left: 158px;
+  border: 2px solid var(--k-brass-2);
+  background: var(--k-indigo);
+  box-shadow: inset 0 0 0 1px #120d1c, 0 2px 4px rgba(0, 0, 0, 0.4);
+  color: var(--k-cream);
+}
+html #hub-online.off,
+html #hub-online.offline {
+  color: #a99cc4;
+}
+@media (max-width: 719px) {
+  html #hub-online {
+    top: 94px;
+    left: 96px;
+    padding: 2px 9px 2px 7px;
+    font-size: 11px;
   }
 }

@@ -462,7 +462,8 @@
       "preview": "docs/art-previews/n37-ui-hud-kit.png",
       "notes": "docs/art-previews/n37-ui-hud-kit.md",
       "usageCounts": {
-        "ready-to-integrate": 26
+        "integrated-code-referenced": 23,
+        "ready-to-integrate": 3
       }
     },
     {
@@ -475,7 +476,8 @@
       "preview": "docs/art-previews/n38-ui-menu-icons.png",
       "notes": "docs/art-previews/n38-ui-menu-icons.md",
       "usageCounts": {
-        "ready-to-integrate": 26
+        "integrated-code-referenced": 22,
+        "ready-to-integrate": 4
       }
     },
     {
@@ -488,7 +490,8 @@
       "preview": "docs/art-previews/n39-ui-select-chests.png",
       "notes": "docs/art-previews/n39-ui-select-chests.md",
       "usageCounts": {
-        "ready-to-integrate": 7
+        "integrated-code-referenced": 5,
+        "ready-to-integrate": 2
       }
     }
   ],
@@ -10849,8 +10852,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
@@ -10878,8 +10883,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
@@ -10913,8 +10920,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
@@ -10942,8 +10951,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
@@ -10971,8 +10982,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
@@ -11001,8 +11014,10 @@
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+        "description": "ยังไม่มีแถบสีฟ้าในเกม (ไว้ใช้กับโล่/แถบชาร์จทีหลัง)",
+        "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+        "referenceKind": "not-found"
       }
     },
     {
@@ -11035,8 +11050,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
@@ -11070,8 +11087,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
@@ -11105,8 +11124,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
@@ -11140,8 +11161,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
@@ -11175,8 +11198,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
@@ -11204,8 +11229,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
@@ -11239,8 +11266,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
@@ -11274,8 +11303,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
@@ -11309,8 +11340,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
@@ -11338,8 +11371,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
@@ -11367,8 +11402,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
@@ -11396,8 +11433,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
@@ -11431,8 +11470,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
@@ -11460,8 +11501,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
@@ -11490,8 +11533,10 @@
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+        "description": "ยังไม่มีช่องติ๊กในหน้าจอไหน (หน้าตั้งค่าใช้สวิตช์)",
+        "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+        "referenceKind": "not-found"
       }
     },
     {
@@ -11519,8 +11564,10 @@
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+        "description": "ยังไม่มีช่องติ๊กในหน้าจอไหน (หน้าตั้งค่าใช้สวิตช์)",
+        "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+        "referenceKind": "not-found"
       }
     },
     {
@@ -11553,8 +11600,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
@@ -11588,8 +11637,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
@@ -11623,8 +11674,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
@@ -11658,8 +11711,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
@@ -11687,8 +11742,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในปุ่มเมนูขวาล่าง 8 ปุ่ม แท็บและแถวในหน้าตั้งค่า ไอคอนเลือด/EXP/พลังรวม และรูปกุญแจของสกิลที่ยังไม่ปลด · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/hubUi.ts artIcon(`icon_menu_${id}`), artIcon(icon_hud_*), artIcon(icon_lock); src/ui/settingsDialog.ts icon_set_*; src/ui/lobbyScreen.ts icon_hud_power",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
       }
     },
@@ -11716,8 +11773,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในปุ่มเมนูขวาล่าง 8 ปุ่ม แท็บและแถวในหน้าตั้งค่า ไอคอนเลือด/EXP/พลังรวม และรูปกุญแจของสกิลที่ยังไม่ปลด · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/hubUi.ts artIcon(`icon_menu_${id}`), artIcon(icon_hud_*), artIcon(icon_lock); src/ui/settingsDialog.ts icon_set_*; src/ui/lobbyScreen.ts icon_hud_power",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
       }
     },
@@ -11745,8 +11804,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในปุ่มเมนูขวาล่าง 8 ปุ่ม แท็บและแถวในหน้าตั้งค่า ไอคอนเลือด/EXP/พลังรวม และรูปกุญแจของสกิลที่ยังไม่ปลด · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/hubUi.ts artIcon(`icon_menu_${id}`), artIcon(icon_hud_*), artIcon(icon_lock); src/ui/settingsDialog.ts icon_set_*; src/ui/lobbyScreen.ts icon_hud_power",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
       }
     },
@@ -11774,8 +11835,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในปุ่มเมนูขวาล่าง 8 ปุ่ม แท็บและแถวในหน้าตั้งค่า ไอคอนเลือด/EXP/พลังรวม และรูปกุญแจของสกิลที่ยังไม่ปลด · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/hubUi.ts artIcon(`icon_menu_${id}`), artIcon(icon_hud_*), artIcon(icon_lock); src/ui/settingsDialog.ts icon_set_*; src/ui/lobbyScreen.ts icon_hud_power",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
       }
     },
@@ -11803,8 +11866,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในปุ่มเมนูขวาล่าง 8 ปุ่ม แท็บและแถวในหน้าตั้งค่า ไอคอนเลือด/EXP/พลังรวม และรูปกุญแจของสกิลที่ยังไม่ปลด · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/hubUi.ts artIcon(`icon_menu_${id}`), artIcon(icon_hud_*), artIcon(icon_lock); src/ui/settingsDialog.ts icon_set_*; src/ui/lobbyScreen.ts icon_hud_power",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
       }
     },
@@ -11832,8 +11897,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในปุ่มเมนูขวาล่าง 8 ปุ่ม แท็บและแถวในหน้าตั้งค่า ไอคอนเลือด/EXP/พลังรวม และรูปกุญแจของสกิลที่ยังไม่ปลด · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/hubUi.ts artIcon(`icon_menu_${id}`), artIcon(icon_hud_*), artIcon(icon_lock); src/ui/settingsDialog.ts icon_set_*; src/ui/lobbyScreen.ts icon_hud_power",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
       }
     },
@@ -11861,8 +11928,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในปุ่มเมนูขวาล่าง 8 ปุ่ม แท็บและแถวในหน้าตั้งค่า ไอคอนเลือด/EXP/พลังรวม และรูปกุญแจของสกิลที่ยังไม่ปลด · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/hubUi.ts artIcon(`icon_menu_${id}`), artIcon(icon_hud_*), artIcon(icon_lock); src/ui/settingsDialog.ts icon_set_*; src/ui/lobbyScreen.ts icon_hud_power",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
       }
     },
@@ -11890,8 +11959,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในปุ่มเมนูขวาล่าง 8 ปุ่ม แท็บและแถวในหน้าตั้งค่า ไอคอนเลือด/EXP/พลังรวม และรูปกุญแจของสกิลที่ยังไม่ปลด · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/hubUi.ts artIcon(`icon_menu_${id}`), artIcon(icon_hud_*), artIcon(icon_lock); src/ui/settingsDialog.ts icon_set_*; src/ui/lobbyScreen.ts icon_hud_power",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
       }
     },
@@ -11920,8 +11991,10 @@
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
+        "description": "ปุ่มจดหมายยังไม่มี เพราะยังไม่มีระบบ",
+        "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+        "referenceKind": "not-found"
       }
     },
     {
@@ -11949,8 +12022,10 @@
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
+        "description": "ปุ่มของขวัญยังไม่มี เพราะยังไม่มีระบบ",
+        "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+        "referenceKind": "not-found"
       }
     },
     {
@@ -11978,8 +12053,10 @@
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
+        "description": "ยังไม่มีปุ่มตู้แต่งตัวใน HUD",
+        "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+        "referenceKind": "not-found"
       }
     },
     {
@@ -12007,8 +12084,10 @@
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
+        "description": "ยังไม่มีระบบอันดับ",
+        "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+        "referenceKind": "not-found"
       }
     },
     {
@@ -12035,8 +12114,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในปุ่มเมนูขวาล่าง 8 ปุ่ม แท็บและแถวในหน้าตั้งค่า ไอคอนเลือด/EXP/พลังรวม และรูปกุญแจของสกิลที่ยังไม่ปลด · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/hubUi.ts artIcon(`icon_menu_${id}`), artIcon(icon_hud_*), artIcon(icon_lock); src/ui/settingsDialog.ts icon_set_*; src/ui/lobbyScreen.ts icon_hud_power",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
       }
     },
@@ -12064,8 +12145,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในปุ่มเมนูขวาล่าง 8 ปุ่ม แท็บและแถวในหน้าตั้งค่า ไอคอนเลือด/EXP/พลังรวม และรูปกุญแจของสกิลที่ยังไม่ปลด · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/hubUi.ts artIcon(`icon_menu_${id}`), artIcon(icon_hud_*), artIcon(icon_lock); src/ui/settingsDialog.ts icon_set_*; src/ui/lobbyScreen.ts icon_hud_power",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
       }
     },
@@ -12093,8 +12176,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในปุ่มเมนูขวาล่าง 8 ปุ่ม แท็บและแถวในหน้าตั้งค่า ไอคอนเลือด/EXP/พลังรวม และรูปกุญแจของสกิลที่ยังไม่ปลด · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/hubUi.ts artIcon(`icon_menu_${id}`), artIcon(icon_hud_*), artIcon(icon_lock); src/ui/settingsDialog.ts icon_set_*; src/ui/lobbyScreen.ts icon_hud_power",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
       }
     },
@@ -12122,8 +12207,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในปุ่มเมนูขวาล่าง 8 ปุ่ม แท็บและแถวในหน้าตั้งค่า ไอคอนเลือด/EXP/พลังรวม และรูปกุญแจของสกิลที่ยังไม่ปลด · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/hubUi.ts artIcon(`icon_menu_${id}`), artIcon(icon_hud_*), artIcon(icon_lock); src/ui/settingsDialog.ts icon_set_*; src/ui/lobbyScreen.ts icon_hud_power",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
       }
     },
@@ -12151,8 +12238,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในปุ่มเมนูขวาล่าง 8 ปุ่ม แท็บและแถวในหน้าตั้งค่า ไอคอนเลือด/EXP/พลังรวม และรูปกุญแจของสกิลที่ยังไม่ปลด · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/hubUi.ts artIcon(`icon_menu_${id}`), artIcon(icon_hud_*), artIcon(icon_lock); src/ui/settingsDialog.ts icon_set_*; src/ui/lobbyScreen.ts icon_hud_power",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
       }
     },
@@ -12180,8 +12269,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในปุ่มเมนูขวาล่าง 8 ปุ่ม แท็บและแถวในหน้าตั้งค่า ไอคอนเลือด/EXP/พลังรวม และรูปกุญแจของสกิลที่ยังไม่ปลด · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/hubUi.ts artIcon(`icon_menu_${id}`), artIcon(icon_hud_*), artIcon(icon_lock); src/ui/settingsDialog.ts icon_set_*; src/ui/lobbyScreen.ts icon_hud_power",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
       }
     },
@@ -12209,8 +12300,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในปุ่มเมนูขวาล่าง 8 ปุ่ม แท็บและแถวในหน้าตั้งค่า ไอคอนเลือด/EXP/พลังรวม และรูปกุญแจของสกิลที่ยังไม่ปลด · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/hubUi.ts artIcon(`icon_menu_${id}`), artIcon(icon_hud_*), artIcon(icon_lock); src/ui/settingsDialog.ts icon_set_*; src/ui/lobbyScreen.ts icon_hud_power",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
       }
     },
@@ -12238,8 +12331,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในปุ่มเมนูขวาล่าง 8 ปุ่ม แท็บและแถวในหน้าตั้งค่า ไอคอนเลือด/EXP/พลังรวม และรูปกุญแจของสกิลที่ยังไม่ปลด · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/hubUi.ts artIcon(`icon_menu_${id}`), artIcon(icon_hud_*), artIcon(icon_lock); src/ui/settingsDialog.ts icon_set_*; src/ui/lobbyScreen.ts icon_hud_power",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
       }
     },
@@ -12267,8 +12362,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในปุ่มเมนูขวาล่าง 8 ปุ่ม แท็บและแถวในหน้าตั้งค่า ไอคอนเลือด/EXP/พลังรวม และรูปกุญแจของสกิลที่ยังไม่ปลด · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/hubUi.ts artIcon(`icon_menu_${id}`), artIcon(icon_hud_*), artIcon(icon_lock); src/ui/settingsDialog.ts icon_set_*; src/ui/lobbyScreen.ts icon_hud_power",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
       }
     },
@@ -12296,8 +12393,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในปุ่มเมนูขวาล่าง 8 ปุ่ม แท็บและแถวในหน้าตั้งค่า ไอคอนเลือด/EXP/พลังรวม และรูปกุญแจของสกิลที่ยังไม่ปลด · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/hubUi.ts artIcon(`icon_menu_${id}`), artIcon(icon_hud_*), artIcon(icon_lock); src/ui/settingsDialog.ts icon_set_*; src/ui/lobbyScreen.ts icon_hud_power",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
       }
     },
@@ -12325,8 +12424,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในปุ่มเมนูขวาล่าง 8 ปุ่ม แท็บและแถวในหน้าตั้งค่า ไอคอนเลือด/EXP/พลังรวม และรูปกุญแจของสกิลที่ยังไม่ปลด · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/hubUi.ts artIcon(`icon_menu_${id}`), artIcon(icon_hud_*), artIcon(icon_lock); src/ui/settingsDialog.ts icon_set_*; src/ui/lobbyScreen.ts icon_hud_power",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
       }
     },
@@ -12354,8 +12455,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในปุ่มเมนูขวาล่าง 8 ปุ่ม แท็บและแถวในหน้าตั้งค่า ไอคอนเลือด/EXP/พลังรวม และรูปกุญแจของสกิลที่ยังไม่ปลด · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/hubUi.ts artIcon(`icon_menu_${id}`), artIcon(icon_hud_*), artIcon(icon_lock); src/ui/settingsDialog.ts icon_set_*; src/ui/lobbyScreen.ts icon_hud_power",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
       }
     },
@@ -12383,8 +12486,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในปุ่มเมนูขวาล่าง 8 ปุ่ม แท็บและแถวในหน้าตั้งค่า ไอคอนเลือด/EXP/พลังรวม และรูปกุญแจของสกิลที่ยังไม่ปลด · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/hubUi.ts artIcon(`icon_menu_${id}`), artIcon(icon_hud_*), artIcon(icon_lock); src/ui/settingsDialog.ts icon_set_*; src/ui/lobbyScreen.ts icon_hud_power",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
       }
     },
@@ -12412,8 +12517,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในปุ่มเมนูขวาล่าง 8 ปุ่ม แท็บและแถวในหน้าตั้งค่า ไอคอนเลือด/EXP/พลังรวม และรูปกุญแจของสกิลที่ยังไม่ปลด · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/hubUi.ts artIcon(`icon_menu_${id}`), artIcon(icon_hud_*), artIcon(icon_lock); src/ui/settingsDialog.ts icon_set_*; src/ui/lobbyScreen.ts icon_hud_power",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
       }
     },
@@ -12441,8 +12548,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt (ui_plus เพิ่มใน THIN_GRIDS) · รอแชต ui-overhaul ใส่ในหน้าเลือกตัวละครและหน้ารางวัล · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "แท่นหิน การ์ดตัวละคร 3 แบบ และรูปบวก ใช้ในหน้าเลือกตัวละคร · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/lobbyScreen.ts kitArt(ui_select_pedestal) + PEDESTAL_TOP=15, artIcon(ui_plus); src/ui/menu.css html.k-ui_select_card*",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art eadb641 (first 7). Chests for the other four rarities and the select-screen mockup are still with Codex; the mockup needs the owner's approval."
       }
     },
@@ -12476,8 +12585,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt (ui_plus เพิ่มใน THIN_GRIDS) · รอแชต ui-overhaul ใส่ในหน้าเลือกตัวละครและหน้ารางวัล · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "แท่นหิน การ์ดตัวละคร 3 แบบ และรูปบวก ใช้ในหน้าเลือกตัวละคร · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/lobbyScreen.ts kitArt(ui_select_pedestal) + PEDESTAL_TOP=15, artIcon(ui_plus); src/ui/menu.css html.k-ui_select_card*",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art eadb641 (first 7). Chests for the other four rarities and the select-screen mockup are still with Codex; the mockup needs the owner's approval."
       }
     },
@@ -12511,8 +12622,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt (ui_plus เพิ่มใน THIN_GRIDS) · รอแชต ui-overhaul ใส่ในหน้าเลือกตัวละครและหน้ารางวัล · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "แท่นหิน การ์ดตัวละคร 3 แบบ และรูปบวก ใช้ในหน้าเลือกตัวละคร · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/lobbyScreen.ts kitArt(ui_select_pedestal) + PEDESTAL_TOP=15, artIcon(ui_plus); src/ui/menu.css html.k-ui_select_card*",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art eadb641 (first 7). Chests for the other four rarities and the select-screen mockup are still with Codex; the mockup needs the owner's approval."
       }
     },
@@ -12546,8 +12659,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt (ui_plus เพิ่มใน THIN_GRIDS) · รอแชต ui-overhaul ใส่ในหน้าเลือกตัวละครและหน้ารางวัล · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "แท่นหิน การ์ดตัวละคร 3 แบบ และรูปบวก ใช้ในหน้าเลือกตัวละคร · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/lobbyScreen.ts kitArt(ui_select_pedestal) + PEDESTAL_TOP=15, artIcon(ui_plus); src/ui/menu.css html.k-ui_select_card*",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art eadb641 (first 7). Chests for the other four rarities and the select-screen mockup are still with Codex; the mockup needs the owner's approval."
       }
     },
@@ -12575,8 +12690,10 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt (ui_plus เพิ่มใน THIN_GRIDS) · รอแชต ui-overhaul ใส่ในหน้าเลือกตัวละครและหน้ารางวัล · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "แท่นหิน การ์ดตัวละคร 3 แบบ และรูปบวก ใช้ในหน้าเลือกตัวละคร · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/lobbyScreen.ts kitArt(ui_select_pedestal) + PEDESTAL_TOP=15, artIcon(ui_plus); src/ui/menu.css html.k-ui_select_card*",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art eadb641 (first 7). Chests for the other four rarities and the select-screen mockup are still with Codex; the mockup needs the owner's approval."
       }
     },
@@ -12605,8 +12722,10 @@
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt (ui_plus เพิ่มใน THIN_GRIDS) · รอแชต ui-overhaul ใส่ในหน้าเลือกตัวละครและหน้ารางวัล · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art eadb641 (first 7). Chests for the other four rarities and the select-screen mockup are still with Codex; the mockup needs the owner's approval."
+        "description": "ยังไม่มีหน้าเปิดหีบรางวัล",
+        "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+        "referenceKind": "not-found"
       }
     },
     {
@@ -12634,8 +12753,10 @@
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt (ui_plus เพิ่มใน THIN_GRIDS) · รอแชต ui-overhaul ใส่ในหน้าเลือกตัวละครและหน้ารางวัล · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art eadb641 (first 7). Chests for the other four rarities and the select-screen mockup are still with Codex; the mockup needs the owner's approval."
+        "description": "ยังไม่มีหน้าเปิดหีบรางวัล",
+        "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+        "referenceKind": "not-found"
       }
     }
   ]
