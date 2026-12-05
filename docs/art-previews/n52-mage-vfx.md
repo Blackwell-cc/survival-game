@@ -13,13 +13,13 @@
 | `fx_frost_shard_8f.png` | 64×8 | 63 | solid | 3 |
 | `fx_frost_shard_big_8f.png` | 96×8 | 63 | solid | 3 |
 | `fx_frost_lance_max_8f.png` | 128×8 | 63 | solid | 3 |
-| `fx_frost_aura_8f.png` | 192×8 | 63 | light | 0 |
+| `fx_frost_aura_8f.png` | 192×8 | 9 | light | 0 |
 | `fx_cast_circle_frost_1f.png` | 128×1 | 63 | light | 0 |
 | `fx_cast_circle_fire_1f.png` | 128×1 | 63 | light | 0 |
 | `fx_cast_orb_frost_8f.png` | 64×8 | 63 | light | 7 |
 | `fx_cast_orb_fire_8f.png` | 64×8 | 63 | light | 7 |
 | `fx_cast_burst_frost_12f.png` | 192×12 | 64 | light | 2 |
-| `fx_cast_burst_fire_12f.png` | 192×12 | 63 | light | 2 |
+| `fx_cast_burst_fire_12f.png` | 192×12 | 64 | light | 2 |
 | `fx_frost_trail_8f.png` | 96×8 | 63 | light | 3 |
 | `fx_frost_halo_max_8f.png` | 256×8 | 63 | light | 3 |
 | `fx_frost_summon_12f.png` | 192×12 | 63 | light | 3 |
@@ -37,10 +37,14 @@ GIFแสดงโคจรจริง3/6/8+10ชิ้น วงนอกห�
 
 คิวเดิมเขียน30ไฟล์ แต่ตารางA2ระบุชื่อPNGจริง25 (frost/cast16 +fire9); Claudeแก้หัวคิวเป็น25ในea082ccแล้ว จึงจบข้อคลาดเคลื่อนโดยไม่สร้างเพิ่ม5เอง
 
-เรฟภายนอก6ภาพที่ระบุเปิดดูอ่านอย่างเดียวเพื่อจังหวะ/พลัง/คุณภาพ ไม่trace/copy/commit/ส่งเข้าimage_gen และไม่เปิดlategame-density. Provenance/sourcehash/prompt/layoutและnormalizationของแต่ละไฟล์อยู่JSON. ไม่อ้างintegrationหรือเจ้าของผ่านแล้ว
+เรฟภายนอก6ภาพที่ระบุเปิดดูอ่านอย่างเดียวเพื่อจังหวะ/พลัง/คุณภาพ ไม่trace/copy/commit/ส่งเข้าimage_gen และไม่เปิดlategame-density. Provenance/sourcehash/prompt/layoutและnormalizationของแต่ละไฟล์อยู่JSON. ไม่อ้างintegration; เจ้าของผ่าน16พร้อมให้แก้3ไฟล์ตามN52c การแก้รอบนี้รอหัวหน้าตรวจ
 
-หลักฐานชุดนี้: 2754048 nativeRGBApixels / GIF96framesที่50msเท่ากัน / 3250164bytes (<8MB)
+หลักฐานชุดนี้: 2754048 nativeRGBApixels / GIF96framesที่50msเท่ากัน / 2960438bytes (<8MB)
 
 ลบN52รอบ1แล้ว: frost/cast22ไฟล์ +fire0ไฟล์; รายชื่อ/hashเดิมในart/source/n52b-replacements.json เก็บอดีตในGit ไม่แตะFXงานอื่น7ไฟล์ที่ตรวจhashซ้ำ
 
 ![ถอดGIFจริง: พุ่งชน แตก และแช่แข็ง2ตัว](n52-mage-vfx-frost-hits-decoded.png)
+
+## N52c
+
+แก้เฉพาะhalo/aura/fireburstตามowner approved-with-fixes ดู[ภาพเทียบทุกเฟรมและผลตรวจ](n52-mage-vfx-n52c.md) อีก13PNG byteเดิมและfire6เฟรมแรก fullRGBAเดิม ชุดไฟG4เก็บcheckpointไว้ยังไม่เผยแพร่

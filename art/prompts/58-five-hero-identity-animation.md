@@ -19,6 +19,8 @@ The owner explicitly requests the exact five characters in the newly attached pa
 | Cleric | White/indigo/gold mitre; white and indigo robes with gold edging and ornamental crest; dark hair; long staff with gold framing and blue gem; open book; modest full robe. |
 | Mage | Wide floppy indigo wizard hat with gold spiral/trim; dark hair; indigo coat/robe with gold piping, belt and brown boots; wood staff with a purple gem enclosed by gold flame-shaped framing. |
 
+**Sacred symbols (hard rule in AGENTS.md and `docs/01-art-bible.md`, overrides the reference image):** no crosses and no real religious symbols. The reference shows crosses on the Warrior's shield crest, on the Cleric's tall hat, robe panels and book cover, and on the background banners. Replace **every** one with the game's own **sun emblem**: a circle with 8 short rays, in gold. Keep everything else about those pieces: the Cleric keeps the tall white/indigo/gold hat shape, and the shield keeps its angular indigo shape with a gold crest, now a sun. The background banners are not delivered.
+
 ## Deliverable contract
 
 Five class packs. Each has one showcase plus six default-body sheets: **35 PNGs, 160 animation poses total**. Save fresh generation sources and full prompts under `art/source/hero5/<class>/`; save checked sheets under `art/incoming/` using the exact table. Save per-class metadata and previews under `docs/art-previews/hero5-<class>*`.
