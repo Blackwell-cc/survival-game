@@ -25,6 +25,7 @@ const inputs=new Map(),sources=new Map(),available=new Map(),missing=[],invalid=
 const previous=fs.existsSync(JSON_OUT)?json(JSON_OUT):null;
 const record=(file,role)=>{if(!inputs.has(file))inputs.set(file,{file,sha256:sha(file),role});return inputs.get(file);};
 for(const f of [planFile,kitFile,groundFile,conceptFile])record(f,'metadata only');
+record('art/source/n50-assembled-preview.mjs','exact compositor source');
 // Reuse only the read-only project PNG codec. No tools modification or CLI invocation.
 const codecFile='tools/pixelate.mjs',codec=fs.readFileSync(codecFile,'utf8').replace(
   'main(); // last, so every constant above is initialized first','export {readPng,writePng};');
@@ -118,13 +119,14 @@ function gateJoin(key,fallback){
 }
 for(const y of [300,1620]){
   const [left,right]=gateJoin(y===300?'gate_north':'gate_south',y===300?[1070,1330]:[1080,1320]);
-  const segments=y===300?[[300,left],[right,1932],[2028,2100]]:[[300,left],[right,2100]];
+  const segments=[[300,left],[right,1932],[2028,2100]]; // Keep the river open at both walls.
   for(const [left,right] of segments)for(let x=left;x<right;x+=64)
     place('wall_h',x+32,y,{layoutSource:'64world repeat clipped at gate/river construction, never scaled',clipWorld:[left,-100,right,2300]});
 }
 for(const x of [300,2100])for(let y=396;y<=1596;y+=96)place('wall_v',x,y,{layoutSource:'96world repeat'});
 for(const x of [300,2100])for(const y of [300,1620])place('wall_corner',x,y,{layoutSource:'wall envelope corner'});
 place('wall_water',1980,300,{layoutSource:'east river north-wall entry'});
+place('wall_water',1980,1620,{layoutSource:'east river south-wall exit'});
 const clusters={
  tree_oak:[[990,850],[1460,855],[970,1130],[1490,1210]],
  tree_mushroom:[[180,1880],[2080,1920],[400,2080],[2250,180],[160,230]],
@@ -138,7 +140,7 @@ const clusters={
  training_dummy:[[520,650],[600,650],[680,650]],weapon_rack:[[460,650]],anvil:[[700,930]],
  vegetable_patch:[[1750,1490],[1815,1490]],chicken_coop:[[1900,1515]],
  inn_table_set:[[1050,1470],[1210,1480]],market_rug:[[1560,950],[1690,950],[1820,950]],
- signpost:[[1295,1700]],lantern_string:[[1670,815]],
+ signpost:[[1295,1700]],lantern_string:[[1621,884.5]],
  fence_h:[[485,710],[545,710],[605,710],[665,710],[1750,1545],[1810,1545],[1870,1545]],
  fence_v:[[450,660],[450,600],[1930,1490]],
  rock_group:[[1875,1235],[2075,1360],[370,1900],[2000,1860]],
