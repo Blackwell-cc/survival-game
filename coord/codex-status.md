@@ -273,3 +273,5 @@
 - 2026-12-05 19:36 · N52 · เริ่ม · ผู้รับCodex UPCLASS-CODEX · prompt57ภาคA วงชาร์จ/วงน้ำแข็ง3ขั้น/ลูกไฟnormalและmax สคริปต์พิกเซลจริง ส่งfrost+castก่อนfireเป็นชุด5–8 พร้อมpreviewเทียบLv1/Lv3/Max · ไม่ทำN53จนคิวพร้อม ไม่แก้registry/src/tools/public/tasksตามคำสั่งรอบกลางวัน
 
 - 2026-12-05 19:37 · N51 · เริ่มเตรียมอ่านอย่างเดียว · ผู้รับCodex UPCLASS-CODEX · เจ้าของผ่านN47แล้วตามคิว20:20 แต่ผลิตหลังN52ชุดน้ำแข็งตามลำดับ ขณะนี้ตรวจprompt54ภาคB/N47ต้นฉบับ/anchors/แผนmaskbaseในscratch ไม่เขียนcanonicalก่อนN52frostส่งครบ · ส่งWarrior8ก่อนMage8พร้อมdefault/base ไม่ทำshowcaseซ้ำ ไม่แก้runtime/registry
+
+- 2026-12-05 19:37 · N49 · เริ่มแก้ตามรีวิว20:00ของClaude · หยุดpublishชุดG4ที่ทำไว้7ภาพจนแก้9รายการเดิม: cobble3ต้องเห็นstoneข้ามขอบจริง/warm2ลดชมพูเป็นbeige/dirt2+sand2ปรับbrightnessvariantsไม่เป็นแถบ · ข้อจำกัดQAก่อนหน้าตรวจpixelขอบเท่ากันแต่ยังจับtexturebandไม่ได้ จึงเพิ่มrandom3x3หลายseed/meanluminance/การดูstoneข้ามขอบ · คงอีก19canonicalเดิมทุกไบต์และneeds-revision9จากClaude ไม่เปลี่ยนflagเอง
