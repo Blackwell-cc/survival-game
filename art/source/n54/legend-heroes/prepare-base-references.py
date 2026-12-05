@@ -1,15 +1,19 @@
 """Read-only snapshot of actual new HERO5 pose references, never legendary rig fallback."""
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
-import json,hashlib
+import json,hashlib,subprocess
 OWN=Path(__file__).resolve().parent;ROOT=OWN.parents[3]
 BASE=Path('D:/UPCLASS-SUPPORT')
 manifest=BASE/'docs/art-previews/hero5-runtime-v2.json'
 data=json.loads(manifest.read_text(encoding='utf-8'))
 assert data['metadataPass'] and not data['errors']
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+base_commit='e449650b97f074054edd8bc33ee315d51faedf5c'
+published_manifest=subprocess.check_output(['git','show',base_commit+':docs/art-previews/hero5-runtime-v2.json'],cwd=ROOT)
+assert hashlib.sha256(published_manifest).hexdigest()==sha(manifest),'Published base differs from local pose snapshot'
 result={'sourceRootReadOnly':str(BASE),'sourceManifest':'docs/art-previews/hero5-runtime-v2.json',
- 'sourceManifestSha256':sha(manifest),'publicationStatus':'local validated source snapshot; remote revision must be bound before final production',
+ 'sourceManifestSha256':sha(manifest),'publicationStatus':'published immutable source verified against fetched Git blob',
+ 'sourceCommit':base_commit,'sourceUrl':f'https://github.com/Blackwell-cc/survival-game/blob/{base_commit}/docs/art-previews/hero5-runtime-v2.json',
  'baseDisplay':data['display'],'coverProposal':{'cell':[256,256],'groundOrigin':[128,169],'drawScale':.5},
  'rigRule':'POSE reference only. Remeasure all legendary grips/tips/head bounds; no shield rig inheritance and no static cover over animated base.',
  'classes':{}}
@@ -19,6 +23,8 @@ for cls in ['warrior','mage']:
     result['classes'][cls]={}
     for state,entry in data['classes'][cls]['states'].items():
         src=BASE/entry['file'];assert sha(src)==entry['sha256'],(cls,state,'source drift')
+        published=subprocess.check_output(['git','show',base_commit+':'+entry['file']],cwd=ROOT)
+        assert hashlib.sha256(published).hexdigest()==entry['sha256'],(cls,state,'published asset differs')
         im=Image.open(src).convert('RGBA');count=len(entry['frames']);assert im.size==(192*count,192)
         cols=min(3,count);rows=(count+cols-1)//cols
         ref=Image.new('RGBA',(384*cols,420*rows),(22,20,35,255));d=ImageDraw.Draw(ref)
