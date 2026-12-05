@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 672 ไฟล์ใน 51 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-06 (Asia/Bangkok) · 672 ไฟล์ใน 51 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -1101,7 +1101,7 @@
 | [fx_fireball_max_8f.png](../art/incoming/fx_fireball_max_8f.png) | 1280×160 | `896a404d8dd1` | พร้อมให้ Claude นำเข้า |
 | [fx_fireball_max_explode_16f.png](../art/incoming/fx_fireball_max_explode_16f.png) | 4096×256 | `b9b78f28c4a0` | พร้อมให้ Claude นำเข้า |
 | [fx_fire_smoke_8f.png](../art/incoming/fx_fire_smoke_8f.png) | 1024×128 | `3ffc801a2562` | พร้อมให้ Claude นำเข้า |
-| [fx_fire_glow_8f.png](../art/incoming/fx_fire_glow_8f.png) | 1024×128 | `198cca27a537` | รอแก้ตามที่ตรวจ |
+| [fx_fire_glow_8f.png](../art/incoming/fx_fire_glow_8f.png) | 1024×128 | `3d06e0366e6d` | รอแก้ตามที่ตรวจ |
 | [fx_fire_ember_6f.png](../art/incoming/fx_fire_ember_6f.png) | 288×48 | `308f38929d14` | พร้อมให้ Claude นำเข้า |
 | [fx_fire_ground_8f.png](../art/incoming/fx_fire_ground_8f.png) | 1024×128 | `cc7618791018` | พร้อมให้ Claude นำเข้า |
 | [fx_fire_scorch_1f.png](../art/incoming/fx_fire_scorch_1f.png) | 128×128 | `03c8935dc5c3` | พร้อมให้ Claude นำเข้า |
