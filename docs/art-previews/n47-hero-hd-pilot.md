@@ -1,6 +1,6 @@
 # N47 — ฮีโร่ภาพคม 2 เท่า ชุดนำร่องรอเจ้าของดู
 
-2026-12-05 · X3 · prompt54 ภาคA · **ผลิต5ไฟล์ครบ ยังไม่อนุมัติ/ไม่เลือกนำเข้าเกม**
+2026-12-05 · X3 · prompt54 ภาคA · **ผลิต5ไฟล์ครบ เจ้าของผ่านชุดนำร่องตามรายงานคิว20:20 โดยแก้ท่าวิ่งWarriorต่อในN51**
 
 [ภาพเทียบเต็ม](n47-hero-hd-pilot.png) · [ภาพขนาดจอจริง1920×1080](n47-hero-hd-game-view.png) · [GIFท่ายืน/วิ่ง](n47-hero-hd-pilot.gif) · [manifestและจุดยึด](n47-hero-hd-pilot.json) · [ภาพตรวจจุดยึด](n47-hero-hd-anchor-check.png)
 
@@ -57,4 +57,6 @@ npm run art -- --out=C:/Users/Phanu/.codex/n47-work/check ทั้ง5ไฟล
 
 สร้างซ้ำด้วย [54-hero-hd.mjs](../../art/source/54-hero-hd.mjs) (กำหนดUPCLASS_ART_PYTHONไปที่Pythonที่มีPillowฟรี) ใช้ [ข้อมูลต้นฉบับ/prompt](../../art/source/n47-generation-inputs.json) และ [จุดยึดต้นฉบับ](../../art/source/n47-anchors.json) hashของไฟล์ที่ใช้ประกอบอยู่ในJSON
 
-**รอเจ้าของพิจารณา N47** ยังไม่ใส่ทะเบียนเลือกใช้และไม่เปลี่ยนไฟล์เกม ไม่เริ่มN51จนคิวเปลี่ยนเป็นพร้อม ไม่แก้src/tools/public/assets/docs/tasks.md/art/asset-selection.json
+**อัปเดตผลเลือก2026-12-05:** คิวจากClaudeบนorigin/auto/v0.2.0 revision251c5ce ระบุ20:20ว่าเจ้าของผ่านN47 ("ผ่าน ทำครบชุดเลย") ท่ายืนWarrior/Mageและท่าวิ่งMageใช้ต่อในN51ได้ ส่วนท่าวิ่งWarriorต้องก้าวกว้าง ยกเข่าชัด ตัวขึ้นลง1–2pxและผ้าคลุมสะบัดกว่านี้ ให้ผู้รับN51แก้ตามคำสั่งใหม่นี้ ไม่ใช้ท่าวิ่งนำร่องเป็นรุ่นสุดท้าย Claudeรายงานนำภาพโชว์Warriorใหม่เข้าเกมแล้ว ไฟล์sheetทั้ง4ในstyle-testยังเป็นต้นทางส่งต่อ ไม่ได้ยืนยันว่าเกมเปลี่ยนเป็น128ครบชุด
+
+N51พร้อมแล้วและมีผู้รับCodex UPCLASS-CODEXเตรียมต่อจากN52ชุดน้ำแข็งตามบรรทัดประสานงาน X3ไม่ทำซ้ำ ไม่แก้src/tools/public/assets/docs/tasks.md/art/asset-selection.jsonในการอัปเดตผลเลือกนี้ ค่าselected/integrated=falseในJSONหมายถึงไฟล์นำร่องทั้งชุดยังไม่ถูกแทนcanonicalครบ ไม่ใช่ว่าเจ้าของยังไม่ผ่านสไตล์ ดูรายละเอียดapprovalแยกกัน
