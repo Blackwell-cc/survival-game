@@ -1,0 +1,555 @@
+{
+  "task": "N24",
+  "date": "2026-12-05",
+  "phase": "partial",
+  "delivered": 7,
+  "total": 14,
+  "selected": false,
+  "integrated": false,
+  "styleAnchor": "docs/art-previews/n19-item-style-test.png",
+  "prompts": [
+    "art/prompts/33-gear-icons-style.md",
+    "art/prompts/34-gear-icons-meadow-warrior.md"
+  ],
+  "assets": [
+    {
+      "id": 1,
+      "key": "sword_iron",
+      "rarity": "common",
+      "set": "ironRecruit",
+      "old": true,
+      "n19": "sword_common",
+      "onHero": "wpn_sword_iron.png",
+      "notes": "Start from approved N19 sword: retain silhouette/material shading, add a small gold guard matching N21 and thin green leather stitch. N21 small gold guard is the row-specific exception to common plain metal.",
+      "file": "icon_gear_sword_iron.png",
+      "path": "art/incoming/icon_gear_sword_iron.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "size": [
+        1024,
+        1024
+      ],
+      "colors": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#3b3342",
+        "#482926",
+        "#50445f",
+        "#56714a",
+        "#635b70",
+        "#686274",
+        "#6f3c34",
+        "#706c7c",
+        "#7f7b8d",
+        "#838091",
+        "#8c8999",
+        "#8e4f3b",
+        "#9f7065",
+        "#a2a2b1",
+        "#a8a9b7",
+        "#b3b3c0",
+        "#c9a15b",
+        "#ffffff"
+      ],
+      "bounds": [
+        2,
+        2,
+        28,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "source": {
+        "mode": "native narrow edit of approved N19 draft",
+        "draft": "art/style-test/n19/styletest_sword_common.png",
+        "changedPixels": 26,
+        "preservedSilhouette": true,
+        "shadeConsolidation": "#878394 -> #838091 (near-identical steel shades) to allow gold/green under20 colours"
+      },
+      "sha256": "910d64e7cf1d467cf1327109e128278a7925324cab9201382bd30547b454ea4e",
+      "checked": {
+        "pipeline": "exact x32 pixel grid -> 32x32, unchanged otherwise",
+        "fullRGBAEqual": true,
+        "pixelsCompared": 1048576,
+        "binaryAlpha": true,
+        "margin": 2
+      }
+    },
+    {
+      "id": 2,
+      "key": "shield_wood",
+      "rarity": "common",
+      "set": "ironRecruit",
+      "old": true,
+      "onHero": "off_shield_wood.png",
+      "notes": "N21 shield PNG pending at first draw: follow prompt30/34 and established Warrior default shield identity (red painted wood, silver rim, gold eight-ray sun), rather than conflicting unpainted wood catalog.",
+      "file": "icon_gear_shield_wood.png",
+      "path": "art/incoming/icon_gear_shield_wood.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "size": [
+        1024,
+        1024
+      ],
+      "colors": 18,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#3d384a",
+        "#594a58",
+        "#741b1e",
+        "#777788",
+        "#881c22",
+        "#8b8c9c",
+        "#961d25",
+        "#982e2d",
+        "#9d2026",
+        "#a2a4b1",
+        "#a8262a",
+        "#c43437",
+        "#d08611",
+        "#d8b566",
+        "#fdba6f",
+        "#ffffff"
+      ],
+      "bounds": [
+        3,
+        2,
+        27,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "source": {
+        "mode": "built-in image_gen per original icon",
+        "guideSha256": "9ed6f15e02c32964f0898e6c451da4e098a67c03077301766dfa4e49bc781aef",
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 182,
+          "y": 129,
+          "w": 890,
+          "h": 1018
+        }
+      },
+      "sha256": "d8deb71dc0d99e4837c6672c48e84cabbd81f4e2b5b48323c1960744e4df7bf1",
+      "checked": {
+        "pipeline": "exact x32 pixel grid -> 32x32, unchanged otherwise",
+        "fullRGBAEqual": true,
+        "pixelsCompared": 1048576,
+        "binaryAlpha": true,
+        "margin": 2
+      }
+    },
+    {
+      "id": 3,
+      "key": "helm_iron",
+      "rarity": "common",
+      "set": "ironRecruit",
+      "old": true,
+      "onHero": "hat_helm_iron.png",
+      "notes": "N21 helm PNG pending at first draw; round iron dome, cheek guards and short nose guard from catalog, with a tiny green leather fastening.",
+      "file": "icon_gear_helm_iron.png",
+      "path": "art/incoming/icon_gear_helm_iron.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "size": [
+        1024,
+        1024
+      ],
+      "colors": 19,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#3c3045",
+        "#453e51",
+        "#4a4859",
+        "#54464c",
+        "#565464",
+        "#666475",
+        "#6a6979",
+        "#6a6c62",
+        "#6f6e7f",
+        "#777689",
+        "#808092",
+        "#9696a7",
+        "#a2a2b1",
+        "#c4c4d1",
+        "#d1d2dc",
+        "#f6f7f9",
+        "#ffffff"
+      ],
+      "bounds": [
+        3,
+        2,
+        28,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "source": {
+        "mode": "built-in image_gen per original icon",
+        "guideSha256": "e401f4362d07e3ad03e78cdc34eaffc1bd4288f7c3d28161c3c0c022556ad687",
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 151,
+          "y": 119,
+          "w": 952,
+          "h": 1031
+        }
+      },
+      "sha256": "0ec46f61d7c3fd9c1516cd3ed7cb8c03189eab7adacab5137586a38d96380638",
+      "checked": {
+        "pipeline": "exact x32 pixel grid -> 32x32, unchanged otherwise",
+        "fullRGBAEqual": true,
+        "pixelsCompared": 1048576,
+        "binaryAlpha": true,
+        "margin": 2
+      }
+    },
+    {
+      "id": 4,
+      "key": "armor_iron",
+      "rarity": "common",
+      "set": "ironRecruit",
+      "old": true,
+      "n19": "armor_common",
+      "onHero": null,
+      "notes": "Approved N19 iron armor identity and palette retained; only a thin green stitch on a leather strap is added.",
+      "file": "icon_gear_armor_iron.png",
+      "path": "art/incoming/icon_gear_armor_iron.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "size": [
+        1024,
+        1024
+      ],
+      "colors": 19,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#3b3443",
+        "#464452",
+        "#4d4a58",
+        "#56714a",
+        "#572f25",
+        "#5a5866",
+        "#615f6c",
+        "#6f6d7a",
+        "#724232",
+        "#767581",
+        "#797883",
+        "#888692",
+        "#96959f",
+        "#a46f5b",
+        "#afaeb7",
+        "#cfced4",
+        "#ffffff"
+      ],
+      "bounds": [
+        2,
+        2,
+        29,
+        28
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "source": {
+        "mode": "native narrow edit of approved N19 draft",
+        "draft": "art/style-test/n19/styletest_armor_common.png",
+        "changedPixels": 2,
+        "preservedSilhouette": true,
+        "shadeConsolidation": null
+      },
+      "sha256": "c3b31c1cbaa80a7fe759126becb5e8665a9126501c19c9133d3c9665798082a7",
+      "checked": {
+        "pipeline": "exact x32 pixel grid -> 32x32, unchanged otherwise",
+        "fullRGBAEqual": true,
+        "pixelsCompared": 1048576,
+        "binaryAlpha": true,
+        "margin": 2
+      }
+    },
+    {
+      "id": 5,
+      "key": "boots_iron",
+      "rarity": "common",
+      "set": "ironRecruit",
+      "old": true,
+      "onHero": null,
+      "notes": "Natural brown leather, iron toes/shin plates and thin green stitch; no gem/glow/particles.",
+      "file": "icon_gear_boots_iron.png",
+      "path": "art/incoming/icon_gear_boots_iron.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "size": [
+        1024,
+        1024
+      ],
+      "colors": 18,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#3b282b",
+        "#3d3144",
+        "#4d261d",
+        "#553d3e",
+        "#5f5d6c",
+        "#664039",
+        "#706e7d",
+        "#763f2d",
+        "#7b737e",
+        "#807138",
+        "#847e89",
+        "#9c8989",
+        "#a1a0ab",
+        "#b06a4a",
+        "#edb386",
+        "#ffffff"
+      ],
+      "bounds": [
+        2,
+        2,
+        29,
+        28
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "source": {
+        "mode": "built-in image_gen per original icon",
+        "guideSha256": "02082674ec3a5c744c11765a84f4269c8095679bd0ca2417aa76922de8abcaa0",
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 97,
+          "y": 161,
+          "w": 1061,
+          "h": 1018
+        }
+      },
+      "sha256": "e36a654308ab0ff64fa91c67a5b0404d8e64e7a6de6b44a8c4df23a124c7f35a",
+      "checked": {
+        "pipeline": "exact x32 pixel grid -> 32x32, unchanged otherwise",
+        "fullRGBAEqual": true,
+        "pixelsCompared": 1048576,
+        "binaryAlpha": true,
+        "margin": 2
+      }
+    },
+    {
+      "id": 6,
+      "key": "greatsword_iron",
+      "rarity": "common",
+      "set": "ironRecruit",
+      "old": true,
+      "onHero": "wpn_greatsword_iron.png",
+      "notes": "Broad dark steel blade, plain iron guard and long brown grip match N21; tiny green stitch only.",
+      "file": "icon_gear_greatsword_iron.png",
+      "path": "art/incoming/icon_gear_greatsword_iron.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "size": [
+        1024,
+        1024
+      ],
+      "colors": 19,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#362840",
+        "#3e3548",
+        "#45292a",
+        "#4d2c27",
+        "#4d4c55",
+        "#56555f",
+        "#66656e",
+        "#67666f",
+        "#6e4031",
+        "#6e6e77",
+        "#9a9aa2",
+        "#a1a1a8",
+        "#a6a6ae",
+        "#a97258",
+        "#b4b4bc",
+        "#e9e8ea",
+        "#ffffff"
+      ],
+      "bounds": [
+        2,
+        2,
+        29,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "source": {
+        "mode": "built-in image_gen per original icon",
+        "guideSha256": "1a3d8603c118ececba37002d8628347760485912ac2d82f000f2be3950526f67",
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 96,
+          "y": 90,
+          "w": 1084,
+          "h": 1101
+        }
+      },
+      "sha256": "d10abc0555362492069547aef1574ffc94741e4f02708fd90ddd3c4ade2a6171",
+      "checked": {
+        "pipeline": "exact x32 pixel grid -> 32x32, unchanged otherwise",
+        "fullRGBAEqual": true,
+        "pixelsCompared": 1048576,
+        "binaryAlpha": true,
+        "margin": 2
+      }
+    },
+    {
+      "id": 7,
+      "key": "sword_knight",
+      "rarity": "rare",
+      "set": "caravanGuard",
+      "old": false,
+      "onHero": "wpn_sword_knight.png",
+      "notes": "N21 silver-blue straight blade, gold guard, blue wrap and one sapphire gem; wheel engraving echoes the set, no particles.",
+      "file": "icon_gear_sword_knight.png",
+      "path": "art/incoming/icon_gear_sword_knight.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "size": [
+        1024,
+        1024
+      ],
+      "colors": 18,
+      "palette": [
+        "#1c1725",
+        "#2e48c1",
+        "#33283f",
+        "#394b82",
+        "#4a5675",
+        "#4b5d82",
+        "#6c4014",
+        "#94a4c1",
+        "#9dacc8",
+        "#acbbd4",
+        "#be811d",
+        "#d1d1c0",
+        "#d3ddef",
+        "#dea52b",
+        "#f5f7fd",
+        "#fbd674",
+        "#fccd4d",
+        "#ffffff"
+      ],
+      "bounds": [
+        2,
+        2,
+        28,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "source": {
+        "mode": "built-in image_gen per original icon",
+        "guideSha256": "c2f962db56d2be287ca0702c3df30d121e80dba75891ebf96416bd034919daef",
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 110,
+          "y": 84,
+          "w": 1061,
+          "h": 1098
+        }
+      },
+      "sha256": "ef7c3e87526a7444229a5a31a7924c6753d2beb153f0953fa67f9b392e51ec29",
+      "checked": {
+        "pipeline": "exact x32 pixel grid -> 32x32, unchanged otherwise",
+        "fullRGBAEqual": true,
+        "pixelsCompared": 1048576,
+        "binaryAlpha": true,
+        "margin": 2
+      }
+    }
+  ],
+  "promptSet": [
+    {
+      "file": "icon_gear_shield_wood.png",
+      "prompt": "Use case: stylized-concept. Asset type: an original UP Class Online pixel RPG inventory icon, one item only. Match the approved N19 material shading and density shown in the lower part of the reference board; upper part shows N21 in-hand designs for identity only. Crisp hard-edged uniform native 32x32 pixel art with about 26-pixel object inside a 2-pixel transparent margin, then upscale the logical pixels into large square blocks. One cool near-black outer outline #1c1725 and a second dark inner edge #33283f on the lower-right; 3-4 coherent tones per material, upper-left lighting, bright narrow metal bevels. Commercial polished pixel RPG, chunky readable silhouette, moderate detail. True transparent background. No frame, no floor, no ground shadow, no text, no letters, no numbers, no watermark, no anti-aliasing, no gradients, no outside reference or game design. Maximum 20 visible colours. Common equipment has no gemstones, glow or floating sparkles. COMMON IRON RECRUIT SHIELD. One round slightly oval shield facing front-right three-quarter, red painted wooden face (three subtle vertical plank joins), silver iron rim, a small gold eight-ray sun emblem in the centre. Design must match the Warrior's established red round shield rather than an unpainted wooden shield. Two tiny leather strap tabs at the edge with a thin moss-green stitch. Natural red paint, cool iron, brown leather and the small gold sun only; no gem, no glow, no sparkle. Fill the 32-pixel frame strongly while preserving the margin. Hero offhand design is not yet on the board; use this exact description."
+    },
+    {
+      "file": "icon_gear_helm_iron.png",
+      "prompt": "Use case: stylized-concept. Asset type: an original UP Class Online pixel RPG inventory icon, one item only. Match the approved N19 material shading and density shown in the lower part of the reference board; upper part shows N21 in-hand designs for identity only. Crisp hard-edged uniform native 32x32 pixel art with about 26-pixel object inside a 2-pixel transparent margin, then upscale the logical pixels into large square blocks. One cool near-black outer outline #1c1725 and a second dark inner edge #33283f on the lower-right; 3-4 coherent tones per material, upper-left lighting, bright narrow metal bevels. Commercial polished pixel RPG, chunky readable silhouette, moderate detail. True transparent background. No frame, no floor, no ground shadow, no text, no letters, no numbers, no watermark, no anti-aliasing, no gradients, no outside reference or game design. Maximum 20 visible colours. Common equipment has no gemstones, glow or floating sparkles. COMMON IRON RECRUIT HELMET. Round grey iron domed helmet, short modest nose guard at front-right and small curved cheek guards leaving a large invisible face opening, no face/no head inside. Thin iron rim with tiny rivets, one small leather fastening at lower-left with a thin green stripe. Cool grey steel with crisp silver upper-left shine and lower-right deep shadow; no plume, no gold fitting, no gem, no horns, no particles, no glow. Slight front-right three-quarter view. Ordinary practical rounded protection, matches the existing iron recruit hero."
+    },
+    {
+      "file": "icon_gear_boots_iron.png",
+      "prompt": "Use case: stylized-concept. Asset type: an original UP Class Online pixel RPG inventory icon, one item only. Match the approved N19 material shading and density shown in the lower part of the reference board; upper part shows N21 in-hand designs for identity only. Crisp hard-edged uniform native 32x32 pixel art with about 26-pixel object inside a 2-pixel transparent margin, then upscale the logical pixels into large square blocks. One cool near-black outer outline #1c1725 and a second dark inner edge #33283f on the lower-right; 3-4 coherent tones per material, upper-left lighting, bright narrow metal bevels. Commercial polished pixel RPG, chunky readable silhouette, moderate detail. True transparent background. No frame, no floor, no ground shadow, no text, no letters, no numbers, no watermark, no anti-aliasing, no gradients, no outside reference or game design. Maximum 20 visible colours. Common equipment has no gemstones, glow or floating sparkles. COMMON IRON RECRUIT BOOTS. A pair of sturdy brown leather ankle boots with large cool grey iron toe caps and small iron shin plates, short chunky soles, one boot a little behind the other, three-quarter side view toes toward right. Thin green stitch band across the leather upper as the only set colour. Upper-left metal bevel shines in coherent pixels; brown leather has 3 shade tones. No gems, no gold, no glow, no particles. Strong twin-boot silhouette filling most of the square."
+    },
+    {
+      "file": "icon_gear_greatsword_iron.png",
+      "prompt": "Use case: stylized-concept. Asset type: an original UP Class Online pixel RPG inventory icon, one item only. Match the approved N19 material shading and density shown in the lower part of the reference board; upper part shows N21 in-hand designs for identity only. Crisp hard-edged uniform native 32x32 pixel art with about 26-pixel object inside a 2-pixel transparent margin, then upscale the logical pixels into large square blocks. One cool near-black outer outline #1c1725 and a second dark inner edge #33283f on the lower-right; 3-4 coherent tones per material, upper-left lighting, bright narrow metal bevels. Commercial polished pixel RPG, chunky readable silhouette, moderate detail. True transparent background. No frame, no floor, no ground shadow, no text, no letters, no numbers, no watermark, no anti-aliasing, no gradients, no outside reference or game design. Maximum 20 visible colours. Common equipment has no gemstones, glow or floating sparkles. COMMON IRON RECRUIT GREATSWORD. Follow the fourth upright N21 weapon on the board: broad simple dark cool iron blade with broad flat fuller and bright silver edge, small plain horizontal dark iron crossguard, long brown leather two-hand grip and small round iron pommel. Rotate whole weapon to 45-degree diagonal: tip top-right, pommel bottom-left, corner-to-corner, grip lower-left. Subtle single green stitch across leather grip only. Clearly larger broader blade and longer grip than the N19 one-hand sword. No gold guard, no gem, no glow, no sparkle."
+    },
+    {
+      "file": "icon_gear_sword_knight.png",
+      "prompt": "Use case: stylized-concept. Asset type: an original UP Class Online pixel RPG inventory icon, one item only. Match the approved N19 material shading and density shown in the lower part of the reference board; upper part shows N21 in-hand designs for identity only. Crisp hard-edged uniform native 32x32 pixel art with about 26-pixel object inside a 2-pixel transparent margin, then upscale the logical pixels into large square blocks. One cool near-black outer outline #1c1725 and a second dark inner edge #33283f on the lower-right; 3-4 coherent tones per material, upper-left lighting, bright narrow metal bevels. Commercial polished pixel RPG, chunky readable silhouette, moderate detail. True transparent background. No frame, no floor, no ground shadow, no text, no letters, no numbers, no watermark, no anti-aliasing, no gradients, no outside reference or game design. Maximum 20 visible colours. Common equipment has no gemstones, glow or floating sparkles. RARE CARAVAN GUARD KNIGHT SWORD. Follow the second upright N21 weapon on the board: narrow straight silver-blue blade, small gold crossguard, deep blue leather wrap grip, gold pommel. Rotate to 45-degree diagonal with blade upper-right and grip lower-left. Add exactly one small round sapphire sun gem at guard centre with white shine pixel, tasteful polished gold fittings and a discreet wagon-wheel badge engraving; rich but clean. Bright steel edge and clean saturated sapphire blue. No glow, no floating particles, no sparkles. Rare rarity look, at most20 colours. It belongs to a matching sun-yellow and blue Caravan Guard family."
+    }
+  ],
+  "checkSummary": {
+    "files": 7,
+    "pipelinePass": 7,
+    "fullRGBAPass": 7,
+    "comparedPixels": 7340032
+  }
+}
