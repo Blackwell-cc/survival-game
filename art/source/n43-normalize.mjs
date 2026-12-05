@@ -16,6 +16,7 @@ const GLOW=['#326964','#407f7d','#548c88'];
 const DIRT=['#453e34','#554b3d','#625644'];
 const STONE=['#3e504a','#52615c','#69736a'];
 const PROP=['#182d2b','#33283a','#483444','#5d4050','#725458','#90636b','#b08783','#0e2e35','#153d42','#245256','#306564','#3b7670','#519783','#6cb591','#35503e','#668755','#90a662','#293e48','#3a4d58','#54606b','#727b80','#949d9d','#633d4d','#91545e','#bf7470','#baaa8d','#d5c6a1','#124c65','#16788a','#23b4c4','#6fe3d6','#c3ffff'];
+const DARK=['#0b2029','#0b242d','#0e2e35','#153d42','#1c454a','#245256','#2a5c5f','#306564','#3b7670','#428276','#182d2b','#222535','#33283a','#403142','#483444','#574052','#654959','#725468','#293f33','#35503e','#45634c','#536d50','#293e48','#3a4d58','#54606b','#633d4d','#754758','#91545e','#4b6161','#587578'];
 const entries=[
   [1,'tile_patch_mf_moss_a.png',128,128,6,110,104,'patch',[...F,...M]],
   [2,'tile_patch_mf_moss_b.png',128,128,6,120,80,'patch',[...F,...M]],
@@ -36,6 +37,10 @@ const entries=[
   [17,'prop_mf_glow_reeds.png',48,48,20,34,40,'prop',PROP],
   [18,'prop_mf_rocks.png',96,96,10,76,60,'prop',PROP],
   [19,'prop_mf_ruin_pillar.png',64,64,16,34,56,'prop',PROP],
+  [20,'prop_mf_ruin_wall.png',96,64,10,88,48,'prop',PROP],
+  [21,'prop_mf_signpost.png',64,64,16,42,50,'prop',PROP],
+  [22,'prop_mf_treeline_a.png',256,128,3,240,112,'prop',DARK],
+  [23,'prop_mf_treeline_b.png',256,128,3,240,112,'prop',DARK],
   [24,'tile_fx_mf_lightshaft.png',64,128,6,60,120,'fx',['#9db5a7']],
 ].map(([order,file,w,h,scale,tw,th,kind,palette])=>({order,file,w,h,scale,tw,th,kind,palette}));
 const inputs=JSON.parse(fs.readFileSync('art/source/n43-generation-inputs.json','utf8'));
@@ -76,9 +81,9 @@ for(const a of entries){
 for(const a of entries.filter(a=>a.kind==='prop'))if(records.has(a.file))Object.assign(records.get(a.file),{feet:[Math.floor(a.w/2),a.h-3],shadow:'single flattened opaque pixel oval included; disable any extra runtime shadow'});
 const assets=[...records.values()].sort((a,b)=>a.order-b.order),preview=canvas(1680,Math.max(400,Math.ceil(assets.length/3)*340),'#f6e7c1');
 function text(s,x,y){for(const ch of s.toUpperCase()){const rows=glyphs[ch];if(rows)for(let yy=0;yy<7;yy++)for(let xx=0;xx<5;xx++)if(rows[yy][xx]==='1')preview.rgba.set(col('#304a3a'),((y+yy)*preview.width+x+xx)*4);x+=6;}}
-text('N43 MUSHROOM FOREST  NATIVE 2X  IN PROGRESS '+assets.length+'/24',16,14);
+text('N43 MUSHROOM FOREST  NATIVE 2X  '+(assets.length===24?'COMPLETE ':'IN PROGRESS ')+assets.length+'/24',16,14);
 for(let k=0;k<assets.length;k++){const a=assets[k],n=down(readPng('art/incoming/'+a.file),...a.grid),x=(k%3)*560,y=Math.floor(k/3)*340;text(a.file,x+16,y+42);paste(preview,n,x+Math.floor((560-n.width*2)/2),y+65,2);text(a.colors+' COLORS  '+a.grid.join('X')+'  SCALE '+a.scale,x+16,y+320);}
 writePng('docs/art-previews/n43-stage-kit-sheet.png',preview.width,preview.height,preview.rgba);
-fs.writeFileSync(manifestFile,JSON.stringify({...old,task:'N43',date:'2026-12-05',status:'in progress',required:24,delivered:assets.length,selected:false,integrated:false,groundLuminanceCap:.33,expGemDimLightTone:'#d77cff',expGemDimLightLuminance:luma(col('#d77cff')),forestFringePalette:F,assets},null,2)+'\n');
+fs.writeFileSync(manifestFile,JSON.stringify({...old,task:'N43',date:'2026-12-05',status:assets.length===24?'art complete; owner mockup review pending':'in progress',required:24,delivered:assets.length,selected:false,integrated:false,groundLuminanceCap:.33,expGemDimLightTone:'#d77cff',expGemDimLightLuminance:luma(col('#d77cff')),forestFringePalette:F,assets},null,2)+'\n');
 fs.writeFileSync('docs/art-previews/n43-stage-kit.md','# N43 — ชุดฉากป่าเห็ด\n\nกำลังผลิต '+assets.length+'/24 · built-in image_gen แยกภาพต่อชิ้นตาม prompt52 ภาคB หลัง N42 ส่งครบแล้ว · ไม่มีภาพจากเกมอื่นและไม่แตะ runtime/ทะเบียน\n\n![ชิ้นส่วนที่กริดจริง×2](n43-stage-kit-sheet.png)\n\n| ไฟล์ | กริด / ขยาย | สีทึบ |\n|---|---|---:|\n'+assets.map(a=>'| '+a.file+' | '+a.grid.join('×')+' / ×'+a.scale+' | '+a.colors+' |').join('\n')+'\n\nใช้ nearest-neighbour เข้ากริดจริง binary alpha0/255 ลดพาเลตอย่างจำกัดโดยคงรูปร่างต้นฉบับ ขอบ2pxของชิ้นพื้นใช้สีพื้นป่าจริง '+F.join(' ')+' เพื่อไม่เกิดเส้นขอบ/ฮาโล; ไม่มีเส้นขอบดำบนพื้น ทุกสีพื้นมี relative luminance≤0.33 ต่ำกว่า EXP #d77cff L=0.3608. มอสเรืองใช้จุดสีทึบหม่น ไม่ใช่แสงขาวหรืออนุภาคของดรอป. ขอบนอกเป็นพาเลตพื้นเดิมทุกพิกเซลที่ติดโปร่งใส.\n\n## กติกาวาง (จะตรวจรวมภาพจำลองเมื่อครบ24)\n\n1. ชั้นพื้นเดิม → patch → roadสองpass → decal → propเรียงfeet → lightshaft.\n2. Patch4ต่อ512×512 (ช่วง3–5),ห้ามชนไฟล์เดียวกัน,กลับภาพได้ ไม่หมุน/ไม่สเกล.\n3. Anchor1+ชิ้นเล็ก2–5ในรัศมี80px,1กลุ่มต่อ400×400,เว้นช่องโล่งระหว่างกลุ่ม≥140px.\n4. ห้ามpropในรัศมี120pxจากจุดเริ่ม,48pxจากแนวกลางถนนและลานบอส; ใช้decalแบนได้.\n5. แนวป่านอกเขตเดินซ้อน40px,วงหลังtint0.78; propมีเงาในภาพจึงห้ามสร้างเงาซ้ำ.\n6. Roadเว้นศูนย์กลาง36pxและ32pxในโค้ง,jitter±2px; วาดfringeของทุกstampก่อนแล้วเนื้อดินทั้งหมดทับ เพื่อไม่เกิดวงมอสซ้ำ.\n\nยังไม่อ้างเข้าเกมหรือplaytest · pipelineและภาพจำลองรอครบชุด\n');
 console.log(JSON.stringify({delivered:assets.length,assets:assets.map(a=>({file:a.file,colors:a.colors,bounds:a.bounds,maxL:a.maxLuminance}))},null,2));
