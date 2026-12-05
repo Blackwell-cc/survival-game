@@ -1,7 +1,7 @@
 import type { ItemId } from '../data/items';
 import { FOREST_DECOR_LOOK } from './forestAssets';
 import type { DecorKind } from '../data/maps';
-import { PASSIVE_IDS, type PassiveId } from '../data/passives';
+import { PASSIVES, PASSIVE_IDS, type PassiveId } from '../data/passives';
 import { SKILLS, type SkillId } from '../data/skills';
 import { PENDING_SKILL_ICONS } from './pendingSkillIcons';
 
@@ -84,7 +84,9 @@ export const WINDMILL_HUB = 85;
  * unchanged by `npm run art`.
  *
  * The heroes are the HERO5 set the owner picked (docs/01 "ตัวละครหลักทั้งห้า", art/prompts/58): 192 px frames
- * drawn at half size, with Codex's frame counts and speeds (docs/art-previews/hero5-runtime.json).
+ * drawn at half size, with Codex's frame counts and speeds (docs/art-previews/hero5-runtime-v2.json).
+ * Walk and idle are motion v2, owner pass 2026-12-06: the first long-stride run and swaying idle were rejected. The walk is
+ * 4 frames (step, passing, step, passing again) at 6.25 fps; the idle is the neutral pose held still (2 identical frames).
  */
 type SheetDef = { url: string; frames: number; fps: number; once?: boolean };
 export type SheetKey =
@@ -92,19 +94,37 @@ export type SheetKey =
   | 'heroMageIdle' | 'heroMageRun' | 'heroMageAttack' | 'heroMageCast' | 'heroMageHurt' | 'heroMageDeath';
 
 export const SHEETS: Record<string, SheetDef> & Record<SheetKey, SheetDef> = {
-  heroWarriorIdle: { url: 'assets/hero_warrior_default_idle_4f.png', frames: 4, fps: 6 },
-  heroWarriorRun: { url: 'assets/hero_warrior_default_run_8f.png', frames: 8, fps: 12 },
+  heroWarriorIdle: { url: 'assets/hero_warrior_default_idle_2f.png', frames: 2, fps: 1 },
+  heroWarriorRun: { url: 'assets/hero_warrior_default_run_4f.png', frames: 4, fps: 6.25 },
   heroWarriorAttack: { url: 'assets/hero_warrior_default_attack_6f.png', frames: 6, fps: 15, once: true },
   heroWarriorCast: { url: 'assets/hero_warrior_default_cast_6f.png', frames: 6, fps: 15, once: true },
   heroWarriorHurt: { url: 'assets/hero_warrior_default_hurt_2f.png', frames: 2, fps: 10, once: true },
   heroWarriorDeath: { url: 'assets/hero_warrior_default_death_6f.png', frames: 6, fps: 10, once: true },
-  heroMageIdle: { url: 'assets/hero_mage_default_idle_4f.png', frames: 4, fps: 6 },
-  heroMageRun: { url: 'assets/hero_mage_default_run_8f.png', frames: 8, fps: 12 },
+  heroMageIdle: { url: 'assets/hero_mage_default_idle_2f.png', frames: 2, fps: 1 },
+  heroMageRun: { url: 'assets/hero_mage_default_run_4f.png', frames: 4, fps: 6.25 },
   heroMageAttack: { url: 'assets/hero_mage_default_attack_6f.png', frames: 6, fps: 15, once: true },
   heroMageCast: { url: 'assets/hero_mage_default_cast_6f.png', frames: 6, fps: 15, once: true },
   heroMageHurt: { url: 'assets/hero_mage_default_hurt_2f.png', frames: 2, fps: 10, once: true },
   heroMageDeath: { url: 'assets/hero_mage_default_death_6f.png', frames: 6, fps: 10, once: true },
 };
+
+/**
+ * How far the hero travels during one loop of the v2 walk (two steps), in world px at the half-size draw scale: the
+ * distance between the two boots at each step pose (sheet rows 158-169), measured 2026-12-06. Classes that aren't
+ * playable yet use the average.
+ */
+const HERO_WALK_STRIDE: Record<string, number> = { warrior: 51, mage: 47.5 };
+const HERO_WALK_LOOP_SECONDS = 4 / 6.25;
+
+/**
+ * Animation speed for the walk so the feet keep up with the ground: at the owner-approved 6.25 fps one loop covers
+ * only ~75 px/s, slower than heroes move (110-150 px/s), and the hero would seem to slide. Faster movement plays the same
+ * steps faster (never slower than 6.25 fps, at most twice that).
+ */
+export function walkTimeScale(classId: string, speed: number): number {
+  const stride = HERO_WALK_STRIDE[classId] ?? 49;
+  return Math.min(2, Math.max(1, (speed * HERO_WALK_LOOP_SECONDS) / stride));
+}
 
 /**
  * Monster and boss sheets (art task X6 and later maps): one row of square frames of `frame` px. The run
@@ -143,8 +163,9 @@ export const PIXEL_ICON_SIZE = 32;
 export const ITEM_ICON_IDS = ['potion', 'bomb', 'big_gem', 'bread'] as const;
 export type ItemIconId = (typeof ITEM_ICON_IDS)[number];
 
+/** A passive's icon: its own pixel icon, or the gear icon it borrows until it has one (PassiveDef.icon). */
 export function passiveIconKey(id: PassiveId): string {
-  return `icon_passive_${id}`;
+  return PASSIVES[id].icon ?? `icon_passive_${id}`;
 }
 
 export function itemIconKey(id: ItemIconId): string {
@@ -169,7 +190,8 @@ export function itemTexture(id: ItemId): string {
 
 /** Texture key -> URL for every pixel icon, for the loader. */
 export const PIXEL_ICONS: Record<string, string> = Object.fromEntries(
-  [...PASSIVE_IDS.map(passiveIconKey), ...ITEM_ICON_IDS.map(itemIconKey)].map((key) => [key, `assets/${key}.png`]),
+  // Passives that borrow a gear icon are left out: the gear icons load on their own (BootScene).
+  [...PASSIVE_IDS.filter((id) => !PASSIVES[id].icon).map(passiveIconKey), ...ITEM_ICON_IDS.map(itemIconKey)].map((key) => [key, `assets/${key}.png`]),
 );
 
 export const SHEET_FRAME = 64;

@@ -3,7 +3,7 @@ import { CLASSES, classNameKey } from '../data/classes';
 import { POTION } from '../data/items';
 import { monsterNameKey } from '../data/monsters';
 import { PASSIVES, PASSIVE_IDS, passiveDescKey, passiveNameKey, type PassiveId } from '../data/passives';
-import { MAX_SKILL_LEVEL, skillDescKey, skillNameKey, type SkillId } from '../data/skills';
+import { MAX_SKILL_LEVEL, SKILLS, skillDescKey, skillMaxKey, skillNameKey, skillStats, type SkillId } from '../data/skills';
 import { monsterArrivals, RED_WARN_SECONDS, swarmAt, type StageDef } from '../data/stages';
 import { t } from '../i18n';
 import type { SaveData } from '../save';
@@ -12,6 +12,7 @@ import type { Choice } from '../sim/types';
 import type { RunSummary, World } from '../sim/world';
 import { PIXEL_ICON_SIZE, itemIconKey, passiveIconKey, skillIconKey } from './assets';
 import { ELITE_TINT, MONSTER_ICON } from './looks';
+import { MAX_EDGE, MAX_EDGE_CSS, maxFrameKey, maxIconKey } from './maxForm';
 import { buildRewardBlock, stageTitle, type RewardHost } from './rewardPanel';
 import * as sfx from './sfx';
 import { SkillBar, type SkillBarActions } from './skillbar';
@@ -65,11 +66,15 @@ const NARROW = 760;
 
 /**
  * Level-up wheel (docs/02-classes.md): each card's icons roll past like a reel, then the cards land one by one
- * from left to right, all within about a second. Seconds after the cards appear when each card lands:
+ * from left to right. Owner 2026-12-06 (playtest round 7): the old wheel (all landed within 0.85 s) was over before
+ * there was anything to hope for, so it now takes about 2.6 s and the last faces creep in slowly. A tap or any key
+ * still lands every card at once. Seconds after the cards appear when each card lands:
  */
-const SPIN_LAND = [0.45, 0.65, 0.85];
+const SPIN_LAND = [1.2, 1.9, 2.6];
+/** Extra seconds for each card past the third (none today: a level offers 3 cards). */
+const SPIN_LAND_STEP = 0.7;
 /** How many faces roll past each card before it lands (more for later cards, so they keep rolling longer). */
-const SPIN_FACES = [9, 12, 15];
+const SPIN_FACES = [14, 19, 24];
 /** Picks are ignored this long after the cards are revealed, so a key still held from the fight can't choose blind. */
 const PICK_GUARD_MS = 250;
 /** Pixel icons are framed into a face texture this many pixels square for the reel. */
@@ -445,6 +450,12 @@ export class RunHud {
   /** Shows the level-up cards; with `spin` they roll like a wheel first (the player can turn that off in settings). */
   showChoices(world: World, spin = true): void {
     const now = this.scene.time.now;
+    // A tip or a banner still on screen would show through between the cards: clear them.
+    for (const banner of [this.smallBanner, this.bigBanner]) {
+      if (!banner?.active) continue;
+      this.scene.tweens.killTweensOf(banner);
+      banner.destroy();
+    }
     this.spin = spin
       ? {
           start: now,
@@ -502,27 +513,35 @@ export class RunHud {
 
   private buildChoices(world: World): void {
     this.dim(0.55).on('pointerdown', () => this.skipSpin());
-    // The title ribbon sits under the progress bar and its label, so neither is covered.
-    const titleY = Math.max(this.height * 0.13, this.bar.y + this.bar.h + this.fontSize(0.03, 13, 20) * 1.3 + (KIT_HEIGHT.ui_ribbon * this.ribbonPx()) / 2);
-    this.burst(this.width / 2, titleY);
-    const title = this.ribbon(this.width / 2, titleY, t('choice.levelUp'));
-
     const count = world.choices.length;
     const gap = 14;
     const row = this.width >= 640 && this.width > this.height * 1.05;
-    const areaTop = title.bottom + 14;
-    // Keep the cards and the hint above the skill bar.
     const hintSize = this.fontSize(0.026, 12, 16);
-    const areaBottom = Math.min(this.height * 0.88, this.skillBar.top - hintSize * 2.4);
+    const ribbonH = KIT_HEIGHT.ui_ribbon * this.ribbonPx();
+    // Round 8 (owner 2026-12-06): the title, the cards and the hint are one block in the middle of the screen. It never
+    // covers the progress bar and its label above, nor the skill bar below.
+    const minTop = this.bar.y + this.bar.h + this.fontSize(0.03, 13, 20) * 1.3;
+    const maxBottom = Math.min(this.height - 6, this.skillBar.top - 6);
+    const titleGap = 14;
+    const hintH = hintSize * 2.2;
+    const room = maxBottom - minTop - ribbonH - titleGap - hintH;
     let cardW: number;
     let cardH: number;
     if (row) {
-      cardW = Math.min(260, (this.width - 40 - gap * (count - 1)) / count);
-      cardH = Math.min(240, areaBottom - areaTop);
+      cardW = Math.min(270, (this.width - 40 - gap * (count - 1)) / count);
+      cardH = Math.min(256, room);
     } else {
       cardW = Math.min(460, this.width - 32);
-      cardH = Math.min(130, (areaBottom - areaTop - gap * (count - 1)) / count);
+      cardH = Math.min(140, (room - gap * (count - 1)) / count);
     }
+    const cardsH = row ? cardH : count * cardH + (count - 1) * gap;
+    const blockH = ribbonH + titleGap + cardsH + hintH;
+    const top = Math.max(minTop, Math.min(this.height / 2 - blockH / 2, maxBottom - blockH));
+    const titleY = top + ribbonH / 2;
+    this.burst(this.width / 2, titleY);
+    const title = this.ribbon(this.width / 2, titleY, t('choice.levelUp'));
+    const areaTop = title.bottom + titleGap;
+
     world.choices.forEach((choice, index) => {
       const x = row ? this.width / 2 + (index - (count - 1) / 2) * (cardW + gap) : this.width / 2;
       const y = row ? areaTop + cardH / 2 : areaTop + cardH / 2 + index * (cardH + gap);
@@ -532,7 +551,7 @@ export class RunHud {
       else this.makeReel(slot);
     });
 
-    this.choiceHint = this.overlayText(this.width / 2, this.skillBar.top - 8, t(this.spin ? 'choice.skip' : 'choice.hint'), hintSize, COLOR.muted).setOrigin(0.5, 1);
+    this.choiceHint = this.overlayText(this.width / 2, areaTop + cardsH + hintSize * 0.8, t(this.spin ? 'choice.skip' : 'choice.hint'), hintSize, COLOR.muted).setOrigin(0.5, 0);
     this.updateSpin();
   }
 
@@ -543,15 +562,17 @@ export class RunHud {
   /** The card's background. It only lights up on hover once landed; a tap while spinning skips the spin (see RunScene.pick). */
   private cardFrame(choice: Choice, index: number, x: number, y: number, w: number, h: number, tall: boolean): CardSlot {
     const slot: CardSlot = { index, choice, x, y, w, h, tall, bg: null as unknown as Phaser.GameObjects.NineSlice, reel: [], faces: [], icon: 0, winTop: 0, winBottom: 0, lastFace: -1 };
-    this.cardBack(slot, this.isLanded(index) ? describeChoice(choice).card : 'ui_panel_dark');
+    const info = describeChoice(choice);
+    this.cardBack(slot, this.isLanded(index) ? info.card : 'ui_panel_dark', this.isLanded(index) && info.awake);
     return slot;
   }
 
   /** (Re)makes the card's frame: a plain dark panel while it spins, its kind's card once landed. It grows a little on hover. */
-  private cardBack(slot: CardSlot, key: KitKey): void {
+  private cardBack(slot: CardSlot, key: KitKey, awake = false): void {
     slot.bg?.destroy();
     const px = this.px;
-    const bg = this.track(kitFrame(this.scene, key, slot.x, slot.y, slot.w, slot.h, px)).setDepth(DEPTH.overlay + 1);
+    const texture = awake ? maxFrameKey(this.scene, key) : key;
+    const bg = this.track(kitFrame(this.scene, key, slot.x, slot.y, slot.w, slot.h, px, texture)).setDepth(DEPTH.overlay + 1);
     bg.setInteractive({ useHandCursor: true })
       .on('pointerover', () => {
         if (this.isLanded(slot.index)) bg.setScale(px * 1.03);
@@ -598,13 +619,13 @@ export class RunHud {
     if (this.spin && spin.landed.every(Boolean)) this.finishSpin();
   }
 
-  /** Rolls the faces down through the window, fast at first and easing out onto the real choice. */
+  /** Rolls the faces down through the window, fast at first and easing out (quartic) so the last few faces creep in. */
   private drawReel(slot: CardSlot, elapsed: number): void {
     const faces = this.spin?.faces[slot.index];
     if (!faces) return;
     const last = faces.length - 1;
     const t = Math.min(1, elapsed / landTime(slot.index));
-    const pos = last * (1 - (1 - t) ** 3);
+    const pos = last * (1 - (1 - t) ** 4);
     const base = Math.floor(pos);
     if (base !== slot.lastFace) {
       if (slot.lastFace >= 0) sfx.play('tick');
@@ -648,7 +669,8 @@ export class RunHud {
     for (const object of slot.reel) object.destroy();
     slot.reel = [];
     slot.faces = [];
-    this.cardBack(slot, describeChoice(slot.choice).card);
+    const info = describeChoice(slot.choice);
+    this.cardBack(slot, info.card, info.awake);
     this.cardContent(slot, true);
     if (sound) sfx.play('cardStop');
   }
@@ -682,7 +704,7 @@ export class RunHud {
   }
 
   private faceKey(choice: Choice): string {
-    if (choice.kind === 'skill') return skillIconKey(choice.id);
+    if (choice.kind === 'skill') return choice.level >= MAX_SKILL_LEVEL ? maxIconKey(this.scene, choice.id) : skillIconKey(choice.id);
     if (choice.kind === 'passive') return this.pixelFace(passiveIconKey(choice.id), PASSIVE_EDGE);
     return this.pixelFace(itemIconKey('potion'), HEAL_EDGE);
   }
@@ -722,40 +744,56 @@ export class RunHud {
     return key;
   }
 
-  /** The card's icon, number, name, tag and description. With `pop` (it just landed) they fade in under a white flash. */
+  /**
+   * The card's content (round 8, owner 2026-12-06: "make it look professional"). Top to bottom in a tall card: a label
+   * that says what kind of card it is (active skill, passive skill, item), the icon, the name, the level row (tag and
+   * five pips), a thin rule and the description. A wide card puts the icon on the left and the rest beside it.
+   * With `pop` (it just landed) everything fades in under a white flash.
+   */
   private cardContent(slot: CardSlot, pop: boolean): void {
     const { choice, index, x, y, w, h, tall } = slot;
     const info = describeChoice(choice);
     const before = this.overlay.length;
-    const pad = Math.max(12, 6 * this.px);
+    const px = this.px;
+    const pad = Math.max(12, 6 * px);
     const titleSize = this.fontSize(0.038, 16, 24);
-    const descSize = this.fontSize(0.028, 13, 17);
+    const descSize = this.fontSize(0.027, 13, 17);
+    const labelSize = this.fontSize(0.025, 12, 16);
+    const cardTop = y - h / 2 + pad;
     let textLeft = x - w / 2 + pad;
-    let cursorY = y - h / 2 + pad;
+    let cursorY = cardTop;
 
-    // Every card shows an icon: on top in tall cards, on the left in wide ones.
-    let box = Math.round(tall ? Math.min(72, h * 0.28) : Math.min(72, h - pad * 2));
-    if (choice.kind !== 'skill') box = this.pixelBox(box);
+    // The key number sits in the top-right corner, between the corner studs.
+    this.overlayText(x + w / 2 - 11 * px, y - h / 2 + 3 * px, String(index + 1), descSize, COLOR.muted).setOrigin(1, 0);
+
+    const box = this.iconBox(tall ? Math.min(80, h * 0.3) : Math.min(80, h - pad * 2));
     if (tall) {
+      const label = this.typeLabel(x, cursorY, info, labelSize, 0.5);
+      cursorY += label + 8;
       this.choiceIcon(choice, info.edge, x, cursorY + box / 2, box);
       cursorY += box + 6;
     } else {
       this.choiceIcon(choice, info.edge, textLeft + box / 2, y, box);
       textLeft += box + pad;
+      const label = this.typeLabel(textLeft, cursorY, info, labelSize, 0);
+      cursorY += label + 4;
     }
-
-    // The key number sits between the card's corner studs.
-    this.overlayText(x + w / 2 - 11 * this.px, y - h / 2 + 3 * this.px, String(index + 1), descSize, COLOR.muted).setOrigin(1, 0);
 
     const textWidth = x + w / 2 - pad - textLeft;
     const align = tall ? 'center' : 'left';
     const anchorX = tall ? x : textLeft;
     const originX = tall ? 0.5 : 0;
     const name = this.overlayText(anchorX, cursorY, info.title, titleSize, COLOR.text, '600', align).setOrigin(originX, 0);
-    cursorY += name.height;
-    const tag = this.overlayText(anchorX, cursorY, info.tag, descSize, info.tagColor, '600', align).setOrigin(originX, 0);
-    cursorY += tag.height + 4;
-    const desc = this.overlayText(anchorX, cursorY, wrapText(info.desc, descSize, 'normal', textWidth), descSize, COLOR.muted, 'normal', align).setOrigin(
+    if (name.width > textWidth) name.setScale(Math.max(0.7, textWidth / name.width));
+    cursorY += name.displayHeight;
+    cursorY += this.levelRow(anchorX, cursorY, info, descSize, originX) + 4;
+
+    if (tall) {
+      const rule = this.track(this.scene.add.graphics()).setDepth(DEPTH.overlay + 2);
+      rule.fillStyle(info.edge, 0.35).fillRect(Math.round(x - w * 0.32), Math.round(cursorY), Math.round(w * 0.64), Math.max(1, Math.round(px / 2)));
+      cursorY += 6;
+    }
+    const desc = this.overlayText(anchorX, cursorY, wrapText(info.desc, descSize, 'normal', textWidth), descSize, info.descColor, 'normal', align).setOrigin(
       originX,
       0,
     );
@@ -766,34 +804,91 @@ export class RunHud {
     const made = this.overlay.slice(before) as unknown as Phaser.GameObjects.Components.Alpha[];
     for (const object of made) object.setAlpha(0);
     this.scene.tweens.add({ targets: made, alpha: 1, duration: 140 });
-    slot.bg.setScale(this.px * 1.06);
-    this.scene.tweens.add({ targets: slot.bg, scale: this.px, duration: 220, ease: 'Back.easeOut' });
-    const flash = this.track(this.scene.add.rectangle(x, y, w - 4 * this.px, h - 4 * this.px, 0xffffff, 0.55)).setDepth(DEPTH.overlay + 5);
+    slot.bg.setScale(px * 1.06);
+    this.scene.tweens.add({ targets: slot.bg, scale: px, duration: 220, ease: 'Back.easeOut' });
+    const flash = this.track(this.scene.add.rectangle(x, y, w - 4 * px, h - 4 * px, 0xffffff, 0.55)).setDepth(DEPTH.overlay + 5);
     this.scene.tweens.add({ targets: flash, alpha: 0, duration: 260, onComplete: () => flash.destroy() });
   }
 
-  /** Draws a choice's icon centered on (x, y) in a box-px square. */
-  private choiceIcon(choice: Choice, edge: number, x: number, y: number, box: number): void {
-    if (choice.kind === 'skill') {
-      this.track(this.scene.add.image(x, y, skillIconKey(choice.id))).setDisplaySize(box, box).setDepth(DEPTH.overlay + 2);
-      return;
-    }
-    // Pixel icons have no frame of their own: put them in the kit's icon frame, scaled by whole pixels.
-    void edge;
-    const left = Math.round(x - box / 2);
-    const top = Math.round(y - box / 2);
-    this.track(kitFrame(this.scene, 'ui_icon_frame', left + box / 2, top + box / 2, box, box, this.px)).setDepth(DEPTH.overlay + 2);
-    const key = choice.kind === 'passive' ? passiveIconKey(choice.id) : itemIconKey('potion');
-    const scale = Math.max(1, Math.floor((box - 6 * this.px) / PIXEL_ICON_SIZE));
-    const half = Math.floor(box / 2);
-    this.track(this.scene.add.image(left + half, top + half, key)).setScale(scale).setDepth(DEPTH.overlay + 3);
+  /** The small pill at the top of a card naming its kind (active skill, passive skill, item, max form). Returns its height. */
+  private typeLabel(x: number, top: number, info: ChoiceInfo, size: number, originX: number): number {
+    const text = this.overlayText(0, 0, info.label, size, info.labelColor, '600').setDepth(DEPTH.overlay + 3);
+    const padX = Math.round(size * 0.7);
+    const pillW = Math.round(text.width + padX * 2);
+    const pillH = Math.round(text.height + size * 0.3);
+    const left = Math.round(x - pillW * originX);
+    const g = this.track(this.scene.add.graphics()).setDepth(DEPTH.overlay + 2);
+    const radius = Math.round(pillH / 2);
+    g.fillStyle(0x0c0a12, 0.7).fillRoundedRect(left, Math.round(top), pillW, pillH, radius);
+    g.fillStyle(info.edge, 0.22).fillRoundedRect(left, Math.round(top), pillW, pillH, radius);
+    g.lineStyle(Math.max(1, Math.round(this.px / 2)), info.edge, 0.85).strokeRoundedRect(left, Math.round(top), pillW, pillH, radius);
+    text.setOrigin(0.5).setPosition(left + pillW / 2, Math.round(top + pillH / 2));
+    return pillH;
   }
 
-  /** The icon frame size that fits a pixel icon at a whole-number scale, close to `box`. */
-  private pixelBox(box: number): number {
-    const border = 6 * this.px + 2;
-    const scale = Math.max(1, Math.round((box - border) / PIXEL_ICON_SIZE));
-    return PIXEL_ICON_SIZE * scale + border;
+  /** The tag ("New!", "Lv 3", "Max form!") and a row of pips, one per level. Returns the row's height. */
+  private levelRow(anchorX: number, top: number, info: ChoiceInfo, size: number, originX: number): number {
+    if (!info.tag) return 0;
+    const tag = this.overlayText(0, top, info.tag, size, info.tagColor, '600').setOrigin(0, 0);
+    if (info.maxLevel <= 0) {
+      tag.setX(anchorX - tag.width * originX);
+      return tag.height;
+    }
+    const pip = Math.max(5, Math.round(size * 0.42));
+    const step = pip + Math.max(3, Math.round(pip * 0.55));
+    const pipsW = step * (info.maxLevel - 1) + pip;
+    const space = Math.round(size * 0.6);
+    const total = tag.width + space + pipsW;
+    const left = Math.round(anchorX - total * originX);
+    tag.setX(left);
+    const g = this.track(this.scene.add.graphics()).setDepth(DEPTH.overlay + 2);
+    const pipTop = Math.round(top + tag.height / 2 - pip / 2);
+    for (let k = 0; k < info.maxLevel; k++) {
+      const px0 = left + tag.width + space + k * step;
+      const owned = k < info.level - 1;
+      const fresh = k === info.level - 1;
+      g.fillStyle(0x0c0a12, 0.9).fillRect(px0 - 1, pipTop - 1, pip + 2, pip + 2);
+      g.fillStyle(fresh ? 0xffffff : owned ? info.edge : 0x3a3152, 1).fillRect(px0, pipTop, pip, pip);
+      if (fresh) g.lineStyle(1, info.edge, 1).strokeRect(px0 - 1.5, pipTop - 1.5, pip + 3, pip + 3);
+    }
+    return tag.height;
+  }
+
+  /**
+   * Draws a choice's icon centred on (x, y) in a `box`-px tile: a dark square with a border in the card kind's colour.
+   * Skill pictures fill the tile; pixel icons (passives, the potion) sit inside at a whole-number scale, so both look
+   * the same size (owner 2026-12-06: Haste looked smaller than the skill icons).
+   */
+  private choiceIcon(choice: Choice, edge: number, x: number, y: number, box: number): void {
+    const inset = this.iconInset();
+    const left = Math.round(x - box / 2);
+    const top = Math.round(y - box / 2);
+    const g = this.track(this.scene.add.graphics()).setDepth(DEPTH.overlay + 2);
+    g.fillStyle(0x0c0a12, 0.85).fillRect(left, top, box, box);
+    if (choice.kind === 'skill') {
+      const key = choice.level >= MAX_SKILL_LEVEL ? maxIconKey(this.scene, choice.id) : skillIconKey(choice.id);
+      this.track(this.scene.add.image(left + box / 2, top + box / 2, key)).setDisplaySize(box - inset * 2, box - inset * 2).setDepth(DEPTH.overlay + 3);
+    } else {
+      const key = choice.kind === 'passive' ? passiveIconKey(choice.id) : itemIconKey('potion');
+      const scale = Math.max(1, Math.floor((box - inset * 2 - 4) / PIXEL_ICON_SIZE));
+      this.track(this.scene.add.image(left + Math.floor(box / 2), top + Math.floor(box / 2), key)).setScale(scale).setDepth(DEPTH.overlay + 3);
+    }
+    const line = Math.max(2, Math.round(this.px * 0.75));
+    const border = this.track(this.scene.add.graphics()).setDepth(DEPTH.overlay + 4);
+    border.lineStyle(line, edge, 1).strokeRect(left + line / 2, top + line / 2, box - line, box - line);
+    border.fillStyle(0xffffff, 0.35).fillRect(left + line, top + line, box - line * 2, Math.max(1, Math.round(line / 2)));
+  }
+
+  /** The gap between an icon tile's edge and its picture. */
+  private iconInset(): number {
+    return Math.max(2, Math.round(this.px * 0.75));
+  }
+
+  /** The tile size near `target` that fits a pixel icon at a whole-number scale, used for every card so all icons match. */
+  private iconBox(target: number): number {
+    const frame = this.iconInset() * 2 + 4;
+    const scale = Math.max(1, Math.round((target - frame) / PIXEL_ICON_SIZE));
+    return PIXEL_ICON_SIZE * scale + frame;
   }
 
   private buildPause(world: World): void {
@@ -806,7 +901,7 @@ export class RunHud {
     const innerW = panelW - pad * 2;
     const p = world.player;
     const skills: BuildEntry[] = [p.basic, ...p.skills].map((s) => ({
-      icon: skillIconKey(s.id),
+      icon: s.level >= MAX_SKILL_LEVEL ? maxIconKey(this.scene, s.id) : skillIconKey(s.id),
       name: t(skillNameKey(s.id)),
       level: s.level,
       max: s.level >= MAX_SKILL_LEVEL,
@@ -1204,52 +1299,100 @@ interface BuildEntry {
 interface ChoiceInfo {
   /** The kit card frame for this kind of choice. */
   card: KitKey;
+  /** A max-form skill: the card frame is recoloured to the awakened pink. */
+  awake: boolean;
+  /** What kind of card it is, on the pill at the top (active skill, passive skill, item). */
+  label: string;
+  labelColor: string;
   title: string;
   tag: string;
   tagColor: string;
+  /** The level this card gives and the top level, for the pips (0 = no pips). */
+  level: number;
+  maxLevel: number;
   desc: string;
+  descColor: string;
   edge: number;
 }
 
 function describeChoice(choice: Choice): ChoiceInfo {
   switch (choice.kind) {
-    case 'skill':
+    case 'skill': {
+      const awake = choice.level >= MAX_SKILL_LEVEL;
       return {
-        card: choice.level >= MAX_SKILL_LEVEL ? 'ui_card_maxform' : 'ui_card_skill',
+        card: awake ? 'ui_card_maxform' : 'ui_card_skill',
+        awake,
+        label: t(awake ? 'choice.type.maxForm' : 'choice.type.active'),
+        labelColor: awake ? MAX_EDGE_CSS : '#ffe3a0',
         title: t(skillNameKey(choice.id)),
-        tag: choice.level === 1 ? t('choice.new') : t('choice.level', { n: choice.level }),
-        tagColor: choice.level === 1 ? COLOR.accent : '#8fe3a0',
-        desc: choice.level === 1 ? t(skillDescKey(choice.id)) : t('choice.skillUp'),
-        edge: 0xffd166,
+        tag: choice.level === 1 ? t('choice.new') : awake ? t('choice.maxTag', { n: choice.level }) : t('choice.level', { n: choice.level }),
+        tagColor: choice.level === 1 ? COLOR.accent : awake ? MAX_EDGE_CSS : '#8fe3a0',
+        level: choice.level,
+        maxLevel: MAX_SKILL_LEVEL,
+        desc: skillCardText(choice.id, choice.level),
+        descColor: awake ? '#f6d9ee' : COLOR.muted,
+        edge: awake ? MAX_EDGE : ACTIVE_EDGE,
       };
+    }
     case 'passive':
       return {
         card: 'ui_card_passive',
+        awake: false,
+        label: t('choice.type.passive'),
+        labelColor: '#cfeaff',
         title: t(passiveNameKey(choice.id)),
         tag: choice.level === 1 ? t('choice.new') : t('choice.level', { n: choice.level }),
         tagColor: choice.level === 1 ? COLOR.accent : '#8fe3a0',
+        level: choice.level,
+        maxLevel: PASSIVES[choice.id].maxLevel,
         desc: t(passiveDescKey(choice.id), { v: passiveValue(choice.id) }),
+        descColor: COLOR.muted,
         edge: PASSIVE_EDGE,
       };
     case 'potion':
       return {
         card: 'ui_card_heal',
+        awake: false,
+        label: t('choice.type.item'),
+        labelColor: '#c9f5d2',
         title: t('choice.potion.name'),
         tag: '',
         tagColor: COLOR.muted,
+        level: 0,
+        maxLevel: 0,
         desc: t('choice.potion.desc', { n: Math.round(POTION.heal * 100) }),
+        descColor: COLOR.muted,
         edge: HEAL_EDGE,
       };
   }
 }
 
-/** Edge colors of passive and potion cards (also used for their reel faces). */
+/**
+ * A skill card's description: what the skill does when it is new; what the next level adds (power as a share of ATK,
+ * one more shot or strike) for Lv 2–4, with a heads-up on the card before max form; the max form's new power at Lv 5.
+ */
+function skillCardText(id: SkillId, level: number): string {
+  if (level === 1) return t(skillDescKey(id));
+  if (level >= MAX_SKILL_LEVEL) return t(skillMaxKey(id));
+  const def = SKILLS[id];
+  const from = skillStats(def, level - 1);
+  const to = skillStats(def, level);
+  const parts: string[] = [];
+  if (def.power > 0) parts.push(t('choice.statPower', { a: Math.round(from.power * 100), b: Math.round(to.power * 100) }));
+  if (to.count > from.count) parts.push(t('choice.statCount', { a: from.count, b: to.count }));
+  if (parts.length === 0) parts.push(t('choice.skillUp'));
+  if (level === MAX_SKILL_LEVEL - 1) parts.push(t('choice.maxNext'));
+  return parts.join('\n');
+}
+
+/** Edge colours of the card kinds (also the icon tile borders and the passive / potion reel faces). */
+const ACTIVE_EDGE = 0xffd166;
 const PASSIVE_EDGE = 0x7cc7ff;
 const HEAL_EDGE = 0x5ad16a;
 
 /** When card `index` lands, in seconds after the cards appear. */
 function landTime(index: number): number {
-  return SPIN_LAND[Math.min(index, SPIN_LAND.length - 1)] + Math.max(0, index - (SPIN_LAND.length - 1)) * 0.2;
+  return SPIN_LAND[Math.min(index, SPIN_LAND.length - 1)] + Math.max(0, index - (SPIN_LAND.length - 1)) * SPIN_LAND_STEP;
 }
 
 function cssColor(color: number): string {

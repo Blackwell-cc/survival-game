@@ -8,16 +8,18 @@ import type { Enemy } from './types';
 import type { World } from './world';
 
 /**
- * Bosses. King Slime (map 1): hops after the hero for a few seconds, marks where the hero stands, crouches, jumps there and
- * slams down, splitting off small slimes and leaving a pool of sticky goo that slows. Below half HP he chases less and every
- * slam also throws goo high into the air that rains down round the hero, each landing spot marked (src/sim/slime.ts globs).
+ * Bosses. King Slime (map 1) has two moves and takes them in turn (owner 2026-12-06: every boss needs at least two): the
+ * jump – he marks where the hero stands, crouches, jumps there and slams down, splitting off small slimes and leaving a pool of
+ * sticky goo that slows; and the barrage – he stops, swells and spits a spray of goo globs high into the air that rain down
+ * round the hero, each landing spot marked (src/sim/slime.ts globs). Below half HP he chases less, the barrage throws more,
+ * and every slam also throws a little goo.
  * Mushroom Queen (map 2, src/sim/queen.ts): walks, then stops to cast one of three telegraphed attacks.
  * Bandit Chief (meadow stage 10, src/sim/chief.ts): stomps, then stops to slam his club or call his gang.
  * Wolf Alpha (mushroom stage 5, src/sim/alpha.ts): prowls, then crouches to charge down a marked lane or howls to call the pack.
  * Stage bosses (every other zone stage, src/sim/miniboss.ts): stomp, then stop to slam a marked circle or call their kin.
  * `state` is 'chase' while the boss walks by the normal rules; any other state means the boss moves itself.
  */
-export type BossState = 'chase' | 'windup' | 'jump' | 'cast';
+export type BossState = 'chase' | 'windup' | 'jump' | 'cast' | 'spit';
 
 export interface BossBrain {
   enemy: Enemy;
@@ -37,6 +39,8 @@ export interface BossBrain {
   alpha: AlphaState | null;
   /** Stage bosses only: their slam and call state (the renderer reads it to squash the sprite). Null for the others. */
   mini: MiniState | null;
+  /** King Slime: his next move (he takes the jump and the barrage in turn). */
+  kingNext: 'jump' | 'spit';
 }
 
 const CHASE_TIME = 3.8;
@@ -52,6 +56,8 @@ const MINION_HEADROOM = 40;
 const SLAM_GOO = { size: 0.6, slow: 0.3, life: 2.2 } as const;
 /** Goo rain below half HP: globs per slam, how far round the hero they land, splash, damage share of a slam, puddle. */
 const RAIN = { count: 4, spread: 150, splash: 28, damage: 0.35, puddle: { radius: 24, dps: 0, life: 2.4, slow: 0.35, kind: 'slime' } } as const;
+/** The barrage: how long he swells before spitting, globs (calm, furious), how far round the hero they land, damage share of a slam. */
+const BARRAGE = { windup: 0.7, rest: 0.5, count: [6, 9], spread: 170, splash: 32, damage: 0.5 } as const;
 
 export function createBossBrain(enemy: Enemy): BossBrain {
   const queen = enemy.def.id === 'mushroomQueen' ? createQueenState() : null;
@@ -59,7 +65,7 @@ export function createBossBrain(enemy: Enemy): BossBrain {
   const alpha = enemy.def.id === 'wolfAlpha' ? createAlphaState() : null;
   const mini = enemy.def.mini ? createMiniState(enemy.def.mini) : null;
   const timer = queen ? queenChaseTime(queen) : chief ? chiefChaseTime(chief) : alpha ? alphaChaseTime(alpha) : mini ? miniChaseTime(mini) : CHASE_TIME;
-  return { enemy, state: 'chase', timer, fromX: 0, fromY: 0, toX: 0, toY: 0, angry: false, queen, chief, alpha, mini };
+  return { enemy, state: 'chase', timer, fromX: 0, fromY: 0, toX: 0, toY: 0, angry: false, queen, chief, alpha, mini, kingNext: 'jump' };
 }
 
 export function updateBoss(world: World, brain: BossBrain): void {
@@ -85,12 +91,32 @@ export function updateBoss(world: World, brain: BossBrain): void {
 
   if (brain.state === 'chase') {
     if (brain.timer > 0) return;
+    if (brain.kingNext === 'spit') {
+      // The barrage: he stops and swells, then spits.
+      brain.kingNext = 'jump';
+      brain.state = 'spit';
+      brain.timer = BARRAGE.windup;
+      brain.fromX = 0;
+      return;
+    }
+    brain.kingNext = 'spit';
     brain.state = 'windup';
     brain.timer = WINDUP_TIME;
     brain.toX = world.player.x;
     brain.toY = world.player.y;
     const warning = WINDUP_TIME + JUMP_TIME;
     world.addEffect({ kind: 'telegraph', x: brain.toX, y: brain.toY, radius: SLAM_RADIUS, life: warning, maxLife: warning });
+  } else if (brain.state === 'spit') {
+    if (brain.timer > 0) return;
+    if (brain.fromX === 0) {
+      // fromX marks that the globs are out; he rests a moment before chasing again.
+      brain.fromX = 1;
+      barrage(world, boss);
+      brain.timer = BARRAGE.rest;
+      return;
+    }
+    brain.state = 'chase';
+    brain.timer = boss.hp < boss.maxHp / 2 ? CHASE_TIME_ANGRY : CHASE_TIME;
   } else if (brain.state === 'windup') {
     if (brain.timer > 0) return;
     brain.state = 'jump';
@@ -125,6 +151,22 @@ function slam(world: World, boss: Enemy): void {
   for (let i = 0; i < count; i++) {
     const angle = (i / MINIONS) * Math.PI * 2 + world.rng.range(0, 0.6);
     world.spawnEnemy('slimeGreen', boss.x + Math.cos(angle) * 70, boss.y + Math.sin(angle) * 70);
+  }
+}
+
+/** The barrage: a spray of goo globs lands round the hero, one right where the hero stands; more below half HP. */
+function barrage(world: World, boss: Enemy): void {
+  const p = world.player;
+  const count = BARRAGE.count[boss.hp < boss.maxHp / 2 ? 1 : 0];
+  world.emit({ type: 'impact', big: false });
+  for (let i = 0; i < count; i++) {
+    const angle = world.rng.range(0, Math.PI * 2);
+    const dist = i === 0 ? 0 : world.rng.range(40, BARRAGE.spread);
+    const spot = world.clearSpot(p.x + Math.cos(angle) * dist, p.y + Math.sin(angle) * dist);
+    launchGlob(world, {
+      x0: boss.x, y0: boss.y, tx: spot.x, ty: spot.y, z0: 60, damage: SLAM_DAMAGE * BARRAGE.damage, splash: BARRAGE.splash,
+      puddle: RAIN.puddle, tint: 'green', time: 0.9 + i * 0.1, height: 190,
+    });
   }
 }
 

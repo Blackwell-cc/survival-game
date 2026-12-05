@@ -42,14 +42,24 @@ export const SLOT_BORDER = 4;
 
 /**
  * A kit frame centred on (x, y) and `w` × `h` screen pixels, drawn at `px` screen pixels per art pixel
- * so its borders stay crisp. Pieces that only stretch sideways keep their own height (× px).
+ * so its borders stay crisp. Pieces that only stretch sideways keep their own height (× px). `texture` draws another
+ * texture with the same slices (a recoloured copy, src/render/maxForm.ts).
  */
-export function kitFrame(scene: Phaser.Scene, key: KitKey, x: number, y: number, w: number, h: number, px: number): Phaser.GameObjects.NineSlice {
+export function kitFrame(
+  scene: Phaser.Scene,
+  key: KitKey,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  px: number,
+  texture: string = key,
+): Phaser.GameObjects.NineSlice {
   const [l, r, t, b] = UI_KIT[key];
   const artW = Math.max(l + r + 1, Math.round(w / px));
   const fixed = t === 0 && b === 0;
   const frameH = fixed ? (KIT_HEIGHT as Record<string, number>)[key] ?? 16 : Math.max(t + b + 1, Math.round(h / px));
-  const frame = scene.add.nineslice(Math.round(x), Math.round(y), key, undefined, artW, frameH, l, r, fixed ? 0 : t, fixed ? 0 : b);
+  const frame = scene.add.nineslice(Math.round(x), Math.round(y), texture, undefined, artW, frameH, l, r, fixed ? 0 : t, fixed ? 0 : b);
   return frame.setScale(px);
 }
 

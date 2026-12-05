@@ -8,7 +8,7 @@
  * The horde's size is set by hand (HORDE in src/data/zones.ts); three knobs are searched, each against its own goal:
  *   might m (0.04 .. 3): how hard each monster is (touch damage times m, HP times the square root of m). Goal: the share of runs that
  *     reach the boss.
- *   bossHpMul b (0.1 .. 12): the boss's HP. Goal: the share of runs that reached the boss and then won.
+ *   bossHpMul b (0.1 .. 12): the boss's HP, as a multiplier on top of BOSS_HP in src/data/zones.ts. Goal: the share of runs that reached the boss and then won.
  *   raidEvery e (1 .. 8): on a bandit raid stage, how far apart the raid's groups come (the crates they carry off decide a raid stage
  *     however weak the horde is), searched first.
  *   objectiveHp h (1 .. 2.5): on an escort or defend stage, when even a gentle horde cannot be survived with the wagon's or farm's own

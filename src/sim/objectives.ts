@@ -1,3 +1,4 @@
+import { ELITE } from '../data/monsters';
 import type { ObjectiveDef } from '../data/stages';
 import { DT } from './constants';
 import type { Steer } from './behaviour';
@@ -35,7 +36,9 @@ const FLEE_DEFAULT = 1000;
  * - wagonShare / farmShare: the share of normal monsters that go for the wagon / the farm (the rest chase the hero).
  * - strikeEvery: seconds between one raider's blows once it stands at the target.
  * - strike / farmStrike: a blow's damage on the wagon / the farm as a share of the monster's touch damage (the farm is
- *   hit by every monster, not 60% of them, and is sturdier per blow).
+ *   hit by every monster, not 60% of them, and is sturdier per blow). The touch damage here leaves out the horde's `might`
+ *   (blowDamage). Round 8 (owner 2026-12-06): the first escort wagon barely took damage, so a slime's blow now costs it about
+ *   0.05% and the balance bot ends meadow-3 with about 65% left; the farm in meadow-4 ends about 35% (it was about 45%).
  * - reachExtra: how far past the target's edge a monster can still hit it.
  */
 export const TUNE = {
@@ -46,8 +49,8 @@ export const TUNE = {
   wagonShare: 0.6,
   farmShare: 1,
   strikeEvery: 1,
-  strike: 0.2,
-  farmStrike: 0.08,
+  strike: 0.17,
+  farmStrike: 0.04,
   reachExtra: 12,
 };
 
@@ -301,6 +304,16 @@ export class Objective {
     }
   }
 
+  /**
+   * One raider's blow before the strike share: the monster's own touch damage, the elite bonus and the stage's
+   * `objectiveDmgMul`, but not the horde's `might` (that only scales how hard the horde hits the hero).
+   */
+  private blowDamage(world: World, e: Enemy): number {
+    const stage = world.stage;
+    const mul = stage.objectiveDmgMul ?? stage.monsterDmgMul ?? 1;
+    return e.def.damage * mul * (stage.dmgMulBy?.[e.def.id] ?? 1) * (e.elite ? ELITE.damage : 1);
+  }
+
   /** Raiders standing at the target hit it, each on its own timer (the first blow comes a moment after it arrives). */
   private blows(world: World, t: ObjectiveTarget): void {
     const share = this.def.kind === 'defend' ? TUNE.farmStrike : TUNE.strike;
@@ -313,7 +326,7 @@ export class Objective {
       }
       if (world.time < due) return;
       this.nextBlow.set(e.id, world.time + TUNE.strikeEvery);
-      t.hp -= e.damage * share;
+      t.hp -= this.blowDamage(world, e) * share;
       t.hit = 0.18;
       this.strikes.push({ x: e.x, y: e.y, seq: ++this.strikeCount });
       if (this.strikes.length > STRIKES_KEPT) this.strikes.shift();

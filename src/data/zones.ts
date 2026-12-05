@@ -1,5 +1,5 @@
 import type { DropTable } from './drops';
-import type { MonsterId } from './monsters';
+import { MONSTERS, type MonsterId } from './monsters';
 import { BREATHER_RATE, MUSHROOM_FOREST, SLIME_FIELD, type ObjectiveDef, type StageDef, type StageEvent, type StageSwarm, type StageTheme } from './stages';
 
 /**
@@ -74,7 +74,7 @@ export interface ZoneDef {
 // Stage specs
 
 /**
- * A Red Zone: a short, warned surge (the banner says "Red Zone in 6 s", the screen edge glows red while it lasts, src/render/redZone.ts).
+ * A Red Zone: a short, warned surge (the banner says "Red Zone in 6 s", the screen edge flashes red once when it starts, src/render/redZoneFx.ts).
  * It opens with a ring of monsters and maybe an elite pack, spawns `mul` times faster for `len` seconds, then the field is thin for a breather.
  */
 interface RedSpec {
@@ -100,6 +100,8 @@ interface StageSpec {
   mix: readonly (readonly [number, Partial<Record<MonsterId, number>>])[];
   /** Plain rings between the Red Zones: [fraction of the duration, monster, count]. */
   rings?: readonly (readonly [number, MonsterId, number])[];
+  /** The opening wave: [monster, count] in a loose ring inside the screen a second after the start (C18), so a new player hits something straight away. The count is used as it is. */
+  opening?: readonly [MonsterId, number];
   /** Lone elites between the Red Zones: [fraction of the duration, monster]. */
   elites?: readonly (readonly [number, MonsterId])[];
   /** The Red Zones: two or three a stage. */
@@ -124,6 +126,26 @@ const RAMP: readonly (readonly [number, number])[] = [
   [0.8, 0.9],
   [1, 1],
 ];
+/** The first two stages start thinner and build up more slowly, so a new player has time to learn to move and pick cards. */
+const TUTORIAL_RAMP: readonly (readonly [number, number])[] = [
+  [0, 0.08],
+  [0.15, 0.22],
+  [0.45, 0.55],
+  [0.8, 0.85],
+  [1, 1],
+];
+
+/**
+ * The first stages teach the game (owner's playtest 2026-12-05: "the slimes hop in too fast, too few EXP gems, three minutes is too
+ * short; let a new player learn first, then make later stages harder"). Monsters move slower, the field starts thin and builds slowly,
+ * and more kills leave a gem. From stage 5 on a zone uses its own numbers.
+ */
+const EARLY: Record<string, { speed: number; gem: number; ramp?: readonly (readonly [number, number])[] }> = {
+  'meadow-1': { speed: 0.82, gem: 0.75, ramp: TUTORIAL_RAMP },
+  'meadow-2': { speed: 0.88, gem: 0.65, ramp: TUTORIAL_RAMP },
+  'meadow-3': { speed: 0.92, gem: 0.6 },
+  'meadow-4': { speed: 0.96, gem: 0.5 },
+};
 
 /**
  * How big the hordes are (the owner's playtest after stages 5 and 10: "far too few monsters"). Per stage of a zone: the peak
@@ -132,13 +154,16 @@ const RAMP: readonly (readonly [number, number])[] = [
  * draws them. How hard the horde hits is `might` of the stage's tuning below.
  */
 const HORDE: Record<'meadow' | 'mushroom', { peak: readonly number[]; cap: readonly number[] }> = {
-  meadow: { peak: [9, 10, 11, 12, 14, 15, 16, 17, 18, 20], cap: [180, 200, 220, 240, 280, 300, 320, 340, 360, 400] },
+  meadow: { peak: [7, 9, 10, 12, 14, 15, 16, 17, 18, 20], cap: [140, 180, 220, 240, 280, 300, 320, 340, 360, 400] },
   mushroom: { peak: [18, 19, 20, 21, 23, 24, 25, 26, 28, 30], cap: [420, 440, 460, 480, 500, 520, 540, 560, 580, 600] },
 };
 /** Spawn rate of a theme relative to the peak: the wagon, the farm and the camp are attacked by their own raiders on top of this. */
 const THEME_RATE: Record<StageTheme, number> = { survive: 1, boss: 1, bigBoss: 1, wolves: 1, escort: 0.6, defend: 0.6, raid: 0.65 };
 /** The plain rings and Red Zone rings are this many times the spec's count (the specs were written for thin fields). */
 const RING_MUL = 2.5;
+/** The opening wave (StageSpec.opening): a second after the start, about half the spawn distance away, so it is on screen and reaches the hero in a few seconds. */
+const OPENING_AT = 1;
+const OPENING_NEAR = 0.5;
 
 /**
  * The numbers found with the balance bot (tools/tune-zones.ts, results in docs/03-stages-monsters.md), so the bot wins about as
@@ -147,9 +172,11 @@ const RING_MUL = 2.5;
  *   might     how hard each monster is: its touch damage times this, its HP times the square root of it. The horde is set by HORDE above
  *             and this is what the tuner changes, so a late stage is a crowd of monsters that each hit a little, not a thin field of brutes.
  *   toughness how much of the per-stage growth in monster HP and touch damage (STEP) the stage keeps; 1 = all of it, >1 = more.
- *   bossHpMul the stage boss's HP multiplied.
+ *   bossHpMul an extra multiplier on the stage boss's HP (BOSS_HP below); left out = 1.
  *   raidEvery  a bandit raid: its groups come this many times further apart (the crates are what a raid stage is about, not the horde).
  *   objectiveHp the wagon's or farm's HP multiplied (a long drive or a long defence needs a sturdier one than the spec's first guess).
+ *             Round 8 (2026-12-06): a blow on the wagon or farm no longer follows `might` (src/sim/objectives.ts blowDamage), so the
+ *             later stages' values were raised or lowered by strike / (might x old strike) to keep them about as hard as before.
  */
 export interface StageTuning {
   scale: number;
@@ -159,27 +186,40 @@ export interface StageTuning {
   objectiveHp?: number;
   raidEvery?: number;
 }
+/**
+ * Each stage boss's HP (owner 2026-12-06: "bosses die far too easily"). Set from how fast the balance bot hurts the boss at
+ * that stage (scratch tool boss-dps, a smooth curve over the zone's ten stages) times a target fight length: meadow 1–2
+ * about 35–40 s (the tutorial), later stage bosses 45–75 s, zone bosses 80–110 s, never lower than before. King Slime and the
+ * Bandit Chief kept their old HP, which was already above that. Kept apart from `might`, so tuning the horde doesn't move it.
+ */
+export const BOSS_HP: Record<string, number> = {
+  'meadow-1': 650, 'meadow-2': 810, 'meadow-3': 1000, 'meadow-4': 1220, 'meadow-5': 4730,
+  'meadow-6': 1610, 'meadow-7': 1770, 'meadow-8': 2110, 'meadow-9': 2320, 'meadow-10': 33450,
+  'mushroom-1': 5390, 'mushroom-2': 5700, 'mushroom-3': 6530, 'mushroom-4': 8140, 'mushroom-5': 10110,
+  'mushroom-6': 8320, 'mushroom-7': 8790, 'mushroom-8': 9970, 'mushroom-9': 10540, 'mushroom-10': 16350,
+};
+
 export const ZONE_TUNING: Record<string, StageTuning> = {
-  'meadow-1': { scale: 1, might: 1.43, bossHpMul: 1.77 },
-  'meadow-2': { scale: 1, might: 0.47, bossHpMul: 1.32 },
-  'meadow-3': { scale: 1, might: 0.07, bossHpMul: 0.28, objectiveHp: 3.00 },
-  'meadow-4': { scale: 1, might: 0.38, bossHpMul: 0.80 },
-  'meadow-5': { scale: 1, might: 0.215, bossHpMul: 2.39 },
-  'meadow-6': { scale: 1, might: 0.37, bossHpMul: 0.49 },
-  'meadow-7': { scale: 1, might: 0.13, bossHpMul: 0.16, raidEvery: 2.18 },
-  'meadow-8': { scale: 1, might: 0.26, bossHpMul: 0.66, objectiveHp: 3.00 },
-  'meadow-9': { scale: 1, might: 0.22, bossHpMul: 0.17 },
-  'meadow-10': { scale: 1, might: 0.29, bossHpMul: 9.79 },
-  'mushroom-1': { scale: 1, might: 1.15, bossHpMul: 0.04 },
-  'mushroom-2': { scale: 1, might: 1.05, bossHpMul: 1.34 },
-  'mushroom-3': { scale: 1, might: 0.82, bossHpMul: 2.97, objectiveHp: 1.50 },
-  'mushroom-4': { scale: 1, might: 1.42, bossHpMul: 3.69, objectiveHp: 1.50 },
-  'mushroom-5': { scale: 1, might: 0.78, bossHpMul: 1.20 },
-  'mushroom-6': { scale: 1, might: 0.68, bossHpMul: 0.52 },
-  'mushroom-7': { scale: 1, might: 0.35, bossHpMul: 1.02, raidEvery: 2.48 },
-  'mushroom-8': { scale: 1, might: 0.59, bossHpMul: 2.06, objectiveHp: 3.00 },
-  'mushroom-9': { scale: 1, might: 0.56, bossHpMul: 0.17 },
-  'mushroom-10': { scale: 1, might: 0.52, bossHpMul: 0.60 },
+  'meadow-1': { scale: 1, might: 1.43 },
+  'meadow-2': { scale: 1, might: 0.47 },
+  'meadow-3': { scale: 1, might: 0.07, objectiveHp: 3.00 },
+  'meadow-4': { scale: 1, might: 0.38 },
+  'meadow-5': { scale: 1, might: 0.215 },
+  'meadow-6': { scale: 1, might: 0.37 },
+  'meadow-7': { scale: 1, might: 0.13, raidEvery: 2.18 },
+  'meadow-8': { scale: 1, might: 0.26, objectiveHp: 9.00 },
+  'meadow-9': { scale: 1, might: 0.22 },
+  'meadow-10': { scale: 1, might: 0.29 },
+  'mushroom-1': { scale: 1, might: 1.15 },
+  'mushroom-2': { scale: 1, might: 1.05 },
+  'mushroom-3': { scale: 1, might: 0.82, objectiveHp: 1.50 },
+  'mushroom-4': { scale: 1, might: 1.42, objectiveHp: 1.00 },
+  'mushroom-5': { scale: 1, might: 0.78 },
+  'mushroom-6': { scale: 1, might: 0.68 },
+  'mushroom-7': { scale: 1, might: 0.35, raidEvery: 2.48 },
+  'mushroom-8': { scale: 1, might: 0.59, objectiveHp: 4.00 },
+  'mushroom-9': { scale: 1, might: 0.56 },
+  'mushroom-10': { scale: 1, might: 0.52 },
 };
 
 /** How much harder than stage 1 of its zone each stage is: monster HP, touch damage and spawn rate, per stage step. */
@@ -215,11 +255,13 @@ function buildStage(template: StageDef, zone: ZoneId, index: number, spec: Stage
   const might = tuning.might ?? 1;
   const horde = HORDE[zone as 'meadow' | 'mushroom'];
   const peak = horde.peak[index - 1] * (spec.rate ?? THEME_RATE[spec.theme]) * scale;
-  const spawnRate: [number, number][] = RAMP.map(([f, r]) => [Math.round(d * f), r * peak]);
+  const early = EARLY[`${zone}-${index}`];
+  const spawnRate: [number, number][] = (early?.ramp ?? RAMP).map(([f, r]) => [Math.round(d * f), r * peak]);
   const mix = spec.mix.map(([from, weights]) => ({ from: Math.round(d * from), weights }));
   const growth = 1 + 0.04 * step;
   const ring = (at: number, monster: MonsterId, count: number): StageEvent => ({ at, kind: 'ring', monster, count: Math.max(3, Math.round(count * RING_MUL * growth * scale)) });
   const events: StageEvent[] = [
+    ...(spec.opening ? [{ at: OPENING_AT, kind: 'ring' as const, monster: spec.opening[0], count: spec.opening[1], near: OPENING_NEAR }] : []),
     ...(spec.rings ?? []).map(([f, monster, count]) => ring(Math.round(d * f), monster, count)),
     ...(spec.elites ?? []).map(([f, monster]): StageEvent => ({ at: Math.round(d * f), kind: 'elite', monster })),
   ];
@@ -234,6 +276,10 @@ function buildStage(template: StageDef, zone: ZoneId, index: number, spec: Stage
   events.sort((a, b) => a.at - b.at);
   swarms.sort((a, b) => a.from - b.from);
   const id = `${zone}-${index}`;
+  const monsterHpMul = (1 + STEP.hp * step * tough) * Math.sqrt(might);
+  // The boss's HP is BOSS_HP; StageDef keeps it as a multiplier on top of the stage's monster HP (src/sim/world.ts spawnEnemy).
+  const bossHp = BOSS_HP[id];
+  const bossHpMul = (bossHp ? bossHp / (MONSTERS[spec.stageBoss].hp * monsterHpMul) : 1) * (tuning.bossHpMul ?? 1);
   return {
     ...template,
     zoneStage: id,
@@ -253,12 +299,15 @@ function buildStage(template: StageDef, zone: ZoneId, index: number, spec: Stage
     events,
     swarms,
     maxMonsters: horde.cap[index - 1],
-    monsterHpMul: (1 + STEP.hp * step * tough) * Math.sqrt(might),
+    monsterSpeedMul: early?.speed,
+    gemChance: early?.gem,
+    monsterHpMul,
     monsterDmgMul: (1 + STEP.damage * step * tough) * might,
     bossDmgMul: 1 + STEP.damage * step * tough,
+    objectiveDmgMul: 1 + STEP.damage * step * tough,
     hpMulBy: spec.hpMulBy,
     dmgMulBy: spec.dmgMulBy,
-    bossHpMul: tuning.bossHpMul,
+    bossHpMul,
     bossScale: spec.bossScale,
   };
 }
@@ -420,24 +469,27 @@ const ROAD_NORTH: Road = longRoad([
 ], 1, 0.2);
 
 const MEADOW_SPECS: readonly StageSpec[] = [
-  // 1 Slime Meadow: the friendly first stage, about four minutes with the boss.
+  // 1 Slime Meadow: the friendly first stage that teaches the game: the boss at 4:30, about five minutes with the fight.
+  // Two gentle Red Zones, then a breather before the boss.
   {
-    theme: 'survive', icon: 'slime', node: [44, 168], duration: 200, stageBoss: 'bigSlime',
+    theme: 'survive', icon: 'slime', node: [44, 168], duration: 270, stageBoss: 'bigSlime',
     mix: [[0, { slimeGreen: 1 }]],
+    opening: ['slimeGreen', 10],
     elites: [[0.55, 'slimeGreen']],
     reds: [
-      { at: 0.4, len: 30, mul: 2, ring: ['slimeGreen', 12] },
-      { at: 0.75, len: 36, mul: 2.2, ring: ['slimeGreen', 16], elites: ['slimeGreen', 1] },
+      { at: 0.38, len: 28, mul: 1.7, ring: ['slimeGreen', 10] },
+      { at: 0.72, len: 34, mul: 2, ring: ['slimeGreen', 14], elites: ['slimeGreen', 1] },
     ],
   },
-  // 2 Flower Field: poison slimes join.
+  // 2 Flower Field: poison slimes join. The boss at 5:00.
   {
-    theme: 'survive', icon: 'slime', node: [88, 146], duration: 250, stageBoss: 'toxicSlime',
+    theme: 'survive', icon: 'slime', node: [88, 146], duration: 300, stageBoss: 'toxicSlime',
     mix: [[0, { slimeGreen: 1 }], [0.3, { slimeGreen: 3, slimePoison: 1 }]],
+    opening: ['slimeGreen', 10],
     elites: [[0.5, 'slimePoison']],
     reds: [
-      { at: 0.35, len: 32, mul: 2, ring: ['slimeGreen', 14] },
-      { at: 0.7, len: 38, mul: 2.2, ring: ['slimePoison', 16], elites: ['slimePoison', 1] },
+      { at: 0.35, len: 32, mul: 1.9, ring: ['slimeGreen', 12] },
+      { at: 0.7, len: 36, mul: 2.1, ring: ['slimePoison', 14], elites: ['slimePoison', 1] },
     ],
   },
   // 3 Wagon Road: escort. The Road Warden meets the wagon at the end of the road. Sticky slimes join a third of the way in.

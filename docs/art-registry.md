@@ -60,7 +60,7 @@
 | N53 เอฟเฟกต์ Mage ส่วนที่เหลือ N53 — 27/27 ไฟล์ | 27 | 2 | 27 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n53-bolt.png) · [GIF](art-previews/n53-bolt.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | MAP-TEX ของตกแต่งแมพใหม่ — มอส ใบไม้ และซากหิน 4 PNG | 4 | 2 | 4 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-tex-additions-backgrounds.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | MAP-POI ประตูผ่านโซนและหลักนำทาง — 5 PNG (น้ำพุ/บอร์ด3ไฟล์แทนใน N50) | 5 | 2 | 5 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-poi-gate-native-atlas.png) · [GIF](art-previews/map-poi-gate-staged-compact.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| HERO5 ตัวละครหลักทั้งห้า HERO5 แผ่นท่า 30 แผ่น (ช่อง 192 · Warrior/Mage ใช้ในเกมแล้ว · อีกสามคลาสรอเปิดเล่น) | 30 | 1 | 12 โค้ดโหลด/อ้างอิงแล้ว / 18 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/hero5-party-animations.png) · [GIF](art-previews/hero5-party-animations.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| HERO5 ตัวละครหลักทั้งห้า HERO5 แผ่นท่า 30 แผ่น (ช่อง 192 · ท่าเดิน/ยืนชุด 2 เจ้าของผ่าน 2026-12-06 · Warrior/Mage ใช้ในเกมแล้ว · อีกสามคลาสรอเปิดเล่น) | 30 | 1 | 12 โค้ดโหลด/อ้างอิงแล้ว / 18 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/hero5-party-animations.png) · [GIF](art-previews/hero5-party-animations.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | HERO5S ภาพโชว์ตัวละครหลักทั้งห้า HERO5 (192 วาด x5 · ใช้ในหน้าสร้างตัวละครแล้ว) | 5 | 1 | 5 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/hero5-party-animations.png) · [GIF](art-previews/hero5-party-animations.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
@@ -1135,38 +1135,38 @@
 | [fx_env_wave_gate_open_12f.png](../art/incoming/fx_env_wave_gate_open_12f.png) | 3072×256 | `6e9ae37c679a` | พร้อมให้ Claude นำเข้า |
 | [fx_env_waystone_8f.png](../art/incoming/fx_env_waystone_8f.png) | 1024×128 | `63707d6dc18c` | พร้อมให้ Claude นำเข้า |
 
-### HERO5 — ตัวละครหลักทั้งห้า HERO5 แผ่นท่า 30 แผ่น (ช่อง 192 · Warrior/Mage ใช้ในเกมแล้ว · อีกสามคลาสรอเปิดเล่น)
+### HERO5 — ตัวละครหลักทั้งห้า HERO5 แผ่นท่า 30 แผ่น (ช่อง 192 · ท่าเดิน/ยืนชุด 2 เจ้าของผ่าน 2026-12-06 · Warrior/Mage ใช้ในเกมแล้ว · อีกสามคลาสรอเปิดเล่น)
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/hero5-integration.md)
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [hero_warrior_default_idle_4f.png](../art/incoming/hero_warrior_default_idle_4f.png) | 768×192 | `519ec701b46b` | โค้ดโหลด/อ้างอิงแล้ว |
-| [hero_warrior_default_run_8f.png](../art/incoming/hero_warrior_default_run_8f.png) | 1536×192 | `102af4759c26` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hero_warrior_default_idle_2f.png](../art/incoming/hero_warrior_default_idle_2f.png) | 384×192 | `28e67d8ecd74` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hero_warrior_default_run_4f.png](../art/incoming/hero_warrior_default_run_4f.png) | 768×192 | `3627d9a25b84` | โค้ดโหลด/อ้างอิงแล้ว |
 | [hero_warrior_default_attack_6f.png](../art/incoming/hero_warrior_default_attack_6f.png) | 1152×192 | `5a928071dc36` | โค้ดโหลด/อ้างอิงแล้ว |
 | [hero_warrior_default_cast_6f.png](../art/incoming/hero_warrior_default_cast_6f.png) | 1152×192 | `ad738aba7f0f` | โค้ดโหลด/อ้างอิงแล้ว |
 | [hero_warrior_default_hurt_2f.png](../art/incoming/hero_warrior_default_hurt_2f.png) | 384×192 | `c09aa5f15a3e` | โค้ดโหลด/อ้างอิงแล้ว |
 | [hero_warrior_default_death_6f.png](../art/incoming/hero_warrior_default_death_6f.png) | 1152×192 | `c3263ed9c7fd` | โค้ดโหลด/อ้างอิงแล้ว |
-| [hero_mage_default_idle_4f.png](../art/incoming/hero_mage_default_idle_4f.png) | 768×192 | `c468927602a9` | โค้ดโหลด/อ้างอิงแล้ว |
-| [hero_mage_default_run_8f.png](../art/incoming/hero_mage_default_run_8f.png) | 1536×192 | `5564d5c79e09` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hero_mage_default_idle_2f.png](../art/incoming/hero_mage_default_idle_2f.png) | 384×192 | `0ff7862cac75` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hero_mage_default_run_4f.png](../art/incoming/hero_mage_default_run_4f.png) | 768×192 | `81445d51d1c0` | โค้ดโหลด/อ้างอิงแล้ว |
 | [hero_mage_default_attack_6f.png](../art/incoming/hero_mage_default_attack_6f.png) | 1152×192 | `acf34ba10638` | โค้ดโหลด/อ้างอิงแล้ว |
 | [hero_mage_default_cast_6f.png](../art/incoming/hero_mage_default_cast_6f.png) | 1152×192 | `217ad8629a69` | โค้ดโหลด/อ้างอิงแล้ว |
 | [hero_mage_default_hurt_2f.png](../art/incoming/hero_mage_default_hurt_2f.png) | 384×192 | `fc324ddb3286` | โค้ดโหลด/อ้างอิงแล้ว |
 | [hero_mage_default_death_6f.png](../art/incoming/hero_mage_default_death_6f.png) | 1152×192 | `75086a39184f` | โค้ดโหลด/อ้างอิงแล้ว |
-| [hero_archer_default_idle_4f.png](../art/incoming/hero_archer_default_idle_4f.png) | 768×192 | `e720a19a7acc` | พร้อมให้ Claude นำเข้า |
-| [hero_archer_default_run_8f.png](../art/incoming/hero_archer_default_run_8f.png) | 1536×192 | `1f47683b592d` | พร้อมให้ Claude นำเข้า |
+| [hero_archer_default_idle_2f.png](../art/incoming/hero_archer_default_idle_2f.png) | 384×192 | `6c602e02b5f3` | พร้อมให้ Claude นำเข้า |
+| [hero_archer_default_run_4f.png](../art/incoming/hero_archer_default_run_4f.png) | 768×192 | `679b28fc3332` | พร้อมให้ Claude นำเข้า |
 | [hero_archer_default_attack_6f.png](../art/incoming/hero_archer_default_attack_6f.png) | 1152×192 | `c83f3e321e15` | พร้อมให้ Claude นำเข้า |
 | [hero_archer_default_cast_6f.png](../art/incoming/hero_archer_default_cast_6f.png) | 1152×192 | `2a28e2a205be` | พร้อมให้ Claude นำเข้า |
 | [hero_archer_default_hurt_2f.png](../art/incoming/hero_archer_default_hurt_2f.png) | 384×192 | `4e5545bf7412` | พร้อมให้ Claude นำเข้า |
 | [hero_archer_default_death_6f.png](../art/incoming/hero_archer_default_death_6f.png) | 1152×192 | `c7015d3d55e7` | พร้อมให้ Claude นำเข้า |
-| [hero_assassin_default_idle_4f.png](../art/incoming/hero_assassin_default_idle_4f.png) | 768×192 | `8e71f6cf04c5` | พร้อมให้ Claude นำเข้า |
-| [hero_assassin_default_run_8f.png](../art/incoming/hero_assassin_default_run_8f.png) | 1536×192 | `af3b57e3c5e5` | พร้อมให้ Claude นำเข้า |
+| [hero_assassin_default_idle_2f.png](../art/incoming/hero_assassin_default_idle_2f.png) | 384×192 | `30e82891b9ed` | พร้อมให้ Claude นำเข้า |
+| [hero_assassin_default_run_4f.png](../art/incoming/hero_assassin_default_run_4f.png) | 768×192 | `2ac59e44e6f8` | พร้อมให้ Claude นำเข้า |
 | [hero_assassin_default_attack_6f.png](../art/incoming/hero_assassin_default_attack_6f.png) | 1152×192 | `2eac7dcd1b03` | พร้อมให้ Claude นำเข้า |
 | [hero_assassin_default_cast_6f.png](../art/incoming/hero_assassin_default_cast_6f.png) | 1152×192 | `98e5ccbdd5cf` | พร้อมให้ Claude นำเข้า |
 | [hero_assassin_default_hurt_2f.png](../art/incoming/hero_assassin_default_hurt_2f.png) | 384×192 | `4785acd69554` | พร้อมให้ Claude นำเข้า |
 | [hero_assassin_default_death_6f.png](../art/incoming/hero_assassin_default_death_6f.png) | 1152×192 | `47ed3ecfd44a` | พร้อมให้ Claude นำเข้า |
-| [hero_cleric_default_idle_4f.png](../art/incoming/hero_cleric_default_idle_4f.png) | 768×192 | `c8f3b8c41565` | พร้อมให้ Claude นำเข้า |
-| [hero_cleric_default_run_8f.png](../art/incoming/hero_cleric_default_run_8f.png) | 1536×192 | `6370c13cdde3` | พร้อมให้ Claude นำเข้า |
+| [hero_cleric_default_idle_2f.png](../art/incoming/hero_cleric_default_idle_2f.png) | 384×192 | `e6f69533ab8f` | พร้อมให้ Claude นำเข้า |
+| [hero_cleric_default_run_4f.png](../art/incoming/hero_cleric_default_run_4f.png) | 768×192 | `16ce3edd0e4d` | พร้อมให้ Claude นำเข้า |
 | [hero_cleric_default_attack_6f.png](../art/incoming/hero_cleric_default_attack_6f.png) | 1152×192 | `f1e22a0deea3` | พร้อมให้ Claude นำเข้า |
 | [hero_cleric_default_cast_6f.png](../art/incoming/hero_cleric_default_cast_6f.png) | 1152×192 | `2b5565b77521` | พร้อมให้ Claude นำเข้า |
 | [hero_cleric_default_hurt_2f.png](../art/incoming/hero_cleric_default_hurt_2f.png) | 384×192 | `f579bf2cc25c` | พร้อมให้ Claude นำเข้า |

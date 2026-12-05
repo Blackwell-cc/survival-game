@@ -26,6 +26,11 @@ export const POTION = {
 
 /** Bread from crates restores this share of max HP. */
 export const BREAD_HEAL = 0.1;
+/**
+ * The rare healing leaf a monster drops restores this share of max HP (owner 2026-12-06: the ground tag shows the
+ * share, so it is a share now instead of a flat 30 HP, which also kept it useful for high-HP heroes).
+ */
+export const LEAF_HEAL = 0.2;
 
 export type ChestKind = 'wood' | 'gold';
 

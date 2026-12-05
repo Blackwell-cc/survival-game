@@ -8,6 +8,7 @@ import { UI_KIT_KEYS, kitUrl } from '../render/uikit';
 import { FOREST_PROPS, FOREST_SHEETS } from '../render/forestAssets';
 import { loadZoneArt } from '../render/zoneArt';
 import { loadSlimeArt } from '../render/slimeArt';
+import { loadMageFx } from '../render/mageFxArt';
 import { MONSTER_SHEETS, PIXEL_ICONS, SHEETS, SKILL_ICON_IDS, SPRITES, skillIconKey, skillIconUrl, type SheetKey } from '../render/assets';
 
 const FONT_TIMEOUT_MS = 2500;
@@ -42,6 +43,8 @@ export class BootScene extends Phaser.Scene {
     loadZoneArt(this, present);
     // The slime family's painted animation and effect sheets (src/render/slimeArt.ts): only the files Codex has delivered.
     loadSlimeArt(this, present);
+    // The mage's painted skill effects (src/render/mageFxArt.ts): only the files Codex has delivered.
+    loadMageFx(this, present);
     for (const file of gearIconFiles()) this.load.image(file, `assets/${file}.png`);
     // Worn-gear art (docs/06 "แสดงของที่สวมบนตัวละคร"): weapon-free base sheets, weapons, hats, shields.
     for (const file of heroGearArtFiles(__PUBLIC_ASSETS__)) this.load.image(file, `assets/${file}.png`);

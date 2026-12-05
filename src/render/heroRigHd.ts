@@ -10,7 +10,7 @@ import { FRAME, scaleBox } from './heroStyle';
  * exact for 64 px art enlarged to fill an unfinished HD set.
  *
  * The 192 px HERO5 sheets (art/prompts/58) are new characters, not the old ones redrawn, so heroAnchors.ts scaled
- * up means nothing there: every pose comes from Codex's measurements (docs/art-previews/hero5-runtime.json, read by
+ * up means nothing there: every pose comes from Codex's measurements (docs/art-previews/hero5-runtime-v2.json, read by
  * vite.config.ts). A pose it lacks falls back to the scaled points only so nothing breaks.
  */
 

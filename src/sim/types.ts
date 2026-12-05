@@ -36,6 +36,8 @@ export interface Dash {
   radius: number;
   knockback: number;
   hitIds: number[];
+  /** Charge's max form: a shockwave round the hero when the dash ends. */
+  endBlast?: { damage: number; radius: number; knockback: number };
 }
 
 export interface Player extends Moving {
@@ -57,6 +59,8 @@ export interface Player extends Moving {
   knockbackMul: number;
   pickupRadius: number;
   regen: number;
+  /** In-run EXP from gems is multiplied by this (the Wisdom passive). */
+  xpMul: number;
   radius: number;
   /** Unit vector of the last direction moved. */
   faceX: number;
@@ -75,6 +79,8 @@ export interface Player extends Moving {
   shield: number;
   shieldMax: number;
   shieldTime: number;
+  /** Mana Shield's max form: the burst's damage when the shield breaks or runs out (0 = none). */
+  shieldBurst: number;
   dash: Dash | null;
   /** Basic attack: always on, not in a slot. */
   basic: OwnedSkill;
@@ -150,6 +156,14 @@ export interface Projectile extends Moving {
   slow: number;
   /** Ids of monsters already hit, so piercing shots hit each monster once. */
   hitIds: number[];
+  /** Max forms (src/data/skills.ts MAX_FORM): bounces off the screen edges left (Magic Bolt). */
+  bounces?: number;
+  /** A ring of fire after the blast (Fireball). */
+  ring?: { radius: number; damage: number };
+  /** Seconds each monster hit stands frozen (Ice Lance). */
+  stun?: number;
+  /** Turns back toward the hero when its life drops to this (Sword Wave); 0 once it has turned. */
+  returnAt?: number;
 }
 
 export type PickupKind = 'gem' | 'heart' | ItemId;
@@ -234,6 +248,16 @@ export interface Strike {
   delay: number;
   /** The skill that called it down, so each lands with its own look (meteor, sky swords, lightning). */
   skill: SkillId;
+  /** Lands on the hero wherever they are by then (the second spin or slam of a max form). */
+  follow?: boolean;
+  /** Drawn as the skill's ring, not a blast (a second spin or slam). */
+  ring?: boolean;
+  /** Seconds each monster hit is stunned. */
+  stun?: number;
+  /** Max form: fragments that land around it a moment later (Meteor). */
+  shards?: number;
+  /** Max form: monsters nearby the bolt arcs on to (Thunderstorm). */
+  arcs?: number;
 }
 
 /** Visual-only records the renderer draws; the sim just counts their lifetime down. */
@@ -241,9 +265,19 @@ export type Effect =
   | { kind: 'arc'; skill: SkillId; x: number; y: number; angle: number; spread: number; radius: number; life: number; maxLife: number }
   | { kind: 'ring'; skill: SkillId; x: number; y: number; radius: number; life: number; maxLife: number }
   | { kind: 'chain'; points: number[]; life: number; maxLife: number }
-  | { kind: 'blast'; x: number; y: number; radius: number; color: 'fire' | 'slime' | 'frost' | 'steel' | 'storm'; skill?: SkillId; life: number; maxLife: number }
+  | { kind: 'blast'; x: number; y: number; radius: number; color: 'fire' | 'slime' | 'frost' | 'steel' | 'storm'; skill?: SkillId; landing?: boolean; life: number; maxLife: number }
   | { kind: 'dash'; skill: SkillId; x1: number; y1: number; x2: number; y2: number; life: number; maxLife: number }
-  | { kind: 'telegraph'; x: number; y: number; radius: number; life: number; maxLife: number };
+  | { kind: 'telegraph'; x: number; y: number; radius: number; life: number; maxLife: number }
+  /** Frost Orbit called shards (back) round the hero at x,y: `share` of the whole set (1 = a new or levelled-up set). */
+  | { kind: 'frostSummon'; x: number; y: number; share: number; life: number; maxLife: number }
+  /** A Frost Orbit shard broke on a monster at x,y; `big` for the Lv3+ crystals and the lances. */
+  | { kind: 'frostShatter'; x: number; y: number; big: boolean; life: number; maxLife: number }
+  /** A magic bolt (the mage's basic attack) hit a monster here. */
+  | { kind: 'boltHit'; x: number; y: number; life: number; maxLife: number }
+  /** Frost Orbit's top level: a lance froze the monster at x,y (`scale`: its drawing size) for `life` seconds. */
+  | { kind: 'frostFreeze'; x: number; y: number; scale: number; life: number; maxLife: number }
+  /** Fireball's max form: a ring of fire spreading out from the blast. */
+  | { kind: 'fireRing'; x: number; y: number; radius: number; life: number; maxLife: number };
 
 export type Choice =
   | { kind: 'skill'; id: SkillId; level: number }
@@ -268,7 +302,8 @@ export type SimEvent =
   /** A new kind of monster starts to appear. */
   | { type: 'monsterArrive'; monster: MonsterId }
   | { type: 'bossDown' }
-  | { type: 'pickup'; kind: PickupKind }
+  /** `heal`: HP the pickup restored (0 for most kinds). */
+  | { type: 'pickup'; kind: PickupKind; heal: number }
   /** A skill went off (the renderer picks a sound for it). */
   | { type: 'cast'; skill: SkillId }
   /** Something heavy landed: a meteor, or the boss (big). */

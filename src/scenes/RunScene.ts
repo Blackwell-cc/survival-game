@@ -1,14 +1,14 @@
 import Phaser from 'phaser';
 import { REWARD_CHEST, hasArt } from '../render/optionalArt';
 import { CLASSES, isClassId, type ClassId } from '../data/classes';
-import { itemGotKey, type ChestKind } from '../data/items';
+import { BREAD_HEAL, LEAF_HEAL, itemGotKey, type ChestKind } from '../data/items';
 import { DECOR } from '../data/maps';
 import { monsterNameKey } from '../data/monsters';
 import { MAX_SKILL_LEVEL, SKILLS, skillNameKey, type SkillId, type SkillKind } from '../data/skills';
 import { stageById, stageTitleKey } from '../data/stages';
 import { nextZoneStage, zoneStageById, type ZoneStage } from '../data/zones';
 import { t } from '../i18n';
-import { DECOR_LOOK, PROP_ORIGIN_Y, WINDMILL_HUB, itemTexture, type SpriteKey } from '../render/assets';
+import { DECOR_LOOK, PROP_ORIGIN_Y, WINDMILL_HUB, itemTexture, walkTimeScale, type SpriteKey } from '../render/assets';
 import { playBossIntro } from '../render/bossIntro';
 import { alphaPose as alphaPoseOf } from '../sim/alpha';
 import { RunTips } from '../render/tips';
@@ -26,9 +26,11 @@ import { ObjectiveFx } from '../render/objectiveFx';
 import * as sfx from '../render/sfx';
 import { TEX, makeRunTextures } from '../render/textures';
 import { COLOR, textStyle } from '../render/ui';
-import { LIFT, Vfx } from '../render/vfx';
+import { LIFT, VFX_TEX, Vfx } from '../render/vfx';
 import { makeSlimeArt } from '../render/slimeArt';
 import { SlimeFx } from '../render/slimeFx';
+import { FrostOrbitFx } from '../render/frostOrbitFx';
+import { FX_ART_SCALE, MAGE_FX } from '../render/mageFxArt';
 import { slimePose } from '../render/slimeMotion';
 import { makeMiniBossArt, makeWolfAlphaArt, makeZoneArt } from '../render/zoneArt';
 import { recordRun } from '../save';
@@ -93,6 +95,8 @@ export interface RunData {
   zoneStageId?: string;
   /** Sprites drawn with the character's looks; the class art when left out. */
   look?: HeroLook;
+  /** A new character's first run, started straight from character select (TitleScene, C18): leaving goes into the village, not the zone map. */
+  firstRun?: boolean;
 }
 
 interface FloatingNumber {
@@ -114,6 +118,40 @@ interface FloatingNumber {
 /** Pixels past the screen's edge where a monster is still drawn (a big monster's size, and the camera's next step). */
 const HORDE_CULL_MARGIN = 140;
 
+/** How EXP gems (by tier) and the healing leaf are drawn: sprite scale, halo diameter in world px, halo colour. */
+/** The hero's HP bar (drawHeroBar): size in world px and colours. */
+const HP_BAR = {
+  w: 40,
+  h: 6,
+  frame: 0x1c1725,
+  rim: 0xd9b35f,
+  track: 0x3a1c2a,
+  trail: 0xfff0c8,
+  /** Seconds the pale "just lost" part waits after a hit, then how much of the bar it drains per second. */
+  trailWait: 0.35,
+  trailDrain: 0.8,
+  ok: { base: 0x47c65a, shade: 0x2c8f45, light: 0xa8f0a0 },
+  low: { base: 0xe8484f, shade: 0xa82a3e, light: 0xffaaa0 },
+} as const;
+
+/** Bread on the ground is drawn this much of its icon size (owner 2026-12-06: 30% smaller). */
+const BREAD_SCALE = 0.7;
+
+/** Share of max HP a healing pickup gives back, in whole percent, for the green text when the hero picks it up. */
+function healPct(kind: 'heart' | 'bread' | string): number {
+  return Math.round((kind === 'heart' ? LEAF_HEAL : BREAD_HEAL) * 100);
+}
+
+const PICKUP_LOOK = {
+  gem: [
+    { scale: 1, halo: 30, color: 0x7fd8ff },
+    { scale: 1.15, halo: 34, color: 0xffd86a },
+    { scale: 1.5, halo: 46, color: 0xf0a0ff },
+  ],
+  // Pink, not green: a green halo vanishes on the grass.
+  leaf: { scale: 1.5, halo: 40, color: 0xff8fbf },
+} as const;
+
 function gemTier(g: { value: number; tier?: 0 | 1 | 2 }): 0 | 1 | 2 {
   return g.tier ?? (g.value >= 10 ? 2 : g.value >= 2 ? 1 : 0);
 }
@@ -125,16 +163,22 @@ export class RunScene extends Phaser.Scene {
   private vfx!: Vfx;
   /** The slime family's goo, globs and melting (src/render/slimeFx.ts). */
   private slimeFx!: SlimeFx;
+  /** The mage's Frost Orbit: shards, aura, cast light and breaks (src/render/frostOrbitFx.ts). */
+  private frostFx!: FrostOrbitFx;
   private worldLayer!: Phaser.GameObjects.Layer;
   private hudCam!: Phaser.Cameras.Scene2D.Camera;
   private ground!: Phaser.GameObjects.TileSprite;
   private groundFx!: Phaser.GameObjects.Graphics;
   private topFx!: Phaser.GameObjects.Graphics;
   private bars!: Phaser.GameObjects.Graphics;
+  /** The pale "just lost" part of the hero's HP bar: it waits a moment after a hit, then drains to the real HP. */
+  private hpTrail = 1;
+  private hpTrailWait = 0;
+  private lastBarClock = 0;
   private hero!: Phaser.GameObjects.Sprite;
   private heroShadow!: Phaser.GameObjects.Image;
   private heroGhost!: Phaser.GameObjects.Sprite;
-  private runData: Required<Omit<RunData, 'look'>> = { classId: 'warrior', charLevel: 1, mapId: 'slimeField', zoneStageId: '' };
+  private runData: Required<Omit<RunData, 'look'>> = { classId: 'warrior', charLevel: 1, mapId: 'slimeField', zoneStageId: '', firstRun: false };
   /** The zone stage being played, or null on a plain map run (a test URL or the admin map switch). */
   private zoneStage: ZoneStage | null = null;
   /** Draws the wagon, farm or raid camp of a themed stage (null on plain stages). */
@@ -146,6 +190,9 @@ export class RunScene extends Phaser.Scene {
   private enemyShadows: Phaser.GameObjects.Image[] = [];
   private shotSprites: Phaser.GameObjects.Image[] = [];
   private pickupSprites: Phaser.GameObjects.Image[] = [];
+  /** The soft halo under each EXP gem and healing leaf, and the twinkle that flashes on gems now and then. */
+  private pickupGlows: Phaser.GameObjects.Image[] = [];
+  private pickupGlints: Phaser.GameObjects.Image[] = [];
   private propSprites: Phaser.GameObjects.Image[] = [];
   private propShadows: Phaser.GameObjects.Image[] = [];
   private chestTargets: { x: number; y: number; gold: boolean }[] = [];
@@ -201,6 +248,8 @@ export class RunScene extends Phaser.Scene {
     this.enemyShadows = [];
     this.shotSprites = [];
     this.pickupSprites = [];
+    this.pickupGlows = [];
+    this.pickupGlints = [];
     this.propSprites = [];
     this.propShadows = [];
     this.decorSprites = [];
@@ -253,6 +302,7 @@ export class RunScene extends Phaser.Scene {
       charLevel: urlCharLevel !== null ? Math.floor(urlCharLevel) : Math.max(1, Math.floor(Number(data.charLevel) || 1)),
       mapId: stage.id,
       zoneStageId: this.zoneStage?.id ?? '',
+      firstRun: data.firstRun === true,
     };
     // The character's worn gear and potions come along (docs/06-items-economy.md); runs without a character have none.
     this.world = new World({ stage, seed, spawnRadius: 600, ...this.runData, ...activeLoadout() });
@@ -276,6 +326,8 @@ export class RunScene extends Phaser.Scene {
     this.groundFx = this.inWorld(this.add.graphics()).setDepth(DEPTH.groundFx);
     this.topFx = this.inWorld(this.add.graphics()).setDepth(DEPTH.topFx);
     this.bars = this.inWorld(this.add.graphics()).setDepth(DEPTH.bars);
+    this.hpTrail = 1;
+    this.hpTrailWait = 0;
     // The character's own sprites from character creation (src/render/heroTextures.ts), else the class's own look.
     // The HERO5 sheets are drawn at half size (fitHeroSprite): 75 world px tall, the size the owner picked.
     this.heroLook = data.look ?? registerHeroLook(this, this.runData.classId, DEFAULT_APPEARANCE);
@@ -289,6 +341,7 @@ export class RunScene extends Phaser.Scene {
       .setVisible(false);
     this.vfx = new Vfx(this, this.world, this.hero, (object) => this.inWorld(object));
     this.slimeFx = new SlimeFx(this, this.world, this.vfx, (object) => this.inWorld(object));
+    this.frostFx = new FrostOrbitFx(this, this.world, (object) => this.inWorld(object));
 
     this.hud = new RunHud(this, (object) => this.cameras.main.ignore(object), {
       pick: (index) => this.pick(index),
@@ -404,6 +457,9 @@ export class RunScene extends Phaser.Scene {
     this.cameras.main.setSize(width, height).setZoom(this.zoom);
     this.hudCam.setSize(width, height);
     this.world.spawnRadius = Math.hypot(width, height) / 2 / this.zoom + 60;
+    // Magic Bolt's max form bounces off the edges of what the player sees.
+    this.world.viewHalfW = width / 2 / this.zoom;
+    this.world.viewHalfH = height / 2 / this.zoom;
     this.ground.setSize(Math.ceil(width / this.zoom) + 256, Math.ceil(height / this.zoom) + 256);
     this.joy.radius = Math.max(44, Math.min(72, Math.min(width, height) * 0.1));
     for (const n of this.numbers) n.text.setResolution(this.numberResolution());
@@ -553,7 +609,8 @@ export class RunScene extends Phaser.Scene {
    */
   private leave(): void {
     const zs = this.zoneStage;
-    if (!zs) {
+    // A new character's first run (or the retries and next stages after it) lands in the village itself, which it has not seen yet.
+    if (!zs || this.runData.firstRun) {
       this.scene.start('Hub', { arrival: 'gate' });
       return;
     }
@@ -839,7 +896,11 @@ export class RunScene extends Phaser.Scene {
           if (event.kind === 'gem') sfx.play('gem');
           else if (event.kind === 'heart' || event.kind === 'bread') sfx.play('heal');
           else sfx.play('item');
-          if (event.kind !== 'gem' && event.kind !== 'heart') {
+          if (event.kind === 'heart' || event.kind === 'bread') {
+            const p = this.world.player;
+            const key = event.kind === 'heart' ? 'item.leaf.got' : itemGotKey('bread');
+            this.spawnLabel(p.x, p.y - 62, t(key, { pct: healPct(event.kind) }), true);
+          } else if (event.kind !== 'gem') {
             const p = this.world.player;
             this.spawnLabel(p.x, p.y - 62, t(itemGotKey(event.kind)));
           }
@@ -908,6 +969,7 @@ export class RunScene extends Phaser.Scene {
     this.drawObjective(cx, cy, hx, hy, alpha, dt);
     this.drawGroundFx();
     this.slimeFx.draw(alpha, dt, this.clock);
+    this.frostFx.draw({ alpha, dt, clock: this.clock, hx, hy, face: this.hero.flipX ? -1 : 1 });
     this.drawTopFx();
     this.ambience?.update(this.clock, dt, cx, cy, this.zoom);
     for (const sail of this.sails) sail.setRotation(this.clock * 0.7);
@@ -932,6 +994,12 @@ export class RunScene extends Phaser.Scene {
       this.hero.play({ key: anim, startFrame: POSE_START_FRAME });
       this.attackStart = false;
     } else if (this.hero.anims.currentAnim?.key !== anim) this.hero.play(anim);
+    if (anim === look.run) {
+      // The same speed the sim moves the hero at (world.ts), so the steps match the ground.
+      const push = Math.min(1, Math.hypot(this.world.input.x, this.world.input.y));
+      const speed = p.speed * push * (p.buffTime > 0 ? 1 + p.buffSpeed : 1) * (p.slowTime > 0 ? 1 - p.slow : 1);
+      this.hero.anims.timeScale = walkTimeScale(this.runData.classId, speed);
+    } else this.hero.anims.timeScale = 1;
     if ((playing && !this.paused) || dead) this.hero.anims.resume();
     else this.hero.anims.pause();
     if (p.faceX < -0.1) this.hero.setFlipX(true);
@@ -1013,6 +1081,11 @@ export class RunScene extends Phaser.Scene {
           const pulse = Math.sin(this.clock * (brain.angry ? 22 : 16)) * 0.04;
           sx *= 1.04 + pulse;
           sy *= 1.04 - pulse;
+        } else if (brain.state === 'spit') {
+          // King Slime swelling before his goo barrage.
+          const pulse = Math.sin(this.clock * 24) * 0.05;
+          sx *= 1.12 + pulse;
+          sy *= 1.1 - pulse;
         } else if (brain.state === 'windup' || brain.state === 'jump') {
           if (look.jump) {
             // Crouch frame while winding up, stretched frame in the air.
@@ -1068,15 +1141,21 @@ export class RunScene extends Phaser.Scene {
 
   private drawShots(alpha: number): void {
     const shots = this.world.projectiles;
+    // The magic bolt uses Codex's painted violet comet (the star-tailed one at the top level), growing a little each level.
+    const boltLevel = this.world.player.basic.level;
+    const boltArt = boltLevel >= MAX_SKILL_LEVEL ? MAGE_FX.boltMax : MAGE_FX.bolt;
+    const painted = this.textures.exists(boltArt.key);
     for (let i = 0; i < shots.length; i++) {
       const b = shots[i];
       const sprite = this.shotSprites[i] ?? (this.shotSprites[i] = this.inWorld(this.add.image(0, 0, TEX.bolt)));
-      const key = b.kind === 'fireball' ? TEX.fireball : b.kind === 'wave' ? TEX.wave : TEX.bolt;
+      const art = b.kind === 'bolt' && painted;
+      const key = art ? boltArt.key : b.kind === 'fireball' ? TEX.fireball : b.kind === 'wave' ? TEX.wave : TEX.bolt;
       if (sprite.texture.key !== key) sprite.setTexture(key);
+      if (art) sprite.setFrame((Math.floor(this.clock * 14) + i * 3) % boltArt.frames);
       const x = lerp(b.prevX, b.x, alpha);
       const y = lerp(b.prevY, b.y, alpha);
       const angle = Math.atan2(b.vy, b.vx);
-      const size = b.kind === 'wave' ? b.radius / 9 : this.vfx.shotScale(b.kind);
+      const size = art ? FX_ART_SCALE * (0.8 + 0.07 * boltLevel) : b.kind === 'wave' ? b.radius / 9 : this.vfx.shotScale(b.kind);
       sprite
         .setVisible(true)
         .setPosition(x, y - LIFT)
@@ -1087,25 +1166,70 @@ export class RunScene extends Phaser.Scene {
     for (let i = shots.length; i < this.shotSprites.length; i++) this.shotSprites[i].setVisible(false);
   }
 
+  /**
+   * EXP gems, healing leaves and items on the ground. Gems and leaves sit on a soft coloured halo so they read against the
+   * grass (owner 2026-12-06: gems were too small and blended in), and gems twinkle now and then.
+   */
   private drawPickups(alpha: number): void {
     const pickups = this.world.pickups;
     for (let i = 0; i < pickups.length; i++) {
       const g = pickups[i];
       const sprite = this.pickupSprites[i] ?? (this.pickupSprites[i] = this.inWorld(this.add.image(0, 0, TEX.gemSmall)));
-      const item = g.kind !== 'gem' && g.kind !== 'heart';
-      const key =
-        g.kind === 'gem' ? (gemTier(g) === 2 ? TEX.gemBig : gemTier(g) === 1 ? TEX.gemMid : TEX.gemSmall) : g.kind === 'heart' ? TEX.heart : itemTexture(g.kind);
+      const glow = this.pickupGlows[i] ?? (this.pickupGlows[i] = this.inWorld(this.add.image(0, 0, VFX_TEX.glow)));
+      const glint = this.pickupGlints[i] ?? (this.pickupGlints[i] = this.inWorld(this.add.image(0, 0, TEX.glint)));
+      const gem = g.kind === 'gem';
+      const leaf = g.kind === 'heart';
+      const item = !gem && !leaf;
+      const tier = gem ? gemTier(g) : 0;
+      const key = g.kind === 'gem' ? (tier === 2 ? TEX.gemBig : tier === 1 ? TEX.gemMid : TEX.gemSmall) : g.kind === 'heart' ? TEX.healLeaf : itemTexture(g.kind);
       if (sprite.texture.key !== key) sprite.setTexture(key);
       // Items bob higher and slower than gems, so they stand out on the grass.
       const bob = g.pulled ? 0 : item ? Math.sin(this.clock * 3 + i) * 2.5 - 3 : Math.sin(this.clock * 4 + i) * 1.5;
+      const x = lerp(g.prevX, g.x, alpha);
+      const y = lerp(g.prevY, g.y, alpha) - 4 + bob;
+      const look = gem ? PICKUP_LOOK.gem[tier] : leaf ? PICKUP_LOOK.leaf : null;
+      const bread = g.kind === 'bread';
       sprite
         .setVisible(true)
-        .setPosition(lerp(g.prevX, g.x, alpha), lerp(g.prevY, g.y, alpha) - 4 + bob)
+        .setPosition(x, y)
         .setDepth(item ? DEPTH.item : DEPTH.pickup)
-        .setScale(item ? 1 : g.kind === 'gem' && gemTier(g) === 2 ? 1.5 : 1);
+        .setScale(look ? look.scale : bread ? BREAD_SCALE : 1)
+        .setRotation(leaf ? Math.sin(this.clock * 2.5 + i) * 0.18 : 0);
+      if (!look) {
+        glow.setVisible(false);
+        glint.setVisible(false);
+        continue;
+      }
+      // The halo sits on the ground under the bobbing pickup and breathes slowly.
+      const breathe = Math.sin(this.clock * 3 + i * 0.7);
+      glow
+        .setVisible(true)
+        .setPosition(x, lerp(g.prevY, g.y, alpha) - 3)
+        .setDepth(DEPTH.pickup - 1)
+        .setScale((look.halo * (1 + 0.08 * breathe)) / 64)
+        .setTint(look.color)
+        .setAlpha(0.5 + 0.12 * breathe);
+      // A gem twinkles for a moment about once every 1.6 s, each at its own time.
+      const phase = (this.clock / 1.6 + i * 0.381) % 1;
+      if (!gem || g.pulled || phase > 0.16) {
+        glint.setVisible(false);
+        continue;
+      }
+      const flash = Math.sin((Math.PI * phase) / 0.16);
+      glint
+        .setVisible(true)
+        .setPosition(x - 2 * look.scale, y - 3 * look.scale)
+        .setDepth(DEPTH.pickup + 1)
+        .setScale(0.6 + 0.6 * flash)
+        .setAlpha(flash);
     }
-    for (let i = pickups.length; i < this.pickupSprites.length; i++) this.pickupSprites[i].setVisible(false);
+    for (let i = pickups.length; i < this.pickupSprites.length; i++) {
+      this.pickupSprites[i].setVisible(false);
+      this.pickupGlows[i]?.setVisible(false);
+      this.pickupGlints[i]?.setVisible(false);
+    }
   }
+
 
   /**
    * The map's fixed parts (src/sim/mapgen.ts): a dark forest floor outside the edge, an index of the
@@ -1334,18 +1458,48 @@ export class RunScene extends Phaser.Scene {
     drawArrowsTopFx(g, this.world);
   }
 
+  /**
+   * The HP bar under the hero (owner 2026-12-06: the flat strip looked cheap): a rounded capsule in a dark frame with a thin
+   * gold rim, a shaded fill with a light band on top, and a pale part that shows what the last hit took before it drains.
+   * Not snapped to whole pixels: the camera follows the hero smoothly, so a snapped bar would wobble under the hero.
+   */
   private drawHeroBar(hx: number, hy: number): void {
     const p = this.world.player;
     const g = this.bars;
     g.clear();
-    const w = 36;
-    // Not rounded: the camera follows the hero smoothly, so a rounded bar would wobble under the hero.
+    const ratio = Math.max(0, Math.min(1, p.hp / p.maxHp));
+    const dt = Math.max(0, Math.min(0.1, this.clock - this.lastBarClock));
+    this.lastBarClock = this.clock;
+    if (ratio >= this.hpTrail) {
+      this.hpTrail = ratio;
+      this.hpTrailWait = HP_BAR.trailWait;
+    } else if (this.hpTrailWait > 0) this.hpTrailWait -= dt;
+    else this.hpTrail = Math.max(ratio, this.hpTrail - HP_BAR.trailDrain * dt);
+
+    const w: number = HP_BAR.w;
+    const h: number = HP_BAR.h;
+    const r = h / 2;
     const x = hx - w / 2;
     const y = hy + 12;
-    const ratio = Math.max(0, p.hp / p.maxHp);
-    g.fillStyle(COLOR.barBack, 0.9).fillRect(x - 1, y - 1, w + 2, 6);
-    g.fillStyle(ratio < 0.3 ? COLOR.hpLow : COLOR.hp, 1).fillRect(x, y, Math.round(w * ratio), 4);
+    g.fillStyle(HP_BAR.frame, 0.92).fillRoundedRect(x - 2, y - 2, w + 4, h + 4, r + 2);
+    g.lineStyle(1, HP_BAR.rim, 0.85).strokeRoundedRect(x - 1.5, y - 1.5, w + 3, h + 3, r + 1.5);
+    g.fillStyle(HP_BAR.track, 1).fillRoundedRect(x, y, w, h, r);
+    const pill = (share: number, color: number, alpha: number, top = 0, height = h): void => {
+      const fw = w * share;
+      if (fw < 0.5) return;
+      g.fillStyle(color, alpha).fillRoundedRect(x, y + top, fw, height, Math.min(height / 2, fw / 2));
+    };
+    pill(this.hpTrail, HP_BAR.trail, 0.9);
+    const low = ratio < 0.3;
+    const pulse = low ? 0.82 + 0.18 * Math.sin(this.clock * 9) : 1;
+    const look = low ? HP_BAR.low : HP_BAR.ok;
+    pill(ratio, look.base, pulse);
+    pill(ratio, look.shade, pulse, h * 0.55, h * 0.45);
+    pill(ratio, look.light, 0.9 * pulse, 1, h * 0.35);
+    // A tiny shine near the left end, like light on glass.
+    if (w * ratio > r * 2 + 2) g.fillStyle(0xffffff, 0.55).fillRect(x + r - 0.5, y + 1, 2.5, 1);
   }
+
 
   /**
    * Floating damage numbers: they pop in big, arc up and fade. Criticals are bigger and gold, heavy hits
@@ -1384,7 +1538,7 @@ export class RunScene extends Phaser.Scene {
   }
 
   /** A short floating word over the hero (what an item did), using the damage number pool. */
-  private spawnLabel(x: number, y: number, text: string): void {
+  private spawnLabel(x: number, y: number, text: string, heal = false): void {
     let entry = this.numbers[this.numberCursor];
     if (!entry) {
       const label = this.inWorld(
@@ -1402,8 +1556,8 @@ export class RunScene extends Phaser.Scene {
     entry.vy = -110;
     entry.text
       .setText(text)
-      .setColor('#fff2b0')
-      .setStroke('#3a2a10', 4)
+      .setColor(heal ? '#a6ffb0' : '#fff2b0')
+      .setStroke(heal ? '#12361c' : '#3a2a10', 4)
       .setScale(entry.scale * 1.5)
       .setPosition(x, y - this.labelStack * 15)
       .setDepth(DEPTH.numbers + 2)

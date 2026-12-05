@@ -31,12 +31,12 @@ type Quad = [number, number, number, number];
 
 /**
  * Codex's measured points for every frame of the HERO5 sheets (192 px, art/prompts/58), by class and pose, from
- * docs/art-previews/hero5-runtime.json: only the points the game uses, with boxes made inclusive (the manifest's
+ * docs/art-previews/hero5-runtime-v2.json: only the points the game uses, with boxes made inclusive (the manifest's
  * maxima are exclusive). {} until the file exists (src/render/heroRigHd.ts then scales src/data/heroAnchors.ts).
  */
 function hero5Points(): Record<string, unknown> {
   try {
-    const runtime = JSON.parse(readFileSync('docs/art-previews/hero5-runtime.json', 'utf8')) as {
+    const runtime = JSON.parse(readFileSync('docs/art-previews/hero5-runtime-v2.json', 'utf8')) as {
       classes?: Record<string, { states?: Record<string, { frames?: Record<string, unknown>[] }> }>;
     };
     const box = (v: unknown): Quad | undefined => (Array.isArray(v) && v.length === 4 ? [v[0], v[1], v[2] - 1, v[3] - 1] : undefined);

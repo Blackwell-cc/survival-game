@@ -1,7 +1,8 @@
-import { SKILLS, skillStats, type SkillDef, type SkillId } from '../data/skills';
+import { MAX_FORM, MAX_SKILL_LEVEL, SKILLS, skillStats, type SkillDef, type SkillId } from '../data/skills';
 import { DT } from './constants';
-import type { Enemy, OwnedSkill, ProjectileKind } from './types';
+import type { Enemy, OwnedSkill, ProjectileKind, Strike } from './types';
 import type { World } from './world';
+import { castFrostOrbit, frostCooldown } from './frostOrbit';
 
 /** Seconds to wait before an automatic skill tries again when it had nothing to aim at. */
 export const RETRY = 0.2;
@@ -13,8 +14,6 @@ const SURROUNDED_COUNT = 4;
 const SURROUNDED_RANGE = 72;
 /** Mana Shield goes up on its own only when a monster is this close. */
 const SHIELD_TRIGGER_RANGE = 110;
-/** Bosses shrug off most of a stun. */
-const BOSS_STUN_SHARE = 0.3;
 
 const PROJECTILE_KIND: Partial<Record<SkillId, ProjectileKind>> = {
   magicBolt: 'bolt',
@@ -32,6 +31,8 @@ const STRIKE_COLOR: Partial<Record<SkillId, 'fire' | 'steel' | 'storm'>> = { met
 interface Cast {
   def: SkillDef;
   level: number;
+  /** At the top level: the skill's max form (MAX_FORM in src/data/skills.ts). */
+  maxed: boolean;
   damage: number;
   radius: number;
   count: number;
@@ -50,6 +51,7 @@ export function fireSkill(world: World, owned: OwnedSkill, manual = false): numb
   const cast: Cast = {
     def,
     level: owned.level,
+    maxed: owned.level >= MAX_SKILL_LEVEL,
     damage: stats.power * p.atk * (p.buffTime > 0 ? 1 + p.buffDamage : 1),
     radius: stats.radius * p.areaMul,
     count: stats.count,
@@ -57,8 +59,9 @@ export function fireSkill(world: World, owned: OwnedSkill, manual = false): numb
   if (def.mobility && (p.dash || (!manual && !isSurrounded(world)))) return null;
   const fired = useSkill(world, cast, manual);
   if (!fired) return null;
-  if (def.kind !== 'aura') world.emit({ type: 'cast', skill: def.id });
-  return stats.cooldown * p.cooldownMul;
+  world.emit({ type: 'cast', skill: def.id });
+  // Frost Orbit: the wait between windows, or at its top level between two calls of its broken shards.
+  return (def.kind === 'shards' ? frostCooldown(owned) : stats.cooldown) * p.cooldownMul;
 }
 
 /** Returns false when there was nothing to aim at, so the skill tries again soon. */
@@ -72,9 +75,8 @@ function useSkill(world: World, cast: Cast, manual: boolean): boolean {
       return true;
     case 'projectile':
       return fireProjectiles(world, cast, manual);
-    case 'aura':
-      fireAura(world, cast);
-      return true;
+    case 'shards':
+      return castFrostOrbit(world);
     case 'orbit':
       fireOrbit(world, cast);
       return true;
@@ -110,6 +112,7 @@ function fireArc(world: World, cast: Cast): void {
   const target = world.nearestEnemy(p.x, p.y, cast.radius * 1.6);
   const base = target ? Math.atan2(target.y - p.y, target.x - p.x) : Math.atan2(p.faceY, p.faceX);
   const spread = ((cast.def.spread ?? 90) * Math.PI) / 180;
+  const stun = cast.maxed && cast.def.id === 'shieldBash' ? MAX_FORM.shieldBash.stun : 0;
   for (let k = 0; k < cast.count; k++) {
     const angle = base + (k * Math.PI * 2) / cast.count;
     world.forEachEnemyNear(p.x, p.y, cast.radius, (e) => {
@@ -119,11 +122,22 @@ function fireArc(world: World, cast: Cast): void {
       const off = Math.abs(wrapAngle(Math.atan2(dy, dx) - angle));
       if (dist < e.radius + p.radius || off <= spread / 2 + e.radius / Math.max(dist, 1)) {
         world.damageEnemy(e, cast.damage, p.x, p.y, cast.def.knockback ?? 0);
+        if (stun > 0) world.stunEnemy(e, stun);
       }
     });
     world.hitPropsArc(p.x, p.y, cast.radius, angle, spread);
     world.addEffect({ kind: 'arc', skill: cast.def.id, x: p.x, y: p.y, angle, spread, radius: cast.radius, life: 0.18, maxLife: 0.18 });
+    // Broad Slash's max form: each swing also throws a short sword wave through the monsters ahead.
+    if (cast.maxed && cast.def.id === 'broadSlash') {
+      const wave = MAX_FORM.broadSlash;
+      world.projectiles.push({
+        alive: true, kind: 'wave', x: p.x, y: p.y, prevX: p.x, prevY: p.y,
+        vx: Math.cos(angle) * wave.speed, vy: Math.sin(angle) * wave.speed, radius: wave.radius, damage: cast.damage * wave.power,
+        pierce: 99, life: wave.life, splash: 0, knockback: 40, slow: 0, hitIds: [],
+      });
+    }
   }
+  if (stun > 0) world.emit({ type: 'impact', big: false });
 }
 
 function fireNova(world: World, cast: Cast): void {
@@ -131,8 +145,16 @@ function fireNova(world: World, cast: Cast): void {
   const stun = cast.def.stun ?? 0;
   world.forEachEnemyNear(p.x, p.y, cast.radius, (e) => {
     world.damageEnemy(e, cast.damage, p.x, p.y, cast.def.knockback ?? 0);
-    if (stun > 0) e.stunTime = Math.max(e.stunTime, stun * (e.def.boss ? BOSS_STUN_SHARE : 1));
+    if (stun > 0) world.stunEnemy(e, stun);
   });
+  // Max forms of Whirl Slash and Ground Slam: a second, wider spin or slam a moment later, wherever the hero is by then.
+  const echo = !cast.maxed ? null : cast.def.id === 'whirlSlash' ? MAX_FORM.whirlSlash : cast.def.id === 'groundSlam' ? MAX_FORM.groundSlam : null;
+  if (echo) {
+    world.strikes.push({
+      x: p.x, y: p.y, radius: cast.radius * echo.radius, damage: cast.damage * echo.power, knockback: cast.def.knockback ?? 0,
+      timer: echo.delay, delay: echo.delay, skill: cast.def.id, follow: true, ring: true, stun,
+    });
+  }
   world.hitPropsCircle(p.x, p.y, cast.radius);
   world.addEffect({ kind: 'ring', skill: cast.def.id, x: p.x, y: p.y, radius: cast.radius, life: 0.25, maxLife: 0.25 });
   if (stun > 0) {
@@ -152,6 +174,10 @@ function fireProjectiles(world: World, cast: Cast, manual: boolean): boolean {
     angle = Math.atan2(p.faceY, p.faceX);
   }
   const speed = cast.def.speed ?? 250;
+  const id = cast.def.id;
+  const maxed = cast.maxed;
+  const life = (cast.def.life ?? 1.5) + (maxed && id === 'magicBolt' ? MAX_FORM.magicBolt.life : 0);
+  const splash = (cast.def.splash ?? 0) * world.player.areaMul;
   for (let k = 0; k < cast.count; k++) {
     const a = angle + (k - (cast.count - 1) / 2) * MULTI_SHOT_GAP;
     world.projectiles.push({
@@ -165,26 +191,20 @@ function fireProjectiles(world: World, cast: Cast, manual: boolean): boolean {
       vy: Math.sin(a) * speed,
       radius: cast.radius,
       damage: cast.damage,
-      pierce: cast.def.pierce ?? 0,
-      life: cast.def.life ?? 1.5,
-      splash: (cast.def.splash ?? 0) * world.player.areaMul,
+      pierce: (cast.def.pierce ?? 0) + (maxed && id === 'magicBolt' ? MAX_FORM.magicBolt.pierce : 0),
+      life,
+      splash,
       knockback: cast.def.knockback ?? 0,
       slow: cast.def.slow ?? 0,
       hitIds: [],
+      // Max forms: the bolt bounces, the fireball leaves a ring of fire, the lance freezes, the wave comes back.
+      bounces: maxed && id === 'magicBolt' ? MAX_FORM.magicBolt.bounces : undefined,
+      ring: maxed && id === 'fireball' ? { radius: splash * MAX_FORM.fireball.ringRadius, damage: cast.damage * MAX_FORM.fireball.ringPower } : undefined,
+      stun: maxed && id === 'iceLance' ? MAX_FORM.iceLance.freeze : undefined,
+      returnAt: maxed && id === 'swordWave' ? life * MAX_FORM.swordWave.returnAt : undefined,
     });
   }
   return true;
-}
-
-function fireAura(world: World, cast: Cast): void {
-  const p = world.player;
-  const slow = cast.def.slow ?? 0;
-  world.forEachEnemyNear(p.x, p.y, cast.radius, (e) => {
-    world.damageEnemy(e, cast.damage, p.x, p.y, 0);
-    e.slow = Math.max(e.slow, slow);
-    e.slowTime = Math.max(e.slowTime, 0.6);
-  });
-  world.hitPropsCircle(p.x, p.y, cast.radius);
 }
 
 /** Where the Spinning Blades are now: their distance from the hero, how many, and the first one's angle. Null without the skill. */
@@ -193,7 +213,14 @@ export function orbitBlades(world: World): { radius: number; count: number; angl
   const owned = p.skills.find((s) => SKILLS[s.id].kind === 'orbit');
   if (!owned) return null;
   const stats = skillStats(SKILLS[owned.id], owned.level);
-  return { radius: stats.radius * p.areaMul, count: stats.count, angle: world.time * ORBIT_SPEED };
+  return { radius: orbitRadius(world, stats.radius * p.areaMul, owned.level), count: stats.count, angle: world.time * ORBIT_SPEED };
+}
+
+/** Spinning Blades' max form: the ring swings out wide and back in, once every MAX_FORM.bladeOrbit.period seconds. */
+function orbitRadius(world: World, radius: number, level: number): number {
+  if (level < MAX_SKILL_LEVEL) return radius;
+  const { reach, period } = MAX_FORM.bladeOrbit;
+  return radius * (1 + reach * (1 - Math.cos((world.time / period) * Math.PI * 2)) * 0.5);
 }
 
 /** Spinning Blades: each sword hits the monsters it is passing over (each monster once per tick). */
@@ -201,10 +228,11 @@ function fireOrbit(world: World, cast: Cast): void {
   const p = world.player;
   const base = world.time * ORBIT_SPEED;
   const hit = new Set<Enemy>();
+  const radius = orbitRadius(world, cast.radius, cast.level);
   for (let k = 0; k < cast.count; k++) {
     const a = base + (k / cast.count) * Math.PI * 2;
-    const bx = p.x + Math.cos(a) * cast.radius;
-    const by = p.y + Math.sin(a) * cast.radius;
+    const bx = p.x + Math.cos(a) * radius;
+    const by = p.y + Math.sin(a) * radius;
     world.forEachEnemyNear(bx, by, ORBIT_HIT, (e) => {
       if (e.z > 10 || hit.has(e)) return;
       hit.add(e);
@@ -220,10 +248,14 @@ function fireChain(world: World, cast: Cast): boolean {
   if (!current) return false;
   const points = [p.x, p.y];
   const hit: Enemy[] = [];
-  for (let k = 0; k < cast.count && current; k++) {
+  // Max form: two more jumps, and every monster struck stands paralysed for a moment.
+  const jumps = cast.count + (cast.maxed ? MAX_FORM.chainLightning.jumps : 0);
+  const stun = cast.maxed ? MAX_FORM.chainLightning.stun : 0;
+  for (let k = 0; k < jumps && current; k++) {
     hit.push(current);
     points.push(current.x, current.y);
     world.damageEnemy(current, cast.damage, current.x, current.y, 0);
+    if (stun > 0) world.stunEnemy(current, stun);
     current = world.nearestEnemy(current.x, current.y, cast.def.chainRange ?? 100, hit);
   }
   world.addEffect({ kind: 'chain', points, life: 0.2, maxLife: 0.2 });
@@ -244,6 +276,10 @@ function fireMeteors(world: World, cast: Cast): boolean {
       timer: delay,
       delay,
       skill: cast.def.id,
+      // Max forms: the meteor breaks into fragments, each lightning bolt arcs on, falling swords stun.
+      shards: cast.maxed && cast.def.id === 'meteor' ? MAX_FORM.meteor.shards : undefined,
+      arcs: cast.maxed && cast.def.id === 'thunderStorm' ? MAX_FORM.thunderStorm.arcs : undefined,
+      stun: cast.maxed && cast.def.id === 'skyBlades' ? MAX_FORM.skyBlades.stun : undefined,
     });
   }
   return targets.length > 0;
@@ -254,8 +290,16 @@ function fireBuff(world: World, cast: Cast): void {
   p.buffTime = cast.def.duration ?? 3;
   p.buffDamage = (cast.def.buffDamage ?? 0) + 0.1 * (cast.level - 1);
   p.buffSpeed = cast.def.buffSpeed ?? 0;
-  // The shout also shoves nearby monsters back, giving the warrior a moment of room.
-  world.forEachEnemyNear(p.x, p.y, cast.radius, (e) => world.pushEnemy(e, p.x, p.y, 220 * p.knockbackMul));
+  // The shout also shoves nearby monsters back, giving the warrior a moment of room. Max form: further, and it heals.
+  const push = cast.maxed ? MAX_FORM.warCry.push : 1;
+  world.forEachEnemyNear(p.x, p.y, cast.radius, (e) => world.pushEnemy(e, p.x, p.y, 220 * push * p.knockbackMul));
+  if (cast.maxed) {
+    const heal = Math.min(p.maxHp - p.hp, p.maxHp * MAX_FORM.warCry.heal);
+    if (heal > 0) {
+      p.hp += heal;
+      world.emit({ type: 'pickup', kind: 'heart', heal });
+    }
+  }
   world.addEffect({ kind: 'ring', skill: cast.def.id, x: p.x, y: p.y, radius: cast.radius, life: 0.4, maxLife: 0.4 });
 }
 
@@ -273,6 +317,9 @@ function fireDash(world: World, cast: Cast): void {
     radius: cast.radius,
     knockback: cast.def.knockback ?? 0,
     hitIds: [],
+    endBlast: cast.maxed
+      ? { damage: cast.damage * MAX_FORM.charge.power, radius: MAX_FORM.charge.radius * p.areaMul, knockback: MAX_FORM.charge.knockback }
+      : undefined,
   };
   world.addEffect({
     kind: 'dash', skill: cast.def.id, x1: p.x, y1: p.y, x2: p.x + p.faceX * distance, y2: p.y + p.faceY * distance,
@@ -288,6 +335,8 @@ function fireShield(world: World, cast: Cast, manual: boolean): boolean {
   p.shield = amount;
   p.shieldMax = amount;
   p.shieldTime = cast.def.duration ?? 5;
+  // Max form: the bubble bursts when it breaks or runs out (src/sim/world.ts).
+  p.shieldBurst = cast.maxed ? MAX_FORM.manaShield.power * p.atk : 0;
   world.addEffect({ kind: 'ring', skill: cast.def.id, x: p.x, y: p.y, radius: cast.radius, life: 0.35, maxLife: 0.35 });
   return true;
 }
@@ -310,10 +359,22 @@ function fireBlink(world: World, cast: Cast): void {
   p.y = p.prevY = fromY + p.faceY * distance;
   p.invulnerable = Math.max(p.invulnerable, 0.3);
   world.addEffect({ kind: 'ring', skill: cast.def.id, x: p.x, y: p.y, radius: 30, life: 0.25, maxLife: 0.25 });
+  // Max form: the same frost blast where the hero lands.
+  if (!cast.maxed) return;
+  const landing = cast.damage * MAX_FORM.blink.landing;
+  world.forEachEnemyNear(p.x, p.y, cast.radius, (e) => {
+    world.damageEnemy(e, landing, p.x, p.y, 0);
+    e.slow = Math.max(e.slow, slow);
+    e.slowTime = Math.max(e.slowTime, 2);
+  });
+  world.hitPropsCircle(p.x, p.y, cast.radius);
+  world.addEffect({ kind: 'blast', x: p.x, y: p.y, radius: cast.radius, color: 'frost', skill: 'blink', landing: true, life: 0.35, maxLife: 0.35 });
 }
 
 /** Counts meteor warnings down and lands the ones that are due. */
 export function updateStrikes(world: World): void {
+  const p = world.player;
+  const later: Strike[] = [];
   let write = 0;
   for (const strike of world.strikes) {
     strike.timer -= DT;
@@ -321,15 +382,58 @@ export function updateStrikes(world: World): void {
       world.strikes[write++] = strike;
       continue;
     }
-    world.forEachEnemyNear(strike.x, strike.y, strike.radius, (e) =>
-      world.damageEnemy(e, strike.damage, strike.x, strike.y, strike.knockback),
-    );
-    world.hitPropsCircle(strike.x, strike.y, strike.radius);
-    world.addEffect({ kind: 'blast', x: strike.x, y: strike.y, radius: strike.radius, color: STRIKE_COLOR[strike.skill] ?? 'fire', skill: strike.skill, life: 0.3, maxLife: 0.3 });
+    if (strike.follow) {
+      strike.x = p.x;
+      strike.y = p.y;
+    }
+    const { x, y } = strike;
+    const stun = strike.stun ?? 0;
+    world.forEachEnemyNear(x, y, strike.radius, (e) => {
+      world.damageEnemy(e, strike.damage, x, y, strike.knockback);
+      if (stun > 0) world.stunEnemy(e, stun);
+    });
+    world.hitPropsCircle(x, y, strike.radius);
+    if (strike.ring) {
+      world.addEffect({ kind: 'ring', skill: strike.skill, x, y, radius: strike.radius, life: 0.3, maxLife: 0.3 });
+      if (strike.skill === 'groundSlam') world.emit({ type: 'shake', strength: 0.004, duration: 120 });
+      continue;
+    }
+    world.addEffect({ kind: 'blast', x, y, radius: strike.radius, color: STRIKE_COLOR[strike.skill] ?? 'fire', skill: strike.skill, life: 0.3, maxLife: 0.3 });
     world.emit({ type: 'shake', strength: strike.skill === 'thunderStorm' ? 0.002 : 0.004, duration: 120 });
     world.emit({ type: 'impact', big: false });
+    if (strike.shards) meteorShards(world, strike, later);
+    if (strike.arcs) stormArcs(world, strike);
   }
   world.strikes.length = write;
+  world.strikes.push(...later);
+}
+
+/** Meteor's max form: fragments scatter round the impact and land a moment later. */
+function meteorShards(world: World, strike: Strike, out: Strike[]): void {
+  const shard = MAX_FORM.meteor;
+  const turn = world.rng.next() * Math.PI * 2;
+  for (let k = 0; k < (strike.shards ?? 0); k++) {
+    const a = turn + (k / (strike.shards ?? 1)) * Math.PI * 2;
+    const dist = strike.radius * shard.spread * (0.8 + 0.4 * world.rng.next());
+    out.push({
+      x: strike.x + Math.cos(a) * dist, y: strike.y + Math.sin(a) * dist, radius: strike.radius * shard.radius,
+      damage: strike.damage * shard.power, knockback: strike.knockback * 0.5, timer: shard.delay, delay: shard.delay, skill: strike.skill,
+    });
+  }
+}
+
+/** Thunderstorm's max form: each bolt arcs on to the nearest monsters round where it struck. */
+function stormArcs(world: World, strike: Strike): void {
+  const arc = MAX_FORM.thunderStorm;
+  const hit: Enemy[] = [];
+  world.forEachEnemyNear(strike.x, strike.y, strike.radius, (e) => hit.push(e));
+  for (let k = 0; k < (strike.arcs ?? 0); k++) {
+    const next = world.nearestEnemy(strike.x, strike.y, strike.radius + arc.range, hit);
+    if (!next) break;
+    hit.push(next);
+    world.damageEnemy(next, strike.damage * arc.power, strike.x, strike.y, 0);
+    world.addEffect({ kind: 'chain', points: [strike.x, strike.y, next.x, next.y], life: 0.18, maxLife: 0.18 });
+  }
 }
 
 function wrapAngle(angle: number): number {

@@ -289,7 +289,7 @@ export function guardTarget(world: World): void {
 }
 
 /** Passives in the order a sensible player takes them: damage and toughness first. */
-const PASSIVE_ORDER: readonly PassiveId[] = ['power', 'vitality', 'haste', 'reach', 'swift', 'regen', 'magnet'];
+const PASSIVE_ORDER: readonly PassiveId[] = ['power', 'vitality', 'haste', 'reach', 'guard', 'focus', 'swift', 'regen', 'wisdom', 'magnet'];
 
 /** The card a sensible player takes: a new skill while a slot is free, then upgrades to what they own, then passives by use. */
 export function pickCard(world: World): number {

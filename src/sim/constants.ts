@@ -2,6 +2,9 @@
 export const TICK_RATE = 30;
 export const DT = 1 / TICK_RATE;
 
+/** Bosses shrug off most of a stun: they stand still this share of the time a normal monster would. */
+export const BOSS_STUN_SHARE = 0.3;
+
 /**
  * EXP gems (owner 2026-12-05, round 3). A normal kill drops a gem only some of the time; most are the small common gem worth the
  * monster's EXP, a few are a mid gem, and very few the big top gem. Elites and bosses always drop a (big) gem.

@@ -14,6 +14,7 @@ Web survivors-like game named **UP Class Online** ("UP Class" for short) with a 
 - `docs/05-tech.md` — stack, architecture rules, commands
 - `docs/06-items-economy.md` — equipment slots, drops, enhancement, player market
 - `docs/07-ui.md` — screen layouts: town HUD, settings, login and character select, reward chests
+- `docs/08-story.md` — story, the prologue script scene by scene, and its dialogue (Thai and English)
 - `docs/tasks.md` — who does what; update the status when you start or finish a task
 - `docs/art-registry.md` and `art/selected-assets.json` — current selected art, canonical files, revisions, and integration status; read before creating, replacing or importing art
 

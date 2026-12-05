@@ -3,6 +3,8 @@ import { isClassId } from '../data/classes';
 import type { HubPlayerView } from '../net/hubProtocol';
 import { HUB_SEND_RATE } from '../net/hubProtocol';
 import { fitHeroSprite, heroShadowScale, registerHeroLook } from './heroTextures';
+import { walkTimeScale } from './assets';
+import { HUB_SPEED } from '../sim/hub';
 import { TEX } from './textures';
 import { textStyle } from './ui';
 
@@ -34,6 +36,8 @@ interface Remote {
   label: Phaser.GameObjects.Text;
   idle: string;
   run: string;
+  /** Walk playback speed in town for this player's class (walkTimeScale). */
+  walkScale: number;
   /** The name sits this many px above the feet: just over the head or hat. */
   labelLift: number;
   snaps: Snap[];
@@ -71,7 +75,7 @@ export class RemotePlayers {
       .setResolution(this.resolution);
     const now = performance.now();
     const snap = { t: now, x: player.x, y: player.y, faceX: player.faceX, moving: player.moving };
-    this.players.set(id, { sprite, shadow, label, idle: look.idle, run: look.run, labelLift, snaps: [snap], offset: null, heard: now });
+    this.players.set(id, { sprite, shadow, label, idle: look.idle, run: look.run, walkScale: walkTimeScale(classId, HUB_SPEED), labelLift, snaps: [snap], offset: null, heard: now });
   }
 
   move(id: string, player: HubPlayerView): void {
@@ -138,6 +142,7 @@ export class RemotePlayers {
       const moving = face.moving || Math.abs(newest.x - x) + Math.abs(newest.y - y) > 1;
       const anim = moving ? remote.run : remote.idle;
       if (remote.sprite.anims.currentAnim?.key !== anim) remote.sprite.play(anim);
+      remote.sprite.anims.timeScale = moving ? remote.walkScale : 1;
       // Half a step behind: on the same spot our own hero is drawn in front.
       remote.sprite.setPosition(x, y).setDepth(y - 0.5).setFlipX(face.faceX < 0);
       remote.shadow.setPosition(x, y - 1);

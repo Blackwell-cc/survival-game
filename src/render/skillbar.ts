@@ -1,11 +1,13 @@
 import type Phaser from 'phaser';
 import { POTION } from '../data/items';
-import { MAX_SKILL_LEVEL, SKILLS } from '../data/skills';
+import { PASSIVES } from '../data/passives';
+import { MAX_SKILL_LEVEL, SKILLS, isAlwaysOn } from '../data/skills';
+import { MAX_EDGE, maxFrameKey, maxIconKey } from './maxForm';
 import { t } from '../i18n';
-import { SLOT_LEVELS } from '../sim/progression';
-import type { OwnedSkill } from '../sim/types';
+import { MAX_PASSIVES, SLOT_LEVELS } from '../sim/progression';
+import type { OwnedPassive, OwnedSkill } from '../sim/types';
 import type { World } from '../sim/world';
-import { itemIconKey, skillIconKey } from './assets';
+import { PIXEL_ICON_SIZE, itemIconKey, passiveIconKey, skillIconKey } from './assets';
 import { COLOR, textStyle } from './ui';
 import { SLOT_BORDER, kitFrame, kitScale } from './uikit';
 
@@ -20,7 +22,9 @@ export interface SkillBarActions {
 const SLOTS = SLOT_LEVELS.length;
 /** Seconds of white flash when a skill becomes ready. */
 const FLASH_TIME = 0.35;
-const EDGE = { idle: 0x5a4a8a, ready: 0xffd166, locked: 0x3a3152, potion: 0x5ad16a };
+const EDGE = { idle: 0x5a4a8a, ready: 0xffd166, locked: 0x3a3152, potion: 0x5ad16a, passive: 0x7cc7ff, passiveEmpty: 0x34475e };
+/** The auto switch's lamp and glow while auto is on, and the lamp's dark glass while it is off. */
+const AUTO_LIGHT = { on: 0x6ef08a, glow: 0x5ad16a, fill: 0x1d5a33, off: 0x3a3152 };
 /** The potion slot glows, asking to be pressed, when HP is below this share and a bottle is ready. */
 const POTION_HINT_HP = 0.5;
 
@@ -37,6 +41,30 @@ interface PotionSlot {
   seconds: Phaser.GameObjects.Text;
   wasReady: boolean;
   flash: number;
+}
+
+/** One of the five passive slots above the skill slots (owner 2026-12-06): a small blue-edged box with the icon and level dots. */
+interface PassiveSlot {
+  x: number;
+  y: number;
+  size: number;
+  icon: Phaser.GameObjects.Image;
+  shown: string;
+}
+
+/** The auto/manual switch: a dark button with a lamp that lights up green (and a glow round the button) while auto is on. */
+interface AutoSwitch {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  /** Width of the frame's border in screen pixels: the light and the label stay inside it. */
+  border: number;
+  frame: Phaser.GameObjects.NineSlice;
+  label: Phaser.GameObjects.Text;
+  /** Lamp center and radius, placed with the label so the two sit centered together. */
+  lampX: number;
+  lampR: number;
 }
 
 interface Slot {
@@ -59,12 +87,12 @@ interface Slot {
 }
 
 /**
- * The skill bar at the bottom of the screen (docs/02-classes.md, "แถบสกิล"): the basic attack (small),
- * five skill slots that open with the in-run level, the potion slot (Q) and the auto/manual switch. Each slot shows the
- * skill icon, a dark sweep for the cooldown with the seconds left, a flash when ready, the key 1–5 and
- * five level dots. On a phone held upright the slots become bigger buttons in two rows at the bottom
- * right (two on top, three below), next to the thumb (the potion left of the top row), while the left
- * side stays free for the joystick.
+ * The skill bar at the bottom of the screen (docs/02-classes.md, "แถบสกิล"; docs/07-ui.md): the basic attack (small),
+ * five skill slots that open with the in-run level, the potion slot (Q) and the auto/manual switch (T), with a row of
+ * five small passive slots above. Each skill slot shows the skill icon, a dark sweep for the cooldown with the seconds
+ * left, a flash when ready, the key 1–5 and five level dots. On a phone held upright the slots become bigger buttons
+ * in two rows at the bottom right (two on top, three below), next to the thumb (the potion left of the top row), with
+ * the switch and the passive row above them, while the left side stays free for the joystick.
  */
 export class SkillBar {
   private back: Phaser.GameObjects.Graphics;
@@ -74,8 +102,8 @@ export class SkillBar {
   private basic: Slot | null = null;
   private slots: Slot[] = [];
   private potion: PotionSlot | null = null;
-  private toggle: Phaser.GameObjects.NineSlice | null = null;
-  private toggleText: Phaser.GameObjects.Text | null = null;
+  private passives: PassiveSlot[] = [];
+  private toggle: AutoSwitch | null = null;
   private objects: Phaser.GameObjects.GameObject[] = [];
   private shownAuto: boolean | null = null;
   /** Top edge of the whole bar, so other HUD parts can stay above it. */
@@ -109,6 +137,12 @@ export class SkillBar {
     let potionSize: number;
     let toggleAt: [number, number];
     let toggleW: number;
+    let toggleH: number;
+    /** Passive row: slot size, gap, the right end of the row (cluster) or its centre (bar), and its centre line. */
+    let passiveSize: number;
+    let passiveGap: number;
+    const passiveXs: number[] = [];
+    let passiveY: number;
     if (cluster) {
       // Phone upright: big buttons at the bottom right in three columns, two on top and three below.
       size = Math.round(Math.max(52, Math.min(80, unit * 0.16)));
@@ -123,8 +157,14 @@ export class SkillBar {
       potionSize = Math.round(size * 0.8);
       potionAt = [col(0), upper];
       toggleW = size * 2 + gap;
-      toggleAt = [(col(1) + col(2)) / 2, upper - size * 0.9 - gap];
-      this.top = toggleAt[1] - size * 0.3;
+      toggleH = Math.round(size * 0.56);
+      toggleAt = [(col(1) + col(2)) / 2, upper - size / 2 - gap - toggleH / 2];
+      // Passives: a row of five over the switch, ending at the cluster's right edge.
+      passiveSize = Math.round(Math.max(30, size * 0.48));
+      passiveGap = Math.round(passiveSize * 0.2);
+      passiveY = toggleAt[1] - toggleH / 2 - gap - passiveSize / 2;
+      for (let i = 0; i < MAX_PASSIVES; i++) passiveXs.push(width - pad - passiveSize / 2 - (MAX_PASSIVES - 1 - i) * (passiveSize + passiveGap));
+      this.top = passiveY - passiveSize / 2;
     } else {
       size = Math.round(Math.max(44, Math.min(72, unit * 0.085)));
       const gap = Math.round(size * 0.14);
@@ -143,27 +183,109 @@ export class SkillBar {
       x += gap;
       potionAt = [x + potionSize / 2, y];
       x += potionSize + gap * 2;
+      toggleH = Math.round(size * 0.86);
       toggleAt = [x + toggleW / 2, y];
-      this.top = y - size / 2;
+      // Passives: a row of five centred over the five skill slots.
+      passiveSize = Math.round(Math.max(30, size * 0.5));
+      passiveGap = Math.round(passiveSize * 0.22);
+      passiveY = y - size / 2 - gap - passiveSize / 2;
+      const middle = (centers[0][0] + centers[SLOTS - 1][0]) / 2;
+      for (let i = 0; i < MAX_PASSIVES; i++) passiveXs.push(middle + (i - (MAX_PASSIVES - 1) / 2) * (passiveSize + passiveGap));
+      this.top = passiveY - passiveSize / 2;
     }
 
     this.slots = centers.map(([x, y], i) => this.makeSlot(x, y, size, i));
     this.basic = this.makeSlot(basicAt[0], basicAt[1], Math.round(size * 0.72), -1);
     this.potion = this.makePotion(potionAt[0], potionAt[1], potionSize, !cluster);
 
-    const toggleH = cluster ? Math.round(size * 0.5) : Math.round(size * 0.8);
-    const toggleSize = Math.max(12, Math.round(toggleH * (cluster ? 0.42 : 0.3)));
-    this.toggle = this.keep(kitFrame(this.scene, 'ui_icon_frame', toggleAt[0], toggleAt[1], toggleW, toggleH, kitScale(unit))).setDepth(this.depth);
-    this.toggle
-      .setInteractive({ useHandCursor: true })
-      .on('pointerdown', () => this.scene.time.delayedCall(0, () => this.actions.toggleAuto()));
-    this.toggleText = this.keep(this.scene.add.text(toggleAt[0], toggleAt[1] + (cluster ? 0 : toggleH * 0.08), '', textStyle(toggleSize, COLOR.text, '600')))
-      .setOrigin(0.5)
+    this.passives = passiveXs.map((px) => this.makePassive(px, passiveY, passiveSize));
+    // The key letter matches the 1–5 and Q on the slots.
+    this.toggle = this.makeSwitch(toggleAt[0], toggleAt[1], toggleW, toggleH, kitScale(unit), cluster ? 0 : Math.max(10, Math.round(size * 0.22)));
+  }
+
+  /**
+   * The auto/manual switch. The key T sits in the top-left corner inside the frame, like 1–5 and Q on the slots
+   * (owner 2026-12-06: it used to stick out over the frame's top edge); the lamp and the word share the middle.
+   */
+  private makeSwitch(x: number, y: number, w: number, h: number, px: number, keySize: number): AutoSwitch {
+    const frame = this.keep(kitFrame(this.scene, 'ui_icon_frame', x, y, w, h, px)).setDepth(this.depth);
+    frame.setInteractive({ useHandCursor: true }).on('pointerdown', () => this.scene.time.delayedCall(0, () => this.actions.toggleAuto()));
+    const border = 4 * px;
+    const inner = h - border * 2;
+    const labelSize = Math.max(11, Math.round(Math.min(inner * 0.62, h * 0.3)));
+    const label = this.keep(this.scene.add.text(x, y, '', textStyle(labelSize, COLOR.text, '600', { stroke: '#0c0a12', strokeThickness: 3 })))
+      .setOrigin(0, 0.5)
       .setDepth(this.depth + 3);
-    if (!cluster) {
-      this.keep(this.scene.add.text(toggleAt[0], toggleAt[1] - toggleH / 2 + 2, t('skillbar.toggleKey'), textStyle(Math.max(10, toggleSize * 0.75), COLOR.muted)))
-          .setOrigin(0.5, 0)
-          .setDepth(this.depth + 3);
+    if (keySize > 0) {
+      this.keep(
+        this.scene.add.text(x - w / 2 + border - 2, y - h / 2 + border - 3, t('skillbar.toggleKey'), textStyle(keySize, COLOR.text, '600', { stroke: '#0c0a12', strokeThickness: 3 })),
+      ).setDepth(this.depth + 3);
+    }
+    return { x, y, w, h, border, frame, label, lampX: x, lampR: Math.max(3, Math.round(labelSize * 0.3)) };
+  }
+
+  /** Writes the switch's word and centres the lamp and the word together, shrinking the word if the button is narrow. */
+  private setSwitchLabel(sw: AutoSwitch, auto: boolean): void {
+    const label = sw.label.setScale(1).setText(t(auto ? 'skillbar.auto' : 'skillbar.manual')).setColor(auto ? COLOR.text : COLOR.muted);
+    const gap = Math.round(sw.lampR * 1.4);
+    const room = sw.w - sw.border * 2 - 6;
+    const scale = Math.min(1, (room - sw.lampR * 2 - gap) / Math.max(1, label.width));
+    label.setScale(scale);
+    const total = sw.lampR * 2 + gap + label.width * scale;
+    const left = sw.x - total / 2;
+    sw.lampX = left + sw.lampR;
+    label.setPosition(Math.round(left + sw.lampR * 2 + gap), Math.round(sw.y + sw.h * 0.03));
+  }
+
+  /** Lights the switch: a green glass lamp, a green wash inside and a pulsing glow round the button while auto is on; all dark when off. */
+  private drawSwitch(sw: AutoSwitch, auto: boolean, pulse: number): void {
+    const { x, y, w, h, border, lampX, lampR } = sw;
+    const ly = y + h * 0.03;
+    if (auto) {
+      this.front.fillStyle(AUTO_LIGHT.fill, 0.55).fillRect(x - w / 2 + border, y - h / 2 + border, w - border * 2, h - border * 2);
+      this.glow.lineStyle(3, AUTO_LIGHT.glow, 0.45 + 0.5 * pulse).strokeRect(x - w / 2 - 2, y - h / 2 - 2, w + 4, h + 4);
+      this.glow.fillStyle(AUTO_LIGHT.on, 0.25 + 0.2 * pulse).fillCircle(lampX, ly, lampR * 2);
+      this.glow.fillStyle(AUTO_LIGHT.on, 1).fillCircle(lampX, ly, lampR);
+      this.glow.fillStyle(0xffffff, 0.85).fillCircle(lampX - lampR * 0.35, ly - lampR * 0.35, Math.max(1, lampR * 0.35));
+    } else {
+      this.glow.fillStyle(0x0c0a12, 1).fillCircle(lampX, ly, lampR + 1);
+      this.glow.fillStyle(AUTO_LIGHT.off, 1).fillCircle(lampX, ly, lampR);
+    }
+  }
+
+  private makePassive(x: number, y: number, size: number): PassiveSlot {
+    const icon = this.keep(this.scene.add.image(x, y, '__DEFAULT')).setDepth(this.depth + 1).setVisible(false);
+    return { x, y, size, icon, shown: '' };
+  }
+
+  /** A passive slot: dark box, the icon (whole-pixel scale when it fits), a blue edge (gold at max level) and level dots. */
+  private drawPassive(slot: PassiveSlot, passive: OwnedPassive | null): void {
+    const { x, y, size } = slot;
+    const half = size / 2;
+    const id = passive ? passive.id : '';
+    if (id !== slot.shown) {
+      slot.shown = id;
+      slot.icon.setVisible(!!passive);
+      if (passive) {
+        const inner = size - 6;
+        const scale = inner >= PIXEL_ICON_SIZE ? Math.floor(inner / PIXEL_ICON_SIZE) : inner / PIXEL_ICON_SIZE;
+        slot.icon.setTexture(passiveIconKey(passive.id)).setScale(scale);
+      }
+    }
+    this.back.fillStyle(passive ? COLOR.barBack : 0x16121f, passive ? 0.88 : 0.6).fillRect(x - half, y - half, size, size);
+    if (!passive) {
+      this.front.lineStyle(2, EDGE.passiveEmpty, 0.85).strokeRect(x - half + 1, y - half + 1, size - 2, size - 2);
+      return;
+    }
+    const maxed = passive.level >= PASSIVES[passive.id].maxLevel;
+    this.front.lineStyle(2, maxed ? EDGE.ready : EDGE.passive, 1).strokeRect(x - half + 1, y - half + 1, size - 2, size - 2);
+    const dot = Math.max(1.5, size * 0.045);
+    const max = PASSIVES[passive.id].maxLevel;
+    for (let k = 0; k < max; k++) {
+      const dx = x + (k - (max - 1) / 2) * dot * 2.8;
+      const dy = y + half - dot * 2;
+      this.front.fillStyle(0x0c0a12, 0.85).fillCircle(dx, dy, dot + 1);
+      this.front.fillStyle(maxed ? 0xff9a3d : k < passive.level ? EDGE.passive : 0x4a4060, 1).fillCircle(dx, dy, dot);
     }
   }
 
@@ -171,9 +293,9 @@ export class SkillBar {
     const p = world.player;
     const dt = Math.min(0.1, this.scene.game.loop.delta / 1000);
     const auto = world.autoCast;
-    if (auto !== this.shownAuto && this.toggleText && this.toggle) {
+    if (auto !== this.shownAuto && this.toggle) {
       this.shownAuto = auto;
-      this.toggleText.setText(t(auto ? 'skillbar.auto' : 'skillbar.manual')).setColor(auto ? COLOR.text : COLOR.accent);
+      this.setSwitchLabel(this.toggle, auto);
     }
 
     const back = this.back.clear();
@@ -189,11 +311,15 @@ export class SkillBar {
       slot.frame.setVisible(!maxed).setAlpha(locked ? 0.45 : 1);
       slot.maxFrame.setVisible(maxed);
 
-      const id = skill ? skill.id : '';
+      // Max form swaps in the recoloured icon (src/render/maxForm.ts), so a maxed skill reads at a glance.
+      const id = skill ? `${skill.id}${maxed ? ':max' : ''}` : '';
       if (id !== slot.shownSkill) {
         slot.shownSkill = id;
         slot.icon.setVisible(!!skill);
-        if (skill) slot.icon.setTexture(skillIconKey(skill.id)).setDisplaySize(size - border * 2, size - border * 2);
+        if (skill) {
+          const key = maxed ? maxIconKey(this.scene, skill.id) : skillIconKey(skill.id);
+          slot.icon.setTexture(key).setDisplaySize(size - border * 2, size - border * 2);
+        }
         slot.wasReady = false;
       }
       slot.lock?.setVisible(locked).setText(locked ? t('skillbar.unlockAt', { n: unlockAt }) : '');
@@ -221,18 +347,19 @@ export class SkillBar {
       }
       // Manual mode: a ready skill glows gold, asking to be pressed.
       if (manualSlot && ready) this.glow.lineStyle(3, EDGE.ready, pulse).strokeRect(x - half - 2, y - half - 2, size + 4, size + 4);
-      // Max form: the bright frame, with a spark running around it.
+      // Max form: the awakened pink frame with a soft pink glow round it, and a spark running along it.
       if (maxed) {
+        this.glow.lineStyle(2, MAX_EDGE, 0.25 + 0.35 * pulse).strokeRect(x - half - 2, y - half - 2, size + 4, size + 4);
         const [sx, sy] = squareEdgePoint(x, y, half - border / 2, (this.scene.time.now / 1400) % 1);
         this.glow.fillStyle(0xffffff, 0.95).fillCircle(sx, sy, Math.max(1.5, size * 0.035));
       }
-      // Five level dots along the bottom, inside the frame (all orange once maxed).
+      // Five level dots along the bottom, inside the frame (all pink once maxed).
       const dot = Math.max(2, size * 0.045);
       for (let k = 0; k < 5; k++) {
         const dx = x + (k - 2) * dot * 3;
         const dy = y + inner - dot * 1.8;
         front.fillStyle(0x0c0a12, 0.85).fillCircle(dx, dy, dot + 1);
-        front.fillStyle(maxed ? 0xff9a3d : k < skill.level ? 0xffd166 : 0x4a4060, 1).fillCircle(dx, dy, dot);
+        front.fillStyle(maxed ? MAX_EDGE : k < skill.level ? 0xffd166 : 0x4a4060, 1).fillCircle(dx, dy, dot);
       }
     };
 
@@ -240,11 +367,13 @@ export class SkillBar {
     this.slots.forEach((slot, i) => {
       const locked = i >= p.slots;
       const skill = p.skills[i] ?? null;
-      // Auras work all the time: no cooldown sweep and no "press me" glow.
-      const aura = !!skill && SKILLS[skill.id].kind === 'aura';
-      draw(slot, skill, locked, SLOT_LEVELS[i] ?? 0, !auto && !aura, !aura);
+      // Always-on skills (Spinning Blades, Frost Orbit) need no button: no "press me" glow.
+      const always = !!skill && isAlwaysOn(SKILLS[skill.id].kind, skill.level);
+      draw(slot, skill, locked, SLOT_LEVELS[i] ?? 0, !auto && !always, true);
     });
     if (this.potion) this.drawPotion(this.potion, world, pulse, dt);
+    this.passives.forEach((slot, i) => this.drawPassive(slot, p.passives[i] ?? null));
+    if (this.toggle) this.drawSwitch(this.toggle, auto, pulse);
   }
 
   private drawPotion(slot: PotionSlot, world: World, pulse: number, dt: number): void {
@@ -311,7 +440,9 @@ export class SkillBar {
     const icon = this.keep(this.scene.add.image(x, y, '__DEFAULT')).setDepth(this.depth + 1).setVisible(false);
     const { px, border } = slotScale(size);
     const frame = this.keep(kitFrame(this.scene, 'ui_slot_skill', x, y, size, size, px)).setDepth(this.depth + 2);
-    const maxFrame = this.keep(kitFrame(this.scene, 'ui_slot_skill_max', x, y, size, size, px)).setDepth(this.depth + 2).setVisible(false);
+    const maxFrame = this.keep(kitFrame(this.scene, 'ui_slot_skill_max', x, y, size, size, px, maxFrameKey(this.scene, 'ui_slot_skill_max')))
+      .setDepth(this.depth + 2)
+      .setVisible(false);
     const secondsSize = Math.max(13, Math.round(size * 0.36));
     const seconds = this.keep(
       this.scene.add.text(x, y, '', textStyle(secondsSize, COLOR.text, '600', { stroke: '#0c0a12', strokeThickness: 4 })),

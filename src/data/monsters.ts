@@ -88,14 +88,17 @@ export interface MonsterPuddle {
 
 export type PuddleKind = 'poison' | 'spore' | 'toxic' | 'goo' | 'slime';
 
-/** Every small slime hops like this unless it says otherwise; bosses hop slower and higher. */
-const HOP_SMALL: SlimeHop = { period: 0.62, air: 0.72, creep: 0.5, lift: 9 };
+/**
+ * Every small slime hops like this unless it says otherwise; bosses hop slower and higher. Small hops are low and short since the
+ * owner's playtest 2026-12-05 ("the slimes jump too high and too far for a new player"): lift 9 → 5, and a little more time on the ground.
+ */
+const HOP_SMALL: SlimeHop = { period: 0.66, air: 0.64, creep: 0.5, lift: 5 };
 const HOP_BOSS: SlimeHop = { period: 1.05, air: 0.6, creep: 0.5, lift: 14 };
 const SLIME_BOSS: MonsterAi = { kind: 'slime', hop: HOP_BOSS };
 
 /**
  * What a stage boss does (src/sim/miniboss.ts). It stomps after the hero like every boss and, every few seconds, stops to wind up
- * one of its moves, each with a warning the player can see. Painted art for it is `boss_<id>_move_2f` (320x160: two 160 px cells, feet on
+ * one of its moves (slam, call, charge, rain: at least two each), each with a warning the player can see. Painted art for it is `boss_<id>_move_2f` (320x160: two 160 px cells, feet on
  * row 154); until that file exists `base`'s sheet drawn `scale` times as big and tinted stands in (src/render/zoneArt.ts).
  */
 export interface MiniBossDef {
@@ -109,6 +112,13 @@ export interface MiniBossDef {
   slam?: { radius: number; damage: number; start: number };
   /** Shout: circles mark the ground, then `count` (min, max) of `monster` at 60% HP jump out; below half HP it calls one or two more. */
   call?: { monster: MonsterId; count: readonly [number, number] };
+  /** Charge: circles mark a lane through where the hero stands, then it dashes down it at `speed` px/s; `damage` times its touch damage. */
+  charge?: { speed: number; damage: number };
+  /**
+   * Rain: `count` circles of `radius` mark the ground round the hero (one right under them; two more below half HP), then each
+   * bursts for `damage` times its touch damage, leaving `puddle` behind when set (goo, poison, spores; none for a volley of arrows).
+   */
+  rain?: { count: number; radius: number; damage: number; puddle?: { kind: PuddleKind; dps: number; life: number; slow?: number } };
   /** Look of its blasts. */
   blast: 'slime' | 'steel';
 }
@@ -143,13 +153,13 @@ export const MONSTERS: Record<MonsterId, MonsterDef> = {
   // each later one brings a new attack: green bumps, poison spits, sticky leaves goo that slows, boom blows up.
   slimeGreen: {
     id: 'slimeGreen', hp: 10, speed: 46, damage: 7, radius: 12, xp: 1, knockResist: 0,
-    ai: { kind: 'slime', hop: HOP_SMALL, attack: { kind: 'bump', range: 50, windup: 0.45, leapSpeed: 200, leapTime: 0.22, recover: 0.4, cooldown: 3.5 } },
+    ai: { kind: 'slime', hop: HOP_SMALL, attack: { kind: 'bump', range: 50, windup: 0.45, leapSpeed: 160, leapTime: 0.2, recover: 0.45, cooldown: 3.5 } },
   },
   slimePoison: {
     id: 'slimePoison', hp: 17, speed: 44, damage: 9, radius: 12, xp: 2, knockResist: 0,
     puddle: { radius: 24, dps: 10, life: 2.5, kind: 'toxic' },
     ai: {
-      kind: 'slime', hop: { period: 0.7, air: 0.7, creep: 0.5, lift: 8 },
+      kind: 'slime', hop: { period: 0.72, air: 0.64, creep: 0.5, lift: 5 },
       attack: {
         kind: 'spit', near: 80, range: 220, windup: 0.8, recover: 0.5, cooldown: 5.5, splash: 24, damage: 0.7,
         puddle: { radius: 20, dps: 6, life: 1.8, kind: 'toxic' },
@@ -160,12 +170,12 @@ export const MONSTERS: Record<MonsterId, MonsterDef> = {
   slimeSticky: {
     id: 'slimeSticky', hp: 26, speed: 38, damage: 8, radius: 13, xp: 2, knockResist: 0.25,
     puddle: { radius: 28, dps: 0, life: 2.8, slow: 0.35, kind: 'goo' },
-    ai: { kind: 'slime', hop: { period: 0.9, air: 0.6, creep: 0.4, lift: 6 }, attack: { kind: 'bump', range: 46, windup: 0.55, leapSpeed: 160, leapTime: 0.26, recover: 0.5, cooldown: 4 } },
+    ai: { kind: 'slime', hop: { period: 0.9, air: 0.6, creep: 0.4, lift: 4 }, attack: { kind: 'bump', range: 46, windup: 0.55, leapSpeed: 160, leapTime: 0.26, recover: 0.5, cooldown: 4 } },
   },
   // Quick and jittery; runs up and blows itself up. Few at a time.
   slimeBoom: {
     id: 'slimeBoom', hp: 14, speed: 60, damage: 8, radius: 12, xp: 3, knockResist: 0, maxAlive: 6,
-    ai: { kind: 'slime', hop: { period: 0.46, air: 0.7, creep: 0.5, lift: 7 }, attack: { kind: 'boom', range: 46, fuse: 1, radius: 58, damage: 2.2 } },
+    ai: { kind: 'slime', hop: { period: 0.5, air: 0.66, creep: 0.5, lift: 5 }, attack: { kind: 'boom', range: 46, fuse: 1, radius: 58, damage: 2.2 } },
   },
   kingSlime: { id: 'kingSlime', hp: 2600, speed: 42, damage: 18, radius: 50, xp: 60, knockResist: 1, boss: true, ai: { kind: 'slime', hop: { period: 1.15, air: 0.6, creep: 0.5, lift: 18 } } },
 
@@ -206,73 +216,73 @@ export const MONSTERS: Record<MonsterId, MonsterDef> = {
   // Meadow
   bigSlime: {
     id: 'bigSlime', hp: 280, speed: 40, damage: 16, radius: 40, xp: 30, knockResist: 1, boss: true, ai: SLIME_BOSS,
-    mini: { base: 'slimeGreen', scale: 3.4, tint: null, blast: 'slime', slam: { radius: 88, damage: 1.7, start: 190 } },
+    mini: { base: 'slimeGreen', scale: 3.4, tint: null, rain: { count: 3, radius: 34, damage: 1, puddle: { kind: 'goo', dps: 0, life: 3, slow: 0.35 } }, blast: 'slime', slam: { radius: 88, damage: 1.7, start: 190 } },
   },
   toxicSlime: {
     id: 'toxicSlime', hp: 360, speed: 42, damage: 19, radius: 40, xp: 36, knockResist: 1, boss: true, ai: SLIME_BOSS,
     puddle: { radius: 80, dps: 12, life: 3.5, kind: 'toxic' },
-    mini: { base: 'slimePoison', scale: 3.4, tint: null, blast: 'slime', slam: { radius: 92, damage: 1.6, start: 190 }, call: { monster: 'slimePoison', count: [3, 4] } },
+    mini: { base: 'slimePoison', scale: 3.4, tint: null, rain: { count: 4, radius: 34, damage: 1, puddle: { kind: 'toxic', dps: 10, life: 3 } }, blast: 'slime', slam: { radius: 92, damage: 1.6, start: 190 }, call: { monster: 'slimePoison', count: [3, 4] } },
   },
   wardenSlime: {
     id: 'wardenSlime', hp: 440, speed: 40, damage: 18, radius: 38, xp: 40, knockResist: 1, boss: true, ai: SLIME_BOSS,
-    mini: { base: 'slimeGreen', scale: 3.2, tint: 0x8fb4ff, blast: 'slime', call: { monster: 'slimeGreen', count: [4, 6] } },
+    mini: { base: 'slimeGreen', scale: 3.2, tint: 0x8fb4ff, slam: { radius: 88, damage: 1.6, start: 190 }, charge: { speed: 380, damage: 1.4 }, blast: 'slime', call: { monster: 'slimeGreen', count: [4, 6] } },
   },
   gluttonSlime: {
     id: 'gluttonSlime', hp: 560, speed: 36, damage: 21, radius: 43, xp: 46, knockResist: 1, boss: true, ai: SLIME_BOSS,
-    mini: { base: 'slimePoison', scale: 3.6, tint: 0xffb872, blast: 'slime', slam: { radius: 105, damage: 1.7, start: 210 }, call: { monster: 'slimeGreen', count: [4, 5] } },
+    mini: { base: 'slimePoison', scale: 3.6, tint: 0xffb872, rain: { count: 4, radius: 38, damage: 1.1, puddle: { kind: 'goo', dps: 0, life: 3, slow: 0.35 } }, blast: 'slime', slam: { radius: 105, damage: 1.7, start: 210 }, call: { monster: 'slimeGreen', count: [4, 5] } },
   },
   bristleWolf: {
     id: 'bristleWolf', hp: 520, speed: 56, damage: 22, radius: 41, xp: 50, knockResist: 1, boss: true,
-    mini: { base: 'wolf', scale: 2.3, tint: 0xc4c4dc, blast: 'steel', slam: { radius: 96, damage: 1.6, start: 210 }, call: { monster: 'wolf', count: [2, 3] } },
+    mini: { base: 'wolf', scale: 2.3, tint: 0xc4c4dc, charge: { speed: 460, damage: 1.4 }, blast: 'steel', slam: { radius: 96, damage: 1.6, start: 210 }, call: { monster: 'wolf', count: [2, 3] } },
   },
   banditCaptain: {
     id: 'banditCaptain', hp: 640, speed: 52, damage: 24, radius: 34, xp: 56, knockResist: 1, boss: true,
-    mini: { base: 'bandit', scale: 2.6, tint: 0xff9d8a, blast: 'steel', slam: { radius: 92, damage: 1.7, start: 200 }, call: { monster: 'bandit', count: [3, 4] } },
+    mini: { base: 'bandit', scale: 2.6, tint: 0xff9d8a, charge: { speed: 430, damage: 1.4 }, blast: 'steel', slam: { radius: 92, damage: 1.7, start: 200 }, call: { monster: 'bandit', count: [3, 4] } },
   },
   banditAmbusher: {
     id: 'banditAmbusher', hp: 600, speed: 46, damage: 24, radius: 29, xp: 60, knockResist: 1, boss: true,
-    mini: { base: 'banditArcher', scale: 2.4, tint: 0xffe69a, blast: 'steel', slam: { radius: 84, damage: 1.5, start: 190 }, call: { monster: 'banditArcher', count: [2, 3] } },
+    mini: { base: 'banditArcher', scale: 2.4, tint: 0xffe69a, rain: { count: 5, radius: 30, damage: 1 }, blast: 'steel', slam: { radius: 84, damage: 1.5, start: 190 }, call: { monster: 'banditArcher', count: [2, 3] } },
   },
   banditBrute: {
     id: 'banditBrute', hp: 820, speed: 46, damage: 29, radius: 39, xp: 66, knockResist: 1, boss: true,
-    mini: { base: 'bandit', scale: 3, tint: 0xcfa27e, blast: 'steel', slam: { radius: 112, damage: 1.9, start: 220 }, call: { monster: 'bandit', count: [3, 5] } },
+    mini: { base: 'bandit', scale: 3, tint: 0xcfa27e, charge: { speed: 400, damage: 1.6 }, blast: 'steel', slam: { radius: 112, damage: 1.9, start: 220 }, call: { monster: 'bandit', count: [3, 5] } },
   },
   // Mushroom forest
   elderMushroom: {
     id: 'elderMushroom', hp: 900, speed: 26, damage: 19, radius: 48, xp: 60, knockResist: 1, boss: true,
     puddle: { radius: 90, dps: 0, life: 4, slow: 0.45, kind: 'spore' },
-    mini: { base: 'mushroom', scale: 3, tint: 0xffd9ae, blast: 'slime', slam: { radius: 100, damage: 1.7, start: 200 } },
+    mini: { base: 'mushroom', scale: 3, tint: 0xffd9ae, rain: { count: 4, radius: 40, damage: 1, puddle: { kind: 'spore', dps: 0, life: 3.5, slow: 0.4 } }, call: { monster: 'mushroom', count: [2, 3] }, blast: 'slime', slam: { radius: 100, damage: 1.7, start: 200 } },
   },
   batMatriarch: {
     id: 'batMatriarch', hp: 700, speed: 70, damage: 18, radius: 34, xp: 66, knockResist: 1, boss: true,
-    mini: { base: 'bat', scale: 3.4, tint: 0xd7a8ff, blast: 'steel', call: { monster: 'bat', count: [4, 6] } },
+    mini: { base: 'bat', scale: 3.4, tint: 0xd7a8ff, charge: { speed: 480, damage: 1.3 }, blast: 'steel', call: { monster: 'bat', count: [4, 6] } },
   },
   sporekeeper: {
     id: 'sporekeeper', hp: 1100, speed: 26, damage: 21, radius: 51, xp: 72, knockResist: 1, boss: true,
     puddle: { radius: 90, dps: 0, life: 4, slow: 0.45, kind: 'spore' },
-    mini: { base: 'mushroom', scale: 3.2, tint: 0x9fd2ff, blast: 'slime', slam: { radius: 100, damage: 1.6, start: 200 }, call: { monster: 'mushroom', count: [3, 4] } },
+    mini: { base: 'mushroom', scale: 3.2, tint: 0x9fd2ff, rain: { count: 4, radius: 40, damage: 1.1, puddle: { kind: 'spore', dps: 0, life: 3.5, slow: 0.4 } }, blast: 'slime', slam: { radius: 100, damage: 1.6, start: 200 }, call: { monster: 'mushroom', count: [3, 4] } },
   },
   glowGuardian: {
     id: 'glowGuardian', hp: 1250, speed: 24, damage: 22, radius: 54, xp: 80, knockResist: 1, boss: true,
     puddle: { radius: 100, dps: 0, life: 4.5, slow: 0.5, kind: 'spore' },
-    mini: { base: 'mushroom', scale: 3.4, tint: 0xbfff9f, blast: 'slime', slam: { radius: 118, damage: 1.8, start: 220 }, call: { monster: 'bat', count: [4, 5] } },
+    mini: { base: 'mushroom', scale: 3.4, tint: 0xbfff9f, rain: { count: 5, radius: 42, damage: 1.1, puddle: { kind: 'spore', dps: 0, life: 3.5, slow: 0.4 } }, blast: 'slime', slam: { radius: 118, damage: 1.8, start: 220 }, call: { monster: 'bat', count: [4, 5] } },
   },
   shadowWolf: {
     id: 'shadowWolf', hp: 1000, speed: 60, damage: 27, radius: 45, xp: 86, knockResist: 1, boss: true,
-    mini: { base: 'wolf', scale: 2.5, tint: 0x7a7aa6, blast: 'steel', slam: { radius: 100, damage: 1.7, start: 220 }, call: { monster: 'wolf', count: [2, 3] } },
+    mini: { base: 'wolf', scale: 2.5, tint: 0x7a7aa6, charge: { speed: 480, damage: 1.5 }, blast: 'steel', slam: { radius: 100, damage: 1.7, start: 220 }, call: { monster: 'wolf', count: [2, 3] } },
   },
   nightwing: {
     id: 'nightwing', hp: 1100, speed: 72, damage: 22, radius: 36, xp: 92, knockResist: 1, boss: true,
-    mini: { base: 'bat', scale: 3.6, tint: 0x8a66b4, blast: 'steel', call: { monster: 'bat', count: [5, 7] } },
+    mini: { base: 'bat', scale: 3.6, tint: 0x8a66b4, charge: { speed: 500, damage: 1.4 }, blast: 'steel', call: { monster: 'bat', count: [5, 7] } },
   },
   packmaster: {
     id: 'packmaster', hp: 1400, speed: 58, damage: 29, radius: 49, xp: 100, knockResist: 1, boss: true,
-    mini: { base: 'wolf', scale: 2.7, tint: 0xffc789, blast: 'steel', slam: { radius: 108, damage: 1.8, start: 230 }, call: { monster: 'wolf', count: [3, 4] } },
+    mini: { base: 'wolf', scale: 2.7, tint: 0xffc789, charge: { speed: 470, damage: 1.6 }, blast: 'steel', slam: { radius: 108, damage: 1.8, start: 230 }, call: { monster: 'wolf', count: [3, 4] } },
   },
   giantMushroom: {
     id: 'giantMushroom', hp: 1800, speed: 24, damage: 26, radius: 62, xp: 110, knockResist: 1, boss: true,
     puddle: { radius: 120, dps: 0, life: 5, slow: 0.5, kind: 'spore' },
-    mini: { base: 'mushroom', scale: 4, tint: 0xffa5a5, blast: 'slime', slam: { radius: 130, damage: 1.9, start: 240 }, call: { monster: 'mushroom', count: [3, 5] } },
+    mini: { base: 'mushroom', scale: 4, tint: 0xffa5a5, rain: { count: 5, radius: 46, damage: 1.2, puddle: { kind: 'spore', dps: 0, life: 3.5, slow: 0.4 } }, blast: 'slime', slam: { radius: 130, damage: 1.9, start: 240 }, call: { monster: 'mushroom', count: [3, 5] } },
   },
 };
 
@@ -281,6 +291,11 @@ export const MINI_BOSS_IDS: readonly MonsterId[] = (Object.values(MONSTERS) as M
 
 /** How an elite differs from the normal monster it is built from. */
 export const ELITE = { hp: 14, damage: 1.6, speed: 0.85, scale: 1.7, xp: 12, knockResist: 0.7 };
+/**
+ * Every monster that is not a boss is drawn this much smaller than its art, and its body (`radius`, its puddles and blasts)
+ * shrinks with it, so what you see is what touches you (owner 2026-12-06: monsters looked too big). Bosses keep their size.
+ */
+export const MONSTER_SIZE = 0.8;
 
 export function monsterNameKey(id: MonsterId): string {
   return `monster.${id}`;

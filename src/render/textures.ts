@@ -4,7 +4,7 @@ import { makeGround } from './groundTiles';
 import { makePixelTexture } from './pixelTexture';
 
 /**
- * Small textures drawn in code for things that have no art yet: the grass, gems, hearts, shots and
+ * Small textures drawn in code for things that have no art yet: the grass, gems, healing leaves, shots and
  * shadows. Swap any of them for real art later by loading an image under the same key.
  */
 export const TEX = {
@@ -13,7 +13,9 @@ export const TEX = {
   gemSmall: 'tex-gem-small',
   gemMid: 'tex-gem-mid',
   gemBig: 'tex-gem-big',
-  heart: 'tex-heart',
+  healLeaf: 'tex-heal-leaf',
+  /** A small four-point twinkle that flashes on EXP gems now and then. */
+  glint: 'tex-glint',
   bolt: 'tex-bolt',
   fireball: 'tex-fireball',
   wave: 'tex-wave',
@@ -47,30 +49,55 @@ const CROWN_ICON = [
   'ooooooooooo',
 ];
 
+/**
+ * EXP gem, 9×13 (owner 2026-12-06: the old 7×9 gem was lost on the grass): a tall cut crystal with a white spark on its
+ * lit face. a light face, b body, c shade, w spark.
+ */
 const GEM_ROWS = [
-  '...o...',
-  '..oao..',
-  '.oabbo.',
-  'oabbbco',
-  'oabbbco',
-  'oabbbco',
-  '.obcco.',
-  '..oco..',
-  '...o...',
+  '....o....',
+  '...oao...',
+  '..oawbo..',
+  '.oaabbbo.',
+  'oaabbbbco',
+  'oawbbbbco',
+  'oabbbbbco',
+  'oabbbbcco',
+  '.obbbbco.',
+  '..obbco..',
+  '..obcco..',
+  '...oco...',
+  '....o....',
 ];
+
+/**
+ * Healing drop (owner 2026-12-06: a leaf that heals instead of a heart): a fresh leaf with a light vein, a short stem and a
+ * small pink heart on it, so it reads as healing and doesn't vanish into the grass.
+ */
+const LEAF_ROWS = [
+  '.......ooo.',
+  '.....ooaao.',
+  '...ooaaabo.',
+  '..okhahhvo.',
+  '.oahhhhhbo.',
+  '.oabhhhbco.',
+  'oabbvhbcco.',
+  'oabvbbcco..',
+  'oavbbcoo...',
+  '.ovcoo.....',
+  'oo.........',
+];
+
+const GLINT_ROWS = ['...w...', '...w...', '..wsw..', 'wwsssww', '..wsw..', '...w...', '...w...'];
 
 export function makeRunTextures(scene: Phaser.Scene): void {
   makeGrass(scene);
   makeShadow(scene);
-  makePixelTexture(scene, TEX.gemSmall, GEM_ROWS, { o: '#1b2a4a', a: '#d8f4ff', b: '#56c8ff', c: '#2f7fd0' });
-  makePixelTexture(scene, TEX.gemMid, GEM_ROWS, { o: '#123a22', a: '#dcffd8', b: '#5ee06a', c: '#2c9a44' });
-  makePixelTexture(scene, TEX.gemBig, GEM_ROWS, { o: '#3a1446', a: '#ffe0ff', b: '#d77cff', c: '#8e3ec4' });
-  makePixelTexture(
-    scene,
-    TEX.heart,
-    ['.oo.oo.', 'oaaobbo', 'oabbbbo', 'obbbbbo', '.obbbo.', '..obo..', '...o...'],
-    { o: '#4a1020', a: '#ffd0d8', b: '#ff4d6d' },
-  );
+  makePixelTexture(scene, TEX.gemSmall, GEM_ROWS, { o: '#14234a', a: '#d8f4ff', b: '#4cc4ff', c: '#2a6fd0', w: '#ffffff' });
+  // The middle gem is gold, not green, so it doesn't vanish into the grass.
+  makePixelTexture(scene, TEX.gemMid, GEM_ROWS, { o: '#4a2a08', a: '#fff4c0', b: '#ffcf3a', c: '#d98a1c', w: '#ffffff' });
+  makePixelTexture(scene, TEX.gemBig, GEM_ROWS, { o: '#3a1446', a: '#ffe0ff', b: '#e07cff', c: '#9a3ec4', w: '#ffffff' });
+  makePixelTexture(scene, TEX.healLeaf, LEAF_ROWS, { o: '#14401c', a: '#e2ffb0', b: '#7ee05a', c: '#2f9a44', v: '#f2ffe0', h: '#ff4f86', k: '#ffc4d8' });
+  makePixelTexture(scene, TEX.glint, GLINT_ROWS, { w: '#ffffff', s: '#ffffff' });
   makeRadial(scene, TEX.bolt, 9, [
     [4.6, '#3a3f8f'],
     [3.6, '#7f8fff'],

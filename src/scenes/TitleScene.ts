@@ -1,14 +1,20 @@
 import Phaser from 'phaser';
 import type { Character } from '../characters';
-import { setActiveCharacter } from '../characters';
+import { charLevel, setActiveCharacter } from '../characters';
 import { fitHeroSprite, registerHeroLook, useSceneSheets } from '../render/heroTextures';
 import { DEFAULT_APPEARANCE } from '../data/appearance';
+import { zoneStageById } from '../data/zones';
+import { wornGearLook } from '../sim/gearLook';
 import { playMusic } from '../render/music';
 import * as sfx from '../render/sfx';
 import { TEX, makeRunTextures } from '../render/textures';
 import { Rng } from '../sim/rng';
 import { Menu, type Screen } from '../ui/menu';
 import { setHubCharacter } from './HubScene';
+import type { RunData } from './RunScene';
+
+/** A character that has never played a run starts in this stage instead of the village (C18): fight first, menus after. */
+const FIRST_STAGE = 'meadow-1';
 
 /** Field props drawn behind the menus (made by `npm run art` from art/incoming/prop_*.png). */
 const PROPS = {
@@ -87,13 +93,23 @@ export class TitleScene extends Phaser.Scene {
     playMusic('title');
   }
 
-  /** "Play" takes the character into the hub village; runs start from its north gate. */
+  /**
+   * "Play" takes the character into the hub village; runs start from its north gate. A brand-new character (no run yet) goes
+   * straight into the first stage instead, and reaches the village after it (C18: a new player should be fighting within seconds).
+   */
   private play(account: string, character: Character): void {
     sfx.unlock();
     sfx.play('select');
     setActiveCharacter(account, character.id);
     setHubCharacter(account, character.id);
-    this.scene.start('Hub');
+    const first = character.runs === 0 ? zoneStageById(FIRST_STAGE) : null;
+    if (!first) {
+      this.scene.start('Hub');
+      return;
+    }
+    const look = registerHeroLook(this, character.classId, character.look, wornGearLook(character.bag));
+    const data: RunData = { classId: character.classId, charLevel: charLevel(character), look, mapId: first.def.id, zoneStageId: first.id, firstRun: true };
+    this.scene.start('Run', data);
   }
 
   /** Rebuilds the field to fill the screen: grass, a ring of trees, a camp, a windmill, a pond and a few slimes. */

@@ -196,9 +196,9 @@ export function slimePose(
   return pose;
 }
 
-/** King Slime winding up or in the air, drawn from his 6-frame jump sheet; null to keep the old 2-frame drawing. */
+/** King Slime winding up, in the air or spitting goo, drawn from his 6-frame jump sheet; null to keep the old 2-frame drawing. */
 function kingMove(brain: BossBrain, jump: string | null, clock: number): SlimePose | null {
-  if (!jump || (brain.state !== 'windup' && brain.state !== 'jump')) return null;
+  if (!jump || (brain.state !== 'windup' && brain.state !== 'jump' && brain.state !== 'spit')) return null;
   const pose = POSE;
   pose.key = jump;
   pose.lift = 0;
@@ -207,6 +207,17 @@ function kingMove(brain: BossBrain, jump: string | null, clock: number): SlimePo
   pose.jitter = 0;
   pose.sx = 1;
   pose.sy = 1;
+  if (brain.state === 'spit') {
+    // The goo barrage: crouched and swelling (frame 0, pulsing), then stretched tall as the globs fly (frame 2).
+    if (brain.fromX === 0) {
+      const pulse = Math.sin(clock * 24) * 0.06;
+      pose.frame = 0;
+      pose.sx = 1.08 + pulse;
+      pose.sy = 1.06 - pulse;
+      pose.jitter = Math.sin(clock * 40) * 1;
+    } else pose.frame = 2;
+    return pose;
+  }
   if (brain.state === 'windup') {
     // Frame 0 crouch, then 1 the deep crouch with a tremble just before he goes.
     pose.frame = brain.timer > 0.4 ? 0 : 1;

@@ -1,16 +1,20 @@
 import Phaser from 'phaser';
 
 /**
- * The Red Zone glow (zone stages): while a Red Zone lasts the edges of the screen glow red and pulse; in the seconds before it
- * a fainter pulse warns the player. Drawn by the HUD camera only, under the HUD. The words come from RunScene's banners.
+ * The Red Zone alert (zone stages): when a Red Zone starts, the edges of the screen flash red twice, then the screen is normal again.
+ * Since the owner's playtest 2026-12-05 there is no lasting red frame and no glow during the warning ("it bothers the eyes when it
+ * stays on; flash once to say the Red Zone has come, then take the red frame away"). The banners, the alarm and the red stretch of the
+ * progress bar still tell the player where they are. Drawn by the HUD camera only, under the HUD.
  */
 
 const GLOW = 'red-zone-glow';
 const DEPTH = 800;
-/** Fraction of the glow's strength used for the warning pulse before a Red Zone. */
-const WARN_LEVEL = 0.35;
-/** How fast the glow moves toward where it should be, per second. */
-const FADE_SPEED = 4;
+/** One flash lasts this long (seconds); there are FLASHES of them, each a little fainter. */
+const FLASH_SECONDS = 0.55;
+const FLASHES = 2;
+/** The first flash's strength (0..1), the next ones fade by FADE each. */
+const PEAK = 0.85;
+const FADE = 0.65;
 
 /** A square that is clear in the middle and red at the edges, stretched over the whole screen. */
 function makeGlow(scene: Phaser.Scene): void {
@@ -31,9 +35,8 @@ function makeGlow(scene: Phaser.Scene): void {
 
 export class RedZoneFx {
   private readonly image: Phaser.GameObjects.Image;
-  private active = false;
-  private warnLeft = 0;
-  private level = 0;
+  /** Seconds since the last Red Zone started; the flash plays while this is under FLASHES × FLASH_SECONDS. */
+  private sinceStart = Infinity;
 
   constructor(scene: Phaser.Scene, inHud: <T extends Phaser.GameObjects.GameObject>(object: T) => T) {
     makeGlow(scene);
@@ -44,28 +47,28 @@ export class RedZoneFx {
     this.image.setDisplaySize(width, height);
   }
 
-  /** The warning came: pulse faintly for `secs` seconds. */
-  warn(secs: number): void {
-    this.warnLeft = secs;
-  }
+  /** The warning came: the banner and the alarm say it, the screen stays clear. */
+  warn(_secs: number): void {}
 
+  /** The Red Zone started: flash. */
   start(): void {
-    this.active = true;
-    this.warnLeft = 0;
+    this.sinceStart = 0;
   }
 
-  end(): void {
-    this.active = false;
-  }
+  /** Nothing stays on screen during a Red Zone, so there is nothing to take away. */
+  end(): void {}
 
-  /** `dt` in real seconds, `clock` a steadily rising time for the pulse. */
-  update(dt: number, clock: number): void {
-    if (this.warnLeft > 0) this.warnLeft = Math.max(0, this.warnLeft - dt);
-    const target = this.active ? 1 : this.warnLeft > 0 ? WARN_LEVEL : 0;
-    this.level += (target - this.level) * Math.min(1, dt * FADE_SPEED);
-    if (Math.abs(target - this.level) < 0.005) this.level = target;
-    const pulse = this.active ? 0.8 + 0.2 * Math.sin(clock * 6) : 0.6 + 0.4 * Math.sin(clock * 9);
-    this.image.setVisible(this.level > 0.01).setAlpha(Math.min(1, this.level * pulse));
+  /** `dt` in real seconds. */
+  update(dt: number, _clock: number): void {
+    this.sinceStart += dt;
+    const flash = Math.floor(this.sinceStart / FLASH_SECONDS);
+    if (flash >= FLASHES) {
+      this.image.setVisible(false);
+      return;
+    }
+    const u = (this.sinceStart - flash * FLASH_SECONDS) / FLASH_SECONDS;
+    const alpha = PEAK * Math.pow(FADE, flash) * Math.sin(Math.PI * u);
+    this.image.setVisible(alpha > 0.01).setAlpha(alpha);
   }
 
   destroy(): void {

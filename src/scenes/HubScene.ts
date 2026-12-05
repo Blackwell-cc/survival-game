@@ -19,7 +19,7 @@ import {
 import type { ZoneId, ZoneStage, ZoneStageId } from '../data/zones';
 import { onLangChange, t } from '../i18n';
 import { HubOnline } from '../net/hubOnline';
-import { PROP_ORIGIN_Y, SHEET_ORIGIN_Y } from '../render/assets';
+import { PROP_ORIGIN_Y, SHEET_ORIGIN_Y, walkTimeScale } from '../render/assets';
 import { fitHeroSprite, heroShadowScale, registerHeroLook, useSceneSheets } from '../render/heroTextures';
 import { CHIMNEY, FOUNTAIN_BOWL, FOUNTAIN_POOL, LAMP_LIGHT, hubKey, isHubArt, makeHubArt } from '../render/hubArt';
 import { addHubGround } from '../render/hubGround';
@@ -29,7 +29,7 @@ import { TEX, makeRunTextures } from '../render/textures';
 import { textStyle } from '../render/ui';
 import { DT } from '../sim/constants';
 import { wornGearLook } from '../sim/gearLook';
-import { HubWorld, buildHub, type HubLayout } from '../sim/hub';
+import { HUB_SPEED, HubWorld, buildHub, type HubLayout } from '../sim/hub';
 import { adminAllowed } from '../ui/adminPanel';
 import { HubAdmin } from '../ui/hubAdmin';
 import { HubUi } from '../ui/hubUi';
@@ -674,6 +674,8 @@ export class HubScene extends Phaser.Scene {
 
     const anim = this.world.moving ? this.heroAnims.run : this.heroAnims.idle;
     if (this.hero.anims.currentAnim?.key !== anim) this.hero.play(anim);
+    // Town walking is quicker than fighting speed: play the steps to match (see walkTimeScale).
+    this.hero.anims.timeScale = this.world.moving ? walkTimeScale(this.character.classId, HUB_SPEED) : 1;
     if (this.world.faceX < 0) this.hero.setFlipX(true);
     else if (this.world.faceX > 0) this.hero.setFlipX(false);
     this.hero.setPosition(hx, hy).setDepth(hy);

@@ -1,15 +1,15 @@
 import { ATK_PER_CHAR_LEVEL, CLASSES, CRIT_MULTIPLIER, HP_PER_CHAR_LEVEL, unlockedSkills, type ClassId } from '../data/classes';
 import type { FullStats } from '../data/gear';
-import { BIG_GEM_LEVELS, BOMB, BREAD_HEAL, CHEST, CHEST_LOOT, CRATE, CRATE_LOOT, POTION, type ChestKind, type ItemId } from '../data/items';
-import { ELITE, MONSTERS, type MonsterId } from '../data/monsters';
+import { BIG_GEM_LEVELS, BOMB, BREAD_HEAL, LEAF_HEAL, CHEST, CHEST_LOOT, CRATE, CRATE_LOOT, POTION, type ChestKind, type ItemId } from '../data/items';
+import { ELITE, MONSTERS, MONSTER_SIZE, type MonsterId } from '../data/monsters';
 import { PASSIVES, type PassiveId } from '../data/passives';
-import { MAX_SKILL_LEVEL, SKILLS, skillStats, type SkillId } from '../data/skills';
+import { MAX_FORM, MAX_SKILL_LEVEL, SKILLS, isAlwaysOn, type SkillId } from '../data/skills';
 import { monsterArrivals, RED_WARN_SECONDS, swarmRateMul, type StageDef, type StageEvent } from '../data/stages';
 import { updateArrows, type Arrow } from './archer';
 import { updateGlobs, type Glob } from './slime';
 import { createBossBrain, updateBoss, type BossBrain } from './boss';
 import { personalPhase, steerEnemy } from './behaviour';
-import { DT, GEM } from './constants';
+import { BOSS_STUN_SHARE, DT, GEM } from './constants';
 import { SpatialGrid } from './grid';
 import { ObstacleIndex, buildMap, objectiveClearZones } from './mapgen';
 import { Objective } from './objectives';
@@ -17,6 +17,7 @@ import { MAX_CHAR_LEVEL } from './charLevel';
 import { SLOT_LEVELS, rollChoices, slotsAt, xpToNext } from './progression';
 import { Rng } from './rng';
 import { RETRY, fireSkill, updateStrikes } from './skills';
+import { updateFrostOrbit, type FrostOrbit } from './frostOrbit';
 import type { Choice, Effect, Enemy, Hazard, MapLayout, OwnedSkill, Phase, Pickup, PickupKind, Player, Projectile, Prop, SimEvent, Strike } from './types';
 
 const PLAYER_RADIUS = 13;
@@ -28,7 +29,6 @@ const CAST_BUFFER = 0.3;
 /** Above this many gems on the ground, new EXP is added to existing gems instead. */
 const MAX_PICKUPS = 350;
 const HEART_CHANCE = 0.005;
-const HEART_HEAL = 30;
 /** Largest monster body; grid searches widen by this so big monsters are never missed. */
 const MAX_ENEMY_RADIUS = 52;
 const WIN_DELAY = 2;
@@ -110,6 +110,8 @@ export class World {
   private readonly blockers: ObstacleIndex;
   private readonly pushed = { x: 0, y: 0, nx: 0, ny: 0 };
   effects: Effect[] = [];
+  /** The mage's Frost Orbit shards, while the hero has the skill (src/sim/frostOrbit.ts). */
+  frost: FrostOrbit | null = null;
   time = 0;
   phase: Phase = 'playing';
   kills = 0;
@@ -127,6 +129,12 @@ export class World {
   /** true once the run was lost to the objective (src/sim/objectives.ts). */
   private failedByObjective = false;
   spawnRadius: number;
+  /**
+   * Half the visible area in world pixels round the hero (RunScene sets it from the screen; tests keep this guess). Magic
+   * Bolt's max form bounces off its edges.
+   */
+  viewHalfW = 420;
+  viewHalfH = 300;
   /** Movement wish from keyboard or joystick, length 0..1. */
   readonly input = { x: 0, y: 0 };
   /** true: slot skills fire on their own. false: they wait for requestCast (keys 1–5 / skill buttons). */
@@ -173,10 +181,10 @@ export class World {
       x: 0, y: 0, prevX: 0, prevY: 0,
       classId: options.classId, charLevel, level: 1, xp: 0, xpNext: xpToNext(1),
       hp: 0, maxHp: 0, speed: 0, atk: 0, def: 0, crit: 0, cooldownMul: 1, areaMul: 1, knockbackMul: 1,
-      pickupRadius: BASE_PICKUP_RADIUS, regen: 0, radius: PLAYER_RADIUS,
+      pickupRadius: BASE_PICKUP_RADIUS, regen: 0, xpMul: 1, radius: PLAYER_RADIUS,
       faceX: 1, faceY: 0, moving: false, invulnerable: 0,
       buffTime: 0, buffDamage: 0, buffSpeed: 0, slow: 0, slowTime: 0,
-      shield: 0, shieldMax: 0, shieldTime: 0, dash: null,
+      shield: 0, shieldMax: 0, shieldTime: 0, shieldBurst: 0, dash: null,
       basic: { id: CLASSES[options.classId].basic, level: 1, timer: 0.5, cooldown: 0 },
       skills: [],
       slots: slotsAt(1),
@@ -202,6 +210,7 @@ export class World {
     this.moveEnemies();
     this.updateObjective();
     this.useSkills();
+    updateFrostOrbit(this);
     this.moveProjectiles();
     updateStrikes(this);
     updateArrows(this);
@@ -241,12 +250,6 @@ export class World {
       objectiveRatio: this.objective ? this.objective.ratio() : null,
       mapId: this.stage.id, dropId: this.stage.drops ?? this.stage.id, killsBy: { ...this.killsBy }, elites: this.elitesKilled, chests: this.chestsOpened, potions: p.potions,
     };
-  }
-
-  /** Radius of the frost aura around the hero, or 0 without it (the renderer draws it). */
-  auraRadius(): number {
-    const owned = this.player.skills.find((s) => SKILLS[s.id].kind === 'aura');
-    return owned ? skillStats(SKILLS[owned.id], owned.level).radius * this.player.areaMul : 0;
   }
 
   /** Testing shortcut: move the clock forward; stage events before that time are skipped. */
@@ -452,6 +455,11 @@ export class World {
     if (e.hp <= 0) this.killEnemy(e);
   }
 
+  /** Stuns a monster for `seconds` (bosses for only a share of it); a longer stun already on it stays. */
+  stunEnemy(e: Enemy, seconds: number): void {
+    e.stunTime = Math.max(e.stunTime, seconds * (e.def.boss ? BOSS_STUN_SHARE : 1));
+  }
+
   pushEnemy(e: Enemy, fromX: number, fromY: number, force: number): void {
     const dx = e.x - fromX;
     const dy = e.y - fromY;
@@ -506,7 +514,7 @@ export class World {
     const hpMul = (stage.monsterHpMul ?? 1) * (stage.hpMulBy?.[id] ?? 1) * (def.boss ? stage.bossHpMul ?? 1 : 1);
     const dmgMul = ((def.boss ? stage.bossDmgMul : undefined) ?? stage.monsterDmgMul ?? 1) * (stage.dmgMulBy?.[id] ?? 1);
     const hp = Math.round(def.hp * growth * hpMul * (elite ? ELITE.hp : 1));
-    const scale = (elite ? ELITE.scale : 1) * (def.boss ? stage.bossScale ?? 1 : 1);
+    const scale = (elite ? ELITE.scale : 1) * (def.boss ? stage.bossScale ?? 1 : MONSTER_SIZE);
     const enemyId = this.nextEnemyId++;
     const phase = personalPhase(enemyId);
     const enemy: Enemy = {
@@ -517,7 +525,7 @@ export class World {
       x, y, prevX: x, prevY: y,
       hp, maxHp: hp,
       radius: def.radius * scale,
-      speed: def.speed * (elite ? ELITE.speed : 1) * this.rng.range(0.9, 1.1),
+      speed: def.speed * (elite ? ELITE.speed : 1) * (stage.monsterSpeedMul ?? 1) * this.rng.range(0.9, 1.1),
       damage: def.damage * dmgMul * (elite ? ELITE.damage : 1),
       xp: def.xp * (elite ? ELITE.xp : 1),
       knockResist: elite ? Math.max(def.knockResist, ELITE.knockResist) : def.knockResist,
@@ -620,7 +628,16 @@ export class World {
     });
     this.hitPropsCircle(p.x, p.y, dash.radius);
     dash.time -= DT;
-    if (dash.time <= 0) p.dash = null;
+    if (dash.time > 0) return;
+    p.dash = null;
+    // Charge's max form: the rush ends in a shockwave.
+    const blast = dash.endBlast;
+    if (!blast) return;
+    this.forEachEnemyNear(p.x, p.y, blast.radius, (e) => this.damageEnemy(e, blast.damage, p.x, p.y, blast.knockback));
+    this.hitPropsCircle(p.x, p.y, blast.radius);
+    this.addEffect({ kind: 'blast', x: p.x, y: p.y, radius: blast.radius, color: 'steel', skill: 'charge', life: 0.3, maxLife: 0.3 });
+    this.emit({ type: 'shake', strength: 0.005, duration: 140 });
+    this.emit({ type: 'impact', big: false });
   }
 
   private rebuildGrid(): void {
@@ -738,8 +755,14 @@ export class World {
       // Near the edge, the part of the ring outside the map steps out of the forest instead.
       const count = Math.min(event.count, this.roomForMonsters(RING_HEADROOM));
       for (let i = 0; i < count; i++) {
-        const angle = (i / event.count) * Math.PI * 2;
-        const at = { x: p.x + Math.cos(angle) * this.spawnRadius, y: p.y + Math.sin(angle) * this.spawnRadius };
+        let angle = (i / event.count) * Math.PI * 2;
+        let dist = this.spawnRadius;
+        // A ring inside the screen is loosened a little, so it reads as a crowd hopping in, not a drawn circle.
+        if (event.near) {
+          angle += this.rng.range(-0.25, 0.25);
+          dist *= event.near * this.rng.range(0.85, 1.15);
+        }
+        const at = { x: p.x + Math.cos(angle) * dist, y: p.y + Math.sin(angle) * dist };
         this.settle(at, SPAWN_CLEARANCE);
         this.spawnEnemy(event.monster, at.x, at.y);
       }
@@ -899,8 +922,8 @@ export class World {
   private useSkills(): void {
     const p = this.player;
     this.tickSkill(p.basic, true);
-    // Auras (Frost Ring) and orbits (Spinning Blades) work all the time, so they stay automatic in manual mode too.
-    for (const skill of p.skills) this.tickSkill(skill, this.autoCast || SKILLS[skill.id].kind === 'aura' || SKILLS[skill.id].kind === 'orbit');
+    // Spinning Blades and a top-level Frost Orbit work all the time, so they stay automatic in manual mode too.
+    for (const skill of p.skills) this.tickSkill(skill, this.autoCast || isAlwaysOn(SKILLS[skill.id].kind, skill.level));
     if (this.autoCast) {
       this.castQueue.length = 0;
       return;
@@ -970,6 +993,7 @@ export class World {
   }
 
   private moveProjectiles(): void {
+    const p = this.player;
     for (const b of this.projectiles) {
       if (!b.alive) continue;
       b.x += b.vx * DT;
@@ -979,25 +1003,72 @@ export class World {
         b.alive = false;
         continue;
       }
+      // Max forms: Magic Bolt bounces off the screen edges (and may hit everything again); Sword Wave turns back.
+      if (b.bounces && b.bounces > 0) this.bounceOffView(b);
+      if (b.returnAt && b.life <= b.returnAt) {
+        const speed = Math.hypot(b.vx, b.vy);
+        const dx = p.x - b.x;
+        const dy = p.y - b.y;
+        const len = Math.hypot(dx, dy) || 1;
+        b.vx = (dx / len) * speed;
+        b.vy = (dy / len) * speed;
+        b.returnAt = 0;
+        b.hitIds.length = 0;
+      }
       this.forEachEnemyNear(b.x, b.y, b.radius, (e) => {
         if (!b.alive || e.z > 10 || b.hitIds.includes(e.id)) return;
         if (b.splash > 0) {
           b.alive = false;
           this.forEachEnemyNear(b.x, b.y, b.splash, (s) => this.damageEnemy(s, b.damage, b.x, b.y, b.knockback));
           this.addEffect({ kind: 'blast', x: b.x, y: b.y, radius: b.splash, color: 'fire', skill: 'fireball', life: 0.22, maxLife: 0.22 });
+          if (b.ring) this.fireRing(b.x, b.y, b.splash, b.ring.radius, b.ring.damage, b.knockback);
           return;
         }
         b.hitIds.push(e.id);
         this.damageEnemy(e, b.damage, b.x - b.vx, b.y - b.vy, b.knockback);
+        if (b.kind === 'bolt') this.addEffect({ kind: 'boltHit', x: b.x, y: b.y, life: 0.4, maxLife: 0.4 });
         if (b.slow > 0) {
           e.slow = Math.max(e.slow, b.slow);
           e.slowTime = Math.max(e.slowTime, 1.5);
+        }
+        if (b.stun) {
+          this.stunEnemy(e, b.stun);
+          this.addEffect({ kind: 'frostFreeze', x: e.x, y: e.y, scale: e.scale, life: b.stun, maxLife: b.stun });
         }
         b.pierce--;
         if (b.pierce < 0) b.alive = false;
       });
       if (b.alive) this.hitPropsCircle(b.x, b.y, b.radius);
     }
+  }
+
+  /** Magic Bolt's max form: a bolt leaving the visible area turns back in, like a ball off a wall. */
+  private bounceOffView(b: Projectile): void {
+    const p = this.player;
+    let bounced = false;
+    if ((b.x < p.x - this.viewHalfW && b.vx < 0) || (b.x > p.x + this.viewHalfW && b.vx > 0)) {
+      b.vx = -b.vx;
+      bounced = true;
+    }
+    if ((b.y < p.y - this.viewHalfH && b.vy < 0) || (b.y > p.y + this.viewHalfH && b.vy > 0)) {
+      b.vy = -b.vy;
+      bounced = true;
+    }
+    if (!bounced) return;
+    b.bounces = (b.bounces ?? 1) - 1;
+    b.hitIds.length = 0;
+    this.addEffect({ kind: 'boltHit', x: b.x, y: b.y, life: 0.4, maxLife: 0.4 });
+  }
+
+  /** Fireball's max form: a ring of fire burns the monsters between the blast's edge and `radius`. */
+  private fireRing(x: number, y: number, inner: number, radius: number, damage: number, knockback: number): void {
+    this.forEachEnemyNear(x, y, radius, (e) => {
+      if (Math.hypot(e.x - x, e.y - y) <= inner) return;
+      this.damageEnemy(e, damage, x, y, knockback);
+    });
+    this.hitPropsCircle(x, y, radius);
+    this.addEffect({ kind: 'fireRing', x, y, radius, life: 0.45, maxLife: 0.45 });
+    this.emit({ type: 'shake', strength: 0.003, duration: 110 });
   }
 
   private updateHazards(): void {
@@ -1070,6 +1141,18 @@ export class World {
       p.shieldTime -= DT;
       if (p.shieldTime <= 0) p.shield = 0;
     }
+    // Mana Shield's max form: the bubble bursts when it breaks or runs out.
+    if (p.shieldBurst > 0 && p.shield <= 0) {
+      const burst = MAX_FORM.manaShield;
+      const damage = p.shieldBurst;
+      p.shieldBurst = 0;
+      this.forEachEnemyNear(p.x, p.y, burst.radius, (e) => this.damageEnemy(e, damage, p.x, p.y, burst.knockback));
+      this.hitPropsCircle(p.x, p.y, burst.radius);
+      this.addEffect({ kind: 'ring', skill: 'manaShield', x: p.x, y: p.y, radius: burst.radius * 1.6, life: 0.4, maxLife: 0.4 });
+      this.addEffect({ kind: 'blast', x: p.x, y: p.y, radius: burst.radius * 0.7, color: 'storm', skill: 'manaShield', life: 0.3, maxLife: 0.3 });
+      this.emit({ type: 'shake', strength: 0.005, duration: 140 });
+      this.emit({ type: 'impact', big: true });
+    }
     if (p.regen > 0 && p.hp > 0) p.hp = Math.min(p.maxHp, p.hp + p.regen * DT);
     let write = 0;
     for (const effect of this.effects) {
@@ -1111,7 +1194,7 @@ export class World {
     this.emit({ type: 'kill', x: e.x, y: e.y, scale: e.scale * (e.def.boss ? 3 : 1), monster: e.def.id });
     this.dropGem(e);
     if (e.elite && !e.def.boss) this.addChest('gold', e.x, e.y);
-    else if (this.rng.chance(HEART_CHANCE)) this.dropPickup('heart', e.x + 12, e.y, HEART_HEAL);
+    else if (this.rng.chance(HEART_CHANCE)) this.dropPickup('heart', e.x + 12, e.y, LEAF_HEAL);
     const puddle = e.def.puddle;
     if (puddle) {
       this.hazards.push({
@@ -1194,7 +1277,7 @@ export class World {
       this.dropPickup('gem', e.x, e.y, e.xp, 2);
       return;
     }
-    if (!this.rng.chance(GEM.dropChance)) return;
+    if (!this.rng.chance(this.stage.gemChance ?? GEM.dropChance)) return;
     const roll = this.rng.next();
     if (roll < GEM.bigChance) this.dropPickup('gem', e.x, e.y, e.xp * GEM.bigValue, 2);
     else if (roll < GEM.bigChance + GEM.midChance) this.dropPickup('gem', e.x, e.y, e.xp * GEM.midValue, 1);
@@ -1228,14 +1311,16 @@ export class World {
 
   private collect(g: Pickup): void {
     const p = this.player;
+    const hpBefore = p.hp;
     switch (g.kind) {
       case 'gem':
       case 'bigGem':
         this.xpCollected += g.value;
-        this.gainXp(g.value);
+        // Wisdom (passive) speeds up in-run levels only: xpCollected, which feeds character EXP, stays the gem's value.
+        this.gainXp(g.value * p.xpMul);
         break;
       case 'heart':
-        p.hp = Math.min(p.maxHp, p.hp + g.value);
+        p.hp = Math.min(p.maxHp, p.hp + p.maxHp * g.value);
         break;
       case 'bread':
         p.hp = Math.min(p.maxHp, p.hp + p.maxHp * BREAD_HEAL);
@@ -1255,7 +1340,7 @@ export class World {
         this.bomb();
         break;
     }
-    this.emit({ type: 'pickup', kind: g.kind });
+    this.emit({ type: 'pickup', kind: g.kind, heal: p.hp - hpBefore });
   }
 
   /** An item on the ground. `burst`: it pops out (of a chest) and flies straight to the hero. */
@@ -1476,13 +1561,14 @@ export class World {
     p.maxHp = Math.round(c.maxHp * (1 + HP_PER_CHAR_LEVEL * grow)) + bonus('vitality') + g.hp;
     p.speed = (c.speed + g.speed) * (1 + bonus('swift'));
     p.atk = (c.atk * (1 + ATK_PER_CHAR_LEVEL * grow) + g.atk) * (1 + bonus('power'));
-    p.def = c.def + g.def;
-    p.crit = c.crit + g.crit;
+    p.def = c.def + g.def + bonus('guard');
+    p.crit = c.crit + g.crit + bonus('focus');
     p.cooldownMul = (1 - Math.min(0.75, c.cdr + g.cdr)) * (1 - bonus('haste'));
     p.areaMul = c.areaMul * (1 + bonus('reach'));
     p.knockbackMul = c.knockbackMul;
     p.pickupRadius = BASE_PICKUP_RADIUS * (1 + bonus('magnet') + g.magnet);
     p.regen = bonus('regen');
+    p.xpMul = 1 + bonus('wisdom');
     if (p.maxHp > oldMax) p.hp += p.maxHp - oldMax;
     p.hp = Math.min(p.hp, p.maxHp);
   }

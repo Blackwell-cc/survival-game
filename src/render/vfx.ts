@@ -6,6 +6,7 @@ import { DT } from '../sim/constants';
 import { ORBIT_SPEED, orbitBlades } from '../sim/skills';
 import type { World } from '../sim/world';
 import { MONSTER_SPLASH, SKILL_COLOR } from './looks';
+import { MAGE_FX } from './mageFxArt';
 import { loadSettings, type Quality } from '../settings';
 
 /**
@@ -161,7 +162,7 @@ export class Vfx {
   private readonly world: World;
   private readonly hero: Phaser.GameObjects.Sprite;
   private readonly add: <T extends Phaser.GameObjects.GameObject>(object: T) => T;
-  /** Under every sprite: scorch marks, cracks, the frost ring. */
+  /** Under every sprite: scorch marks, cracks, frost marks. */
   private readonly groundG: Phaser.GameObjects.Graphics;
   /** On top, normal colours: slash bodies, smoke, debris, droplets. */
   private readonly fxG: Phaser.GameObjects.Graphics;
@@ -176,8 +177,7 @@ export class Vfx {
   private ghosts: Ghost[] = [];
   private spareGhosts: Phaser.GameObjects.Sprite[] = [];
   private shotGlows: Phaser.GameObjects.Image[] = [];
-  /** Glows that follow the hero: frost ring, War Cry, Mana Shield. */
-  private auraGlow: Phaser.GameObjects.Image;
+  /** Glows that follow the hero: War Cry, Mana Shield. */
   private buffGlow: Phaser.GameObjects.Image;
   private shieldGlow: Phaser.GameObjects.Image;
   private seen = new WeakSet<Effect>();
@@ -200,7 +200,6 @@ export class Vfx {
     this.groundG = add(scene.add.graphics()).setDepth(GROUND_DEPTH);
     this.fxG = add(scene.add.graphics()).setDepth(TOP_DEPTH - 2);
     this.addG = add(scene.add.graphics()).setDepth(TOP_DEPTH - 1).setBlendMode(Phaser.BlendModes.ADD);
-    this.auraGlow = this.makeGlowImage(GROUND_DEPTH + 1);
     this.buffGlow = this.makeGlowImage(GROUND_DEPTH + 1);
     this.shieldGlow = this.makeGlowImage(TOP_DEPTH - 3);
   }
@@ -513,6 +512,14 @@ export class Vfx {
         return this.levelOf('chainLightning');
       case 'blast':
         return this.levelOf(fx.skill);
+      case 'fireRing':
+        return this.levelOf('fireball');
+      case 'frostSummon':
+      case 'frostShatter':
+      case 'frostFreeze':
+        return this.levelOf('frostRing');
+      case 'boltHit':
+        return this.levelOf('magicBolt');
       case 'telegraph':
         return 1;
     }
@@ -543,7 +550,7 @@ export class Vfx {
         break;
       }
       case 'blast':
-        if (fx.color === 'frost') this.frostBurst(fx.x, fx.y, fx.radius, level, maxed, fx.skill === 'blink');
+        if (fx.color === 'frost') this.frostBurst(fx.x, fx.y, fx.radius, level, maxed, fx.skill === 'blink' && !fx.landing);
         else if (fx.color === 'slime') this.slimeSplash(fx.x, fx.y, fx.radius);
         else if (fx.color === 'steel') this.swordImpact(fx.x, fx.y, fx.radius, level, maxed);
         else if (fx.color === 'storm') this.thunderImpact(fx.x, fx.y, fx.radius, level, maxed);
@@ -558,9 +565,34 @@ export class Vfx {
         this.glow(fx.x1, fx.y1 - LIFT, SKILL_COLOR.charge, 30, 0.2);
         break;
       }
+      case 'fireRing':
+        this.spawnFireRing(fx.x, fx.y, fx.radius);
+        break;
       case 'telegraph':
         break;
     }
+  }
+
+  /** Fireball's max form: a ring of flame racing out from the blast, with embers thrown off its edge. */
+  private spawnFireRing(x: number, y: number, radius: number): void {
+    const cy = y - 6;
+    this.ring(x, y - 4, 0xffb060, radius * 0.35, radius, 0.4, 7, 0.9);
+    this.ring(x, y - 4, 0xfff1b0, radius * 0.3, radius * 0.92, 0.32, 3, 0.9, 0.04);
+    this.glow(x, cy, 0xff6a2a, radius * 1.1, 0.35, { alpha: 0.4 });
+    const flames = 22;
+    for (let i = 0; i < flames; i++) {
+      const a = (i / flames) * Math.PI * 2 + Math.random() * 0.2;
+      this.burst({
+        count: 1, x: x + Math.cos(a) * radius * 0.4, y: cy + Math.sin(a) * radius * 0.4, speed: [radius * 1.3, radius * 1.7],
+        angle: a, spread: 0.15, drag: 2.2, rise: 20, life: [0.32, 0.45], size: [6, 9], endSize: 1,
+        colors: [0xffd27a, 0xff8a3d, 0xff5a2a], endColor: 0x802010, add: true, shape: 'circle',
+      });
+    }
+    this.burst({
+      count: 14, x, y: cy, jitter: radius * 0.5, speed: [60, 160], gravity: 260, rise: 110, life: [0.4, 0.8],
+      size: [2, 2], colors: [0xffe08a, 0xffb347], add: true,
+    });
+    this.mark('scorch', x, y, radius * 0.55, 1.4, true);
   }
 
   private spawnArc(fx: Extract<Effect, { kind: 'arc' }>, level: number, maxed: boolean): void {
@@ -829,6 +861,15 @@ export class Vfx {
         this.addG.fillStyle(color, 0.6 * core).fillCircle(fx.x, fx.y - 6, fx.radius * (0.3 + 0.3 * progress));
         break;
       }
+      case 'fireRing': {
+        // The ring's bright edge in its first moments; the particles carry it outward.
+        if (progress > 0.5) break;
+        const r = fx.radius * (0.35 + 0.65 * easeOut(progress / 0.5));
+        const a = 1 - progress / 0.5;
+        this.addG.lineStyle(10, 0xff7a2f, 0.35 * a).strokeCircle(fx.x, fx.y - 4, r);
+        this.addG.lineStyle(3, 0xfff1b0, 0.8 * a).strokeCircle(fx.x, fx.y - 4, r);
+        break;
+      }
       case 'telegraph':
         break;
     }
@@ -980,11 +1021,13 @@ export class Vfx {
       const image = this.shotGlows[i] ?? (this.shotGlows[i] = this.makeGlowImage(TOP_DEPTH - 3));
       const flicker = 0.85 + 0.15 * Math.sin(frame.clock * 40 + i);
       const look = shotLook(b, level, maxed);
+      // Under the painted violet bolt only a faint glow: added light turns violet pale over the grass.
+      const painted = b.kind === 'bolt' && this.scene.textures.exists(MAGE_FX.bolt.key);
       image
         .setVisible(true)
         .setPosition(x, y)
         .setTint(look.glow)
-        .setAlpha(0.75 * flicker)
+        .setAlpha((painted ? 0.35 : 0.75) * flicker)
         .setScale((look.radius * 2 * look.sx) / GLOW_SIZE, (look.radius * 2) / GLOW_SIZE)
         .setRotation(Math.atan2(b.vy, b.vx));
       if (b.kind === 'lance') {
@@ -1074,51 +1117,10 @@ export class Vfx {
     }
   }
 
-  /** Effects that stay on the hero: the frost ring, War Cry's fire, Mana Shield's bubble, Charge's ghosts. */
+  /** Effects that stay on the hero: Spinning Blades, War Cry's fire, Mana Shield's bubble, Charge's ghosts (Frost Orbit: frostOrbitFx.ts). */
   private drawHeroAuras(frame: VfxFrame): void {
     const p = this.world.player;
     const { hx, hy, dt, clock } = frame;
-    const g = this.groundG;
-
-    const aura = this.world.auraRadius();
-    this.auraGlow.setVisible(aura > 0);
-    if (aura > 0) {
-      const level = this.levelOf('frostRing');
-      const maxed = level >= MAX_SKILL_LEVEL;
-      this.auraGlow
-        .setPosition(hx, hy)
-        .setTint(0x7fd8ff)
-        .setAlpha(0.22 + 0.03 * level)
-        .setScale((aura * 2.3) / GLOW_SIZE, (aura * 2.3) / GLOW_SIZE);
-      g.fillStyle(0x9fe3ff, 0.08).fillCircle(hx, hy, aura);
-      g.lineStyle(2, 0xbff0ff, 0.5).strokeCircle(hx, hy, aura);
-      const crystals = 6 + level;
-      for (let k = 0; k < crystals; k++) {
-        const a = clock * 1.4 + (k / crystals) * Math.PI * 2;
-        drawShard(g, hx + Math.cos(a) * aura, hy + Math.sin(a) * aura, a, 3, 0xe6f9ff, 0.95);
-      }
-      if (maxed) {
-        for (let k = 0; k < 6; k++) {
-          const a = -clock * 2 + (k / 6) * Math.PI * 2;
-          drawShard(g, hx + Math.cos(a) * aura * 0.65, hy + Math.sin(a) * aura * 0.65, a, 3, GOLD, 0.9);
-        }
-      }
-      if (dt > 0) {
-        const r = Math.sqrt(Math.random()) * aura;
-        const a = Math.random() * Math.PI * 2;
-        this.trail(12 + level * 4, dt, {
-          count: 0, x: hx + Math.cos(a) * r, y: hy + Math.sin(a) * r - 10, speed: [15, 30], angle: Math.PI / 2, spread: 0.5,
-          life: [0.6, 1], size: [1, 2], endSize: 1, colors: [WHITE, 0xdff6ff], add: true,
-        });
-        if (maxed) {
-          const b = Math.random() * Math.PI * 2;
-          this.trail(20, dt, {
-            count: 0, x: hx + Math.cos(b) * aura * 0.8, y: hy + Math.sin(b) * aura * 0.8, speed: [80, 120], angle: b + Math.PI / 2,
-            spread: 0.2, life: [0.15, 0.25], size: [2, 2], colors: [WHITE, 0x9fe3ff], add: true, shape: 'streak',
-          });
-        }
-      }
-    }
 
     this.drawOrbitBlades(frame);
 

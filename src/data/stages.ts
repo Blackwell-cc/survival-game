@@ -5,8 +5,11 @@ import type { MonsterId } from './monsters';
 export type StageId = 'slimeField' | 'mushroomForest';
 
 export type StageEvent =
-  /** A ring of monsters closing in from every side. */
-  | { at: number; kind: 'ring'; monster: MonsterId; count: number }
+  /**
+   * A ring of monsters closing in from every side. `near` (a share of the spawn distance) puts a loose ring inside the screen
+   * instead of just past its edge: the opening wave of the first stages, so there is something to hit in the first seconds (C18).
+   */
+  | { at: number; kind: 'ring'; monster: MonsterId; count: number; near?: number }
   /** One big, tough version of a monster, or `count` of them together (an elite pack). */
   | { at: number; kind: 'elite'; monster: MonsterId; count?: number };
 
@@ -61,6 +64,12 @@ export interface StageDef {
   monsterDmgMul?: number;
   /** The boss's touch and blast damage multiplied, when it should not follow `monsterDmgMul` (zone stages: the horde's `might` leaves the boss alone). */
   bossDmgMul?: number;
+  /** A raider's blow on the escort wagon or the defended farm is multiplied by this instead of `monsterDmgMul` (round 8, 2026-12-06: a stage's horde `might` can be 0.07, which left the wagon all but unhurt; the target follows only the stage's step along the zone). */
+  objectiveDmgMul?: number;
+  /** Every monster's move speed multiplied (the first stages are slower, so a new player learns to move before the horde rushes). */
+  monsterSpeedMul?: number;
+  /** Chance that a plain kill leaves an EXP gem (default GEM.dropChance; the first stages drop more so a new player levels up early). */
+  gemChance?: number;
   /** HP multiplier for single monster kinds (e.g. wolves are gentler in zone 1). */
   hpMulBy?: Partial<Record<MonsterId, number>>;
   dmgMulBy?: Partial<Record<MonsterId, number>>;

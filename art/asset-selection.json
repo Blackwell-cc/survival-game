@@ -3701,34 +3701,34 @@
     },
     {
       "id": "HERO5",
-      "title": "ตัวละครหลักทั้งห้า HERO5 แผ่นท่า 30 แผ่น (ช่อง 192 · Warrior/Mage ใช้ในเกมแล้ว · อีกสามคลาสรอเปิดเล่น)",
+      "title": "ตัวละครหลักทั้งห้า HERO5 แผ่นท่า 30 แผ่น (ช่อง 192 · ท่าเดิน/ยืนชุด 2 เจ้าของผ่าน 2026-12-06 · Warrior/Mage ใช้ในเกมแล้ว · อีกสามคลาสรอเปิดเล่น)",
       "phase": 1,
       "pr": 16,
       "preview": "docs/art-previews/hero5-party-animations.png",
       "animation": "docs/art-previews/hero5-party-animations.gif",
       "notes": "docs/art-previews/hero5-integration.md",
-      "manifest": "docs/art-previews/hero5-selection.json",
+      "manifest": "art/source/hero5/motion-v2/registry.json",
       "prompt": "art/prompts/58-five-hero-identity-animation.md",
       "initialDeliveryCommit": "fa11746",
-      "mode": "native-sheet",
+      "mode": "exact-grid",
       "defaultUsage": {
         "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: Warrior/Mage ทั้ง 6 ท่า (ยืน 4 วิ่ง 8 ฟัน 6 ร่าย 6 เจ็บ 2 ล้ม 6) ในหน้าสร้าง/เลือกตัวละคร หมู่บ้าน และด่าน วาดครึ่งขนาด เท้าแถว 168 · จุดมือ/หัวจาก hero5-runtime.json · ยังไม่ทำ: สีผม/ผิว/ตาของผู้เล่นและของที่สวมบนตัว (รอแผ่นตัวเปล่า HERO5)",
-        "evidence": "src/render/assets.ts:95, src/render/heroRigHd.ts:116, src/render/heroRigHd.ts:167, src/render/heroTextures.ts:158, src/scenes/RunScene.ts:929, vite.config.ts:75",
-        "integrationRevision": "claude/paper-doll-259f90",
+        "description": "ใช้ในเกมแล้ว: Warrior/Mage ทั้ง 6 ท่า (ยืน 2 นิ่ง · เดิน 4 ชุด 2 ที่เจ้าของผ่าน 2026-12-06 · ฟัน 6 ร่าย 6 เจ็บ 2 ล้ม 6) ในหน้าสร้าง/เลือกตัวละคร หมู่บ้าน และด่าน วาดครึ่งขนาด เท้าแถว 168 · จุดมือ/หัวจาก hero5-runtime-v2.json · ท่าเดินเล่นเร็วขึ้นตามความเร็วจริงไม่ให้เท้าไถล · ยังไม่ทำ: สีผม/ผิว/ตาของผู้เล่นและของที่สวมบนตัว (รอแผ่นตัวเปล่า HERO5)",
+        "evidence": "src/render/assets.ts:95, src/render/assets.ts:111, src/render/heroRigHd.ts:116, src/render/heroTextures.ts:158, src/scenes/RunScene.ts:995, src/scenes/HubScene.ts:677, vite.config.ts:75",
+        "integrationRevision": "auto/v0.2.0 working tree (Claude main, 2026-12-06), on top of claude/paper-doll-259f90",
         "referenceKind": "direct",
-        "notes": "Integrated and checked in the browser by the paper-doll Claude session 2026-12-06 (create, lobby, hub, run: idle/run/attack/cast/hurt/death for both classes). Replaces N51 (files deleted, kept in Git history)."
+        "notes": "Integrated and checked in the browser by the paper-doll Claude session 2026-12-06. Walk/idle switched to motion v2 (Codex e449650, owner pass 2026-12-06: the first 8-frame long-stride run and 4-frame swaying idle were rejected) by Claude main 2026-12-06: run 4 frames at 6.25 fps scaled up to match movement speed (mage ~9.9 fps in runs, 12.5 fps in town), idle held still; checked walk, stop, left/right flip in run and town for Warrior and Mage. Replaces N51 (files deleted, kept in Git history)."
       },
       "usageOverrides": {
-        "hero_archer_default_idle_4f.png": {
+        "hero_archer_default_idle_2f.png": {
           "status": "ready-to-integrate",
           "description": "แผ่น HERO5 ของ archer อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
-          "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+          "notes": "Motion v2 (owner pass 2026-12-06, Codex e449650): Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
         },
-        "hero_archer_default_run_8f.png": {
+        "hero_archer_default_run_4f.png": {
           "status": "ready-to-integrate",
           "description": "แผ่น HERO5 ของ archer อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
-          "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+          "notes": "Motion v2 (owner pass 2026-12-06, Codex e449650): Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
         },
         "hero_archer_default_attack_6f.png": {
           "status": "ready-to-integrate",
@@ -3750,15 +3750,15 @@
           "description": "แผ่น HERO5 ของ archer อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
           "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
         },
-        "hero_assassin_default_idle_4f.png": {
+        "hero_assassin_default_idle_2f.png": {
           "status": "ready-to-integrate",
           "description": "แผ่น HERO5 ของ assassin อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
-          "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+          "notes": "Motion v2 (owner pass 2026-12-06, Codex e449650): Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
         },
-        "hero_assassin_default_run_8f.png": {
+        "hero_assassin_default_run_4f.png": {
           "status": "ready-to-integrate",
           "description": "แผ่น HERO5 ของ assassin อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
-          "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+          "notes": "Motion v2 (owner pass 2026-12-06, Codex e449650): Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
         },
         "hero_assassin_default_attack_6f.png": {
           "status": "ready-to-integrate",
@@ -3780,15 +3780,15 @@
           "description": "แผ่น HERO5 ของ assassin อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
           "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
         },
-        "hero_cleric_default_idle_4f.png": {
+        "hero_cleric_default_idle_2f.png": {
           "status": "ready-to-integrate",
           "description": "แผ่น HERO5 ของ cleric อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
-          "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+          "notes": "Motion v2 (owner pass 2026-12-06, Codex e449650): Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
         },
-        "hero_cleric_default_run_8f.png": {
+        "hero_cleric_default_run_4f.png": {
           "status": "ready-to-integrate",
           "description": "แผ่น HERO5 ของ cleric อยู่ใน public/assets แล้ว (npm run art ทำสำเนาตรง ช่อง 192) แต่คลาสนี้ยังเล่นไม่ได้ (classes.ts มีแค่ Warrior/Mage) · เปิดเล่นเป็นงานแยก",
-          "notes": "Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
+          "notes": "Motion v2 (owner pass 2026-12-06, Codex e449650): Converted and checked by the paper-doll Claude session 2026-12-06. Only the showcase of this class is shown in game (create screen, locked \"coming soon\")."
         },
         "hero_cleric_default_attack_6f.png": {
           "status": "ready-to-integrate",
@@ -3812,37 +3812,38 @@
         }
       },
       "files": [
-        "hero_warrior_default_idle_4f.png",
-        "hero_warrior_default_run_8f.png",
+        "hero_warrior_default_idle_2f.png",
+        "hero_warrior_default_run_4f.png",
         "hero_warrior_default_attack_6f.png",
         "hero_warrior_default_cast_6f.png",
         "hero_warrior_default_hurt_2f.png",
         "hero_warrior_default_death_6f.png",
-        "hero_mage_default_idle_4f.png",
-        "hero_mage_default_run_8f.png",
+        "hero_mage_default_idle_2f.png",
+        "hero_mage_default_run_4f.png",
         "hero_mage_default_attack_6f.png",
         "hero_mage_default_cast_6f.png",
         "hero_mage_default_hurt_2f.png",
         "hero_mage_default_death_6f.png",
-        "hero_archer_default_idle_4f.png",
-        "hero_archer_default_run_8f.png",
+        "hero_archer_default_idle_2f.png",
+        "hero_archer_default_run_4f.png",
         "hero_archer_default_attack_6f.png",
         "hero_archer_default_cast_6f.png",
         "hero_archer_default_hurt_2f.png",
         "hero_archer_default_death_6f.png",
-        "hero_assassin_default_idle_4f.png",
-        "hero_assassin_default_run_8f.png",
+        "hero_assassin_default_idle_2f.png",
+        "hero_assassin_default_run_4f.png",
         "hero_assassin_default_attack_6f.png",
         "hero_assassin_default_cast_6f.png",
         "hero_assassin_default_hurt_2f.png",
         "hero_assassin_default_death_6f.png",
-        "hero_cleric_default_idle_4f.png",
-        "hero_cleric_default_run_8f.png",
+        "hero_cleric_default_idle_2f.png",
+        "hero_cleric_default_run_4f.png",
         "hero_cleric_default_attack_6f.png",
         "hero_cleric_default_cast_6f.png",
         "hero_cleric_default_hurt_2f.png",
         "hero_cleric_default_death_6f.png"
-      ]
+      ],
+      "runtimeManifest": "docs/art-previews/hero5-runtime-v2.json"
     },
     {
       "id": "HERO5S",
