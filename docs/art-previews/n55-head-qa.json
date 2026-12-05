@@ -1,0 +1,78 @@
+{
+  "task": "N55 Head independent review",
+  "sourceCommit": "28dd4c5",
+  "visualPass": true,
+  "converted32PassWithRequiredPalette12": true,
+  "requiredConverterOption": "--colors=12",
+  "defaultConverterConformsToColorCap": false,
+  "reason": "The icon default quantizer requests16 colors; actual visible counts guard15/focus12/wisdom14. Required12 produces12/9/11 and matches reviewed preview pixel-for-pixel.",
+  "rawDelivery": "Original1254-square generated sources preserved byte-identical; not claimed native32 or12-color raw. Native32 is converter output.",
+  "files": [
+    {
+      "file": "art/incoming/icon_passive_guard.png",
+      "sourceSHA256": "630c0dc6577f5de05788ffedb4ab363ce4b43af687b7600aa3d194e04d3e1c6d",
+      "actualNative32RGBA": "5f89486f3e038b92070c32ac459e7c38ebad36b4cf10a8ccf7b3939c95e40c11",
+      "actualRGB": 12,
+      "defaultActualRGB": 15
+    },
+    {
+      "file": "art/incoming/icon_passive_focus.png",
+      "sourceSHA256": "669520711227c69c79298d839d3147a7b6a3487a6b54895e72c191afa33a660b",
+      "actualNative32RGBA": "b08a0c5931a91348501716b1f71de79c2911b571f471b250b8344b788d082a5c",
+      "actualRGB": 9,
+      "defaultActualRGB": 12
+    },
+    {
+      "file": "art/incoming/icon_passive_wisdom.png",
+      "sourceSHA256": "60a3293f2d8d22882a700b8d05144c0a269f597cdc781a47f2484a42677e3405",
+      "actualNative32RGBA": "7709d5aa8be667fdd3981570e0e1c73ade4d1e614fa3d4ba6b85cddf3e02c458",
+      "actualRGB": 11,
+      "defaultActualRGB": 14
+    }
+  ],
+  "nativePixelsCompared": 3072,
+  "oldSevenUnchanged": [
+    {
+      "file": "art/incoming/icon_passive_vitality.png",
+      "sha256": "fc150dd9b41e138312eb3c3ba6f429c205298b92c8f6fd9b22eca3d415728970",
+      "unchangedFromPreN55": "118c74c"
+    },
+    {
+      "file": "art/incoming/icon_passive_swift.png",
+      "sha256": "9f703c3e36a804aa26ed7d96baa7aefb281f907fd693d06c0d68295ac2b124d0",
+      "unchangedFromPreN55": "118c74c"
+    },
+    {
+      "file": "art/incoming/icon_passive_power.png",
+      "sha256": "dc2be94cdbe886191154550bbf7ae8f2912b8e6e551c137a13abeeeb1ab9984c",
+      "unchangedFromPreN55": "118c74c"
+    },
+    {
+      "file": "art/incoming/icon_passive_haste.png",
+      "sha256": "46c40754cdb983a6b3d1ed7a6e42b38e07b28628a76ce5a4e5dcc49b7a25d62f",
+      "unchangedFromPreN55": "118c74c"
+    },
+    {
+      "file": "art/incoming/icon_passive_reach.png",
+      "sha256": "bf0bdc992b4d95dd8be48ac17c4e6be00844d3f385ab06baf2d925ece49c84bd",
+      "unchangedFromPreN55": "118c74c"
+    },
+    {
+      "file": "art/incoming/icon_passive_magnet.png",
+      "sha256": "d74631fa93d2f1b6a599c5433cf89956af7ce73913c064cf3bcfcea0c42d9872",
+      "unchangedFromPreN55": "118c74c"
+    },
+    {
+      "file": "art/incoming/icon_passive_regen.png",
+      "sha256": "990ffb51fe500ff7e687dd19de12f92ffcfefc00d98ab316a83d6130b66e3da9",
+      "unchangedFromPreN55": "118c74c"
+    }
+  ],
+  "preview": {
+    "file": "docs/art-previews/n55-passive-icons.png",
+    "sha256": "d5ed6c0344f44b936d28676e4419563e74d70b84ed6c1d594060e550e46f3d45",
+    "headOpened": "4x nearest and actual1x existing7+new3. Teal/silver eight-ray-sun guard, golden red-diamond eye/crosshair and purple open EXP book are readable, no text/frame in icon art."
+  },
+  "registryOwner": "Claude per prompt62, not changed by Head",
+  "runtimeIntegrated": false
+}
