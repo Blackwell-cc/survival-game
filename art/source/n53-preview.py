@@ -46,8 +46,12 @@ def drawchain(p,t,j,origin,targets):
    if dt<5:
     # Chain connecting filaments are engine/code-drawn per prompt; impact bodies are textures.
     start=origin if k==0 else targets[k-1];line=Image.new('RGBA',p.size);d=ImageDraw.Draw(line)
-    pts=[start]+[(start[0]+(tx-start[0])*q/6+math.sin(q*3+t)*7,start[1]+(ty-start[1])*q/6+math.cos(q*2+t)*9) for q in range(1,6)]+[(tx,ty)]
-    d.line(pts,fill=('#e8ddff' if j==2 else '#fff27a'),width=4 if j==2 else 2);p.paste(line,(0,0),line)
+    pts=[start]+[(start[0]+(tx-start[0])*q/8+math.sin(q*3+t)*10,start[1]+(ty-start[1])*q/8+math.cos(q*2+t)*13) for q in range(1,8)]+[(tx,ty)]
+    rgb=(185,130,255) if j==2 else (255,211,77);width=[3,5,7][j]
+    d.line(pts,fill=rgb+(64,),width=width+6);d.line(pts,fill=rgb+(128,),width=width+2);d.line(pts,fill=(255,250,235,255),width=max(1,width-2))
+    for q in [2,5]:
+     x,y=pts[q];d.line([(x,y),(x+12,y-15),(x+9,y-23)],fill=rgb+(128,),width=2)
+    p.paste(ImageChops.add(p,ImageChops.multiply(line.convert('RGB'),line.getchannel('A').convert('RGB'))))
    name='fx_spark_hit_max_12f.png' if j==2 else 'fx_spark_hit_12f.png';place(p,fx(name,dt//2),tx,ty,HD*(1.15 if j==1 else 1),True)
 def render(t):
  p=background.copy();d=ImageDraw.Draw(p)
