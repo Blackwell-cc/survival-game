@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 221,
+  "totalSelectedFiles": 234,
   "tasks": [
     {
       "id": "X3",
@@ -343,6 +343,19 @@
       "notes": "docs/art-previews/n20-hero-base-sheets.md",
       "usageCounts": {
         "integrated-code-referenced": 8
+      }
+    },
+    {
+      "id": "N21",
+      "title": "ของสวมบนตัวฮีโร่: อาวุธ (ชุดแรก 13 ชิ้น นักรบ 7 จอมเวท 6)",
+      "phase": 2,
+      "count": 13,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "5784dbf",
+      "preview": "docs/art-previews/n21-gear-overlays.png",
+      "notes": "docs/art-previews/n21-gear-overlays.md",
+      "usageCounts": {
+        "integrated-code-referenced": 13
       }
     }
   ],
@@ -7750,6 +7763,422 @@
         "integrationRevision": "c00bfb4",
         "referenceKind": "optional-file",
         "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art be886ad. Mage head drawn in full per prompt 29 (Codex suggests Mage brim [31,13], neckY 21, face [25,13,38,20]); the paper-doll chat re-measures the Mage anchors in src/data/heroAnchors.ts. Checked on the character-select and class-pick screens only, not in the hub or a run."
+      }
+    },
+    {
+      "task": "N21",
+      "file": "art/incoming/wpn_sword_iron.png",
+      "sha256": "5f89d943b3d5961544621cb79197466a6611b9da1ab51da1de175c6813411ec5",
+      "sourceSize": [
+        96,
+        192
+      ],
+      "nativeGrid": [
+        24,
+        48
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 4,
+      "runtimeTarget": "public/assets/wpn_sword_iron.png",
+      "runtimeSnapshot": {
+        "size": [
+          24,
+          48
+        ],
+        "sha256": "9a61373cbc173f5257c52d33b418e63af8b447dbfa6ce6e957207a94dbdda75e"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด wpn_<ลุค>.png เองเมื่อมีไฟล์ แล้ววาดในมือแทนอาวุธที่โค้ดวาด (จุดจับ 12,30); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดครบ 13 และวาดอาวุธทั้ง 13 บนตัวนักรบ/จอมเวท ทั้งท่ายืนและท่าโจมตี",
+        "evidence": "src/render/heroTextures.ts:62, src/render/heroTextures.ts:87, src/render/heroGear.ts:296, src/render/heroGear.ts:513, src/scenes/BootScene.ts:44",
+        "integrationRevision": "b0b6a8b",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5784dbf (Warrior 7) and 276d6cb (Mage 6). Checked on the character-select screen and by drawing every weapon on idle and attack frames in the browser; not yet seen in the hub or a run. Hats (hat_*) and left-hand items (off_*) are still drawn in code until the rest of N21 arrives."
+      }
+    },
+    {
+      "task": "N21",
+      "file": "art/incoming/wpn_sword_knight.png",
+      "sha256": "be0b0685a3def666a6338e04b8410c80c196150ae115b030b47de6ee39d4015c",
+      "sourceSize": [
+        96,
+        192
+      ],
+      "nativeGrid": [
+        24,
+        48
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 4,
+      "runtimeTarget": "public/assets/wpn_sword_knight.png",
+      "runtimeSnapshot": {
+        "size": [
+          24,
+          48
+        ],
+        "sha256": "021d7f1bde2d418be60a33c260ab2093db224a373babd481be5e8777fcc2c2bd"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด wpn_<ลุค>.png เองเมื่อมีไฟล์ แล้ววาดในมือแทนอาวุธที่โค้ดวาด (จุดจับ 12,30); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดครบ 13 และวาดอาวุธทั้ง 13 บนตัวนักรบ/จอมเวท ทั้งท่ายืนและท่าโจมตี",
+        "evidence": "src/render/heroTextures.ts:62, src/render/heroTextures.ts:87, src/render/heroGear.ts:296, src/render/heroGear.ts:513, src/scenes/BootScene.ts:44",
+        "integrationRevision": "b0b6a8b",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5784dbf (Warrior 7) and 276d6cb (Mage 6). Checked on the character-select screen and by drawing every weapon on idle and attack frames in the browser; not yet seen in the hub or a run. Hats (hat_*) and left-hand items (off_*) are still drawn in code until the rest of N21 arrives."
+      }
+    },
+    {
+      "task": "N21",
+      "file": "art/incoming/wpn_sword_slime.png",
+      "sha256": "b36038bd1e2a143ba87b5ed710c33a9e043e47247e7aa594c4160cca10b135ea",
+      "sourceSize": [
+        96,
+        192
+      ],
+      "nativeGrid": [
+        24,
+        48
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 4,
+      "runtimeTarget": "public/assets/wpn_sword_slime.png",
+      "runtimeSnapshot": {
+        "size": [
+          24,
+          48
+        ],
+        "sha256": "9a6393145a6c5b12133ef0ba1daf682ac970d204ffc66e10545825423a6942ae"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด wpn_<ลุค>.png เองเมื่อมีไฟล์ แล้ววาดในมือแทนอาวุธที่โค้ดวาด (จุดจับ 12,30); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดครบ 13 และวาดอาวุธทั้ง 13 บนตัวนักรบ/จอมเวท ทั้งท่ายืนและท่าโจมตี",
+        "evidence": "src/render/heroTextures.ts:62, src/render/heroTextures.ts:87, src/render/heroGear.ts:296, src/render/heroGear.ts:513, src/scenes/BootScene.ts:44",
+        "integrationRevision": "b0b6a8b",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5784dbf (Warrior 7) and 276d6cb (Mage 6). Checked on the character-select screen and by drawing every weapon on idle and attack frames in the browser; not yet seen in the hub or a run. Hats (hat_*) and left-hand items (off_*) are still drawn in code until the rest of N21 arrives."
+      }
+    },
+    {
+      "task": "N21",
+      "file": "art/incoming/wpn_greatsword_iron.png",
+      "sha256": "b6fb0bd422e166caf8bff786fc32c2e248cf267dd21b0f342d29c5dda225ce0c",
+      "sourceSize": [
+        96,
+        192
+      ],
+      "nativeGrid": [
+        24,
+        48
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 4,
+      "runtimeTarget": "public/assets/wpn_greatsword_iron.png",
+      "runtimeSnapshot": {
+        "size": [
+          24,
+          48
+        ],
+        "sha256": "0c2b3eadb6335b62ad8980c7c6faa98d0361446153c0da841e1345f851ed8e24"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด wpn_<ลุค>.png เองเมื่อมีไฟล์ แล้ววาดในมือแทนอาวุธที่โค้ดวาด (จุดจับ 12,30); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดครบ 13 และวาดอาวุธทั้ง 13 บนตัวนักรบ/จอมเวท ทั้งท่ายืนและท่าโจมตี",
+        "evidence": "src/render/heroTextures.ts:62, src/render/heroTextures.ts:87, src/render/heroGear.ts:296, src/render/heroGear.ts:513, src/scenes/BootScene.ts:44",
+        "integrationRevision": "b0b6a8b",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5784dbf (Warrior 7) and 276d6cb (Mage 6). Checked on the character-select screen and by drawing every weapon on idle and attack frames in the browser; not yet seen in the hub or a run. Hats (hat_*) and left-hand items (off_*) are still drawn in code until the rest of N21 arrives."
+      }
+    },
+    {
+      "task": "N21",
+      "file": "art/incoming/wpn_greatsword_sun.png",
+      "sha256": "16ff3af3868cb364e5d5fe89f766f582b745ae2ea925556422971d81b343d04a",
+      "sourceSize": [
+        96,
+        192
+      ],
+      "nativeGrid": [
+        24,
+        48
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 4,
+      "runtimeTarget": "public/assets/wpn_greatsword_sun.png",
+      "runtimeSnapshot": {
+        "size": [
+          24,
+          48
+        ],
+        "sha256": "92ffe33173d5a2ca3e4a285ddbe1de449e2096cacf6a7ccb053328d739e86fe7"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด wpn_<ลุค>.png เองเมื่อมีไฟล์ แล้ววาดในมือแทนอาวุธที่โค้ดวาด (จุดจับ 12,30); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดครบ 13 และวาดอาวุธทั้ง 13 บนตัวนักรบ/จอมเวท ทั้งท่ายืนและท่าโจมตี",
+        "evidence": "src/render/heroTextures.ts:62, src/render/heroTextures.ts:87, src/render/heroGear.ts:296, src/render/heroGear.ts:513, src/scenes/BootScene.ts:44",
+        "integrationRevision": "b0b6a8b",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5784dbf (Warrior 7) and 276d6cb (Mage 6). Checked on the character-select screen and by drawing every weapon on idle and attack frames in the browser; not yet seen in the hub or a run. Hats (hat_*) and left-hand items (off_*) are still drawn in code until the rest of N21 arrives."
+      }
+    },
+    {
+      "task": "N21",
+      "file": "art/incoming/wpn_axe_battle.png",
+      "sha256": "19bb987922c029d5c1050a589b9a9fdcf2d3e6dbb38bf881b8cea166d6786bda",
+      "sourceSize": [
+        96,
+        192
+      ],
+      "nativeGrid": [
+        24,
+        48
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 4,
+      "runtimeTarget": "public/assets/wpn_axe_battle.png",
+      "runtimeSnapshot": {
+        "size": [
+          24,
+          48
+        ],
+        "sha256": "8143b7736862ca6dc775eb1e7957bc2df2d7fc956ff9df8f16da9c747ee4ab53"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด wpn_<ลุค>.png เองเมื่อมีไฟล์ แล้ววาดในมือแทนอาวุธที่โค้ดวาด (จุดจับ 12,30); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดครบ 13 และวาดอาวุธทั้ง 13 บนตัวนักรบ/จอมเวท ทั้งท่ายืนและท่าโจมตี",
+        "evidence": "src/render/heroTextures.ts:62, src/render/heroTextures.ts:87, src/render/heroGear.ts:296, src/render/heroGear.ts:513, src/scenes/BootScene.ts:44",
+        "integrationRevision": "b0b6a8b",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5784dbf (Warrior 7) and 276d6cb (Mage 6). Checked on the character-select screen and by drawing every weapon on idle and attack frames in the browser; not yet seen in the hub or a run. Hats (hat_*) and left-hand items (off_*) are still drawn in code until the rest of N21 arrives."
+      }
+    },
+    {
+      "task": "N21",
+      "file": "art/incoming/wpn_club_chief.png",
+      "sha256": "bec049a23d10b971b92bed5841812516b37e264de64642d856cb05b5d9e40368",
+      "sourceSize": [
+        96,
+        192
+      ],
+      "nativeGrid": [
+        24,
+        48
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 4,
+      "runtimeTarget": "public/assets/wpn_club_chief.png",
+      "runtimeSnapshot": {
+        "size": [
+          24,
+          48
+        ],
+        "sha256": "f0c9c6b3650b0612e8c897c29919029585a0307d6b9b89c1cd58ee4d1e4f1cb1"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด wpn_<ลุค>.png เองเมื่อมีไฟล์ แล้ววาดในมือแทนอาวุธที่โค้ดวาด (จุดจับ 12,30); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดครบ 13 และวาดอาวุธทั้ง 13 บนตัวนักรบ/จอมเวท ทั้งท่ายืนและท่าโจมตี",
+        "evidence": "src/render/heroTextures.ts:62, src/render/heroTextures.ts:87, src/render/heroGear.ts:296, src/render/heroGear.ts:513, src/scenes/BootScene.ts:44",
+        "integrationRevision": "b0b6a8b",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5784dbf (Warrior 7) and 276d6cb (Mage 6). Checked on the character-select screen and by drawing every weapon on idle and attack frames in the browser; not yet seen in the hub or a run. Hats (hat_*) and left-hand items (off_*) are still drawn in code until the rest of N21 arrives."
+      }
+    },
+    {
+      "task": "N21",
+      "file": "art/incoming/wpn_wand_oak.png",
+      "sha256": "d2a77b3b7893d144065db79a467562df64a222cdd0212edffe32f701eb8f0ae7",
+      "sourceSize": [
+        96,
+        192
+      ],
+      "nativeGrid": [
+        24,
+        48
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 4,
+      "runtimeTarget": "public/assets/wpn_wand_oak.png",
+      "runtimeSnapshot": {
+        "size": [
+          24,
+          48
+        ],
+        "sha256": "56abd98c6944c90451ec26f0f7eb61d20e65898c273326ac51e460307d393e47"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด wpn_<ลุค>.png เองเมื่อมีไฟล์ แล้ววาดในมือแทนอาวุธที่โค้ดวาด (จุดจับ 12,30); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดครบ 13 และวาดอาวุธทั้ง 13 บนตัวนักรบ/จอมเวท ทั้งท่ายืนและท่าโจมตี",
+        "evidence": "src/render/heroTextures.ts:62, src/render/heroTextures.ts:87, src/render/heroGear.ts:296, src/render/heroGear.ts:513, src/scenes/BootScene.ts:44",
+        "integrationRevision": "b0b6a8b",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5784dbf (Warrior 7) and 276d6cb (Mage 6). Checked on the character-select screen and by drawing every weapon on idle and attack frames in the browser; not yet seen in the hub or a run. Hats (hat_*) and left-hand items (off_*) are still drawn in code until the rest of N21 arrives."
+      }
+    },
+    {
+      "task": "N21",
+      "file": "art/incoming/wpn_wand_crystal.png",
+      "sha256": "1ece8a9a27adca0a3851134d9a1c44b3e557b4102b4f62ce74ce9badd7bc6471",
+      "sourceSize": [
+        96,
+        192
+      ],
+      "nativeGrid": [
+        24,
+        48
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 4,
+      "runtimeTarget": "public/assets/wpn_wand_crystal.png",
+      "runtimeSnapshot": {
+        "size": [
+          24,
+          48
+        ],
+        "sha256": "4ba582806143b1b87322a45e1cc59eaa2f339a32cc7f666d3f67446ccd0ed779"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด wpn_<ลุค>.png เองเมื่อมีไฟล์ แล้ววาดในมือแทนอาวุธที่โค้ดวาด (จุดจับ 12,30); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดครบ 13 และวาดอาวุธทั้ง 13 บนตัวนักรบ/จอมเวท ทั้งท่ายืนและท่าโจมตี",
+        "evidence": "src/render/heroTextures.ts:62, src/render/heroTextures.ts:87, src/render/heroGear.ts:296, src/render/heroGear.ts:513, src/scenes/BootScene.ts:44",
+        "integrationRevision": "b0b6a8b",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5784dbf (Warrior 7) and 276d6cb (Mage 6). Checked on the character-select screen and by drawing every weapon on idle and attack frames in the browser; not yet seen in the hub or a run. Hats (hat_*) and left-hand items (off_*) are still drawn in code until the rest of N21 arrives."
+      }
+    },
+    {
+      "task": "N21",
+      "file": "art/incoming/wpn_staff_oak.png",
+      "sha256": "bc6cc797858ae2eb1d110d686040bb8afb7ce52eb5877fa30d709c3cd286d380",
+      "sourceSize": [
+        96,
+        192
+      ],
+      "nativeGrid": [
+        24,
+        48
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 4,
+      "runtimeTarget": "public/assets/wpn_staff_oak.png",
+      "runtimeSnapshot": {
+        "size": [
+          24,
+          48
+        ],
+        "sha256": "e9f78fb67867a3b7b8c741c9ff825c7404a103964eb3c0eddad14f8d9b10a771"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด wpn_<ลุค>.png เองเมื่อมีไฟล์ แล้ววาดในมือแทนอาวุธที่โค้ดวาด (จุดจับ 12,30); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดครบ 13 และวาดอาวุธทั้ง 13 บนตัวนักรบ/จอมเวท ทั้งท่ายืนและท่าโจมตี",
+        "evidence": "src/render/heroTextures.ts:62, src/render/heroTextures.ts:87, src/render/heroGear.ts:296, src/render/heroGear.ts:513, src/scenes/BootScene.ts:44",
+        "integrationRevision": "b0b6a8b",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5784dbf (Warrior 7) and 276d6cb (Mage 6). Checked on the character-select screen and by drawing every weapon on idle and attack frames in the browser; not yet seen in the hub or a run. Hats (hat_*) and left-hand items (off_*) are still drawn in code until the rest of N21 arrives."
+      }
+    },
+    {
+      "task": "N21",
+      "file": "art/incoming/wpn_staff_slime.png",
+      "sha256": "3bfb465e143cc6a0958b1f124f0d1c1de130a09a5f88d8496ace23518eae4a71",
+      "sourceSize": [
+        96,
+        192
+      ],
+      "nativeGrid": [
+        24,
+        48
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 4,
+      "runtimeTarget": "public/assets/wpn_staff_slime.png",
+      "runtimeSnapshot": {
+        "size": [
+          24,
+          48
+        ],
+        "sha256": "0c436da9d9c1073225beeade702e973509c37fce420f8f6cd2c44f48c199a6aa"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด wpn_<ลุค>.png เองเมื่อมีไฟล์ แล้ววาดในมือแทนอาวุธที่โค้ดวาด (จุดจับ 12,30); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดครบ 13 และวาดอาวุธทั้ง 13 บนตัวนักรบ/จอมเวท ทั้งท่ายืนและท่าโจมตี",
+        "evidence": "src/render/heroTextures.ts:62, src/render/heroTextures.ts:87, src/render/heroGear.ts:296, src/render/heroGear.ts:513, src/scenes/BootScene.ts:44",
+        "integrationRevision": "b0b6a8b",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5784dbf (Warrior 7) and 276d6cb (Mage 6). Checked on the character-select screen and by drawing every weapon on idle and attack frames in the browser; not yet seen in the hub or a run. Hats (hat_*) and left-hand items (off_*) are still drawn in code until the rest of N21 arrives."
+      }
+    },
+    {
+      "task": "N21",
+      "file": "art/incoming/wpn_staff_arcane.png",
+      "sha256": "510a26b960ce9ce3102ba255d797515a77d766b856a37b2b5f43a9cb1ceab80d",
+      "sourceSize": [
+        96,
+        192
+      ],
+      "nativeGrid": [
+        24,
+        48
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 4,
+      "runtimeTarget": "public/assets/wpn_staff_arcane.png",
+      "runtimeSnapshot": {
+        "size": [
+          24,
+          48
+        ],
+        "sha256": "5876c1227d403847c27e864c1a82caa5973f0a4984afcfb13cea578ccfdd4198"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด wpn_<ลุค>.png เองเมื่อมีไฟล์ แล้ววาดในมือแทนอาวุธที่โค้ดวาด (จุดจับ 12,30); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดครบ 13 และวาดอาวุธทั้ง 13 บนตัวนักรบ/จอมเวท ทั้งท่ายืนและท่าโจมตี",
+        "evidence": "src/render/heroTextures.ts:62, src/render/heroTextures.ts:87, src/render/heroGear.ts:296, src/render/heroGear.ts:513, src/scenes/BootScene.ts:44",
+        "integrationRevision": "b0b6a8b",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5784dbf (Warrior 7) and 276d6cb (Mage 6). Checked on the character-select screen and by drawing every weapon on idle and attack frames in the browser; not yet seen in the hub or a run. Hats (hat_*) and left-hand items (off_*) are still drawn in code until the rest of N21 arrives."
+      }
+    },
+    {
+      "task": "N21",
+      "file": "art/incoming/wpn_staff_star.png",
+      "sha256": "d2ab1e2b24a18c3ac9c16e09582094f39fffd672b24d736c4d8f3ccba25e83e7",
+      "sourceSize": [
+        96,
+        192
+      ],
+      "nativeGrid": [
+        24,
+        48
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 4,
+      "runtimeTarget": "public/assets/wpn_staff_star.png",
+      "runtimeSnapshot": {
+        "size": [
+          24,
+          48
+        ],
+        "sha256": "6c3eeeecd85cddcbac448fbdc5b2489f0f8058e233020d3f689bcf0bf2f07838"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด wpn_<ลุค>.png เองเมื่อมีไฟล์ แล้ววาดในมือแทนอาวุธที่โค้ดวาด (จุดจับ 12,30); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดครบ 13 และวาดอาวุธทั้ง 13 บนตัวนักรบ/จอมเวท ทั้งท่ายืนและท่าโจมตี",
+        "evidence": "src/render/heroTextures.ts:62, src/render/heroTextures.ts:87, src/render/heroGear.ts:296, src/render/heroGear.ts:513, src/scenes/BootScene.ts:44",
+        "integrationRevision": "b0b6a8b",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5784dbf (Warrior 7) and 276d6cb (Mage 6). Checked on the character-select screen and by drawing every weapon on idle and attack frames in the browser; not yet seen in the hub or a run. Hats (hat_*) and left-hand items (off_*) are still drawn in code until the rest of N21 arrives."
       }
     }
   ]

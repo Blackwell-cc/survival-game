@@ -2732,6 +2732,41 @@
           "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art be886ad. Mage head drawn in full per prompt 29 (Codex suggests Mage brim [31,13], neckY 21, face [25,13,38,20]); the paper-doll chat re-measures the Mage anchors in src/data/heroAnchors.ts. Checked on the character-select and class-pick screens only, not in the hub or a run."
         }
       }
+    },
+    {
+      "id": "N21",
+      "title": "ของสวมบนตัวฮีโร่: อาวุธ (ชุดแรก 13 ชิ้น นักรบ 7 จอมเวท 6)",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n21-gear-overlays.png",
+      "notes": "docs/art-previews/n21-gear-overlays.md",
+      "manifest": "docs/art-previews/n21-gear-overlays.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/30-gear-overlays.md",
+      "defaultUsage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด wpn_<ลุค>.png เองเมื่อมีไฟล์ แล้ววาดในมือแทนอาวุธที่โค้ดวาด (จุดจับ 12,30); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดครบ 13 และวาดอาวุธทั้ง 13 บนตัวนักรบ/จอมเวท ทั้งท่ายืนและท่าโจมตี",
+        "evidence": "src/render/heroTextures.ts:62, src/render/heroTextures.ts:87, src/render/heroGear.ts:296, src/render/heroGear.ts:513, src/scenes/BootScene.ts:44",
+        "integrationRevision": "b0b6a8b",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5784dbf (Warrior 7) and 276d6cb (Mage 6). Checked on the character-select screen and by drawing every weapon on idle and attack frames in the browser; not yet seen in the hub or a run. Hats (hat_*) and left-hand items (off_*) are still drawn in code until the rest of N21 arrives."
+      },
+      "initialDeliveryCommit": "5784dbf",
+      "files": [
+        "wpn_sword_iron.png",
+        "wpn_sword_knight.png",
+        "wpn_sword_slime.png",
+        "wpn_greatsword_iron.png",
+        "wpn_greatsword_sun.png",
+        "wpn_axe_battle.png",
+        "wpn_club_chief.png",
+        "wpn_wand_oak.png",
+        "wpn_wand_crystal.png",
+        "wpn_staff_oak.png",
+        "wpn_staff_slime.png",
+        "wpn_staff_arcane.png",
+        "wpn_staff_star.png"
+      ]
     }
   ]
 }

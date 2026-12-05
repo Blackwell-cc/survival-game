@@ -107,6 +107,8 @@ The paper-doll chat added looks for the new Mushroom Forest Warrior and Mage set
 - one row with each weapon held in the Warrior or Mage idle frame 0: rotate the weapon by the frame's angle (Warrior 26°, Mage -4°, clockwise from up) around its grip and put the grip on the hand point (Warrior 42,36 · Mage 16,29), nearest-neighbour.
 Plus a short `docs/art-previews/n21-gear-overlays.md` with colours per file, anything off-spec, and every class-specific hat you made and why.
 
+Keep adding to `docs/art-previews/n21-gear-overlays.json`: every asset entry needs `file`, `grid` (logical size, e.g. [32, 32]) and `scale` (4). Claude added `"scale": 4` to the 13 weapon entries on 2026-12-05; keep it when you rewrite the file.
+
 ## Steps for Codex
 1. Work on `codex/night-art` in `D:\UPCLASS-CODEX`: `git fetch origin`, merge `origin/auto/v0.2.0`.
 2. Read `AGENTS.md` and `docs/01-art-bible.md`. Do N20 first if it is still open.
