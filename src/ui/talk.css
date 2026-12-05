@@ -232,8 +232,13 @@ html.k-ui_dialog_choice .talk-topic {
   padding: 0 4px;
   min-height: 0;
 }
-html.k-ui_dialog_choice .talk-topic-mark {
+/* The art's own read tick is only a few pixels, so read rows keep the green tick; unread rows use the art's dot. */
+html.k-ui_dialog_choice .talk-topic:not(.read) .talk-topic-mark {
   display: none;
+}
+html.k-ui_dialog_choice .talk-topic.read .talk-topic-mark {
+  width: 18px;
+  height: 18px;
 }
 html.k-ui_dialog_choice_hover .talk-topic:hover:not(:disabled) {
   background: none;

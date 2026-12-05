@@ -2992,8 +2992,10 @@
       "mode": "exact-grid",
       "prompt": "art/prompts/49-ui-select-chests.md",
       "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt (ui_plus เพิ่มใน THIN_GRIDS) · รอแชต ui-overhaul ใส่ในหน้าเลือกตัวละครและหน้ารางวัล · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "แท่นหิน การ์ดตัวละคร 3 แบบ และรูปบวก ใช้ในหน้าเลือกตัวละคร · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/lobbyScreen.ts kitArt(ui_select_pedestal) + PEDESTAL_TOP=15, artIcon(ui_plus); src/ui/menu.css html.k-ui_select_card*",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at desktop size and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art eadb641 (first 7) and c42d68b (chests good/rare/epic/legendary). The select-screen mockup is still with Codex; it needs the owner's approval."
       },
       "initialDeliveryCommit": "eadb641",
@@ -3013,7 +3015,79 @@
         "ui_chest_epic_open.png",
         "ui_chest_legendary_closed.png",
         "ui_chest_legendary_open.png"
-      ]
+      ],
+      "usageOverrides": {
+        "ui_chest_common_closed.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่มีหน้าเปิดหีบรางวัล",
+          "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at desktop size and the mobile preset)",
+          "referenceKind": "not-found"
+        },
+        "ui_chest_common_open.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่มีหน้าเปิดหีบรางวัล",
+          "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at desktop size and the mobile preset)",
+          "referenceKind": "not-found"
+        },
+        "ui_chest_good_closed.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่มีหน้าเปิดหีบรางวัล",
+          "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at desktop size and the mobile preset)",
+          "referenceKind": "not-found"
+        },
+        "ui_chest_good_open.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่มีหน้าเปิดหีบรางวัล",
+          "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at desktop size and the mobile preset)",
+          "referenceKind": "not-found"
+        },
+        "ui_chest_rare_closed.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่มีหน้าเปิดหีบรางวัล",
+          "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at desktop size and the mobile preset)",
+          "referenceKind": "not-found"
+        },
+        "ui_chest_rare_open.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่มีหน้าเปิดหีบรางวัล",
+          "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at desktop size and the mobile preset)",
+          "referenceKind": "not-found"
+        },
+        "ui_chest_epic_closed.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่มีหน้าเปิดหีบรางวัล",
+          "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at desktop size and the mobile preset)",
+          "referenceKind": "not-found"
+        },
+        "ui_chest_epic_open.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่มีหน้าเปิดหีบรางวัล",
+          "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at desktop size and the mobile preset)",
+          "referenceKind": "not-found"
+        },
+        "ui_chest_legendary_closed.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่มีหน้าเปิดหีบรางวัล",
+          "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at desktop size and the mobile preset)",
+          "referenceKind": "not-found"
+        },
+        "ui_chest_legendary_open.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่มีหน้าเปิดหีบรางวัล",
+          "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at desktop size and the mobile preset)",
+          "referenceKind": "not-found"
+        }
+      }
     },
     {
       "id": "N40",
@@ -3056,9 +3130,11 @@
       "mode": "exact-grid",
       "prompt": "art/prompts/51-dialog-talk-window.md",
       "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt · รอแชต ui-overhaul ใส่แทน CSS ของกล่องคุย (border-image) พร้อมบทสนทนาแบบหัวข้อ+บทสรุป · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15) and d194b0d (last 8). Colours for the HTML text: docs/art-previews/n41-dialog-ui-colors.json."
+        "status": "integrated-code-referenced",
+        "description": "หน้าต่างคุยกับ NPC ในหมู่บ้าน (กรอบ ป้ายชื่อ กรอบรูปหน้า หัวข้อ 3 สภาพ กล่องสรุป ลูกศร) และปุ่มทุกปุ่มในหมู่บ้าน · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts N41_PIECES; src/ui/talk.css html.k-ui_dialog_* and html.k-ui_button_town_* (border-image, slices from n41-dialog-ui-colors.json); src/ui/talkDialog.ts kitArt(ui_dialog_next)",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at desktop size and the mobile preset)",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15) and d194b0d (last 8). Colours for the HTML text: docs/art-previews/n41-dialog-ui-colors.json. Read rows also show the code's green tick, because the art's own tick is only a few pixels."
       },
       "initialDeliveryCommit": "b090b25",
       "files": [
