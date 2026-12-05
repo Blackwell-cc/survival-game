@@ -60,6 +60,7 @@ def main():
  for i,row in enumerate(pack):review.paste(row,(0,i*192))
  review.save(PRE/f'hero5-{CLASS}-all-states.png')
  (PRE/f'hero5-{CLASS}.json').write_text(json.dumps(doc,indent=2)+'\n',encoding='utf-8')
- (PRE/f'hero5-{CLASS}.md').write_text(f'# HERO5 {CLASS.title()}\n\nExact owner-selected identity. Built-in image_gen; full prompts and full-resolution raw poses retained.\n\n192px cells, about150px neutral body, ground[96,168]. Draw0.5 × camera1.6875 →126.56screenpx at FHD. Showcase192 native body176 feet185 integer×5. Shared64-colour palette and binary alpha.\n\nRows: idle / run / attack / cast / hurt / death / showcase. JSON records source/output hashes, actual alpha bounds and landmark review status. GIFs repeat one-shot states for inspection; JSON specifies actual loop/once/hold. Art preview only, not runtime or playtest evidence.\n',encoding='utf-8')
+ notes=(SOURCE/'handoff-notes.md').read_text() if (SOURCE/'handoff-notes.md').exists() else ''
+ (PRE/f'hero5-{CLASS}.md').write_text(f'# HERO5 {CLASS.title()}\n\nExact owner-selected identity. Built-in image_gen; full prompts and full-resolution raw poses retained.\n\n192px cells, about150px neutral body, ground[96,168]. Draw0.5 × camera1.6875 →126.56screenpx at FHD. Showcase192 native body176 feet185 integer×5. Shared64-colour palette and binary alpha.\n\nRows: idle / run / attack / cast / hurt / death / showcase. JSON records source/output hashes, actual alpha bounds and landmark review status. GIFs repeat one-shot states for inspection; JSON specifies actual loop/once/hold. Art preview only, not runtime or playtest evidence.\n'+notes,encoding='utf-8')
  print(json.dumps({'class':CLASS,'states':list(poses),'placements':placements}))
 if __name__=='__main__':main()
