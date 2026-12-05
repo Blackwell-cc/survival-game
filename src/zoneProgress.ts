@@ -72,6 +72,32 @@ function save(account: string, characterId: string, progress: ZoneProgress): voi
   }
 }
 
+/**
+ * Admin tools (testing only, src/ui/hubAdmin.ts): mark every stage of the finished zones as cleared with one star (the ones
+ * already cleared keep their record), so the whole map opens. Returns how many stages were newly cleared.
+ */
+export function adminClearAllStages(account: string, characterId: string): number {
+  const progress = loadProgress(account, characterId);
+  let added = 0;
+  for (const zone of ZONES) {
+    if (!zone.ready) continue;
+    for (const stage of zone.stages) {
+      if (progress[stage.id]) continue;
+      progress[stage.id] = { stars: 1, best: stage.durationSec, clears: 1 };
+      added++;
+    }
+  }
+  if (added > 0) save(account, characterId, progress);
+  return added;
+}
+
+/** Admin tools: forget every stage clear of this character (the map goes back to stage 1). */
+export function adminForgetStages(account: string, characterId: string): void {
+  const progress = loadProgress(account, characterId);
+  for (const id of Object.keys(progress) as ZoneStageId[]) delete progress[id];
+  save(account, characterId, progress);
+}
+
 /** Stars for a win: see StageRecord. */
 export function starsFor(result: StageResult): number {
   if (!result.won) return 0;
