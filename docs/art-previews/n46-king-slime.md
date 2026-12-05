@@ -23,4 +23,4 @@ FX: slam6 วงรีแบนศูนย์80,112 เป้าขยาย150
 
 แก้death index2ด้วย built-in edit ให้เมือกย้วย45pxสูงต่อเนื่องจากsagging คงมงกุฎเดิม1041pixels อีก27bodyframes/4bodyPNGเหมือนc98a097ทุกไบต์ G2FXไม่เขียนbodyPNGใดๆ
 
-ทุกไฟล์ผ่านnpm art --out scratch COPY/copied unchanged และfullRGBA/PNGhashตรง manifest เก็บsourcehash/hash/palette/framesarray/anchorครบ ไม่แก้ภาพเก่า2f/src/tools/public/assets/docs/tasks/registry/status ไม่มีstockและไม่อ้างintegrationในเกม Claudeลงทะเบียนและทดสอบเอง
+ทุกไฟล์ผ่านnpm art --out scratch COPY/copied unchanged และfullRGBA/PNGhashตรง manifest เก็บsourcehash/hash/palette/framesarray/anchorครบ สคริปต์ภาพไม่แก้ภาพเก่า2f/src/tools/public/assets/docs/tasks/registry/status ไม่มีstockและไม่อ้างintegrationในเกม หัวหน้าลงทะเบียนตามprompt53; Claudeนำเข้าและทดสอบเกมแยกกัน
