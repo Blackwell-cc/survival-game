@@ -1,6 +1,6 @@
 # N50 — ภาพเมืองจากชิ้นจริง (X1)
 
-สถานะ: **ภาพตรวจบางส่วน 41/55 — เมืองยังไม่ครบ** · มุมหลัก fountain · ไม่ใช่ภาพจับจากเกม
+สถานะ: **ภาพตรวจบางส่วน 48/55 — เมืองยังไม่ครบ** · มุมหลัก fountain · ไม่ใช่ภาพจับจากเกม
 
 ![ภาพประกอบจาก canonical จริง](n50-village-assembled-gameview.png)
 
@@ -67,13 +67,13 @@
 | prop_town_herb_garden_bed.png | 60×40 | พร้อมประกอบ |
 | prop_town_barrel_group.png | 56×44 | พร้อมประกอบ |
 | prop_town_crate_group.png | 56×44 | พร้อมประกอบ |
-| prop_town_sacks.png | 44×30 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_hay_bale.png | 48×36 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_hand_cart.png | 60×48 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_training_dummy.png | 30×56 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_weapon_rack.png | 60×54 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_anvil.png | 40×30 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_vegetable_patch.png | 60×48 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
+| prop_town_sacks.png | 44×30 | พร้อมประกอบ |
+| prop_town_hay_bale.png | 48×36 | พร้อมประกอบ |
+| prop_town_hand_cart.png | 60×48 | พร้อมประกอบ |
+| prop_town_training_dummy.png | 30×56 | พร้อมประกอบ |
+| prop_town_weapon_rack.png | 60×54 | พร้อมประกอบ |
+| prop_town_anvil.png | 40×30 | พร้อมประกอบ |
+| prop_town_vegetable_patch.png | 60×48 | พร้อมประกอบ |
 | prop_town_chicken_coop.png | 60×60 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
 | prop_town_inn_table_set.png | 60×48 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
 | prop_town_market_rug.png | 60×40 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
@@ -88,7 +88,7 @@
 
 พบ invalid 0, overlayรอanchor 0, มีไฟล์แต่ยังวางไม่ได้ 0 รายละเอียด/ตำแหน่งจริง/hash/front-base/footprint/depth order และภาพกล้องอยู่ใน [JSON](n50-assembled-view.json)
 
-- 41/55 canonical assets delivered: missing props are omitted, never placeholders; this is not the finished town.
+- 48/55 canonical assets delivered: missing props are omitted, never placeholders; this is not the finished town.
 - No runtime playtest, walk/collision test, NPC conversion or N50 art approval claimed.
 - Bridge is a single canonical sprite: hero stands on the market apron. Front-rail traversal requires runtime occlusion logic or inspected masks.
 - No smoke/lantern glow invented. Door/chimney/light positions are preserved as metadata for Claude; no game systems modified.
