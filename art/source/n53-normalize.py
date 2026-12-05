@@ -1,0 +1,61 @@
+"""Normalize complete image_gen sheets; never draw VFX body geometry."""
+from PIL import Image,ImageDraw,ImageChops,ImageFont
+from pathlib import Path
+from functools import lru_cache
+import json,hashlib,sys
+ROOT=Path(__file__).resolve().parents[2]
+skill=sys.argv[1];OUT=Path(sys.argv[2]).resolve() if len(sys.argv)>2 else ROOT/'art/.scratch/n53'
+OUT.mkdir(parents=True,exist_ok=True)
+PREVIEW=ROOT/'docs/art-previews' if OUT==ROOT/'art/incoming' else OUT
+prefix='n53-'+skill if PREVIEW!=OUT else skill
+plan=json.loads((ROOT/'art/source/n53-generation-inputs.json').read_text(encoding='utf-8'))
+ALPHA=[0,64,128,192,255];assets=[]
+for spec in plan['assets']:
+ if spec['skill']!=skill or not spec['source']:continue
+ source=ROOT/spec['source'];raw=Image.open(source).convert('RGBA');cols,rows=spec['layout'];cell=spec['cell'];count=spec['frames']
+ frames=[raw.crop((round(i%cols*raw.width/cols),round(i//cols*raw.height/rows),round((i%cols+1)*raw.width/cols),round((i//cols+1)*raw.height/rows))) for i in range(count)]
+ boxes=[f.getchannel('A').point(lambda a:255 if a>=48 else 0).getbbox() for f in frames];valid=[b for b in boxes if b]
+ union=(min(b[0] for b in valid),min(b[1] for b in valid),max(b[2] for b in valid),max(b[3] for b in valid))
+ scale=min(spec['fit'][0]/(union[2]-union[0]),spec['fit'][1]/(union[3]-union[1]));size=(round((union[2]-union[0])*scale),round((union[3]-union[1])*scale))
+ sheet=Image.new('RGBA',(cell*count,cell))
+ for i,f in enumerate(frames):
+  f=f.crop(union).resize(size,Image.Resampling.BOX);px=[]
+  for r,g,b,a in f.get_flattened_data():
+   a=min(ALPHA,key=lambda q:abs(q-a))
+   if spec['element']=='arcane' and a:
+    hot=min(r,g,b)>=235 and a>=192
+    gold=spec['file']=='fx_bolt_max_8f.png' and r>=210 and r>g+4 and g>b+8
+    if gold:r,g,b=255,211,77
+    if not hot and not gold:
+     t=max(0,min(1,g/220));r,g,b=round(65+110*t),round(12+58*t),round(155+100*t);a=min(a,192)
+   px.append((r,g,b,a) if a else (0,0,0,0))
+  f.putdata(px);sheet.alpha_composite(f,(i*cell+(cell-size[0])//2,(cell-size[1])//2))
+ pixels=[p[:3] for p in sheet.get_flattened_data() if p[3]];swatch=Image.new('RGB',(len(pixels),1));swatch.putdata(pixels)
+ pal=swatch.quantize(colors=64,method=Image.Quantize.MEDIANCUT).getpalette();palette=[tuple(pal[i:i+3]) for i in range(0,192,3)]
+ @lru_cache(None)
+ def mapped(rgb):return min(palette,key=lambda q:sum((q[k]-rgb[k])**2 for k in range(3)))
+ sheet.putdata([mapped(p[:3])+(p[3],) if p[3] else (0,0,0,0) for p in sheet.get_flattened_data()])
+ path=OUT/spec['file'];sheet.save(path);meta=[]
+ for i in range(count):
+  f=sheet.crop((i*cell,0,(i+1)*cell,cell));b=f.getbbox();assert b and min(b[:2])>=2 and max(b[2:])<=cell-2,(spec['file'],i,b)
+  meta.append(dict(index=i,bounds=b,rgbaSha256=hashlib.sha256(f.tobytes()).hexdigest()))
+ assert len({a['rgbaSha256'] for a in meta})==count,spec['file']
+ colors=len({p[:3] for p in sheet.get_flattened_data() if p[3]});alpha=sorted(set(sheet.getchannel('A').get_flattened_data()));assert colors<=64 and set(alpha).issubset(set(ALPHA))
+ assets.append(dict(file=spec['file'],path=str(path.relative_to(ROOT)).replace('\\','/'),grid=sheet.size,size=sheet.size,cell=cell,frameCount=count,frames=meta,colors=colors,alphaSteps=alpha,kind=spec['kind'],element=spec['element'],scale=1,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),provenance=dict(sourcePath=spec['source'],sourceSha256=hashlib.sha256(source.read_bytes()).hexdigest(),prompt=spec['prompt'],layout=spec['layout'],commonCrop=union,fitBox=spec['fit'],normalization='Common crop, BOX resample, 64RGB shared median-cut palette, allowed alpha snapped; arcane noncore colour graded violet with green12-70 and opacity capped192 to retain colour over grass ADD; small white/gold highlights preserved. No body geometry drawn.')))
+(PREVIEW/(prefix+'-manifest.json')).write_text(json.dumps(dict(task='N53',skill=skill,assets=assets),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+grass=Image.open(ROOT/'public/assets/tile_grass_a.png').convert('RGBA')
+W=max(a['cell']*a['frameCount']*2 for a in assets)+160;H=sum(a['cell']*4+56 for a in assets)
+proof=Image.new('RGB',(W,H),'#1a1526');draw=ImageDraw.Draw(proof);y=0
+for a in assets:
+ draw.text((8,y+4),a['file']+' | all frames 2x / dark ADD then grass ADD',fill='white');sheet=Image.open(ROOT/a['path']).convert('RGBA');c=a['cell'];y+=28
+ for row in range(2):
+  for i in range(a['frameCount']):
+   f=sheet.crop((i*c,0,(i+1)*c,c));bg=Image.new('RGBA',(c,c),'#1a1526')
+   if row:
+    for gy in range(0,c,64):
+     for gx in range(0,c,64):bg.alpha_composite(grass,(gx,gy))
+   light=Image.new('RGB',f.size);light.paste(f.convert('RGB'),(0,0),f.getchannel('A'));p=ImageChops.add(bg.convert('RGB'),light)
+   proof.paste(p.resize((c*2,c*2),Image.Resampling.NEAREST),(160+i*c*2,y+row*c*2))
+ y+=c*4+28
+proof.save(PREVIEW/(prefix+'-native.png'))
+print(json.dumps(dict(skill=skill,files=len(assets),out=str(OUT))))
