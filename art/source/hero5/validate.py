@@ -19,6 +19,8 @@ a = p.parse_args()
 root = Path(a.root).resolve()
 plan = json.loads((root / 'art/source/hero5/plan.json').read_text('utf8'))
 specs = {x['file']: x for x in plan['assets']}
+baseline_file = root / 'art/source/hero5/original-baseline.json'
+baseline = {Path(x['file']).name: x['sha256'] for x in json.loads(baseline_file.read_text('utf8'))['files']} if baseline_file.exists() else {}
 sha = lambda b: hashlib.sha256(b).hexdigest()
 reports, class_colors = [], {}
 for name in a.files.split(','):
@@ -29,6 +31,8 @@ for name in a.files.split(','):
     if not source.exists():
         r['errors'].append('MISSING'); continue
     r['sha256'] = sha(source.read_bytes())
+    if baseline.get(name) == r['sha256']:
+        r['errors'].append('UNCHANGED_PRE_HERO5_ASSET')
     im = Image.open(source).convert('RGBA')
     r['dimensions'] = list(im.size)
     if list(im.size) != spec['output']:
