@@ -2,8 +2,8 @@
   "task": "MAP-TEX",
   "date": "2026-12-06",
   "expectedFiles": 16,
-  "deliveredFiles": 10,
-  "complete": false,
+  "deliveredFiles": 16,
+  "complete": true,
   "assets": [
     {
       "file": "tile_town_grass_a.png",
@@ -681,7 +681,8 @@
           44,
           172,
           104
-        ]
+        ],
+        "initialDraftSha256": "b6a9f77331e203593c91b559430f044a80e8edf5f23fee07470175c83dfcfb86"
       }
     },
     {
@@ -1034,6 +1035,816 @@
           48,
           152,
           191
+        ]
+      }
+    },
+    {
+      "file": "tile_town_road_stamp_a.png",
+      "path": "art/incoming/tile_town_road_stamp_a.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "incomingSize": [
+        512,
+        512
+      ],
+      "nativePath": "art/source/map-tex/native/tile_town_road_stamp_a.png",
+      "worldSize": [
+        64.0,
+        64.0
+      ],
+      "colors": 29,
+      "palette": [
+        "#726b6a",
+        "#766f6d",
+        "#7a716e",
+        "#7c7370",
+        "#7f7671",
+        "#827772",
+        "#857a74",
+        "#867c76",
+        "#897d76",
+        "#8c8076",
+        "#8c817b",
+        "#8f8177",
+        "#8f827b",
+        "#90847c",
+        "#918379",
+        "#93857a",
+        "#93867c",
+        "#94877d",
+        "#958980",
+        "#988b80",
+        "#99897c",
+        "#9b8c7e",
+        "#9b8e82",
+        "#9d8e80",
+        "#a08f7f",
+        "#a09284",
+        "#a49382",
+        "#a79684",
+        "#ac9985"
+      ],
+      "alphaSteps": [
+        0,
+        255
+      ],
+      "kind": "ground decoration",
+      "groundOrigin": [
+        64.0,
+        64.0
+      ],
+      "bodyBounds": [
+        8,
+        21,
+        120,
+        107
+      ],
+      "shadowBounds": null,
+      "collider": null,
+      "sha256": "a904f98deeced720b505ae37d193e5373c5179d18ad76cd45bdae7e08fff3410",
+      "nativeSha256": "47bdf6e7d01f1c50bec4571e9121a9031aa0458dd4aa66c3a979817ac4737c62",
+      "replaces": {
+        "file": "tile_town_road_stamp_a.png",
+        "sha256": "ad42bb201b3a961ad16411a834c1bbed40c0fda49537708445b0a63018cdbc46",
+        "incomingSize": [
+          512,
+          512
+        ]
+      },
+      "materialFamily": "cobble",
+      "interiorStats": {
+        "baseMeanRGB": [
+          143.41875,
+          130.6234375,
+          120.9734375
+        ],
+        "baseLuma": 132.6469909375,
+        "visibleMeanRGB": [
+          143.70370975649615,
+          130.79016179114234,
+          120.942964536689
+        ],
+        "visibleLuma": 132.82461444680501,
+        "lumaDelta": 0.1776235093050218,
+        "erodedInteriorMeanRGB": [
+          143.88127943485085,
+          130.93936420722136,
+          121.03885400313972
+        ],
+        "erodedInteriorLuma": 132.9759985478807
+      },
+      "provenance": {
+        "tool": "built-in image_gen",
+        "sourcePath": "art/source/map-tex/raw/exec-eedf5633-b157-4e52-bd1b-a10296b3423c.png",
+        "sourceSha256": "19ad3d32ee6ea832bb06f3d7614d2e8de028c8e389fc2d2c6822e97afb4bf91b",
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "prompt": "Generate ONE original pixel-art ground-only path overlay on true transparent background, no characters/props. Use provided image as OUR OWN approved cobble material reference; closely match its warm-grey beige stones, cool recessed joints, fine stone size and quiet low contrast. Target native128x128. An irregular loosely oval cobble path stamp, about85% canvaswidth75%height with full transparent margin, subtly lopsided ragged boundaries formed by small loose stones and tiny restrained moss. Around70–90 visible tightly packed modest stonefaces across stamp (most 7–15nativepx across), NOT a handful of large rockslabs, no huge showcase bricks. Interior cobbles solid joined surface, outermost stones separate via true transparent gaps, no dark ground disk or opaque soil mat. Colours and surface finish closely match provided ground, centre must blend unobtrusively with it, avoid dramatically different lighting or bright edges. Deliberate crisp tiny pixelclusters, nativepixelart no blur, max32palette latercleanup, binaryalpha latercleanup. No bakedshadow, no pureblack, no outlinearoundstamp, no text/symbol/UI/border. Reference is our own gameground not to cut/crop, paint a new original continuous stamp.",
+        "editPrompt": "Edit OUR authored transparent cobble stamp in image1. Image2 is OUR approved native128 cobblebase. The stamp currently has too many tiny pebblefaces after native128 downsampling. ENLARGE individual stone faces by about1.5x, reducing the stamp to about35–45 stonefaces total, 6–8 stones across widestpart, stone widths mostly12–22nativepixels, EXACTLY matching image2's stone grain. Preserve existing irregular transparent footprint and fullclearmargins, but redraw masonrytexture coherently with fewer larger worn stonefaces, do not scale the whole footprint. Same QUIET warmgrey beige/coolshaded palette and samefinepixel clustergrain as image2, no saturatedpink, no bright rim, no contrastboost, no newplants. Keep flat groundtopdown3/4, no raisedrocks. Alpha0outside, binaryalpha final, no blackoutline/shadow, no blurryedges, no text/border/UI. Targetnative128x128, originalallages gameoverlay. Crucial: SAME STONE FACE SIZE as secondimage, not tiny densepebbles.",
+        "initialDraft": "exec-ed4f44a8-b28a-49d8-a3be-5ae7e8beb57c.png",
+        "referenceRole": "own approved grass/cobble colour, grain and finish only; newly authored transparent footprint",
+        "normalization": "alpha<128 haze and impossible red/yellow chroma-edge cleanup; crop authored texture; aspect-preserving BOX to native; match visible mean+gentle contrast to frozen base interior; quantize to exact frozen family32RGB (shade uses subtle cooler transformed familypalette); binaryalpha; exact4x nearest. No decorative geometry created and no approved base PNG rewritten.",
+        "sourceMeanRGB": [
+          145.1613008661546,
+          131.16734760581795,
+          123.15656152966172
+        ],
+        "contrastFactor": [
+          1.25,
+          1.25,
+          1.2360675439313002
+        ],
+        "rawCrop": [
+          79,
+          212,
+          1174,
+          1057
+        ],
+        "nativePlacement": [
+          8,
+          21,
+          112,
+          86
+        ],
+        "initialDraftSha256": "61ad7cad9bc84339d4f4fc679d03ee222b4a88effde519019d7b96e464a75220"
+      }
+    },
+    {
+      "file": "tile_town_road_stamp_b.png",
+      "path": "art/incoming/tile_town_road_stamp_b.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "incomingSize": [
+        512,
+        512
+      ],
+      "nativePath": "art/source/map-tex/native/tile_town_road_stamp_b.png",
+      "worldSize": [
+        64.0,
+        64.0
+      ],
+      "colors": 30,
+      "palette": [
+        "#726b6a",
+        "#766f6d",
+        "#7a716e",
+        "#7c7370",
+        "#7f7671",
+        "#827772",
+        "#857a74",
+        "#867c76",
+        "#897d76",
+        "#8c8076",
+        "#8c817b",
+        "#8f8177",
+        "#8f827b",
+        "#90847c",
+        "#918379",
+        "#93857a",
+        "#93867c",
+        "#94877d",
+        "#958980",
+        "#988b80",
+        "#99897c",
+        "#9b8c7e",
+        "#9b8e82",
+        "#9d8e80",
+        "#a08f7f",
+        "#a09284",
+        "#a49382",
+        "#a79684",
+        "#ac9985",
+        "#b39e87"
+      ],
+      "alphaSteps": [
+        0,
+        255
+      ],
+      "kind": "ground decoration",
+      "groundOrigin": [
+        64.0,
+        64.0
+      ],
+      "bodyBounds": [
+        8,
+        10,
+        120,
+        117
+      ],
+      "shadowBounds": null,
+      "collider": null,
+      "sha256": "4d57733ed836a46d95a0a15a1b50c9b50d7e3ac94ede81988c1d748a33037e8d",
+      "nativeSha256": "c67a5184b5afc7d36cdb6579d0baac64d22ea435eacaed59bcb80be0245d958b",
+      "replaces": {
+        "file": "tile_town_road_stamp_b.png",
+        "sha256": "297467fc62df75379e77ddf2d7ceae528a5373dd19a570b6b851c7305840f709",
+        "incomingSize": [
+          512,
+          512
+        ]
+      },
+      "materialFamily": "cobble",
+      "interiorStats": {
+        "baseMeanRGB": [
+          143.41875,
+          130.6234375,
+          120.9734375
+        ],
+        "baseLuma": 132.6469909375,
+        "visibleMeanRGB": [
+          143.00803332341565,
+          130.38396310621837,
+          120.8750371913121
+        ],
+        "visibleLuma": 132.38129598333828,
+        "lumaDelta": -0.2656949541617166,
+        "erodedInteriorMeanRGB": [
+          143.76407942238268,
+          131.01407942238268,
+          121.28610108303249
+        ],
+        "erodedInteriorLuma": 133.02236938628158
+      },
+      "provenance": {
+        "tool": "built-in image_gen",
+        "sourcePath": "art/source/map-tex/raw/exec-593ac4e3-f565-4af9-93aa-d91c168ec2b2.png",
+        "sourceSha256": "b063471371056d52b5fc2f0f3ef41f3bee859e8181d0568aa492b01ce48a71b2",
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "prompt": "ONE original transparent pixel-art RPG ground path stamp, native128x128. Match supplied OUR OWN approved cobble texture VERY closely: medium-small tightly interlocked warmgrey beige worn stones, quiet cool grey joints, a few subtle moss recesses, no strong outlines. Design variationB has irregular short oblique rounded-diamond footprint, asymmetrical chipped ragged boundaries made of small actual individual stones and tiny transparent gaps; opaque connected interior, no rectangular tilecorner/opaque dirtmat, 8%clear margins. Around70–90stonefaces acrossstamp, mostly7–15nativepx, matching reference grain not largeslabs. Centre same calmwarmgreyvalue and palette as reference for overlay compatibility. Sparse finepixel chips and mediumbevelclusters, top-leftwarmlight/coolshade same reference, no glints/pickups or flowers. No groundshadow/no black/no bevel border. All transparent outside real footprint, crisp pixel clusters no smooth blur. Max32RGB binaryalpha final. Newly authored original artwork, reference ourgame material benchmark only, no cropping reference. No text/UI/frames.",
+        "editPrompt": "Edit OUR authored transparent cobble stamp in image1. Image2 is OUR approved native128 cobblebase. The stamp currently has too many tiny pebblefaces after native128 downsampling. ENLARGE individual stone faces by about1.5x, reducing the stamp to about35–45 stonefaces total, 6–8 stones across widestpart, stone widths mostly12–22nativepixels, EXACTLY matching image2's stone grain. Preserve existing irregular transparent footprint and fullclearmargins, but redraw masonrytexture coherently with fewer larger worn stonefaces, do not scale the whole footprint. Same QUIET warmgrey beige/coolshaded palette and samefinepixel clustergrain as image2, no saturatedpink, no bright rim, no contrastboost, no newplants. Keep flat groundtopdown3/4, no raisedrocks. Alpha0outside, binaryalpha final, no blackoutline/shadow, no blurryedges, no text/border/UI. Targetnative128x128, originalallages gameoverlay. Crucial: SAME STONE FACE SIZE as secondimage, not tiny densepebbles.",
+        "initialDraft": "exec-b471c60e-f036-40a3-a55b-326a1196b21e.png",
+        "referenceRole": "own approved grass/cobble colour, grain and finish only; newly authored transparent footprint",
+        "normalization": "alpha<128 haze and impossible red/yellow chroma-edge cleanup; crop authored texture; aspect-preserving BOX to native; match visible mean+gentle contrast to frozen base interior; quantize to exact frozen family32RGB (shade uses subtle cooler transformed familypalette); binaryalpha; exact4x nearest. No decorative geometry created and no approved base PNG rewritten.",
+        "sourceMeanRGB": [
+          144.94421303183577,
+          130.97932163046713,
+          122.56114251710801
+        ],
+        "contrastFactor": [
+          1.1891934196914187,
+          1.25,
+          1.152858280208387
+        ],
+        "rawCrop": [
+          65,
+          94,
+          1185,
+          1162
+        ],
+        "nativePlacement": [
+          8,
+          10,
+          112,
+          107
+        ],
+        "initialDraftSha256": "3c0b27237e903b384ee1d801a0595a0ac30e4aed6b1192be8fd4191d89c16c9d"
+      }
+    },
+    {
+      "file": "tile_town_road_stamp_c.png",
+      "path": "art/incoming/tile_town_road_stamp_c.png",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "incomingSize": [
+        512,
+        512
+      ],
+      "nativePath": "art/source/map-tex/native/tile_town_road_stamp_c.png",
+      "worldSize": [
+        64.0,
+        64.0
+      ],
+      "colors": 28,
+      "palette": [
+        "#726b6a",
+        "#766f6d",
+        "#7a716e",
+        "#7c7370",
+        "#7f7671",
+        "#827772",
+        "#857a74",
+        "#867c76",
+        "#897d76",
+        "#8c8076",
+        "#8c817b",
+        "#8f8177",
+        "#90847c",
+        "#918379",
+        "#93857a",
+        "#93867c",
+        "#94877d",
+        "#958980",
+        "#988b80",
+        "#99897c",
+        "#9b8c7e",
+        "#9d8e80",
+        "#a08f7f",
+        "#a09284",
+        "#a49382",
+        "#a79684",
+        "#ac9985",
+        "#b39e87"
+      ],
+      "alphaSteps": [
+        0,
+        255
+      ],
+      "kind": "ground decoration",
+      "groundOrigin": [
+        64.0,
+        64.0
+      ],
+      "bodyBounds": [
+        19,
+        10,
+        108,
+        118
+      ],
+      "shadowBounds": null,
+      "collider": null,
+      "sha256": "65fd0bef8c90d924f897a07ca06319ae2125bad5aa6565b732506410720dbd40",
+      "nativeSha256": "e391fb855e0b07f96f628c66cbeafddeb99ceb18741bab0396749af9de53c56b",
+      "replaces": {
+        "file": "tile_town_road_stamp_c.png",
+        "sha256": "8a7d2854dfd8ca92995c7b11165b71844e9aea61b0d2658d0040daf57c8ce897",
+        "incomingSize": [
+          512,
+          512
+        ]
+      },
+      "materialFamily": "cobble",
+      "interiorStats": {
+        "baseMeanRGB": [
+          143.41875,
+          130.6234375,
+          120.9734375
+        ],
+        "baseLuma": 132.6469909375,
+        "visibleMeanRGB": [
+          143.53799962469506,
+          130.73090636141865,
+          120.98311127791331
+        ],
+        "visibleLuma": 132.7499035841621,
+        "lumaDelta": 0.10291264666210509,
+        "erodedInteriorMeanRGB": [
+          144.73947895791582,
+          131.71968937875752,
+          121.59819639278557
+        ],
+        "erodedInteriorLuma": 133.7569248496994
+      },
+      "provenance": {
+        "tool": "built-in image_gen",
+        "sourcePath": "art/source/map-tex/raw/exec-2a2201b8-0264-4876-9335-32d259df1aba.png",
+        "sourceSha256": "56ebcb9dabcf7b4165ce2f64473febff7ac22b3b7bb9cefb6c64c707abbf6128",
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "prompt": "Create ONE original ground-level pixel-art cobble path overlay isolated on REAL transparent background, target128x128 native. Reference our APPROVED GAME COBBLE as exactmaterialbenchmark: finely sized warmgrey/beige worn stones with coolquietjointshade, mutedtiny moss; no stylechange and no large rocks. DesignC irregular soft crooked-waist stonepatch for joining two path stamps, edge ragged and broken into small stonefaces with transparent gaps, full8%transparent margins, interior connectedopaque smallcobblefield. About70–90stonefaces total, most7–15nativepixelswide, fine clustered pixel material texture and selective bevels matching reference, low contrast center samecolour not brown/sandyisland. Absolutely no grassmat, no soil disk, no blackoutline/shadow or floor rectangle. Crisp native pixelclusters no blur, binaryalpha and max32palette aftercleanup. Materialreference our own generated ground, author freshimage no referencecutting/copycropping. Original allages, no text/UI/symbols/borders.",
+        "editPrompt": "Edit OUR authored transparent cobble stamp in image1. Image2 is OUR approved native128 cobblebase. The stamp currently has too many tiny pebblefaces after native128 downsampling. ENLARGE individual stone faces by about1.5x, reducing the stamp to about35–45 stonefaces total, 6–8 stones across widestpart, stone widths mostly12–22nativepixels, EXACTLY matching image2's stone grain. Preserve existing irregular transparent footprint and fullclearmargins, but redraw masonrytexture coherently with fewer larger worn stonefaces, do not scale the whole footprint. Same QUIET warmgrey beige/coolshaded palette and samefinepixel clustergrain as image2, no saturatedpink, no bright rim, no contrastboost, no newplants. Keep flat groundtopdown3/4, no raisedrocks. Alpha0outside, binaryalpha final, no blackoutline/shadow, no blurryedges, no text/border/UI. Targetnative128x128, originalallages gameoverlay. Crucial: SAME STONE FACE SIZE as secondimage, not tiny densepebbles.",
+        "initialDraft": "exec-96b95e7a-8c34-4f19-9aae-ee11187406a3.png",
+        "referenceRole": "own approved grass/cobble colour, grain and finish only; newly authored transparent footprint",
+        "normalization": "alpha<128 haze and impossible red/yellow chroma-edge cleanup; crop authored texture; aspect-preserving BOX to native; match visible mean+gentle contrast to frozen base interior; quantize to exact frozen family32RGB (shade uses subtle cooler transformed familypalette); binaryalpha; exact4x nearest. No decorative geometry created and no approved base PNG rewritten.",
+        "sourceMeanRGB": [
+          141.5518859072997,
+          129.38637643085008,
+          122.05798461249765
+        ],
+        "contrastFactor": [
+          1.25,
+          1.25,
+          1.1991073730992348
+        ],
+        "rawCrop": [
+          135,
+          49,
+          1095,
+          1212
+        ],
+        "nativePlacement": [
+          19,
+          10,
+          89,
+          108
+        ],
+        "initialDraftSha256": "7b29114386797cb1caee81f285f6771b958dfe64e932ab7cc406ee60a5e896e6"
+      }
+    },
+    {
+      "file": "tile_town_patch_grass_over_a.png",
+      "path": "art/incoming/tile_town_patch_grass_over_a.png",
+      "grid": [
+        192,
+        192
+      ],
+      "scale": 4,
+      "incomingSize": [
+        768,
+        768
+      ],
+      "nativePath": "art/source/map-tex/native/tile_town_patch_grass_over_a.png",
+      "worldSize": [
+        96.0,
+        96.0
+      ],
+      "colors": 29,
+      "palette": [
+        "#2d5131",
+        "#2e5532",
+        "#315531",
+        "#315833",
+        "#335932",
+        "#345931",
+        "#355b32",
+        "#365930",
+        "#375d32",
+        "#375f33",
+        "#395e31",
+        "#3a6032",
+        "#3b5e31",
+        "#3b6032",
+        "#3d6131",
+        "#3e6332",
+        "#3f6432",
+        "#416531",
+        "#426832",
+        "#436531",
+        "#456831",
+        "#466a31",
+        "#476c32",
+        "#496d31",
+        "#4c6e31",
+        "#4d7132",
+        "#537331",
+        "#577832",
+        "#628034"
+      ],
+      "alphaSteps": [
+        0,
+        255
+      ],
+      "kind": "ground decoration",
+      "groundOrigin": [
+        96.0,
+        96.0
+      ],
+      "bodyBounds": [
+        9,
+        20,
+        183,
+        171
+      ],
+      "shadowBounds": null,
+      "collider": null,
+      "sha256": "e4ea246c5240d8f19225887d36af453c83b4bd6dabf8be7bd7feb86f53614ff8",
+      "nativeSha256": "056c3552a95d2056c3e298549da18c66c564fcad83308a0d13eb704cc1107e0d",
+      "replaces": {
+        "file": "tile_town_patch_grass_over_a.png",
+        "sha256": "6ed0b492f4599c0a3a4bcc792d815bc32aac570ee9a2d944a32e57bb2bab76d1",
+        "incomingSize": [
+          768,
+          768
+        ]
+      },
+      "materialFamily": "grass",
+      "interiorStats": {
+        "baseMeanRGB": [
+          62.19375,
+          98.256875,
+          49.435
+        ],
+        "baseLuma": 87.06491525,
+        "visibleMeanRGB": [
+          61.99689782847994,
+          98.12538777144,
+          49.46302411688182
+        ],
+        "visibleLuma": 86.9310481537076,
+        "lumaDelta": -0.13386709629240556,
+        "erodedInteriorMeanRGB": [
+          59.88817339406314,
+          96.34176221140254,
+          49.509345060468036
+        ],
+        "erodedInteriorLuma": 85.21042871053871
+      },
+      "provenance": {
+        "tool": "built-in image_gen",
+        "sourcePath": "art/source/map-tex/raw/exec-3dcf1cf7-8050-4d43-9b99-38f67e1ff611.png",
+        "sourceSha256": "46439bf5b06d35f7eacb132cb52e5cd3fafd6d579826fac17a9bfb784ae62533",
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "prompt": "ONE original grass-over-stone environmental ground overlay on true transparent background, targetnative192x192 pixel art. Reference is our APPROVED lawn material: match exactly fine shortblades/cloverleafclusters, deepnaturalgreen midtone, subtle coolshade and quietyellowgreen warmtop-leftlight, lowcontrast. Footprint asymmetrical broken plantfringe extending from one lower-left grassisland into sparse tapering clumps upper-right, lacy realalpha0holes and disconnected littlegrassclumps. NOT solid leaf-shaped flat green mat, NOT bright pale solidgreen, no stones, no walls/trees/props, no soilplane, no groundshadow, no blackoutline. Greenfragments same texture density and bladegrain as approvedlawn, clover modest not giantleaves. Mainirregularisland about80%canvaswidth60%height with10%transparentmargins; opaquegrassclusters interspersed transparentholes, no opaque rectangle. Crisp deliberatelyclustered nativepixelart, no blur or glow, max32RGB binaryalpha aftercleanup. Original allages, no text/UI/frame. Reference onlyourgrassmaterial no copycrop.",
+        "editPrompt": null,
+        "initialDraft": null,
+        "referenceRole": "own approved grass/cobble colour, grain and finish only; newly authored transparent footprint",
+        "normalization": "alpha<128 haze and impossible red/yellow chroma-edge cleanup; crop authored texture; aspect-preserving BOX to native; match visible mean+gentle contrast to frozen base interior; quantize to exact frozen family32RGB (shade uses subtle cooler transformed familypalette); binaryalpha; exact4x nearest. No decorative geometry created and no approved base PNG rewritten.",
+        "sourceMeanRGB": [
+          71.88181727209046,
+          108.00500350245171,
+          51.468728109676775
+        ],
+        "contrastFactor": [
+          0.930891802084275,
+          0.9565787520562703,
+          0.65
+        ],
+        "rawCrop": [
+          18,
+          147,
+          1187,
+          1147
+        ],
+        "nativePlacement": [
+          8,
+          20,
+          176,
+          151
+        ]
+      }
+    },
+    {
+      "file": "tile_town_patch_grass_over_b.png",
+      "path": "art/incoming/tile_town_patch_grass_over_b.png",
+      "grid": [
+        192,
+        192
+      ],
+      "scale": 4,
+      "incomingSize": [
+        768,
+        768
+      ],
+      "nativePath": "art/source/map-tex/native/tile_town_patch_grass_over_b.png",
+      "worldSize": [
+        96.0,
+        96.0
+      ],
+      "colors": 28,
+      "palette": [
+        "#2d5131",
+        "#2e5532",
+        "#315531",
+        "#315833",
+        "#335932",
+        "#345931",
+        "#355b32",
+        "#365930",
+        "#375d32",
+        "#375f33",
+        "#395e31",
+        "#3b5e31",
+        "#3b6032",
+        "#3d6131",
+        "#3e6332",
+        "#3f6432",
+        "#416531",
+        "#426832",
+        "#436531",
+        "#456831",
+        "#466a31",
+        "#476c32",
+        "#496d31",
+        "#4c6e31",
+        "#4d7132",
+        "#537331",
+        "#577832",
+        "#628034"
+      ],
+      "alphaSteps": [
+        0,
+        255
+      ],
+      "kind": "ground decoration",
+      "groundOrigin": [
+        96.0,
+        96.0
+      ],
+      "bodyBounds": [
+        9,
+        10,
+        181,
+        182
+      ],
+      "shadowBounds": null,
+      "collider": null,
+      "sha256": "393dd89c6e922db887044d179f6264cc51f2f96e5b6961043cd61ccacb4064e3",
+      "nativeSha256": "3ce73b34974e7bdb1770449b93c1ecdad448cf6520606db20396a262aa9af7d7",
+      "replaces": {
+        "file": "tile_town_patch_grass_over_b.png",
+        "sha256": "76134c06900bdeedbc2389353a6c0ea63fa6b48a2fe29d050d4d183f2a70efc6",
+        "incomingSize": [
+          768,
+          768
+        ]
+      },
+      "materialFamily": "grass",
+      "interiorStats": {
+        "baseMeanRGB": [
+          62.19375,
+          98.256875,
+          49.435
+        ],
+        "baseLuma": 87.06491525,
+        "visibleMeanRGB": [
+          61.99942196531792,
+          98.13872832369943,
+          49.447976878612714
+        ],
+        "visibleLuma": 86.94003953757225,
+        "lumaDelta": -0.12487571242775175,
+        "erodedInteriorMeanRGB": [
+          59.845277285388704,
+          96.31400354520132,
+          49.528994682198025
+        ],
+        "erodedInteriorLuma": 85.18287470245632
+      },
+      "provenance": {
+        "tool": "built-in image_gen",
+        "sourcePath": "art/source/map-tex/raw/exec-b9bc67dc-76f6-408f-9c8f-919d170dfcbe.png",
+        "sourceSha256": "d2f09715dd3d4cc2f753a641d8d9c4788a85116a385efded5db9e791aaa06cbb",
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "prompt": "ONE original pixel-art grass-over-stone ground overlay variantB on REAL transparent background, targetnative192x192. OUR OWN approvedlawn reference defines MATERIAL and exactcalmvalue: denselyclustered shortnaturalgrass and tinyclover, coolgreen shadows/mutedyellowgreen top-leftedges, never paleleafmat. Original broken low curling fringe, two looselylinked asymmetricalgrasslobes on upper/right with sparse thin tapered tendrils to lowerleft; manyalpha0holes and gaps between smallclumps, full10%transparentedges. It is small natural creepinglawn surface, no elevatedplantbush, no stone/ruin/flower, no soilmat/background, no shadow/no black. Fineleaf and bladegrain matches approvedground, calm richpixeltexture behindhero. No rigidrectangle, no circularpad, no giantleafsilhouette. Nativepixelcrisp, no blur/glow/smoothgradient, ≤32RGB binaryalpha final. Newlypaintedoriginalasset referenceonlyownmaterial notcropped. No text/UI/symbol/frame.",
+        "editPrompt": null,
+        "initialDraft": null,
+        "referenceRole": "own approved grass/cobble colour, grain and finish only; newly authored transparent footprint",
+        "normalization": "alpha<128 haze and impossible red/yellow chroma-edge cleanup; crop authored texture; aspect-preserving BOX to native; match visible mean+gentle contrast to frozen base interior; quantize to exact frozen family32RGB (shade uses subtle cooler transformed familypalette); binaryalpha; exact4x nearest. No decorative geometry created and no approved base PNG rewritten.",
+        "sourceMeanRGB": [
+          67.16343930635838,
+          100.34985549132948,
+          46.79739884393064
+        ],
+        "contrastFactor": [
+          0.7964736372820957,
+          0.7726457873121312,
+          0.65
+        ],
+        "rawCrop": [
+          54,
+          28,
+          1241,
+          1197
+        ],
+        "nativePlacement": [
+          8,
+          10,
+          175,
+          172
+        ]
+      }
+    },
+    {
+      "file": "tile_town_patch_shade.png",
+      "path": "art/incoming/tile_town_patch_shade.png",
+      "grid": [
+        192,
+        192
+      ],
+      "scale": 4,
+      "incomingSize": [
+        768,
+        768
+      ],
+      "nativePath": "art/source/map-tex/native/tile_town_patch_shade.png",
+      "worldSize": [
+        96.0,
+        96.0
+      ],
+      "colors": 27,
+      "palette": [
+        "#2a4e33",
+        "#2b5234",
+        "#2e5233",
+        "#2e5535",
+        "#305634",
+        "#315633",
+        "#325834",
+        "#335632",
+        "#345c35",
+        "#365b33",
+        "#375b33",
+        "#375d34",
+        "#395e33",
+        "#3a6034",
+        "#3b6034",
+        "#3d6133",
+        "#3e6434",
+        "#3f6133",
+        "#416433",
+        "#426633",
+        "#436834",
+        "#456933",
+        "#476a33",
+        "#486d34",
+        "#4e6f33",
+        "#527434",
+        "#5c7c36"
+      ],
+      "alphaSteps": [
+        0,
+        255
+      ],
+      "kind": "ground decoration",
+      "groundOrigin": [
+        96.0,
+        96.0
+      ],
+      "bodyBounds": [
+        9,
+        27,
+        182,
+        164
+      ],
+      "shadowBounds": null,
+      "collider": null,
+      "sha256": "a7221dd6952c82b81de077fb9ffab84da38396c6dfcc376920282003d0fa624e",
+      "nativeSha256": "89809c8efe54f63c6e6e5fa0df498c189cdf5b819cdcb92c2f886dfd17570ada",
+      "replaces": {
+        "file": "tile_town_patch_shade.png",
+        "sha256": "afb6a419b7e74d0b0496f5b11086185b980f50e7960762a45e4596f6882745d7",
+        "incomingSize": [
+          768,
+          768
+        ]
+      },
+      "materialFamily": "grassShade",
+      "interiorStats": {
+        "baseMeanRGB": [
+          62.19375,
+          98.256875,
+          49.435
+        ],
+        "baseLuma": 87.06491525,
+        "visibleMeanRGB": [
+          58.62730091706802,
+          94.68892261001517,
+          51.21488421191528
+        ],
+        "visibleLuma": 83.88339626575178,
+        "lumaDelta": -3.181518984248214,
+        "erodedInteriorMeanRGB": [
+          56.916784981858335,
+          93.13132986275438,
+          51.222826944312985
+        ],
+        "erodedInteriorLuma": 82.4063237103644
+      },
+      "provenance": {
+        "tool": "built-in image_gen",
+        "sourcePath": "art/source/map-tex/raw/exec-19bcaa1a-ef05-4180-8cbd-099358ebe4cc.png",
+        "sourceSha256": "862d0d480c6337024b09fcdc5291424dc4b3592439fa918dca6bf331e22890d9",
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "prompt": "Create ONE original shaded lawn variation ground overlay isolated on true transparent background, native192x192 pixelart. Use OUR OWN provided approved lawn as exacttexture/sizebenchmark: fine shortgrass and tinyclovergrain, naturalgreen quietclusteredshading. A subtly cooler/darker lawnpatch only5–8% darker thanreference in its center, not blackshadow, not a flat dark blob, not a blue/greypond. Irregular broad asymmetrical organic surface with broken feathered grassclump silhouette, many fine alpha0fringeholes and a few small gaps, full10%transparentmargin, about80%width70%height; never leaf-shaped solidmat or opaque rectangle. Inside retain same richlyclustered shortgrassleaftexture, quiet mediumforms/sparsefinedetail, restrainedtop-leftlight and coolshade consistent reference. No pureblack, no shadowbaked, no soil/stones/props/flowers/highlights. Crisp nativepixelart no smoothblur/gradient, binaryalpha and32RGB aftercleanup. Originalallages newlyauthored no cropofreference, no text/UI/symbols/frame.",
+        "editPrompt": null,
+        "initialDraft": null,
+        "referenceRole": "own approved grass/cobble colour, grain and finish only; newly authored transparent footprint",
+        "normalization": "alpha<128 haze and impossible red/yellow chroma-edge cleanup; crop authored texture; aspect-preserving BOX to native; match visible mean+gentle contrast to frozen base interior; quantize to exact frozen family32RGB (shade uses subtle cooler transformed familypalette); binaryalpha; exact4x nearest. No decorative geometry created and no approved base PNG rewritten.",
+        "sourceMeanRGB": [
+          59.420003958567,
+          98.54153196542852,
+          45.85320314046315
+        ],
+        "contrastFactor": [
+          1.1270360326859927,
+          0.9849246956733598,
+          0.65
+        ],
+        "rawCrop": [
+          59,
+          194,
+          1205,
+          1093
+        ],
+        "nativePlacement": [
+          8,
+          27,
+          176,
+          138
         ]
       }
     }
@@ -2720,8 +3531,8 @@
   },
   "referencePolicy": "last selected fivehero image only texture finish; other refs read-only material/layering, no artwork cut into assets; original layout not approved",
   "heroProofSources": "art/source/map-tex/hero5-proof-sources.json",
-  "production": "ten requested MAP-TEX PNG ready for final checks",
-  "publication": "pending lead review, no runtime integration claimed",
+  "production": "all16 requested pieces production complete; pending independent lead review/publication of G3",
+  "publication": "G1 head published25f9ec66; G2 lead review underway; G3 pending. No integration or owner-layout approval claim",
   "layoutApproval": "new composition is a labelled partial art proof, no owner layout approval assumed",
   "previews": {
     "native": "map-tex-native.png",
@@ -2729,8 +3540,8 @@
     "repeatCobble": "map-tex-repeat-cobble.png",
     "quietFloor": "map-tex-hero5-native.png",
     "environment": "map-tex-environment-partial.png",
-    "actualEncodedGif": "map-tex-hero5-idle-proof.gif",
-    "partial": true,
+    "actualEncodedGif": "map-tex-route-proof.gif",
+    "partial": false,
     "proofType": "composed art study; no runtime/layout approval",
     "seedMatrices": {
       "grass": [
@@ -2837,20 +3648,111 @@
     ],
     "floorTileScreen": 108,
     "allPieces": "map-tex-additions-backgrounds.png",
-    "reason": "All10 original request assets shown; matching legacy transition replacements are a separately claimed extension not yet delivered. Layout and integration remain unapproved.",
-    "placement": "Curved simulated path uses actual grass/cobble pixels under a composition-only mask. Real generated moss/leaf overlays, no reference crops or invented props."
+    "reason": "all16 produced; art proof not runtime or an owner-approved layout",
+    "g3OnGrass": "map-tex-g3-on-grass.png",
+    "g3OnCobble": "map-tex-g3-on-cobble.png",
+    "walkingRoute": "map-tex-route-proof.gif",
+    "walkSources": [
+      {
+        "file": "art/incoming/hero_warrior_default_run_8f.png",
+        "frames": 8,
+        "grid": [
+          192,
+          192
+        ],
+        "sha256": "102af4759c260780488f2a8f9b663308d8d46badb0f64a6ae8f62283afbb6c22",
+        "sheetSize": [
+          1536,
+          192
+        ],
+        "renderCanvas": [
+          162,
+          162
+        ],
+        "bodyScreen": 126.5625
+      },
+      {
+        "file": "art/incoming/hero_archer_default_run_8f.png",
+        "frames": 8,
+        "grid": [
+          192,
+          192
+        ],
+        "sha256": "1f47683b592d35b5aa6e14f15ad51724c164072d7534046faf23db404f4d6dee",
+        "sheetSize": [
+          1536,
+          192
+        ],
+        "renderCanvas": [
+          162,
+          162
+        ],
+        "bodyScreen": 126.5625
+      },
+      {
+        "file": "art/incoming/hero_assassin_default_run_8f.png",
+        "frames": 8,
+        "grid": [
+          192,
+          192
+        ],
+        "sha256": "af3b57e3c5e5f823e7aa84f1a53dca93e6202537c11f830b52d0b73914e1646a",
+        "sheetSize": [
+          1536,
+          192
+        ],
+        "renderCanvas": [
+          162,
+          162
+        ],
+        "bodyScreen": 126.5625
+      },
+      {
+        "file": "art/incoming/hero_cleric_default_run_8f.png",
+        "frames": 8,
+        "grid": [
+          192,
+          192
+        ],
+        "sha256": "6370c13cdde3f0d65631d3d010c969bbf6ee0117e9e140f54c63a38a9e4dce43",
+        "sheetSize": [
+          1536,
+          192
+        ],
+        "renderCanvas": [
+          162,
+          162
+        ],
+        "bodyScreen": 126.5625
+      },
+      {
+        "file": "art/incoming/hero_mage_default_run_8f.png",
+        "frames": 8,
+        "grid": [
+          192,
+          192
+        ],
+        "sha256": "5564d5c79e098dc653b3374628ab2a774f48b2e150e7c795703023c368ccc8d3",
+        "sheetSize": [
+          1536,
+          192
+        ],
+        "renderCanvas": [
+          162,
+          162
+        ],
+        "bodyScreen": 126.5625
+      }
+    ],
+    "routeType": "overlapping actual authored road stamps and authored grass overlays only; no geometry-made canonical path or hardstraight boundary",
+    "environmentFilenameLegacyNote": "filename retained for existing links; all16pieces available, composition remains simulated and owner-layout unapproved",
+    "actualEncodedGifContract": "16 frames100ms; each uses actual8f HERO5 run sheets, authored phases0..7 repeated with composed placement travel; no runtime logic",
+    "legacyIdleProof": "map-tex-hero5-idle-proof.gif is prior batch10 fourphase proof, retained for review history"
   },
   "qa": "docs/art-previews/map-tex-g1-qa.json",
   "qaBatches": [
     "docs/art-previews/map-tex-g1-qa.json",
-    "docs/art-previews/map-tex-g2-qa.json"
-  ],
-  "pendingCompatibilityFiles": [
-    "tile_town_road_stamp_a.png",
-    "tile_town_road_stamp_b.png",
-    "tile_town_road_stamp_c.png",
-    "tile_town_patch_grass_over_a.png",
-    "tile_town_patch_grass_over_b.png",
-    "tile_town_patch_shade.png"
+    "docs/art-previews/map-tex-g2-qa.json",
+    "docs/art-previews/map-tex-g3-qa.json"
   ]
 }
