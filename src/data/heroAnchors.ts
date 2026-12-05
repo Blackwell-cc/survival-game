@@ -1,10 +1,11 @@
 import type { ClassId } from './classes';
 
 /**
- * Where worn gear sits on each frame of each hero sheet (docs/06 "แสดงของที่สวมบนตัวละคร"). Measured on the
- * class sheets in public/assets (hero_<class>_default_*): Codex's weapon-free body sheets keep the same poses
- * and pixel positions, so this data stays valid when they arrive. Coordinates are pixels inside one 64×64
- * frame, facing right (the game flips the finished frame for left).
+ * Where worn gear sits on each frame of each hero sheet (docs/06 "แสดงของที่สวมบนตัวละคร"). Hands, shields and
+ * feet were measured on the class sheets (hero_<class>_default_*); Codex's weapon-free base sheets
+ * (hero_<class>_base_*, N20) keep the same poses and pixel positions. The Mage head (brim, neck, face) is
+ * measured on the N20 base idle frame 0, where the Mage has a full bare head instead of the drawn-in hat.
+ * Coordinates are pixels inside one 64×64 frame, facing right (the game flips the finished frame for left).
  */
 
 export type HeroAnim = 'idle' | 'run' | 'attack' | 'hurt';
@@ -87,8 +88,12 @@ export const HERO_RIG: Record<ClassId, ClassRig> = {
     },
   },
   mage: {
+    // N20 base idle 0: hairline at row 13, eyes on rows 15–17, head top at row 2. The brim sits one row above the
+    // hairline so a hat's brim clears the eyes, as on the Warrior (brim 3 rows above the eyes). The head never
+    // rises in any frame, so a hat gets at most 12 rows above its brim here (HAT_ART.maxRise).
     brim: [31, 12],
-    neckY: 19,
+    neckY: 21,
+    face: [25, 13, 38, 20],
     frames: {
       idle: [
         { hand: { x: 16, y: 29, angle: -4, front: true, fist: [14, 27, 22, 31] }, feet: M_FEET, legTop: 44 },

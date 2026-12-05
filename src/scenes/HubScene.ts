@@ -20,7 +20,7 @@ import type { ZoneId, ZoneStage, ZoneStageId } from '../data/zones';
 import { onLangChange, t } from '../i18n';
 import { HubOnline } from '../net/hubOnline';
 import { PROP_ORIGIN_Y, SHEET_ORIGIN_Y } from '../render/assets';
-import { registerHeroLook, useSceneSheets } from '../render/heroTextures';
+import { fitHeroSprite, registerHeroLook, useSceneSheets } from '../render/heroTextures';
 import { CHIMNEY, FOUNTAIN_BOWL, FOUNTAIN_POOL, LAMP_LIGHT, hubKey, isHubArt, makeHubArt } from '../render/hubArt';
 import { addHubGround } from '../render/hubGround';
 import { duckMusic, playMusic } from '../render/music';
@@ -301,7 +301,7 @@ export class HubScene extends Phaser.Scene {
     const look = registerHeroLook(this, character.classId, character.look, wornGearLook(character.bag));
     this.heroAnims = { idle: look.idle, run: look.run };
     this.heroShadow = this.add.image(0, 0, TEX.shadow).setDepth(DEPTH.shadow).setScale(34 / 24, 1.2);
-    this.hero = this.add.sprite(this.world.x, this.world.y, look.idle, 0).setOrigin(0.5, SHEET_ORIGIN_Y);
+    this.hero = fitHeroSprite(this.add.sprite(this.world.x, this.world.y, look.idle, 0), look);
     this.hero.play(look.idle);
     this.hero.setFlipX(this.world.faceX < 0);
     this.bubble = this.add.image(0, 0, hubKey('bubble')).setDepth(DEPTH.marks).setVisible(false);
@@ -417,19 +417,24 @@ export class HubScene extends Phaser.Scene {
     }
   }
 
-  private npcAnims(look: NpcLook): Anims {
-    if (look.body === 'novice') return { idle: 'hub-novice-idle', run: 'hub-novice-run' };
-    const registered = registerHeroLook(this, look.body, { ...DEFAULT_APPEARANCE, ...look.appearance });
-    return { idle: registered.idle, run: registered.run };
+  /** An NPC's anims and how to stand its sprite: class bodies may be the HD sheets, drawn at half size. */
+  private npcAnims(look: NpcLook): Anims & { scale: number; originY: number } {
+    if (look.body === 'novice') return { idle: 'hub-novice-idle', run: 'hub-novice-run', scale: 1, originY: SHEET_ORIGIN_Y };
+    return registerHeroLook(this, look.body, { ...DEFAULT_APPEARANCE, ...look.appearance });
   }
 
   private buildNpcs(): void {
     for (const spot of HUB_SPOTS) {
       if (!spot.npc) continue;
       const painted = npcSheetKey(spot.id);
-      const anims = this.anims.exists(painted) ? { idle: painted, run: painted } : this.npcAnims(spot.npc);
+      const anims = this.anims.exists(painted) ? { idle: painted, run: painted, scale: 1, originY: SHEET_ORIGIN_Y } : this.npcAnims(spot.npc);
       this.add.image(spot.x, spot.y - 1, TEX.shadow).setDepth(DEPTH.shadow).setScale(34 / 24, 1.2);
-      const sprite = this.add.sprite(spot.x, spot.y, anims.idle, 0).setOrigin(0.5, SHEET_ORIGIN_Y).setDepth(spot.y).setFlipX(spot.faceLeft ?? false);
+      const sprite = this.add
+        .sprite(spot.x, spot.y, anims.idle, 0)
+        .setOrigin(0.5, anims.originY)
+        .setScale(anims.scale)
+        .setDepth(spot.y)
+        .setFlipX(spot.faceLeft ?? false);
       // Different start frames, so the village doesn't breathe in step.
       sprite.play({ key: anims.idle, startFrame: Math.floor(Math.random() * 2) });
       const label = this.add
@@ -448,7 +453,7 @@ export class HubScene extends Phaser.Scene {
       const [fx, fy] = walker.from;
       const [tx, ty] = walker.to;
       const shadow = this.add.image(fx, fy - 1, TEX.shadow).setDepth(DEPTH.shadow).setScale(30 / 24, 1.1);
-      const sprite = this.add.sprite(fx, fy, anims.run, 0).setOrigin(0.5, SHEET_ORIGIN_Y).setDepth(fy).setFlipX(tx < fx);
+      const sprite = this.add.sprite(fx, fy, anims.run, 0).setOrigin(0.5, anims.originY).setScale(anims.scale).setDepth(fy).setFlipX(tx < fx);
       sprite.play(anims.run);
       const speed = 52;
       this.tweens.add({
@@ -794,7 +799,7 @@ export class HubScene extends Phaser.Scene {
     const look = registerHeroLook(this, this.character.classId, this.character.look, wornGearLook(this.character.bag));
     if (look.idle === this.heroAnims.idle) return;
     this.heroAnims = { idle: look.idle, run: look.run };
-    this.hero.play(this.world.moving ? look.run : look.idle);
+    fitHeroSprite(this.hero, look).play(this.world.moving ? look.run : look.idle);
   }
 
   private leave(): void {
