@@ -8,6 +8,8 @@ const FRAME = 64;
 const VIEW_W = 76;
 const VIEW_H = 66;
 const FEET_Y = 55;
+/** The row the hero's feet stand on, in preview pixels (to line up Codex's pedestal image, N39). */
+export const PREVIEW_FEET_Y = FEET_Y;
 /** Size of the preview with its pedestal, for working out how big it can be shown. */
 export const PREVIEW_SIZE = { w: VIEW_W, h: VIEW_H - 1 };
 

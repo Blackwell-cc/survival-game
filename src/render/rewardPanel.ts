@@ -7,14 +7,15 @@ import type { AppliedRewards } from '../sim/bag';
 import { itemStats, type GearItem } from '../sim/gear';
 import { fmtSigned } from '../ui/gearUi';
 import { itemSlot } from './itemSlot';
-import { REWARD_CHEST, gearIconFile, hasArt } from './optionalArt';
+import { chestLook, gearIconFile } from './optionalArt';
 import * as sfx from './sfx';
 import { COLOR, textStyle } from './ui';
 
 /**
  * The stage-clear reward screen (owner 2026-12-05, docs/06-items-economy.md "หน้ารางวัลหลังจบด่าน"): what the
  * run paid out, popping in one by one in rarity-coloured slots (Rare and above glow). On a boss stage
- * everything waits in a chest first: tap it and the items fly out.
+ * everything waits in a chest first: tap it and the items fly out. The chest is the one of the best rarity in the loot
+ * (N39 ui_chest_<rarity>_*), and it opens in a burst of light in that rarity's colour (docs/07-ui.md "หีบรางวัล").
  *
  * It lives apart from hud.ts: the HUD hands over a small `RewardHost` and the loot that was already put in
  * the bag, and gets back the y under the block. Everything is drawn into one container, so the HUD can move
@@ -153,14 +154,17 @@ export function buildRewardBlock(host: RewardHost, cx: number, y0: number, inner
   // The chest of a boss stage waits in the same space the slots will take.
   const chest = opts.won && table.boss;
   let hint: Phaser.GameObjects.Text | null = null;
-  // Codex's chest is 64 px, the stand-in gold chest 48 px: drawn at a whole multiple of its own size.
-  const chestArt = hasArt(REWARD_CHEST.closed) && hasArt(REWARD_CHEST.open);
-  const chestBase = chestArt ? 64 : 48;
+  // The chest matches the best thing inside it; drawn at a whole multiple of its own pixel size (40 / 64 / 48 px).
+  const chestRarity = entries.reduce<RarityId>((top, e) => (RARITY_RANK(e.rarity) > RARITY_RANK(top) ? e.rarity : top), 'common');
+  const look = chestLook(chestRarity);
+  const chestBase = look.size;
   let chestScale = 1;
   let areaH = gridH;
   if (chest) {
     hint = text(0, 0, t('reward.tapChest'), small, COLOR.accent, '600');
-    chestScale = opts.maxH - reserved - hint.height - 8 >= chestBase * 2 ? 2 : 1;
+    const room = opts.maxH - reserved - hint.height - 8;
+    const most = chestBase <= 40 ? 3 : 2;
+    chestScale = Math.max(1, Math.min(most, Math.floor(room / chestBase)));
     areaH = Math.max(gridH, chestBase * chestScale + hint.height + 8);
   }
   const gridTop = top + (areaH - gridH) / 2;
@@ -261,13 +265,15 @@ export function buildRewardBlock(host: RewardHost, cx: number, y0: number, inner
     reveal(250);
     return y0 + reserved + areaH + 4;
   }
-  const chestKey = chestArt ? REWARD_CHEST.closed : 'chestGold';
-  const openKey = chestArt ? REWARD_CHEST.open : 'chestGoldOpen';
+  const chestKey = look.closed;
+  const openKey = look.open;
   const chestSize = chestBase * chestScale;
+  const rank = RARITY_RANK(chestRarity);
+  const light = parseInt((RARITY_LOOK[chestRarity].glow ?? RARITY_LOOK[chestRarity].rim).slice(1), 16);
   const chestY = top + (areaH - hint.height - 8) / 2;
   hint.setY(top + areaH - hint.height);
   const shine = scene.add.graphics();
-  shine.fillStyle(0xffd166, 0.16).fillCircle(0, 0, chestSize * 0.8).fillStyle(0xffd166, 0.12).fillCircle(0, 0, chestSize * 0.55);
+  shine.fillStyle(light, 0.14 + rank * 0.03).fillCircle(0, 0, chestSize * 0.8).fillStyle(light, 0.12 + rank * 0.02).fillCircle(0, 0, chestSize * 0.55);
   shine.setPosition(0, chestY);
   root.add(shine);
   endless.push(scene.tweens.add({ targets: shine, scale: 1.18, alpha: 0.6, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' }));
@@ -285,17 +291,36 @@ export function buildRewardBlock(host: RewardHost, cx: number, y0: number, inner
     shine.setVisible(false);
     box.setY(chestY);
     sfx.play('chest');
+    // Better chests shake longer before they burst.
     scene.tweens.add({
       targets: box,
       x: { from: -4, to: 4 },
       duration: 55,
       yoyo: true,
-      repeat: 4,
+      repeat: 4 + rank,
       onComplete: () => {
         box.setX(0).setTexture(openKey).setDisplaySize(chestSize, chestSize);
-        const flash = scene.add.circle(0, chestY, chestSize * 0.45, 0xfff4dc, 0.9);
+        if (rank >= RARITY_RANK('epic')) sfx.play('fanfare');
+        // Light in the chest's rarity colour: rays that turn and fade, a ring, and a soft flash.
+        const rays = scene.add.graphics().setPosition(0, chestY);
+        const count = 6 + rank * 2;
+        const reach = chestSize * (1.1 + rank * 0.15);
+        for (let i = 0; i < count; i++) {
+          const a = (i / count) * Math.PI * 2;
+          const w = Math.PI / (count * 2.2);
+          rays.fillStyle(light, 0.5).fillTriangle(0, 0, Math.cos(a - w) * reach, Math.sin(a - w) * reach, Math.cos(a + w) * reach, Math.sin(a + w) * reach);
+        }
+        rays.setScale(0.3);
+        root.add(rays);
+        scene.tweens.add({ targets: rays, scale: 1, angle: 40, duration: 900 + rank * 120, ease: 'Cubic.easeOut' });
+        scene.tweens.add({ targets: rays, alpha: 0, delay: 350 + rank * 80, duration: 600, onComplete: () => rays.destroy() });
+        const ring = scene.add.circle(0, chestY, chestSize * 0.4).setStrokeStyle(Math.max(2, px), light, 0.9);
+        root.add(ring);
+        scene.tweens.add({ targets: ring, scale: 2.6, alpha: 0, duration: 520, ease: 'Cubic.easeOut', onComplete: () => ring.destroy() });
+        const flash = scene.add.circle(0, chestY, chestSize * 0.45, light, 0.75);
         root.add(flash);
         scene.tweens.add({ targets: flash, scale: 3, alpha: 0, duration: 420, ease: 'Cubic.easeOut', onComplete: () => flash.destroy() });
+        root.bringToTop(box);
         scene.tweens.add({ targets: box, scale: box.scale * 1.15, duration: 160, yoyo: true });
         scene.tweens.add({ targets: box, alpha: 0, delay: 520, duration: 280 });
         reveal(380);

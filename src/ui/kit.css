@@ -1,0 +1,179 @@
+/*
+ * Pixel UI kit frames for HTML (src/ui/kit.ts sets --k-<file> and html.k-<file> for every delivered piece).
+ * Each class has a plain CSS look first; when the art exists the same class switches to the 9-slice image.
+ * Art pixels are shown at 2× (corner 12 → 24 px), so borders stay crisp.
+ */
+:root {
+  --k-indigo: #241d38;
+  --k-inset: #1a1526;
+  --k-brass: #ffd166;
+  --k-brass-2: #b8862a;
+  --k-brass-3: #7a5418;
+  --k-cream: #fbf3e2;
+  --k-wood: #6b4426;
+  --k-hp: #e04a4a;
+  --k-exp: #ffc93c;
+  --k-mp: #4aa8ff;
+  --k-ok: #5ad16a;
+}
+
+.pixel,
+img.k-icon {
+  image-rendering: pixelated;
+}
+.k-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+
+/* Dark indigo panel (X9 ui_panel_dark). */
+.k-dark {
+  background: var(--k-indigo);
+  border: 3px solid var(--k-brass-2);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--k-inset), inset 0 0 0 2px rgba(255, 209, 102, 0.3);
+}
+html.k-ui_panel_dark .k-dark {
+  border: 4px solid transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  border-image: var(--k-ui_panel_dark) 12 fill / 24px stretch;
+  image-rendering: pixelated;
+}
+
+/* Cream parchment panel (X9 ui_panel_parchment). */
+.k-parch {
+  background: var(--k-cream);
+  border: 3px solid var(--k-wood);
+  border-radius: 10px;
+}
+html.k-ui_panel_parchment .k-parch {
+  border: 4px solid transparent;
+  border-radius: 0;
+  background: none;
+  border-image: var(--k-ui_panel_parchment) 12 fill / 24px stretch;
+  image-rendering: pixelated;
+}
+
+/* Brass-and-wood window (N9 ui_window). */
+.k-window {
+  background: #2a1d14;
+  border: 3px solid var(--k-brass-2);
+  border-radius: 8px;
+}
+html.k-ui_window .k-window {
+  border: 4px solid transparent;
+  border-radius: 0;
+  background: none;
+  border-image: var(--k-ui_window) 12 fill / 24px stretch;
+  image-rendering: pixelated;
+}
+
+/* Buttons (X9 primary = ruby, secondary = cream; N37 danger). */
+.k-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 18px 9px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  color: #3b2414;
+  background: linear-gradient(#fffaf0, #f3e3c3);
+  border: 3px solid #4a2c16;
+  border-radius: 8px;
+  box-shadow: inset 0 -3px 0 #d8c39a;
+}
+.k-btn:active:not(:disabled) {
+  transform: translateY(2px);
+}
+html.k-ui_button_secondary .k-btn {
+  border: 4px solid transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  border-image: var(--k-ui_button_secondary) 6 fill / 12px stretch;
+  image-rendering: pixelated;
+}
+html.k-ui_button_secondary_pressed .k-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  border-image-source: var(--k-ui_button_secondary_pressed);
+}
+.k-btn.primary {
+  color: #fff6e6;
+  text-shadow: 0 2px 0 #6e1418;
+  background: linear-gradient(#d9473e, #a8262b 55%, #8f1d22);
+  border-color: #4a1014;
+  box-shadow: inset 0 -3px 0 #6e1418;
+}
+html.k-ui_button_primary .k-btn.primary {
+  background: none;
+  box-shadow: none;
+  border-image: var(--k-ui_button_primary) 6 fill / 12px stretch;
+}
+html.k-ui_button_primary_pressed .k-btn.primary:active:not(:disabled) {
+  border-image-source: var(--k-ui_button_primary_pressed);
+}
+html .k-btn.danger {
+  border: 3px solid #2a0810;
+  border-radius: 8px;
+  border-image: none;
+  color: #fff0f0;
+  text-shadow: 0 2px 0 #3a0a10;
+  background: linear-gradient(#8f2a3c, #6a1424);
+  border-color: #2a0810;
+  box-shadow: inset 0 -3px 0 #3a0a10, inset 0 0 0 1px rgba(255, 140, 140, 0.35);
+}
+html.k-ui_button_danger .k-btn.danger {
+  border: 4px solid transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  border-image: var(--k-ui_button_danger) 6 fill / 12px stretch;
+}
+html.k-ui_button_danger_pressed .k-btn.danger:active:not(:disabled) {
+  border-image-source: var(--k-ui_button_danger_pressed);
+}
+.k-btn:disabled {
+  opacity: 0.55;
+  filter: grayscale(0.5);
+  cursor: not-allowed;
+}
+
+/* Title plaque on top of a window: N37 ui_window_header, else the X9 ribbon, else CSS wood. */
+.k-plaque {
+  display: block;
+  width: fit-content;
+  min-width: 60%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 4px 34px 6px;
+  text-align: center;
+  color: #fff3d6;
+  font-weight: 600;
+  text-shadow: 0 2px 0 #3a1d0a;
+  border: 2px solid var(--k-brass-2);
+  border-radius: 10px;
+  background: linear-gradient(#8a5530, #5e3519);
+}
+html.k-ui_ribbon .k-plaque {
+  border-style: solid;
+  border-width: 0 32px;
+  border-color: transparent;
+  border-radius: 0;
+  background: none;
+  border-image: var(--k-ui_ribbon) 0 16 fill / 0 32px stretch;
+  image-rendering: pixelated;
+  padding: 3px 4px 7px;
+  min-height: 32px;
+}
+html.k-ui_window_header .k-plaque {
+  border-width: 0 48px;
+  border-image: var(--k-ui_window_header) 0 24 fill / 0 48px stretch;
+  min-height: 48px;
+  padding: 9px 4px 11px;
+}

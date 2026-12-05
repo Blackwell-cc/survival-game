@@ -6,9 +6,10 @@ import { PASSIVES, type PassiveId } from '../data/passives';
 import { MAX_SKILL_LEVEL, SKILLS, skillStats, type SkillId } from '../data/skills';
 import { monsterArrivals, RED_WARN_SECONDS, swarmRateMul, type StageDef, type StageEvent } from '../data/stages';
 import { updateArrows, type Arrow } from './archer';
+import { updateGlobs, type Glob } from './slime';
 import { createBossBrain, updateBoss, type BossBrain } from './boss';
 import { personalPhase, steerEnemy } from './behaviour';
-import { DT } from './constants';
+import { DT, GEM } from './constants';
 import { SpatialGrid } from './grid';
 import { ObstacleIndex, buildMap, objectiveClearZones } from './mapgen';
 import { Objective } from './objectives';
@@ -97,6 +98,8 @@ export class World {
   readonly projectiles: Projectile[] = [];
   /** Arrows shot by bandit archers (src/sim/archer.ts). */
   readonly arrows: Arrow[] = [];
+  /** Goo spat by poison slimes and rained by King Slime (src/sim/slime.ts). */
+  readonly globs: Glob[] = [];
   readonly pickups: Pickup[] = [];
   readonly hazards: Hazard[] = [];
   readonly strikes: Strike[] = [];
@@ -202,6 +205,7 @@ export class World {
     this.moveProjectiles();
     updateStrikes(this);
     updateArrows(this);
+    updateGlobs(this);
     this.updateHazards();
     this.touchPlayer();
     this.updatePickups();
@@ -500,7 +504,7 @@ export class World {
     const growth = def.boss ? 1 : 1 + stage.hpPerMinute * (this.time / 60);
     // Zone stages (src/data/zones.ts) scale monsters up or down along a zone's ten stages.
     const hpMul = (stage.monsterHpMul ?? 1) * (stage.hpMulBy?.[id] ?? 1) * (def.boss ? stage.bossHpMul ?? 1 : 1);
-    const dmgMul = (stage.monsterDmgMul ?? 1) * (stage.dmgMulBy?.[id] ?? 1);
+    const dmgMul = ((def.boss ? stage.bossDmgMul : undefined) ?? stage.monsterDmgMul ?? 1) * (stage.dmgMulBy?.[id] ?? 1);
     const hp = Math.round(def.hp * growth * hpMul * (elite ? ELITE.hp : 1));
     const scale = (elite ? ELITE.scale : 1) * (def.boss ? stage.bossScale ?? 1 : 1);
     const enemyId = this.nextEnemyId++;
@@ -1105,7 +1109,7 @@ export class World {
     if (e.elite && !e.def.boss) this.elitesKilled++;
     this.enemyCount--;
     this.emit({ type: 'kill', x: e.x, y: e.y, scale: e.scale * (e.def.boss ? 3 : 1), monster: e.def.id });
-    this.dropPickup('gem', e.x, e.y, e.xp);
+    this.dropGem(e);
     if (e.elite && !e.def.boss) this.addChest('gold', e.x, e.y);
     else if (this.rng.chance(HEART_CHANCE)) this.dropPickup('heart', e.x + 12, e.y, HEART_HEAL);
     const puddle = e.def.puddle;
@@ -1181,7 +1185,23 @@ export class World {
     for (const g of this.pickups) g.pulled = true;
   }
 
-  private dropPickup(kind: PickupKind, x: number, y: number, value: number): void {
+  /**
+   * The EXP a kill leaves: elites and bosses always a big gem worth their EXP; a normal monster only sometimes (`GEM.dropChance`),
+   * and then mostly the small gem, now and then a mid one, very rarely a big one.
+   */
+  private dropGem(e: Enemy): void {
+    if (e.elite || e.def.boss) {
+      this.dropPickup('gem', e.x, e.y, e.xp, 2);
+      return;
+    }
+    if (!this.rng.chance(GEM.dropChance)) return;
+    const roll = this.rng.next();
+    if (roll < GEM.bigChance) this.dropPickup('gem', e.x, e.y, e.xp * GEM.bigValue, 2);
+    else if (roll < GEM.bigChance + GEM.midChance) this.dropPickup('gem', e.x, e.y, e.xp * GEM.midValue, 1);
+    else this.dropPickup('gem', e.x, e.y, e.xp, 0);
+  }
+
+  private dropPickup(kind: PickupKind, x: number, y: number, value: number, tier?: 0 | 1 | 2): void {
     this.blockers.pushOut(x, y, 6, this.pushed);
     x = this.pushed.x;
     y = this.pushed.y;
@@ -1203,7 +1223,7 @@ export class World {
         return;
       }
     }
-    this.pickups.push({ alive: true, kind, value, x, y, prevX: x, prevY: y, pulled: this.winTimer >= 0, pullSpeed: 0 });
+    this.pickups.push({ alive: true, kind, value, tier, x, y, prevX: x, prevY: y, pulled: this.winTimer >= 0, pullSpeed: 0 });
   }
 
   private collect(g: Pickup): void {

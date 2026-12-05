@@ -15,11 +15,13 @@ const MIN_NEW_SKILL_CARDS = 2;
 
 /**
  * EXP needed to go from `level` to the next one. Owner 2026-12-05: levels came too fast (Lv 30 and every skill maxed in a few
- * minutes). The first levels cost about what they did (a new hero still grows fast), the cubic term makes the later ones slow:
- * Lv 30 takes about 2.2 times the EXP it did, a stage of 10 minutes ends around Lv 22–27 (check with tools/sim-zones.ts).
+ * minutes). The first levels cost about what they did (a new hero still grows fast), the cubic term makes the later ones slow: Lv 30
+ * takes about 3.2 times the EXP it did before round 2. Round 3 made the hordes several times bigger but only some kills drop a gem
+ * (GEM in src/sim/constants.ts), and the cubic term went from 0.03 to 0.05 so that a stage of 10 minutes still ends around
+ * Lv 22–30 and not past it (check with tools/sim-zones.ts, which prints the in-run level each stage ends at).
  */
 export function xpToNext(level: number): number {
-  return Math.floor(5 + level * 4 + level * level * 0.3 + level * level * level * 0.03);
+  return Math.floor(5 + level * 4 + level * level * 0.3 + level * level * level * 0.05);
 }
 
 /** Skill slots open at this in-run level. */

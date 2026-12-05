@@ -140,3 +140,8 @@
   border-color: #ff8a8a;
   color: #ffd0d0;
 }
+
+/* The button never covers a village window (on phones it sat over the talk window): hidden while one is open. */
+body:has(#hub-ui.has-window) .ha-open:not(.on) {
+  display: none;
+}

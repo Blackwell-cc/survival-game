@@ -11,7 +11,7 @@
  * and charLevel defaults to the stage's recommended level.
  */
 import { MONSTERS } from '../src/data/monsters';
-import { isClassId, kitFor, play, resolveStage, type Result } from './bot-lib';
+import { gearFor, isClassId, play, resolveStage, type Result } from './bot-lib';
 
 const [, , mapArg = 'slimeField', levelArg = '', runsArg = '20', classArg = 'warrior'] = process.argv;
 const classId = isClassId(classArg) ? classArg : 'warrior';
@@ -45,7 +45,7 @@ for (let seed = 1; seed <= runs; seed++) {
       seed: seed * 7919,
       classId,
       charLevel,
-      gear: zoneStage ? kitFor(zoneStage, classId) : undefined,
+      gear: zoneStage ? gearFor(zoneStage, classId) : undefined,
       onStep: (world, hpBefore, i) => {
         if (process.env.DEBUG && world.player.hp < hpBefore) {
           let who = world.arrows.length > 0 ? 'arrow' : 'hazard';

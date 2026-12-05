@@ -59,6 +59,8 @@ export interface StageDef {
   /** Every monster's HP and touch damage are multiplied by these (difficulty along a zone's 10 stages). */
   monsterHpMul?: number;
   monsterDmgMul?: number;
+  /** The boss's touch and blast damage multiplied, when it should not follow `monsterDmgMul` (zone stages: the horde's `might` leaves the boss alone). */
+  bossDmgMul?: number;
   /** HP multiplier for single monster kinds (e.g. wolves are gentler in zone 1). */
   hpMulBy?: Partial<Record<MonsterId, number>>;
   dmgMulBy?: Partial<Record<MonsterId, number>>;

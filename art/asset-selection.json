@@ -213,26 +213,22 @@
       },
       "usageOverrides": {
         "ui_logo.png": {
-          "status": "ready-to-integrate",
-          "description": "No filename or key reference found anywhere in src or index.html. Runtime PNG presence is not integration. The current selected redo is not runtime-integrated: this runtime PNG is absent, so no native-grid/hash comparison is applicable.",
-          "evidence": "src/ui/menu.ts:111, src/ui/menu.css:119, src/ui/loginScreen.ts:74",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "not-found",
-          "notes": "No filename or key reference found anywhere in src or index.html. Runtime PNG presence is not integration. The current selected redo is not runtime-integrated: this runtime PNG is absent, so no native-grid/hash comparison is applicable."
+          "status": "integrated-code-referenced",
+          "description": "โลโก้พิกเซลแทนโลโก้ตัวหนังสือในหน้าล็อกอิน (ใหญ่) และหัวหน้าเลือก/สร้างตัวละคร (เล็ก) · ตรวจในเบราว์เซอร์แล้ว",
+          "evidence": "src/ui/menu.ts logo() uses kitArt('ui_logo') · src/ui/menu.css .m-logo-art · src/ui/kit.ts X9_PIECES",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+          "referenceKind": "direct"
         },
         "ui_class_cleric.png": {
-          "status": "ready-to-integrate",
-          "description": "No selected class-emblem PNG reference in src or index.html; this class is also unavailable (classId null). Do not count the future asset as integrated. The current selected redo is not runtime-integrated: this runtime PNG is absent, so no native-grid/hash comparison is applicable.",
-          "evidence": "src/ui/createScreen.ts:64, src/ui/createScreen.ts:65, src/ui/lobbyScreen.ts:195, src/data/classInfo.ts:31",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "not-found",
-          "notes": "No selected class-emblem PNG reference in src or index.html; this class is also unavailable (classId null). Do not count the future asset as integrated. The current selected redo is not runtime-integrated: this runtime PNG is absent, so no native-grid/hash comparison is applicable."
+          "status": "integrated-code-referenced",
+          "description": "ตราอาชีพแทนโล่สี CSS ในแผงข้อมูลอาชีพและแผนผังสายอาชีพหน้าสร้างตัวละคร และแผงข้อมูลหน้าเลือกตัวละคร · อาชีพนี้ยังเล่นไม่ได้ แต่กดดูข้อมูลในหน้าสร้างตัวละครแล้วเห็นตรานี้ · ตรวจในเบราว์เซอร์แล้ว",
+          "evidence": "src/ui/createScreen.ts emblem() and src/ui/lobbyScreen.ts characterPanel() use kitArt(`ui_class_${id}`) · src/ui/menu.css .m-emblem.art",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+          "referenceKind": "dynamic"
         },
         "ui_emblem_sun.png": {
           "status": "ready-to-integrate",
-          "description": "No filename or key reference in src or index.html; no favicon link uses this PNG. Source drawing of a similar sun does not integrate the asset.",
+          "description": "No filename or key reference in src or index.html; no favicon link uses this PNG. Source drawing of a similar sun does not integrate the asset. (ui-overhaul 2026-12-05: still unused; kit.ts sets the --k-ui_emblem_sun CSS variable but no screen draws it yet.)",
           "evidence": "src/ui/icons.ts:25, src/render/hubArt.ts:391",
           "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
           "auditEvidence": "art/source/night/integration-evidence.json",
@@ -240,40 +236,32 @@
           "notes": "No filename or key reference in src or index.html; no favicon link uses this PNG. Source drawing of a similar sun does not integrate the asset."
         },
         "ui_class_warrior.png": {
-          "status": "ready-to-integrate",
-          "description": "No selected class-emblem PNG reference in src or index.html; active class UI uses SVG strength symbols.",
-          "evidence": "src/ui/createScreen.ts:64, src/ui/createScreen.ts:65, src/ui/lobbyScreen.ts:195",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "not-found",
-          "notes": "No selected class-emblem PNG reference in src or index.html; active class UI uses SVG strength symbols."
+          "status": "integrated-code-referenced",
+          "description": "ตราอาชีพแทนโล่สี CSS ในแผงข้อมูลอาชีพและแผนผังสายอาชีพหน้าสร้างตัวละคร และแผงข้อมูลหน้าเลือกตัวละคร · ตรวจในเบราว์เซอร์แล้ว",
+          "evidence": "src/ui/createScreen.ts emblem() and src/ui/lobbyScreen.ts characterPanel() use kitArt(`ui_class_${id}`) · src/ui/menu.css .m-emblem.art",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+          "referenceKind": "dynamic"
         },
         "ui_class_mage.png": {
-          "status": "ready-to-integrate",
-          "description": "No selected class-emblem PNG reference in src or index.html; active class UI uses SVG strength symbols.",
-          "evidence": "src/ui/createScreen.ts:64, src/ui/createScreen.ts:65, src/ui/lobbyScreen.ts:195",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "not-found",
-          "notes": "No selected class-emblem PNG reference in src or index.html; active class UI uses SVG strength symbols."
+          "status": "integrated-code-referenced",
+          "description": "ตราอาชีพแทนโล่สี CSS ในแผงข้อมูลอาชีพและแผนผังสายอาชีพหน้าสร้างตัวละคร และแผงข้อมูลหน้าเลือกตัวละคร · ตรวจในเบราว์เซอร์แล้ว",
+          "evidence": "src/ui/createScreen.ts emblem() and src/ui/lobbyScreen.ts characterPanel() use kitArt(`ui_class_${id}`) · src/ui/menu.css .m-emblem.art",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+          "referenceKind": "dynamic"
         },
         "ui_class_archer.png": {
-          "status": "ready-to-integrate",
-          "description": "No selected class-emblem PNG reference in src or index.html; this class is also unavailable (classId null). Do not count the future asset as integrated.",
-          "evidence": "src/ui/createScreen.ts:64, src/ui/createScreen.ts:65, src/ui/lobbyScreen.ts:195, src/data/classInfo.ts:29",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "not-found",
-          "notes": "No selected class-emblem PNG reference in src or index.html; this class is also unavailable (classId null). Do not count the future asset as integrated."
+          "status": "integrated-code-referenced",
+          "description": "ตราอาชีพแทนโล่สี CSS ในแผงข้อมูลอาชีพและแผนผังสายอาชีพหน้าสร้างตัวละคร และแผงข้อมูลหน้าเลือกตัวละคร · อาชีพนี้ยังเล่นไม่ได้ แต่กดดูข้อมูลในหน้าสร้างตัวละครแล้วเห็นตรานี้ · ตรวจในเบราว์เซอร์แล้ว",
+          "evidence": "src/ui/createScreen.ts emblem() and src/ui/lobbyScreen.ts characterPanel() use kitArt(`ui_class_${id}`) · src/ui/menu.css .m-emblem.art",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+          "referenceKind": "dynamic"
         },
         "ui_class_assassin.png": {
-          "status": "ready-to-integrate",
-          "description": "No selected class-emblem PNG reference in src or index.html; this class is also unavailable (classId null). Do not count the future asset as integrated.",
-          "evidence": "src/ui/createScreen.ts:64, src/ui/createScreen.ts:65, src/ui/lobbyScreen.ts:195, src/data/classInfo.ts:30",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "not-found",
-          "notes": "No selected class-emblem PNG reference in src or index.html; this class is also unavailable (classId null). Do not count the future asset as integrated."
+          "status": "integrated-code-referenced",
+          "description": "ตราอาชีพแทนโล่สี CSS ในแผงข้อมูลอาชีพและแผนผังสายอาชีพหน้าสร้างตัวละคร และแผงข้อมูลหน้าเลือกตัวละคร · อาชีพนี้ยังเล่นไม่ได้ แต่กดดูข้อมูลในหน้าสร้างตัวละครแล้วเห็นตรานี้ · ตรวจในเบราว์เซอร์แล้ว",
+          "evidence": "src/ui/createScreen.ts emblem() and src/ui/lobbyScreen.ts characterPanel() use kitArt(`ui_class_${id}`) · src/ui/menu.css .m-emblem.art",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+          "referenceKind": "dynamic"
         }
       }
     },
@@ -3018,8 +3006,10 @@
       "mode": "exact-grid",
       "prompt": "art/prompts/47-ui-hud-kit.md",
       "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในหน้าจอเมือง (กรอบรูปหน้า ป้ายเลเวล แผ่นชื่อ แถบเลือด/EXP แถบสกิล ปุ่มเมนู กรอบมินิแมป แถบเหรียญ กล่องแชต ปุ่มกลม) และหน้าตั้งค่า (หัวป้าย แท็บ สวิตช์ แถบเลื่อน ปุ่มแดง) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts installKit() → html.k-<file> + --k-<file>; src/ui/hub.css, src/ui/settings.css, src/ui/kit.css, src/ui/menu.css; src/ui/settingsDialog.ts check() uses ui_check_on/off (Graphics: screen shake, damage numbers)",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       },
       "initialDeliveryCommit": "90b6938",
@@ -3050,7 +3040,16 @@
         "ui_button_danger_pressed.png",
         "ui_tab.png",
         "ui_tab_active.png"
-      ]
+      ],
+      "usageOverrides": {
+        "ui_bar_fill_mp.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่มีแถบสีฟ้าในเกม (ไว้ใช้กับโล่/แถบชาร์จทีหลัง)",
+          "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+          "referenceKind": "not-found"
+        }
+      }
     },
     {
       "id": "N38",
@@ -3063,8 +3062,10 @@
       "mode": "exact-grid",
       "prompt": "art/prompts/48-ui-menu-icons.md",
       "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "ใช้ในปุ่มเมนูขวาล่าง 8 ปุ่ม แท็บและแถวในหน้าตั้งค่า ไอคอนเลือด/EXP/พลังรวม และรูปกุญแจของสกิลที่ยังไม่ปลด · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/hubUi.ts artIcon(`icon_menu_${id}`), artIcon(icon_hud_*), artIcon(icon_lock); src/ui/settingsDialog.ts icon_set_*; src/ui/lobbyScreen.ts icon_hud_power",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (8 dock icons), 4f54b65 (9 side menu and settings icons) and 365b59e (the rest)."
       },
       "initialDeliveryCommit": "6780f79",
@@ -3095,7 +3096,37 @@
         "icon_hud_exp.png",
         "icon_hud_power.png",
         "icon_lock.png"
-      ]
+      ],
+      "usageOverrides": {
+        "icon_menu_mail.png": {
+          "status": "ready-to-integrate",
+          "description": "ต่อสายไว้แล้ว ปุ่มกลมข้างจอโชว์เมื่อมีจดหมาย/ของขวัญรออยู่จริง · ยังไม่มีระบบนี้ เลยยังไม่ขึ้นในเกม",
+          "evidence": "src/ui/hubUi.ts sideButtons() artIcon(icon_menu_mail); drawn only when HubUiHooks.inbox() returns a count above 0",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+          "referenceKind": "code-referenced-hidden"
+        },
+        "icon_menu_gift.png": {
+          "status": "ready-to-integrate",
+          "description": "ต่อสายไว้แล้ว ปุ่มกลมข้างจอโชว์เมื่อมีจดหมาย/ของขวัญรออยู่จริง · ยังไม่มีระบบนี้ เลยยังไม่ขึ้นในเกม",
+          "evidence": "src/ui/hubUi.ts sideButtons() artIcon(icon_menu_gift); drawn only when HubUiHooks.inbox() returns a count above 0",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+          "referenceKind": "code-referenced-hidden"
+        },
+        "icon_menu_wardrobe.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่มีปุ่มตู้แต่งตัวใน HUD",
+          "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+          "referenceKind": "not-found"
+        },
+        "icon_menu_ranking.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่มีระบบอันดับ",
+          "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+          "referenceKind": "not-found"
+        }
+      }
     },
     {
       "id": "N39",
@@ -3108,8 +3139,10 @@
       "mode": "exact-grid",
       "prompt": "art/prompts/49-ui-select-chests.md",
       "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt (ui_plus เพิ่มใน THIN_GRIDS) · รอแชต ui-overhaul ใส่ในหน้าเลือกตัวละครและหน้ารางวัล · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "status": "integrated-code-referenced",
+        "description": "แท่นหิน การ์ดตัวละคร 3 แบบ รูปบวก (หน้าเลือกตัวละคร) และหีบ 5 ระดับ (หน้าสรุปผลด่านบอส เลือกหีบตามของดีสุด เปิดแล้วมีแสงสีตามระดับ) · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/lobbyScreen.ts kitArt(ui_select_pedestal) + PEDESTAL_TOP=15, artIcon(ui_plus); src/ui/menu.css html.k-ui_select_card*; src/render/optionalArt.ts RARITY_CHEST + chestLook(); src/render/rewardPanel.ts chestRarity; src/scenes/BootScene.ts loads ui_chest_*",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art eadb641 (first 7) and c42d68b (chests good/rare/epic/legendary). The select-screen mockup is still with Codex; it needs the owner's approval."
       },
       "initialDeliveryCommit": "eadb641",
@@ -3129,7 +3162,8 @@
         "ui_chest_epic_open.png",
         "ui_chest_legendary_closed.png",
         "ui_chest_legendary_open.png"
-      ]
+      ],
+      "usageOverrides": {}
     },
     {
       "id": "N40",
@@ -3172,9 +3206,11 @@
       "mode": "exact-grid",
       "prompt": "art/prompts/51-dialog-talk-window.md",
       "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt · รอแชต ui-overhaul ใส่แทน CSS ของกล่องคุย (border-image) พร้อมบทสนทนาแบบหัวข้อ+บทสรุป · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15) and d194b0d (last 8). Colours for the HTML text: docs/art-previews/n41-dialog-ui-colors.json."
+        "status": "integrated-code-referenced",
+        "description": "หน้าต่างคุยกับ NPC ในหมู่บ้าน (กรอบ ป้ายชื่อ กรอบรูปหน้า หัวข้อ 3 สภาพ กล่องสรุป ลูกศร) และปุ่มทุกปุ่มในหมู่บ้าน · ตรวจในเบราว์เซอร์แล้ว",
+        "evidence": "src/ui/kit.ts N41_PIECES; src/ui/talk.css html.k-ui_dialog_* and html.k-ui_button_town_* (border-image, slices from n41-dialog-ui-colors.json); src/ui/talkDialog.ts kitArt(ui_dialog_next)",
+        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at desktop size and the mobile preset)",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15) and d194b0d (last 8). Colours for the HTML text: docs/art-previews/n41-dialog-ui-colors.json. Read rows also show the code's green tick, because the art's own tick is only a few pixels."
       },
       "initialDeliveryCommit": "b090b25",
       "files": [
