@@ -7,10 +7,10 @@ Current art status: two static body sources and eight separate animated FX sourc
 ## Required renderer contract
 
 - The base remains192square, body150, drawScale0.5, groundOrigin[96,169], normalized origin[0.5,169/192]. Read current deputy `hero5-runtime-v2.json`; ignore rejected old8-run/4-idle and N51/128 masks.
-- The selected Warrior greatsword extends beyond192 when body150 is preserved. Proposed legendary cover cell256square, groundOrigin[128,169], normalized origin[0.5,169/256], drawScale0.5. Body remains75world /126.5625FHDscreen pixels; do not shrink whole weapon bounding box to192. Converter already supports256square.
+- The selected Warrior greatsword extends beyond192 when body150 is preserved. Final art-source delivery contract: legendary cover cell256square, groundOrigin[128,192], footPixelRow191, normalized origin[0.5,0.75], drawScale0.5. Body remains75world /126.5625FHDscreen pixels; do not shrink whole weapon bounding box to192. Converter already supports256square.
 - Use manifest cell, pivot, drawScale and measured rig per pose. Do not use64/cell scaling or old shield anchors. Selected Warrior has a greatsword and no shield.
 - Match base state counts idle2 identical held neutral at1fps; walk/run4 timeline A/pass/B/pass at160ms per frame; attack6, cast6, hurt2, death6. Full covers must visibly move with these states. Do not derive base/default classes again.
-- Artist requests codelead technical confirmation of256 cover contract before generating full pose packs. No owner approval is needed for this implementation choice.
+- Head chose256/ground192 from measured raised-sword bounds: origin169 would place selected sword tip at y≈-13; adding23px of headroom preserves sword length and body size. X1 prepares source pose batches while the code adapter/technical acknowledgement is pending; do not claim code acceptance or activate before integration. Static first proofs used ground169 and remain historical sources. No owner approval is needed for this implementation choice.
 
 ## Ready FX source loops
 
