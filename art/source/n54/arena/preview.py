@@ -23,7 +23,7 @@ RT=read('docs/art-previews/hero5-runtime-v2.json','current default hero quietidl
 DR=read('docs/art-previews/n54-dragon-manifest.json','original dragon concept scale, anatomy and raw ground anchors')
 GU=read('docs/art-previews/n54-guardian-manifest.json','guardian concept body measures and roles')
 FX=read('docs/art-previews/n54-legend-hero-fx.json','Head-reviewed source FX8; neutral preview placements, not runtime rig')
-LC=read('docs/art-previews/n54-legend-hero.json','Head-reviewed selected static body256, historical source ground169')
+LC=read('docs/art-previews/n54-legend-runtime.json','Head-reviewed complete selected20canonical and final ground192')
 assert RT['display']['groundOrigin']==[96,169] and RT['display']['drawScale']==.5
 SCENES={
  'a':{'title':'A · Scorched City Court / ลานเมืองที่ถูกเผาทำลาย','backdrop':'art/source/n54/arena/lair-a-city-v2.raw.png','dragon':'A','class':'warrior','dragonGround':[1320,730],'heroGround':[800,865], 'guards':[('melee-a-captain',[440,595]),('melee-a',[540,815]),('swarm-a',[650,615]),('ranged-a',[1160,930])]},
@@ -36,7 +36,7 @@ def put(canvas,im,ground,origin,scale,role,opacity=1):
  box=out.getbbox();assert box and pos[0]+box[0]>=0 and pos[1]+box[1]>=0 and pos[0]+box[2]<=1920 and pos[1]+box[3]<=1080,(role,pos,out.size,box)
  canvas.alpha_composite(out,tuple(pos));return {'role':role,'groundScreen':ground,'groundWorld':[v/WORLD for v in ground],'sourceOrigin':origin,'sourceToScreen':scale,'rasterTopLeft':pos,'rasterSize':list(out.size),'visibleScreenBounds':[pos[0]+box[0],pos[1]+box[1],pos[0]+box[2],pos[1]+box[3]],'transparentCanvasOverhangOnly':pos[0]<0 or pos[1]<0 or pos[0]+out.width>1920 or pos[1]+out.height>1080,'sampling':'BILINEAR; authored source bytes unchanged'}
 def fx(canvas,key,point,phase,opacity=1):
- d=FX['layers'][key];im=picture(d['output'],'authored legendary FX '+key);c=d['cell'];im=im.crop((phase*c,0,(phase+1)*c,c));p=d['placement'];return put(canvas,im,[point[0]+p[0]*HD,point[1]+p[1]*HD],d['origin'],HD,key,opacity)
+ d=FX['layers'][key];canonical=LC['effects'][key];im=picture(canonical['file'],'selected canonical authored legendary FX '+key);assert sha((R/canonical['file']).read_bytes())==canonical['sha256'];c=d['cell'];im=im.crop((phase*c,0,(phase+1)*c,c));p=d['placement'];return put(canvas,im,[point[0]+p[0]*HD,point[1]+p[1]*HD],d['origin'],HD,key,opacity)
 
 def shadow(canvas,point,width,height):
  layer=Image.new('RGBA',SIZE);d=ImageDraw.Draw(layer);w=width*WORLD;h=height*WORLD;d.ellipse((point[0]-w/2,point[1]-h/2,point[0]+w/2,point[1]+h/2),fill=(0,0,0,43));canvas.alpha_composite(layer)
@@ -46,8 +46,8 @@ def actor(canvas,cls,point):
  placed.append(fx(canvas,'ground-fire',point,phase,.8))
  placed.append(fx(canvas,'warrior-dragon-spirit' if cls=='warrior' else 'mage-halo-ribbons',point,phase,.88))
  if cls=='mage':placed.append(fx(canvas,'mage-crystals',point,phase,.9))
- body=LC['classes'][cls];im=picture(body['path'],'selected static legendary '+cls+' body source; animation in progress');assert sha((R/body['path']).read_bytes())==body['sha256']
- placed.append(put(canvas,im,point,body['groundOrigin'],HD,'selected legendary '+cls+' static body'))
+ body=LC['classes'][cls]['states']['idle'];im=picture(body['file'],'selected canonical legendary '+cls+' idle2 frame0');assert sha((R/body['file']).read_bytes())==body['sha256'];im=im.crop((0,0,256,256))
+ placed.append(put(canvas,im,point,LC['display']['groundOrigin'],HD,'selected legendary '+cls+' canonical idle frame0'))
  placed.append(fx(canvas,'warrior-weapon-flame' if cls=='warrior' else 'mage-staff-flame',point,phase,.9))
  if cls=='mage':placed.append(fx(canvas,'mage-book',point,phase))
  placed.append(fx(canvas,'embers',point,phase,.8));return placed
@@ -69,11 +69,11 @@ for key,scene in SCENES.items():
  d.rectangle((15,889,465,1068),fill=BG);d.text((28,897),'ACTUAL HERO5 v2 / SELECTED LEGEND',font=SM,fill='#e7cba0')
  state=RT['classes'][scene['class']]['states']['idle'];base=picture(state['file'],'actual default current v2 neutral0 scale reference');assert sha((R/state['file']).read_bytes())==state['sha256'];base=base.crop((0,0,192,192))
  put(canvas,base,[105,1050],[96,169],HD,'default neutral0 reference')
- body=LC['classes'][scene['class']];put(canvas,picture(body['path'],'selected legendary static reference'),[315,1050],body['groundOrigin'],HD,'selected body150 reference')
- d.text((510,1014),'Body150 × draw0.5 × camera1.6875 =126.56screen px · character animation remains in progress',font=SM,fill='#f2e0b7')
+ body=LC['classes'][scene['class']]['states']['idle'];put(canvas,picture(body['file'],'selected canonical legendary reference').crop((0,0,256,256)),[315,1050],LC['display']['groundOrigin'],HD,'selected body150 reference')
+ d.text((510,1014),'Body150 × draw0.5 × camera1.6875 =126.56screen px · legendary art20/20 ready; code pending',font=SM,fill='#f2e0b7')
  d.text((510,1046),'PartA art staging only · dragon/guardians/arena not selected · separate8 authored FX source layers',font=SM,fill='#d2bedc')
  path=O/f'n54-lair-{key}-gameview.png';canvas.convert('RGB').save(path);views.append(canvas.convert('RGB'))
  records[key]={'title':scene['title'],'file':path.relative_to(R).as_posix(),'sha256':sha(path.read_bytes()),'camera':{'screen':SIZE,'worldHeight':640,'worldScale':WORLD},'dragon':boss['label'],'dragonWorldPerRawPixel':boss['worldPerRawPixel'],'heroClass':scene['class'],'heroBodyHeightScreen':126.5625,'placements':placements,'ownerSelected':False,'runtimeIntegrated':False}
 panel=Image.new('RGB',(1920,2160));panel.paste(views[0],(0,0));panel.paste(views[1],(0,1080));panel.save(O/'n54-lair-mood.png');panel.resize((960,1080),Image.Resampling.LANCZOS).save(O/'n54-lair-mood-phone.png')
-bind(Path(__file__),'frozen compositor source');meta={'task':'N54-A3 PartA two moods','complete':True,'ownerChoice':None,'canonicalFiles':0,'runtimeIntegrated':False,'sourceCodeCommit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'views':records,'sourceBindings':list(bindings.values()),'notes':['Own generated background2 + original dragonA/B/guardian8 sources composed at measured camera640world.','Default HERO5 neutral0 and selected legendary source body are shown at126.56screen body height; no base/default pixels left under full-body cover.','Selected static cover uses historical256ground169 source for this look proof; final animated delivery contract is256ground192 and maps to identical world foot.','FX placements are neutral-preview calibration, not measured dynamic rig or code integration.','Simple low-opacity black floor projections are code-composited preview shadows only; no body artwork is scripted.','Creature/arena choices remain open; no PartB selection guessed.']}
+bind(Path(__file__),'frozen compositor source');meta={'task':'N54-A3 PartA two moods','complete':True,'ownerChoice':None,'canonicalFiles':0,'runtimeIntegrated':False,'sourceCodeCommit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'views':records,'sourceBindings':list(bindings.values()),'notes':['Own generated background2 + original dragonA/B/guardian8 sources composed at measured camera640world. DragonC is independently available; A/B pairings are staging, not a choice.','Default HERO5 neutral0 and selected legendary canonical idle0 are shown at126.56screen body height; no base/default pixels left under full-body cover.','Selected canonical20 delivery is complete, final cover256ground192 maps to identical world foot; these mood stills intentionally sample idle0.','FX placements here are neutral calibration. Dynamic measured52pose attachments are in separate legend-combat-gameproof; neither is code integration.','Simple low-opacity black floor projections are code-composited preview shadows only; no body artwork is scripted.','Creature/arena choices remain open; no PartB selection guessed.']}
 (O/'n54-lair-mood.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n',encoding='utf8');print(json.dumps({'views':2,'sources':len(bindings),'runtime':False}))

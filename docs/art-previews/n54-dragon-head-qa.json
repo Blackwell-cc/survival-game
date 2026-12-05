@@ -1,10 +1,10 @@
 {
-  "task": "N54-A1 optionsA+B",
+  "task": "N54-A1 all3 original options",
   "reviewer": "Codex head",
   "sourceConceptPass": true,
-  "delivered": 2,
+  "delivered": 3,
   "expected": 3,
-  "complete": false,
+  "complete": true,
   "raws": [
     {
       "source": "art/source/n54/dragons/a-base.raw.png",
@@ -28,6 +28,34 @@
       "source": "art/source/n54/dragons/b-poses.raw.png",
       "sha256": "2bfe00088d28f38514edf15eb69327d0407620dc7d7f0f4a4ef1a03eaca0bc76",
       "originalGeneratorBytesExact": true,
+      "trueAlpha0": true
+    },
+    {
+      "source": "art/source/n54/dragons/c-base-draft.raw.png",
+      "sha256": "09e067c47c5e8937ca92cfb7c19cdb3fdefbdb6b656d269bd373fb578a7864b3",
+      "originalGeneratorBytesExact": true,
+      "status": "draft-superseded-by-containment-edit",
+      "trueAlpha0": true
+    },
+    {
+      "source": "art/source/n54/dragons/c-base.raw.png",
+      "sha256": "167d86b9f05a3e807c4999159f5a90e051c557d2bcbb6b0f215e0f1fe37009a3",
+      "originalGeneratorBytesExact": true,
+      "status": "selected-base",
+      "trueAlpha0": true
+    },
+    {
+      "source": "art/source/n54/dragons/c-poses-draft.raw.png",
+      "sha256": "6a0d7bd8af4a04f575a8948584e55d8cff4b2486887eeb81f25717e834ae2392",
+      "originalGeneratorBytesExact": true,
+      "status": "draft-superseded-remove-fog",
+      "trueAlpha0": true
+    },
+    {
+      "source": "art/source/n54/dragons/c-poses.raw.png",
+      "sha256": "6a2947df7fd67632a1327891e4cac44ba8e43f681e52dc750b5bb2bc93ee1040",
+      "originalGeneratorBytesExact": true,
+      "status": "selected-poses",
       "trueAlpha0": true
     }
   ],
@@ -61,6 +89,44 @@
       ],
       "fourAuthoredConceptPosesDistinct": true,
       "visualPass": true
+    },
+    {
+      "label": "C",
+      "name": "Orvessyl",
+      "headCount": 2,
+      "bodyWorldHeight": 307.33,
+      "bodyHeroRatio": 4.097733333333333,
+      "wingWorldWidth": 356.605,
+      "worldPerRawPixel": 0.365,
+      "groundAnchorRaw": [
+        580,
+        1086
+      ],
+      "fourAuthoredConceptPosesDistinct": true,
+      "visualPass": true,
+      "sourceContainment": {
+        "threshold": "alpha>8 after declared nearzero fringe cleanup",
+        "bounds": [
+          132,
+          149,
+          1111,
+          1086
+        ],
+        "margins": [
+          132,
+          149,
+          143,
+          168
+        ],
+        "sourceDimensions": [
+          1254,
+          1254
+        ],
+        "bodyFullyContained": true,
+        "proof": "docs/art-previews/n54-dragon-c-containment.png",
+        "generatedEdit": true,
+        "notCardFit": true
+      }
     }
   ],
   "currentHero": {
@@ -98,5 +164,9 @@
   "canonicalFiles": 0,
   "ownerChoice": null,
   "partBReady": false,
-  "runtimeIntegrated": false
+  "runtimeIntegrated": false,
+  "latestSourceCommit": "a2dda951ef67d2ab0a80e745bf9cf6ce21f77d03",
+  "HeadSourceImport": "a0db50b",
+  "sourceAndProofBindingsAllCurrent": true,
+  "additionalCVisualInspection": "Head opened actual FHD camera, option card/detail, original4pose dark composite, and before/after source containment. Crystal two-head silhouette with purple core/teal breath differs from heavy3head A and four-neck B. No clipped wings/tail in selected C source or four pose cells. Light crystal is an offered contrast, not a chosen owner colour."
 }
