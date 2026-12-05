@@ -2135,7 +2135,7 @@
     },
     {
       "id": "N14",
-      "title": "รูปหน้า NPC หมู่บ้านสำหรับกล่องคุย",
+      "title": "รูปหน้า NPC หมู่บ้านสำหรับกล่องคุย (เหลือ 3: พ่อค้า ผู้เฒ่า เจ้าของโรงเตี๊ยม · อีก 5 วาดใหม่ใน N40)",
       "phase": 2,
       "pr": 16,
       "preview": "docs/art-previews/n14-npc-portraits.png",
@@ -2149,61 +2149,11 @@
       },
       "initialDeliveryCommit": "ea8ba614353dca09e70b390f0e74b461ee37198b",
       "files": [
-        "portrait_npc_guard.png",
-        "portrait_npc_apothecary.png",
-        "portrait_npc_trainer.png",
-        "portrait_npc_blacksmith.png",
-        "portrait_npc_stylist.png",
         "portrait_npc_merchant.png",
         "portrait_npc_elder.png",
         "portrait_npc_innkeeper.png"
       ],
       "usageOverrides": {
-        "portrait_npc_guard.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/ui/hubUi.ts:57, src/data/hub.ts:322, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
-        },
-        "portrait_npc_apothecary.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/ui/hubUi.ts:58, src/data/hub.ts:323, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
-        },
-        "portrait_npc_trainer.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/ui/hubUi.ts:59, src/data/hub.ts:325, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
-        },
-        "portrait_npc_blacksmith.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/ui/hubUi.ts:60, src/data/hub.ts:326, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
-        },
-        "portrait_npc_stylist.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/ui/hubUi.ts:61, src/data/hub.ts:327, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
-        },
         "portrait_npc_merchant.png": {
           "status": "integrated-code-referenced",
           "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
@@ -3038,7 +2988,7 @@
     },
     {
       "id": "N39",
-      "title": "หน้าเลือกตัวละครและหีบรางวัล (ชุดแรก 7: แท่นหิน การ์ด 3 แบบ ปุ่มบวก หีบธรรมดาปิด/เปิด)",
+      "title": "หน้าเลือกตัวละครและหีบรางวัล (ครบ 15: แท่นหิน การ์ด 3 แบบ ปุ่มบวก หีบ 5 ระดับปิด/เปิด)",
       "phase": 2,
       "pr": 16,
       "preview": "docs/art-previews/n39-ui-select-chests.png",
@@ -3049,7 +2999,7 @@
       "defaultUsage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt (ui_plus เพิ่มใน THIN_GRIDS) · รอแชต ui-overhaul ใส่ในหน้าเลือกตัวละครและหน้ารางวัล · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art eadb641 (first 7). Chests for the other four rarities and the select-screen mockup are still with Codex; the mockup needs the owner's approval."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art eadb641 (first 7) and c42d68b (chests good/rare/epic/legendary). The select-screen mockup is still with Codex; it needs the owner's approval."
       },
       "initialDeliveryCommit": "eadb641",
       "files": [
@@ -3059,7 +3009,68 @@
         "ui_select_card_empty.png",
         "ui_plus.png",
         "ui_chest_common_closed.png",
-        "ui_chest_common_open.png"
+        "ui_chest_common_open.png",
+        "ui_chest_good_closed.png",
+        "ui_chest_good_open.png",
+        "ui_chest_rare_closed.png",
+        "ui_chest_rare_open.png",
+        "ui_chest_epic_closed.png",
+        "ui_chest_epic_open.png",
+        "ui_chest_legendary_closed.png",
+        "ui_chest_legendary_open.png"
+      ]
+    },
+    {
+      "id": "N40",
+      "title": "รูปหน้า NPC วาดใหม่ให้ตรงตัว N17 (ชุดแรก 5/8: ยาม คนขายยา ครูฝึก ช่างตีเหล็ก ช่างแต่งตัว)",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n40-npc-portraits-redo.png",
+      "notes": "docs/art-previews/n40-npc-portraits-redo.md",
+      "manifest": "docs/art-previews/n40-npc-portraits-redo.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/50-npc-portraits-redo.md",
+      "defaultUsage": {
+        "status": "integrated-code-referenced",
+        "description": "กล่องคุยในหมู่บ้านโหลด portrait_npc_<id>.png ตามชื่อเดิม (ไม่ต้องแก้โค้ด) · Claude เปิดหมู่บ้าน 2026-12-05 คุยกับ NPC ครบ 8 ตัว: 5 ตัวนี้ขึ้นรูปใหม่ 64×64 (ภาพหน้าจอช่างตีเหล็ก) อีก 3 ตัวยังเป็นรูปเก่า 48×48",
+        "evidence": "src/ui/hubUi.ts:59, src/ui/hubUi.ts:62, src/ui/hub.css:353",
+        "integrationRevision": "b090b25",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5208d2d (5 of 8). Replaced the N14 files in place under the same names; older versions stay in Git history."
+      },
+      "initialDeliveryCommit": "5208d2d",
+      "files": [
+        "portrait_npc_guard.png",
+        "portrait_npc_apothecary.png",
+        "portrait_npc_trainer.png",
+        "portrait_npc_blacksmith.png",
+        "portrait_npc_stylist.png"
+      ]
+    },
+    {
+      "id": "N41",
+      "title": "หน้าต่างคุยกับ NPC + ชุดปุ่มของเมือง (ชุดแรก 7/15: กรอบ ป้ายชื่อ กรอบรูปหน้า ปุ่มหลัก 3 สภาพ ปุ่มรอง)",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n41-dialog-ui.png",
+      "notes": "docs/art-previews/n41-dialog-ui.md",
+      "manifest": "docs/art-previews/n41-dialog-ui.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/51-dialog-talk-window.md",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt · รอแชต ui-overhaul ใส่แทน CSS ของกล่องคุย (border-image) พร้อมบทสนทนาแบบหัวข้อ+บทสรุป · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15). Topic rows, summary note, next arrow, secondary hover/pressed and disabled are still with Codex."
+      },
+      "initialDeliveryCommit": "b090b25",
+      "files": [
+        "ui_dialog_frame.png",
+        "ui_dialog_nameplate.png",
+        "ui_dialog_portrait_frame.png",
+        "ui_button_town_primary.png",
+        "ui_button_town_primary_hover.png",
+        "ui_button_town_primary_pressed.png",
+        "ui_button_town_secondary.png"
       ]
     }
   ]
