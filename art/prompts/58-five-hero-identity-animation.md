@@ -50,6 +50,10 @@ Use `warrior`, `archer`, `assassin`, `cleric`, `mage`. Current runtime only impl
 
 Per frame: cell index, durationMs, groundPivot, bodyBounds, head box/brim, grip and fist, weapon angle, offhand, weaponTip/emitter (where applicable). Mark contact/release frame(s), loop/once and completion/hold behaviour. Derive bounds from actual delivered pixels; hand/emitter points must match the visible feature. Distinguish intentional empty emitter points beyond an arrow/staff tip from an opaque hand point.
 
+Angle convention is0=up,90=right, clockwise. The primary `fist` is a4-value box around the **same hand as `grip`**, and contains that grip; put the other hand in a separate offhand/secondary-fist field. Include an actual numeric `brim` row, not just a head-box field whose name mentions brim. Declare whether box maxima are inclusive or exclusive. Head bounds including the hat/feather are not a face-paint mask. Intentionally absent points in a collapsed/death pose may be null with a reason; do not invent opacity by snapping to an unrelated pixel.
+
+For a staff, angle follows the shaft toward the actual gem centre (`gemLightCenter` / `weaponAxisPoint`), while `weaponTip` can describe an off-axis decorative spike. Preserve both points; an ornament's outer corner is not the shaft direction. Arrow release and free-hand spell emission also remain separate from the bow's upper limb.
+
 Suggested playback: idle6fps, run12fps, attack/cast15fps, hurt10fps, death10fps with hold-last. These are presentation values, not new combat cooldowns.
 
 Each helper first sends the first idle/showcase identity check, then continues the class pack after deputy visual review (no extra owner approval gate). Check all delivered PNGs with `npm run art -- --out=<scratch> <files>`; inspect the resulting sprites and GIF playback. Commit only owned files. Deputy publishes batches normally to `codex/night-art`, merges latest auto branch, records delivered/published/integrated phases separately, and verifies remote commit.

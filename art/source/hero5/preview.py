@@ -45,5 +45,5 @@ out=root/a.out;out.parent.mkdir(parents=True,exist_ok=True)
 frames[0].save(str(out)+'.png')
 frames[0].save(str(out)+'.gif',save_all=True,append_images=frames[1:],duration=durations,loop=0,disposal=2,optimize=False)
 meta={'task':'HERO5','runtimeCapture':False,'inputs':inputs,'states':a.states.split(','),'display':plan['display'],'neutralBodyScreenHeight':126.5625,'sequence':sequence,'durationsMs':durations,'frames':len(frames),'ownerApprovalClaimed':False}
-Path(str(out)+'.json').write_text(json.dumps(meta,indent=2)+'\n',encoding='utf8')
+Path(str(out)+'.json').write_text(json.dumps(meta,indent=2)+'\n',encoding='utf8',newline='\n')
 print(json.dumps({'png':str(out)+'.png','gif':str(out)+'.gif','frames':len(frames),'scale':scale,'screenHeight':126.5625}))

@@ -1,7 +1,8 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "class": "assassin",
-  "status": "identity-test-awaiting-deputy-review",
+  "status": "art-complete-deputy-approved",
+  "identityReview": "Deputy approved idle identity 2026-12-05",
   "cell": [
     192,
     192
@@ -19,15 +20,22 @@
     255
   ],
   "maxOpaqueColors": 64,
+  "angleConvention": "0 up,90 right,clockwise",
+  "boundsConvention": "[left,top,right,bottom] exclusive right/bottom, cell-local",
   "generator": "built-in image_gen",
   "provenance": {
     "idle": {
       "raw": "art/source/hero5/assassin/idle.raw.png",
       "sha256": "6b6ca8ee4d0f44c9097fb16a2b810aa8524942b448e69b8cb4846b59ada6fa59",
+      "prompt": "art/source/hero5/assassin/idle.prompt.txt",
+      "promptSha256": "7fda097d416fc6fb501e65ec2c519a398bfb5af1cdfd52438dbee4940179041b",
       "frames": [
         {
           "cellIndex": 0,
-          "sourceQuadrant": [
+          "sourceFile": "art/source/hero5/assassin/idle.raw.png",
+          "sourceFileSha256": "6b6ca8ee4d0f44c9097fb16a2b810aa8524942b448e69b8cb4846b59ada6fa59",
+          "sourcePrompt": "art/source/hero5/assassin/idle.prompt.txt",
+          "sourceTile": [
             0,
             0,
             768,
@@ -35,67 +43,865 @@
           ],
           "sourceAlphaBounds": [
             219,
-            42,
-            589,
-            468
+            43,
+            588,
+            467
           ],
           "rawPose": "art/source/hero5/assassin/idle.pose-00.png",
-          "rawPoseSha256": "10835a49ecfb70f0eaaa06d270443a476d02e4e4a8776e865dd123e187d0bd62",
-          "scale": 0.352112676056338
+          "rawPoseSha256": "716874420e41d1b3819fc59effa37adfe1b78c9f5a8b643dfe44d1930b4b171f",
+          "scale": 0.35377358490566035,
+          "placement": [
+            31,
+            19
+          ]
         },
         {
           "cellIndex": 1,
-          "sourceQuadrant": [
+          "sourceFile": "art/source/hero5/assassin/idle.raw.png",
+          "sourceFileSha256": "6b6ca8ee4d0f44c9097fb16a2b810aa8524942b448e69b8cb4846b59ada6fa59",
+          "sourcePrompt": "art/source/hero5/assassin/idle.prompt.txt",
+          "sourceTile": [
             768,
             0,
             1536,
             512
           ],
           "sourceAlphaBounds": [
-            174,
-            36,
-            537,
-            468
+            175,
+            37,
+            536,
+            467
           ],
           "rawPose": "art/source/hero5/assassin/idle.pose-01.png",
-          "rawPoseSha256": "9f6f34e5ac076e0f3d3b446146d876082fed7af69f6c089dce179583f8ce1291",
-          "scale": 0.3472222222222222
+          "rawPoseSha256": "235c85ef47bec855720542c975139fe621ac457ef5b13714469463fa14ecfbd9",
+          "scale": 0.3488372093023256,
+          "placement": [
+            33,
+            19
+          ]
         },
         {
           "cellIndex": 2,
-          "sourceQuadrant": [
+          "sourceFile": "art/source/hero5/assassin/idle.raw.png",
+          "sourceFileSha256": "6b6ca8ee4d0f44c9097fb16a2b810aa8524942b448e69b8cb4846b59ada6fa59",
+          "sourcePrompt": "art/source/hero5/assassin/idle.prompt.txt",
+          "sourceTile": [
             0,
             512,
             768,
             1024
           ],
           "sourceAlphaBounds": [
-            207,
-            23,
+            208,
+            24,
             597,
-            464
+            463
           ],
           "rawPose": "art/source/hero5/assassin/idle.pose-02.png",
-          "rawPoseSha256": "eebd4253364ffc784b1f5e9be33a5d2cc5e5d79cc76bfc201fabbf51d55df5b9",
-          "scale": 0.3401360544217687
+          "rawPoseSha256": "039ed9c37d250ecb7ee8fcb277c06acb5d3fe7506aae7862d83adfc958192cda",
+          "scale": 0.3416856492027335,
+          "placement": [
+            30,
+            19
+          ]
         },
         {
           "cellIndex": 3,
-          "sourceQuadrant": [
+          "sourceFile": "art/source/hero5/assassin/idle.raw.png",
+          "sourceFileSha256": "6b6ca8ee4d0f44c9097fb16a2b810aa8524942b448e69b8cb4846b59ada6fa59",
+          "sourcePrompt": "art/source/hero5/assassin/idle.prompt.txt",
+          "sourceTile": [
             768,
             512,
             1536,
             1024
           ],
           "sourceAlphaBounds": [
-            169,
+            171,
             37,
-            543,
-            464
+            542,
+            463
           ],
           "rawPose": "art/source/hero5/assassin/idle.pose-03.png",
-          "rawPoseSha256": "580a87730a07a586cd9a09a8432269565d96c3c6ed6bb818a48f64464917c17c",
-          "scale": 0.351288056206089
+          "rawPoseSha256": "791eeef34ef26492150b84b5d30d76cfd7948262a513b2ad807fa46450ec17a0",
+          "scale": 0.352112676056338,
+          "placement": [
+            31,
+            19
+          ]
+        }
+      ]
+    },
+    "run": {
+      "raw": "art/source/hero5/assassin/run.raw.png",
+      "sha256": "50bcf4b130f9046a215ff352e27306613237335477a75aa81dfb759781c4f2ba",
+      "prompt": "art/source/hero5/assassin/run.prompt.txt",
+      "promptSha256": "cc8ea38e86a600588db734f99e3bf709ed4f465073a7a62911bc5171af41c9dc",
+      "frames": [
+        {
+          "cellIndex": 0,
+          "sourceFile": "art/source/hero5/assassin/run.raw.png",
+          "sourceFileSha256": "50bcf4b130f9046a215ff352e27306613237335477a75aa81dfb759781c4f2ba",
+          "sourcePrompt": "art/source/hero5/assassin/run.prompt.txt",
+          "sourceTile": [
+            0,
+            0,
+            443,
+            443
+          ],
+          "sourceAlphaBounds": [
+            56,
+            27,
+            363,
+            402
+          ],
+          "rawPose": "art/source/hero5/assassin/run.pose-00.png",
+          "rawPoseSha256": "3961be4e93ccfa772fe201c1c7329187ee5d7f528151441cecfd290607a7f1e9",
+          "scale": 0.4,
+          "placement": [
+            35,
+            19
+          ]
+        },
+        {
+          "cellIndex": 1,
+          "sourceFile": "art/source/hero5/assassin/run.raw.png",
+          "sourceFileSha256": "50bcf4b130f9046a215ff352e27306613237335477a75aa81dfb759781c4f2ba",
+          "sourcePrompt": "art/source/hero5/assassin/run.prompt.txt",
+          "sourceTile": [
+            443,
+            0,
+            887,
+            443
+          ],
+          "sourceAlphaBounds": [
+            54,
+            34,
+            361,
+            402
+          ],
+          "rawPose": "art/source/hero5/assassin/run.pose-01.png",
+          "rawPoseSha256": "f07f07c33d664bdd1d8c09a1848c9f6635216806dad4d8b79e195e91cf85b7d0",
+          "scale": 0.4,
+          "placement": [
+            35,
+            20
+          ]
+        },
+        {
+          "cellIndex": 2,
+          "sourceFile": "art/source/hero5/assassin/run.raw.png",
+          "sourceFileSha256": "50bcf4b130f9046a215ff352e27306613237335477a75aa81dfb759781c4f2ba",
+          "sourcePrompt": "art/source/hero5/assassin/run.prompt.txt",
+          "sourceTile": [
+            887,
+            0,
+            1330,
+            443
+          ],
+          "sourceAlphaBounds": [
+            53,
+            27,
+            350,
+            399
+          ],
+          "rawPose": "art/source/hero5/assassin/run.pose-02.png",
+          "rawPoseSha256": "4b2f362441a1880f89dccc7f3514d44ed866f4cb057965438be57b7249555518",
+          "scale": 0.4,
+          "placement": [
+            37,
+            19
+          ]
+        },
+        {
+          "cellIndex": 3,
+          "sourceFile": "art/source/hero5/assassin/run.raw.png",
+          "sourceFileSha256": "50bcf4b130f9046a215ff352e27306613237335477a75aa81dfb759781c4f2ba",
+          "sourcePrompt": "art/source/hero5/assassin/run.prompt.txt",
+          "sourceTile": [
+            1330,
+            0,
+            1774,
+            443
+          ],
+          "sourceAlphaBounds": [
+            53,
+            26,
+            377,
+            359
+          ],
+          "rawPose": "art/source/hero5/assassin/run.pose-03.png",
+          "rawPoseSha256": "604e35e47c6643e50c6fd198c7d74965919e115a88ddd45850c534e45cf66872",
+          "scale": 0.4,
+          "placement": [
+            31,
+            18
+          ]
+        },
+        {
+          "cellIndex": 4,
+          "sourceFile": "art/source/hero5/assassin/run-far-contact.raw.png",
+          "sourceFileSha256": "d5c425feafe90085abf0f9ad0e9796bf52d0637a84b807c10028b3a4cddb3740",
+          "sourcePrompt": "art/source/hero5/assassin/run-far-contact.prompt.txt",
+          "sourceTile": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "sourceAlphaBounds": [
+            138,
+            54,
+            1000,
+            1137
+          ],
+          "rawPose": "art/source/hero5/assassin/run.pose-04.png",
+          "rawPoseSha256": "4812537db9c719797f7d2b5a3fdf0e09a717b60d1682bd6df65ad6d4d588d888",
+          "scale": 0.14,
+          "placement": [
+            36,
+            19
+          ]
+        },
+        {
+          "cellIndex": 5,
+          "sourceFile": "art/source/hero5/assassin/run-far-next3.raw.png",
+          "sourceFileSha256": "f0e4024433e44e29c71c96ad0356e844757d4cbf105920bb376e215e829fe92c",
+          "sourcePrompt": "art/source/hero5/assassin/run-far-next3.prompt.txt",
+          "sourceTile": [
+            0,
+            0,
+            724,
+            724
+          ],
+          "sourceAlphaBounds": [
+            77,
+            46,
+            588,
+            686
+          ],
+          "rawPose": "art/source/hero5/assassin/run.pose-05.png",
+          "rawPoseSha256": "e59d16256fa0ed76de0e4318a2e2991e900b0bfb5f4c883b25e7aaeb22da8a38",
+          "scale": 0.235,
+          "placement": [
+            36,
+            20
+          ]
+        },
+        {
+          "cellIndex": 6,
+          "sourceFile": "art/source/hero5/assassin/run-far-next3.raw.png",
+          "sourceFileSha256": "f0e4024433e44e29c71c96ad0356e844757d4cbf105920bb376e215e829fe92c",
+          "sourcePrompt": "art/source/hero5/assassin/run-far-next3.prompt.txt",
+          "sourceTile": [
+            724,
+            0,
+            1448,
+            724
+          ],
+          "sourceAlphaBounds": [
+            80,
+            45,
+            614,
+            679
+          ],
+          "rawPose": "art/source/hero5/assassin/run.pose-06.png",
+          "rawPoseSha256": "68a85e5b654b4fbfa332bb20aad5fe4835c350f00e34e90c54790393128e89ef",
+          "scale": 0.235,
+          "placement": [
+            34,
+            19
+          ]
+        },
+        {
+          "cellIndex": 7,
+          "sourceFile": "art/source/hero5/assassin/run-far-next3.raw.png",
+          "sourceFileSha256": "f0e4024433e44e29c71c96ad0356e844757d4cbf105920bb376e215e829fe92c",
+          "sourcePrompt": "art/source/hero5/assassin/run-far-next3.prompt.txt",
+          "sourceTile": [
+            1448,
+            0,
+            2172,
+            724
+          ],
+          "sourceAlphaBounds": [
+            73,
+            40,
+            613,
+            612
+          ],
+          "rawPose": "art/source/hero5/assassin/run.pose-07.png",
+          "rawPoseSha256": "d68e7e06c2b2dd477a8065d7a03db0e63b6c4479108d52c643675d79f061f811",
+          "scale": 0.235,
+          "placement": [
+            33,
+            18
+          ]
+        }
+      ]
+    },
+    "attack": {
+      "raw": "art/source/hero5/assassin/attack.raw.png",
+      "sha256": "31001b816471630e1fbe627dd58a4cc12dc1ac915881e8c241bef336371f3f9f",
+      "prompt": "art/source/hero5/assassin/attack.prompt.txt",
+      "promptSha256": "7204fa3ff0aa1f0b025560a62169a2e7264b7bd133fdaec44d1b6cc0c05f38d5",
+      "frames": [
+        {
+          "cellIndex": 0,
+          "sourceFile": "art/source/hero5/assassin/attack.raw.png",
+          "sourceFileSha256": "31001b816471630e1fbe627dd58a4cc12dc1ac915881e8c241bef336371f3f9f",
+          "sourcePrompt": "art/source/hero5/assassin/attack.prompt.txt",
+          "sourceTile": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "sourceAlphaBounds": [
+            88,
+            130,
+            460,
+            440
+          ],
+          "rawPose": "art/source/hero5/assassin/attack.pose-00.png",
+          "rawPoseSha256": "2188b93679bc4c7c61d0448923a3c47cf590340681233673f3308f008bc22e36",
+          "scale": 0.3978779840848806,
+          "placement": [
+            22,
+            46
+          ]
+        },
+        {
+          "cellIndex": 1,
+          "sourceFile": "art/source/hero5/assassin/attack.raw.png",
+          "sourceFileSha256": "31001b816471630e1fbe627dd58a4cc12dc1ac915881e8c241bef336371f3f9f",
+          "sourcePrompt": "art/source/hero5/assassin/attack.prompt.txt",
+          "sourceTile": [
+            512,
+            0,
+            1024,
+            512
+          ],
+          "sourceAlphaBounds": [
+            47,
+            68,
+            453,
+            440
+          ],
+          "rawPose": "art/source/hero5/assassin/attack.pose-01.png",
+          "rawPoseSha256": "0b9dfe2140079f7e288e8be133c4a86973219e49f920cc0fa06c253942c2ef14",
+          "scale": 0.3978779840848806,
+          "placement": [
+            15,
+            21
+          ]
+        },
+        {
+          "cellIndex": 2,
+          "sourceFile": "art/source/hero5/assassin/attack.raw.png",
+          "sourceFileSha256": "31001b816471630e1fbe627dd58a4cc12dc1ac915881e8c241bef336371f3f9f",
+          "sourcePrompt": "art/source/hero5/assassin/attack.prompt.txt",
+          "sourceTile": [
+            1024,
+            0,
+            1536,
+            512
+          ],
+          "sourceAlphaBounds": [
+            22,
+            81,
+            467,
+            440
+          ],
+          "rawPose": "art/source/hero5/assassin/attack.pose-02.png",
+          "rawPoseSha256": "f8c05b078732ada92b3c3637f17027d944c0fb18874f6ae4a14ddaa5408194bb",
+          "scale": 0.3978779840848806,
+          "placement": [
+            8,
+            26
+          ]
+        },
+        {
+          "cellIndex": 3,
+          "sourceFile": "art/source/hero5/assassin/attack.raw.png",
+          "sourceFileSha256": "31001b816471630e1fbe627dd58a4cc12dc1ac915881e8c241bef336371f3f9f",
+          "sourcePrompt": "art/source/hero5/assassin/attack.prompt.txt",
+          "sourceTile": [
+            0,
+            512,
+            512,
+            1024
+          ],
+          "sourceAlphaBounds": [
+            57,
+            73,
+            501,
+            442
+          ],
+          "rawPose": "art/source/hero5/assassin/attack.pose-03.png",
+          "rawPoseSha256": "a7746ffcbdac681411e56142196de690b8cfe28d2373e90468d4183f10bca877",
+          "scale": 0.3978779840848806,
+          "placement": [
+            8,
+            22
+          ]
+        },
+        {
+          "cellIndex": 4,
+          "sourceFile": "art/source/hero5/assassin/attack.raw.png",
+          "sourceFileSha256": "31001b816471630e1fbe627dd58a4cc12dc1ac915881e8c241bef336371f3f9f",
+          "sourcePrompt": "art/source/hero5/assassin/attack.prompt.txt",
+          "sourceTile": [
+            512,
+            512,
+            1024,
+            1024
+          ],
+          "sourceAlphaBounds": [
+            46,
+            64,
+            443,
+            442
+          ],
+          "rawPose": "art/source/hero5/assassin/attack.pose-04.png",
+          "rawPoseSha256": "d6d09dca49224e03fa3a985225f668bf06b5228817538cc6c4d5d2fbd91e61d5",
+          "scale": 0.3978779840848806,
+          "placement": [
+            17,
+            19
+          ]
+        },
+        {
+          "cellIndex": 5,
+          "sourceFile": "art/source/hero5/assassin/attack.raw.png",
+          "sourceFileSha256": "31001b816471630e1fbe627dd58a4cc12dc1ac915881e8c241bef336371f3f9f",
+          "sourcePrompt": "art/source/hero5/assassin/attack.prompt.txt",
+          "sourceTile": [
+            1024,
+            512,
+            1536,
+            1024
+          ],
+          "sourceAlphaBounds": [
+            56,
+            65,
+            413,
+            442
+          ],
+          "rawPose": "art/source/hero5/assassin/attack.pose-05.png",
+          "rawPoseSha256": "4492c471c2f679c5f0328190b7d593065a726616d97bc6b36ca5d1af71213ee6",
+          "scale": 0.3978779840848806,
+          "placement": [
+            25,
+            19
+          ]
+        }
+      ]
+    },
+    "cast": {
+      "raw": "art/source/hero5/assassin/cast.raw.png",
+      "sha256": "ef7297ea4eac14009a13aab270fa4313f36e5ecaa2fd04e91ef53ca4cd598d4f",
+      "prompt": "art/source/hero5/assassin/cast.prompt.txt",
+      "promptSha256": "b542588c3b2716d41746776639cf95bb8ee2decec54424c95a2d0a379a54e9f9",
+      "frames": [
+        {
+          "cellIndex": 0,
+          "sourceFile": "art/source/hero5/assassin/cast.raw.png",
+          "sourceFileSha256": "ef7297ea4eac14009a13aab270fa4313f36e5ecaa2fd04e91ef53ca4cd598d4f",
+          "sourcePrompt": "art/source/hero5/assassin/cast.prompt.txt",
+          "sourceTile": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "sourceAlphaBounds": [
+            79,
+            112,
+            419,
+            463
+          ],
+          "rawPose": "art/source/hero5/assassin/cast.pose-00.png",
+          "rawPoseSha256": "a82820d00ffca0766aa2ff94dd87ea4fc07dfa8bfb2676664c24001cb9b75870",
+          "scale": 0.36764705882352944,
+          "placement": [
+            34,
+            40
+          ]
+        },
+        {
+          "cellIndex": 1,
+          "sourceFile": "art/source/hero5/assassin/cast.raw.png",
+          "sourceFileSha256": "ef7297ea4eac14009a13aab270fa4313f36e5ecaa2fd04e91ef53ca4cd598d4f",
+          "sourcePrompt": "art/source/hero5/assassin/cast.prompt.txt",
+          "sourceTile": [
+            512,
+            0,
+            1024,
+            512
+          ],
+          "sourceAlphaBounds": [
+            79,
+            55,
+            386,
+            463
+          ],
+          "rawPose": "art/source/hero5/assassin/cast.pose-01.png",
+          "rawPoseSha256": "715788a4f9675973dfc8e601b0f7a3b6843b34576ce21c379d40da945b550366",
+          "scale": 0.36764705882352944,
+          "placement": [
+            40,
+            19
+          ]
+        },
+        {
+          "cellIndex": 2,
+          "sourceFile": "art/source/hero5/assassin/cast.raw.png",
+          "sourceFileSha256": "ef7297ea4eac14009a13aab270fa4313f36e5ecaa2fd04e91ef53ca4cd598d4f",
+          "sourcePrompt": "art/source/hero5/assassin/cast.prompt.txt",
+          "sourceTile": [
+            1024,
+            0,
+            1536,
+            512
+          ],
+          "sourceAlphaBounds": [
+            53,
+            55,
+            465,
+            463
+          ],
+          "rawPose": "art/source/hero5/assassin/cast.pose-02.png",
+          "rawPoseSha256": "54cffccb85beb7dc2d7e0afdcbca43067587f4ba79ea22449755954e3177330d",
+          "scale": 0.36764705882352944,
+          "placement": [
+            21,
+            19
+          ]
+        },
+        {
+          "cellIndex": 3,
+          "sourceFile": "art/source/hero5/assassin/cast.raw.png",
+          "sourceFileSha256": "ef7297ea4eac14009a13aab270fa4313f36e5ecaa2fd04e91ef53ca4cd598d4f",
+          "sourcePrompt": "art/source/hero5/assassin/cast.prompt.txt",
+          "sourceTile": [
+            0,
+            512,
+            548,
+            1024
+          ],
+          "sourceAlphaBounds": [
+            64,
+            72,
+            528,
+            457
+          ],
+          "rawPose": "art/source/hero5/assassin/cast.pose-03.png",
+          "rawPoseSha256": "3d63a3d8d5e7e62d9182db42047a10d85dc8065b6441a643faaf678145ca1a4b",
+          "scale": 0.36764705882352944,
+          "placement": [
+            11,
+            27
+          ]
+        },
+        {
+          "cellIndex": 4,
+          "sourceFile": "art/source/hero5/assassin/cast.raw.png",
+          "sourceFileSha256": "ef7297ea4eac14009a13aab270fa4313f36e5ecaa2fd04e91ef53ca4cd598d4f",
+          "sourcePrompt": "art/source/hero5/assassin/cast.prompt.txt",
+          "sourceTile": [
+            548,
+            512,
+            1024,
+            1024
+          ],
+          "sourceAlphaBounds": [
+            50,
+            97,
+            380,
+            453
+          ],
+          "rawPose": "art/source/hero5/assassin/cast.pose-04.png",
+          "rawPoseSha256": "ede43c6cfc78009fba25ec35c935e8e2a4bc443eb13523684b22f0b876a857c3",
+          "scale": 0.36764705882352944,
+          "placement": [
+            36,
+            38
+          ]
+        },
+        {
+          "cellIndex": 5,
+          "sourceFile": "art/source/hero5/assassin/cast.raw.png",
+          "sourceFileSha256": "ef7297ea4eac14009a13aab270fa4313f36e5ecaa2fd04e91ef53ca4cd598d4f",
+          "sourcePrompt": "art/source/hero5/assassin/cast.prompt.txt",
+          "sourceTile": [
+            1024,
+            512,
+            1536,
+            1024
+          ],
+          "sourceAlphaBounds": [
+            75,
+            49,
+            423,
+            457
+          ],
+          "rawPose": "art/source/hero5/assassin/cast.pose-05.png",
+          "rawPoseSha256": "606235326fd06b2462abf99dc047eab3a9efbfa7eb7dfa91028abc29612c6816",
+          "scale": 0.36764705882352944,
+          "placement": [
+            32,
+            19
+          ]
+        }
+      ]
+    },
+    "hurt": {
+      "raw": "art/source/hero5/assassin/hurt.raw.png",
+      "sha256": "c357b418ff06b35cad9e6a3b4f36d35886dc8bb5425e4dd36d3df5328686b466",
+      "prompt": "art/source/hero5/assassin/hurt.prompt.txt",
+      "promptSha256": "9573c990a03c51f9352b55741e6ef4d6c0cd9254c6247fbc977438c2f865fd97",
+      "frames": [
+        {
+          "cellIndex": 0,
+          "sourceFile": "art/source/hero5/assassin/hurt.raw.png",
+          "sourceFileSha256": "c357b418ff06b35cad9e6a3b4f36d35886dc8bb5425e4dd36d3df5328686b466",
+          "sourcePrompt": "art/source/hero5/assassin/hurt.prompt.txt",
+          "sourceTile": [
+            0,
+            0,
+            887,
+            887
+          ],
+          "sourceAlphaBounds": [
+            167,
+            161,
+            654,
+            749
+          ],
+          "rawPose": "art/source/hero5/assassin/hurt.pose-00.png",
+          "rawPoseSha256": "e22a2d15f9232badf92bac1801c6f8b386310c4195042f5d2b720ec5d4f8f1fb",
+          "scale": 0.25510204081632654,
+          "placement": [
+            34,
+            19
+          ]
+        },
+        {
+          "cellIndex": 1,
+          "sourceFile": "art/source/hero5/assassin/hurt.raw.png",
+          "sourceFileSha256": "c357b418ff06b35cad9e6a3b4f36d35886dc8bb5425e4dd36d3df5328686b466",
+          "sourcePrompt": "art/source/hero5/assassin/hurt.prompt.txt",
+          "sourceTile": [
+            887,
+            0,
+            1774,
+            887
+          ],
+          "sourceAlphaBounds": [
+            153,
+            217,
+            736,
+            742
+          ],
+          "rawPose": "art/source/hero5/assassin/hurt.pose-01.png",
+          "rawPoseSha256": "b552af5d43dd720a8ad179920edf34a220f88eae02ec203dfc5ac71872840612",
+          "scale": 0.25510204081632654,
+          "placement": [
+            22,
+            35
+          ]
+        }
+      ]
+    },
+    "death": {
+      "raw": "art/source/hero5/assassin/death.raw.png",
+      "sha256": "9fb394e493f48d208caae3b8b3bd1fefc3b9e86d3de789c21e1c60d86905dd0a",
+      "prompt": "art/source/hero5/assassin/death.prompt.txt",
+      "promptSha256": "96d171c4ad57ab5022f34c693ef92afdbc02fb7164497885d4b5cc0f678bb304",
+      "frames": [
+        {
+          "cellIndex": 0,
+          "sourceFile": "art/source/hero5/assassin/death.raw.png",
+          "sourceFileSha256": "9fb394e493f48d208caae3b8b3bd1fefc3b9e86d3de789c21e1c60d86905dd0a",
+          "sourcePrompt": "art/source/hero5/assassin/death.prompt.txt",
+          "sourceTile": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "sourceAlphaBounds": [
+            85,
+            83,
+            452,
+            448
+          ],
+          "rawPose": "art/source/hero5/assassin/death.pose-00.png",
+          "rawPoseSha256": "7e08bbf3def153a45e3b58b3713fc8716237c27a5914ee8ad23c83e450958714",
+          "scale": 0.410958904109589,
+          "placement": [
+            21,
+            19
+          ]
+        },
+        {
+          "cellIndex": 1,
+          "sourceFile": "art/source/hero5/assassin/death.raw.png",
+          "sourceFileSha256": "9fb394e493f48d208caae3b8b3bd1fefc3b9e86d3de789c21e1c60d86905dd0a",
+          "sourcePrompt": "art/source/hero5/assassin/death.prompt.txt",
+          "sourceTile": [
+            512,
+            0,
+            1024,
+            512
+          ],
+          "sourceAlphaBounds": [
+            92,
+            132,
+            425,
+            448
+          ],
+          "rawPose": "art/source/hero5/assassin/death.pose-01.png",
+          "rawPoseSha256": "9acc8b8162194d3017b18289bd50ac96d32ce0763c4c3ba43ddcf1e8c6bb56dd",
+          "scale": 0.410958904109589,
+          "placement": [
+            28,
+            39
+          ]
+        },
+        {
+          "cellIndex": 2,
+          "sourceFile": "art/source/hero5/assassin/death.raw.png",
+          "sourceFileSha256": "9fb394e493f48d208caae3b8b3bd1fefc3b9e86d3de789c21e1c60d86905dd0a",
+          "sourcePrompt": "art/source/hero5/assassin/death.prompt.txt",
+          "sourceTile": [
+            1024,
+            0,
+            1536,
+            512
+          ],
+          "sourceAlphaBounds": [
+            70,
+            160,
+            395,
+            448
+          ],
+          "rawPose": "art/source/hero5/assassin/death.pose-02.png",
+          "rawPoseSha256": "96118ba1923926d007a8010e43bc69a899af9f078ca98dc215ef8ef4d08ee22f",
+          "scale": 0.410958904109589,
+          "placement": [
+            29,
+            51
+          ]
+        },
+        {
+          "cellIndex": 3,
+          "sourceFile": "art/source/hero5/assassin/death.raw.png",
+          "sourceFileSha256": "9fb394e493f48d208caae3b8b3bd1fefc3b9e86d3de789c21e1c60d86905dd0a",
+          "sourcePrompt": "art/source/hero5/assassin/death.prompt.txt",
+          "sourceTile": [
+            0,
+            512,
+            512,
+            1024
+          ],
+          "sourceAlphaBounds": [
+            86,
+            152,
+            455,
+            419
+          ],
+          "rawPose": "art/source/hero5/assassin/death.pose-03.png",
+          "rawPoseSha256": "6325b145d716d40109ae8c638b0540789560e0369bbaaf3ed75222f3d5668254",
+          "scale": 0.410958904109589,
+          "placement": [
+            20,
+            59
+          ]
+        },
+        {
+          "cellIndex": 4,
+          "sourceFile": "art/source/hero5/assassin/death.raw.png",
+          "sourceFileSha256": "9fb394e493f48d208caae3b8b3bd1fefc3b9e86d3de789c21e1c60d86905dd0a",
+          "sourcePrompt": "art/source/hero5/assassin/death.prompt.txt",
+          "sourceTile": [
+            512,
+            512,
+            1024,
+            1024
+          ],
+          "sourceAlphaBounds": [
+            63,
+            198,
+            427,
+            405
+          ],
+          "rawPose": "art/source/hero5/assassin/death.pose-04.png",
+          "rawPoseSha256": "bb16a1b3b73054442003ba4b46bdcdd567c6e46a5bef16c799ced895973c52c3",
+          "scale": 0.410958904109589,
+          "placement": [
+            21,
+            84
+          ]
+        },
+        {
+          "cellIndex": 5,
+          "sourceFile": "art/source/hero5/assassin/death.raw.png",
+          "sourceFileSha256": "9fb394e493f48d208caae3b8b3bd1fefc3b9e86d3de789c21e1c60d86905dd0a",
+          "sourcePrompt": "art/source/hero5/assassin/death.prompt.txt",
+          "sourceTile": [
+            1024,
+            512,
+            1536,
+            1024
+          ],
+          "sourceAlphaBounds": [
+            61,
+            199,
+            426,
+            405
+          ],
+          "rawPose": "art/source/hero5/assassin/death.pose-05.png",
+          "rawPoseSha256": "8160bcd5920a33d6f37ac7fe3599280446995198c19554dda3b665bf44903c7f",
+          "scale": 0.410958904109589,
+          "placement": [
+            21,
+            84
+          ]
+        }
+      ]
+    },
+    "showcase": {
+      "raw": "art/source/hero5/assassin/showcase.raw.png",
+      "sha256": "c16f6661ae6fade84badfc135659c3094e15e40d89dda9d42ae364577e268834",
+      "prompt": "art/source/hero5/assassin/showcase.prompt.txt",
+      "promptSha256": "3c8406faafd8ce3b6cbf1c676131482fc9b52b416dc85071d1589ecb1e069ee5",
+      "frames": [
+        {
+          "cellIndex": 0,
+          "sourceFile": "art/source/hero5/assassin/showcase.raw.png",
+          "sourceFileSha256": "c16f6661ae6fade84badfc135659c3094e15e40d89dda9d42ae364577e268834",
+          "sourcePrompt": "art/source/hero5/assassin/showcase.prompt.txt",
+          "sourceTile": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "sourceAlphaBounds": [
+            180,
+            107,
+            1053,
+            1137
+          ],
+          "rawPose": "art/source/hero5/assassin/showcase.pose-00.png",
+          "rawPoseSha256": "631fe14eb313adcbc1e0470c3860971b86e61cc9d46232b0848fa8741f6f71bd",
+          "scale": 0.170873786407767,
+          "placement": [
+            22,
+            10
+          ]
         }
       ]
     }
@@ -103,13 +909,16 @@
   "states": {
     "idle": {
       "file": "art/incoming/hero_assassin_default_idle_4f.png",
-      "sha256": "875818ef80a2d0d6a36821f6c04ea08cb475d10a49a87687e56e6a33f1c0b573",
+      "sha256": "8e71f6cf04c577a4156edd7142a752b817d8e3508a49528ea5a68b70394a36c0",
       "dimensions": [
         768,
         192
       ],
+      "integerUpscale": 1,
       "loop": true,
       "completion": "loop",
+      "releaseFrames": [],
+      "contactFrames": [],
       "frames": [
         {
           "cellIndex": 0,
@@ -119,36 +928,58 @@
             168
           ],
           "bodyBounds": [
-            31,
+            32,
             19,
-            161,
+            162,
             169
           ],
           "headBoxIncludingBrim": [
-            42,
+            60,
             19,
-            128,
+            136,
             78
           ],
+          "headBoxIncludesHat": true,
+          "brim": 50,
           "grip": [
-            141,
-            110
+            65,
+            111
           ],
           "fist": [
-            94,
-            111
+            61,
+            107,
+            70,
+            116
           ],
           "offhand": [
-            94,
-            111
+            138,
+            110
+          ],
+          "secondaryGrip": [
+            138,
+            110
+          ],
+          "secondaryFist": [
+            134,
+            106,
+            143,
+            115
           ],
           "weaponTip": [
-            142,
-            53
+            48,
+            150
           ],
+          "secondaryWeaponTip": [
+            160,
+            145
+          ],
+          "weaponAngleDegrees": 203.55,
+          "secondaryWeaponAngleDegrees": 147.85,
           "emitter": null,
-          "weaponAngleDegrees": -90,
-          "pointsReview": "visually located on delivered 192px pixels; weaponTip is upper bow limb, not an emitter"
+          "emitterRole": null,
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
         },
         {
           "cellIndex": 1,
@@ -164,30 +995,52 @@
             169
           ],
           "headBoxIncludingBrim": [
-            42,
+            60,
             19,
-            125,
-            77
+            136,
+            78
           ],
+          "headBoxIncludesHat": true,
+          "brim": 50,
           "grip": [
-            142,
-            109
+            66,
+            110
           ],
           "fist": [
-            96,
-            110
+            62,
+            106,
+            71,
+            115
           ],
           "offhand": [
-            96,
-            110
+            138,
+            108
+          ],
+          "secondaryGrip": [
+            138,
+            108
+          ],
+          "secondaryFist": [
+            134,
+            104,
+            143,
+            113
           ],
           "weaponTip": [
-            143,
-            52
+            49,
+            147
           ],
+          "secondaryWeaponTip": [
+            157,
+            142
+          ],
+          "weaponAngleDegrees": 204.68,
+          "secondaryWeaponAngleDegrees": 150.8,
           "emitter": null,
-          "weaponAngleDegrees": -90,
-          "pointsReview": "visually located on delivered 192px pixels; weaponTip is upper bow limb, not an emitter"
+          "emitterRole": null,
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
         },
         {
           "cellIndex": 2,
@@ -203,30 +1056,52 @@
             169
           ],
           "headBoxIncludingBrim": [
-            43,
+            59,
             19,
-            123,
-            75
+            136,
+            78
           ],
+          "headBoxIncludesHat": true,
+          "brim": 50,
           "grip": [
+            65,
+            110
+          ],
+          "fist": [
+            61,
+            106,
+            70,
+            115
+          ],
+          "offhand": [
             139,
             108
           ],
-          "fist": [
-            97,
+          "secondaryGrip": [
+            139,
             108
           ],
-          "offhand": [
-            97,
-            108
+          "secondaryFist": [
+            135,
+            104,
+            144,
+            113
           ],
           "weaponTip": [
-            143,
-            54
+            52,
+            146
           ],
+          "secondaryWeaponTip": [
+            161,
+            138
+          ],
+          "weaponAngleDegrees": 199.86,
+          "secondaryWeaponAngleDegrees": 143.75,
           "emitter": null,
-          "weaponAngleDegrees": -90,
-          "pointsReview": "visually located on delivered 192px pixels; weaponTip is upper bow limb, not an emitter"
+          "emitterRole": null,
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 1.0,
+          "activeBlade": null
         },
         {
           "cellIndex": 3,
@@ -242,33 +1117,2008 @@
             169
           ],
           "headBoxIncludingBrim": [
-            39,
+            60,
             19,
-            127,
+            136,
             78
           ],
+          "headBoxIncludesHat": true,
+          "brim": 50,
           "grip": [
-            142,
-            110
+            65,
+            111
           ],
           "fist": [
-            97,
-            112
+            61,
+            107,
+            70,
+            116
           ],
           "offhand": [
-            97,
-            112
+            138,
+            110
+          ],
+          "secondaryGrip": [
+            138,
+            110
+          ],
+          "secondaryFist": [
+            134,
+            106,
+            143,
+            115
           ],
           "weaponTip": [
-            146,
-            51
+            47,
+            149
           ],
+          "secondaryWeaponTip": [
+            160,
+            144
+          ],
+          "weaponAngleDegrees": 205.35,
+          "secondaryWeaponAngleDegrees": 147.09,
           "emitter": null,
-          "weaponAngleDegrees": -90,
-          "pointsReview": "visually located on delivered 192px pixels; weaponTip is upper bow limb, not an emitter"
+          "emitterRole": null,
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
         }
       ],
       "uniqueFrames": 4
+    },
+    "run": {
+      "file": "art/incoming/hero_assassin_default_run_8f.png",
+      "sha256": "af3b57e3c5e5f823e7aa84f1a53dca93e6202537c11f830b52d0b73914e1646a",
+      "dimensions": [
+        1536,
+        192
+      ],
+      "integerUpscale": 1,
+      "loop": true,
+      "completion": "loop",
+      "releaseFrames": [],
+      "contactFrames": [],
+      "frames": [
+        {
+          "cellIndex": 0,
+          "durationMs": 83,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            35,
+            19,
+            158,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            72,
+            19,
+            148,
+            80
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 50,
+          "grip": [
+            70,
+            107
+          ],
+          "fist": [
+            66,
+            103,
+            75,
+            112
+          ],
+          "offhand": [
+            136,
+            107
+          ],
+          "secondaryGrip": [
+            136,
+            107
+          ],
+          "secondaryFist": [
+            132,
+            103,
+            141,
+            112
+          ],
+          "weaponTip": [
+            51,
+            132
+          ],
+          "secondaryWeaponTip": [
+            154,
+            127
+          ],
+          "weaponAngleDegrees": 217.23,
+          "secondaryWeaponAngleDegrees": 138.01,
+          "emitter": null,
+          "emitterRole": null,
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
+        },
+        {
+          "cellIndex": 1,
+          "durationMs": 83,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            35,
+            20,
+            158,
+            167
+          ],
+          "headBoxIncludingBrim": [
+            72,
+            20,
+            148,
+            81
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 51,
+          "grip": [
+            70,
+            108
+          ],
+          "fist": [
+            66,
+            104,
+            75,
+            113
+          ],
+          "offhand": [
+            136,
+            109
+          ],
+          "secondaryGrip": [
+            136,
+            109
+          ],
+          "secondaryFist": [
+            132,
+            105,
+            141,
+            114
+          ],
+          "weaponTip": [
+            54,
+            128
+          ],
+          "secondaryWeaponTip": [
+            156,
+            121
+          ],
+          "weaponAngleDegrees": 218.66,
+          "secondaryWeaponAngleDegrees": 120.96,
+          "emitter": null,
+          "emitterRole": null,
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
+        },
+        {
+          "cellIndex": 2,
+          "durationMs": 83,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            37,
+            19,
+            156,
+            168
+          ],
+          "headBoxIncludingBrim": [
+            74,
+            19,
+            148,
+            80
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 50,
+          "grip": [
+            71,
+            105
+          ],
+          "fist": [
+            67,
+            101,
+            76,
+            110
+          ],
+          "offhand": [
+            139,
+            101
+          ],
+          "secondaryGrip": [
+            139,
+            101
+          ],
+          "secondaryFist": [
+            135,
+            97,
+            144,
+            106
+          ],
+          "weaponTip": [
+            58,
+            130
+          ],
+          "secondaryWeaponTip": [
+            155,
+            119
+          ],
+          "weaponAngleDegrees": 207.47,
+          "secondaryWeaponAngleDegrees": 138.37,
+          "emitter": null,
+          "emitterRole": null,
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 1.0,
+          "activeBlade": null
+        },
+        {
+          "cellIndex": 3,
+          "durationMs": 83,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            31,
+            18,
+            160,
+            151
+          ],
+          "headBoxIncludingBrim": [
+            72,
+            18,
+            148,
+            79
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 49,
+          "grip": [
+            70,
+            102
+          ],
+          "fist": [
+            66,
+            98,
+            75,
+            107
+          ],
+          "offhand": [
+            140,
+            97
+          ],
+          "secondaryGrip": [
+            140,
+            97
+          ],
+          "secondaryFist": [
+            136,
+            93,
+            145,
+            102
+          ],
+          "weaponTip": [
+            49,
+            124
+          ],
+          "secondaryWeaponTip": [
+            158,
+            114
+          ],
+          "weaponAngleDegrees": 223.67,
+          "secondaryWeaponAngleDegrees": 133.36,
+          "emitter": null,
+          "emitterRole": null,
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
+        },
+        {
+          "cellIndex": 4,
+          "durationMs": 83,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            36,
+            19,
+            157,
+            171
+          ],
+          "headBoxIncludingBrim": [
+            75,
+            19,
+            148,
+            79
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 49,
+          "grip": [
+            66,
+            105
+          ],
+          "fist": [
+            62,
+            101,
+            71,
+            110
+          ],
+          "offhand": [
+            135,
+            107
+          ],
+          "secondaryGrip": [
+            135,
+            107
+          ],
+          "secondaryFist": [
+            131,
+            103,
+            140,
+            112
+          ],
+          "weaponTip": [
+            53,
+            128
+          ],
+          "secondaryWeaponTip": [
+            155,
+            125
+          ],
+          "weaponAngleDegrees": 209.48,
+          "secondaryWeaponAngleDegrees": 131.99,
+          "emitter": null,
+          "emitterRole": null,
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 2.0,
+          "activeBlade": null
+        },
+        {
+          "cellIndex": 5,
+          "durationMs": 83,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            36,
+            20,
+            156,
+            170
+          ],
+          "headBoxIncludingBrim": [
+            75,
+            20,
+            148,
+            80
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 50,
+          "grip": [
+            70,
+            105
+          ],
+          "fist": [
+            66,
+            101,
+            75,
+            110
+          ],
+          "offhand": [
+            134,
+            106
+          ],
+          "secondaryGrip": [
+            134,
+            106
+          ],
+          "secondaryFist": [
+            130,
+            102,
+            139,
+            111
+          ],
+          "weaponTip": [
+            60,
+            124
+          ],
+          "secondaryWeaponTip": [
+            154,
+            123
+          ],
+          "weaponAngleDegrees": 207.76,
+          "secondaryWeaponAngleDegrees": 130.36,
+          "emitter": null,
+          "emitterRole": null,
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
+        },
+        {
+          "cellIndex": 6,
+          "durationMs": 83,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            34,
+            19,
+            158,
+            168
+          ],
+          "headBoxIncludingBrim": [
+            73,
+            19,
+            150,
+            80
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 49,
+          "grip": [
+            71,
+            99
+          ],
+          "fist": [
+            67,
+            95,
+            76,
+            104
+          ],
+          "offhand": [
+            137,
+            96
+          ],
+          "secondaryGrip": [
+            137,
+            96
+          ],
+          "secondaryFist": [
+            133,
+            92,
+            142,
+            101
+          ],
+          "weaponTip": [
+            53,
+            119
+          ],
+          "secondaryWeaponTip": [
+            157,
+            116
+          ],
+          "weaponAngleDegrees": 221.99,
+          "secondaryWeaponAngleDegrees": 135.0,
+          "emitter": null,
+          "emitterRole": null,
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
+        },
+        {
+          "cellIndex": 7,
+          "durationMs": 83,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            33,
+            18,
+            160,
+            152
+          ],
+          "headBoxIncludingBrim": [
+            72,
+            18,
+            149,
+            79
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 48,
+          "grip": [
+            70,
+            97
+          ],
+          "fist": [
+            66,
+            93,
+            75,
+            102
+          ],
+          "offhand": [
+            140,
+            94
+          ],
+          "secondaryGrip": [
+            140,
+            94
+          ],
+          "secondaryFist": [
+            136,
+            90,
+            145,
+            99
+          ],
+          "weaponTip": [
+            53,
+            116
+          ],
+          "secondaryWeaponTip": [
+            159,
+            110
+          ],
+          "weaponAngleDegrees": 221.82,
+          "secondaryWeaponAngleDegrees": 130.1,
+          "emitter": null,
+          "emitterRole": null,
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
+        }
+      ],
+      "uniqueFrames": 8
+    },
+    "attack": {
+      "file": "art/incoming/hero_assassin_default_attack_6f.png",
+      "sha256": "2eac7dcd1b03905d9592ff0b68e47236f1181b5e2bf9e83a9159730cd8ab15c4",
+      "dimensions": [
+        1152,
+        192
+      ],
+      "integerUpscale": 1,
+      "loop": false,
+      "completion": "once-return-idle",
+      "releaseFrames": [
+        2,
+        3
+      ],
+      "contactFrames": [
+        2,
+        3
+      ],
+      "frames": [
+        {
+          "cellIndex": 0,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            22,
+            46,
+            169,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            68,
+            46,
+            145,
+            108
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 79,
+          "grip": [
+            55,
+            137
+          ],
+          "fist": [
+            51,
+            133,
+            60,
+            142
+          ],
+          "offhand": [
+            142,
+            132
+          ],
+          "secondaryGrip": [
+            142,
+            132
+          ],
+          "secondaryFist": [
+            138,
+            128,
+            147,
+            137
+          ],
+          "weaponTip": [
+            38,
+            163
+          ],
+          "secondaryWeaponTip": [
+            167,
+            162
+          ],
+          "weaponAngleDegrees": 213.18,
+          "secondaryWeaponAngleDegrees": 140.19,
+          "emitter": [
+            38,
+            163
+          ],
+          "emitterRole": "primary blade tip",
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
+        },
+        {
+          "cellIndex": 1,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            16,
+            21,
+            175,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            64,
+            21,
+            140,
+            84
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 51,
+          "grip": [
+            51,
+            62
+          ],
+          "fist": [
+            47,
+            58,
+            56,
+            67
+          ],
+          "offhand": [
+            144,
+            102
+          ],
+          "secondaryGrip": [
+            144,
+            102
+          ],
+          "secondaryFist": [
+            140,
+            98,
+            149,
+            107
+          ],
+          "weaponTip": [
+            18,
+            82
+          ],
+          "secondaryWeaponTip": [
+            174,
+            128
+          ],
+          "weaponAngleDegrees": 238.78,
+          "secondaryWeaponAngleDegrees": 130.91,
+          "emitter": [
+            18,
+            82
+          ],
+          "emitterRole": "primary blade tip",
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
+        },
+        {
+          "cellIndex": 2,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            9,
+            26,
+            184,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            60,
+            26,
+            139,
+            89
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 56,
+          "grip": [
+            140,
+            88
+          ],
+          "fist": [
+            136,
+            84,
+            145,
+            93
+          ],
+          "offhand": [
+            114,
+            115
+          ],
+          "secondaryGrip": [
+            114,
+            115
+          ],
+          "secondaryFist": [
+            110,
+            111,
+            119,
+            120
+          ],
+          "weaponTip": [
+            183,
+            89
+          ],
+          "secondaryWeaponTip": [
+            129,
+            99
+          ],
+          "weaponAngleDegrees": 91.33,
+          "secondaryWeaponAngleDegrees": 43.15,
+          "emitter": [
+            183,
+            89
+          ],
+          "emitterRole": "release from active primary blade tip",
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": "primary"
+        },
+        {
+          "cellIndex": 3,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            8,
+            22,
+            185,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            61,
+            22,
+            140,
+            86
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 52,
+          "grip": [
+            68,
+            102
+          ],
+          "fist": [
+            64,
+            98,
+            73,
+            107
+          ],
+          "offhand": [
+            145,
+            84
+          ],
+          "secondaryGrip": [
+            145,
+            84
+          ],
+          "secondaryFist": [
+            141,
+            80,
+            150,
+            89
+          ],
+          "weaponTip": [
+            94,
+            128
+          ],
+          "secondaryWeaponTip": [
+            183,
+            86
+          ],
+          "weaponAngleDegrees": 135.0,
+          "secondaryWeaponAngleDegrees": 93.01,
+          "emitter": [
+            183,
+            86
+          ],
+          "emitterRole": "release from active secondary rightward thrust blade",
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": "secondary"
+        },
+        {
+          "cellIndex": 4,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            17,
+            19,
+            175,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            67,
+            19,
+            143,
+            84
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 49,
+          "grip": [
+            64,
+            99
+          ],
+          "fist": [
+            60,
+            95,
+            69,
+            104
+          ],
+          "offhand": [
+            146,
+            85
+          ],
+          "secondaryGrip": [
+            146,
+            85
+          ],
+          "secondaryFist": [
+            142,
+            81,
+            151,
+            90
+          ],
+          "weaponTip": [
+            88,
+            121
+          ],
+          "secondaryWeaponTip": [
+            174,
+            116
+          ],
+          "weaponAngleDegrees": 132.51,
+          "secondaryWeaponAngleDegrees": 137.91,
+          "emitter": [
+            88,
+            121
+          ],
+          "emitterRole": "primary blade tip",
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
+        },
+        {
+          "cellIndex": 5,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            25,
+            19,
+            167,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            76,
+            19,
+            149,
+            85
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 50,
+          "grip": [
+            73,
+            111
+          ],
+          "fist": [
+            69,
+            107,
+            78,
+            116
+          ],
+          "offhand": [
+            138,
+            111
+          ],
+          "secondaryGrip": [
+            138,
+            111
+          ],
+          "secondaryFist": [
+            134,
+            107,
+            143,
+            116
+          ],
+          "weaponTip": [
+            50,
+            145
+          ],
+          "secondaryWeaponTip": [
+            166,
+            142
+          ],
+          "weaponAngleDegrees": 214.08,
+          "secondaryWeaponAngleDegrees": 137.91,
+          "emitter": [
+            50,
+            145
+          ],
+          "emitterRole": "primary blade tip",
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
+        }
+      ],
+      "uniqueFrames": 6
+    },
+    "cast": {
+      "file": "art/incoming/hero_assassin_default_cast_6f.png",
+      "sha256": "98e5ccbdd5cf509acb228d902c4d2956286c73280829b6d9dffd5345457e6489",
+      "dimensions": [
+        1152,
+        192
+      ],
+      "integerUpscale": 1,
+      "loop": false,
+      "completion": "once-return-idle",
+      "releaseFrames": [
+        3
+      ],
+      "contactFrames": [],
+      "frames": [
+        {
+          "cellIndex": 0,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            34,
+            40,
+            159,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            85,
+            40,
+            159,
+            106
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 72,
+          "grip": [
+            109,
+            121
+          ],
+          "fist": [
+            105,
+            117,
+            114,
+            126
+          ],
+          "offhand": [
+            140,
+            128
+          ],
+          "secondaryGrip": [
+            140,
+            128
+          ],
+          "secondaryFist": [
+            136,
+            124,
+            145,
+            133
+          ],
+          "weaponTip": [
+            148,
+            106
+          ],
+          "secondaryWeaponTip": [
+            107,
+            141
+          ],
+          "weaponAngleDegrees": 68.96,
+          "secondaryWeaponAngleDegrees": 248.5,
+          "emitter": [
+            148,
+            106
+          ],
+          "emitterRole": "primary blade tip",
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
+        },
+        {
+          "cellIndex": 1,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            40,
+            19,
+            153,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            71,
+            19,
+            143,
+            80
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 49,
+          "grip": [
+            102,
+            101
+          ],
+          "fist": [
+            98,
+            97,
+            107,
+            106
+          ],
+          "offhand": [
+            130,
+            101
+          ],
+          "secondaryGrip": [
+            130,
+            101
+          ],
+          "secondaryFist": [
+            126,
+            97,
+            135,
+            106
+          ],
+          "weaponTip": [
+            137,
+            73
+          ],
+          "secondaryWeaponTip": [
+            99,
+            72
+          ],
+          "weaponAngleDegrees": 51.34,
+          "secondaryWeaponAngleDegrees": 313.09,
+          "emitter": [
+            137,
+            73
+          ],
+          "emitterRole": "primary blade tip",
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
+        },
+        {
+          "cellIndex": 2,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            21,
+            19,
+            171,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            57,
+            19,
+            130,
+            80
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 49,
+          "grip": [
+            52,
+            106
+          ],
+          "fist": [
+            48,
+            102,
+            57,
+            111
+          ],
+          "offhand": [
+            142,
+            105
+          ],
+          "secondaryGrip": [
+            142,
+            105
+          ],
+          "secondaryFist": [
+            138,
+            101,
+            147,
+            110
+          ],
+          "weaponTip": [
+            21,
+            132
+          ],
+          "secondaryWeaponTip": [
+            170,
+            127
+          ],
+          "weaponAngleDegrees": 230.01,
+          "secondaryWeaponAngleDegrees": 128.16,
+          "emitter": null,
+          "emitterRole": "charge only - no projectile release",
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null,
+          "chargePoints": [
+            [
+              21,
+              132
+            ],
+            [
+              170,
+              127
+            ]
+          ]
+        },
+        {
+          "cellIndex": 3,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            11,
+            27,
+            181,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            59,
+            27,
+            133,
+            88
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 56,
+          "grip": [
+            41,
+            109
+          ],
+          "fist": [
+            37,
+            105,
+            46,
+            114
+          ],
+          "offhand": [
+            139,
+            85
+          ],
+          "secondaryGrip": [
+            139,
+            85
+          ],
+          "secondaryFist": [
+            135,
+            81,
+            144,
+            90
+          ],
+          "weaponTip": [
+            20,
+            138
+          ],
+          "secondaryWeaponTip": [
+            180,
+            83
+          ],
+          "weaponAngleDegrees": 215.91,
+          "secondaryWeaponAngleDegrees": 87.21,
+          "emitter": [
+            180,
+            83
+          ],
+          "emitterRole": "release from active secondary rightward thrust blade",
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": "secondary"
+        },
+        {
+          "cellIndex": 4,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            36,
+            38,
+            157,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            78,
+            38,
+            151,
+            104
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 70,
+          "grip": [
+            91,
+            124
+          ],
+          "fist": [
+            87,
+            120,
+            96,
+            129
+          ],
+          "offhand": [
+            145,
+            125
+          ],
+          "secondaryGrip": [
+            145,
+            125
+          ],
+          "secondaryFist": [
+            141,
+            121,
+            150,
+            130
+          ],
+          "weaponTip": [
+            109,
+            155
+          ],
+          "secondaryWeaponTip": [
+            132,
+            152
+          ],
+          "weaponAngleDegrees": 149.86,
+          "secondaryWeaponAngleDegrees": 205.71,
+          "emitter": [
+            109,
+            155
+          ],
+          "emitterRole": "primary blade tip",
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
+        },
+        {
+          "cellIndex": 5,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            32,
+            19,
+            160,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            63,
+            19,
+            137,
+            81
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 50,
+          "grip": [
+            66,
+            109
+          ],
+          "fist": [
+            62,
+            105,
+            71,
+            114
+          ],
+          "offhand": [
+            136,
+            108
+          ],
+          "secondaryGrip": [
+            136,
+            108
+          ],
+          "secondaryFist": [
+            132,
+            104,
+            141,
+            113
+          ],
+          "weaponTip": [
+            47,
+            146
+          ],
+          "secondaryWeaponTip": [
+            159,
+            141
+          ],
+          "weaponAngleDegrees": 207.18,
+          "secondaryWeaponAngleDegrees": 145.12,
+          "emitter": [
+            47,
+            146
+          ],
+          "emitterRole": "primary blade tip",
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
+        }
+      ],
+      "uniqueFrames": 6
+    },
+    "hurt": {
+      "file": "art/incoming/hero_assassin_default_hurt_2f.png",
+      "sha256": "4785acd69554f9d6dd60a53326654c26deb13fedbd997494bd329ed4cbfd236d",
+      "dimensions": [
+        384,
+        192
+      ],
+      "integerUpscale": 1,
+      "loop": false,
+      "completion": "once-return-idle",
+      "releaseFrames": [],
+      "contactFrames": [],
+      "frames": [
+        {
+          "cellIndex": 0,
+          "durationMs": 100,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            34,
+            19,
+            158,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            49,
+            19,
+            124,
+            85
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 51,
+          "grip": [
+            96,
+            112
+          ],
+          "fist": [
+            92,
+            108,
+            101,
+            117
+          ],
+          "offhand": [
+            140,
+            86
+          ],
+          "secondaryGrip": [
+            140,
+            86
+          ],
+          "secondaryFist": [
+            136,
+            82,
+            145,
+            91
+          ],
+          "weaponTip": [
+            116,
+            79
+          ],
+          "secondaryWeaponTip": [
+            122,
+            76
+          ],
+          "weaponAngleDegrees": 31.22,
+          "secondaryWeaponAngleDegrees": 299.05,
+          "emitter": null,
+          "emitterRole": null,
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
+        },
+        {
+          "cellIndex": 1,
+          "durationMs": 100,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            22,
+            35,
+            171,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            72,
+            35,
+            151,
+            100
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 65,
+          "grip": [
+            66,
+            134
+          ],
+          "fist": [
+            62,
+            130,
+            71,
+            139
+          ],
+          "offhand": [
+            135,
+            106
+          ],
+          "secondaryGrip": [
+            135,
+            106
+          ],
+          "secondaryFist": [
+            131,
+            102,
+            140,
+            111
+          ],
+          "weaponTip": [
+            89,
+            148
+          ],
+          "secondaryWeaponTip": [
+            165,
+            91
+          ],
+          "weaponAngleDegrees": 121.33,
+          "secondaryWeaponAngleDegrees": 63.43,
+          "emitter": null,
+          "emitterRole": null,
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
+        }
+      ],
+      "uniqueFrames": 2
+    },
+    "death": {
+      "file": "art/incoming/hero_assassin_default_death_6f.png",
+      "sha256": "47ed3ecfd44a1d5eefed1edb92387b56f642d77fde2490dca06b09c791d72e69",
+      "dimensions": [
+        1152,
+        192
+      ],
+      "integerUpscale": 1,
+      "loop": false,
+      "completion": "hold-last",
+      "releaseFrames": [],
+      "contactFrames": [],
+      "frames": [
+        {
+          "cellIndex": 0,
+          "durationMs": 100,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            22,
+            19,
+            172,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            53,
+            19,
+            131,
+            82
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 50,
+          "grip": [
+            68,
+            105
+          ],
+          "fist": [
+            64,
+            101,
+            73,
+            110
+          ],
+          "offhand": [
+            143,
+            107
+          ],
+          "secondaryGrip": [
+            143,
+            107
+          ],
+          "secondaryFist": [
+            139,
+            103,
+            148,
+            112
+          ],
+          "weaponTip": [
+            37,
+            137
+          ],
+          "secondaryWeaponTip": [
+            169,
+            127
+          ],
+          "weaponAngleDegrees": 224.09,
+          "secondaryWeaponAngleDegrees": 127.57,
+          "emitter": null,
+          "emitterRole": null,
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
+        },
+        {
+          "cellIndex": 1,
+          "durationMs": 100,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            28,
+            40,
+            165,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            67,
+            39,
+            143,
+            105
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 72,
+          "grip": [
+            61,
+            130
+          ],
+          "fist": [
+            57,
+            126,
+            66,
+            135
+          ],
+          "offhand": [
+            145,
+            140
+          ],
+          "secondaryGrip": [
+            145,
+            140
+          ],
+          "secondaryFist": [
+            141,
+            136,
+            150,
+            145
+          ],
+          "weaponTip": [
+            35,
+            157
+          ],
+          "secondaryWeaponTip": [
+            161,
+            157
+          ],
+          "weaponAngleDegrees": 223.92,
+          "secondaryWeaponAngleDegrees": 136.74,
+          "emitter": null,
+          "emitterRole": null,
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
+        },
+        {
+          "cellIndex": 2,
+          "durationMs": 100,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            30,
+            51,
+            163,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            76,
+            51,
+            150,
+            118
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 86,
+          "grip": [
+            65,
+            153
+          ],
+          "fist": [
+            61,
+            149,
+            70,
+            158
+          ],
+          "offhand": [
+            150,
+            165
+          ],
+          "secondaryGrip": [
+            150,
+            165
+          ],
+          "secondaryFist": [
+            146,
+            161,
+            155,
+            170
+          ],
+          "weaponTip": [
+            31,
+            165
+          ],
+          "secondaryWeaponTip": null,
+          "weaponAngleDegrees": 250.56,
+          "secondaryWeaponAngleDegrees": null,
+          "emitter": null,
+          "emitterRole": null,
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null,
+          "secondaryWeaponVisibility": "occluded by robe during braced fall; no visible tip anchor supplied"
+        },
+        {
+          "cellIndex": 3,
+          "durationMs": 100,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            20,
+            59,
+            170,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            86,
+            59,
+            164,
+            132
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 96,
+          "grip": [
+            79,
+            155
+          ],
+          "fist": [
+            75,
+            151,
+            84,
+            160
+          ],
+          "offhand": [
+            141,
+            153
+          ],
+          "secondaryGrip": [
+            141,
+            153
+          ],
+          "secondaryFist": [
+            137,
+            149,
+            146,
+            158
+          ],
+          "weaponTip": [
+            48,
+            168
+          ],
+          "secondaryWeaponTip": [
+            168,
+            161
+          ],
+          "weaponAngleDegrees": 247.25,
+          "secondaryWeaponAngleDegrees": 106.5,
+          "emitter": null,
+          "emitterRole": null,
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
+        },
+        {
+          "cellIndex": 4,
+          "durationMs": 100,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            21,
+            85,
+            171,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            107,
+            84,
+            170,
+            151
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 120,
+          "grip": [
+            99,
+            158
+          ],
+          "fist": [
+            95,
+            154,
+            104,
+            163
+          ],
+          "offhand": [
+            136,
+            158
+          ],
+          "secondaryGrip": [
+            136,
+            158
+          ],
+          "secondaryFist": [
+            132,
+            154,
+            141,
+            163
+          ],
+          "weaponTip": [
+            64,
+            168
+          ],
+          "secondaryWeaponTip": [
+            170,
+            162
+          ],
+          "weaponAngleDegrees": 254.05,
+          "secondaryWeaponAngleDegrees": 96.71,
+          "emitter": null,
+          "emitterRole": null,
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
+        },
+        {
+          "cellIndex": 5,
+          "durationMs": 100,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            21,
+            85,
+            171,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            107,
+            84,
+            170,
+            151
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 120,
+          "grip": [
+            99,
+            158
+          ],
+          "fist": [
+            95,
+            154,
+            104,
+            163
+          ],
+          "offhand": [
+            136,
+            158
+          ],
+          "secondaryGrip": [
+            136,
+            158
+          ],
+          "secondaryFist": [
+            132,
+            154,
+            141,
+            163
+          ],
+          "weaponTip": [
+            64,
+            168
+          ],
+          "secondaryWeaponTip": [
+            170,
+            162
+          ],
+          "weaponAngleDegrees": 254.05,
+          "secondaryWeaponAngleDegrees": 96.71,
+          "emitter": null,
+          "emitterRole": null,
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
+        }
+      ],
+      "uniqueFrames": 6
+    },
+    "showcase": {
+      "file": "art/incoming/hero_assassin_default_showcase.png",
+      "sha256": "ebf548b674e0da5515f5b65d1f5db717675d0f1d32458c3b4297a1ce3662cc34",
+      "dimensions": [
+        960,
+        960
+      ],
+      "integerUpscale": 5,
+      "loop": false,
+      "completion": "once-return-idle",
+      "releaseFrames": [],
+      "contactFrames": [],
+      "frames": [
+        {
+          "cellIndex": 0,
+          "durationMs": 0,
+          "groundPivot": [
+            96,
+            185
+          ],
+          "bodyBounds": [
+            22,
+            10,
+            171,
+            186
+          ],
+          "headBoxIncludingBrim": [
+            55,
+            10,
+            142,
+            78
+          ],
+          "headBoxIncludesHat": true,
+          "brim": 44,
+          "grip": [
+            69,
+            119
+          ],
+          "fist": [
+            65,
+            115,
+            74,
+            124
+          ],
+          "offhand": [
+            144,
+            119
+          ],
+          "secondaryGrip": [
+            144,
+            119
+          ],
+          "secondaryFist": [
+            140,
+            115,
+            149,
+            124
+          ],
+          "weaponTip": [
+            41,
+            158
+          ],
+          "secondaryWeaponTip": [
+            170,
+            153
+          ],
+          "weaponAngleDegrees": 215.68,
+          "secondaryWeaponAngleDegrees": 142.59,
+          "emitter": null,
+          "emitterRole": null,
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap",
+          "maxGripSnapDistance": 0,
+          "activeBlade": null
+        }
+      ],
+      "uniqueFrames": 1
     }
-  }
+  },
+  "runReview": {
+    "headBoxDimensions": [
+      [
+        76,
+        61
+      ],
+      [
+        76,
+        61
+      ],
+      [
+        74,
+        61
+      ],
+      [
+        76,
+        61
+      ],
+      [
+        73,
+        60
+      ],
+      [
+        73,
+        60
+      ],
+      [
+        77,
+        61
+      ],
+      [
+        77,
+        61
+      ]
+    ],
+    "calibration": "Fixed per-source hood/core-head scale and fixed top with1px bob, not per-bbox height fitting."
+  },
+  "runtimeClaim": false,
+  "knownLimits": []
 }
