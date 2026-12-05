@@ -691,6 +691,604 @@
         }
       },
       "createdAt": "2026-12-05T13:53:55.705Z"
+    },
+    {
+      "key": "dock",
+      "status": "native-candidate",
+      "candidateNote": "native candidate, not canonical",
+      "nativePath": "art/source/n50-g4-pixels/prop_town_dock.png",
+      "candidate": "art/source/n50-g4-pixels/prop_town_dock.png",
+      "plannedTarget": "art/incoming/prop_town_dock.png",
+      "worldSize": [
+        120,
+        70
+      ],
+      "world": [
+        120,
+        70
+      ],
+      "grid": [
+        240,
+        140
+      ],
+      "scale": 3,
+      "colorLimit": 48,
+      "pin": 14,
+      "guide": "art/source/n50-g4-guides/dock-guide.png",
+      "guideSHA256": "c793ed24d93b48c00b28b05cdf90c4a9055562a5d4120e364f0d3ade676b0e6f",
+      "sha256": "df2b84ef47c835f2b124f8677399448e797cffc599e3ce343b4a9cc809913b78",
+      "tool": "builtin-imagegen source + native pixel finishing",
+      "finishing": {
+        "sourceCleanup": {
+          "alphaCutoff": 200,
+          "sourceDimensions": [
+            1642,
+            958
+          ],
+          "keptPixels": 716003,
+          "floorPixels": 41345,
+          "minimumComponentPixels": 71,
+          "transparentOpenings": "preserved; never flood-fill alpha holes",
+          "floorRule": [
+            0.34,
+            0.6,
+            23
+          ]
+        },
+        "uniformTransform": {
+          "crop": [
+            142,
+            31,
+            1462,
+            907
+          ],
+          "factor": 0.15279361459521096,
+          "offset": [
+            16,
+            5
+          ],
+          "sampleSize": [
+            202,
+            134
+          ],
+          "uniform": true
+        },
+        "localOutline": "exactly1 native inner silhouette pixel, local dark hue, body never pureblack",
+        "shadow": "Own guide floor shade classified only lower-right; exact black floor-only. Minimal silhouette-footprint projection if original alpha left no visible shadow."
+      },
+      "bodyBounds": [
+        16,
+        5,
+        217,
+        138
+      ],
+      "visibleShadowBounds": [
+        80,
+        107,
+        223,
+        137
+      ],
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          120,
+          138
+        ],
+        "frontBaseRow": 138,
+        "boatCentre": [
+          185,
+          89
+        ],
+        "boatBow": [
+          199,
+          127
+        ],
+        "boatBounds": [
+          152,
+          38,
+          220,
+          134
+        ],
+        "dockEntry": [
+          42,
+          21
+        ],
+        "mooringPoints": [
+          [
+            38,
+            46
+          ],
+          [
+            137,
+            42
+          ],
+          [
+            40,
+            92
+          ],
+          [
+            142,
+            93
+          ]
+        ],
+        "walkableDeck": [
+          [
+            40,
+            50
+          ],
+          [
+            136,
+            50
+          ],
+          [
+            141,
+            109
+          ],
+          [
+            38,
+            109
+          ]
+        ],
+        "blockingFootprint": null,
+        "blockingFootprintNote": "Deck is walkable; use mooring-post supports and separate boat bounds, not one filled rectangle across the deck.",
+        "postCollisions": [
+          {
+            "shape": "circle",
+            "centre": [
+              38,
+              46
+            ],
+            "radius": 3
+          },
+          {
+            "shape": "circle",
+            "centre": [
+              137,
+              42
+            ],
+            "radius": 3
+          },
+          {
+            "shape": "circle",
+            "centre": [
+              40,
+              92
+            ],
+            "radius": 3
+          },
+          {
+            "shape": "circle",
+            "centre": [
+              142,
+              93
+            ],
+            "radius": 3
+          }
+        ],
+        "boatPlacement": {
+          "centre": [
+            185,
+            89
+          ],
+          "bow": [
+            199,
+            127
+          ],
+          "bounds": [
+            152,
+            38,
+            220,
+            134
+          ]
+        }
+      },
+      "qa": {
+        "nativeDimensions": [
+          240,
+          140
+        ],
+        "colors": 27,
+        "palette": [
+          "#572a29",
+          "#392925",
+          "#e7a52d",
+          "#b87121",
+          "#f0ac60",
+          "#c4934a",
+          "#f5cb54",
+          "#916334",
+          "#e8cda8",
+          "#d7aa60",
+          "#9b3f2a",
+          "#7d3328",
+          "#744325",
+          "#75502f",
+          "#553b29",
+          "#ad7839",
+          "#fae69c",
+          "#dcba92",
+          "#f5edc9",
+          "#625650",
+          "#f2ddbd",
+          "#b7a38d",
+          "#9c8b7a",
+          "#817166",
+          "#4c4447",
+          "#cbb69f",
+          "#000000"
+        ],
+        "alpha": "0/255 only",
+        "bodyBlackPixels": 0,
+        "visibleBlackFloorShadowPixels": 817,
+        "frontBase": 138,
+        "roundTrip": {
+          "status": "PASS",
+          "command": "npm run art -- --min-grid=140 --out=art/.scratch/n50-g4/roundtrip art/.scratch/n50-g4/expanded/prop_town_dock.png",
+          "exactRGBA": true,
+          "dimensions": [
+            240,
+            140
+          ],
+          "sourceScale": 3,
+          "checkedAt": "2026-12-05T13:55:26.852Z"
+        },
+        "visualReview": {
+          "status": "PASS source-author review; independent X4/n34 review pending",
+          "viewed": "art/.scratch/n50-g4/candidates-native-review.png",
+          "comparison": "Native1x beside canonical N50 red house and approved N47 Warrior; shared baseline",
+          "findings": "Dock, complete rowing boat/oars, rope and4 mooring posts intact; transparent openings. Walkable deck and separate boat/post collision anchors.",
+          "checkedAt": "2026-12-05T13:55:44.625Z"
+        }
+      },
+      "createdAt": "2026-12-05T13:55:22.608Z"
+    },
+    {
+      "key": "well",
+      "status": "native-candidate",
+      "candidateNote": "native candidate, not canonical",
+      "nativePath": "art/source/n50-g4-pixels/prop_town_well.png",
+      "candidate": "art/source/n50-g4-pixels/prop_town_well.png",
+      "plannedTarget": "art/incoming/prop_town_well.png",
+      "worldSize": [
+        60,
+        70
+      ],
+      "world": [
+        60,
+        70
+      ],
+      "grid": [
+        120,
+        140
+      ],
+      "scale": 3,
+      "colorLimit": 24,
+      "pin": 20,
+      "guide": "art/source/n50-g4-guides/well-guide.png",
+      "guideSHA256": "d71a7d521a39405754ef36aef0632dfc77e9b0155948d5619ad11bebba589915",
+      "sha256": "9171faa6664cf942aa6a4c6a566b43a858d58328f0038fdcb284c1c1fa976745",
+      "tool": "builtin-imagegen source + native pixel finishing",
+      "finishing": {
+        "sourceCleanup": {
+          "alphaCutoff": 200,
+          "sourceDimensions": [
+            1161,
+            1354
+          ],
+          "keptPixels": 702580,
+          "floorPixels": 7147,
+          "minimumComponentPixels": 70,
+          "transparentOpenings": "preserved; never flood-fill alpha holes",
+          "floorRule": [
+            0.72,
+            0.78,
+            20
+          ]
+        },
+        "uniformTransform": {
+          "crop": [
+            55,
+            111,
+            976,
+            1295
+          ],
+          "factor": 0.11279826464208242,
+          "offset": [
+            6,
+            5
+          ],
+          "sampleSize": [
+            104,
+            134
+          ],
+          "uniform": true
+        },
+        "localOutline": "exactly1 native inner silhouette pixel, local dark hue, body never pureblack",
+        "shadow": "Own guide floor shade classified only lower-right; exact black floor-only. Minimal silhouette-footprint projection if original alpha left no visible shadow."
+      },
+      "bodyBounds": [
+        6,
+        5,
+        109,
+        138
+      ],
+      "visibleShadowBounds": [
+        95,
+        120,
+        105,
+        131
+      ],
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          60,
+          138
+        ],
+        "frontBaseRow": 138,
+        "bucketCentre": [
+          66,
+          99
+        ],
+        "lanterns": [],
+        "windowLights": [],
+        "blockingFootprint": {
+          "x": 20,
+          "y": 119,
+          "width": 76,
+          "depth": 20,
+          "bottom": 139
+        }
+      },
+      "qa": {
+        "nativeDimensions": [
+          120,
+          140
+        ],
+        "colors": 23,
+        "palette": [
+          "#572a29",
+          "#f0ac60",
+          "#df773b",
+          "#392925",
+          "#e8cda8",
+          "#9b3f2a",
+          "#b94e2d",
+          "#7d3328",
+          "#c4934a",
+          "#553b29",
+          "#75502f",
+          "#f2ddbd",
+          "#916334",
+          "#d7aa60",
+          "#dcba92",
+          "#9c8b7a",
+          "#625650",
+          "#b7a38d",
+          "#817166",
+          "#4c4447",
+          "#cbb69f",
+          "#f5edc9",
+          "#000000"
+        ],
+        "alpha": "0/255 only",
+        "bodyBlackPixels": 0,
+        "visibleBlackFloorShadowPixels": 84,
+        "frontBase": 138,
+        "roundTrip": {
+          "status": "PASS",
+          "command": "npm run art -- --min-grid=120 --out=art/.scratch/n50-g4/roundtrip art/.scratch/n50-g4/expanded/prop_town_well.png",
+          "exactRGBA": true,
+          "dimensions": [
+            120,
+            140
+          ],
+          "sourceScale": 3,
+          "checkedAt": "2026-12-05T13:55:26.858Z"
+        },
+        "visualReview": {
+          "status": "PASS source-author review; independent X4/n34 review pending",
+          "viewed": "art/.scratch/n50-g4/candidates-native-review.png",
+          "comparison": "Native1x beside canonical N50 red house and approved N47 Warrior; shared baseline",
+          "findings": "Roof, stone ring, wooden supports, bucket/rope intact; roof openings transparent; native24-colour limit preserved.",
+          "checkedAt": "2026-12-05T13:55:44.625Z"
+        }
+      },
+      "createdAt": "2026-12-05T13:55:23.475Z"
+    },
+    {
+      "key": "windmill",
+      "status": "native-candidate",
+      "candidateNote": "native candidate, not canonical",
+      "nativePath": "art/source/n50-g4-pixels/prop_town_windmill.png",
+      "candidate": "art/source/n50-g4-pixels/prop_town_windmill.png",
+      "plannedTarget": "art/incoming/prop_town_windmill.png",
+      "worldSize": [
+        160,
+        240
+      ],
+      "world": [
+        160,
+        240
+      ],
+      "grid": [
+        320,
+        480
+      ],
+      "scale": 2,
+      "colorLimit": 48,
+      "pin": 24,
+      "guide": "art/source/n50-g4-guides/windmill-guide.png",
+      "guideSHA256": "44587bdae6185d8870c067761ad6cc1f7358a0ad6312f0f1b300607392568f18",
+      "sha256": "2887afd733fe3d6fd3201498e880731c5d5556130d24d2faf3743ee7b4458651",
+      "tool": "builtin-imagegen source + native pixel finishing",
+      "finishing": {
+        "sourceCleanup": {
+          "alphaCutoff": 200,
+          "sourceDimensions": [
+            1024,
+            1536
+          ],
+          "keptPixels": 736753,
+          "floorPixels": 12813,
+          "minimumComponentPixels": 73,
+          "transparentOpenings": "preserved; never flood-fill alpha holes",
+          "floorRule": [
+            0.7,
+            0.81,
+            30
+          ]
+        },
+        "uniformTransform": {
+          "crop": [
+            9,
+            100,
+            988,
+            1467
+          ],
+          "factor": 0.3,
+          "offset": [
+            9,
+            69
+          ],
+          "sampleSize": [
+            294,
+            410
+          ],
+          "uniform": true
+        },
+        "localOutline": "exactly1 native inner silhouette pixel, local dark hue, body never pureblack",
+        "shadow": "Own guide floor shade classified only lower-right; exact black floor-only. Minimal silhouette-footprint projection if original alpha left no visible shadow."
+      },
+      "bodyBounds": [
+        9,
+        69,
+        302,
+        478
+      ],
+      "visibleShadowBounds": [
+        222,
+        413,
+        271,
+        474
+      ],
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          160,
+          478
+        ],
+        "frontBaseRow": 478,
+        "doorCentre": [
+          156,
+          440
+        ],
+        "doorBase": [
+          156,
+          472
+        ],
+        "windowLights": [
+          [
+            156,
+            327
+          ]
+        ],
+        "sailCentre": [
+          156,
+          227
+        ],
+        "sailTips": [
+          [
+            52,
+            100
+          ],
+          [
+            255,
+            105
+          ],
+          [
+            55,
+            337
+          ],
+          [
+            255,
+            347
+          ]
+        ],
+        "blockingFootprint": {
+          "x": 64,
+          "y": 435,
+          "width": 180,
+          "depth": 44,
+          "bottom": 479
+        }
+      },
+      "qa": {
+        "nativeDimensions": [
+          320,
+          480
+        ],
+        "colors": 35,
+        "palette": [
+          "#392925",
+          "#572a29",
+          "#916334",
+          "#df773b",
+          "#ec9149",
+          "#b87121",
+          "#75502f",
+          "#744325",
+          "#9b3f2a",
+          "#7d3328",
+          "#b94e2d",
+          "#ad7839",
+          "#c4934a",
+          "#8b7059",
+          "#553b29",
+          "#d7aa60",
+          "#b28f6b",
+          "#caa47c",
+          "#dcba92",
+          "#f0ac60",
+          "#e8cda8",
+          "#f2ddbd",
+          "#f5edc9",
+          "#625650",
+          "#f5cb54",
+          "#e7a52d",
+          "#cf6032",
+          "#fae69c",
+          "#cbb69f",
+          "#deccb4",
+          "#4c4447",
+          "#9c8b7a",
+          "#817166",
+          "#b7a38d",
+          "#000000"
+        ],
+        "alpha": "0/255 only",
+        "bodyBlackPixels": 0,
+        "visibleBlackFloorShadowPixels": 1117,
+        "frontBase": 478,
+        "roundTrip": {
+          "status": "PASS",
+          "command": "npm run art -- --min-grid=320 --out=art/.scratch/n50-g4/roundtrip art/.scratch/n50-g4/expanded/prop_town_windmill.png",
+          "exactRGBA": true,
+          "dimensions": [
+            320,
+            480
+          ],
+          "sourceScale": 2,
+          "checkedAt": "2026-12-05T13:55:26.909Z"
+        },
+        "visualReview": {
+          "status": "PASS source-author review; independent X4/n34 review pending",
+          "viewed": "art/.scratch/n50-g4/candidates-native-review.png",
+          "comparison": "Native1x beside canonical N50 red house and approved N47 Warrior; shared baseline",
+          "findings": "Four integral complete sails and tower with red terracotta cap intact; door/window/sail-centre/native tip anchors; tower footprint excludes sails.",
+          "checkedAt": "2026-12-05T13:55:44.625Z"
+        }
+      },
+      "createdAt": "2026-12-05T13:55:24.837Z"
     }
   ]
 }
