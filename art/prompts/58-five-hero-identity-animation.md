@@ -23,6 +23,12 @@ The owner explicitly requests the exact five characters in the newly attached pa
 
 ## Deliverable contract
 
+### Owner playtest correction — 2026-12-06, supersedes earlier run/idle motion guidance
+
+The owner played the game and rejected the walk/run motion for **all five characters**: steps are much too long and unnatural. Use small, low, compact alternating footsteps below the hips. Idle sway is too strong; only a tiny movement or a completely still idle is permitted. Earlier deputy/head visual checks do not constitute owner acceptance of this motion.
+
+**First send one character as an animated test before rolling out all five**, as explicitly requested by the owner. The deputy's first test is Mage, under `art/source/hero5/motion-test/mage-v1/`, with comparison GIFs `docs/art-previews/hero5-motion-test-mage-*`. It is a review candidate, not an active canonical replacement. Keep the existing character identity, texture, native192 cell,150px body and approved display scale. The prototype uses8 short-step poses at10fps and the original neutral idle frame held still. These numbers and the choice of Mage are production choices, not numbers/classes specified by the owner. For this request, a static idle is valid and does not require four distinct breathing poses. Do not redraw the other four or activate this test before the owner sees the example.
+
 Five class packs. Each has one showcase plus six default-body sheets: **35 PNGs, 160 animation poses total**. Save fresh generation sources and full prompts under `art/source/hero5/<class>/`; save checked sheets under `art/incoming/` using the exact table. Save per-class metadata and previews under `docs/art-previews/hero5-<class>*`.
 
 | File (replace `<class>`) | Native output | Poses | Motion |
