@@ -33,6 +33,10 @@ for cls in ['warrior','mage']:
             x=(n%cols)*384;y=(n//cols)*420
             ref.alpha_composite(cell,(x,y));d.text((x+14,y+389),f'{cls} {state} frame {n}',font=font,fill='#f5d99a')
         target=dst/f'{state}-pose-reference.png';ref.convert('RGB').save(target)
+        if state=='run':
+            keys=Image.new('RGBA',(1152,384),(22,20,35,255))
+            for n in range(3):keys.alpha_composite(im.crop((192*n,0,192*(n+1),192)).resize((384,384),Image.Resampling.NEAREST),(384*n,0))
+            keys.convert('RGB').save(dst/'run-key-reference.png')
         result['classes'][cls][state]={'source':entry['file'],'sha256':entry['sha256'],'cell':192,
           'timelineFrames':count,'drawnKeys':entry.get('drawnKeys',count),'timelineOrder':entry.get('timelineOrder'),
           'fps':entry.get('fps'),'durations':[f['durationMs'] for f in entry['frames']],
