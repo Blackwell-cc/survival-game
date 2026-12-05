@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 245 ไฟล์ใน 28 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-05 (Asia/Bangkok) · 259 ไฟล์ใน 29 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -33,9 +33,10 @@
 | N16 วัตถุดิบป่าเห็ด หมวกเห็ด ปีกค้างคาว สปอร์ราชินี | 3 | 2 | 3 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n16-forest-materials.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N18 ปลายทางคุ้มกันเกวียน + สิ่งที่ต้องป้องกัน 3 สภาพ | 4 | 2 | 4 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n18-escort-defend-props.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N20 ตัวฮีโร่แบบไม่มีอาวุธ Warrior + Mage (ระบบชุดแต่งตัว) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n20-hero-base-sheets.png) · [GIF](art-previews/n20-hero-base-sheets.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N21 ของสวมบนตัวฮีโร่: อาวุธ (ชุดแรก 13 ชิ้น นักรบ 7 จอมเวท 6) | 13 | 2 | 13 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n21-gear-overlays.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N21 ของสวมบนตัวฮีโร่: อาวุธ 13 + หมวกชุดแรก 8 (โล่และของเซตป่าเห็ดยังมาไม่ครบ) | 21 | 2 | 21 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n21-gear-overlays.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N22 บอสประจำด่านเขตทุ่งหญ้า 8 ตัว (ภาพวาดแทนตัวขยายสีย้อม) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n22-stage-bosses-meadow.png) · [GIF](art-previews/n22-stage-bosses-meadow.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N24 ไอคอนของสวมใส่สไตล์ใหม่ นักรบเขตทุ่งหญ้า (ครบ 14) | 14 | 2 | 14 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n24-gear-icons-meadow-warrior.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N26 ไอคอนของสวมใส่สไตล์ใหม่ นักรบเขตป่าเห็ด (ชุดแรก 6/11) | 6 | 2 | 6 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n26-gear-icons-mushroom-warrior.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -47,7 +48,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 245 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 259 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -439,7 +440,7 @@
 | [hero_mage_base_attack_3f.png](../art/incoming/hero_mage_base_attack_3f.png) | 192×64 | `406360ac9214` | โค้ดโหลด/อ้างอิงแล้ว |
 | [hero_mage_base_hurt_1f.png](../art/incoming/hero_mage_base_hurt_1f.png) | 64×64 | `aea562602c9e` | โค้ดโหลด/อ้างอิงแล้ว |
 
-### N21 — ของสวมบนตัวฮีโร่: อาวุธ (ชุดแรก 13 ชิ้น นักรบ 7 จอมเวท 6)
+### N21 — ของสวมบนตัวฮีโร่: อาวุธ 13 + หมวกชุดแรก 8 (โล่และของเซตป่าเห็ดยังมาไม่ครบ)
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n21-gear-overlays.md)
 
@@ -458,6 +459,14 @@
 | [wpn_staff_slime.png](../art/incoming/wpn_staff_slime.png) | 24×48 | `3bfb465e143c` | โค้ดโหลด/อ้างอิงแล้ว |
 | [wpn_staff_arcane.png](../art/incoming/wpn_staff_arcane.png) | 24×48 | `510a26b960ce` | โค้ดโหลด/อ้างอิงแล้ว |
 | [wpn_staff_star.png](../art/incoming/wpn_staff_star.png) | 24×48 | `d2ab1e2b24a1` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hat_helm_iron.png](../art/incoming/hat_helm_iron.png) | 32×32 | `f4208ef05142` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hat_helm_horned.png](../art/incoming/hat_helm_horned.png) | 32×32 | `6e793808df22` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hat_helm_caravan.png](../art/incoming/hat_helm_caravan.png) | 32×32 | `f8b650b79c12` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hat_cloth.png](../art/incoming/hat_cloth.png) | 32×32 | `02a03f22f097` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hat_wizard.png](../art/incoming/hat_wizard.png) | 32×32 | `c97749102c6a` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hat_headband_leather.png](../art/incoming/hat_headband_leather.png) | 32×32 | `ec01d2e3dff0` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hat_headband_bandit.png](../art/incoming/hat_headband_bandit.png) | 32×32 | `6bea3a92bb77` | โค้ดโหลด/อ้างอิงแล้ว |
+| [hat_circlet_silver.png](../art/incoming/hat_circlet_silver.png) | 32×32 | `7af3a4e02b0c` | โค้ดโหลด/อ้างอิงแล้ว |
 
 ### N22 — บอสประจำด่านเขตทุ่งหญ้า 8 ตัว (ภาพวาดแทนตัวขยายสีย้อม)
 
@@ -494,6 +503,19 @@
 | [icon_gear_greatsword_sun.png](../art/incoming/icon_gear_greatsword_sun.png) | 32×32 | `46a64fa17403` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_sword_slime.png](../art/incoming/icon_gear_sword_slime.png) | 32×32 | `30af25d9696d` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_club_chief.png](../art/incoming/icon_gear_club_chief.png) | 32×32 | `30d03665d69e` | โค้ดโหลด/อ้างอิงแล้ว |
+
+### N26 — ไอคอนของสวมใส่สไตล์ใหม่ นักรบเขตป่าเห็ด (ชุดแรก 6/11)
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/n26-gear-icons-mushroom-warrior.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [icon_gear_sword_fang.png](../art/incoming/icon_gear_sword_fang.png) | 32×32 | `3178e0457e69` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_shield_hide.png](../art/incoming/icon_gear_shield_hide.png) | 32×32 | `93305a49c4c1` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_helm_hide.png](../art/incoming/icon_gear_helm_hide.png) | 32×32 | `01f7db3ff8fc` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_armor_hide.png](../art/incoming/icon_gear_armor_hide.png) | 32×32 | `cf661a8d761f` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_boots_hide.png](../art/incoming/icon_gear_boots_hide.png) | 32×32 | `d1dea139576c` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_sword_alpha.png](../art/incoming/icon_gear_sword_alpha.png) | 32×32 | `6a9dd2698f43` | โค้ดโหลด/อ้างอิงแล้ว |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 

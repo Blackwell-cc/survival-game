@@ -82,6 +82,7 @@ Then add the rarity look line (from the ladder above), the set mark and the item
 2. **Old → new at ×4** for every "redraw" row: the current `public/assets/` icon on its slot next to the new one.
 3. **Every new icon at ×1 and ×2** on its slot, the size players really see.
 4. A short `.md` next to it: per icon the colour count and any rule you bent (and why), plus any N21 picture that was missing or that you didn't match.
+5. A `.json` manifest next to it. Every asset entry needs `file` as the **bare filename** (e.g. `icon_gear_sword_fang.png`, no folder; put the folder in `path` if you want it), `grid` [32, 32] and `scale` 32. The registry matches entries by bare filename; Claude fixed the N26 file on 2026-12-05.
 
 ## Steps for Codex (every batch)
 1. Work on `codex/night-art` in `D:\UPCLASS-CODEX`: `git fetch origin`, merge `origin/auto/v0.2.0`, then re-read the queue and this file (the N19 verdict may have changed it).

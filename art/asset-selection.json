@@ -2625,7 +2625,7 @@
     },
     {
       "id": "N21",
-      "title": "ของสวมบนตัวฮีโร่: อาวุธ (ชุดแรก 13 ชิ้น นักรบ 7 จอมเวท 6)",
+      "title": "ของสวมบนตัวฮีโร่: อาวุธ 13 + หมวกชุดแรก 8 (โล่และของเซตป่าเห็ดยังมาไม่ครบ)",
       "phase": 2,
       "pr": 16,
       "preview": "docs/art-previews/n21-gear-overlays.png",
@@ -2655,8 +2655,82 @@
         "wpn_staff_oak.png",
         "wpn_staff_slime.png",
         "wpn_staff_arcane.png",
-        "wpn_staff_star.png"
-      ]
+        "wpn_staff_star.png",
+        "hat_helm_iron.png",
+        "hat_helm_horned.png",
+        "hat_helm_caravan.png",
+        "hat_cloth.png",
+        "hat_wizard.png",
+        "hat_headband_leather.png",
+        "hat_headband_bandit.png",
+        "hat_circlet_silver.png"
+      ],
+      "usageOverrides": {
+        "hat_helm_iron.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลด hat_<ลุค>.png เองเมื่อมีไฟล์ แล้ววางบนหัวแทนหมวกที่โค้ดวาด (จุดปีกหมวก 16,22 → นักรบ 30,20 · Mage 31,12) ลบผมเหนือปีกหมวกเองสำหรับหมวกคลุมหัว; Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดครบและวาดบนนักรบ/จอมเวทได้",
+          "evidence": "src/render/heroTextures.ts:62, src/render/heroTextures.ts:88, src/scenes/BootScene.ts:44, src/data/gearLooks.ts:452",
+          "integrationRevision": "58441a5",
+          "referenceKind": "optional-file",
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf..b5d6c09 (hats group, drawn to the rows 10-31 / Mage brim 31,12 rule)."
+        },
+        "hat_helm_horned.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลด hat_<ลุค>.png เองเมื่อมีไฟล์ แล้ววางบนหัวแทนหมวกที่โค้ดวาด (จุดปีกหมวก 16,22 → นักรบ 30,20 · Mage 31,12) ลบผมเหนือปีกหมวกเองสำหรับหมวกคลุมหัว; Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดครบและวาดบนนักรบ/จอมเวทได้",
+          "evidence": "src/render/heroTextures.ts:62, src/render/heroTextures.ts:88, src/scenes/BootScene.ts:44, src/data/gearLooks.ts:452",
+          "integrationRevision": "58441a5",
+          "referenceKind": "optional-file",
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf..b5d6c09 (hats group, drawn to the rows 10-31 / Mage brim 31,12 rule)."
+        },
+        "hat_helm_caravan.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลด hat_<ลุค>.png เองเมื่อมีไฟล์ แล้ววางบนหัวแทนหมวกที่โค้ดวาด (จุดปีกหมวก 16,22 → นักรบ 30,20 · Mage 31,12) ลบผมเหนือปีกหมวกเองสำหรับหมวกคลุมหัว; Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดครบและวาดบนนักรบ/จอมเวทได้",
+          "evidence": "src/render/heroTextures.ts:62, src/render/heroTextures.ts:88, src/scenes/BootScene.ts:44, src/data/gearLooks.ts:452",
+          "integrationRevision": "58441a5",
+          "referenceKind": "optional-file",
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf..b5d6c09 (hats group, drawn to the rows 10-31 / Mage brim 31,12 rule)."
+        },
+        "hat_cloth.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลด hat_<ลุค>.png เองเมื่อมีไฟล์ แล้ววางบนหัวแทนหมวกที่โค้ดวาด (จุดปีกหมวก 16,22 → นักรบ 30,20 · Mage 31,12) ลบผมเหนือปีกหมวกเองสำหรับหมวกคลุมหัว; Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดครบและวาดบนนักรบ/จอมเวทได้",
+          "evidence": "src/render/heroTextures.ts:62, src/render/heroTextures.ts:88, src/scenes/BootScene.ts:44, src/data/gearLooks.ts:452",
+          "integrationRevision": "58441a5",
+          "referenceKind": "optional-file",
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf..b5d6c09 (hats group, drawn to the rows 10-31 / Mage brim 31,12 rule)."
+        },
+        "hat_wizard.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลด hat_<ลุค>.png เองเมื่อมีไฟล์ แล้ววางบนหัวแทนหมวกที่โค้ดวาด (จุดปีกหมวก 16,22 → นักรบ 30,20 · Mage 31,12) ลบผมเหนือปีกหมวกเองสำหรับหมวกคลุมหัว; Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดครบและวาดบนนักรบ/จอมเวทได้",
+          "evidence": "src/render/heroTextures.ts:62, src/render/heroTextures.ts:88, src/scenes/BootScene.ts:44, src/data/gearLooks.ts:452",
+          "integrationRevision": "58441a5",
+          "referenceKind": "optional-file",
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf..b5d6c09 (hats group, drawn to the rows 10-31 / Mage brim 31,12 rule)."
+        },
+        "hat_headband_leather.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลด hat_<ลุค>.png เองเมื่อมีไฟล์ แล้ววางบนหัวแทนหมวกที่โค้ดวาด (จุดปีกหมวก 16,22 → นักรบ 30,20 · Mage 31,12) ลบผมเหนือปีกหมวกเองสำหรับหมวกคลุมหัว; Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดครบและวาดบนนักรบ/จอมเวทได้",
+          "evidence": "src/render/heroTextures.ts:62, src/render/heroTextures.ts:88, src/scenes/BootScene.ts:44, src/data/gearLooks.ts:452",
+          "integrationRevision": "58441a5",
+          "referenceKind": "optional-file",
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf..b5d6c09 (hats group, drawn to the rows 10-31 / Mage brim 31,12 rule)."
+        },
+        "hat_headband_bandit.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลด hat_<ลุค>.png เองเมื่อมีไฟล์ แล้ววางบนหัวแทนหมวกที่โค้ดวาด (จุดปีกหมวก 16,22 → นักรบ 30,20 · Mage 31,12) ลบผมเหนือปีกหมวกเองสำหรับหมวกคลุมหัว; Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดครบและวาดบนนักรบ/จอมเวทได้",
+          "evidence": "src/render/heroTextures.ts:62, src/render/heroTextures.ts:88, src/scenes/BootScene.ts:44, src/data/gearLooks.ts:452",
+          "integrationRevision": "58441a5",
+          "referenceKind": "optional-file",
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf..b5d6c09 (hats group, drawn to the rows 10-31 / Mage brim 31,12 rule)."
+        },
+        "hat_circlet_silver.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลด hat_<ลุค>.png เองเมื่อมีไฟล์ แล้ววางบนหัวแทนหมวกที่โค้ดวาด (จุดปีกหมวก 16,22 → นักรบ 30,20 · Mage 31,12) ลบผมเหนือปีกหมวกเองสำหรับหมวกคลุมหัว; Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดครบและวาดบนนักรบ/จอมเวทได้",
+          "evidence": "src/render/heroTextures.ts:62, src/render/heroTextures.ts:88, src/scenes/BootScene.ts:44, src/data/gearLooks.ts:452",
+          "integrationRevision": "58441a5",
+          "referenceKind": "optional-file",
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf..b5d6c09 (hats group, drawn to the rows 10-31 / Mage brim 31,12 rule)."
+        }
+      }
     },
     {
       "id": "N22",
@@ -2723,6 +2797,34 @@
         "icon_gear_greatsword_sun.png",
         "icon_gear_sword_slime.png",
         "icon_gear_club_chief.png"
+      ]
+    },
+    {
+      "id": "N26",
+      "title": "ไอคอนของสวมใส่สไตล์ใหม่ นักรบเขตป่าเห็ด (ชุดแรก 6/11)",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n26-gear-icons-mushroom-warrior.png",
+      "notes": "docs/art-previews/n26-gear-icons-mushroom-warrior.md",
+      "manifest": "docs/art-previews/n26-gear-icons-mushroom-warrior.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/36-gear-icons-mushroom-warrior.md",
+      "defaultUsage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "58441a5",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (6 of 11; the rest are still with Codex). All six are new files."
+      },
+      "initialDeliveryCommit": "17b4ccf",
+      "files": [
+        "icon_gear_sword_fang.png",
+        "icon_gear_shield_hide.png",
+        "icon_gear_helm_hide.png",
+        "icon_gear_armor_hide.png",
+        "icon_gear_boots_hide.png",
+        "icon_gear_sword_alpha.png"
       ]
     }
   ]
