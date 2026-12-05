@@ -157,7 +157,7 @@ function worldFootprint(f,p,origin){
   return {kind:f.kind||'box',boxes};
 }
 function worldAnchors(a,p,origin){
-  const q={};for(const key of ['doorCentre','doorBase','chimneyTop','interaction','spout','bellCentre','sunCentre'])if(a[key])q[key]=worldPoint(a[key],p.worldAnchor,origin);
+  const q={};for(const key of ['doorCentre','doorBase','chimneyTop','interaction','spout','spoutPoint','groundBasinCenter','basinWaterCenter','upperBowlWaterCenter','waterOverlayOrigin','bellCentre','sunCentre'])if(a[key])q[key]=worldPoint(a[key],p.worldAnchor,origin);
   for(const key of ['lanterns','windowLights','doorLeafCentres'])if(a[key])q[key]=a[key].map(x=>worldPoint(x,p.worldAnchor,origin));
   if(a.gatePassage){const b=a.gatePassage;q.gatePassage={x:p.worldAnchor[0]+(b.x-origin[0])/2,y:p.worldAnchor[1]+(b.y-origin[1])/2,width:b.width/2,height:b.height/2,openingTopWorld:p.worldAnchor[1]+(b.openingTop-origin[1])/2};assert.equal(q.gatePassage.width,104,'gate must retain the 104world passage');}
   if(a.wallConnections)q.wallConnections=Object.fromEntries(Object.entries(a.wallConnections).map(([k,v])=>[k,worldPoint(v,p.worldAnchor,origin)]));
@@ -174,14 +174,15 @@ for(const p of placements){
 // Water must attach to BOTH inspected spout anchors. Never guess a nozzle.
 const water=available.get('fountain_water_3f'),fountain=drawn.find(p=>p.key==='fountain');
 if(water){
-  const a=fountain?.a.anchors.spout,b=water.anchors.spout;
+  const a=fountain?.a.anchors.spoutPoint??fountain?.a.anchors.spout,b=water.anchors.spoutPoint??water.anchors.spout;
   if(fountain&&Array.isArray(a)&&Array.isArray(b)){
     const top=[fountain.topLeftNative[0]+a[0]-b[0],fountain.topLeftNative[1]+a[1]-b[1]];
+    if(fountain.a.anchors.waterOverlayOrigin)assert.deepEqual(top.map((v,i)=>v-fountain.topLeftNative[i]),fountain.a.anchors.waterOverlayOrigin,'static/water spout alignment must match inspected overlay origin');
     drawn.push({id:'fountain-water-overlay',key:water.key,a:water,originNative:b,worldAnchor:[(top[0]+b[0])/2,(top[1]+b[1])/2],topLeftNative:top,depthWorld:fountain.depthWorld+.01,layer:'water-overlay',layoutSource:'actual static/water spout anchors'});
-  }else deferred.push({key:water.key,reason:'needs delivered fountain AND inspected static/water spout anchors'});
+  }else deferred.push({key:water.key,reason:'needs delivered fountain AND inspected static/water spoutPoint (or legacy spout) anchors'});
 }
 const footprintCentre=p=>{const b=p.blockingFootprintWorld?.boxes[0];return b?[b.x+b.width/2,b.y+b.depth/2]:[1200,930];};
-const mosaicWorld=fountain?footprintCentre(fountain):[1200,930];
+const mosaicWorld=fountain?(worldPoint(fountain.a.anchors.groundBasinCenter,fountain.worldAnchor,fountain.originNative)??footprintCentre(fountain)):[1200,930];
 const cameras={
  north:{centre:[1150,390],heroFoot:[1220,405],purpose:'partial town frame, exact gate/tower scale and depth'},
  south:{centre:[1200,1540],heroFoot:[1200,1690],purpose:'south gate and home edge, same true game scale'},
