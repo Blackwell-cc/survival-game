@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 209 ไฟล์ใน 23 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-05 (Asia/Bangkok) · 213 ไฟล์ใน 24 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -19,7 +19,7 @@
 | N1a หมู่บ้าน: ตึก ร้าน บอร์ดและน้ำพุ | 14 | 2 | 14 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n1a-hub-buildings.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N3 มอนป่าเห็ดและบอสราชินีเห็ด | 5 | 2 | 5 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n3-mushroom-forest-monsters.png) · [GIF](art-previews/n3-mushroom-forest-monsters.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N4 ของประกอบฉากป่าเห็ด | 15 | 2 | 15 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n4-mushroom-props.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N1c NPC หมู่บ้าน 8 ตัว | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n1c-hub-npcs.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N17 NPC หมู่บ้าน 8 ตัว (วาดใหม่) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n17-npc-sprites-redo.png) · [GIF](art-previews/n17-npc-sprites-redo.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N9 ชิ้นส่วน UI กระเป๋า ไอเทมและหีบรางวัล | 19 | 2 | 14 โค้ดโหลด/อ้างอิงแล้ว / 5 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n9-item-ui.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N8 แผนที่โซนทุ่งหญ้า หมุดและสัญลักษณ์ด่าน | 12 | 2 | 10 โค้ดโหลด/อ้างอิงแล้ว / 2 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n8-zone-meadow.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N10 โจร หัวหน้าโจรและเกวียนคุ้มกัน | 6 | 2 | 6 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n10-bandits-caravan.png) · [GIF](art-previews/n10-bandits-caravan.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
@@ -31,6 +31,7 @@
 | N14 รูปหน้า NPC หมู่บ้านสำหรับกล่องคุย | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n14-npc-portraits.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N15 บอสหมาป่าจ่าฝูง ท่าวิ่งและหอน | 2 | 2 | 2 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n15-wolf-alpha.png) · [GIF](art-previews/n15-wolf-alpha.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N16 วัตถุดิบป่าเห็ด หมวกเห็ด ปีกค้างคาว สปอร์ราชินี | 3 | 2 | 3 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n16-forest-materials.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N18 ปลายทางคุ้มกันเกวียน + สิ่งที่ต้องป้องกัน 3 สภาพ | 4 | 2 | 4 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n18-escort-defend-props.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -42,7 +43,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 209 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 213 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -238,20 +239,20 @@
 | [prop_mf_ruined_hut.png](../art/incoming/prop_mf_ruined_hut.png) | 128×128 | `482388cc7f0b` | โค้ดโหลด/อ้างอิงแล้ว |
 | [prop_mf_lantern_shroom.png](../art/incoming/prop_mf_lantern_shroom.png) | 32×64 | `823b5e5f8aa7` | โค้ดโหลด/อ้างอิงแล้ว |
 
-### N1c — NPC หมู่บ้าน 8 ตัว
+### N17 — NPC หมู่บ้าน 8 ตัว (วาดใหม่)
 
-[ผลตรวจ/วิธีนำเข้า](art-previews/n1c-hub-npcs.md)
+[ผลตรวจ/วิธีนำเข้า](art-previews/n17-npc-sprites-redo.md)
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [npc_guard_idle_2f.png](../art/incoming/npc_guard_idle_2f.png) | 128×64 | `eef61726c6c8` | โค้ดโหลด/อ้างอิงแล้ว |
-| [npc_apothecary_idle_2f.png](../art/incoming/npc_apothecary_idle_2f.png) | 128×64 | `2874d0be611e` | โค้ดโหลด/อ้างอิงแล้ว |
-| [npc_trainer_idle_2f.png](../art/incoming/npc_trainer_idle_2f.png) | 128×64 | `c95953c8e9c4` | โค้ดโหลด/อ้างอิงแล้ว |
-| [npc_blacksmith_idle_2f.png](../art/incoming/npc_blacksmith_idle_2f.png) | 128×64 | `6a9a64d00444` | โค้ดโหลด/อ้างอิงแล้ว |
-| [npc_stylist_idle_2f.png](../art/incoming/npc_stylist_idle_2f.png) | 128×64 | `6712292205a4` | โค้ดโหลด/อ้างอิงแล้ว |
-| [npc_merchant_idle_2f.png](../art/incoming/npc_merchant_idle_2f.png) | 128×64 | `e141d9a6c47f` | โค้ดโหลด/อ้างอิงแล้ว |
-| [npc_elder_idle_2f.png](../art/incoming/npc_elder_idle_2f.png) | 128×64 | `1454af0962dd` | โค้ดโหลด/อ้างอิงแล้ว |
-| [npc_innkeeper_idle_2f.png](../art/incoming/npc_innkeeper_idle_2f.png) | 128×64 | `ead56cebec24` | โค้ดโหลด/อ้างอิงแล้ว |
+| [npc_guard_idle_2f.png](../art/incoming/npc_guard_idle_2f.png) | 128×64 | `7964023a09c0` | โค้ดโหลด/อ้างอิงแล้ว |
+| [npc_apothecary_idle_2f.png](../art/incoming/npc_apothecary_idle_2f.png) | 128×64 | `7c7a5d95a490` | โค้ดโหลด/อ้างอิงแล้ว |
+| [npc_trainer_idle_2f.png](../art/incoming/npc_trainer_idle_2f.png) | 128×64 | `4ac9531b907d` | โค้ดโหลด/อ้างอิงแล้ว |
+| [npc_blacksmith_idle_2f.png](../art/incoming/npc_blacksmith_idle_2f.png) | 128×64 | `2dd4166d36e6` | โค้ดโหลด/อ้างอิงแล้ว |
+| [npc_stylist_idle_2f.png](../art/incoming/npc_stylist_idle_2f.png) | 128×64 | `b99f32d8244a` | โค้ดโหลด/อ้างอิงแล้ว |
+| [npc_merchant_idle_2f.png](../art/incoming/npc_merchant_idle_2f.png) | 128×64 | `693e05102d70` | โค้ดโหลด/อ้างอิงแล้ว |
+| [npc_elder_idle_2f.png](../art/incoming/npc_elder_idle_2f.png) | 128×64 | `a22e3bebe90e` | โค้ดโหลด/อ้างอิงแล้ว |
+| [npc_innkeeper_idle_2f.png](../art/incoming/npc_innkeeper_idle_2f.png) | 128×64 | `e55c0e887da0` | โค้ดโหลด/อ้างอิงแล้ว |
 
 ### N9 — ชิ้นส่วน UI กระเป๋า ไอเทมและหีบรางวัล
 
@@ -418,6 +419,17 @@
 | [icon_mat_mushroom_cap.png](../art/incoming/icon_mat_mushroom_cap.png) | 32×32 | `4d21a48d4d75` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_mat_bat_wing.png](../art/incoming/icon_mat_bat_wing.png) | 32×32 | `b10825c31467` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_mat_queen_spore.png](../art/incoming/icon_mat_queen_spore.png) | 32×32 | `0c613fa7387a` | โค้ดโหลด/อ้างอิงแล้ว |
+
+### N18 — ปลายทางคุ้มกันเกวียน + สิ่งที่ต้องป้องกัน 3 สภาพ
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/n18-escort-defend-props.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [prop_escort_goal_meadow.png](../art/incoming/prop_escort_goal_meadow.png) | 192×192 | `4b7f7a01d8fd` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_escort_goal_mushroom.png](../art/incoming/prop_escort_goal_mushroom.png) | 192×192 | `8d1ed01f32fc` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_defend_core_meadow_3f.png](../art/incoming/prop_defend_core_meadow_3f.png) | 384×128 | `1da0cae32dc8` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_defend_core_mushroom_3f.png](../art/incoming/prop_defend_core_mushroom_3f.png) | 384×128 | `bcd08b362954` | โค้ดโหลด/อ้างอิงแล้ว |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 
