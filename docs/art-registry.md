@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 617 ไฟล์ใน 52 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-05 (Asia/Bangkok) · 627 ไฟล์ใน 51 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -25,11 +25,9 @@
 | N11 ของชุดเซต ของแรร์และวัตถุดิบโซน1 | 1 | 2 | 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n11-set-gear-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N1b รั้วเมืองและของตกแต่งหมู่บ้าน | 11 | 2 | 11 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n1b-hub-props.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N12 ไอคอนสกิลเลเวล8และ10 | 4 | 1 | 4 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n12-skill-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N6 ท่าโจมตีและโดนตี Warrior Mage | 4 | 1 | 4 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n6-hero-action-frames.png) · [GIF](art-previews/n6-hero-action-frames.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N13 แผนที่โซนป่าเห็ดและสัญลักษณ์ด่านใหม่ | 4 | 2 | 4 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n13-zone-mushroom.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N15 บอสหมาป่าจ่าฝูง ท่าวิ่งและหอน | 2 | 2 | 2 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n15-wolf-alpha.png) · [GIF](art-previews/n15-wolf-alpha.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N18 ปลายทางคุ้มกันเกวียน + สิ่งที่ต้องป้องกัน 3 สภาพ | 4 | 2 | 4 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n18-escort-defend-props.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N20 ตัวฮีโร่แบบไม่มีอาวุธ Warrior + Mage (ระบบชุดแต่งตัว) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n20-hero-base-sheets.png) · [GIF](art-previews/n20-hero-base-sheets.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N21 ของสวมบนตัวฮีโร่: อาวุธ 17 + หมวก 18 + โล่ 4 (ครบชุดที่จำเป็น 39/39) | 39 | 2 | 39 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n21-gear-overlays.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N22 บอสประจำด่านเขตทุ่งหญ้า 8 ตัว (ภาพวาดแทนตัวขยายสีย้อม) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n22-stage-bosses-meadow.png) · [GIF](art-previews/n22-stage-bosses-meadow.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N23 บอสประจำด่านเขตป่าเห็ด 8 ตัว (ภาพวาดแทนตัวขยายสีย้อม) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n23-stage-bosses-mushroom.png) · [GIF](art-previews/n23-stage-bosses-mushroom.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
@@ -58,8 +56,9 @@
 | N46 ราชาสไลม์: แอนิเมชัน 5 แผ่น + เอฟเฟกต์ 3 (กระแทกพื้น ก้อนเมือกเขียว แอ่งเขียว) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n46-king-slime.png) · [GIF](art-previews/n46-king-slime.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N47 ตัวละคร HD ต้นแบบ (ผ่านแล้ว · ภาพโชว์ Warrior ใหม่ใช้ในเกม · ชุดยืน/วิ่งรอ N51) | 1 | 1 | 1 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n47-hero-hd-pilot.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N49 พื้นเมือง HD คมขึ้น 2 เท่า (35 PNG / 37 รายการ ครบ · แปลงเข้า public/assets ครบ · รอประกอบหมู่บ้านใหม่) | 35 | 2 | 35 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n49-town-ground.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N51 ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 แปลงแล้ว · รอแชตหลักเช็กในเกม) | 16 | 1 | 16 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n51-hero-hd-sheets.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N52 เอฟเฟกต์สกิลจอมเวทนำร่อง (28/28 ไฟล์ · รอเจ้าของดู) | 28 | 1 | 28 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N50 ตึกและของตกแต่งหมู่บ้าน HD (บ้านแดงต้นแบบ 1/55 แปลงแล้ว · ยังไม่ใส่ในเมือง) | 1 | 2 | 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n50-village-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N50 ตึกและของตกแต่งหมู่บ้าน HD (7/55 แปลงแล้ว: บ้านแดง หอระฆัง ประตูเหนือ/ใต้ กำแพง 3 แบบ · ยังไม่ใส่ในเมือง) | 7 | 2 | 7 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n50-village-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -71,7 +70,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 617 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 627 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -340,17 +339,6 @@
 | [icon_skill_ice_lance.png](../art/incoming/icon_skill_ice_lance.png) | 96×96 | `d12f531f1972` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_skill_thunder_storm.png](../art/incoming/icon_skill_thunder_storm.png) | 96×96 | `a754d11b8b1b` | โค้ดโหลด/อ้างอิงแล้ว |
 
-### N6 — ท่าโจมตีและโดนตี Warrior Mage
-
-[ผลตรวจ/วิธีนำเข้า](art-previews/n6-hero-actions.md)
-
-| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
-|---|---|---|---|
-| [hero_warrior_default_attack_3f.png](../art/incoming/hero_warrior_default_attack_3f.png) | 192×64 | `f711a1a5e626` | โค้ดโหลด/อ้างอิงแล้ว |
-| [hero_warrior_default_hurt_1f.png](../art/incoming/hero_warrior_default_hurt_1f.png) | 64×64 | `0d6094f8b27b` | โค้ดโหลด/อ้างอิงแล้ว |
-| [hero_mage_default_attack_3f.png](../art/incoming/hero_mage_default_attack_3f.png) | 192×64 | `65850691d2ea` | โค้ดโหลด/อ้างอิงแล้ว |
-| [hero_mage_default_hurt_1f.png](../art/incoming/hero_mage_default_hurt_1f.png) | 64×64 | `37d56d2ec41b` | โค้ดโหลด/อ้างอิงแล้ว |
-
 ### N13 — แผนที่โซนป่าเห็ดและสัญลักษณ์ด่านใหม่
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n13-zone-mushroom.md)
@@ -381,21 +369,6 @@
 | [prop_escort_goal_mushroom.png](../art/incoming/prop_escort_goal_mushroom.png) | 192×192 | `8d1ed01f32fc` | โค้ดโหลด/อ้างอิงแล้ว |
 | [prop_defend_core_meadow_3f.png](../art/incoming/prop_defend_core_meadow_3f.png) | 384×128 | `1da0cae32dc8` | โค้ดโหลด/อ้างอิงแล้ว |
 | [prop_defend_core_mushroom_3f.png](../art/incoming/prop_defend_core_mushroom_3f.png) | 384×128 | `bcd08b362954` | โค้ดโหลด/อ้างอิงแล้ว |
-
-### N20 — ตัวฮีโร่แบบไม่มีอาวุธ Warrior + Mage (ระบบชุดแต่งตัว)
-
-[ผลตรวจ/วิธีนำเข้า](art-previews/n20-hero-base-sheets.md)
-
-| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
-|---|---|---|---|
-| [hero_warrior_base_idle_2f.png](../art/incoming/hero_warrior_base_idle_2f.png) | 128×64 | `3e1d0ca3116a` | โค้ดโหลด/อ้างอิงแล้ว |
-| [hero_warrior_base_run_4f.png](../art/incoming/hero_warrior_base_run_4f.png) | 256×64 | `9655a0bdf976` | โค้ดโหลด/อ้างอิงแล้ว |
-| [hero_warrior_base_attack_3f.png](../art/incoming/hero_warrior_base_attack_3f.png) | 192×64 | `f3f5d1d2a01f` | โค้ดโหลด/อ้างอิงแล้ว |
-| [hero_warrior_base_hurt_1f.png](../art/incoming/hero_warrior_base_hurt_1f.png) | 64×64 | `36c8f09bee9b` | โค้ดโหลด/อ้างอิงแล้ว |
-| [hero_mage_base_idle_2f.png](../art/incoming/hero_mage_base_idle_2f.png) | 128×64 | `e5d95e1f8d9d` | โค้ดโหลด/อ้างอิงแล้ว |
-| [hero_mage_base_run_4f.png](../art/incoming/hero_mage_base_run_4f.png) | 256×64 | `1db78dc3a90e` | โค้ดโหลด/อ้างอิงแล้ว |
-| [hero_mage_base_attack_3f.png](../art/incoming/hero_mage_base_attack_3f.png) | 192×64 | `406360ac9214` | โค้ดโหลด/อ้างอิงแล้ว |
-| [hero_mage_base_hurt_1f.png](../art/incoming/hero_mage_base_hurt_1f.png) | 64×64 | `aea562602c9e` | โค้ดโหลด/อ้างอิงแล้ว |
 
 ### N21 — ของสวมบนตัวฮีโร่: อาวุธ 17 + หมวก 18 + โล่ 4 (ครบชุดที่จำเป็น 39/39)
 
@@ -1016,6 +989,29 @@
 | [tile_town_bank_b.png](../art/incoming/tile_town_bank_b.png) | 128×64 | `e108a430120e` | พร้อมให้ Claude นำเข้า |
 | [tile_town_water_3f.png](../art/incoming/tile_town_water_3f.png) | 384×128 | `ec5a5fee86d8` | พร้อมให้ Claude นำเข้า |
 
+### N51 — ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 แปลงแล้ว · รอแชตหลักเช็กในเกม)
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/n51-hero-hd-sheets.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [hero_warrior_default_idle_2f.png](../art/incoming/hero_warrior_default_idle_2f.png) | 256×128 | `a7855d801f83` | พร้อมให้ Claude นำเข้า |
+| [hero_warrior_default_run_4f.png](../art/incoming/hero_warrior_default_run_4f.png) | 512×128 | `8d38709a8f5e` | พร้อมให้ Claude นำเข้า |
+| [hero_warrior_default_attack_3f.png](../art/incoming/hero_warrior_default_attack_3f.png) | 384×128 | `8213128aab30` | พร้อมให้ Claude นำเข้า |
+| [hero_warrior_default_hurt_1f.png](../art/incoming/hero_warrior_default_hurt_1f.png) | 128×128 | `2e75f4730624` | พร้อมให้ Claude นำเข้า |
+| [hero_warrior_base_idle_2f.png](../art/incoming/hero_warrior_base_idle_2f.png) | 256×128 | `3a758c7eba7e` | พร้อมให้ Claude นำเข้า |
+| [hero_warrior_base_run_4f.png](../art/incoming/hero_warrior_base_run_4f.png) | 512×128 | `fe9de8f32a9f` | พร้อมให้ Claude นำเข้า |
+| [hero_warrior_base_attack_3f.png](../art/incoming/hero_warrior_base_attack_3f.png) | 384×128 | `3cbdcbd1faa6` | พร้อมให้ Claude นำเข้า |
+| [hero_warrior_base_hurt_1f.png](../art/incoming/hero_warrior_base_hurt_1f.png) | 128×128 | `cc98065c82de` | พร้อมให้ Claude นำเข้า |
+| [hero_mage_default_idle_2f.png](../art/incoming/hero_mage_default_idle_2f.png) | 256×128 | `46d52a008aa4` | พร้อมให้ Claude นำเข้า |
+| [hero_mage_default_run_4f.png](../art/incoming/hero_mage_default_run_4f.png) | 512×128 | `f2be866022ef` | พร้อมให้ Claude นำเข้า |
+| [hero_mage_default_attack_3f.png](../art/incoming/hero_mage_default_attack_3f.png) | 384×128 | `259e30f8970b` | พร้อมให้ Claude นำเข้า |
+| [hero_mage_default_hurt_1f.png](../art/incoming/hero_mage_default_hurt_1f.png) | 128×128 | `b6a06423040c` | พร้อมให้ Claude นำเข้า |
+| [hero_mage_base_idle_2f.png](../art/incoming/hero_mage_base_idle_2f.png) | 256×128 | `5272a3bd0dcb` | พร้อมให้ Claude นำเข้า |
+| [hero_mage_base_run_4f.png](../art/incoming/hero_mage_base_run_4f.png) | 512×128 | `c90c35d8a888` | พร้อมให้ Claude นำเข้า |
+| [hero_mage_base_attack_3f.png](../art/incoming/hero_mage_base_attack_3f.png) | 384×128 | `e7ee688db59a` | พร้อมให้ Claude นำเข้า |
+| [hero_mage_base_hurt_1f.png](../art/incoming/hero_mage_base_hurt_1f.png) | 128×128 | `4dd21a1eb063` | พร้อมให้ Claude นำเข้า |
+
 ### N52 — เอฟเฟกต์สกิลจอมเวทนำร่อง (28/28 ไฟล์ · รอเจ้าของดู)
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n52-mage-vfx.md)
@@ -1051,13 +1047,19 @@
 | [fx_frost_hit_6f.png](../art/incoming/fx_frost_hit_6f.png) | 384×64 | `e20fead74a47` | พร้อมให้ Claude นำเข้า |
 | [fx_frost_spikes_6f.png](../art/incoming/fx_frost_spikes_6f.png) | 768×128 | `bcf11947e545` | พร้อมให้ Claude นำเข้า |
 
-### N50 — ตึกและของตกแต่งหมู่บ้าน HD (บ้านแดงต้นแบบ 1/55 แปลงแล้ว · ยังไม่ใส่ในเมือง)
+### N50 — ตึกและของตกแต่งหมู่บ้าน HD (7/55 แปลงแล้ว: บ้านแดง หอระฆัง ประตูเหนือ/ใต้ กำแพง 3 แบบ · ยังไม่ใส่ในเมือง)
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n50-village-kit.md)
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
 | [prop_town_house_red.png](../art/incoming/prop_town_house_red.png) | 300×320 | `73aca3a3899f` | พร้อมให้ Claude นำเข้า |
+| [prop_town_bell_tower.png](../art/incoming/prop_town_bell_tower.png) | 240×600 | `2fbd0e0187f6` | พร้อมให้ Claude นำเข้า |
+| [prop_town_gate_north.png](../art/incoming/prop_town_gate_north.png) | 520×440 | `99be4a29c684` | พร้อมให้ Claude นำเข้า |
+| [prop_town_gate_south.png](../art/incoming/prop_town_gate_south.png) | 480×400 | `dd7a6d0e547e` | พร้อมให้ Claude นำเข้า |
+| [prop_town_wall_h.png](../art/incoming/prop_town_wall_h.png) | 128×140 | `eddcce702bf1` | พร้อมให้ Claude นำเข้า |
+| [prop_town_wall_v.png](../art/incoming/prop_town_wall_v.png) | 56×192 | `adae9c9c4604` | พร้อมให้ Claude นำเข้า |
+| [prop_town_wall_corner.png](../art/incoming/prop_town_wall_corner.png) | 140×180 | `d47906050eb3` | พร้อมให้ Claude นำเข้า |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 
