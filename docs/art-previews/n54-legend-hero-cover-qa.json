@@ -8,7 +8,7 @@
     {
       "class": "warrior",
       "state": "idle",
-      "sha256": "e7d020acc0afc9d6d6a3e38fd42eb300ddbee0220463104655862d7e3d491d50",
+      "sha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
       "frames": 2,
       "rigPass": true,
       "pixelPass": true
@@ -16,7 +16,7 @@
     {
       "class": "warrior",
       "state": "run",
-      "sha256": "1d68f4f4a9a03600190e75f202bd4ec0f983d42dc4d0c492f004e6919da5f7ea",
+      "sha256": "965243f4262a3261f6c48bf564690992654a01764084516cba4ac11b19e939d7",
       "frames": 4,
       "rigPass": true,
       "pixelPass": true
@@ -24,7 +24,7 @@
     {
       "class": "mage",
       "state": "idle",
-      "sha256": "1f35a91130fa4d589fd97b6e1f76bca98a3c4e9b191302445417953a20c23c0c",
+      "sha256": "aab99c43ea096f1043ba47d26e4abeaf2e2e583d80e458fef7f881c2044a2100",
       "frames": 2,
       "rigPass": true,
       "pixelPass": true
@@ -32,7 +32,7 @@
     {
       "class": "mage",
       "state": "run",
-      "sha256": "807b14841687fd31948cd41e9e15b74dac8874deb9e5cf8f57c8b3ff1bf04557",
+      "sha256": "c4a5f0ba7c584a0b3857c7563465445023aa37ec3a698f1cb0925f96df440703",
       "frames": 4,
       "rigPass": true,
       "pixelPass": true
@@ -47,8 +47,59 @@
     128,
     192
   ],
-  "bodyShapePreserved": "neutral source unchanged, translated23 only; run poses newly drawn from3keys",
-  "visualMotionReview": "pending Head, not inferred from hashes",
+  "bodyShapePreserved": "neutral raw/static source unchanged; final idle translated23 plus explicit outerblack\u2192existingdarkpurple colour cleanup, no alpha/shape change; run poses newly drawn from3keys",
+  "outlineCleanup": {
+    "warrior": {
+      "outlineReplacementRGB": [
+        20,
+        7,
+        17
+      ],
+      "neutralOuterBlackPixelsChanged": [
+        [
+          150,
+          116
+        ],
+        [
+          86,
+          140
+        ],
+        [
+          148,
+          182
+        ]
+      ],
+      "rule": "Only opaqueRGB000 touching alpha0 mapped to existing darkpurple; interior/pupils/alpha/shape unchanged. Raw/static169 source retained."
+    },
+    "mage": {
+      "outlineReplacementRGB": [
+        17,
+        6,
+        22
+      ],
+      "neutralOuterBlackPixelsChanged": [
+        [
+          169,
+          110
+        ],
+        [
+          167,
+          121
+        ]
+      ],
+      "rule": "Only opaqueRGB000 touching alpha0 mapped to existing darkpurple; interior/pupils/alpha/shape unchanged. Raw/static169 source retained."
+    }
+  },
+  "visualMotionReview": "Head and independent W2 passed first idle/run source batch69797d2; current followup only maps outerblack colour, pose and alpha unchanged",
+  "motionReviewEvidence": {
+    "sourceCommit": "69797d221b5b51d6cde5cf65bc6a4388d0be02cf",
+    "reviewers": [
+      "Head Codex",
+      "W2 independent review45fcc41"
+    ],
+    "scope": "idle2/run4 first4 only",
+    "otherStatesAssessed": false
+  },
   "runtimeActivated": false,
   "CodeAdapterAcknowledged": false,
   "knownMissingStates": [
