@@ -3282,7 +3282,7 @@
     },
     {
       "id": "N43",
-      "title": "ชุดตกแต่งด่านป่าเห็ด (ชุดแรก 6/24: แผ่นมอส 2 ใบไม้ รากไม้ มอสเรืองแสง แอ่งน้ำ)",
+      "title": "ชุดตกแต่งด่านป่าเห็ด (20/24: แผ่นพื้น 6 ทางเดิน 3 ลายโรย 4 ลำแสง ซุ้มราก ตอไม้เห็ดชั้น พุ่มมืด กกเรืองแสง ก้อนหิน เสาซาก)",
       "phase": 2,
       "pr": 16,
       "preview": "docs/art-previews/n43-stage-kit-sheet.png",
@@ -3292,8 +3292,8 @@
       "prompt": "art/prompts/52-stage-environment-kit.md",
       "defaultUsage": {
         "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว 128×128 ตรง prompt · ยังไม่ใส่ในเกมจนถึงขั้นแผนที่เมือง (ลำดับเจ้าของ: UI → แผนที่เมือง → พื้นด่าน) · กติกาการวางอยู่ใน docs/art-previews/n43-stage-kit.md",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 45ed05b (6 of 24). Roads, decals, props, treelines, light shaft and mock-ups are still with Codex."
+        "description": "แปลงเข้า public/assets แล้ว ขนาดตรง prompt ทุกไฟล์ (โหลดในเกมได้ครบ) · ยังไม่ใส่ในเกมจนถึงขั้นแผนที่เมือง (ลำดับเจ้าของ: UI → แผนที่เมือง → พื้นด่าน) · กติกาการวางอยู่ใน docs/art-previews/n43-stage-kit.md",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 45ed05b (patches), a01a4f4 (trails, decals, light shaft) and 6cfab97 (props). Treelines and mock-ups are still with Codex."
       },
       "initialDeliveryCommit": "45ed05b",
       "files": [
@@ -3302,7 +3302,21 @@
         "tile_patch_mf_leaves_a.png",
         "tile_patch_mf_roots_a.png",
         "tile_patch_mf_glowmoss_a.png",
-        "tile_patch_mf_puddle_a.png"
+        "tile_patch_mf_puddle_a.png",
+        "tile_road_mf_a.png",
+        "tile_road_mf_b.png",
+        "tile_road_mf_c.png",
+        "tile_decal_mf_shrooms_tiny.png",
+        "tile_decal_mf_spores.png",
+        "tile_decal_mf_twigs.png",
+        "tile_decal_mf_pebbles_moss.png",
+        "prop_mf_root_arch.png",
+        "prop_mf_shelf_stump.png",
+        "prop_mf_bush_dark.png",
+        "prop_mf_glow_reeds.png",
+        "prop_mf_rocks.png",
+        "prop_mf_ruin_pillar.png",
+        "tile_fx_mf_lightshaft.png"
       ]
     },
     {
@@ -3319,9 +3333,12 @@
       "intendedUse": "slime family motion, src/render/slimeArt.ts",
       "initialDeliveryCommit": "1c4201bbb2b1e9a91cd18f069a956f6126f1d0d7",
       "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "slime family motion, src/render/slimeArt.ts: พร้อมให้ Claude นำเข้า 8 แผ่น native48px หลังหัวหน้าตรวจภาพ/44เฟรม/pipeline/GIF100ms; ยังไม่มีหลักฐานว่า runtime ใช้ชุดใหม่นี้แล้ว",
-        "evidence": "art/prompts/53-slime-family-motion.md; docs/art-previews/n44-slime-family.json"
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดแผ่นตามชื่อเอง (src/render/slimeArt.ts) ไม่ต้องแก้โค้ด · Claude เปิดเกม 2026-12-05: โหลดเป็น spritesheet ครบ 8 แผ่น เฟรมถูก (8/6/2/6) · เข้าด่านทุ่งหญ้า 2 เห็นสไลม์เขียวใช้แผ่นกระโดดและแผ่นละลายใหม่ (ภาพหน้าจอ) · สไลม์พิษโหลดแล้วแต่ยังไม่ได้เห็นในด่าน",
+        "evidence": "src/render/slimeArt.ts:37, src/render/slimeArt.ts:74, src/scenes/BootScene.ts:44, src/render/slimeMotion.ts:65",
+        "referenceKind": "optional-file",
+        "integrationRevision": "1c4201b",
+        "notes": "Delivered and registered by Codex (1c4201b, f0b949a); imported to public/assets by the art-codex Claude session 2026-12-05 (native sheets copied unchanged)."
       },
       "files": [
         "mon_slime_green_hop_8f.png",
@@ -3336,7 +3353,7 @@
     },
     {
       "id": "N45",
-      "title": "สไลม์หนืด สไลม์ระเบิด และเอฟเฟกต์เมือก",
+      "title": "สไลม์หนืด สไลม์ระเบิด และเอฟเฟกต์เมือก (ชุดแรก 6/12: หนืดครบ 4 ท่า ระเบิดกระโดด+พองตัว)",
       "phase": 1,
       "pr": 16,
       "preview": "docs/art-previews/n45-slime-sticky-boom-fx.png",
@@ -3346,9 +3363,12 @@
       "mode": "native-sheet",
       "prompt": "art/prompts/53-slime-family-motion.md",
       "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "slime family motion, src/render/slimeArt.ts",
-        "notes": "Artist delivery checked at native size; runtime import and playtest not verified by this task"
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดแผ่นตามชื่อเอง (src/render/slimeArt.ts) ไม่ต้องแก้โค้ด · Claude เปิดเกม 2026-12-05: โหลดเป็น spritesheet ครบ 6 แผ่น เฟรมถูก · ยังไม่ได้เห็นสไลม์หนืด/ระเบิดในด่าน · ที่เหลือของ N45 (ระเบิดเจ็บ/ละลาย เอฟเฟกต์เมือก) รอ Codex",
+        "notes": "Delivered and registered by Codex (7200c08, 6 of 12); imported to public/assets by the art-codex Claude session 2026-12-05 (native sheets copied unchanged).",
+        "referenceKind": "optional-file",
+        "evidence": "src/render/slimeArt.ts:39, src/render/slimeArt.ts:74, src/scenes/BootScene.ts:44, src/render/slimeMotion.ts:65",
+        "integrationRevision": "7200c08"
       },
       "files": [
         "mon_slime_sticky_hop_8f.png",
