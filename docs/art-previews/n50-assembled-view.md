@@ -1,8 +1,10 @@
 # N50 — ภาพเมืองจากชิ้นจริง (X1)
 
-สถานะ: **ภาพตรวจบางส่วน 13/55 — เมืองยังไม่ครบ** · มุมหลัก fountain · ไม่ใช่ภาพจับจากเกม
+สถานะ: **ภาพตรวจบางส่วน 29/55 — เมืองยังไม่ครบ** · มุมหลัก fountain · ไม่ใช่ภาพจับจากเกม
 
 ![ภาพประกอบจาก canonical จริง](n50-village-assembled-gameview.png)
+
+![ตลาดและสะพานจากชิ้นจริง](n50-village-assembled-market.png)
 
 ภาพนี้อ่านเฉพาะ N50 ที่มี PNG และ SHA ตรง manifest, พื้น N49 ปัจจุบัน และ Warrior N47 ที่เจ้าของผ่าน ไม่มีตึกเก่า/ตึก placeholder และไม่เปิดภาพแนวคิด N48 เป็น raster input เพื่อคัดพิกเซล
 
@@ -29,13 +31,13 @@
 | canonical | ขนาดโลก | สถานะ |
 |---|---|---|
 | prop_town_house_red.png | 150×160 | พร้อมประกอบ |
-| prop_town_house_blue.png | 150×160 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_house_green.png | 130×140 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_inn.png | 220×190 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_potion_shop.png | 170×180 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_smithy.png | 220×180 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_class_hall.png | 280×230 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_guild_house.png | 200×190 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
+| prop_town_house_blue.png | 150×160 | พร้อมประกอบ |
+| prop_town_house_green.png | 130×140 | พร้อมประกอบ |
+| prop_town_inn.png | 220×190 | พร้อมประกอบ |
+| prop_town_potion_shop.png | 170×180 | พร้อมประกอบ |
+| prop_town_smithy.png | 220×180 | พร้อมประกอบ |
+| prop_town_class_hall.png | 280×230 | พร้อมประกอบ |
+| prop_town_guild_house.png | 200×190 | พร้อมประกอบ |
 | prop_town_bell_tower.png | 120×300 | พร้อมประกอบ |
 | prop_town_gate_north.png | 260×220 | พร้อมประกอบ |
 | prop_town_gate_south.png | 240×200 | พร้อมประกอบ |
@@ -43,17 +45,17 @@
 | prop_town_wall_v.png | 28×96 | พร้อมประกอบ |
 | prop_town_wall_corner.png | 70×90 | พร้อมประกอบ |
 | prop_town_wall_water.png | 96×70 | พร้อมประกอบ |
-| prop_town_wardrobe_tent.png | 130×110 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_stall_red.png | 100×90 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_stall_blue.png | 100×90 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_stall_green.png | 100×90 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_quest_board.png | 70×80 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_market_board.png | 70×80 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
+| prop_town_wardrobe_tent.png | 130×110 | พร้อมประกอบ |
+| prop_town_stall_red.png | 100×90 | พร้อมประกอบ |
+| prop_town_stall_blue.png | 100×90 | พร้อมประกอบ |
+| prop_town_stall_green.png | 100×90 | พร้อมประกอบ |
+| prop_town_quest_board.png | 70×80 | พร้อมประกอบ |
+| prop_town_market_board.png | 70×80 | พร้อมประกอบ |
 | prop_town_fountain.png | 200×150 | พร้อมประกอบ |
 | prop_town_fountain_water_3f.png | 64×64 | พร้อมประกอบ |
-| prop_town_bridge.png | 180×110 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_dock.png | 120×70 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_well.png | 60×70 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
+| prop_town_bridge.png | 180×110 | พร้อมประกอบ |
+| prop_town_dock.png | 120×70 | พร้อมประกอบ |
+| prop_town_well.png | 60×70 | พร้อมประกอบ |
 | prop_town_windmill.png | 160×240 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
 | prop_town_tree_mushroom.png | 150×190 | พร้อมประกอบ |
 | prop_town_tree_oak.png | 140×170 | พร้อมประกอบ |
@@ -86,10 +88,10 @@
 
 พบ invalid 0, overlayรอanchor 0, มีไฟล์แต่ยังวางไม่ได้ 0 รายละเอียด/ตำแหน่งจริง/hash/front-base/footprint/depth order และภาพกล้องอยู่ใน [JSON](n50-assembled-view.json)
 
-- 13/55 canonical assets delivered: missing props are omitted, never placeholders; this is not the finished town.
+- 29/55 canonical assets delivered: missing props are omitted, never placeholders; this is not the finished town.
 - No runtime playtest, walk/collision test, NPC conversion or N50 art approval claimed.
 - Bridge is a single canonical sprite: hero stands on the market apron. Front-rail traversal requires runtime occlusion logic or inspected masks.
 - No smoke/lantern glow invented. Door/chimney/light positions are preserved as metadata for Claude; no game systems modified.
-- Only four assigned X1 files are published; optional fountain/market/home camera exports stay in ignored scratch until a final handoff requests them.
+- X1 publishes the compositor, fountain/main and market PNGs, JSON and MD. Other camera exports remain in scratch.
 
-X1 เขียนเฉพาะ compositor และ preview4ไฟล์นี้ ไม่แก้ art/incoming, main n50-village-kit.*, source ของผู้ผลิต, coord, registry, src, tools หรือ public/assets ผู้ผลิต n34 ทำ PNG ต่อ รองหัวหน้าจัดสถานะกลาง และ Claude ลงทะเบียน/นำเข้าเกม
+X1 เขียนเฉพาะ compositor และ preview5ไฟล์นี้ ไม่แก้ art/incoming, main n50-village-kit.*, source ของผู้ผลิต, coord, registry, src, tools หรือ public/assets ผู้ผลิต n34 ทำ PNG ต่อ รองหัวหน้าจัดสถานะกลาง และ Claude ลงทะเบียน/นำเข้าเกม

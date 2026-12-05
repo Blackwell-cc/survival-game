@@ -1,0 +1,4065 @@
+{
+  "task": "N50",
+  "scope": "native-candidates-only",
+  "group": "g5",
+  "groupName": "small-props",
+  "reviewer": "X4 independent QA",
+  "validatorVersion": "1.4.1",
+  "rules": "1.1.0",
+  "validatorSha256": "485838f3314d152e980dab7bf693a677e6a9dff114ca9945649871427cad34fe",
+  "mode": "partial",
+  "source": {
+    "root": "D:\\UPCLASS-N50-QA",
+    "candidateFile": "D:\\UPCLASS-N50-QA\\art\\source\\n50-g5-candidates.json",
+    "planSha256": "0f96b5953d82e58b440374165be8f0ab27d59f386cb5438a7b9fafa50be0c114",
+    "candidateJsonSha256": "7ebbd5901a14ea6000ffcb79d79242890df9038fbd380d1ac5ddfd4d0ffe3cf9",
+    "toolSha256": "a46e34d134473ae33c6201ad0dc764289eac3de8c4bd2cacd0edf66f95df47d9",
+    "candidateJsonStillMatchesAtFinish": true,
+    "checkoutHeadAtReview": "59dec848ab866573f318449395c87068340e3ffc"
+  },
+  "expectedCandidateCount": 21,
+  "canonicalCreatedDelta": 0,
+  "canonicalN50Completed": false,
+  "fullPass": false,
+  "completed": false,
+  "assets": [
+    {
+      "file": "prop_town_lamp_post.png",
+      "key": "lamp_post",
+      "scope": "native-candidate",
+      "nativePath": "art/source/n50-g5-pixels/prop_town_lamp_post.png",
+      "plannedTarget": "art/incoming/prop_town_lamp_post.png",
+      "sha256": "58a962e13ed02e896a3ab351638400c0d76863a683f691fa528539bf4213f0f9",
+      "anchorsSha256": "37c4961bfe2b4fa46e2c8f741c3dcf60020636c07d27c175497148e023052b45",
+      "cacheKey": "a25bc749c16f57df0bd3c7c99a926e99ea37c499c44435b314fcf56c190429e2",
+      "grid": [
+        52,
+        120
+      ],
+      "worldSize": [
+        26,
+        60
+      ],
+      "plannedScale": 3,
+      "nativeInputScale": 1,
+      "colorLimit": 24,
+      "errors": [],
+      "output": [
+        52,
+        120
+      ],
+      "nativeGrid": [
+        52,
+        120
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 23,
+      "palette": [
+        "#000000",
+        "#392925",
+        "#4f4a47",
+        "#572a29",
+        "#625650",
+        "#744325",
+        "#75502f",
+        "#817166",
+        "#8b7059",
+        "#916334",
+        "#9c8b7a",
+        "#ad7839",
+        "#b28f6b",
+        "#b7a38d",
+        "#c4934a",
+        "#caa47c",
+        "#cbb69f",
+        "#d7aa60",
+        "#deccb4",
+        "#e7a52d",
+        "#f5cb54",
+        "#f5edc9",
+        "#fae69c"
+      ],
+      "exactScale": 1,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSha256": "a5a92dc0314513ac10c7673a9aba5b68a89949b8642dc7f6c1cb87a3e1d3a4ba",
+          "body": {
+            "count": 1140,
+            "bounds": [
+              4,
+              4,
+              35,
+              118
+            ]
+          },
+          "shadow": {
+            "count": 6,
+            "bounds": [
+              18,
+              110,
+              37,
+              111
+            ]
+          },
+          "bodyBaseRow": 118
+        }
+      ],
+      "reused": true,
+      "anchors": {
+        "errors": [],
+        "notes": [],
+        "points": [
+          {
+            "name": "origin",
+            "point": [
+              26,
+              118
+            ],
+            "rgba": [
+              79,
+              74,
+              71,
+              255
+            ]
+          },
+          {
+            "name": "lanterns[0]",
+            "point": [
+              12,
+              39
+            ],
+            "rgba": [
+              245,
+              237,
+              201,
+              255
+            ]
+          }
+        ],
+        "blockingBoxes": [
+          {
+            "x": 17,
+            "y": 110,
+            "width": 19,
+            "depth": 9,
+            "bottom": 119
+          }
+        ],
+        "walkableGeometry": null,
+        "gate": null,
+        "riverFlow": null
+      },
+      "anchorUnitsSource": "nativeGridPixels",
+      "seams": null,
+      "overlay": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\58a962e13ed02e89\\prop_town_lamp_post-candidate-anchors.png",
+        "legend": {
+          "cyan": "blocking footprint plus separate blockers",
+          "green": "208px gate passage",
+          "yellow": "lantern/window",
+          "orange": "chimney",
+          "magenta": "origin/door/other anchor"
+        }
+      },
+      "expandedScratch": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\58a962e13ed02e89\\expanded-for-pipeline\\prop_town_lamp_post.png",
+        "scale": 3,
+        "size": [
+          156,
+          360
+        ],
+        "sha256": "4a6503ec2152aff0af8902dd92852b590be46c28b9fedce1b9d7c47c6ea53c32"
+      },
+      "pipeline": {
+        "pass": true,
+        "output": [
+          52,
+          120
+        ],
+        "rgbaPixelsCompared": 6240,
+        "outputSha256": "58a962e13ed02e896a3ab351638400c0d76863a683f691fa528539bf4213f0f9",
+        "minGridFromPlan": 52,
+        "actualCommand": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "D:\\UPCLASS-N50-QA\\tools\\pixelate.mjs",
+          "--out=D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\58a962e13ed02e89\\pipeline",
+          "--min-grid=52",
+          "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\58a962e13ed02e89\\expanded-for-pipeline\\prop_town_lamp_post.png"
+        ],
+        "log": "OK   prop_town_lamp_post.png: 156x360 is an exact x3 pixel grid -> 52x120, unchanged otherwise\n\n1 converted, 0 failed -> D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\58a962e13ed02e89\\pipeline\n"
+      },
+      "pipelineKey": "71759a2b302a37f9c939868b8d0443c6be1277e30fbf99c091e7b8826073193c",
+      "sourceStillMatchesAfterCheck": true,
+      "technicalPass": true,
+      "visualReview": {
+        "file": "prop_town_lamp_post.png",
+        "sha256": "58a962e13ed02e896a3ab351638400c0d76863a683f691fa528539bf4213f0f9",
+        "anchorsSha256": "37c4961bfe2b4fa46e2c8f741c3dcf60020636c07d27c175497148e023052b45",
+        "checks": {
+          "styleMatchesN48": true,
+          "noText": true,
+          "localOutline": true,
+          "blackOnlyFloorShadow": true,
+          "shadowInsideCanvas": true,
+          "actualFeatureAnchors": true,
+          "footprintAtBaseOnly": true,
+          "freshArtNotConceptCrop": true
+        },
+        "notes": "X4 inspected native art and anchor overlay against approved N48. No text, local outline, contained down-right floor shadow, actual feature points and base footprint confirmed. Native source provenance checked against supplied source, not a concept crop.",
+        "valid": true,
+        "requiredChecks": [
+          "styleMatchesN48",
+          "noText",
+          "localOutline",
+          "blackOnlyFloorShadow",
+          "shadowInsideCanvas",
+          "actualFeatureAnchors",
+          "footprintAtBaseOnly",
+          "freshArtNotConceptCrop"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "file": "prop_town_bench.png",
+      "key": "bench",
+      "scope": "native-candidate",
+      "nativePath": "art/source/n50-g5-pixels/prop_town_bench.png",
+      "plannedTarget": "art/incoming/prop_town_bench.png",
+      "sha256": "6b92a165a6589486841497e998bc68f8bff226e1b61e45153e6ff3ba85fc5198",
+      "anchorsSha256": "3352cbea80d55973e26d374aab461dcc7e73037ded53c7deeb8ea78b8ed5cd4e",
+      "cacheKey": "df329184a152e7b8c833bdd49180cfb8e316bb109d6919dcded55fe5dbc06e95",
+      "grid": [
+        120,
+        60
+      ],
+      "worldSize": [
+        60,
+        30
+      ],
+      "plannedScale": 3,
+      "nativeInputScale": 1,
+      "colorLimit": 24,
+      "errors": [],
+      "output": [
+        120,
+        60
+      ],
+      "nativeGrid": [
+        120,
+        60
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 10,
+      "palette": [
+        "#000000",
+        "#392925",
+        "#553b29",
+        "#744325",
+        "#75502f",
+        "#916334",
+        "#ad7839",
+        "#c4934a",
+        "#d7aa60",
+        "#dcba92"
+      ],
+      "exactScale": 1,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSha256": "8722936598ea141dc020eb2b4d110d19b65a5ecce361e641722913261f49319b",
+          "body": {
+            "count": 3393,
+            "bounds": [
+              13,
+              4,
+              106,
+              58
+            ]
+          },
+          "shadow": {
+            "count": 161,
+            "bounds": [
+              33,
+              43,
+              110,
+              46
+            ]
+          },
+          "bodyBaseRow": 58
+        }
+      ],
+      "reused": true,
+      "anchors": {
+        "errors": [],
+        "notes": [],
+        "points": [
+          {
+            "name": "origin",
+            "point": [
+              60,
+              58
+            ],
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "blockingBoxes": [
+          {
+            "x": 16,
+            "y": 43,
+            "width": 89,
+            "depth": 16,
+            "bottom": 59
+          }
+        ],
+        "walkableGeometry": null,
+        "gate": null,
+        "riverFlow": null
+      },
+      "anchorUnitsSource": "nativeGridPixels",
+      "seams": null,
+      "overlay": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\6b92a165a6589486\\prop_town_bench-candidate-anchors.png",
+        "legend": {
+          "cyan": "blocking footprint plus separate blockers",
+          "green": "208px gate passage",
+          "yellow": "lantern/window",
+          "orange": "chimney",
+          "magenta": "origin/door/other anchor"
+        }
+      },
+      "expandedScratch": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\6b92a165a6589486\\expanded-for-pipeline\\prop_town_bench.png",
+        "scale": 3,
+        "size": [
+          360,
+          180
+        ],
+        "sha256": "c26b7e703a0202301d21c9084924635db6e5fbf2170e5431349316cc86a31927"
+      },
+      "pipeline": {
+        "pass": true,
+        "output": [
+          120,
+          60
+        ],
+        "rgbaPixelsCompared": 7200,
+        "outputSha256": "6b92a165a6589486841497e998bc68f8bff226e1b61e45153e6ff3ba85fc5198",
+        "minGridFromPlan": 60,
+        "actualCommand": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "D:\\UPCLASS-N50-QA\\tools\\pixelate.mjs",
+          "--out=D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\6b92a165a6589486\\pipeline",
+          "--min-grid=60",
+          "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\6b92a165a6589486\\expanded-for-pipeline\\prop_town_bench.png"
+        ],
+        "log": "OK   prop_town_bench.png: 360x180 is an exact x3 pixel grid -> 120x60, unchanged otherwise\n\n1 converted, 0 failed -> D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\6b92a165a6589486\\pipeline\n"
+      },
+      "pipelineKey": "1fc59c4eb414a620b5850893c06c3c726a7c54ae7b1cd213ae21fb331cca1ecf",
+      "sourceStillMatchesAfterCheck": true,
+      "technicalPass": true,
+      "visualReview": {
+        "file": "prop_town_bench.png",
+        "sha256": "6b92a165a6589486841497e998bc68f8bff226e1b61e45153e6ff3ba85fc5198",
+        "anchorsSha256": "3352cbea80d55973e26d374aab461dcc7e73037ded53c7deeb8ea78b8ed5cd4e",
+        "checks": {
+          "styleMatchesN48": true,
+          "noText": true,
+          "localOutline": true,
+          "blackOnlyFloorShadow": true,
+          "shadowInsideCanvas": true,
+          "actualFeatureAnchors": true,
+          "footprintAtBaseOnly": true,
+          "freshArtNotConceptCrop": true
+        },
+        "notes": "X4 viewed current shorter contained shadow, base-only footprint, and both legs.",
+        "valid": true,
+        "requiredChecks": [
+          "styleMatchesN48",
+          "noText",
+          "localOutline",
+          "blackOnlyFloorShadow",
+          "shadowInsideCanvas",
+          "actualFeatureAnchors",
+          "footprintAtBaseOnly",
+          "freshArtNotConceptCrop"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "file": "prop_town_planter.png",
+      "key": "planter",
+      "scope": "native-candidate",
+      "nativePath": "art/source/n50-g5-pixels/prop_town_planter.png",
+      "plannedTarget": "art/incoming/prop_town_planter.png",
+      "sha256": "9532670bfa395c33abce6b756e252298d3c22ecd2d61142a417bb6bb71a60c4f",
+      "anchorsSha256": "600ff59c4c699d26a493d54096462e63bf47c0fd36514f32c513b809203de2fc",
+      "cacheKey": "a8ebbf95b39d76ec7bbc388a76deee6bf49d376e21fc182b619dec65fc8f818a",
+      "grid": [
+        64,
+        68
+      ],
+      "worldSize": [
+        32,
+        34
+      ],
+      "plannedScale": 3,
+      "nativeInputScale": 1,
+      "colorLimit": 24,
+      "errors": [],
+      "output": [
+        64,
+        68
+      ],
+      "nativeGrid": [
+        64,
+        68
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 23,
+      "palette": [
+        "#000000",
+        "#384c32",
+        "#392925",
+        "#4f4a47",
+        "#536733",
+        "#71853c",
+        "#744325",
+        "#75502f",
+        "#8b7059",
+        "#916334",
+        "#91a451",
+        "#ad7839",
+        "#adba64",
+        "#b28f6b",
+        "#bb527c",
+        "#c4934a",
+        "#d7aa60",
+        "#dd7599",
+        "#e7a52d",
+        "#ef9daf",
+        "#f3d4cc",
+        "#f5cb54",
+        "#fae69c"
+      ],
+      "exactScale": 1,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSha256": "b395aa5c23cac3cabf585f0658e521e62716b1e642cb0de33188b33fdee63313",
+          "body": {
+            "count": 1907,
+            "bounds": [
+              7,
+              13,
+              58,
+              66
+            ]
+          },
+          "shadow": {
+            "count": 7,
+            "bounds": [
+              48,
+              56,
+              52,
+              57
+            ]
+          },
+          "bodyBaseRow": 66
+        }
+      ],
+      "reused": true,
+      "anchors": {
+        "errors": [],
+        "notes": [],
+        "points": [
+          {
+            "name": "origin",
+            "point": [
+              32,
+              66
+            ],
+            "rgba": [
+              57,
+              41,
+              37,
+              255
+            ]
+          }
+        ],
+        "blockingBoxes": [
+          {
+            "x": 17,
+            "y": 55,
+            "width": 31,
+            "depth": 12,
+            "bottom": 67
+          }
+        ],
+        "walkableGeometry": null,
+        "gate": null,
+        "riverFlow": null
+      },
+      "anchorUnitsSource": "nativeGridPixels",
+      "seams": null,
+      "overlay": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\9532670bfa395c33\\prop_town_planter-candidate-anchors.png",
+        "legend": {
+          "cyan": "blocking footprint plus separate blockers",
+          "green": "208px gate passage",
+          "yellow": "lantern/window",
+          "orange": "chimney",
+          "magenta": "origin/door/other anchor"
+        }
+      },
+      "expandedScratch": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\9532670bfa395c33\\expanded-for-pipeline\\prop_town_planter.png",
+        "scale": 3,
+        "size": [
+          192,
+          204
+        ],
+        "sha256": "b8c658f996668ab54fc07e5d4bb957d8b69e248ac6a86d049be735705b2034fd"
+      },
+      "pipeline": {
+        "pass": true,
+        "output": [
+          64,
+          68
+        ],
+        "rgbaPixelsCompared": 4352,
+        "outputSha256": "9532670bfa395c33abce6b756e252298d3c22ecd2d61142a417bb6bb71a60c4f",
+        "minGridFromPlan": 64,
+        "actualCommand": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "D:\\UPCLASS-N50-QA\\tools\\pixelate.mjs",
+          "--out=D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\9532670bfa395c33\\pipeline",
+          "--min-grid=64",
+          "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\9532670bfa395c33\\expanded-for-pipeline\\prop_town_planter.png"
+        ],
+        "log": "OK   prop_town_planter.png: 192x204 is an exact x3 pixel grid -> 64x68, unchanged otherwise\n\n1 converted, 0 failed -> D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\9532670bfa395c33\\pipeline\n"
+      },
+      "pipelineKey": "9d97dd36b4027fd5276fbaa9744d98be4276a2af56008006338b1a0869cb426c",
+      "sourceStillMatchesAfterCheck": true,
+      "technicalPass": true,
+      "visualReview": {
+        "file": "prop_town_planter.png",
+        "sha256": "9532670bfa395c33abce6b756e252298d3c22ecd2d61142a417bb6bb71a60c4f",
+        "anchorsSha256": "600ff59c4c699d26a493d54096462e63bf47c0fd36514f32c513b809203de2fc",
+        "checks": {
+          "styleMatchesN48": true,
+          "noText": true,
+          "localOutline": true,
+          "blackOnlyFloorShadow": true,
+          "shadowInsideCanvas": true,
+          "actualFeatureAnchors": true,
+          "footprintAtBaseOnly": true,
+          "freshArtNotConceptCrop": true
+        },
+        "notes": "X4 inspected native art and anchor overlay against approved N48. No text, local outline, contained down-right floor shadow, actual feature points and base footprint confirmed. Native source provenance checked against supplied source, not a concept crop.",
+        "valid": true,
+        "requiredChecks": [
+          "styleMatchesN48",
+          "noText",
+          "localOutline",
+          "blackOnlyFloorShadow",
+          "shadowInsideCanvas",
+          "actualFeatureAnchors",
+          "footprintAtBaseOnly",
+          "freshArtNotConceptCrop"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "file": "prop_town_flower_bed.png",
+      "key": "flower_bed",
+      "scope": "native-candidate",
+      "nativePath": "art/source/n50-g5-pixels/prop_town_flower_bed.png",
+      "plannedTarget": "art/incoming/prop_town_flower_bed.png",
+      "sha256": "84d156d0f0445d49289a8daa4e87f8dd3ed8415843b70a6c437e7323f5963d74",
+      "anchorsSha256": "3fe11287effbdc16ce1c5ae9ed5198559e5eeb6d589dcfff2e55c3a5ec8ad4e0",
+      "cacheKey": "672440e9f9998e7dba256860d17289c94934919a8b0651b6eb8323a7fa4d765b",
+      "grid": [
+        120,
+        60
+      ],
+      "worldSize": [
+        60,
+        30
+      ],
+      "plannedScale": 3,
+      "nativeInputScale": 1,
+      "colorLimit": 24,
+      "errors": [],
+      "output": [
+        120,
+        60
+      ],
+      "nativeGrid": [
+        120,
+        60
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 22,
+      "palette": [
+        "#000000",
+        "#384c32",
+        "#392925",
+        "#4f4a47",
+        "#536733",
+        "#553b29",
+        "#625650",
+        "#71853c",
+        "#817166",
+        "#91a451",
+        "#9c8b7a",
+        "#b7a38d",
+        "#bb527c",
+        "#cbb69f",
+        "#dd7599",
+        "#deccb4",
+        "#e7a52d",
+        "#ead9be",
+        "#ef9daf",
+        "#f5cb54",
+        "#f5edc9",
+        "#fae69c"
+      ],
+      "exactScale": 1,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSha256": "744c26ebcb31e36bff2ff53a40b0933af0fd04db5f3ced9efc56edff6c454a7b",
+          "body": {
+            "count": 3610,
+            "bounds": [
+              7,
+              19,
+              114,
+              58
+            ]
+          },
+          "shadow": {
+            "count": 10,
+            "bounds": [
+              114,
+              42,
+              117,
+              45
+            ]
+          },
+          "bodyBaseRow": 58
+        }
+      ],
+      "reused": true,
+      "anchors": {
+        "errors": [],
+        "notes": [],
+        "points": [
+          {
+            "name": "origin",
+            "point": [
+              60,
+              58
+            ],
+            "rgba": [
+              85,
+              59,
+              41,
+              255
+            ]
+          }
+        ],
+        "blockingBoxes": [
+          {
+            "x": 7,
+            "y": 41,
+            "width": 108,
+            "depth": 18,
+            "bottom": 59
+          }
+        ],
+        "walkableGeometry": null,
+        "gate": null,
+        "riverFlow": null
+      },
+      "anchorUnitsSource": "nativeGridPixels",
+      "seams": null,
+      "overlay": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\84d156d0f0445d49\\prop_town_flower_bed-candidate-anchors.png",
+        "legend": {
+          "cyan": "blocking footprint plus separate blockers",
+          "green": "208px gate passage",
+          "yellow": "lantern/window",
+          "orange": "chimney",
+          "magenta": "origin/door/other anchor"
+        }
+      },
+      "expandedScratch": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\84d156d0f0445d49\\expanded-for-pipeline\\prop_town_flower_bed.png",
+        "scale": 3,
+        "size": [
+          360,
+          180
+        ],
+        "sha256": "182a6193c43d3092bb33f7fd74ed53d8f7907781af4dc9696146ef0e7d87ab2c"
+      },
+      "pipeline": {
+        "pass": true,
+        "output": [
+          120,
+          60
+        ],
+        "rgbaPixelsCompared": 7200,
+        "outputSha256": "84d156d0f0445d49289a8daa4e87f8dd3ed8415843b70a6c437e7323f5963d74",
+        "minGridFromPlan": 60,
+        "actualCommand": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "D:\\UPCLASS-N50-QA\\tools\\pixelate.mjs",
+          "--out=D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\84d156d0f0445d49\\pipeline",
+          "--min-grid=60",
+          "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\84d156d0f0445d49\\expanded-for-pipeline\\prop_town_flower_bed.png"
+        ],
+        "log": "OK   prop_town_flower_bed.png: 360x180 is an exact x3 pixel grid -> 120x60, unchanged otherwise\n\n1 converted, 0 failed -> D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\84d156d0f0445d49\\pipeline\n"
+      },
+      "pipelineKey": "50b8e0e6efb88957db0a77650b44aa99d7b264039c5510ff9ea5a74780e8c125",
+      "sourceStillMatchesAfterCheck": true,
+      "technicalPass": true,
+      "visualReview": {
+        "file": "prop_town_flower_bed.png",
+        "sha256": "84d156d0f0445d49289a8daa4e87f8dd3ed8415843b70a6c437e7323f5963d74",
+        "anchorsSha256": "3fe11287effbdc16ce1c5ae9ed5198559e5eeb6d589dcfff2e55c3a5ec8ad4e0",
+        "checks": {
+          "styleMatchesN48": true,
+          "noText": true,
+          "localOutline": true,
+          "blackOnlyFloorShadow": true,
+          "shadowInsideCanvas": true,
+          "actualFeatureAnchors": true,
+          "footprintAtBaseOnly": true,
+          "freshArtNotConceptCrop": true
+        },
+        "notes": "X4 inspected native art and anchor overlay against approved N48. No text, local outline, contained down-right floor shadow, actual feature points and base footprint confirmed. Native source provenance checked against supplied source, not a concept crop.",
+        "valid": true,
+        "requiredChecks": [
+          "styleMatchesN48",
+          "noText",
+          "localOutline",
+          "blackOnlyFloorShadow",
+          "shadowInsideCanvas",
+          "actualFeatureAnchors",
+          "footprintAtBaseOnly",
+          "freshArtNotConceptCrop"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "file": "prop_town_herb_garden_bed.png",
+      "key": "herb_garden_bed",
+      "scope": "native-candidate",
+      "nativePath": "art/source/n50-g5-pixels/prop_town_herb_garden_bed.png",
+      "plannedTarget": "art/incoming/prop_town_herb_garden_bed.png",
+      "sha256": "adb4a8427176ac0d903961017cbdf01adfbfb2b6d24f93d794f20c836c6f45cd",
+      "anchorsSha256": "cc617c9122a9f85b50c543c744fb105b463bf9ecf1f8bf3c99132042266ec519",
+      "cacheKey": "936f9945734b7d0daf4e7e8fbe101ff045f37ea98123d3a5e9f55a9c8bb225f4",
+      "grid": [
+        120,
+        80
+      ],
+      "worldSize": [
+        60,
+        40
+      ],
+      "plannedScale": 3,
+      "nativeInputScale": 1,
+      "colorLimit": 24,
+      "errors": [],
+      "output": [
+        120,
+        80
+      ],
+      "nativeGrid": [
+        120,
+        80
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 24,
+      "palette": [
+        "#000000",
+        "#384c32",
+        "#392925",
+        "#536733",
+        "#553b29",
+        "#5c3d60",
+        "#71853c",
+        "#744325",
+        "#75502f",
+        "#916334",
+        "#91a451",
+        "#936692",
+        "#ad7839",
+        "#adba64",
+        "#b7a38d",
+        "#b87121",
+        "#bd8aaf",
+        "#c4934a",
+        "#d3d78a",
+        "#d7aa60",
+        "#e7a52d",
+        "#ead9be",
+        "#f5cb54",
+        "#f5edc9"
+      ],
+      "exactScale": 1,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSha256": "97679897717720e68f47289b4e327a71d16b6db451c11611763035630f00ce59",
+          "body": {
+            "count": 5511,
+            "bounds": [
+              10,
+              19,
+              117,
+              78
+            ]
+          },
+          "shadow": {
+            "count": 15,
+            "bounds": [
+              111,
+              61,
+              116,
+              64
+            ]
+          },
+          "bodyBaseRow": 78
+        }
+      ],
+      "reused": true,
+      "anchors": {
+        "errors": [],
+        "notes": [],
+        "points": [
+          {
+            "name": "origin",
+            "point": [
+              60,
+              78
+            ],
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "blockingBoxes": [
+          {
+            "x": 10,
+            "y": 60,
+            "width": 103,
+            "depth": 19,
+            "bottom": 79
+          }
+        ],
+        "walkableGeometry": null,
+        "gate": null,
+        "riverFlow": null
+      },
+      "anchorUnitsSource": "nativeGridPixels",
+      "seams": null,
+      "overlay": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\adb4a8427176ac0d\\prop_town_herb_garden_bed-candidate-anchors.png",
+        "legend": {
+          "cyan": "blocking footprint plus separate blockers",
+          "green": "208px gate passage",
+          "yellow": "lantern/window",
+          "orange": "chimney",
+          "magenta": "origin/door/other anchor"
+        }
+      },
+      "expandedScratch": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\adb4a8427176ac0d\\expanded-for-pipeline\\prop_town_herb_garden_bed.png",
+        "scale": 3,
+        "size": [
+          360,
+          240
+        ],
+        "sha256": "884085d8b7f45c41bb5ef851e37a33cf931e2a71290295af642c49f4c8a8dce6"
+      },
+      "pipeline": {
+        "pass": true,
+        "output": [
+          120,
+          80
+        ],
+        "rgbaPixelsCompared": 9600,
+        "outputSha256": "adb4a8427176ac0d903961017cbdf01adfbfb2b6d24f93d794f20c836c6f45cd",
+        "minGridFromPlan": 80,
+        "actualCommand": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "D:\\UPCLASS-N50-QA\\tools\\pixelate.mjs",
+          "--out=D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\adb4a8427176ac0d\\pipeline",
+          "--min-grid=80",
+          "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\adb4a8427176ac0d\\expanded-for-pipeline\\prop_town_herb_garden_bed.png"
+        ],
+        "log": "OK   prop_town_herb_garden_bed.png: 360x240 is an exact x3 pixel grid -> 120x80, unchanged otherwise\n\n1 converted, 0 failed -> D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\adb4a8427176ac0d\\pipeline\n"
+      },
+      "pipelineKey": "df08e1a042310eb7cb4bab6a37020b951e1b8768d4ae339870ba2ae59d921946",
+      "sourceStillMatchesAfterCheck": true,
+      "technicalPass": true,
+      "visualReview": {
+        "file": "prop_town_herb_garden_bed.png",
+        "sha256": "adb4a8427176ac0d903961017cbdf01adfbfb2b6d24f93d794f20c836c6f45cd",
+        "anchorsSha256": "cc617c9122a9f85b50c543c744fb105b463bf9ecf1f8bf3c99132042266ec519",
+        "checks": {
+          "styleMatchesN48": true,
+          "noText": true,
+          "localOutline": true,
+          "blackOnlyFloorShadow": true,
+          "shadowInsideCanvas": true,
+          "actualFeatureAnchors": true,
+          "footprintAtBaseOnly": true,
+          "freshArtNotConceptCrop": true
+        },
+        "notes": "X4 inspected native art and anchor overlay against approved N48. No text, local outline, contained down-right floor shadow, actual feature points and base footprint confirmed. Native source provenance checked against supplied source, not a concept crop.",
+        "valid": true,
+        "requiredChecks": [
+          "styleMatchesN48",
+          "noText",
+          "localOutline",
+          "blackOnlyFloorShadow",
+          "shadowInsideCanvas",
+          "actualFeatureAnchors",
+          "footprintAtBaseOnly",
+          "freshArtNotConceptCrop"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "file": "prop_town_barrel_group.png",
+      "key": "barrel_group",
+      "scope": "native-candidate",
+      "nativePath": "art/source/n50-g5-pixels/prop_town_barrel_group.png",
+      "plannedTarget": "art/incoming/prop_town_barrel_group.png",
+      "sha256": "ca6125215decbb1b60c0ba9588b07c166cfc167ed35514eb454efd8a87dbecc3",
+      "anchorsSha256": "61e6201471cf924427a05c9c35b2367af93ee3832ce900ed40a208716feabdf6",
+      "cacheKey": "c402323df9a20fa9461405a68fc8cfd5d0df5ed1ddf7198da2d1d835b99df963",
+      "grid": [
+        112,
+        88
+      ],
+      "worldSize": [
+        56,
+        44
+      ],
+      "plannedScale": 3,
+      "nativeInputScale": 1,
+      "colorLimit": 24,
+      "errors": [],
+      "output": [
+        112,
+        88
+      ],
+      "nativeGrid": [
+        112,
+        88
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 15,
+      "palette": [
+        "#000000",
+        "#392925",
+        "#553b29",
+        "#744325",
+        "#75502f",
+        "#8b7059",
+        "#916334",
+        "#ad7839",
+        "#b28f6b",
+        "#b87121",
+        "#c4934a",
+        "#caa47c",
+        "#d7aa60",
+        "#dcba92",
+        "#e7a52d"
+      ],
+      "exactScale": 1,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSha256": "d9a696f339d5b08cb30a66c93ff663cc37ae3085c2dc3d035ae770d8908adb5f",
+          "body": {
+            "count": 5277,
+            "bounds": [
+              17,
+              4,
+              96,
+              86
+            ]
+          },
+          "shadow": {
+            "count": 13,
+            "bounds": [
+              95,
+              73,
+              101,
+              75
+            ]
+          },
+          "bodyBaseRow": 86
+        }
+      ],
+      "reused": true,
+      "anchors": {
+        "errors": [],
+        "notes": [],
+        "points": [
+          {
+            "name": "origin",
+            "point": [
+              56,
+              86
+            ],
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "blockingBoxes": [
+          {
+            "x": 18,
+            "y": 72,
+            "width": 78,
+            "depth": 15,
+            "bottom": 87
+          }
+        ],
+        "walkableGeometry": null,
+        "gate": null,
+        "riverFlow": null
+      },
+      "anchorUnitsSource": "nativeGridPixels",
+      "seams": null,
+      "overlay": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\ca6125215decbb1b\\prop_town_barrel_group-candidate-anchors.png",
+        "legend": {
+          "cyan": "blocking footprint plus separate blockers",
+          "green": "208px gate passage",
+          "yellow": "lantern/window",
+          "orange": "chimney",
+          "magenta": "origin/door/other anchor"
+        }
+      },
+      "expandedScratch": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\ca6125215decbb1b\\expanded-for-pipeline\\prop_town_barrel_group.png",
+        "scale": 3,
+        "size": [
+          336,
+          264
+        ],
+        "sha256": "bc62034258c77f310e31a06e0b0ee020117e277b17b19327eae86d0271db24c7"
+      },
+      "pipeline": {
+        "pass": true,
+        "output": [
+          112,
+          88
+        ],
+        "rgbaPixelsCompared": 9856,
+        "outputSha256": "ca6125215decbb1b60c0ba9588b07c166cfc167ed35514eb454efd8a87dbecc3",
+        "minGridFromPlan": 88,
+        "actualCommand": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "D:\\UPCLASS-N50-QA\\tools\\pixelate.mjs",
+          "--out=D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\ca6125215decbb1b\\pipeline",
+          "--min-grid=88",
+          "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\ca6125215decbb1b\\expanded-for-pipeline\\prop_town_barrel_group.png"
+        ],
+        "log": "OK   prop_town_barrel_group.png: 336x264 is an exact x3 pixel grid -> 112x88, unchanged otherwise\n\n1 converted, 0 failed -> D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\ca6125215decbb1b\\pipeline\n"
+      },
+      "pipelineKey": "946e8e7c4e6e00409a7efebadce072851c8fd78f5a98b9aa009f5b99b7fb3786",
+      "sourceStillMatchesAfterCheck": true,
+      "technicalPass": true,
+      "visualReview": {
+        "file": "prop_town_barrel_group.png",
+        "sha256": "ca6125215decbb1b60c0ba9588b07c166cfc167ed35514eb454efd8a87dbecc3",
+        "anchorsSha256": "61e6201471cf924427a05c9c35b2367af93ee3832ce900ed40a208716feabdf6",
+        "checks": {
+          "styleMatchesN48": true,
+          "noText": true,
+          "localOutline": true,
+          "blackOnlyFloorShadow": true,
+          "shadowInsideCanvas": true,
+          "actualFeatureAnchors": true,
+          "footprintAtBaseOnly": true,
+          "freshArtNotConceptCrop": true
+        },
+        "notes": "X4 inspected native art and anchor overlay against approved N48. No text, local outline, contained down-right floor shadow, actual feature points and base footprint confirmed. Native source provenance checked against supplied source, not a concept crop.",
+        "valid": true,
+        "requiredChecks": [
+          "styleMatchesN48",
+          "noText",
+          "localOutline",
+          "blackOnlyFloorShadow",
+          "shadowInsideCanvas",
+          "actualFeatureAnchors",
+          "footprintAtBaseOnly",
+          "freshArtNotConceptCrop"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "file": "prop_town_crate_group.png",
+      "key": "crate_group",
+      "scope": "native-candidate",
+      "nativePath": "art/source/n50-g5-pixels/prop_town_crate_group.png",
+      "plannedTarget": "art/incoming/prop_town_crate_group.png",
+      "sha256": "77dbecf255d2ada1d79ded900111b001d0ae6cb73916e9e8c9ad3d0d451b77fe",
+      "anchorsSha256": "3094ab66d834e9554b6ba793f6d132844babe875df0b2ed22b71a5c4358d1641",
+      "cacheKey": "82c8c4f81ea3f97554f742de4f356d1048663482966dbe3bd15db3da2fe1bce4",
+      "grid": [
+        112,
+        88
+      ],
+      "worldSize": [
+        56,
+        44
+      ],
+      "plannedScale": 3,
+      "nativeInputScale": 1,
+      "colorLimit": 24,
+      "errors": [],
+      "output": [
+        112,
+        88
+      ],
+      "nativeGrid": [
+        112,
+        88
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 14,
+      "palette": [
+        "#000000",
+        "#392925",
+        "#4f4a47",
+        "#553b29",
+        "#744325",
+        "#75502f",
+        "#817166",
+        "#916334",
+        "#ad7839",
+        "#b28f6b",
+        "#b7a38d",
+        "#c4934a",
+        "#d7aa60",
+        "#dcba92"
+      ],
+      "exactScale": 1,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSha256": "7574529de4427143cc13874776e5a7a94716fd720409406098524a0dfc5623e7",
+          "body": {
+            "count": 5190,
+            "bounds": [
+              15,
+              4,
+              97,
+              86
+            ]
+          },
+          "shadow": {
+            "count": 18,
+            "bounds": [
+              95,
+              72,
+              103,
+              74
+            ]
+          },
+          "bodyBaseRow": 86
+        }
+      ],
+      "reused": true,
+      "anchors": {
+        "errors": [],
+        "notes": [],
+        "points": [
+          {
+            "name": "origin",
+            "point": [
+              56,
+              86
+            ],
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "blockingBoxes": [
+          {
+            "x": 15,
+            "y": 71,
+            "width": 83,
+            "depth": 16,
+            "bottom": 87
+          }
+        ],
+        "walkableGeometry": null,
+        "gate": null,
+        "riverFlow": null
+      },
+      "anchorUnitsSource": "nativeGridPixels",
+      "seams": null,
+      "overlay": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\77dbecf255d2ada1\\prop_town_crate_group-candidate-anchors.png",
+        "legend": {
+          "cyan": "blocking footprint plus separate blockers",
+          "green": "208px gate passage",
+          "yellow": "lantern/window",
+          "orange": "chimney",
+          "magenta": "origin/door/other anchor"
+        }
+      },
+      "expandedScratch": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\77dbecf255d2ada1\\expanded-for-pipeline\\prop_town_crate_group.png",
+        "scale": 3,
+        "size": [
+          336,
+          264
+        ],
+        "sha256": "d48ead17cafc828632ab34823a78c42d8d00e58a135a1a429d60058812e42b7d"
+      },
+      "pipeline": {
+        "pass": true,
+        "output": [
+          112,
+          88
+        ],
+        "rgbaPixelsCompared": 9856,
+        "outputSha256": "77dbecf255d2ada1d79ded900111b001d0ae6cb73916e9e8c9ad3d0d451b77fe",
+        "minGridFromPlan": 88,
+        "actualCommand": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "D:\\UPCLASS-N50-QA\\tools\\pixelate.mjs",
+          "--out=D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\77dbecf255d2ada1\\pipeline",
+          "--min-grid=88",
+          "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\77dbecf255d2ada1\\expanded-for-pipeline\\prop_town_crate_group.png"
+        ],
+        "log": "OK   prop_town_crate_group.png: 336x264 is an exact x3 pixel grid -> 112x88, unchanged otherwise\n\n1 converted, 0 failed -> D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\77dbecf255d2ada1\\pipeline\n"
+      },
+      "pipelineKey": "462a060054b8b32e3e3928a425f734641554ec64a15c324a749dc4436344039f",
+      "sourceStillMatchesAfterCheck": true,
+      "technicalPass": true,
+      "visualReview": {
+        "file": "prop_town_crate_group.png",
+        "sha256": "77dbecf255d2ada1d79ded900111b001d0ae6cb73916e9e8c9ad3d0d451b77fe",
+        "anchorsSha256": "3094ab66d834e9554b6ba793f6d132844babe875df0b2ed22b71a5c4358d1641",
+        "checks": {
+          "styleMatchesN48": true,
+          "noText": true,
+          "localOutline": true,
+          "blackOnlyFloorShadow": true,
+          "shadowInsideCanvas": true,
+          "actualFeatureAnchors": true,
+          "footprintAtBaseOnly": true,
+          "freshArtNotConceptCrop": true
+        },
+        "notes": "X4 inspected native art and anchor overlay against approved N48. No text, local outline, contained down-right floor shadow, actual feature points and base footprint confirmed. Native source provenance checked against supplied source, not a concept crop.",
+        "valid": true,
+        "requiredChecks": [
+          "styleMatchesN48",
+          "noText",
+          "localOutline",
+          "blackOnlyFloorShadow",
+          "shadowInsideCanvas",
+          "actualFeatureAnchors",
+          "footprintAtBaseOnly",
+          "freshArtNotConceptCrop"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "file": "prop_town_sacks.png",
+      "key": "sacks",
+      "scope": "native-candidate",
+      "nativePath": "art/source/n50-g5-pixels/prop_town_sacks.png",
+      "plannedTarget": "art/incoming/prop_town_sacks.png",
+      "sha256": "0de74d94735367a5d0f62312c02f2f5bd5fd9b382d512562e51aebffc5d8192f",
+      "anchorsSha256": "695431bdaf6e0912975e5347f23956206f55292fb5837bb0a3d5158af8666c28",
+      "cacheKey": "2d8698c8f4a7a120c1292e5644fcee306568571ca238ec3d53913ff0c5363cba",
+      "grid": [
+        88,
+        60
+      ],
+      "worldSize": [
+        44,
+        30
+      ],
+      "plannedScale": 3,
+      "nativeInputScale": 1,
+      "colorLimit": 24,
+      "errors": [],
+      "output": [
+        88,
+        60
+      ],
+      "nativeGrid": [
+        88,
+        60
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 18,
+      "palette": [
+        "#000000",
+        "#392925",
+        "#553b29",
+        "#744325",
+        "#75502f",
+        "#8b7059",
+        "#916334",
+        "#ad7839",
+        "#b28f6b",
+        "#b87121",
+        "#c4934a",
+        "#caa47c",
+        "#d7aa60",
+        "#dcba92",
+        "#e7a52d",
+        "#e8cda8",
+        "#f5cb54",
+        "#fae69c"
+      ],
+      "exactScale": 1,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSha256": "0c0edb933612569ee9b54b3cd446c52cb4c7118898fece81dc0dd03f6a8e4907",
+          "body": {
+            "count": 2423,
+            "bounds": [
+              13,
+              4,
+              76,
+              58
+            ]
+          },
+          "shadow": {
+            "count": 15,
+            "bounds": [
+              76,
+              45,
+              82,
+              48
+            ]
+          },
+          "bodyBaseRow": 58
+        }
+      ],
+      "reused": true,
+      "anchors": {
+        "errors": [],
+        "notes": [],
+        "points": [
+          {
+            "name": "origin",
+            "point": [
+              44,
+              58
+            ],
+            "rgba": [
+              57,
+              41,
+              37,
+              255
+            ]
+          }
+        ],
+        "blockingBoxes": [
+          {
+            "x": 13,
+            "y": 45,
+            "width": 64,
+            "depth": 14,
+            "bottom": 59
+          }
+        ],
+        "walkableGeometry": null,
+        "gate": null,
+        "riverFlow": null
+      },
+      "anchorUnitsSource": "nativeGridPixels",
+      "seams": null,
+      "overlay": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\0de74d94735367a5\\prop_town_sacks-candidate-anchors.png",
+        "legend": {
+          "cyan": "blocking footprint plus separate blockers",
+          "green": "208px gate passage",
+          "yellow": "lantern/window",
+          "orange": "chimney",
+          "magenta": "origin/door/other anchor"
+        }
+      },
+      "expandedScratch": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\0de74d94735367a5\\expanded-for-pipeline\\prop_town_sacks.png",
+        "scale": 3,
+        "size": [
+          264,
+          180
+        ],
+        "sha256": "623c13d71548df0a3344c1cbc17f39db8c4ce46ac16280af284bb1c22305522a"
+      },
+      "pipeline": {
+        "pass": true,
+        "output": [
+          88,
+          60
+        ],
+        "rgbaPixelsCompared": 5280,
+        "outputSha256": "0de74d94735367a5d0f62312c02f2f5bd5fd9b382d512562e51aebffc5d8192f",
+        "minGridFromPlan": 60,
+        "actualCommand": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "D:\\UPCLASS-N50-QA\\tools\\pixelate.mjs",
+          "--out=D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\0de74d94735367a5\\pipeline",
+          "--min-grid=60",
+          "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\0de74d94735367a5\\expanded-for-pipeline\\prop_town_sacks.png"
+        ],
+        "log": "OK   prop_town_sacks.png: 264x180 is an exact x3 pixel grid -> 88x60, unchanged otherwise\n\n1 converted, 0 failed -> D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\0de74d94735367a5\\pipeline\n"
+      },
+      "pipelineKey": "30b3e309c60d3ba9d469b6f9a0cc9b9ea19c5d6a931939daf05be7965a909f13",
+      "sourceStillMatchesAfterCheck": true,
+      "technicalPass": true,
+      "visualReview": {
+        "file": "prop_town_sacks.png",
+        "sha256": "0de74d94735367a5d0f62312c02f2f5bd5fd9b382d512562e51aebffc5d8192f",
+        "anchorsSha256": "695431bdaf6e0912975e5347f23956206f55292fb5837bb0a3d5158af8666c28",
+        "checks": {
+          "styleMatchesN48": true,
+          "noText": true,
+          "localOutline": true,
+          "blackOnlyFloorShadow": true,
+          "shadowInsideCanvas": true,
+          "actualFeatureAnchors": true,
+          "footprintAtBaseOnly": true,
+          "freshArtNotConceptCrop": true
+        },
+        "notes": "X4 inspected native art and anchor overlay against approved N48. No text, local outline, contained down-right floor shadow, actual feature points and base footprint confirmed. Native source provenance checked against supplied source, not a concept crop.",
+        "valid": true,
+        "requiredChecks": [
+          "styleMatchesN48",
+          "noText",
+          "localOutline",
+          "blackOnlyFloorShadow",
+          "shadowInsideCanvas",
+          "actualFeatureAnchors",
+          "footprintAtBaseOnly",
+          "freshArtNotConceptCrop"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "file": "prop_town_hay_bale.png",
+      "key": "hay_bale",
+      "scope": "native-candidate",
+      "nativePath": "art/source/n50-g5-pixels/prop_town_hay_bale.png",
+      "plannedTarget": "art/incoming/prop_town_hay_bale.png",
+      "sha256": "d5fbe4dcb20ff5108ee054b86059d420224fe0fa51f681a61fce3f8f0a798295",
+      "anchorsSha256": "0664fa12e15cca75865499add96b86be937cee88d5e2f396f0f800f3f73de1db",
+      "cacheKey": "c68b4395ef177b5808637bda7acbbc9881eed6227eb33b12998a6d1bca5b9d74",
+      "grid": [
+        96,
+        72
+      ],
+      "worldSize": [
+        48,
+        36
+      ],
+      "plannedScale": 3,
+      "nativeInputScale": 1,
+      "colorLimit": 24,
+      "errors": [],
+      "output": [
+        96,
+        72
+      ],
+      "nativeGrid": [
+        96,
+        72
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 12,
+      "palette": [
+        "#000000",
+        "#392925",
+        "#553b29",
+        "#744325",
+        "#75502f",
+        "#916334",
+        "#ad7839",
+        "#b87121",
+        "#c4934a",
+        "#d7aa60",
+        "#e7a52d",
+        "#f5cb54"
+      ],
+      "exactScale": 1,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSha256": "44535fd8ffe48498748f0447c4be585aafd9378dd57cc1434f3de5739fcda1ae",
+          "body": {
+            "count": 3515,
+            "bounds": [
+              6,
+              16,
+              88,
+              70
+            ]
+          },
+          "shadow": {
+            "count": 16,
+            "bounds": [
+              9,
+              55,
+              92,
+              58
+            ]
+          },
+          "bodyBaseRow": 70
+        }
+      ],
+      "reused": true,
+      "anchors": {
+        "errors": [],
+        "notes": [],
+        "points": [
+          {
+            "name": "origin",
+            "point": [
+              48,
+              70
+            ],
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "blockingBoxes": [
+          {
+            "x": 8,
+            "y": 55,
+            "width": 81,
+            "depth": 16,
+            "bottom": 71
+          }
+        ],
+        "walkableGeometry": null,
+        "gate": null,
+        "riverFlow": null
+      },
+      "anchorUnitsSource": "nativeGridPixels",
+      "seams": null,
+      "overlay": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\d5fbe4dcb20ff510\\prop_town_hay_bale-candidate-anchors.png",
+        "legend": {
+          "cyan": "blocking footprint plus separate blockers",
+          "green": "208px gate passage",
+          "yellow": "lantern/window",
+          "orange": "chimney",
+          "magenta": "origin/door/other anchor"
+        }
+      },
+      "expandedScratch": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\d5fbe4dcb20ff510\\expanded-for-pipeline\\prop_town_hay_bale.png",
+        "scale": 3,
+        "size": [
+          288,
+          216
+        ],
+        "sha256": "2c25d0960b1004a5e574cb8551be6eaa08ec54ed5a97399cf73ddc10ecba9884"
+      },
+      "pipeline": {
+        "pass": true,
+        "output": [
+          96,
+          72
+        ],
+        "rgbaPixelsCompared": 6912,
+        "outputSha256": "d5fbe4dcb20ff5108ee054b86059d420224fe0fa51f681a61fce3f8f0a798295",
+        "minGridFromPlan": 72,
+        "actualCommand": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "D:\\UPCLASS-N50-QA\\tools\\pixelate.mjs",
+          "--out=D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\d5fbe4dcb20ff510\\pipeline",
+          "--min-grid=72",
+          "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\d5fbe4dcb20ff510\\expanded-for-pipeline\\prop_town_hay_bale.png"
+        ],
+        "log": "OK   prop_town_hay_bale.png: 288x216 is an exact x3 pixel grid -> 96x72, unchanged otherwise\n\n1 converted, 0 failed -> D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\d5fbe4dcb20ff510\\pipeline\n"
+      },
+      "pipelineKey": "79aede8452ad6dbbf940c4ff58173e3e8315eb3ca2aef1dd93473208e50f63c0",
+      "sourceStillMatchesAfterCheck": true,
+      "technicalPass": true,
+      "visualReview": {
+        "file": "prop_town_hay_bale.png",
+        "sha256": "d5fbe4dcb20ff5108ee054b86059d420224fe0fa51f681a61fce3f8f0a798295",
+        "anchorsSha256": "0664fa12e15cca75865499add96b86be937cee88d5e2f396f0f800f3f73de1db",
+        "checks": {
+          "styleMatchesN48": true,
+          "noText": true,
+          "localOutline": true,
+          "blackOnlyFloorShadow": true,
+          "shadowInsideCanvas": true,
+          "actualFeatureAnchors": true,
+          "footprintAtBaseOnly": true,
+          "freshArtNotConceptCrop": true
+        },
+        "notes": "X4 inspected native art and anchor overlay against approved N48. No text, local outline, contained down-right floor shadow, actual feature points and base footprint confirmed. Native source provenance checked against supplied source, not a concept crop.",
+        "valid": true,
+        "requiredChecks": [
+          "styleMatchesN48",
+          "noText",
+          "localOutline",
+          "blackOnlyFloorShadow",
+          "shadowInsideCanvas",
+          "actualFeatureAnchors",
+          "footprintAtBaseOnly",
+          "freshArtNotConceptCrop"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "file": "prop_town_hand_cart.png",
+      "key": "hand_cart",
+      "scope": "native-candidate",
+      "nativePath": "art/source/n50-g5-pixels/prop_town_hand_cart.png",
+      "plannedTarget": "art/incoming/prop_town_hand_cart.png",
+      "sha256": "571f7d135a5e1c653a8fc5610ff18b541d819c60a03a0bad3636163c786c911a",
+      "anchorsSha256": "9e555194825a7bcb9bd9d5990a66bbb9adcfdf87b70d867335d223f96da9e5f8",
+      "cacheKey": "6e308e0cb8fb548cb42a7a934a728dfa225205ce2f921efbff42122e422857c8",
+      "grid": [
+        120,
+        96
+      ],
+      "worldSize": [
+        60,
+        48
+      ],
+      "plannedScale": 3,
+      "nativeInputScale": 1,
+      "colorLimit": 24,
+      "errors": [],
+      "output": [
+        120,
+        96
+      ],
+      "nativeGrid": [
+        120,
+        96
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 17,
+      "palette": [
+        "#000000",
+        "#392925",
+        "#553b29",
+        "#625650",
+        "#744325",
+        "#75502f",
+        "#817166",
+        "#916334",
+        "#ad7839",
+        "#b28f6b",
+        "#b87121",
+        "#c4934a",
+        "#caa47c",
+        "#d7aa60",
+        "#dcba92",
+        "#e7a52d",
+        "#e8cda8"
+      ],
+      "exactScale": 1,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSha256": "b8535641a13dc8d583b3d075dcdb10197cfebb613b92910764d3bc0b97c5a5f4",
+          "body": {
+            "count": 4833,
+            "bounds": [
+              13,
+              4,
+              117,
+              94
+            ]
+          },
+          "shadow": {
+            "count": 301,
+            "bounds": [
+              14,
+              74,
+              113,
+              78
+            ]
+          },
+          "bodyBaseRow": 94
+        }
+      ],
+      "reused": true,
+      "anchors": {
+        "errors": [],
+        "notes": [],
+        "points": [
+          {
+            "name": "origin",
+            "point": [
+              60,
+              94
+            ],
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "blockingBoxes": [
+          {
+            "x": 13,
+            "y": 74,
+            "width": 95,
+            "depth": 21,
+            "bottom": 95
+          }
+        ],
+        "walkableGeometry": null,
+        "gate": null,
+        "riverFlow": null
+      },
+      "anchorUnitsSource": "nativeGridPixels",
+      "seams": null,
+      "overlay": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\571f7d135a5e1c65\\prop_town_hand_cart-candidate-anchors.png",
+        "legend": {
+          "cyan": "blocking footprint plus separate blockers",
+          "green": "208px gate passage",
+          "yellow": "lantern/window",
+          "orange": "chimney",
+          "magenta": "origin/door/other anchor"
+        }
+      },
+      "expandedScratch": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\571f7d135a5e1c65\\expanded-for-pipeline\\prop_town_hand_cart.png",
+        "scale": 3,
+        "size": [
+          360,
+          288
+        ],
+        "sha256": "41db1eca583dce155359732deb69fa5139966765345b8c4d486f8fd599a8ab41"
+      },
+      "pipeline": {
+        "pass": true,
+        "output": [
+          120,
+          96
+        ],
+        "rgbaPixelsCompared": 11520,
+        "outputSha256": "571f7d135a5e1c653a8fc5610ff18b541d819c60a03a0bad3636163c786c911a",
+        "minGridFromPlan": 96,
+        "actualCommand": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "D:\\UPCLASS-N50-QA\\tools\\pixelate.mjs",
+          "--out=D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\571f7d135a5e1c65\\pipeline",
+          "--min-grid=96",
+          "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\571f7d135a5e1c65\\expanded-for-pipeline\\prop_town_hand_cart.png"
+        ],
+        "log": "OK   prop_town_hand_cart.png: 360x288 is an exact x3 pixel grid -> 120x96, unchanged otherwise\n\n1 converted, 0 failed -> D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\571f7d135a5e1c65\\pipeline\n"
+      },
+      "pipelineKey": "5f8f7e6a066220ac7ada5b02be7b09f59c915f396e66c5160cd4feb8a636f0c4",
+      "sourceStillMatchesAfterCheck": true,
+      "technicalPass": true,
+      "visualReview": {
+        "file": "prop_town_hand_cart.png",
+        "sha256": "571f7d135a5e1c653a8fc5610ff18b541d819c60a03a0bad3636163c786c911a",
+        "anchorsSha256": "9e555194825a7bcb9bd9d5990a66bbb9adcfdf87b70d867335d223f96da9e5f8",
+        "checks": {
+          "styleMatchesN48": true,
+          "noText": true,
+          "localOutline": true,
+          "blackOnlyFloorShadow": true,
+          "shadowInsideCanvas": true,
+          "actualFeatureAnchors": true,
+          "footprintAtBaseOnly": true,
+          "freshArtNotConceptCrop": true
+        },
+        "notes": "X4 inspected native art and anchor overlay against approved N48. No text, local outline, contained down-right floor shadow, actual feature points and base footprint confirmed. Native source provenance checked against supplied source, not a concept crop.",
+        "valid": true,
+        "requiredChecks": [
+          "styleMatchesN48",
+          "noText",
+          "localOutline",
+          "blackOnlyFloorShadow",
+          "shadowInsideCanvas",
+          "actualFeatureAnchors",
+          "footprintAtBaseOnly",
+          "freshArtNotConceptCrop"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "file": "prop_town_training_dummy.png",
+      "key": "training_dummy",
+      "scope": "native-candidate",
+      "nativePath": "art/source/n50-g5-pixels/prop_town_training_dummy.png",
+      "plannedTarget": "art/incoming/prop_town_training_dummy.png",
+      "sha256": "67fbc6310bd60fe90a89231e41f3fac49a57971af4a4217d64beb21ad91daeea",
+      "anchorsSha256": "318cb285162f76e018897c31b49fb86559f9f64222af73056b6062ed650b3545",
+      "cacheKey": "4641509cb6a03b69b43dae5e43fe4d2533aefe7c8b449be6ebb9e8849e533218",
+      "grid": [
+        60,
+        112
+      ],
+      "worldSize": [
+        30,
+        56
+      ],
+      "plannedScale": 3,
+      "nativeInputScale": 1,
+      "colorLimit": 24,
+      "errors": [],
+      "output": [
+        60,
+        112
+      ],
+      "nativeGrid": [
+        60,
+        112
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 14,
+      "palette": [
+        "#000000",
+        "#392925",
+        "#553b29",
+        "#744325",
+        "#75502f",
+        "#916334",
+        "#ad7839",
+        "#b28f6b",
+        "#b87121",
+        "#c4934a",
+        "#d7aa60",
+        "#dcba92",
+        "#e7a52d",
+        "#f5cb54"
+      ],
+      "exactScale": 1,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSha256": "0f4aa4197749b6cfa4b6e5f4535329a7668a6ef719777e3884ac4e91ba9d9972",
+          "body": {
+            "count": 2072,
+            "bounds": [
+              9,
+              10,
+              56,
+              110
+            ]
+          },
+          "shadow": {
+            "count": 13,
+            "bounds": [
+              48,
+              98,
+              54,
+              100
+            ]
+          },
+          "bodyBaseRow": 110
+        }
+      ],
+      "reused": true,
+      "anchors": {
+        "errors": [],
+        "notes": [],
+        "points": [
+          {
+            "name": "origin",
+            "point": [
+              30,
+              110
+            ],
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "blockingBoxes": [
+          {
+            "x": 13,
+            "y": 97,
+            "width": 36,
+            "depth": 14,
+            "bottom": 111
+          }
+        ],
+        "walkableGeometry": null,
+        "gate": null,
+        "riverFlow": null
+      },
+      "anchorUnitsSource": "nativeGridPixels",
+      "seams": null,
+      "overlay": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\67fbc6310bd60fe9\\prop_town_training_dummy-candidate-anchors.png",
+        "legend": {
+          "cyan": "blocking footprint plus separate blockers",
+          "green": "208px gate passage",
+          "yellow": "lantern/window",
+          "orange": "chimney",
+          "magenta": "origin/door/other anchor"
+        }
+      },
+      "expandedScratch": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\67fbc6310bd60fe9\\expanded-for-pipeline\\prop_town_training_dummy.png",
+        "scale": 3,
+        "size": [
+          180,
+          336
+        ],
+        "sha256": "b63300e4b5ef9f4d5a0ea9fc9bbbd910716ca645eb1cf8de4db6fa1574d53aba"
+      },
+      "pipeline": {
+        "pass": true,
+        "output": [
+          60,
+          112
+        ],
+        "rgbaPixelsCompared": 6720,
+        "outputSha256": "67fbc6310bd60fe90a89231e41f3fac49a57971af4a4217d64beb21ad91daeea",
+        "minGridFromPlan": 60,
+        "actualCommand": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "D:\\UPCLASS-N50-QA\\tools\\pixelate.mjs",
+          "--out=D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\67fbc6310bd60fe9\\pipeline",
+          "--min-grid=60",
+          "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\67fbc6310bd60fe9\\expanded-for-pipeline\\prop_town_training_dummy.png"
+        ],
+        "log": "OK   prop_town_training_dummy.png: 180x336 is an exact x3 pixel grid -> 60x112, unchanged otherwise\n\n1 converted, 0 failed -> D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\67fbc6310bd60fe9\\pipeline\n"
+      },
+      "pipelineKey": "ed61bc7744274abe7774eec49260928efd7550ebffd385cf2de9905fdc4d1b11",
+      "sourceStillMatchesAfterCheck": true,
+      "technicalPass": true,
+      "visualReview": {
+        "file": "prop_town_training_dummy.png",
+        "sha256": "67fbc6310bd60fe90a89231e41f3fac49a57971af4a4217d64beb21ad91daeea",
+        "anchorsSha256": "318cb285162f76e018897c31b49fb86559f9f64222af73056b6062ed650b3545",
+        "checks": {
+          "styleMatchesN48": true,
+          "noText": true,
+          "localOutline": true,
+          "blackOnlyFloorShadow": true,
+          "shadowInsideCanvas": true,
+          "actualFeatureAnchors": true,
+          "footprintAtBaseOnly": true,
+          "freshArtNotConceptCrop": true
+        },
+        "notes": "X4 inspected native art and anchor overlay against approved N48. No text, local outline, contained down-right floor shadow, actual feature points and base footprint confirmed. Native source provenance checked against supplied source, not a concept crop.",
+        "valid": true,
+        "requiredChecks": [
+          "styleMatchesN48",
+          "noText",
+          "localOutline",
+          "blackOnlyFloorShadow",
+          "shadowInsideCanvas",
+          "actualFeatureAnchors",
+          "footprintAtBaseOnly",
+          "freshArtNotConceptCrop"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "file": "prop_town_weapon_rack.png",
+      "key": "weapon_rack",
+      "scope": "native-candidate",
+      "nativePath": "art/source/n50-g5-pixels/prop_town_weapon_rack.png",
+      "plannedTarget": "art/incoming/prop_town_weapon_rack.png",
+      "sha256": "d37e85e6e713d7a01d0eb9ff1cd144b070f5f486c9e4112cceb1702ef2d7300c",
+      "anchorsSha256": "0e7d51a0069484face1d67a81e07b99b31a4995823e3b495d525b04cdfba5e1b",
+      "cacheKey": "6358609474382f244b07b63cde1791b03a4328916e8f6108814fcb85097c4227",
+      "grid": [
+        120,
+        108
+      ],
+      "worldSize": [
+        60,
+        54
+      ],
+      "plannedScale": 3,
+      "nativeInputScale": 1,
+      "colorLimit": 24,
+      "errors": [],
+      "output": [
+        120,
+        108
+      ],
+      "nativeGrid": [
+        120,
+        108
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 22,
+      "palette": [
+        "#000000",
+        "#392925",
+        "#4c4447",
+        "#553b29",
+        "#625650",
+        "#744325",
+        "#75502f",
+        "#817166",
+        "#916334",
+        "#9c8b7a",
+        "#ad7839",
+        "#b7a38d",
+        "#b87121",
+        "#c4934a",
+        "#cbb69f",
+        "#d7aa60",
+        "#dcba92",
+        "#e7a52d",
+        "#e8cda8",
+        "#ead9be",
+        "#f2ddbd",
+        "#f5cb54"
+      ],
+      "exactScale": 1,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSha256": "a0eb25f6ad559e51cf155d37eb0817d8cfa909edf1ddb2f2277beead5987e851",
+          "body": {
+            "count": 6452,
+            "bounds": [
+              7,
+              11,
+              114,
+              106
+            ]
+          },
+          "shadow": {
+            "count": 20,
+            "bounds": [
+              7,
+              90,
+              116,
+              93
+            ]
+          },
+          "bodyBaseRow": 106
+        }
+      ],
+      "reused": true,
+      "anchors": {
+        "errors": [],
+        "notes": [],
+        "points": [
+          {
+            "name": "origin",
+            "point": [
+              60,
+              106
+            ],
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "blockingBoxes": [
+          {
+            "x": 7,
+            "y": 90,
+            "width": 108,
+            "depth": 17,
+            "bottom": 107
+          }
+        ],
+        "walkableGeometry": null,
+        "gate": null,
+        "riverFlow": null
+      },
+      "anchorUnitsSource": "nativeGridPixels",
+      "seams": null,
+      "overlay": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\d37e85e6e713d7a0\\prop_town_weapon_rack-candidate-anchors.png",
+        "legend": {
+          "cyan": "blocking footprint plus separate blockers",
+          "green": "208px gate passage",
+          "yellow": "lantern/window",
+          "orange": "chimney",
+          "magenta": "origin/door/other anchor"
+        }
+      },
+      "expandedScratch": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\d37e85e6e713d7a0\\expanded-for-pipeline\\prop_town_weapon_rack.png",
+        "scale": 3,
+        "size": [
+          360,
+          324
+        ],
+        "sha256": "ab77b692961a7aba1d1686f705c8459bf9a3f021cbe087d33fe9792ffdc471c7"
+      },
+      "pipeline": {
+        "pass": true,
+        "output": [
+          120,
+          108
+        ],
+        "rgbaPixelsCompared": 12960,
+        "outputSha256": "d37e85e6e713d7a01d0eb9ff1cd144b070f5f486c9e4112cceb1702ef2d7300c",
+        "minGridFromPlan": 108,
+        "actualCommand": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "D:\\UPCLASS-N50-QA\\tools\\pixelate.mjs",
+          "--out=D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\d37e85e6e713d7a0\\pipeline",
+          "--min-grid=108",
+          "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\d37e85e6e713d7a0\\expanded-for-pipeline\\prop_town_weapon_rack.png"
+        ],
+        "log": "OK   prop_town_weapon_rack.png: 360x324 is an exact x3 pixel grid -> 120x108, unchanged otherwise\n\n1 converted, 0 failed -> D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\d37e85e6e713d7a0\\pipeline\n"
+      },
+      "pipelineKey": "55de10eccc18d99e1b7aabdce42f198df5b26241bd041c080ff2f98dafe5e7e4",
+      "sourceStillMatchesAfterCheck": true,
+      "technicalPass": true,
+      "visualReview": {
+        "file": "prop_town_weapon_rack.png",
+        "sha256": "d37e85e6e713d7a01d0eb9ff1cd144b070f5f486c9e4112cceb1702ef2d7300c",
+        "anchorsSha256": "0e7d51a0069484face1d67a81e07b99b31a4995823e3b495d525b04cdfba5e1b",
+        "checks": {
+          "styleMatchesN48": true,
+          "noText": true,
+          "localOutline": true,
+          "blackOnlyFloorShadow": true,
+          "shadowInsideCanvas": true,
+          "actualFeatureAnchors": true,
+          "footprintAtBaseOnly": true,
+          "freshArtNotConceptCrop": true
+        },
+        "notes": "X4 inspected native art and anchor overlay against approved N48. No text, local outline, contained down-right floor shadow, actual feature points and base footprint confirmed. Native source provenance checked against supplied source, not a concept crop.",
+        "valid": true,
+        "requiredChecks": [
+          "styleMatchesN48",
+          "noText",
+          "localOutline",
+          "blackOnlyFloorShadow",
+          "shadowInsideCanvas",
+          "actualFeatureAnchors",
+          "footprintAtBaseOnly",
+          "freshArtNotConceptCrop"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "file": "prop_town_anvil.png",
+      "key": "anvil",
+      "scope": "native-candidate",
+      "nativePath": "art/source/n50-g5-pixels/prop_town_anvil.png",
+      "plannedTarget": "art/incoming/prop_town_anvil.png",
+      "sha256": "9e412be3f5305bb86d49e0b97989ade817c243473422835aa2e755dee5c7cb73",
+      "anchorsSha256": "a835ee399d6337017152efb8caa4d7a5cf4e06b0a09583abfd0bfc61276fbbae",
+      "cacheKey": "63861e6c717dae199d4c63bbd421cb852f29e67c10c0355a6a5ad59e9c3c246f",
+      "grid": [
+        80,
+        60
+      ],
+      "worldSize": [
+        40,
+        30
+      ],
+      "plannedScale": 3,
+      "nativeInputScale": 1,
+      "colorLimit": 24,
+      "errors": [],
+      "output": [
+        80,
+        60
+      ],
+      "nativeGrid": [
+        80,
+        60
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 21,
+      "palette": [
+        "#000000",
+        "#392925",
+        "#393c4f",
+        "#4c4c5d",
+        "#553b29",
+        "#626270",
+        "#744325",
+        "#75502f",
+        "#787a84",
+        "#916334",
+        "#95959b",
+        "#ad7839",
+        "#b28f6b",
+        "#b87121",
+        "#c2b6a1",
+        "#c4934a",
+        "#caa47c",
+        "#d7aa60",
+        "#dcba92",
+        "#e7a52d",
+        "#ead9be"
+      ],
+      "exactScale": 1,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSha256": "96696bb6a4a49b4930d68d8492a11ff442b8567263082a5457dbc05425543aa6",
+          "body": {
+            "count": 2187,
+            "bounds": [
+              10,
+              4,
+              66,
+              58
+            ]
+          },
+          "shadow": {
+            "count": 18,
+            "bounds": [
+              33,
+              45,
+              67,
+              48
+            ]
+          },
+          "bodyBaseRow": 58
+        }
+      ],
+      "reused": true,
+      "anchors": {
+        "errors": [],
+        "notes": [],
+        "points": [
+          {
+            "name": "origin",
+            "point": [
+              40,
+              58
+            ],
+            "rgba": [
+              57,
+              41,
+              37,
+              255
+            ]
+          }
+        ],
+        "blockingBoxes": [
+          {
+            "x": 19,
+            "y": 45,
+            "width": 43,
+            "depth": 14,
+            "bottom": 59
+          }
+        ],
+        "walkableGeometry": null,
+        "gate": null,
+        "riverFlow": null
+      },
+      "anchorUnitsSource": "nativeGridPixels",
+      "seams": null,
+      "overlay": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\9e412be3f5305bb8\\prop_town_anvil-candidate-anchors.png",
+        "legend": {
+          "cyan": "blocking footprint plus separate blockers",
+          "green": "208px gate passage",
+          "yellow": "lantern/window",
+          "orange": "chimney",
+          "magenta": "origin/door/other anchor"
+        }
+      },
+      "expandedScratch": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\9e412be3f5305bb8\\expanded-for-pipeline\\prop_town_anvil.png",
+        "scale": 3,
+        "size": [
+          240,
+          180
+        ],
+        "sha256": "a3674365cb3cd6dbd976aa951fa4afb8f47e3ea87c24d6c7e4804a222037fac3"
+      },
+      "pipeline": {
+        "pass": true,
+        "output": [
+          80,
+          60
+        ],
+        "rgbaPixelsCompared": 4800,
+        "outputSha256": "9e412be3f5305bb86d49e0b97989ade817c243473422835aa2e755dee5c7cb73",
+        "minGridFromPlan": 60,
+        "actualCommand": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "D:\\UPCLASS-N50-QA\\tools\\pixelate.mjs",
+          "--out=D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\9e412be3f5305bb8\\pipeline",
+          "--min-grid=60",
+          "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\9e412be3f5305bb8\\expanded-for-pipeline\\prop_town_anvil.png"
+        ],
+        "log": "OK   prop_town_anvil.png: 240x180 is an exact x3 pixel grid -> 80x60, unchanged otherwise\n\n1 converted, 0 failed -> D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\9e412be3f5305bb8\\pipeline\n"
+      },
+      "pipelineKey": "3c209bde816ca3c13794466cbf28a3dc17c6f00894b94f0c0a48f8b7e71f2ab7",
+      "sourceStillMatchesAfterCheck": true,
+      "technicalPass": true,
+      "visualReview": {
+        "file": "prop_town_anvil.png",
+        "sha256": "9e412be3f5305bb86d49e0b97989ade817c243473422835aa2e755dee5c7cb73",
+        "anchorsSha256": "a835ee399d6337017152efb8caa4d7a5cf4e06b0a09583abfd0bfc61276fbbae",
+        "checks": {
+          "styleMatchesN48": true,
+          "noText": true,
+          "localOutline": true,
+          "blackOnlyFloorShadow": true,
+          "shadowInsideCanvas": true,
+          "actualFeatureAnchors": true,
+          "footprintAtBaseOnly": true,
+          "freshArtNotConceptCrop": true
+        },
+        "notes": "X4 inspected native art and anchor overlay against approved N48. No text, local outline, contained down-right floor shadow, actual feature points and base footprint confirmed. Native source provenance checked against supplied source, not a concept crop.",
+        "valid": true,
+        "requiredChecks": [
+          "styleMatchesN48",
+          "noText",
+          "localOutline",
+          "blackOnlyFloorShadow",
+          "shadowInsideCanvas",
+          "actualFeatureAnchors",
+          "footprintAtBaseOnly",
+          "freshArtNotConceptCrop"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "file": "prop_town_vegetable_patch.png",
+      "key": "vegetable_patch",
+      "scope": "native-candidate",
+      "nativePath": "art/source/n50-g5-pixels/prop_town_vegetable_patch.png",
+      "plannedTarget": "art/incoming/prop_town_vegetable_patch.png",
+      "sha256": "8b9115c8f274128545547ac036d1ad812b3e9737a7031a0b644cb66c41ae0b84",
+      "anchorsSha256": "9d13604da2107ee39b468360c924f550e929a43b104f56c1c0a1d48d1547dcda",
+      "cacheKey": "68bc3efb7b7d114f611dd7a9e1f5aafb0c8e70a9cc25e12b704a62496cef1782",
+      "grid": [
+        120,
+        96
+      ],
+      "worldSize": [
+        60,
+        48
+      ],
+      "plannedScale": 3,
+      "nativeInputScale": 1,
+      "colorLimit": 24,
+      "errors": [],
+      "output": [
+        120,
+        96
+      ],
+      "nativeGrid": [
+        120,
+        96
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 23,
+      "palette": [
+        "#000000",
+        "#384c32",
+        "#392925",
+        "#536733",
+        "#553b29",
+        "#71853c",
+        "#744325",
+        "#75502f",
+        "#916334",
+        "#91a451",
+        "#9b3f2a",
+        "#ad7839",
+        "#adba64",
+        "#b94e2d",
+        "#c4934a",
+        "#cf6032",
+        "#d3d78a",
+        "#d7aa60",
+        "#df773b",
+        "#e7a52d",
+        "#ec9149",
+        "#f5cb54",
+        "#fae69c"
+      ],
+      "exactScale": 1,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSha256": "a3b2776a455c13bea36f6bda60ebd3206807f1a9bd9d9d1850c4ff64dbff6073",
+          "body": {
+            "count": 4718,
+            "bounds": [
+              10,
+              37,
+              117,
+              94
+            ]
+          },
+          "shadow": {
+            "count": 21,
+            "bounds": [
+              108,
+              76,
+              115,
+              79
+            ]
+          },
+          "bodyBaseRow": 94
+        }
+      ],
+      "reused": true,
+      "anchors": {
+        "errors": [],
+        "notes": [],
+        "points": [
+          {
+            "name": "origin",
+            "point": [
+              60,
+              94
+            ],
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "blockingBoxes": [
+          {
+            "x": 10,
+            "y": 75,
+            "width": 100,
+            "depth": 20,
+            "bottom": 95
+          }
+        ],
+        "walkableGeometry": null,
+        "gate": null,
+        "riverFlow": null
+      },
+      "anchorUnitsSource": "nativeGridPixels",
+      "seams": null,
+      "overlay": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\8b9115c8f2741285\\prop_town_vegetable_patch-candidate-anchors.png",
+        "legend": {
+          "cyan": "blocking footprint plus separate blockers",
+          "green": "208px gate passage",
+          "yellow": "lantern/window",
+          "orange": "chimney",
+          "magenta": "origin/door/other anchor"
+        }
+      },
+      "expandedScratch": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\8b9115c8f2741285\\expanded-for-pipeline\\prop_town_vegetable_patch.png",
+        "scale": 3,
+        "size": [
+          360,
+          288
+        ],
+        "sha256": "3413694b8af900f61d3407b0a79991eb0226450a444961a56da741bd94345709"
+      },
+      "pipeline": {
+        "pass": true,
+        "output": [
+          120,
+          96
+        ],
+        "rgbaPixelsCompared": 11520,
+        "outputSha256": "8b9115c8f274128545547ac036d1ad812b3e9737a7031a0b644cb66c41ae0b84",
+        "minGridFromPlan": 96,
+        "actualCommand": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "D:\\UPCLASS-N50-QA\\tools\\pixelate.mjs",
+          "--out=D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\8b9115c8f2741285\\pipeline",
+          "--min-grid=96",
+          "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\8b9115c8f2741285\\expanded-for-pipeline\\prop_town_vegetable_patch.png"
+        ],
+        "log": "OK   prop_town_vegetable_patch.png: 360x288 is an exact x3 pixel grid -> 120x96, unchanged otherwise\n\n1 converted, 0 failed -> D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\8b9115c8f2741285\\pipeline\n"
+      },
+      "pipelineKey": "b92933e65f6701c9e3314634de636fe2063569a037684e10abec9f2fb3133f9c",
+      "sourceStillMatchesAfterCheck": true,
+      "technicalPass": true,
+      "visualReview": {
+        "file": "prop_town_vegetable_patch.png",
+        "sha256": "8b9115c8f274128545547ac036d1ad812b3e9737a7031a0b644cb66c41ae0b84",
+        "anchorsSha256": "9d13604da2107ee39b468360c924f550e929a43b104f56c1c0a1d48d1547dcda",
+        "checks": {
+          "styleMatchesN48": true,
+          "noText": true,
+          "localOutline": true,
+          "blackOnlyFloorShadow": true,
+          "shadowInsideCanvas": true,
+          "actualFeatureAnchors": true,
+          "footprintAtBaseOnly": true,
+          "freshArtNotConceptCrop": true
+        },
+        "notes": "X4 inspected native art and anchor overlay against approved N48. No text, local outline, contained down-right floor shadow, actual feature points and base footprint confirmed. Native source provenance checked against supplied source, not a concept crop.",
+        "valid": true,
+        "requiredChecks": [
+          "styleMatchesN48",
+          "noText",
+          "localOutline",
+          "blackOnlyFloorShadow",
+          "shadowInsideCanvas",
+          "actualFeatureAnchors",
+          "footprintAtBaseOnly",
+          "freshArtNotConceptCrop"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "file": "prop_town_chicken_coop.png",
+      "key": "chicken_coop",
+      "scope": "native-candidate",
+      "nativePath": "art/source/n50-g5-pixels/prop_town_chicken_coop.png",
+      "plannedTarget": "art/incoming/prop_town_chicken_coop.png",
+      "sha256": "7c67e296971b488943408b88872bce053034b778f2b7ac1eeffc1639b0799800",
+      "anchorsSha256": "953ca2ace327394b25996e04963e7b74496972c874eeecf0aa7881812d9acbf2",
+      "cacheKey": "064fb86b86f38e72b148acbdbd8968b1ddfb76e62b58a519107605b940a0c400",
+      "grid": [
+        120,
+        120
+      ],
+      "worldSize": [
+        60,
+        60
+      ],
+      "plannedScale": 3,
+      "nativeInputScale": 1,
+      "colorLimit": 24,
+      "errors": [],
+      "output": [
+        120,
+        120
+      ],
+      "nativeGrid": [
+        120,
+        120
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 24,
+      "palette": [
+        "#000000",
+        "#392925",
+        "#572a29",
+        "#625650",
+        "#75502f",
+        "#7d3328",
+        "#817166",
+        "#916334",
+        "#9b3f2a",
+        "#ad7839",
+        "#b28f6b",
+        "#b7a38d",
+        "#b94e2d",
+        "#c4934a",
+        "#caa47c",
+        "#cf6032",
+        "#d7aa60",
+        "#dcba92",
+        "#df773b",
+        "#e7a52d",
+        "#e8cda8",
+        "#ec9149",
+        "#f2ddbd",
+        "#f5cb54"
+      ],
+      "exactScale": 1,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSha256": "ae4d7663b0d550dd045a7bec08779b819e89f1e8912a4d3c5c3d22c4c81e0e55",
+          "body": {
+            "count": 7284,
+            "bounds": [
+              12,
+              4,
+              111,
+              118
+            ]
+          },
+          "shadow": {
+            "count": 87,
+            "bounds": [
+              31,
+              95,
+              106,
+              99
+            ]
+          },
+          "bodyBaseRow": 118
+        }
+      ],
+      "reused": true,
+      "anchors": {
+        "errors": [],
+        "notes": [],
+        "points": [
+          {
+            "name": "origin",
+            "point": [
+              60,
+              118
+            ],
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "blockingBoxes": [
+          {
+            "x": 20,
+            "y": 95,
+            "width": 81,
+            "depth": 24,
+            "bottom": 119
+          }
+        ],
+        "walkableGeometry": null,
+        "gate": null,
+        "riverFlow": null
+      },
+      "anchorUnitsSource": "nativeGridPixels",
+      "seams": null,
+      "overlay": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\7c67e296971b4889\\prop_town_chicken_coop-candidate-anchors.png",
+        "legend": {
+          "cyan": "blocking footprint plus separate blockers",
+          "green": "208px gate passage",
+          "yellow": "lantern/window",
+          "orange": "chimney",
+          "magenta": "origin/door/other anchor"
+        }
+      },
+      "expandedScratch": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\7c67e296971b4889\\expanded-for-pipeline\\prop_town_chicken_coop.png",
+        "scale": 3,
+        "size": [
+          360,
+          360
+        ],
+        "sha256": "1433cd34629217023dd7c78f04095d77f9d6614cb639a880dc06b0cda3dcf5cd"
+      },
+      "pipeline": {
+        "pass": true,
+        "output": [
+          120,
+          120
+        ],
+        "rgbaPixelsCompared": 14400,
+        "outputSha256": "7c67e296971b488943408b88872bce053034b778f2b7ac1eeffc1639b0799800",
+        "minGridFromPlan": 120,
+        "actualCommand": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "D:\\UPCLASS-N50-QA\\tools\\pixelate.mjs",
+          "--out=D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\7c67e296971b4889\\pipeline",
+          "--min-grid=120",
+          "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\7c67e296971b4889\\expanded-for-pipeline\\prop_town_chicken_coop.png"
+        ],
+        "log": "OK   prop_town_chicken_coop.png: 360x360 is an exact x3 pixel grid -> 120x120, unchanged otherwise\n\n1 converted, 0 failed -> D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\7c67e296971b4889\\pipeline\n"
+      },
+      "pipelineKey": "5fe2e8940e231d75f5f902da976d3402685a592299b7df36b8815c539361a07f",
+      "sourceStillMatchesAfterCheck": true,
+      "technicalPass": true,
+      "visualReview": {
+        "file": "prop_town_chicken_coop.png",
+        "sha256": "7c67e296971b488943408b88872bce053034b778f2b7ac1eeffc1639b0799800",
+        "anchorsSha256": "953ca2ace327394b25996e04963e7b74496972c874eeecf0aa7881812d9acbf2",
+        "checks": {
+          "styleMatchesN48": true,
+          "noText": true,
+          "localOutline": true,
+          "blackOnlyFloorShadow": true,
+          "shadowInsideCanvas": true,
+          "actualFeatureAnchors": true,
+          "footprintAtBaseOnly": true,
+          "freshArtNotConceptCrop": true
+        },
+        "notes": "X4 inspected native art and anchor overlay against approved N48. No text, local outline, contained down-right floor shadow, actual feature points and base footprint confirmed. Native source provenance checked against supplied source, not a concept crop.",
+        "valid": true,
+        "requiredChecks": [
+          "styleMatchesN48",
+          "noText",
+          "localOutline",
+          "blackOnlyFloorShadow",
+          "shadowInsideCanvas",
+          "actualFeatureAnchors",
+          "footprintAtBaseOnly",
+          "freshArtNotConceptCrop"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "file": "prop_town_inn_table_set.png",
+      "key": "inn_table_set",
+      "scope": "native-candidate",
+      "nativePath": "art/source/n50-g5-pixels/prop_town_inn_table_set.png",
+      "plannedTarget": "art/incoming/prop_town_inn_table_set.png",
+      "sha256": "89877ce7a4f341e127a35174dfa0c5719ea7bcdbd80e4b6fb1fc931b1e315674",
+      "anchorsSha256": "b3549680057a72c1125d5a19c05bdefe36ee6ac3f84dd629914d77dd9bf77683",
+      "cacheKey": "5827992a8a1c90cab3a67b80e00faf7d3db4bd46068b477a3a3447eaaf10a5f6",
+      "grid": [
+        120,
+        96
+      ],
+      "worldSize": [
+        60,
+        48
+      ],
+      "plannedScale": 3,
+      "nativeInputScale": 1,
+      "colorLimit": 24,
+      "errors": [],
+      "output": [
+        120,
+        96
+      ],
+      "nativeGrid": [
+        120,
+        96
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 12,
+      "palette": [
+        "#000000",
+        "#392925",
+        "#553b29",
+        "#744325",
+        "#75502f",
+        "#916334",
+        "#ad7839",
+        "#b87121",
+        "#c4934a",
+        "#d7aa60",
+        "#e7a52d",
+        "#f5cb54"
+      ],
+      "exactScale": 1,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSha256": "581d5b03aa65f5b8a3fc433c0eb3982ccd58fa467eefaf0fdcbee0fbde42317b",
+          "body": {
+            "count": 5830,
+            "bounds": [
+              7,
+              4,
+              113,
+              94
+            ]
+          },
+          "shadow": {
+            "count": 130,
+            "bounds": [
+              7,
+              69,
+              116,
+              73
+            ]
+          },
+          "bodyBaseRow": 94
+        }
+      ],
+      "reused": true,
+      "anchors": {
+        "errors": [],
+        "notes": [],
+        "points": [
+          {
+            "name": "origin",
+            "point": [
+              60,
+              94
+            ],
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "blockingBoxes": [
+          {
+            "x": 7,
+            "y": 69,
+            "width": 107,
+            "depth": 26,
+            "bottom": 95
+          }
+        ],
+        "walkableGeometry": null,
+        "gate": null,
+        "riverFlow": null
+      },
+      "anchorUnitsSource": "nativeGridPixels",
+      "seams": null,
+      "overlay": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\89877ce7a4f341e1\\prop_town_inn_table_set-candidate-anchors.png",
+        "legend": {
+          "cyan": "blocking footprint plus separate blockers",
+          "green": "208px gate passage",
+          "yellow": "lantern/window",
+          "orange": "chimney",
+          "magenta": "origin/door/other anchor"
+        }
+      },
+      "expandedScratch": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\89877ce7a4f341e1\\expanded-for-pipeline\\prop_town_inn_table_set.png",
+        "scale": 3,
+        "size": [
+          360,
+          288
+        ],
+        "sha256": "3106e46fc87d9ece630de8d7eab1f4eb0343947eb8beb5938dc1810074a09302"
+      },
+      "pipeline": {
+        "pass": true,
+        "output": [
+          120,
+          96
+        ],
+        "rgbaPixelsCompared": 11520,
+        "outputSha256": "89877ce7a4f341e127a35174dfa0c5719ea7bcdbd80e4b6fb1fc931b1e315674",
+        "minGridFromPlan": 96,
+        "actualCommand": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "D:\\UPCLASS-N50-QA\\tools\\pixelate.mjs",
+          "--out=D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\89877ce7a4f341e1\\pipeline",
+          "--min-grid=96",
+          "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\89877ce7a4f341e1\\expanded-for-pipeline\\prop_town_inn_table_set.png"
+        ],
+        "log": "OK   prop_town_inn_table_set.png: 360x288 is an exact x3 pixel grid -> 120x96, unchanged otherwise\n\n1 converted, 0 failed -> D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\89877ce7a4f341e1\\pipeline\n"
+      },
+      "pipelineKey": "319304540937343afe5e6584b8211c95c17de2e90cf8249dac0dd27540135a8d",
+      "sourceStillMatchesAfterCheck": true,
+      "technicalPass": true,
+      "visualReview": {
+        "file": "prop_town_inn_table_set.png",
+        "sha256": "89877ce7a4f341e127a35174dfa0c5719ea7bcdbd80e4b6fb1fc931b1e315674",
+        "anchorsSha256": "b3549680057a72c1125d5a19c05bdefe36ee6ac3f84dd629914d77dd9bf77683",
+        "checks": {
+          "styleMatchesN48": true,
+          "noText": true,
+          "localOutline": true,
+          "blackOnlyFloorShadow": true,
+          "shadowInsideCanvas": true,
+          "actualFeatureAnchors": true,
+          "footprintAtBaseOnly": true,
+          "freshArtNotConceptCrop": true
+        },
+        "notes": "X4 inspected native art and anchor overlay against approved N48. No text, local outline, contained down-right floor shadow, actual feature points and base footprint confirmed. Native source provenance checked against supplied source, not a concept crop.",
+        "valid": true,
+        "requiredChecks": [
+          "styleMatchesN48",
+          "noText",
+          "localOutline",
+          "blackOnlyFloorShadow",
+          "shadowInsideCanvas",
+          "actualFeatureAnchors",
+          "footprintAtBaseOnly",
+          "freshArtNotConceptCrop"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "file": "prop_town_market_rug.png",
+      "key": "market_rug",
+      "scope": "native-candidate",
+      "nativePath": "art/source/n50-g5-pixels/prop_town_market_rug.png",
+      "plannedTarget": "art/incoming/prop_town_market_rug.png",
+      "sha256": "2dc5863de85bc414945e3c71f43e3f7c76174910831d54fc2352690e3aec18a5",
+      "anchorsSha256": "f16fda90d2dc7eb4f7da5afb3fd7cc6cb73a9e3c5b01541826012dbebfc16e4a",
+      "cacheKey": "f81565c22a80dd283d0c5c61b0acee6700ce3ccc5641b15660901388d3d6ae8a",
+      "grid": [
+        120,
+        80
+      ],
+      "worldSize": [
+        60,
+        40
+      ],
+      "plannedScale": 3,
+      "nativeInputScale": 1,
+      "colorLimit": 24,
+      "errors": [],
+      "output": [
+        120,
+        80
+      ],
+      "nativeGrid": [
+        120,
+        80
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 15,
+      "palette": [
+        "#000000",
+        "#392925",
+        "#572a29",
+        "#744325",
+        "#7d3328",
+        "#916334",
+        "#9b3f2a",
+        "#ad7839",
+        "#b87121",
+        "#b94e2d",
+        "#c4934a",
+        "#cf6032",
+        "#df773b",
+        "#e7a52d",
+        "#ec9149"
+      ],
+      "exactScale": 1,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSha256": "81d9b47813e270384dc36d73aa881a88bec7e2d99784601e2e8c0fc71a8724f7",
+          "body": {
+            "count": 3211,
+            "bounds": [
+              10,
+              42,
+              117,
+              78
+            ]
+          },
+          "shadow": {
+            "count": 158,
+            "bounds": [
+              13,
+              46,
+              118,
+              76
+            ]
+          },
+          "bodyBaseRow": 78
+        }
+      ],
+      "reused": true,
+      "anchors": {
+        "errors": [],
+        "notes": [],
+        "points": [
+          {
+            "name": "origin",
+            "point": [
+              60,
+              78
+            ],
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "blockingBoxes": [
+          {
+            "x": 10,
+            "y": 42,
+            "width": 108,
+            "depth": 37,
+            "bottom": 79,
+            "blocking": false,
+            "reason": "walkable floor decoration"
+          }
+        ],
+        "walkableGeometry": null,
+        "gate": null,
+        "riverFlow": null
+      },
+      "anchorUnitsSource": "nativeGridPixels",
+      "seams": null,
+      "overlay": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\2dc5863de85bc414\\prop_town_market_rug-candidate-anchors.png",
+        "legend": {
+          "cyan": "blocking footprint plus separate blockers",
+          "green": "208px gate passage",
+          "yellow": "lantern/window",
+          "orange": "chimney",
+          "magenta": "origin/door/other anchor"
+        }
+      },
+      "expandedScratch": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\2dc5863de85bc414\\expanded-for-pipeline\\prop_town_market_rug.png",
+        "scale": 3,
+        "size": [
+          360,
+          240
+        ],
+        "sha256": "75e630027c129932a26970e83c9aa67e438b83a49057ca35cfeeb3f63f4298ec"
+      },
+      "pipeline": {
+        "pass": true,
+        "output": [
+          120,
+          80
+        ],
+        "rgbaPixelsCompared": 9600,
+        "outputSha256": "2dc5863de85bc414945e3c71f43e3f7c76174910831d54fc2352690e3aec18a5",
+        "minGridFromPlan": 80,
+        "actualCommand": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "D:\\UPCLASS-N50-QA\\tools\\pixelate.mjs",
+          "--out=D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\2dc5863de85bc414\\pipeline",
+          "--min-grid=80",
+          "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\2dc5863de85bc414\\expanded-for-pipeline\\prop_town_market_rug.png"
+        ],
+        "log": "OK   prop_town_market_rug.png: 360x240 is an exact x3 pixel grid -> 120x80, unchanged otherwise\n\n1 converted, 0 failed -> D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\2dc5863de85bc414\\pipeline\n"
+      },
+      "pipelineKey": "eac2ccee9b64598b39e1be967f6828f2f8ca2a96952bc26c56e1dc6b003edfad",
+      "sourceStillMatchesAfterCheck": true,
+      "technicalPass": true,
+      "visualReview": {
+        "file": "prop_town_market_rug.png",
+        "sha256": "2dc5863de85bc414945e3c71f43e3f7c76174910831d54fc2352690e3aec18a5",
+        "anchorsSha256": "f16fda90d2dc7eb4f7da5afb3fd7cc6cb73a9e3c5b01541826012dbebfc16e4a",
+        "checks": {
+          "styleMatchesN48": true,
+          "noText": true,
+          "localOutline": true,
+          "blackOnlyFloorShadow": true,
+          "shadowInsideCanvas": true,
+          "actualFeatureAnchors": true,
+          "footprintAtBaseOnly": true,
+          "freshArtNotConceptCrop": true
+        },
+        "notes": "X4 inspected native art and anchor overlay against approved N48. No text, local outline, contained down-right floor shadow, actual feature points and base footprint confirmed. Native source provenance checked against supplied source, not a concept crop.",
+        "valid": true,
+        "requiredChecks": [
+          "styleMatchesN48",
+          "noText",
+          "localOutline",
+          "blackOnlyFloorShadow",
+          "shadowInsideCanvas",
+          "actualFeatureAnchors",
+          "footprintAtBaseOnly",
+          "freshArtNotConceptCrop"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "file": "prop_town_signpost.png",
+      "key": "signpost",
+      "scope": "native-candidate",
+      "nativePath": "art/source/n50-g5-pixels/prop_town_signpost.png",
+      "plannedTarget": "art/incoming/prop_town_signpost.png",
+      "sha256": "752f0f21b8363042a1df1362d5c82d0ad80bac29b3d7872ed62cf5ea6ae009fe",
+      "anchorsSha256": "ec940a217acb51df5af1e70ad9ca85abafc09ab2e4f85b6abaa0801276b199ac",
+      "cacheKey": "7557716865aa76d3732d129d74599d77091d8abf5aacbd282a614e920332487f",
+      "grid": [
+        68,
+        112
+      ],
+      "worldSize": [
+        34,
+        56
+      ],
+      "plannedScale": 3,
+      "nativeInputScale": 1,
+      "colorLimit": 24,
+      "errors": [],
+      "output": [
+        68,
+        112
+      ],
+      "nativeGrid": [
+        68,
+        112
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 18,
+      "palette": [
+        "#000000",
+        "#392925",
+        "#572a29",
+        "#625650",
+        "#744325",
+        "#75502f",
+        "#817166",
+        "#916334",
+        "#9c8b7a",
+        "#ad7839",
+        "#b28f6b",
+        "#b87121",
+        "#b94e2d",
+        "#c4934a",
+        "#caa47c",
+        "#dcba92",
+        "#e7a52d",
+        "#f5cb54"
+      ],
+      "exactScale": 1,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSha256": "79fd85e327b9e899339a39a6d8b7c19e77950ffd87373099418f30b692bc3078",
+          "body": {
+            "count": 2193,
+            "bounds": [
+              7,
+              12,
+              62,
+              110
+            ]
+          },
+          "shadow": {
+            "count": 8,
+            "bounds": [
+              25,
+              101,
+              47,
+              103
+            ]
+          },
+          "bodyBaseRow": 110
+        }
+      ],
+      "reused": true,
+      "anchors": {
+        "errors": [],
+        "notes": [],
+        "points": [
+          {
+            "name": "origin",
+            "point": [
+              34,
+              110
+            ],
+            "rgba": [
+              57,
+              41,
+              37,
+              255
+            ]
+          },
+          {
+            "name": "lanterns[0]",
+            "point": [
+              22,
+              35
+            ],
+            "rgba": [
+              245,
+              203,
+              84,
+              255
+            ]
+          }
+        ],
+        "blockingBoxes": [
+          {
+            "x": 24,
+            "y": 101,
+            "width": 21,
+            "depth": 10,
+            "bottom": 111
+          }
+        ],
+        "walkableGeometry": null,
+        "gate": null,
+        "riverFlow": null
+      },
+      "anchorUnitsSource": "nativeGridPixels",
+      "seams": null,
+      "overlay": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\752f0f21b8363042\\prop_town_signpost-candidate-anchors.png",
+        "legend": {
+          "cyan": "blocking footprint plus separate blockers",
+          "green": "208px gate passage",
+          "yellow": "lantern/window",
+          "orange": "chimney",
+          "magenta": "origin/door/other anchor"
+        }
+      },
+      "expandedScratch": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\752f0f21b8363042\\expanded-for-pipeline\\prop_town_signpost.png",
+        "scale": 3,
+        "size": [
+          204,
+          336
+        ],
+        "sha256": "55f44b8d33cec2f1ae9aa9e2ca0f4b898107084bbc7c965181fb8ede012a7440"
+      },
+      "pipeline": {
+        "pass": true,
+        "output": [
+          68,
+          112
+        ],
+        "rgbaPixelsCompared": 7616,
+        "outputSha256": "752f0f21b8363042a1df1362d5c82d0ad80bac29b3d7872ed62cf5ea6ae009fe",
+        "minGridFromPlan": 68,
+        "actualCommand": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "D:\\UPCLASS-N50-QA\\tools\\pixelate.mjs",
+          "--out=D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\752f0f21b8363042\\pipeline",
+          "--min-grid=68",
+          "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\752f0f21b8363042\\expanded-for-pipeline\\prop_town_signpost.png"
+        ],
+        "log": "OK   prop_town_signpost.png: 204x336 is an exact x3 pixel grid -> 68x112, unchanged otherwise\n\n1 converted, 0 failed -> D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\752f0f21b8363042\\pipeline\n"
+      },
+      "pipelineKey": "7f3e80d245646d470ff3ad6a8d3dde39abe2686d294e6ae282018587c6450f9a",
+      "sourceStillMatchesAfterCheck": true,
+      "technicalPass": true,
+      "visualReview": {
+        "file": "prop_town_signpost.png",
+        "sha256": "752f0f21b8363042a1df1362d5c82d0ad80bac29b3d7872ed62cf5ea6ae009fe",
+        "anchorsSha256": "ec940a217acb51df5af1e70ad9ca85abafc09ab2e4f85b6abaa0801276b199ac",
+        "checks": {
+          "styleMatchesN48": true,
+          "noText": true,
+          "localOutline": true,
+          "blackOnlyFloorShadow": true,
+          "shadowInsideCanvas": true,
+          "actualFeatureAnchors": true,
+          "footprintAtBaseOnly": true,
+          "freshArtNotConceptCrop": true
+        },
+        "notes": "X4 inspected native art and anchor overlay against approved N48. No text, local outline, contained down-right floor shadow, actual feature points and base footprint confirmed. Native source provenance checked against supplied source, not a concept crop.",
+        "valid": true,
+        "requiredChecks": [
+          "styleMatchesN48",
+          "noText",
+          "localOutline",
+          "blackOnlyFloorShadow",
+          "shadowInsideCanvas",
+          "actualFeatureAnchors",
+          "footprintAtBaseOnly",
+          "freshArtNotConceptCrop"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "file": "prop_town_lantern_string.png",
+      "key": "lantern_string",
+      "scope": "native-candidate",
+      "nativePath": "art/source/n50-g5-pixels/prop_town_lantern_string.png",
+      "plannedTarget": "art/incoming/prop_town_lantern_string.png",
+      "sha256": "ed93c510f5d5616c09fbcac50ea8c8dcb089d823acbe2e31df57b9a789b35d5a",
+      "anchorsSha256": "0c4c2254fcce2b2cc04697cce2ac810478bb8b6e3755e8849084e3d44d163c40",
+      "cacheKey": "df789e616d1171004fc87e5874921f8d3d87f37439ad7bdf683adced7ccf6c41",
+      "grid": [
+        120,
+        44
+      ],
+      "worldSize": [
+        60,
+        22
+      ],
+      "plannedScale": 3,
+      "nativeInputScale": 1,
+      "colorLimit": 24,
+      "errors": [],
+      "output": [
+        120,
+        44
+      ],
+      "nativeGrid": [
+        120,
+        44
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 14,
+      "palette": [
+        "#000000",
+        "#392925",
+        "#572a29",
+        "#744325",
+        "#75502f",
+        "#916334",
+        "#ad7839",
+        "#b28f6b",
+        "#b87121",
+        "#c4934a",
+        "#d7aa60",
+        "#e7a52d",
+        "#f5cb54",
+        "#fae69c"
+      ],
+      "exactScale": 1,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSha256": "970bec4f067a806bc33ca2fff40692893cf0c8ec0887be6935d838e96b0ad9ea",
+          "body": {
+            "count": 691,
+            "bounds": [
+              7,
+              9,
+              114,
+              42
+            ]
+          },
+          "shadow": {
+            "count": 39,
+            "bounds": [
+              27,
+              39,
+              99,
+              40
+            ]
+          },
+          "bodyBaseRow": 42
+        }
+      ],
+      "reused": true,
+      "anchors": {
+        "errors": [],
+        "notes": [
+          "Hanging lantern string: opaque rope attachment points and exact overhead bounds; no ground collider. Floor projection is visual only."
+        ],
+        "points": [
+          {
+            "name": "origin",
+            "point": [
+              60,
+              42
+            ],
+            "rgba": [
+              57,
+              41,
+              37,
+              255
+            ]
+          },
+          {
+            "name": "lanterns[0]",
+            "point": [
+              29,
+              32
+            ],
+            "rgba": [
+              245,
+              203,
+              84,
+              255
+            ]
+          },
+          {
+            "name": "lanterns[1]",
+            "point": [
+              59,
+              36
+            ],
+            "rgba": [
+              250,
+              230,
+              156,
+              255
+            ]
+          },
+          {
+            "name": "lanterns[2]",
+            "point": [
+              92,
+              32
+            ],
+            "rgba": [
+              245,
+              203,
+              84,
+              255
+            ]
+          },
+          {
+            "name": "attachmentPoints[0]",
+            "point": [
+              8,
+              10
+            ],
+            "rgba": [
+              215,
+              170,
+              96,
+              255
+            ]
+          },
+          {
+            "name": "attachmentPoints[1]",
+            "point": [
+              113,
+              10
+            ],
+            "rgba": [
+              145,
+              99,
+              52,
+              255
+            ]
+          }
+        ],
+        "blockingBoxes": [],
+        "walkableGeometry": null,
+        "gate": null,
+        "riverFlow": null
+      },
+      "anchorUnitsSource": "nativeGridPixels",
+      "seams": null,
+      "overlay": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\ed93c510f5d5616c\\prop_town_lantern_string-candidate-anchors.png",
+        "legend": {
+          "cyan": "blocking footprint plus separate blockers",
+          "green": "208px gate passage",
+          "yellow": "lantern/window",
+          "orange": "chimney",
+          "magenta": "origin/door/other anchor"
+        }
+      },
+      "pipeline": {
+        "pass": true,
+        "output": [
+          120,
+          44
+        ],
+        "rgbaPixelsCompared": 5280,
+        "outputSha256": "ed93c510f5d5616c09fbcac50ea8c8dcb089d823acbe2e31df57b9a789b35d5a",
+        "minGridFromPlan": 44,
+        "actualCommand": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "D:\\UPCLASS-N50-QA\\tools\\pixelate.mjs",
+          "--out=D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\ed93c510f5d5616c\\pipeline",
+          "--min-grid=44",
+          "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\ed93c510f5d5616c\\expanded-for-pipeline\\prop_town_lantern_string.png"
+        ],
+        "log": "OK   prop_town_lantern_string.png: 360x132 is an exact x3 pixel grid -> 120x44, unchanged otherwise\n\n1 converted, 0 failed -> D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\ed93c510f5d5616c\\pipeline\n"
+      },
+      "pipelineReused": true,
+      "pipelineKey": "21cbd92760cfaf5e271e46debb75fa2d77a8e3c83dfbee7c15bba3ebb8cb59af",
+      "sourceStillMatchesAfterCheck": true,
+      "technicalPass": true,
+      "visualReview": {
+        "file": "prop_town_lantern_string.png",
+        "sha256": "ed93c510f5d5616c09fbcac50ea8c8dcb089d823acbe2e31df57b9a789b35d5a",
+        "anchorsSha256": "0c4c2254fcce2b2cc04697cce2ac810478bb8b6e3755e8849084e3d44d163c40",
+        "checks": {
+          "styleMatchesN48": true,
+          "noText": true,
+          "localOutline": true,
+          "blackOnlyFloorShadow": true,
+          "shadowInsideCanvas": true,
+          "actualFeatureAnchors": true,
+          "footprintAtBaseOnly": true,
+          "freshArtNotConceptCrop": true
+        },
+        "notes": "X4 inspected all three lamps, both rope attachments, exact overhead bounds and flattened visual floor projection. Null groundOrigin/blockingFootprint is intentional for a hanging object; no ground obstacle is claimed.",
+        "valid": true,
+        "requiredChecks": [
+          "styleMatchesN48",
+          "noText",
+          "localOutline",
+          "blackOnlyFloorShadow",
+          "shadowInsideCanvas",
+          "actualFeatureAnchors",
+          "footprintAtBaseOnly",
+          "freshArtNotConceptCrop"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "file": "prop_town_fence_h.png",
+      "key": "fence_h",
+      "scope": "native-candidate",
+      "nativePath": "art/source/n50-g5-pixels/prop_town_fence_h.png",
+      "plannedTarget": "art/incoming/prop_town_fence_h.png",
+      "sha256": "f7ea91020acdeebaef52a7c0a5473bb094299178fc0c58c560a06e5f537c7f86",
+      "anchorsSha256": "99269af7142776d185ebc1ce363773f65620e9ea780b441547fb1c09c4601a8c",
+      "cacheKey": "46a72e792631346f7de93fee419f229168d9409ba66728a0b4e6ae06cfa1a5a8",
+      "grid": [
+        120,
+        64
+      ],
+      "worldSize": [
+        60,
+        32
+      ],
+      "plannedScale": 3,
+      "nativeInputScale": 1,
+      "colorLimit": 24,
+      "errors": [],
+      "output": [
+        120,
+        64
+      ],
+      "nativeGrid": [
+        120,
+        64
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 10,
+      "palette": [
+        "#000000",
+        "#392925",
+        "#553b29",
+        "#744325",
+        "#75502f",
+        "#916334",
+        "#ad7839",
+        "#c4934a",
+        "#d7aa60",
+        "#dcba92"
+      ],
+      "exactScale": 1,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSha256": "1258bdb1aa002ffaa5b015d1b88377ac22df745c1df4316953582d2ea522a979",
+          "body": {
+            "count": 3016,
+            "bounds": [
+              0,
+              20,
+              119,
+              62
+            ]
+          },
+          "shadow": {
+            "count": 28,
+            "bounds": [
+              36,
+              57,
+              100,
+              60
+            ]
+          },
+          "bodyBaseRow": 62
+        }
+      ],
+      "reused": true,
+      "anchors": {
+        "errors": [],
+        "notes": [],
+        "points": [
+          {
+            "name": "origin",
+            "point": [
+              60,
+              62
+            ],
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "blockingBoxes": [
+          {
+            "x": 0,
+            "y": 56,
+            "width": 120,
+            "depth": 7,
+            "bottom": 63
+          }
+        ],
+        "walkableGeometry": null,
+        "gate": null,
+        "riverFlow": null
+      },
+      "anchorUnitsSource": "nativeGridPixels",
+      "seams": {
+        "wrap": "LR",
+        "compared": 64,
+        "rgbaMismatches": 0,
+        "alphaMismatches": 0,
+        "humanWrapInspectionRequired": true,
+        "edgeException": null
+      },
+      "overlay": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\f7ea91020acdeeba\\prop_town_fence_h-candidate-anchors.png",
+        "legend": {
+          "cyan": "blocking footprint plus separate blockers",
+          "green": "208px gate passage",
+          "yellow": "lantern/window",
+          "orange": "chimney",
+          "magenta": "origin/door/other anchor"
+        }
+      },
+      "expandedScratch": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\f7ea91020acdeeba\\expanded-for-pipeline\\prop_town_fence_h.png",
+        "scale": 3,
+        "size": [
+          360,
+          192
+        ],
+        "sha256": "f98dec4780305900c479e54a736cab80d893c8502df571d60dc91373215fb14a"
+      },
+      "pipeline": {
+        "pass": true,
+        "output": [
+          120,
+          64
+        ],
+        "rgbaPixelsCompared": 7680,
+        "outputSha256": "f7ea91020acdeebaef52a7c0a5473bb094299178fc0c58c560a06e5f537c7f86",
+        "minGridFromPlan": 64,
+        "actualCommand": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "D:\\UPCLASS-N50-QA\\tools\\pixelate.mjs",
+          "--out=D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\f7ea91020acdeeba\\pipeline",
+          "--min-grid=64",
+          "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\f7ea91020acdeeba\\expanded-for-pipeline\\prop_town_fence_h.png"
+        ],
+        "log": "OK   prop_town_fence_h.png: 360x192 is an exact x3 pixel grid -> 120x64, unchanged otherwise\n\n1 converted, 0 failed -> D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\f7ea91020acdeeba\\pipeline\n"
+      },
+      "pipelineKey": "3e2fc9084898a9c6a4dbcdff5eff9f1e1e58dce62e3456721db2637422048f20",
+      "sourceStillMatchesAfterCheck": true,
+      "technicalPass": true,
+      "visualReview": {
+        "file": "prop_town_fence_h.png",
+        "sha256": "f7ea91020acdeebaef52a7c0a5473bb094299178fc0c58c560a06e5f537c7f86",
+        "anchorsSha256": "99269af7142776d185ebc1ce363773f65620e9ea780b441547fb1c09c4601a8c",
+        "checks": {
+          "styleMatchesN48": true,
+          "noText": true,
+          "localOutline": true,
+          "blackOnlyFloorShadow": true,
+          "shadowInsideCanvas": true,
+          "actualFeatureAnchors": true,
+          "footprintAtBaseOnly": true,
+          "freshArtNotConceptCrop": true,
+          "tileSeams": true
+        },
+        "notes": "X4 inspected native art and anchor overlay against approved N48. Also inspected tiled seam preview. No text, local outline, contained down-right floor shadow, actual feature points and base footprint confirmed. Native source provenance checked against supplied source, not a concept crop.",
+        "valid": true,
+        "requiredChecks": [
+          "styleMatchesN48",
+          "noText",
+          "localOutline",
+          "blackOnlyFloorShadow",
+          "shadowInsideCanvas",
+          "actualFeatureAnchors",
+          "footprintAtBaseOnly",
+          "freshArtNotConceptCrop",
+          "tileSeams"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "file": "prop_town_fence_v.png",
+      "key": "fence_v",
+      "scope": "native-candidate",
+      "nativePath": "art/source/n50-g5-pixels/prop_town_fence_v.png",
+      "plannedTarget": "art/incoming/prop_town_fence_v.png",
+      "sha256": "4a561f585f3b23cc9a507f6cf0c96f2f6e69c9cd25b2fdeb0473bfd703ea3a3e",
+      "anchorsSha256": "bb321bf7fb6a0ed93d6a497d80f94ac5d7877ae8244d8ed4edf8e60177c3748c",
+      "cacheKey": "8ba2f525eb86cf8961f7e53f76af5168e400205a4f00946294a2eba0f6f6af8b",
+      "grid": [
+        52,
+        120
+      ],
+      "worldSize": [
+        26,
+        60
+      ],
+      "plannedScale": 3,
+      "nativeInputScale": 1,
+      "colorLimit": 24,
+      "errors": [],
+      "output": [
+        52,
+        120
+      ],
+      "nativeGrid": [
+        52,
+        120
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 11,
+      "palette": [
+        "#000000",
+        "#392925",
+        "#553b29",
+        "#744325",
+        "#75502f",
+        "#916334",
+        "#ad7839",
+        "#b28f6b",
+        "#c4934a",
+        "#d7aa60",
+        "#dcba92"
+      ],
+      "exactScale": 1,
+      "frames": [
+        {
+          "index": 0,
+          "rgbaSha256": "f1240f9c73e3bec523058eebe80f28c8da01b1487217364f2b6d232ffe800ece",
+          "body": {
+            "count": 1594,
+            "bounds": [
+              18,
+              0,
+              35,
+              119
+            ]
+          },
+          "shadow": {
+            "count": 460,
+            "bounds": [
+              32,
+              0,
+              39,
+              119
+            ]
+          },
+          "bodyBaseRow": 119
+        }
+      ],
+      "reused": true,
+      "anchors": {
+        "errors": [],
+        "notes": [],
+        "points": [
+          {
+            "name": "origin",
+            "point": [
+              26,
+              119
+            ],
+            "rgba": [
+              145,
+              99,
+              52,
+              255
+            ]
+          }
+        ],
+        "blockingBoxes": [
+          {
+            "x": 25,
+            "y": 0,
+            "width": 9,
+            "depth": 120,
+            "bottom": 120
+          }
+        ],
+        "walkableGeometry": null,
+        "gate": null,
+        "riverFlow": null
+      },
+      "anchorUnitsSource": "nativeGridPixels",
+      "seams": {
+        "wrap": "TB",
+        "compared": 52,
+        "rgbaMismatches": 0,
+        "alphaMismatches": 0,
+        "humanWrapInspectionRequired": true,
+        "edgeException": null
+      },
+      "overlay": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\4a561f585f3b23cc\\prop_town_fence_v-candidate-anchors.png",
+        "legend": {
+          "cyan": "blocking footprint plus separate blockers",
+          "green": "208px gate passage",
+          "yellow": "lantern/window",
+          "orange": "chimney",
+          "magenta": "origin/door/other anchor"
+        }
+      },
+      "expandedScratch": {
+        "file": "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\4a561f585f3b23cc\\expanded-for-pipeline\\prop_town_fence_v.png",
+        "scale": 3,
+        "size": [
+          156,
+          360
+        ],
+        "sha256": "9824e39ac7e50dea78dddc78f5805d032f7cd655a15f445635a704731af5aba4"
+      },
+      "pipeline": {
+        "pass": true,
+        "output": [
+          52,
+          120
+        ],
+        "rgbaPixelsCompared": 6240,
+        "outputSha256": "4a561f585f3b23cc9a507f6cf0c96f2f6e69c9cd25b2fdeb0473bfd703ea3a3e",
+        "minGridFromPlan": 52,
+        "actualCommand": [
+          "C:\\Program Files\\nodejs\\node.exe",
+          "D:\\UPCLASS-N50-QA\\tools\\pixelate.mjs",
+          "--out=D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\4a561f585f3b23cc\\pipeline",
+          "--min-grid=52",
+          "D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\4a561f585f3b23cc\\expanded-for-pipeline\\prop_town_fence_v.png"
+        ],
+        "log": "OK   prop_town_fence_v.png: 156x360 is an exact x3 pixel grid -> 52x120, unchanged otherwise\n\n1 converted, 0 failed -> D:\\UPCLASS-N50-QA\\art\\.scratch\\n50-candidate-qa\\g5\\4a561f585f3b23cc\\pipeline\n"
+      },
+      "pipelineKey": "aa8ebfce3e74cd8121f4d6c361c4271c73d398e5f91b0de184decf912bb367b1",
+      "sourceStillMatchesAfterCheck": true,
+      "technicalPass": true,
+      "visualReview": {
+        "file": "prop_town_fence_v.png",
+        "sha256": "4a561f585f3b23cc9a507f6cf0c96f2f6e69c9cd25b2fdeb0473bfd703ea3a3e",
+        "anchorsSha256": "bb321bf7fb6a0ed93d6a497d80f94ac5d7877ae8244d8ed4edf8e60177c3748c",
+        "checks": {
+          "styleMatchesN48": true,
+          "noText": true,
+          "localOutline": true,
+          "blackOnlyFloorShadow": true,
+          "shadowInsideCanvas": true,
+          "actualFeatureAnchors": true,
+          "footprintAtBaseOnly": true,
+          "freshArtNotConceptCrop": true,
+          "tileSeams": true
+        },
+        "notes": "X4 inspected native art and anchor overlay against approved N48. Also inspected tiled seam preview. No text, local outline, contained down-right floor shadow, actual feature points and base footprint confirmed. Native source provenance checked against supplied source, not a concept crop.",
+        "valid": true,
+        "requiredChecks": [
+          "styleMatchesN48",
+          "noText",
+          "localOutline",
+          "blackOnlyFloorShadow",
+          "shadowInsideCanvas",
+          "actualFeatureAnchors",
+          "footprintAtBaseOnly",
+          "freshArtNotConceptCrop",
+          "tileSeams"
+        ]
+      },
+      "pass": true
+    }
+  ],
+  "missingCandidates": [],
+  "errors": [],
+  "run": {
+    "newOrChanged": [],
+    "reused": [
+      "prop_town_lamp_post.png",
+      "prop_town_bench.png",
+      "prop_town_planter.png",
+      "prop_town_flower_bed.png",
+      "prop_town_herb_garden_bed.png",
+      "prop_town_barrel_group.png",
+      "prop_town_crate_group.png",
+      "prop_town_sacks.png",
+      "prop_town_hay_bale.png",
+      "prop_town_hand_cart.png",
+      "prop_town_training_dummy.png",
+      "prop_town_weapon_rack.png",
+      "prop_town_anvil.png",
+      "prop_town_vegetable_patch.png",
+      "prop_town_chicken_coop.png",
+      "prop_town_inn_table_set.png",
+      "prop_town_market_rug.png",
+      "prop_town_signpost.png",
+      "prop_town_lantern_string.png",
+      "prop_town_fence_h.png",
+      "prop_town_fence_v.png"
+    ],
+    "pipelineExecuted": []
+  },
+  "manualChecks": "Candidate-native pixels only. Actual anchors/outline/shadow/footprint/style/no text/fresh origin require hash-bound human inspection. Not canonical acceptance, publication or integration.",
+  "requestedSubset": null,
+  "unreviewedPresentCandidates": [],
+  "schemaAliasesUsed": [],
+  "presentCandidateCount": 21,
+  "technicalFailures": [],
+  "pendingVisual": [],
+  "passPresentCandidates": true,
+  "candidateGroupPass": true,
+  "candidateGroupComplete": true,
+  "status": "CANDIDATE_GROUP_PASS",
+  "independentRegressionEvidence": {
+    "validatorSha256": "485838f3314d152e980dab7bf693a677e6a9dff114ca9945649871427cad34fe",
+    "faultContractChecks": {
+      "command": "node art/source/n50-deputy-qa.mjs --self-test",
+      "passed": 11
+    },
+    "scopeGuardChecks": [
+      {
+        "name": "canonical-final-13",
+        "exitCode": 1,
+        "status": "FINAL_INCOMPLETE_OR_FAILED",
+        "pipelineExecuted": 0,
+        "fullPass": false
+      },
+      {
+        "name": "g3-final",
+        "exitCode": 0,
+        "status": "CANDIDATE_GROUP_PASS",
+        "pipelineExecuted": 0,
+        "fullPass": false
+      },
+      {
+        "name": "g4-final",
+        "exitCode": 0,
+        "status": "CANDIDATE_GROUP_PASS",
+        "pipelineExecuted": 0,
+        "fullPass": false
+      },
+      {
+        "name": "g4-campfire-final",
+        "exitCode": 0,
+        "status": "CANDIDATE_GROUP_PASS",
+        "pipelineExecuted": 0,
+        "fullPass": false
+      },
+      {
+        "name": "g5-final",
+        "exitCode": 0,
+        "status": "CANDIDATE_GROUP_PASS",
+        "pipelineExecuted": 0,
+        "fullPass": false
+      },
+      {
+        "name": "g5-final-missing5",
+        "exitCode": 1,
+        "status": "CANDIDATE_FINAL_INCOMPLETE_OR_FAILED",
+        "pipelineExecuted": 0,
+        "fullPass": false
+      },
+      {
+        "name": "g3-present-subset",
+        "exitCode": 1,
+        "status": "CANDIDATE_FINAL_INCOMPLETE_OR_FAILED",
+        "pipelineExecuted": 0,
+        "fullPass": false
+      },
+      {
+        "name": "missing-candidate-input",
+        "exitCode": 1,
+        "status": "CANDIDATE_INPUT_NOT_PRESENT",
+        "pipelineExecuted": 0,
+        "fullPass": false
+      },
+      {
+        "name": "candidate-cannot-overwrite-canonical",
+        "exitCode": 1,
+        "canonicalReportUnchanged": true
+      }
+    ],
+    "missing5Fixture": "Current G5 manifest filtered to first16 assets, expectedCount retained21; same native files and prior cache, final must exit1.",
+    "unchangedOldPixels": "First7 canonical and first16 G5 retained exact hashes; metadata reread from current JSON; new5 G5 alone executed pipeline.",
+    "allScopeMeaning": "Candidate group complete is independent of canonical N50 full55. No candidate increments canonical count.",
+    "scopeGuardDriverSha256": "85f5534cfa53a4fc6e4dc7755685caa33e32b4e6cd2f50fcd855acc634f5c73f"
+  }
+}
