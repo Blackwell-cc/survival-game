@@ -1,5 +1,7 @@
 # N53 — เอฟเฟกต์จอมเวทส่วนที่เหลือ
 
+สถานะล่าสุด 2026-12-06: ผลิตครบ27/27PNG251/251เฟรม พร้อมGIF8สกิล ผลรวม `n53-final-qa.json` ผ่าน7,782,400RGBAพิกเซล ข้อมูลรายbatchด้านล่างเป็นประวัติส่งงาน; โล่ใช้ฉบับN53eที่Claude54c08aeผ่านแล้ว และBlinkใช้NORMALpreviewฉบับ0a70eae นโยบายปัจจุบันชิ้นม่วง/ฟ้าใช้NORMALบนหญ้าตามprompt57 แม้proofBolt/ChainฉบับแรกยังแสดงADD ไม่อ้างนำเข้าruntimeหรืออนุมัติโมชั่นฮีโร่ใหม่
+
 ผลิตต่อจากสไตล์ A2 ที่เจ้าของผ่านแล้ว เป้าหมาย 27 แผ่น native /251 เฟรม ตาม prompt57 PartB ที่หัวหน้าปรับชื่อให้ตรงเมื่อ 2026-12-06 คอมมิต 276dd5b ส่งทีละสกิล ไม่สร้างชื่อเก่าซ้ำใน incoming ชื่อเดิมสำหรับเทียบอยู่ใน `art/source/n53-generation-inputs.json`
 
 ## ลูกเวท — 4 ไฟล์ /36 เฟรม
@@ -99,3 +101,40 @@ COPY3/3 binary/RGBAเต็ม430,080พิกเซล/17unique/64RGB/allowed5
 ## ผลตรวจล่าสุดจาก Claude
 
 Claude ตรวจ N53e ที่30e602b/54c08ae ผ่านทั้งBreakและMaxแล้ว ตามprompt57และusageOverridesที่รับจากAUTO11d17f0 ข้อความรอตรวจด้านบนเป็นประวัติตอนส่ง ชุดแก้พร้อมนำเข้าตามClaude ยังไม่อ้างเข้าruntime ส่วนBlinkสามภาพและpreview NORMALฉบับ0a70eaeผ่านด้วย
+
+## พายุสายฟ้า — เพิ่ม3ไฟล์/32เฟรม รวม25/27/227เฟรม
+
+`fx_storm_cloud_8f.png`160×8, `fx_storm_strike_12f.png`256×12, `fx_storm_strike_max_12f.png`256×12 รับrawbuiltin image_genจากW2ที่Headตรวจ44sourcecellsรวมเสาแสงแล้ว ไม่genพายุซ้ำ เก็บต้นฉบับ/prompt/phase/refrolesใน `art/source/n53-storm-guides/generation.json` ลด64RGB/alpha5ระดับด้วยcommonunionfitร่วมทั้งsheet ไม่ขยายช่วงfadeแยก ใช้frameCropsที่ผู้สร้างระบุสำหรับcloud443/444px
+
+![เมฆและสายฟ้า Lv1/Lv3/Max](n53-storm.gif)
+
+![ครบ32เฟรม พิสูจน์ม่วงNORMALหญ้า/ADDมืด](n53-storm-native.png)
+
+เมฆเป็นbody NORMAL สายฟ้าทองADD ส่วนMaxม่วงNORMALบนหญ้า/เฉพาะแกนขาวADD25% จุดพื้น native Regular(123.09,236.584), Max(129.526,232.523) คำนวณจากsourcecontact90%/84%เดียวกันทุกเฟรม จึงไม่ใช้จุดยึด.9แบบเดาทั้งสองไฟล์ เมฆยึดcentre Hero neutralidle0/cast6ชาร์จstaffGem คงrigจริง ไม่มีท่าidle/runใหม่
+
+GIF128×50ms/1,360,443ไบต์ ชาร์จ0–15 เมฆ16–112 เริ่มฟ้าผ่า32/stagger6/highlevelwave2delay44 จบ124–127 สาธิต1/3/5เป้าเป็นภาพสกิล ไม่ใช่runtimeผลดาเมจ COPY3/3 binary/RGBAเต็ม1,777,664พิกเซล/32unique/64RGB/5alpha/ขอบ2/sourceSHAผ่าน ถอดGIFครบ128และเปิดnative32+actualdecoded10/25/42/51/64/88แล้ว อีก22N53และN52b25ไฟล์ไบต์เดิม ผล `n53-storm-qa.json` ส่งClaudeตรวจ ไม่อ้างownerอนุมัติหรือเข้าเกมแล้ว เหลือMoments2/24เฟรม
+
+## แสงร่างเต็มและอัปเลเวล — เพิ่ม2ไฟล์/24เฟรม ครบ27/27/251เฟรม
+
+`fx_maxform_pillar_12f.png`256×12 และ `fx_levelup_ring_12f.png`192×12 รับrawbuiltin image_genจากW1/Head659caaa+e505569 ไม่genซ้ำ ต้นฉบับ/prompt/crops/groundanchorsอยู่ `art/source/n53-moment-guides/generation.json` เสาแสงสองข้างเว้นฮีโร่ตรงกลาง วงแสงเป็นขอบโปร่งแปดแฉกแล้วแตกเป็นโค้ง/ประกายจาง ไม่เป็นแผ่นทึบ ใช้commonunionfitตลอด12เฟรมทั้งสองชิ้น
+
+![วงอัปเลเวลและเสาแสงร่างเต็ม ขนาดเกม](n53-moments.gif)
+
+![ครบ24เฟรม NORMALหญ้า/ADDมืด](n53-moments-native.png)
+
+GIF128×50ms/326,079ไบต์ neutralHERO5idle0ค้าง ไม่มีโมชั่นใหม่ แสดงวงขนาด1/1.3/1.45เพื่อเทียบความเด่น และเพิ่มเสาร่างเต็มในช่องMax ไม่อ้างเป็นค่ากลไกเกมจริง NORMALทองบนหญ้า+เฉพาะแกนขาวADD25% แยกตรวจADDมืด จุดพื้นnativeRing(96.774,98.603)/Pillar(131,243.785)คำนวณจากsourcegeometryจุดเดียวทุกเฟรม วงพื้นลงก่อนactor เสาข้างวาดหลังactorโดยช่องกลางเปิด จังหวะ20–55แล้วจางหมด56–127
+
+COPY2/2 binary/RGBAเต็ม1,228,800พิกเซล/24unique/64RGB/5alpha/ขอบ2/sourceSHAผ่าน ถอดGIF128เฟรมและเปิดnative24+actualdecoded20/26/32/38/44/50/56/88แล้ว อีก25N53และN52b25ไฟล์ยังไบต์เดิม ผล `n53-moments-qa.json` ส่งClaudeตรวจ ไม่อ้างownerอนุมัติหรือเข้าruntime
+
+## สถานะส่งครบ
+
+ผลิต27nativePNG/251เฟรม/3stills ชื่อตามprompt57PartB ไม่มีaliasชื่อเก่าซ้ำ ทุกไฟล์ผ่านnpm artไปscratchในbatchของตนและมีPNG/RGBA/กริด/palette/alpha/sourceSHAตรวจครบ ภาพตัวอย่าง8สกิลพร้อมnativeproof/decodedGIF แผนชื่อเก่า→ใหม่ในsourceplanใช้ส่งcodelead ภาพฮีโร่ในproofเป็นcomposition; ไม่ถือว่าเอฟเฟกต์หรือโมชั่นถูกเปิดใช้ในเกม
+
+| ชุด | PNG | เฟรม |
+|---|---:|---:|
+| Bolt/Chain | 7 | 68 |
+| Meteor/Shield/Blink | 12 | 110 |
+| Lance/Storm/Moments | 8 | 73 |
+| รวม | 27 | 251 |
+
+N53eเป็นสองไฟล์แทนที่ในShield ไม่เพิ่มยอด Claude54c08aeผ่านแล้วตามprompt57/ทะเบียน เก็บประวัติรอตรวจเดิมไว้ หอก/พายุ/แสงสองชิ้นท้ายยังแยกproducercheck/Headreview/Claudereview/การนำเข้าเกมตามหลักฐานจริง ผลรวมปัจจุบัน `n53-final-qa.json`
