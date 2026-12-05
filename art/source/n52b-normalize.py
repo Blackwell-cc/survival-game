@@ -26,7 +26,7 @@ for spec in plan['assets']:
         rect=(round(x*raw.width/cols),round(y*raw.height/rows),round((x+1)*raw.width/cols),round((y+1)*raw.height/rows))
         crops.append(raw.crop(rect))
     # Use the same crop window for every frame; a moving glint must not make the sprite resize/jitter.
-    if 'aura' in spec['file']:
+    if 'aura' in spec['file'] or spec.get('preserveCell'):
         union=(0,0,crops[0].width,crops[0].height)
     else:
         boxes=[p.getchannel('A').point(lambda a:255 if a>=48 else 0).getbbox() for p in crops]
@@ -43,6 +43,7 @@ for spec in plan['assets']:
             for x in range(cell):
                 r,g,b,a=pix[x,y]
                 a*=spec.get('alphaEnvelope',[1]*count)[k]
+                a=min(a,spec.get('alphaCeiling',255),spec.get('alphaCeilings',[255]*count)[k])
                 # Clean near-zero generation haze and snap alpha without making an opaque sticker.
                 a=min(ALPHA,key=lambda v:abs(v-a))
                 if spec['kind']=='solid' and spec['element']=='ice' and a>=192:
@@ -52,6 +53,7 @@ for spec in plan['assets']:
                 if edge<2:a=0
                 elif edge<4:a=min(ALPHA,key=lambda v:abs(v-a*(edge-1)/3))
                 pix[x,y]=(r,g,b,a) if a else (0,0,0,0)
+        for rect in spec.get('alphaCleanupRects',{}).get(str(k),[]):out.paste((0,0,0,0),tuple(rect))
         frames.append(out)
     # One common64-color median-cut palette over all visible frames; no hue ramps flattened to3tones.
     sheet=Image.new('RGBA',(cell*count,cell))
@@ -75,7 +77,11 @@ for spec in plan['assets']:
         assets[-1]['provenance']['editPrompt']=spec['editPrompt']
         assets[-1]['provenance']['discardedOpaqueDraft']=dict(filename=spec['discardedOpaqueDraft'],sha256=digest(SOURCE/spec['discardedOpaqueDraft']),reason='White rectangular matte found in actual additive GIF; corrected by built-in image_gen before handoff')
     if spec.get('alphaEnvelope'):assets[-1]['provenance']['alphaEnvelope']=spec['alphaEnvelope']
+    if spec.get('alphaCeiling'):assets[-1]['provenance']['alphaCeiling']=spec['alphaCeiling']
+    if spec.get('alphaCeilings'):assets[-1]['provenance']['alphaCeilings']=spec['alphaCeilings']
+    if spec.get('preserveCell'):assets[-1]['provenance']['preserveCell']=True
+    if spec.get('alphaCleanupRects'):assets[-1]['provenance']['alphaCleanupRects']=dict(rectangles=spec['alphaCleanupRects'],reason='Remove disconnected thin grey spill from adjacent raw-layout row; main fire bodies begin below native row32 and are untouched')
 manifest=dict(task='N52b',date='2026-12-05',complete=len(assets)==25,frostCastComplete=len(assets)>=16,expectedFiles=25,generatedFiles=len(assets),countDiscrepancy=plan['countDiscrepancy'],source='art/source/n52b-normalize.py',assets=assets,referencePolicy=plan['referencePolicy'],preview=dict(status=f'{len(assets)}/25 partial handoff; only available generated textures rendered'),validation=dict(pipeline='pending',visual='pending'))
-if overrides:manifest['ownerReview']=dict(task='N52c',status='approved-with-fixes; fixes recorded in art/source/n52c-overrides.json',fixedFiles=list(overrides),fireFirst6='fullRGBA identical to owner-approved six frames')
+if overrides:manifest['ownerReview']=dict(task='N52c-FIRE-R2',status='owner approved frost set with fixes; halo+aura pass unchanged; lead verified fire R2 and published7d8e769/8609675; no Claude R2 acceptance claimed',fixedFiles=list(overrides),fireFirst3='fullRGBA identical to owner-approved first three frames; review49dd790 authorizes changing frames4-6',blend='fireburst body NORMAL plus separate central core ADD; frost light stays ADD')
 (ROOT/'docs/art-previews/n52-mage-vfx.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps([dict(file=a['file'],cell=a['cell'],frames=a['frameCount'],colors=a['colors'],alpha=a['alphaSteps']) for a in assets],indent=2))

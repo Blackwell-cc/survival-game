@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 663 ไฟล์ใน 51 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-05 (Asia/Bangkok) · 668 ไฟล์ใน 51 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -58,7 +58,7 @@
 | N49 พื้นเมือง HD คมขึ้น 2 เท่า (35 PNG / 37 รายการ ครบ · แปลงเข้า public/assets ครบ · รอประกอบหมู่บ้านใหม่) | 35 | 2 | 35 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n49-town-ground.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N51 ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 · ใช้ในเกมแล้ว) | 16 | 1 | 16 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n51-hero-hd-sheets.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N50 ตึกและของตกแต่งหมู่บ้าน HD (ครบ 55/55 แปลงเข้า public/assets แล้ว · ยังไม่ใส่ในเมือง) | 55 | 2 | 55 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n50-village-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N52b เอฟเฟกต์ Mage รอบสอง: น้ำแข็ง/ร่าย16ผ่าน · แสงน้ำแข็งN52cผ่านแล้ว · เก็บfireburstรอบ2ก่อนชุดไฟ | 16 | 2 | 15 พร้อมให้ Claude นำเข้า / 1 รอแก้ตามที่ตรวจ | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) · [GIF](art-previews/n52-mage-vfx-frost.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N52b เอฟเฟกต์ Mage รอบสอง21/25: น้ำแข็ง/ร่าย16ผ่าน · ลูกไฟ/ระเบิด/ควัน5จาก9ผ่านหัวหน้า รอเจ้าของดู | 21 | 2 | 21 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) · [GIF](art-previews/n52-mage-vfx-frost.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -70,7 +70,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 663 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 668 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -1074,7 +1074,7 @@
 | [prop_town_market_rug.png](../art/incoming/prop_town_market_rug.png) | 120×80 | `75e630027c12` | พร้อมให้ Claude นำเข้า |
 | [prop_town_signpost.png](../art/incoming/prop_town_signpost.png) | 68×112 | `55f44b8d33ce` | พร้อมให้ Claude นำเข้า |
 
-### N52b — เอฟเฟกต์ Mage รอบสอง: น้ำแข็ง/ร่าย16ผ่าน · แสงน้ำแข็งN52cผ่านแล้ว · เก็บfireburstรอบ2ก่อนชุดไฟ
+### N52b — เอฟเฟกต์ Mage รอบสอง21/25: น้ำแข็ง/ร่าย16ผ่าน · ลูกไฟ/ระเบิด/ควัน5จาก9ผ่านหัวหน้า รอเจ้าของดู
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n52-mage-vfx.md)
 
@@ -1089,13 +1089,18 @@
 | [fx_cast_orb_frost_8f.png](../art/incoming/fx_cast_orb_frost_8f.png) | 512×64 | `e114bb76f1b1` | พร้อมให้ Claude นำเข้า |
 | [fx_cast_orb_fire_8f.png](../art/incoming/fx_cast_orb_fire_8f.png) | 512×64 | `915106c8f143` | พร้อมให้ Claude นำเข้า |
 | [fx_cast_burst_frost_12f.png](../art/incoming/fx_cast_burst_frost_12f.png) | 2304×192 | `c0805883bbd0` | พร้อมให้ Claude นำเข้า |
-| [fx_cast_burst_fire_12f.png](../art/incoming/fx_cast_burst_fire_12f.png) | 2304×192 | `549cbfc0ddb7` | รอแก้ตามที่ตรวจ |
+| [fx_cast_burst_fire_12f.png](../art/incoming/fx_cast_burst_fire_12f.png) | 2304×192 | `c527f965ff48` | พร้อมให้ Claude นำเข้า |
 | [fx_frost_trail_8f.png](../art/incoming/fx_frost_trail_8f.png) | 768×96 | `f368979c1769` | พร้อมให้ Claude นำเข้า |
 | [fx_frost_halo_max_8f.png](../art/incoming/fx_frost_halo_max_8f.png) | 2048×256 | `023207cfa9ba` | พร้อมให้ Claude นำเข้า |
 | [fx_frost_summon_12f.png](../art/incoming/fx_frost_summon_12f.png) | 2304×192 | `ea965f9ee71f` | พร้อมให้ Claude นำเข้า |
 | [fx_frost_shatter_12f.png](../art/incoming/fx_frost_shatter_12f.png) | 1152×96 | `f4291c10166f` | พร้อมให้ Claude นำเข้า |
 | [fx_frost_freeze_8f.png](../art/incoming/fx_frost_freeze_8f.png) | 768×96 | `80c5361def58` | พร้อมให้ Claude นำเข้า |
 | [fx_frost_sparkle_6f.png](../art/incoming/fx_frost_sparkle_6f.png) | 288×48 | `c9bc70f793e5` | พร้อมให้ Claude นำเข้า |
+| [fx_fireball_8f.png](../art/incoming/fx_fireball_8f.png) | 1024×128 | `2137dcb216b4` | พร้อมให้ Claude นำเข้า |
+| [fx_fireball_explode_14f.png](../art/incoming/fx_fireball_explode_14f.png) | 3584×256 | `b5a931a999b5` | พร้อมให้ Claude นำเข้า |
+| [fx_fireball_max_8f.png](../art/incoming/fx_fireball_max_8f.png) | 1280×160 | `896a404d8dd1` | พร้อมให้ Claude นำเข้า |
+| [fx_fireball_max_explode_16f.png](../art/incoming/fx_fireball_max_explode_16f.png) | 4096×256 | `b9b78f28c4a0` | พร้อมให้ Claude นำเข้า |
+| [fx_fire_smoke_8f.png](../art/incoming/fx_fire_smoke_8f.png) | 1024×128 | `3ffc801a2562` | พร้อมให้ Claude นำเข้า |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 
