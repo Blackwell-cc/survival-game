@@ -5,7 +5,7 @@
   "ownerStyleApproval": "N19 approved 2026-12-05: ผ่าน ผลิตเลย",
   "sourcePrompt": "art/prompts/36-gear-icons-mushroom-warrior.md",
   "commonRules": "art/prompts/33-gear-icons-style.md",
-  "method": "Original built-in image_gen guide per new item, 32x32 native pixel normalization with approved ink/inner-shadow; N19 helm is a constrained native edit revised to the latest plume-free N21 identity.",
+  "method": "Original built-in image_gen guide per new item, 32x32 native pixel normalization with approved ink/inner-shadow; N19 helm is a constrained native edit revised to the latest plume-free N21 identity. Late N21 alignment edits five inventory icons against actual on-hero shape, main colours and gems (prompt33 source precedence); six other canonical icons remain byte-identical to pre-alignment.",
   "totalRequired": 11,
   "delivered": 11,
   "selected": false,
@@ -18,39 +18,45 @@
       1,
       2
     ],
-    "redrawPreview": null
+    "redrawPreview": null,
+    "n21Comparison": true
   },
   "referenceLimit": "Six third-party style images are absent from this chat; approved own N19 reference and complete text specs used. No external reference images copied or committed.",
   "refs": [
     {
       "file": "art/incoming/wpn_sword_fang.png",
-      "presentAtDelivery": false,
-      "reviewed": false,
-      "sha256": null
+      "presentAtDelivery": true,
+      "reviewed": true,
+      "sha256": "0d6229edb991feaad62a6d72d619f5801199e81cb458c900d85148c88e9934c1",
+      "lateArrivalCommit": "8abf958"
     },
     {
       "file": "art/incoming/off_shield_hide.png",
-      "presentAtDelivery": false,
-      "reviewed": false,
-      "sha256": null
+      "presentAtDelivery": true,
+      "reviewed": true,
+      "sha256": "9cceb28c95582e0f1d143c8dfc1ae32f277616be680d8469c4ab67f7b603f981",
+      "lateArrivalCommit": "8abf958"
     },
     {
       "file": "art/incoming/hat_helm_hide.png",
-      "presentAtDelivery": false,
-      "reviewed": false,
-      "sha256": null
+      "presentAtDelivery": true,
+      "reviewed": true,
+      "sha256": "38e11bc33953851a1af208a4abf44f4f901a4098f47d1724378169ec6eca095f",
+      "lateArrivalCommit": "8abf958"
     },
     {
       "file": "art/incoming/wpn_sword_alpha.png",
-      "presentAtDelivery": false,
-      "reviewed": false,
-      "sha256": null
+      "presentAtDelivery": true,
+      "reviewed": true,
+      "sha256": "c28a85547f7c6e2385bc375500dcaac6a583b8ce449914e7aac6c7c18aa5262b",
+      "lateArrivalCommit": "8abf958"
     },
     {
       "file": "art/incoming/off_shield_alpha.png",
-      "presentAtDelivery": false,
-      "reviewed": false,
-      "sha256": null
+      "presentAtDelivery": true,
+      "reviewed": true,
+      "sha256": "38017d478d57542fd077689767df86665ca269a35d497b30ac2b404cf876f00e",
+      "lateArrivalCommit": "8abf958"
     },
     {
       "file": "art/incoming/hat_helm_horned.png",
@@ -73,7 +79,7 @@
       "rarity": "common",
       "set": "wolfHide",
       "onHero": "wpn_sword_fang.png",
-      "source": "built-in image_gen new original guide",
+      "source": "Constrained native edit: retain original forged curved blade silhouette and guard; replace grip material clusters with four-tone hide.",
       "guideSha256": "d52bb31bd27c69c61a523eadec404b21d6fe293b265a71c5c12c5577451fefaa",
       "sourceSize": [
         1254,
@@ -93,23 +99,26 @@
         28,
         29
       ],
-      "colors": 15,
+      "colors": 18,
       "palette": [
         "#1c1725",
-        "#cbd0d8",
+        "#babdb7",
         "#33283f",
-        "#ffffff",
-        "#949ba8",
-        "#aaa8a6",
-        "#646d7d",
-        "#f4f3f5",
-        "#535663",
-        "#7b7e86",
-        "#454a58",
-        "#3c333c",
-        "#ded9cf",
-        "#52464c",
-        "#80639c"
+        "#f4f0e4",
+        "#92988f",
+        "#6d736d",
+        "#c4c8d0",
+        "#5e5a50",
+        "#8a8f99",
+        "#454a45",
+        "#4a4f5e",
+        "#f4f6fa",
+        "#5e626e",
+        "#b7865b",
+        "#86553a",
+        "#5f3825",
+        "#80639c",
+        "#3e2418"
       ],
       "sparkles": [],
       "scale": 32,
@@ -121,17 +130,51 @@
         1024,
         1024
       ],
-      "sha256": "3178e0457e6942c263b95636426d3a8204d0fadadaa6b7666a79f49173910e58",
-      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nWOLF FANG SWORD, a plain slightly CURVED iron short sword with a gently hooked FANG-SHAPED TIP made of steel, not a real tooth. Thick four-tone muted GREY STEEL blade, crisp bright edge line, simple iron guard/pommel. Grip wrapped in chunky GREY WOLF FUR with one tiny muted VIOLET STITCH near the grip seam. Grey fur and plain iron with grey-brown undergrip, no other color accent. Diagonal45degrees blade upper-right. Common rarity: NO gold, gem, glow, sparkles, particles, runes or magical effect. Restrained but richly shaded same polish as N19 common sword.",
+      "sha256": "0af2bf4d9c5160516237468eeab7390d34d22b3364351f8196b975c6806f8d16",
+      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nWOLF FANG SWORD, a plain slightly CURVED iron short sword with a gently hooked FANG-SHAPED TIP made of steel, not a real tooth. Thick four-tone muted GREY STEEL blade, crisp bright edge line, simple iron guard/pommel. Grip wrapped in chunky GREY WOLF FUR with one tiny muted VIOLET STITCH near the grip seam. Grey fur and plain iron with grey-brown undergrip, no other color accent. Diagonal45degrees blade upper-right. Common rarity: NO gold, gem, glow, sparkles, particles, runes or magical effect. Restrained but richly shaded same polish as N19 common sword.\nN21 LATE ALIGNMENT: Grey furry grip -> dark brown hide wraps; retained slightly hooked iron blade and plain iron guard. Natural bone-grey steel shading, no glow/gem. Match actual on-hero source over old catalogue. Native32x32, upper-left light, near-black #1c1725 outline, #33283f inner shadow, <=20 colours, 2px margin, exact x32 RGBA; retain rarity with no exterior particles.",
       "exactPixelsChecked": 1048576,
       "pipelineRGBAIdentical": true,
       "n21Reference": {
         "file": "art/incoming/wpn_sword_fang.png",
-        "presentAtDelivery": false,
-        "reviewed": false,
-        "sha256": null
+        "presentAtDelivery": true,
+        "reviewed": true,
+        "sha256": "0d6229edb991feaad62a6d72d619f5801199e81cb458c900d85148c88e9934c1"
       },
-      "path": "art/incoming/icon_gear_sword_fang.png"
+      "path": "art/incoming/icon_gear_sword_fang.png",
+      "originalPrompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nWOLF FANG SWORD, a plain slightly CURVED iron short sword with a gently hooked FANG-SHAPED TIP made of steel, not a real tooth. Thick four-tone muted GREY STEEL blade, crisp bright edge line, simple iron guard/pommel. Grip wrapped in chunky GREY WOLF FUR with one tiny muted VIOLET STITCH near the grip seam. Grey fur and plain iron with grey-brown undergrip, no other color accent. Diagonal45degrees blade upper-right. Common rarity: NO gold, gem, glow, sparkles, particles, runes or magical effect. Restrained but richly shaded same polish as N19 common sword.",
+      "sourceBeforeN21Alignment": "built-in image_gen new original guide",
+      "n21LateAlignment": {
+        "date": "2026-12-05",
+        "referenceArrivalCommit": "8abf958",
+        "previousIconCommit": "4433732",
+        "previousIconSha256": "3178e0457e6942c263b95636426d3a8204d0fadadaa6b7666a79f49173910e58",
+        "changedNativePixels": 114,
+        "change": "Grey furry grip -> dark brown hide wraps; retained slightly hooked iron blade and plain iron guard. Natural bone-grey steel shading, no glow/gem.",
+        "method": "Constrained native edit: retain original forged curved blade silhouette and guard; replace grip material clusters with four-tone hide.",
+        "historicalGuideFieldsRetained": true,
+        "currentProof": {
+          "alphaValues": [
+            0,
+            255
+          ],
+          "grid": [
+            32,
+            32
+          ],
+          "scale": 32,
+          "margin": 2,
+          "visibleColors": 18,
+          "bounds": [
+            3,
+            2,
+            28,
+            29
+          ],
+          "fullExpandedRGBAPixelsChecked": 1048576,
+          "pipelineRGBAIdentical": true,
+          "referenceReviewed": true
+        }
+      }
     },
     {
       "id": 2,
@@ -140,7 +183,7 @@
       "rarity": "common",
       "set": "wolfHide",
       "onHero": "off_shield_hide.png",
-      "source": "built-in image_gen new original guide",
+      "source": "Constrained native edit: retain approved round silhouette, resurface hide and metal rim with hand-placed pixel clusters/rivets/boss.",
       "guideSha256": "bdeef90453d458b3081789070b11eaf1d89e5ff5d4604531802be767aea3a94c",
       "sourceSize": [
         1254,
@@ -160,23 +203,19 @@
         28,
         29
       ],
-      "colors": 16,
+      "colors": 12,
       "palette": [
         "#1c1725",
+        "#c4c8d0",
         "#33283f",
-        "#ffffff",
-        "#949ba8",
-        "#7b7e86",
-        "#646d7d",
-        "#aaa8a6",
-        "#454a58",
-        "#535663",
-        "#76625b",
-        "#cbd0d8",
-        "#ded9cf",
-        "#3c333c",
-        "#52464c",
-        "#f4f3f5",
+        "#5e626e",
+        "#b7865b",
+        "#86553a",
+        "#3e2418",
+        "#8a8f99",
+        "#5f3825",
+        "#f4f6fa",
+        "#4a4f5e",
         "#80639c"
       ],
       "sparkles": [],
@@ -189,17 +228,51 @@
         1024,
         1024
       ],
-      "sha256": "93305a49c4c1141f7acebb4603684637bb3bd50e9bff40d6ca43d32819e95918",
-      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nWOLFHIDE SHIELD: one chunky round wooden shield covered in GREY WOLF HIDE, facing viewer at slight3/4 angle. Broad round silhouette, a narrow plain IRON rim and small IRON STUDS around edge, two or three short CLAW MARK scratches in hide (no blood, no bone). Sculpted grey fur/hide surface and darker grey-brown wood visible at side; muted3-4tone materials. One tiny muted VIOLET STITCH at the lower hide seam. COMMON rarity: plain natural iron/grey fur/leather/wood only, NO gold, gem, crest, glow, sparkles, particles or effects. Same polish as N19 common armour.",
+      "sha256": "b86b5572a04bb7936b389f15a3677335c43e3d575803f37123b7203a7a77329d",
+      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nWOLFHIDE SHIELD: one chunky round wooden shield covered in GREY WOLF HIDE, facing viewer at slight3/4 angle. Broad round silhouette, a narrow plain IRON rim and small IRON STUDS around edge, two or three short CLAW MARK scratches in hide (no blood, no bone). Sculpted grey fur/hide surface and darker grey-brown wood visible at side; muted3-4tone materials. One tiny muted VIOLET STITCH at the lower hide seam. COMMON rarity: plain natural iron/grey fur/leather/wood only, NO gold, gem, crest, glow, sparkles, particles or effects. Same polish as N19 common armour.\nN21 LATE ALIGNMENT: Grey fur face -> round brown hide shield with grey iron rim and central iron boss; no added gems. Match actual on-hero source over old catalogue. Native32x32, upper-left light, near-black #1c1725 outline, #33283f inner shadow, <=20 colours, 2px margin, exact x32 RGBA; retain rarity with no exterior particles.",
       "exactPixelsChecked": 1048576,
       "pipelineRGBAIdentical": true,
       "n21Reference": {
         "file": "art/incoming/off_shield_hide.png",
-        "presentAtDelivery": false,
-        "reviewed": false,
-        "sha256": null
+        "presentAtDelivery": true,
+        "reviewed": true,
+        "sha256": "9cceb28c95582e0f1d143c8dfc1ae32f277616be680d8469c4ab67f7b603f981"
       },
-      "path": "art/incoming/icon_gear_shield_hide.png"
+      "path": "art/incoming/icon_gear_shield_hide.png",
+      "originalPrompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nWOLFHIDE SHIELD: one chunky round wooden shield covered in GREY WOLF HIDE, facing viewer at slight3/4 angle. Broad round silhouette, a narrow plain IRON rim and small IRON STUDS around edge, two or three short CLAW MARK scratches in hide (no blood, no bone). Sculpted grey fur/hide surface and darker grey-brown wood visible at side; muted3-4tone materials. One tiny muted VIOLET STITCH at the lower hide seam. COMMON rarity: plain natural iron/grey fur/leather/wood only, NO gold, gem, crest, glow, sparkles, particles or effects. Same polish as N19 common armour.",
+      "sourceBeforeN21Alignment": "built-in image_gen new original guide",
+      "n21LateAlignment": {
+        "date": "2026-12-05",
+        "referenceArrivalCommit": "8abf958",
+        "previousIconCommit": "4433732",
+        "previousIconSha256": "93305a49c4c1141f7acebb4603684637bb3bd50e9bff40d6ca43d32819e95918",
+        "changedNativePixels": 465,
+        "change": "Grey fur face -> round brown hide shield with grey iron rim and central iron boss; no added gems.",
+        "method": "Constrained native edit: retain approved round silhouette, resurface hide and metal rim with hand-placed pixel clusters/rivets/boss.",
+        "historicalGuideFieldsRetained": true,
+        "currentProof": {
+          "alphaValues": [
+            0,
+            255
+          ],
+          "grid": [
+            32,
+            32
+          ],
+          "scale": 32,
+          "margin": 2,
+          "visibleColors": 12,
+          "bounds": [
+            3,
+            2,
+            28,
+            29
+          ],
+          "fullExpandedRGBAPixelsChecked": 1048576,
+          "pipelineRGBAIdentical": true,
+          "referenceReviewed": true
+        }
+      }
     },
     {
       "id": 3,
@@ -208,7 +281,7 @@
       "rarity": "common",
       "set": "wolfHide",
       "onHero": "hat_helm_hide.png",
-      "source": "built-in image_gen new original guide",
+      "source": "Constrained native edit: remove ears, reshape dome top into rounded steel, replace brow material and open the face.",
       "guideSha256": "2b4cbced979bce818e17ce575686a4ad6db4deab1504648a97a36712d62c0dfb",
       "sourceSize": [
         1254,
@@ -224,29 +297,24 @@
       "discardedNativeComponents": [],
       "bounds": [
         3,
-        2,
+        4,
         28,
-        29
+        25
       ],
-      "colors": 17,
+      "colors": 12,
       "palette": [
         "#1c1725",
-        "#33283f",
-        "#cbd0d8",
-        "#949ba8",
-        "#aaa8a6",
-        "#7b7e86",
-        "#52464c",
-        "#646d7d",
-        "#f4f3f5",
-        "#454a58",
-        "#535663",
-        "#ffffff",
-        "#3c333c",
-        "#ded9cf",
+        "#5e626e",
+        "#c4c8d0",
+        "#f4f6fa",
+        "#8a8f99",
+        "#4a4f5e",
+        "#b7865b",
+        "#86553a",
+        "#5f3825",
         "#80639c",
-        "#76625b",
-        "#9a8576"
+        "#3e2418",
+        "#33283f"
       ],
       "sparkles": [],
       "scale": 32,
@@ -258,17 +326,51 @@
         1024,
         1024
       ],
-      "sha256": "01f7db3ff8fc44f08f05cf49e3598b42e38422f27b75df3893160506f859ee06",
-      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nWOLFHIDE HELM: one empty ROUND IRON HELMET with a thick GREY WOLF FUR rim and TWO small pointed WOLF EARS, no face/head inside. Front at slight3/4 angle, rounded dome, grey metal plates with broad top-left bevel highlight; realistic-feeling3-4tone grey fur around rim and ears (ears are cloth/fur, no flesh). One tiny muted VIOLET STITCH on one side of fur rim. COMMON rarity: natural muted grey iron, grey fur and a little grey-brown leather only. NO gold, gem, plume, horns, glow, sparkles, particles, symbols, crowns or effects. Chunky readable32px silhouette.",
+      "sha256": "92d41d84c09c66190c3223a2c16ee13bae8aca6f53bafb0542053804b0c8c630",
+      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nWOLFHIDE HELM: one empty ROUND IRON HELMET with a thick GREY WOLF FUR rim and TWO small pointed WOLF EARS, no face/head inside. Front at slight3/4 angle, rounded dome, grey metal plates with broad top-left bevel highlight; realistic-feeling3-4tone grey fur around rim and ears (ears are cloth/fur, no flesh). One tiny muted VIOLET STITCH on one side of fur rim. COMMON rarity: natural muted grey iron, grey fur and a little grey-brown leather only. NO gold, gem, plume, horns, glow, sparkles, particles, symbols, crowns or effects. Chunky readable32px silhouette.\nN21 LATE ALIGNMENT: Pointed wolf ears and grey fur rim -> round grey iron dome with brown hide brow band and open face; no ears. Match actual on-hero source over old catalogue. Native32x32, upper-left light, near-black #1c1725 outline, #33283f inner shadow, <=20 colours, 2px margin, exact x32 RGBA; retain rarity with no exterior particles.",
       "exactPixelsChecked": 1048576,
       "pipelineRGBAIdentical": true,
       "n21Reference": {
         "file": "art/incoming/hat_helm_hide.png",
-        "presentAtDelivery": false,
-        "reviewed": false,
-        "sha256": null
+        "presentAtDelivery": true,
+        "reviewed": true,
+        "sha256": "38e11bc33953851a1af208a4abf44f4f901a4098f47d1724378169ec6eca095f"
       },
-      "path": "art/incoming/icon_gear_helm_hide.png"
+      "path": "art/incoming/icon_gear_helm_hide.png",
+      "originalPrompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nWOLFHIDE HELM: one empty ROUND IRON HELMET with a thick GREY WOLF FUR rim and TWO small pointed WOLF EARS, no face/head inside. Front at slight3/4 angle, rounded dome, grey metal plates with broad top-left bevel highlight; realistic-feeling3-4tone grey fur around rim and ears (ears are cloth/fur, no flesh). One tiny muted VIOLET STITCH on one side of fur rim. COMMON rarity: natural muted grey iron, grey fur and a little grey-brown leather only. NO gold, gem, plume, horns, glow, sparkles, particles, symbols, crowns or effects. Chunky readable32px silhouette.",
+      "sourceBeforeN21Alignment": "built-in image_gen new original guide",
+      "n21LateAlignment": {
+        "date": "2026-12-05",
+        "referenceArrivalCommit": "8abf958",
+        "previousIconCommit": "4433732",
+        "previousIconSha256": "01f7db3ff8fc44f08f05cf49e3598b42e38422f27b75df3893160506f859ee06",
+        "changedNativePixels": 506,
+        "change": "Pointed wolf ears and grey fur rim -> round grey iron dome with brown hide brow band and open face; no ears.",
+        "method": "Constrained native edit: remove ears, reshape dome top into rounded steel, replace brow material and open the face.",
+        "historicalGuideFieldsRetained": true,
+        "currentProof": {
+          "alphaValues": [
+            0,
+            255
+          ],
+          "grid": [
+            32,
+            32
+          ],
+          "scale": 32,
+          "margin": 2,
+          "visibleColors": 12,
+          "bounds": [
+            3,
+            4,
+            28,
+            25
+          ],
+          "fullExpandedRGBAPixelsChecked": 1048576,
+          "pipelineRGBAIdentical": true,
+          "referenceReviewed": true
+        }
+      }
     },
     {
       "id": 4,
@@ -403,7 +505,7 @@
       "rarity": "rare",
       "set": "alphaWarden",
       "onHero": "wpn_sword_alpha.png",
-      "source": "built-in image_gen new original guide",
+      "source": "Constrained native edit: retain native gold fittings/grip position, forge straight diagonal blade and recolour grip violet/one teal gem.",
       "guideSha256": "788955cfcc4d526d64488c9a2033c8910a73647954dab836ebbf8ba7490946e9",
       "sourceSize": [
         1254,
@@ -420,30 +522,30 @@
       "bounds": [
         2,
         2,
-        28,
+        27,
         29
       ],
       "colors": 19,
       "palette": [
         "#1c1725",
+        "#c4c8d0",
+        "#f4f6fa",
+        "#4a4f5e",
+        "#8a8f99",
+        "#aa6c25",
+        "#5e626e",
         "#33283f",
-        "#ad9699",
-        "#5e5870",
-        "#99470e",
-        "#c5c4d4",
+        "#68401f",
         "#ffffff",
-        "#8e8c9e",
-        "#f69509",
-        "#f9c325",
-        "#a8a2b0",
-        "#747086",
-        "#433a52",
-        "#fdd741",
-        "#6a3611",
-        "#de5f02",
-        "#fcd13d",
-        "#c57a16",
-        "#f6ce41"
+        "#2a9a90",
+        "#e3ac43",
+        "#ffdb73",
+        "#155c65",
+        "#6fe3d6",
+        "#2a1a4a",
+        "#4a2f80",
+        "#6b4aa0",
+        "#9c83c9"
       ],
       "sparkles": [],
       "scale": 32,
@@ -455,17 +557,51 @@
         1024,
         1024
       ],
-      "sha256": "6a9dd2698f43d68b386d21aa629f6bdfa9916635e643f589e5991f1283fa7472",
-      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nALPHA'S FANG BLADE: one thick SILVER-GREY steel sword with a softly fang-curved tip, GREY FUR-WRAPPED GRIP, sculpted GOLD GUARD suggesting a small original rounded wolf-head form. A vivid AMBER inset line running along BLADE SPINE and one polished AMBER GEM on guard. The amber is MATERIAL SHINE/BRIGHT INLAY, no atmospheric glow outside silhouette. Four-tone dark-grey/silver blade, crisp bright metallic edge, gold fitting highlights, rich amber dark-mid-bright with white shine. RARE rarity: gold/silver fittings and clean gem, NO external particles, sparkles, aura, runes or effects. Diagonal45degrees tip upper-right, grip lower-left. Special alphaWarden set theme dark-grey/silver/gold/wolf/amber.",
+      "sha256": "05636c0f3d975f228a3d121d652689384cae01b5080a566f7fc99b6a1bc3c28c",
+      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nALPHA'S FANG BLADE: one thick SILVER-GREY steel sword with a softly fang-curved tip, GREY FUR-WRAPPED GRIP, sculpted GOLD GUARD suggesting a small original rounded wolf-head form. A vivid AMBER inset line running along BLADE SPINE and one polished AMBER GEM on guard. The amber is MATERIAL SHINE/BRIGHT INLAY, no atmospheric glow outside silhouette. Four-tone dark-grey/silver blade, crisp bright metallic edge, gold fitting highlights, rich amber dark-mid-bright with white shine. RARE rarity: gold/silver fittings and clean gem, NO external particles, sparkles, aura, runes or effects. Diagonal45degrees tip upper-right, grip lower-left. Special alphaWarden set theme dark-grey/silver/gold/wolf/amber.\nN21 LATE ALIGNMENT: Curved amber-spine/furry design -> straight silver blade, gold guard, deep violet grip, one teal inset gem; no particles. Match actual on-hero source over old catalogue. Native32x32, upper-left light, near-black #1c1725 outline, #33283f inner shadow, <=20 colours, 2px margin, exact x32 RGBA; retain rarity with no exterior particles.",
       "exactPixelsChecked": 1048576,
       "pipelineRGBAIdentical": true,
       "n21Reference": {
         "file": "art/incoming/wpn_sword_alpha.png",
-        "presentAtDelivery": false,
-        "reviewed": false,
-        "sha256": null
+        "presentAtDelivery": true,
+        "reviewed": true,
+        "sha256": "c28a85547f7c6e2385bc375500dcaac6a583b8ce449914e7aac6c7c18aa5262b"
       },
-      "path": "art/incoming/icon_gear_sword_alpha.png"
+      "path": "art/incoming/icon_gear_sword_alpha.png",
+      "originalPrompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nALPHA'S FANG BLADE: one thick SILVER-GREY steel sword with a softly fang-curved tip, GREY FUR-WRAPPED GRIP, sculpted GOLD GUARD suggesting a small original rounded wolf-head form. A vivid AMBER inset line running along BLADE SPINE and one polished AMBER GEM on guard. The amber is MATERIAL SHINE/BRIGHT INLAY, no atmospheric glow outside silhouette. Four-tone dark-grey/silver blade, crisp bright metallic edge, gold fitting highlights, rich amber dark-mid-bright with white shine. RARE rarity: gold/silver fittings and clean gem, NO external particles, sparkles, aura, runes or effects. Diagonal45degrees tip upper-right, grip lower-left. Special alphaWarden set theme dark-grey/silver/gold/wolf/amber.",
+      "sourceBeforeN21Alignment": "built-in image_gen new original guide",
+      "n21LateAlignment": {
+        "date": "2026-12-05",
+        "referenceArrivalCommit": "8abf958",
+        "previousIconCommit": "4433732",
+        "previousIconSha256": "6a9dd2698f43d68b386d21aa629f6bdfa9916635e643f589e5991f1283fa7472",
+        "changedNativePixels": 176,
+        "change": "Curved amber-spine/furry design -> straight silver blade, gold guard, deep violet grip, one teal inset gem; no particles.",
+        "method": "Constrained native edit: retain native gold fittings/grip position, forge straight diagonal blade and recolour grip violet/one teal gem.",
+        "historicalGuideFieldsRetained": true,
+        "currentProof": {
+          "alphaValues": [
+            0,
+            255
+          ],
+          "grid": [
+            32,
+            32
+          ],
+          "scale": 32,
+          "margin": 2,
+          "visibleColors": 19,
+          "bounds": [
+            2,
+            2,
+            27,
+            29
+          ],
+          "fullExpandedRGBAPixelsChecked": 1048576,
+          "pipelineRGBAIdentical": true,
+          "referenceReviewed": true
+        }
+      }
     },
     {
       "id": 7,
@@ -474,7 +610,7 @@
       "rarity": "rare",
       "set": "alphaWarden",
       "onHero": "off_shield_alpha.png",
-      "source": "built-in image_gen new original guide",
+      "source": "Built-in image_gen identity-preserving edit using old icon as style/edit target and actual N21 as shape/main-colour reference; explicit 32px normalization and fixed 16-colour material palette.",
       "guideSha256": "a07615cb7025638280d5dc1f12d598a5b86643e42aada671f7d3602d0f75d022",
       "sourceSize": [
         1254,
@@ -489,32 +625,28 @@
       "discardedRawComponents": [],
       "discardedNativeComponents": [],
       "bounds": [
-        2,
-        2,
-        28,
-        29
+        4,
+        3,
+        27,
+        28
       ],
-      "colors": 19,
+      "colors": 15,
       "palette": [
         "#1c1725",
-        "#33283f",
+        "#f4f6fa",
+        "#ffdb73",
+        "#e3ac43",
+        "#68401f",
         "#ffffff",
-        "#d3d1da",
-        "#b35c10",
-        "#fbd858",
-        "#fcca41",
-        "#9994a9",
-        "#b7b4c2",
-        "#c1771a",
-        "#eea621",
-        "#5e3522",
-        "#f9b72c",
-        "#726c82",
-        "#363042",
-        "#9b5818",
-        "#dd8918",
-        "#555064",
-        "#bdbacc"
+        "#c4c8d0",
+        "#5e626e",
+        "#aa6c25",
+        "#33283f",
+        "#8a8f99",
+        "#4a4f5e",
+        "#6fe3d6",
+        "#2a9a90",
+        "#155c65"
       ],
       "sparkles": [],
       "scale": 32,
@@ -526,8 +658,8 @@
         1024,
         1024
       ],
-      "sha256": "695702c4babfea0de4018d721bd09e5731ecdf47568e62c9e89e0701960258a3",
-      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nALPHA WARDEN SHIELD: polished SILVER SHIELD shaped as an ORIGINAL ROUND CARTOON WOLF HEAD with two ears, muzzle plate, and TWO AMBER GEM EYES. Front at slight3/4 angle, thick GOLD RIM and gold fittings, dark-grey recessed steel between faceted silver plates, broad upper-left metallic highlight, beveled edges. Amber eyes shine through material facets with bright white point, no surrounding glow cloud. Friendly-tough wolf mask shape, not scary, NO teeth/bones/skulls. RARE rarity: rich gold and polished amber gemstones, NO floating particles, sparkles, halo, magic runes or aura. Compact chunky readable silhouette filling frame.",
+      "sha256": "620f7d8c218e8ad82e872cf048d7ed078bc974e55220c4cf3ba0a71e67bca0a6",
+      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nALPHA WARDEN SHIELD: polished SILVER SHIELD shaped as an ORIGINAL ROUND CARTOON WOLF HEAD with two ears, muzzle plate, and TWO AMBER GEM EYES. Front at slight3/4 angle, thick GOLD RIM and gold fittings, dark-grey recessed steel between faceted silver plates, broad upper-left metallic highlight, beveled edges. Amber eyes shine through material facets with bright white point, no surrounding glow cloud. Friendly-tough wolf mask shape, not scary, NO teeth/bones/skulls. RARE rarity: rich gold and polished amber gemstones, NO floating particles, sparkles, halo, magic runes or aura. Compact chunky readable silhouette filling frame.\nN21 LATE ALIGNMENT: Wolf-head silhouette and two amber eyes -> round silver shield, gold rim and one teal round/sun emblem; no particles. Match actual on-hero source over old catalogue. Native32x32, upper-left light, near-black #1c1725 outline, #33283f inner shadow, <=20 colours, 2px margin, exact x32 RGBA; retain rarity with no exterior particles.",
       "nativeEyeFinishing": {
         "left": [
           [
@@ -595,11 +727,77 @@
       "pipelineRGBAIdentical": true,
       "n21Reference": {
         "file": "art/incoming/off_shield_alpha.png",
-        "presentAtDelivery": false,
-        "reviewed": false,
-        "sha256": null
+        "presentAtDelivery": true,
+        "reviewed": true,
+        "sha256": "38017d478d57542fd077689767df86665ca269a35d497b30ac2b404cf876f00e"
       },
-      "path": "art/incoming/icon_gear_shield_alpha.png"
+      "path": "art/incoming/icon_gear_shield_alpha.png",
+      "originalPrompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nALPHA WARDEN SHIELD: polished SILVER SHIELD shaped as an ORIGINAL ROUND CARTOON WOLF HEAD with two ears, muzzle plate, and TWO AMBER GEM EYES. Front at slight3/4 angle, thick GOLD RIM and gold fittings, dark-grey recessed steel between faceted silver plates, broad upper-left metallic highlight, beveled edges. Amber eyes shine through material facets with bright white point, no surrounding glow cloud. Friendly-tough wolf mask shape, not scary, NO teeth/bones/skulls. RARE rarity: rich gold and polished amber gemstones, NO floating particles, sparkles, halo, magic runes or aura. Compact chunky readable silhouette filling frame.",
+      "sourceBeforeN21Alignment": "built-in image_gen new original guide",
+      "n21LateAlignment": {
+        "date": "2026-12-05",
+        "referenceArrivalCommit": "8abf958",
+        "previousIconCommit": "4433732",
+        "previousIconSha256": "695702c4babfea0de4018d721bd09e5731ecdf47568e62c9e89e0701960258a3",
+        "changedNativePixels": 546,
+        "change": "Wolf-head silhouette and two amber eyes -> round silver shield, gold rim and one teal round/sun emblem; no particles.",
+        "method": "Built-in image_gen identity-preserving edit using old icon as style/edit target and actual N21 as shape/main-colour reference; explicit 32px normalization and fixed 16-colour material palette.",
+        "historicalGuideFieldsRetained": true,
+        "currentProof": {
+          "alphaValues": [
+            0,
+            255
+          ],
+          "grid": [
+            32,
+            32
+          ],
+          "scale": 32,
+          "margin": 2,
+          "visibleColors": 15,
+          "bounds": [
+            4,
+            3,
+            27,
+            28
+          ],
+          "fullExpandedRGBAPixelsChecked": 1048576,
+          "pipelineRGBAIdentical": true,
+          "referenceReviewed": true
+        },
+        "guideProof": {
+          "guideSha256": "0e594f81a4c43cf571a81689a4194b0d74e305d3168f3432de4c23d25877409e",
+          "crop": {
+            "x": 157,
+            "y": 117,
+            "w": 940,
+            "h": 1020
+          },
+          "sourceSize": [
+            1254,
+            1254
+          ],
+          "nativeSize": [
+            32,
+            32
+          ],
+          "normalizedWidth": 24,
+          "normalizedHeight": 26
+        },
+        "editPrompt": "Edit target first image: original game inventory icon. Replace its wolf-head outline with a ROUND SILVER SHIELD, slightly three-quarter view, matching the same object's SHAPE and MAIN COLORS in second image (tiny on-hero reference); do not upscale second image as the result. Keep the polished commercial pixel RPG inventory rendering style of the first image. New round shield with four-tone silver face (#4a4f5e,#8a8f99,#c4c8d0,#f4f6fa), refined four-tone GOLD rim with studs, ONE central TEAL round sun-like emblem (#155c65,#2a9a90,#6fe3d6,one white shine pixel). No wolf face, no ears, no amber eyes, no purple fur. Rare item: crisp fittings and gem only, NO glow or external particles. Crisp chunky native 32x32 pixel art design filling about 26 pixels, later exact nearest-neighbor upscaled; single nearblack #1c1725 outline with #33283f inner shadow bottom-right, upper-left light, 3–4 tone material shading, <=20 visible colors, transparent background, empty two pixel margin on all sides. No AA, no blur, no frame, no text, no floor, no cast shadow. This is original UP Class Online art. Return one shield only.",
+        "referenceRoles": [
+          {
+            "file": "art/incoming/icon_gear_shield_alpha.png",
+            "role": "pre-edit icon at 4433732: edit target and style reference",
+            "sha256": "695702c4babfea0de4018d721bd09e5731ecdf47568e62c9e89e0701960258a3"
+          },
+          {
+            "file": "art/incoming/off_shield_alpha.png",
+            "role": "actual N21 object shape/main-colours/teal gem reference",
+            "sha256": "38017d478d57542fd077689767df86665ca269a35d497b30ac2b404cf876f00e"
+          }
+        ]
+      }
     },
     {
       "id": 8,
@@ -1846,5 +2044,102 @@
       },
       "path": "art/incoming/icon_gear_axe_battle.png"
     }
-  ]
+  ],
+  "n21LateAlignment": {
+    "date": "2026-12-05",
+    "referenceArrivalCommit": "8abf958",
+    "sourcePrecedence": "Prompt33: actual N21 same object shape/main colours/gem colour overrides old catalogue description, reaffirmed coord/claude-status 15:07.",
+    "changedAssets": [
+      {
+        "key": "sword_fang",
+        "changed": 114,
+        "colors": 18,
+        "bounds": [
+          3,
+          2,
+          28,
+          29
+        ]
+      },
+      {
+        "key": "shield_hide",
+        "changed": 465,
+        "colors": 12,
+        "bounds": [
+          3,
+          2,
+          28,
+          29
+        ]
+      },
+      {
+        "key": "helm_hide",
+        "changed": 506,
+        "colors": 12,
+        "bounds": [
+          3,
+          4,
+          28,
+          25
+        ]
+      },
+      {
+        "key": "sword_alpha",
+        "changed": 176,
+        "colors": 19,
+        "bounds": [
+          2,
+          2,
+          27,
+          29
+        ]
+      },
+      {
+        "key": "shield_alpha",
+        "changed": 546,
+        "colors": 15,
+        "bounds": [
+          4,
+          3,
+          27,
+          28
+        ]
+      }
+    ],
+    "frozenAssets": [
+      {
+        "file": "icon_gear_armor_hide.png",
+        "sha256": "cf661a8d761f4e293543350796c24bb66b0ee579febff8c42c16523721795d1a",
+        "unchanged": true
+      },
+      {
+        "file": "icon_gear_boots_hide.png",
+        "sha256": "d1dea139576cb07a06157e9d82ff91f59d71d988fe5246cd076a451ecf77c46a",
+        "unchanged": true
+      },
+      {
+        "file": "icon_gear_helm_horned.png",
+        "sha256": "3940a99653249b8f95804e5ea58ca4c95f2431f9c3016c41978e233678565a24",
+        "unchanged": true
+      },
+      {
+        "file": "icon_gear_armor_plate.png",
+        "sha256": "0d857c820b27e9ce850e0771a18795ff0150cf05d31565afff36bf6324312786",
+        "unchanged": true
+      },
+      {
+        "file": "icon_gear_boots_warden.png",
+        "sha256": "36f1fcb4de9f66c2177f9cf6c2252f2743b61d7a2479d4d156785e3ea8678c78",
+        "unchanged": true
+      },
+      {
+        "file": "icon_gear_axe_battle.png",
+        "sha256": "f960633d170ff354b62e11499cdb2d35480a47a23a453feff2687d5baaf88734",
+        "unchanged": true
+      }
+    ],
+    "mismatchesRemaining": [],
+    "selected": false,
+    "integrated": false
+  }
 }
