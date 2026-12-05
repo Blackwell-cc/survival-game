@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 441,
+  "totalSelectedFiles": 454,
   "tasks": [
     {
       "id": "X3",
@@ -215,14 +215,14 @@
       "id": "N11",
       "title": "ของชุดเซต ของแรร์และวัตถุดิบโซน1",
       "phase": 2,
-      "count": 5,
+      "count": 4,
       "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
       "initialDeliveryCommit": "3ce0527f8ddcbb7c5677db863db07139f5e0c81e",
       "preview": "docs/art-previews/n11-set-gear-icons.png",
       "notes": "docs/art-previews/n11-set-gear-icons.md",
       "usageCounts": {
-        "integrated-code-referenced": 4,
-        "ready-to-integrate": 1
+        "ready-to-integrate": 1,
+        "integrated-code-referenced": 3
       }
     },
     {
@@ -440,15 +440,15 @@
     },
     {
       "id": "N29",
-      "title": "ไอคอนของสวมใส่สไตล์ใหม่ ของใช้ร่วมเขตป่าเห็ด + ของบอส (ชุดแรก 8/16)",
+      "title": "ไอคอนของสวมใส่สไตล์ใหม่ ของใช้ร่วมเขตป่าเห็ด + ของบอส (ครบ 16)",
       "phase": 2,
-      "count": 8,
+      "count": 16,
       "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
       "initialDeliveryCommit": "76bfbbc",
       "preview": "docs/art-previews/n29-gear-icons-mushroom-shared-bosses.png",
       "notes": "docs/art-previews/n29-gear-icons-mushroom-shared-bosses.md",
       "usageCounts": {
-        "integrated-code-referenced": 8
+        "integrated-code-referenced": 16
       }
     },
     {
@@ -475,6 +475,19 @@
       "notes": "docs/art-previews/n31-gear-icons-meadow-assassin.md",
       "usageCounts": {
         "integrated-code-referenced": 11
+      }
+    },
+    {
+      "id": "N32",
+      "title": "ไอคอนของสวมใส่สไตล์ใหม่ นักบวชเขตทุ่งหญ้า (ชุดแรก 6/11)",
+      "phase": 2,
+      "count": 6,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "6880d2b",
+      "preview": "docs/art-previews/n32-gear-icons-meadow-cleric.png",
+      "notes": "docs/art-previews/n32-gear-icons-meadow-cleric.md",
+      "usageCounts": {
+        "integrated-code-referenced": 6
       }
     },
     {
@@ -5190,39 +5203,6 @@
         "auditEvidence": "art/source/night/integration-evidence.json",
         "referenceKind": "dynamic",
         "notes": "Conditionally shown when an escort objective is lost; registered image has an actual texture-switch consumer."
-      }
-    },
-    {
-      "task": "N11",
-      "file": "art/incoming/icon_gear_ring_wolf.png",
-      "sha256": "008b405059b6ec14e209958d48d5ea9a7a28e3a1852e38c7fd39a1f9363dbe67",
-      "sourceSize": [
-        1024,
-        1024
-      ],
-      "nativeGrid": [
-        32,
-        32
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 32,
-      "runtimeTarget": "public/assets/icon_gear_ring_wolf.png",
-      "runtimeSnapshot": {
-        "size": [
-          32,
-          32
-        ],
-        "sha256": "a93da26b4f43db03c48941e9cfcef49894150ba81dee110a09ab9d99319b83b0"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-        "evidence": "src/data/gear.ts:163, src/data/drops.ts:211, src/render/optionalArt.ts:58, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "dynamic",
-        "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
       }
     },
     {
@@ -10450,9 +10430,9 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "76bfbbc",
+        "integrationRevision": "c3bd6a7",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc. Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png. Older versions stay in Git history."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc (first 8) and c3bd6a7 (last 8). Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png, N11:icon_gear_ring_wolf.png. Older versions stay in Git history."
       }
     },
     {
@@ -10482,9 +10462,9 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "76bfbbc",
+        "integrationRevision": "c3bd6a7",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc. Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png. Older versions stay in Git history."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc (first 8) and c3bd6a7 (last 8). Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png, N11:icon_gear_ring_wolf.png. Older versions stay in Git history."
       }
     },
     {
@@ -10514,9 +10494,9 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "76bfbbc",
+        "integrationRevision": "c3bd6a7",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc. Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png. Older versions stay in Git history."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc (first 8) and c3bd6a7 (last 8). Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png, N11:icon_gear_ring_wolf.png. Older versions stay in Git history."
       }
     },
     {
@@ -10546,9 +10526,9 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "76bfbbc",
+        "integrationRevision": "c3bd6a7",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc. Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png. Older versions stay in Git history."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc (first 8) and c3bd6a7 (last 8). Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png, N11:icon_gear_ring_wolf.png. Older versions stay in Git history."
       }
     },
     {
@@ -10578,9 +10558,9 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "76bfbbc",
+        "integrationRevision": "c3bd6a7",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc. Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png. Older versions stay in Git history."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc (first 8) and c3bd6a7 (last 8). Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png, N11:icon_gear_ring_wolf.png. Older versions stay in Git history."
       }
     },
     {
@@ -10610,9 +10590,9 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "76bfbbc",
+        "integrationRevision": "c3bd6a7",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc. Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png. Older versions stay in Git history."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc (first 8) and c3bd6a7 (last 8). Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png, N11:icon_gear_ring_wolf.png. Older versions stay in Git history."
       }
     },
     {
@@ -10642,9 +10622,9 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "76bfbbc",
+        "integrationRevision": "c3bd6a7",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc. Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png. Older versions stay in Git history."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc (first 8) and c3bd6a7 (last 8). Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png, N11:icon_gear_ring_wolf.png. Older versions stay in Git history."
       }
     },
     {
@@ -10674,9 +10654,265 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "76bfbbc",
+        "integrationRevision": "c3bd6a7",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc. Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png. Older versions stay in Git history."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc (first 8) and c3bd6a7 (last 8). Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png, N11:icon_gear_ring_wolf.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N29",
+      "file": "art/incoming/icon_gear_pants_silk.png",
+      "sha256": "fd7481b93408035645663dd64b9fc3bece853141b6334dd98656b305222146e3",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_pants_silk.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "81b9ef8250a31cbb632eda21663a5e44facda3bde320028fa5c8d1dee629b6f5"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "c3bd6a7",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc (first 8) and c3bd6a7 (last 8). Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png, N11:icon_gear_ring_wolf.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N29",
+      "file": "art/incoming/icon_gear_ring_moon.png",
+      "sha256": "e9bde76bb08f70b89dc0159ed5294193964dade4389d8209a863e0296fe0a147",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_ring_moon.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "b683448d599985441cbd6931a920d96a6bdc0add2b845249b5368acbc32bfd93"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "c3bd6a7",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc (first 8) and c3bd6a7 (last 8). Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png, N11:icon_gear_ring_wolf.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N29",
+      "file": "art/incoming/icon_gear_pants_blessed.png",
+      "sha256": "271e85ed434b38ac8740c7bc7fdf127bb6a05947ef4395f31b63bbf2ae1fe0a0",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_pants_blessed.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "030268650cfea414009de344baebdeeccae14564fe30b7c989fa93bc4a062954"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "c3bd6a7",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc (first 8) and c3bd6a7 (last 8). Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png, N11:icon_gear_ring_wolf.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N29",
+      "file": "art/incoming/icon_gear_ring_spore.png",
+      "sha256": "04351ff39e2df8e3b2d7dc72fcfaf6615c5ff839bd76cc23049f8b95675f72c5",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_ring_spore.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "1767565d8acad55edf9384d1a4882d603ec5915737356659b84b21e2a1d71891"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "c3bd6a7",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc (first 8) and c3bd6a7 (last 8). Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png, N11:icon_gear_ring_wolf.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N29",
+      "file": "art/incoming/icon_gear_pants_wolf.png",
+      "sha256": "ce35d6d32366da3b7449c18bf7b14fa3de441823feffd0ac8a2d3f08a296c47b",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_pants_wolf.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "c05d5fa41520e120b225051eb03130377094007e6eb07d0bb15635ba865943e9"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "c3bd6a7",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc (first 8) and c3bd6a7 (last 8). Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png, N11:icon_gear_ring_wolf.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N29",
+      "file": "art/incoming/icon_gear_ring_wolf.png",
+      "sha256": "88c93ba37d57d400d914f9cb077f8965796b2044cdb49afa4a30f2c4a32f5041",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_ring_wolf.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "fdbe4d25614e6ecd5d13b7fd678404b3577e34be3b9788309e59d523e31b7bec"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "c3bd6a7",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc (first 8) and c3bd6a7 (last 8). Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png, N11:icon_gear_ring_wolf.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N29",
+      "file": "art/incoming/icon_gear_veil_queen.png",
+      "sha256": "265131a463b0820988e1a00f20ff2179f0bf57761d08de6dca219539b7571138",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_veil_queen.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "088120de2b35d0d32c87d52c3c980ac1993387c82f6ad65172b254e26909bbbf"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "c3bd6a7",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc (first 8) and c3bd6a7 (last 8). Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png, N11:icon_gear_ring_wolf.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N29",
+      "file": "art/incoming/icon_gear_boots_alpha.png",
+      "sha256": "75a4b5777b90e23d8e8bfd0a885c3428f6fbbbf76f6f4c4d736be325e7a02456",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_boots_alpha.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "de5f7cad6fc1619fed2e6617da14bdb2849bb46395fc687752bec5e59feb5f98"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "c3bd6a7",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 76bfbbc (first 8) and c3bd6a7 (last 8). Redraws moved here from their older groups under the same names: N11:icon_gear_cloak_wagon.png, N11:icon_gear_hat_chief.png, X8:icon_gear_ring_sapphire.png, N11:icon_gear_ring_wolf.png. Older versions stay in Git history."
       }
     },
     {
@@ -11381,6 +11617,198 @@
         "integrationRevision": "ce299a6",
         "referenceKind": "optional-file",
         "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art c05cba4 and ce299a6. Redraws moved here from their older groups under the same names: N11:icon_gear_dagger_bandit.png, N11:icon_gear_headband_bandit.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N32",
+      "file": "art/incoming/icon_gear_mace_wood.png",
+      "sha256": "7a7efc12348f884a7f1b763c086401779e9155e53c58216821a32205cb70a6b2",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_mace_wood.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "18b94119a0c268721f2448d7ce1f566ffe28a7a58b7dcbec1dd16baa46c4f253"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "6880d2b",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 6880d2b (first 6 of 11)."
+      }
+    },
+    {
+      "task": "N32",
+      "file": "art/incoming/icon_gear_buckler_sun.png",
+      "sha256": "272deddd8917defd4f6e958eeb2cb010893767c5c195c0646aeb2fe871d32c5c",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_buckler_sun.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "0a676daba13815ea912dfe42a312b623bca686fc6e62eebbaf54eba9c6b9a0c0"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "6880d2b",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 6880d2b (first 6 of 11)."
+      }
+    },
+    {
+      "task": "N32",
+      "file": "art/incoming/icon_gear_hood_acolyte.png",
+      "sha256": "2b313ffe5f3b8e35270b85e7bd352ef4bfb3c32b7c36c20c2cdb9cb0ea76be1a",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_hood_acolyte.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "b571b8c14c81b598d8a39802c2938e8249a076242c6126177efd329570509472"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "6880d2b",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 6880d2b (first 6 of 11)."
+      }
+    },
+    {
+      "task": "N32",
+      "file": "art/incoming/icon_gear_robe_linen.png",
+      "sha256": "623dc57413343ae53ba09021f41366860c20c4ed700de94b93fb1ed29cd60410",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_robe_linen.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "d7c6039374a24d1c9fd861e924c58834bc3e79ecd73e881db88cc9a3f9749436"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "6880d2b",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 6880d2b (first 6 of 11)."
+      }
+    },
+    {
+      "task": "N32",
+      "file": "art/incoming/icon_gear_boots_acolyte.png",
+      "sha256": "aa581df1a2a433a1610a0f4627fb4f3f6735f07c8c0d6d8597ee69645a5f8497",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_boots_acolyte.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "8c9849e501148517b444caf9f62b5222d3be16a0ff1710bb49388874c1998d70"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "6880d2b",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 6880d2b (first 6 of 11)."
+      }
+    },
+    {
+      "task": "N32",
+      "file": "art/incoming/icon_gear_mace_iron.png",
+      "sha256": "fc38329e4b70623e91d0c1a429e7fb9f7efafe408e53d7abc056a6f2f210a596",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_mace_iron.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "b5fd6df4f8faf24a2d6d060bd2a9a503ec65be60b33f0d8e975fc4b7f5c3059a"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "6880d2b",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 6880d2b (first 6 of 11)."
       }
     },
     {
