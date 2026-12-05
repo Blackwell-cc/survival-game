@@ -3678,6 +3678,31 @@
         "prop_env_ruined_wall_moss.png",
         "prop_env_broken_pillar_moss.png"
       ]
+    },
+    {
+      "id": "MAP-POI",
+      "title": "ประตูผ่านโซนและหลักนำทาง — 5 PNG (น้ำพุ/บอร์ด3ไฟล์แทนใน N50)",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/map-poi-gate-native-atlas.png",
+      "animation": "docs/art-previews/map-poi-gate-staged-compact.gif",
+      "notes": "docs/art-previews/map-poi-kit.md",
+      "manifest": "docs/art-previews/map-poi-kit.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/59-map-texture-and-landmarks.md",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "Headตรวจภาพ/converterครบ5แล้ว รอClaudeนำเข้าตามanchorsใหม่ แยกจากownerapprovalผัง",
+        "notes": "MAP-POI total8 complete: new5 here; replacement board/fountain/water3 in N50. Native props384x320/128x192 exact3; FX256x8/256x12/128x8 COPY, per-frame worldSize=cell*0.5. Passage208x183 alpha0 with two pier colliders; centre never blocking. Ground FX under actors; waystone glint above stone body/below actors, sun[67,59]. Compact3.3MB art staging, not runtime. Source/preview SHA-bound head QA; art/created/selected distinct from owner layout approval and integration."
+      },
+      "initialDeliveryCommit": "06f743de3869c4543c72115bf4f5d2c61193ca58",
+      "files": [
+        "prop_env_wave_gate.png",
+        "prop_env_waystone.png",
+        "fx_env_wave_gate_idle_8f.png",
+        "fx_env_wave_gate_open_12f.png",
+        "fx_env_waystone_8f.png"
+      ]
     }
   ]
 }

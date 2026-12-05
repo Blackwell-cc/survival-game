@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 695,
+  "totalSelectedFiles": 700,
   "tasks": [
     {
       "id": "X3",
@@ -713,6 +713,20 @@
       "notes": "docs/art-previews/map-tex-kit.md",
       "usageCounts": {
         "ready-to-integrate": 4
+      }
+    },
+    {
+      "id": "MAP-POI",
+      "title": "ประตูผ่านโซนและหลักนำทาง — 5 PNG (น้ำพุ/บอร์ด3ไฟล์แทนใน N50)",
+      "phase": 2,
+      "count": 5,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "06f743de3869c4543c72115bf4f5d2c61193ca58",
+      "preview": "docs/art-previews/map-poi-gate-native-atlas.png",
+      "animation": "docs/art-previews/map-poi-gate-staged-compact.gif",
+      "notes": "docs/art-previews/map-poi-kit.md",
+      "usageCounts": {
+        "ready-to-integrate": 5
       }
     }
   ],
@@ -22648,6 +22662,122 @@
         "status": "ready-to-integrate",
         "description": "Headตรวจภาพและconverterทุกไฟล์แล้ว รอClaudeนำเข้าตามMAPmanifest แยกจาก6tile replacementsในN49",
         "notes": "Claude review 2026-12-06 (MAP-TEX G2, 4b562cf): pass. Exact native grids (patches 192 x4, ruined wall 320x240 x3, pillar 160x240 x3), clean 2 px edges, readable over grass, cobble and dark. Created/selected and published only; not integrated in game code. Original AI-authored body textures; sourceRGBA/grid/alpha/palette/ground origins/shadow/footprints reviewed. No runtime/layout approval claimed."
+      }
+    },
+    {
+      "task": "MAP-POI",
+      "file": "art/incoming/prop_env_wave_gate.png",
+      "sha256": "330a56052114c3a7b7b782353e545f7c2d7d9ef9ba38d1960716a27e4c717048",
+      "sourceSize": [
+        1152,
+        960
+      ],
+      "nativeGrid": [
+        384,
+        320
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 3,
+      "runtimeTarget": "public/assets/prop_env_wave_gate.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Headตรวจภาพ/converterครบ5แล้ว รอClaudeนำเข้าตามanchorsใหม่ แยกจากownerapprovalผัง",
+        "notes": "MAP-POI total8 complete: new5 here; replacement board/fountain/water3 in N50. Native props384x320/128x192 exact3; FX256x8/256x12/128x8 COPY, per-frame worldSize=cell*0.5. Passage208x183 alpha0 with two pier colliders; centre never blocking. Ground FX under actors; waystone glint above stone body/below actors, sun[67,59]. Compact3.3MB art staging, not runtime. Source/preview SHA-bound head QA; art/created/selected distinct from owner layout approval and integration."
+      }
+    },
+    {
+      "task": "MAP-POI",
+      "file": "art/incoming/prop_env_waystone.png",
+      "sha256": "781313aa728db1c5f23b42f28466266591a467900dd85bfa470bd17c19287a78",
+      "sourceSize": [
+        384,
+        576
+      ],
+      "nativeGrid": [
+        128,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 3,
+      "runtimeTarget": "public/assets/prop_env_waystone.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Headตรวจภาพ/converterครบ5แล้ว รอClaudeนำเข้าตามanchorsใหม่ แยกจากownerapprovalผัง",
+        "notes": "MAP-POI total8 complete: new5 here; replacement board/fountain/water3 in N50. Native props384x320/128x192 exact3; FX256x8/256x12/128x8 COPY, per-frame worldSize=cell*0.5. Passage208x183 alpha0 with two pier colliders; centre never blocking. Ground FX under actors; waystone glint above stone body/below actors, sun[67,59]. Compact3.3MB art staging, not runtime. Source/preview SHA-bound head QA; art/created/selected distinct from owner layout approval and integration."
+      }
+    },
+    {
+      "task": "MAP-POI",
+      "file": "art/incoming/fx_env_wave_gate_idle_8f.png",
+      "sha256": "b053fa89972e8accf2c390c59cecbdbab6dd5ffc61b67d65bd9b865af02e64f2",
+      "sourceSize": [
+        2048,
+        256
+      ],
+      "nativeGrid": [
+        2048,
+        256
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 256,
+      "frames": 8,
+      "runtimeTarget": "public/assets/fx_env_wave_gate_idle_8f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Headตรวจภาพ/converterครบ5แล้ว รอClaudeนำเข้าตามanchorsใหม่ แยกจากownerapprovalผัง",
+        "notes": "MAP-POI total8 complete: new5 here; replacement board/fountain/water3 in N50. Native props384x320/128x192 exact3; FX256x8/256x12/128x8 COPY, per-frame worldSize=cell*0.5. Passage208x183 alpha0 with two pier colliders; centre never blocking. Ground FX under actors; waystone glint above stone body/below actors, sun[67,59]. Compact3.3MB art staging, not runtime. Source/preview SHA-bound head QA; art/created/selected distinct from owner layout approval and integration."
+      }
+    },
+    {
+      "task": "MAP-POI",
+      "file": "art/incoming/fx_env_wave_gate_open_12f.png",
+      "sha256": "6e9ae37c679aa79224b1e37649e6399a6c9464722d799147e72e8248d5d6e93c",
+      "sourceSize": [
+        3072,
+        256
+      ],
+      "nativeGrid": [
+        3072,
+        256
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 256,
+      "frames": 12,
+      "runtimeTarget": "public/assets/fx_env_wave_gate_open_12f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Headตรวจภาพ/converterครบ5แล้ว รอClaudeนำเข้าตามanchorsใหม่ แยกจากownerapprovalผัง",
+        "notes": "MAP-POI total8 complete: new5 here; replacement board/fountain/water3 in N50. Native props384x320/128x192 exact3; FX256x8/256x12/128x8 COPY, per-frame worldSize=cell*0.5. Passage208x183 alpha0 with two pier colliders; centre never blocking. Ground FX under actors; waystone glint above stone body/below actors, sun[67,59]. Compact3.3MB art staging, not runtime. Source/preview SHA-bound head QA; art/created/selected distinct from owner layout approval and integration."
+      }
+    },
+    {
+      "task": "MAP-POI",
+      "file": "art/incoming/fx_env_waystone_8f.png",
+      "sha256": "63707d6dc18cd51d9772bc09e3985cc033c52e59a776521ce55263f9f988d06b",
+      "sourceSize": [
+        1024,
+        128
+      ],
+      "nativeGrid": [
+        1024,
+        128
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 1,
+      "cellSize": 128,
+      "frames": 8,
+      "runtimeTarget": "public/assets/fx_env_waystone_8f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Headตรวจภาพ/converterครบ5แล้ว รอClaudeนำเข้าตามanchorsใหม่ แยกจากownerapprovalผัง",
+        "notes": "MAP-POI total8 complete: new5 here; replacement board/fountain/water3 in N50. Native props384x320/128x192 exact3; FX256x8/256x12/128x8 COPY, per-frame worldSize=cell*0.5. Passage208x183 alpha0 with two pier colliders; centre never blocking. Ground FX under actors; waystone glint above stone body/below actors, sun[67,59]. Compact3.3MB art staging, not runtime. Source/preview SHA-bound head QA; art/created/selected distinct from owner layout approval and integration."
       }
     }
   ]
