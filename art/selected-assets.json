@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 603,
+  "totalSelectedFiles": 610,
   "tasks": [
     {
       "id": "X3",
@@ -665,15 +665,16 @@
     },
     {
       "id": "N49",
-      "title": "พื้นเมือง HD คมขึ้น 2 เท่า (28/35 · หญ้า ดินร่วน ลานโมเสก หินปู ดิน ทราย ผ่าน · แสตมป์ถนน หญ้าทับขอบ รอยสึก เงา เขม่า แอ่งน้ำ ของตกพื้นรอตรวจ · น้ำยังไม่มา)",
+      "title": "พื้นเมือง HD คมขึ้น 2 เท่า (35 PNG · ภาพครบ/รอบแก้9ผ่าน · น้ำรอปรับcanonicalเป็นnative384×128ตามpromptล่าสุด)",
       "phase": 2,
-      "count": 28,
+      "count": 35,
       "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
       "initialDeliveryCommit": "02dc9df",
       "preview": "docs/art-previews/n49-town-ground.png",
       "notes": "docs/art-previews/n49-town-ground.md",
       "usageCounts": {
-        "ready-to-integrate": 28
+        "ready-to-integrate": 34,
+        "needs-revision": 1
       }
     },
     {
@@ -19523,6 +19524,160 @@
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว ขนาดตรง prompt · หญ้า 3 ดินร่วน ลานโมเสก และรอบแก้หินปู หินอุ่น ดิน ทราย 9 ชิ้นผ่านการตรวจของแชตหลัก (5599504) · ยังไม่ใส่ในหมู่บ้าน แชตหลักจะต่อพร้อมผังหมู่บ้านใหม่ (N48)",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 02dc9df, ef53ada, 5ca4b36 (road/path stamps, grass overlays), a96e9bd (9 revisions) and 9a13099 (patches, puddle, decals)."
+      }
+    },
+    {
+      "task": "N49",
+      "file": "art/incoming/tile_town_decal_cracks.png",
+      "sha256": "fec5a05fd84969d45576ead2ee353ae74fa08d60525ca17b3c7bbf8e6e957b19",
+      "sourceSize": [
+        480,
+        480
+      ],
+      "nativeGrid": [
+        48,
+        48
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 10,
+      "runtimeTarget": "public/assets/tile_town_decal_cracks.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Created in d535923; head independently passed exact-grid converter and full RGBA comparison. Canonical selected; no runtime import or game integration asserted.",
+        "notes": "Head review: docs/art-previews/n49-town-ground-gameview.png, n49-town-ground-compare.png, n49-town-ground-atlas.png. Existing 28-file import evidence remains separate."
+      }
+    },
+    {
+      "task": "N49",
+      "file": "art/incoming/tile_town_decal_pebbles.png",
+      "sha256": "32e153624b1f14f91e20b350d1d6d93f91a9ba50803f1ad170b7aa69159bbc3a",
+      "sourceSize": [
+        480,
+        480
+      ],
+      "nativeGrid": [
+        48,
+        48
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 10,
+      "runtimeTarget": "public/assets/tile_town_decal_pebbles.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Created in d535923; head independently passed exact-grid converter and full RGBA comparison. Canonical selected; no runtime import or game integration asserted.",
+        "notes": "Head review: docs/art-previews/n49-town-ground-gameview.png, n49-town-ground-compare.png, n49-town-ground-atlas.png. Existing 28-file import evidence remains separate."
+      }
+    },
+    {
+      "task": "N49",
+      "file": "art/incoming/tile_town_shadow_wall.png",
+      "sha256": "7d9f26abd988f72701d98ef40d5ff9c1280cca03c90e925edc5e2e67a77d3783",
+      "sourceSize": [
+        512,
+        128
+      ],
+      "nativeGrid": [
+        128,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 4,
+      "runtimeTarget": "public/assets/tile_town_shadow_wall.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Created in d535923; head independently passed exact-grid converter and full RGBA comparison. Canonical selected; no runtime import or game integration asserted.",
+        "notes": "Head review: docs/art-previews/n49-town-ground-gameview.png, n49-town-ground-compare.png, n49-town-ground-atlas.png. Existing 28-file import evidence remains separate."
+      }
+    },
+    {
+      "task": "N49",
+      "file": "art/incoming/tile_town_shadow_blob.png",
+      "sha256": "ed5d41fad62b8df53441fe965a69b8318d6eab803c8f6efabe5fd4fb1a98a545",
+      "sourceSize": [
+        480,
+        240
+      ],
+      "nativeGrid": [
+        96,
+        48
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 5,
+      "runtimeTarget": "public/assets/tile_town_shadow_blob.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Created in d535923; head independently passed exact-grid converter and full RGBA comparison. Canonical selected; no runtime import or game integration asserted.",
+        "notes": "Head review: docs/art-previews/n49-town-ground-gameview.png, n49-town-ground-compare.png, n49-town-ground-atlas.png. Existing 28-file import evidence remains separate."
+      }
+    },
+    {
+      "task": "N49",
+      "file": "art/incoming/tile_town_bank_a.png",
+      "sha256": "25cdcba6fe19d0527913727f2d2d2264a6b772fa409e1c00d50522088e0f003b",
+      "sourceSize": [
+        512,
+        256
+      ],
+      "nativeGrid": [
+        128,
+        64
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 4,
+      "runtimeTarget": "public/assets/tile_town_bank_a.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Created in d535923; head independently passed exact-grid converter and full RGBA comparison. Canonical selected; no runtime import or game integration asserted.",
+        "notes": "Head review: docs/art-previews/n49-town-ground-gameview.png, n49-town-ground-compare.png, n49-town-ground-atlas.png. Existing 28-file import evidence remains separate."
+      }
+    },
+    {
+      "task": "N49",
+      "file": "art/incoming/tile_town_bank_b.png",
+      "sha256": "e108a430120ebe2d8f6daedf8e98095344de6916b8b52188499e76bbc0d2ac9b",
+      "sourceSize": [
+        512,
+        256
+      ],
+      "nativeGrid": [
+        128,
+        64
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 4,
+      "runtimeTarget": "public/assets/tile_town_bank_b.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Created in d535923; head independently passed exact-grid converter and full RGBA comparison. Canonical selected; no runtime import or game integration asserted.",
+        "notes": "Head review: docs/art-previews/n49-town-ground-gameview.png, n49-town-ground-compare.png, n49-town-ground-atlas.png. Existing 28-file import evidence remains separate."
+      }
+    },
+    {
+      "task": "N49",
+      "file": "art/incoming/tile_town_water_3f.png",
+      "sha256": "72b2a7a3fe2c256645e86acde17cb1c1785e858fc224726399ffb86b7c15e4f8",
+      "sourceSize": [
+        1536,
+        512
+      ],
+      "nativeGrid": [
+        384,
+        128
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 4,
+      "runtimeTarget": "public/assets/tile_town_water_3f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "needs-revision",
+        "description": "prompt56 updated by Claude5599504 requires canonical native384×128 scale1. Current1536×512 scale4 art is pixel-correct but sheet converter rejects it. Needs lossless native resave and manifest/source update by existing N49 producer; not runtime-integrated.",
+        "notes": "Head review: docs/art-previews/n49-town-ground-gameview.png, n49-town-ground-compare.png, n49-town-ground-atlas.png. Existing 28-file import evidence remains separate."
       }
     },
     {
