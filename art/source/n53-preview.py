@@ -5,7 +5,9 @@ import json,math,hashlib,subprocess,sys
 ROOT=Path(__file__).resolve().parents[2];skill=sys.argv[1];P=ROOT/'docs/art-previews'
 mp=P/('n53-'+skill+'-manifest.json');m=json.loads(mp.read_text(encoding='utf-8'));assets={a['file']:a for a in m['assets']};loaded={n:Image.open(ROOT/a['path']).convert('RGBA') for n,a in assets.items()}
 HD=.84375;WORLD=1.6875;FPS=20;N=128 if skill in ('meteor','shield','blink','lance','storm','moments') else 96
-runtimePath=ROOT/'docs/art-previews/hero5-runtime.json';runtime=json.loads(runtimePath.read_text(encoding='utf-8'))
+runtimePath=ROOT/'docs/art-previews/hero5-runtime-v2.json';runtime=json.loads(runtimePath.read_text(encoding='utf-8-sig'))
+assert runtime['display']['cell']==192 and runtime['display']['groundOrigin']==[96,169] and runtime['display']['drawScale']==.5
+def portable_text_sha(path):return hashlib.sha256(path.read_text(encoding='utf-8-sig').encode('utf-8')).hexdigest()
 rig=runtime['classes']['mage']['states']['idle'];heroPath=ROOT/rig['file'];hero=Image.open(heroPath).convert('RGBA')
 assert hero.height==192 and hashlib.sha256(heroPath.read_bytes()).hexdigest()==rig['sha256']
 castRig=runtime['classes']['mage']['states']['cast'];castPath=ROOT/castRig['file'];castHero=Image.open(castPath).convert('RGBA');assert hashlib.sha256(castPath.read_bytes()).hexdigest()==castRig['sha256']
@@ -136,7 +138,7 @@ def drawblink(p,t,j,origin,offset,feet,palm=None):
  if j==2 and 84<=t<104:place(p,fx('fx_blink_ghost_max_12f.png',7+(t-84)//4),old,feet,HD*1.6,opacity=min(1,(104-t)/5),anchor=(.5,112/128))
 def lanceRelease(offset,feet):
  rr=castRig['frames'][2];palm=next(e['point'] for e in rr['emitters'] if e['kind']=='palm')
- return offset+145+(palm[0]-96)*HD,feet+(palm[1]-168)*HD
+ return offset+145+(palm[0]-96)*HD,feet+(palm[1]-169)*HD
 
 def lanceGround(p,t,j,offset,feet):
  if j==0:return
@@ -200,10 +202,10 @@ def render(t):
     ci=0 if t<8 else 1 if t<16 else 2 if t<21 else 3 if t<26 else 4 if t<30 else 5
     h=castHero.crop((ci*192,0,(ci+1)*192,192));rr=castRig['frames'][ci]
   heroOpacity=1 if skill!='blink' or t<22 or t>=46 else max(0,(30-t)/8) if t<30 else min(1,max(0,(t-38)/8))
-  place(p,h,cx,feet+(96-168)*HD,HD,opacity=heroOpacity)
-  emitter=next(e['point'] for e in rr['emitters'] if e['kind']=='staffGem');assert emitter==rr['gemCentre'];origin=(cx+(emitter[0]-96)*HD,feet+(emitter[1]-168)*HD)
+  place(p,h,cx,feet+(96-169)*HD,HD,opacity=heroOpacity)
+  emitter=next(e['point'] for e in rr['emitters'] if e['kind']=='staffGem');assert emitter==rr['gemCentre'];origin=(cx+(emitter[0]-96)*HD,feet+(emitter[1]-169)*HD)
   palm=next((e['point'] for e in rr['emitters'] if e['kind']=='palm'),None)
-  palm=(cx+(palm[0]-96)*HD,feet+(palm[1]-168)*HD) if palm else None
+  palm=(cx+(palm[0]-96)*HD,feet+(palm[1]-169)*HD) if palm else None
   targets=[];count=0 if skill=='moments' else len(stormTargets(offset,j)) if skill=='storm' else [1,3,5][j] if skill=='chain' else 4 if skill=='meteor' and j==2 else 3 if skill=='lance' and j>=1 else 1
   for k in range(count):
    sx=offset+490+(k%2)*45;sy=feet+(k-(count-1)/2)*75
@@ -236,13 +238,15 @@ render(51 if skill=='bolt' else 50 if skill in ('meteor','blink') else 48 if ski
 g=Image.open(gif);indices=[18,28,44,58,74,96,110,124] if skill=='blink' else [20,26,32,38,44,50,56,88] if skill=='moments' else [10,25,42,51,64,88];contact=Image.new('RGB',(1920,540*math.ceil(len(indices)/2)),'#1a1526')
 for k,i in enumerate(indices):g.seek(i);contact.paste(g.convert('RGB'),((k%2)*960,(k//2)*540))
 contact.save(P/('n53-'+skill+'-decoded.png'))
-m['preview']=dict(gif=str(gif.relative_to(ROOT)).replace('\\','/'),gifSize=[960,540],composeSize=[1920,1080],frames=N,fps=FPS,bytes=gif.stat().st_size,hdScale=HD,worldScale=WORLD,heroCell=192,heroGroundPivot=[96,168],heroRig='art/source/hero5/mage/idle-finishing.json',sourceHashes={str(p.relative_to(ROOT)).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest() for p in [heroPath,slimePath,grassPath]},decodedFrames=indices,chainConnectors='code drawn per prompt; all impact and charge bodies are generated textures',timeline=dict(charge=[0,15],release=[16,42] if skill=='bolt' else [24,48],impact=[43,66] if skill=='bolt' else [24,71],clear=[72,95]))
-m['preview']['heroRig']='docs/art-previews/hero5-runtime.json'
+m['preview']=dict(gif=str(gif.relative_to(ROOT)).replace('\\','/'),gifSize=[960,540],composeSize=[1920,1080],frames=N,fps=FPS,bytes=gif.stat().st_size,hdScale=HD,worldScale=WORLD,heroCell=192,heroGroundPivot=[96,169],heroRig='art/source/hero5/mage/idle-finishing.json',sourceHashes={str(p.relative_to(ROOT)).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest() for p in [heroPath,slimePath,grassPath]},decodedFrames=indices,chainConnectors='code drawn per prompt; all impact and charge bodies are generated textures',timeline=dict(charge=[0,15],release=[16,42] if skill=='bolt' else [24,48],impact=[43,66] if skill=='bolt' else [24,71],clear=[72,95]))
+m['preview']['heroRig']='docs/art-previews/hero5-runtime-v2.json'
 m['preview']['heroIdleFrame']=0
-m['preview']['motionNote']='Composition uses neutral idle0 and actual cast6 rig; no new idle/run motion proposal or runtime claim. Owner motion revision is handled separately.'
+m['preview']['motionNote']='Composition uses neutral idle0 and actual cast6 rig; no new idle/run motion proposal or runtime claim. Base v2 walk is owner approved; this proof holds current quietidle0 and uses measured cast6 without proposing motion.'
 m['preview']['blendPolicy']=dict(grass='Violet/arcane/cyan light textures NORMAL; ADD only source pure-white hot-core pixels at25%. Fire/gold may use ADD. Solid/mixed bodies NORMAL.',darkAudit='Cold-colour pieces checked with ADD over dark to expose interior fog; main grass scene uses NORMAL.')
 m['preview']['heroEmitterKinds']=['staffGem','palm'] if skill in ('meteor','shield','blink','lance','storm') else [] if skill=='moments' else ['staffGem']
-m['preview']['sourceHashes'][str(runtimePath.relative_to(ROOT)).replace('\\','/')]=hashlib.sha256(runtimePath.read_bytes()).hexdigest()
+m['preview']['sourceHashes'][str(runtimePath.relative_to(ROOT)).replace('\\','/')]=portable_text_sha(runtimePath)
+m['preview']['sourceHashPolicies']={path:('sha256-utf8-lf' if path==str(runtimePath.relative_to(ROOT)).replace('\\','/') else 'sha256-bytes') for path in m['preview']['sourceHashes']}
+m['preview']['baseMotionRevision']='e449650b97f074054edd8bc33ee315d51faedf5c'
 if skill in ('meteor','shield','blink','lance','storm'):
  for p in [castPath]+dependencies:m['preview']['sourceHashes'][str(p.relative_to(ROOT)).replace('\\','/')]=hashlib.sha256(p.read_bytes()).hexdigest()
  m['preview']['heroStatesUsed']=['idle','cast']
@@ -266,4 +270,5 @@ if skill=='moments':
  m['preview']['heroStatesUsed']=['idle'];m['preview']['motionNote']='Neutral HERO5 idle0 held; milestone effects only, no new hero motion proposal or runtime claim.'
  m['preview']['blendPolicy']=dict(grass='Gold milestone bodies NORMAL, plus only pure-white hot-core pixels ADD25%; keeps warm gold over green.',darkAudit='All24 native gold frames ADD over dark; NORMAL over grass.')
  m['preview']['timeline']=dict(ring=[20,55],maxPillar=[20,55],clear=[56,127]);m['preview']['anchors']=dict(groundRing=groundAnchor('fx_levelup_ring_12f.png',(.5,.5)),pillarGround=groundAnchor('fx_maxform_pillar_12f.png',(.5,.89)))
+m['preview']['sourceHashPolicies'].update({path:'sha256-bytes' for path in m['preview']['sourceHashes'] if path not in m['preview']['sourceHashPolicies']})
 mp.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(m['preview'],indent=2))
