@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 649 ไฟล์ใน 51 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-05 (Asia/Bangkok) · 654 ไฟล์ใน 51 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -58,7 +58,7 @@
 | N49 พื้นเมือง HD คมขึ้น 2 เท่า (35 PNG / 37 รายการ ครบ · แปลงเข้า public/assets ครบ · รอประกอบหมู่บ้านใหม่) | 35 | 2 | 35 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n49-town-ground.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N51 ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 · ใช้ในเกมแล้ว) | 16 | 1 | 16 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n51-hero-hd-sheets.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N52 เอฟเฟกต์สกิลจอมเวทนำร่อง (28/28 ไฟล์ · รอเจ้าของดู) | 28 | 1 | 28 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N50 ตึกและของตกแต่งหมู่บ้าน HD (29/55 แปลงแล้ว: บ้าน 3 โครงเมือง น้ำพุ ต้นไม้ ร้านค้า/กิลด์ แผงตลาด ป้าย สะพาน ท่าเรือ บ่อน้ำ · ยังไม่ใส่ในเมือง) | 29 | 2 | 29 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n50-village-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N50 ตึกและของตกแต่งหมู่บ้าน HD (34/55 แปลงแล้ว: บ้าน 3 โครงเมือง น้ำพุ ต้นไม้ ร้านค้า/กิลด์ แผงตลาด ป้าย ริมน้ำ ค่ายนอกเมือง กังหันลม · ยังไม่ใส่ในเมือง) | 34 | 2 | 34 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n50-village-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -70,7 +70,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 649 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 654 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -1047,7 +1047,7 @@
 | [fx_frost_hit_6f.png](../art/incoming/fx_frost_hit_6f.png) | 384×64 | `e20fead74a47` | พร้อมให้ Claude นำเข้า |
 | [fx_frost_spikes_6f.png](../art/incoming/fx_frost_spikes_6f.png) | 768×128 | `bcf11947e545` | พร้อมให้ Claude นำเข้า |
 
-### N50 — ตึกและของตกแต่งหมู่บ้าน HD (29/55 แปลงแล้ว: บ้าน 3 โครงเมือง น้ำพุ ต้นไม้ ร้านค้า/กิลด์ แผงตลาด ป้าย สะพาน ท่าเรือ บ่อน้ำ · ยังไม่ใส่ในเมือง)
+### N50 — ตึกและของตกแต่งหมู่บ้าน HD (34/55 แปลงแล้ว: บ้าน 3 โครงเมือง น้ำพุ ต้นไม้ ร้านค้า/กิลด์ แผงตลาด ป้าย ริมน้ำ ค่ายนอกเมือง กังหันลม · ยังไม่ใส่ในเมือง)
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n50-village-kit.md)
 
@@ -1082,6 +1082,11 @@
 | [prop_town_bridge.png](../art/incoming/prop_town_bridge.png) | 360×220 | `90db0e915bee` | พร้อมให้ Claude นำเข้า |
 | [prop_town_dock.png](../art/incoming/prop_town_dock.png) | 240×140 | `3be53067de7e` | พร้อมให้ Claude นำเข้า |
 | [prop_town_well.png](../art/incoming/prop_town_well.png) | 120×140 | `30672a1e92cd` | พร้อมให้ Claude นำเข้า |
+| [prop_town_camp_tent.png](../art/incoming/prop_town_camp_tent.png) | 240×200 | `fdda5e6b3684` | พร้อมให้ Claude นำเข้า |
+| [prop_town_camp_stall.png](../art/incoming/prop_town_camp_stall.png) | 200×160 | `5cb90b6bec53` | พร้อมให้ Claude นำเข้า |
+| [prop_town_campfire_3f.png](../art/incoming/prop_town_campfire_3f.png) | 192×64 | `23fbbb6c4b0d` | พร้อมให้ Claude นำเข้า |
+| [prop_town_rock_group.png](../art/incoming/prop_town_rock_group.png) | 120×80 | `c802bc5be444` | พร้อมให้ Claude นำเข้า |
+| [prop_town_windmill.png](../art/incoming/prop_town_windmill.png) | 320×480 | `5c20468ae197` | พร้อมให้ Claude นำเข้า |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 
