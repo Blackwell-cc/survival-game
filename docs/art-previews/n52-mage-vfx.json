@@ -1,10 +1,10 @@
 {
   "task": "N52b",
   "date": "2026-12-05",
-  "complete": false,
+  "complete": true,
   "frostCastComplete": true,
   "expectedFiles": 25,
-  "generatedFiles": 21,
+  "generatedFiles": 25,
   "countDiscrepancy": "Resolved: original queue said30, actual A2 names25 (frost/cast16 +fire9). Claude corrected queue to25 in ea082cc; no extra5 assets invented.",
   "source": "art/source/n52b-normalize.py",
   "assets": [
@@ -1429,7 +1429,7 @@
             114,
             115
           ],
-          "rgbaSha256": "45de4ec50e25dbcb6ed75adcfcfa1ed21bdcf9f045488476c2a3e96dafe13e29",
+          "rgbaSha256": "57019034705d8b675a135eae8551e10d50c0debcdff1f77bd96dbe78177a7506",
           "opaquePixels": 905
         },
         {
@@ -1440,7 +1440,7 @@
             141,
             150
           ],
-          "rgbaSha256": "9836e4bee47f064a508077c1ce9fd1f75d170e520cfcca4d1541f7e6d5eabd8a",
+          "rgbaSha256": "82e47ca7572fec5b3ba2198f25678e345f412ace664d987359e3aae1251d79d4",
           "opaquePixels": 5149
         },
         {
@@ -1451,7 +1451,7 @@
             154,
             168
           ],
-          "rgbaSha256": "983fb06cea6bbdc17963b48c9df2a69020104ffcba13f5f1ab7c0e7c187709c0",
+          "rgbaSha256": "2e8007ea99c4a998fded20a7d6631c48ff2bd62d0b8486561e3ee2cae50d0bca",
           "opaquePixels": 10683
         },
         {
@@ -1554,7 +1554,7 @@
           "opaquePixels": 102
         }
       ],
-      "colors": 64,
+      "colors": 36,
       "alphaSteps": [
         0,
         64,
@@ -1565,7 +1565,7 @@
       "kind": "normal + separate core glow",
       "element": "fire",
       "peakFrame": 2,
-      "sha256": "c527f965ff482933e51b41c08b5b2c8e029d26596033d474c42aec23fb6ffa63",
+      "sha256": "6f632e4657d58bba3a6161cf0cf63a84577df6b52b03e34687b24e7d5e78e776",
       "provenance": {
         "tool": "built-in image_gen edit",
         "task": "N52c-FIRE-R2",
@@ -1584,7 +1584,7 @@
         "editPrompt": null,
         "reference": "art/source/n52c-fire-r2-before/fireburst-12frames-4x3.png",
         "normalization": "Generated frame4-8 BOX native resample and hot ramp only; faint source haze removed; frame9-12 authored ember components resampled to2-4native pixels with original centres preserved, hotcore RGB ramp and alpha normalized before fade; no new geometry/particle placements drawn; alpha0/64/128/192/255;2px transparent edge; originalfirst3 RGBA copied exactly",
-        "approvedHeadFrames": 3,
+        "approvedHeadFrames": 0,
         "emberNormalization": [
           {
             "index": 8,
@@ -2582,7 +2582,44 @@
             ],
             "alphaEnvelope": 0.55
           }
-        ]
+        ],
+        "first3RimCleanup": {
+          "task": "N52b final rim cleanup per Claude16e6bee",
+          "sourcePath": "art/source/n52b-fire-rim-before.png",
+          "sourceSha256": "c527f965ff482933e51b41c08b5b2c8e029d26596033d474c42aec23fb6ffa63",
+          "outputSha256": "6f632e4657d58bba3a6161cf0cf63a84577df6b52b03e34687b24e7d5e78e776",
+          "changedFrameIndices": [
+            0,
+            1,
+            2
+          ],
+          "changedPixelsByFrame": [
+            858,
+            4062,
+            6003
+          ],
+          "frames4to12": "fullRGBA byte-identical to R2c527f965",
+          "geometry": "existing pixel support, alpha and flare/ray/ring positions unchanged; only brown partial-alpha halo RGB changed",
+          "colorRule": "existing beige/brown RGB only at alpha64/128/192 mapped to existing warmorange252,156,64; opaque255 flare/core/ray pixels unchanged; no new pixels",
+          "warmRamp": [
+            [
+              252,
+              156,
+              64
+            ]
+          ],
+          "alphaRule": "original alpha0/64/128/192/255 retained exactly, halo fades through its existing64/128/192 steps",
+          "first3RgbaBefore": [
+            "45de4ec50e25dbcb6ed75adcfcfa1ed21bdcf9f045488476c2a3e96dafe13e29",
+            "9836e4bee47f064a508077c1ce9fd1f75d170e520cfcca4d1541f7e6d5eabd8a",
+            "983fb06cea6bbdc17963b48c9df2a69020104ffcba13f5f1ab7c0e7c187709c0"
+          ],
+          "first3RgbaAfter": [
+            "57019034705d8b675a135eae8551e10d50c0debcdff1f77bd96dbe78177a7506",
+            "82e47ca7572fec5b3ba2198f25678e345f412ace664d987359e3aae1251d79d4",
+            "2e8007ea99c4a998fded20a7d6631c48ff2bd62d0b8486561e3ee2cae50d0bca"
+          ]
+        }
       },
       "blend": {
         "body": "NORMAL",
@@ -2592,7 +2629,7 @@
         "pipeline": "COPY valid sheet; full binary+RGBA identical",
         "uniqueFrames": 12,
         "borderClear": 2,
-        "visibleColors": 64,
+        "visibleColors": 36,
         "alphaSteps": [
           0,
           64,
@@ -2603,9 +2640,9 @@
         "hash": "verified",
         "loop": {
           "pairMeanAbsoluteRGBA": [
-            21.5828,
-            30.9386,
-            39.2839,
+            18.9089,
+            28.1261,
+            36.5582,
             25.2994,
             30.2442,
             40.4358,
@@ -2614,10 +2651,10 @@
             0.9642,
             0.6562,
             0.4973,
-            4.226
+            3.8681
           ],
-          "wrapMeanAbsoluteRGBA": 4.226,
-          "medianStep": 21.5828
+          "wrapMeanAbsoluteRGBA": 3.8681,
+          "medianStep": 18.9089
         }
       }
     },
@@ -4841,11 +4878,596 @@
           "medianStep": 23.8911
         }
       }
+    },
+    {
+      "file": "fx_fire_glow_8f.png",
+      "path": "art/incoming/fx_fire_glow_8f.png",
+      "grid": [
+        1024,
+        128
+      ],
+      "size": [
+        1024,
+        128
+      ],
+      "scale": 1,
+      "cell": 128,
+      "frameCount": 8,
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            21,
+            26,
+            107,
+            106
+          ],
+          "rgbaSha256": "9e2d13fb6c6cbb2cf792ecb075b24e462cb75258964d5f2380e5bf59c70fe0b3",
+          "opaquePixels": 4974
+        },
+        {
+          "index": 1,
+          "bounds": [
+            15,
+            21,
+            108,
+            109
+          ],
+          "rgbaSha256": "614c699311698c56d1cc483d4d3e6ad3a0bbd6ca0e353e078837d251d306876f",
+          "opaquePixels": 5725
+        },
+        {
+          "index": 2,
+          "bounds": [
+            10,
+            18,
+            114,
+            110
+          ],
+          "rgbaSha256": "fbf1e5881fb3cde7dba507d97c7c6be417b95214d2897990f44f65fed3cd4b34",
+          "opaquePixels": 6442
+        },
+        {
+          "index": 3,
+          "bounds": [
+            8,
+            13,
+            119,
+            114
+          ],
+          "rgbaSha256": "efeb23609c6fe029b9ddb5dfff8472c47ea4ea9288a83bac11b6842ad47da052",
+          "opaquePixels": 7311
+        },
+        {
+          "index": 4,
+          "bounds": [
+            8,
+            13,
+            120,
+            114
+          ],
+          "rgbaSha256": "60f8578033cc9c449503f4906fb3511605eb13e4e8b3bdfc2e9fdeaee88f5220",
+          "opaquePixels": 7771
+        },
+        {
+          "index": 5,
+          "bounds": [
+            10,
+            15,
+            117,
+            111
+          ],
+          "rgbaSha256": "3b2c9baf87d221f9a3fdf15adf5d9f03746464aab259235315309f25b77f8474",
+          "opaquePixels": 7122
+        },
+        {
+          "index": 6,
+          "bounds": [
+            16,
+            20,
+            111,
+            108
+          ],
+          "rgbaSha256": "aae989d458e7352ba0f8cf93c122e627917493245235b138a954f1560672f53a",
+          "opaquePixels": 5979
+        },
+        {
+          "index": 7,
+          "bounds": [
+            20,
+            27,
+            107,
+            106
+          ],
+          "rgbaSha256": "67f549fa14941cb11f8cf1e4f406d656cf16d3c98a319e211859fb3518933559",
+          "opaquePixels": 5043
+        }
+      ],
+      "colors": 62,
+      "alphaSteps": [
+        0,
+        64,
+        128,
+        192
+      ],
+      "kind": "light",
+      "element": "fire",
+      "peakFrame": 3,
+      "sha256": "198cca27a5370e6aba50ad93046ff4292e936f558fb43a929667f9c626370728",
+      "provenance": {
+        "tool": "built-in image_gen",
+        "sourceFilename": "exec-62df5548-ae0a-4022-bf4b-4307042f5148.png",
+        "sourceSha256": "ed428cecec675afb21c10f6eb6eb50634a0f87e4132ae08104908676fcc436d6",
+        "sourceSize": [
+          1774,
+          887
+        ],
+        "layout": [
+          4,
+          2
+        ],
+        "commonCrop": [
+          15,
+          18,
+          433,
+          395
+        ],
+        "fitBox": [
+          112,
+          112
+        ],
+        "prompt": "Use case stylized-concept. Original professional commercial action-game PIXEL VFX for UP Class Online. Finecrisp nativepixels2xdensity, rich8-16hue-shiftedtoneramps upto64RGB, actualtransparentcanvasalpha0 withpartialalpha64/128/192/255. No mattecoloredsquare/no darkoutlineonLIGHT/no blurfilter/no text/numbers/labels/letters/gridlines/watermark/character/scenery/rocks. All matchingframesinONEimage equalsquarecells, constantcenter,paddedemptygutters. Organicflameswithwhitehotcore/lemonyellow/gold/orange/redcurltips,no flatpolygons/triangles. EIGHTframeHEATLIGHT LOOP sheet4columnsx2rows native128cells. SoftROUNDwarmHEATGLOW underfireballs/explosions. A see-throughorangegoldpooloflight withwhiteyellowcorethatgentlyflickersasymmetricallyacross8phases, alpha fallofffrom192core to128/64edges andfullytransparentmargin. No solidopaquedisc/noflamebody/nooutline/no framebackground. Trueadditivelightcomponent, thinatouteredge, samecentredroundfootprintall8frames. Finepixelswithrichsmoothfirehues only.",
+        "normalization": "common frame crop; BOX native resample; transparent border;64RGB median-cut common palette; alpha snapped0/64/128/192/255; blue clear-glass body opacity normalized192/128; no geometry drawn",
+        "alphaCeiling": 192,
+        "heatGlowAlpha": "source whiteyellow core capped192; warm body128 and original low-alpha edge64, preserving authored texture; no opaque light disk",
+        "heatGlowRgb": "only source bodyRGB normalized red255/G20-110/B0-16 to keep warm light over meadow ADD; whiteyellow core RGB preserved; no geometry drawn",
+        "sourcePath": "art/source/n52b-raw-g5/exec-62df5548-ae0a-4022-bf4b-4307042f5148.png"
+      },
+      "validation": {
+        "pipeline": "COPY valid sheet; full binary+RGBA identical",
+        "uniqueFrames": 8,
+        "borderClear": 2,
+        "visibleColors": 62,
+        "alphaSteps": [
+          0,
+          64,
+          128,
+          192
+        ],
+        "hash": "verified",
+        "loop": {
+          "pairMeanAbsoluteRGBA": [
+            6.193,
+            7.235,
+            9.1888,
+            6.8701,
+            8.2415,
+            9.8279,
+            7.5025,
+            1.8076
+          ],
+          "wrapMeanAbsoluteRGBA": 1.8076,
+          "medianStep": 7.5025
+        }
+      }
+    },
+    {
+      "file": "fx_fire_ember_6f.png",
+      "path": "art/incoming/fx_fire_ember_6f.png",
+      "grid": [
+        288,
+        48
+      ],
+      "size": [
+        288,
+        48
+      ],
+      "scale": 1,
+      "cell": 48,
+      "frameCount": 6,
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            24,
+            26,
+            27,
+            32
+          ],
+          "rgbaSha256": "ed3ac1a648ad614d889bd80fed3060c264c9f19e1d9e8c697efdd9fa4e18d33c",
+          "opaquePixels": 16
+        },
+        {
+          "index": 1,
+          "bounds": [
+            22,
+            24,
+            28,
+            33
+          ],
+          "rgbaSha256": "ebde5e89c3e506a080e45bf12e3c8507edc561b825e3b69a7a4e972e9166e9d3",
+          "opaquePixels": 33
+        },
+        {
+          "index": 2,
+          "bounds": [
+            20,
+            22,
+            28,
+            33
+          ],
+          "rgbaSha256": "8709f905cd0ed5eea6eca60d22b2553eaefaffd3e2406d4c0f96c463a5b63580",
+          "opaquePixels": 58
+        },
+        {
+          "index": 3,
+          "bounds": [
+            23,
+            15,
+            28,
+            26
+          ],
+          "rgbaSha256": "c718fe6086dcd9d5366a61d9ef6f554af06022152250228e6b2ea7ca55db4f5c",
+          "opaquePixels": 40
+        },
+        {
+          "index": 4,
+          "bounds": [
+            22,
+            18,
+            26,
+            26
+          ],
+          "rgbaSha256": "0deb06e82f152fc23f197d5e93e753ec4077976ba7b28a28baa67a62ec4cfa00",
+          "opaquePixels": 22
+        },
+        {
+          "index": 5,
+          "bounds": [
+            22,
+            21,
+            25,
+            25
+          ],
+          "rgbaSha256": "4da127ce8a6de18793e9dac4e26fdd32f0affccb590087ddc6fda6dbf52f914a",
+          "opaquePixels": 8
+        }
+      ],
+      "colors": 62,
+      "alphaSteps": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "kind": "light",
+      "element": "fire",
+      "peakFrame": 2,
+      "sha256": "308f38929d14215484d775dc83c4696c178aa6720b7e2d0f2878eb99b8523930",
+      "provenance": {
+        "tool": "built-in image_gen",
+        "sourceFilename": "exec-1433a34d-e10c-4365-aa9a-8d46bb0403ce.png",
+        "sourceSha256": "c36c87977d89b8ab579ea82f739ee571fa4757c6c9e352894514ad7232d29a86",
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "layout": [
+          3,
+          2
+        ],
+        "commonCrop": [
+          147,
+          210,
+          249,
+          447
+        ],
+        "fitBox": [
+          16,
+          18
+        ],
+        "prompt": "Use case stylized-concept. Original professional commercial action-game PIXEL VFX for UP Class Online. Finecrisp nativepixels2xdensity, rich8-16hue-shiftedtoneramps upto64RGB, actualtransparentcanvasalpha0 withpartialalpha64/128/192/255. No mattecoloredsquare/no darkoutlineonLIGHT/no blurfilter/no text/numbers/labels/letters/gridlines/watermark/character/scenery/rocks. All matchingframesinONEimage equalsquarecells, constantcenter,paddedemptygutters. Organicflameswithwhitehotcore/lemonyellow/gold/orange/redcurltips,no flatpolygons/triangles. SIXframe singleTINYEMBER particle sheet3columnsx2rows native48squarecells. Oneglowingemberflickers:0smallorangedot,1yellowcore,2whiteyellowpeakwithorangeedge,3slightlyelongatedhotgold,4redorangecooling,5faintreddot. Maxbody12x14nativepixels (about6worldpx), no bigstar/ring/cloud, onechunkyflame-shapedflecknotgeometricdiamond. Partialalphaedgeglow, whitecore255, no darkoutline. Allphasescenteredandseparatewithhugemargins, no extraembersinthecell.",
+        "normalization": "common frame crop; BOX native resample; transparent border;64RGB median-cut common palette; alpha snapped0/64/128/192/255; blue clear-glass body opacity normalized192/128; no geometry drawn",
+        "sourcePath": "art/source/n52b-raw-g5/exec-1433a34d-e10c-4365-aa9a-8d46bb0403ce.png"
+      },
+      "validation": {
+        "pipeline": "COPY valid sheet; full binary+RGBA identical",
+        "uniqueFrames": 6,
+        "borderClear": 2,
+        "visibleColors": 62,
+        "alphaSteps": [
+          0,
+          64,
+          128,
+          192,
+          255
+        ],
+        "hash": "verified",
+        "loop": {
+          "pairMeanAbsoluteRGBA": [
+            1.2178,
+            2.5264,
+            5.9324,
+            1.7131,
+            0.8133,
+            1.1925
+          ],
+          "wrapMeanAbsoluteRGBA": 1.1925,
+          "medianStep": 1.7131
+        }
+      }
+    },
+    {
+      "file": "fx_fire_ground_8f.png",
+      "path": "art/incoming/fx_fire_ground_8f.png",
+      "grid": [
+        1024,
+        128
+      ],
+      "size": [
+        1024,
+        128
+      ],
+      "scale": 1,
+      "cell": 128,
+      "frameCount": 8,
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            7,
+            23,
+            120,
+            77
+          ],
+          "rgbaSha256": "0e086f784dce1a6abb18019d34e577b8d74288f550e544c87a82cfb363eaa344",
+          "opaquePixels": 3284
+        },
+        {
+          "index": 1,
+          "bounds": [
+            7,
+            16,
+            120,
+            77
+          ],
+          "rgbaSha256": "2a686c3fedaadcacce55af05f63efb8663397fc8c90acf4f88a3263191cfbe75",
+          "opaquePixels": 3479
+        },
+        {
+          "index": 2,
+          "bounds": [
+            7,
+            10,
+            121,
+            77
+          ],
+          "rgbaSha256": "d97324cffe21820084bbc2303171edb423a9dad6aa6d586bfb0563d54dc1f153",
+          "opaquePixels": 3580
+        },
+        {
+          "index": 3,
+          "bounds": [
+            8,
+            8,
+            121,
+            77
+          ],
+          "rgbaSha256": "15dcd84e597fc364261e6ecb50424b1bf1067fc39f889afb52cacde8a02dc7a8",
+          "opaquePixels": 3762
+        },
+        {
+          "index": 4,
+          "bounds": [
+            8,
+            8,
+            120,
+            77
+          ],
+          "rgbaSha256": "56d2e1832b70255cffad42c9be184b04ac7d45279e71116de550ea1b11b94950",
+          "opaquePixels": 3760
+        },
+        {
+          "index": 5,
+          "bounds": [
+            7,
+            19,
+            120,
+            77
+          ],
+          "rgbaSha256": "32c9e096581fae1314c0107a0163cd6ba8606b820b14b4383ffa8e856c71dd07",
+          "opaquePixels": 3442
+        },
+        {
+          "index": 6,
+          "bounds": [
+            8,
+            23,
+            120,
+            77
+          ],
+          "rgbaSha256": "f6875b86c0899ef0ce23e45355beba2d5fb64123c9b24ed0c43d92db3da1cccf",
+          "opaquePixels": 3294
+        },
+        {
+          "index": 7,
+          "bounds": [
+            8,
+            24,
+            121,
+            77
+          ],
+          "rgbaSha256": "77d36aa1567dcc0fe10a28d640ea16e7a0c421eb52eca2bd8d7ba2387c69b8bd",
+          "opaquePixels": 3254
+        }
+      ],
+      "colors": 63,
+      "alphaSteps": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "kind": "solid",
+      "element": "fire",
+      "peakFrame": 4,
+      "sha256": "cc761879101801ed33c3084a257ae8f2d27fa3c8cc67c06ece7dcc2683db23f5",
+      "provenance": {
+        "tool": "built-in image_gen",
+        "sourceFilename": "exec-50d1ed5e-7405-490a-be6e-f53b1f85d38a.png",
+        "sourceSha256": "460960ccfaaa295a8a40593f157571ab05cf0b2404134bdb656dcdc95dd0ce62",
+        "sourceSize": [
+          1774,
+          887
+        ],
+        "layout": [
+          4,
+          2
+        ],
+        "commonCrop": [
+          49,
+          120,
+          389,
+          327
+        ],
+        "fitBox": [
+          114,
+          84
+        ],
+        "prompt": "Use case stylized-concept. Original professional commercial action-game PIXEL VFX for UP Class Online. Finecrisp nativepixels2xdensity, rich8-16hue-shiftedtoneramps upto64RGB, actualtransparentcanvasalpha0 withpartialalpha64/128/192/255. No mattecoloredsquare/no darkoutlineonLIGHT/no blurfilter/no text/numbers/labels/letters/gridlines/watermark/character/scenery/rocks. All matchingframesinONEimage equalsquarecells, constantcenter,paddedemptygutters. Organicflameswithwhitehotcore/lemonyellow/gold/orange/redcurltips,no flatpolygons/triangles. EIGHTframeLOOPsheet4columnsx2rows native128squarecells. LOWFLICKERINGFLAMES on a RAGGEDSCORCHEDPATCH atCELL CENTRE (64,64). Patchisgroundseenfromoverheadslightangle, shallowovalabout108x52; 6-9smallorganicflametongues riseUPONLY20-35nativepixels roundpatchinteriorwithopenblackcharbetween. Flameswhiteyellowcores/orange/red curledtips, two tinyembers. Charcoalwarmbrown/greyirregularedge, NOTstone/rockplatform/no rune/noperfectringwall.8fluidphasesflametonguesrise/fold/split,gentlychangingpositions, firstlastloop. Bodymostlytransparentgap, partialheatglow. GroundoriginMUSTcellcentre notbottom; generousmargin.",
+        "normalization": "common frame crop; BOX native resample; transparent border;64RGB median-cut common palette; alpha snapped0/64/128/192/255; blue clear-glass body opacity normalized192/128; no geometry drawn",
+        "editPrompt": "Precise background-extraction edit target our own8-frame4x2groundfire sheet. Remove the ENTIRE WHITE BACKGROUND from EVERYcell and all gutters to actual ALPHA0 transparency. There must be ZERO white/grey/coloured matte anywhere outside the painted chargrass+flames. Keep exactly the same eight groundfire drawings, same 4columnsx2rows equalsquarecelllayout, allframepositions, organic curledlowflames and charcoalburntgrass textures. Preserve brightWHITE-YELLOW flamecores; those whitepartsinsideflames are NOT background. Preserve tinyfloatingembers and raggedpatch silhouette. Partialalpha64/128/192 on flameglow/softcharrededge, solidfirecore255. Cleartransparentcanvas showing through betweenflames. No newobjects, no text, no gridlines, no blur. Same professionalfinepixelart on cleartransparentcanvas; all8matchingframes inoneimage.",
+        "discardedOpaqueDraft": {
+          "filename": "exec-e00e763d-6d00-4c25-9122-ac2ca7698912.png",
+          "sha256": "9cbee0f3879aa48685fd0ebdc4603f4410c54694964096d04fb1a4f7d28c1a0e",
+          "reason": "Initial groundfire draft had white/grey matte and no alpha0 (corneralpha230); corrected with built-in image_gen background extraction before normalization or preview."
+        },
+        "nativeOffset": [
+          0,
+          -21
+        ],
+        "normalizedGroundOrigin": [
+          64,
+          64
+        ],
+        "sourcePath": "art/source/n52b-raw-g5/exec-50d1ed5e-7405-490a-be6e-f53b1f85d38a.png"
+      },
+      "validation": {
+        "pipeline": "COPY valid sheet; full binary+RGBA identical",
+        "uniqueFrames": 8,
+        "borderClear": 2,
+        "visibleColors": 63,
+        "alphaSteps": [
+          0,
+          64,
+          128,
+          192,
+          255
+        ],
+        "hash": "verified",
+        "loop": {
+          "pairMeanAbsoluteRGBA": [
+            4.913,
+            6.1626,
+            6.9176,
+            4.4726,
+            7.5079,
+            5.7342,
+            2.2842,
+            2.5295
+          ],
+          "wrapMeanAbsoluteRGBA": 2.5295,
+          "medianStep": 5.7342
+        }
+      }
+    },
+    {
+      "file": "fx_fire_scorch_1f.png",
+      "path": "art/incoming/fx_fire_scorch_1f.png",
+      "grid": [
+        128,
+        128
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "scale": 1,
+      "cell": 128,
+      "frameCount": 1,
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            8,
+            34,
+            118,
+            94
+          ],
+          "rgbaSha256": "4c88dab6e157a66429420e8b1f533a66c9237ba1127ed9b053c481719459b835",
+          "opaquePixels": 4352
+        }
+      ],
+      "colors": 63,
+      "alphaSteps": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "kind": "solid",
+      "element": "fire",
+      "peakFrame": 0,
+      "sha256": "03c8935dc5c3324440a379572160749c2288c0e52f3b4574310bee2b7283c445",
+      "provenance": {
+        "tool": "built-in image_gen",
+        "sourceFilename": "exec-383c5265-9af0-4e0d-8181-8d04f29d950c.png",
+        "sourceSha256": "3cb8ec6e05d2329318365df449990e3bdad3785425fa30794704ae648c96935e",
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "layout": [
+          1,
+          1
+        ],
+        "commonCrop": [
+          92,
+          354,
+          1160,
+          933
+        ],
+        "fitBox": [
+          112,
+          80
+        ],
+        "prompt": "Use case stylized-concept. Original professional commercial action-game PIXEL VFX for UP Class Online. Finecrisp nativepixels2xdensity, rich8-16hue-shiftedtoneramps upto64RGB, actualtransparentcanvasalpha0 withpartialalpha64/128/192/255. No mattecoloredsquare/no darkoutlineonLIGHT/no blurfilter/no text/numbers/labels/letters/gridlines/watermark/character/scenery/rocks. All matchingframesinONEimage equalsquarecells, constantcenter,paddedemptygutters. Organicflameswithwhitehotcore/lemonyellow/gold/orange/redcurltips,no flatpolygons/triangles. ONE still SCORCHMARK128native squarecell, centeredraggedshallowovalpatch of warmblackcharcoal/umber/ash likeburntGRASS, notstone/rock/crater, no hardblackoutline. Fineirregularfiligreeedge dissolvinginto transparenttinyashspecks, charredroughtexture10warmbrown/greytones, 5-8smallGLOWINGORANGEEMBERDOTS embeddedinmark. Slightoverheadangle, oval~108x64 centred(64,64), lowprofilegrounddecal withcleartransparentoutside/softalpha64edge, no flamebody/no halo/noparticlesfloatingabove. No letters.",
+        "normalization": "common frame crop; BOX native resample; transparent border;64RGB median-cut common palette; alpha snapped0/64/128/192/255; blue clear-glass body opacity normalized192/128; no geometry drawn",
+        "sourcePath": "art/source/n52b-raw-g5/exec-383c5265-9af0-4e0d-8181-8d04f29d950c.png"
+      },
+      "validation": {
+        "pipeline": "COPY valid sheet; full binary+RGBA identical",
+        "uniqueFrames": 1,
+        "borderClear": 2,
+        "visibleColors": 63,
+        "alphaSteps": [
+          0,
+          64,
+          128,
+          192,
+          255
+        ],
+        "hash": "verified",
+        "loop": {}
+      }
     }
   ],
   "referencePolicy": "Six named external VFX references viewed read-only for rhythm/energy/quality only. No external image copied, traced, committed, uploaded or passed into image_gen; no late-game density references opened.",
   "preview": {
-    "status": "21/25 partial; only available generated textures rendered",
+    "status": "25/25 complete art handoff; owner approved frost and fire5 in queue5017208; final4/rim pending lead and Claude review",
     "frostGif": "docs/art-previews/n52-mage-vfx-frost.gif",
     "size": [
       960,
@@ -4886,7 +5508,7 @@
       36
     ],
     "decodedContact": "docs/art-previews/n52-mage-vfx-frost-decoded.png",
-    "gifBytes": 2960880,
+    "gifBytes": 2960858,
     "timeline": {
       "chargeOrb": [
         0,
@@ -4957,7 +5579,7 @@
       "exportScale": 0.5,
       "fps": 20,
       "frames": 112,
-      "bytes": 1715465,
+      "bytes": 1909000,
       "volleyCounts": [
         1,
         3,
@@ -5001,21 +5623,120 @@
         0.5
       ],
       "decodedFrames": [
-        6,
+        8,
         10,
+        13,
+        14,
+        19,
         25,
         44,
         54,
         64,
         78,
-        100
+        94,
+        104
       ],
-      "decodedContact": "docs/art-previews/n52-mage-vfx-fire-decoded.png"
+      "decodedContact": "docs/art-previews/n52-mage-vfx-fire-decoded.png",
+      "floorAndLayers": {
+        "task": "N52b preview-only floor/layer correction",
+        "canonical25": "all SHA256 identical to8c30de4; no pipeline rerun or asset change",
+        "frost": "PNG/GIF/decoded hashes unchanged",
+        "layerOrder": [
+          "floor grass",
+          "scorch decals and impact ground glows",
+          "actual slime and Mage actors",
+          "projectiles, low ground flames, impact bursts and smoke"
+        ],
+        "floorFormula": "round(slimeImageCentreY - round(48*1.6875)/2) + actual nativeFeetRow45 * round(48*1.6875)/48",
+        "targetsMax94": [
+          {
+            "index": 0,
+            "species": "green",
+            "actualFrame": 6,
+            "imageCentreY": 474.4965563468161,
+            "roundedDrawTop": 434,
+            "nativeFeetRow": 45,
+            "renderedFeetY": 509.9375,
+            "impactCentreY": 486.4965563468161,
+            "groundOffsetFromImpact": 23.440943653183922,
+            "opaqueActorPixelsUnchangedByScorch": 1468
+          },
+          {
+            "index": 1,
+            "species": "poison",
+            "actualFrame": 0,
+            "imageCentreY": 531.4981008032538,
+            "roundedDrawTop": 491,
+            "nativeFeetRow": 45,
+            "renderedFeetY": 566.9375,
+            "impactCentreY": 543.4981008032538,
+            "groundOffsetFromImpact": 23.439399196746194,
+            "opaqueActorPixelsUnchangedByScorch": 1775
+          },
+          {
+            "index": 2,
+            "species": "green",
+            "actualFrame": 2,
+            "imageCentreY": 584.0,
+            "roundedDrawTop": 544,
+            "nativeFeetRow": 45,
+            "renderedFeetY": 619.9375,
+            "impactCentreY": 596.0,
+            "groundOffsetFromImpact": 23.9375,
+            "opaqueActorPixelsUnchangedByScorch": 2017
+          },
+          {
+            "index": 3,
+            "species": "poison",
+            "actualFrame": 4,
+            "imageCentreY": 636.5018991967462,
+            "roundedDrawTop": 596,
+            "nativeFeetRow": 45,
+            "renderedFeetY": 671.9375,
+            "impactCentreY": 648.5018991967462,
+            "groundOffsetFromImpact": 23.435600803253806,
+            "opaqueActorPixelsUnchangedByScorch": 2012
+          },
+          {
+            "index": 4,
+            "species": "green",
+            "actualFrame": 6,
+            "imageCentreY": 693.5034436531839,
+            "roundedDrawTop": 653,
+            "nativeFeetRow": 45,
+            "renderedFeetY": 728.9375,
+            "impactCentreY": 705.5034436531839,
+            "groundOffsetFromImpact": 23.434056346816078,
+            "opaqueActorPixelsUnchangedByScorch": 1468
+          }
+        ],
+        "groundPlacement": "scorch, groundfire, impact groundglow use rendered feet floor; Max explosion sheet anchor(.5,.9) is placed on same floor",
+        "unchanged": "volley, normal explosion hit centres, timing and canonical sheet textures unchanged",
+        "scorchOpaqueActorDifferencePixels": 0,
+        "gif": {
+          "path": "docs/art-previews/n52-mage-vfx-fire.gif",
+          "frames": 112,
+          "uniformMs": 50,
+          "bytes": 1909000,
+          "sha256": "566007516a87f5f094baf75fc8455ac9bf6539d88bdd2d3d86eadc94f7f8b9fd"
+        },
+        "proofs": [
+          {
+            "path": "docs/art-previews/n52-mage-vfx-fire-floor-proof.png",
+            "sha256": "525396918b781b2b7666584bdfbd9e14d38ab5f2d9ac2c658f3d5f134ec900cc"
+          },
+          {
+            "path": "docs/art-previews/n52-mage-vfx-fire-floor-max94.png",
+            "sha256": "71295e6fbc7d0aa4005852ef0c2615036dc764d2f91bb2491c0998dd2260d743"
+          }
+        ],
+        "visual": "W1 inspected actual GIF before/after54 and94 plus Max94 closeup; green/purple faces and bodies are clean after smoke fade, decals under feet; zero scorch difference on8740opaque actor pixels."
+      }
     }
   },
   "validation": {
-    "sheets": 21,
-    "nativeRgbaPixels": 5187072,
+    "sheets": 25,
+    "nativeRgbaPixels": 5479424,
     "pipeline": "all COPY unchanged / binary and RGBA identical",
     "alpha": "0/64/128/192/255 preserved",
     "colors": "<=64 visible RGB/file",
@@ -5029,38 +5750,64 @@
         960,
         540
       ],
-      "bytes": 2960880
+      "bytes": 2960858
     },
     "fireGif": {
       "frames": 112,
       "uniformMs": 50,
-      "bytes": 1715465,
-      "visual": "W1 inspected native fire atlas and actual GIF-decoded phases charge/release/flight/dome/pillar/ring/smoke/clear, no matte square or solid smoke rock"
+      "bytes": 1909000,
+      "visual": "same112x50ms motion, floor/decal correction; opaque actor pixels unaffected by scorch at94; canonical25 unchanged"
+    },
+    "final": {
+      "tableFiles": 25,
+      "old28IncomingRemoved": true,
+      "unrelatedFx7HashesPreserved": true,
+      "published15AndG4Five": "binary SHA256 identical",
+      "fireBurstFrames4to12": "R2 fullRGBA identical",
+      "fireBurstFirst3": "only brown partial-alpha rim RGB warmed per16e6bee, alpha/opaque flare/ray pixels and geometry unchanged",
+      "gifs": [
+        {
+          "path": "docs/art-previews/n52-mage-vfx-frost.gif",
+          "frames": 96,
+          "uniformMs": 50,
+          "bytes": 2960858,
+          "sha256": "22e9fd2fba20fd444c0034c29b0007c0aa0c6d5adc51c79f068d02287934f1fb"
+        },
+        {
+          "path": "docs/art-previews/n52-mage-vfx-fire.gif",
+          "frames": 112,
+          "uniformMs": 50,
+          "bytes": 1909000,
+          "sha256": "566007516a87f5f094baf75fc8455ac9bf6539d88bdd2d3d86eadc94f7f8b9fd"
+        }
+      ]
     }
   },
   "ownerReview": {
-    "task": "N52c-FIRE-R2",
-    "status": "owner approved frost set with fixes; halo+aura pass unchanged; lead verified fire R2 and published7d8e769/8609675; no Claude R2 acceptance claimed",
+    "task": "N52b final",
+    "status": "owner approved frost set with fixes; halo+aura pass unchanged; Claude accepted fire R2 in16e6bee and requested first3 warmorange rim cleanup together with fire9; owner approved fire5 in5017208; final4 and rim pending lead/Claude review",
     "fixedFiles": [
       "fx_frost_halo_max_8f.png",
       "fx_frost_aura_8f.png",
       "fx_cast_burst_fire_12f.png"
     ],
-    "fireFirst3": "fullRGBA identical; review49dd790 authorizes replacement4-6",
+    "fireFirst3": "only partial-alpha brown halo RGB warmed per16e6bee; alpha, opaque flare/rays and geometry unchanged",
+    "fireFrames4to12": "R2 fullRGBA exact",
     "fixedAssetsPreserved": "art/source/n52c-overrides.json guards all three fixed SHA256",
     "fireBurstBlend": "NORMAL body plus separate central whiteyellow core ADD"
   },
   "replacement": {
     "record": "art/source/n52b-replacements.json",
     "oldFrostCastRemoved": 22,
-    "oldFireRemoved": 0,
+    "oldFireRemoved": 6,
     "unrelatedFxPreserved": 7
   },
   "continuity": {
     "publishedBaseline": "8609675577bee123b85f0a5ecd255881d3a9bd01",
-    "published16": "all binary SHA256 identical including N52c fixes",
+    "published16": "other15 binary SHA256 identical; fireburst first3 rim RGB cleanup authorized by16e6bee, alpha/geometry and frames4-12 unchanged",
     "g4Checkpoint": "e78415c64883a0cab8b376cc504dc2ea850bf1a1",
     "g4Canonical5": "all binary SHA256 identical; no regeneration",
-    "legacyFire": "six round1 files retained until fire9 complete"
-  }
+    "legacyFire": "six round1 fire files removed with full replacement"
+  },
+  "fireComplete": true
 }
