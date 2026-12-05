@@ -27,6 +27,10 @@ const PAL={
   hand_cart:['#392925','#553b29','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#b28f6b','#caa47c','#dcba92','#e8cda8','#4c4447','#625650','#817166','#b7a38d','#b87121','#e7a52d'],
   training_dummy:['#392925','#553b29','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#b28f6b','#caa47c','#dcba92','#e8cda8','#f2ddbd','#b87121','#e7a52d','#f5cb54','#fae69c','#f5edc9'],
   weapon_rack:['#392925','#553b29','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#4c4447','#625650','#817166','#9c8b7a','#b7a38d','#cbb69f','#ead9be','#b87121','#e7a52d','#f5cb54','#dcba92','#e8cda8','#f2ddbd'],
+  anvil:['#392925','#393c4f','#4c4c5d','#626270','#787a84','#95959b','#c2b6a1','#ead9be','#553b29','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#b28f6b','#caa47c','#dcba92','#b87121','#e7a52d'],
+  vegetable_patch:['#392925','#553b29','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#384c32','#536733','#71853c','#91a451','#adba64','#d3d78a','#9b3f2a','#b94e2d','#cf6032','#df773b','#ec9149','#e7a52d','#f5cb54','#fae69c'],
+  chicken_coop:['#392925','#572a29','#7d3328','#9b3f2a','#b94e2d','#cf6032','#df773b','#ec9149','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#b28f6b','#caa47c','#dcba92','#e8cda8','#f2ddbd','#625650','#817166','#b7a38d','#e7a52d','#f5cb54'],
+  inn_table_set:['#392925','#553b29','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#b28f6b','#caa47c','#dcba92','#e8cda8','#b87121','#e7a52d','#f5cb54'],
 };
 const CONFIG={
   lamp_post:{foot:[17,110,19,9],lanterns:[[12,39]],floorRule:'source mauve-grey cast shadow below lower85% removed by local material rule',visual:'Complete slender lamp, brass/glass and stone foot; native silhouette and warm upper-left materials inspected.'},
@@ -41,6 +45,10 @@ const CONFIG={
   hand_cart:{foot:[8,74,104,21],floorStart:.55,floorRule:'desaturated external guide floor shadow removed below lower55%; warm iron/wood silhouette retained',visual:'Empty wooden handcart with two spoked wheels and two long handles. Handles form the low front contact; floor footprint includes wheel and resting handles, excludes raised cart box.'},
   training_dummy:{foot:[9,97,42,14],floorStart:.85,floorRule:'mauve-grey external guide floor shadow removed below lower85%',visual:'Simple timber crossbar/post training dummy wrapped in straw and plain burlap, no face or marks. Blocking box contains only wooden stand, excludes horizontal arms.'},
   weapon_rack:{foot:[8,90,104,17],floorStart:.75,floorRule:'mauve-grey external guide floor shadow removed below lower75%; warm steel blades retained',visual:'Timber training rack with exactly two swords, a wooden staff and round wooden shield. No writing; sharp steel highlights and brass fittings retained.'},
+  anvil:{foot:[14,45,52,14],floorStart:.65,floorRule:'light warm-mauve guide floor shadow removed below lower65% with source-material RGB guard r>135,g>115; dark blue-grey stump band preserved',visual:'One steel anvil on a round oak stump, cool iron planes with warm upper-left highlights, a single intact metal stump band. No marks or labels.'},
+  vegetable_patch:{foot:[8,75,104,20],floorStart:.25,floorRule:'mauve-grey external guide floor shadow removed behind the full shallow bed below lower25%; warm wood and green plants retained',visual:'Separate framed vegetable garden, four cabbages and four carrots retained as two readable rows. Only the soil bed and frame, no fence or landscape.'},
+  chicken_coop:{foot:[15,95,90,24],floorStart:.7,floorRule:'mauve-grey external guide floor shadow removed below lower70%; warm foundation stones retained',visual:'Small raised cream/timber chicken coop with terracotta roof, straw in plain doorway, ramp and four stone-supported legs. No birds, eggs, lettering or surroundings baked in. Footprint covers legs and ramp, excludes roof.'},
+  inn_table_set:{foot:[8,69,104,26],floorStart:.65,floorRule:'mauve-grey external guide floor shadow removed below lower65%; all three disconnected furniture components retained',visual:'One round plank inn table in three-quarter view and EXACTLY TWO separate matching stools, one on each side. No third stool, dishes, writing or people; uniform fit preserves the round tabletop projection.'},
 };
 
 function components(mask,w,h){
@@ -59,7 +67,7 @@ function sourceBody(source,key){
     const c=p.get(x,y);if(c[3]<180)continue;
     const[r,g,bl]=c;
     // Lamp guide's floor shadow is a desaturated mauve, visually separate from warm stone.
-    const floor=y>b[1]+(b[3]-b[1])*(CONFIG[key].floorStart??.85)&&bl>=g*.96&&r<g*1.45;
+    const floor=y>b[1]+(b[3]-b[1])*(CONFIG[key].floorStart??.85)&&bl>=g*.96&&r<g*1.45&&(key!=='anvil'||r>135&&g>115);
     if(floor){floorRemoved++;continue;}mask[y*p.width+x]=1;
   }
   const cc=components(mask,p.width,p.height),largest=Math.max(...cc.items.map(c=>c.count)),keep=new Set(cc.items.filter(c=>c.count>=Math.max(20,largest*.0007)).map(c=>c.id));
@@ -89,7 +97,7 @@ function localOutline(p,pal,wrap=null){
   for(let y=0;y<p.height;y++)for(let x=0;x<p.width;x++){
     const c=p.get(x,y);if(!c[3]||has(x-1,y)&&has(x+1,y)&&has(x,y-1)&&has(x,y+1))continue;
     const[r,g,b]=c;let edge='#392925';
-    if(g>r*1.08)edge='#384c32';else if(r>g*1.15&&g>b*1.35)edge='#75502f';else if(Math.max(r,g,b)-Math.min(r,g,b)<48)edge='#625650';else if(r>g*1.25)edge='#572a29';
+    if(b>r*1.04&&b>g*1.03)edge='#393c4f';else if(g>r*1.08)edge='#384c32';else if(r>g*1.15&&g>b*1.35)edge='#75502f';else if(Math.max(r,g,b)-Math.min(r,g,b)<48)edge='#625650';else if(r>g*1.25)edge='#572a29';
     const target=color(edge),luma=q=>q[0]*.30+q[1]*.59+q[2]*.11;
     out.put(x,y,luma(c)<luma(target)?c:nearest(target,pal));
   }return out;
