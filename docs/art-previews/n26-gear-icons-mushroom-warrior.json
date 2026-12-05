@@ -1,0 +1,2145 @@
+{
+  "task": "N26",
+  "date": "2026-12-05",
+  "status": "complete; awaiting Claude import",
+  "ownerStyleApproval": "N19 approved 2026-12-05: ผ่าน ผลิตเลย",
+  "sourcePrompt": "art/prompts/36-gear-icons-mushroom-warrior.md",
+  "commonRules": "art/prompts/33-gear-icons-style.md",
+  "method": "Original built-in image_gen guide per new item, 32x32 native pixel normalization with approved ink/inner-shadow; N19 helm is a constrained native edit revised to the latest plume-free N21 identity. Late N21 alignment edits five inventory icons against actual on-hero shape, main colours and gems (prompt33 source precedence); six other canonical icons remain byte-identical to pre-alignment.",
+  "totalRequired": 11,
+  "delivered": 11,
+  "selected": false,
+  "integrated": false,
+  "preview": {
+    "file": "docs/art-previews/n26-gear-icons-mushroom-warrior.png",
+    "background": "#24202c",
+    "setRowsScale": 4,
+    "realSizeScales": [
+      1,
+      2
+    ],
+    "redrawPreview": null,
+    "n21Comparison": true
+  },
+  "referenceLimit": "Six third-party style images are absent from this chat; approved own N19 reference and complete text specs used. No external reference images copied or committed.",
+  "refs": [
+    {
+      "file": "art/incoming/wpn_sword_fang.png",
+      "presentAtDelivery": true,
+      "reviewed": true,
+      "sha256": "0d6229edb991feaad62a6d72d619f5801199e81cb458c900d85148c88e9934c1",
+      "lateArrivalCommit": "8abf958"
+    },
+    {
+      "file": "art/incoming/off_shield_hide.png",
+      "presentAtDelivery": true,
+      "reviewed": true,
+      "sha256": "9cceb28c95582e0f1d143c8dfc1ae32f277616be680d8469c4ab67f7b603f981",
+      "lateArrivalCommit": "8abf958"
+    },
+    {
+      "file": "art/incoming/hat_helm_hide.png",
+      "presentAtDelivery": true,
+      "reviewed": true,
+      "sha256": "38e11bc33953851a1af208a4abf44f4f901a4098f47d1724378169ec6eca095f",
+      "lateArrivalCommit": "8abf958"
+    },
+    {
+      "file": "art/incoming/wpn_sword_alpha.png",
+      "presentAtDelivery": true,
+      "reviewed": true,
+      "sha256": "c28a85547f7c6e2385bc375500dcaac6a583b8ce449914e7aac6c7c18aa5262b",
+      "lateArrivalCommit": "8abf958"
+    },
+    {
+      "file": "art/incoming/off_shield_alpha.png",
+      "presentAtDelivery": true,
+      "reviewed": true,
+      "sha256": "38017d478d57542fd077689767df86665ca269a35d497b30ac2b404cf876f00e",
+      "lateArrivalCommit": "8abf958"
+    },
+    {
+      "file": "art/incoming/hat_helm_horned.png",
+      "presentAtDelivery": true,
+      "reviewed": true,
+      "sha256": "6e793808df22e22390f80059775d094636a7052a64a6dbfdf232c5223d574d99"
+    },
+    {
+      "file": "art/incoming/wpn_axe_battle.png",
+      "presentAtDelivery": true,
+      "reviewed": true,
+      "sha256": "19bb987922c029d5c1050a589b9a9fdcf2d3e6dbb38bf881b8cea166d6786bda"
+    }
+  ],
+  "assets": [
+    {
+      "id": 1,
+      "key": "sword_fang",
+      "file": "icon_gear_sword_fang.png",
+      "rarity": "common",
+      "set": "wolfHide",
+      "onHero": "wpn_sword_fang.png",
+      "source": "Constrained native edit: retain original forged curved blade silhouette and guard; replace grip material clusters with four-tone hide.",
+      "guideSha256": "d52bb31bd27c69c61a523eadec404b21d6fe293b265a71c5c12c5577451fefaa",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "crop": {
+        "x": 99,
+        "y": 79,
+        "w": 1077,
+        "h": 1155
+      },
+      "discardedRawComponents": [],
+      "discardedNativeComponents": [],
+      "bounds": [
+        3,
+        2,
+        28,
+        29
+      ],
+      "colors": 18,
+      "palette": [
+        "#1c1725",
+        "#babdb7",
+        "#33283f",
+        "#f4f0e4",
+        "#92988f",
+        "#6d736d",
+        "#c4c8d0",
+        "#5e5a50",
+        "#8a8f99",
+        "#454a45",
+        "#4a4f5e",
+        "#f4f6fa",
+        "#5e626e",
+        "#b7865b",
+        "#86553a",
+        "#5f3825",
+        "#80639c",
+        "#3e2418"
+      ],
+      "sparkles": [],
+      "scale": 32,
+      "grid": [
+        32,
+        32
+      ],
+      "output": [
+        1024,
+        1024
+      ],
+      "sha256": "0af2bf4d9c5160516237468eeab7390d34d22b3364351f8196b975c6806f8d16",
+      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nWOLF FANG SWORD, a plain slightly CURVED iron short sword with a gently hooked FANG-SHAPED TIP made of steel, not a real tooth. Thick four-tone muted GREY STEEL blade, crisp bright edge line, simple iron guard/pommel. Grip wrapped in chunky GREY WOLF FUR with one tiny muted VIOLET STITCH near the grip seam. Grey fur and plain iron with grey-brown undergrip, no other color accent. Diagonal45degrees blade upper-right. Common rarity: NO gold, gem, glow, sparkles, particles, runes or magical effect. Restrained but richly shaded same polish as N19 common sword.\nN21 LATE ALIGNMENT: Grey furry grip -> dark brown hide wraps; retained slightly hooked iron blade and plain iron guard. Natural bone-grey steel shading, no glow/gem. Match actual on-hero source over old catalogue. Native32x32, upper-left light, near-black #1c1725 outline, #33283f inner shadow, <=20 colours, 2px margin, exact x32 RGBA; retain rarity with no exterior particles.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "n21Reference": {
+        "file": "art/incoming/wpn_sword_fang.png",
+        "presentAtDelivery": true,
+        "reviewed": true,
+        "sha256": "0d6229edb991feaad62a6d72d619f5801199e81cb458c900d85148c88e9934c1"
+      },
+      "path": "art/incoming/icon_gear_sword_fang.png",
+      "originalPrompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nWOLF FANG SWORD, a plain slightly CURVED iron short sword with a gently hooked FANG-SHAPED TIP made of steel, not a real tooth. Thick four-tone muted GREY STEEL blade, crisp bright edge line, simple iron guard/pommel. Grip wrapped in chunky GREY WOLF FUR with one tiny muted VIOLET STITCH near the grip seam. Grey fur and plain iron with grey-brown undergrip, no other color accent. Diagonal45degrees blade upper-right. Common rarity: NO gold, gem, glow, sparkles, particles, runes or magical effect. Restrained but richly shaded same polish as N19 common sword.",
+      "sourceBeforeN21Alignment": "built-in image_gen new original guide",
+      "n21LateAlignment": {
+        "date": "2026-12-05",
+        "referenceArrivalCommit": "8abf958",
+        "previousIconCommit": "4433732",
+        "previousIconSha256": "3178e0457e6942c263b95636426d3a8204d0fadadaa6b7666a79f49173910e58",
+        "changedNativePixels": 114,
+        "change": "Grey furry grip -> dark brown hide wraps; retained slightly hooked iron blade and plain iron guard. Natural bone-grey steel shading, no glow/gem.",
+        "method": "Constrained native edit: retain original forged curved blade silhouette and guard; replace grip material clusters with four-tone hide.",
+        "historicalGuideFieldsRetained": true,
+        "currentProof": {
+          "alphaValues": [
+            0,
+            255
+          ],
+          "grid": [
+            32,
+            32
+          ],
+          "scale": 32,
+          "margin": 2,
+          "visibleColors": 18,
+          "bounds": [
+            3,
+            2,
+            28,
+            29
+          ],
+          "fullExpandedRGBAPixelsChecked": 1048576,
+          "pipelineRGBAIdentical": true,
+          "referenceReviewed": true
+        }
+      }
+    },
+    {
+      "id": 2,
+      "key": "shield_hide",
+      "file": "icon_gear_shield_hide.png",
+      "rarity": "common",
+      "set": "wolfHide",
+      "onHero": "off_shield_hide.png",
+      "source": "Constrained native edit: retain approved round silhouette, resurface hide and metal rim with hand-placed pixel clusters/rivets/boss.",
+      "guideSha256": "bdeef90453d458b3081789070b11eaf1d89e5ff5d4604531802be767aea3a94c",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "crop": {
+        "x": 111,
+        "y": 84,
+        "w": 1032,
+        "h": 1105
+      },
+      "discardedRawComponents": [],
+      "discardedNativeComponents": [],
+      "bounds": [
+        3,
+        2,
+        28,
+        29
+      ],
+      "colors": 12,
+      "palette": [
+        "#1c1725",
+        "#c4c8d0",
+        "#33283f",
+        "#5e626e",
+        "#b7865b",
+        "#86553a",
+        "#3e2418",
+        "#8a8f99",
+        "#5f3825",
+        "#f4f6fa",
+        "#4a4f5e",
+        "#80639c"
+      ],
+      "sparkles": [],
+      "scale": 32,
+      "grid": [
+        32,
+        32
+      ],
+      "output": [
+        1024,
+        1024
+      ],
+      "sha256": "b86b5572a04bb7936b389f15a3677335c43e3d575803f37123b7203a7a77329d",
+      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nWOLFHIDE SHIELD: one chunky round wooden shield covered in GREY WOLF HIDE, facing viewer at slight3/4 angle. Broad round silhouette, a narrow plain IRON rim and small IRON STUDS around edge, two or three short CLAW MARK scratches in hide (no blood, no bone). Sculpted grey fur/hide surface and darker grey-brown wood visible at side; muted3-4tone materials. One tiny muted VIOLET STITCH at the lower hide seam. COMMON rarity: plain natural iron/grey fur/leather/wood only, NO gold, gem, crest, glow, sparkles, particles or effects. Same polish as N19 common armour.\nN21 LATE ALIGNMENT: Grey fur face -> round brown hide shield with grey iron rim and central iron boss; no added gems. Match actual on-hero source over old catalogue. Native32x32, upper-left light, near-black #1c1725 outline, #33283f inner shadow, <=20 colours, 2px margin, exact x32 RGBA; retain rarity with no exterior particles.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "n21Reference": {
+        "file": "art/incoming/off_shield_hide.png",
+        "presentAtDelivery": true,
+        "reviewed": true,
+        "sha256": "9cceb28c95582e0f1d143c8dfc1ae32f277616be680d8469c4ab67f7b603f981"
+      },
+      "path": "art/incoming/icon_gear_shield_hide.png",
+      "originalPrompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nWOLFHIDE SHIELD: one chunky round wooden shield covered in GREY WOLF HIDE, facing viewer at slight3/4 angle. Broad round silhouette, a narrow plain IRON rim and small IRON STUDS around edge, two or three short CLAW MARK scratches in hide (no blood, no bone). Sculpted grey fur/hide surface and darker grey-brown wood visible at side; muted3-4tone materials. One tiny muted VIOLET STITCH at the lower hide seam. COMMON rarity: plain natural iron/grey fur/leather/wood only, NO gold, gem, crest, glow, sparkles, particles or effects. Same polish as N19 common armour.",
+      "sourceBeforeN21Alignment": "built-in image_gen new original guide",
+      "n21LateAlignment": {
+        "date": "2026-12-05",
+        "referenceArrivalCommit": "8abf958",
+        "previousIconCommit": "4433732",
+        "previousIconSha256": "93305a49c4c1141f7acebb4603684637bb3bd50e9bff40d6ca43d32819e95918",
+        "changedNativePixels": 465,
+        "change": "Grey fur face -> round brown hide shield with grey iron rim and central iron boss; no added gems.",
+        "method": "Constrained native edit: retain approved round silhouette, resurface hide and metal rim with hand-placed pixel clusters/rivets/boss.",
+        "historicalGuideFieldsRetained": true,
+        "currentProof": {
+          "alphaValues": [
+            0,
+            255
+          ],
+          "grid": [
+            32,
+            32
+          ],
+          "scale": 32,
+          "margin": 2,
+          "visibleColors": 12,
+          "bounds": [
+            3,
+            2,
+            28,
+            29
+          ],
+          "fullExpandedRGBAPixelsChecked": 1048576,
+          "pipelineRGBAIdentical": true,
+          "referenceReviewed": true
+        }
+      }
+    },
+    {
+      "id": 3,
+      "key": "helm_hide",
+      "file": "icon_gear_helm_hide.png",
+      "rarity": "common",
+      "set": "wolfHide",
+      "onHero": "hat_helm_hide.png",
+      "source": "Constrained native edit: remove ears, reshape dome top into rounded steel, replace brow material and open the face.",
+      "guideSha256": "2b4cbced979bce818e17ce575686a4ad6db4deab1504648a97a36712d62c0dfb",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "crop": {
+        "x": 109,
+        "y": 102,
+        "w": 1014,
+        "h": 1084
+      },
+      "discardedRawComponents": [],
+      "discardedNativeComponents": [],
+      "bounds": [
+        3,
+        4,
+        28,
+        25
+      ],
+      "colors": 12,
+      "palette": [
+        "#1c1725",
+        "#5e626e",
+        "#c4c8d0",
+        "#f4f6fa",
+        "#8a8f99",
+        "#4a4f5e",
+        "#b7865b",
+        "#86553a",
+        "#5f3825",
+        "#80639c",
+        "#3e2418",
+        "#33283f"
+      ],
+      "sparkles": [],
+      "scale": 32,
+      "grid": [
+        32,
+        32
+      ],
+      "output": [
+        1024,
+        1024
+      ],
+      "sha256": "92d41d84c09c66190c3223a2c16ee13bae8aca6f53bafb0542053804b0c8c630",
+      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nWOLFHIDE HELM: one empty ROUND IRON HELMET with a thick GREY WOLF FUR rim and TWO small pointed WOLF EARS, no face/head inside. Front at slight3/4 angle, rounded dome, grey metal plates with broad top-left bevel highlight; realistic-feeling3-4tone grey fur around rim and ears (ears are cloth/fur, no flesh). One tiny muted VIOLET STITCH on one side of fur rim. COMMON rarity: natural muted grey iron, grey fur and a little grey-brown leather only. NO gold, gem, plume, horns, glow, sparkles, particles, symbols, crowns or effects. Chunky readable32px silhouette.\nN21 LATE ALIGNMENT: Pointed wolf ears and grey fur rim -> round grey iron dome with brown hide brow band and open face; no ears. Match actual on-hero source over old catalogue. Native32x32, upper-left light, near-black #1c1725 outline, #33283f inner shadow, <=20 colours, 2px margin, exact x32 RGBA; retain rarity with no exterior particles.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "n21Reference": {
+        "file": "art/incoming/hat_helm_hide.png",
+        "presentAtDelivery": true,
+        "reviewed": true,
+        "sha256": "38e11bc33953851a1af208a4abf44f4f901a4098f47d1724378169ec6eca095f"
+      },
+      "path": "art/incoming/icon_gear_helm_hide.png",
+      "originalPrompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nWOLFHIDE HELM: one empty ROUND IRON HELMET with a thick GREY WOLF FUR rim and TWO small pointed WOLF EARS, no face/head inside. Front at slight3/4 angle, rounded dome, grey metal plates with broad top-left bevel highlight; realistic-feeling3-4tone grey fur around rim and ears (ears are cloth/fur, no flesh). One tiny muted VIOLET STITCH on one side of fur rim. COMMON rarity: natural muted grey iron, grey fur and a little grey-brown leather only. NO gold, gem, plume, horns, glow, sparkles, particles, symbols, crowns or effects. Chunky readable32px silhouette.",
+      "sourceBeforeN21Alignment": "built-in image_gen new original guide",
+      "n21LateAlignment": {
+        "date": "2026-12-05",
+        "referenceArrivalCommit": "8abf958",
+        "previousIconCommit": "4433732",
+        "previousIconSha256": "01f7db3ff8fc44f08f05cf49e3598b42e38422f27b75df3893160506f859ee06",
+        "changedNativePixels": 506,
+        "change": "Pointed wolf ears and grey fur rim -> round grey iron dome with brown hide brow band and open face; no ears.",
+        "method": "Constrained native edit: remove ears, reshape dome top into rounded steel, replace brow material and open the face.",
+        "historicalGuideFieldsRetained": true,
+        "currentProof": {
+          "alphaValues": [
+            0,
+            255
+          ],
+          "grid": [
+            32,
+            32
+          ],
+          "scale": 32,
+          "margin": 2,
+          "visibleColors": 12,
+          "bounds": [
+            3,
+            4,
+            28,
+            25
+          ],
+          "fullExpandedRGBAPixelsChecked": 1048576,
+          "pipelineRGBAIdentical": true,
+          "referenceReviewed": true
+        }
+      }
+    },
+    {
+      "id": 4,
+      "key": "armor_hide",
+      "file": "icon_gear_armor_hide.png",
+      "rarity": "common",
+      "set": "wolfHide",
+      "onHero": null,
+      "source": "built-in image_gen new original guide",
+      "guideSha256": "4986541d6c3857f1836191836406545671635350967c1c107baf4390313fd1b5",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "crop": {
+        "x": 49,
+        "y": 17,
+        "w": 1155,
+        "h": 1229
+      },
+      "discardedRawComponents": [],
+      "discardedNativeComponents": [],
+      "bounds": [
+        3,
+        2,
+        28,
+        29
+      ],
+      "colors": 16,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#7b7e86",
+        "#aaa8a6",
+        "#ffffff",
+        "#535663",
+        "#cbd0d8",
+        "#646d7d",
+        "#3c333c",
+        "#454a58",
+        "#9a8576",
+        "#52464c",
+        "#c3ae99",
+        "#76625b",
+        "#949ba8",
+        "#80639c"
+      ],
+      "sparkles": [],
+      "scale": 32,
+      "grid": [
+        32,
+        32
+      ],
+      "output": [
+        1024,
+        1024
+      ],
+      "sha256": "cf661a8d761f4e293543350796c24bb66b0ee579febff8c42c16523721795d1a",
+      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nWOLFHIDE ARMOR: empty grey-brown LEATHER ARMOUR tunic with rounded shoulder leather panels, a simple IRON PLATE on chest, and thick GREY WOLF FUR COLLAR. Front-on at a slight3/4 angle, no body/mannequin inside. Iron plate has3-4steel tones and bright top-left edge; leather4grey-brown tones, fur3grey tones; seams and small iron buckles/rivets, one tiny muted VIOLET STITCH on leather seam. COMMON rarity, NO gold or gem, NO wolf-head jewel, NO glow, sparks, particles, magical effects or symbols. Plain useful armour polished like N19 common breastplate.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "path": "art/incoming/icon_gear_armor_hide.png"
+    },
+    {
+      "id": 5,
+      "key": "boots_hide",
+      "file": "icon_gear_boots_hide.png",
+      "rarity": "common",
+      "set": "wolfHide",
+      "onHero": null,
+      "source": "built-in image_gen new original guide",
+      "guideSha256": "f170ccf2411430ebc8a2a2b1e2434ddfa5d70e9cd973fa1cb3781c4f305b74d9",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "crop": {
+        "x": 79,
+        "y": 111,
+        "w": 1096,
+        "h": 1101
+      },
+      "discardedRawComponents": [],
+      "discardedNativeComponents": [],
+      "bounds": [
+        2,
+        2,
+        29,
+        29
+      ],
+      "colors": 18,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#f4f3f5",
+        "#cbd0d8",
+        "#949ba8",
+        "#aaa8a6",
+        "#535663",
+        "#7b7e86",
+        "#646d7d",
+        "#52464c",
+        "#454a58",
+        "#3c333c",
+        "#c3ae99",
+        "#ded9cf",
+        "#76625b",
+        "#80639c",
+        "#9a8576",
+        "#ffffff"
+      ],
+      "sparkles": [],
+      "scale": 32,
+      "grid": [
+        32,
+        32
+      ],
+      "output": [
+        1024,
+        1024
+      ],
+      "sha256": "d1dea139576cb07a06157e9d82ff91f59d71d988fe5246cd076a451ecf77c46a",
+      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nWOLFHIDE BOOTS: a PAIR of chunky GREY FUR-LINED LEATHER BOOTS side-on3/4 view, one boot slightly behind the other. Grey-brown leather with3-4tone folds, thick grey fur cuffs, small plain iron buckles, SMALL ROUNDED IRON CLAW-SHAPED TOE CAPS (cartoon metal not actual claws or bones), thick dark leather soles. One tiny muted VIOLET STITCH on front cuff/seam, only color accent. COMMON rarity plain natural grey/brown/iron, NO gold, gems, glow, sparkles, particles, wolf heads or effects. Both boots fully visible inside margin.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "path": "art/incoming/icon_gear_boots_hide.png"
+    },
+    {
+      "id": 6,
+      "key": "sword_alpha",
+      "file": "icon_gear_sword_alpha.png",
+      "rarity": "rare",
+      "set": "alphaWarden",
+      "onHero": "wpn_sword_alpha.png",
+      "source": "Constrained native edit: retain native gold fittings/grip position, forge straight diagonal blade and recolour grip violet/one teal gem.",
+      "guideSha256": "788955cfcc4d526d64488c9a2033c8910a73647954dab836ebbf8ba7490946e9",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "crop": {
+        "x": 75,
+        "y": 65,
+        "w": 1115,
+        "h": 1142
+      },
+      "discardedRawComponents": [],
+      "discardedNativeComponents": [],
+      "bounds": [
+        2,
+        2,
+        27,
+        29
+      ],
+      "colors": 19,
+      "palette": [
+        "#1c1725",
+        "#c4c8d0",
+        "#f4f6fa",
+        "#4a4f5e",
+        "#8a8f99",
+        "#aa6c25",
+        "#5e626e",
+        "#33283f",
+        "#68401f",
+        "#ffffff",
+        "#2a9a90",
+        "#e3ac43",
+        "#ffdb73",
+        "#155c65",
+        "#6fe3d6",
+        "#2a1a4a",
+        "#4a2f80",
+        "#6b4aa0",
+        "#9c83c9"
+      ],
+      "sparkles": [],
+      "scale": 32,
+      "grid": [
+        32,
+        32
+      ],
+      "output": [
+        1024,
+        1024
+      ],
+      "sha256": "05636c0f3d975f228a3d121d652689384cae01b5080a566f7fc99b6a1bc3c28c",
+      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nALPHA'S FANG BLADE: one thick SILVER-GREY steel sword with a softly fang-curved tip, GREY FUR-WRAPPED GRIP, sculpted GOLD GUARD suggesting a small original rounded wolf-head form. A vivid AMBER inset line running along BLADE SPINE and one polished AMBER GEM on guard. The amber is MATERIAL SHINE/BRIGHT INLAY, no atmospheric glow outside silhouette. Four-tone dark-grey/silver blade, crisp bright metallic edge, gold fitting highlights, rich amber dark-mid-bright with white shine. RARE rarity: gold/silver fittings and clean gem, NO external particles, sparkles, aura, runes or effects. Diagonal45degrees tip upper-right, grip lower-left. Special alphaWarden set theme dark-grey/silver/gold/wolf/amber.\nN21 LATE ALIGNMENT: Curved amber-spine/furry design -> straight silver blade, gold guard, deep violet grip, one teal inset gem; no particles. Match actual on-hero source over old catalogue. Native32x32, upper-left light, near-black #1c1725 outline, #33283f inner shadow, <=20 colours, 2px margin, exact x32 RGBA; retain rarity with no exterior particles.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "n21Reference": {
+        "file": "art/incoming/wpn_sword_alpha.png",
+        "presentAtDelivery": true,
+        "reviewed": true,
+        "sha256": "c28a85547f7c6e2385bc375500dcaac6a583b8ce449914e7aac6c7c18aa5262b"
+      },
+      "path": "art/incoming/icon_gear_sword_alpha.png",
+      "originalPrompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nALPHA'S FANG BLADE: one thick SILVER-GREY steel sword with a softly fang-curved tip, GREY FUR-WRAPPED GRIP, sculpted GOLD GUARD suggesting a small original rounded wolf-head form. A vivid AMBER inset line running along BLADE SPINE and one polished AMBER GEM on guard. The amber is MATERIAL SHINE/BRIGHT INLAY, no atmospheric glow outside silhouette. Four-tone dark-grey/silver blade, crisp bright metallic edge, gold fitting highlights, rich amber dark-mid-bright with white shine. RARE rarity: gold/silver fittings and clean gem, NO external particles, sparkles, aura, runes or effects. Diagonal45degrees tip upper-right, grip lower-left. Special alphaWarden set theme dark-grey/silver/gold/wolf/amber.",
+      "sourceBeforeN21Alignment": "built-in image_gen new original guide",
+      "n21LateAlignment": {
+        "date": "2026-12-05",
+        "referenceArrivalCommit": "8abf958",
+        "previousIconCommit": "4433732",
+        "previousIconSha256": "6a9dd2698f43d68b386d21aa629f6bdfa9916635e643f589e5991f1283fa7472",
+        "changedNativePixels": 176,
+        "change": "Curved amber-spine/furry design -> straight silver blade, gold guard, deep violet grip, one teal inset gem; no particles.",
+        "method": "Constrained native edit: retain native gold fittings/grip position, forge straight diagonal blade and recolour grip violet/one teal gem.",
+        "historicalGuideFieldsRetained": true,
+        "currentProof": {
+          "alphaValues": [
+            0,
+            255
+          ],
+          "grid": [
+            32,
+            32
+          ],
+          "scale": 32,
+          "margin": 2,
+          "visibleColors": 19,
+          "bounds": [
+            2,
+            2,
+            27,
+            29
+          ],
+          "fullExpandedRGBAPixelsChecked": 1048576,
+          "pipelineRGBAIdentical": true,
+          "referenceReviewed": true
+        }
+      }
+    },
+    {
+      "id": 7,
+      "key": "shield_alpha",
+      "file": "icon_gear_shield_alpha.png",
+      "rarity": "rare",
+      "set": "alphaWarden",
+      "onHero": "off_shield_alpha.png",
+      "source": "Built-in image_gen identity-preserving edit using old icon as style/edit target and actual N21 as shape/main-colour reference; explicit 32px normalization and fixed 16-colour material palette.",
+      "guideSha256": "a07615cb7025638280d5dc1f12d598a5b86643e42aada671f7d3602d0f75d022",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "crop": {
+        "x": 75,
+        "y": 71,
+        "w": 1098,
+        "h": 1158
+      },
+      "discardedRawComponents": [],
+      "discardedNativeComponents": [],
+      "bounds": [
+        4,
+        3,
+        27,
+        28
+      ],
+      "colors": 15,
+      "palette": [
+        "#1c1725",
+        "#f4f6fa",
+        "#ffdb73",
+        "#e3ac43",
+        "#68401f",
+        "#ffffff",
+        "#c4c8d0",
+        "#5e626e",
+        "#aa6c25",
+        "#33283f",
+        "#8a8f99",
+        "#4a4f5e",
+        "#6fe3d6",
+        "#2a9a90",
+        "#155c65"
+      ],
+      "sparkles": [],
+      "scale": 32,
+      "grid": [
+        32,
+        32
+      ],
+      "output": [
+        1024,
+        1024
+      ],
+      "sha256": "620f7d8c218e8ad82e872cf048d7ed078bc974e55220c4cf3ba0a71e67bca0a6",
+      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nALPHA WARDEN SHIELD: polished SILVER SHIELD shaped as an ORIGINAL ROUND CARTOON WOLF HEAD with two ears, muzzle plate, and TWO AMBER GEM EYES. Front at slight3/4 angle, thick GOLD RIM and gold fittings, dark-grey recessed steel between faceted silver plates, broad upper-left metallic highlight, beveled edges. Amber eyes shine through material facets with bright white point, no surrounding glow cloud. Friendly-tough wolf mask shape, not scary, NO teeth/bones/skulls. RARE rarity: rich gold and polished amber gemstones, NO floating particles, sparkles, halo, magic runes or aura. Compact chunky readable silhouette filling frame.\nN21 LATE ALIGNMENT: Wolf-head silhouette and two amber eyes -> round silver shield, gold rim and one teal round/sun emblem; no particles. Match actual on-hero source over old catalogue. Native32x32, upper-left light, near-black #1c1725 outline, #33283f inner shadow, <=20 colours, 2px margin, exact x32 RGBA; retain rarity with no exterior particles.",
+      "nativeEyeFinishing": {
+        "left": [
+          [
+            12,
+            14
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            13,
+            15
+          ]
+        ],
+        "right": [
+          [
+            21,
+            14
+          ],
+          [
+            22,
+            14
+          ],
+          [
+            21,
+            15
+          ]
+        ],
+        "changes": [
+          {
+            "x": 12,
+            "y": 14,
+            "before": "#eea621",
+            "after": "#ffffff"
+          },
+          {
+            "x": 12,
+            "y": 15,
+            "before": "#eea621",
+            "after": "#f9b72c"
+          },
+          {
+            "x": 13,
+            "y": 15,
+            "before": "#b35c10",
+            "after": "#eea621"
+          },
+          {
+            "x": 22,
+            "y": 14,
+            "before": "#b35c10",
+            "after": "#f9b72c"
+          },
+          {
+            "x": 21,
+            "y": 15,
+            "before": "#b35c10",
+            "after": "#eea621"
+          }
+        ],
+        "note": "Two amber gemstone eyes: white glint, bright amber and mid amber inside the wolf face; original palette, no particles. Forehead gold boss remains a metal fitting."
+      },
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "n21Reference": {
+        "file": "art/incoming/off_shield_alpha.png",
+        "presentAtDelivery": true,
+        "reviewed": true,
+        "sha256": "38017d478d57542fd077689767df86665ca269a35d497b30ac2b404cf876f00e"
+      },
+      "path": "art/incoming/icon_gear_shield_alpha.png",
+      "originalPrompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nALPHA WARDEN SHIELD: polished SILVER SHIELD shaped as an ORIGINAL ROUND CARTOON WOLF HEAD with two ears, muzzle plate, and TWO AMBER GEM EYES. Front at slight3/4 angle, thick GOLD RIM and gold fittings, dark-grey recessed steel between faceted silver plates, broad upper-left metallic highlight, beveled edges. Amber eyes shine through material facets with bright white point, no surrounding glow cloud. Friendly-tough wolf mask shape, not scary, NO teeth/bones/skulls. RARE rarity: rich gold and polished amber gemstones, NO floating particles, sparkles, halo, magic runes or aura. Compact chunky readable silhouette filling frame.",
+      "sourceBeforeN21Alignment": "built-in image_gen new original guide",
+      "n21LateAlignment": {
+        "date": "2026-12-05",
+        "referenceArrivalCommit": "8abf958",
+        "previousIconCommit": "4433732",
+        "previousIconSha256": "695702c4babfea0de4018d721bd09e5731ecdf47568e62c9e89e0701960258a3",
+        "changedNativePixels": 546,
+        "change": "Wolf-head silhouette and two amber eyes -> round silver shield, gold rim and one teal round/sun emblem; no particles.",
+        "method": "Built-in image_gen identity-preserving edit using old icon as style/edit target and actual N21 as shape/main-colour reference; explicit 32px normalization and fixed 16-colour material palette.",
+        "historicalGuideFieldsRetained": true,
+        "currentProof": {
+          "alphaValues": [
+            0,
+            255
+          ],
+          "grid": [
+            32,
+            32
+          ],
+          "scale": 32,
+          "margin": 2,
+          "visibleColors": 15,
+          "bounds": [
+            4,
+            3,
+            27,
+            28
+          ],
+          "fullExpandedRGBAPixelsChecked": 1048576,
+          "pipelineRGBAIdentical": true,
+          "referenceReviewed": true
+        },
+        "guideProof": {
+          "guideSha256": "0e594f81a4c43cf571a81689a4194b0d74e305d3168f3432de4c23d25877409e",
+          "crop": {
+            "x": 157,
+            "y": 117,
+            "w": 940,
+            "h": 1020
+          },
+          "sourceSize": [
+            1254,
+            1254
+          ],
+          "nativeSize": [
+            32,
+            32
+          ],
+          "normalizedWidth": 24,
+          "normalizedHeight": 26
+        },
+        "editPrompt": "Edit target first image: original game inventory icon. Replace its wolf-head outline with a ROUND SILVER SHIELD, slightly three-quarter view, matching the same object's SHAPE and MAIN COLORS in second image (tiny on-hero reference); do not upscale second image as the result. Keep the polished commercial pixel RPG inventory rendering style of the first image. New round shield with four-tone silver face (#4a4f5e,#8a8f99,#c4c8d0,#f4f6fa), refined four-tone GOLD rim with studs, ONE central TEAL round sun-like emblem (#155c65,#2a9a90,#6fe3d6,one white shine pixel). No wolf face, no ears, no amber eyes, no purple fur. Rare item: crisp fittings and gem only, NO glow or external particles. Crisp chunky native 32x32 pixel art design filling about 26 pixels, later exact nearest-neighbor upscaled; single nearblack #1c1725 outline with #33283f inner shadow bottom-right, upper-left light, 3–4 tone material shading, <=20 visible colors, transparent background, empty two pixel margin on all sides. No AA, no blur, no frame, no text, no floor, no cast shadow. This is original UP Class Online art. Return one shield only.",
+        "referenceRoles": [
+          {
+            "file": "art/incoming/icon_gear_shield_alpha.png",
+            "role": "pre-edit icon at 4433732: edit target and style reference",
+            "sha256": "695702c4babfea0de4018d721bd09e5731ecdf47568e62c9e89e0701960258a3"
+          },
+          {
+            "file": "art/incoming/off_shield_alpha.png",
+            "role": "actual N21 object shape/main-colours/teal gem reference",
+            "sha256": "38017d478d57542fd077689767df86665ca269a35d497b30ac2b404cf876f00e"
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "key": "helm_horned",
+      "file": "icon_gear_helm_horned.png",
+      "rarity": "rare",
+      "set": "alphaWarden",
+      "onHero": "hat_helm_horned.png",
+      "source": "Native constrained N19 draft edit, revised to latest plume-free N21 helmet spec after initial delivery.",
+      "sourceDraft": "art/style-test/n19/styletest_helm_rare.png",
+      "sourceDraftSha256": "57befba6c08c4a2192110c52577c67f7ca2711d94381026e19189a23c0b4650e",
+      "sameSilhouetteAsN19": false,
+      "unchangedPlume": false,
+      "changedNativePixels": 66,
+      "changes": [
+        {
+          "x": 17,
+          "y": 2,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 18,
+          "y": 2,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 15,
+          "y": 3,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 16,
+          "y": 3,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 17,
+          "y": 3,
+          "before": "#33283f",
+          "after": "transparent"
+        },
+        {
+          "x": 18,
+          "y": 3,
+          "before": "#33283f",
+          "after": "transparent"
+        },
+        {
+          "x": 19,
+          "y": 3,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 20,
+          "y": 3,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 14,
+          "y": 4,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 15,
+          "y": 4,
+          "before": "#df1b36",
+          "after": "transparent"
+        },
+        {
+          "x": 16,
+          "y": 4,
+          "before": "#df1b36",
+          "after": "transparent"
+        },
+        {
+          "x": 17,
+          "y": 4,
+          "before": "#df1b36",
+          "after": "transparent"
+        },
+        {
+          "x": 18,
+          "y": 4,
+          "before": "#df1b36",
+          "after": "transparent"
+        },
+        {
+          "x": 19,
+          "y": 4,
+          "before": "#33283f",
+          "after": "transparent"
+        },
+        {
+          "x": 20,
+          "y": 4,
+          "before": "#33283f",
+          "after": "transparent"
+        },
+        {
+          "x": 21,
+          "y": 4,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 13,
+          "y": 5,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 14,
+          "y": 5,
+          "before": "#df1b36",
+          "after": "transparent"
+        },
+        {
+          "x": 15,
+          "y": 5,
+          "before": "#df1b36",
+          "after": "transparent"
+        },
+        {
+          "x": 16,
+          "y": 5,
+          "before": "#df1b36",
+          "after": "transparent"
+        },
+        {
+          "x": 17,
+          "y": 5,
+          "before": "#df1b36",
+          "after": "transparent"
+        },
+        {
+          "x": 18,
+          "y": 5,
+          "before": "#df1b36",
+          "after": "transparent"
+        },
+        {
+          "x": 19,
+          "y": 5,
+          "before": "#df1b36",
+          "after": "transparent"
+        },
+        {
+          "x": 20,
+          "y": 5,
+          "before": "#df1b36",
+          "after": "transparent"
+        },
+        {
+          "x": 21,
+          "y": 5,
+          "before": "#33283f",
+          "after": "transparent"
+        },
+        {
+          "x": 22,
+          "y": 5,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 13,
+          "y": 6,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 14,
+          "y": 6,
+          "before": "#df1b36",
+          "after": "transparent"
+        },
+        {
+          "x": 15,
+          "y": 6,
+          "before": "#df1b36",
+          "after": "transparent"
+        },
+        {
+          "x": 16,
+          "y": 6,
+          "before": "#df1b36",
+          "after": "transparent"
+        },
+        {
+          "x": 17,
+          "y": 6,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 18,
+          "y": 6,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 19,
+          "y": 6,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 20,
+          "y": 6,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 21,
+          "y": 6,
+          "before": "#33283f",
+          "after": "transparent"
+        },
+        {
+          "x": 22,
+          "y": 6,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 13,
+          "y": 7,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 14,
+          "y": 7,
+          "before": "#df1b36",
+          "after": "transparent"
+        },
+        {
+          "x": 15,
+          "y": 7,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 16,
+          "y": 7,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 17,
+          "y": 7,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 18,
+          "y": 7,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 19,
+          "y": 7,
+          "before": "#33283f",
+          "after": "transparent"
+        },
+        {
+          "x": 20,
+          "y": 7,
+          "before": "#33283f",
+          "after": "transparent"
+        },
+        {
+          "x": 21,
+          "y": 7,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 14,
+          "y": 8,
+          "before": "#df1b36",
+          "after": "#1c1725"
+        },
+        {
+          "x": 18,
+          "y": 8,
+          "before": "#33283f",
+          "after": "transparent"
+        },
+        {
+          "x": 19,
+          "y": 8,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 20,
+          "y": 8,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 13,
+          "y": 9,
+          "before": "#33283f",
+          "after": "#a2a2b2"
+        },
+        {
+          "x": 14,
+          "y": 9,
+          "before": "#713f31",
+          "after": "#a2a2b2"
+        },
+        {
+          "x": 15,
+          "y": 9,
+          "before": "#713f31",
+          "after": "#86869a"
+        },
+        {
+          "x": 16,
+          "y": 9,
+          "before": "#773d0b",
+          "after": "#86869a"
+        },
+        {
+          "x": 17,
+          "y": 9,
+          "before": "#773d0b",
+          "after": "#67677e"
+        },
+        {
+          "x": 18,
+          "y": 9,
+          "before": "#33283f",
+          "after": "#1c1725"
+        },
+        {
+          "x": 19,
+          "y": 9,
+          "before": "#1c1725",
+          "after": "transparent"
+        },
+        {
+          "x": 12,
+          "y": 10,
+          "before": "#86869a",
+          "after": "#a2a2b2"
+        },
+        {
+          "x": 14,
+          "y": 10,
+          "before": "#eeac21",
+          "after": "#86869a"
+        },
+        {
+          "x": 15,
+          "y": 10,
+          "before": "#eeac21",
+          "after": "#86869a"
+        },
+        {
+          "x": 16,
+          "y": 10,
+          "before": "#cf891c",
+          "after": "#67677e"
+        },
+        {
+          "x": 17,
+          "y": 10,
+          "before": "#773d0b",
+          "after": "#67677e"
+        },
+        {
+          "x": 18,
+          "y": 10,
+          "before": "#504366",
+          "after": "#444158"
+        },
+        {
+          "x": 11,
+          "y": 15,
+          "before": "#a2a2b2",
+          "after": "#fcd340"
+        },
+        {
+          "x": 13,
+          "y": 16,
+          "before": "#df1b36",
+          "after": "#fcd340"
+        },
+        {
+          "x": 12,
+          "y": 17,
+          "before": "#df1b36",
+          "after": "#eeac21"
+        },
+        {
+          "x": 12,
+          "y": 18,
+          "before": "#fcd340",
+          "after": "#773d0b"
+        }
+      ],
+      "wasCanonicalBeforeN26": false,
+      "bounds": [
+        2,
+        8,
+        29,
+        29
+      ],
+      "colors": 18,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#c2bcc0",
+        "#a2a2b2",
+        "#86869a",
+        "#67677e",
+        "#ffffff",
+        "#444158",
+        "#504366",
+        "#5f6076",
+        "#fcd340",
+        "#cf891c",
+        "#412f2e",
+        "#eeac21",
+        "#773d0b",
+        "#bb700e",
+        "#713f31",
+        "#845931"
+      ],
+      "sparkles": [],
+      "scale": 32,
+      "grid": [
+        32,
+        32
+      ],
+      "output": [
+        1024,
+        1024
+      ],
+      "sha256": "3940a99653249b8f95804e5ea58ca4c95f2431f9c3016c41978e233678565a24",
+      "prompt": "Native constrained follow-up to latest prompt 36 row 8 and N21 hat_helm_horned.png: remove the red plume and its mount, continue the steel dome with the existing N19 material palette, retain the short curved cream horns, thin gold rim and amber set mark. No full helmet regeneration, no particles.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "n21Reference": {
+        "file": "art/incoming/hat_helm_horned.png",
+        "presentAtDelivery": true,
+        "reviewed": true,
+        "sha256": "6e793808df22e22390f80059775d094636a7052a64a6dbfdf232c5223d574d99"
+      },
+      "path": "art/incoming/icon_gear_helm_horned.png",
+      "n21Followup": {
+        "reason": "Prompt 36 row 8 changed after initial N26 delivery commit 2cfdb69; latest N21 identity has no plume. Remove the red attachment, continue the steel dome, retain N19 material shading and short curved horns.",
+        "previousAssetCommit": "2cfdb69",
+        "previousAssetSha256": "a819e7fb56b4488a4a5188aee9251ad38a9fb39afbc8012a5f33d47b496835d5",
+        "reference": "art/incoming/hat_helm_horned.png",
+        "referenceSha256": "6e793808df22e22390f80059775d094636a7052a64a6dbfdf232c5223d574d99",
+        "changedPixelsFromPreviousDelivery": 62,
+        "changesFromPreviousDelivery": [
+          {
+            "x": 17,
+            "y": 2,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 18,
+            "y": 2,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 15,
+            "y": 3,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 16,
+            "y": 3,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 17,
+            "y": 3,
+            "before": "#33283f",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 18,
+            "y": 3,
+            "before": "#33283f",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 19,
+            "y": 3,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 20,
+            "y": 3,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 14,
+            "y": 4,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 15,
+            "y": 4,
+            "before": "#df1b36",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 16,
+            "y": 4,
+            "before": "#df1b36",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 17,
+            "y": 4,
+            "before": "#df1b36",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 18,
+            "y": 4,
+            "before": "#df1b36",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 19,
+            "y": 4,
+            "before": "#33283f",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 20,
+            "y": 4,
+            "before": "#33283f",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 21,
+            "y": 4,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 13,
+            "y": 5,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 14,
+            "y": 5,
+            "before": "#df1b36",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 15,
+            "y": 5,
+            "before": "#df1b36",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 16,
+            "y": 5,
+            "before": "#df1b36",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 17,
+            "y": 5,
+            "before": "#df1b36",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 18,
+            "y": 5,
+            "before": "#df1b36",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 19,
+            "y": 5,
+            "before": "#df1b36",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 20,
+            "y": 5,
+            "before": "#df1b36",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 21,
+            "y": 5,
+            "before": "#33283f",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 22,
+            "y": 5,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 13,
+            "y": 6,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 14,
+            "y": 6,
+            "before": "#df1b36",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 15,
+            "y": 6,
+            "before": "#df1b36",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 16,
+            "y": 6,
+            "before": "#df1b36",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 17,
+            "y": 6,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 18,
+            "y": 6,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 19,
+            "y": 6,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 20,
+            "y": 6,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 21,
+            "y": 6,
+            "before": "#33283f",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 22,
+            "y": 6,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 13,
+            "y": 7,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 14,
+            "y": 7,
+            "before": "#df1b36",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 15,
+            "y": 7,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 16,
+            "y": 7,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 17,
+            "y": 7,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 18,
+            "y": 7,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 19,
+            "y": 7,
+            "before": "#33283f",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 20,
+            "y": 7,
+            "before": "#33283f",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 21,
+            "y": 7,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 14,
+            "y": 8,
+            "before": "#df1b36",
+            "after": "#1c1725",
+            "alphaBefore": 255,
+            "alphaAfter": 255
+          },
+          {
+            "x": 18,
+            "y": 8,
+            "before": "#33283f",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 19,
+            "y": 8,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 20,
+            "y": 8,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 13,
+            "y": 9,
+            "before": "#33283f",
+            "after": "#a2a2b2",
+            "alphaBefore": 255,
+            "alphaAfter": 255
+          },
+          {
+            "x": 14,
+            "y": 9,
+            "before": "#713f31",
+            "after": "#a2a2b2",
+            "alphaBefore": 255,
+            "alphaAfter": 255
+          },
+          {
+            "x": 15,
+            "y": 9,
+            "before": "#713f31",
+            "after": "#86869a",
+            "alphaBefore": 255,
+            "alphaAfter": 255
+          },
+          {
+            "x": 16,
+            "y": 9,
+            "before": "#773d0b",
+            "after": "#86869a",
+            "alphaBefore": 255,
+            "alphaAfter": 255
+          },
+          {
+            "x": 17,
+            "y": 9,
+            "before": "#773d0b",
+            "after": "#67677e",
+            "alphaBefore": 255,
+            "alphaAfter": 255
+          },
+          {
+            "x": 18,
+            "y": 9,
+            "before": "#33283f",
+            "after": "#1c1725",
+            "alphaBefore": 255,
+            "alphaAfter": 255
+          },
+          {
+            "x": 19,
+            "y": 9,
+            "before": "#1c1725",
+            "after": "transparent",
+            "alphaBefore": 255,
+            "alphaAfter": 0
+          },
+          {
+            "x": 12,
+            "y": 10,
+            "before": "#86869a",
+            "after": "#a2a2b2",
+            "alphaBefore": 255,
+            "alphaAfter": 255
+          },
+          {
+            "x": 14,
+            "y": 10,
+            "before": "#eeac21",
+            "after": "#86869a",
+            "alphaBefore": 255,
+            "alphaAfter": 255
+          },
+          {
+            "x": 15,
+            "y": 10,
+            "before": "#eeac21",
+            "after": "#86869a",
+            "alphaBefore": 255,
+            "alphaAfter": 255
+          },
+          {
+            "x": 16,
+            "y": 10,
+            "before": "#cf891c",
+            "after": "#67677e",
+            "alphaBefore": 255,
+            "alphaAfter": 255
+          },
+          {
+            "x": 17,
+            "y": 10,
+            "before": "#773d0b",
+            "after": "#67677e",
+            "alphaBefore": 255,
+            "alphaAfter": 255
+          },
+          {
+            "x": 18,
+            "y": 10,
+            "before": "#504366",
+            "after": "#444158",
+            "alphaBefore": 255,
+            "alphaAfter": 255
+          }
+        ],
+        "removedPlume": true,
+        "keptExistingHorns": true,
+        "newColours": [],
+        "preservedOtherIcons": true
+      },
+      "initialN19SetFinish": {
+        "changedNativePixels": 4,
+        "changes": [
+          {
+            "x": 11,
+            "y": 15,
+            "before": "#a2a2b2",
+            "after": "#fcd340"
+          },
+          {
+            "x": 13,
+            "y": 16,
+            "before": "#df1b36",
+            "after": "#fcd340"
+          },
+          {
+            "x": 12,
+            "y": 17,
+            "before": "#df1b36",
+            "after": "#eeac21"
+          },
+          {
+            "x": 12,
+            "y": 18,
+            "before": "#fcd340",
+            "after": "#773d0b"
+          }
+        ],
+        "sourceDraftSha256": "57befba6c08c4a2192110c52577c67f7ca2711d94381026e19189a23c0b4650e",
+        "sameSilhouetteAsN19": true,
+        "unchangedPlume": true,
+        "prompt": "Native edit of approved N19 helm rare draft: preserve dome/short cream curved horns/gold rim/red plume design and material colors; finish alphaWarden mark with amber brow gem and tiny wolf-head gold fitting. No particles.",
+        "note": "Historical first finish only; superseded by plume-free N21 follow-up below."
+      }
+    },
+    {
+      "id": 9,
+      "key": "armor_plate",
+      "file": "icon_gear_armor_plate.png",
+      "rarity": "epic",
+      "set": "alphaWarden",
+      "onHero": null,
+      "source": "built-in image_gen new original guide",
+      "guideSha256": "5b774ab9a08a97c2324e4d6b32431399b9a169373c5b2c73f8f5e6ce9e289fe0",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "crop": {
+        "x": 34,
+        "y": 82,
+        "w": 1188,
+        "h": 1141
+      },
+      "discardedRawComponents": [
+        4354,
+        3796,
+        3081
+      ],
+      "discardedNativeComponents": [],
+      "bounds": [
+        2,
+        2,
+        29,
+        28
+      ],
+      "colors": 19,
+      "palette": [
+        "#1c1725",
+        "#f9c52b",
+        "#33283f",
+        "#fddc59",
+        "#e79e22",
+        "#ffffff",
+        "#442f32",
+        "#494157",
+        "#893c1e",
+        "#918aa3",
+        "#b54025",
+        "#d1c69e",
+        "#cb7917",
+        "#6e667c",
+        "#bbb8cd",
+        "#645d75",
+        "#797188",
+        "#966e82",
+        "#db4b20"
+      ],
+      "sparkles": [
+        {
+          "x": 3,
+          "y": 4,
+          "radius": 1
+        },
+        {
+          "x": 29,
+          "y": 12,
+          "radius": 0
+        },
+        {
+          "x": 26,
+          "y": 27,
+          "radius": 0
+        }
+      ],
+      "scale": 32,
+      "grid": [
+        32,
+        32
+      ],
+      "output": [
+        1024,
+        1024
+      ],
+      "sha256": "0d857c820b27e9ce850e0771a18795ff0150cf05d31565afff36bf6324312786",
+      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nALPHA WARDEN PLATE ARMOR: full empty STEEL BREASTPLATE with large rounded SHOULDER PLATES, sculpted GOLD TRIM and RED SASH at waist, front-on slight3/4, no body/mannequin. Dark-grey and polished silver plate3-4tones with bright metallic bevel lines. Original rounded WOLF-HEAD relief at centre with a VIVID AMBER GEM and amber decorative edge channels; these GLOW moderately with a clear pale1logicalpixel halo touching glowing parts, stronger/saturated than N19 epic sword but do not hide plate shape. Exactly3 small amber sparkle points around armour inside margin, no broad aura. Epic alphaWarden family silver/dark-grey/gold/wolf/amber. No skulls, bones, sharp teeth, religious icons, writing or letters.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "path": "art/incoming/icon_gear_armor_plate.png"
+    },
+    {
+      "id": 10,
+      "key": "boots_warden",
+      "file": "icon_gear_boots_warden.png",
+      "rarity": "rare",
+      "set": "alphaWarden",
+      "onHero": null,
+      "source": "built-in image_gen new original guide",
+      "guideSha256": "3a7bc0178fb6aca6174fd47051928b2ea7ecd46f328559588c8bd7f67b71260c",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "crop": {
+        "x": 114,
+        "y": 120,
+        "w": 1003,
+        "h": 1072
+      },
+      "discardedRawComponents": [],
+      "discardedNativeComponents": [],
+      "bounds": [
+        3,
+        2,
+        28,
+        29
+      ],
+      "colors": 19,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#e7aa3e",
+        "#ad6a1e",
+        "#fbc652",
+        "#623c1e",
+        "#393146",
+        "#fadc83",
+        "#ffffff",
+        "#f7f5f0",
+        "#e89f26",
+        "#5e5771",
+        "#504262",
+        "#6d5e7d",
+        "#9b96ae",
+        "#89839c",
+        "#bdbacc",
+        "#d27113",
+        "#93561a"
+      ],
+      "sparkles": [],
+      "scale": 32,
+      "grid": [
+        32,
+        32
+      ],
+      "output": [
+        1024,
+        1024
+      ],
+      "sha256": "36f1fcb4de9f66c2177f9cf6c2252f2743b61d7a2479d4d156785e3ea8678c78",
+      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nALPHA WARDEN BOOTS: PAIR of DARK-GREY ARMOURED BOOTS with polished SILVER plate overlays, GOLD TRIM and small rounded AMBER CLAW-SHAPED TOE TIPS. Side-on slight3/4, one boot slightly behind, both visible. Dark grey/silver segmented shin plates3-4tones, gold rim and fittings, subtle original rounded wolf-head fitting on one shin, clean polished amber inserts with white shine. RARE rarity: gem/amber material SHINE only, NO floating particles, sparkles, halo, aura or external glow. Tips rounded cartoon amber/metal, not real claws/bones. Match alphaWarden silver/gold/wolf/amber family.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "path": "art/incoming/icon_gear_boots_warden.png"
+    },
+    {
+      "id": 11,
+      "key": "axe_battle",
+      "file": "icon_gear_axe_battle.png",
+      "rarity": "epic",
+      "set": "alphaWarden",
+      "onHero": "wpn_axe_battle.png",
+      "source": "built-in image_gen new original guide",
+      "guideSha256": "545b9e7875dbc3c78d15264dd72a4716468d828b596b1adeadb009cca30c7fa9",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "crop": {
+        "x": 138,
+        "y": 43,
+        "w": 1008,
+        "h": 1188
+      },
+      "discardedRawComponents": [
+        2255,
+        1830,
+        1555
+      ],
+      "discardedNativeComponents": [],
+      "bounds": [
+        4,
+        2,
+        29,
+        29
+      ],
+      "colors": 18,
+      "palette": [
+        "#1c1725",
+        "#f5bb3f",
+        "#33283f",
+        "#ffffff",
+        "#9996a0",
+        "#f5d173",
+        "#cfbec1",
+        "#7b7884",
+        "#b26d34",
+        "#fdc20d",
+        "#cd8436",
+        "#643320",
+        "#a1530e",
+        "#aaa1a9",
+        "#b87919",
+        "#5e5767",
+        "#4a2d39",
+        "#8e5a4d"
+      ],
+      "sparkles": [
+        {
+          "x": 28,
+          "y": 3,
+          "radius": 1
+        },
+        {
+          "x": 28,
+          "y": 16,
+          "radius": 0
+        },
+        {
+          "x": 5,
+          "y": 18,
+          "radius": 0
+        }
+      ],
+      "scale": 32,
+      "grid": [
+        32,
+        32
+      ],
+      "output": [
+        1024,
+        1024
+      ],
+      "sha256": "f960633d170ff354b62e11499cdb2d35480a47a23a453feff2687d5baaf88734",
+      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nALPHA WARDEN BATTLE AXE, match the SECOND reference image exactly in object identity: ONE SINGLE-SIDED CRESCENT STEEL AXE HEAD (not double axe), long natural WOOD HAFT with brown LEATHER WRAP and BRASS RIVETS, NO red grip. Diagonal45degrees grip lower-left/head upper-right, long two-handed weapon runs corner to corner. Chunky dark-grey/silver crescent blade3-4tones, gold/brass socket and trim, tiny original rounded wolf-head fitting and polished AMBER GEM/edge detail. EPIC: saturated AMBER GLOW on blade edge or fitting, pale1pixel halo touching glowing edge, exactly3 tiny amber sparkles outside item inside margins, a little brighter than N19 epic sword but coherent metal shape stays clear. No second blade, red handle, skulls/bones/real religious icon, no text/runes or large atmospheric aura.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "n21Reference": {
+        "file": "art/incoming/wpn_axe_battle.png",
+        "presentAtDelivery": true,
+        "reviewed": true,
+        "sha256": "19bb987922c029d5c1050a589b9a9fdcf2d3e6dbb38bf881b8cea166d6786bda"
+      },
+      "path": "art/incoming/icon_gear_axe_battle.png"
+    }
+  ],
+  "n21LateAlignment": {
+    "date": "2026-12-05",
+    "referenceArrivalCommit": "8abf958",
+    "sourcePrecedence": "Prompt33: actual N21 same object shape/main colours/gem colour overrides old catalogue description, reaffirmed coord/claude-status 15:07.",
+    "changedAssets": [
+      {
+        "key": "sword_fang",
+        "changed": 114,
+        "colors": 18,
+        "bounds": [
+          3,
+          2,
+          28,
+          29
+        ]
+      },
+      {
+        "key": "shield_hide",
+        "changed": 465,
+        "colors": 12,
+        "bounds": [
+          3,
+          2,
+          28,
+          29
+        ]
+      },
+      {
+        "key": "helm_hide",
+        "changed": 506,
+        "colors": 12,
+        "bounds": [
+          3,
+          4,
+          28,
+          25
+        ]
+      },
+      {
+        "key": "sword_alpha",
+        "changed": 176,
+        "colors": 19,
+        "bounds": [
+          2,
+          2,
+          27,
+          29
+        ]
+      },
+      {
+        "key": "shield_alpha",
+        "changed": 546,
+        "colors": 15,
+        "bounds": [
+          4,
+          3,
+          27,
+          28
+        ]
+      }
+    ],
+    "frozenAssets": [
+      {
+        "file": "icon_gear_armor_hide.png",
+        "sha256": "cf661a8d761f4e293543350796c24bb66b0ee579febff8c42c16523721795d1a",
+        "unchanged": true
+      },
+      {
+        "file": "icon_gear_boots_hide.png",
+        "sha256": "d1dea139576cb07a06157e9d82ff91f59d71d988fe5246cd076a451ecf77c46a",
+        "unchanged": true
+      },
+      {
+        "file": "icon_gear_helm_horned.png",
+        "sha256": "3940a99653249b8f95804e5ea58ca4c95f2431f9c3016c41978e233678565a24",
+        "unchanged": true
+      },
+      {
+        "file": "icon_gear_armor_plate.png",
+        "sha256": "0d857c820b27e9ce850e0771a18795ff0150cf05d31565afff36bf6324312786",
+        "unchanged": true
+      },
+      {
+        "file": "icon_gear_boots_warden.png",
+        "sha256": "36f1fcb4de9f66c2177f9cf6c2252f2743b61d7a2479d4d156785e3ea8678c78",
+        "unchanged": true
+      },
+      {
+        "file": "icon_gear_axe_battle.png",
+        "sha256": "f960633d170ff354b62e11499cdb2d35480a47a23a453feff2687d5baaf88734",
+        "unchanged": true
+      }
+    ],
+    "mismatchesRemaining": [],
+    "selected": false,
+    "integrated": false
+  }
+}

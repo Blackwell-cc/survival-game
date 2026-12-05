@@ -60,6 +60,19 @@ const MIN_GRID = 16;
 const THIN_GRIDS = {
   'ui_bar_frame.png': 8, // X9's bar is 48×8
   'prop_hub_wall_post.png': 14, // N1b's wall post is 14×56
+  // N37 HUD kit (art/prompts/47-ui-hud-kit.md): short side 6–14 px
+  'ui_bar_fill_hp.png': 6, // 8×6
+  'ui_bar_fill_exp.png': 6,
+  'ui_bar_fill_mp.png': 6,
+  'ui_bar_track.png': 8, // 32×8
+  'ui_slider_track.png': 8, // 32×8
+  'ui_pill.png': 12, // 32×12
+  'ui_toggle_off.png': 12, // 24×12
+  'ui_toggle_on.png': 12,
+  'ui_slider_knob.png': 12, // 12×14
+  'ui_check_off.png': 12, // 12×12
+  'ui_check_on.png': 12,
+  'ui_plus.png': 12, // N39 (art/prompts/49-ui-select-chests.md) 12×12
 };
 /** Sprite sheets: frame count in the name, frames are squares of one of SHEET_CELLS px in one row. */
 const SHEET = /_(\d+)f\.png$/i;

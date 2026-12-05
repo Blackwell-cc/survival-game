@@ -1,0 +1,1058 @@
+{
+  "task": "N22",
+  "date": "2026-12-05",
+  "prompt": "art/prompts/31-stage-bosses-meadow.md",
+  "originalIP": true,
+  "method": "Eight separate built-in image_gen original two-pose guides, transparent-alpha cleanup, largest connected component, shared 22-colour palette per two-frame sheet, area-majority native material sampling, native one-pixel contour and tiny identity touch-ups.",
+  "alphaThreshold": 200,
+  "alpha": [
+    0,
+    255
+  ],
+  "selected": false,
+  "integrated": false,
+  "frameBaseline": 154,
+  "frameSize": [
+    160,
+    160
+  ],
+  "outputSize": [
+    320,
+    160
+  ],
+  "previewScale": 3,
+  "gifFrameDelayMs": 300,
+  "referenceFiles": [
+    {
+      "file": "art/incoming/mon_slime_green_move_2f.png",
+      "sha256": "f30decdd42186b5cf87ca23233836e88d1af9e1b58e8cc1c7581c59d8629c58d"
+    },
+    {
+      "file": "art/incoming/mon_slime_poison_move_2f.png",
+      "sha256": "022c6cf0146e4ad9d7442ba780951e093091bd56602980df8cc0e1811c030aa2"
+    },
+    {
+      "file": "art/incoming/mon_wolf_move_2f.png",
+      "sha256": "43a720240ba451cfd8b6948a21a855a6061aada3f9c54d0faa74e7e46b85f4d4"
+    },
+    {
+      "file": "art/incoming/mon_bandit_move_2f.png",
+      "sha256": "25ffadc13346e5998e0fbf5ba02150df048ed88950ef3957dee9ad7c61e4bdcb"
+    },
+    {
+      "file": "art/incoming/mon_bandit_archer_move_2f.png",
+      "sha256": "5f1c54089f7955472dda843c2a9eabd47a329a1cb46cf39ec0018dc74a0c5871"
+    },
+    {
+      "file": "art/incoming/boss_bandit_chief_move_2f.png",
+      "sha256": "d1cdd65c670fc3c52dd66770921469c56fd3fdb3117720622a0b40b6d8ac9c35"
+    },
+    {
+      "file": "art/incoming/boss_wolf_alpha_move_2f.png",
+      "sha256": "1b68db72edf0bee03921bd6c1da73683acd3dc98aad79058a3cd942f51d9a8c0"
+    },
+    {
+      "file": "art/incoming/boss_slime_king_move_2f.png",
+      "sha256": "3296e1e4a63312e1435fb093efb854c3e9b23a3cd2e72c8a9d42de2c05715a37"
+    },
+    {
+      "file": "art/incoming/boss_mushroom_queen_move_2f.png",
+      "sha256": "2e0a2293f3d005ad3a228b6309ed59c3bd95a97ede2a6674889f083f6f3a1d5f"
+    }
+  ],
+  "generationPromptSummary": {
+    "common": "Two equal 160x160 logical cells, full same individual facing right, genuine transparency, shared ground baseline, native pixel clusters, one dark outline pixel, upper-left light, three-four shade tones per material, <=24 colours, cute but cool original IP, no floor shadow/text/forbidden zone-boss identity features.",
+    "perAsset": [
+      {
+        "file": "boss_big_slime_move_2f.png",
+        "subject": "Glossy lime-to-teal jelly; determined squared eyes; inner pebble, leaf and daisy; broad shine; no crown",
+        "bodyTarget": [
+          122,
+          88
+        ],
+        "animation": "Squash then taller/narrower stretch; same design and floor."
+      },
+      {
+        "file": "boss_toxic_slime_move_2f.png",
+        "subject": "Purple jelly, green scalloped underside, three-leaf sprout, internal bubbles and two surface bubbles, droopy eyes",
+        "bodyTarget": [
+          122,
+          109
+        ],
+        "animation": "Squash then taller/narrower stretch; same design and floor."
+      },
+      {
+        "file": "boss_warden_slime_move_2f.png",
+        "subject": "Sky-blue slime, chipped mossy stone collar with tilted ring, small flat stone cap and moss tuft; no crown",
+        "bodyTarget": [
+          115,
+          83
+        ],
+        "animation": "Squash then taller/narrower stretch; same design and floor."
+      },
+      {
+        "file": "boss_glutton_slime_move_2f.png",
+        "subject": "Peach-orange jelly, puffed cheeks and happy toothless open mouth, internal apple core/carrot/crumbs and little leaf sprout",
+        "bodyTarget": [
+          130,
+          115
+        ],
+        "animation": "Squash then taller/narrower stretch; same design and floor."
+      },
+      {
+        "file": "boss_bristle_wolf_move_2f.png",
+        "subject": "Silver-grey and cream fur; bristly fur ridge from head/back to tail, heavy shoulders and pale-blue eyes; no mushrooms/scar/torn ear",
+        "bodyTarget": [
+          120,
+          94
+        ],
+        "animation": "Reaching stretched run then gathered arched step with different legs."
+      },
+      {
+        "file": "boss_bandit_captain_move_2f.png",
+        "subject": "Lean masked captain, pushed-back hood/red-orange bandana, riveted leather, short red half-cape/sash, curved short sword, brass whistle",
+        "bodyTarget": [
+          94,
+          99
+        ],
+        "animation": "Confident/sneaking/heavy alternate stride; other planted foot and body/cape dip."
+      },
+      {
+        "file": "boss_bandit_ambusher_move_2f.png",
+        "subject": "Low wheat-coloured hood and grass/wheat camouflage cloak, green leaf-pattern mask, tall longbow/string and full quiver, sneaking alternate feet",
+        "bodyTarget": [
+          67,
+          91
+        ],
+        "animation": "Confident/sneaking/heavy alternate stride; other planted foot and body/cape dip."
+      },
+      {
+        "file": "boss_bandit_brute_move_2f.png",
+        "subject": "Huge brown hooded green-masked brute; padded quilted leather jerkin/bracers, iron-banded log mallet on shoulder, heavy alternate steps",
+        "bodyTarget": [
+          108,
+          114
+        ],
+        "animation": "Confident/sneaking/heavy alternate stride; other planted foot and body/cape dip."
+      }
+    ]
+  },
+  "assets": [
+    {
+      "id": "big_slime",
+      "target": [
+        122,
+        88
+      ],
+      "poses": [
+        [
+          122,
+          88
+        ],
+        [
+          115,
+          94
+        ]
+      ],
+      "base": "mon_slime_green_move_2f",
+      "ink": "#074a20",
+      "features": "Glossy lime-to-teal jelly; determined squared eyes; inner pebble, leaf and daisy; broad shine; no crown",
+      "file": "boss_big_slime_move_2f.png",
+      "size": [
+        320,
+        160
+      ],
+      "cell": 160,
+      "colors": [
+        "#074a20",
+        "#022d0b",
+        "#b8e72c",
+        "#afe427",
+        "#98de27",
+        "#7cce2f",
+        "#fdfbea",
+        "#fcfae5",
+        "#75c82e",
+        "#74bb41",
+        "#1d7f41",
+        "#9fe126",
+        "#e2ebb3",
+        "#02856a",
+        "#49af3d",
+        "#b3d150",
+        "#01635a",
+        "#a5e226",
+        "#a7e12c",
+        "#4e9c3d",
+        "#80c524",
+        "#039888"
+      ],
+      "paletteCountBeforeInk": 22,
+      "guideSha256": "2967e6d48bbff22f8167430960e398128cd409f43a0ad8a513c7ae940b3a75fb",
+      "sourceDimensions": [
+        1774,
+        887
+      ],
+      "frameInfo": [
+        {
+          "x": 19,
+          "y": 67,
+          "w": 122,
+          "h": 88,
+          "bottom": 154,
+          "rawBounds": {
+            "x": 58,
+            "y": 295,
+            "w": 761,
+            "h": 444
+          },
+          "droppedRawComponents": []
+        },
+        {
+          "x": 22,
+          "y": 61,
+          "w": 115,
+          "h": 94,
+          "bottom": 154,
+          "rawBounds": {
+            "x": 79,
+            "y": 227,
+            "w": 690,
+            "h": 512
+          },
+          "droppedRawComponents": []
+        }
+      ],
+      "changedPixels": 5292,
+      "nativeTouchups": "None beyond native contour/alpha cleanup.",
+      "sha256": "9e490876e3e637a7d26a0a4dbc13a37397dfc96630a4c4d92da2f6131c71569a",
+      "pipelineByteIdentical": true,
+      "baseSha256": "f30decdd42186b5cf87ca23233836e88d1af9e1b58e8cc1c7581c59d8629c58d",
+      "frames": [
+        {
+          "name": "move-0",
+          "baseline": 154,
+          "bounds": {
+            "x0": 19,
+            "x1": 140,
+            "y0": 67,
+            "y1": 154
+          }
+        },
+        {
+          "name": "move-1",
+          "baseline": 154,
+          "bounds": {
+            "x0": 22,
+            "x1": 136,
+            "y0": 61,
+            "y1": 154
+          }
+        }
+      ]
+    },
+    {
+      "id": "toxic_slime",
+      "target": [
+        122,
+        109
+      ],
+      "poses": [
+        [
+          122,
+          109
+        ],
+        [
+          115,
+          116
+        ]
+      ],
+      "base": "mon_slime_poison_move_2f",
+      "ink": "#2c183b",
+      "features": "Purple jelly, green scalloped underside, three-leaf sprout, internal bubbles and two surface bubbles, droopy eyes",
+      "file": "boss_toxic_slime_move_2f.png",
+      "size": [
+        320,
+        160
+      ],
+      "cell": 160,
+      "colors": [
+        "#2c183b",
+        "#131821",
+        "#91c327",
+        "#579c42",
+        "#98c35c",
+        "#116c3f",
+        "#096142",
+        "#0d2721",
+        "#270c38",
+        "#a44caf",
+        "#9343a2",
+        "#7d3a94",
+        "#3d234f",
+        "#b754bd",
+        "#b55cbb",
+        "#1b2437",
+        "#c468c7",
+        "#ecdae0",
+        "#77408e",
+        "#64a25a",
+        "#6f8a6a",
+        "#71578a",
+        "#5b6f74"
+      ],
+      "paletteCountBeforeInk": 22,
+      "guideSha256": "a77f63a4c3a5ecca77ee8d0774c765dcd9a5f6af21fe8a395d93ec9400b718f6",
+      "sourceDimensions": [
+        1774,
+        887
+      ],
+      "frameInfo": [
+        {
+          "x": 19,
+          "y": 46,
+          "w": 122,
+          "h": 109,
+          "bottom": 154,
+          "rawBounds": {
+            "x": 95,
+            "y": 145,
+            "w": 713,
+            "h": 659
+          },
+          "droppedRawComponents": []
+        },
+        {
+          "x": 22,
+          "y": 39,
+          "w": 115,
+          "h": 116,
+          "bottom": 154,
+          "rawBounds": {
+            "x": 105,
+            "y": 74,
+            "w": 664,
+            "h": 730
+          },
+          "droppedRawComponents": []
+        }
+      ],
+      "changedPixels": 5663,
+      "nativeTouchups": "None beyond native contour/alpha cleanup.",
+      "sha256": "9066bb49bd68b8fbc7ddda61129d868a5f26974e2a6165330805318b2779bb42",
+      "pipelineByteIdentical": true,
+      "baseSha256": "022c6cf0146e4ad9d7442ba780951e093091bd56602980df8cc0e1811c030aa2",
+      "frames": [
+        {
+          "name": "move-0",
+          "baseline": 154,
+          "bounds": {
+            "x0": 19,
+            "x1": 140,
+            "y0": 46,
+            "y1": 154
+          }
+        },
+        {
+          "name": "move-1",
+          "baseline": 154,
+          "bounds": {
+            "x0": 22,
+            "x1": 136,
+            "y0": 39,
+            "y1": 154
+          }
+        }
+      ]
+    },
+    {
+      "id": "warden_slime",
+      "target": [
+        115,
+        83
+      ],
+      "poses": [
+        [
+          115,
+          83
+        ],
+        [
+          109,
+          89
+        ]
+      ],
+      "base": "mon_slime_green_move_2f",
+      "ink": "#172d57",
+      "features": "Sky-blue slime, chipped mossy stone collar with tilted ring, small flat stone cap and moss tuft; no crown",
+      "file": "boss_warden_slime_move_2f.png",
+      "size": [
+        320,
+        160
+      ],
+      "cell": 160,
+      "colors": [
+        "#172d57",
+        "#3c4330",
+        "#969540",
+        "#09183c",
+        "#68645b",
+        "#afa2a3",
+        "#48484d",
+        "#cdc1bf",
+        "#505168",
+        "#807780",
+        "#756c77",
+        "#091a42",
+        "#e0eefd",
+        "#777361",
+        "#9bc9fc",
+        "#0e1f45",
+        "#88b8fb",
+        "#5983e7",
+        "#71a2fa",
+        "#416bca",
+        "#264fa4",
+        "#113477"
+      ],
+      "paletteCountBeforeInk": 22,
+      "guideSha256": "8d35b43dad4b5adc02387e8f149ba4e045d7ee257e171c753da0481f51fc893a",
+      "sourceDimensions": [
+        1774,
+        887
+      ],
+      "frameInfo": [
+        {
+          "x": 22,
+          "y": 72,
+          "w": 115,
+          "h": 83,
+          "bottom": 154,
+          "rawBounds": {
+            "x": 101,
+            "y": 224,
+            "w": 700,
+            "h": 543
+          },
+          "droppedRawComponents": []
+        },
+        {
+          "x": 25,
+          "y": 66,
+          "w": 109,
+          "h": 89,
+          "bottom": 154,
+          "rawBounds": {
+            "x": 83,
+            "y": 156,
+            "w": 687,
+            "h": 610
+          },
+          "droppedRawComponents": []
+        }
+      ],
+      "changedPixels": 4657,
+      "nativeTouchups": "None beyond native contour/alpha cleanup.",
+      "sha256": "6af258fdef133f6fdea4f8d89a7ff514f5bcc1edfeb368140574420d4163d77b",
+      "pipelineByteIdentical": true,
+      "baseSha256": "f30decdd42186b5cf87ca23233836e88d1af9e1b58e8cc1c7581c59d8629c58d",
+      "frames": [
+        {
+          "name": "move-0",
+          "baseline": 154,
+          "bounds": {
+            "x0": 22,
+            "x1": 136,
+            "y0": 72,
+            "y1": 154
+          }
+        },
+        {
+          "name": "move-1",
+          "baseline": 154,
+          "bounds": {
+            "x0": 25,
+            "x1": 133,
+            "y0": 66,
+            "y1": 154
+          }
+        }
+      ]
+    },
+    {
+      "id": "glutton_slime",
+      "target": [
+        130,
+        115
+      ],
+      "poses": [
+        [
+          130,
+          115
+        ],
+        [
+          123,
+          122
+        ]
+      ],
+      "base": "mon_slime_poison_move_2f",
+      "ink": "#71351f",
+      "features": "Peach-orange jelly, puffed cheeks and happy toothless open mouth, internal apple core/carrot/crumbs and little leaf sprout",
+      "file": "boss_glutton_slime_move_2f.png",
+      "size": [
+        320,
+        160
+      ],
+      "cell": 160,
+      "colors": [
+        "#71351f",
+        "#4a2d11",
+        "#9aaf2b",
+        "#58200f",
+        "#4f1c0e",
+        "#bb6004",
+        "#e97037",
+        "#fcae63",
+        "#fca35c",
+        "#f0984e",
+        "#ad552a",
+        "#ed8316",
+        "#cb6c03",
+        "#f8943a",
+        "#f3864d",
+        "#fdf9ef",
+        "#fba362",
+        "#fc9f3c",
+        "#fcad68",
+        "#fa9638",
+        "#b66438",
+        "#fce3c0",
+        "#fcbe7c",
+        "#c24c34"
+      ],
+      "paletteCountBeforeInk": 22,
+      "guideSha256": "5d81fa78e237f8382a515bb520309bceb1d1e5170ab8aa29869d5997ad9f1e83",
+      "sourceDimensions": [
+        1774,
+        887
+      ],
+      "frameInfo": [
+        {
+          "x": 15,
+          "y": 40,
+          "w": 130,
+          "h": 115,
+          "bottom": 154,
+          "rawBounds": {
+            "x": 48,
+            "y": 239,
+            "w": 802,
+            "h": 546
+          },
+          "droppedRawComponents": []
+        },
+        {
+          "x": 18,
+          "y": 33,
+          "w": 123,
+          "h": 122,
+          "bottom": 154,
+          "rawBounds": {
+            "x": 50,
+            "y": 139,
+            "w": 785,
+            "h": 647
+          },
+          "droppedRawComponents": []
+        }
+      ],
+      "changedPixels": 6514,
+      "nativeTouchups": "Apple-core red-orange peel, dark seeds and an attached green leaf distinguish it from a bone shape.",
+      "sha256": "7b4bc57243cfc1a25c731ef63a17cc93e657eb1c31854d885879aa3af52eafa5",
+      "pipelineByteIdentical": true,
+      "baseSha256": "022c6cf0146e4ad9d7442ba780951e093091bd56602980df8cc0e1811c030aa2",
+      "frames": [
+        {
+          "name": "move-0",
+          "baseline": 154,
+          "bounds": {
+            "x0": 15,
+            "x1": 144,
+            "y0": 40,
+            "y1": 154
+          }
+        },
+        {
+          "name": "move-1",
+          "baseline": 154,
+          "bounds": {
+            "x0": 18,
+            "x1": 140,
+            "y0": 33,
+            "y1": 154
+          }
+        }
+      ]
+    },
+    {
+      "id": "bristle_wolf",
+      "target": [
+        120,
+        94
+      ],
+      "poses": [
+        [
+          120,
+          94
+        ],
+        [
+          116,
+          98
+        ]
+      ],
+      "base": "mon_wolf_move_2f",
+      "ink": "#2c3b4a",
+      "features": "Silver-grey and cream fur; bristly fur ridge from head/back to tail, heavy shoulders and pale-blue eyes; no mushrooms/scar/torn ear",
+      "file": "boss_bristle_wolf_move_2f.png",
+      "size": [
+        320,
+        160
+      ],
+      "cell": 160,
+      "colors": [
+        "#2c3b4a",
+        "#2a344a",
+        "#d6d4df",
+        "#c2c2d1",
+        "#e2dee3",
+        "#252d42",
+        "#aaacc0",
+        "#4a526c",
+        "#b5b6c7",
+        "#b1b3c5",
+        "#9694a9",
+        "#8c91aa",
+        "#575f7b",
+        "#384159",
+        "#878ca6",
+        "#6b718c",
+        "#606783",
+        "#81859f",
+        "#e9d8ca",
+        "#787e99",
+        "#717895",
+        "#aca7b1",
+        "#91d9ef",
+        "#cbc0bf"
+      ],
+      "paletteCountBeforeInk": 22,
+      "guideSha256": "98ccd3a5857e6789d3392bb4579568057325f564310885ee8f31a295e3eb44c3",
+      "sourceDimensions": [
+        1774,
+        887
+      ],
+      "frameInfo": [
+        {
+          "x": 20,
+          "y": 61,
+          "w": 120,
+          "h": 94,
+          "bottom": 154,
+          "rawBounds": {
+            "x": 31,
+            "y": 194,
+            "w": 850,
+            "h": 563
+          },
+          "droppedRawComponents": []
+        },
+        {
+          "x": 22,
+          "y": 57,
+          "w": 116,
+          "h": 98,
+          "bottom": 154,
+          "rawBounds": {
+            "x": 71,
+            "y": 165,
+            "w": 760,
+            "h": 592
+          },
+          "droppedRawComponents": []
+        }
+      ],
+      "changedPixels": 7256,
+      "nativeTouchups": "Three pale-blue iris pixels per frame preserve the required eye colour.",
+      "sha256": "b47a7cf9c56c09bd171e01d8649ef5c26b4566794f1a3be852809b61210da577",
+      "pipelineByteIdentical": true,
+      "baseSha256": "43a720240ba451cfd8b6948a21a855a6061aada3f9c54d0faa74e7e46b85f4d4",
+      "frames": [
+        {
+          "name": "move-0",
+          "baseline": 154,
+          "bounds": {
+            "x0": 20,
+            "x1": 139,
+            "y0": 61,
+            "y1": 154
+          }
+        },
+        {
+          "name": "move-1",
+          "baseline": 154,
+          "bounds": {
+            "x0": 22,
+            "x1": 137,
+            "y0": 57,
+            "y1": 154
+          }
+        }
+      ]
+    },
+    {
+      "id": "bandit_captain",
+      "target": [
+        94,
+        99
+      ],
+      "poses": [
+        [
+          94,
+          99
+        ],
+        [
+          91,
+          97
+        ]
+      ],
+      "base": "mon_bandit_move_2f",
+      "ink": "#321e22",
+      "features": "Lean masked captain, pushed-back hood/red-orange bandana, riveted leather, short red half-cape/sash, curved short sword, brass whistle",
+      "file": "boss_bandit_captain_move_2f.png",
+      "size": [
+        320,
+        160
+      ],
+      "cell": 160,
+      "colors": [
+        "#321e22",
+        "#281416",
+        "#903b35",
+        "#5f342e",
+        "#5a2a27",
+        "#2a1618",
+        "#231114",
+        "#4c312c",
+        "#3f2121",
+        "#311819",
+        "#73372f",
+        "#ea6f5b",
+        "#d65648",
+        "#b93d3b",
+        "#c38362",
+        "#d2654e",
+        "#eeb17e",
+        "#efedeb",
+        "#9f5940",
+        "#e2b894",
+        "#68543d",
+        "#8b8384",
+        "#d59343"
+      ],
+      "paletteCountBeforeInk": 22,
+      "guideSha256": "d6828465975d262adc0dd35e8280abe377859a5d5e3d1e90d0ecb030ac52e512",
+      "sourceDimensions": [
+        1774,
+        887
+      ],
+      "frameInfo": [
+        {
+          "x": 33,
+          "y": 56,
+          "w": 94,
+          "h": 99,
+          "bottom": 154,
+          "rawBounds": {
+            "x": 143,
+            "y": 96,
+            "w": 622,
+            "h": 733
+          },
+          "droppedRawComponents": []
+        },
+        {
+          "x": 34,
+          "y": 58,
+          "w": 91,
+          "h": 97,
+          "bottom": 154,
+          "rawBounds": {
+            "x": 130,
+            "y": 132,
+            "w": 636,
+            "h": 703
+          },
+          "droppedRawComponents": []
+        }
+      ],
+      "changedPixels": 4704,
+      "nativeTouchups": "None beyond native contour/alpha cleanup.",
+      "sha256": "a3fd4513d89910a89e6ee1e5f2b12fd79f11f6ff5dc8a7d3c9a5ce54dc78de76",
+      "pipelineByteIdentical": true,
+      "baseSha256": "25ffadc13346e5998e0fbf5ba02150df048ed88950ef3957dee9ad7c61e4bdcb",
+      "frames": [
+        {
+          "name": "move-0",
+          "baseline": 154,
+          "bounds": {
+            "x0": 33,
+            "x1": 126,
+            "y0": 56,
+            "y1": 154
+          }
+        },
+        {
+          "name": "move-1",
+          "baseline": 154,
+          "bounds": {
+            "x0": 34,
+            "x1": 124,
+            "y0": 58,
+            "y1": 154
+          }
+        }
+      ]
+    },
+    {
+      "id": "bandit_ambusher",
+      "target": [
+        67,
+        91
+      ],
+      "poses": [
+        [
+          67,
+          91
+        ],
+        [
+          65,
+          89
+        ]
+      ],
+      "base": "mon_bandit_archer_move_2f",
+      "ink": "#321e22",
+      "features": "Low wheat-coloured hood and grass/wheat camouflage cloak, green leaf-pattern mask, tall longbow/string and full quiver, sneaking alternate feet",
+      "file": "boss_bandit_ambusher_move_2f.png",
+      "size": [
+        320,
+        160
+      ],
+      "cell": 160,
+      "colors": [
+        "#321e22",
+        "#9a7633",
+        "#7e4825",
+        "#f5d18b",
+        "#fac86e",
+        "#4b3e18",
+        "#d49b47",
+        "#edb660",
+        "#41241a",
+        "#f9c66c",
+        "#f7c368",
+        "#2b1711",
+        "#bd803e",
+        "#d89c58",
+        "#594129",
+        "#532f23",
+        "#885436",
+        "#e8c4a2",
+        "#1e100d",
+        "#f4ddbd",
+        "#c9a587",
+        "#a67d5d",
+        "#e4b36f"
+      ],
+      "paletteCountBeforeInk": 22,
+      "guideSha256": "c913ab6efd2f3d64f977f86dc60d151c90a238d6bce0af271c66cf382a77caf3",
+      "sourceDimensions": [
+        1774,
+        887
+      ],
+      "frameInfo": [
+        {
+          "x": 46,
+          "y": 64,
+          "w": 67,
+          "h": 91,
+          "bottom": 154,
+          "rawBounds": {
+            "x": 163,
+            "y": 113,
+            "w": 585,
+            "h": 699
+          },
+          "droppedRawComponents": []
+        },
+        {
+          "x": 47,
+          "y": 66,
+          "w": 65,
+          "h": 89,
+          "bottom": 154,
+          "rawBounds": {
+            "x": 119,
+            "y": 91,
+            "w": 632,
+            "h": 724
+          },
+          "droppedRawComponents": [
+            2,
+            1,
+            1
+          ]
+        }
+      ],
+      "changedPixels": 3528,
+      "nativeTouchups": "None beyond native contour/alpha cleanup.",
+      "sha256": "dae01c77fb85afada88c6b5ef790522800129815765378a72c473d2c0389473e",
+      "pipelineByteIdentical": true,
+      "baseSha256": "5f1c54089f7955472dda843c2a9eabd47a329a1cb46cf39ec0018dc74a0c5871",
+      "frames": [
+        {
+          "name": "move-0",
+          "baseline": 154,
+          "bounds": {
+            "x0": 46,
+            "x1": 112,
+            "y0": 64,
+            "y1": 154
+          }
+        },
+        {
+          "name": "move-1",
+          "baseline": 154,
+          "bounds": {
+            "x0": 47,
+            "x1": 111,
+            "y0": 66,
+            "y1": 154
+          }
+        }
+      ]
+    },
+    {
+      "id": "bandit_brute",
+      "target": [
+        108,
+        114
+      ],
+      "poses": [
+        [
+          108,
+          114
+        ],
+        [
+          106,
+          110
+        ]
+      ],
+      "base": "mon_bandit_move_2f",
+      "ink": "#321e22",
+      "features": "Huge brown hooded green-masked brute; padded quilted leather jerkin/bracers, iron-banded log mallet on shoulder, heavy alternate steps",
+      "file": "boss_bandit_brute_move_2f.png",
+      "size": [
+        320,
+        160
+      ],
+      "cell": 160,
+      "colors": [
+        "#321e22",
+        "#27100f",
+        "#220e0d",
+        "#5b352b",
+        "#926d62",
+        "#b66845",
+        "#a75b3a",
+        "#2d1211",
+        "#cb7c4d",
+        "#eac6a6",
+        "#bf6f46",
+        "#db935f",
+        "#76452e",
+        "#3b2019",
+        "#954e36",
+        "#6c3628",
+        "#884633",
+        "#522822",
+        "#e5b792",
+        "#4d241c",
+        "#ba8161",
+        "#9f6247",
+        "#edb386"
+      ],
+      "paletteCountBeforeInk": 22,
+      "guideSha256": "a98574c4a7f882beffe79aabd3974eed2b3e9311333f8a5e0d960cbe27bb6816",
+      "sourceDimensions": [
+        1774,
+        887
+      ],
+      "frameInfo": [
+        {
+          "x": 26,
+          "y": 41,
+          "w": 108,
+          "h": 114,
+          "bottom": 154,
+          "rawBounds": {
+            "x": 65,
+            "y": 35,
+            "w": 766,
+            "h": 818
+          },
+          "droppedRawComponents": []
+        },
+        {
+          "x": 27,
+          "y": 45,
+          "w": 106,
+          "h": 110,
+          "bottom": 154,
+          "rawBounds": {
+            "x": 62,
+            "y": 65,
+            "w": 772,
+            "h": 789
+          },
+          "droppedRawComponents": []
+        }
+      ],
+      "changedPixels": 7462,
+      "nativeTouchups": "None beyond native contour/alpha cleanup.",
+      "sha256": "bc26bd4be0484aadaa60a69c578d4f73c3c743bb6809bfbae55dc1f2257258ff",
+      "pipelineByteIdentical": true,
+      "baseSha256": "25ffadc13346e5998e0fbf5ba02150df048ed88950ef3957dee9ad7c61e4bdcb",
+      "frames": [
+        {
+          "name": "move-0",
+          "baseline": 154,
+          "bounds": {
+            "x0": 26,
+            "x1": 133,
+            "y0": 41,
+            "y1": 154
+          }
+        },
+        {
+          "name": "move-1",
+          "baseline": 154,
+          "bounds": {
+            "x0": 27,
+            "x1": 132,
+            "y0": 45,
+            "y1": 154
+          }
+        }
+      ]
+    }
+  ]
+}

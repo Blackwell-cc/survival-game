@@ -20,6 +20,7 @@ Codex แตก `codex/night-art` จาก `auto/v0.2.0` และ merge `origi
 | `coord/codex-status.md` | Codex | บรรทัด เริ่ม / เสร็จ / ติด ของแต่ละงาน |
 | `coord/claude-status.md` | Claude | Claude ทำอะไรอยู่ ภาพไหนใส่ในเกมแล้ว ภาพไหนต้องแก้ |
 | `coord/CODEX-START.md` | Claude | ข้อความที่เจ้าของวางใน Codex เพื่อเริ่มงานกลางคืน |
+| `coord/CODEX-LEAD.md` | Claude | **ตั้งแต่ 2026-12-05 16:00:** Codex หัวหน้างานแชตเดียว รับงานทั้งหมดแล้วแจกผู้ช่วย W1–W3 |
 
 ## รูปแบบบรรทัดสถานะของ Codex
 ```

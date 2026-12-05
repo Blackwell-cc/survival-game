@@ -133,7 +133,7 @@ export function itemCell(item: GearItem, tip: Tooltip | null, opts: CellOpts = {
     gearIcon(def, opts.size ?? 48),
     item.plus > 0 ? h('span', { class: 'gp-plus' }, `+${item.plus}`) : null,
     opts.worn ? h('span', { class: 'gp-worn' }, iconEl(ICON.check, 12)) : null,
-    def.twoHanded ? h('span', { class: 'gp-twohand' }, '2H') : null,
+    def.twoHanded ? h('span', { class: 'gp-twohand' }, t('gear.twoHandShort')) : null,
     opts.mark === 'better' ? h('span', { class: 'gp-better', title: t('gear.better') }, '▲') : null,
   );
   tip?.attach(cell, item);
@@ -198,7 +198,7 @@ export function setBlock(id: SetId, worn: readonly GearItem[]): HTMLElement {
       'ul',
       { class: 'gp-set-pieces' },
       set.pieces.map((piece) =>
-        h('li', { class: progress?.have.has(piece) ? 'on' : '' }, t(gearNameKey(piece)), GEAR[piece].twoHanded ? h('small', { title: t('set.twoHand') }, ' 2H') : null),
+        h('li', { class: progress?.have.has(piece) ? 'on' : '' }, t(gearNameKey(piece)), GEAR[piece].twoHanded ? h('small', { title: t('set.twoHand') }, ` ${t('gear.twoHandShort')}`) : null),
       ),
     ),
     set.bonuses.map((b) => h('div', { class: `gp-set-bonus${count >= b.pieces ? ' on' : ''}` }, h('b', {}, t('set.bonus', { n: b.pieces })), ' ', statsText(b.stats))),
