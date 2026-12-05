@@ -784,7 +784,8 @@ export class World {
         continue;
       }
 
-      // Escort and defend stages: monsters near the wagon or farm go for it instead of the hero (src/sim/objectives.ts).
+      // Escort and defend stages: raiders (about 60% of the monsters on an escort stage, all of them on a defend stage)
+      // go for the wagon or farm instead of the hero, stop beside it and hit it (src/sim/objectives.ts).
       const aim = this.objective?.aimFor(e) ?? null;
       const dx = (aim ? aim.x : p.x) - e.x;
       const dy = (aim ? aim.y : p.y) - e.y;
@@ -796,9 +797,9 @@ export class World {
       }
       // Bats, wolves, raiders: their own heading and speed (src/sim/behaviour.ts); everyone else walks straight at the hero.
       const steer = e.def.ai ? steerEnemy(this, e, dx, dy, dist) : null;
-      // Standing on the wagon or farm: stop and chew.
+      // Beside the wagon or farm: stand still and hit it (the blows are timed in objectives.ts).
       const holding = aim !== null && dist < aim.radius + e.radius * 0.5;
-      const speed = e.speed * (1 - e.slow) * (steer ? steer.speedMul : 1) * (holding ? 0.1 : 1);
+      const speed = e.speed * (1 - e.slow) * (steer ? steer.speedMul : 1) * (holding ? 0 : 1);
       let mx = (steer ? steer.dirX : dx / dist) * speed * DT + e.vx * DT;
       let my = (steer ? steer.dirY : dy / dist) * speed * DT + e.vy * DT;
       e.vx *= 0.82;
@@ -1117,7 +1118,11 @@ export class World {
     if (this.boss && e === this.boss.enemy) this.bossDown();
   }
 
-  /** The objective's verdict: a lost wagon, farm or raid ends the run; a delivered wagon brings out the stage boss (or wins a stage without one). */
+  /**
+   * The objective's verdict: a lost wagon, farm or raid ends the run. A delivered wagon brings out the stage boss; a farm that
+   * outlasted the clock is safe from then on while the boss (which comes out on the same clock) is fought; only a stage without a
+   * boss is won on the spot.
+   */
   private updateObjective(): void {
     const objective = this.objective;
     if (!objective || this.winTimer >= 0) return;
@@ -1126,11 +1131,8 @@ export class World {
       this.failedByObjective = true;
       this.phase = 'lost';
     } else if (objective.result === 'won') {
-      if (this.stage.bossOnObjective && !this.stage.noBoss) {
-        if (!this.bossSpawned) this.spawnBoss();
-      } else {
-        this.stageCleared();
-      }
+      if (this.stage.noBoss) this.stageCleared();
+      else if (this.stage.bossOnObjective && !this.bossSpawned) this.spawnBoss();
     }
   }
 

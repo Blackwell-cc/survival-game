@@ -142,22 +142,22 @@ export interface StageTuning {
 export const ZONE_TUNING: Record<string, StageTuning> = {
   'meadow-1': { scale: 2, bossHpMul: 2.94 },
   'meadow-2': { scale: 2, bossHpMul: 0.52 },
-  'meadow-3': { scale: 0.89, bossHpMul: 2.69 },
-  'meadow-4': { scale: 0.57, bossHpMul: 1.29 },
+  'meadow-3': { scale: 0.41, toughness: 0.05, bossHpMul: 0.74, objectiveHp: 2.5 },
+  'meadow-4': { scale: 1.13, bossHpMul: 0.46 },
   'meadow-5': { scale: 0.65, bossHpMul: 1.2 },
   'meadow-6': { scale: 0.51, toughness: 0.2, bossHpMul: 3.15 },
   'meadow-7': { scale: 0.44, toughness: 0.05, bossHpMul: 0.15 },
-  'meadow-8': { scale: 0.18, toughness: 0.05, bossHpMul: 1.65, objectiveHp: 2.5 },
+  'meadow-8': { scale: 0.04, toughness: 0.05, bossHpMul: 0.62, objectiveHp: 3 },
   'meadow-9': { scale: 0.25, toughness: 0.05, bossHpMul: 0.57 },
   'meadow-10': { scale: 0.24, toughness: 0.05, bossHpMul: 3.42 },
   'mushroom-1': { scale: 0.45, bossHpMul: 0.88 },
   'mushroom-2': { scale: 0.61, bossHpMul: 0.48 },
-  'mushroom-3': { scale: 0.5, toughness: 0.7, bossHpMul: 0.79 },
-  'mushroom-4': { scale: 0.6, bossHpMul: 0.36 },
+  'mushroom-3': { scale: 0.4, toughness: 0.49, bossHpMul: 0.23 },
+  'mushroom-4': { scale: 1.04, bossHpMul: 1.13 },
   'mushroom-5': { scale: 0.52, toughness: 0.2, bossHpMul: 3.42 },
   'mushroom-6': { scale: 0.45, toughness: 0.05, bossHpMul: 2.95 },
   'mushroom-7': { scale: 0.49, toughness: 0.2, bossHpMul: 0.78 },
-  'mushroom-8': { scale: 0.5, toughness: 0.05, bossHpMul: 3.33 },
+  'mushroom-8': { scale: 0.04, toughness: 0.05, bossHpMul: 0.3, objectiveHp: 3 },
   'mushroom-9': { scale: 0.45, toughness: 0.05, bossHpMul: 1.46 },
   'mushroom-10': { scale: 0.36, toughness: 0.05, bossHpMul: 0.5 },
 };
@@ -484,7 +484,7 @@ const MEADOW_SPECS: readonly StageSpec[] = [
   },
   // 8 North Wagon Road: escort again, with bandits and wolves in the way, and the Ambusher at the end.
   {
-    theme: 'escort', icon: 'escort', node: [170, 86], duration: 540, stageBoss: 'banditAmbusher',
+    theme: 'escort', icon: 'escort', node: [170, 86], duration: 420, stageBoss: 'banditAmbusher',
     mix: [[0, { bandit: 2, slimeGreen: 1, banditArcher: 1 }], [0.4, { bandit: 2, wolf: 2, banditArcher: 1 }]],
     elites: [[0.42, 'bandit']],
     reds: [
@@ -494,7 +494,7 @@ const MEADOW_SPECS: readonly StageSpec[] = [
     ],
     rate: 0.5,
     hpMulBy: { wolf: 0.6 }, dmgMulBy: { wolf: 0.75 },
-    objective: { kind: 'escort', path: ROAD_NORTH, hp: 1500, seconds: 540 },
+    objective: { kind: 'escort', path: ROAD_NORTH, hp: 1500, seconds: 420 },
   },
   // 9 Bandit Camp: plain survival against bandits and their archers (src/sim/archer.ts); the Brute guards the camp.
   {
@@ -622,7 +622,7 @@ const MUSHROOM_SPECS: readonly StageSpec[] = [
   },
   // 8 Dark Cart Track: escort with wolves, led by the Pack Master.
   {
-    theme: 'escort', icon: 'escort', node: [170, 80], duration: 660, stageBoss: 'packmaster',
+    theme: 'escort', icon: 'escort', node: [170, 80], duration: 480, stageBoss: 'packmaster',
     mix: [[0, { wolf: 2, bat: 2 }], [0.4, { wolf: 3, bat: 2, mushroom: 1 }]],
     elites: [[0.42, 'wolf']],
     reds: [
@@ -631,7 +631,7 @@ const MUSHROOM_SPECS: readonly StageSpec[] = [
       { at: 0.8, len: 28, mul: 2.1, ring: ['wolf', 10], elites: ['wolf', 2] },
     ],
     rate: 0.5,
-    objective: { kind: 'escort', path: FOREST_ROAD_B, hp: 3900, seconds: 660 },
+    objective: { kind: 'escort', path: FOREST_ROAD_B, hp: 3900, seconds: 480 },
   },
   // 9 Giant Mushroom Glade: the Giant Mushroom.
   {

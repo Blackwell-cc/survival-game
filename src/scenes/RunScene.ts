@@ -186,6 +186,11 @@ export class RunScene extends Phaser.Scene {
     this.speed = 1;
     this.shownPhase = 'playing';
     this.clock = 0;
+    // Phaser reuses this scene object on retry and next stage, and these timers are clock times from the
+    // last run: left as they were, the hero stayed frozen in the attack pose for the length of that run.
+    this.attackUntil = 0;
+    this.attackReadyAt = 0;
+    this.attackStart = false;
 
     makeRunTextures(this);
     makeZoneArt(this);
@@ -266,7 +271,7 @@ export class RunScene extends Phaser.Scene {
       this.objectiveFx = new ObjectiveFx(this, this.world.objective, (object) => this.inWorld(object), (object) => {
         this.cameras.main.ignore(object);
         return object;
-      });
+      }, this.world.stage.map.look.ground === 'forestFloor' ? 'mushroom' : 'meadow');
     }
     this.tips = new RunTips(this, (object) => this.inHud(object), () => kitScale(Math.min(this.scale.width, this.scale.height)), settings.tips);
     const mapLook = stage.map.look;
@@ -524,9 +529,24 @@ export class RunScene extends Phaser.Scene {
     return t('banner.startMap', { stage: name, boss: t(monsterNameKey(stage.boss)) });
   }
 
-  /** A stage objective's news: a bandit grabbed a crate, a crate was stolen or saved, the wagon got through. */
-  private objectiveEvent(what: 'grab' | 'stolen' | 'saved' | 'failed' | 'done'): void {
+  /** What the wagon or farm is called in banners and on the HUD (the forest's farm is a mushroom ring). */
+  private targetName(): string {
+    if (this.world.objective?.def.kind === 'escort') return t('hud.wagon');
+    return t(this.world.stage.map.look.ground === 'forestFloor' ? 'hud.ring' : 'hud.farm');
+  }
+
+  /** A stage objective's news: a bandit grabbed a crate, a crate was stolen or saved, the wagon got through, the wagon or farm is hurt. */
+  private objectiveEvent(what: 'grab' | 'stolen' | 'saved' | 'failed' | 'done' | 'half' | 'low'): void {
     switch (what) {
+      case 'half':
+        this.hud.showBanner(t('banner.obj.half', { name: this.targetName() }), COLOR.danger, true);
+        sfx.play('alarm');
+        break;
+      case 'low':
+        this.hud.showBanner(t('banner.obj.low', { name: this.targetName() }), COLOR.danger);
+        this.cameras.main.flash(260, 255, 70, 70);
+        sfx.play('alarm');
+        break;
       case 'grab':
         this.hud.showBanner(t('banner.obj.grab'), COLOR.danger, true);
         sfx.play('alarm');
@@ -540,7 +560,7 @@ export class RunScene extends Phaser.Scene {
         sfx.play('heal');
         break;
       case 'done':
-        this.hud.showBanner(t('banner.obj.wagonDone'));
+        this.hud.showBanner(this.world.objective?.def.kind === 'defend' ? t('banner.obj.defendDone', { name: this.targetName() }) : t('banner.obj.wagonDone'));
         sfx.play('chest');
         break;
       case 'failed':

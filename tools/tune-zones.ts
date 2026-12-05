@@ -29,8 +29,9 @@ const D_MAX = 3;
 const T_MIN = 0.05;
 const B_MIN = 0.1;
 const B_MAX = 12;
-/** A wagon or farm may be made this many times sturdier than the spec's first guess. */
+/** A wagon or farm may be made this many times sturdier than the spec's first guess (and never more than 3 times a plain one in all). */
 const H_MAX = 2.5;
+const H_TOTAL_MAX = 3;
 
 /**
  * How long the fight with a stage's boss should take a hero who wins, in seconds (the bot fights while the Red Zone's leftovers are
@@ -66,6 +67,7 @@ for (const zone of ZONES) {
     const baseDmg = def.monsterDmgMul ?? 1;
     const baseEvery = def.objective?.kind === 'raid' ? def.objective.every : undefined;
     const baseObjHp = def.objective && def.objective.kind !== 'raid' ? def.objective.hp : undefined;
+    const hMax = Math.max(1, Math.min(H_MAX, H_TOTAL_MAX / (ZONE_TUNING[stage.id]?.objectiveHp ?? 1)));
     const target = targetFor(stage);
     const winShare = bossWinShare(stage.index);
     const reachGoal = Math.min(0.99, target / winShare);
@@ -124,7 +126,7 @@ for (const zone of ZONES) {
     if (easy >= reachGoal - 0.01) {
       d = search(1, D_MAX, (v) => reach(v, 1, 1, 1), reachGoal, 8).v;
     } else {
-      const steps = [{ t: 1, h: 1 }, ...[1, 0.7, 0.5, 0.35, 0.2, 0.05].map((tt) => ({ t: tt, h: baseObjHp !== undefined ? H_MAX : 1 }))];
+      const steps = [{ t: 1, h: 1 }, ...[1, 0.7, 0.5, 0.35, 0.2, 0.05].map((tt) => ({ t: tt, h: baseObjHp !== undefined ? hMax : 1 }))];
       const step = steps.find((st) => reach(0.5, st.t, st.h, 1) >= reachGoal - 0.04);
       if (step) {
         t = step.t;
@@ -134,7 +136,7 @@ for (const zone of ZONES) {
         if (h > 1 && reach(d, t, 1, 1) >= reachGoal - 0.04) h = 1;
       } else {
         t = T_MIN;
-        h = baseObjHp !== undefined ? H_MAX : 1;
+        h = baseObjHp !== undefined ? hMax : 1;
         d = search(D_MIN, 0.5, (v) => reach(v, t, h, 1), reachGoal, 7).v;
       }
     }

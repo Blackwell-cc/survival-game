@@ -12,7 +12,8 @@
     "X6/X7/X9 เป็นชุดที่เลือกแล้ว การสร้าง/เลือกและการนำเข้าเกมเป็นคนละสถานะ ให้ดูหลักฐาน usage รายไฟล์ปัจจุบัน",
     "ทะเบียนเริ่มจาก X3/X6/X7/X8/X9 และเพิ่มชุด N* ที่สร้าง/เลือกในงานกลางคืน 2026-12-05; ไม่เปลี่ยนการเลือกอาร์ตชุดก่อนหน้าหรือ Archer ใน PR7",
     "หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้",
-    "งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้"
+    "งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้",
+    "ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex"
   ],
   "groups": [
     {
@@ -49,7 +50,107 @@
         "evidence": "ตรวจ public/assets 32×32, src/render/assets.ts, src/scenes/BootScene.ts, src/render/hud.ts, src/render/skillbar.ts และ src/scenes/RunScene.ts ใน commit 78e7c1a2e6a171c72399be6c0ea5bc601d5c6baf",
         "integrationRevision": "78e7c1a2e6a171c72399be6c0ea5bc601d5c6baf"
       },
-      "usageOverrides": {},
+      "usageOverrides": {
+        "icon_passive_vitality.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/passives.ts:13, src/render/assets.ts:165, src/scenes/BootScene.ts:28, src/render/assets.ts:139, src/render/hud.ts:684, src/render/hud.ts:665",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Proven dynamic loader plus active upgrade reel/card consumer; code evidence only."
+        },
+        "icon_passive_swift.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/passives.ts:14, src/render/assets.ts:165, src/scenes/BootScene.ts:28, src/render/assets.ts:139, src/render/hud.ts:684, src/render/hud.ts:665",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Proven dynamic loader plus active upgrade reel/card consumer; code evidence only."
+        },
+        "icon_passive_power.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/passives.ts:15, src/render/assets.ts:165, src/scenes/BootScene.ts:28, src/render/assets.ts:139, src/render/hud.ts:684, src/render/hud.ts:665",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Proven dynamic loader plus active upgrade reel/card consumer; code evidence only."
+        },
+        "icon_passive_haste.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/passives.ts:16, src/render/assets.ts:165, src/scenes/BootScene.ts:28, src/render/assets.ts:139, src/render/hud.ts:684, src/render/hud.ts:665",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Proven dynamic loader plus active upgrade reel/card consumer; code evidence only."
+        },
+        "icon_passive_reach.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/passives.ts:17, src/render/assets.ts:165, src/scenes/BootScene.ts:28, src/render/assets.ts:139, src/render/hud.ts:684, src/render/hud.ts:665",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Proven dynamic loader plus active upgrade reel/card consumer; code evidence only."
+        },
+        "icon_passive_magnet.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/passives.ts:18, src/render/assets.ts:165, src/scenes/BootScene.ts:28, src/render/assets.ts:139, src/render/hud.ts:684, src/render/hud.ts:665, src/render/assets.ts:159, src/scenes/RunScene.ts:965",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Proven dynamic loader plus active upgrade reel/card consumer; code evidence only."
+        },
+        "icon_passive_regen.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/passives.ts:19, src/render/assets.ts:165, src/scenes/BootScene.ts:28, src/render/assets.ts:139, src/render/hud.ts:684, src/render/hud.ts:665",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Proven dynamic loader plus active upgrade reel/card consumer; code evidence only."
+        },
+        "icon_item_potion.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/assets.ts:136, src/render/assets.ts:165, src/scenes/BootScene.ts:28, src/render/assets.ts:151, src/scenes/RunScene.ts:965, src/data/items.ts:60, src/sim/world.ts:1291, src/render/skillbar.ts:283",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Proven dynamic pickup path and reachable chest/crate item data; potion additionally has a HUD slot. Code evidence only."
+        },
+        "icon_item_bomb.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/assets.ts:136, src/render/assets.ts:165, src/scenes/BootScene.ts:28, src/render/assets.ts:155, src/scenes/RunScene.ts:965, src/data/items.ts:63, src/sim/world.ts:1291",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Proven dynamic pickup path and reachable chest/crate item data; potion additionally has a HUD slot. Code evidence only."
+        },
+        "icon_item_big_gem.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/assets.ts:136, src/render/assets.ts:165, src/scenes/BootScene.ts:28, src/render/assets.ts:153, src/scenes/RunScene.ts:965, src/data/items.ts:62, src/sim/world.ts:1291",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Proven dynamic pickup path and reachable chest/crate item data; potion additionally has a HUD slot. Code evidence only."
+        },
+        "icon_item_bread.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/assets.ts:136, src/render/assets.ts:165, src/scenes/BootScene.ts:28, src/render/assets.ts:157, src/scenes/RunScene.ts:965, src/data/items.ts:98, src/sim/world.ts:1270",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Proven dynamic pickup path and reachable chest/crate item data; potion additionally has a HUD slot. Code evidence only."
+        }
+      },
       "initialDeliveryCommit": "15bdfc49e79055584046257a1ba2a45c33e8769e"
     },
     {
@@ -72,7 +173,45 @@
         "mon_slime_poison_move_2f.png",
         "boss_slime_king_move_2f.png",
         "boss_slime_king_jump_2f.png"
-      ]
+      ],
+      "usageOverrides": {
+        "mon_slime_green_move_2f.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/assets.ts:107, src/scenes/BootScene.ts:24, src/render/looks.ts:47, src/scenes/RunScene.ts:858, src/scenes/RunScene.ts:870, src/scenes/RunScene.ts:914",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "direct",
+          "notes": "Sheet filename and active monster-drawing chain are proven; not manually playtested."
+        },
+        "mon_slime_poison_move_2f.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/assets.ts:108, src/scenes/BootScene.ts:24, src/render/looks.ts:48, src/scenes/RunScene.ts:858, src/scenes/RunScene.ts:870, src/scenes/RunScene.ts:914",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "direct",
+          "notes": "Sheet filename and active monster-drawing chain are proven; not manually playtested."
+        },
+        "boss_slime_king_move_2f.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/assets.ts:109, src/scenes/BootScene.ts:24, src/render/looks.ts:49, src/scenes/RunScene.ts:858, src/scenes/RunScene.ts:870, src/scenes/RunScene.ts:914",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "direct",
+          "notes": "Sheet filename and active monster-drawing chain are proven; not manually playtested."
+        },
+        "boss_slime_king_jump_2f.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/assets.ts:110, src/scenes/BootScene.ts:24, src/render/looks.ts:49, src/scenes/RunScene.ts:858, src/scenes/RunScene.ts:900, src/scenes/RunScene.ts:914",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "direct",
+          "notes": "Jump frame 0/1 is selected during boss windup/jump (RunScene); conditional animation use, not manually playtested."
+        }
+      }
     },
     {
       "id": "X7",
@@ -115,11 +254,66 @@
       "usageOverrides": {
         "ui_logo.png": {
           "status": "ready-to-integrate",
-          "description": "รอบแก้เฉพาะโลโก้/Cleric ตรงกริดแล้ว ส่งต้นฉบับกับทะเบียนขึ้น main ตามคำสั่งเจ้าของ ยังไม่ได้เปลี่ยนโค้ดหรือไฟล์ runtime"
+          "description": "No filename or key reference found anywhere in src or index.html. Runtime PNG presence is not integration. The current selected redo is not runtime-integrated: this runtime PNG is absent, so no native-grid/hash comparison is applicable.",
+          "evidence": "src/ui/menu.ts:111, src/ui/menu.css:119, src/ui/loginScreen.ts:74",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "not-found",
+          "notes": "No filename or key reference found anywhere in src or index.html. Runtime PNG presence is not integration. The current selected redo is not runtime-integrated: this runtime PNG is absent, so no native-grid/hash comparison is applicable."
         },
         "ui_class_cleric.png": {
           "status": "ready-to-integrate",
-          "description": "รอบแก้เฉพาะโลโก้/Cleric ตรงกริดแล้ว ส่งต้นฉบับกับทะเบียนขึ้น main ตามคำสั่งเจ้าของ ยังไม่ได้เปลี่ยนโค้ดหรือไฟล์ runtime"
+          "description": "No selected class-emblem PNG reference in src or index.html; this class is also unavailable (classId null). Do not count the future asset as integrated. The current selected redo is not runtime-integrated: this runtime PNG is absent, so no native-grid/hash comparison is applicable.",
+          "evidence": "src/ui/createScreen.ts:64, src/ui/createScreen.ts:65, src/ui/lobbyScreen.ts:195, src/data/classInfo.ts:31",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "not-found",
+          "notes": "No selected class-emblem PNG reference in src or index.html; this class is also unavailable (classId null). Do not count the future asset as integrated. The current selected redo is not runtime-integrated: this runtime PNG is absent, so no native-grid/hash comparison is applicable."
+        },
+        "ui_emblem_sun.png": {
+          "status": "ready-to-integrate",
+          "description": "No filename or key reference in src or index.html; no favicon link uses this PNG. Source drawing of a similar sun does not integrate the asset.",
+          "evidence": "src/ui/icons.ts:25, src/render/hubArt.ts:391",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "not-found",
+          "notes": "No filename or key reference in src or index.html; no favicon link uses this PNG. Source drawing of a similar sun does not integrate the asset."
+        },
+        "ui_class_warrior.png": {
+          "status": "ready-to-integrate",
+          "description": "No selected class-emblem PNG reference in src or index.html; active class UI uses SVG strength symbols.",
+          "evidence": "src/ui/createScreen.ts:64, src/ui/createScreen.ts:65, src/ui/lobbyScreen.ts:195",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "not-found",
+          "notes": "No selected class-emblem PNG reference in src or index.html; active class UI uses SVG strength symbols."
+        },
+        "ui_class_mage.png": {
+          "status": "ready-to-integrate",
+          "description": "No selected class-emblem PNG reference in src or index.html; active class UI uses SVG strength symbols.",
+          "evidence": "src/ui/createScreen.ts:64, src/ui/createScreen.ts:65, src/ui/lobbyScreen.ts:195",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "not-found",
+          "notes": "No selected class-emblem PNG reference in src or index.html; active class UI uses SVG strength symbols."
+        },
+        "ui_class_archer.png": {
+          "status": "ready-to-integrate",
+          "description": "No selected class-emblem PNG reference in src or index.html; this class is also unavailable (classId null). Do not count the future asset as integrated.",
+          "evidence": "src/ui/createScreen.ts:64, src/ui/createScreen.ts:65, src/ui/lobbyScreen.ts:195, src/data/classInfo.ts:29",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "not-found",
+          "notes": "No selected class-emblem PNG reference in src or index.html; this class is also unavailable (classId null). Do not count the future asset as integrated."
+        },
+        "ui_class_assassin.png": {
+          "status": "ready-to-integrate",
+          "description": "No selected class-emblem PNG reference in src or index.html; this class is also unavailable (classId null). Do not count the future asset as integrated.",
+          "evidence": "src/ui/createScreen.ts:64, src/ui/createScreen.ts:65, src/ui/lobbyScreen.ts:195, src/data/classInfo.ts:30",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "not-found",
+          "notes": "No selected class-emblem PNG reference in src or index.html; this class is also unavailable (classId null). Do not count the future asset as integrated."
         }
       }
     },
@@ -162,7 +356,225 @@
         "icon_mat_enhance_stone.png",
         "icon_coin.png",
         "icon_coin_pile.png"
-      ]
+      ],
+      "usageOverrides": {
+        "icon_gear_sword_iron.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:128, src/data/drops.ts:49, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
+        },
+        "icon_gear_greatsword_iron.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:129, src/data/drops.ts:50, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
+        },
+        "icon_gear_wand_oak.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:130, src/data/drops.ts:51, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
+        },
+        "icon_gear_staff_oak.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:131, src/data/drops.ts:52, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
+        },
+        "icon_gear_shield_wood.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:132, src/data/drops.ts:53, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
+        },
+        "icon_gear_spellbook.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:133, src/data/drops.ts:54, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
+        },
+        "icon_gear_helm_iron.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:134, src/data/drops.ts:55, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
+        },
+        "icon_gear_hat_cloth.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:135, src/data/drops.ts:56, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
+        },
+        "icon_gear_headband_leather.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:136, src/data/drops.ts:57, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
+        },
+        "icon_gear_armor_iron.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:137, src/data/drops.ts:58, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
+        },
+        "icon_gear_robe_cloth.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:138, src/data/drops.ts:59, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
+        },
+        "icon_gear_tunic_leather.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:139, src/data/drops.ts:60, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
+        },
+        "icon_gear_greaves_iron.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:140, src/data/drops.ts:61, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
+        },
+        "icon_gear_pants_cloth.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:141, src/data/drops.ts:62, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
+        },
+        "icon_gear_boots_iron.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:142, src/data/drops.ts:63, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
+        },
+        "icon_gear_boots_leather.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:143, src/data/drops.ts:64, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
+        },
+        "icon_gear_ring_ruby.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:144, src/data/drops.ts:65, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
+        },
+        "icon_gear_ring_sapphire.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:145, src/data/drops.ts:66, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
+        },
+        "icon_mat_jelly_green.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:198, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Mapped, preloaded and actually rendered in inventory material rows; some other screens show it conditionally by inventory/cost/drop. Code evidence only."
+        },
+        "icon_mat_jelly_purple.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:199, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Mapped, preloaded and actually rendered in inventory material rows; some other screens show it conditionally by inventory/cost/drop. Code evidence only."
+        },
+        "icon_mat_crown_shard.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:200, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Mapped, preloaded and actually rendered in inventory material rows; some other screens show it conditionally by inventory/cost/drop. Code evidence only."
+        },
+        "icon_mat_enhance_stone.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:201, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Mapped, preloaded and actually rendered in inventory material rows; some other screens show it conditionally by inventory/cost/drop. Code evidence only."
+        },
+        "icon_coin.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:221, src/data/gear.ts:226, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:101, src/ui/gearPanels.ts:92",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Active wallet/coinLabel display, also used by the hub coin counter; no manual playtest."
+        },
+        "icon_coin_pile.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:222, src/data/gear.ts:226, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:101, src/ui/gearPanels.ts:92",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Active conditional display for amounts >= COIN_PILE_FROM (100); code path proven, no manual playtest."
+        }
+      }
     },
     {
       "id": "X9",
@@ -195,7 +607,153 @@
         "ui_slot_skill_max.png",
         "ui_bar_frame.png",
         "ui_icon_frame.png"
-      ]
+      ],
+      "usageOverrides": {
+        "ui_panel_dark.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/uikit.ts:9, src/render/uikit.ts:32, src/scenes/BootScene.ts:29, src/render/uikit.ts:52, src/render/hud.ts:1041",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "direct",
+          "notes": "Registered, loaded and consumed by a concrete visible HUD/skillbar renderer; code evidence only."
+        },
+        "ui_card_skill.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/uikit.ts:11, src/render/uikit.ts:32, src/scenes/BootScene.ts:29, src/render/uikit.ts:52, src/render/hud.ts:1216, src/render/hud.ts:649, src/render/hud.ts:552",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Proven data-to-card-key mapping and visible card renderer; not manually playtested."
+        },
+        "ui_card_passive.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/uikit.ts:12, src/render/uikit.ts:32, src/scenes/BootScene.ts:29, src/render/uikit.ts:52, src/render/hud.ts:1225, src/render/hud.ts:649, src/render/hud.ts:552",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Proven data-to-card-key mapping and visible card renderer; not manually playtested."
+        },
+        "ui_card_heal.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/uikit.ts:13, src/render/uikit.ts:32, src/scenes/BootScene.ts:29, src/render/uikit.ts:52, src/render/hud.ts:1234, src/render/hud.ts:649, src/render/hud.ts:552",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Proven data-to-card-key mapping and visible card renderer; not manually playtested."
+        },
+        "ui_card_maxform.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/uikit.ts:14, src/render/uikit.ts:32, src/scenes/BootScene.ts:29, src/render/uikit.ts:52, src/render/hud.ts:1216, src/render/hud.ts:649, src/render/hud.ts:552",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Active conditional frame for skill choices at maximum level; not manually playtested."
+        },
+        "ui_reel_window.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/uikit.ts:15, src/render/uikit.ts:32, src/scenes/BootScene.ts:29, src/render/uikit.ts:52, src/render/hud.ts:574",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "direct",
+          "notes": "Registered, loaded and consumed by a concrete visible HUD/skillbar renderer; code evidence only."
+        },
+        "ui_button_primary.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/uikit.ts:16, src/render/uikit.ts:32, src/scenes/BootScene.ts:29, src/render/uikit.ts:52, src/render/hud.ts:1142, src/render/hud.ts:856",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "direct",
+          "notes": "Registered, loaded and consumed by a concrete visible HUD/skillbar renderer; code evidence only."
+        },
+        "ui_button_primary_pressed.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/uikit.ts:17, src/render/uikit.ts:32, src/scenes/BootScene.ts:29, src/render/uikit.ts:52, src/render/hud.ts:1143, src/render/hud.ts:1154, src/render/hud.ts:856",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "direct",
+          "notes": "Active input-state texture; hidden only until pointer-down. Code evidence, no manual playtest."
+        },
+        "ui_panel_parchment.png": {
+          "status": "ready-to-integrate",
+          "description": "LOADED ONLY: source search finds no active consumer outside the UI_KIT definition. Generic preloading proves availability, not actual UI integration. Keep unconfirmed/ready until a drawing consumer exists.",
+          "evidence": "src/render/uikit.ts:10, src/render/uikit.ts:32, src/scenes/BootScene.ts:29, src/render/uikit.ts:52",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "preloaded-only",
+          "notes": "LOADED ONLY: source search finds no active consumer outside the UI_KIT definition. Generic preloading proves availability, not actual UI integration. Keep unconfirmed/ready until a drawing consumer exists."
+        },
+        "ui_button_secondary.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/uikit.ts:18, src/render/uikit.ts:32, src/scenes/BootScene.ts:29, src/render/uikit.ts:52, src/render/hud.ts:1142, src/render/hud.ts:859",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "direct",
+          "notes": "Registered, loaded and consumed by a concrete visible HUD/skillbar renderer; code evidence only."
+        },
+        "ui_button_secondary_pressed.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/uikit.ts:19, src/render/uikit.ts:32, src/scenes/BootScene.ts:29, src/render/uikit.ts:52, src/render/hud.ts:1143, src/render/hud.ts:1154, src/render/hud.ts:859",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "direct",
+          "notes": "Active input-state texture; hidden only until pointer-down. Code evidence, no manual playtest."
+        },
+        "ui_ribbon.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/uikit.ts:20, src/render/uikit.ts:32, src/scenes/BootScene.ts:29, src/render/uikit.ts:52, src/render/hud.ts:1057",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "direct",
+          "notes": "Registered, loaded and consumed by a concrete visible HUD/skillbar renderer; code evidence only."
+        },
+        "ui_slot_skill.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/uikit.ts:22, src/render/uikit.ts:32, src/scenes/BootScene.ts:29, src/render/uikit.ts:52, src/render/skillbar.ts:286",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "direct",
+          "notes": "Registered, loaded and consumed by a concrete visible HUD/skillbar renderer; code evidence only."
+        },
+        "ui_slot_skill_max.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/uikit.ts:23, src/render/uikit.ts:32, src/scenes/BootScene.ts:29, src/render/uikit.ts:52, src/render/skillbar.ts:314, src/render/skillbar.ts:190",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "direct",
+          "notes": "Active conditional max-level slot frame; code evidence, no manual playtest."
+        },
+        "ui_bar_frame.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/uikit.ts:24, src/render/uikit.ts:32, src/scenes/BootScene.ts:29, src/render/uikit.ts:52, src/render/hud.ts:179",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "direct",
+          "notes": "Registered, loaded and consumed by a concrete visible HUD/skillbar renderer; code evidence only."
+        },
+        "ui_icon_frame.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/uikit.ts:25, src/render/uikit.ts:32, src/scenes/BootScene.ts:29, src/render/uikit.ts:52, src/render/hud.ts:266",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "direct",
+          "notes": "Registered, loaded and consumed by a concrete visible HUD/skillbar renderer; code evidence only."
+        }
+      }
     },
     {
       "id": "N5",
@@ -231,59 +789,129 @@
       "usageOverrides": {
         "tile_grass_a.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/render/groundTiles.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/groundTiles.ts:10, src/scenes/BootScene.ts:2, src/render/groundTiles.ts:54, src/render/groundTiles.ts:110, src/render/groundTiles.ts:114, src/render/textures.ts:93",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         },
         "tile_grass_b.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/render/groundTiles.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/groundTiles.ts:11, src/scenes/BootScene.ts:2, src/render/groundTiles.ts:54, src/render/groundTiles.ts:110, src/render/groundTiles.ts:114, src/render/textures.ts:93",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         },
         "tile_grass_c.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/render/groundTiles.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/groundTiles.ts:12, src/scenes/BootScene.ts:2, src/render/groundTiles.ts:54, src/render/groundTiles.ts:110, src/render/groundTiles.ts:114, src/render/textures.ts:93",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         },
         "tile_forest_a.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/render/groundTiles.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/groundTiles.ts:14, src/scenes/BootScene.ts:2, src/render/groundTiles.ts:72, src/render/groundTiles.ts:110, src/render/groundTiles.ts:114, src/scenes/RunScene.ts:994",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         },
         "tile_forest_b.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/render/groundTiles.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/groundTiles.ts:15, src/scenes/BootScene.ts:2, src/render/groundTiles.ts:72, src/render/groundTiles.ts:110, src/render/groundTiles.ts:114, src/scenes/RunScene.ts:994",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         },
         "tile_dirt_a.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/render/groundTiles.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/groundTiles.ts:16, src/scenes/BootScene.ts:2, src/render/hubGround.ts:115, src/render/hubGround.ts:180",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         },
         "tile_dirt_b.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/render/groundTiles.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/groundTiles.ts:17, src/scenes/BootScene.ts:2, src/render/hubGround.ts:115, src/render/hubGround.ts:180",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         },
         "tile_cobble_a.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/render/groundTiles.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/groundTiles.ts:18, src/scenes/BootScene.ts:2, src/render/hubGround.ts:116, src/render/hubGround.ts:176",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         },
         "tile_cobble_b.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/render/groundTiles.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/groundTiles.ts:19, src/scenes/BootScene.ts:2, src/render/hubGround.ts:116, src/render/hubGround.ts:176",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         },
         "tile_grass_dark.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/render/groundTiles.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/groundTiles.ts:13, src/scenes/BootScene.ts:2, src/render/groundTiles.ts:64, src/render/groundTiles.ts:110, src/render/groundTiles.ts:114, src/scenes/RunScene.ts:994",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         },
         "tile_decal_grass_tuft.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/render/groundTiles.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/groundTiles.ts:20, src/scenes/BootScene.ts:2, src/render/groundTiles.ts:57, src/render/groundTiles.ts:110, src/render/groundTiles.ts:114, src/scenes/RunScene.ts:994",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         },
         "tile_decal_pebbles.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/render/groundTiles.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/groundTiles.ts:21, src/scenes/BootScene.ts:2, src/render/groundTiles.ts:58, src/render/groundTiles.ts:110, src/render/groundTiles.ts:114, src/scenes/RunScene.ts:994",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         },
         "tile_decal_leaves.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/render/groundTiles.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/groundTiles.ts:22, src/scenes/BootScene.ts:2, src/render/groundTiles.ts:59, src/render/groundTiles.ts:110, src/render/groundTiles.ts:114, src/scenes/RunScene.ts:994",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         },
         "tile_decal_dirt_edge.png": {
-          "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/render/groundTiles.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "status": "ready-to-integrate",
+          "description": "มี runtime PNG และ preload แต่ไม่มี recipe/renderer ใช้ tile_decal_dirt_edge; ขอบทางปัจจุบันวาดด้วยโค้ด ยังไม่ยืนยันว่าภาพนี้แสดงในเกม",
+          "evidence": "src/render/groundTiles.ts:23, src/scenes/BootScene.ts:2",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "preloaded-only",
+          "notes": "มี runtime PNG และ preload แต่ไม่มี recipe/renderer ใช้ tile_decal_dirt_edge; ขอบทางปัจจุบันวาดด้วยโค้ด ยังไม่ยืนยันว่าภาพนี้แสดงในเกม"
         }
       }
     },
@@ -308,7 +936,12 @@
       "usageOverrides": {
         "ui_title_bg.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/scenes/TitleScene.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/TitleScene.ts:59, src/scenes/TitleScene.ts:105, src/scenes/TitleScene.ts:208",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "direct",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         }
       }
     },
@@ -329,7 +962,18 @@
       "initialDeliveryCommit": "3848f61d6e7d8e7b8d433483d2af388b3140eef9",
       "files": [
         "ui_worldmap.png"
-      ]
+      ],
+      "usageOverrides": {
+        "ui_worldmap.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/ui/worldMap.ts:68, src/ui/hubUi.ts:270, src/ui/hubUi.ts:271",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "direct",
+          "notes": "Static code/data audit only; no browser/network/playtest was performed."
+        }
+      }
     },
     {
       "id": "N1a",
@@ -365,31 +1009,129 @@
       "usageOverrides": {
         "prop_hub_house_red.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/scenes/HubScene.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:53, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/data/hub.ts:141",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         },
         "prop_hub_house_blue.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/scenes/HubScene.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:54, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/data/hub.ts:143",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         },
         "prop_hub_inn.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/scenes/HubScene.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:55, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/data/hub.ts:142",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         },
         "prop_hub_potion_shop.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/scenes/HubScene.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:56, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/data/hub.ts:151",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         },
         "prop_hub_smithy.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/scenes/HubScene.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:57, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/data/hub.ts:174",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         },
         "prop_hub_guild_hall.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/scenes/HubScene.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:58, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/data/hub.ts:168",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         },
         "prop_hub_gate.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/scenes/HubScene.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:59, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/data/hub.ts:137",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "prop_hub_wardrobe_tent.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:60, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/data/hub.ts:181",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "prop_hub_stall_red.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:61, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/data/hub.ts:185",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "prop_hub_stall_blue.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:62, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/data/hub.ts:186",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "prop_hub_stall_green.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:63, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/data/hub.ts:187",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "prop_hub_quest_board.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:64, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/data/hub.ts:158",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "prop_hub_market_board.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:65, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/data/hub.ts:188",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "prop_hub_fountain.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:66, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/data/hub.ts:157",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         }
       }
     },
@@ -415,7 +1157,54 @@
         "boss_mushroom_queen_move_2f.png",
         "boss_mushroom_queen_cast_2f.png"
       ],
-      "animation": "docs/art-previews/n3-mushroom-forest-monsters.gif"
+      "animation": "docs/art-previews/n3-mushroom-forest-monsters.gif",
+      "usageOverrides": {
+        "mon_mushroom_move_2f.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/forestAssets.ts:23, src/scenes/BootScene.ts:34, vite.config.ts:7, vite.config.ts:18, src/render/looks.ts:51, src/data/stages.ts:136, src/sim/world.ts:686, src/sim/world.ts:647, src/scenes/RunScene.ts:808, src/scenes/RunScene.ts:858, src/scenes/RunScene.ts:914, src/scenes/RunScene.ts:915",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Mushroom population is in the active Mushroom Forest stage mix. Source integration only; no browser/playtest claim. Native runtime PNG byte-identical to selected canonical: true."
+        },
+        "mon_bat_move_2f.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/forestAssets.ts:24, src/scenes/BootScene.ts:34, vite.config.ts:7, vite.config.ts:18, src/render/looks.ts:52, src/data/stages.ts:137, src/sim/world.ts:686, src/sim/world.ts:647, src/scenes/RunScene.ts:808, src/scenes/RunScene.ts:858, src/scenes/RunScene.ts:914, src/scenes/RunScene.ts:915",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Bat population joins the active stage mix; rendering also applies hover. Source integration only; no browser/playtest claim. Native runtime PNG byte-identical to selected canonical: true."
+        },
+        "mon_wolf_move_2f.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/forestAssets.ts:25, src/scenes/BootScene.ts:34, vite.config.ts:7, vite.config.ts:18, src/render/looks.ts:53, src/data/stages.ts:139, src/sim/world.ts:686, src/sim/world.ts:647, src/scenes/RunScene.ts:808, src/scenes/RunScene.ts:858, src/scenes/RunScene.ts:914, src/scenes/RunScene.ts:915",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Wolf population is in the active stage mix and also meadow stage 6 onward. Source integration only; no browser/playtest claim. Native runtime PNG byte-identical to selected canonical: true."
+        },
+        "boss_mushroom_queen_move_2f.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/forestAssets.ts:26, src/scenes/BootScene.ts:34, vite.config.ts:7, vite.config.ts:18, src/render/looks.ts:54, src/data/stages.ts:125, src/sim/world.ts:639, src/sim/world.ts:734, src/scenes/RunScene.ts:808, src/scenes/RunScene.ts:858, src/scenes/RunScene.ts:914, src/scenes/RunScene.ts:915",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Queen normal movement sheet is selected when not casting. Source integration only; no browser/playtest claim. Native runtime PNG byte-identical to selected canonical: true."
+        },
+        "boss_mushroom_queen_cast_2f.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/forestAssets.ts:27, src/scenes/BootScene.ts:34, vite.config.ts:7, vite.config.ts:18, src/render/looks.ts:54, src/data/stages.ts:125, src/sim/world.ts:639, src/sim/world.ts:734, src/scenes/RunScene.ts:869, src/scenes/RunScene.ts:870, src/scenes/RunScene.ts:808, src/scenes/RunScene.ts:858, src/scenes/RunScene.ts:914, src/scenes/RunScene.ts:915",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Queen cast sheet replaces the move sheet during the boss cast state. Source integration only; no browser/playtest claim. Native runtime PNG byte-identical to selected canonical: true."
+        }
+      }
     },
     {
       "id": "N4",
@@ -448,7 +1237,144 @@
         "prop_mf_glow_pond.png",
         "prop_mf_ruined_hut.png",
         "prop_mf_lantern_shroom.png"
-      ]
+      ],
+      "usageOverrides": {
+        "prop_mf_tree_dark.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/forestAssets.ts:43, src/scenes/BootScene.ts:37, vite.config.ts:18, src/data/maps.ts:303, src/data/stages.ts:162, src/sim/world.ts:162, src/sim/mapgen.ts:50, src/render/forestAssets.ts:62, src/render/assets.ts:75, src/scenes/RunScene.ts:807, src/scenes/RunScene.ts:1058, src/scenes/RunScene.ts:1059",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Active scatter path, not an unconsumed prop definition. Scattered placements depend on seed/clearance and all decor is camera-culled; this is code integration, not a guarantee of visibility in every run. Fallback only fills missing textures (forestArt.ts:1082)."
+        },
+        "prop_mf_tree_dark_b.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/forestAssets.ts:44, src/scenes/BootScene.ts:37, vite.config.ts:18, src/data/maps.ts:304, src/data/stages.ts:162, src/sim/world.ts:162, src/sim/mapgen.ts:50, src/render/forestAssets.ts:62, src/render/assets.ts:75, src/scenes/RunScene.ts:807, src/scenes/RunScene.ts:1058, src/scenes/RunScene.ts:1059",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Active scatter path, not an unconsumed prop definition. Scattered placements depend on seed/clearance and all decor is camera-culled; this is code integration, not a guarantee of visibility in every run. Fallback only fills missing textures (forestArt.ts:1082)."
+        },
+        "prop_mf_mushroom_giant_red.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/forestAssets.ts:45, src/scenes/BootScene.ts:37, vite.config.ts:18, src/data/maps.ts:305, src/data/stages.ts:162, src/sim/world.ts:162, src/sim/mapgen.ts:50, src/render/forestAssets.ts:62, src/render/assets.ts:75, src/scenes/RunScene.ts:807, src/scenes/RunScene.ts:1058, src/scenes/RunScene.ts:1059",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Active scatter path, not an unconsumed prop definition. Scattered placements depend on seed/clearance and all decor is camera-culled; this is code integration, not a guarantee of visibility in every run. Fallback only fills missing textures (forestArt.ts:1082)."
+        },
+        "prop_mf_mushroom_giant_blue.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/forestAssets.ts:46, src/scenes/BootScene.ts:37, vite.config.ts:18, src/data/maps.ts:306, src/data/stages.ts:162, src/sim/world.ts:162, src/sim/mapgen.ts:50, src/render/forestAssets.ts:62, src/render/assets.ts:75, src/scenes/RunScene.ts:807, src/scenes/RunScene.ts:1058, src/scenes/RunScene.ts:1059",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Active scatter path, not an unconsumed prop definition. Scattered placements depend on seed/clearance and all decor is camera-culled; this is code integration, not a guarantee of visibility in every run. Fallback only fills missing textures (forestArt.ts:1082)."
+        },
+        "prop_mf_mushroom_cluster.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/forestAssets.ts:47, src/scenes/BootScene.ts:37, vite.config.ts:18, src/data/maps.ts:311, src/data/stages.ts:162, src/sim/world.ts:162, src/sim/mapgen.ts:50, src/render/forestAssets.ts:62, src/render/assets.ts:75, src/scenes/RunScene.ts:807, src/scenes/RunScene.ts:1058, src/scenes/RunScene.ts:1059",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Active scatter path, not an unconsumed prop definition. Scattered placements depend on seed/clearance and all decor is camera-culled; this is code integration, not a guarantee of visibility in every run. Fallback only fills missing textures (forestArt.ts:1082)."
+        },
+        "prop_mf_log.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/forestAssets.ts:48, src/scenes/BootScene.ts:37, vite.config.ts:18, src/data/maps.ts:307, src/data/stages.ts:162, src/sim/world.ts:162, src/sim/mapgen.ts:50, src/render/forestAssets.ts:62, src/render/assets.ts:75, src/scenes/RunScene.ts:807, src/scenes/RunScene.ts:1058, src/scenes/RunScene.ts:1059",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Active scatter path, not an unconsumed prop definition. Scattered placements depend on seed/clearance and all decor is camera-culled; this is code integration, not a guarantee of visibility in every run. Fallback only fills missing textures (forestArt.ts:1082)."
+        },
+        "prop_mf_stump.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/forestAssets.ts:49, src/scenes/BootScene.ts:37, vite.config.ts:18, src/data/maps.ts:308, src/data/stages.ts:162, src/sim/world.ts:162, src/sim/mapgen.ts:50, src/render/forestAssets.ts:62, src/render/assets.ts:75, src/scenes/RunScene.ts:807, src/scenes/RunScene.ts:1058, src/scenes/RunScene.ts:1059",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Active scatter path, not an unconsumed prop definition. Scattered placements depend on seed/clearance and all decor is camera-culled; this is code integration, not a guarantee of visibility in every run. Fallback only fills missing textures (forestArt.ts:1082)."
+        },
+        "prop_mf_rock_mossy.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/forestAssets.ts:50, src/scenes/BootScene.ts:37, vite.config.ts:18, src/data/maps.ts:309, src/data/stages.ts:162, src/sim/world.ts:162, src/sim/mapgen.ts:50, src/render/forestAssets.ts:62, src/render/assets.ts:75, src/scenes/RunScene.ts:807, src/scenes/RunScene.ts:1058, src/scenes/RunScene.ts:1059",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Active scatter path, not an unconsumed prop definition. Scattered placements depend on seed/clearance and all decor is camera-culled; this is code integration, not a guarantee of visibility in every run. Fallback only fills missing textures (forestArt.ts:1082)."
+        },
+        "prop_mf_fern.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/forestAssets.ts:51, src/scenes/BootScene.ts:37, vite.config.ts:18, src/data/maps.ts:313, src/data/stages.ts:162, src/sim/world.ts:162, src/sim/mapgen.ts:50, src/render/forestAssets.ts:62, src/render/assets.ts:75, src/scenes/RunScene.ts:807, src/scenes/RunScene.ts:1058, src/scenes/RunScene.ts:1059",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Active scatter path, not an unconsumed prop definition. Scattered placements depend on seed/clearance and all decor is camera-culled; this is code integration, not a guarantee of visibility in every run. Fallback only fills missing textures (forestArt.ts:1082)."
+        },
+        "prop_mf_glow_flowers.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/forestAssets.ts:52, src/scenes/BootScene.ts:37, vite.config.ts:18, src/data/maps.ts:312, src/data/stages.ts:162, src/sim/world.ts:162, src/sim/mapgen.ts:50, src/render/forestAssets.ts:62, src/render/assets.ts:75, src/scenes/RunScene.ts:807, src/scenes/RunScene.ts:1058, src/scenes/RunScene.ts:1059",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Active scatter path, not an unconsumed prop definition. Scattered placements depend on seed/clearance and all decor is camera-culled; this is code integration, not a guarantee of visibility in every run. Fallback only fills missing textures (forestArt.ts:1082)."
+        },
+        "prop_mf_hollow_tree.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/forestAssets.ts:53, src/scenes/BootScene.ts:37, vite.config.ts:18, src/data/maps.ts:255, src/data/stages.ts:162, src/sim/world.ts:162, src/sim/mapgen.ts:33, src/render/forestAssets.ts:62, src/render/assets.ts:75, src/scenes/RunScene.ts:807, src/scenes/RunScene.ts:1058, src/scenes/RunScene.ts:1059",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Active landmark path, not an unconsumed prop definition. Scattered placements depend on seed/clearance and all decor is camera-culled; this is code integration, not a guarantee of visibility in every run. Fallback only fills missing textures (forestArt.ts:1082)."
+        },
+        "prop_mf_fairy_ring.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/forestAssets.ts:54, src/scenes/BootScene.ts:37, vite.config.ts:18, src/data/maps.ts:242, src/data/stages.ts:162, src/sim/world.ts:162, src/sim/mapgen.ts:33, src/render/forestAssets.ts:62, src/render/assets.ts:75, src/scenes/RunScene.ts:807, src/scenes/RunScene.ts:1058, src/scenes/RunScene.ts:1059",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Active landmark path, not an unconsumed prop definition. Scattered placements depend on seed/clearance and all decor is camera-culled; this is code integration, not a guarantee of visibility in every run. Fallback only fills missing textures (forestArt.ts:1082)."
+        },
+        "prop_mf_glow_pond.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/forestAssets.ts:55, src/scenes/BootScene.ts:37, vite.config.ts:18, src/data/maps.ts:267, src/data/stages.ts:162, src/sim/world.ts:162, src/sim/mapgen.ts:33, src/render/forestAssets.ts:62, src/render/assets.ts:75, src/scenes/RunScene.ts:807, src/scenes/RunScene.ts:1058, src/scenes/RunScene.ts:1059",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Active landmark path, not an unconsumed prop definition. Scattered placements depend on seed/clearance and all decor is camera-culled; this is code integration, not a guarantee of visibility in every run. Fallback only fills missing textures (forestArt.ts:1082)."
+        },
+        "prop_mf_ruined_hut.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/forestAssets.ts:56, src/scenes/BootScene.ts:37, vite.config.ts:18, src/data/maps.ts:292, src/data/stages.ts:162, src/sim/world.ts:162, src/sim/mapgen.ts:33, src/render/forestAssets.ts:62, src/render/assets.ts:75, src/scenes/RunScene.ts:807, src/scenes/RunScene.ts:1058, src/scenes/RunScene.ts:1059",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Active landmark path, not an unconsumed prop definition. Scattered placements depend on seed/clearance and all decor is camera-culled; this is code integration, not a guarantee of visibility in every run. Fallback only fills missing textures (forestArt.ts:1082)."
+        },
+        "prop_mf_lantern_shroom.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/forestAssets.ts:57, src/scenes/BootScene.ts:37, vite.config.ts:18, src/data/maps.ts:310, src/data/stages.ts:162, src/sim/world.ts:162, src/sim/mapgen.ts:50, src/render/forestAssets.ts:62, src/render/assets.ts:75, src/scenes/RunScene.ts:807, src/scenes/RunScene.ts:1058, src/scenes/RunScene.ts:1059",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Active scatter path, not an unconsumed prop definition. Scattered placements depend on seed/clearance and all decor is camera-culled; this is code integration, not a guarantee of visibility in every run. Fallback only fills missing textures (forestArt.ts:1082)."
+        }
+      }
     },
     {
       "id": "N1c",
@@ -478,23 +1404,75 @@
       "usageOverrides": {
         "npc_guard_idle_2f.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/scenes/HubScene.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:83, src/data/hub.ts:322, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:242, src/scenes/HubScene.ts:403, src/scenes/HubScene.ts:411",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         },
         "npc_apothecary_idle_2f.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/scenes/HubScene.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:84, src/data/hub.ts:323, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:242, src/scenes/HubScene.ts:403, src/scenes/HubScene.ts:411",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         },
         "npc_trainer_idle_2f.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/scenes/HubScene.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:85, src/data/hub.ts:325, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:242, src/scenes/HubScene.ts:403, src/scenes/HubScene.ts:411",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         },
         "npc_blacksmith_idle_2f.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/scenes/HubScene.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:86, src/data/hub.ts:326, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:242, src/scenes/HubScene.ts:403, src/scenes/HubScene.ts:411",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         },
         "npc_stylist_idle_2f.png": {
           "status": "integrated-code-referenced",
-          "description": "Claude รายงานใน coord/claude-status.md และตรวจพบ runtime PNG กับการอ้างอิงใน src/scenes/HubScene.ts จาก auto/v0.2.0 d51a5a4; Codex ยังไม่อ้างว่าทดลองเล่นเอง"
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:87, src/data/hub.ts:327, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:242, src/scenes/HubScene.ts:403, src/scenes/HubScene.ts:411",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "npc_merchant_idle_2f.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:88, src/data/hub.ts:329, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:242, src/scenes/HubScene.ts:403, src/scenes/HubScene.ts:411",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "npc_elder_idle_2f.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:89, src/data/hub.ts:331, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:242, src/scenes/HubScene.ts:403, src/scenes/HubScene.ts:411",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "npc_innkeeper_idle_2f.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:90, src/data/hub.ts:332, src/scenes/HubScene.ts:240, src/scenes/HubScene.ts:242, src/scenes/HubScene.ts:403, src/scenes/HubScene.ts:411",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         }
       }
     },
@@ -533,7 +1511,180 @@
         "icon_slot_ring.png",
         "prop_chest_reward_closed.png",
         "prop_chest_reward_open.png"
-      ]
+      ],
+      "usageOverrides": {
+        "ui_item_slot_common.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/rarityLook.ts:27, src/main.ts:10, src/render/optionalArt.ts:42, src/ui/gearUi.ts:59, src/ui/gear.css:282, src/scenes/BootScene.ts:43, src/render/itemSlot.ts:45",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "ui_item_slot_good.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/rarityLook.ts:28, src/main.ts:10, src/render/optionalArt.ts:42, src/ui/gearUi.ts:59, src/ui/gear.css:285, src/scenes/BootScene.ts:43, src/render/itemSlot.ts:45",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "ui_item_slot_rare.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/rarityLook.ts:29, src/main.ts:10, src/render/optionalArt.ts:42, src/ui/gearUi.ts:59, src/ui/gear.css:288, src/scenes/BootScene.ts:43, src/render/itemSlot.ts:45",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "ui_item_slot_epic.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/rarityLook.ts:30, src/main.ts:10, src/render/optionalArt.ts:42, src/ui/gearUi.ts:59, src/ui/gear.css:291, src/scenes/BootScene.ts:43, src/render/itemSlot.ts:45",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "ui_item_slot_legendary.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/rarityLook.ts:31, src/main.ts:10, src/render/optionalArt.ts:42, src/ui/gearUi.ts:59, src/ui/gear.css:294, src/scenes/BootScene.ts:43, src/render/itemSlot.ts:45",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "ui_window.png": {
+          "status": "ready-to-integrate",
+          "description": "Converted runtime PNG exists, but exact-name search and inspected filename-producing/loader paths show no consumer in src/. Existing inventory UI continues to use CSS/SVG for this part; do not mark integrated merely because N9 slot/shadow/chest subsets are integrated.",
+          "evidence": "src/ui/gear.css:28, src/ui/gear.css:30",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "not-found",
+          "notes": "Converted runtime PNG exists, but exact-name search and inspected filename-producing/loader paths show no consumer in src/. Existing inventory UI continues to use CSS/SVG for this part; do not mark integrated merely because N9 slot/shadow/chest subsets are integrated."
+        },
+        "ui_tooltip.png": {
+          "status": "ready-to-integrate",
+          "description": "Converted runtime PNG exists, but exact-name search and inspected filename-producing/loader paths show no consumer in src/. Existing inventory UI continues to use CSS/SVG for this part; do not mark integrated merely because N9 slot/shadow/chest subsets are integrated.",
+          "evidence": "src/ui/gearUi.ts:255, src/ui/gear.css:574",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "not-found",
+          "notes": "Converted runtime PNG exists, but exact-name search and inspected filename-producing/loader paths show no consumer in src/. Existing inventory UI continues to use CSS/SVG for this part; do not mark integrated merely because N9 slot/shadow/chest subsets are integrated."
+        },
+        "ui_tab.png": {
+          "status": "ready-to-integrate",
+          "description": "Converted runtime PNG exists, but exact-name search and inspected filename-producing/loader paths show no consumer in src/. Existing inventory UI continues to use CSS/SVG for this part; do not mark integrated merely because N9 slot/shadow/chest subsets are integrated.",
+          "evidence": "src/ui/gearPanels.ts:253, src/ui/gear.css:553",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "not-found",
+          "notes": "Converted runtime PNG exists, but exact-name search and inspected filename-producing/loader paths show no consumer in src/. Existing inventory UI continues to use CSS/SVG for this part; do not mark integrated merely because N9 slot/shadow/chest subsets are integrated."
+        },
+        "ui_tab_active.png": {
+          "status": "ready-to-integrate",
+          "description": "Converted runtime PNG exists, but exact-name search and inspected filename-producing/loader paths show no consumer in src/. Existing inventory UI continues to use CSS/SVG for this part; do not mark integrated merely because N9 slot/shadow/chest subsets are integrated.",
+          "evidence": "src/ui/gearPanels.ts:253, src/ui/gear.css:559",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "not-found",
+          "notes": "Converted runtime PNG exists, but exact-name search and inspected filename-producing/loader paths show no consumer in src/. Existing inventory UI continues to use CSS/SVG for this part; do not mark integrated merely because N9 slot/shadow/chest subsets are integrated."
+        },
+        "ui_close.png": {
+          "status": "ready-to-integrate",
+          "description": "Converted runtime PNG exists, but exact-name search and inspected filename-producing/loader paths show no consumer in src/. Existing inventory UI continues to use CSS/SVG for this part; do not mark integrated merely because N9 slot/shadow/chest subsets are integrated.",
+          "evidence": "src/ui/gearPanels.ts:93, src/ui/gearUi.ts:339",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "not-found",
+          "notes": "Converted runtime PNG exists, but exact-name search and inspected filename-producing/loader paths show no consumer in src/. Existing inventory UI continues to use CSS/SVG for this part; do not mark integrated merely because N9 slot/shadow/chest subsets are integrated."
+        },
+        "icon_slot_weapon.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/optionalArt.ts:17, src/render/optionalArt.ts:32, src/ui/gearPanels.ts:234, src/ui/gearPanels.ts:230, src/ui/gearUi.ts:150",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Displayed for its corresponding empty equipment slot when the image HEAD probe succeeds; replaced by worn gear art when occupied. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_slot_offhand.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/optionalArt.ts:18, src/render/optionalArt.ts:32, src/ui/gearPanels.ts:234, src/ui/gearPanels.ts:230, src/ui/gearUi.ts:150",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Displayed for its corresponding empty equipment slot when the image HEAD probe succeeds; replaced by worn gear art when occupied. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_slot_hat.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/optionalArt.ts:19, src/render/optionalArt.ts:32, src/ui/gearPanels.ts:234, src/ui/gearPanels.ts:230, src/ui/gearUi.ts:150",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Displayed for its corresponding empty equipment slot when the image HEAD probe succeeds; replaced by worn gear art when occupied. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_slot_armor.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/optionalArt.ts:20, src/render/optionalArt.ts:32, src/ui/gearPanels.ts:234, src/ui/gearPanels.ts:230, src/ui/gearUi.ts:150",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Displayed for its corresponding empty equipment slot when the image HEAD probe succeeds; replaced by worn gear art when occupied. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_slot_pants.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/optionalArt.ts:21, src/render/optionalArt.ts:32, src/ui/gearPanels.ts:234, src/ui/gearPanels.ts:230, src/ui/gearUi.ts:150",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Displayed for its corresponding empty equipment slot when the image HEAD probe succeeds; replaced by worn gear art when occupied. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_slot_boots.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/optionalArt.ts:22, src/render/optionalArt.ts:32, src/ui/gearPanels.ts:234, src/ui/gearPanels.ts:230, src/ui/gearUi.ts:150",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Displayed for its corresponding empty equipment slot when the image HEAD probe succeeds; replaced by worn gear art when occupied. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_slot_ring.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/optionalArt.ts:23, src/render/optionalArt.ts:32, src/ui/gearPanels.ts:234, src/ui/gearPanels.ts:230, src/ui/gearUi.ts:150",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Displayed for its corresponding empty equipment slot when the image HEAD probe succeeds; replaced by worn gear art when occupied. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "prop_chest_reward_closed.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/optionalArt.ts:13, src/scenes/BootScene.ts:43, src/render/rewardPanel.ts:157, src/render/rewardPanel.ts:264, src/render/rewardPanel.ts:274",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Used for a won boss-stage reward chest; ordinary/lost runs do not show the chest. Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "prop_chest_reward_open.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/optionalArt.ts:13, src/scenes/BootScene.ts:43, src/render/rewardPanel.ts:157, src/render/rewardPanel.ts:265, src/render/rewardPanel.ts:295",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Used for a won boss-stage reward chest; ordinary/lost runs do not show the chest. Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
+        }
+      }
     },
     {
       "id": "N8",
@@ -563,7 +1714,117 @@
         "icon_stage_boss.png",
         "icon_stage_locked.png",
         "icon_stage_cleared.png"
-      ]
+      ],
+      "usageOverrides": {
+        "ui_zonemap_meadow.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/zones.ts:433, src/ui/worldMap.ts:145, src/ui/zoneMap.ts:76",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "ui_stage_node.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/ui/zoneMap.ts:45, src/ui/stageIcons.ts:31, src/ui/zoneMap.ts:87",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "direct",
+          "notes": "Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "ui_stage_node_boss.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/ui/zoneMap.ts:45, src/ui/stageIcons.ts:31, src/ui/zoneMap.ts:87",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "direct",
+          "notes": "Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_stage_survive.png": {
+          "status": "ready-to-integrate",
+          "description": "Runtime PNG exists, and the generic stageIcon function could form this filename, but no current zone-stage data or concrete stageIcon call supplies survive. Current selected stage icons were enumerated from all src/data/zones.ts specs; therefore not proven integrated.",
+          "evidence": "src/data/zones.ts:268, src/data/zones.ts:355, src/ui/zoneMap.ts:56",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "not-found",
+          "notes": "Runtime PNG exists, and the generic stageIcon function could form this filename, but no current zone-stage data or concrete stageIcon call supplies survive. Current selected stage icons were enumerated from all src/data/zones.ts specs; therefore not proven integrated."
+        },
+        "icon_stage_escort.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/zones.ts:280, src/ui/zoneMap.ts:56, src/ui/stageIcons.ts:39, src/ui/stageIcons.ts:31",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_stage_raid.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/zones.ts:309, src/ui/zoneMap.ts:56, src/ui/stageIcons.ts:39, src/ui/stageIcons.ts:31",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_stage_wolves.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/zones.ts:301, src/ui/zoneMap.ts:56, src/ui/stageIcons.ts:39, src/ui/stageIcons.ts:31",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_stage_defend.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/zones.ts:287, src/ui/zoneMap.ts:56, src/ui/stageIcons.ts:39, src/ui/stageIcons.ts:31",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_stage_slime.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/zones.ts:268, src/ui/zoneMap.ts:56, src/ui/stageIcons.ts:39, src/ui/stageIcons.ts:31",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_stage_boss.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/zones.ts:294, src/ui/zoneMap.ts:56, src/ui/stageIcons.ts:39, src/ui/stageIcons.ts:31",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_stage_locked.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/ui/zoneMap.ts:58, src/ui/worldMap.ts:94, src/ui/stageIcons.ts:39, src/ui/stageIcons.ts:31",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_stage_cleared.png": {
+          "status": "ready-to-integrate",
+          "description": "Runtime PNG exists but no current concrete caller selects the cleared image; the generic capability/type/FALLBACK entry is not evidence of use. Current cleared-state stars use inline SVG.",
+          "evidence": "src/ui/zoneMap.ts:57, src/ui/stageInfo.ts:39",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "not-found",
+          "notes": "Runtime PNG exists but no current concrete caller selects the cleared image; the generic capability/type/FALLBACK entry is not evidence of use. Current cleared-state stars use inline SVG."
+        }
+      }
     },
     {
       "id": "N10",
@@ -588,7 +1849,63 @@
         "prop_caravan_wagon_move_2f.png",
         "prop_caravan_wagon_broken.png"
       ],
-      "animation": "docs/art-previews/n10-bandits-caravan.gif"
+      "animation": "docs/art-previews/n10-bandits-caravan.gif",
+      "usageOverrides": {
+        "mon_bandit_move_2f.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/zoneArt.ts:20, src/scenes/BootScene.ts:40, src/render/zoneArt.ts:45, src/render/looks.ts:56, src/data/zones.ts:318, src/data/zones.ts:433, src/scenes/RunScene.ts:808, src/scenes/RunScene.ts:858, src/scenes/RunScene.ts:914, src/scenes/RunScene.ts:915",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Runtime monster/boss path is active; no browser/playtest claim. Native runtime PNG byte-identical to selected canonical: true."
+        },
+        "mon_bandit_archer_move_2f.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/zoneArt.ts:22, src/scenes/BootScene.ts:40, src/render/zoneArt.ts:45, src/render/looks.ts:58, src/data/zones.ts:310, src/data/zones.ts:433, src/scenes/RunScene.ts:880, src/scenes/RunScene.ts:808, src/scenes/RunScene.ts:858, src/scenes/RunScene.ts:914, src/scenes/RunScene.ts:915",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Both delivered frames are used: normal locomotion intentionally uses frame0 (look.frames=1), while aim/fire selects frame1. This is not a two-frame walking loop. Native runtime PNG byte-identical to selected canonical: true."
+        },
+        "boss_bandit_chief_move_2f.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/zoneArt.ts:25, src/scenes/BootScene.ts:40, src/render/zoneArt.ts:45, src/render/looks.ts:60, src/data/zones.ts:338, src/data/zones.ts:433, src/scenes/RunScene.ts:808, src/scenes/RunScene.ts:858, src/scenes/RunScene.ts:914, src/scenes/RunScene.ts:915",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Runtime monster/boss path is active; no browser/playtest claim. Native runtime PNG byte-identical to selected canonical: true."
+        },
+        "boss_bandit_chief_attack_2f.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/zoneArt.ts:26, src/scenes/BootScene.ts:40, src/render/zoneArt.ts:45, src/render/looks.ts:60, src/data/zones.ts:338, src/data/zones.ts:433, src/scenes/RunScene.ts:870, src/scenes/RunScene.ts:890, src/scenes/RunScene.ts:808, src/scenes/RunScene.ts:858, src/scenes/RunScene.ts:914, src/scenes/RunScene.ts:915",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Chief boss uses the attack sheet only during its casting/slam phases. Native runtime PNG byte-identical to selected canonical: true."
+        },
+        "prop_caravan_wagon_move_2f.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/zoneArt.ts:23, src/scenes/BootScene.ts:40, src/render/zoneArt.ts:45, src/render/zoneArt.ts:36, src/data/zones.ts:283, src/scenes/RunScene.ts:261, src/render/objectiveFx.ts:88, src/render/objectiveFx.ts:170",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Two-frame wagon is shown for escort objectives and returns to frame0 while stopped. Native runtime PNG byte-identical to selected canonical: true."
+        },
+        "prop_caravan_wagon_broken.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/zoneArt.ts:34, src/scenes/BootScene.ts:40, src/render/zoneArt.ts:48, src/render/zoneArt.ts:36, src/data/zones.ts:283, src/scenes/RunScene.ts:261, src/render/objectiveFx.ts:88, src/render/objectiveFx.ts:168",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Conditionally shown when an escort objective is lost; registered image has an actual texture-switch consumer."
+        }
+      }
     },
     {
       "id": "N11",
@@ -622,7 +1939,153 @@
         "icon_mat_wolf_pelt.png",
         "icon_mat_bandit_badge.png",
         "icon_mat_wagon_part.png"
-      ]
+      ],
+      "usageOverrides": {
+        "icon_gear_helm_caravan.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:148, src/data/drops.ts:113, src/render/optionalArt.ts:58, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_gear_armor_caravan.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:149, src/data/drops.ts:113, src/render/optionalArt.ts:58, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_gear_boots_caravan.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:150, src/data/drops.ts:113, src/render/optionalArt.ts:58, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_gear_dagger_bandit.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:152, src/data/drops.ts:131, src/render/optionalArt.ts:58, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_gear_headband_bandit.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:153, src/data/drops.ts:131, src/render/optionalArt.ts:58, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_gear_ring_bandit.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:154, src/data/drops.ts:131, src/render/optionalArt.ts:58, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_gear_sword_slime.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:157, src/data/drops.ts:96, src/render/optionalArt.ts:58, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_gear_staff_slime.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:158, src/data/drops.ts:96, src/render/optionalArt.ts:58, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_gear_ring_wolf.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:163, src/data/drops.ts:211, src/render/optionalArt.ts:58, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_gear_cloak_wagon.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:159, src/data/drops.ts:114, src/render/optionalArt.ts:58, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_gear_club_chief.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:161, src/data/drops.ts:168, src/render/optionalArt.ts:58, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_gear_hat_chief.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:160, src/data/drops.ts:168, src/render/optionalArt.ts:58, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_mat_slime_gel.png": {
+          "status": "ready-to-integrate",
+          "description": "Unused delivered candidate at current revision: there is no MATERIALS entry or concrete src/ reference selecting icon_mat_slime_gel. Existing jellyGreen uses icon_mat_jelly_green, so the new PNG alone is not integration.",
+          "evidence": "src/data/gear.ts:198, src/data/gear.ts:226, src/render/optionalArt.ts:63",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "not-found",
+          "notes": "Unused delivered candidate at current revision: there is no MATERIALS entry or concrete src/ reference selecting icon_mat_slime_gel. Existing jellyGreen uses icon_mat_jelly_green, so the new PNG alone is not integration."
+        },
+        "icon_mat_wolf_pelt.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:203, src/data/drops.ts:187, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105, src/render/rewardPanel.ts:86",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_mat_bandit_badge.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:204, src/data/drops.ts:130, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105, src/render/rewardPanel.ts:86",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_mat_wagon_part.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:205, src/data/drops.ts:110, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105, src/render/rewardPanel.ts:86",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Static code/data audit only; no browser/network/playtest was performed."
+        }
+      }
     },
     {
       "id": "N1b",
@@ -654,8 +2117,103 @@
       ],
       "usageOverrides": {
         "prop_hub_wall_post.png": {
-          "status": "ready-to-integrate",
-          "description": "Claude e4a1ee1 แก้THIN_GRIDSแล้ว Codexตรวจซ้ำ npm art คืน14x56จากx16ถูกต้อง ภาพดิบเดิมไม่เปลี่ยน"
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:69, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/sim/hub.ts:94",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "prop_hub_wall.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:68, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/sim/hub.ts:84",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "prop_hub_lamp.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:70, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/data/hub.ts:162",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "prop_hub_bench.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:71, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/data/hub.ts:146",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "prop_hub_planter.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:72, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/data/hub.ts:145",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "prop_hub_dummy.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:73, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/data/hub.ts:169",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "prop_hub_anvil.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:74, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/data/hub.ts:175",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "prop_hub_weapon_rack.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:77, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/data/hub.ts:171",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "prop_hub_well.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:78, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/data/hub.ts:199",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "prop_hub_signpost.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:76, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/data/hub.ts:243",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "prop_hub_hay.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/scenes/HubScene.ts:75, src/scenes/HubScene.ts:236, src/scenes/HubScene.ts:238, src/scenes/HubScene.ts:371, src/data/hub.ts:192",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
         }
       }
     },
@@ -679,7 +2237,45 @@
         "icon_skill_sky_blades.png",
         "icon_skill_ice_lance.png",
         "icon_skill_thunder_storm.png"
-      ]
+      ],
+      "usageOverrides": {
+        "icon_skill_blade_orbit.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/skills.ts:95, src/data/classes.ts:46, src/render/pendingSkillIcons.ts:10, src/render/assets.ts:120, src/render/assets.ts:127, src/scenes/BootScene.ts:27, src/render/skillbar.ts:196, src/render/hud.ts:776, src/ui/createScreen.ts:375",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Resolved bladeOrbit -> assets/icon_skill_blade_orbit.png. Old pending-comment/DRAW fallback definitions remain in pendingSkillIcons.ts, but PENDING_SKILL_ICONS=[] makes them inactive; do not classify this PNG as still pending. The skill is level-gated, while its painted icon is preloaded and has real HUD/menu consumers."
+        },
+        "icon_skill_sky_blades.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/skills.ts:96, src/data/classes.ts:47, src/render/pendingSkillIcons.ts:10, src/render/assets.ts:120, src/render/assets.ts:127, src/scenes/BootScene.ts:27, src/render/skillbar.ts:196, src/render/hud.ts:776, src/ui/createScreen.ts:375",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Resolved skyBlades -> assets/icon_skill_sky_blades.png. Old pending-comment/DRAW fallback definitions remain in pendingSkillIcons.ts, but PENDING_SKILL_ICONS=[] makes them inactive; do not classify this PNG as still pending. The skill is level-gated, while its painted icon is preloaded and has real HUD/menu consumers."
+        },
+        "icon_skill_ice_lance.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/skills.ts:111, src/data/classes.ts:60, src/render/pendingSkillIcons.ts:10, src/render/assets.ts:120, src/render/assets.ts:127, src/scenes/BootScene.ts:27, src/render/skillbar.ts:196, src/render/hud.ts:776, src/ui/createScreen.ts:375",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Resolved iceLance -> assets/icon_skill_ice_lance.png. Old pending-comment/DRAW fallback definitions remain in pendingSkillIcons.ts, but PENDING_SKILL_ICONS=[] makes them inactive; do not classify this PNG as still pending. The skill is level-gated, while its painted icon is preloaded and has real HUD/menu consumers."
+        },
+        "icon_skill_thunder_storm.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/skills.ts:115, src/data/classes.ts:61, src/render/pendingSkillIcons.ts:10, src/render/assets.ts:120, src/render/assets.ts:127, src/scenes/BootScene.ts:27, src/render/skillbar.ts:196, src/render/hud.ts:776, src/ui/createScreen.ts:375",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Resolved thunderStorm -> assets/icon_skill_thunder_storm.png. Old pending-comment/DRAW fallback definitions remain in pendingSkillIcons.ts, but PENDING_SKILL_ICONS=[] makes them inactive; do not classify this PNG as still pending. The skill is level-gated, while its painted icon is preloaded and has real HUD/menu consumers."
+        }
+      }
     },
     {
       "id": "N6",
@@ -702,7 +2298,45 @@
         "hero_mage_default_attack_3f.png",
         "hero_mage_default_hurt_1f.png"
       ],
-      "animation": "docs/art-previews/n6-hero-action-frames.gif"
+      "animation": "docs/art-previews/n6-hero-action-frames.gif",
+      "usageOverrides": {
+        "hero_warrior_default_attack_3f.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/assets.ts:92, src/scenes/BootScene.ts:22, src/scenes/BootScene.ts:58, src/render/looks.ts:21, src/render/heroTextures.ts:14, src/render/heroTextures.ts:49, src/render/heroTextures.ts:91, src/render/heroTextures.ts:102, src/scenes/HubScene.ts:761, src/scenes/HubScene.ts:764, src/scenes/RunScene.ts:233, src/scenes/RunScene.ts:831, src/scenes/RunScene.ts:705, src/scenes/RunScene.ts:835",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "direct",
+          "notes": "Filename itself is explicitly mapped (direct); class/pose and personalized texture resolution are dynamic. warrior attack is consumed in the active run path, not only preloaded. Attack is gated to allowed skill kinds, hurt to the hit window; no live rendering/test claim. Native runtime PNG byte-identical to selected canonical: true."
+        },
+        "hero_warrior_default_hurt_1f.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/assets.ts:93, src/scenes/BootScene.ts:22, src/scenes/BootScene.ts:58, src/render/looks.ts:21, src/render/heroTextures.ts:14, src/render/heroTextures.ts:49, src/render/heroTextures.ts:91, src/render/heroTextures.ts:102, src/scenes/HubScene.ts:761, src/scenes/HubScene.ts:764, src/scenes/RunScene.ts:233, src/scenes/RunScene.ts:831, src/scenes/RunScene.ts:829, src/scenes/RunScene.ts:835",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "direct",
+          "notes": "Filename itself is explicitly mapped (direct); class/pose and personalized texture resolution are dynamic. warrior hurt is consumed in the active run path, not only preloaded. Attack is gated to allowed skill kinds, hurt to the hit window; no live rendering/test claim. Native runtime PNG byte-identical to selected canonical: true."
+        },
+        "hero_mage_default_attack_3f.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/assets.ts:96, src/scenes/BootScene.ts:22, src/scenes/BootScene.ts:58, src/render/looks.ts:22, src/render/heroTextures.ts:14, src/render/heroTextures.ts:49, src/render/heroTextures.ts:91, src/render/heroTextures.ts:102, src/scenes/HubScene.ts:761, src/scenes/HubScene.ts:764, src/scenes/RunScene.ts:233, src/scenes/RunScene.ts:831, src/scenes/RunScene.ts:705, src/scenes/RunScene.ts:835",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "direct",
+          "notes": "Filename itself is explicitly mapped (direct); class/pose and personalized texture resolution are dynamic. mage attack is consumed in the active run path, not only preloaded. Attack is gated to allowed skill kinds, hurt to the hit window; no live rendering/test claim. Native runtime PNG byte-identical to selected canonical: true."
+        },
+        "hero_mage_default_hurt_1f.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/assets.ts:97, src/scenes/BootScene.ts:22, src/scenes/BootScene.ts:58, src/render/looks.ts:22, src/render/heroTextures.ts:14, src/render/heroTextures.ts:49, src/render/heroTextures.ts:91, src/render/heroTextures.ts:102, src/scenes/HubScene.ts:761, src/scenes/HubScene.ts:764, src/scenes/RunScene.ts:233, src/scenes/RunScene.ts:831, src/scenes/RunScene.ts:829, src/scenes/RunScene.ts:835",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "direct",
+          "notes": "Filename itself is explicitly mapped (direct); class/pose and personalized texture resolution are dynamic. mage hurt is consumed in the active run path, not only preloaded. Attack is gated to allowed skill kinds, hurt to the hit window; no live rendering/test claim. Native runtime PNG byte-identical to selected canonical: true."
+        }
+      }
     },
     {
       "id": "N13",
@@ -724,7 +2358,45 @@
         "icon_stage_mushroom.png",
         "icon_stage_bat.png",
         "icon_stage_queen.png"
-      ]
+      ],
+      "usageOverrides": {
+        "ui_zonemap_mushroom.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/zones.ts:434, src/ui/worldMap.ts:145, src/ui/zoneMap.ts:76",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_stage_mushroom.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/zones.ts:355, src/ui/zoneMap.ts:56, src/ui/stageIcons.ts:39, src/ui/stageIcons.ts:31",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_stage_bat.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/zones.ts:361, src/ui/zoneMap.ts:56, src/ui/stageIcons.ts:39, src/ui/stageIcons.ts:31",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_stage_queen.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/zones.ts:418, src/ui/zoneMap.ts:56, src/ui/stageIcons.ts:39, src/ui/stageIcons.ts:31",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Static code/data audit only; no browser/network/playtest was performed."
+        }
+      }
     },
     {
       "id": "N14",
@@ -750,7 +2422,81 @@
         "portrait_npc_merchant.png",
         "portrait_npc_elder.png",
         "portrait_npc_innkeeper.png"
-      ]
+      ],
+      "usageOverrides": {
+        "portrait_npc_guard.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/ui/hubUi.ts:57, src/data/hub.ts:322, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "portrait_npc_apothecary.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/ui/hubUi.ts:58, src/data/hub.ts:323, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "portrait_npc_trainer.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/ui/hubUi.ts:59, src/data/hub.ts:325, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "portrait_npc_blacksmith.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/ui/hubUi.ts:60, src/data/hub.ts:326, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "portrait_npc_stylist.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/ui/hubUi.ts:61, src/data/hub.ts:327, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "portrait_npc_merchant.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/ui/hubUi.ts:62, src/data/hub.ts:329, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "portrait_npc_elder.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/ui/hubUi.ts:63, src/data/hub.ts:331, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        },
+        "portrait_npc_innkeeper.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/ui/hubUi.ts:64, src/data/hub.ts:332, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
+        }
+      }
     },
     {
       "id": "N15",
@@ -771,7 +2517,27 @@
         "boss_wolf_alpha_move_2f.png",
         "boss_wolf_alpha_howl_2f.png"
       ],
-      "animation": "docs/art-previews/n15-wolf-alpha.gif"
+      "animation": "docs/art-previews/n15-wolf-alpha.gif",
+      "usageOverrides": {
+        "boss_wolf_alpha_move_2f.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/zoneArt.ts:28, src/scenes/BootScene.ts:40, src/render/zoneArt.ts:45, src/render/looks.ts:62, src/data/zones.ts:385, src/data/zones.ts:434, src/sim/world.ts:734, src/render/zoneArt.ts:225, src/scenes/RunScene.ts:868, src/scenes/RunScene.ts:870, src/scenes/RunScene.ts:808, src/scenes/RunScene.ts:858, src/scenes/RunScene.ts:914, src/scenes/RunScene.ts:915",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Painted running sheet is used for the boss movement/charge path; howl is selected separately. Source integration proven, not live browser execution. Native runtime PNG byte-identical to selected canonical: true."
+        },
+        "boss_wolf_alpha_howl_2f.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/render/zoneArt.ts:29, src/scenes/BootScene.ts:40, src/render/zoneArt.ts:45, src/render/looks.ts:62, src/data/zones.ts:385, src/data/zones.ts:434, src/sim/world.ts:734, src/render/zoneArt.ts:225, src/scenes/RunScene.ts:868, src/scenes/RunScene.ts:870, src/scenes/RunScene.ts:891, src/scenes/RunScene.ts:721, src/render/bossIntro.ts:102, src/scenes/RunScene.ts:808, src/scenes/RunScene.ts:858, src/scenes/RunScene.ts:914, src/scenes/RunScene.ts:915",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Howl/crouch is consumed during actual alpha boss states; howl frame1 also appears in boss entrance only when width>=640 (bossIntro.ts:95). Presence of fallback code does not mean fallback is active. Native runtime PNG byte-identical to selected canonical: true."
+        }
+      }
     },
     {
       "id": "N16",
@@ -792,7 +2558,36 @@
         "icon_mat_mushroom_cap.png",
         "icon_mat_bat_wing.png",
         "icon_mat_queen_spore.png"
-      ]
+      ],
+      "usageOverrides": {
+        "icon_mat_mushroom_cap.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:207, src/data/drops.ts:185, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105, src/render/rewardPanel.ts:86",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_mat_bat_wing.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:208, src/data/drops.ts:186, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105, src/render/rewardPanel.ts:86",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Static code/data audit only; no browser/network/playtest was performed."
+        },
+        "icon_mat_queen_spore.png": {
+          "status": "integrated-code-referenced",
+          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
+          "evidence": "src/data/gear.ts:209, src/data/drops.ts:194, src/data/gear.ts:226, src/render/optionalArt.ts:63, src/scenes/BootScene.ts:41, src/ui/gearPanels.ts:98, src/ui/gearUi.ts:105, src/render/rewardPanel.ts:86",
+          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
+          "auditEvidence": "art/source/night/integration-evidence.json",
+          "referenceKind": "dynamic",
+          "notes": "Static code/data audit only; no browser/network/playtest was performed."
+        }
+      }
     }
   ]
 }

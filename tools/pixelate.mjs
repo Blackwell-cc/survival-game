@@ -13,8 +13,9 @@
  *   6. places the sprite bottom-centered (feet on the ground) on a fixed square canvas.
  *
  * Sprite sheets (names ending in _2f.png, _4f.png ...) are already pixel-exact square frames in one row,
- * drawn to docs/01-art-bible.md: 64×64 for heroes, 48×48 small monsters, 96×96 large monsters and
- * 160×160 bosses. They are checked for size and copied as they are.
+ * drawn to docs/01-art-bible.md: 64×64 for heroes, 48×48 small monsters, 96×96 large monsters,
+ * 128×128 props with damage states (defend cores) and 160×160 bosses. They are checked for size and
+ * copied as they are.
  *
  * Images that are an exact whole-number blow-up of a pixel grid (e.g. a 128×128 prop drawn at ×8 as
  * 1024×1024, or a 192×192 showcase at ×5) are shrunk back to their grid without any other change.
@@ -62,7 +63,7 @@ const THIN_GRIDS = {
 };
 /** Sprite sheets: frame count in the name, frames are squares of one of SHEET_CELLS px in one row. */
 const SHEET = /_(\d+)f\.png$/i;
-const SHEET_CELLS = [48, 64, 96, 160];
+const SHEET_CELLS = [48, 64, 96, 128, 160];
 const ALPHA_CUTOFF = 128; // below this a pixel counts as transparent (removes faint halo specks)
 const KEY_TOLERANCE = 60; // how far from the background color a pixel may be and still be keyed out
 const MIN_SPECK_SHARE = 0.0005; // solid areas smaller than this share of the main body are specks

@@ -211,6 +211,47 @@ export function steer(world: World): void {
   world.input.y = ay / len;
 }
 
+/**
+ * Escort and defend stages: a player who really guards the wagon or farm (src/sim/objectives.ts makes about 60% of the monsters
+ * on an escort stage, and all of them on a defend stage, walk up to it and hit it). Called after `steer`: heads for the
+ * raider nearest to the hero among those at the target, and stays within ~150 px of it. Without this the bot just fights
+ * whatever is near and loses these stages, as a careless player would.
+ */
+export function guardTarget(world: World): void {
+  const objective = world.objective;
+  const t = objective?.target;
+  if (!objective || !t) return;
+  const p = world.player;
+  let best: { x: number; y: number } | null = null;
+  let bestDist = Infinity;
+  for (const e of world.enemies) {
+    if (!e.alive || e.z > 10 || !objective.isRaider(e)) continue;
+    if (Math.hypot(e.x - t.x, e.y - t.y) > t.radius + 150) continue;
+    const d = Math.hypot(e.x - p.x, e.y - p.y);
+    if (d < bestDist) {
+      bestDist = d;
+      best = e;
+    }
+  }
+  const away = Math.hypot(t.x - p.x, t.y - p.y);
+  let ax = world.input.x;
+  let ay = world.input.y;
+  if (best && bestDist > 50) {
+    ax += ((best.x - p.x) / bestDist) * 1.4;
+    ay += ((best.y - p.y) / bestDist) * 1.4;
+  } else if (best) {
+    ax += (-(best.y - p.y) / bestDist) * 0.8;
+    ay += ((best.x - p.x) / bestDist) * 0.8;
+  }
+  if (away > 150) {
+    ax += ((t.x - p.x) / away) * (1 + (away - 150) / 150);
+    ay += ((t.y - p.y) / away) * (1 + (away - 150) / 150);
+  }
+  const len = Math.hypot(ax, ay) || 1;
+  world.input.x = ax / len;
+  world.input.y = ay / len;
+}
+
 /** Passives in the order a sensible player takes them: damage and toughness first. */
 const PASSIVE_ORDER: readonly PassiveId[] = ['power', 'vitality', 'haste', 'reach', 'swift', 'regen', 'magnet'];
 
@@ -270,6 +311,7 @@ export function play(opts: PlayOptions): Result {
     }
     if (i % 3 === 0) {
       steer(world);
+      guardTarget(world);
       if (world.player.hp < world.player.maxHp * 0.45) world.usePotion();
     }
     const hpBefore = world.player.hp;
