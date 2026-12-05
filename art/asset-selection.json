@@ -3281,6 +3281,60 @@
       ]
     },
     {
+      "id": "N43",
+      "title": "ชุดตกแต่งด่านป่าเห็ด (ชุดแรก 6/24: แผ่นมอส 2 ใบไม้ รากไม้ มอสเรืองแสง แอ่งน้ำ)",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n43-stage-kit-sheet.png",
+      "notes": "docs/art-previews/n43-stage-kit.md",
+      "manifest": "docs/art-previews/n43-stage-kit.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/52-stage-environment-kit.md",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว 128×128 ตรง prompt · ยังไม่ใส่ในเกมจนถึงขั้นแผนที่เมือง (ลำดับเจ้าของ: UI → แผนที่เมือง → พื้นด่าน) · กติกาการวางอยู่ใน docs/art-previews/n43-stage-kit.md",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 45ed05b (6 of 24). Roads, decals, props, treelines, light shaft and mock-ups are still with Codex."
+      },
+      "initialDeliveryCommit": "45ed05b",
+      "files": [
+        "tile_patch_mf_moss_a.png",
+        "tile_patch_mf_moss_b.png",
+        "tile_patch_mf_leaves_a.png",
+        "tile_patch_mf_roots_a.png",
+        "tile_patch_mf_glowmoss_a.png",
+        "tile_patch_mf_puddle_a.png"
+      ]
+    },
+    {
+      "id": "N44",
+      "title": "ครอบครัวสไลม์เขียวและพิษ: กระโดด โจมตี เจ็บ และละลาย (8 แผ่น 44 เฟรม)",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n44-slime-family.png",
+      "animation": "docs/art-previews/n44-slime-family.gif",
+      "notes": "docs/art-previews/n44-slime-family.md",
+      "manifest": "docs/art-previews/n44-slime-family.json",
+      "mode": "native-sheet",
+      "prompt": "art/prompts/53-slime-family-motion.md",
+      "intendedUse": "slime family motion, src/render/slimeArt.ts",
+      "initialDeliveryCommit": "1c4201bbb2b1e9a91cd18f069a956f6126f1d0d7",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "slime family motion, src/render/slimeArt.ts: พร้อมให้ Claude นำเข้า 8 แผ่น native48px หลังหัวหน้าตรวจภาพ/44เฟรม/pipeline/GIF100ms; ยังไม่มีหลักฐานว่า runtime ใช้ชุดใหม่นี้แล้ว",
+        "evidence": "art/prompts/53-slime-family-motion.md; docs/art-previews/n44-slime-family.json"
+      },
+      "files": [
+        "mon_slime_green_hop_8f.png",
+        "mon_slime_green_attack_6f.png",
+        "mon_slime_green_hurt_2f.png",
+        "mon_slime_green_death_6f.png",
+        "mon_slime_poison_hop_8f.png",
+        "mon_slime_poison_attack_6f.png",
+        "mon_slime_poison_hurt_2f.png",
+        "mon_slime_poison_death_6f.png"
+      ]
+    },
+    {
       "id": "N45",
       "title": "สไลม์หนืด สไลม์ระเบิด และเอฟเฟกต์เมือก",
       "phase": 1,
