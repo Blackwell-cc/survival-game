@@ -138,3 +138,7 @@
 
 
 - 2026-12-05 15:37 · N37 · เริ่ม · ผู้รับX2root · คิวด่วนUIล่าสุด7e85019: รับชุดHUD26ชิ้น+mockupเมือง/ตั้งค่าตามprompt47/docs07-ui ใช้code-nativeต่อจากX9ด้วยart/source/47-ui-hud-kit.mjs · N27/N28และN26alignmentผู้ช่วยทำต่อคนละรหัสไฟล์ ส่งทุก5–8ภาพ ไม่แก้registry/src/tools/public/tasksหรือD-GAMEONLINE
+
+- 2026-12-05 15:39 · N27-G1/N28-G1 · เสร็จบางส่วน · commits4e21574/ba26f97 · N27แรก6และN28แรก7+previewPNG/MD/JSONส่งแล้ว native32x32x32 pipelineตรง13/13 fullRGBA13631488pixels สี12–19 alpha0/255 margins2 schemafilebareตรง · งานยังทำต่อคนละไฟล์
+- 2026-12-05 15:39 · N37-G1 · เสร็จบางส่วน8/26 · ไฟล์ui_hud_portrait/level/plate,ui_bar_fill_hp/exp/mp,ui_bar_track,ui_skillbar + art/source/47-ui-hud-kit.mjs + n37sheetPNG/MD/JSON · code-nativeX9ต่อยอด palette3–12 alpha0/255 stretchuniform fullRGBA/pipeline8/8 · pipelineมีmin-gridจึงออกfill32x24และtrack64x16แทนnative8x6/32x8แต่ภาพตรงทั้งชิ้น จดnativeขอบและวิธีใช้ในnotesแล้ว ห้ามแก้tools; ยังเหลือ18และmockupsไม่อ้างN37เสร็จ
+- 2026-12-05 · N38 · เริ่ม N38 · ผู้รับ X3 (worktree x5a-code-review) · fetch/merge auto194782a แล้ว N37มีผู้รับจึงรับแถวด่วน2ที่ยังว่าง · ไอคอนเมนู/ตั้งค่า/HUD26ชิ้นตามprompt48/docs07-ui/N19 ใช้ref_uiในD-GAMEONLINEอ่านอย่างเดียว ไม่คัดลอกภาพrefหรือแก้โฟลเดอร์นั้น · ส่งแบ่ง6–7ชิ้นพร้อมpreview/status ไม่แตะregistry/src/tools/public/tasksหรืองานN37/N27/N28ของผู้อื่น
