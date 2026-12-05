@@ -208,6 +208,7 @@ const mod=(x,n)=>(x%n+n)%n;
 function tilePixel(p,x,y){return (mod(y,p.height)*p.width+mod(x,p.width))*4;}
 function materialAt(wx,wy){
   if(wx>=1932&&wx<2028&&wy>=240&&wy<=1710)return 'water_3f';
+  if(wx>=2038&&wx<=2088&&wy>=320&&wy<=1620)return 'cobble_a'; // N48 east-bank walkway connects the actual bridge deck entry.
   if(((wx-600)/200)**4+((wy-625)/135)**4<1)return 'sand_a';
   if(((wx-605)/210)**4+((wy-1040)/270)**4<1)return 'dirt_a';
   if(((wx-1700)/250)**4+((wy-1000)/155)**4<1)return 'cobble_warm_a';
@@ -309,6 +310,7 @@ fixture.rgba.set([200,160,120,255]);mask.rgba.set([0,0,0,51]);front.rgba.set([21
 over(fixture,mask,0,0);assert.deepEqual([...fixture.rgba],[160,128,96,255]);
 over(fixture,front,0,0);assert.deepEqual([...fixture.rgba],[210,90,45,255]);
 assert(![...inputs.keys()].some(f=>/n48-village.*\.png$/i.test(f)),'concept raster cannot be a compositing input');
+record('art/source/n50-assembled-preview.mjs','renderer source');
 const report={task:'N50',role:'X1 independent actual-asset compositor; does not author canonical assets',schemaVersion:1,
   gitSnapshot:git('rev-parse','HEAD'),state:complete?'assembled-all-assets-awaiting-visual-review':'PARTIAL-NOT-A-COMPLETE-VILLAGE',
   final:complete?'full':'partial',complete,delivered:available.size,expected:55,missing,invalid,deferred,unplaced,notRuntimeCapture:true,ownerApproval:'N48 direction and N47 hero only; no N50 approval inferred',
@@ -319,7 +321,7 @@ const report={task:'N50',role:'X1 independent actual-asset compositor; does not 
   planning:{mapWorld:concept.mapWorldSize,walledTownWorld:concept.walledTownWorldSize,placementBasis:'N50 plan conceptWorldAnchor/pins and documented district-cluster offsets; no concept raster was loaded',mosaicWorld,
     placements:drawn.map(({a,...p})=>({...p,file:a.file,sha256:sha(a.file),nativeOrigin:p.originNative,frontBaseNative:a.anchors.frontBaseRow??p.originNative[1],anchorsNative:a.anchors})),
     plannedInstances:placements,missingInstanceCount:placements.filter(p=>!available.has(p.key)).length,
-    referenceOnly:plan.references.filter(x=>/n48-village/.test(x.path)),gateWallJoins,
+    referenceOnly:plan.references.filter(x=>/n48-village/.test(x.path)),gateWallJoins,eastBankWalkwayWorld:[2038,320,50,1300],riverWorld:[1932,240,96,1470],
     cameraCaveat:'Approved N48 close paintings approximate geometry. Numeric pin/table sizes take priority: not all landmarks fit the same exact 640world-high camera. Offscreen props are not shrunk or moved to imitate a painting.'},
   checks:{blackShadowAlphaFixture:'PASS: [200,160,120] -> [160,128,96] at opacity0.2',bodyRemainsOpaqueFixture:'PASS',previewAlpha:'all255',sourceConceptRasterLoaded:false,depthSort:'ascending inspected front-base with stable per-instance ties'},
   limitations:[
