@@ -2,15 +2,20 @@
   "task": "N41",
   "date": "2026-12-05",
   "method": "Original code-native pixel extension of editable X9/N37. No external images/fonts; preview alphabet from project 09-ui-kit.mjs.",
-  "delivered": 7,
+  "delivered": 15,
   "total": 15,
   "selected": false,
   "integrated": false,
   "previewLayout": "1920x1080: two 960x540 screens side by side in upper half, lower half is piece/state sheet. Each screen authored480x270 and upscaled x2.",
   "portrait": {
     "path": "art/incoming/portrait_npc_elder.png",
-    "sha256": "7871cfd54172aba6bd69508e760839b5d392b321f824be82705319a31d6060e5",
-    "status": "Current project elder portrait used as placeholder; N40 portrait handoff not present when authored."
+    "sha256": "b1cb3be9e7555956b8535ab4b7957f33335accd85e6f57acbd9c78997dfe1a21",
+    "grid": [
+      64,
+      64
+    ],
+    "displayScale": 2,
+    "status": "Actual N40 elder, native64 grid. Matches checked frozen N40 hash or its current handoff manifest."
   },
   "assets": [
     {
@@ -307,16 +312,337 @@
         "comparedPixels": 196608
       },
       "sha256": "39c4cbc04dda44f640024f813a2edb21e8041e1ff4d08084823827d322c6db55"
+    },
+    {
+      "file": "ui_button_town_secondary_hover.png",
+      "path": "art/incoming/ui_button_town_secondary_hover.png",
+      "grid": [
+        48,
+        16
+      ],
+      "scale": 16,
+      "output": [
+        768,
+        256
+      ],
+      "colors": 8,
+      "palette": [
+        "#1c1725",
+        "#493023",
+        "#7a5418",
+        "#a77740",
+        "#b8862a",
+        "#ffd166",
+        "#fff0b5",
+        "#fff6e6"
+      ],
+      "slice": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "flatCenter": "#fff6e6",
+      "checks": {
+        "binaryAlpha": true,
+        "palette": true,
+        "flatCenter": true,
+        "horizontalEdgeUniform": true,
+        "verticalEdgeUniform": true,
+        "pipelineExact": true,
+        "fullRGBAEqual": true,
+        "comparedPixels": 196608
+      },
+      "sha256": "0f07f384fa6497240a5a7c04ff32a6502668e94e33ff71971d47d35caaa659a9"
+    },
+    {
+      "file": "ui_button_town_secondary_pressed.png",
+      "path": "art/incoming/ui_button_town_secondary_pressed.png",
+      "grid": [
+        48,
+        16
+      ],
+      "scale": 16,
+      "output": [
+        768,
+        256
+      ],
+      "colors": 8,
+      "palette": [
+        "#1c1725",
+        "#493023",
+        "#7a5418",
+        "#a77740",
+        "#b8862a",
+        "#dbc5a2",
+        "#f2e1c1",
+        "#fff0b5"
+      ],
+      "slice": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "flatCenter": "#dbc5a2",
+      "checks": {
+        "binaryAlpha": true,
+        "palette": true,
+        "flatCenter": true,
+        "horizontalEdgeUniform": true,
+        "verticalEdgeUniform": true,
+        "pipelineExact": true,
+        "fullRGBAEqual": true,
+        "comparedPixels": 196608
+      },
+      "sha256": "8441f16904958d64156d5e51149fbf2db9681deb03bf386e667779594bb21203"
+    },
+    {
+      "file": "ui_button_town_disabled.png",
+      "path": "art/incoming/ui_button_town_disabled.png",
+      "grid": [
+        48,
+        16
+      ],
+      "scale": 16,
+      "output": [
+        768,
+        256
+      ],
+      "colors": 7,
+      "palette": [
+        "#1c1725",
+        "#6d5f50",
+        "#86745c",
+        "#9e8a6c",
+        "#b6a184",
+        "#c5b7a0",
+        "#e1d3b8"
+      ],
+      "slice": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "flatCenter": "#c5b7a0",
+      "checks": {
+        "binaryAlpha": true,
+        "palette": true,
+        "flatCenter": true,
+        "horizontalEdgeUniform": true,
+        "verticalEdgeUniform": true,
+        "pipelineExact": true,
+        "fullRGBAEqual": true,
+        "comparedPixels": 196608
+      },
+      "sha256": "fa60b6c6cefa8bd9afaad6507f92c878b7b03d81dcbcebbaeb65706a7930028d"
+    },
+    {
+      "file": "ui_dialog_choice.png",
+      "path": "art/incoming/ui_dialog_choice.png",
+      "grid": [
+        64,
+        16
+      ],
+      "scale": 12,
+      "output": [
+        768,
+        192
+      ],
+      "colors": 6,
+      "palette": [
+        "#1c1725",
+        "#6b4426",
+        "#7a5418",
+        "#b8862a",
+        "#f2e6cd",
+        "#ffd166"
+      ],
+      "slice": [
+        5,
+        6,
+        5,
+        14
+      ],
+      "flatCenter": "#f2e6cd",
+      "checks": {
+        "binaryAlpha": true,
+        "palette": true,
+        "flatCenter": true,
+        "horizontalEdgeUniform": true,
+        "verticalEdgeUniform": true,
+        "pipelineExact": true,
+        "fullRGBAEqual": true,
+        "comparedPixels": 147456
+      },
+      "sha256": "31237858bd16a90bc9cdda45dc0ea76b51576433446623ad53448a67d35b1683"
+    },
+    {
+      "file": "ui_dialog_choice_hover.png",
+      "path": "art/incoming/ui_dialog_choice_hover.png",
+      "grid": [
+        64,
+        16
+      ],
+      "scale": 12,
+      "output": [
+        768,
+        192
+      ],
+      "colors": 6,
+      "palette": [
+        "#1c1725",
+        "#6b4426",
+        "#7a5418",
+        "#b8862a",
+        "#ffe8a8",
+        "#fff0b5"
+      ],
+      "slice": [
+        5,
+        6,
+        5,
+        14
+      ],
+      "flatCenter": "#ffe8a8",
+      "checks": {
+        "binaryAlpha": true,
+        "palette": true,
+        "flatCenter": true,
+        "horizontalEdgeUniform": true,
+        "verticalEdgeUniform": true,
+        "pipelineExact": true,
+        "fullRGBAEqual": true,
+        "comparedPixels": 147456
+      },
+      "sha256": "1fd4520433e7505ef07e6468230184fde039d2b37dabf94ff1c4ea840b3e4b3d"
+    },
+    {
+      "file": "ui_dialog_choice_read.png",
+      "path": "art/incoming/ui_dialog_choice_read.png",
+      "grid": [
+        64,
+        16
+      ],
+      "scale": 12,
+      "output": [
+        768,
+        192
+      ],
+      "colors": 5,
+      "palette": [
+        "#1c1725",
+        "#286a49",
+        "#5ad16a",
+        "#86745c",
+        "#e5ddce"
+      ],
+      "slice": [
+        5,
+        6,
+        5,
+        14
+      ],
+      "flatCenter": "#e5ddce",
+      "checks": {
+        "binaryAlpha": true,
+        "palette": true,
+        "flatCenter": true,
+        "horizontalEdgeUniform": true,
+        "verticalEdgeUniform": true,
+        "pipelineExact": true,
+        "fullRGBAEqual": true,
+        "comparedPixels": 147456
+      },
+      "sha256": "901a1a49b5184fee78eeeb59d560ed4241ecfea0eb3ba5f57b2b58fa1073ba5b"
+    },
+    {
+      "file": "ui_dialog_note.png",
+      "path": "art/incoming/ui_dialog_note.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 24,
+      "output": [
+        768,
+        768
+      ],
+      "colors": 6,
+      "palette": [
+        "#1c1725",
+        "#286a49",
+        "#7a5418",
+        "#ffd166",
+        "#fff0b5",
+        "#fff6e6"
+      ],
+      "slice": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "flatCenter": "#fff6e6",
+      "checks": {
+        "binaryAlpha": true,
+        "palette": true,
+        "flatCenter": true,
+        "horizontalEdgeUniform": true,
+        "verticalEdgeUniform": true,
+        "pipelineExact": true,
+        "fullRGBAEqual": true,
+        "comparedPixels": 589824
+      },
+      "sha256": "cfa09d714f2c26e492b06745d467c17f65ced52e33cdebf18aace910e6b64d95"
+    },
+    {
+      "file": "ui_dialog_next.png",
+      "path": "art/incoming/ui_dialog_next.png",
+      "grid": [
+        16,
+        16
+      ],
+      "scale": 24,
+      "output": [
+        384,
+        384
+      ],
+      "colors": 4,
+      "palette": [
+        "#1c1725",
+        "#7a5418",
+        "#ffd166",
+        "#fff0b5"
+      ],
+      "checks": {
+        "binaryAlpha": true,
+        "palette": true,
+        "flatCenter": false,
+        "horizontalEdgeUniform": false,
+        "verticalEdgeUniform": false,
+        "pipelineExact": true,
+        "fullRGBAEqual": true,
+        "comparedPixels": 147456
+      },
+      "sha256": "e57c2c11385158ae0c68ccd73bf353b3b14cc263d37fe339c95c196c7dbb74c8"
     }
   ],
   "source": {
     "path": "art/source/51-dialog-talk-window.mjs",
-    "sha256": "21b0a4083481f7cbfb0f3d663550ef241978b895d828c943d723feee1e6a2614"
+    "sha256": "5270783dc52191466b6780bfdea814c248ccb986ba7098ac69f49ce4f0bf8fe8"
   },
   "checkSummary": {
-    "files": 7,
-    "pipelinePass": 7,
-    "fullRGBAPass": 7,
-    "comparedPixels": 2113536
+    "files": 15,
+    "pipelinePass": 15,
+    "fullRGBAPass": 15,
+    "comparedPixels": 3883008
+  },
+  "visualChecked": {
+    "all15InFinalMockup": true,
+    "stretchFramesSmallWideTall": true,
+    "all7ButtonStatesThreeWidths": true,
+    "portraitTransparentCenter": true
   }
 }
