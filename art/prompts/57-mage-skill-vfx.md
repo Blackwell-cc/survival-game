@@ -149,6 +149,8 @@ After the owner approves Part A2, use the same **round-2** style and technical r
 
 **Claude review of N53e (30e602b, 54c08ae), 2026-12-06: pass.** `fx_shield_break_12f` keeps the rim, cracks and shards and the middle third of every cell is fully clear. `fx_shield_max_8f` is now a dome with the bubble's silhouette and size, gold rim trim and a small gold rune ring on the ground, with the inside clear. The crystal facets read only as small glints, so Max is a subtle step up from the bubble. **Blink (3 sheets): pass.** For the remaining violet or blue N53 pieces, keep shipping a NORMAL-over-grass proof as the blink rebake (0a70eae) now does.
 
+**Claude review of the last 8 (ice lance, storm, max-form pillar, level-up ring; a549c51 and 5605136), 2026-12-06: pass. N53 is complete, 27/27.** Exact sizes, clean edges and unique frames. The blue and violet pieces keep their colour over grass with NORMAL; the gold strike and ring may use ADD. Minor, no fix needed: `fx_icelance_max_8f` has a few grey fringe pixels along the top edge over dark, and `fx_maxform_pillar_12f` carries a faint grey film over dark.
+
 - **Magic bolt (basic attack, arcane):** `fx_bolt_8f` (cell 64), `fx_bolt_hit_12f` (64), `fx_bolt_max_8f` (96, a violet-gold comet with a star tail), `fx_cast_orb_arcane_8f` (64).
 - **Chain lightning (storm):** `fx_spark_hit_12f` (64), `fx_spark_hit_max_12f` (96, violet ring burst), `fx_cast_orb_storm_8f` (64). The bolts themselves stay code-drawn.
 - **Meteor (fire):** `fx_meteor_8f` (128, a burning rock falling down-left), `fx_meteor_target_1f.png` (256, light, warning rune), `fx_meteor_impact_12f` (256), `fx_meteor_crater_1f.png` (128), `fx_meteor_max_8f` (192, blue-white core), `fx_meteor_max_impact_16f` (256).
