@@ -19,12 +19,20 @@ const PAL={
   bench:['#392925','#553b29','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#b28f6b','#caa47c','#dcba92','#4f4a47','#817166','#b7a38d'],
   planter:['#392925','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#4f4a47','#8b7059','#b28f6b','#384c32','#536733','#71853c','#91a451','#adba64','#bb527c','#dd7599','#ef9daf','#e7a52d','#f5cb54','#fae69c','#f5edc9','#f3d4cc'],
   flower_bed:['#392925','#4f4a47','#625650','#817166','#9c8b7a','#b7a38d','#cbb69f','#deccb4','#ead9be','#553b29','#384c32','#536733','#71853c','#91a451','#adba64','#bb527c','#dd7599','#ef9daf','#e7a52d','#f5cb54','#fae69c','#f5edc9','#f3d4cc'],
+  herb_garden_bed:['#392925','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#384c32','#536733','#71853c','#91a451','#adba64','#d3d78a','#553b29','#744325','#5c3d60','#936692','#bd8aaf','#b7a38d','#ead9be','#f5edc9','#b87121','#e7a52d','#f5cb54'],
+  barrel_group:['#392925','#553b29','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#b28f6b','#caa47c','#dcba92','#4c4447','#625650','#8b7059','#b7a38d','#b87121','#e7a52d'],
+  crate_group:['#392925','#553b29','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#b28f6b','#caa47c','#dcba92','#4f4a47','#817166','#b7a38d'],
+  sacks:['#392925','#553b29','#744325','#75502f','#916334','#ad7839','#c4934a','#d7aa60','#8b7059','#b28f6b','#caa47c','#dcba92','#e8cda8','#f2ddbd','#b87121','#e7a52d','#f5cb54','#fae69c'],
 };
 const CONFIG={
   lamp_post:{foot:[17,110,19,9],lanterns:[[12,39]],floorRule:'source mauve-grey cast shadow below lower85% removed by local material rule',visual:'Complete slender lamp, brass/glass and stone foot; native silhouette and warm upper-left materials inspected.'},
   bench:{foot:[16,43,89,16],floorStart:.65,floorRule:'mauve-grey external guide floor shadow removed below lower65%',visual:'Fresh warm oak bench, three back slats, seat and legs; blank surfaces, no attached ground.'},
   planter:{foot:[17,55,31,12],floorStart:.65,floorRule:'mauve-grey external guide floor shadow removed below lower65%',visual:'Single wooden flower planter; yellow, cream and pink flowers, leaves, two iron bands.'},
   flower_bed:{foot:[7,41,108,18],floorStart:.55,floorRule:'mauve-grey external guide floor shadow removed below lower55%',visual:'Low oval grey-beige masonry flower bed, multicolour flowers, soil and leaves; no extra environment.'},
+  herb_garden_bed:{foot:[6,60,108,19],floorStart:.7,floorRule:'mauve-grey external guide floor shadow removed below lower70%',visual:'Separate framed apothecary herb garden with six plant clusters; sage, lavender, rosemary, basil and daisies retained, no shop baked in.'},
+  barrel_group:{foot:[10,72,92,15],floorStart:.7,floorRule:'mauve-grey external guide floor shadow removed below lower70%',visual:'Exactly three fresh wooden barrels, one large rear, one smaller upright and one lying at front; metal hoops and rivets.'},
+  crate_group:{foot:[10,71,92,16],floorStart:.65,floorRule:'mauve-grey external guide floor shadow removed below lower65%',visual:'Three plank supply crates with diagonal braces and small metal corner/rivet details. No labels or symbols.'},
+  sacks:{foot:[9,45,70,14],floorStart:.65,floorRule:'mauve-grey external guide floor shadow removed below lower65%',visual:'Three woven supply sacks, two tied with rope and one open grain sack. No readable marks; fine source weave filtered to native clusters.'},
 };
 
 function components(mask,w,h){
@@ -89,11 +97,19 @@ function fitBody(clean,a,pal){
 }
 
 function makeShadow(body,foot){
-  const shadow=new Raster(body.width,body.height),[x,y,w,d]=foot,dx=Math.min(8,Math.max(3,Math.round(w*.22))),dy=Math.min(5,Math.max(2,Math.round(d*.25)));
-  // Short down-right projection of the actual floor footprint, never object/roof silhouette.
-  shadow.polygon([[x,y],[x+w-1,y],[Math.min(body.width-2,x+w-1+dx),Math.min(body.height-3,y+d-1+dy)],[x+dx,Math.min(body.height-3,y+d-1+dy)]],'#000000');
+  const shadow=new Raster(body.width,body.height),[x,y,w,d]=foot,dx=Math.min(body.width-2-(x+w-1),8,Math.max(3,Math.round(w*.22))),dy=Math.min(body.height-3-y,5,Math.max(2,Math.round(d*.25)));
+  // Short down-right projection from the REAR floor edge. Its displacement is chosen
+  // to fit the available margins before rasterizing; no off-canvas mask is cropped.
+  assert(dx>0&&dy>0,'shadow requires real right/bottom room');
+  shadow.polygon([[x,y],[x+w-1,y],[x+w-1+dx,y+dy],[x+dx,y+dy]],'#000000');
   for(let yy=0;yy<body.height;yy++)for(let xx=0;xx<body.width;xx++)if(body.get(xx,yy)[3])shadow.put(xx,yy,null);
   return shadow;
+}
+
+function floorFootprint(body,cfg){
+  const y=cfg.foot[1];let left=body.width,right=-1;
+  for(let yy=y;yy<body.height;yy++)for(let x=0;x<body.width;x++)if(body.get(x,yy)[3]){left=Math.min(left,x);right=Math.max(right,x);}
+  assert(right>=left,'actual body footprint must exist');return[left,y,right-left+1,body.height-1-y];
 }
 
 function inspect(p){
@@ -115,21 +131,22 @@ function pipeline(a,p){
 function finish(key){
   const a=plan.find(a=>a.key===key);assert(a,`unknown small-prop ${key}`);
   if(fs.existsSync(`${CANONICAL}/art/incoming/${a.file}`)){console.log(`SKIPPED ${key}: canonical already exists`);return{skip:key};}
-  const generationPath=fs.existsSync('art/source/n50-g5-generation.json')?'art/source/n50-g5-generation.json':`${PRODUCER}/art/source/n50-g5-generation.json`;
-  const generated=JSON.parse(fs.readFileSync(generationPath)),g=generated.find(g=>g.key===key);if(!g){console.log(`MISSING ${key}: no guide record`);return{missing:key};}
+  const generationPath=[`${PRODUCER}/art/source/n50-g5-generation.json`,'art/source/n50-g5-generation.json'].find(p=>fs.existsSync(p)&&JSON.parse(fs.readFileSync(p)).some(g=>g.key===key));
+  if(!generationPath){console.log(`MISSING ${key}: no guide record`);return{missing:key};}
+  const generated=JSON.parse(fs.readFileSync(generationPath)),g=generated.find(g=>g.key===key);
   const source=fs.existsSync(g.guide)?g.guide:path.join(PRODUCER,g.guide);if(!fs.existsSync(source)){console.log(`MISSING ${key}: no guide PNG`);return{missing:key};}
   assert(CONFIG[key]&&PAL[key],`${key} requires source visual review and native material/anchor configuration`);
   const sourceSHA=sha(source);assert.equal(sourceSHA,g.sha256,'raw source hash must match X1 record');
-  const clean=sourceBody(source,key),pal=PAL[key].map(c=>color(c).slice(0,3)),parts=fitBody(clean,a,pal),cfg=CONFIG[key],body=parts.body,shadow=makeShadow(body,cfg.foot),p=copy(shadow);paste(p,body);
+  const clean=sourceBody(source,key),pal=PAL[key].map(c=>color(c).slice(0,3)),parts=fitBody(clean,a,pal),cfg=CONFIG[key],body=parts.body,foot=floorFootprint(body,cfg),shadow=makeShadow(body,foot),p=copy(shadow);paste(p,body);
   const info=inspect(p);assert(info.colourCount<=a.colorLimit);assert.deepEqual(info.alpha,[0,255]);assert(info.blackShadowPixels>0,'floor shadow required');
   const bb=bounds(body),sb=bounds(shadow);assert.equal(bb[3],a.grid[1]-2);assert(bb[0]>0&&bb[1]>0&&bb[2]<a.grid[0]-1);assert(sb[0]>0&&sb[1]>0&&sb[2]<a.grid[0]-1&&sb[3]<a.grid[1]-1);
   const nativePath=`${OUT}/${a.file}`;write(nativePath,p);write(`${SCRATCH}/masks/${key}-body.png`,body);write(`${SCRATCH}/masks/${key}-shadow.png`,shadow);write(`${SCRATCH}/zoom/${key}.png`,scale(p,4));
-  const test=pipeline(a,p),[fx,fy,fw,fd]=cfg.foot;
+  const test=pipeline(a,p),[fx,fy,fw,fd]=foot;
   return{...a,nativePath,plannedTarget:`art/incoming/${a.file}`,sha256:sha(nativePath),status:'native candidate',canonical:false,acceptance:'requires n34 importer + independent X4 QA; no owner approval or runtime integration claimed',
     anchors:{units:'nativeGridPixels',origin:[Math.floor(a.grid[0]/2),a.grid[1]-2],groundOrigin:[Math.floor(a.grid[0]/2),a.grid[1]-2],frontBaseRow:a.grid[1]-2,lanterns:cfg.lanterns||[],windowLights:[],blockingFootprint:{x:fx,y:fy,width:fw,depth:fd,bottom:fy+fd}},
     bodyBounds:bb,visibleShadowBounds:sb,nativePalette:info.palette,nativeColourCount:info.colourCount,nativeAlpha:info.alpha,blackShadowPixels:info.blackShadowPixels,bodyBlackPixels:0,
     rawGuide:{guide:g.guide,sha256:sourceSHA,sourceKind:g.sourceKind,sourceSize:clean.sourceSize,prompt:g.prompt,referenceRole:g.referenceRole,refs:g.refs,generationRecordSHA256:sha(generationPath)},
-    processing:{...clean.cleanup,...parts.fit,floorSourceCleanup:cfg.floorRule,shadow:'exact pureblack binary mask projected down-right from base footprint, clipped only by opaque body; never used in body',outline:'1 native pixel local dark hue, no black',dither:false,blur:false},
+    processing:{...clean.cleanup,...parts.fit,floorSourceCleanup:cfg.floorRule,shadow:'exact pureblack binary mask projected down-right from rear floor edge of measured base footprint; displacement fits real margins before rasterizing; occluded by opaque body, never in body',outline:'1 native pixel local dark hue, no black',dither:false,blur:false},
     pipelineQA:test,visualQA:{status:'inspected candidate; independent X4/n34 review pending',notes:cfg.visual,scaleProof:`${SCRATCH}/native-atlas.png`,noClippedBody:true,noClippedShadow:true,approvedConceptPixelsUsed:false}};
 }
 
