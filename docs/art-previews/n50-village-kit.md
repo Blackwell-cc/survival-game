@@ -1,33 +1,41 @@
-# N50 หมู่บ้าน HD — 13/55 PNG
+# N50 หมู่บ้าน HD — 24/55 PNG
 
-บ้านแดงstyleanchor rootผ่านและเผยแพร่3301e2cแล้ว; FrameA6เผยแพร่8d02e29แล้ว; ชุดใหม่FrameB6คืองานช่องน้ำ/น้ำพุstatic/น้ำFX3f/ต้นไม้3แบบ ส่งrootตรวจต่อ ไม่มีการแก้runtime/registry และไม่อ้างN48เมืองใหม่integrated
+First19เผยแพร่และrootตรวจผ่านแล้ว (style3301e2c / FrameA8d02e29 / FrameB230ae53 / G3first6 7dccaf7). ชุดใหม่G3last5คือ stall_red/blue/green + quest_board/market_board ตรวจรับจากnativecandidateที่ทีมสร้างไว้ด้วยbuiltin image_genแยกfileใหม่ ไม่generateซ้ำ ไม่crop/pasteconcept และไม่เปลี่ยน19canonicalก่อนหน้า
 
-รายชื่อจริงในprompt55Bคือ55PNG (queueใช้ราว56เป็นประมาณการ): anchor1 + townframe12 + shops11 + riverhomes10 + small21 แผนworld/native/scale/capทุกไฟล์อยู่ art/source/n50-plan.json
+รายชื่อจริงprompt55Bมี55PNG (queueใช้ราว56เป็นประมาณการ). World/native/scale/capครบใน art/source/n50-plan.json. ยังไม่อ้างintegratedในเกมหรือN50ownerapproval
 
-## ภาพตรวจ
+## ภาพตรวจและสเกล
 
-- [Atlasnative1×](n50-native-atlas.png): ทุกชิ้นกริดจริง เห็นN47Warrior92native/46worldข้างบ้านแดงที่baseline958เดียวกัน blackshadowแสดงopacity0.2บนN49grass
-- [กำแพง4H/3V](n50-wall-wrap.png): ต่อgeometryจริง ไม่มีendcapsหรือaveragefog
-- [ประตูพร้อมWarriorที่FullHD](n50-gate-passage-gameview.png): โลกสูง640px, world×1.6875, HD×0.84375 (native2276×1280→1920×1080bilinear) ประตูNวาง878,340 / hero1074,670 เท้าnative778เดียวกัน ผ่านช่อง208native=104worldจริง เป็นscale/geometryproof ไม่ใช่เมืองN48ที่rebuildครบ
-- [บ้านแดงscaleเดิม](n50-house-red-scale.png) / [gameviewเดิม](n50-house-red-gameview.png)
+- [Nativeatlas1×ทุกชิ้น](n50-native-atlas.png): shaderแสดงpureblackshadowopacity0.2บนN49grass มีWarriorN47approvedข้างhouseแดงที่baselineเดียวกัน ดูตำแหน่งnativeAtlasPackingในJSON
+- [Kitรวม](n50-village-kit.png) / [ประตูFullHD](n50-gate-passage-gameview.png): โลกสูง640px world×1.6875 / HD×0.84375, N47ตัว92native=46world=77.625screenpx
+- [H/Vต่อจริง](n50-wall-wrap.png) / [H–riverwall–H](n50-wall-water-wrap.png) / [น้ำพุ3poses](n50-fountain-overlay-3poses.png) / [GIF](n50-fountain-overlay.gif)
+- ภาพเหล่านี้ยังเป็นscale/geometryproofของkit ไม่ใช่rebuildเมืองN48ครบ (ทำเมื่อครบkit)
 
-## วิธีทำและgeometry
+## G3shops/plazaครบ11ชิ้น
 
-ทุกassetมีbuiltin image_genใหม่แยกต่อfile ใช้N48conceptทั้งภาพและบ้านแดงเป็นidentity/style reference ไม่crop/pasteconcept Rawguideมีพิกเซลหลงสีดำภายนอก จึงเก็บprimarybodycomponent+internalcavityเดิมและแยกfloor-shadow componentขวาล่างก่อนfit ไม่มีfloatingartifactsในcanonical Alpha0/255ทุกไฟล์; outline1nativepixelเฉดเข้มวัสดุไม่ใช้black; #000000สงวนเฉพาะfloor shadow
+Innmoon/porch/flowers, purpleapothecary+bottlewindow, smithyforge+anvilsign, blueclasshall+sunwindow/banners2, lockedguild+closedshutters+blankbanner, purplegoldtent+mirror/hangerตรงN48ที่ผ่านแล้ว ไม่มีrow21tables/gardenฝังเกินโจทย์ Guide/pixelcandidate/provenanceอยู่art/source/n50-g3-*; ตรวจguideSHAและcandidateSHAก่อนexpandตามgrid2×จริงทุกfile ใช้n50-adopt.mjsรับเฉพาะkeyที่rootปลดตามลำดับ; รอบล่าสุด5key. Door/chimney/lantern/windows/forge/mirror landmarksตามnativepixelsตรวจทึบบนbodyแล้ว; blockingfootprintsอยู่ในcanvas
 
-หอระฆังnative240×600ขยาย×2=480×1200ไม่ใช่×3 ประตู520×440/480×400ขยาย×2 ช่องguideเดิมหลังfitกว้าง163/124nativeจึงcalibrateด้วย3-segmentnativewarpให้208exact พร้อมclearalpha0rectangleล่าง96แถวทุกพิกเซลและต่อstonejambขอบให้ตรวจwidthจริงได้ Sunkeystonegoldpixelsคงaspectจากrasterก่อนwarp ไม่ยืดเป็นวงรี ไม่ใช้blackvoidปิดช่อง
+## Geometryที่ตรวจแล้ว
 
-Hwallใช้sourcegeneratedbody1379×479sampleuniformตามheight139→400×139แล้วcropช่วงกลาง128 จึงได้bodyสูง139native/69.5worldพร้อมเม็ดหินสัดส่วนเดิม ไม่ยืดทั้งแถบ4merlons จากนั้นใช้capbitmapสมบูรณ์ของguideเดิมจัดperiod64nativeและmin-errorrasterquiltซ่อมรอยต่อ Vwallใช้uniformscaleตามwidth44nativeแล้วcropความยาวให้192 จึงbodybounds[7,0,44,191]กว้าง38native/19world ไม่ใช่ช่องใสส่วนใหญ่ และparapetedgeperiod32native ทั้งสองทิศต่อRGBAขอบจริงได้; wallHมีshadowrow139ที่ขอบล่าง / wallVมีbody+side-shadowต่อผ่านขอบบนล่างโดยตั้งใจสำหรับtile ไม่มีstandaloneendcap
+- Gates2กว้าง208native=104worldจริง, lower96rowsโปร่ง19968pixelsต่อประตู; ใช้collisionสองpiersห้ามboxรวมปิดช่อง
+- WallH/Vต่อRGBAทุกขอบ; H–waterทุก4crosspairs×140rowsตรงทุกค่า ทั้งstonecoursesและcap64period ไม่มีseamfog. Riverflowrect[40,92,112,48]native=56worldเปิดalpha0ไม่มีblackvoid เหลือpiers20worldในชิ้น96world
+- FountaingroundBasinCenter[200,243]ต้องalignN49mosaiccentre, originbottomfront[200,298]ต่ำกว่า55native. Spout[200,79], overlayorigin[136,71]+local[64,8]ตรงกัน. WaterFXtotalgrid384×128scale1/frameInfo3×128 ไม่ขยาย, emitters3จุดนิ่ง, posesต่างจริง1090/1048/1147pixels, เก็บsemanticdroplets20componentsและไม่มีgroundblackshadow (staticbaseมีแล้ว)
+- ทุกbodyไม่มี#000000; pureblackใช้เฉพาะfloor-shadow. Alpha0/255, caps48building/24small; outline1nativepixelเฉดวัสดุ แสงซ้ายบน; วัตถุตั้งพื้นฐานท้าย2แถว ส่วนwalltile/airborneFXมีroleexceptionระบุJSON
 
-JSONรายงานnativebodybounds/visibleblackshadowcounts/door/chimney/lantern/windows/gatepassage/blockingfootprintครบ ประตูใช้collisionboxesสองเสาแยกกัน **ห้ามใช้boxรวมปิดช่องเดิน** ภาพบ้านแดงcanonicalคงSHA73aca3a3899fd96c999c45c636b8c2af3686eacabdd9de5794db1f490cd0c6e5ทุกไบต์
+## Checksและประกอบซ้ำ
 
-## Pipeline
+Current24PNG รวม13,957,520expandedpixels เปรียบเทียบทุกRGBAblockกับnativeและpipelineแล้ว; รายงานart/source/n50-validation.json (node art/source/n50-audit.mjs). ชุดใหม่5 npm run art exact×3ผ่านทั้งหมด. WallVใช้--min-grid=56ระบุคืน56×192โดยชัดเจน (ตัวแปลงปัจจุบันMIN_GRID16); น้ำFXnativeCOPY3×128ผ่าน. ไม่มีการแก้tools/runtime/status/registry
 
-npm run art -- --out=art/.scratch/n50/check <file> ผ่านexactgridทั้งหมด; wallVใช้ --min-grid=56 เพื่อระบุกริดคืน56×192ให้ตรงสเปก (ตัวแปลงปัจจุบันมีMIN_GRID16) ไม่แก้tools Sourceguide/prompt/SHA/nativefinishing/anchorsอยู่art/source/n50-* · รันใหม่ด้วย n50-normalize.mjs สำหรับhouse / n50-finish.mjs <keys> สำหรับFrameA / n50-preview.mjs สำหรับภาพตรวจ
+Sourcecommands: n50-normalize.mjs(house), n50-finish.mjs(keysFrameA/Bstatic), n50-effects.mjs(water3f), n50-adopt.mjs(keysG3), n50-preview.mjs และn50-audit.mjs. Metadataรายfileมีpalette/guideSHA/canonicalSHA/actualanchors/finishingmethod; rawguidesไม่ใช่selectedruntimeassets
 
 | ไฟล์ | Native ×scale | สี/cap | bodybounds | visibleblackpixels |
 |---|---|---|---|---|
 | prop_town_house_red.png | 300×320 ×3 | 44/48 | 14,31,283,318 | 495 |
+| prop_town_inn.png | 440×380 ×2 | 45/48 | 13,4,415,378 | 856 |
+| prop_town_potion_shop.png | 340×360 ×3 | 48/48 | 7,17,332,358 | 848 |
+| prop_town_smithy.png | 440×360 ×2 | 45/48 | 7,14,418,358 | 982 |
+| prop_town_class_hall.png | 560×460 ×2 | 45/48 | 7,27,542,458 | 539 |
+| prop_town_guild_house.png | 400×380 ×3 | 44/48 | 7,38,389,378 | 619 |
 | prop_town_bell_tower.png | 240×600 ×2 | 41/48 | 13,5,211,598 | 146 |
 | prop_town_gate_north.png | 520×440 ×2 | 37/48 | 7,4,497,438 | 354 |
 | prop_town_gate_south.png | 480×400 ×2 | 36/48 | 6,26,468,398 | 161 |
@@ -35,24 +43,16 @@ npm run art -- --out=art/.scratch/n50/check <file> ผ่านexactgridทั�
 | prop_town_wall_v.png | 56×192 ×3 | 17/24 | 7,0,44,191 | 768 |
 | prop_town_wall_corner.png | 140×180 ×3 | 37/48 | 27,4,110,178 | 49 |
 | prop_town_wall_water.png | 192×140 ×3 | 17/24 | 0,0,191,138 | 60 |
+| prop_town_wardrobe_tent.png | 260×220 ×3 | 37/48 | 10,4,224,218 | 506 |
+| prop_town_stall_red.png | 200×180 ×3 | 42/48 | 10,4,187,178 | 310 |
+| prop_town_stall_blue.png | 200×180 ×3 | 42/48 | 8,4,186,178 | 309 |
+| prop_town_stall_green.png | 200×180 ×3 | 42/48 | 7,8,180,178 | 331 |
+| prop_town_quest_board.png | 140×160 ×3 | 23/24 | 7,6,124,158 | 177 |
+| prop_town_market_board.png | 140×160 ×3 | 23/24 | 7,12,116,158 | 382 |
 | prop_town_fountain.png | 400×300 ×3 | 43/48 | 32,6,366,298 | 820 |
 | prop_town_fountain_water_3f.png | 384×128 ×1 | 13/24 | 7,7,376,120 | 0 |
 | prop_town_tree_mushroom.png | 300×380 ×3 | 32/48 | 7,54,292,378 | 196 |
 | prop_town_tree_oak.png | 280×340 ×3 | 29/48 | 7,47,272,338 | 110 |
 | prop_town_tree_pine.png | 160×280 ×3 | 30/48 | 17,4,142,278 | 83 |
 
-Independent full RGBA report: art/source/n50-validation.json (node art/source/n50-audit.mjs). Current13PNG =7,265,120expandedpixels, binaryalpha, caps48/24, source-bodyblack0, both208nativepassages/lower96rowsclear andwallRGBAjoinsPASS.
-
-## FrameB6 / 13/55
-
-[Atlas1×ทุกชิ้น](n50-native-atlas.png) วางN47ข้างhouseแดงที่baselineเดียวกัน · [H–water–H](n50-wall-water-wrap.png) · [น้ำพุ3poses](n50-fountain-overlay-3poses.png) / [GIF](n50-fountain-overlay.gif)
-
-wall_waterใช้edgeRGBA/stonecourses/merlonheightจากwallHที่เผยแพร่แล้ว และarchrasterใหม่กลางชิ้น เลือกclearflowrect[40,92,112,48]native=56worldกว้าง เหลือpiers20worldในwall96worldให้เหมาะN48inlet ทั้งH→water/water→Hและselfขอบ140แถวRGBAตรงทุกค่า ไม่มีRGBblackปิดช่องน้ำ
-
-Fountainnative400×300×3 ไม่มีfallingbaked/mosaic/staticfloor Spout[200,79], upperpool[200,108], lowerpool[200,199], **groundBasinCenter[200,243]**ให้alignกับmosaiccentre ไม่ใช้originbottomfront[200,298] ซึ่งต่ำกว่าจุดกลาง55native ระบุwaterOverlayOrigin[136,71] / localspout[64,8]ตรงกันทุกpose
-
-WaterFXsheetเป็นnative**gridtotal384×128 scale1 / frameInfo3cells128×128** ไม่ขยาย และไม่มีgroundblackshadowเพราะstaticfountainมีแล้ว การเลือกsemanticblueflowเก็บdropletsตั้งใจ20components (ไม่ใช้largestcomponentลบทิ้ง) แล้วทำ3keyposesของtexture/ripples/dropletsต่างจริง1090/1048/1147RGBApixels emitter3จุดนิ่งทุกpose · เป็นexceptionเชิงบทบาทFXจากกฎฐาน/เงาวัตถุตั้งพื้น
-
-ต้นไม้3ชนิดตามN48 ไม่มีหน้า/propsอื่นฝัง เก็บlocalgreenoutlineและshadowpureblackขวาล่าง (oak/pineใช้sourceflooralpha16thresholdเพื่อเก็บเงาอ่อนเดิม แล้วทำbinaryshapeให้rendererคุมopacity ไม่ใช่halo)
-
-รัน6ไฟล์ด้วยnpm run art -- --out=art/.scratch/n50/check <files>: static5 exact×3 / FX COPY3×128ผ่าน ทั้ง7canonicalก่อนหน้าคงSHAทุกไบต์ ตรวจเต็ม13PNGรวม7,265,120expandedpixelsด้วย n50-audit.mjs SourceFXเพิ่มn50-effects.mjs และn50-water-preview.mjs / anchorsจริงทั้งหมดในn50-anchors.json
+G3last5: แผงแดงผลไม้/น้ำเงินผ้า/เขียวเครื่องมือต่างกันตามN48; questboardมีหลังคา/marketboardเป็นeasel กระดาษเปล่าไม่มีletters. Counter/noticecentresและfloor-shadowตรวจจากnativecandidateจริง cap48stalls/24boards หน้าต่าง/ประตูไม่เติมเมื่อไม่มี. Old19SHAคงเดิม; n50-validation.jsonรายงาน24PNG/13,957,520expandedpixels.

@@ -1333,17 +1333,1330 @@
         "noClippedShadow": true,
         "approvedConceptPixelsUsed": false
       }
+    },
+    {
+      "key": "hay_bale",
+      "file": "prop_town_hay_bale.png",
+      "worldSize": [
+        48,
+        36
+      ],
+      "grid": [
+        96,
+        72
+      ],
+      "scale": 3,
+      "colorLimit": 24,
+      "pin": "all",
+      "group": "small-props",
+      "description": "Dry hay bale.",
+      "conceptWorldAnchor": null,
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          48,
+          70
+        ],
+        "groundOrigin": [
+          48,
+          70
+        ],
+        "frontBaseRow": 70,
+        "lanterns": [],
+        "windowLights": [],
+        "blockingFootprint": {
+          "x": 8,
+          "y": 55,
+          "width": 81,
+          "depth": 16,
+          "bottom": 71
+        }
+      },
+      "nativePath": "art/source/n50-g5-pixels/prop_town_hay_bale.png",
+      "plannedTarget": "art/incoming/prop_town_hay_bale.png",
+      "sha256": "d5fbe4dcb20ff5108ee054b86059d420224fe0fa51f681a61fce3f8f0a798295",
+      "status": "native candidate",
+      "canonical": false,
+      "acceptance": "requires n34 importer + independent X4 QA; no owner approval or runtime integration claimed",
+      "bodyBounds": [
+        6,
+        16,
+        88,
+        70
+      ],
+      "visibleShadowBounds": [
+        9,
+        55,
+        92,
+        58
+      ],
+      "nativePalette": [
+        "#000000",
+        "#392925",
+        "#553b29",
+        "#744325",
+        "#75502f",
+        "#916334",
+        "#ad7839",
+        "#b87121",
+        "#c4934a",
+        "#d7aa60",
+        "#e7a52d",
+        "#f5cb54"
+      ],
+      "nativeColourCount": 12,
+      "nativeAlpha": [
+        0,
+        255
+      ],
+      "blackShadowPixels": 16,
+      "bodyBlackPixels": 0,
+      "rawGuide": {
+        "guide": "art/source/n50-g5-guides/hay_bale-guide.png",
+        "sha256": "6619ba04450f1cb10b5e6c860dc22e61a623ab17800d53662ab56106da644323",
+        "sourceKind": "fresh built-in imagegen raster; guide only",
+        "sourceSize": [
+          1448,
+          1086
+        ],
+        "prompt": "Use case: stylized-concept. Make a BRAND NEW ORIGINAL raster pixel-art-looking source guide for ONE game prop for UP Class Online. Genuine transparent background with a real alpha channel. This is source artwork only; the project artist will redraw/normalize to an exact HD pixel grid later. Match the approved project's warm medieval village materials as described: warm oak and dark brown timber, grey-beige stone, antique brass, amber lantern light, cream plaster where specified, terracotta red-orange where specified. Top-down three-quarter FRONT game camera, slight right side visible, upper-left sunrise lighting. Crisp small hard-edged color clusters and thin local dark-hue outlines, compact professional RPG pixel detailing, limited small-prop palette intended for <=24 final colors. No white sticker border, no pure-black body/outline/voids. No text, letters, digits, watermark, real religious symbols, people/NPCs, buildings or surrounding environment. No grass/floor rectangle attached. Original new drawing, no crop/trace/paste of project concept pictures. Full object/group visible with a little clear right/bottom space for a short cast shadow down-right; transparent everywhere else. Avoid diffuse glow and painterly blur.\nTARGET: world 48x36 px; native final grid 96x72 (HD2), later integer upscale x3. Compose the object to this width:height aspect with all extremities in frame. Never print dimensions or labels.\nSUBJECT: ONE squat rectangular golden straw bale bound by TWO dark rope bands. Warm pale-gold top, ochre front/right shadows, short directional straw clusters rather than noisy filaments. Rustic village farm supply, no loose grass or exterior ground.",
+        "referenceRole": "Project N48/N50 material identity only; original new generation, no crops or traced pixels.",
+        "refs": [
+          {
+            "path": "art/incoming/prop_town_house_red.png",
+            "sha256": "73aca3a3899fd96c999c45c636b8c2af3686eacabdd9de5794db1f490cd0c6e5",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-concept.png",
+            "sha256": "1570e141f37a0835a400bb1d3829de4efc9af9220c5123cf895507c51a4fd577",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-gameview.png",
+            "sha256": "08c7516b9cc80f513cd43902aeeb47e9467014a8e56478336bd5b57e71aa7ad0",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-market.png",
+            "sha256": "d1c0554c8f18616ca037c7ba07e4956e6e12b170127fd7dd1db75b33cf8d524d",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          }
+        ],
+        "generationRecordSHA256": "0379314ae8e472cad459415d720fef7d9cffb53853e3871843ebcb1502219129"
+      },
+      "processing": {
+        "alphaThreshold": 180,
+        "keptComponents": 1,
+        "removedFloorPixels": 6776,
+        "discardedSpecks": 1281,
+        "uniform": true,
+        "scale": 0.07381370826010544,
+        "sourceCrop": [
+          168,
+          208,
+          1305,
+          949
+        ],
+        "placement": [
+          6,
+          16
+        ],
+        "sampledSize": [
+          84,
+          55
+        ],
+        "method": "alpha-coverage square-footprint uniform sampling, hard24-colour material ramps,1nativepixel local dark outline",
+        "floorSourceCleanup": "mauve-grey external guide floor shadow removed below lower65%",
+        "shadow": "exact pureblack binary mask projected down-right from rear floor edge of measured base footprint; displacement fits real margins before rasterizing; occluded by opaque body, never in body",
+        "outline": "1 native pixel local dark hue, no black",
+        "dither": false,
+        "blur": false
+      },
+      "pipelineQA": {
+        "command": "npm run art -- --min-grid=72 --out=art/.scratch/n50-g5-pixels/converted art/.scratch/n50-g5-pixels/expanded/prop_town_hay_bale.png",
+        "output": "> game-online@0.0.1 art\n> node tools/pixelate.mjs --min-grid=72 --out=art/.scratch/n50-g5-pixels/converted art/.scratch/n50-g5-pixels/expanded/prop_town_hay_bale.png\n\nOK   prop_town_hay_bale.png: 288x216 is an exact x3 pixel grid -> 96x72, unchanged otherwise\n\n1 converted, 0 failed -> art/.scratch/n50-g5-pixels/converted",
+        "nativeDimensions": [
+          96,
+          72
+        ],
+        "fullRGBAEquality": true,
+        "expandedSHA256": "2c25d0960b1004a5e574cb8551be6eaa08ec54ed5a97399cf73ddc10ecba9884",
+        "convertedSHA256": "d5fbe4dcb20ff5108ee054b86059d420224fe0fa51f681a61fce3f8f0a798295"
+      },
+      "visualQA": {
+        "status": "inspected candidate; independent X4/n34 review pending",
+        "notes": "One rectangular golden dry hay bale with exactly two brown rope bindings, visible straw tufts retained as clean native clusters.",
+        "scaleProof": "art/.scratch/n50-g5-pixels/native-atlas.png",
+        "noClippedBody": true,
+        "noClippedShadow": true,
+        "approvedConceptPixelsUsed": false
+      }
+    },
+    {
+      "key": "hand_cart",
+      "file": "prop_town_hand_cart.png",
+      "worldSize": [
+        60,
+        48
+      ],
+      "grid": [
+        120,
+        96
+      ],
+      "scale": 3,
+      "colorLimit": 24,
+      "pin": "all",
+      "group": "small-props",
+      "description": "Hand cart.",
+      "conceptWorldAnchor": null,
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          60,
+          94
+        ],
+        "groundOrigin": [
+          60,
+          94
+        ],
+        "frontBaseRow": 94,
+        "lanterns": [],
+        "windowLights": [],
+        "blockingFootprint": {
+          "x": 13,
+          "y": 74,
+          "width": 95,
+          "depth": 21,
+          "bottom": 95
+        }
+      },
+      "nativePath": "art/source/n50-g5-pixels/prop_town_hand_cart.png",
+      "plannedTarget": "art/incoming/prop_town_hand_cart.png",
+      "sha256": "571f7d135a5e1c653a8fc5610ff18b541d819c60a03a0bad3636163c786c911a",
+      "status": "native candidate",
+      "canonical": false,
+      "acceptance": "requires n34 importer + independent X4 QA; no owner approval or runtime integration claimed",
+      "bodyBounds": [
+        13,
+        4,
+        117,
+        94
+      ],
+      "visibleShadowBounds": [
+        14,
+        74,
+        113,
+        78
+      ],
+      "nativePalette": [
+        "#000000",
+        "#392925",
+        "#553b29",
+        "#625650",
+        "#744325",
+        "#75502f",
+        "#817166",
+        "#916334",
+        "#ad7839",
+        "#b28f6b",
+        "#b87121",
+        "#c4934a",
+        "#caa47c",
+        "#d7aa60",
+        "#dcba92",
+        "#e7a52d",
+        "#e8cda8"
+      ],
+      "nativeColourCount": 17,
+      "nativeAlpha": [
+        0,
+        255
+      ],
+      "blackShadowPixels": 301,
+      "bodyBlackPixels": 0,
+      "rawGuide": {
+        "guide": "art/source/n50-g5-guides/hand_cart-guide.png",
+        "sha256": "90f6451236d187c432005f2ad0dea11655e05a925fbc72136109d72fd75d6c0a",
+        "sourceKind": "fresh built-in imagegen raster; guide only",
+        "sourceSize": [
+          1402,
+          1122
+        ],
+        "prompt": "Use case: stylized-concept. Make a BRAND NEW ORIGINAL raster pixel-art-looking source guide for ONE game prop for UP Class Online. Genuine transparent background with a real alpha channel. This is source artwork only; the project artist will redraw/normalize to an exact HD pixel grid later. Match the approved project's warm medieval village materials as described: warm oak and dark brown timber, grey-beige stone, antique brass, amber lantern light, cream plaster where specified, terracotta red-orange where specified. Top-down three-quarter FRONT game camera, slight right side visible, upper-left sunrise lighting. Crisp small hard-edged color clusters and thin local dark-hue outlines, compact professional RPG pixel detailing, limited small-prop palette intended for <=24 final colors. No white sticker border, no pure-black body/outline/voids. No text, letters, digits, watermark, real religious symbols, people/NPCs, buildings or surrounding environment. No grass/floor rectangle attached. Original new drawing, no crop/trace/paste of project concept pictures. Full object/group visible with a little clear right/bottom space for a short cast shadow down-right; transparent everywhere else. Avoid diffuse glow and painterly blur.\nTARGET: world 60x48 px; native final grid 120x96 (HD2), later integer upscale x3. Compose the object to this width:height aspect with all extremities in frame. Never print dimensions or labels.\nSUBJECT: ONE empty rustic wooden hand cart, open oak plank box, TWO wooden spoked wheels, long timber handles reaching toward the lower-left foreground. Three-quarter front view, box upper-right, compact readable wheel-and-handle silhouette fitting the assigned aspect. No cargo, person, animal or ground.",
+        "referenceRole": "Project N48/N50 material identity only; original new generation, no crops or traced pixels.",
+        "refs": [
+          {
+            "path": "art/incoming/prop_town_house_red.png",
+            "sha256": "73aca3a3899fd96c999c45c636b8c2af3686eacabdd9de5794db1f490cd0c6e5",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-concept.png",
+            "sha256": "1570e141f37a0835a400bb1d3829de4efc9af9220c5123cf895507c51a4fd577",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-gameview.png",
+            "sha256": "08c7516b9cc80f513cd43902aeeb47e9467014a8e56478336bd5b57e71aa7ad0",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-market.png",
+            "sha256": "d1c0554c8f18616ca037c7ba07e4956e6e12b170127fd7dd1db75b33cf8d524d",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          }
+        ],
+        "generationRecordSHA256": "0379314ae8e472cad459415d720fef7d9cffb53853e3871843ebcb1502219129"
+      },
+      "processing": {
+        "alphaThreshold": 180,
+        "keptComponents": 1,
+        "removedFloorPixels": 8886,
+        "discardedSpecks": 0,
+        "uniform": true,
+        "scale": 0.08741594620557157,
+        "sourceCrop": [
+          94,
+          55,
+          1290,
+          1095
+        ],
+        "placement": [
+          13,
+          4
+        ],
+        "sampledSize": [
+          105,
+          91
+        ],
+        "method": "alpha-coverage square-footprint uniform sampling, hard24-colour material ramps,1nativepixel local dark outline",
+        "floorSourceCleanup": "desaturated external guide floor shadow removed below lower55%; warm iron/wood silhouette retained",
+        "shadow": "exact pureblack binary mask projected down-right from rear floor edge of measured base footprint; displacement fits real margins before rasterizing; occluded by opaque body, never in body",
+        "outline": "1 native pixel local dark hue, no black",
+        "dither": false,
+        "blur": false
+      },
+      "pipelineQA": {
+        "command": "npm run art -- --min-grid=96 --out=art/.scratch/n50-g5-pixels/converted art/.scratch/n50-g5-pixels/expanded/prop_town_hand_cart.png",
+        "output": "> game-online@0.0.1 art\n> node tools/pixelate.mjs --min-grid=96 --out=art/.scratch/n50-g5-pixels/converted art/.scratch/n50-g5-pixels/expanded/prop_town_hand_cart.png\n\nOK   prop_town_hand_cart.png: 360x288 is an exact x3 pixel grid -> 120x96, unchanged otherwise\n\n1 converted, 0 failed -> art/.scratch/n50-g5-pixels/converted",
+        "nativeDimensions": [
+          120,
+          96
+        ],
+        "fullRGBAEquality": true,
+        "expandedSHA256": "41db1eca583dce155359732deb69fa5139966765345b8c4d486f8fd599a8ab41",
+        "convertedSHA256": "571f7d135a5e1c653a8fc5610ff18b541d819c60a03a0bad3636163c786c911a"
+      },
+      "visualQA": {
+        "status": "inspected candidate; independent X4/n34 review pending",
+        "notes": "Empty wooden handcart with two spoked wheels and two long handles. Handles form the low front contact; floor footprint includes wheel and resting handles, excludes raised cart box.",
+        "scaleProof": "art/.scratch/n50-g5-pixels/native-atlas.png",
+        "noClippedBody": true,
+        "noClippedShadow": true,
+        "approvedConceptPixelsUsed": false
+      }
+    },
+    {
+      "key": "training_dummy",
+      "file": "prop_town_training_dummy.png",
+      "worldSize": [
+        30,
+        56
+      ],
+      "grid": [
+        60,
+        112
+      ],
+      "scale": 3,
+      "colorLimit": 24,
+      "pin": "all",
+      "group": "small-props",
+      "description": "Simple timber training dummy.",
+      "conceptWorldAnchor": null,
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          30,
+          110
+        ],
+        "groundOrigin": [
+          30,
+          110
+        ],
+        "frontBaseRow": 110,
+        "lanterns": [],
+        "windowLights": [],
+        "blockingFootprint": {
+          "x": 13,
+          "y": 97,
+          "width": 36,
+          "depth": 14,
+          "bottom": 111
+        }
+      },
+      "nativePath": "art/source/n50-g5-pixels/prop_town_training_dummy.png",
+      "plannedTarget": "art/incoming/prop_town_training_dummy.png",
+      "sha256": "67fbc6310bd60fe90a89231e41f3fac49a57971af4a4217d64beb21ad91daeea",
+      "status": "native candidate",
+      "canonical": false,
+      "acceptance": "requires n34 importer + independent X4 QA; no owner approval or runtime integration claimed",
+      "bodyBounds": [
+        9,
+        10,
+        56,
+        110
+      ],
+      "visibleShadowBounds": [
+        48,
+        98,
+        54,
+        100
+      ],
+      "nativePalette": [
+        "#000000",
+        "#392925",
+        "#553b29",
+        "#744325",
+        "#75502f",
+        "#916334",
+        "#ad7839",
+        "#b28f6b",
+        "#b87121",
+        "#c4934a",
+        "#d7aa60",
+        "#dcba92",
+        "#e7a52d",
+        "#f5cb54"
+      ],
+      "nativeColourCount": 14,
+      "nativeAlpha": [
+        0,
+        255
+      ],
+      "blackShadowPixels": 13,
+      "bodyBlackPixels": 0,
+      "rawGuide": {
+        "guide": "art/source/n50-g5-guides/training_dummy-guide.png",
+        "sha256": "5357972271b39bbd36f9ef8cb107921e856e8b0b2b0034bd2f71661ed342e422",
+        "sourceKind": "fresh built-in imagegen raster; guide only",
+        "sourceSize": [
+          918,
+          1713
+        ],
+        "prompt": "Use case: stylized-concept. Make a BRAND NEW ORIGINAL raster pixel-art-looking source guide for ONE game prop for UP Class Online. Genuine transparent background with a real alpha channel. This is source artwork only; the project artist will redraw/normalize to an exact HD pixel grid later. Match the approved project's warm medieval village materials as described: warm oak and dark brown timber, grey-beige stone, antique brass, amber lantern light, cream plaster where specified, terracotta red-orange where specified. Top-down three-quarter FRONT game camera, slight right side visible, upper-left sunrise lighting. Crisp small hard-edged color clusters and thin local dark-hue outlines, compact professional RPG pixel detailing, limited small-prop palette intended for <=24 final colors. No white sticker border, no pure-black body/outline/voids. No text, letters, digits, watermark, real religious symbols, people/NPCs, buildings or surrounding environment. No grass/floor rectangle attached. Original new drawing, no crop/trace/paste of project concept pictures. Full object/group visible with a little clear right/bottom space for a short cast shadow down-right; transparent everywhere else. Avoid diffuse glow and painterly blur.\nTARGET: world 30x56 px; native final grid 60x112 (HD2), later integer upscale x3. Compose the object to this width:height aspect with all extremities in frame. Never print dimensions or labels.\nSUBJECT: ONE nonliving training dummy, a compact tied-burlap/straw torso and plain round straw head fixed to a sturdy timber post, short wooden training arms and a small stable timber foot. Clearly a practice prop, no face, clothes or live person. No target labels, letters, religious symbols or surrounding yard.",
+        "referenceRole": "Project N48/N50 material identity only; original new generation, no crops or traced pixels.",
+        "refs": [
+          {
+            "path": "art/incoming/prop_town_house_red.png",
+            "sha256": "73aca3a3899fd96c999c45c636b8c2af3686eacabdd9de5794db1f490cd0c6e5",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-concept.png",
+            "sha256": "1570e141f37a0835a400bb1d3829de4efc9af9220c5123cf895507c51a4fd577",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-gameview.png",
+            "sha256": "08c7516b9cc80f513cd43902aeeb47e9467014a8e56478336bd5b57e71aa7ad0",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-market.png",
+            "sha256": "d1c0554c8f18616ca037c7ba07e4956e6e12b170127fd7dd1db75b33cf8d524d",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          }
+        ],
+        "generationRecordSHA256": "ab7dd48f5b40b190a1b722f307521fa4399a85070427f1e0d3022b64f9efc17c"
+      },
+      "processing": {
+        "alphaThreshold": 180,
+        "keptComponents": 1,
+        "removedFloorPixels": 15985,
+        "discardedSpecks": 13,
+        "uniform": true,
+        "scale": 0.061068702290076333,
+        "sourceCrop": [
+          37,
+          26,
+          822,
+          1684
+        ],
+        "placement": [
+          9,
+          10
+        ],
+        "sampledSize": [
+          48,
+          102
+        ],
+        "method": "alpha-coverage square-footprint uniform sampling, hard24-colour material ramps,1nativepixel local dark outline",
+        "floorSourceCleanup": "mauve-grey external guide floor shadow removed below lower85%",
+        "shadow": "exact pureblack binary mask projected down-right from rear floor edge of measured base footprint; displacement fits real margins before rasterizing; occluded by opaque body, never in body",
+        "outline": "1 native pixel local dark hue, no black",
+        "dither": false,
+        "blur": false
+      },
+      "pipelineQA": {
+        "command": "npm run art -- --min-grid=60 --out=art/.scratch/n50-g5-pixels/converted art/.scratch/n50-g5-pixels/expanded/prop_town_training_dummy.png",
+        "output": "> game-online@0.0.1 art\n> node tools/pixelate.mjs --min-grid=60 --out=art/.scratch/n50-g5-pixels/converted art/.scratch/n50-g5-pixels/expanded/prop_town_training_dummy.png\n\nOK   prop_town_training_dummy.png: 180x336 is an exact x3 pixel grid -> 60x112, unchanged otherwise\n\n1 converted, 0 failed -> art/.scratch/n50-g5-pixels/converted",
+        "nativeDimensions": [
+          60,
+          112
+        ],
+        "fullRGBAEquality": true,
+        "expandedSHA256": "b63300e4b5ef9f4d5a0ea9fc9bbbd910716ca645eb1cf8de4db6fa1574d53aba",
+        "convertedSHA256": "67fbc6310bd60fe90a89231e41f3fac49a57971af4a4217d64beb21ad91daeea"
+      },
+      "visualQA": {
+        "status": "inspected candidate; independent X4/n34 review pending",
+        "notes": "Simple timber crossbar/post training dummy wrapped in straw and plain burlap, no face or marks. Blocking box contains only wooden stand, excludes horizontal arms.",
+        "scaleProof": "art/.scratch/n50-g5-pixels/native-atlas.png",
+        "noClippedBody": true,
+        "noClippedShadow": true,
+        "approvedConceptPixelsUsed": false
+      }
+    },
+    {
+      "key": "weapon_rack",
+      "file": "prop_town_weapon_rack.png",
+      "worldSize": [
+        60,
+        54
+      ],
+      "grid": [
+        120,
+        108
+      ],
+      "scale": 3,
+      "colorLimit": 24,
+      "pin": "all",
+      "group": "small-props",
+      "description": "Training weapon rack.",
+      "conceptWorldAnchor": null,
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          60,
+          106
+        ],
+        "groundOrigin": [
+          60,
+          106
+        ],
+        "frontBaseRow": 106,
+        "lanterns": [],
+        "windowLights": [],
+        "blockingFootprint": {
+          "x": 7,
+          "y": 90,
+          "width": 108,
+          "depth": 17,
+          "bottom": 107
+        }
+      },
+      "nativePath": "art/source/n50-g5-pixels/prop_town_weapon_rack.png",
+      "plannedTarget": "art/incoming/prop_town_weapon_rack.png",
+      "sha256": "d37e85e6e713d7a01d0eb9ff1cd144b070f5f486c9e4112cceb1702ef2d7300c",
+      "status": "native candidate",
+      "canonical": false,
+      "acceptance": "requires n34 importer + independent X4 QA; no owner approval or runtime integration claimed",
+      "bodyBounds": [
+        7,
+        11,
+        114,
+        106
+      ],
+      "visibleShadowBounds": [
+        7,
+        90,
+        116,
+        93
+      ],
+      "nativePalette": [
+        "#000000",
+        "#392925",
+        "#4c4447",
+        "#553b29",
+        "#625650",
+        "#744325",
+        "#75502f",
+        "#817166",
+        "#916334",
+        "#9c8b7a",
+        "#ad7839",
+        "#b7a38d",
+        "#b87121",
+        "#c4934a",
+        "#cbb69f",
+        "#d7aa60",
+        "#dcba92",
+        "#e7a52d",
+        "#e8cda8",
+        "#ead9be",
+        "#f2ddbd",
+        "#f5cb54"
+      ],
+      "nativeColourCount": 22,
+      "nativeAlpha": [
+        0,
+        255
+      ],
+      "blackShadowPixels": 20,
+      "bodyBlackPixels": 0,
+      "rawGuide": {
+        "guide": "art/source/n50-g5-guides/weapon_rack-guide.png",
+        "sha256": "294870e11c38d72447db87b9192809e6d1390cffe161bff50d9939c9cf3b7631",
+        "sourceKind": "fresh built-in imagegen raster; guide only",
+        "sourceSize": [
+          1322,
+          1190
+        ],
+        "prompt": "Use case: stylized-concept. Make a BRAND NEW ORIGINAL raster pixel-art-looking source guide for ONE game prop for UP Class Online. Genuine transparent background with a real alpha channel. This is source artwork only; the project artist will redraw/normalize to an exact HD pixel grid later. Match the approved project's warm medieval village materials as described: warm oak and dark brown timber, grey-beige stone, antique brass, amber lantern light, cream plaster where specified, terracotta red-orange where specified. Top-down three-quarter FRONT game camera, slight right side visible, upper-left sunrise lighting. Crisp small hard-edged color clusters and thin local dark-hue outlines, compact professional RPG pixel detailing, limited small-prop palette intended for <=24 final colors. No white sticker border, no pure-black body/outline/voids. No text, letters, digits, watermark, real religious symbols, people/NPCs, buildings or surrounding environment. No grass/floor rectangle attached. Original new drawing, no crop/trace/paste of project concept pictures. Full object/group visible with a little clear right/bottom space for a short cast shadow down-right; transparent everywhere else. Avoid diffuse glow and painterly blur.\nTARGET: world 60x54 px; native final grid 120x108 (HD2), later integer upscale x3. Compose the object to this width:height aspect with all extremities in frame. Never print dimensions or labels.\nSUBJECT: ONE stout dark-oak horizontal training weapon rack holding a few SIMPLE steel-and-wood practice weapons: two short plain swords and a wooden training staff, plus a small plain round wooden shield leaning within the rack. No gems, banners, crests, letters or weapons floating outside the rack. Complete low rack visible.",
+        "referenceRole": "Project N48/N50 material identity only; original new generation, no crops or traced pixels.",
+        "refs": [
+          {
+            "path": "art/incoming/prop_town_house_red.png",
+            "sha256": "73aca3a3899fd96c999c45c636b8c2af3686eacabdd9de5794db1f490cd0c6e5",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-concept.png",
+            "sha256": "1570e141f37a0835a400bb1d3829de4efc9af9220c5123cf895507c51a4fd577",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-gameview.png",
+            "sha256": "08c7516b9cc80f513cd43902aeeb47e9467014a8e56478336bd5b57e71aa7ad0",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-market.png",
+            "sha256": "d1c0554c8f18616ca037c7ba07e4956e6e12b170127fd7dd1db75b33cf8d524d",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          }
+        ],
+        "generationRecordSHA256": "ab7dd48f5b40b190a1b722f307521fa4399a85070427f1e0d3022b64f9efc17c"
+      },
+      "processing": {
+        "alphaThreshold": 180,
+        "keptComponents": 1,
+        "removedFloorPixels": 24464,
+        "discardedSpecks": 0,
+        "uniform": true,
+        "scale": 0.10344827586206896,
+        "sourceCrop": [
+          103,
+          159,
+          1146,
+          1090
+        ],
+        "placement": [
+          7,
+          11
+        ],
+        "sampledSize": [
+          108,
+          97
+        ],
+        "method": "alpha-coverage square-footprint uniform sampling, hard24-colour material ramps,1nativepixel local dark outline",
+        "floorSourceCleanup": "mauve-grey external guide floor shadow removed below lower75%; warm steel blades retained",
+        "shadow": "exact pureblack binary mask projected down-right from rear floor edge of measured base footprint; displacement fits real margins before rasterizing; occluded by opaque body, never in body",
+        "outline": "1 native pixel local dark hue, no black",
+        "dither": false,
+        "blur": false
+      },
+      "pipelineQA": {
+        "command": "npm run art -- --min-grid=108 --out=art/.scratch/n50-g5-pixels/converted art/.scratch/n50-g5-pixels/expanded/prop_town_weapon_rack.png",
+        "output": "> game-online@0.0.1 art\n> node tools/pixelate.mjs --min-grid=108 --out=art/.scratch/n50-g5-pixels/converted art/.scratch/n50-g5-pixels/expanded/prop_town_weapon_rack.png\n\nOK   prop_town_weapon_rack.png: 360x324 is an exact x3 pixel grid -> 120x108, unchanged otherwise\n\n1 converted, 0 failed -> art/.scratch/n50-g5-pixels/converted",
+        "nativeDimensions": [
+          120,
+          108
+        ],
+        "fullRGBAEquality": true,
+        "expandedSHA256": "ab77b692961a7aba1d1686f705c8459bf9a3f021cbe087d33fe9792ffdc471c7",
+        "convertedSHA256": "d37e85e6e713d7a01d0eb9ff1cd144b070f5f486c9e4112cceb1702ef2d7300c"
+      },
+      "visualQA": {
+        "status": "inspected candidate; independent X4/n34 review pending",
+        "notes": "Timber training rack with exactly two swords, a wooden staff and round wooden shield. No writing; sharp steel highlights and brass fittings retained.",
+        "scaleProof": "art/.scratch/n50-g5-pixels/native-atlas.png",
+        "noClippedBody": true,
+        "noClippedShadow": true,
+        "approvedConceptPixelsUsed": false
+      }
+    },
+    {
+      "key": "anvil",
+      "file": "prop_town_anvil.png",
+      "worldSize": [
+        40,
+        30
+      ],
+      "grid": [
+        80,
+        60
+      ],
+      "scale": 3,
+      "colorLimit": 24,
+      "pin": "all",
+      "group": "small-props",
+      "description": "Iron anvil.",
+      "conceptWorldAnchor": null,
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          40,
+          58
+        ],
+        "groundOrigin": [
+          40,
+          58
+        ],
+        "frontBaseRow": 58,
+        "lanterns": [],
+        "windowLights": [],
+        "blockingFootprint": {
+          "x": 19,
+          "y": 45,
+          "width": 43,
+          "depth": 14,
+          "bottom": 59
+        }
+      },
+      "nativePath": "art/source/n50-g5-pixels/prop_town_anvil.png",
+      "plannedTarget": "art/incoming/prop_town_anvil.png",
+      "sha256": "9e412be3f5305bb86d49e0b97989ade817c243473422835aa2e755dee5c7cb73",
+      "status": "native candidate",
+      "canonical": false,
+      "acceptance": "requires n34 importer + independent X4 QA; no owner approval or runtime integration claimed",
+      "bodyBounds": [
+        10,
+        4,
+        66,
+        58
+      ],
+      "visibleShadowBounds": [
+        33,
+        45,
+        67,
+        48
+      ],
+      "nativePalette": [
+        "#000000",
+        "#392925",
+        "#393c4f",
+        "#4c4c5d",
+        "#553b29",
+        "#626270",
+        "#744325",
+        "#75502f",
+        "#787a84",
+        "#916334",
+        "#95959b",
+        "#ad7839",
+        "#b28f6b",
+        "#b87121",
+        "#c2b6a1",
+        "#c4934a",
+        "#caa47c",
+        "#d7aa60",
+        "#dcba92",
+        "#e7a52d",
+        "#ead9be"
+      ],
+      "nativeColourCount": 21,
+      "nativeAlpha": [
+        0,
+        255
+      ],
+      "blackShadowPixels": 18,
+      "bodyBlackPixels": 0,
+      "rawGuide": {
+        "guide": "art/source/n50-g5-guides/anvil-guide.png",
+        "sha256": "b9c77029b0238e8b0b30423c5d4e064e6031b234dc7d9c009bbbd0f9b945ba27",
+        "sourceKind": "fresh built-in imagegen raster; guide only",
+        "sourceSize": [
+          1448,
+          1086
+        ],
+        "prompt": "Use case: stylized-concept. Make a BRAND NEW ORIGINAL raster pixel-art-looking source guide for ONE game prop for UP Class Online. Genuine transparent background with a real alpha channel. This is source artwork only; the project artist will redraw/normalize to an exact HD pixel grid later. Match the approved project's warm medieval village materials as described: warm oak and dark brown timber, grey-beige stone, antique brass, amber lantern light, cream plaster where specified, terracotta red-orange where specified. Top-down three-quarter FRONT game camera, slight right side visible, upper-left sunrise lighting. Crisp small hard-edged color clusters and thin local dark-hue outlines, compact professional RPG pixel detailing, limited small-prop palette intended for <=24 final colors. No white sticker border, no pure-black body/outline/voids. No text, letters, digits, watermark, real religious symbols, people/NPCs, buildings or surrounding environment. No grass/floor rectangle attached. Original new drawing, no crop/trace/paste of project concept pictures. Full object/group visible with a little clear right/bottom space for a short cast shadow down-right; transparent everywhere else. Avoid diffuse glow and painterly blur.\nTARGET: world 40x30 px; native final grid 80x60 (HD2), later integer upscale x3. Compose the object to this width:height aspect with all extremities in frame. Never print dimensions or labels.\nSUBJECT: ONE chunky blue-grey iron anvil on a short thick oak stump base, iron band around the stump. Clear left-pointing anvil horn, flat steel top lit from upper-left, heavy near side shaded cool grey. No hammer, forge, flames, symbols or surrounding floor.",
+        "referenceRole": "Project N48/N50 material identity only; original new generation, no crops or traced pixels.",
+        "refs": [
+          {
+            "path": "art/incoming/prop_town_house_red.png",
+            "sha256": "73aca3a3899fd96c999c45c636b8c2af3686eacabdd9de5794db1f490cd0c6e5",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-concept.png",
+            "sha256": "1570e141f37a0835a400bb1d3829de4efc9af9220c5123cf895507c51a4fd577",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-gameview.png",
+            "sha256": "08c7516b9cc80f513cd43902aeeb47e9467014a8e56478336bd5b57e71aa7ad0",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-market.png",
+            "sha256": "d1c0554c8f18616ca037c7ba07e4956e6e12b170127fd7dd1db75b33cf8d524d",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          }
+        ],
+        "generationRecordSHA256": "9987dfa29ecb9f9bb499d7ba3088b82f318e99a6f372f6b713cc44ce3738458f"
+      },
+      "processing": {
+        "alphaThreshold": 180,
+        "keptComponents": 1,
+        "removedFloorPixels": 16928,
+        "discardedSpecks": 29,
+        "uniform": true,
+        "scale": 0.05991285403050109,
+        "sourceCrop": [
+          201,
+          120,
+          1155,
+          1037
+        ],
+        "placement": [
+          10,
+          4
+        ],
+        "sampledSize": [
+          58,
+          55
+        ],
+        "method": "alpha-coverage square-footprint uniform sampling, hard24-colour material ramps,1nativepixel local dark outline",
+        "floorSourceCleanup": "light warm-mauve guide floor shadow removed below lower65% with source-material RGB guard r>135,g>115; dark blue-grey stump band preserved",
+        "shadow": "exact pureblack binary mask projected down-right from rear floor edge of measured base footprint; displacement fits real margins before rasterizing; occluded by opaque body, never in body",
+        "outline": "1 native pixel local dark hue, no black",
+        "dither": false,
+        "blur": false
+      },
+      "pipelineQA": {
+        "command": "npm run art -- --min-grid=60 --out=art/.scratch/n50-g5-pixels/converted art/.scratch/n50-g5-pixels/expanded/prop_town_anvil.png",
+        "output": "> game-online@0.0.1 art\n> node tools/pixelate.mjs --min-grid=60 --out=art/.scratch/n50-g5-pixels/converted art/.scratch/n50-g5-pixels/expanded/prop_town_anvil.png\n\nOK   prop_town_anvil.png: 240x180 is an exact x3 pixel grid -> 80x60, unchanged otherwise\n\n1 converted, 0 failed -> art/.scratch/n50-g5-pixels/converted",
+        "nativeDimensions": [
+          80,
+          60
+        ],
+        "fullRGBAEquality": true,
+        "expandedSHA256": "a3674365cb3cd6dbd976aa951fa4afb8f47e3ea87c24d6c7e4804a222037fac3",
+        "convertedSHA256": "9e412be3f5305bb86d49e0b97989ade817c243473422835aa2e755dee5c7cb73"
+      },
+      "visualQA": {
+        "status": "inspected candidate; independent X4/n34 review pending",
+        "notes": "One steel anvil on a round oak stump, cool iron planes with warm upper-left highlights, a single intact metal stump band. No marks or labels.",
+        "scaleProof": "art/.scratch/n50-g5-pixels/native-atlas.png",
+        "noClippedBody": true,
+        "noClippedShadow": true,
+        "approvedConceptPixelsUsed": false
+      }
+    },
+    {
+      "key": "vegetable_patch",
+      "file": "prop_town_vegetable_patch.png",
+      "worldSize": [
+        60,
+        48
+      ],
+      "grid": [
+        120,
+        96
+      ],
+      "scale": 3,
+      "colorLimit": 24,
+      "pin": "all",
+      "group": "small-props",
+      "description": "Vegetable garden patch.",
+      "conceptWorldAnchor": null,
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          60,
+          94
+        ],
+        "groundOrigin": [
+          60,
+          94
+        ],
+        "frontBaseRow": 94,
+        "lanterns": [],
+        "windowLights": [],
+        "blockingFootprint": {
+          "x": 10,
+          "y": 75,
+          "width": 100,
+          "depth": 20,
+          "bottom": 95
+        }
+      },
+      "nativePath": "art/source/n50-g5-pixels/prop_town_vegetable_patch.png",
+      "plannedTarget": "art/incoming/prop_town_vegetable_patch.png",
+      "sha256": "8b9115c8f274128545547ac036d1ad812b3e9737a7031a0b644cb66c41ae0b84",
+      "status": "native candidate",
+      "canonical": false,
+      "acceptance": "requires n34 importer + independent X4 QA; no owner approval or runtime integration claimed",
+      "bodyBounds": [
+        10,
+        37,
+        117,
+        94
+      ],
+      "visibleShadowBounds": [
+        108,
+        76,
+        115,
+        79
+      ],
+      "nativePalette": [
+        "#000000",
+        "#384c32",
+        "#392925",
+        "#536733",
+        "#553b29",
+        "#71853c",
+        "#744325",
+        "#75502f",
+        "#916334",
+        "#91a451",
+        "#9b3f2a",
+        "#ad7839",
+        "#adba64",
+        "#b94e2d",
+        "#c4934a",
+        "#cf6032",
+        "#d3d78a",
+        "#d7aa60",
+        "#df773b",
+        "#e7a52d",
+        "#ec9149",
+        "#f5cb54",
+        "#fae69c"
+      ],
+      "nativeColourCount": 23,
+      "nativeAlpha": [
+        0,
+        255
+      ],
+      "blackShadowPixels": 21,
+      "bodyBlackPixels": 0,
+      "rawGuide": {
+        "guide": "art/source/n50-g5-guides/vegetable_patch-guide.png",
+        "sha256": "52addf8d90994694d1a2b4bf5838b6ac042e43224a7dcd45d86bc7af6288e726",
+        "sourceKind": "fresh built-in imagegen raster; guide only",
+        "sourceSize": [
+          1536,
+          1024
+        ],
+        "prompt": "Use case: stylized-concept. Make a BRAND NEW ORIGINAL raster pixel-art-looking source guide for ONE game prop for UP Class Online. Genuine transparent background with a real alpha channel. This is source artwork only; the project artist will redraw/normalize to an exact HD pixel grid later. Match the approved project's warm medieval village materials as described: warm oak and dark brown timber, grey-beige stone, antique brass, amber lantern light, cream plaster where specified, terracotta red-orange where specified. Top-down three-quarter FRONT game camera, slight right side visible, upper-left sunrise lighting. Crisp small hard-edged color clusters and thin local dark-hue outlines, compact professional RPG pixel detailing, limited small-prop palette intended for <=24 final colors. No white sticker border, no pure-black body/outline/voids. No text, letters, digits, watermark, real religious symbols, people/NPCs, buildings or surrounding environment. No grass/floor rectangle attached. Original new drawing, no crop/trace/paste of project concept pictures. Full object/group visible with a little clear right/bottom space for a short cast shadow down-right; transparent everywhere else. Avoid diffuse glow and painterly blur.\nTARGET: world 60x48 px; native final grid 120x96 (HD2), later integer upscale x3. Compose the object to this width:height aspect with all extremities in frame. Never print dimensions or labels.\nSUBJECT: ONE tidy rectangular vegetable plot: brown tilled earth bounded by a low timber edge, two rows of chunky green cabbages and carrot-leaf clumps with tiny orange carrot shoulders in the soil. All vegetation stays within the plot. No people, tools, exterior grass or decorative sign.",
+        "referenceRole": "Project N48/N50 material identity only; original new generation, no crops or traced pixels.",
+        "refs": [
+          {
+            "path": "art/incoming/prop_town_house_red.png",
+            "sha256": "73aca3a3899fd96c999c45c636b8c2af3686eacabdd9de5794db1f490cd0c6e5",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-concept.png",
+            "sha256": "1570e141f37a0835a400bb1d3829de4efc9af9220c5123cf895507c51a4fd577",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-gameview.png",
+            "sha256": "08c7516b9cc80f513cd43902aeeb47e9467014a8e56478336bd5b57e71aa7ad0",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-market.png",
+            "sha256": "d1c0554c8f18616ca037c7ba07e4956e6e12b170127fd7dd1db75b33cf8d524d",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          }
+        ],
+        "generationRecordSHA256": "619a05fc230a6baa59810a428d53ac99f658f0ca6fcd71e480aea0994b13da01"
+      },
+      "processing": {
+        "alphaThreshold": 180,
+        "keptComponents": 1,
+        "removedFloorPixels": 32185,
+        "discardedSpecks": 0,
+        "uniform": true,
+        "scale": 0.08571428571428572,
+        "sourceCrop": [
+          110,
+          205,
+          1369,
+          878
+        ],
+        "placement": [
+          10,
+          37
+        ],
+        "sampledSize": [
+          108,
+          58
+        ],
+        "method": "alpha-coverage square-footprint uniform sampling, hard24-colour material ramps,1nativepixel local dark outline",
+        "floorSourceCleanup": "mauve-grey external guide floor shadow removed behind the full shallow bed below lower25%; warm wood and green plants retained",
+        "shadow": "exact pureblack binary mask projected down-right from rear floor edge of measured base footprint; displacement fits real margins before rasterizing; occluded by opaque body, never in body",
+        "outline": "1 native pixel local dark hue, no black",
+        "dither": false,
+        "blur": false
+      },
+      "pipelineQA": {
+        "command": "npm run art -- --min-grid=96 --out=art/.scratch/n50-g5-pixels/converted art/.scratch/n50-g5-pixels/expanded/prop_town_vegetable_patch.png",
+        "output": "> game-online@0.0.1 art\n> node tools/pixelate.mjs --min-grid=96 --out=art/.scratch/n50-g5-pixels/converted art/.scratch/n50-g5-pixels/expanded/prop_town_vegetable_patch.png\n\nOK   prop_town_vegetable_patch.png: 360x288 is an exact x3 pixel grid -> 120x96, unchanged otherwise\n\n1 converted, 0 failed -> art/.scratch/n50-g5-pixels/converted",
+        "nativeDimensions": [
+          120,
+          96
+        ],
+        "fullRGBAEquality": true,
+        "expandedSHA256": "3413694b8af900f61d3407b0a79991eb0226450a444961a56da741bd94345709",
+        "convertedSHA256": "8b9115c8f274128545547ac036d1ad812b3e9737a7031a0b644cb66c41ae0b84"
+      },
+      "visualQA": {
+        "status": "inspected candidate; independent X4/n34 review pending",
+        "notes": "Separate framed vegetable garden, four cabbages and four carrots retained as two readable rows. Only the soil bed and frame, no fence or landscape.",
+        "scaleProof": "art/.scratch/n50-g5-pixels/native-atlas.png",
+        "noClippedBody": true,
+        "noClippedShadow": true,
+        "approvedConceptPixelsUsed": false
+      }
+    },
+    {
+      "key": "chicken_coop",
+      "file": "prop_town_chicken_coop.png",
+      "worldSize": [
+        60,
+        60
+      ],
+      "grid": [
+        120,
+        120
+      ],
+      "scale": 3,
+      "colorLimit": 24,
+      "pin": "all",
+      "group": "small-props",
+      "description": "Village chicken coop.",
+      "conceptWorldAnchor": null,
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          60,
+          118
+        ],
+        "groundOrigin": [
+          60,
+          118
+        ],
+        "frontBaseRow": 118,
+        "lanterns": [],
+        "windowLights": [],
+        "blockingFootprint": {
+          "x": 20,
+          "y": 95,
+          "width": 81,
+          "depth": 24,
+          "bottom": 119
+        }
+      },
+      "nativePath": "art/source/n50-g5-pixels/prop_town_chicken_coop.png",
+      "plannedTarget": "art/incoming/prop_town_chicken_coop.png",
+      "sha256": "7c67e296971b488943408b88872bce053034b778f2b7ac1eeffc1639b0799800",
+      "status": "native candidate",
+      "canonical": false,
+      "acceptance": "requires n34 importer + independent X4 QA; no owner approval or runtime integration claimed",
+      "bodyBounds": [
+        12,
+        4,
+        111,
+        118
+      ],
+      "visibleShadowBounds": [
+        31,
+        95,
+        106,
+        99
+      ],
+      "nativePalette": [
+        "#000000",
+        "#392925",
+        "#572a29",
+        "#625650",
+        "#75502f",
+        "#7d3328",
+        "#817166",
+        "#916334",
+        "#9b3f2a",
+        "#ad7839",
+        "#b28f6b",
+        "#b7a38d",
+        "#b94e2d",
+        "#c4934a",
+        "#caa47c",
+        "#cf6032",
+        "#d7aa60",
+        "#dcba92",
+        "#df773b",
+        "#e7a52d",
+        "#e8cda8",
+        "#ec9149",
+        "#f2ddbd",
+        "#f5cb54"
+      ],
+      "nativeColourCount": 24,
+      "nativeAlpha": [
+        0,
+        255
+      ],
+      "blackShadowPixels": 87,
+      "bodyBlackPixels": 0,
+      "rawGuide": {
+        "guide": "art/source/n50-g5-guides/chicken_coop-guide.png",
+        "sha256": "1695714c198d17180104b97ba83dd697840091dbc85d2ab64f27f3b7bb0babd9",
+        "sourceKind": "fresh built-in imagegen raster; guide only",
+        "sourceSize": [
+          1254,
+          1254
+        ],
+        "prompt": "Use case: stylized-concept. Make a BRAND NEW ORIGINAL raster pixel-art-looking source guide for ONE game prop for UP Class Online. Genuine transparent background with a real alpha channel. This is source artwork only; the project artist will redraw/normalize to an exact HD pixel grid later. Match the approved project's warm medieval village materials as described: warm oak and dark brown timber, grey-beige stone, antique brass, amber lantern light, cream plaster where specified, terracotta red-orange where specified. Top-down three-quarter FRONT game camera, slight right side visible, upper-left sunrise lighting. Crisp small hard-edged color clusters and thin local dark-hue outlines, compact professional RPG pixel detailing, limited small-prop palette intended for <=24 final colors. No white sticker border, no pure-black body/outline/voids. No text, letters, digits, watermark, real religious symbols, people/NPCs, buildings or surrounding environment. No grass/floor rectangle attached. Original new drawing, no crop/trace/paste of project concept pictures. Full object/group visible with a little clear right/bottom space for a short cast shadow down-right; transparent everywhere else. Avoid diffuse glow and painterly blur.\nTARGET: world 60x60 px; native final grid 120x120 (HD2), later integer upscale x3. Compose the object to this width:height aspect with all extremities in frame. Never print dimensions or labels.\nSUBJECT: ONE small village chicken coop, dark timber and cream wooden walls, red-orange terracotta tile roof, low raised legs, a small dark-brown open nesting entrance and a short wooden ramp. Grey-beige footing accents. NO chickens, birds, animals, people, fences or separate ground plane.",
+        "referenceRole": "Project N48/N50 material identity only; original new generation, no crops or traced pixels.",
+        "refs": [
+          {
+            "path": "art/incoming/prop_town_house_red.png",
+            "sha256": "73aca3a3899fd96c999c45c636b8c2af3686eacabdd9de5794db1f490cd0c6e5",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-concept.png",
+            "sha256": "1570e141f37a0835a400bb1d3829de4efc9af9220c5123cf895507c51a4fd577",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-gameview.png",
+            "sha256": "08c7516b9cc80f513cd43902aeeb47e9467014a8e56478336bd5b57e71aa7ad0",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-market.png",
+            "sha256": "d1c0554c8f18616ca037c7ba07e4956e6e12b170127fd7dd1db75b33cf8d524d",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          }
+        ],
+        "generationRecordSHA256": "619a05fc230a6baa59810a428d53ac99f658f0ca6fcd71e480aea0994b13da01"
+      },
+      "processing": {
+        "alphaThreshold": 180,
+        "keptComponents": 1,
+        "removedFloorPixels": 44896,
+        "discardedSpecks": 1,
+        "uniform": true,
+        "scale": 0.1035103510351035,
+        "sourceCrop": [
+          144,
+          75,
+          1104,
+          1185
+        ],
+        "placement": [
+          12,
+          4
+        ],
+        "sampledSize": [
+          100,
+          115
+        ],
+        "method": "alpha-coverage square-footprint uniform sampling, hard24-colour material ramps,1nativepixel local dark outline",
+        "floorSourceCleanup": "mauve-grey external guide floor shadow removed below lower70%; warm foundation stones retained",
+        "shadow": "exact pureblack binary mask projected down-right from rear floor edge of measured base footprint; displacement fits real margins before rasterizing; occluded by opaque body, never in body",
+        "outline": "1 native pixel local dark hue, no black",
+        "dither": false,
+        "blur": false
+      },
+      "pipelineQA": {
+        "command": "npm run art -- --min-grid=120 --out=art/.scratch/n50-g5-pixels/converted art/.scratch/n50-g5-pixels/expanded/prop_town_chicken_coop.png",
+        "output": "> game-online@0.0.1 art\n> node tools/pixelate.mjs --min-grid=120 --out=art/.scratch/n50-g5-pixels/converted art/.scratch/n50-g5-pixels/expanded/prop_town_chicken_coop.png\n\nOK   prop_town_chicken_coop.png: 360x360 is an exact x3 pixel grid -> 120x120, unchanged otherwise\n\n1 converted, 0 failed -> art/.scratch/n50-g5-pixels/converted",
+        "nativeDimensions": [
+          120,
+          120
+        ],
+        "fullRGBAEquality": true,
+        "expandedSHA256": "1433cd34629217023dd7c78f04095d77f9d6614cb639a880dc06b0cda3dcf5cd",
+        "convertedSHA256": "7c67e296971b488943408b88872bce053034b778f2b7ac1eeffc1639b0799800"
+      },
+      "visualQA": {
+        "status": "inspected candidate; independent X4/n34 review pending",
+        "notes": "Small raised cream/timber chicken coop with terracotta roof, straw in plain doorway, ramp and four stone-supported legs. No birds, eggs, lettering or surroundings baked in. Footprint covers legs and ramp, excludes roof.",
+        "scaleProof": "art/.scratch/n50-g5-pixels/native-atlas.png",
+        "noClippedBody": true,
+        "noClippedShadow": true,
+        "approvedConceptPixelsUsed": false
+      }
+    },
+    {
+      "key": "inn_table_set",
+      "file": "prop_town_inn_table_set.png",
+      "worldSize": [
+        60,
+        48
+      ],
+      "grid": [
+        120,
+        96
+      ],
+      "scale": 3,
+      "colorLimit": 24,
+      "pin": "all",
+      "group": "small-props",
+      "description": "Round inn table and2stools.",
+      "conceptWorldAnchor": null,
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          60,
+          94
+        ],
+        "groundOrigin": [
+          60,
+          94
+        ],
+        "frontBaseRow": 94,
+        "lanterns": [],
+        "windowLights": [],
+        "blockingFootprint": {
+          "x": 7,
+          "y": 69,
+          "width": 107,
+          "depth": 26,
+          "bottom": 95
+        }
+      },
+      "nativePath": "art/source/n50-g5-pixels/prop_town_inn_table_set.png",
+      "plannedTarget": "art/incoming/prop_town_inn_table_set.png",
+      "sha256": "89877ce7a4f341e127a35174dfa0c5719ea7bcdbd80e4b6fb1fc931b1e315674",
+      "status": "native candidate",
+      "canonical": false,
+      "acceptance": "requires n34 importer + independent X4 QA; no owner approval or runtime integration claimed",
+      "bodyBounds": [
+        7,
+        4,
+        113,
+        94
+      ],
+      "visibleShadowBounds": [
+        7,
+        69,
+        116,
+        73
+      ],
+      "nativePalette": [
+        "#000000",
+        "#392925",
+        "#553b29",
+        "#744325",
+        "#75502f",
+        "#916334",
+        "#ad7839",
+        "#b87121",
+        "#c4934a",
+        "#d7aa60",
+        "#e7a52d",
+        "#f5cb54"
+      ],
+      "nativeColourCount": 12,
+      "nativeAlpha": [
+        0,
+        255
+      ],
+      "blackShadowPixels": 130,
+      "bodyBlackPixels": 0,
+      "rawGuide": {
+        "guide": "art/source/n50-g5-guides/inn_table_set-guide.png",
+        "sha256": "a16a4b35eadbd82c1b389d4e3c5b6f2092c46e96628cc5255a041bcce0a4ba7a",
+        "sourceKind": "fresh built-in imagegen raster; guide only",
+        "sourceSize": [
+          1402,
+          1122
+        ],
+        "prompt": "Use case: stylized-concept. Make a BRAND NEW ORIGINAL raster pixel-art-looking source guide for ONE game prop for UP Class Online. Genuine transparent background with a real alpha channel. This is source artwork only; the project artist will redraw/normalize to an exact HD pixel grid later. Match the approved project's warm medieval village materials as described: warm oak and dark brown timber, grey-beige stone, antique brass, amber lantern light, cream plaster where specified, terracotta red-orange where specified. Top-down three-quarter FRONT game camera, slight right side visible, upper-left sunrise lighting. Crisp small hard-edged color clusters and thin local dark-hue outlines, compact professional RPG pixel detailing, limited small-prop palette intended for <=24 final colors. No white sticker border, no pure-black body/outline/voids. No text, letters, digits, watermark, real religious symbols, people/NPCs, buildings or surrounding environment. No grass/floor rectangle attached. Original new drawing, no crop/trace/paste of project concept pictures. Full object/group visible with a little clear right/bottom space for a short cast shadow down-right; transparent everywhere else. Avoid diffuse glow and painterly blur.\nTARGET: world 60x48 px; native final grid 120x96 (HD2), later integer upscale x3. Compose the object to this width:height aspect with all extremities in frame. Never print dimensions or labels.\nSUBJECT: EXACTLY ONE ROUND wooden inn table and EXACTLY TWO small ROUND wooden stools. Round table top appears as a clear ellipse in the three-quarter game view, warm oak planks, one sturdy central base; the two round stools are separated near the front-left and front-right. Three objects total, no chairs, mugs, meals, plants or people. NOT a rectangular table.",
+        "referenceRole": "Project N48/N50 material identity only; original new generation, no crops or traced pixels.",
+        "refs": [
+          {
+            "path": "art/incoming/prop_town_house_red.png",
+            "sha256": "73aca3a3899fd96c999c45c636b8c2af3686eacabdd9de5794db1f490cd0c6e5",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-concept.png",
+            "sha256": "1570e141f37a0835a400bb1d3829de4efc9af9220c5123cf895507c51a4fd577",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-gameview.png",
+            "sha256": "08c7516b9cc80f513cd43902aeeb47e9467014a8e56478336bd5b57e71aa7ad0",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          },
+          {
+            "path": "docs/art-previews/n48-village-market.png",
+            "sha256": "d1c0554c8f18616ca037c7ba07e4956e6e12b170127fd7dd1db75b33cf8d524d",
+            "role": "project-approved identity/material only; not image-edit inputs or cropped pixels"
+          }
+        ],
+        "generationRecordSHA256": "c21d463540d459ea66f8e79b9d237dde13b514aa1e8e1a7b08a2911fbae45848"
+      },
+      "processing": {
+        "alphaThreshold": 180,
+        "keptComponents": 3,
+        "removedFloorPixels": 41929,
+        "discardedSpecks": 2,
+        "uniform": true,
+        "scale": 0.09285714285714286,
+        "sourceCrop": [
+          92,
+          91,
+          1244,
+          1070
+        ],
+        "placement": [
+          7,
+          4
+        ],
+        "sampledSize": [
+          108,
+          91
+        ],
+        "method": "alpha-coverage square-footprint uniform sampling, hard24-colour material ramps,1nativepixel local dark outline",
+        "floorSourceCleanup": "mauve-grey external guide floor shadow removed below lower65%; all three disconnected furniture components retained",
+        "shadow": "exact pureblack binary mask projected down-right from rear floor edge of measured base footprint; displacement fits real margins before rasterizing; occluded by opaque body, never in body",
+        "outline": "1 native pixel local dark hue, no black",
+        "dither": false,
+        "blur": false
+      },
+      "pipelineQA": {
+        "command": "npm run art -- --min-grid=96 --out=art/.scratch/n50-g5-pixels/converted art/.scratch/n50-g5-pixels/expanded/prop_town_inn_table_set.png",
+        "output": "> game-online@0.0.1 art\n> node tools/pixelate.mjs --min-grid=96 --out=art/.scratch/n50-g5-pixels/converted art/.scratch/n50-g5-pixels/expanded/prop_town_inn_table_set.png\n\nOK   prop_town_inn_table_set.png: 360x288 is an exact x3 pixel grid -> 120x96, unchanged otherwise\n\n1 converted, 0 failed -> art/.scratch/n50-g5-pixels/converted",
+        "nativeDimensions": [
+          120,
+          96
+        ],
+        "fullRGBAEquality": true,
+        "expandedSHA256": "3106e46fc87d9ece630de8d7eab1f4eb0343947eb8beb5938dc1810074a09302",
+        "convertedSHA256": "89877ce7a4f341e127a35174dfa0c5719ea7bcdbd80e4b6fb1fc931b1e315674"
+      },
+      "visualQA": {
+        "status": "inspected candidate; independent X4/n34 review pending",
+        "notes": "One round plank inn table in three-quarter view and EXACTLY TWO separate matching stools, one on each side. No third stool, dishes, writing or people; uniform fit preserves the round tabletop projection.",
+        "scaleProof": "art/.scratch/n50-g5-pixels/native-atlas.png",
+        "noClippedBody": true,
+        "noClippedShadow": true,
+        "approvedConceptPixelsUsed": false
+      }
     }
   ],
   "missingSourceKeys": [
-    "hay_bale",
-    "hand_cart",
-    "training_dummy",
-    "weapon_rack",
-    "anvil",
-    "vegetable_patch",
-    "chicken_coop",
-    "inn_table_set",
     "market_rug",
     "signpost",
     "lantern_string",
@@ -1353,5 +2666,5 @@
   "skippedCanonicalKeys": [],
   "provenance": "Fresh X1 raster guides only, approved N48/N50 used as identity/material reference, no crop/trace/paste of concept pixels",
   "canonicalOwner": "n34 D:/UPCLASS-CODEX",
-  "lastUpdated": "2026-12-05T14:01:24.406Z"
+  "lastUpdated": "2026-12-05T14:09:15.095Z"
 }
