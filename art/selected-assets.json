@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 621,
+  "totalSelectedFiles": 627,
   "tasks": [
     {
       "id": "X3",
@@ -676,15 +676,15 @@
     },
     {
       "id": "N50",
-      "title": "ตึกและของตกแต่งหมู่บ้าน HD (บ้านแดงต้นแบบ 1/55 แปลงแล้ว · ยังไม่ใส่ในเมือง)",
+      "title": "ตึกและของตกแต่งหมู่บ้าน HD (7/55 แปลงแล้ว: บ้านแดง หอระฆัง ประตูเหนือ/ใต้ กำแพง 3 แบบ · ยังไม่ใส่ในเมือง)",
       "phase": 2,
-      "count": 1,
+      "count": 7,
       "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
       "initialDeliveryCommit": "3301e2c",
       "preview": "docs/art-previews/n50-village-kit.png",
       "notes": "docs/art-previews/n50-village-kit.md",
       "usageCounts": {
-        "ready-to-integrate": 1
+        "ready-to-integrate": 7
       }
     }
   ],
@@ -20501,8 +20501,182 @@
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว (โลก 150×160 → ภาพ 300×320) ยังไม่ใส่ในเมือง แชตหลักจะวางผังเมืองใหม่ใน hub.ts เอง · Codex หัวหน้าตรวจบ้านแดงต้นแบบผ่าน (เจ้าของผ่าน N48 แล้ว ไม่ต้องรอเจ้าของอีกรอบ)",
-        "notes": "N48 owner approval is recorded in prompt55; this head art review is not an additional owner approval. Existing producer n34 continues batches under prompt55 without waiting for a new owner response. Converted by the art-codex Claude session 2026-12-05 from codex/night-art 3301e2c."
+        "description": "แปลงเข้า public/assets แล้ว ขนาด 2 เท่าของขนาดโลกในโจทย์ 55 (เช่นบ้านแดง 150×160 → 300×320 · หอระฆัง 120×300 → 240×600) ยังไม่ใส่ในเมือง แชตหลักจะวางผังเมืองใหม่ใน hub.ts เอง · Codex หัวหน้าตรวจผ่าน (เจ้าของผ่าน N48 แล้ว ไม่ต้องรอเจ้าของอีกรอบ)",
+        "notes": "N48 owner approval is recorded in prompt55; this head art review is not an additional owner approval. Existing producer n34 continues batches under prompt55 without waiting for a new owner response. Converted by the art-codex Claude session 2026-12-05 from codex/night-art 3301e2c (red house) and 8d02e29 (bell tower, gates, walls)."
+      }
+    },
+    {
+      "task": "N50",
+      "file": "art/incoming/prop_town_bell_tower.png",
+      "sha256": "2fbd0e0187f690a190d2ba5fb89e787a9cd9bbbf1eb1e725cd44c7ab7bbf8205",
+      "sourceSize": [
+        480,
+        1200
+      ],
+      "nativeGrid": [
+        240,
+        600
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/prop_town_bell_tower.png",
+      "runtimeSnapshot": {
+        "size": [
+          240,
+          600
+        ],
+        "sha256": "995555d7c119424fba6024c81d1faa97ef82c45621802aafc7f320fdbcdab144"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาด 2 เท่าของขนาดโลกในโจทย์ 55 (เช่นบ้านแดง 150×160 → 300×320 · หอระฆัง 120×300 → 240×600) ยังไม่ใส่ในเมือง แชตหลักจะวางผังเมืองใหม่ใน hub.ts เอง · Codex หัวหน้าตรวจผ่าน (เจ้าของผ่าน N48 แล้ว ไม่ต้องรอเจ้าของอีกรอบ)",
+        "notes": "N48 owner approval is recorded in prompt55; this head art review is not an additional owner approval. Existing producer n34 continues batches under prompt55 without waiting for a new owner response. Converted by the art-codex Claude session 2026-12-05 from codex/night-art 3301e2c (red house) and 8d02e29 (bell tower, gates, walls)."
+      }
+    },
+    {
+      "task": "N50",
+      "file": "art/incoming/prop_town_gate_north.png",
+      "sha256": "99be4a29c6847f23ea5734ccc2e1cf600112f9bb87d624cc5eb20986161e2971",
+      "sourceSize": [
+        1040,
+        880
+      ],
+      "nativeGrid": [
+        520,
+        440
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/prop_town_gate_north.png",
+      "runtimeSnapshot": {
+        "size": [
+          520,
+          440
+        ],
+        "sha256": "ceae169ff57f2493069f07bb4f429f0ced036b53cc152df44910bada230d040d"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาด 2 เท่าของขนาดโลกในโจทย์ 55 (เช่นบ้านแดง 150×160 → 300×320 · หอระฆัง 120×300 → 240×600) ยังไม่ใส่ในเมือง แชตหลักจะวางผังเมืองใหม่ใน hub.ts เอง · Codex หัวหน้าตรวจผ่าน (เจ้าของผ่าน N48 แล้ว ไม่ต้องรอเจ้าของอีกรอบ)",
+        "notes": "N48 owner approval is recorded in prompt55; this head art review is not an additional owner approval. Existing producer n34 continues batches under prompt55 without waiting for a new owner response. Converted by the art-codex Claude session 2026-12-05 from codex/night-art 3301e2c (red house) and 8d02e29 (bell tower, gates, walls)."
+      }
+    },
+    {
+      "task": "N50",
+      "file": "art/incoming/prop_town_gate_south.png",
+      "sha256": "dd7a6d0e547ebdcf70299beabb2cf3b9e1f8af9de6ca843a13eea726865a418f",
+      "sourceSize": [
+        960,
+        800
+      ],
+      "nativeGrid": [
+        480,
+        400
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/prop_town_gate_south.png",
+      "runtimeSnapshot": {
+        "size": [
+          480,
+          400
+        ],
+        "sha256": "d9fc633060d7f2c939eb6a81583e1013f503feaab190f5b535f4eb853e1ac43c"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาด 2 เท่าของขนาดโลกในโจทย์ 55 (เช่นบ้านแดง 150×160 → 300×320 · หอระฆัง 120×300 → 240×600) ยังไม่ใส่ในเมือง แชตหลักจะวางผังเมืองใหม่ใน hub.ts เอง · Codex หัวหน้าตรวจผ่าน (เจ้าของผ่าน N48 แล้ว ไม่ต้องรอเจ้าของอีกรอบ)",
+        "notes": "N48 owner approval is recorded in prompt55; this head art review is not an additional owner approval. Existing producer n34 continues batches under prompt55 without waiting for a new owner response. Converted by the art-codex Claude session 2026-12-05 from codex/night-art 3301e2c (red house) and 8d02e29 (bell tower, gates, walls)."
+      }
+    },
+    {
+      "task": "N50",
+      "file": "art/incoming/prop_town_wall_h.png",
+      "sha256": "eddcce702bf18dc70ef84a095b511863391c13abbc7738dc4941376f10c0da2c",
+      "sourceSize": [
+        384,
+        420
+      ],
+      "nativeGrid": [
+        128,
+        140
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 3,
+      "runtimeTarget": "public/assets/prop_town_wall_h.png",
+      "runtimeSnapshot": {
+        "size": [
+          128,
+          140
+        ],
+        "sha256": "f9e0cf819a4c6f6ba68353d903d7ba785019dc1e93658c98563645a5f00fff25"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาด 2 เท่าของขนาดโลกในโจทย์ 55 (เช่นบ้านแดง 150×160 → 300×320 · หอระฆัง 120×300 → 240×600) ยังไม่ใส่ในเมือง แชตหลักจะวางผังเมืองใหม่ใน hub.ts เอง · Codex หัวหน้าตรวจผ่าน (เจ้าของผ่าน N48 แล้ว ไม่ต้องรอเจ้าของอีกรอบ)",
+        "notes": "N48 owner approval is recorded in prompt55; this head art review is not an additional owner approval. Existing producer n34 continues batches under prompt55 without waiting for a new owner response. Converted by the art-codex Claude session 2026-12-05 from codex/night-art 3301e2c (red house) and 8d02e29 (bell tower, gates, walls)."
+      }
+    },
+    {
+      "task": "N50",
+      "file": "art/incoming/prop_town_wall_v.png",
+      "sha256": "adae9c9c46049266dc6c1b94de4bf009eb8e50b4d0aa8476415952022cce00ad",
+      "sourceSize": [
+        168,
+        576
+      ],
+      "nativeGrid": [
+        56,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 3,
+      "runtimeTarget": "public/assets/prop_town_wall_v.png",
+      "runtimeSnapshot": {
+        "size": [
+          56,
+          192
+        ],
+        "sha256": "445ed23a38adee470ea59fa3467dc9a032421e6b5c21dadcb47ad7e23ad4b0c7"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาด 2 เท่าของขนาดโลกในโจทย์ 55 (เช่นบ้านแดง 150×160 → 300×320 · หอระฆัง 120×300 → 240×600) ยังไม่ใส่ในเมือง แชตหลักจะวางผังเมืองใหม่ใน hub.ts เอง · Codex หัวหน้าตรวจผ่าน (เจ้าของผ่าน N48 แล้ว ไม่ต้องรอเจ้าของอีกรอบ)",
+        "notes": "N48 owner approval is recorded in prompt55; this head art review is not an additional owner approval. Existing producer n34 continues batches under prompt55 without waiting for a new owner response. Converted by the art-codex Claude session 2026-12-05 from codex/night-art 3301e2c (red house) and 8d02e29 (bell tower, gates, walls)."
+      }
+    },
+    {
+      "task": "N50",
+      "file": "art/incoming/prop_town_wall_corner.png",
+      "sha256": "d47906050eb30e9af41d3595370fc6a21443c01857aa7a584302832c9a8e7b31",
+      "sourceSize": [
+        420,
+        540
+      ],
+      "nativeGrid": [
+        140,
+        180
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 3,
+      "runtimeTarget": "public/assets/prop_town_wall_corner.png",
+      "runtimeSnapshot": {
+        "size": [
+          140,
+          180
+        ],
+        "sha256": "d5fc1afcede6462321ef542f9b8cb309f89586622c6410fd870ca5d7a7c5b1f7"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาด 2 เท่าของขนาดโลกในโจทย์ 55 (เช่นบ้านแดง 150×160 → 300×320 · หอระฆัง 120×300 → 240×600) ยังไม่ใส่ในเมือง แชตหลักจะวางผังเมืองใหม่ใน hub.ts เอง · Codex หัวหน้าตรวจผ่าน (เจ้าของผ่าน N48 แล้ว ไม่ต้องรอเจ้าของอีกรอบ)",
+        "notes": "N48 owner approval is recorded in prompt55; this head art review is not an additional owner approval. Existing producer n34 continues batches under prompt55 without waiting for a new owner response. Converted by the art-codex Claude session 2026-12-05 from codex/night-art 3301e2c (red house) and 8d02e29 (bell tower, gates, walls)."
       }
     }
   ]
