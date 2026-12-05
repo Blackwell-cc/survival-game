@@ -17,6 +17,9 @@ for x in m['assets']:
  for i,f in enumerate(x['frames']):
   frame=im.crop((i*x['cell'],0,(i+1)*x['cell'],x['cell']));h=hashlib.sha256(frame.tobytes()).hexdigest();hs.append(h);assert h==f['rgbaSHA256']
   bb=frame.getbbox();assert bb and min(bb[0],bb[1],x['cell']-bb[2],x['cell']-bb[3])>=2
+  if x['kind']=='body':
+   sf=x['sourceFrames'][i];source=Image.open(R/sf['file']).convert('RGBA');assert sha(R/sf['file'])==sf['sha256'];c=sf.get('cell',256);si=sf.get('frame',0);dx,dy=sf.get('paddingTranslationNative',[0,0]);native=np.asarray(source.crop((si*c,0,(si+1)*c,c)));mask=np.zeros((256,256),dtype=bool);mask[dy:dy+c,dx:dx+c]=native[:,:,3]>=128
+   assert np.array_equal(np.asarray(frame)[:,:,3]>0,mask),'Body geometry changed: '+x['file']
  if x.get('heldDuplicateIdle'):assert len(set(hs))==1
  else:assert len(set(hs))==x['frameCount']
  if x['kind']=='body':palette.setdefault(x['monster'],set()).update(colors)
