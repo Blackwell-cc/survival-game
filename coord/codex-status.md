@@ -84,3 +84,6 @@
 
 - 2026-12-05 14:06 · N19 · ภาพพร้อมตรวจ · ไฟล์localครบ8ในart/style-test/n19/ และpreview docs/art-previews/n19-item-style-test.png/md/json; builtinimage_gen8ภาพต้นฉบับ native32gridx32 สี19/18/18/22/19/18/17/18 alpha0/255 margins2 exactpipeline8/8+fullRGBAตรง; epic3/3และlegend7ประกายตามโจทย์ · ส่งpreviewที่อยู่ในขอบเขตได้ก่อน ส่วนrawPNGรายชิ้นรอเจ้าของขยายขอบเขตcommitart/style-testซึ่งนอก3pathที่สั่งล่าสุด; ไม่selected ไม่แทนincoming ไม่อ้างอนุมัติสไตล์ ไม่อ้างใช้ในเกม
 - 2026-12-05 14:06 · R1 · ร่างพร้อมตรวจ · docs/reviews/r1-review-2026-12-05.md localเท่านั้น ยังไม่commitเพราะนอก3pathล่าสุด · readonlyreviewrevisiona0b9019 พบP3สองข้อ: ถนน/ประตูปลายทางคุ้มกันบางseedทับobstacle และป้าย2Hไม่ผ่านt; ไม่พบP0–P2พัง/ค้าง/ของหายที่ยืนยันในขอบเขตที่อ่าน มีfocusedrepro ไม่แก้โค้ด
+
+- 2026-12-05 14:24 · N19 · เสร็จ · commit c0a0d57 · ไฟล์: art/style-test/n19/styletest_*.png (8) และ docs/art-previews/n19-item-style-test.png/md/json · ส่งrawครบตามขอบเขตล่าสุดของเจ้าของ ตรวจpipelineซ้ำ8/8 exact32gridx32 สีไม่เกิน20/legend22 alpha0/255 ขอบว่าง2px · ใช้ชุดที่ทำค้างไว้ ไม่วาดซ้ำ ไม่มีภาพrefภายนอกในcommit ยังรอเจ้าของอนุมัติสไตล์ ไม่ลงregistryและไม่เข้าเกม
+- 2026-12-05 14:24 · N20 · เริ่ม · ต่อจากN19ที่ส่งครบแล้ว ทำbaseWarrior/Mage8แผ่นตามprompt29 คงdefaultเดิมและพิกเซลนอกพื้นที่แก้; rootคุมGit/statusและส่งcodex/night-artเท่านั้น
