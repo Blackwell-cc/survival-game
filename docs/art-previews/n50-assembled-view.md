@@ -1,6 +1,6 @@
 # N50 — ภาพเมืองจากชิ้นจริง (X1)
 
-สถานะ: **ครบ55/55 และเปิดตรวจภาพสุดท้ายทั้งสองมุมแล้ว** · มุมหลัก fountain · ไม่ใช่ภาพจับจากเกม
+สถานะ: **มีชิ้นครบ รอตรวจภาพ** · มุมหลัก fountain · ไม่ใช่ภาพจับจากเกม
 
 ![ภาพประกอบจาก canonical จริง](n50-village-assembled-gameview.png)
 
@@ -94,5 +94,3 @@
 - X1 publishes the compositor, fountain/main and market PNGs, JSON and MD. Other camera exports remain in scratch.
 
 X1 เขียนเฉพาะ compositor และ preview5ไฟล์นี้ ไม่แก้ art/incoming, main n50-village-kit.*, source ของผู้ผลิต, coord, registry, src, tools หรือ public/assets ผู้ผลิต n34 ทำ PNG ต่อ รองหัวหน้าจัดสถานะกลาง และ Claude ลงทะเบียน/นำเข้าเกม
-
-ตรวจภาพสองมุมแล้วโดย X1: น้ำพุยึด spout จริงและทางเดินฝั่งตะวันออกเชื่อม entry สะพาน ใช้สเกลจากตาราง ไม่ขยายตึกชดเชยระยะจาก concept; final=full, missing/invalid/deferred/unplaced=0. Hash ภาพที่ตรวจบันทึกใน JSON ไม่อ้างว่าเป็นภาพจับจากเกม
