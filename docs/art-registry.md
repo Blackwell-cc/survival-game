@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 454 ไฟล์ใน 42 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-05 (Asia/Bangkok) · 460 ไฟล์ใน 43 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -44,6 +44,7 @@
 | N30 ไอคอนของสวมใส่สไตล์ใหม่ นักธนูเขตทุ่งหญ้า (ครบ 11) | 11 | 2 | 11 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n30-gear-icons-meadow-archer.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N31 ไอคอนของสวมใส่สไตล์ใหม่ นักฆ่าเขตทุ่งหญ้า (ครบ 11) | 11 | 2 | 11 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n31-gear-icons-meadow-assassin.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N32 ไอคอนของสวมใส่สไตล์ใหม่ นักบวชเขตทุ่งหญ้า (ชุดแรก 6/11) | 6 | 2 | 6 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n32-gear-icons-meadow-cleric.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N33 ไอคอนของสวมใส่สไตล์ใหม่ นักธนูเขตป่าเห็ด (ชุดแรก 6/11) | 6 | 2 | 6 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n33-gear-icons-mushroom-archer.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N37 ชุด UI รอบใหม่: HUD ในเมือง หน้าต่าง ปุ่มตั้งค่า (ครบ 26) | 26 | 2 | 26 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n37-ui-hud-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N38 ไอคอนเมนู ตั้งค่า และ HUD แบบวัตถุมีสี (ครบ 26) | 26 | 2 | 26 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n38-ui-menu-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N39 หน้าเลือกตัวละครและหีบรางวัล (ครบ 15: แท่นหิน การ์ด 3 แบบ ปุ่มบวก หีบ 5 ระดับปิด/เปิด) | 15 | 2 | 15 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n39-ui-select-chests.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
@@ -61,7 +62,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 454 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 460 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -661,6 +662,19 @@
 | [icon_gear_robe_linen.png](../art/incoming/icon_gear_robe_linen.png) | 32×32 | `623dc5741334` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_boots_acolyte.png](../art/incoming/icon_gear_boots_acolyte.png) | 32×32 | `aa581df1a2a4` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_mace_iron.png](../art/incoming/icon_gear_mace_iron.png) | 32×32 | `fc38329e4b70` | โค้ดโหลด/อ้างอิงแล้ว |
+
+### N33 — ไอคอนของสวมใส่สไตล์ใหม่ นักธนูเขตป่าเห็ด (ชุดแรก 6/11)
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/n33-gear-icons-mushroom-archer.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [icon_gear_bow_moss.png](../art/incoming/icon_gear_bow_moss.png) | 32×32 | `121fff66310f` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_quiver_moss.png](../art/incoming/icon_gear_quiver_moss.png) | 32×32 | `cb7c783ad0df` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_hood_moss.png](../art/incoming/icon_gear_hood_moss.png) | 32×32 | `eedd8d158746` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_cloak_forest.png](../art/incoming/icon_gear_cloak_forest.png) | 32×32 | `173ad5122dcb` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_boots_tracker.png](../art/incoming/icon_gear_boots_tracker.png) | 32×32 | `1ab176ff3613` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_bow_moon.png](../art/incoming/icon_gear_bow_moon.png) | 32×32 | `c6f3068732b0` | โค้ดโหลด/อ้างอิงแล้ว |
 
 ### N37 — ชุด UI รอบใหม่: HUD ในเมือง หน้าต่าง ปุ่มตั้งค่า (ครบ 26)
 

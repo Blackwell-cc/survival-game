@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 454,
+  "totalSelectedFiles": 460,
   "tasks": [
     {
       "id": "X3",
@@ -486,6 +486,19 @@
       "initialDeliveryCommit": "6880d2b",
       "preview": "docs/art-previews/n32-gear-icons-meadow-cleric.png",
       "notes": "docs/art-previews/n32-gear-icons-meadow-cleric.md",
+      "usageCounts": {
+        "integrated-code-referenced": 6
+      }
+    },
+    {
+      "id": "N33",
+      "title": "ไอคอนของสวมใส่สไตล์ใหม่ นักธนูเขตป่าเห็ด (ชุดแรก 6/11)",
+      "phase": 2,
+      "count": 6,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "529e673",
+      "preview": "docs/art-previews/n33-gear-icons-mushroom-archer.png",
+      "notes": "docs/art-previews/n33-gear-icons-mushroom-archer.md",
       "usageCounts": {
         "integrated-code-referenced": 6
       }
@@ -11809,6 +11822,198 @@
         "integrationRevision": "6880d2b",
         "referenceKind": "optional-file",
         "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 6880d2b (first 6 of 11)."
+      }
+    },
+    {
+      "task": "N33",
+      "file": "art/incoming/icon_gear_bow_moss.png",
+      "sha256": "121fff66310ff9d36c377aabc31a3106a4ba01bc3d6c5bcfccfd18338cc5a968",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_bow_moss.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "4d047784cf3973b0c0499fd7f01060e45706046e4ff4d0f1b7cbbf08d567032d"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "529e673",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 529e673 (first 6 of 11)."
+      }
+    },
+    {
+      "task": "N33",
+      "file": "art/incoming/icon_gear_quiver_moss.png",
+      "sha256": "cb7c783ad0df35d0430b792ec21f52ba580e7297b42e968b8c79a36a1e584673",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_quiver_moss.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "a0cf3a84508ee21dffd5623b726d369d11311aba247b799c76bff22f377868fc"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "529e673",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 529e673 (first 6 of 11)."
+      }
+    },
+    {
+      "task": "N33",
+      "file": "art/incoming/icon_gear_hood_moss.png",
+      "sha256": "eedd8d1587469bd123310fd3c1b30ec22b6b65be1e48ae3472d349c78330473e",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_hood_moss.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "c2eb998172585d812270db6dfbe4c12df180d4849f30fad87ceb09a6b57a6bf2"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "529e673",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 529e673 (first 6 of 11)."
+      }
+    },
+    {
+      "task": "N33",
+      "file": "art/incoming/icon_gear_cloak_forest.png",
+      "sha256": "173ad5122dcb374e279403f1e52dbdad04b0740d3857ba2e074922ba2b7e0617",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_cloak_forest.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "cc4a09b8979830c7434968de1224f04558cdc34290c957246ddc43f78ca9fb47"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "529e673",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 529e673 (first 6 of 11)."
+      }
+    },
+    {
+      "task": "N33",
+      "file": "art/incoming/icon_gear_boots_tracker.png",
+      "sha256": "1ab176ff3613837a415d42d53684a3f6a0b86c9541663855dadc736f905e043c",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_boots_tracker.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "3864fe192819200300e4ddfb1732fd1d2b513df5c24a8cb10c85a4b1ddcf103b"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "529e673",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 529e673 (first 6 of 11)."
+      }
+    },
+    {
+      "task": "N33",
+      "file": "art/incoming/icon_gear_bow_moon.png",
+      "sha256": "c6f3068732b0f23e639b91a6af15419894bccaeb227cc8c2c6413bb606d137be",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_bow_moon.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "f81378ed451731d0e5f359163a6d8a151c58a0e5d801d31ae263b650ff5774d3"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าทุกไฟล์อยู่ในรายการ gearIconFiles() และโหลดเป็นภาพ 32×32",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "529e673",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 529e673 (first 6 of 11)."
       }
     },
     {
