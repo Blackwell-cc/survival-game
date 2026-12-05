@@ -311,7 +311,7 @@ over(fixture,front,0,0);assert.deepEqual([...fixture.rgba],[210,90,45,255]);
 assert(![...inputs.keys()].some(f=>/n48-village.*\.png$/i.test(f)),'concept raster cannot be a compositing input');
 const report={task:'N50',role:'X1 independent actual-asset compositor; does not author canonical assets',schemaVersion:1,
   gitSnapshot:git('rev-parse','HEAD'),state:complete?'assembled-all-assets-awaiting-visual-review':'PARTIAL-NOT-A-COMPLETE-VILLAGE',
-  final:complete,delivered:available.size,expected:55,missing,invalid,deferred,unplaced,notRuntimeCapture:true,ownerApproval:'N48 direction and N47 hero only; no N50 approval inferred',
+  final:complete?'full':'partial',complete,delivered:available.size,expected:55,missing,invalid,deferred,unplaced,notRuntimeCapture:true,ownerApproval:'N48 direction and N47 hero only; no N50 approval inferred',
   camera:{screen:SCREEN,worldHeight:640,worldScale:WORLD_SCALE,hdArtScale:HD_SCALE,native:NATIVE,originQuantizationWorldPx:.5,finalSampling:'bilinear after opaque ground/body and alpha-shadow compositing; no source image rescaling'},
   shadow:{blackReservedRGB:[0,0,0],opacity:SHADOW_ALPHA,renderOrder:'floor then exact-black cast-shadow masks, then y-sorted nonblack bodies/hero',softness:'hard native mask; smooth final display resample; no opaque black body pixels'},
   hero:{file:heroFile,sha256:sha(heroFile),frame:0,cell:[128,128],density:2,sourceBodyHeight:heroMax-heroMin+1,worldBodyHeight:(heroMax-heroMin+1)/2,screenBodyHeight:(heroMax-heroMin+1)*HD_SCALE,feet:[64,108]},
