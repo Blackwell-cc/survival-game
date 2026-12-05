@@ -7,6 +7,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont,ImageChops,ImageSequence
 import argparse,json,hashlib,subprocess,io,math,random,re,sys
 import numpy as np
+from hash_policy import digest,utf8_lf,TEXT_POLICY,BINARY_POLICY
 ROOT=Path.cwd();OUT=ROOT/'docs/art-previews';SOURCE=ROOT/'art/source/map-scene';WORLD=1.6875;HD=WORLD*.5;SCREEN=(1920,1080)
 args=argparse.ArgumentParser();args.add_argument('--final',action='store_true');args.add_argument('--partial-tex-commit');args.add_argument('--partial-poi-commit');args.add_argument('--stills-only',action='store_true');ARGS=args.parse_args()
 def font(size):
@@ -15,7 +16,10 @@ def font(size):
   except OSError:pass
  return ImageFont.load_default()
 FONT=font(21);SMALL=font(15)
-def sha(b):return hashlib.sha256(b).hexdigest()
+def sha(b):return digest(b,BINARY_POLICY)
+def text_sha(b):return digest(b,TEXT_POLICY)
+CODE_PATHS=['art/source/map-scene/render.py','art/source/map-scene/geometry.py','art/source/map-scene/handoff.py','art/source/map-scene/hash_policy.py','art/source/map-scene/audit.py']
+CODE_SNAPSHOT={path:text_sha((ROOT/path).read_bytes()) for path in CODE_PATHS}
 def gitblob(rev,path):return subprocess.check_output(['git','show',f'{rev}:{path}'],stderr=subprocess.DEVNULL)
 def readjson(path):return json.loads((ROOT/path).read_text(encoding='utf-8-sig'))
 def title(im,text,sub=''):
@@ -25,11 +29,11 @@ POI=['prop_town_quest_board.png','prop_town_fountain.png','prop_town_fountain_wa
 issues=[];inputs=[];images={};specs={};snapshots={};N50=readjson('docs/art-previews/n50-village-kit.json');PLAN=readjson('art/source/n50-plan.json');assert len(PLAN['assets'])==55
 metadata={}
 for family,path,contract in [('TEX','docs/art-previews/map-tex-kit.json',TEX),('POI','docs/art-previews/map-poi-kit.json',POI)]:
- data=(ROOT/path).read_bytes();m=json.loads(data.decode('utf-8-sig'));metadata[family]=m;inputs.append(dict(path=path,sha256=sha(data),role='current authoritative metadata'))
+ data=(ROOT/path).read_bytes();m=json.loads(data.decode('utf-8-sig'));metadata[family]=m;inputs.append(dict(path=path,sha256=text_sha(data),hashPolicy=TEXT_POLICY,role='current authoritative metadata'))
  snapshot=ARGS.partial_tex_commit if family=='TEX' else ARGS.partial_poi_commit
  if snapshot:
   if ARGS.final:raise SystemExit('--final cannot use any committed partial snapshot')
-  data=gitblob(snapshot,path);m=json.loads(data.decode('utf-8-sig'));metadata[family]=m;inputs.append(dict(path=f'git:{snapshot}:{path}',sha256=sha(data),role='explicit partial-only G3 committed snapshot'))
+  data=gitblob(snapshot,path);m=json.loads(data.decode('utf-8-sig'));metadata[family]=m;inputs.append(dict(path=f'git:{snapshot}:{path}',sha256=text_sha(data),hashPolicy=TEXT_POLICY,role='explicit partial-only committed snapshot'))
  if len(m['assets'])!=len(contract) or not m.get('complete',False):issues.append(f'{family} metadata incomplete: {len(m["assets"])}/{len(contract)}')
  for name in contract:
   a=next((a for a in m['assets'] if a['file']==name),None)
@@ -62,7 +66,7 @@ def load(name,required=False):
  if colors>cap or not set(alpha)<=({0,64,128,192,255} if isfx else {0,255}):raise ValueError('palette/alpha contract '+name)
  match=re.search(r'_(\d+)f\.png$',name)
  if match and native.width!=native.height*int(match.group(1)):raise ValueError('invalid native sheet frame grid '+name)
- images[name]=native;inputs.append(dict(path=source,file=name,sha256=sha(data),nativeGrid=grid,integerEnlargement=scale,exactGrid=True,nativeRgbaSha256=sha(arr.tobytes()),colors=colors,alphaSteps=alpha,role='MAP canonical' if name in TEX+POI else 'read-only N50 reuse'))
+ images[name]=native;inputs.append(dict(path=source,file=name,sha256=sha(data),hashPolicy=BINARY_POLICY,nativeGrid=grid,integerEnlargement=scale,exactGrid=True,nativeRgbaSha256=sha(arr.tobytes()),colors=colors,alphaSteps=alpha,role='MAP canonical' if name in TEX+POI else 'read-only N50 reuse'))
  return native
 for name in TEX+POI:load(name,True)
 if load('prop_env_wave_gate.png') is not None:
@@ -70,7 +74,7 @@ if load('prop_env_wave_gate.png') is not None:
 # Strict final guard binds every current PNG and manifest to freshly fetched night, not a stale worker snapshot.
 if ARGS.final:
  for path in ['docs/art-previews/map-tex-kit.json','docs/art-previews/map-poi-kit.json']:
-  if sha((ROOT/path).read_bytes())!=sha(gitblob('origin/codex/night-art',path)):issues.append('stale current manifest '+path)
+  if text_sha((ROOT/path).read_bytes())!=text_sha(gitblob('origin/codex/night-art',path)):issues.append('stale current manifest '+path)
  for name in TEX+POI:
   path='art/incoming/'+name
   try:
@@ -80,9 +84,9 @@ if ARGS.final:
 HEROES={}
 head=readjson('docs/art-previews/hero5-head-qa.json')
 for cls in ['warrior','archer','assassin','cleric','mage']:
- name=f'hero_{cls}_default_idle_4f.png';path='art/incoming/'+name;data=(ROOT/path).read_bytes();record=next(a for a in head['assets'] if a['file']==name);assert sha(data)==record['sha256'];im=Image.open(io.BytesIO(data)).convert('RGBA');assert im.size==(768,192);HEROES[cls]=im.crop((0,0,192,192));inputs.append(dict(path=path,sha256=sha(data),role='stationary exact neutral frame0 only; owner rejected existing motion',nativeGrid=[768,192],cell=192,frameIndex=0))
+ name=f'hero_{cls}_default_idle_4f.png';path='art/incoming/'+name;data=(ROOT/path).read_bytes();record=next(a for a in head['assets'] if a['file']==name);assert sha(data)==record['sha256'];im=Image.open(io.BytesIO(data)).convert('RGBA');assert im.size==(768,192);HEROES[cls]=im.crop((0,0,192,192));inputs.append(dict(path=path,sha256=sha(data),hashPolicy=BINARY_POLICY,role='stationary exact neutral frame0 only; owner rejected existing motion',nativeGrid=[768,192],cell=192,frameIndex=0))
 for path in ['art/prompts/59-map-texture-and-landmarks.md','art/prompts/60-map-assembled-proof.md','art/source/map-refresh/owner-brief.json','docs/art-previews/n50-village-kit.json','art/source/n50-plan.json','docs/art-previews/hero5-head-qa.json']:
- inputs.append(dict(path=path,sha256=sha((ROOT/path).read_bytes()),role='read-only requirements/current anchors'))
+ inputs.append(dict(path=path,sha256=text_sha((ROOT/path).read_bytes()),hashPolicy=TEXT_POLICY,role='read-only requirements/current anchors'))
 
 def origin(name):
  a=specs[name];return a.get('groundOrigin') or a.get('origin') or a.get('anchors',{}).get('origin') or [a['grid'][0]/2,a['grid'][1]-2]
@@ -254,7 +258,7 @@ def save_gif(view):
   if any(actualTime<=want<actualTime+duration for want in capture):im.convert('RGB').save(OUT/f'map-scene-{view}-decoded-{i}.png')
   actualTime+=duration
  assert actualTime==times[-1]
- return dict(path=path.relative_to(ROOT).as_posix(),sha256=sha(path.read_bytes()),sizeBytes=path.stat().st_size,displaySize=[960,540],totalDurationMs=actualTime,sourceSchedule=times,decodedFrames=decoded,stationaryHeroes=True,gateOpenIntervalMs=[960,2130] if view=='gate' else None)
+ return dict(path=path.relative_to(ROOT).as_posix(),sha256=sha(path.read_bytes()),hashPolicy=BINARY_POLICY,sizeBytes=path.stat().st_size,displaySize=[960,540],totalDurationMs=actualTime,sourceSchedule=times,decodedFrames=decoded,stationaryHeroes=True,gateOpenIntervalMs=[960,2130] if view=='gate' else None)
 def fx_contexts():
  proof=Image.new('RGBA',(960,930),'#1a1526')
  for row,name in enumerate(['fx_env_wave_gate_idle_8f.png','fx_env_wave_gate_open_12f.png','fx_env_waystone_8f.png']):
@@ -280,8 +284,9 @@ GEOMETRY=geometry(LAYOUTS,specs,origin,WORLD,OUT)
 if ARGS.final:
  assert all(not g['laneViolations'] and all(a['diagnosticRadius12Clear'] for a in g['actors']) and all(a['destinationOutsideAllBlockers'] for a in g['approaches']) for g in GEOMETRY.values()),'final clearance guard'
 contact();gifs={} if ARGS.stills_only else {v:save_gif(v) for v in ['plaza','gate']}
-for path in ['art/source/map-scene/render.py','art/source/map-scene/geometry.py','art/source/map-scene/handoff.py']:inputs.append(dict(path=path,sha256=sha((ROOT/path).read_bytes()),role='exact compositor source'))
-report=dict(task='MAP-SCENE',nightReference=subprocess.check_output(['git','rev-parse','origin/codex/night-art'],text=True).strip(),partialSnapshots=dict(tex=ARGS.partial_tex_commit,poi=ARGS.partial_poi_commit),finalGuard=ARGS.final,complete=not issues,inputIssues=sorted(set(issues)),expectedMapAssets24=TEX+POI,availableMapAssets=len([n for n in TEX+POI if n in images]),sources=inputs,camera=dict(screen=SCREEN,worldScale=WORLD,artDrawScale=.5,nativeToScreen=HD,worldHeight=640,worldOrigin=[0,0],displaySampling='bilinear only; native inputs unchanged'),hero=dict(frameIndex=0,animated=False,reason='owner rejected previous run/idle motion; deputy owns new prototype',bodyNative=150,bodyWorld=75,bodyScreen=126.5625,originNative=[96,169]),placements=LAYOUTS,terrainVariantMaps=TERRAIN,groundPlacements=GROUND_PLACEMENTS,geometry=GEOMETRY,contacts=dict(native24='docs/art-previews/map-scene-contact24-native.png',overview24='docs/art-previews/map-scene-contact24.png',fxContexts='docs/art-previews/map-scene-fx-contexts.png',animatedNativeContacts=['docs/art-previews/map-scene-native-frames-'+n for n in TEX+POI if '_3f.' in n or '_8f.' in n or '_12f.' in n]),animations=gifs,water=dict(bodyLocalOverlayOrigin=[136,64],bodyLocalRimSpouts=[[148,116],[252,116]],bodyLocalImpacts=[[142,180],[258,180]],centralEmitter=None,blend='NORMAL',timingMs=[120,120,120]),layers=['actual grass/cobble and ground stamps','separate pureblack prop-shadow masks opacity0.2 and hero shadow0.18','authored additive lights','y-sorted NORMAL solid props / attached NORMAL fountainwater / stationary hero frame0','waystone attached ADD sun-glint above own stone below actors'],reusedN50Placed=sorted({p['file'] for ps in LAYOUTS.values() for p in ps if 'file' in p and p['file'] in {a['file'] for a in N50['assets']}}),unplacedN50=sorted({a['file'] for a in N50['assets']}-{p['file'] for ps in LAYOUTS.values() for p in ps if 'file' in p}-{'prop_town_fountain_water_3f.png'}),runtimeIntegrationClaimed=False,ownerLayoutApprovalClaimed=False)
+assert CODE_SNAPSHOT=={path:text_sha((ROOT/path).read_bytes()) for path in CODE_PATHS},'Compositor source changed during build'
+for path in CODE_PATHS:inputs.append(dict(path=path,sha256=CODE_SNAPSHOT[path],hashPolicy=TEXT_POLICY,role='frozen compositor/audit source'))
+report=dict(task='MAP-SCENE',hashPolicies={TEXT_POLICY:'Strict UTF-8; remove optional BOM; CRLF/CR to LF; encode UTF-8 without BOM; retain whitespace and EOF newline exactly',BINARY_POLICY:'Exact original byte stream; PNG/GIF/native RGBA never text-normalized'},sourceCodeStableAcrossBuild=True,sourceCodeCommit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),nightReference=subprocess.check_output(['git','rev-parse','origin/codex/night-art'],text=True).strip(),partialSnapshots=dict(tex=ARGS.partial_tex_commit,poi=ARGS.partial_poi_commit),finalGuard=ARGS.final,complete=not issues,inputIssues=sorted(set(issues)),expectedMapAssets24=TEX+POI,availableMapAssets=len([n for n in TEX+POI if n in images]),sources=inputs,camera=dict(screen=SCREEN,worldScale=WORLD,artDrawScale=.5,nativeToScreen=HD,worldHeight=640,worldOrigin=[0,0],displaySampling='bilinear only; native inputs unchanged'),hero=dict(frameIndex=0,animated=False,reason='owner rejected previous run/idle motion; deputy owns new prototype',bodyNative=150,bodyWorld=75,bodyScreen=126.5625,originNative=[96,169]),placements=LAYOUTS,terrainVariantMaps=TERRAIN,groundPlacements=GROUND_PLACEMENTS,geometry=GEOMETRY,contacts=dict(native24='docs/art-previews/map-scene-contact24-native.png',overview24='docs/art-previews/map-scene-contact24.png',fxContexts='docs/art-previews/map-scene-fx-contexts.png',animatedNativeContacts=['docs/art-previews/map-scene-native-frames-'+n for n in TEX+POI if '_3f.' in n or '_8f.' in n or '_12f.' in n]),animations=gifs,water=dict(bodyLocalOverlayOrigin=[136,64],bodyLocalRimSpouts=[[148,116],[252,116]],bodyLocalImpacts=[[142,180],[258,180]],centralEmitter=None,blend='NORMAL',timingMs=[120,120,120]),layers=['actual grass/cobble and ground stamps','separate pureblack prop-shadow masks opacity0.2 and hero shadow0.18','authored additive lights','y-sorted NORMAL solid props / attached NORMAL fountainwater / stationary hero frame0','waystone attached ADD sun-glint above own stone below actors'],reusedN50Placed=sorted({p['file'] for ps in LAYOUTS.values() for p in ps if 'file' in p and p['file'] in {a['file'] for a in N50['assets']}}),unplacedN50=sorted({a['file'] for a in N50['assets']}-{p['file'] for ps in LAYOUTS.values() for p in ps if 'file' in p}-{'prop_town_fountain_water_3f.png'}),runtimeIntegrationClaimed=False,ownerLayoutApprovalClaimed=False)
 from handoff import write_handoff
 write_handoff(report,OUT)
 (OUT/'map-scene-kit.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(dict(complete=report['complete'],issues=report['inputIssues'],available=report['availableMapAssets'],gifs={k:v['sizeBytes'] for k,v in gifs.items()}),indent=2))
