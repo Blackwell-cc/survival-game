@@ -1,5 +1,6 @@
 import type { ClassId } from './classes';
-import type { GearBaseId } from './gear';
+import { GEAR, type GearBaseId, type SlotId } from './gear';
+import type { SetId } from './sets';
 
 /**
  * How worn gear looks on the hero (docs/06-items-economy.md "แสดงของที่สวมบนตัวละคร"). Only ids and colors
@@ -9,8 +10,9 @@ import type { GearBaseId } from './gear';
  * - A weapon look is a shape plus colors. Until Codex delivers `wpn_<look>.png` the game draws the shape in code.
  * - A hat look is a shape plus colors, likewise with `hat_<look>.png`.
  * - Armour, legs and boots are recolors: an outfit palette replaces the class art's own clothing colors.
- *   Every piece of one set uses the same outfit, so a full set reads as one outfit. Plain gear stays plain;
- *   set and rare pieces get the richer palettes.
+ *   Every piece of one set uses the set's outfit (SET_OUTFIT, read from each item's `set` in the catalog), so a
+ *   full set reads as one outfit and a new set piece needs no line here. Plain sets stay plain; special sets get
+ *   the richer palettes. A new set must get an outfit in SET_OUTFIT (the type check asks for it).
  * - Rings show nothing. An id with no look here (new gear the catalog adds later) shows the class's own look,
  *   so nothing breaks: add a line here to give it one.
  */
@@ -46,6 +48,15 @@ const LEATHER_GRIP: Ramp2 = ['#5b302c', '#813e31'];
 const GOLD_TRIM: Ramp2 = ['#c97a1a', '#ffbf2d'];
 const BRASS_TRIM: Ramp2 = ['#8a5a1c', '#c99232'];
 const IRON_TRIM: Ramp2 = ['#5e5672', '#a699ad'];
+// Mushroom Forest theme (docs/06 "ธีมโซน"): moss green, twilight purple, teal spore glow, wolf grey.
+const MOSS: Ramp4 = ['#24382a', '#3a5a3a', '#4f8a4a', '#86b870'];
+const TWILIGHT: Ramp4 = ['#2a1640', '#4a2f63', '#7a4fa3', '#b48ad8'];
+const SILVER: Ramp4 = ['#4a4f5e', '#8a8f99', '#c4c8d0', '#f4f6fa'];
+const MOONLIGHT: Ramp4 = ['#1a2040', '#2c3a6e', '#4a62a8', '#9ab4e8'];
+const GLOW_WHITE: Ramp4 = ['#9a96a8', '#d0cce0', '#f0eef8', '#ffffff'];
+const HIDE_GRIP: Ramp2 = ['#3e2418', '#86553a'];
+const SPORE_GLOW: Ramp2 = ['#2a9a90', '#6fe3d6'];
+const BOWSTRING: Ramp2 = ['#cfc6d5', '#fff8ed'];
 
 export const WEAPON_LOOKS = {
   // Warrior. sword_iron is the sword drawn into the Warrior's own sheets.
@@ -56,6 +67,8 @@ export const WEAPON_LOOKS = {
   greatsword_sun: { shape: 'greatsword', metal: GOLD, grip: ['#691d2c', '#ce313e'], trim: ['#941e2d', '#ce313e'], gem: ['#e0501a', '#ffb36b'] },
   axe_battle: { shape: 'axe', metal: ['#4a4a58', '#8a8a9a', '#c8c8d4', '#f4f4fa'], grip: ['#5f3825', '#86553a'], trim: ['#3e2418', '#ab7a4a'] },
   club_chief: { shape: 'club', metal: ['#3e2418', '#6a4026', '#9a6a3e', '#c9a06a'], grip: ['#2a1a10', '#5f3825'], trim: IRON_TRIM },
+  sword_fang: { shape: 'sword', metal: ['#5e5a50', '#9a9484', '#d0cab8', '#f4f0e4'], grip: HIDE_GRIP, trim: IRON_TRIM }, // Wolfhide
+  sword_alpha: { shape: 'sword', metal: SILVER, grip: ['#2a1a4a', '#4a2f80'], trim: GOLD_TRIM, gem: SPORE_GLOW }, // Alpha Warden
   // Mage. staff_oak is the staff drawn into the Mage's own sheets.
   wand_oak: { shape: 'wand', metal: OAK, grip: WOOD_GRIP, trim: BRASS_TRIM, gem: ['#606fb6', '#cfc6d5'] },
   wand_crystal: { shape: 'wand', metal: ['#2f4fa6', '#4c86d9', '#9de1ff', '#ffffff'], grip: ['#352a49', '#695281'], trim: ['#9895aa', '#cfc6d5'], gem: ['#4c86d9', '#9de1ff'] },
@@ -63,22 +76,29 @@ export const WEAPON_LOOKS = {
   staff_slime: { shape: 'staff', metal: ['#2f7a40', '#4fae58', '#94dc86', '#e8ffe0'], grip: ['#3e2418', '#6a4026'], trim: ['#2f7a40', '#7ee05a'], gem: ['#4fbf3a', '#c8f7b0'] },
   staff_arcane: { shape: 'staff', metal: ['#1d2a63', '#2f4fa6', '#4c86d9', '#9de1ff'], grip: ['#24172e', '#4a3f66'], trim: GOLD_TRIM, gem: ['#7a4ad9', '#c9b6ff'] },
   staff_star: { shape: 'staff', metal: GOLD, grip: ['#352a49', '#695281'], trim: GOLD_TRIM, gem: ['#ffd34d', '#fffbe0'] },
+  wand_twig: { shape: 'wand', metal: ['#3e2418', '#5f3825', '#86553a', '#ad7a55'], grip: ['#24382a', '#3a5a3a'], trim: ['#3a5a3a', '#86b870'], gem: SPORE_GLOW }, // Glowcap
+  wand_spore: { shape: 'wand', metal: TWILIGHT, grip: ['#17141f', '#2a1640'], trim: GOLD_TRIM, gem: ['#c04f86', '#ffb0d8'] }, // Spore Court
   // Daggers (the Meadow Bandit set's dagger any class can wear now; the rest wait for the Assassin).
   dagger_bandit: { shape: 'dagger', metal: ['#4a4a58', '#8a8a9a', '#c8c8d4', '#ffffff'], grip: ['#2f4a2a', '#6a8a4a'], trim: BRASS_TRIM },
-  dagger_iron: { shape: 'dagger', metal: STEEL, grip: LEATHER_GRIP, trim: IRON_TRIM },
   dagger_steel: { shape: 'dagger', metal: BRIGHT_STEEL, grip: ['#24172e', '#4a3f66'], trim: IRON_TRIM },
   dagger_twin: { shape: 'dagger', metal: BRIGHT_STEEL, grip: ['#5c1414', '#962424'], trim: GOLD_TRIM },
   dagger_shadow: { shape: 'dagger', metal: ['#24172e', '#4b2a80', '#9a6ae0', '#e3c2ff'], grip: ['#17141f', '#2a2638'], trim: ['#4b2a80', '#9a6ae0'], gem: ['#7a4ad9', '#e3c2ff'] },
+  dagger_bat: { shape: 'dagger', metal: DARK_STEEL, grip: ['#1f1a26', '#4f4560'], trim: IRON_TRIM }, // Batwing
+  dagger_fang: { shape: 'dagger', metal: BRIGHT_STEEL, grip: ['#17141f', '#2a2638'], trim: ['#5e5672', '#a699ad'], gem: SPORE_GLOW }, // Shadow Fang
   // Cleric (not playable yet).
   mace_wood: { shape: 'mace', metal: OAK, grip: WOOD_GRIP, trim: BRASS_TRIM },
   mace_iron: { shape: 'mace', metal: STEEL, grip: LEATHER_GRIP, trim: GOLD_TRIM },
   hammer_holy: { shape: 'hammer', metal: ['#8a8a9a', '#c8c8d4', '#f4f4fa', '#ffffff'], grip: WOOD_GRIP, trim: GOLD_TRIM, gem: ['#e09a24', '#ffd34d'] },
   hammer_sun: { shape: 'hammer', metal: GOLD, grip: ['#f4ead0', '#ffffff'], trim: ['#c97a1a', '#ffbf2d'], gem: ['#e0501a', '#ffd34d'] },
+  mace_moss: { shape: 'mace', metal: MOSS, grip: WOOD_GRIP, trim: BRASS_TRIM }, // Moss Healer
+  mace_glow: { shape: 'mace', metal: GLOW_WHITE, grip: WOOD_GRIP, trim: GOLD_TRIM, gem: SPORE_GLOW }, // Glowlight Saint
   // Archer (not playable yet).
   bow_short: { shape: 'bow', metal: OAK, grip: LEATHER_GRIP, trim: ['#cfc6d5', '#fff8ed'] },
   bow_long: { shape: 'bow', metal: ['#3e2418', '#5f3825', '#86553a', '#ad7a55'], grip: ['#1c4a2a', '#2f7a40'], trim: ['#cfc6d5', '#fff8ed'] },
   bow_hunter: { shape: 'bow', metal: ['#2a3a1a', '#4a6a2a', '#7a9a4a', '#b8d08a'], grip: LEATHER_GRIP, trim: ['#cfc6d5', '#fff8ed'] },
   bow_feather: { shape: 'bow', metal: ['#1d4a63', '#2f7aa6', '#7ec8e8', '#e8fbff'], grip: ['#f4ead0', '#ffffff'], trim: ['#cfc6d5', '#fff8ed'], gem: ['#4c86d9', '#ffffff'] },
+  bow_moss: { shape: 'bow', metal: ['#3e2418', '#5f3825', '#86553a', '#ad7a55'], grip: ['#24382a', '#4f8a4a'], trim: BOWSTRING }, // Moss Tracker
+  bow_moon: { shape: 'bow', metal: MOONLIGHT, grip: ['#8a8f99', '#c4c8d0'], trim: ['#cfe8ff', '#ffffff'], gem: SPORE_GLOW }, // Moonbow
 } satisfies Record<string, WeaponLook>;
 
 export type WeaponLookId = keyof typeof WEAPON_LOOKS;
@@ -112,6 +132,16 @@ export const HAT_LOOKS = {
   hood_shadow: { shape: 'hood', main: ['#17141f', '#2a2638', '#433d57'], trim: ['#4b2a80', '#9a6ae0'] },
   hood_sun: { shape: 'hood', main: ['#b8b0a0', '#e8e0d0', '#ffffff'], trim: ['#c97a1a', '#ffd34d'] },
   hat_feather: { shape: 'featherCap', main: ['#1c4a2a', '#2f7a40', '#4fae58'], trim: ['#c8443a', '#f2744c'] },
+  // Mushroom Forest sets
+  helm_hide: { shape: 'helm', main: ['#5e626e', '#8a8f99', '#c4c8d0'], trim: ['#3e2418', '#86553a'] }, // Wolfhide
+  hat_spore: { shape: 'pointHat', main: ['#4a2f63', '#7a4fa3', '#b48ad8'], trim: ['#c97a1a', '#ffd34d'], gem: SPORE_GLOW }, // Spore Court
+  hood_bat: { shape: 'hood', main: ['#1f1a26', '#352d40', '#4f4560'], trim: ['#4a2f63', '#7a4fa3'] }, // Batwing
+  hood_moss: { shape: 'hood', main: ['#24382a', '#3a5a3a', '#4f8a4a'], trim: ['#3e2418', '#86553a'] }, // Moss Tracker
+  hat_moon: { shape: 'featherCap', main: ['#1a2040', '#2c3a6e', '#4a62a8'], trim: ['#9ab4e8', '#ffffff'] }, // Moonbow
+  hood_healer: { shape: 'hood', main: ['#5a6650', '#8a9a78', '#c4d0b0'], trim: ['#3a5a3a', '#86b870'] }, // Moss Healer
+  // Dawn Meadow
+  hood_acolyte: { shape: 'hood', main: ['#8a8070', '#b8b0a0', '#e0d8c8'], trim: ['#8a5a1c', '#c99232'] }, // Chapel Acolyte
+  hat_highway: { shape: 'brimHat', main: ['#1f1c24', '#35303e', '#524a5e'], trim: ['#c97a1a', '#ffd24a'], gem: ['#962424', '#cf3d2e'] }, // Highwayman
 } satisfies Record<string, HatLook>;
 
 export type HatLookId = keyof typeof HAT_LOOKS;
@@ -144,33 +174,43 @@ export interface OutfitLook {
 }
 
 export const OUTFIT_LOOKS = {
-  // The Warrior's own colors (armorIron, greavesIron, bootsIron).
+  // The classes' own colors: the Recruit Iron set is what the Warrior's art wears, the Meadow Apprentice set the Mage's.
   iron: { main: ['#716374', '#a699ad', '#d0c7d4', '#fff8ed'], accent: ['#691d2c', '#941e2d', '#ce313e'], trim: ['#c97a1a', '#ffbf2d'] },
-  // The Mage's own colors (robeCloth).
   robe: { main: ['#352a49', '#4a3f66', '#695281', '#9895aa'], accent: ['#4b2b33', '#794939', '#aa6747'], trim: ['#8a5a1c', '#c99232'] },
-  // Plain gear any class can wear.
-  leather: { main: ['#3e2418', '#5f3825', '#86553a', '#ad7a55'], accent: ['#2a3a2a', '#3e5a3a', '#5a7a4a'], trim: ['#5a3a1a', '#9a6a2a'] },
-  plain: { main: ['#5a4a3a', '#8a7458', '#b8a07a', '#e0d0b0'], accent: ['#3e2418', '#5f3825', '#86553a'], trim: ['#6a5a3a', '#a08a5a'] },
-  // Caravan Guard set: bronze plates, sea-blue cloth.
+  // Dawn Meadow (sunny: sun yellow, grass green, cream, warm brown, iron grey). Plain sets: plain materials with a
+  // touch of green and yellow. Special sets: gold trim and sun gems.
   caravan: { main: ['#5a3a1a', '#9a622a', '#d8a050', '#ffe0a0'], accent: ['#12324a', '#1d4a63', '#2f7aa6'], trim: ['#8a5a1c', '#ffd34d'] },
-  // Stage rares and legendaries.
-  wagon: { main: ['#5a4630', '#8a7050', '#b89a6a', '#e8d4a8'], accent: ['#4a1c14', '#7a3a24', '#a8583a'], trim: ['#5a3a1a', '#c99232'] },
-  forest: { main: ['#1c3a24', '#2f5a34', '#4a8048', '#86b870'], accent: ['#3e2418', '#5f3825', '#86553a'], trim: ['#8a6a1c', '#d8b84a'] },
-  moss: { main: ['#3a4a3a', '#5a6e52', '#7e9a6a', '#b8d098'], accent: ['#1c3a24', '#2f5a34', '#4a8048'], trim: ['#5e5672', '#a699ad'] },
-  traveler: { main: ['#4a3e2a', '#6e5e3e', '#9a865a', '#c8b484'], accent: ['#2a3a4a', '#3e566e', '#5a7a9a'], trim: ['#5a3a1a', '#9a6a2a'] },
-  spore: { main: ['#3a1c4a', '#5e2e72', '#8a4aa0', '#c08ad8'], accent: ['#1c4a4a', '#2a7272', '#4aa8a0'], trim: ['#9a5a12', '#ffd34d'] },
-  chief: { main: ['#2a1a1a', '#4a2a26', '#6e4036', '#9a6450'], accent: ['#5c1414', '#962424', '#cf3d2e'], trim: ['#9a5a12', '#ffd34d'] },
-  plate: { main: ['#4a5a7a', '#8fa3c8', '#c8d8f0', '#ffffff'], accent: ['#12245a', '#1d3a8a', '#2f5ac8'], trim: ['#c97a1a', '#ffd34d'] },
   arcane: { main: ['#14183a', '#1d2a63', '#2f4fa6', '#6a8ad9'], accent: ['#4b2b33', '#794939', '#aa6747'], trim: ['#c97a1a', '#ffd34d'] },
-  silk: { main: ['#3a2450', '#5a3a7a', '#8a62b0', '#c8a8e8'], accent: ['#3e2418', '#5f3825', '#86553a'], trim: ['#9895aa', '#f1ecf5'] },
-  swift: { main: ['#1d4a63', '#2f7aa6', '#5ab4e0', '#b8ecff'], accent: ['#12324a', '#1d4a63', '#2f7aa6'], trim: ['#cfc6d5', '#ffffff'] },
-  wind: { main: ['#2a5a5a', '#4a8a86', '#86c8bc', '#e0fff4'], accent: ['#1c3a3a', '#2a5a5a', '#4a8a86'], trim: ['#cfc6d5', '#ffffff'] },
-  alpha: { main: ['#3a3a48', '#5e5e6e', '#9a9aa8', '#d8d8e0'], accent: ['#2a2a36', '#4a4a58', '#6a6a78'], trim: ['#c97a1a', '#ffd23a'] },
-  // Classes that are not playable yet: their palettes are ready for when they are.
-  ranger: { main: ['#2a3a1a', '#3e5a2a', '#5a7e3a', '#8aae5a'], accent: ['#3e2418', '#5f3825', '#86553a'], trim: ['#5a3a1a', '#9a6a2a'] },
-  shadow: { main: ['#17141f', '#2a2638', '#433d57', '#6a6385'], accent: ['#2a1640', '#4b2a80', '#7a4ad9'], trim: ['#5e5672', '#a699ad'] },
-  linen: { main: ['#8a8070', '#b8b0a0', '#e0d8c8', '#fffaf0'], accent: ['#5a4a3a', '#8a7458', '#b8a07a'], trim: ['#c97a1a', '#ffd34d'] },
+  scout: { main: ['#3a3a1c', '#5a5a2a', '#868646', '#b8b872'], accent: ['#2a4a1c', '#4a7a2c', '#7ccf5a'], trim: ['#5a3a1a', '#9a6a2a'] },
+  sunfeather: { main: ['#1c4a2a', '#2f7a40', '#4fae58', '#94dc86'], accent: ['#5f3825', '#86553a', '#ad7a55'], trim: ['#c97a1a', '#ffd24a'] },
+  bandit: { main: ['#2a3a24', '#3e5236', '#5a7048', '#8aa060'], accent: ['#3e2418', '#5f3825', '#86553a'], trim: ['#8a5a1c', '#c99232'] },
+  highwayman: { main: ['#1f1c24', '#35303e', '#524a5e', '#7e7490'], accent: ['#5c1414', '#962424', '#cf3d2e'], trim: ['#c97a1a', '#ffd24a'] },
+  linen: { main: ['#8a8070', '#b8b0a0', '#e0d8c8', '#fffaf0'], accent: ['#5a4a3a', '#8a7458', '#b8a07a'], trim: ['#8a5a1c', '#c99232'] },
   holy: { main: ['#9a9488', '#d0ccc0', '#f4f0e8', '#ffffff'], accent: ['#9a5a12', '#e09a24', '#ffd34d'], trim: ['#c97a1a', '#fff4b8'] },
+  leather: { main: ['#3e2418', '#5f3825', '#86553a', '#ad7a55'], accent: ['#2a3a2a', '#3e5a3a', '#5a7a4a'], trim: ['#5a3a1a', '#9a6a2a'] },
+  road: { main: ['#4a4552', '#7a7486', '#a69fb2', '#e0dbe6'], accent: ['#2a4a1c', '#4a7a2c', '#7ccf5a'], trim: ['#8a5a1c', '#c99232'] },
+  traveler: { main: ['#4a3e2a', '#6e5e3e', '#9a865a', '#c8b484'], accent: ['#2a3a4a', '#3e566e', '#5a7a9a'], trim: ['#c97a1a', '#ffd24a'] },
+  golden: { main: ['#7a4a12', '#c08a2a', '#ffd24a', '#fff4b8'], accent: ['#691d2c', '#941e2d', '#ce313e'], trim: ['#f4f0e8', '#ffffff'] },
+  // Mushroom Forest (twilight: moss green, twilight purple, teal spore glow, wolf grey). Plain sets: hide, cloth and
+  // wood in muted moss, grey and brown with a touch of purple. Special sets: gold or silver with teal glow.
+  wolfhide: { main: ['#3a3c44', '#5e626e', '#8a8f99', '#c4c8d0'], accent: ['#3e2418', '#5f3825', '#86553a'], trim: ['#4a2f63', '#7a4fa3'] },
+  warden: { main: ['#4a4f5e', '#8a8f99', '#c4c8d0', '#f4f6fa'], accent: ['#1c6a66', '#2a9a90', '#6fe3d6'], trim: ['#c97a1a', '#ffd34d'] },
+  glowcap: { main: ['#24382a', '#3a5a3a', '#4f8a4a', '#86b870'], accent: ['#3e2418', '#5f3825', '#86553a'], trim: ['#4a2f63', '#7a4fa3'] },
+  spore: { main: ['#3a1c4a', '#5e2e72', '#8a4aa0', '#c08ad8'], accent: ['#1c4a4a', '#2a7272', '#4aa8a0'], trim: ['#9a5a12', '#ffd34d'] },
+  forest: { main: ['#1c3a24', '#2f5a34', '#4a8048', '#86b870'], accent: ['#3e2418', '#5f3825', '#86553a'], trim: ['#8a6a1c', '#d8b84a'] },
+  moonbow: { main: ['#1a2040', '#2c3a6e', '#4a62a8', '#9ab4e8'], accent: ['#5e626e', '#a0a6b8', '#e8ecf4'], trim: ['#2a9a90', '#6fe3d6'] },
+  batwing: { main: ['#1f1a26', '#352d40', '#4f4560', '#7a6e8c'], accent: ['#3e2418', '#5f3825', '#86553a'], trim: ['#4a2f63', '#7a4fa3'] },
+  shadow: { main: ['#17141f', '#2a2638', '#433d57', '#6a6385'], accent: ['#2a1640', '#4b2a80', '#7a4ad9'], trim: ['#5e5672', '#a699ad'] },
+  healer: { main: ['#5a6650', '#8a9a78', '#c4d0b0', '#f0f4e4'], accent: ['#24382a', '#3a5a3a', '#4f8a4a'], trim: ['#8a5a1c', '#c99232'] },
+  glowsaint: { main: ['#9a96a8', '#d0cce0', '#f0eef8', '#ffffff'], accent: ['#1c6a66', '#2a9a90', '#6fe3d6'], trim: ['#c97a1a', '#ffd34d'] },
+  moss: { main: ['#3a4a3a', '#5a6e52', '#7e9a6a', '#b8d098'], accent: ['#1c3a24', '#2f5a34', '#4a8048'], trim: ['#5e5672', '#a699ad'] },
+  ranger: { main: ['#2a3a1a', '#3e5a2a', '#5a7e3a', '#8aae5a'], accent: ['#3e2418', '#5f3825', '#86553a'], trim: ['#5a3a1a', '#9a6a2a'] },
+  silk: { main: ['#3a2450', '#5a3a7a', '#8a62b0', '#c8a8e8'], accent: ['#3e2418', '#5f3825', '#86553a'], trim: ['#9895aa', '#f1ecf5'] },
+  bloom: { main: ['#4a1c3a', '#7a2a5e', '#c04f86', '#ec9ac0'], accent: ['#1c6a66', '#2a9a90', '#6fe3d6'], trim: ['#c97a1a', '#ffd34d'] },
+  alpha: { main: ['#3a3a48', '#5e5e6e', '#9a9aa8', '#d8d8e0'], accent: ['#2a2a36', '#4a4a58', '#6a6a78'], trim: ['#c97a1a', '#ffd23a'] },
+  // Stage and boss singles (in no set).
+  wagon: { main: ['#5a4630', '#8a7050', '#b89a6a', '#e8d4a8'], accent: ['#4a1c14', '#7a3a24', '#a8583a'], trim: ['#5a3a1a', '#c99232'] },
+  chief: { main: ['#2a1a1a', '#4a2a26', '#6e4036', '#9a6450'], accent: ['#5c1414', '#962424', '#cf3d2e'], trim: ['#9a5a12', '#ffd34d'] },
 } satisfies Record<string, OutfitLook>;
 
 export type OutfitLookId = keyof typeof OUTFIT_LOOKS;
@@ -199,6 +239,17 @@ export const OFFHAND_LOOKS = {
   quiver_hunter: { shape: 'quiver', main: ['#2a3a1a', '#3e5a2a', '#5a7e3a'], trim: ['#c8443a', '#f2744c'] },
   knife_parry: { shape: 'knife', main: ['#716374', '#a699ad', '#d0c7d4'], trim: IRON_TRIM },
   knife_throwing: { shape: 'knife', main: ['#4a5a7a', '#8fa3c8', '#c8d8f0'], trim: ['#24172e', '#4a3f66'] },
+  // Mushroom Forest sets
+  shield_hide: { shape: 'roundShield', main: ['#3e2418', '#5f3825', '#86553a'], trim: ['#5e626e', '#8a8f99'] }, // Wolfhide
+  shield_alpha: { shape: 'roundShield', main: ['#4a4f5e', '#8a8f99', '#c4c8d0'], trim: ['#c97a1a', '#ffd34d'], emblem: SPORE_GLOW }, // Alpha Warden
+  book_moss: { shape: 'book', main: ['#24382a', '#3a5a3a', '#4f8a4a'], trim: BRASS_TRIM }, // Glowcap
+  tome_spore: { shape: 'book', main: ['#2a1640', '#4a2f63', '#7a4fa3'], trim: ['#c97a1a', '#ffd34d'], emblem: SPORE_GLOW }, // Spore Court
+  quiver_moss: { shape: 'quiver', main: ['#24382a', '#3a5a3a', '#4f8a4a'], trim: BOWSTRING }, // Moss Tracker
+  quiver_moon: { shape: 'quiver', main: ['#1a2040', '#2c3a6e', '#4a62a8'], trim: ['#9ab4e8', '#ffffff'] }, // Moonbow
+  knife_bat: { shape: 'knife', main: ['#4a4552', '#7a7486', '#a69fb2'], trim: ['#1f1a26', '#4f4560'] }, // Batwing
+  knife_shadow: { shape: 'knife', main: ['#24172e', '#4b2a80', '#9a6ae0'], trim: SPORE_GLOW }, // Shadow Fang
+  buckler_moss: { shape: 'buckler', main: ['#3e2418', '#5f3825', '#86553a'], trim: ['#3a5a3a', '#86b870'] }, // Moss Healer
+  shield_glow: { shape: 'roundShield', main: ['#d0cce0', '#f0eef8', '#ffffff'], trim: ['#c97a1a', '#ffd34d'], emblem: SPORE_GLOW }, // Glowlight Saint
 } satisfies Record<string, OffhandLook>;
 
 export type OffhandLookId = keyof typeof OFFHAND_LOOKS;
@@ -214,24 +265,34 @@ export const ITEM_WEAPON: Partial<Record<GearBaseId, WeaponLookId>> = {
   greatswordSun: 'greatsword_sun',
   axeBattle: 'axe_battle',
   clubChief: 'club_chief',
+  swordFang: 'sword_fang',
+  swordAlpha: 'sword_alpha',
   wandOak: 'wand_oak',
   wandCrystal: 'wand_crystal',
   staffOak: 'staff_oak',
   staffSlime: 'staff_slime',
   staffArcane: 'staff_arcane',
   staffStar: 'staff_star',
+  wandTwig: 'wand_twig',
+  wandSpore: 'wand_spore',
   daggerBandit: 'dagger_bandit',
   daggerSteel: 'dagger_steel',
   daggerTwin: 'dagger_twin',
   daggerShadow: 'dagger_shadow',
+  daggerBat: 'dagger_bat',
+  daggerFang: 'dagger_fang',
   maceWood: 'mace_wood',
   maceIron: 'mace_iron',
   hammerHoly: 'hammer_holy',
   hammerSun: 'hammer_sun',
+  maceMoss: 'mace_moss',
+  maceGlow: 'mace_glow',
   bowShort: 'bow_short',
   bowLong: 'bow_long',
   bowHunter: 'bow_hunter',
   bowFeather: 'bow_feather',
+  bowMoss: 'bow_moss',
+  bowMoon: 'bow_moon',
 };
 
 /** Left-hand items → offhand looks. */
@@ -246,6 +307,16 @@ export const ITEM_OFFHAND: Partial<Record<GearBaseId, OffhandLookId>> = {
   quiverHunter: 'quiver_hunter',
   knifeParry: 'knife_parry',
   knifeThrowing: 'knife_throwing',
+  shieldHide: 'shield_hide',
+  shieldAlpha: 'shield_alpha',
+  spellbookMoss: 'book_moss',
+  tomeSpore: 'tome_spore',
+  quiverMoss: 'quiver_moss',
+  quiverMoon: 'quiver_moon',
+  knifeBat: 'knife_bat',
+  knifeShadow: 'knife_shadow',
+  bucklerMoss: 'buckler_moss',
+  shieldGlow: 'shield_glow',
 };
 
 /** Head items → hat looks. */
@@ -266,43 +337,66 @@ export const ITEM_HAT: Partial<Record<GearBaseId, HatLookId>> = {
   hoodShadow: 'hood_shadow',
   hoodSun: 'hood_sun',
   hatFeather: 'hat_feather',
+  helmHide: 'helm_hide',
+  hatSpore: 'hat_spore',
+  hoodBat: 'hood_bat',
+  hoodMoss: 'hood_moss',
+  hatMoon: 'hat_moon',
+  hoodHealer: 'hood_healer',
+  hoodAcolyte: 'hood_acolyte',
+  hoodHighway: 'hat_highway',
 };
 
-/** Body, legs and feet items → outfit palettes. One set = one outfit. */
-export const ITEM_OUTFIT: Partial<Record<GearBaseId, OutfitLookId>> = {
-  armorIron: 'iron',
-  greavesIron: 'iron',
-  bootsIron: 'iron',
-  robeCloth: 'robe',
-  tunicLeather: 'leather',
-  bootsLeather: 'leather',
-  pantsCloth: 'plain',
-  // Caravan Guard set
-  armorCaravan: 'caravan',
-  bootsCaravan: 'caravan',
-  // Rares and legendaries
-  cloakWagon: 'wagon',
-  cloakForest: 'forest',
-  cloakSpore: 'spore',
-  coatChief: 'chief',
-  pantsTraveler: 'traveler',
-  greavesMoss: 'moss',
-  bootsSwift: 'swift',
-  bootsWind: 'wind',
-  bootsAlpha: 'alpha',
-  armorPlate: 'plate',
-  greavesPlate: 'plate',
-  robeArcane: 'arcane',
-  pantsSilk: 'silk',
-  // Classes that are not playable yet
-  robeLinen: 'linen',
-  vestRanger: 'ranger',
-  pantsRanger: 'ranger',
-  vestShadow: 'shadow',
-  bootsSoft: 'shadow',
-  robeHoly: 'holy',
-  pantsBlessed: 'holy',
+/** Each set's outfit: every body, legs and feet piece of the set wears it, so a full set reads as one outfit. */
+export const SET_OUTFIT: Record<SetId, OutfitLookId> = {
+  // Dawn Meadow
+  ironRecruit: 'iron',
+  caravanGuard: 'caravan',
+  apprentice: 'robe',
+  dawnSage: 'arcane',
+  meadowScout: 'scout',
+  sunfeather: 'sunfeather',
+  meadowBandit: 'bandit',
+  highwayman: 'highwayman',
+  chapelAcolyte: 'linen',
+  sunriseCleric: 'holy',
+  wanderer: 'leather',
+  roadGuard: 'road',
+  banditTake: 'bandit',
+  sunTraveler: 'traveler',
+  goldenGuard: 'golden',
+  // Mushroom Forest
+  wolfHide: 'wolfhide',
+  alphaWarden: 'warden',
+  glowcap: 'glowcap',
+  sporeCourt: 'spore',
+  mossTracker: 'forest',
+  moonbow: 'moonbow',
+  batWing: 'batwing',
+  shadowFang: 'shadow',
+  mossHealer: 'healer',
+  glowSaint: 'glowsaint',
+  mossTrail: 'moss',
+  forestRunner: 'ranger',
+  moonlitPath: 'silk',
+  sporeBloom: 'bloom',
+  alphaPack: 'alpha',
 };
+
+/** Body, legs and feet pieces in no set (stage and boss singles). */
+const SINGLE_OUTFIT: Partial<Record<GearBaseId, OutfitLookId>> = {
+  cloakWagon: 'wagon',
+  coatChief: 'chief',
+  bootsAlpha: 'alpha',
+};
+
+const OUTFIT_SLOTS: readonly SlotId[] = ['body', 'legs', 'feet'];
+
+/** Body, legs and feet items → outfit palettes: the set's outfit (from the catalog), else the single's own. */
+export const ITEM_OUTFIT: Partial<Record<GearBaseId, OutfitLookId>> = { ...SINGLE_OUTFIT };
+for (const item of Object.values(GEAR)) {
+  if (item.set && OUTFIT_SLOTS.includes(item.slot)) ITEM_OUTFIT[item.id] = SET_OUTFIT[item.set];
+}
 
 // ---------------------------------------------------------------- the hero's visible gear
 
