@@ -15,6 +15,7 @@ const WATER=['#183b3d','#20494a','#2a5550','#3d7370'];
 const GLOW=['#326964','#407f7d','#548c88'];
 const DIRT=['#453e34','#554b3d','#625644'];
 const STONE=['#3e504a','#52615c','#69736a'];
+const PROP=['#182d2b','#33283a','#483444','#5d4050','#725458','#90636b','#b08783','#0e2e35','#153d42','#245256','#306564','#3b7670','#519783','#6cb591','#35503e','#668755','#90a662','#293e48','#3a4d58','#54606b','#727b80','#949d9d','#633d4d','#91545e','#bf7470','#baaa8d','#d5c6a1','#124c65','#16788a','#23b4c4','#6fe3d6','#c3ffff'];
 const entries=[
   [1,'tile_patch_mf_moss_a.png',128,128,6,110,104,'patch',[...F,...M]],
   [2,'tile_patch_mf_moss_b.png',128,128,6,120,80,'patch',[...F,...M]],
@@ -29,6 +30,12 @@ const entries=[
   [11,'tile_decal_mf_spores.png',32,32,16,20,20,'decal',GLOW],
   [12,'tile_decal_mf_twigs.png',32,32,16,24,18,'decal',[...ROOT,...LEAF]],
   [13,'tile_decal_mf_pebbles_moss.png',32,32,16,24,18,'decal',[...F,...M,...STONE]],
+  [14,'prop_mf_root_arch.png',128,128,8,110,90,'prop',PROP],
+  [15,'prop_mf_shelf_stump.png',64,64,16,46,42,'prop',PROP],
+  [16,'prop_mf_bush_dark.png',64,64,16,46,38,'prop',PROP],
+  [17,'prop_mf_glow_reeds.png',48,48,20,34,40,'prop',PROP],
+  [18,'prop_mf_rocks.png',96,96,10,76,60,'prop',PROP],
+  [19,'prop_mf_ruin_pillar.png',64,64,16,34,56,'prop',PROP],
   [24,'tile_fx_mf_lightshaft.png',64,128,6,60,120,'fx',['#9db5a7']],
 ].map(([order,file,w,h,scale,tw,th,kind,palette])=>({order,file,w,h,scale,tw,th,kind,palette}));
 const inputs=JSON.parse(fs.readFileSync('art/source/n43-generation-inputs.json','utf8'));
@@ -43,7 +50,7 @@ function paste(d,s,dx,dy,k=1){for(let y=0;y<s.height*k;y++)for(let x=0;x<s.width
 function normalize(a,src){
  const p=readPng(src),bounds=[p.width,p.height,-1,-1];
  for(let y=0;y<p.height;y++)for(let x=0;x<p.width;x++)if(p.rgba[(y*p.width+x)*4+3]>=240){bounds[0]=Math.min(bounds[0],x);bounds[1]=Math.min(bounds[1],y);bounds[2]=Math.max(bounds[2],x);bounds[3]=Math.max(bounds[3],y);}
- const sw=bounds[2]-bounds[0]+1,sh=bounds[3]-bounds[1]+1,ox=Math.floor((a.w-a.tw)/2),oy=Math.floor((a.h-a.th)/2),n=canvas(a.w,a.h),pal=a.palette.map(col);
+ const sw=bounds[2]-bounds[0]+1,sh=bounds[3]-bounds[1]+1,ox=Math.floor((a.w-a.tw)/2),oy=a.kind==='prop'?a.h-2-a.th:Math.floor((a.h-a.th)/2),n=canvas(a.w,a.h),pal=a.palette.map(col);
  for(let y=0;y<a.th;y++)for(let x=0;x<a.tw;x++){const sx=Math.min(bounds[2],Math.floor(bounds[0]+(x+.5)*sw/a.tw)),sy=Math.min(bounds[3],Math.floor(bounds[1]+(y+.5)*sh/a.th)),i=(sy*p.width+sx)*4;if(p.rgba[i+3]<240)continue;n.rgba.set(nearest([...p.rgba.subarray(i,i+4)],pal),((oy+y)*a.w+ox+x)*4);}
  // Technical fringe colour remap only; preserve generated silhouette and all interior geometry.
  const floor=F.map(col),before=new Uint8Array(n.rgba);
@@ -61,10 +68,12 @@ for(const a of entries){
  if(!fs.existsSync(file))continue;
  const p=readPng(file),n=down(p,a.w,a.h),colors=new Set(),bounds=[a.w,a.h,-1,-1];let opaque=0,maxL=0;const fringe=new Set();
  for(let y=0;y<a.h;y++)for(let x=0;x<a.w;x++){const i=(y*a.w+x)*4,c=[...n.rgba.subarray(i,i+4)];assert([0,255].includes(c[3]));if(!c[3])continue;const hex='#'+Buffer.from(c.slice(0,3)).toString('hex');colors.add(hex);opaque++;maxL=Math.max(maxL,luma(c));bounds[0]=Math.min(bounds[0],x);bounds[1]=Math.min(bounds[1],y);bounds[2]=Math.max(bounds[2],x);bounds[3]=Math.max(bounds[3],y);if(['patch','road'].includes(a.kind)&&[[x-1,y],[x+1,y],[x,y-1],[x,y+1]].some(([xx,yy])=>xx<0||yy<0||xx>=a.w||yy>=a.h||!n.rgba[(yy*a.w+xx)*4+3])){fringe.add(hex);assert(F.includes(hex),a.file+' wrong fringe '+hex);}}
- assert(colors.size<=32);if(a.kind!=='fx')assert(maxL<=.33);else assert.equal(colors.size,1);assert.equal(p.width,a.w*a.scale);assert.equal(p.height,a.h*a.scale);
+ assert(colors.size<=32);if(['patch','road','decal'].includes(a.kind))assert(maxL<=.33);if(a.kind==='fx')assert.equal(colors.size,1);assert.equal(p.width,a.w*a.scale);assert.equal(p.height,a.h*a.scale);
+ if(a.kind==='prop')assert.equal(n.rgba[((a.h-3)*a.w+Math.floor(a.w/2))*4+3],255,a.file+' foot centre must be opaque');
  for(let y=0;y<p.height;y++)for(let x=0;x<p.width;x++){const i=(y*p.width+x)*4,j=(Math.floor(y/a.scale)*a.w+Math.floor(x/a.scale))*4;for(let c=0;c<4;c++)assert.equal(p.rgba[i+c],n.rgba[j+c]);}
  records.set(a.file,{file:a.file,order:a.order,path:file,grid:[a.w,a.h],scale:a.scale,size:[p.width,p.height],kind:a.kind,colors:colors.size,palette:[...colors].sort(),bounds,opaquePixels:opaque,maxLuminance:maxL,fringePalette:[...fringe],alpha:[0,255],sha256:hash(file),sourceSha256:src?hash(src):records.get(a.file)?.sourceSha256,sourceMode:'Original built-in image_gen per asset; nearest-neighbour, palette and binary-alpha normalization; patch/road fringe remapped to actual forest tile palette; road centre overlap colour cleanup only',sourcePrompt:'art/prompts/52-stage-environment-kit.md Part B',pipeline:records.get(a.file)?.sha256===hash(file)?records.get(a.file)?.pipeline:'pending'});
 }
+for(const a of entries.filter(a=>a.kind==='prop'))if(records.has(a.file))Object.assign(records.get(a.file),{feet:[Math.floor(a.w/2),a.h-3],shadow:'single flattened opaque pixel oval included; disable any extra runtime shadow'});
 const assets=[...records.values()].sort((a,b)=>a.order-b.order),preview=canvas(1680,Math.max(400,Math.ceil(assets.length/3)*340),'#f6e7c1');
 function text(s,x,y){for(const ch of s.toUpperCase()){const rows=glyphs[ch];if(rows)for(let yy=0;yy<7;yy++)for(let xx=0;xx<5;xx++)if(rows[yy][xx]==='1')preview.rgba.set(col('#304a3a'),((y+yy)*preview.width+x+xx)*4);x+=6;}}
 text('N43 MUSHROOM FOREST  NATIVE 2X  IN PROGRESS '+assets.length+'/24',16,14);
