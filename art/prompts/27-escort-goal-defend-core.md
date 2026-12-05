@@ -3,7 +3,7 @@
 > ด่าน **คุ้มกันเกวียน** ตอนนี้ไม่มีอะไรบอกว่าเกวียนต้องไปถึงไหน และด่าน **ป้องกันฟาร์ม** ยังใช้กังหันลมเป็นของที่ต้องป้องกัน · งานนี้วาดปลายทางที่เห็นแต่ไกล 2 แบบ และของที่ผู้เล่นต้องป้องกัน 2 แบบ แบบละ 3 สภาพ (ดี · เสียหาย · ใกล้พัง) สำหรับทุ่งหญ้า (โซน 1) และป่าเห็ด (โซน 2) · แชท map2-mushroom เขียนโค้ดใช้ภาพพร้อมภาพสำรองไว้แล้ว ชื่อไฟล์ห้ามเปลี่ยน
 
 ## Steps for Codex
-1. Work on `codex/night-art` in `D:\UPCLASS-CODEX`. First `git fetch origin` and merge `origin/auto/v0.2.0` and `origin/main` (you need Claude's `tools/pixelate.mjs` update that accepts 128 px prop frames; see step 6).
+1. Work on `codex/night-art` in `D:\UPCLASS-CODEX`. First `git fetch origin` and merge `origin/auto/v0.2.0` (see step 6 about 128 px frames).
 2. Read `AGENTS.md` and `docs/01-art-bible.md` ("ไอคอนและของประกอบฉาก", "กติกาการวาด"). Original designs only, all ages.
 3. Match the zone sets so the pieces look like they were always there:
    - **Meadow (zone 1):** `tile_grass_a.png`, `prop_hub_gate.png`, `prop_caravan_wagon_move_2f.png`, `prop_tree_pine_a.png`, the N1a/N1b hub props. Warm wood, grey stone, red and cream paint, bright green grass.
@@ -12,7 +12,7 @@
 5. Scale: the hero is 46 px tall and the caravan wagon about 88 px long. The goals should read as a small town entrance next to them; the cores as a building about twice the hero's height.
 6. Checks with `npm run art -- --out=<scratch> art/incoming/<file>`:
    - goals: draw on a **192×192 grid** and save the PNG as an exact **×4 blow-up (768×768)**; it must print `exact x4 pixel grid -> 192x192`;
-   - cores: **true pixels at the final size, 384×128** (three 128×128 frames left to right, not blown up); it must print `3 frames of 128x128, copied unchanged`. If it says the sheet must be 48/64/96/160 frames, your `tools/pixelate.mjs` is older than Claude's update: merge `origin/main` again.
+   - cores: **true pixels at the final size, 384×128** (three 128×128 frames left to right, not blown up); it must print `3 frames of 128x128, copied unchanged`. 128 px frames are new: Claude's `tools/pixelate.mjs` update (128 added to `SHEET_CELLS`) reaches `auto/v0.2.0` when the main chat merges the art branch. If your copy still says the sheet must be 48/64/96/160 frames, don't edit `tools/`: check the two core files yourself (384×128, three 128×128 frames, lowest pixel on row 122 in each, alpha 0/255, ≤ 24 colours), write "pipeline 128 not on auto yet" in your done line, and Claude runs `npm run art` on its side.
 7. Preview `docs/art-previews/n18-escort-defend-props.png` at ×3: each piece standing on its own zone ground (tile the zone's `tile_*_a.png` behind it), next to the Warrior idle frame 0 and the caravan wagon frame 0 at the same scale; the three core frames side by side. Then update `art/asset-selection.json` (new group N18, prompt this file), run `npm run art:registry`, add your "start" and "done" lines in `coord/codex-status.md`, commit and push `codex/night-art`.
 
 ## List

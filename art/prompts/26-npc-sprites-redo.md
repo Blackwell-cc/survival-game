@@ -13,7 +13,7 @@
 Each NPC must look like it belongs in the same game as `hero_warrior_default_idle_2f.png` and `hero_mage_default_idle_2f.png`, and be clearly the same person as their N14 portrait (`art/incoming/portrait_npc_*.png`, prompt `23-npc-portraits.md`): same hair, skin, clothes, colours and personal item.
 
 ## Steps for Codex
-1. Work on `codex/night-art` in `D:\UPCLASS-CODEX`. First `git fetch origin` and merge `origin/auto/v0.2.0` and `origin/main`: the hero sheets, portraits and this prompt are there.
+1. Work on `codex/night-art` in `D:\UPCLASS-CODEX`. First `git fetch origin` and merge `origin/auto/v0.2.0`: the hero sheets, portraits and this prompt are there.
 2. Read `AGENTS.md`, `docs/01-art-bible.md` (Master Plan, "ภาพตัวละคร 2 ระดับ", "กติกาการวาด") and your N14 notes (`docs/art-previews/n14-npc-portraits.md`).
 3. **Proportions from the hero, not from the old NPCs.** Put `hero_warrior_default_idle_2f.png` frame 0 on a grid and use only its body as the size guide (not its armour, cape, sword or face):
    - Top of the hair on row 9, chin on row 27: the head with hair is **about 19 px tall and 19–22 px wide, about 40% of the body height**, rounded, not square.
