@@ -28,5 +28,7 @@ Zone 2 setting: purple-brown wood, mossy greens, teal caps with glowing spots, w
 3. Don't edit `art/asset-selection.json`, `src/`, `tools/`, `public/assets/` or `docs/tasks.md`.
 4. Add your "start" and "done" lines in `coord/codex-status.md`, commit and push `codex/night-art` (in two halves is fine: mushrooms, then bats and wolves).
 
+Manifest note: in the JSON, give every asset `file`, `size` ([320, 160]), `cell` (160) and a `frames` array, one entry per frame: `{ "name": "move-0", "baseline": 154, "bounds": { "x0", "x1", "y0", "y1" } }` (inclusive). The registry needs `frames`; Claude added it to the N22 file on 2026-12-05.
+
 ## After the files arrive (Claude does this)
 Claude merges, runs `npm run art`, registers group N23 and checks a few bosses in their stages.
