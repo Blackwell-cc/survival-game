@@ -64,3 +64,5 @@
 - 2026-12-05 05:27 · N16 · เริ่ม · วัตถุดิบป่าเห็ด3ไอคอน ต่อN11materialstyle ผู้ช่วยเจ้าของN11; N15ส่งแล้วที่37df3e3/470a494
 
 - 2026-12-05 05:33 · N16 · เสร็จ · commit 06e7913 · ไฟล์: icon_mat_mushroom_cap/bat_wing/queen_spore source preview/manifest/notes · exact32x32x32 สี8/4/8 alpha0/255 pipeline3/3 fullpixelตรง คงN11/N9refsเดิม มงกุฎทองล้อมBASEของสปอร์ ไม่มีoffspecที่ทราบ ยังไม่ยืนยันเข้าเกม
+
+- 2026-12-05 07:01 · REGISTRY · ตรวจแล้ว · commit 2f87871 · เทียบภาพ selected209ไฟล์กับโค้ด auto/v0.2.0 16d22ab: มีเส้นทางโหลดและใช้192 อีก17ยังไม่แสดง (X7ทั้ง7ไม่มีruntime; X9parchment/N5dirt-edgeโหลดเฉยๆ; N9UI5, N8symbols2, N11slime-gelยังไม่มีconsumer) · รายชื่อ/หลักฐาน docs/art-previews/night-integration-audit.md และ art/source/night/integration-evidence.json · exact/native runtime187ไฟล์ตรงต้นฉบับทุกพิกเซล คงcanonical209เดิม ไม่แก้โค้ดหรือruntime ไม่อ้างplaytestเอง · คืนนี้ยังรอคิวต่อถึง11:30/STOP
