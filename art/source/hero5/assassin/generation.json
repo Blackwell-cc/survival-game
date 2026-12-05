@@ -64,6 +64,20 @@
       "kind": "builtin-image_gen",
       "fullPrompt": "art/source/hero5/assassin/showcase.prompt.txt",
       "promptSha256": "3c8406faafd8ce3b6cbf1c676131482fc9b52b416dc85071d1589ecb1e069ee5"
+    },
+    {
+      "source": "art/source/hero5/assassin/run-far-contact.raw.png",
+      "sha256": "d5c425feafe90085abf0f9ad0e9796bf52d0637a84b807c10028b3a4cddb3740",
+      "kind": "builtin-image_gen",
+      "fullPrompt": "art/source/hero5/assassin/run-far-contact.prompt.txt",
+      "promptSha256": "14b491156faa85737dc26a530b87101fc4c2592ec9b1343733bed16eb0b21133"
+    },
+    {
+      "source": "art/source/hero5/assassin/run-far-next3.raw.png",
+      "sha256": "f0e4024433e44e29c71c96ad0356e844757d4cbf105920bb376e215e829fe92c",
+      "kind": "builtin-image_gen",
+      "fullPrompt": "art/source/hero5/assassin/run-far-next3.prompt.txt",
+      "promptSha256": "d449085ffa5d98ee4b138fafab084a216ee51cc99f6f44de7cc80dc5bf71cb97"
     }
   ],
   "rawRetention": "Full image_gen RGBA source plus individual full-resolution source-tile crops retained. Repackable.",
@@ -74,5 +88,10 @@
     "shared palette quantization",
     "pack"
   ],
-  "canonicalSelection": "Exactly seven existing named assets replaced for requested identity, no alternate active versions. Registry handled by deputy/code lead."
+  "canonicalSelection": "Exactly seven existing named assets replaced for requested identity, no alternate active versions. Registry handled by deputy/code lead.",
+  "oppositeStridePoseReference": {
+    "path": "art/source/hero5/archer/run-far-contact-short.raw.png",
+    "role": "leg kinematics only; image_gen renders Assassin face/costume freshly; no pixel paste",
+    "sha256": "325128ee5e2a46d139b9d431626e9712a989dab7e4dc45cde75c99c5d9070f2c"
+  }
 }
