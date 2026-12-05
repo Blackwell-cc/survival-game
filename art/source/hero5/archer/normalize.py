@@ -1,66 +1,65 @@
-"""HERO5 source packing only. All rendered poses originate in built-in image_gen.
-Run from repository root: py -3.11 art/source/hero5/archer/normalize.py
-Source crops remain full resolution for future packing; never paint/transform poses.
+"""Pack image_gen artwork only. No procedural pose drawing. Run from repo root.
+Full-resolution raw crops retained. Packing and visual landmarks live in packing.json.
 """
 from PIL import Image
 from pathlib import Path
-import json, hashlib, math
-
-ROOT=Path(__file__).resolve().parents[4]
-SOURCE=Path(__file__).resolve().parent
-OUT=ROOT/'art/incoming'
-PRE=ROOT/'docs/art-previews'
-CELL=192; BASELINE=168; CENTER=96
-STATES={'idle':(4,2,2,167,'loop')}
+import json,hashlib
+ROOT=Path(__file__).resolve().parents[4];SOURCE=Path(__file__).resolve().parent
+CLASS=SOURCE.name;OUT=ROOT/'art/incoming';PRE=ROOT/'docs/art-previews'
+STATES={'idle':(4,2,2,167),'run':(8,4,2,83),'attack':(6,3,2,67),'cast':(6,3,2,67),'hurt':(2,2,1,100),'death':(6,3,2,100),'showcase':(1,1,1,0)}
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-
 def main():
-    poses={}; provenance={}
-    for state,(count,cols,rows,ms,mode) in STATES.items():
-        path=SOURCE/f'{state}.raw.png'
-        if not path.exists():continue
-        raw=Image.open(path).convert('RGBA'); w,h=raw.size;frames=[];pr=[]
-        for i in range(count):
-            x=i%cols;y=i//cols
-            rect=(x*w//cols,y*h//rows,(x+1)*w//cols,(y+1)*h//rows)
-            tile=raw.crop(rect);alpha=tile.getchannel('A').point(lambda a:255 if a>=128 else 0)
-            box=alpha.getbbox()
-            if not box:raise ValueError(f'Empty {state} {i}')
-            tile.putalpha(alpha);crop=tile.crop(box)
-            rawframe=SOURCE/f'{state}.pose-{i:02}.png';crop.save(rawframe)
-            # Preserve all source pixels. Resize/crop/pack only, no procedural pose drawing.
-            scale=150/crop.height
-            ww=round(crop.width*scale);hh=round(crop.height*scale)
-            if ww>188:scale=188/crop.width;ww=188;hh=round(crop.height*scale)
-            small=crop.resize((ww,hh),Image.Resampling.LANCZOS)
-            small.putalpha(small.getchannel('A').point(lambda a:255 if a>=128 else 0))
-            canvas=Image.new('RGBA',(CELL,CELL));canvas.paste(small,(CENTER-ww//2,BASELINE-hh+1))
-            frames.append(canvas)
-            pr.append({'cellIndex':i,'sourceQuadrant':rect,'sourceAlphaBounds':box,'rawPose':str(rawframe.relative_to(ROOT)).replace('\\','/'),'rawPoseSha256':sha(rawframe),'scale':scale})
-        poses[state]=frames;provenance[state]={'raw':str(path.relative_to(ROOT)).replace('\\','/'),'sha256':sha(path),'frames':pr}
-    # One shared 64-colour opaque palette, no dither or semitransparent edge.
-    pixels=[]
-    for fs in poses.values():
-        for im in fs:pixels.extend([p[:3] for p in im.getdata() if p[3]])
-    training=Image.new('RGB',(len(pixels),1));training.putdata(pixels)
-    palette=training.quantize(colors=64,method=Image.Quantize.MEDIANCUT)
-    doc={'schemaVersion':1,'class':'archer','status':'identity-test-awaiting-deputy-review','cell':[CELL,CELL],'groundPivot':[CENTER,BASELINE],'neutralHeightTarget':150,'worldScale':0.5,'cameraScale':1.6875,'expectedScreenHeight':126.5625,'alpha':[0,255],'maxOpaqueColors':64,'generator':'built-in image_gen','provenance':provenance,'states':{}}
-    for state,fs in poses.items():
-        count,cols,rows,ms,mode=STATES[state];sheet=Image.new('RGBA',(CELL*count,CELL));metas=[];rendered=[]
-        for i,im in enumerate(fs):
-            q=im.convert('RGB').quantize(palette=palette,dither=Image.Dither.NONE).convert('RGBA');q.putalpha(im.getchannel('A'));fs[i]=q
-            sheet.paste(q,(CELL*i,0));bounds=q.getbbox()
-            landmarks=[([42,19,128,78],[141,110],[94,111],[142,53]),([42,19,125,77],[142,109],[96,110],[143,52]),([43,19,123,75],[139,108],[97,108],[143,54]),([39,19,127,78],[142,110],[97,112],[146,51])]; head,grip,fist,tip=landmarks[i]
-            metas.append({'cellIndex':i,'durationMs':ms,'groundPivot':[CENTER,BASELINE],'bodyBounds':list(bounds),'headBoxIncludingBrim':head,'grip':grip,'fist':fist,'offhand':fist,'weaponTip':tip,'emitter':None,'weaponAngleDegrees':-90,'pointsReview':'visually located on delivered 192px pixels; weaponTip is upper bow limb, not an emitter'})
-            bg=Image.new('RGB',(CELL,CELL),'#27383a');bg.paste(q,mask=q.getchannel('A'));rendered.append(bg)
-        path=OUT/f'hero_archer_default_{state}_{count}f.png';sheet.save(path)
-        native=Image.new('RGB',sheet.size,'#27383a');native.paste(sheet,mask=sheet.getchannel('A'));native.save(PRE/f'hero5-archer-{state}-native.png')
-        native.resize((native.width*2,native.height*2),Image.Resampling.NEAREST).save(PRE/f'hero5-archer-{state}-2x.png')
-        rendered[0].save(PRE/f'hero5-archer-{state}.gif',save_all=True,append_images=rendered[1:],duration=ms,loop=0,disposal=2)
-        screen=[im.resize((162,162),Image.Resampling.LANCZOS) for im in rendered]
-        screen[0].save(PRE/f'hero5-archer-{state}-game-scale.gif',save_all=True,append_images=screen[1:],duration=ms,loop=0,disposal=2)
-        doc['states'][state]={'file':str(path.relative_to(ROOT)).replace('\\','/'),'sha256':sha(path),'dimensions':list(sheet.size),'loop':mode=='loop','completion':'loop','frames':metas,'uniqueFrames':len({f.tobytes() for f in fs})}
-    (PRE/'hero5-archer.json').write_text(json.dumps(doc,indent=2)+'\n',encoding='utf-8')
-    (PRE/'hero5-archer.md').write_text('# HERO5 Archer identity check\n\nBuilt-in image_gen, exact owner-selected Archer. Four newly rendered breathing poses.\n\n192 px cells; neutral height 150 px; feet 168; centre 96. Draw scale 0.5 × camera 1.6875 = 126.56 px body at FHD. Raw source and individual full-resolution poses are retained for repacking. Shared 64-colour palette, binary alpha.\n\nIdentity review pending deputy. This is an art preview, not runtime/playtest evidence. Landmarks visually located on the delivered 192px strip. Exact bounds derive from alpha.\n',encoding='utf-8')
-    print(json.dumps({'states':list(poses),'output':str(path),'uniqueFrames':doc['states']['idle']['uniqueFrames']}))
+ cfg=json.loads((SOURCE/'packing.json').read_text());poses={};prov={};placements={}
+ for st,(n,cols,rows,ms) in STATES.items():
+  path=SOURCE/f'{st}.raw.png'
+  if not path.exists():continue
+  raw=Image.open(path).convert('RGBA');w,h=raw.size;fs=[];pr=[];pl=[];c=cfg[st]
+  for i in range(n):
+   frameRaw=raw;fw=w;fh=h;fc=cols;fr=rows;fi=i;fp=path
+   override=c.get('tileOverrides',{}).get(str(i))
+   if override:
+    fp=SOURCE/override['file'];frameRaw=Image.open(fp).convert('RGBA');fw,fh=frameRaw.size;fc,fr=override['grid'];fi=override['index']
+   x=fi%fc;y=fi//fc;rect=(x*fw//fc,y*fh//fr,(x+1)*fw//fc,(y+1)*fh//fr)
+   tile=frameRaw.crop(rect);tile.putalpha(tile.getchannel('A').point(lambda a:255 if a>=128 else 0));box=tile.getbbox()
+   if not box:raise ValueError(f'Empty {st} {i}')
+   crop=tile.crop(box);rp=SOURCE/f'{st}.pose-{i:02}.png';crop.save(rp)
+   scale=c['scales'][i] if 'scales' in c else c['scale'];ww=round(crop.width*scale);hh=round(crop.height*scale)
+   if ww>188 or hh>184:raise ValueError(f'{st} {i} wrong scale/fit: {ww}x{hh}')
+   small=crop.resize((ww,hh),Image.Resampling.LANCZOS);small.putalpha(small.getchannel('A').point(lambda a:255 if a>=128 else 0))
+   bx=96-ww//2 if 'pivotX' not in c else round(96-(c['pivotX'][i]-box[0])*scale)
+   by=(185 if st=='showcase' else 168)-hh+1+c.get('bob',[0]*n)[i]
+   if bx<2 or bx+ww>190 or by<2:raise ValueError(f'Clipped {st} {i}: {bx},{by},{ww},{hh}')
+   im=Image.new('RGBA',(192,192));im.paste(small,(bx,by));fs.append(im);pl.append([bx,by,ww,hh])
+   pr.append({'cellIndex':i,'sourceFile':fp.relative_to(ROOT).as_posix(),'sourceFileSha256':sha(fp),'sourceTile':rect,'sourceAlphaBounds':box,'rawPose':rp.relative_to(ROOT).as_posix(),'rawPoseSha256':sha(rp),'scale':scale,'placement':[bx,by]})
+  poses[st]=fs;placements[st]=pl
+  prov[st]={'raw':path.relative_to(ROOT).as_posix(),'sha256':sha(path),'prompt':(SOURCE/f'{st}.prompt.txt').relative_to(ROOT).as_posix(),'promptSha256':sha(SOURCE/f'{st}.prompt.txt'),'frames':pr}
+ pixels=[p[:3] for fs in poses.values() for im in fs for p in im.get_flattened_data() if p[3]]
+ if CLASS=='cleric':pixels.extend([p for p in pixels if p[2]>p[0]*1.35 and p[1]>p[0]*1.2 and p[2]>100]*20)
+ train=Image.new('RGB',(len(pixels),1));train.putdata(pixels);pal=train.quantize(colors=64,method=Image.Quantize.MEDIANCUT)
+ doc={'schemaVersion':2,'class':CLASS,'status':cfg.get('status'),'identityReview':cfg.get('identityReview'),'cell':[192,192],'groundPivot':[96,168],'neutralHeightTarget':150,'worldScale':0.5,'cameraScale':1.6875,'expectedScreenHeight':126.5625,'alpha':[0,255],'maxOpaqueColors':64,'angleConvention':'0 up,90 right,clockwise','boundsConvention':'[left,top,right,bottom] exclusive right/bottom, cell-local','generator':'built-in image_gen','provenance':prov,'states':{},'runtimeClaim':False,'knownLimits':cfg.get('knownLimits',[])}
+ pack=[]
+ for st,fs in poses.items():
+  n,cols,rows,ms=STATES[st];sheet=Image.new('RGBA',(192*n,192));metas=[];rendered=[]
+  for i,im in enumerate(fs):
+   q=im.convert('RGB').quantize(palette=pal,dither=Image.Dither.NONE).convert('RGBA');q.putalpha(im.getchannel('A'));fs[i]=q;sheet.paste(q,(192*i,0))
+   meta={'cellIndex':i,'durationMs':ms,'groundPivot':[96,185 if st=='showcase' else 168],'bodyBounds':list(q.getbbox()),**cfg[st].get('landmarks',[{}]*n)[i]}
+   if not meta.get('headBoxIncludingBrim'):meta['landmarksStatus']='pending visual measurement - not production metadata'
+   metas.append(meta);bg=Image.new('RGB',(192,192),'#27383a');bg.paste(q,mask=q.getchannel('A'));rendered.append(bg)
+  path=OUT/f'hero_{CLASS}_default_{st}{"" if st=="showcase" else "_"+str(n)+"f"}.png'
+  (sheet.resize((960,960),Image.Resampling.NEAREST) if st=='showcase' else sheet).save(path)
+  native=Image.new('RGB',sheet.size,'#27383a');native.paste(sheet,mask=sheet.getchannel('A'));native.save(PRE/f'hero5-{CLASS}-{st}-native.png');native.resize((native.width*2,384),Image.Resampling.NEAREST).save(PRE/f'hero5-{CLASS}-{st}-2x.png')
+  if n>1:
+   dur=[ms]*n
+   if st=='death':dur[-1]=1000
+   rendered[0].save(PRE/f'hero5-{CLASS}-{st}.gif',save_all=True,append_images=rendered[1:],duration=dur,loop=0,disposal=2)
+   screen=[im.resize((162,162),Image.Resampling.LANCZOS) for im in rendered]
+   screen[0].save(PRE/f'hero5-{CLASS}-{st}-game-scale.gif',save_all=True,append_images=screen[1:],duration=dur,loop=0,disposal=2)
+  doc['states'][st]={'file':path.relative_to(ROOT).as_posix(),'sha256':sha(path),'dimensions':list(Image.open(path).size),'integerUpscale':5 if st=='showcase' else 1,'loop':st in ['idle','run'],'completion':'loop' if st in ['idle','run'] else 'hold-last' if st=='death' else 'once-return-idle','releaseFrames':[3] if st in ['attack','cast'] else [],'contactFrames':[2,3] if st=='attack' else [],'frames':metas,'uniqueFrames':len({f.tobytes() for f in fs})}
+  row=Image.new('RGB',(1536,192),'#27383a');row.paste(native,(0,0));pack.append(row)
+ review=Image.new('RGB',(1536,192*len(pack)),'#27383a')
+ for i,row in enumerate(pack):review.paste(row,(0,i*192))
+ review.save(PRE/f'hero5-{CLASS}-all-states.png')
+ (PRE/f'hero5-{CLASS}.json').write_text(json.dumps(doc,indent=2)+'\n',encoding='utf-8')
+ (PRE/f'hero5-{CLASS}.md').write_text(f'# HERO5 {CLASS.title()}\n\nExact owner-selected identity. Built-in image_gen; full prompts and full-resolution raw poses retained.\n\n192px cells, about150px neutral body, ground[96,168]. Draw0.5 × camera1.6875 →126.56screenpx at FHD. Showcase192 native body176 feet185 integer×5. Shared64-colour palette and binary alpha.\n\nRows: idle / run / attack / cast / hurt / death / showcase. JSON records source/output hashes, actual alpha bounds and landmark review status. GIFs repeat one-shot states for inspection; JSON specifies actual loop/once/hold. Art preview only, not runtime or playtest evidence.\n',encoding='utf-8')
+ print(json.dumps({'class':CLASS,'states':list(poses),'placements':placements}))
 if __name__=='__main__':main()

@@ -1,7 +1,8 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "class": "archer",
-  "status": "identity-test-awaiting-deputy-review",
+  "status": "art-complete-pending-final-deputy-motion-review",
+  "identityReview": "Deputy visually approved first idle 2026-12-05",
   "cell": [
     192,
     192
@@ -19,15 +20,21 @@
     255
   ],
   "maxOpaqueColors": 64,
+  "angleConvention": "0 up,90 right,clockwise",
+  "boundsConvention": "[left,top,right,bottom] exclusive right/bottom, cell-local",
   "generator": "built-in image_gen",
   "provenance": {
     "idle": {
       "raw": "art/source/hero5/archer/idle.raw.png",
       "sha256": "b7052d772c2657b31695944933c01b31adc47034460bd696641e939b5d62ed13",
+      "prompt": "art/source/hero5/archer/idle.prompt.txt",
+      "promptSha256": "d72dea217e8a9a360d5ea3b2c232a43f5ad6b0ae8a8edc1f210640a53000a670",
       "frames": [
         {
           "cellIndex": 0,
-          "sourceQuadrant": [
+          "sourceFile": "art/source/hero5/archer/idle.raw.png",
+          "sourceFileSha256": "b7052d772c2657b31695944933c01b31adc47034460bd696641e939b5d62ed13",
+          "sourceTile": [
             0,
             0,
             656,
@@ -41,11 +48,17 @@
           ],
           "rawPose": "art/source/hero5/archer/idle.pose-00.png",
           "rawPoseSha256": "cbf6e4212b95dfcec8c4828e96e7aa7cbc3c2636e605b4a1789769d8d28cc8c2",
-          "scale": 0.3073770491803279
+          "scale": 0.3073770491803279,
+          "placement": [
+            35,
+            19
+          ]
         },
         {
           "cellIndex": 1,
-          "sourceQuadrant": [
+          "sourceFile": "art/source/hero5/archer/idle.raw.png",
+          "sourceFileSha256": "b7052d772c2657b31695944933c01b31adc47034460bd696641e939b5d62ed13",
+          "sourceTile": [
             656,
             0,
             1312,
@@ -59,11 +72,17 @@
           ],
           "rawPose": "art/source/hero5/archer/idle.pose-01.png",
           "rawPoseSha256": "d2fd1909c46075ab4cfaddb489fcd8fe648c672b8da458a765248c3f101b2dcf",
-          "scale": 0.30364372469635625
+          "scale": 0.30364372469635625,
+          "placement": [
+            33,
+            19
+          ]
         },
         {
           "cellIndex": 2,
-          "sourceQuadrant": [
+          "sourceFile": "art/source/hero5/archer/idle.raw.png",
+          "sourceFileSha256": "b7052d772c2657b31695944933c01b31adc47034460bd696641e939b5d62ed13",
+          "sourceTile": [
             0,
             599,
             656,
@@ -77,11 +96,17 @@
           ],
           "rawPose": "art/source/hero5/archer/idle.pose-02.png",
           "rawPoseSha256": "af78452e703203b7240cdbcbf946f6cfae2fb08680150374f97a065810302104",
-          "scale": 0.29354207436399216
+          "scale": 0.29354207436399216,
+          "placement": [
+            34,
+            19
+          ]
         },
         {
           "cellIndex": 3,
-          "sourceQuadrant": [
+          "sourceFile": "art/source/hero5/archer/idle.raw.png",
+          "sourceFileSha256": "b7052d772c2657b31695944933c01b31adc47034460bd696641e939b5d62ed13",
+          "sourceTile": [
             656,
             599,
             1312,
@@ -95,7 +120,755 @@
           ],
           "rawPose": "art/source/hero5/archer/idle.pose-03.png",
           "rawPoseSha256": "d8e3f6f716a27e770cea85c874f11bb84a9c2cfd7f46fe4df1bc26cdf62e35ea",
-          "scale": 0.3105590062111801
+          "scale": 0.3105590062111801,
+          "placement": [
+            34,
+            19
+          ]
+        }
+      ]
+    },
+    "run": {
+      "raw": "art/source/hero5/archer/run.raw.png",
+      "sha256": "46b7d9de44b6b8372ca589c8af8cd7c59890b7c7b5029e0e3159d765c3e5ba1e",
+      "prompt": "art/source/hero5/archer/run.prompt.txt",
+      "promptSha256": "a08fcac90a9ce04089d52299a55242c6cb8363fb39bc21303f751cc1d4ff4a59",
+      "frames": [
+        {
+          "cellIndex": 0,
+          "sourceFile": "art/source/hero5/archer/run.raw.png",
+          "sourceFileSha256": "46b7d9de44b6b8372ca589c8af8cd7c59890b7c7b5029e0e3159d765c3e5ba1e",
+          "sourceTile": [
+            0,
+            0,
+            443,
+            443
+          ],
+          "sourceAlphaBounds": [
+            57,
+            34,
+            386,
+            415
+          ],
+          "rawPose": "art/source/hero5/archer/run.pose-00.png",
+          "rawPoseSha256": "73153c766f1aeea95c781617d117593a23b854908db1d2989461525453f0e406",
+          "scale": 0.39473684210526316,
+          "placement": [
+            31,
+            19
+          ]
+        },
+        {
+          "cellIndex": 1,
+          "sourceFile": "art/source/hero5/archer/run.raw.png",
+          "sourceFileSha256": "46b7d9de44b6b8372ca589c8af8cd7c59890b7c7b5029e0e3159d765c3e5ba1e",
+          "sourceTile": [
+            443,
+            0,
+            887,
+            443
+          ],
+          "sourceAlphaBounds": [
+            58,
+            41,
+            377,
+            415
+          ],
+          "rawPose": "art/source/hero5/archer/run.pose-01.png",
+          "rawPoseSha256": "dfa79d674c3105816051f146d5b03e97dc18574d6bdfa9e0425a0e13218b3caf",
+          "scale": 0.39473684210526316,
+          "placement": [
+            33,
+            21
+          ]
+        },
+        {
+          "cellIndex": 2,
+          "sourceFile": "art/source/hero5/archer/run.raw.png",
+          "sourceFileSha256": "46b7d9de44b6b8372ca589c8af8cd7c59890b7c7b5029e0e3159d765c3e5ba1e",
+          "sourceTile": [
+            887,
+            0,
+            1330,
+            443
+          ],
+          "sourceAlphaBounds": [
+            51,
+            35,
+            371,
+            415
+          ],
+          "rawPose": "art/source/hero5/archer/run.pose-02.png",
+          "rawPoseSha256": "3c93abb066dfce112ae83dfd28bafde437422d979e5c438619b1396363a1eeb5",
+          "scale": 0.39473684210526316,
+          "placement": [
+            33,
+            19
+          ]
+        },
+        {
+          "cellIndex": 3,
+          "sourceFile": "art/source/hero5/archer/run.raw.png",
+          "sourceFileSha256": "46b7d9de44b6b8372ca589c8af8cd7c59890b7c7b5029e0e3159d765c3e5ba1e",
+          "sourceTile": [
+            1330,
+            0,
+            1774,
+            443
+          ],
+          "sourceAlphaBounds": [
+            57,
+            28,
+            385,
+            385
+          ],
+          "rawPose": "art/source/hero5/archer/run.pose-03.png",
+          "rawPoseSha256": "704c80a2ecf73780d3c21d3efb5be31961702c9fb685c02ee43a0afa77c59303",
+          "scale": 0.39473684210526316,
+          "placement": [
+            32,
+            26
+          ]
+        },
+        {
+          "cellIndex": 4,
+          "sourceFile": "art/source/hero5/archer/run-near.raw.png",
+          "sourceFileSha256": "e8091bbef7f936dd76fd0d3739476a2dbeaa49c6aeaa85c71a6bf20d16f8fc57",
+          "sourceTile": [
+            0,
+            0,
+            656,
+            599
+          ],
+          "sourceAlphaBounds": [
+            80,
+            34,
+            542,
+            548
+          ],
+          "rawPose": "art/source/hero5/archer/run.pose-04.png",
+          "rawPoseSha256": "9065b7e6e31de2a5d1338c70cc4be15c3ddc7a02e707dc4962e4ef534e4e8d6a",
+          "scale": 0.29411764705882354,
+          "placement": [
+            28,
+            18
+          ]
+        },
+        {
+          "cellIndex": 5,
+          "sourceFile": "art/source/hero5/archer/run-near.raw.png",
+          "sourceFileSha256": "e8091bbef7f936dd76fd0d3739476a2dbeaa49c6aeaa85c71a6bf20d16f8fc57",
+          "sourceTile": [
+            656,
+            0,
+            1312,
+            599
+          ],
+          "sourceAlphaBounds": [
+            84,
+            35,
+            538,
+            547
+          ],
+          "rawPose": "art/source/hero5/archer/run.pose-05.png",
+          "rawPoseSha256": "431b638bea3cbc52a173ade44fc850d13c134d2a259fd8ddad6a5e499b0675ae",
+          "scale": 0.29411764705882354,
+          "placement": [
+            29,
+            18
+          ]
+        },
+        {
+          "cellIndex": 6,
+          "sourceFile": "art/source/hero5/archer/run-near.raw.png",
+          "sourceFileSha256": "e8091bbef7f936dd76fd0d3739476a2dbeaa49c6aeaa85c71a6bf20d16f8fc57",
+          "sourceTile": [
+            0,
+            599,
+            656,
+            1199
+          ],
+          "sourceAlphaBounds": [
+            91,
+            23,
+            542,
+            524
+          ],
+          "rawPose": "art/source/hero5/archer/run.pose-06.png",
+          "rawPoseSha256": "7b56140361a7952353e80bc4bfb7ed38692043f7090d20f149b7c91e435bd4e7",
+          "scale": 0.29411764705882354,
+          "placement": [
+            30,
+            22
+          ]
+        },
+        {
+          "cellIndex": 7,
+          "sourceFile": "art/source/hero5/archer/run-near.raw.png",
+          "sourceFileSha256": "e8091bbef7f936dd76fd0d3739476a2dbeaa49c6aeaa85c71a6bf20d16f8fc57",
+          "sourceTile": [
+            656,
+            599,
+            1312,
+            1199
+          ],
+          "sourceAlphaBounds": [
+            79,
+            16,
+            484,
+            548
+          ],
+          "rawPose": "art/source/hero5/archer/run.pose-07.png",
+          "rawPoseSha256": "dda9eaa840644effb1cb306b05b2381c5f60e59d3b50ba19d7c125bcf0606427",
+          "scale": 0.29411764705882354,
+          "placement": [
+            37,
+            11
+          ]
+        }
+      ]
+    },
+    "attack": {
+      "raw": "art/source/hero5/archer/attack.raw.png",
+      "sha256": "12597cac7cdafe349a7a007925cd16f59d9111911277a21e82e2035b618f1ab1",
+      "prompt": "art/source/hero5/archer/attack.prompt.txt",
+      "promptSha256": "e31fbdbb1db5f371db147ca12db8d8dfd18b0664297de62096c652b545671b4e",
+      "frames": [
+        {
+          "cellIndex": 0,
+          "sourceFile": "art/source/hero5/archer/attack.raw.png",
+          "sourceFileSha256": "12597cac7cdafe349a7a007925cd16f59d9111911277a21e82e2035b618f1ab1",
+          "sourceTile": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "sourceAlphaBounds": [
+            86,
+            29,
+            439,
+            459
+          ],
+          "rawPose": "art/source/hero5/archer/attack.pose-00.png",
+          "rawPoseSha256": "c7eb48211053d350635958898cb671d60f16f5a661654a861d92d0ea50090774",
+          "scale": 0.3488372093023256,
+          "placement": [
+            35,
+            19
+          ]
+        },
+        {
+          "cellIndex": 1,
+          "sourceFile": "art/source/hero5/archer/attack.raw.png",
+          "sourceFileSha256": "12597cac7cdafe349a7a007925cd16f59d9111911277a21e82e2035b618f1ab1",
+          "sourceTile": [
+            512,
+            0,
+            1024,
+            512
+          ],
+          "sourceAlphaBounds": [
+            56,
+            29,
+            452,
+            459
+          ],
+          "rawPose": "art/source/hero5/archer/attack.pose-01.png",
+          "rawPoseSha256": "37f1a7f9d46bc93d509028e8c35eec061f596e355de757553d4d67323dda5061",
+          "scale": 0.3488372093023256,
+          "placement": [
+            27,
+            19
+          ]
+        },
+        {
+          "cellIndex": 2,
+          "sourceFile": "art/source/hero5/archer/attack.raw.png",
+          "sourceFileSha256": "12597cac7cdafe349a7a007925cd16f59d9111911277a21e82e2035b618f1ab1",
+          "sourceTile": [
+            1024,
+            0,
+            1536,
+            512
+          ],
+          "sourceAlphaBounds": [
+            38,
+            29,
+            460,
+            459
+          ],
+          "rawPose": "art/source/hero5/archer/attack.pose-02.png",
+          "rawPoseSha256": "ae9ea8613c13680d3d801503efe88142ce20f11a58d4972766d1951477d3c451",
+          "scale": 0.3488372093023256,
+          "placement": [
+            23,
+            19
+          ]
+        },
+        {
+          "cellIndex": 3,
+          "sourceFile": "art/source/hero5/archer/attack.raw.png",
+          "sourceFileSha256": "12597cac7cdafe349a7a007925cd16f59d9111911277a21e82e2035b618f1ab1",
+          "sourceTile": [
+            0,
+            512,
+            512,
+            1024
+          ],
+          "sourceAlphaBounds": [
+            76,
+            25,
+            445,
+            459
+          ],
+          "rawPose": "art/source/hero5/archer/attack.pose-03.png",
+          "rawPoseSha256": "36e64dcf5c92304fb81a7d4ebd47e953ee0eca56eed6ebd7e01c810ca154c7ea",
+          "scale": 0.3488372093023256,
+          "placement": [
+            32,
+            18
+          ]
+        },
+        {
+          "cellIndex": 4,
+          "sourceFile": "art/source/hero5/archer/attack.raw.png",
+          "sourceFileSha256": "12597cac7cdafe349a7a007925cd16f59d9111911277a21e82e2035b618f1ab1",
+          "sourceTile": [
+            512,
+            512,
+            1024,
+            1024
+          ],
+          "sourceAlphaBounds": [
+            52,
+            29,
+            419,
+            459
+          ],
+          "rawPose": "art/source/hero5/archer/attack.pose-04.png",
+          "rawPoseSha256": "7c40716830dffc8ee18b92021707e1013404758a09916267f9406931efb1ed9c",
+          "scale": 0.3488372093023256,
+          "placement": [
+            32,
+            19
+          ]
+        },
+        {
+          "cellIndex": 5,
+          "sourceFile": "art/source/hero5/archer/attack.raw.png",
+          "sourceFileSha256": "12597cac7cdafe349a7a007925cd16f59d9111911277a21e82e2035b618f1ab1",
+          "sourceTile": [
+            1024,
+            512,
+            1536,
+            1024
+          ],
+          "sourceAlphaBounds": [
+            60,
+            29,
+            408,
+            461
+          ],
+          "rawPose": "art/source/hero5/archer/attack.pose-05.png",
+          "rawPoseSha256": "a7f081d0f4053694c743acfe33ee45c5a90aa1d065aeed5f974c5661c14560c5",
+          "scale": 0.3488372093023256,
+          "placement": [
+            36,
+            18
+          ]
+        }
+      ]
+    },
+    "cast": {
+      "raw": "art/source/hero5/archer/cast.raw.png",
+      "sha256": "1acf4706a893d6efba178331fb87590f92ce30a52df06971d62eb5dbcde1541c",
+      "prompt": "art/source/hero5/archer/cast.prompt.txt",
+      "promptSha256": "0fe35e408cc86ddd685c10e9d2a20cb6720cf48d36f50c24d0d20b07a9b8db75",
+      "frames": [
+        {
+          "cellIndex": 0,
+          "sourceFile": "art/source/hero5/archer/cast.raw.png",
+          "sourceFileSha256": "1acf4706a893d6efba178331fb87590f92ce30a52df06971d62eb5dbcde1541c",
+          "sourceTile": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "sourceAlphaBounds": [
+            123,
+            29,
+            453,
+            452
+          ],
+          "rawPose": "art/source/hero5/archer/cast.pose-00.png",
+          "rawPoseSha256": "36712fa3338f7f33190bbd6fa26e5cdfd684f450f28eef584e9d35607225c252",
+          "scale": 0.35294117647058826,
+          "placement": [
+            38,
+            20
+          ]
+        },
+        {
+          "cellIndex": 1,
+          "sourceFile": "art/source/hero5/archer/cast.raw.png",
+          "sourceFileSha256": "1acf4706a893d6efba178331fb87590f92ce30a52df06971d62eb5dbcde1541c",
+          "sourceTile": [
+            512,
+            0,
+            1024,
+            512
+          ],
+          "sourceAlphaBounds": [
+            68,
+            27,
+            433,
+            452
+          ],
+          "rawPose": "art/source/hero5/archer/cast.pose-01.png",
+          "rawPoseSha256": "909ee9edcdd2d8a27a53b082021c118bc4ce61d3e08bb85a1e440b855d30ec81",
+          "scale": 0.35294117647058826,
+          "placement": [
+            32,
+            19
+          ]
+        },
+        {
+          "cellIndex": 2,
+          "sourceFile": "art/source/hero5/archer/cast.raw.png",
+          "sourceFileSha256": "1acf4706a893d6efba178331fb87590f92ce30a52df06971d62eb5dbcde1541c",
+          "sourceTile": [
+            1024,
+            0,
+            1536,
+            512
+          ],
+          "sourceAlphaBounds": [
+            56,
+            25,
+            452,
+            452
+          ],
+          "rawPose": "art/source/hero5/archer/cast.pose-02.png",
+          "rawPoseSha256": "ec7ed61fb45ac77233b2a2b4e4b0a4ff887aa50e083632e4339a7d5bdff988fb",
+          "scale": 0.35294117647058826,
+          "placement": [
+            26,
+            18
+          ]
+        },
+        {
+          "cellIndex": 3,
+          "sourceFile": "art/source/hero5/archer/cast.raw.png",
+          "sourceFileSha256": "1acf4706a893d6efba178331fb87590f92ce30a52df06971d62eb5dbcde1541c",
+          "sourceTile": [
+            0,
+            512,
+            512,
+            1024
+          ],
+          "sourceAlphaBounds": [
+            69,
+            24,
+            483,
+            451
+          ],
+          "rawPose": "art/source/hero5/archer/cast.pose-03.png",
+          "rawPoseSha256": "908777800ace111617e18cf92027d8948fd61f44ce5233132b398c153a8fae5a",
+          "scale": 0.35294117647058826,
+          "placement": [
+            23,
+            18
+          ]
+        },
+        {
+          "cellIndex": 4,
+          "sourceFile": "art/source/hero5/archer/cast.raw.png",
+          "sourceFileSha256": "1acf4706a893d6efba178331fb87590f92ce30a52df06971d62eb5dbcde1541c",
+          "sourceTile": [
+            512,
+            512,
+            1024,
+            1024
+          ],
+          "sourceAlphaBounds": [
+            57,
+            26,
+            441,
+            451
+          ],
+          "rawPose": "art/source/hero5/archer/cast.pose-04.png",
+          "rawPoseSha256": "0a9623108f71b442dc863743537440f4046b8b5ce0064caa55e74592dcd875e2",
+          "scale": 0.35294117647058826,
+          "placement": [
+            28,
+            19
+          ]
+        },
+        {
+          "cellIndex": 5,
+          "sourceFile": "art/source/hero5/archer/cast.raw.png",
+          "sourceFileSha256": "1acf4706a893d6efba178331fb87590f92ce30a52df06971d62eb5dbcde1541c",
+          "sourceTile": [
+            1024,
+            512,
+            1536,
+            1024
+          ],
+          "sourceAlphaBounds": [
+            99,
+            27,
+            440,
+            451
+          ],
+          "rawPose": "art/source/hero5/archer/cast.pose-05.png",
+          "rawPoseSha256": "e40249e1cbc9cff681cdf83548c45d1a7b26417329afa2f1fbdb4d7e671280ef",
+          "scale": 0.35294117647058826,
+          "placement": [
+            36,
+            19
+          ]
+        }
+      ]
+    },
+    "hurt": {
+      "raw": "art/source/hero5/archer/hurt.raw.png",
+      "sha256": "92e5d0783a2ed6bdf4c5fa39a258abf1da993a0c6f747346e8b320e24c3077f4",
+      "prompt": "art/source/hero5/archer/hurt.prompt.txt",
+      "promptSha256": "60c88b45ea386cf98f87af6edc3a24c4cc9bdbb0adccf9c7445e04a1ebd9d3b8",
+      "frames": [
+        {
+          "cellIndex": 0,
+          "sourceFile": "art/source/hero5/archer/hurt.raw.png",
+          "sourceFileSha256": "92e5d0783a2ed6bdf4c5fa39a258abf1da993a0c6f747346e8b320e24c3077f4",
+          "sourceTile": [
+            0,
+            0,
+            887,
+            887
+          ],
+          "sourceAlphaBounds": [
+            155,
+            147,
+            795,
+            796
+          ],
+          "rawPose": "art/source/hero5/archer/hurt.pose-00.png",
+          "rawPoseSha256": "23d1ce00bf44a1cc6524ef60f3c442fef2a0ceb91f6703481689d466808e5cfe",
+          "scale": 0.23112480739599384,
+          "placement": [
+            22,
+            19
+          ]
+        },
+        {
+          "cellIndex": 1,
+          "sourceFile": "art/source/hero5/archer/hurt.raw.png",
+          "sourceFileSha256": "92e5d0783a2ed6bdf4c5fa39a258abf1da993a0c6f747346e8b320e24c3077f4",
+          "sourceTile": [
+            887,
+            0,
+            1774,
+            887
+          ],
+          "sourceAlphaBounds": [
+            177,
+            167,
+            742,
+            793
+          ],
+          "rawPose": "art/source/hero5/archer/hurt.pose-01.png",
+          "rawPoseSha256": "0d8312eaeeaf03f623f07010fd33bf31999dc3505cb2012570ebc5fb75463efc",
+          "scale": 0.23112480739599384,
+          "placement": [
+            31,
+            24
+          ]
+        }
+      ]
+    },
+    "death": {
+      "raw": "art/source/hero5/archer/death.raw.png",
+      "sha256": "7bd4413d2abc22531c7096ca572c79c446b5f0652b0ecea41556ad9338af10ba",
+      "prompt": "art/source/hero5/archer/death.prompt.txt",
+      "promptSha256": "d54a61232c05366b9a62958625d499259aa54f93324478e62edf75302677454d",
+      "frames": [
+        {
+          "cellIndex": 0,
+          "sourceFile": "art/source/hero5/archer/death.raw.png",
+          "sourceFileSha256": "7bd4413d2abc22531c7096ca572c79c446b5f0652b0ecea41556ad9338af10ba",
+          "sourceTile": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "sourceAlphaBounds": [
+            102,
+            78,
+            416,
+            481
+          ],
+          "rawPose": "art/source/hero5/archer/death.pose-00.png",
+          "rawPoseSha256": "7d5a0b517010125a8d47cb3b8bf1e830593544d455b299897800c611a1bddcff",
+          "scale": 0.37220843672456577,
+          "placement": [
+            38,
+            19
+          ]
+        },
+        {
+          "cellIndex": 1,
+          "sourceFile": "art/source/hero5/archer/death.raw.png",
+          "sourceFileSha256": "7bd4413d2abc22531c7096ca572c79c446b5f0652b0ecea41556ad9338af10ba",
+          "sourceTile": [
+            512,
+            0,
+            1024,
+            512
+          ],
+          "sourceAlphaBounds": [
+            72,
+            112,
+            411,
+            481
+          ],
+          "rawPose": "art/source/hero5/archer/death.pose-01.png",
+          "rawPoseSha256": "2f3d571b523e94411e2c6dc9932793da34f7be91f9999035888cb7b8dd4c3c3a",
+          "scale": 0.37220843672456577,
+          "placement": [
+            33,
+            32
+          ]
+        },
+        {
+          "cellIndex": 2,
+          "sourceFile": "art/source/hero5/archer/death.raw.png",
+          "sourceFileSha256": "7bd4413d2abc22531c7096ca572c79c446b5f0652b0ecea41556ad9338af10ba",
+          "sourceTile": [
+            1024,
+            0,
+            1536,
+            512
+          ],
+          "sourceAlphaBounds": [
+            64,
+            155,
+            422,
+            490
+          ],
+          "rawPose": "art/source/hero5/archer/death.pose-02.png",
+          "rawPoseSha256": "e694bcf64024cd83554901b42eb3825f2ffc5ff513f9d6d19e4b339006a6ae2b",
+          "scale": 0.37220843672456577,
+          "placement": [
+            30,
+            44
+          ]
+        },
+        {
+          "cellIndex": 3,
+          "sourceFile": "art/source/hero5/archer/death.raw.png",
+          "sourceFileSha256": "7bd4413d2abc22531c7096ca572c79c446b5f0652b0ecea41556ad9338af10ba",
+          "sourceTile": [
+            0,
+            512,
+            512,
+            1024
+          ],
+          "sourceAlphaBounds": [
+            74,
+            127,
+            462,
+            439
+          ],
+          "rawPose": "art/source/hero5/archer/death.pose-03.png",
+          "rawPoseSha256": "612b8b3a7a212ea02903205c0f53ef7b2422991524e63593ae23090ef879cf9f",
+          "scale": 0.37220843672456577,
+          "placement": [
+            24,
+            53
+          ]
+        },
+        {
+          "cellIndex": 4,
+          "sourceFile": "art/source/hero5/archer/death.raw.png",
+          "sourceFileSha256": "7bd4413d2abc22531c7096ca572c79c446b5f0652b0ecea41556ad9338af10ba",
+          "sourceTile": [
+            512,
+            512,
+            1024,
+            1024
+          ],
+          "sourceAlphaBounds": [
+            52,
+            161,
+            462,
+            434
+          ],
+          "rawPose": "art/source/hero5/archer/death.pose-04.png",
+          "rawPoseSha256": "fd7880ceed1c2388712f418e26689bd0af16f081d2b75f13f31e9fbc67dc40da",
+          "scale": 0.37220843672456577,
+          "placement": [
+            20,
+            67
+          ]
+        },
+        {
+          "cellIndex": 5,
+          "sourceFile": "art/source/hero5/archer/death.raw.png",
+          "sourceFileSha256": "7bd4413d2abc22531c7096ca572c79c446b5f0652b0ecea41556ad9338af10ba",
+          "sourceTile": [
+            1024,
+            512,
+            1536,
+            1024
+          ],
+          "sourceAlphaBounds": [
+            47,
+            181,
+            463,
+            434
+          ],
+          "rawPose": "art/source/hero5/archer/death.pose-05.png",
+          "rawPoseSha256": "18b321ee12d77941a46e7b3136c9f43afcc27f70bea5999ff47bf0c7567adda5",
+          "scale": 0.37220843672456577,
+          "placement": [
+            19,
+            75
+          ]
+        }
+      ]
+    },
+    "showcase": {
+      "raw": "art/source/hero5/archer/showcase.raw.png",
+      "sha256": "3b45c4f2495523bfce5f24447bbc6b2a61f4be3ff991bcf3fc124a62db4d0023",
+      "prompt": "art/source/hero5/archer/showcase.prompt.txt",
+      "promptSha256": "d9a2b0b9b1990bc4554626e38563b2a606d3101300b19e005da165a069d40fe9",
+      "frames": [
+        {
+          "cellIndex": 0,
+          "sourceFile": "art/source/hero5/archer/showcase.raw.png",
+          "sourceFileSha256": "3b45c4f2495523bfce5f24447bbc6b2a61f4be3ff991bcf3fc124a62db4d0023",
+          "sourceTile": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "sourceAlphaBounds": [
+            199,
+            82,
+            1034,
+            1143
+          ],
+          "rawPose": "art/source/hero5/archer/showcase.pose-00.png",
+          "rawPoseSha256": "8b7f9820ae8f355038b0b3535622a3b3c20ed0cdc9727f037583827b7cea7f1a",
+          "scale": 0.16588124410933083,
+          "placement": [
+            27,
+            10
+          ]
         }
       ]
     }
@@ -103,13 +876,16 @@
   "states": {
     "idle": {
       "file": "art/incoming/hero_archer_default_idle_4f.png",
-      "sha256": "502a16420639ea86b34e21aaa5229a1044abe78ae1dbad7cc795b01ac1432c43",
+      "sha256": "34d62a8d004fb43dbd2749e4135962d631311e63dca695c161b1466487ab99a7",
       "dimensions": [
         768,
         192
       ],
+      "integerUpscale": 1,
       "loop": true,
       "completion": "loop",
+      "releaseFrames": [],
+      "contactFrames": [],
       "frames": [
         {
           "cellIndex": 0,
@@ -127,28 +903,35 @@
           "headBoxIncludingBrim": [
             42,
             19,
-            128,
+            129,
             78
           ],
           "grip": [
             141,
             110
           ],
+          "bowGrip": [
+            141,
+            110
+          ],
           "fist": [
-            94,
-            111
+            90,
+            107,
+            99,
+            116
           ],
           "offhand": [
             94,
             111
           ],
           "weaponTip": [
-            142,
+            143,
             53
           ],
-          "emitter": null,
-          "weaponAngleDegrees": -90,
-          "pointsReview": "visually located on delivered 192px pixels; weaponTip is upper bow limb, not an emitter"
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 2.01,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": null
         },
         {
           "cellIndex": 1,
@@ -166,16 +949,22 @@
           "headBoxIncludingBrim": [
             42,
             19,
-            125,
+            126,
             77
           ],
           "grip": [
             142,
             109
           ],
+          "bowGrip": [
+            142,
+            109
+          ],
           "fist": [
-            96,
-            110
+            92,
+            106,
+            101,
+            115
           ],
           "offhand": [
             96,
@@ -185,9 +974,10 @@
             143,
             52
           ],
-          "emitter": null,
-          "weaponAngleDegrees": -90,
-          "pointsReview": "visually located on delivered 192px pixels; weaponTip is upper bow limb, not an emitter"
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 1.01,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": null
         },
         {
           "cellIndex": 2,
@@ -205,16 +995,22 @@
           "headBoxIncludingBrim": [
             43,
             19,
-            123,
-            75
+            125,
+            76
           ],
           "grip": [
             139,
             108
           ],
-          "fist": [
-            97,
+          "bowGrip": [
+            139,
             108
+          ],
+          "fist": [
+            93,
+            104,
+            102,
+            113
           ],
           "offhand": [
             97,
@@ -224,9 +1020,10 @@
             143,
             54
           ],
-          "emitter": null,
-          "weaponAngleDegrees": -90,
-          "pointsReview": "visually located on delivered 192px pixels; weaponTip is upper bow limb, not an emitter"
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 4.24,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": null
         },
         {
           "cellIndex": 3,
@@ -242,18 +1039,24 @@
             169
           ],
           "headBoxIncludingBrim": [
-            39,
+            40,
             19,
-            127,
+            128,
             78
           ],
           "grip": [
             142,
             110
           ],
+          "bowGrip": [
+            142,
+            110
+          ],
           "fist": [
-            97,
-            112
+            93,
+            108,
+            102,
+            117
           ],
           "offhand": [
             97,
@@ -263,12 +1066,1526 @@
             146,
             51
           ],
-          "emitter": null,
-          "weaponAngleDegrees": -90,
-          "pointsReview": "visually located on delivered 192px pixels; weaponTip is upper bow limb, not an emitter"
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 3.88,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": null
         }
       ],
       "uniqueFrames": 4
+    },
+    "run": {
+      "file": "art/incoming/hero_archer_default_run_8f.png",
+      "sha256": "aac96ae1fd26401ab40936f0f3b8841bdef38404204971ef08ea1d9b460a4baf",
+      "dimensions": [
+        1536,
+        192
+      ],
+      "integerUpscale": 1,
+      "loop": true,
+      "completion": "loop",
+      "releaseFrames": [],
+      "contactFrames": [],
+      "frames": [
+        {
+          "cellIndex": 0,
+          "durationMs": 83,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            31,
+            19,
+            161,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            53,
+            19,
+            140,
+            82
+          ],
+          "grip": [
+            143,
+            108
+          ],
+          "bowGrip": [
+            143,
+            108
+          ],
+          "fist": [
+            66,
+            107,
+            75,
+            116
+          ],
+          "offhand": [
+            70,
+            111
+          ],
+          "weaponTip": [
+            148,
+            55
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 5.39,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": null
+        },
+        {
+          "cellIndex": 1,
+          "durationMs": 83,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            33,
+            21,
+            159,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            54,
+            21,
+            139,
+            85
+          ],
+          "grip": [
+            145,
+            111
+          ],
+          "bowGrip": [
+            145,
+            111
+          ],
+          "fist": [
+            107,
+            107,
+            116,
+            116
+          ],
+          "offhand": [
+            111,
+            111
+          ],
+          "weaponTip": [
+            146,
+            57
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 1.06,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": null
+        },
+        {
+          "cellIndex": 2,
+          "durationMs": 83,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            33,
+            19,
+            159,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            52,
+            19,
+            139,
+            82
+          ],
+          "grip": [
+            144,
+            109
+          ],
+          "bowGrip": [
+            144,
+            109
+          ],
+          "fist": [
+            107,
+            97,
+            116,
+            106
+          ],
+          "offhand": [
+            111,
+            101
+          ],
+          "weaponTip": [
+            145,
+            54
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 1.04,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": null
+        },
+        {
+          "cellIndex": 3,
+          "durationMs": 83,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            32,
+            26,
+            161,
+            167
+          ],
+          "headBoxIncludingBrim": [
+            53,
+            26,
+            138,
+            86
+          ],
+          "grip": [
+            145,
+            103
+          ],
+          "bowGrip": [
+            145,
+            103
+          ],
+          "fist": [
+            108,
+            92,
+            117,
+            101
+          ],
+          "offhand": [
+            112,
+            96
+          ],
+          "weaponTip": [
+            147,
+            58
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 2.54,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": null
+        },
+        {
+          "cellIndex": 4,
+          "durationMs": 83,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            28,
+            18,
+            164,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            54,
+            18,
+            144,
+            81
+          ],
+          "grip": [
+            147,
+            98
+          ],
+          "bowGrip": [
+            147,
+            98
+          ],
+          "fist": [
+            63,
+            104,
+            72,
+            113
+          ],
+          "offhand": [
+            67,
+            108
+          ],
+          "weaponTip": [
+            146,
+            50
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 358.81,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": null
+        },
+        {
+          "cellIndex": 5,
+          "durationMs": 83,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            29,
+            18,
+            163,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            53,
+            18,
+            144,
+            82
+          ],
+          "grip": [
+            146,
+            97
+          ],
+          "bowGrip": [
+            146,
+            97
+          ],
+          "fist": [
+            101,
+            99,
+            110,
+            108
+          ],
+          "offhand": [
+            105,
+            103
+          ],
+          "weaponTip": [
+            145,
+            49
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 358.81,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": null
+        },
+        {
+          "cellIndex": 6,
+          "durationMs": 83,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            30,
+            22,
+            163,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            52,
+            22,
+            143,
+            85
+          ],
+          "grip": [
+            146,
+            105
+          ],
+          "bowGrip": [
+            146,
+            105
+          ],
+          "fist": [
+            105,
+            96,
+            114,
+            105
+          ],
+          "offhand": [
+            109,
+            100
+          ],
+          "weaponTip": [
+            146,
+            57
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 0.0,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": null
+        },
+        {
+          "cellIndex": 7,
+          "durationMs": 83,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            37,
+            11,
+            156,
+            167
+          ],
+          "headBoxIncludingBrim": [
+            52,
+            11,
+            145,
+            78
+          ],
+          "grip": [
+            80,
+            105
+          ],
+          "bowGrip": [
+            80,
+            105
+          ],
+          "fist": [
+            144,
+            68,
+            153,
+            77
+          ],
+          "offhand": [
+            148,
+            72
+          ],
+          "weaponTip": [
+            112,
+            98
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 77.66,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": null
+        }
+      ],
+      "uniqueFrames": 8
+    },
+    "attack": {
+      "file": "art/incoming/hero_archer_default_attack_6f.png",
+      "sha256": "a887f2c7f974fcea73725cb58bfad118547126591a765f0d2c1ab30887028aa9",
+      "dimensions": [
+        1152,
+        192
+      ],
+      "integerUpscale": 1,
+      "loop": false,
+      "completion": "once-return-idle",
+      "releaseFrames": [
+        3
+      ],
+      "contactFrames": [
+        2,
+        3
+      ],
+      "frames": [
+        {
+          "cellIndex": 0,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            35,
+            19,
+            158,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            52,
+            19,
+            125,
+            86
+          ],
+          "grip": [
+            147,
+            112
+          ],
+          "bowGrip": [
+            147,
+            112
+          ],
+          "fist": [
+            60,
+            57,
+            69,
+            66
+          ],
+          "offhand": [
+            64,
+            61
+          ],
+          "weaponTip": [
+            144,
+            57
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 356.88,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "arrowReleasePoint": [
+            151,
+            105
+          ],
+          "emitter": [
+            151,
+            105
+          ],
+          "emitterRole": "intentional launch point just beyond bow grip; may be transparent after release"
+        },
+        {
+          "cellIndex": 1,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            27,
+            19,
+            165,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            51,
+            19,
+            128,
+            83
+          ],
+          "grip": [
+            148,
+            92
+          ],
+          "bowGrip": [
+            148,
+            92
+          ],
+          "fist": [
+            81,
+            82,
+            90,
+            91
+          ],
+          "offhand": [
+            85,
+            86
+          ],
+          "weaponTip": [
+            137,
+            41
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 347.83,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "arrowReleasePoint": [
+            152,
+            85
+          ],
+          "emitter": [
+            152,
+            85
+          ],
+          "emitterRole": "intentional launch point just beyond bow grip; may be transparent after release"
+        },
+        {
+          "cellIndex": 2,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            23,
+            19,
+            170,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            52,
+            19,
+            133,
+            83
+          ],
+          "grip": [
+            157,
+            92
+          ],
+          "bowGrip": [
+            157,
+            92
+          ],
+          "fist": [
+            84,
+            80,
+            93,
+            89
+          ],
+          "offhand": [
+            88,
+            84
+          ],
+          "weaponTip": [
+            133,
+            38
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 336.04,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "arrowReleasePoint": [
+            161,
+            85
+          ],
+          "emitter": [
+            161,
+            85
+          ],
+          "emitterRole": "intentional launch point just beyond bow grip; may be transparent after release"
+        },
+        {
+          "cellIndex": 3,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            32,
+            18,
+            161,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            51,
+            18,
+            131,
+            84
+          ],
+          "grip": [
+            153,
+            95
+          ],
+          "bowGrip": [
+            153,
+            95
+          ],
+          "fist": [
+            78,
+            84,
+            87,
+            93
+          ],
+          "offhand": [
+            82,
+            88
+          ],
+          "weaponTip": [
+            136,
+            38
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 343.39,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "arrowReleasePoint": [
+            157,
+            88
+          ],
+          "emitter": [
+            157,
+            88
+          ],
+          "emitterRole": "intentional launch point just beyond bow grip; may be transparent after release"
+        },
+        {
+          "cellIndex": 4,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            32,
+            19,
+            160,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            51,
+            19,
+            132,
+            84
+          ],
+          "grip": [
+            149,
+            101
+          ],
+          "bowGrip": [
+            149,
+            101
+          ],
+          "fist": [
+            77,
+            86,
+            86,
+            95
+          ],
+          "offhand": [
+            81,
+            90
+          ],
+          "weaponTip": [
+            136,
+            41
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 347.77,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "arrowReleasePoint": [
+            153,
+            94
+          ],
+          "emitter": [
+            153,
+            94
+          ],
+          "emitterRole": "intentional launch point just beyond bow grip; may be transparent after release"
+        },
+        {
+          "cellIndex": 5,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            36,
+            18,
+            157,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            56,
+            18,
+            132,
+            84
+          ],
+          "grip": [
+            145,
+            112
+          ],
+          "bowGrip": [
+            145,
+            112
+          ],
+          "fist": [
+            90,
+            111,
+            99,
+            120
+          ],
+          "offhand": [
+            94,
+            115
+          ],
+          "weaponTip": [
+            140,
+            54
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 355.07,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "arrowReleasePoint": [
+            149,
+            105
+          ],
+          "emitter": [
+            149,
+            105
+          ],
+          "emitterRole": "intentional launch point just beyond bow grip; may be transparent after release"
+        }
+      ],
+      "uniqueFrames": 6
+    },
+    "cast": {
+      "file": "art/incoming/hero_archer_default_cast_6f.png",
+      "sha256": "37adeda6340c06f1f1eed9750fd210ae685736e85dd325627c197160d650b493",
+      "dimensions": [
+        1152,
+        192
+      ],
+      "integerUpscale": 1,
+      "loop": false,
+      "completion": "once-return-idle",
+      "releaseFrames": [
+        3
+      ],
+      "contactFrames": [],
+      "frames": [
+        {
+          "cellIndex": 0,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            38,
+            20,
+            154,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            49,
+            20,
+            135,
+            82
+          ],
+          "grip": [
+            135,
+            124
+          ],
+          "bowGrip": [
+            135,
+            124
+          ],
+          "fist": [
+            101,
+            90,
+            110,
+            99
+          ],
+          "offhand": [
+            105,
+            94
+          ],
+          "weaponTip": [
+            147,
+            75
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 13.76,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": [
+            110,
+            94
+          ],
+          "emitterRole": "intentional palm release point, may be transparent"
+        },
+        {
+          "cellIndex": 1,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            32,
+            19,
+            161,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            61,
+            19,
+            136,
+            82
+          ],
+          "grip": [
+            144,
+            116
+          ],
+          "bowGrip": [
+            144,
+            116
+          ],
+          "fist": [
+            84,
+            78,
+            93,
+            87
+          ],
+          "offhand": [
+            88,
+            82
+          ],
+          "weaponTip": [
+            144,
+            61
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 0.0,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": [
+            93,
+            82
+          ],
+          "emitterRole": "intentional palm release point, may be transparent"
+        },
+        {
+          "cellIndex": 2,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            26,
+            18,
+            166,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            60,
+            18,
+            138,
+            83
+          ],
+          "grip": [
+            153,
+            121
+          ],
+          "bowGrip": [
+            153,
+            121
+          ],
+          "fist": [
+            142,
+            79,
+            151,
+            88
+          ],
+          "offhand": [
+            146,
+            83
+          ],
+          "weaponTip": [
+            152,
+            66
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 358.96,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": [
+            151,
+            83
+          ],
+          "emitterRole": "intentional palm release point, may be transparent"
+        },
+        {
+          "cellIndex": 3,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            23,
+            18,
+            169,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            52,
+            18,
+            138,
+            85
+          ],
+          "grip": [
+            147,
+            124
+          ],
+          "bowGrip": [
+            147,
+            124
+          ],
+          "fist": [
+            133,
+            80,
+            142,
+            89
+          ],
+          "offhand": [
+            137,
+            84
+          ],
+          "weaponTip": [
+            157,
+            67
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 9.95,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": [
+            142,
+            84
+          ],
+          "emitterRole": "intentional palm release point, may be transparent"
+        },
+        {
+          "cellIndex": 4,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            28,
+            19,
+            164,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            62,
+            19,
+            141,
+            84
+          ],
+          "grip": [
+            149,
+            120
+          ],
+          "bowGrip": [
+            149,
+            120
+          ],
+          "fist": [
+            98,
+            84,
+            107,
+            93
+          ],
+          "offhand": [
+            102,
+            88
+          ],
+          "weaponTip": [
+            150,
+            65
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 1.04,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": [
+            107,
+            88
+          ],
+          "emitterRole": "intentional palm release point, may be transparent"
+        },
+        {
+          "cellIndex": 5,
+          "durationMs": 67,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            36,
+            19,
+            156,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            53,
+            19,
+            140,
+            84
+          ],
+          "grip": [
+            145,
+            120
+          ],
+          "bowGrip": [
+            145,
+            120
+          ],
+          "fist": [
+            102,
+            93,
+            111,
+            102
+          ],
+          "offhand": [
+            106,
+            97
+          ],
+          "weaponTip": [
+            147,
+            64
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 2.05,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": [
+            111,
+            97
+          ],
+          "emitterRole": "intentional palm release point, may be transparent"
+        }
+      ],
+      "uniqueFrames": 6
+    },
+    "hurt": {
+      "file": "art/incoming/hero_archer_default_hurt_2f.png",
+      "sha256": "b7c67dff76bdc475fccd1574bd64b9f1237867bb86017dc2c95ffb0b60a1953e",
+      "dimensions": [
+        384,
+        192
+      ],
+      "integerUpscale": 1,
+      "loop": false,
+      "completion": "once-return-idle",
+      "releaseFrames": [],
+      "contactFrames": [],
+      "frames": [
+        {
+          "cellIndex": 0,
+          "durationMs": 100,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            22,
+            19,
+            170,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            22,
+            19,
+            110,
+            81
+          ],
+          "grip": [
+            148,
+            108
+          ],
+          "bowGrip": [
+            148,
+            108
+          ],
+          "fist": [
+            96,
+            83,
+            105,
+            92
+          ],
+          "offhand": [
+            100,
+            87
+          ],
+          "weaponTip": [
+            164,
+            53
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 16.22,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": null
+        },
+        {
+          "cellIndex": 1,
+          "durationMs": 100,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            31,
+            24,
+            162,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            70,
+            24,
+            146,
+            91
+          ],
+          "grip": [
+            137,
+            116
+          ],
+          "bowGrip": [
+            137,
+            116
+          ],
+          "fist": [
+            109,
+            95,
+            118,
+            104
+          ],
+          "offhand": [
+            113,
+            99
+          ],
+          "weaponTip": [
+            154,
+            56
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 15.82,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": null
+        }
+      ],
+      "uniqueFrames": 2
+    },
+    "death": {
+      "file": "art/incoming/hero_archer_default_death_6f.png",
+      "sha256": "1875cdbe3a91bc28404902661b5e3870a9574a8a237be1ddc2c7639a1f82b37e",
+      "dimensions": [
+        1152,
+        192
+      ],
+      "integerUpscale": 1,
+      "loop": false,
+      "completion": "hold-last",
+      "releaseFrames": [],
+      "contactFrames": [],
+      "frames": [
+        {
+          "cellIndex": 0,
+          "durationMs": 100,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            38,
+            19,
+            155,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            46,
+            19,
+            126,
+            83
+          ],
+          "grip": [
+            143,
+            105
+          ],
+          "bowGrip": [
+            143,
+            105
+          ],
+          "fist": [
+            74,
+            101,
+            83,
+            110
+          ],
+          "offhand": [
+            78,
+            105
+          ],
+          "weaponTip": [
+            137,
+            51
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 353.66,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": null
+        },
+        {
+          "cellIndex": 1,
+          "durationMs": 100,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            33,
+            32,
+            159,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            65,
+            32,
+            140,
+            100
+          ],
+          "grip": [
+            140,
+            133
+          ],
+          "bowGrip": [
+            140,
+            133
+          ],
+          "fist": [
+            83,
+            143,
+            92,
+            152
+          ],
+          "offhand": [
+            87,
+            147
+          ],
+          "weaponTip": [
+            146,
+            89
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 7.77,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": null
+        },
+        {
+          "cellIndex": 2,
+          "durationMs": 100,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            30,
+            44,
+            163,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            74,
+            44,
+            145,
+            111
+          ],
+          "grip": [
+            145,
+            144
+          ],
+          "bowGrip": [
+            145,
+            144
+          ],
+          "fist": [
+            92,
+            160,
+            101,
+            169
+          ],
+          "offhand": [
+            96,
+            164
+          ],
+          "weaponTip": [
+            156,
+            100
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 14.04,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": null
+        },
+        {
+          "cellIndex": 3,
+          "durationMs": 100,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            24,
+            53,
+            168,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            76,
+            53,
+            153,
+            125
+          ],
+          "grip": [
+            139,
+            151
+          ],
+          "bowGrip": [
+            139,
+            151
+          ],
+          "fist": [
+            97,
+            158,
+            106,
+            167
+          ],
+          "offhand": [
+            101,
+            162
+          ],
+          "weaponTip": [
+            162,
+            132
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 50.44,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": null
+        },
+        {
+          "cellIndex": 4,
+          "durationMs": 100,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            20,
+            67,
+            173,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            72,
+            67,
+            156,
+            146
+          ],
+          "grip": [
+            118,
+            157
+          ],
+          "bowGrip": [
+            118,
+            157
+          ],
+          "fist": [
+            136,
+            145,
+            145,
+            154
+          ],
+          "offhand": [
+            140,
+            149
+          ],
+          "weaponTip": [
+            168,
+            147
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 78.69,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": null
+        },
+        {
+          "cellIndex": 5,
+          "durationMs": 100,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            19,
+            75,
+            174,
+            169
+          ],
+          "headBoxIncludingBrim": [
+            81,
+            75,
+            164,
+            149
+          ],
+          "grip": [
+            119,
+            158
+          ],
+          "bowGrip": [
+            119,
+            158
+          ],
+          "fist": [
+            138,
+            148,
+            147,
+            157
+          ],
+          "offhand": [
+            142,
+            152
+          ],
+          "weaponTip": [
+            168,
+            151
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 81.87,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": null
+        }
+      ],
+      "uniqueFrames": 6
+    },
+    "showcase": {
+      "file": "art/incoming/hero_archer_default_showcase.png",
+      "sha256": "b39f7e7323280f494512e879bd85348cf4ad569555b824c525880c04a37c6d85",
+      "dimensions": [
+        960,
+        960
+      ],
+      "integerUpscale": 5,
+      "loop": false,
+      "completion": "once-return-idle",
+      "releaseFrames": [],
+      "contactFrames": [],
+      "frames": [
+        {
+          "cellIndex": 0,
+          "durationMs": 0,
+          "groundPivot": [
+            96,
+            185
+          ],
+          "bodyBounds": [
+            27,
+            10,
+            166,
+            186
+          ],
+          "headBoxIncludingBrim": [
+            38,
+            10,
+            140,
+            82
+          ],
+          "grip": [
+            149,
+            110
+          ],
+          "bowGrip": [
+            149,
+            110
+          ],
+          "fist": [
+            92,
+            113,
+            101,
+            122
+          ],
+          "offhand": [
+            96,
+            117
+          ],
+          "weaponTip": [
+            154,
+            46
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "weaponAngleDegrees": 4.47,
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px",
+          "emitter": null
+        }
+      ],
+      "uniqueFrames": 1
     }
-  }
+  },
+  "runtimeClaim": false,
+  "knownLimits": [
+    "Run two half-strides separately generated; deputy should inspect alternating knee overlap and final-frame bow-arm transition."
+  ]
 }

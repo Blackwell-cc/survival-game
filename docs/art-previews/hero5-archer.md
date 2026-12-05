@@ -1,7 +1,7 @@
-# HERO5 Archer identity check
+# HERO5 Archer
 
-Built-in image_gen, exact owner-selected Archer. Four newly rendered breathing poses.
+Exact owner-selected identity. Built-in image_gen; full prompts and full-resolution raw poses retained.
 
-192 px cells; neutral height 150 px; feet 168; centre 96. Draw scale 0.5 × camera 1.6875 = 126.56 px body at FHD. Raw source and individual full-resolution poses are retained for repacking. Shared 64-colour palette, binary alpha.
+192px cells, about150px neutral body, ground[96,168]. Draw0.5 × camera1.6875 →126.56screenpx at FHD. Showcase192 native body176 feet185 integer×5. Shared64-colour palette and binary alpha.
 
-Identity review pending deputy. This is an art preview, not runtime/playtest evidence. Landmarks visually located on the delivered 192px strip. Exact bounds derive from alpha.
+Rows: idle / run / attack / cast / hurt / death / showcase. JSON records source/output hashes, actual alpha bounds and landmark review status. GIFs repeat one-shot states for inspection; JSON specifies actual loop/once/hold. Art preview only, not runtime or playtest evidence.
