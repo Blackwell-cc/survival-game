@@ -1,6 +1,6 @@
 # N43 — ชุดฉากป่าเห็ด
 
-กำลังผลิต 14/24 · built-in image_gen แยกภาพต่อชิ้นตาม prompt52 ภาคB หลัง N42 ส่งครบแล้ว · ไม่มีภาพจากเกมอื่นและไม่แตะ runtime/ทะเบียน
+กำลังผลิต 20/24 · built-in image_gen แยกภาพต่อชิ้นตาม prompt52 ภาคB หลัง N42 ส่งครบแล้ว · ไม่มีภาพจากเกมอื่นและไม่แตะ runtime/ทะเบียน
 
 ![ชิ้นส่วนที่กริดจริง×2](n43-stage-kit-sheet.png)
 
@@ -19,6 +19,12 @@
 | tile_decal_mf_spores.png | 32×32 / ×16 | 3 |
 | tile_decal_mf_twigs.png | 32×32 / ×16 | 9 |
 | tile_decal_mf_pebbles_moss.png | 32×32 / ×16 | 11 |
+| prop_mf_root_arch.png | 128×128 / ×8 | 21 |
+| prop_mf_shelf_stump.png | 64×64 / ×16 | 21 |
+| prop_mf_bush_dark.png | 64×64 / ×16 | 12 |
+| prop_mf_glow_reeds.png | 48×48 / ×20 | 11 |
+| prop_mf_rocks.png | 96×96 / ×10 | 25 |
+| prop_mf_ruin_pillar.png | 64×64 / ×16 | 23 |
 | tile_fx_mf_lightshaft.png | 64×128 / ×6 | 1 |
 
 ใช้ nearest-neighbour เข้ากริดจริง binary alpha0/255 ลดพาเลตอย่างจำกัดโดยคงรูปร่างต้นฉบับ ขอบ2pxของชิ้นพื้นใช้สีพื้นป่าจริง #293f33 #2c4436 #2f4a3a #35503e #3b5742 #435d48 เพื่อไม่เกิดเส้นขอบ/ฮาโล; ไม่มีเส้นขอบดำบนพื้น ทุกสีพื้นมี relative luminance≤0.33 ต่ำกว่า EXP #d77cff L=0.3608. มอสเรืองใช้จุดสีทึบหม่น ไม่ใช่แสงขาวหรืออนุภาคของดรอป. ขอบนอกเป็นพาเลตพื้นเดิมทุกพิกเซลที่ติดโปร่งใส.
@@ -43,3 +49,11 @@
 ลำแสงPNG64×128ขยาย×6สีเดียว #9db5a7 alpha0/255; ในเกมใช้ADD alpha0.30ไม่เกิน3ชิ้นต่อ960×540 อยู่ชั้นบนprop. เพดานL≤.33ใช้กับพื้นและdecal13ชิ้น ไม่ใช้กับFXที่เกมตั้งalpha. พื้นใหม่สว่างสุดคือก้านเห็ดdecal #83916d L.2619 ยังต่ำกว่าEXPdimlight.3608.
 
 ตรวจpipeline14/14 RGBAผลลัพธ์122,880พิกเซลตรงกริด source สี1–18 binaryalpha0/255 กริด/พาเลตขอบ/hashครบ G1ทั้ง6PNGคงhashเดิม45ed05b. ไม่มีoffspecที่ทราบ ไม่มีintegration/playtestclaim
+
+## ของตั้งฉาก6ชิ้น (รวม20/24)
+
+![ตรวจสเกลเทียบWarrior46pxที่แนวเท้าเดียวกัน](n43-prop-scale-check.png)
+
+วาดใหม่ด้วยbuilt-in image_genแยก6ชิ้น ทำพาเลต32สีร่วมของป่า โดยแต่ละไฟล์จริงใช้11–25สี alpha0/255และpixelgridคม มีเงาวงรีทึบสีเข้มใต้ฐานในภาพแล้ว ไม่วาดเงาซ้ำในเกม. จุดตั้งrootarch64,125 / stump-bush-pillar32,61 / reeds24,45 / rocks48,93 ทึบทุกจุด เทียบขนาดWarrior46pxที่footrowเดียวกันแล้ว ช่องกลางarchยังเห็นพื้นจริง. ค่าL≤.33ใช้เฉพาะพื้น/decalไม่ใช่แสงปลายกกหรือprop.
+
+ตรวจpipeline20/20 RGBAผลลัพธ์163,072พิกเซลตรงกริดต้นทาง hash/bounds/color≤32/alpha/feetผ่าน ไม่เปลี่ยนPNG14ชิ้นที่ส่งแล้ว ไม่มีoffspecที่ทราบ เหลือwall/sign/treelines2+mockup

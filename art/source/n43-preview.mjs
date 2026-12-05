@@ -15,3 +15,11 @@ const hero=crop(readPng('public/assets/hero_warrior_default_idle_2f.png'),0,0,64
 paste(out,hero,460,225);for(const[x,y]of[[290,200],[640,200],[550,390]])paste(out,mon,x,y);
 writePng('docs/art-previews/n43-ground-readability-check.png',out.width,out.height,out.rgba);
 console.log('N43 composed ground readability check 960x540 with actual forest tiles, Warrior64 frame and mushroom48 frames; native x1.');
+const props=m.assets.filter(a=>a.kind==='prop');
+if(props.length){
+ const panel=C(960,Math.ceil(props.length/3)*270);
+ for(let y=0;y<panel.height;y+=64)for(let x=0;x<panel.width;x+=64)paste(panel,floor[(Math.floor(x/64)+Math.floor(y/64)*3)%2],x,y);
+ for(let i=0;i<props.length;i++){const a=props[i],x=i%3*320+150,y=Math.floor(i/3)*270+200;paste(panel,native('art/incoming/'+a.file,...a.grid),x-a.feet[0],y-a.feet[1]);paste(panel,hero,i%3*320+236-32,y-54);}
+ writePng('docs/art-previews/n43-prop-scale-check.png',panel.width,panel.height,panel.rgba);
+ console.log('N43 composed '+props.length+' props at native x1 with repeated Warrior46px on the same foot row per cell.');
+}
