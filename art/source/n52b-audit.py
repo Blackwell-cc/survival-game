@@ -4,6 +4,13 @@ import pathlib, hashlib, json, sys
 root=pathlib.Path('.');mp=root/'docs/art-previews/n52-mage-vfx.json';m=json.loads(mp.read_text(encoding='utf-8'))
 scratch=root/(sys.argv[1] if len(sys.argv)>1 else 'art/.scratch/n52b/g1')
 total=0
+replacement_path=root/'art/source/n52b-replacements.json'
+replacement=json.loads(replacement_path.read_text(encoding='utf-8')) if replacement_path.exists() else None
+if replacement:
+    removed=replacement['frostCastLegacyRemoved']+replacement.get('fireLegacyRemoved',[])
+    for a in removed:assert not (root/'art/incoming'/a['file']).exists()
+    for a in replacement['unrelatedFxPreserved']:assert hashlib.sha256((root/'art/incoming'/a['file']).read_bytes()).hexdigest()==a['sha256']
+    m['replacement']=dict(record='art/source/n52b-replacements.json',oldFrostCastRemoved=len(replacement['frostCastLegacyRemoved']),oldFireRemoved=len(replacement.get('fireLegacyRemoved',[])),unrelatedFxPreserved=len(replacement['unrelatedFxPreserved']))
 for a in m['assets']:
     p=root/a['path'];im=Image.open(p).convert('RGBA');op=scratch/a['file']
     if not op.exists():op=sorted((root/'art/.scratch/n52b').glob('g*/'+a['file']))[-1]
@@ -39,6 +46,9 @@ lines=['# N52b — เอฟเฟกต์จอมเวทรอบ2','',f"�
 for a in m['assets']:lines.append(f"| `{a['file']}` | {a['cell']}×{a['frameCount']} | {a['colors']} | {a['kind']} | {a['peakFrame']} |")
 phase='GIFแสดงโคจรจริง3/6/8+10ชิ้น วงนอกหมุนสวน ใช้เฉพาะtextureที่สร้างจริงตามจำนวนส่ง ยังไม่ใช้ภาพวาดสคริปต์ปลอมแทนชิ้นที่ไม่มา'
 if len(m['assets'])==11:phase+='; orb/burst/trailมาแล้ว ยังเหลือhalo/summon/shatter/freeze/sparkleอีก5ให้ครบfrost/cast16'
-lines+=['','## ขอบเขตที่ส่ง','',phase,'', 'ประกอบภาพ1920×1080ด้วยworld1.6875 / HD0.84375เท่ากันทุกpanel แล้วexport0.5เป็น960×540แบบsmooth. Mageจากcanonical128เฟรมแรก, slimeจริง48. ADDแสงตามalpha ไม่ใส่darkoutlineแสง. Radiusworld60/75/Maxวงใน68วงนอก95. Atlasแสดงชิ้นnative1×บน#1a1526.','', 'ตรวจpipelineCOPYและfullRGBA/hashครบ, border2px, frameunique, alpha5steps, RGBไม่เกิน64. ตรวจภาพatlasและdecodedGIFหลายเฟรมแล้ว ส่งให้หัวหน้าตรวจstyleต่อ','', 'คิวเขียน30ไฟล์ แต่ตารางA2ระบุชื่อPNGจริง25 (frost/cast16 +fire9); ทำเฉพาะ25ที่ชัดเจน ไม่สร้างเพิ่ม5เอง. ไฟล์N52รอบ1จะลบเฉพาะ28ชื่อที่ถูกแทนเมื่อชุดfrost16/fire9ครบ ไม่แตะFXงานอื่น','', 'เรฟภายนอก6ภาพที่ระบุเปิดดูอ่านอย่างเดียวเพื่อจังหวะ/พลัง/คุณภาพ ไม่trace/copy/commit/ส่งเข้าimage_gen และไม่เปิดlategame-density. Provenance/sourcehash/prompt/layoutและnormalizationของแต่ละไฟล์อยู่JSON. ไม่อ้างintegrationหรือเจ้าของผ่านแล้ว','',f"หลักฐานชุดนี้: {total} nativeRGBApixels / GIF{g.n_frames}framesที่{durations[0]}msเท่ากัน / {gif.stat().st_size}bytes (<8MB)"]
+if len(m['assets'])>=16:phase+='; frost/castครบ16: ชาร์จ0–7 ปล่อย8–19 summon12–23 โคจร20–87 พุ่งชน48/54 แตก12เฟรม และMaxแช่แข็ง2ตัว ยังไม่อ้างfire9ครบจนส่งครบ25'
+lines+=['','## ขอบเขตที่ส่ง','',phase,'', 'ประกอบภาพ1920×1080ด้วยworld1.6875 / HD0.84375เท่ากันทุกpanel แล้วexport0.5เป็น960×540แบบsmooth. Mageจากcanonical128เฟรมแรก, slimeจริง48. ADDแสงตามalpha ไม่ใส่darkoutlineแสง. Radiusworld60/75/Maxวงใน68วงนอก95. Atlasแสดงชิ้นnative1×บน#1a1526.','', 'ตรวจpipelineCOPYและfullRGBA/hashครบ, border2px, frameunique, alpha5steps, RGBไม่เกิน64. ตรวจภาพatlasและdecodedGIFหลายเฟรมแล้ว ส่งให้หัวหน้าตรวจstyleต่อ','', 'คิวเดิมเขียน30ไฟล์ แต่ตารางA2ระบุชื่อPNGจริง25 (frost/cast16 +fire9); Claudeแก้หัวคิวเป็น25ในea082ccแล้ว จึงจบข้อคลาดเคลื่อนโดยไม่สร้างเพิ่ม5เอง','', 'เรฟภายนอก6ภาพที่ระบุเปิดดูอ่านอย่างเดียวเพื่อจังหวะ/พลัง/คุณภาพ ไม่trace/copy/commit/ส่งเข้าimage_gen และไม่เปิดlategame-density. Provenance/sourcehash/prompt/layoutและnormalizationของแต่ละไฟล์อยู่JSON. ไม่อ้างintegrationหรือเจ้าของผ่านแล้ว','',f"หลักฐานชุดนี้: {total} nativeRGBApixels / GIF{g.n_frames}framesที่{durations[0]}msเท่ากัน / {gif.stat().st_size}bytes (<8MB)"]
+if replacement:lines+=['',f"ลบN52รอบ1แล้ว: frost/cast{len(replacement['frostCastLegacyRemoved'])}ไฟล์ +fire{len(replacement.get('fireLegacyRemoved',[]))}ไฟล์; รายชื่อ/hashเดิมในart/source/n52b-replacements.json เก็บอดีตในGit ไม่แตะFXงานอื่น7ไฟล์ที่ตรวจhashซ้ำ"]
+if m['preview'].get('timeline'):lines+=['','![ถอดGIFจริง: พุ่งชน แตก และแช่แข็ง2ตัว](n52-mage-vfx-frost-hits-decoded.png)']
 (root/'docs/art-previews/n52-mage-vfx.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
 print(json.dumps(m['validation'],indent=2))

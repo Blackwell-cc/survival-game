@@ -35,6 +35,7 @@ for spec in plan['assets']:
         for y in range(cell):
             for x in range(cell):
                 r,g,b,a=pix[x,y]
+                a*=spec.get('alphaEnvelope',[1]*count)[k]
                 # Clean near-zero generation haze and snap alpha without making an opaque sticker.
                 a=min(ALPHA,key=lambda v:abs(v-a))
                 if spec['kind']=='solid' and spec['element']=='ice' and a>=192:
@@ -66,6 +67,7 @@ for spec in plan['assets']:
     if spec.get('editPrompt'):
         assets[-1]['provenance']['editPrompt']=spec['editPrompt']
         assets[-1]['provenance']['discardedOpaqueDraft']=dict(filename=spec['discardedOpaqueDraft'],sha256=digest(SOURCE/spec['discardedOpaqueDraft']),reason='White rectangular matte found in actual additive GIF; corrected by built-in image_gen before handoff')
-manifest=dict(task='N52b',date='2026-12-05',complete=len(assets)==25,expectedFiles=25,generatedFiles=len(assets),countDiscrepancy=plan['countDiscrepancy'],source='art/source/n52b-normalize.py',assets=assets,referencePolicy=plan['referencePolicy'],preview=dict(status=f'{len(assets)}/25 partial handoff; only available generated textures rendered'),validation=dict(pipeline='pending',visual='pending'))
+    if spec.get('alphaEnvelope'):assets[-1]['provenance']['alphaEnvelope']=spec['alphaEnvelope']
+manifest=dict(task='N52b',date='2026-12-05',complete=len(assets)==25,frostCastComplete=len(assets)>=16,expectedFiles=25,generatedFiles=len(assets),countDiscrepancy=plan['countDiscrepancy'],source='art/source/n52b-normalize.py',assets=assets,referencePolicy=plan['referencePolicy'],preview=dict(status=f'{len(assets)}/25 partial handoff; only available generated textures rendered'),validation=dict(pipeline='pending',visual='pending'))
 (ROOT/'docs/art-previews/n52-mage-vfx.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps([dict(file=a['file'],cell=a['cell'],frames=a['frameCount'],colors=a['colors'],alpha=a['alphaSteps']) for a in assets],indent=2))
