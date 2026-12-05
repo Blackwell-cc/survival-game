@@ -1,0 +1,39 @@
+"""Read-only snapshot of actual new HERO5 pose references, never legendary rig fallback."""
+from pathlib import Path
+from PIL import Image,ImageDraw,ImageFont
+import json,hashlib
+OWN=Path(__file__).resolve().parent;ROOT=OWN.parents[3]
+BASE=Path('D:/UPCLASS-SUPPORT')
+manifest=BASE/'docs/art-previews/hero5-runtime-v2.json'
+data=json.loads(manifest.read_text(encoding='utf-8'))
+assert data['metadataPass'] and not data['errors']
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+result={'sourceRootReadOnly':str(BASE),'sourceManifest':'docs/art-previews/hero5-runtime-v2.json',
+ 'sourceManifestSha256':sha(manifest),'publicationStatus':'local validated source snapshot; remote revision must be bound before final production',
+ 'baseDisplay':data['display'],'coverProposal':{'cell':[256,256],'groundOrigin':[128,169],'drawScale':.5},
+ 'rigRule':'POSE reference only. Remeasure all legendary grips/tips/head bounds; no shield rig inheritance and no static cover over animated base.',
+ 'classes':{}}
+font=ImageFont.load_default(size=18)
+for cls in ['warrior','mage']:
+    dst=OWN/'pose-references'/cls;dst.mkdir(parents=True,exist_ok=True)
+    result['classes'][cls]={}
+    for state,entry in data['classes'][cls]['states'].items():
+        src=BASE/entry['file'];assert sha(src)==entry['sha256'],(cls,state,'source drift')
+        im=Image.open(src).convert('RGBA');count=len(entry['frames']);assert im.size==(192*count,192)
+        cols=min(3,count);rows=(count+cols-1)//cols
+        ref=Image.new('RGBA',(384*cols,420*rows),(22,20,35,255));d=ImageDraw.Draw(ref)
+        for n in range(count):
+            cell=im.crop((192*n,0,192*(n+1),192)).resize((384,384),Image.Resampling.NEAREST)
+            x=(n%cols)*384;y=(n//cols)*420
+            ref.alpha_composite(cell,(x,y));d.text((x+14,y+389),f'{cls} {state} frame {n}',font=font,fill='#f5d99a')
+        target=dst/f'{state}-pose-reference.png';ref.convert('RGB').save(target)
+        result['classes'][cls][state]={'source':entry['file'],'sha256':entry['sha256'],'cell':192,
+          'timelineFrames':count,'drawnKeys':entry.get('drawnKeys',count),'timelineOrder':entry.get('timelineOrder'),
+          'fps':entry.get('fps'),'durations':[f['durationMs'] for f in entry['frames']],
+          'poseReference':target.relative_to(ROOT).as_posix(),'poseReferenceSha256':sha(target),
+          'notLegendRig':True}
+        if state=='idle':
+            first=im.crop((0,0,192,192));p=OWN/'identity'/f'{cls}-current-neutral.png';first.save(p)
+            result['classes'][cls]['proofNeutral']={'file':p.relative_to(ROOT).as_posix(),'sha256':sha(p),'sourceFrame':0,'sourceSha256':entry['sha256']}
+with (OWN/'base-motion-binding.json').open('w',encoding='utf-8',newline='\n') as f:json.dump(result,f,indent=2);f.write('\n')
+print(json.dumps({'manifestSha':result['sourceManifestSha256'],'poseStrips':12,'sourceStateFrames':52,'sourceReadOnly':True}))

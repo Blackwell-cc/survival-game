@@ -75,6 +75,9 @@ for key,cfg in CONFIG.items():
       'frameSha256':[hashlib.sha256(f.tobytes()).hexdigest() for f in frames],
       'status':'source FX pack, not registered/runtime integrated; positions provisional until cover rig'}
 write(OUT/'n54-legend-hero-fx.json',{'task':'N54 A5','layers':records,'missing':[k for k in CONFIG if k not in records],
+ 'staticCovers':{cls:{'file':(OWN/f'{cls}-static-cover.png').relative_to(ROOT).as_posix(),'sha256':sha(OWN/f'{cls}-static-cover.png')} for cls in ['warrior','mage']},
+ 'baseMotionBinding':{'file':(OWN/'base-motion-binding.json').relative_to(ROOT).as_posix(),'sha256':sha(OWN/'base-motion-binding.json')} if (OWN/'base-motion-binding.json').exists() else None,
+ 'fullPromptProvenance':{'file':(OWN/'generation.json').relative_to(ROOT).as_posix(),'sha256':sha(OWN/'generation.json')},
  'timing':{'frames':4,'frameMs':140,'loopMs':560},'runtimeCapture':False,
  'knownLimits':['4 drawn source phases; reviewed for packing before runtime handoff.','Actor static here; no claim of body animation.','Attachments are static-preview placements until each cover pose has measured rig.']})
 # Standalone layer sheet on neutral background, using source images only.

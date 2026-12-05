@@ -58,7 +58,9 @@ def place(canvas, actor, ground, scale):
     sampling=Image.Resampling.NEAREST if float(scale).is_integer() else Image.Resampling.BILINEAR
     pic=actor.resize((round(actor.width*scale),round(actor.height*scale)),sampling)
     canvas.alpha_composite(pic,(round(ground[0]-actor.width/2*scale),round(ground[1]-169*scale)))
-def normal(cls): return Image.open(OWN/'identity'/f'{cls}-neutral.png').convert('RGBA')
+def normal(cls):
+    current=OWN/'identity'/f'{cls}-current-neutral.png'
+    return Image.open(current if current.exists() else OWN/'identity'/f'{cls}-neutral.png').convert('RGBA')
 
 sheet=Image.new('RGBA',(1920,1080),(16,15,30,255)); d=ImageDraw.Draw(sheet)
 d.text((40,24),'N54 | OWNER-SELECTED LEGENDARY WARDROBES | BODY / WEAPON SEPARATION',font=font,fill='#f1d69b')
@@ -89,6 +91,7 @@ detail.convert('RGB').save(OUT/'n54-legend-hero-body-detail.png')
 phone=sheet.resize((720,405),Image.Resampling.LANCZOS).convert('RGB')
 phone.save(OUT/'n54-legend-hero-phone.png')
 write_json(OUT/'n54-legend-hero.json',{'task':'N54 A5','selection':'owner-selected two designs relayed by Head',
+    'normalProofBaseBinding':json.loads((OWN/'base-motion-binding.json').read_text(encoding='utf-8')) if (OWN/'base-motion-binding.json').exists() else None,
     'phase':'static separation proof; animation and effects in progress','runtimeCapture':False,
     'classes':records,'floorProofs':floor_records,'bodySizeProof':{'native':150,'drawScale':.5,'cameraScale':1.6875,'screen':126.5625},
     'knownLimits':['Static only; no final frame rig yet.','256-square staging avoids clipping greatsword; proposed cover origin128,169 needs runtime manifest support.','Effects/book are planned separate layers, not present in this first body-only proof.'],

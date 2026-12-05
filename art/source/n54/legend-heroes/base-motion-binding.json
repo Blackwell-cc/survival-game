@@ -1,0 +1,282 @@
+{
+  "sourceRootReadOnly": "D:\\UPCLASS-SUPPORT",
+  "sourceManifest": "docs/art-previews/hero5-runtime-v2.json",
+  "sourceManifestSha256": "fde572b71daffbd2709c8b15d9f12a8d7a398f98e9e098b3a46eb6fd39902fd8",
+  "publicationStatus": "local validated source snapshot; remote revision must be bound before final production",
+  "baseDisplay": {
+    "cell": 192,
+    "bodyHeight": 150,
+    "footPixelRow": 168,
+    "groundOrigin": [
+      96,
+      169
+    ],
+    "origin": [
+      0.5,
+      0.8802083333333334
+    ],
+    "drawScale": 0.5,
+    "cameraScale": 1.6875,
+    "screenBodyHeight": 126.5625
+  },
+  "coverProposal": {
+    "cell": [
+      256,
+      256
+    ],
+    "groundOrigin": [
+      128,
+      169
+    ],
+    "drawScale": 0.5
+  },
+  "rigRule": "POSE reference only. Remeasure all legendary grips/tips/head bounds; no shield rig inheritance and no static cover over animated base.",
+  "classes": {
+    "warrior": {
+      "idle": {
+        "source": "art/incoming/hero_warrior_default_idle_2f.png",
+        "sha256": "28e67d8ecd748a4c0d44b42326e4c9939da8c738aa961c200806f383413c9849",
+        "cell": 192,
+        "timelineFrames": 2,
+        "drawnKeys": 1,
+        "timelineOrder": null,
+        "fps": 1,
+        "durations": [
+          1000,
+          1000
+        ],
+        "poseReference": "art/source/n54/legend-heroes/pose-references/warrior/idle-pose-reference.png",
+        "poseReferenceSha256": "7542368dfa1d8ef2f245482030eee1764f3f74d617701f82e9a36083cb407a2b",
+        "notLegendRig": true
+      },
+      "proofNeutral": {
+        "file": "art/source/n54/legend-heroes/identity/warrior-current-neutral.png",
+        "sha256": "e5a2423a34b83358d9f8d71867791356adda572bbc675ad532224c79326c3988",
+        "sourceFrame": 0,
+        "sourceSha256": "28e67d8ecd748a4c0d44b42326e4c9939da8c738aa961c200806f383413c9849"
+      },
+      "run": {
+        "source": "art/incoming/hero_warrior_default_run_4f.png",
+        "sha256": "3627d9a25b84910d9eb4bf06f1aad6d7431e68cbc23c09d859b0feeae077208f",
+        "cell": 192,
+        "timelineFrames": 4,
+        "drawnKeys": 3,
+        "timelineOrder": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "fps": 6.25,
+        "durations": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "poseReference": "art/source/n54/legend-heroes/pose-references/warrior/run-pose-reference.png",
+        "poseReferenceSha256": "5340bb0e4dd740163b0c11638328c757dbef2d6733173b60cdf60bc94339c8d0",
+        "notLegendRig": true
+      },
+      "attack": {
+        "source": "art/incoming/hero_warrior_default_attack_6f.png",
+        "sha256": "5a928071dc36c087dd0f26ad5a6a5400025f475ed71b485017b2e0ab06482aae",
+        "cell": 192,
+        "timelineFrames": 6,
+        "drawnKeys": 6,
+        "timelineOrder": null,
+        "fps": 15,
+        "durations": [
+          67,
+          67,
+          67,
+          67,
+          67,
+          67
+        ],
+        "poseReference": "art/source/n54/legend-heroes/pose-references/warrior/attack-pose-reference.png",
+        "poseReferenceSha256": "54d131593de11c0017efbd0cbd38b9c84c4a944ba9162a5f777676100a0f2982",
+        "notLegendRig": true
+      },
+      "cast": {
+        "source": "art/incoming/hero_warrior_default_cast_6f.png",
+        "sha256": "ad738aba7f0f5a780904bb3907aa6f5b64e4d30d12dbd3acaadc08d5b0bdb6b1",
+        "cell": 192,
+        "timelineFrames": 6,
+        "drawnKeys": 6,
+        "timelineOrder": null,
+        "fps": 15,
+        "durations": [
+          67,
+          67,
+          67,
+          67,
+          67,
+          67
+        ],
+        "poseReference": "art/source/n54/legend-heroes/pose-references/warrior/cast-pose-reference.png",
+        "poseReferenceSha256": "becc3f88e15bd6396d8a1d006322f0ba2daaa8e9bcb713e25486cc24f71bf5b8",
+        "notLegendRig": true
+      },
+      "hurt": {
+        "source": "art/incoming/hero_warrior_default_hurt_2f.png",
+        "sha256": "c09aa5f15a3e6df1f0a051db82f4379791138c0d04d059c510f7dffeb6b7f72d",
+        "cell": 192,
+        "timelineFrames": 2,
+        "drawnKeys": 2,
+        "timelineOrder": null,
+        "fps": 10,
+        "durations": [
+          100,
+          100
+        ],
+        "poseReference": "art/source/n54/legend-heroes/pose-references/warrior/hurt-pose-reference.png",
+        "poseReferenceSha256": "a3637bbf59a4d385c345aa820f2562eef9bb818b4533faa1f1f8e42b6e8422cd",
+        "notLegendRig": true
+      },
+      "death": {
+        "source": "art/incoming/hero_warrior_default_death_6f.png",
+        "sha256": "c3263ed9c7fdaa3a9d4b8d448be45c2e8c14824dfea7af0ba8c73182270858aa",
+        "cell": 192,
+        "timelineFrames": 6,
+        "drawnKeys": 6,
+        "timelineOrder": null,
+        "fps": 10,
+        "durations": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "poseReference": "art/source/n54/legend-heroes/pose-references/warrior/death-pose-reference.png",
+        "poseReferenceSha256": "098a39692122bd34fb6d827fa8098c817485e15b37ec3793dee6b91403fc9a82",
+        "notLegendRig": true
+      }
+    },
+    "mage": {
+      "idle": {
+        "source": "art/incoming/hero_mage_default_idle_2f.png",
+        "sha256": "0ff7862cac754a5d27b5013e7f91cd4b7fc2d8dba9d9bebb58d94ca370efa7f3",
+        "cell": 192,
+        "timelineFrames": 2,
+        "drawnKeys": 1,
+        "timelineOrder": null,
+        "fps": 1,
+        "durations": [
+          1000,
+          1000
+        ],
+        "poseReference": "art/source/n54/legend-heroes/pose-references/mage/idle-pose-reference.png",
+        "poseReferenceSha256": "7b98f74aebb4fb6c3ed4f8b88a3b1c557d78ac54837b7cb8532508c29b063ea9",
+        "notLegendRig": true
+      },
+      "proofNeutral": {
+        "file": "art/source/n54/legend-heroes/identity/mage-current-neutral.png",
+        "sha256": "915894b55c53d592b310080903560d9d3f78b37c00d43f49870ce44965c03eae",
+        "sourceFrame": 0,
+        "sourceSha256": "0ff7862cac754a5d27b5013e7f91cd4b7fc2d8dba9d9bebb58d94ca370efa7f3"
+      },
+      "run": {
+        "source": "art/incoming/hero_mage_default_run_4f.png",
+        "sha256": "81445d51d1c00ead85cf88dcd5902cde86636b7d88b7c791dda5d6a05ff84521",
+        "cell": 192,
+        "timelineFrames": 4,
+        "drawnKeys": 3,
+        "timelineOrder": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "fps": 6.25,
+        "durations": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "poseReference": "art/source/n54/legend-heroes/pose-references/mage/run-pose-reference.png",
+        "poseReferenceSha256": "bd456602e5e1445056db170d4e5a34a50dd7f0fcc37dc015dadc0c017f72aabf",
+        "notLegendRig": true
+      },
+      "attack": {
+        "source": "art/incoming/hero_mage_default_attack_6f.png",
+        "sha256": "acf34ba10638c789f3e689ca4c5cd2de3a53d327bd934327c51b35404e8302ee",
+        "cell": 192,
+        "timelineFrames": 6,
+        "drawnKeys": 6,
+        "timelineOrder": null,
+        "fps": 15,
+        "durations": [
+          67,
+          67,
+          67,
+          67,
+          67,
+          67
+        ],
+        "poseReference": "art/source/n54/legend-heroes/pose-references/mage/attack-pose-reference.png",
+        "poseReferenceSha256": "735c766559764d2b2d8f8eb8f915d513ff1dd73cc76fde388e8b47ac0f5789f3",
+        "notLegendRig": true
+      },
+      "cast": {
+        "source": "art/incoming/hero_mage_default_cast_6f.png",
+        "sha256": "217ad8629a691b974035e583f0452a121f4a3c39193445e4bcb551a134973457",
+        "cell": 192,
+        "timelineFrames": 6,
+        "drawnKeys": 6,
+        "timelineOrder": null,
+        "fps": 15,
+        "durations": [
+          67,
+          67,
+          67,
+          67,
+          67,
+          67
+        ],
+        "poseReference": "art/source/n54/legend-heroes/pose-references/mage/cast-pose-reference.png",
+        "poseReferenceSha256": "4a01c513bc72963b3c8d44c5ff1cc8f4efd1c9d9c91639066a5869b79ac7fe3a",
+        "notLegendRig": true
+      },
+      "hurt": {
+        "source": "art/incoming/hero_mage_default_hurt_2f.png",
+        "sha256": "fc324ddb32865c11db831f3c146aa18130140de3a963201f0723344aeb0102c8",
+        "cell": 192,
+        "timelineFrames": 2,
+        "drawnKeys": 2,
+        "timelineOrder": null,
+        "fps": 10,
+        "durations": [
+          100,
+          100
+        ],
+        "poseReference": "art/source/n54/legend-heroes/pose-references/mage/hurt-pose-reference.png",
+        "poseReferenceSha256": "3e430d651e1f5e2a049e5889ebd4739b705b6f3bc84ecd877750211c2de7ce68",
+        "notLegendRig": true
+      },
+      "death": {
+        "source": "art/incoming/hero_mage_default_death_6f.png",
+        "sha256": "75086a39184f3f9ce21a7d5072ca3aee7ba5d7c7107128de972abf9f0823b5ed",
+        "cell": 192,
+        "timelineFrames": 6,
+        "drawnKeys": 6,
+        "timelineOrder": null,
+        "fps": 10,
+        "durations": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "poseReference": "art/source/n54/legend-heroes/pose-references/mage/death-pose-reference.png",
+        "poseReferenceSha256": "312e20c3a3197eb6d7911603dc32d098b20b75c8b77cf6a452d04553576f9009",
+        "notLegendRig": true
+      }
+    }
+  }
+}
