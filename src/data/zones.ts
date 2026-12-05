@@ -160,11 +160,11 @@ export interface StageTuning {
   raidEvery?: number;
 }
 export const ZONE_TUNING: Record<string, StageTuning> = {
-  'meadow-1': { scale: 1, might: 1.53, bossHpMul: 1.62 },
-  'meadow-2': { scale: 1, might: 0.55, bossHpMul: 1.62 },
-  'meadow-3': { scale: 1, might: 0.12, bossHpMul: 0.28, objectiveHp: 2.50 },
-  'meadow-4': { scale: 1, might: 0.47, bossHpMul: 0.61 },
-  'meadow-5': { scale: 1, might: 0.28, bossHpMul: 8.39 },
+  'meadow-1': { scale: 1, might: 1.43, bossHpMul: 1.77 },
+  'meadow-2': { scale: 1, might: 0.47, bossHpMul: 1.32 },
+  'meadow-3': { scale: 1, might: 0.07, bossHpMul: 0.28, objectiveHp: 3.00 },
+  'meadow-4': { scale: 1, might: 0.38, bossHpMul: 0.80 },
+  'meadow-5': { scale: 1, might: 0.215, bossHpMul: 2.39 },
   'meadow-6': { scale: 1, might: 0.37, bossHpMul: 0.49 },
   'meadow-7': { scale: 1, might: 0.13, bossHpMul: 0.16, raidEvery: 2.18 },
   'meadow-8': { scale: 1, might: 0.26, bossHpMul: 0.66, objectiveHp: 3.00 },
