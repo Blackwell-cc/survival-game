@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 520 ไฟล์ใน 47 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-05 (Asia/Bangkok) · 534 ไฟล์ใน 47 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -52,9 +52,9 @@
 | N40 รูปหน้า NPC วาดใหม่ให้ตรงตัว N17 (ครบ 8/8: ยาม คนขายยา ครูฝึก ช่างตีเหล็ก ช่างแต่งตัว พ่อค้า ผู้เฒ่า เจ้าของโรงเตี๊ยม) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n40-npc-portraits-redo.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N41 หน้าต่างคุยกับ NPC + ชุดปุ่มของเมือง (ครบ 15/15: กรอบ ป้ายชื่อ กรอบรูปหน้า ปุ่มหลัก/รอง 3 สภาพ ปุ่มปิด หัวข้อ 3 สภาพ โน้ตสรุป ลูกศรอ่านต่อ) | 15 | 2 | 15 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n41-dialog-ui.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N42 ชุดตกแต่งด่านทุ่งหญ้า (ครบ 30: แผ่นหญ้า/ดิน 7 ทางดิน 3 ลายโรย 4 ต้นไม้ 2 พุ่มไม้ 2 หญ้าสูง กก ขอนไม้ ก้อนหิน กองหิน รั้วพัง ฟาง ป้ายทาง ตอไม้ แนวป่า 2 เงาเมฆ) | 30 | 2 | 30 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n42-stage-meadow-mockup.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N43 ชุดตกแต่งด่านป่าเห็ด (ชุดแรก 6/24: แผ่นมอส 2 ใบไม้ รากไม้ มอสเรืองแสง แอ่งน้ำ) | 6 | 2 | 6 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n43-stage-kit-sheet.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N44 ครอบครัวสไลม์เขียวและพิษ: กระโดด โจมตี เจ็บ และละลาย (8 แผ่น 44 เฟรม) | 8 | 2 | 8 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n44-slime-family.png) · [GIF](art-previews/n44-slime-family.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N45 สไลม์หนืด สไลม์ระเบิด และเอฟเฟกต์เมือก | 6 | 1 | 6 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n45-slime-sticky-boom-fx.png) · [GIF](art-previews/n45-slime-sticky-boom-fx.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N43 ชุดตกแต่งด่านป่าเห็ด (20/24: แผ่นพื้น 6 ทางเดิน 3 ลายโรย 4 ลำแสง ซุ้มราก ตอไม้เห็ดชั้น พุ่มมืด กกเรืองแสง ก้อนหิน เสาซาก) | 20 | 2 | 20 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n43-stage-kit-sheet.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N44 ครอบครัวสไลม์เขียวและพิษ: กระโดด โจมตี เจ็บ และละลาย (8 แผ่น 44 เฟรม) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n44-slime-family.png) · [GIF](art-previews/n44-slime-family.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N45 สไลม์หนืด สไลม์ระเบิด และเอฟเฟกต์เมือก (ชุดแรก 6/12: หนืดครบ 4 ท่า ระเบิดกระโดด+พองตัว) | 6 | 1 | 6 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n45-slime-sticky-boom-fx.png) · [GIF](art-previews/n45-slime-sticky-boom-fx.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -66,7 +66,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 520 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 534 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -881,7 +881,7 @@
 | [prop_md_treeline_a.png](../art/incoming/prop_md_treeline_a.png) | 256×128 | `9fd954cd4e46` | พร้อมให้ Claude นำเข้า |
 | [prop_md_treeline_b.png](../art/incoming/prop_md_treeline_b.png) | 256×128 | `cb52a4ef5fc6` | พร้อมให้ Claude นำเข้า |
 
-### N43 — ชุดตกแต่งด่านป่าเห็ด (ชุดแรก 6/24: แผ่นมอส 2 ใบไม้ รากไม้ มอสเรืองแสง แอ่งน้ำ)
+### N43 — ชุดตกแต่งด่านป่าเห็ด (20/24: แผ่นพื้น 6 ทางเดิน 3 ลายโรย 4 ลำแสง ซุ้มราก ตอไม้เห็ดชั้น พุ่มมืด กกเรืองแสง ก้อนหิน เสาซาก)
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n43-stage-kit.md)
 
@@ -893,6 +893,20 @@
 | [tile_patch_mf_roots_a.png](../art/incoming/tile_patch_mf_roots_a.png) | 128×128 | `fcbe5cd9a7b7` | พร้อมให้ Claude นำเข้า |
 | [tile_patch_mf_glowmoss_a.png](../art/incoming/tile_patch_mf_glowmoss_a.png) | 128×128 | `d5e8cb616ad2` | พร้อมให้ Claude นำเข้า |
 | [tile_patch_mf_puddle_a.png](../art/incoming/tile_patch_mf_puddle_a.png) | 128×128 | `57b1266e61ec` | พร้อมให้ Claude นำเข้า |
+| [tile_road_mf_a.png](../art/incoming/tile_road_mf_a.png) | 64×64 | `a17a8465c7b1` | พร้อมให้ Claude นำเข้า |
+| [tile_road_mf_b.png](../art/incoming/tile_road_mf_b.png) | 64×64 | `50f48f8caf00` | พร้อมให้ Claude นำเข้า |
+| [tile_road_mf_c.png](../art/incoming/tile_road_mf_c.png) | 64×64 | `f48648fd1d41` | พร้อมให้ Claude นำเข้า |
+| [tile_decal_mf_shrooms_tiny.png](../art/incoming/tile_decal_mf_shrooms_tiny.png) | 32×32 | `4492cc591bd4` | พร้อมให้ Claude นำเข้า |
+| [tile_decal_mf_spores.png](../art/incoming/tile_decal_mf_spores.png) | 32×32 | `2ce0d82b9b4a` | พร้อมให้ Claude นำเข้า |
+| [tile_decal_mf_twigs.png](../art/incoming/tile_decal_mf_twigs.png) | 32×32 | `58d741ab329b` | พร้อมให้ Claude นำเข้า |
+| [tile_decal_mf_pebbles_moss.png](../art/incoming/tile_decal_mf_pebbles_moss.png) | 32×32 | `a1d30d564466` | พร้อมให้ Claude นำเข้า |
+| [prop_mf_root_arch.png](../art/incoming/prop_mf_root_arch.png) | 128×128 | `b36ca7f06d21` | พร้อมให้ Claude นำเข้า |
+| [prop_mf_shelf_stump.png](../art/incoming/prop_mf_shelf_stump.png) | 64×64 | `4583dfb445dd` | พร้อมให้ Claude นำเข้า |
+| [prop_mf_bush_dark.png](../art/incoming/prop_mf_bush_dark.png) | 64×64 | `e7da70a0d183` | พร้อมให้ Claude นำเข้า |
+| [prop_mf_glow_reeds.png](../art/incoming/prop_mf_glow_reeds.png) | 48×48 | `5d2ce3118e62` | พร้อมให้ Claude นำเข้า |
+| [prop_mf_rocks.png](../art/incoming/prop_mf_rocks.png) | 96×96 | `382b4d8a10e3` | พร้อมให้ Claude นำเข้า |
+| [prop_mf_ruin_pillar.png](../art/incoming/prop_mf_ruin_pillar.png) | 64×64 | `aa3aa17c78d2` | พร้อมให้ Claude นำเข้า |
+| [tile_fx_mf_lightshaft.png](../art/incoming/tile_fx_mf_lightshaft.png) | 64×128 | `633b81837e73` | พร้อมให้ Claude นำเข้า |
 
 ### N44 — ครอบครัวสไลม์เขียวและพิษ: กระโดด โจมตี เจ็บ และละลาย (8 แผ่น 44 เฟรม)
 
@@ -900,27 +914,27 @@
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [mon_slime_green_hop_8f.png](../art/incoming/mon_slime_green_hop_8f.png) | 384×48 | `ce97dc751496` | พร้อมให้ Claude นำเข้า |
-| [mon_slime_green_attack_6f.png](../art/incoming/mon_slime_green_attack_6f.png) | 288×48 | `1001fd181721` | พร้อมให้ Claude นำเข้า |
-| [mon_slime_green_hurt_2f.png](../art/incoming/mon_slime_green_hurt_2f.png) | 96×48 | `8810aa77845d` | พร้อมให้ Claude นำเข้า |
-| [mon_slime_green_death_6f.png](../art/incoming/mon_slime_green_death_6f.png) | 288×48 | `a22424b92c16` | พร้อมให้ Claude นำเข้า |
-| [mon_slime_poison_hop_8f.png](../art/incoming/mon_slime_poison_hop_8f.png) | 384×48 | `342ed6ab2467` | พร้อมให้ Claude นำเข้า |
-| [mon_slime_poison_attack_6f.png](../art/incoming/mon_slime_poison_attack_6f.png) | 288×48 | `d990e22c1728` | พร้อมให้ Claude นำเข้า |
-| [mon_slime_poison_hurt_2f.png](../art/incoming/mon_slime_poison_hurt_2f.png) | 96×48 | `8b5bd8e081ae` | พร้อมให้ Claude นำเข้า |
-| [mon_slime_poison_death_6f.png](../art/incoming/mon_slime_poison_death_6f.png) | 288×48 | `51e9b39f2688` | พร้อมให้ Claude นำเข้า |
+| [mon_slime_green_hop_8f.png](../art/incoming/mon_slime_green_hop_8f.png) | 384×48 | `ce97dc751496` | โค้ดโหลด/อ้างอิงแล้ว |
+| [mon_slime_green_attack_6f.png](../art/incoming/mon_slime_green_attack_6f.png) | 288×48 | `1001fd181721` | โค้ดโหลด/อ้างอิงแล้ว |
+| [mon_slime_green_hurt_2f.png](../art/incoming/mon_slime_green_hurt_2f.png) | 96×48 | `8810aa77845d` | โค้ดโหลด/อ้างอิงแล้ว |
+| [mon_slime_green_death_6f.png](../art/incoming/mon_slime_green_death_6f.png) | 288×48 | `a22424b92c16` | โค้ดโหลด/อ้างอิงแล้ว |
+| [mon_slime_poison_hop_8f.png](../art/incoming/mon_slime_poison_hop_8f.png) | 384×48 | `342ed6ab2467` | โค้ดโหลด/อ้างอิงแล้ว |
+| [mon_slime_poison_attack_6f.png](../art/incoming/mon_slime_poison_attack_6f.png) | 288×48 | `d990e22c1728` | โค้ดโหลด/อ้างอิงแล้ว |
+| [mon_slime_poison_hurt_2f.png](../art/incoming/mon_slime_poison_hurt_2f.png) | 96×48 | `8b5bd8e081ae` | โค้ดโหลด/อ้างอิงแล้ว |
+| [mon_slime_poison_death_6f.png](../art/incoming/mon_slime_poison_death_6f.png) | 288×48 | `51e9b39f2688` | โค้ดโหลด/อ้างอิงแล้ว |
 
-### N45 — สไลม์หนืด สไลม์ระเบิด และเอฟเฟกต์เมือก
+### N45 — สไลม์หนืด สไลม์ระเบิด และเอฟเฟกต์เมือก (ชุดแรก 6/12: หนืดครบ 4 ท่า ระเบิดกระโดด+พองตัว)
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n45-slime-sticky-boom-fx.md)
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [mon_slime_sticky_hop_8f.png](../art/incoming/mon_slime_sticky_hop_8f.png) | 384×48 | `89e08a7f992b` | พร้อมให้ Claude นำเข้า |
-| [mon_slime_sticky_attack_6f.png](../art/incoming/mon_slime_sticky_attack_6f.png) | 288×48 | `5f33e046bebe` | พร้อมให้ Claude นำเข้า |
-| [mon_slime_sticky_hurt_2f.png](../art/incoming/mon_slime_sticky_hurt_2f.png) | 96×48 | `972222c91049` | พร้อมให้ Claude นำเข้า |
-| [mon_slime_sticky_death_6f.png](../art/incoming/mon_slime_sticky_death_6f.png) | 288×48 | `07464b7c2d35` | พร้อมให้ Claude นำเข้า |
-| [mon_slime_boom_hop_8f.png](../art/incoming/mon_slime_boom_hop_8f.png) | 384×48 | `26c3ef2e9d12` | พร้อมให้ Claude นำเข้า |
-| [mon_slime_boom_attack_6f.png](../art/incoming/mon_slime_boom_attack_6f.png) | 288×48 | `566f5ea00163` | พร้อมให้ Claude นำเข้า |
+| [mon_slime_sticky_hop_8f.png](../art/incoming/mon_slime_sticky_hop_8f.png) | 384×48 | `89e08a7f992b` | โค้ดโหลด/อ้างอิงแล้ว |
+| [mon_slime_sticky_attack_6f.png](../art/incoming/mon_slime_sticky_attack_6f.png) | 288×48 | `5f33e046bebe` | โค้ดโหลด/อ้างอิงแล้ว |
+| [mon_slime_sticky_hurt_2f.png](../art/incoming/mon_slime_sticky_hurt_2f.png) | 96×48 | `972222c91049` | โค้ดโหลด/อ้างอิงแล้ว |
+| [mon_slime_sticky_death_6f.png](../art/incoming/mon_slime_sticky_death_6f.png) | 288×48 | `07464b7c2d35` | โค้ดโหลด/อ้างอิงแล้ว |
+| [mon_slime_boom_hop_8f.png](../art/incoming/mon_slime_boom_hop_8f.png) | 384×48 | `26c3ef2e9d12` | โค้ดโหลด/อ้างอิงแล้ว |
+| [mon_slime_boom_attack_6f.png](../art/incoming/mon_slime_boom_attack_6f.png) | 288×48 | `566f5ea00163` | โค้ดโหลด/อ้างอิงแล้ว |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 
