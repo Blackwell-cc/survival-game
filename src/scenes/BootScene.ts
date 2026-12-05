@@ -2,13 +2,13 @@ import Phaser from 'phaser';
 import { GROUND_TILE_KEYS, groundTileUrl } from '../render/groundTiles';
 import { makePendingSkillIcons } from '../render/pendingSkillIcons';
 import { ITEM_SLOT_KEYS } from '../data/rarityLook';
-import { heroGearArtFiles } from '../render/heroTextures';
+import { addSheetFrames, heroGearArtFiles } from '../render/heroTextures';
 import { RARITY_CHEST, gearIconFiles, hasArt } from '../render/optionalArt';
 import { UI_KIT_KEYS, kitUrl } from '../render/uikit';
 import { FOREST_PROPS, FOREST_SHEETS } from '../render/forestAssets';
 import { loadZoneArt } from '../render/zoneArt';
 import { loadSlimeArt } from '../render/slimeArt';
-import { MONSTER_SHEETS, PIXEL_ICONS, SHEETS, SHEET_FRAME, SKILL_ICON_IDS, SPRITES, skillIconKey, skillIconUrl, type SheetKey } from '../render/assets';
+import { MONSTER_SHEETS, PIXEL_ICONS, SHEETS, SKILL_ICON_IDS, SPRITES, skillIconKey, skillIconUrl, type SheetKey } from '../render/assets';
 
 const FONT_TIMEOUT_MS = 2500;
 
@@ -20,9 +20,9 @@ export class BootScene extends Phaser.Scene {
 
   preload(): void {
     for (const [key, url] of Object.entries(SPRITES)) this.load.image(key, url);
-    for (const [key, sheet] of Object.entries(SHEETS)) {
-      this.load.spritesheet(key, sheet.url, { frameWidth: SHEET_FRAME, frameHeight: SHEET_FRAME });
-    }
+    // Hero sheets come with 64 px or, sharper, 128 px frames (docs/01 "ภาพคมขึ้น 2 เท่า"): loaded whole and cut
+    // into frames by their height in create().
+    for (const [key, sheet] of Object.entries(SHEETS)) this.load.image(key, sheet.url);
     for (const [key, sheet] of Object.entries(MONSTER_SHEETS)) {
       this.load.spritesheet(key, sheet.url, { frameWidth: sheet.frame, frameHeight: sheet.frame });
     }
@@ -59,6 +59,8 @@ export class BootScene extends Phaser.Scene {
     makePendingSkillIcons(this, skillIconKey);
     for (const key of Object.keys(SHEETS) as SheetKey[]) {
       const sheet = SHEETS[key];
+      const texture = this.textures.get(key);
+      addSheetFrames(texture, texture.getSourceImage().height, sheet.frames);
       this.anims.create({
         key,
         frames: this.anims.generateFrameNumbers(key, { start: 0, end: sheet.frames - 1 }),

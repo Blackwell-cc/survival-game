@@ -166,7 +166,12 @@ export const PIXEL_ICONS: Record<string, string> = Object.fromEntries(
 );
 
 export const SHEET_FRAME = 64;
-/** The lowest foot pixel sits on this row of every frame (docs/01-art-bible.md). */
+/** The lowest foot pixel sits on this row of every frame (docs/01-art-bible.md); row 108 on the 128 px HD frames. */
 const SHEET_FEET_ROW = 54;
 /** Origin Y that puts the bottom of the feet on the sprite's position, on a whole pixel. */
 export const SHEET_ORIGIN_Y = (SHEET_FEET_ROW + 1) / SHEET_FRAME;
+
+/** The same for hero sheets with `cell` px frames (the HD sheets are drawn at half size, docs/01 "ภาพคมขึ้น 2 เท่า"). */
+export function sheetOriginY(cell: number): number {
+  return ((SHEET_FEET_ROW * cell) / SHEET_FRAME + 1) / cell;
+}

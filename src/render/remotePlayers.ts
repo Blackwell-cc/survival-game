@@ -2,8 +2,7 @@ import Phaser from 'phaser';
 import { isClassId } from '../data/classes';
 import type { HubPlayerView } from '../net/hubProtocol';
 import { HUB_SEND_RATE } from '../net/hubProtocol';
-import { SHEET_ORIGIN_Y } from './assets';
-import { registerHeroLook } from './heroTextures';
+import { fitHeroSprite, registerHeroLook } from './heroTextures';
 import { TEX } from './textures';
 import { textStyle } from './ui';
 
@@ -59,7 +58,7 @@ export class RemotePlayers {
     const classId = isClassId(player.classId) ? player.classId : 'warrior';
     const look = registerHeroLook(this.scene, classId, player.look);
     const shadow = this.scene.add.image(player.x, player.y - 1, TEX.shadow).setDepth(this.depth.shadow).setScale(34 / 24, 1.2);
-    const sprite = this.scene.add.sprite(player.x, player.y, look.idle, 0).setOrigin(0.5, SHEET_ORIGIN_Y).setDepth(player.y - 0.5).setFlipX(player.faceX < 0);
+    const sprite = fitHeroSprite(this.scene.add.sprite(player.x, player.y, look.idle, 0), look).setDepth(player.y - 0.5).setFlipX(player.faceX < 0);
     sprite.play(player.moving ? look.run : look.idle);
     const label = this.scene.add
       .text(player.x, player.y - 48, player.name, textStyle(11, '#ffffff', '600', { stroke: '#1d2a3a', strokeThickness: 3 }))
