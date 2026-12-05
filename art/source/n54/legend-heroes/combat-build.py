@@ -42,7 +42,8 @@ for cls,states in plan['classes'].items():
         result['classes'][cls]['states'][state]={'file':p.relative_to(ROOT).as_posix(),'sha256':sha(p),'cell':256,'frames':len(frames),
             'source':spec['source'],'sourceSha256':sha(src),'uniformScale':scale,'scaleBasis':spec['scaleBasis'],
             'fps':source_base['fps'],'durations':[f['durationMs'] for f in source_base['frames']],
-            'releaseFrames':source_base.get('releaseFrames',[]),'loop':False,'registration':registration,
+            'releaseFrames':source_base.get('releaseFrames',[]),'loop':source_base.get('loop',False),'holdLast':source_base.get('holdLast',False),'registration':registration,
+            'groundConvention':spec.get('groundConvention','measured supporting boot'),
             'frameSha256':[hashlib.sha256(f.tobytes()).hexdigest() for f in frames],
             'paletteSource':'selected class neutral64 shared with idle/run','outlineReplacementRGB':shade,'rigStatus':'pending actual selected-frame measurements'}
         groups.append((cls,state,frames))
@@ -52,5 +53,10 @@ for group,(cls,state,frames) in enumerate(groups):
         x=(n%3)*512;y=group*1100+(n//3)*550;contact.alpha_composite(f.resize((512,512),Image.Resampling.NEAREST),(x,y))
         d.text((x+15,y+519),f'{cls} {state} {n}',font=font,fill='#efd99e')
 contact.convert('RGB').save(OUT/'n54-legend-hero-combat-frames.png')
+for state in sorted(set(g[1] for g in groups)):
+    selected=[i for i,g in enumerate(groups) if g[1]==state]
+    page=Image.new('RGB',(1536,1100*len(selected)),(21,18,35))
+    for j,i in enumerate(selected):page.paste(contact.crop((0,i*1100,1536,(i+1)*1100)).convert('RGB'),(0,j*1100))
+    page.save(OUT/f'n54-legend-hero-combat-{state}-frames.png')
 with (OUT/'n54-legend-hero-combat.json').open('w',encoding='utf-8',newline='\n') as f:json.dump(result,f,indent=2);f.write('\n')
 print(json.dumps({'packed':[(c,s) for c,s,_ in groups],'actualSafeBoundsPassed':True,'rig':'pending actual measurement'}))

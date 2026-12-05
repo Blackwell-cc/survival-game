@@ -1,6 +1,9 @@
 {
   "cell": 256,
-  "groundOrigin": [128, 192],
+  "groundOrigin": [
+    128,
+    192
+  ],
   "classes": {
     "warrior": {
       "attack": {
@@ -8,12 +11,328 @@
         "uniformScale": 0.423728813559322,
         "scaleBasis": "Standing return pose diadem575 to sole928; apply same scale to every pose, never fit weapon bbox or crouched frame independently.",
         "frames": [
-          {"crop": [62,86,355,465], "groundX": 236, "bootRoi": [125,418,350,465]},
-          {"crop": [552,6,883,465], "groundX": 750, "bootRoi": [620,418,860,465]},
-          {"crop": [1044,118,1494,464], "groundX": 1222, "bootRoi": [1070,416,1340,464]},
-          {"crop": [42,583,510,938], "groundX": 239, "bootRoi": [65,890,365,938]},
-          {"crop": [565,575,903,935], "groundX": 749, "bootRoi": [620,890,885,935]},
-          {"crop": [994,569,1403,935], "groundX": 1260, "bootRoi": [1170,890,1390,935]}
+          {
+            "crop": [
+              62,
+              86,
+              355,
+              465
+            ],
+            "groundX": 236,
+            "bootRoi": [
+              125,
+              418,
+              350,
+              465
+            ]
+          },
+          {
+            "crop": [
+              552,
+              6,
+              883,
+              465
+            ],
+            "groundX": 750,
+            "bootRoi": [
+              620,
+              418,
+              860,
+              465
+            ]
+          },
+          {
+            "crop": [
+              1044,
+              118,
+              1494,
+              464
+            ],
+            "groundX": 1222,
+            "bootRoi": [
+              1070,
+              416,
+              1340,
+              464
+            ]
+          },
+          {
+            "crop": [
+              42,
+              583,
+              510,
+              938
+            ],
+            "groundX": 239,
+            "bootRoi": [
+              65,
+              890,
+              365,
+              938
+            ]
+          },
+          {
+            "crop": [
+              565,
+              575,
+              903,
+              935
+            ],
+            "groundX": 749,
+            "bootRoi": [
+              620,
+              890,
+              885,
+              935
+            ]
+          },
+          {
+            "crop": [
+              994,
+              569,
+              1403,
+              935
+            ],
+            "groundX": 1260,
+            "bootRoi": [
+              1170,
+              890,
+              1390,
+              935
+            ]
+          }
+        ]
+      },
+      "cast": {
+        "source": "raw/warrior-cast.png",
+        "uniformScale": 0.37593984962406013,
+        "scaleBasis": "Standing return diadem573 to sole971; one scale across sheet, no bbox fitting per pose.",
+        "frames": [
+          {
+            "crop": [
+              83,
+              56,
+              412,
+              467
+            ],
+            "groundX": 250,
+            "bootRoi": [
+              140,
+              418,
+              375,
+              467
+            ]
+          },
+          {
+            "crop": [
+              588,
+              2,
+              910,
+              466
+            ],
+            "groundX": 760,
+            "bootRoi": [
+              650,
+              418,
+              880,
+              466
+            ]
+          },
+          {
+            "crop": [
+              1048,
+              75,
+              1531,
+              457
+            ],
+            "groundX": 1215,
+            "bootRoi": [
+              1060,
+              408,
+              1368,
+              457
+            ]
+          },
+          {
+            "crop": [
+              49,
+              533,
+              484,
+              982
+            ],
+            "groundX": 250,
+            "bootRoi": [
+              113,
+              925,
+              400,
+              982
+            ]
+          },
+          {
+            "crop": [
+              552,
+              574,
+              907,
+              980
+            ],
+            "groundX": 755,
+            "bootRoi": [
+              623,
+              925,
+              879,
+              980
+            ]
+          },
+          {
+            "crop": [
+              1039,
+              567,
+              1444,
+              978
+            ],
+            "groundX": 1275,
+            "bootRoi": [
+              1210,
+              925,
+              1412,
+              978
+            ]
+          }
+        ]
+      },
+      "hurt": {
+        "source": "raw/warrior-hurt.png",
+        "uniformScale": 0.24311183144246354,
+        "scaleBasis": "Recovery diadem128 to sole744, same scale for recoil and recovery.",
+        "frames": [
+          {
+            "crop": [
+              78,
+              123,
+              801,
+              751
+            ],
+            "groundX": 575,
+            "bootRoi": [
+              420,
+              670,
+              735,
+              751
+            ]
+          },
+          {
+            "crop": [
+              918,
+              122,
+              1637,
+              751
+            ],
+            "groundX": 1408,
+            "bootRoi": [
+              1200,
+              670,
+              1610,
+              751
+            ]
+          }
+        ]
+      },
+      "death": {
+        "source": "raw/warrior-death.png",
+        "uniformScale": 0.391644908616188,
+        "scaleBasis": "Standing stagger diadem67 to sole449; identical scale for kneel/fall/lying, never enlarge low poses.",
+        "groundConvention": "standing boot then lower visible support contact/body-weapon plane for collapse",
+        "frames": [
+          {
+            "crop": [
+              33,
+              61,
+              456,
+              465
+            ],
+            "groundX": 285,
+            "bootRoi": [
+              220,
+              410,
+              420,
+              456
+            ]
+          },
+          {
+            "crop": [
+              537,
+              110,
+              934,
+              468
+            ],
+            "groundX": 788,
+            "bootRoi": [
+              670,
+              418,
+              889,
+              468
+            ]
+          },
+          {
+            "crop": [
+              1060,
+              156,
+              1455,
+              461
+            ],
+            "groundX": 1290,
+            "bootRoi": [
+              1140,
+              410,
+              1440,
+              461
+            ]
+          },
+          {
+            "crop": [
+              40,
+              663,
+              471,
+              933
+            ],
+            "groundX": 244,
+            "bootRoi": [
+              125,
+              885,
+              450,
+              933
+            ]
+          },
+          {
+            "crop": [
+              534,
+              708,
+              982,
+              936
+            ],
+            "groundX": 753,
+            "bootRoi": [
+              600,
+              890,
+              950,
+              936
+            ]
+          },
+          {
+            "crop": [
+              1046,
+              708,
+              1494,
+              936
+            ],
+            "groundX": 1265,
+            "bootRoi": [
+              1112,
+              890,
+              1462,
+              936
+            ]
+          }
         ]
       }
     },
@@ -23,12 +342,328 @@
         "uniformScale": 0.3605769230769231,
         "scaleBasis": "Standing return pose hat523 to sole938; apply same scale to every pose, never fit weapon bbox or crouched frame independently.",
         "frames": [
-          {"crop": [83,20,411,437], "groundX": 215, "bootRoi": [140,394,315,437]},
-          {"crop": [514,18,965,441], "groundX": 710, "bootRoi": [565,394,830,441]},
-          {"crop": [993,34,1513,438], "groundX": 1205, "bootRoi": [1030,394,1340,438]},
-          {"crop": [9,545,542,945], "groundX": 220, "bootRoi": [35,895,385,945]},
-          {"crop": [586,519,966,944], "groundX": 755, "bootRoi": [640,895,890,944]},
-          {"crop": [1102,517,1446,945], "groundX": 1260, "bootRoi": [1170,895,1360,945]}
+          {
+            "crop": [
+              83,
+              20,
+              411,
+              437
+            ],
+            "groundX": 215,
+            "bootRoi": [
+              140,
+              394,
+              315,
+              437
+            ]
+          },
+          {
+            "crop": [
+              514,
+              18,
+              965,
+              441
+            ],
+            "groundX": 710,
+            "bootRoi": [
+              565,
+              394,
+              830,
+              441
+            ]
+          },
+          {
+            "crop": [
+              993,
+              34,
+              1513,
+              438
+            ],
+            "groundX": 1205,
+            "bootRoi": [
+              1030,
+              394,
+              1340,
+              438
+            ]
+          },
+          {
+            "crop": [
+              9,
+              545,
+              542,
+              945
+            ],
+            "groundX": 220,
+            "bootRoi": [
+              35,
+              895,
+              385,
+              945
+            ]
+          },
+          {
+            "crop": [
+              586,
+              519,
+              966,
+              944
+            ],
+            "groundX": 755,
+            "bootRoi": [
+              640,
+              895,
+              890,
+              944
+            ]
+          },
+          {
+            "crop": [
+              1102,
+              517,
+              1446,
+              945
+            ],
+            "groundX": 1260,
+            "bootRoi": [
+              1170,
+              895,
+              1360,
+              945
+            ]
+          }
+        ]
+      },
+      "cast": {
+        "source": "raw/mage-cast.png",
+        "uniformScale": 0.35714285714285715,
+        "scaleBasis": "Standing return hat543 to sole962; one scale across sheet, no bbox fitting per pose.",
+        "frames": [
+          {
+            "crop": [
+              87,
+              22,
+              439,
+              457
+            ],
+            "groundX": 230,
+            "bootRoi": [
+              140,
+              415,
+              325,
+              457
+            ]
+          },
+          {
+            "crop": [
+              599,
+              22,
+              951,
+              457
+            ],
+            "groundX": 742,
+            "bootRoi": [
+              650,
+              415,
+              840,
+              457
+            ]
+          },
+          {
+            "crop": [
+              1102,
+              9,
+              1492,
+              456
+            ],
+            "groundX": 1248,
+            "bootRoi": [
+              1160,
+              415,
+              1350,
+              456
+            ]
+          },
+          {
+            "crop": [
+              70,
+              520,
+              440,
+              969
+            ],
+            "groundX": 230,
+            "bootRoi": [
+              110,
+              925,
+              388,
+              969
+            ]
+          },
+          {
+            "crop": [
+              599,
+              538,
+              952,
+              969
+            ],
+            "groundX": 742,
+            "bootRoi": [
+              650,
+              925,
+              840,
+              969
+            ]
+          },
+          {
+            "crop": [
+              1111,
+              537,
+              1464,
+              969
+            ],
+            "groundX": 1260,
+            "bootRoi": [
+              1170,
+              925,
+              1365,
+              969
+            ]
+          }
+        ]
+      },
+      "hurt": {
+        "source": "raw/mage-hurt.png",
+        "uniformScale": 0.2066115702479339,
+        "scaleBasis": "Recovery hat90 to sole815, same scale for recoil and recovery.",
+        "frames": [
+          {
+            "crop": [
+              115,
+              60,
+              786,
+              821
+            ],
+            "groundX": 447,
+            "bootRoi": [
+              270,
+              750,
+              650,
+              821
+            ]
+          },
+          {
+            "crop": [
+              1013,
+              60,
+              1676,
+              822
+            ],
+            "groundX": 1325,
+            "bootRoi": [
+              1080,
+              750,
+              1510,
+              822
+            ]
+          }
+        ]
+      },
+      "death": {
+        "source": "raw/mage-death.png",
+        "uniformScale": 0.375,
+        "scaleBasis": "Standing stagger hat61 to sole460; identical scale for kneel/fall/lying, never enlarge low poses.",
+        "groundConvention": "standing boot then lower visible support contact/body-weapon plane for collapse",
+        "frames": [
+          {
+            "crop": [
+              71,
+              21,
+              460,
+              467
+            ],
+            "groundX": 245,
+            "bootRoi": [
+              160,
+              415,
+              360,
+              467
+            ]
+          },
+          {
+            "crop": [
+              562,
+              95,
+              982,
+              468
+            ],
+            "groundX": 758,
+            "bootRoi": [
+              620,
+              420,
+              880,
+              468
+            ]
+          },
+          {
+            "crop": [
+              1057,
+              106,
+              1491,
+              469
+            ],
+            "groundX": 1285,
+            "bootRoi": [
+              1160,
+              420,
+              1440,
+              469
+            ]
+          },
+          {
+            "crop": [
+              38,
+              662,
+              468,
+              944
+            ],
+            "groundX": 250,
+            "bootRoi": [
+              100,
+              890,
+              445,
+              944
+            ]
+          },
+          {
+            "crop": [
+              516,
+              715,
+              985,
+              950
+            ],
+            "groundX": 752,
+            "bootRoi": [
+              590,
+              900,
+              978,
+              950
+            ]
+          },
+          {
+            "crop": [
+              1031,
+              715,
+              1502,
+              950
+            ],
+            "groundX": 1264,
+            "bootRoi": [
+              1102,
+              900,
+              1490,
+              950
+            ]
+          }
         ]
       }
     }

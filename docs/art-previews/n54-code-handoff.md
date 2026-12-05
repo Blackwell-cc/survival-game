@@ -2,7 +2,7 @@
 
 The owner selected the two exact Warrior/Mage identities in `art/source/n54/owner-selected-legendary.png`, including weapons and animated FX, for maximum-level legendary gear. Do not ask for A5 a/b choice again. Creature/guardian/lair Part B remains separate and unselected.
 
-Current delivery:14/20 checked canonical sheets (8FX plus idle/run/attack for both classes), selected in groupN54-LEGEND. All6body sheets pass converterCOPY and exact source/converted RGBA checks. Cast/hurt/death source is delivered for final review, not yet canonical. Do not activate an incomplete outfit. Read n54-legend-runtime.json for available/missing filenames, exact sourceSHA, per-look origin and measured pose rigs. Publication is not an integration/deployment claim.
+Current delivery:20/20 checked canonical sheets (12body/52timeline frames plus8FX/32authored phases), selected in groupN54-LEGEND. Head inspected every pose, actual GIF and measured anchors; independent W2 review passes movement and all40combat poses. All20 converterCOPY checks and exact source/converted RGBA checks pass across batches. Read n54-legend-runtime.json for exact filenames, per-look origin, timings, releaseframes and every measured pose rig. All art is ready for code integration; Code acknowledgement, actual runtime verification and deployment evidence are still pending.
 
 ## Required renderer contract
 
@@ -51,3 +51,18 @@ Head owns `n54-code-handoff.md`; X1 owns the legend-heroes source and n54-legend
 | `fx_legend_embers_4f.png` | embers |
 
 Registry: `N54-LEGEND`. Runtime handoff: `docs/art-previews/n54-legend-runtime.json`. Pipeline evidence: `n54-legend-batch1-head-qa.json`. These8files retain exact reviewed source bytes,64RGB/fivealpha/2pxmargins/32authoredphases. Batch2 adds6body sheets: hero_{warrior,mage}_legendary_idle_2f.png, run_4f.png and attack_6f.png. Head evidence:n54-legend-batch2-head-qa.json. Native cell256; runtime attack67ms/frame, releases2/3; inspectionGIF140ms is slower review only.
+
+
+## Complete body delivery and measured FX proof
+
+Both classes now provide idle2, run4, attack6, cast6, hurt2, death6 under canonical `hero_{warrior,mage}_legendary_{state}_{N}f.png`. The runtime manifest contains actual52 rigs and84 image phases across body/FX; body52 includes held idle and repeated passing keys. Do not interpret it as52 distinct new walk poses.
+
+- Idle: identical held frames at1000ms; run: A/pass/B/pass at160ms.
+- Attack/cast:67ms per frame, release2 and3; hurt:100ms×2; death:100ms×6, nonlooping and holdLast=true. Review GIFs at140ms are deliberately slower and must not set runtime timing.
+- Mage cast emitter is the measured free palm. gemLightCenter remains the separate staff-corona anchor. Mage death4/5 offhand/fist/freePalm are null with occlusion reasons; do not create points on the robe.
+- Head combat composition `n54-legend-combat-gameproof.gif` tests52poses×4FXphases=208 combinations for containment and rig transforms, and displays both facings on dark/grass at126.56FHD body pixels. GIF sampling20ms approximates67ms body boundaries only in this art proof; canonical runtime timing is unchanged.
+- Weapon-flame placement follows actual blade midpoint plus rotated neutral calibration; staff corona rotates about measured sourceOrigin[64,84], not assumed centre[64,64], and follows gemLightCenter. Use the compositor and manifest as explicit attachment examples, not game renderer code.
+
+The requested max-level form should use the existing game level cap and selected look/weapon/FX set. Preserve combat stats and existing gear rules; no new damage values or class unlocks are inferred from this art delivery. Replace the complete base body draw while legendary form is active, avoiding old shield/128masks or doubled body beneath the cover.
+
+Final evidence: `n54-legend-batch3-head-qa.json`, `n54-legend-final-head-qa.json`, `n54-legend-independent-qa.json`. Code must return implementation commit, deployed URL, and actual playtest evidence before integrated/deployed status can be set. Source/composition PASS is not that evidence.

@@ -24,7 +24,7 @@ for a in plan['assets']:
  else:
   sm=covers['classes'][a['class']]['states'][a['state']];assert h==sm['sha256'] and sm['frames']==a['frames'];frames=copy.deepcopy(sm['rig']);record['frames']=copy.deepcopy(frames)
   for i,frame in enumerate(frames):frame['index']=i;frame['durationMs']=(sm.get('durations') or [None]*len(frames))[i] or sm.get('frameMs') or a['frameMs'] or base['classes'][a['class']]['states'][a['state']]['frames'][i]['durationMs']
-  classes[a['class']]['states'][a['state']]={'file':record['path'],'sha256':h,'cell':256,'frameCount':a['frames'],'frames':frames,'sourceFrameSHA256':sm['frameSha256'],'loop':sm.get('loop',a['state'] in ['idle','run']),'releaseFrames':sm.get('releaseFrames',[])}
+  classes[a['class']]['states'][a['state']]={'file':record['path'],'sha256':h,'cell':256,'frameCount':a['frames'],'frames':frames,'sourceFrameSHA256':sm['frameSha256'],'loop':sm.get('loop',a['state'] in ['idle','run']),'holdLast':sm.get('holdLast',False),'releaseFrames':sm.get('releaseFrames',[])}
  assets.append(record)
 assert len({a['file'] for a in assets})==len(assets)
 missing=[a['file'] for a in plan['assets'] if not any(b['file']==a['file'] for b in assets)]
@@ -35,5 +35,5 @@ if group is None:
  group={'id':'N54-LEGEND','phase':2,'pr':16,'mode':'native-sheet','preview':'docs/art-previews/n54-legend-hero-effects.png','animation':'docs/art-previews/n54-legend-hero-effects.gif','notes':'docs/art-previews/n54-code-handoff.md','manifest':'docs/art-previews/n54-legend-runtime.json','prompt':'art/source/n54/legend-delivery-plan.json'};cfg['groups'].append(group)
 group['title']=f'ชุดตำนาน Warrior/Mage ที่เจ้าของเลือก — ส่งแล้ว{len(assets)}/20ไฟล์'
 group['files']=[a['file'] for a in assets]
-group['defaultUsage']={'status':'ready-to-integrate','description':f'Owner-selected max-level legendary set: checked canonical{len(assets)}/20; full set incomplete, do not activate yet.','notes':'Actual plan/runtime manifest declares missing body states and Codeadapter/attachment pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment.'}
+group['defaultUsage']={'status':'ready-to-integrate','description':f'Owner-selected max-level legendary set: checked canonical{len(assets)}/20; '+('all art delivered, Code adapter and actual game verification pending.' if not missing else 'full set incomplete, do not activate yet.'),'notes':'Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment.'}
 write(R/'art/asset-selection.json',cfg);print(json.dumps({'canonical':len(assets),'expected':20,'bodySheets':sum(len(c['states']) for c in classes.values()),'FXSheets':len(effects),'missing':len(missing),'activationReady':False}))
