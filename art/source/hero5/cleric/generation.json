@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "class": "cleric",
+  "date": "2026-12-05",
+  "execution": "built-in image_gen only; no API/CLI/stock/font",
+  "referenceRoles": [
+    {
+      "path": "art/source/hero5/references/owner-five-heroes.png",
+      "sha256": "9086556e59b12dd274605f604c6fb194823f1fe78a839cc6bbacfeb0652c5d14",
+      "role": "authoritative owner-selected identities"
+    },
+    {
+      "path": "art/source/hero5/references/owner-gameplay-scale.png",
+      "sha256": "3fab16002e90c4d776e6233ff5eb9dc155edd0bb154f1ed7734c4b5ba50a6f57",
+      "role": "scale/readability only"
+    }
+  ],
+  "rawSources": [
+    {
+      "source": "art/source/hero5/cleric/attack.raw.png",
+      "sha256": "3d01d25d4844444aad8a3f9453c91fe47b324ba0b7ec720877abd10344fd6871",
+      "kind": "builtin-image_gen",
+      "fullPrompt": "art/source/hero5/cleric/attack.prompt.txt",
+      "promptSha256": "ad968bbbb4adaf3cfc47dce39009848677b33bbcca22b72123ac30b517372086"
+    },
+    {
+      "source": "art/source/hero5/cleric/cast-raised-corrected.raw.png",
+      "sha256": "91d5420bbf92476f4ce3f508aaa5a1dbb1922f7ec0d68582b51a3642f8af09f1",
+      "kind": "builtin-image_gen",
+      "fullPrompt": "art/source/hero5/cleric/cast-raised-edit.prompt.txt",
+      "promptSha256": "87c38fb6acbae37aeb2295267cf3421173fda3665a5357635d36470c0babca90"
+    },
+    {
+      "source": "art/source/hero5/cleric/cast.raw.png",
+      "sha256": "2f7f3b8521cf884e10c5eab08a7630d8192878df23475fb2ad4d7eb4540b719d",
+      "kind": "builtin-image_gen",
+      "fullPrompt": "art/source/hero5/cleric/cast.prompt.txt",
+      "promptSha256": "6b5b2380024c8b0006fbbd5a120a2056bb3fa9bacecd1cacb941dd59fb246979"
+    },
+    {
+      "source": "art/source/hero5/cleric/death.raw.png",
+      "sha256": "d41c1d18c01c63e722c1af697482967a886ede05f881af8414621bfa1edc791a",
+      "kind": "builtin-image_gen",
+      "fullPrompt": "art/source/hero5/cleric/death.prompt.txt",
+      "promptSha256": "9ce23c33b53fe18224637a98dd2585cf46150a761fa3d38a75c7de535b341e28"
+    },
+    {
+      "source": "art/source/hero5/cleric/hurt.raw.png",
+      "sha256": "2b92f3834e19ef02e1bb5d10f5394676e78325846a0f6d9d2b9e15eec4f8954e",
+      "kind": "builtin-image_gen",
+      "fullPrompt": "art/source/hero5/cleric/hurt.prompt.txt",
+      "promptSha256": "802f76324922572ffa02a6ad2589518de9a6e219504160e27c7e9ce2b3028a75"
+    },
+    {
+      "source": "art/source/hero5/cleric/idle.original-imagegen.raw.png",
+      "sha256": "534af7ca1244a319170871e788bcbe06ad7f92a0abfce47fcd5d516427520736",
+      "kind": "builtin-image_gen",
+      "fullPrompt": "art/source/hero5/cleric/idle.prompt.txt",
+      "promptSha256": "9d9c4f0f96f91728f45fed827016253d12ab66b70d11006083b5377b3b67032e"
+    },
+    {
+      "source": "art/source/hero5/cleric/idle.raw.png",
+      "sha256": "4f6a2005d2c447bf4a15e9164d3af0fd03ea8e14d16b05a59886ead79842f42c",
+      "kind": "alpha-normalized derivative of idle.sun-edit.raw.png; source artwork is image_gen",
+      "fullPrompt": "art/source/hero5/cleric/idle.prompt.txt",
+      "promptSha256": "9d9c4f0f96f91728f45fed827016253d12ab66b70d11006083b5377b3b67032e"
+    },
+    {
+      "source": "art/source/hero5/cleric/idle.sun-edit.raw.png",
+      "sha256": "760271acca893fc269c8d59494bcdbae0839e432e4ec88f8a7c5968635e12681",
+      "kind": "builtin-image_gen",
+      "fullPrompt": "art/source/hero5/cleric/idle-sun-edit.prompt.txt",
+      "promptSha256": "9714060268f95cd84bef0e83551f2a3652a8777a03d0cb28362bc1718c8fd9db"
+    },
+    {
+      "source": "art/source/hero5/cleric/run.raw.png",
+      "sha256": "db3cbec6583fd303d7de094f29363f4528b0655f68a8d42dc22cbfb8cff3b0e2",
+      "kind": "builtin-image_gen",
+      "fullPrompt": "art/source/hero5/cleric/run.prompt.txt",
+      "promptSha256": "2a2b7fd4d3b684ac2c6dcb0c08a9acea8717e2eaa248e5c3b40231b25bfc33f0"
+    },
+    {
+      "source": "art/source/hero5/cleric/showcase.raw.png",
+      "sha256": "7fd46e83e6ca893c3e5704405149e1d400ca353bac5cce2d6c7dfd000a4e8e7a",
+      "kind": "builtin-image_gen",
+      "fullPrompt": "art/source/hero5/cleric/showcase.prompt.txt",
+      "promptSha256": "d72619dea26c2acb03225280363a1ae64d97abbe57d87ec936faa2298e6257b5"
+    }
+  ],
+  "rawRetention": "Full image_gen RGBA source plus individual full-resolution source-tile crops retained. Repackable.",
+  "allowedNormalization": [
+    "alpha threshold",
+    "crop",
+    "resize",
+    "shared palette quantization",
+    "pack"
+  ],
+  "canonicalSelection": "Exactly seven existing named assets replaced for requested identity, no alternate active versions. Registry handled by deputy/code lead.",
+  "editChain": [
+    {
+      "from": "idle.original-imagegen.raw.png",
+      "to": "idle.sun-edit.raw.png",
+      "changes": "cross-shaped ornaments replaced with project gold eight-ray sun; sapphire/cyan gem facets",
+      "prompt": "idle-sun-edit.prompt.txt"
+    },
+    {
+      "from": "idle.sun-edit.raw.png",
+      "to": "idle.raw.png",
+      "changes": "binary alpha normalization cutoff230 only; no pose repaint"
+    },
+    {
+      "from": "cast.raw.png tile2",
+      "to": "cast-raised-corrected.raw.png",
+      "changes": "staff diagonal fit, body not shrunk",
+      "prompt": "cast-raised-edit.prompt.txt"
+    }
+  ]
+}
