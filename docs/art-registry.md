@@ -1128,8 +1128,8 @@
 | [fx_meteor_max_8f.png](../art/incoming/fx_meteor_max_8f.png) | 1536×192 | `c6a3dd7a6e94` | พร้อมให้ Claude นำเข้า |
 | [fx_meteor_max_impact_16f.png](../art/incoming/fx_meteor_max_impact_16f.png) | 4096×256 | `76709cd9b54f` | พร้อมให้ Claude นำเข้า |
 | [fx_shield_bubble_8f.png](../art/incoming/fx_shield_bubble_8f.png) | 1536×192 | `abcafa1d5b24` | พร้อมให้ Claude นำเข้า |
-| [fx_shield_break_12f.png](../art/incoming/fx_shield_break_12f.png) | 2304×192 | `044dd6675d28` | รอแก้ตามที่ตรวจ |
-| [fx_shield_max_8f.png](../art/incoming/fx_shield_max_8f.png) | 1536×192 | `00343a6d958e` | รอแก้ตามที่ตรวจ |
+| [fx_shield_break_12f.png](../art/incoming/fx_shield_break_12f.png) | 2304×192 | `1a10d9fa9036` | รอแก้ตามที่ตรวจ |
+| [fx_shield_max_8f.png](../art/incoming/fx_shield_max_8f.png) | 1536×192 | `90ed6aeabe4c` | รอแก้ตามที่ตรวจ |
 | [fx_blink_out_12f.png](../art/incoming/fx_blink_out_12f.png) | 1536×128 | `12e4e4d4b13c` | พร้อมให้ Claude นำเข้า |
 | [fx_blink_in_12f.png](../art/incoming/fx_blink_in_12f.png) | 1536×128 | `68f5b8ce2d1b` | พร้อมให้ Claude นำเข้า |
 | [fx_blink_ghost_max_12f.png](../art/incoming/fx_blink_ghost_max_12f.png) | 1536×128 | `3e454e523a6c` | พร้อมให้ Claude นำเข้า |
