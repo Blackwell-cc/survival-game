@@ -10,8 +10,10 @@ import { wornGearLook } from '../sim/gearLook';
 import { h, iconEl } from './dom';
 import { coinLabel, emptySlot, itemCell, itemTitle } from './gearUi';
 import { ICON } from './icons';
+import { artIcon, kitArt } from './kit';
+import { powerScore, totalStats } from '../sim/power';
 import { accountChip, clock, fitScale, fitStage, iconButton, type MenuApi } from './menu';
-import { HeroPreview, heroBust, PREVIEW_SIZE } from './preview';
+import { HeroPreview, heroBust, PREVIEW_FEET_Y, PREVIEW_SIZE } from './preview';
 
 /** Character select: the account's characters, the chosen one up close, settings, and the way into a run. */
 export function lobbyScreen(menu: MenuApi): HTMLElement {
@@ -36,7 +38,7 @@ export function lobbyScreen(menu: MenuApi): HTMLElement {
   for (let i = 0; i < MAX_CHARACTERS; i++) {
     const character = characters[i];
     if (!character) {
-      slots.push(h('button', { class: 'm-card empty', onclick: startCreate }, iconEl(ICON.plus, 22), t('menu.lobby.newSlot')));
+      slots.push(h('button', { class: 'm-card empty', onclick: startCreate }, artIcon('ui_plus', ICON.plus, 24), t('menu.lobby.newSlot')));
       continue;
     }
     const on = character.id === chosen?.id;
@@ -68,12 +70,15 @@ export function lobbyScreen(menu: MenuApi): HTMLElement {
   let center: HTMLElement;
   let right: HTMLElement | null = null;
   if (chosen) {
-    const preview = new HeroPreview(previewScale());
+    // Codex's stone dais (N39) when delivered; until then the preview draws its own small pedestal.
+    const pedestalArt = kitArt('ui_select_pedestal');
+    const preview = new HeroPreview(previewScale(), !pedestalArt);
     preview.show(chosen.classId, chosen.look, wornGearLook(chosen.bag));
+    const pedestal = pedestalArt ? h('img', { class: 'm-pedestal pixel', src: pedestalArt, alt: '', draggable: 'false' }) : null;
     const level = charLevelFromExp(chosen.exp);
     const report = chosen.lastRun && !chosen.lastRun.seen ? lastRunReport(chosen) : null;
     if (report) markLastRunSeen(account, chosen.id);
-    const stage = h('div', { class: 'm-stage' }, preview.canvas);
+    const stage = h('div', { class: `m-stage${pedestal ? ' has-pedestal' : ''}` }, pedestal, preview.canvas);
     center = h(
       'section',
       { class: 'm-center' },
@@ -87,7 +92,12 @@ export function lobbyScreen(menu: MenuApi): HTMLElement {
         h('button', { class: 'm-btn small', onclick: () => preview.toggleFlip() }, iconEl(ICON.flip, 18), t('menu.preview.turn')),
       ),
     );
-    fitStage(menu, center, stage, { ...PREVIEW_SIZE, min: 2, max: 6 }, previewScale, (s) => preview.setScale(s));
+    const scaleStage = (s: number) => {
+      preview.setScale(s);
+      // The dais is 96×32 art pixels; its top face centre (row PEDESTAL_TOP) sits under the hero's feet.
+      if (pedestal) pedestal.style.cssText = `width:${96 * s}px;margin-top:${(PREVIEW_FEET_Y - PEDESTAL_TOP) * s}px`;
+    };
+    fitStage(menu, center, stage, { ...PREVIEW_SIZE, min: 2, max: 6 }, previewScale, scaleStage);
     right = characterPanel(menu, chosen, level);
   } else {
     center = h(
@@ -167,6 +177,9 @@ function lastRunReport(character: Character): HTMLElement | null {
   return h('div', { class: 'm-report', role: 'status' }, parts);
 }
 
+/** Row of the N39 pedestal art (96×32) where the hero's feet stand: the middle of its top face. */
+const PEDESTAL_TOP = 10;
+
 const STAT_MAX = { hp: 200, atk: 20, def: 40, speed: 150, crit: 0.2, cdr: 0.3 };
 
 function characterPanel(menu: MenuApi, character: Character, level: { level: number; into: number; need: number }): HTMLElement {
@@ -187,14 +200,24 @@ function characterPanel(menu: MenuApi, character: Character, level: { level: num
     ['CDR', totals.cdr, totals.cdr / STAT_MAX.cdr, `${Math.round(totals.cdr * 100)}%`],
   ];
   const skills = [{ id: def.basic, unlock: 1, basic: true }, ...def.skills.map((s) => ({ ...s, basic: false }))];
+  const power = powerScore(totalStats(character.classId, lv, gear));
+  const crest = kitArt(`ui_class_${character.classId}`);
   return h(
     'aside',
     { class: 'm-panel m-right' },
     h(
       'div',
       { class: 'm-info-head' },
-      h('div', { class: 'm-emblem', style: roster ? `background:${roster.color}` : '' }, iconEl(ICON[roster?.strengths[0] ?? 'sun'], 34)),
-      h('div', {}, h('div', { class: 'm-info-name' }, t(classNameKey(character.classId))), h('div', { class: 'm-info-sub' }, t('menu.lv', { n: lv }))),
+      crest
+        ? h('div', { class: 'm-emblem art' }, h('img', { class: 'pixel', src: crest, alt: '' }))
+        : h('div', { class: 'm-emblem', style: roster ? `background:${roster.color}` : '' }, iconEl(ICON[roster?.strengths[0] ?? 'sun'], 34)),
+      h(
+        'div',
+        {},
+        h('div', { class: 'm-info-name' }, t(classNameKey(character.classId))),
+        h('div', { class: 'm-info-sub' }, t('menu.lv', { n: lv })),
+        h('div', { class: 'm-power', title: t('hud.powerNote') }, artIcon('icon_hud_power', ICON.sword, 18), t('hud.power'), h('b', {}, power.toLocaleString())),
+      ),
     ),
     h('div', { class: 'm-section' }, h('span', {}, t('menu.char.exp'))),
     h('div', { class: 'm-bar xp' }, h('i', { style: `width:${level.need ? Math.round((level.into / level.need) * 100) : 100}%` })),

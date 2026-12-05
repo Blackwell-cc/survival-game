@@ -10,7 +10,7 @@
 |---|---:|---:|---|---|---|
 | X3 ไอคอนความสามารถติดตัวและของในรอบ | 11 | 1 | 11 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/x3-passive-item-icons.png) | [#8](https://github.com/Blackwell-cc/survival-game/pull/8) |
 | X6 แผ่นเฟรมสไลม์และราชาสไลม์ | 4 | 1 | 4 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/x6-slime-monster-frames.png) · [GIF](art-previews/x6-slime-animation.gif) | [#12](https://github.com/Blackwell-cc/survival-game/pull/12) |
-| X7 โลโก้และตราประจำคลาส | 7 | 1 | 7 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/x7-logo-emblems.png) | [#11](https://github.com/Blackwell-cc/survival-game/pull/11) |
+| X7 โลโก้และตราประจำคลาส | 7 | 1 | 6 โค้ดโหลด/อ้างอิงแล้ว / 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/x7-logo-emblems.png) | [#11](https://github.com/Blackwell-cc/survival-game/pull/11) |
 | X8 ไอคอนของสวมใส่ วัตถุดิบ และเหรียญ | 18 | 2 | 18 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/x8-gear-material-icons.png) | [#10](https://github.com/Blackwell-cc/survival-game/pull/10) |
 | X9 ชุดชิ้นส่วน UI kit | 16 | 1 | 15 โค้ดโหลด/อ้างอิงแล้ว / 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/x9-ui-kit.png) | [#9](https://github.com/Blackwell-cc/survival-game/pull/9) |
 | N5 พื้นแมปต่อกันได้และลวดลายโรย | 14 | 1 | 13 โค้ดโหลด/อ้างอิงแล้ว / 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n5-ground-tiles.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
@@ -90,13 +90,13 @@
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [ui_logo.png](../art/incoming/ui_logo.png) | 240×96 | `a24d950907dc` | พร้อมให้ Claude นำเข้า |
+| [ui_logo.png](../art/incoming/ui_logo.png) | 240×96 | `a24d950907dc` | โค้ดโหลด/อ้างอิงแล้ว |
 | [ui_emblem_sun.png](../art/incoming/ui_emblem_sun.png) | 32×32 | `57e6c9459b44` | พร้อมให้ Claude นำเข้า |
-| [ui_class_warrior.png](../art/incoming/ui_class_warrior.png) | 32×32 | `46622024a96a` | พร้อมให้ Claude นำเข้า |
-| [ui_class_mage.png](../art/incoming/ui_class_mage.png) | 32×32 | `4ad630397718` | พร้อมให้ Claude นำเข้า |
-| [ui_class_archer.png](../art/incoming/ui_class_archer.png) | 32×32 | `5775686123c4` | พร้อมให้ Claude นำเข้า |
-| [ui_class_assassin.png](../art/incoming/ui_class_assassin.png) | 32×32 | `59c161ae76c7` | พร้อมให้ Claude นำเข้า |
-| [ui_class_cleric.png](../art/incoming/ui_class_cleric.png) | 32×32 | `6722f20f9c60` | พร้อมให้ Claude นำเข้า |
+| [ui_class_warrior.png](../art/incoming/ui_class_warrior.png) | 32×32 | `46622024a96a` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_class_mage.png](../art/incoming/ui_class_mage.png) | 32×32 | `4ad630397718` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_class_archer.png](../art/incoming/ui_class_archer.png) | 32×32 | `5775686123c4` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_class_assassin.png](../art/incoming/ui_class_assassin.png) | 32×32 | `59c161ae76c7` | โค้ดโหลด/อ้างอิงแล้ว |
+| [ui_class_cleric.png](../art/incoming/ui_class_cleric.png) | 32×32 | `6722f20f9c60` | โค้ดโหลด/อ้างอิงแล้ว |
 
 ### X8 — ไอคอนของสวมใส่ วัตถุดิบ และเหรียญ
 

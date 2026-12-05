@@ -17,7 +17,7 @@ import {
   type NpcLook,
 } from '../data/hub';
 import type { ZoneId, ZoneStage, ZoneStageId } from '../data/zones';
-import { t } from '../i18n';
+import { onLangChange, t } from '../i18n';
 import { HubOnline } from '../net/hubOnline';
 import { PROP_ORIGIN_Y, SHEET_ORIGIN_Y } from '../render/assets';
 import { registerHeroLook, useSceneSheets } from '../render/heroTextures';
@@ -209,7 +209,7 @@ export class HubScene extends Phaser.Scene {
   private faders: Fader[] = [];
   private npcs: Npc[] = [];
   private walkers: { sprite: Phaser.GameObjects.Sprite; shadow: Phaser.GameObjects.Image }[] = [];
-  private labels: { text: Phaser.GameObjects.Text; range: number }[] = [];
+  private labels: { text: Phaser.GameObjects.Text; range: number; key?: string }[] = [];
   private bubble!: Phaser.GameObjects.Image;
   private arrow: Phaser.GameObjects.Image | null = null;
   private guideIndex = 0;
@@ -309,14 +309,17 @@ export class HubScene extends Phaser.Scene {
         leave: () => this.leave(),
         enterStage: (stage) => this.enterStage(stage),
         closed: () => this.panelClosed(),
-        soundOn: () => !sfx.isMuted(),
-        toggleSound: () => sfx.setMuted(!sfx.isMuted()),
         click: () => sfx.play('select'),
         gearChanged: () => this.dressHero(),
       },
       { account: this.account, characterId: character.id },
     );
-    this.ui.setHeader(character.name, t(`class.${character.classId}.name`), charLevel(character));
+    this.ui.addLog(t('hud.log.welcome', { name: character.name }), 'system');
+    this.ui.addLog(t(`hub.tip.${Math.floor(Math.random() * 4)}`), 'tip');
+    // The town's place names follow a language change made in Settings (the HTML HUD rebuilds itself).
+    const stopLang = onLangChange(() => {
+      for (const label of this.labels) if (label.key) label.text.setText(t(label.key));
+    });
     const { x, y, faceX } = this.world;
     this.online = new HubOnline(this, { name: character.name, classId: character.classId, look: character.look, x, y, faceX }, { shadow: DEPTH.shadow, label: DEPTH.labels });
 
@@ -325,6 +328,7 @@ export class HubScene extends Phaser.Scene {
     this.scale.on(Phaser.Scale.Events.RESIZE, this.applySize, this);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.scale.off(Phaser.Scale.Events.RESIZE, this.applySize, this);
+      stopLang();
       this.ui.destroy();
       this.online?.destroy();
       this.online = null;
@@ -416,7 +420,7 @@ export class HubScene extends Phaser.Scene {
         .setOrigin(0.5, 1)
         .setDepth(DEPTH.labels)
         .setAlpha(0);
-      this.labels.push({ text: label, range: 220 });
+      this.labels.push({ text: label, range: 220, key: `hub.npc.${spot.id}.role` });
       this.npcs.push({ spot, sprite, label });
     }
   }
@@ -454,7 +458,7 @@ export class HubScene extends Phaser.Scene {
         .setOrigin(0.5, 1)
         .setDepth(DEPTH.labels)
         .setAlpha(0);
-      this.labels.push({ text: label, range: LABEL_RANGE });
+      this.labels.push({ text: label, range: LABEL_RANGE, key: place.key });
     }
   }
 
@@ -545,7 +549,7 @@ export class HubScene extends Phaser.Scene {
       keyboard.on('keydown-I', () => this.ui.toggleBag());
       keyboard.on('keydown-M', () => {
         sfx.setMuted(!sfx.isMuted());
-        this.ui.refreshSound();
+        this.ui.addLog(t(sfx.isMuted() ? 'hud.log.muted' : 'hud.log.unmuted'), 'system');
       });
     }
     this.input.addPointer(1);
@@ -728,6 +732,8 @@ export class HubScene extends Phaser.Scene {
     if (arrival === 'gate' && last && !last.seen) {
       const sub = last.levelAfter > last.levelBefore ? t('menu.lobby.levelUp', { from: last.levelBefore, to: last.levelAfter }) : undefined;
       this.ui.banner(t('menu.lobby.gotExp', { n: last.exp }), sub);
+      this.ui.addLog(t('menu.lobby.gotExp', { n: last.exp }), 'level');
+      if (sub) this.ui.addLog(sub, 'level');
       markLastRunSeen(this.account, this.character.id);
       // What the run dropped (docs/06-items-economy.md): shown once, over the village.
       const loot = last.loot;

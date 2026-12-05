@@ -147,6 +147,10 @@ export class RunScene extends Phaser.Scene {
   private speed = 1;
   /** Level-up cards roll like a wheel (player setting). */
   private spinCards = true;
+  /** Settings → Graphics: camera shake, floating damage numbers, and monster/prop shadows (off on low quality). */
+  private shakeOn = true;
+  private numbersOn = true;
+  private shadowsOn = true;
   private shownPhase: Phase = 'playing';
   private clock = 0;
   /** The attack pose plays until this clock time; `attackStart` restarts it from frame 0. */
@@ -223,6 +227,9 @@ export class RunScene extends Phaser.Scene {
     this.world = new World({ stage, seed, spawnRadius: 600, ...this.runData, ...activeLoadout() });
     this.world.autoCast = settings.autoCast;
     this.spinCards = settings.spinCards;
+    this.shakeOn = settings.shake;
+    this.numbersOn = settings.damageNumbers;
+    this.shadowsOn = settings.quality !== 'low';
     // Testing shortcuts, e.g. ?t=520&lv=20 to practise the boss.
     const skip = urlNumber('t', 1, 3600);
     if (skip !== null) this.world.skipTo(skip);
@@ -726,7 +733,7 @@ export class RunScene extends Phaser.Scene {
           sfx.play('pop');
           break;
         case 'shake':
-          this.cameras.main.shake(event.duration, event.strength);
+          this.shake(event.duration, event.strength);
           break;
         case 'cast': {
           const sound = SKILL_SOUND[event.skill];
@@ -750,7 +757,7 @@ export class RunScene extends Phaser.Scene {
             name: t(monsterNameKey(bossId)),
             portrait: MONSTER_LOOK[bossId].portrait ?? { key: MONSTER_LOOK[bossId].key, frame: 0 },
           });
-          this.cameras.main.shake(600, 0.006);
+          this.shake(600, 0.006);
           sfx.play('boss');
           playMusic('boss');
           break;
@@ -767,7 +774,7 @@ export class RunScene extends Phaser.Scene {
           } else if (event.phase === 'start') {
             this.redZoneFx?.start();
             this.hud.showBanner(t('banner.redZone'), COLOR.danger, true);
-            this.cameras.main.shake(300, 0.004);
+            this.shake(300, 0.004);
             sfx.play('alarm');
           } else {
             this.redZoneFx?.end();
@@ -977,7 +984,7 @@ export class RunScene extends Phaser.Scene {
       else if (brain?.angry) sprite.setTint(0xff9a9a).setTintMode(Phaser.TintModes.MULTIPLY);
       else sprite.clearTint().setTintMode(Phaser.TintModes.MULTIPLY);
       const shadowScale = ((e.radius * 2.2) / 24) * (1 - Math.min(0.5, e.z / 300) - (hover > 0 ? 0.15 : 0));
-      shadow.setVisible(true).setPosition(x, y + e.radius * 0.6).setScale(shadowScale, shadowScale * 1.1);
+      shadow.setVisible(this.shadowsOn).setPosition(x, y + e.radius * 0.6).setScale(shadowScale, shadowScale * 1.1);
     }
     for (let i = enemies.length; i < this.enemySprites.length; i++) {
       this.enemySprites[i].setVisible(false);
@@ -1159,7 +1166,7 @@ export class RunScene extends Phaser.Scene {
       const breathe = prop.type === 'chest' ? 1 + 0.05 * Math.sin(this.clock * 5 + prop.id) : 1;
       sprite.setVisible(true).setPosition(prop.x, feet).setDepth(prop.y).setScale(breathe, 2 - breathe);
       const width = prop.type === 'chest' ? 38 : 28;
-      shadow.setVisible(true).setPosition(prop.x, feet - 1).setScale(width / 24, 1);
+      shadow.setVisible(this.shadowsOn).setPosition(prop.x, feet - 1).setScale(width / 24, 1);
     }
     for (let i = props.length; i < this.propSprites.length; i++) {
       this.propSprites[i].setVisible(false);
@@ -1252,6 +1259,7 @@ export class RunScene extends Phaser.Scene {
    * orange, damage to the hero red.
    */
   private spawnNumber(x: number, y: number, amount: number, isPlayer: boolean, crit = false): void {
+    if (!this.numbersOn) return;
     let entry = this.numbers[this.numberCursor];
     if (!entry) {
       const text = this.inWorld(
@@ -1275,6 +1283,11 @@ export class RunScene extends Phaser.Scene {
       .setDepth(DEPTH.numbers + (crit ? 1 : 0))
       .setVisible(true)
       .setAlpha(1);
+  }
+
+  /** Camera shake, unless the player turned it off in Settings. */
+  private shake(duration: number, strength: number): void {
+    if (this.shakeOn) this.cameras.main.shake(duration, strength);
   }
 
   /** A short floating word over the hero (what an item did), using the damage number pool. */

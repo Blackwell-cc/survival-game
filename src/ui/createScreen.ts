@@ -7,6 +7,7 @@ import { skillIconUrl } from '../render/assets';
 import { swatchColor } from '../render/heroStyle';
 import { h, iconEl } from './dom';
 import { ICON } from './icons';
+import { kitArt } from './kit';
 import { fitScale, fitStage, iconButton, type MenuApi } from './menu';
 import { HeroPreview, PREVIEW_SIZE } from './preview';
 
@@ -62,6 +63,9 @@ function title(): HTMLElement {
 }
 
 function emblem(entry: RosterEntry, size = 34): HTMLElement {
+  // Codex's class crest (X7) when delivered; the coloured shield with a strength icon otherwise.
+  const art = kitArt(`ui_class_${entry.id}`);
+  if (art) return h('div', { class: 'm-emblem art' }, h('img', { class: 'pixel', src: art, alt: '' }));
   return h('div', { class: 'm-emblem', style: `background:${entry.color}` }, iconEl(ICON[entry.strengths[0]], size));
 }
 

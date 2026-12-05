@@ -253,26 +253,22 @@
       },
       "usageOverrides": {
         "ui_logo.png": {
-          "status": "ready-to-integrate",
-          "description": "No filename or key reference found anywhere in src or index.html. Runtime PNG presence is not integration. The current selected redo is not runtime-integrated: this runtime PNG is absent, so no native-grid/hash comparison is applicable.",
-          "evidence": "src/ui/menu.ts:111, src/ui/menu.css:119, src/ui/loginScreen.ts:74",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "not-found",
-          "notes": "No filename or key reference found anywhere in src or index.html. Runtime PNG presence is not integration. The current selected redo is not runtime-integrated: this runtime PNG is absent, so no native-grid/hash comparison is applicable."
+          "status": "integrated-code-referenced",
+          "description": "โลโก้พิกเซลแทนโลโก้ตัวหนังสือในหน้าล็อกอิน (ใหญ่) และหัวหน้าเลือก/สร้างตัวละคร (เล็ก) · ตรวจในเบราว์เซอร์แล้ว",
+          "evidence": "src/ui/menu.ts logo() uses kitArt('ui_logo') · src/ui/menu.css .m-logo-art · src/ui/kit.ts X9_PIECES",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+          "referenceKind": "direct"
         },
         "ui_class_cleric.png": {
-          "status": "ready-to-integrate",
-          "description": "No selected class-emblem PNG reference in src or index.html; this class is also unavailable (classId null). Do not count the future asset as integrated. The current selected redo is not runtime-integrated: this runtime PNG is absent, so no native-grid/hash comparison is applicable.",
-          "evidence": "src/ui/createScreen.ts:64, src/ui/createScreen.ts:65, src/ui/lobbyScreen.ts:195, src/data/classInfo.ts:31",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "not-found",
-          "notes": "No selected class-emblem PNG reference in src or index.html; this class is also unavailable (classId null). Do not count the future asset as integrated. The current selected redo is not runtime-integrated: this runtime PNG is absent, so no native-grid/hash comparison is applicable."
+          "status": "integrated-code-referenced",
+          "description": "ตราอาชีพแทนโล่สี CSS ในแผงข้อมูลอาชีพและแผนผังสายอาชีพหน้าสร้างตัวละคร และแผงข้อมูลหน้าเลือกตัวละคร · อาชีพนี้ยังเล่นไม่ได้ แต่กดดูข้อมูลในหน้าสร้างตัวละครแล้วเห็นตรานี้ · ตรวจในเบราว์เซอร์แล้ว",
+          "evidence": "src/ui/createScreen.ts emblem() and src/ui/lobbyScreen.ts characterPanel() use kitArt(`ui_class_${id}`) · src/ui/menu.css .m-emblem.art",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+          "referenceKind": "dynamic"
         },
         "ui_emblem_sun.png": {
           "status": "ready-to-integrate",
-          "description": "No filename or key reference in src or index.html; no favicon link uses this PNG. Source drawing of a similar sun does not integrate the asset.",
+          "description": "No filename or key reference in src or index.html; no favicon link uses this PNG. Source drawing of a similar sun does not integrate the asset. (ui-overhaul 2026-12-05: still unused; kit.ts sets the --k-ui_emblem_sun CSS variable but no screen draws it yet.)",
           "evidence": "src/ui/icons.ts:25, src/render/hubArt.ts:391",
           "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
           "auditEvidence": "art/source/night/integration-evidence.json",
@@ -280,40 +276,32 @@
           "notes": "No filename or key reference in src or index.html; no favicon link uses this PNG. Source drawing of a similar sun does not integrate the asset."
         },
         "ui_class_warrior.png": {
-          "status": "ready-to-integrate",
-          "description": "No selected class-emblem PNG reference in src or index.html; active class UI uses SVG strength symbols.",
-          "evidence": "src/ui/createScreen.ts:64, src/ui/createScreen.ts:65, src/ui/lobbyScreen.ts:195",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "not-found",
-          "notes": "No selected class-emblem PNG reference in src or index.html; active class UI uses SVG strength symbols."
+          "status": "integrated-code-referenced",
+          "description": "ตราอาชีพแทนโล่สี CSS ในแผงข้อมูลอาชีพและแผนผังสายอาชีพหน้าสร้างตัวละคร และแผงข้อมูลหน้าเลือกตัวละคร · ตรวจในเบราว์เซอร์แล้ว",
+          "evidence": "src/ui/createScreen.ts emblem() and src/ui/lobbyScreen.ts characterPanel() use kitArt(`ui_class_${id}`) · src/ui/menu.css .m-emblem.art",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+          "referenceKind": "dynamic"
         },
         "ui_class_mage.png": {
-          "status": "ready-to-integrate",
-          "description": "No selected class-emblem PNG reference in src or index.html; active class UI uses SVG strength symbols.",
-          "evidence": "src/ui/createScreen.ts:64, src/ui/createScreen.ts:65, src/ui/lobbyScreen.ts:195",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "not-found",
-          "notes": "No selected class-emblem PNG reference in src or index.html; active class UI uses SVG strength symbols."
+          "status": "integrated-code-referenced",
+          "description": "ตราอาชีพแทนโล่สี CSS ในแผงข้อมูลอาชีพและแผนผังสายอาชีพหน้าสร้างตัวละคร และแผงข้อมูลหน้าเลือกตัวละคร · ตรวจในเบราว์เซอร์แล้ว",
+          "evidence": "src/ui/createScreen.ts emblem() and src/ui/lobbyScreen.ts characterPanel() use kitArt(`ui_class_${id}`) · src/ui/menu.css .m-emblem.art",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+          "referenceKind": "dynamic"
         },
         "ui_class_archer.png": {
-          "status": "ready-to-integrate",
-          "description": "No selected class-emblem PNG reference in src or index.html; this class is also unavailable (classId null). Do not count the future asset as integrated.",
-          "evidence": "src/ui/createScreen.ts:64, src/ui/createScreen.ts:65, src/ui/lobbyScreen.ts:195, src/data/classInfo.ts:29",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "not-found",
-          "notes": "No selected class-emblem PNG reference in src or index.html; this class is also unavailable (classId null). Do not count the future asset as integrated."
+          "status": "integrated-code-referenced",
+          "description": "ตราอาชีพแทนโล่สี CSS ในแผงข้อมูลอาชีพและแผนผังสายอาชีพหน้าสร้างตัวละคร และแผงข้อมูลหน้าเลือกตัวละคร · อาชีพนี้ยังเล่นไม่ได้ แต่กดดูข้อมูลในหน้าสร้างตัวละครแล้วเห็นตรานี้ · ตรวจในเบราว์เซอร์แล้ว",
+          "evidence": "src/ui/createScreen.ts emblem() and src/ui/lobbyScreen.ts characterPanel() use kitArt(`ui_class_${id}`) · src/ui/menu.css .m-emblem.art",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+          "referenceKind": "dynamic"
         },
         "ui_class_assassin.png": {
-          "status": "ready-to-integrate",
-          "description": "No selected class-emblem PNG reference in src or index.html; this class is also unavailable (classId null). Do not count the future asset as integrated.",
-          "evidence": "src/ui/createScreen.ts:64, src/ui/createScreen.ts:65, src/ui/lobbyScreen.ts:195, src/data/classInfo.ts:30",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "not-found",
-          "notes": "No selected class-emblem PNG reference in src or index.html; this class is also unavailable (classId null). Do not count the future asset as integrated."
+          "status": "integrated-code-referenced",
+          "description": "ตราอาชีพแทนโล่สี CSS ในแผงข้อมูลอาชีพและแผนผังสายอาชีพหน้าสร้างตัวละคร และแผงข้อมูลหน้าเลือกตัวละคร · อาชีพนี้ยังเล่นไม่ได้ แต่กดดูข้อมูลในหน้าสร้างตัวละครแล้วเห็นตรานี้ · ตรวจในเบราว์เซอร์แล้ว",
+          "evidence": "src/ui/createScreen.ts emblem() and src/ui/lobbyScreen.ts characterPanel() use kitArt(`ui_class_${id}`) · src/ui/menu.css .m-emblem.art",
+          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
+          "referenceKind": "dynamic"
         }
       }
     },
