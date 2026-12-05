@@ -74,9 +74,10 @@ function patch(kind,bw,bh,seed,w=128,h=128){
 }
 function road(variant){
   const p=patch('road',56,52,4208+variant,64,64),base=DIRT[2];
-  for(let y=0;y<64;y++)for(let x=0;x<64;x++)if(((x-32)/23)**2+((y-32)/20)**2<1)p.put(x,y,base);
+  const mask=new Uint8Array(4096);for(let y=0;y<64;y++)for(let x=0;x<64;x++)mask[y*64+x]=p.get(x,y)[3]?1:0;const inner=inward(mask,64,64,3);
+  for(let y=0;y<64;y++)for(let x=0;x<64;x++)if(inner[y*64+x]&&((x-32)/23)**2+((y-32)/20)**2<1)p.put(x,y,base);
   if(variant===1)for(const[x,y]of[[19,24],[39,41],[45,29]]){p.disc(x,y,2,1,'#7e8069');p.put(x,y-1,'#959678');}
-  if(variant===2){p.line(11,25,50,26,DIRT[1]);p.line(12,39,50,38,DIRT[1]);}
+  if(variant===2)for(let x=11;x<=50;x++){const y0=25+Math.floor((x-11)/40),y1=39-Math.floor((x-11)/40);if(inner[y0*64+x])p.put(x,y0,DIRT[1]);if(inner[y1*64+x])p.put(x,y1,DIRT[1]);}
   p.rect(24,29,17,7,base);return p;
 }
 function decal(kind){
@@ -118,5 +119,5 @@ for(const[order,file,p,f,kind]of selected){
 }
 for(const[,file,p,,kind]of items.filter(i=>i[4]==='road'))for(let y=29;y<=35;y++)for(let x=24;x<=40;x++)assert.deepEqual([...p.get(x,y)],rgba(DIRT[2]),file+' shared centre');
 const assets=[...records.values()].sort((a,b)=>a.order-b.order);
-fs.mkdirSync('docs/art-previews',{recursive:true});fs.writeFileSync(manifestPath,JSON.stringify({...old,task:'N42',date:'2026-12-05',status:'in progress',required:30,delivered:assets.length,selected:false,integrated:false,groundLuminanceCap:.33,expGemDimLightTone:'#d77cff',expGemDimLightLuminance:luma(rgba('#d77cff')),assets},null,2)+'\n');
+fs.mkdirSync('docs/art-previews',{recursive:true});fs.writeFileSync(manifestPath,JSON.stringify({...old,task:'N42',date:'2026-12-05',status:'in progress',required:30,delivered:assets.length,selected:false,integrated:false,groundLuminanceCap:.33,expGemDimLightTone:'#d77cff',expGemDimLightLuminance:luma(rgba('#d77cff')),roadComposite:{spacing:36,jitter:2,grassPalette:GRASS,passes:['all grass-colour pixels of all stamps','all remaining opaque pixels of all stamps'],reason:'Keep overlapping grass fringes underneath the shared dirt road centre'},assets},null,2)+'\n');
 console.log('N42 wrote',selected.length,'native-ground assets; binary alpha, <=32 colors, groundL<=.33, all road centres identical.');
