@@ -88,7 +88,7 @@ grass=Image.open(ROOT/'public/assets/tile_grass_a.png').convert('RGBA')
 W=max(a['cell']*a['frameCount']*2 for a in assets)+160;H=sum(a['cell']*4+56 for a in assets)
 proof=Image.new('RGB',(W,H),'#1a1526');draw=ImageDraw.Draw(proof);y=0
 for a in assets:
- cold=a['element'] in ('arcane','arcane-ice','ice','storm-max') or (a['element']=='storm' and a['kind']=='solid');darkBlend='ADD' if cold or a['kind']=='light' else 'NORMAL';grassBlend='NORMAL' if cold else darkBlend
+ cold=skill=='moments' or a['element'] in ('arcane','arcane-ice','ice','storm-max') or (a['element']=='storm' and a['kind']=='solid');darkBlend='ADD' if cold or a['kind']=='light' else 'NORMAL';grassBlend='NORMAL' if cold else darkBlend
  draw.text((8,y+4),a['file']+' | all frames 2x / dark '+darkBlend+' then grass '+grassBlend,fill='white');sheet=Image.open(ROOT/a['path']).convert('RGBA');c=a['cell'];y+=28
  for row in range(2):
   for i in range(a['frameCount']):

@@ -27,7 +27,7 @@ def groundAnchor(n,fallback):
  a=assets[n];return tuple(v/a['cell'] for v in a['nativeGroundAnchor']) if 'nativeGroundAnchor' in a else fallback
 def place(p,src,x,y,scale=1,light=False,opacity=1,anchor=(.5,.5),angle=0):
  if opacity<=0:return
- coldNormal=light and src.info.get('element') in ('arcane','arcane-ice','ice','storm-max')
+ coldNormal=light and (src.info.get('element') in ('arcane','arcane-ice','ice','storm-max') or (skill=='moments' and src.info.get('element')=='gold'))
  if coldNormal:light=False
  src=src.resize((max(1,round(src.width*scale)),max(1,round(src.height*scale))),Image.Resampling.BICUBIC)
  if angle:src=src.rotate(angle,Image.Resampling.BICUBIC,expand=True)
@@ -225,7 +225,7 @@ def render(t):
   elif skill=='moments':drawmoments(p,t,j,cx,feet)
   else:raise ValueError('Preview not yet implemented: '+skill)
   d.rectangle((offset,0,offset+640,62),fill='#1a1526');d.text((offset+20,18),['LV 1','LV 3','MAX FORM'][j]+' / '+skill.upper(),font=font,fill='#e8ddff');d.line((offset,0,offset,1080),fill='#756486',width=2)
- d.rectangle((0,1026,1920,1080),fill='#1a1526');d.text((24,1044),'N53 / actual HERO5 192px rig / '+('WARNING > FALL > IMPACT > CRATER' if skill=='meteor' else 'CHARGE > SHIELD LOOP > CONTACT TEST > SHATTER' if skill=='shield' else 'CHARGE > VANISH > ARRIVE > ICE AFTERIMAGE' if skill=='blink' else 'CHARGE > RELEASE > IMPACT > CLEAR'),font=small,fill='#e8ddff')
+ d.rectangle((0,1026,1920,1080),fill='#1a1526');d.text((24,1044),'N53 / actual HERO5 192px rig / '+('WARNING > FALL > IMPACT > CRATER' if skill=='meteor' else 'CHARGE > SHIELD LOOP > CONTACT TEST > SHATTER' if skill=='shield' else 'CHARGE > VANISH > ARRIVE > ICE AFTERIMAGE' if skill=='blink' else 'SKILL LEVEL UP > RING > MAX FORM PILLAR > CLEAR' if skill=='moments' else 'CHARGE > CLOUD > STRIKES > CLEAR' if skill=='storm' else 'CHARGE > RELEASE > IMPACT > CLEAR'),font=small,fill='#e8ddff')
  return p
 work=ROOT/'art/.scratch/n53-preview'/skill;work.mkdir(parents=True,exist_ok=True)
 for t in range(N):render(t).resize((960,540),Image.Resampling.LANCZOS).save(work/f'{t:03}.png')
@@ -233,7 +233,7 @@ gif=P/('n53-'+skill+'.gif')
 subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-framerate',str(FPS),'-i',str(work/'%03d.png'),'-filter_complex','[0:v]split[a][b];[a]palettegen=max_colors=256:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=3','-loop','0',str(gif)],check=True)
 assert gif.stat().st_size<=8*1024*1024
 render(51 if skill=='bolt' else 50 if skill in ('meteor','blink') else 48 if skill=='shield' else 34).save(P/('n53-'+skill+'.png'))
-g=Image.open(gif);indices=[18,28,44,58,74,96,110,124] if skill=='blink' else [10,25,42,51,64,88];contact=Image.new('RGB',(1920,540*math.ceil(len(indices)/2)),'#1a1526')
+g=Image.open(gif);indices=[18,28,44,58,74,96,110,124] if skill=='blink' else [20,26,32,38,44,50,56,88] if skill=='moments' else [10,25,42,51,64,88];contact=Image.new('RGB',(1920,540*math.ceil(len(indices)/2)),'#1a1526')
 for k,i in enumerate(indices):g.seek(i);contact.paste(g.convert('RGB'),((k%2)*960,(k//2)*540))
 contact.save(P/('n53-'+skill+'-decoded.png'))
 m['preview']=dict(gif=str(gif.relative_to(ROOT)).replace('\\','/'),gifSize=[960,540],composeSize=[1920,1080],frames=N,fps=FPS,bytes=gif.stat().st_size,hdScale=HD,worldScale=WORLD,heroCell=192,heroGroundPivot=[96,168],heroRig='art/source/hero5/mage/idle-finishing.json',sourceHashes={str(p.relative_to(ROOT)).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest() for p in [heroPath,slimePath,grassPath]},decodedFrames=indices,chainConnectors='code drawn per prompt; all impact and charge bodies are generated textures',timeline=dict(charge=[0,15],release=[16,42] if skill=='bolt' else [24,48],impact=[43,66] if skill=='bolt' else [24,71],clear=[72,95]))
@@ -264,5 +264,6 @@ if skill in ('meteor','shield','blink','lance','storm'):
   m['preview']['anchors']=dict(outInGround=[64,106],ghostGround=[64,112],ghostScale=1.45,outInScales=[1.45,1.6,1.6],teleportDistance=[230,245,260])
 if skill=='moments':
  m['preview']['heroStatesUsed']=['idle'];m['preview']['motionNote']='Neutral HERO5 idle0 held; milestone effects only, no new hero motion proposal or runtime claim.'
+ m['preview']['blendPolicy']=dict(grass='Gold milestone bodies NORMAL, plus only pure-white hot-core pixels ADD25%; keeps warm gold over green.',darkAudit='All24 native gold frames ADD over dark; NORMAL over grass.')
  m['preview']['timeline']=dict(ring=[20,55],maxPillar=[20,55],clear=[56,127]);m['preview']['anchors']=dict(groundRing=groundAnchor('fx_levelup_ring_12f.png',(.5,.5)),pillarGround=groundAnchor('fx_maxform_pillar_12f.png',(.5,.89)))
 mp.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(m['preview'],indent=2))
