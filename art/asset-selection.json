@@ -332,21 +332,15 @@
       },
       "initialDeliveryCommit": "19f8e33b8d899d2d1942401a52b347c5b663c0ad",
       "files": [
-        "icon_gear_sword_iron.png",
-        "icon_gear_greatsword_iron.png",
         "icon_gear_wand_oak.png",
         "icon_gear_staff_oak.png",
-        "icon_gear_shield_wood.png",
         "icon_gear_spellbook.png",
-        "icon_gear_helm_iron.png",
         "icon_gear_hat_cloth.png",
         "icon_gear_headband_leather.png",
-        "icon_gear_armor_iron.png",
         "icon_gear_robe_cloth.png",
         "icon_gear_tunic_leather.png",
         "icon_gear_greaves_iron.png",
         "icon_gear_pants_cloth.png",
-        "icon_gear_boots_iron.png",
         "icon_gear_boots_leather.png",
         "icon_gear_ring_ruby.png",
         "icon_gear_ring_sapphire.png",
@@ -358,24 +352,6 @@
         "icon_coin_pile.png"
       ],
       "usageOverrides": {
-        "icon_gear_sword_iron.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/data/gear.ts:128, src/data/drops.ts:49, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
-        },
-        "icon_gear_greatsword_iron.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/data/gear.ts:129, src/data/drops.ts:50, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
-        },
         "icon_gear_wand_oak.png": {
           "status": "integrated-code-referenced",
           "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
@@ -394,28 +370,10 @@
           "referenceKind": "dynamic",
           "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
         },
-        "icon_gear_shield_wood.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/data/gear.ts:132, src/data/drops.ts:53, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
-        },
         "icon_gear_spellbook.png": {
           "status": "integrated-code-referenced",
           "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
           "evidence": "src/data/gear.ts:133, src/data/drops.ts:54, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
-        },
-        "icon_gear_helm_iron.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/data/gear.ts:134, src/data/drops.ts:55, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
           "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
           "auditEvidence": "art/source/night/integration-evidence.json",
           "referenceKind": "dynamic",
@@ -434,15 +392,6 @@
           "status": "integrated-code-referenced",
           "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
           "evidence": "src/data/gear.ts:136, src/data/drops.ts:57, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
-        },
-        "icon_gear_armor_iron.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/data/gear.ts:137, src/data/drops.ts:58, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
           "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
           "auditEvidence": "art/source/night/integration-evidence.json",
           "referenceKind": "dynamic",
@@ -479,15 +428,6 @@
           "status": "integrated-code-referenced",
           "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
           "evidence": "src/data/gear.ts:141, src/data/drops.ts:62, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
-        },
-        "icon_gear_boots_iron.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/data/gear.ts:142, src/data/drops.ts:63, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
           "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
           "auditEvidence": "art/source/night/integration-evidence.json",
           "referenceKind": "dynamic",
@@ -2766,6 +2706,66 @@
         "wpn_staff_slime.png",
         "wpn_staff_arcane.png",
         "wpn_staff_star.png"
+      ]
+    },
+    {
+      "id": "N22",
+      "title": "บอสประจำด่านเขตทุ่งหญ้า 8 ตัว (ภาพวาดแทนตัวขยายสีย้อม)",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n22-stage-bosses-meadow.png",
+      "animation": "docs/art-previews/n22-stage-bosses-meadow.gif",
+      "notes": "docs/art-previews/n22-stage-bosses-meadow.md",
+      "manifest": "docs/art-previews/n22-stage-bosses-meadow.json",
+      "mode": "native-sheet",
+      "prompt": "art/prompts/31-stage-bosses-meadow.md",
+      "defaultUsage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด boss_<id>_move_2f.png เองเมื่อมีไฟล์ แล้วใช้แทนตัวขยายสีย้อมที่โค้ดวาด (เท้าแถว 154); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพครบ 8 · เข้าด่านทุ่งสไลม์ 1 แล้วเห็นสไลม์เขียวตัวใหญ่เป็นภาพใหม่ เดินและเตือนท่าพุ่งปกติ ตัวอื่นยังไม่ได้เห็นในด่าน",
+        "evidence": "src/render/zoneArt.ts:35, src/render/looks.ts:66, src/render/looks.ts:74, src/scenes/BootScene.ts:41",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 0a53b75. Mushroom-zone stage bosses (N23) still use stand-ins."
+      },
+      "initialDeliveryCommit": "0a53b75",
+      "files": [
+        "boss_big_slime_move_2f.png",
+        "boss_toxic_slime_move_2f.png",
+        "boss_warden_slime_move_2f.png",
+        "boss_glutton_slime_move_2f.png",
+        "boss_bristle_wolf_move_2f.png",
+        "boss_bandit_captain_move_2f.png",
+        "boss_bandit_ambusher_move_2f.png",
+        "boss_bandit_brute_move_2f.png"
+      ]
+    },
+    {
+      "id": "N24",
+      "title": "ไอคอนของสวมใส่สไตล์ใหม่ นักรบเขตทุ่งหญ้า (ชุดแรก 7/14)",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n24-gear-icons-meadow-warrior.png",
+      "notes": "docs/art-previews/n24-gear-icons-meadow-warrior.md",
+      "manifest": "docs/art-previews/n24-gear-icons-meadow-warrior.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/34-gear-icons-meadow-warrior.md",
+      "defaultUsage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); 6 ชิ้นวาดใหม่ทับไฟล์ X8 เดิม ชื่อเดิม · ดาบอัศวินเป็นไฟล์ใหม่แทนไฟล์สำรองดาบเหล็ก · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ 7 ยังไม่ได้เปิดดูในกระเป๋า",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42, src/data/gear.ts:160",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (7 of 14; the other 7 are still with Codex). Redraws replaced the X8 versions of sword_iron, shield_wood, helm_iron, armor_iron, boots_iron, greatsword_iron under the same names; X8 history stays in Git."
+      },
+      "initialDeliveryCommit": "2bc6ee2",
+      "files": [
+        "icon_gear_sword_iron.png",
+        "icon_gear_shield_wood.png",
+        "icon_gear_helm_iron.png",
+        "icon_gear_armor_iron.png",
+        "icon_gear_boots_iron.png",
+        "icon_gear_greatsword_iron.png",
+        "icon_gear_sword_knight.png"
       ]
     }
   ]

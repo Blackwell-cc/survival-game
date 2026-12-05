@@ -34,5 +34,7 @@
 4. Don't edit `art/asset-selection.json`, `src/`, `tools/`, `public/assets/` or `docs/tasks.md`.
 5. Add your "start" and "done" lines in `coord/codex-status.md`, commit and push `codex/night-art`. You may push in two halves (slimes, then wolf and bandits).
 
+Manifest note: in the JSON, give every asset `file`, `size` ([320, 160]), `cell` (160) and a `frames` array, one entry per frame: `{ "name": "move-0", "baseline": 154, "bounds": { "x0", "x1", "y0", "y1" } }` (inclusive). The registry needs `frames`; Claude added it to the N22 file on 2026-12-05.
+
 ## After the files arrive (Claude does this)
 Claude merges `codex/night-art`, runs `npm run art` into `public/assets/`, registers group N22, and checks a few bosses in their stages. The game picks each file up by name instead of its stand-in.

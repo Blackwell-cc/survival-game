@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 234,
+  "totalSelectedFiles": 243,
   "tasks": [
     {
       "id": "X3",
@@ -52,13 +52,13 @@
       "id": "X8",
       "title": "ไอคอนของสวมใส่ วัตถุดิบ และเหรียญ",
       "phase": 2,
-      "count": 24,
+      "count": 18,
       "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/10",
       "initialDeliveryCommit": "19f8e33b8d899d2d1942401a52b347c5b663c0ad",
       "preview": "docs/art-previews/x8-gear-material-icons.png",
       "notes": "docs/art-previews/x8-gear-material-icons.md",
       "usageCounts": {
-        "integrated-code-referenced": 24
+        "integrated-code-referenced": 18
       }
     },
     {
@@ -356,6 +356,33 @@
       "notes": "docs/art-previews/n21-gear-overlays.md",
       "usageCounts": {
         "integrated-code-referenced": 13
+      }
+    },
+    {
+      "id": "N22",
+      "title": "บอสประจำด่านเขตทุ่งหญ้า 8 ตัว (ภาพวาดแทนตัวขยายสีย้อม)",
+      "phase": 2,
+      "count": 8,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "0a53b75",
+      "preview": "docs/art-previews/n22-stage-bosses-meadow.png",
+      "animation": "docs/art-previews/n22-stage-bosses-meadow.gif",
+      "notes": "docs/art-previews/n22-stage-bosses-meadow.md",
+      "usageCounts": {
+        "integrated-code-referenced": 8
+      }
+    },
+    {
+      "id": "N24",
+      "title": "ไอคอนของสวมใส่สไตล์ใหม่ นักรบเขตทุ่งหญ้า (ชุดแรก 7/14)",
+      "phase": 2,
+      "count": 7,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "2bc6ee2",
+      "preview": "docs/art-previews/n24-gear-icons-meadow-warrior.png",
+      "notes": "docs/art-previews/n24-gear-icons-meadow-warrior.md",
+      "usageCounts": {
+        "integrated-code-referenced": 7
       }
     }
   ],
@@ -1065,72 +1092,6 @@
     },
     {
       "task": "X8",
-      "file": "art/incoming/icon_gear_sword_iron.png",
-      "sha256": "346c401e0871946e62f698c719bdea1b8506bb0c45689b366fd2cf103d5cb795",
-      "sourceSize": [
-        1024,
-        1024
-      ],
-      "nativeGrid": [
-        32,
-        32
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 32,
-      "runtimeTarget": "public/assets/icon_gear_sword_iron.png",
-      "runtimeSnapshot": {
-        "size": [
-          32,
-          32
-        ],
-        "sha256": "086378aa59cb7b8fd95f6b2807d58da737010d87109aca75ba527397e30a1664"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-        "evidence": "src/data/gear.ts:128, src/data/drops.ts:49, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "dynamic",
-        "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
-      }
-    },
-    {
-      "task": "X8",
-      "file": "art/incoming/icon_gear_greatsword_iron.png",
-      "sha256": "aafcdcfaeede3bd6928a85e0b2343a2d5235fdd51f490ea26856f9739d7fbbe1",
-      "sourceSize": [
-        1024,
-        1024
-      ],
-      "nativeGrid": [
-        32,
-        32
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 32,
-      "runtimeTarget": "public/assets/icon_gear_greatsword_iron.png",
-      "runtimeSnapshot": {
-        "size": [
-          32,
-          32
-        ],
-        "sha256": "dcdb04ccd194384f65e33c3988e3f26dfb19d45f631a7b949e7acca4452a8b4f"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-        "evidence": "src/data/gear.ts:129, src/data/drops.ts:50, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "dynamic",
-        "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
-      }
-    },
-    {
-      "task": "X8",
       "file": "art/incoming/icon_gear_wand_oak.png",
       "sha256": "17a2645070fa6149e5698cf78995d777d109a3164d27e1b62de10bfff4170965",
       "sourceSize": [
@@ -1197,39 +1158,6 @@
     },
     {
       "task": "X8",
-      "file": "art/incoming/icon_gear_shield_wood.png",
-      "sha256": "5e239a6a32ac8dd0aa907455483d02dba57225ea035f561ed0d43f6268ef291f",
-      "sourceSize": [
-        1024,
-        1024
-      ],
-      "nativeGrid": [
-        32,
-        32
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 32,
-      "runtimeTarget": "public/assets/icon_gear_shield_wood.png",
-      "runtimeSnapshot": {
-        "size": [
-          32,
-          32
-        ],
-        "sha256": "d9321831c51f89e21cf99f7c181328bc64e990ecf2820a041f7e228aee932d14"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-        "evidence": "src/data/gear.ts:132, src/data/drops.ts:53, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "dynamic",
-        "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
-      }
-    },
-    {
-      "task": "X8",
       "file": "art/incoming/icon_gear_spellbook.png",
       "sha256": "129dfba3c34e0231a18372e8cfffb46ad66fa98c9a3a0a33a910a83ea3fc3d72",
       "sourceSize": [
@@ -1255,39 +1183,6 @@
         "status": "integrated-code-referenced",
         "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
         "evidence": "src/data/gear.ts:133, src/data/drops.ts:54, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "dynamic",
-        "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
-      }
-    },
-    {
-      "task": "X8",
-      "file": "art/incoming/icon_gear_helm_iron.png",
-      "sha256": "a5f7b3a1163b0f1e906b57dbca9aced06fed3f9fb83cc6fa4da162a0c33b4977",
-      "sourceSize": [
-        1024,
-        1024
-      ],
-      "nativeGrid": [
-        32,
-        32
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 32,
-      "runtimeTarget": "public/assets/icon_gear_helm_iron.png",
-      "runtimeSnapshot": {
-        "size": [
-          32,
-          32
-        ],
-        "sha256": "a58e34c53d0b59affbaf6d8b77e20b319e676de57a2b48501eac9e1f5c2a3771"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-        "evidence": "src/data/gear.ts:134, src/data/drops.ts:55, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
         "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
         "auditEvidence": "art/source/night/integration-evidence.json",
         "referenceKind": "dynamic",
@@ -1354,39 +1249,6 @@
         "status": "integrated-code-referenced",
         "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
         "evidence": "src/data/gear.ts:136, src/data/drops.ts:57, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "dynamic",
-        "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
-      }
-    },
-    {
-      "task": "X8",
-      "file": "art/incoming/icon_gear_armor_iron.png",
-      "sha256": "d6fc32d2a49f214f00484fafbd6fb101045e72fe372d71ca7412ff44dae15675",
-      "sourceSize": [
-        1024,
-        1024
-      ],
-      "nativeGrid": [
-        32,
-        32
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 32,
-      "runtimeTarget": "public/assets/icon_gear_armor_iron.png",
-      "runtimeSnapshot": {
-        "size": [
-          32,
-          32
-        ],
-        "sha256": "7d51027eb3e2318c158ae9873a41de40072eef03e40b2963a2b9f025c994c038"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-        "evidence": "src/data/gear.ts:137, src/data/drops.ts:58, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
         "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
         "auditEvidence": "art/source/night/integration-evidence.json",
         "referenceKind": "dynamic",
@@ -1519,39 +1381,6 @@
         "status": "integrated-code-referenced",
         "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
         "evidence": "src/data/gear.ts:141, src/data/drops.ts:62, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "dynamic",
-        "notes": "Real drop pool and inventory renderer proven; class restrictions are enforced at roll time. Not merely a data-only/future icon and not manually playtested."
-      }
-    },
-    {
-      "task": "X8",
-      "file": "art/incoming/icon_gear_boots_iron.png",
-      "sha256": "45aafd9d3ceaa7b783dc5b0e838c1c95ef735fe655a694abec81ec32dbe77521",
-      "sourceSize": [
-        1024,
-        1024
-      ],
-      "nativeGrid": [
-        32,
-        32
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 32,
-      "runtimeTarget": "public/assets/icon_gear_boots_iron.png",
-      "runtimeSnapshot": {
-        "size": [
-          32,
-          32
-        ],
-        "sha256": "7c3c8267d5fc68a75be72cdd4eb2dc10d204be1392429db5c14e5fb3c2111387"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-        "evidence": "src/data/gear.ts:142, src/data/drops.ts:63, src/data/drops.ts:94, src/sim/loot.ts:67, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133, src/ui/hubUi.ts:276",
         "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
         "auditEvidence": "art/source/night/integration-evidence.json",
         "referenceKind": "dynamic",
@@ -8179,6 +8008,494 @@
         "integrationRevision": "b0b6a8b",
         "referenceKind": "optional-file",
         "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5784dbf (Warrior 7) and 276d6cb (Mage 6). Checked on the character-select screen and by drawing every weapon on idle and attack frames in the browser; not yet seen in the hub or a run. Hats (hat_*) and left-hand items (off_*) are still drawn in code until the rest of N21 arrives."
+      }
+    },
+    {
+      "task": "N22",
+      "file": "art/incoming/boss_big_slime_move_2f.png",
+      "sha256": "9e490876e3e637a7d26a0a4dbc13a37397dfc96630a4c4d92da2f6131c71569a",
+      "sourceSize": [
+        320,
+        160
+      ],
+      "nativeGrid": [
+        320,
+        160
+      ],
+      "mode": "native-sheet",
+      "cellSize": 160,
+      "frames": 2,
+      "runtimeTarget": "public/assets/boss_big_slime_move_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          320,
+          160
+        ],
+        "sha256": "9e490876e3e637a7d26a0a4dbc13a37397dfc96630a4c4d92da2f6131c71569a"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด boss_<id>_move_2f.png เองเมื่อมีไฟล์ แล้วใช้แทนตัวขยายสีย้อมที่โค้ดวาด (เท้าแถว 154); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพครบ 8 · เข้าด่านทุ่งสไลม์ 1 แล้วเห็นสไลม์เขียวตัวใหญ่เป็นภาพใหม่ เดินและเตือนท่าพุ่งปกติ ตัวอื่นยังไม่ได้เห็นในด่าน",
+        "evidence": "src/render/zoneArt.ts:35, src/render/looks.ts:66, src/render/looks.ts:74, src/scenes/BootScene.ts:41",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 0a53b75. Mushroom-zone stage bosses (N23) still use stand-ins."
+      }
+    },
+    {
+      "task": "N22",
+      "file": "art/incoming/boss_toxic_slime_move_2f.png",
+      "sha256": "9066bb49bd68b8fbc7ddda61129d868a5f26974e2a6165330805318b2779bb42",
+      "sourceSize": [
+        320,
+        160
+      ],
+      "nativeGrid": [
+        320,
+        160
+      ],
+      "mode": "native-sheet",
+      "cellSize": 160,
+      "frames": 2,
+      "runtimeTarget": "public/assets/boss_toxic_slime_move_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          320,
+          160
+        ],
+        "sha256": "9066bb49bd68b8fbc7ddda61129d868a5f26974e2a6165330805318b2779bb42"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด boss_<id>_move_2f.png เองเมื่อมีไฟล์ แล้วใช้แทนตัวขยายสีย้อมที่โค้ดวาด (เท้าแถว 154); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพครบ 8 · เข้าด่านทุ่งสไลม์ 1 แล้วเห็นสไลม์เขียวตัวใหญ่เป็นภาพใหม่ เดินและเตือนท่าพุ่งปกติ ตัวอื่นยังไม่ได้เห็นในด่าน",
+        "evidence": "src/render/zoneArt.ts:35, src/render/looks.ts:66, src/render/looks.ts:74, src/scenes/BootScene.ts:41",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 0a53b75. Mushroom-zone stage bosses (N23) still use stand-ins."
+      }
+    },
+    {
+      "task": "N22",
+      "file": "art/incoming/boss_warden_slime_move_2f.png",
+      "sha256": "6af258fdef133f6fdea4f8d89a7ff514f5bcc1edfeb368140574420d4163d77b",
+      "sourceSize": [
+        320,
+        160
+      ],
+      "nativeGrid": [
+        320,
+        160
+      ],
+      "mode": "native-sheet",
+      "cellSize": 160,
+      "frames": 2,
+      "runtimeTarget": "public/assets/boss_warden_slime_move_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          320,
+          160
+        ],
+        "sha256": "6af258fdef133f6fdea4f8d89a7ff514f5bcc1edfeb368140574420d4163d77b"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด boss_<id>_move_2f.png เองเมื่อมีไฟล์ แล้วใช้แทนตัวขยายสีย้อมที่โค้ดวาด (เท้าแถว 154); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพครบ 8 · เข้าด่านทุ่งสไลม์ 1 แล้วเห็นสไลม์เขียวตัวใหญ่เป็นภาพใหม่ เดินและเตือนท่าพุ่งปกติ ตัวอื่นยังไม่ได้เห็นในด่าน",
+        "evidence": "src/render/zoneArt.ts:35, src/render/looks.ts:66, src/render/looks.ts:74, src/scenes/BootScene.ts:41",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 0a53b75. Mushroom-zone stage bosses (N23) still use stand-ins."
+      }
+    },
+    {
+      "task": "N22",
+      "file": "art/incoming/boss_glutton_slime_move_2f.png",
+      "sha256": "7b4bc57243cfc1a25c731ef63a17cc93e657eb1c31854d885879aa3af52eafa5",
+      "sourceSize": [
+        320,
+        160
+      ],
+      "nativeGrid": [
+        320,
+        160
+      ],
+      "mode": "native-sheet",
+      "cellSize": 160,
+      "frames": 2,
+      "runtimeTarget": "public/assets/boss_glutton_slime_move_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          320,
+          160
+        ],
+        "sha256": "7b4bc57243cfc1a25c731ef63a17cc93e657eb1c31854d885879aa3af52eafa5"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด boss_<id>_move_2f.png เองเมื่อมีไฟล์ แล้วใช้แทนตัวขยายสีย้อมที่โค้ดวาด (เท้าแถว 154); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพครบ 8 · เข้าด่านทุ่งสไลม์ 1 แล้วเห็นสไลม์เขียวตัวใหญ่เป็นภาพใหม่ เดินและเตือนท่าพุ่งปกติ ตัวอื่นยังไม่ได้เห็นในด่าน",
+        "evidence": "src/render/zoneArt.ts:35, src/render/looks.ts:66, src/render/looks.ts:74, src/scenes/BootScene.ts:41",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 0a53b75. Mushroom-zone stage bosses (N23) still use stand-ins."
+      }
+    },
+    {
+      "task": "N22",
+      "file": "art/incoming/boss_bristle_wolf_move_2f.png",
+      "sha256": "b47a7cf9c56c09bd171e01d8649ef5c26b4566794f1a3be852809b61210da577",
+      "sourceSize": [
+        320,
+        160
+      ],
+      "nativeGrid": [
+        320,
+        160
+      ],
+      "mode": "native-sheet",
+      "cellSize": 160,
+      "frames": 2,
+      "runtimeTarget": "public/assets/boss_bristle_wolf_move_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          320,
+          160
+        ],
+        "sha256": "b47a7cf9c56c09bd171e01d8649ef5c26b4566794f1a3be852809b61210da577"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด boss_<id>_move_2f.png เองเมื่อมีไฟล์ แล้วใช้แทนตัวขยายสีย้อมที่โค้ดวาด (เท้าแถว 154); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพครบ 8 · เข้าด่านทุ่งสไลม์ 1 แล้วเห็นสไลม์เขียวตัวใหญ่เป็นภาพใหม่ เดินและเตือนท่าพุ่งปกติ ตัวอื่นยังไม่ได้เห็นในด่าน",
+        "evidence": "src/render/zoneArt.ts:35, src/render/looks.ts:66, src/render/looks.ts:74, src/scenes/BootScene.ts:41",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 0a53b75. Mushroom-zone stage bosses (N23) still use stand-ins."
+      }
+    },
+    {
+      "task": "N22",
+      "file": "art/incoming/boss_bandit_captain_move_2f.png",
+      "sha256": "a3fd4513d89910a89e6ee1e5f2b12fd79f11f6ff5dc8a7d3c9a5ce54dc78de76",
+      "sourceSize": [
+        320,
+        160
+      ],
+      "nativeGrid": [
+        320,
+        160
+      ],
+      "mode": "native-sheet",
+      "cellSize": 160,
+      "frames": 2,
+      "runtimeTarget": "public/assets/boss_bandit_captain_move_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          320,
+          160
+        ],
+        "sha256": "a3fd4513d89910a89e6ee1e5f2b12fd79f11f6ff5dc8a7d3c9a5ce54dc78de76"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด boss_<id>_move_2f.png เองเมื่อมีไฟล์ แล้วใช้แทนตัวขยายสีย้อมที่โค้ดวาด (เท้าแถว 154); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพครบ 8 · เข้าด่านทุ่งสไลม์ 1 แล้วเห็นสไลม์เขียวตัวใหญ่เป็นภาพใหม่ เดินและเตือนท่าพุ่งปกติ ตัวอื่นยังไม่ได้เห็นในด่าน",
+        "evidence": "src/render/zoneArt.ts:35, src/render/looks.ts:66, src/render/looks.ts:74, src/scenes/BootScene.ts:41",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 0a53b75. Mushroom-zone stage bosses (N23) still use stand-ins."
+      }
+    },
+    {
+      "task": "N22",
+      "file": "art/incoming/boss_bandit_ambusher_move_2f.png",
+      "sha256": "dae01c77fb85afada88c6b5ef790522800129815765378a72c473d2c0389473e",
+      "sourceSize": [
+        320,
+        160
+      ],
+      "nativeGrid": [
+        320,
+        160
+      ],
+      "mode": "native-sheet",
+      "cellSize": 160,
+      "frames": 2,
+      "runtimeTarget": "public/assets/boss_bandit_ambusher_move_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          320,
+          160
+        ],
+        "sha256": "dae01c77fb85afada88c6b5ef790522800129815765378a72c473d2c0389473e"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด boss_<id>_move_2f.png เองเมื่อมีไฟล์ แล้วใช้แทนตัวขยายสีย้อมที่โค้ดวาด (เท้าแถว 154); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพครบ 8 · เข้าด่านทุ่งสไลม์ 1 แล้วเห็นสไลม์เขียวตัวใหญ่เป็นภาพใหม่ เดินและเตือนท่าพุ่งปกติ ตัวอื่นยังไม่ได้เห็นในด่าน",
+        "evidence": "src/render/zoneArt.ts:35, src/render/looks.ts:66, src/render/looks.ts:74, src/scenes/BootScene.ts:41",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 0a53b75. Mushroom-zone stage bosses (N23) still use stand-ins."
+      }
+    },
+    {
+      "task": "N22",
+      "file": "art/incoming/boss_bandit_brute_move_2f.png",
+      "sha256": "bc26bd4be0484aadaa60a69c578d4f73c3c743bb6809bfbae55dc1f2257258ff",
+      "sourceSize": [
+        320,
+        160
+      ],
+      "nativeGrid": [
+        320,
+        160
+      ],
+      "mode": "native-sheet",
+      "cellSize": 160,
+      "frames": 2,
+      "runtimeTarget": "public/assets/boss_bandit_brute_move_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          320,
+          160
+        ],
+        "sha256": "bc26bd4be0484aadaa60a69c578d4f73c3c743bb6809bfbae55dc1f2257258ff"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลด boss_<id>_move_2f.png เองเมื่อมีไฟล์ แล้วใช้แทนตัวขยายสีย้อมที่โค้ดวาด (เท้าแถว 154); Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพครบ 8 · เข้าด่านทุ่งสไลม์ 1 แล้วเห็นสไลม์เขียวตัวใหญ่เป็นภาพใหม่ เดินและเตือนท่าพุ่งปกติ ตัวอื่นยังไม่ได้เห็นในด่าน",
+        "evidence": "src/render/zoneArt.ts:35, src/render/looks.ts:66, src/render/looks.ts:74, src/scenes/BootScene.ts:41",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 0a53b75. Mushroom-zone stage bosses (N23) still use stand-ins."
+      }
+    },
+    {
+      "task": "N24",
+      "file": "art/incoming/icon_gear_sword_iron.png",
+      "sha256": "910d64e7cf1d467cf1327109e128278a7925324cab9201382bd30547b454ea4e",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_sword_iron.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "4ca78592548468009ee720afa5ae4af438d858faf6539c4846e852cfdee25d7a"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); 6 ชิ้นวาดใหม่ทับไฟล์ X8 เดิม ชื่อเดิม · ดาบอัศวินเป็นไฟล์ใหม่แทนไฟล์สำรองดาบเหล็ก · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ 7 ยังไม่ได้เปิดดูในกระเป๋า",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42, src/data/gear.ts:160",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (7 of 14; the other 7 are still with Codex). Redraws replaced the X8 versions of sword_iron, shield_wood, helm_iron, armor_iron, boots_iron, greatsword_iron under the same names; X8 history stays in Git."
+      }
+    },
+    {
+      "task": "N24",
+      "file": "art/incoming/icon_gear_shield_wood.png",
+      "sha256": "d8deb71dc0d99e4837c6672c48e84cabbd81f4e2b5b48323c1960744e4df7bf1",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_shield_wood.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "ff7534829fb8e54c9774fd93f39434cc605f284a89f54da04e0ae48e8daa8849"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); 6 ชิ้นวาดใหม่ทับไฟล์ X8 เดิม ชื่อเดิม · ดาบอัศวินเป็นไฟล์ใหม่แทนไฟล์สำรองดาบเหล็ก · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ 7 ยังไม่ได้เปิดดูในกระเป๋า",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42, src/data/gear.ts:160",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (7 of 14; the other 7 are still with Codex). Redraws replaced the X8 versions of sword_iron, shield_wood, helm_iron, armor_iron, boots_iron, greatsword_iron under the same names; X8 history stays in Git."
+      }
+    },
+    {
+      "task": "N24",
+      "file": "art/incoming/icon_gear_helm_iron.png",
+      "sha256": "0ec46f61d7c3fd9c1516cd3ed7cb8c03189eab7adacab5137586a38d96380638",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_helm_iron.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "b428dd2351e7ffa578d9a2d5a0c8ea02aac0f8e3c4828be6b37fe918f8c534d5"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); 6 ชิ้นวาดใหม่ทับไฟล์ X8 เดิม ชื่อเดิม · ดาบอัศวินเป็นไฟล์ใหม่แทนไฟล์สำรองดาบเหล็ก · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ 7 ยังไม่ได้เปิดดูในกระเป๋า",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42, src/data/gear.ts:160",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (7 of 14; the other 7 are still with Codex). Redraws replaced the X8 versions of sword_iron, shield_wood, helm_iron, armor_iron, boots_iron, greatsword_iron under the same names; X8 history stays in Git."
+      }
+    },
+    {
+      "task": "N24",
+      "file": "art/incoming/icon_gear_armor_iron.png",
+      "sha256": "c3b31c1cbaa80a7fe759126becb5e8665a9126501c19c9133d3c9665798082a7",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_armor_iron.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "2db045843393f0523c5f053608e8a2c5267e84e17f2a12a6c4753b497778f15c"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); 6 ชิ้นวาดใหม่ทับไฟล์ X8 เดิม ชื่อเดิม · ดาบอัศวินเป็นไฟล์ใหม่แทนไฟล์สำรองดาบเหล็ก · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ 7 ยังไม่ได้เปิดดูในกระเป๋า",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42, src/data/gear.ts:160",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (7 of 14; the other 7 are still with Codex). Redraws replaced the X8 versions of sword_iron, shield_wood, helm_iron, armor_iron, boots_iron, greatsword_iron under the same names; X8 history stays in Git."
+      }
+    },
+    {
+      "task": "N24",
+      "file": "art/incoming/icon_gear_boots_iron.png",
+      "sha256": "e36a654308ab0ff64fa91c67a5b0404d8e64e7a6de6b44a8c4df23a124c7f35a",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_boots_iron.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "8092719d870da9209748267ca26c32e4aff94f8b897d739236da29ddd1aa6144"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); 6 ชิ้นวาดใหม่ทับไฟล์ X8 เดิม ชื่อเดิม · ดาบอัศวินเป็นไฟล์ใหม่แทนไฟล์สำรองดาบเหล็ก · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ 7 ยังไม่ได้เปิดดูในกระเป๋า",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42, src/data/gear.ts:160",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (7 of 14; the other 7 are still with Codex). Redraws replaced the X8 versions of sword_iron, shield_wood, helm_iron, armor_iron, boots_iron, greatsword_iron under the same names; X8 history stays in Git."
+      }
+    },
+    {
+      "task": "N24",
+      "file": "art/incoming/icon_gear_greatsword_iron.png",
+      "sha256": "d10abc0555362492069547aef1574ffc94741e4f02708fd90ddd3c4ade2a6171",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_greatsword_iron.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "b7fd3112c6c76e3d55c16ede33eaa7afee03365e4c0b68de6fba7ff4cb1eaf2b"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); 6 ชิ้นวาดใหม่ทับไฟล์ X8 เดิม ชื่อเดิม · ดาบอัศวินเป็นไฟล์ใหม่แทนไฟล์สำรองดาบเหล็ก · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ 7 ยังไม่ได้เปิดดูในกระเป๋า",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42, src/data/gear.ts:160",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (7 of 14; the other 7 are still with Codex). Redraws replaced the X8 versions of sword_iron, shield_wood, helm_iron, armor_iron, boots_iron, greatsword_iron under the same names; X8 history stays in Git."
+      }
+    },
+    {
+      "task": "N24",
+      "file": "art/incoming/icon_gear_sword_knight.png",
+      "sha256": "ef7c3e87526a7444229a5a31a7924c6753d2beb153f0953fa67f9b392e51ec29",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_sword_knight.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "9d03575d3820c0426b3b4f39bd625bf064638313529c1bbdf191ec832b7ca2cf"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองเมื่อยังไม่มี); 6 ชิ้นวาดใหม่ทับไฟล์ X8 เดิม ชื่อเดิม · ดาบอัศวินเป็นไฟล์ใหม่แทนไฟล์สำรองดาบเหล็ก · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 ครบ 7 ยังไม่ได้เปิดดูในกระเป๋า",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42, src/data/gear.ts:160",
+        "integrationRevision": "a48a18c",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 2bc6ee2 (7 of 14; the other 7 are still with Codex). Redraws replaced the X8 versions of sword_iron, shield_wood, helm_iron, armor_iron, boots_iron, greatsword_iron under the same names; X8 history stays in Git."
       }
     }
   ]
