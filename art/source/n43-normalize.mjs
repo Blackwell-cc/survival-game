@@ -13,6 +13,8 @@ const LEAF=['#443c35','#544237','#654b3c','#785a49','#493c48','#594352','#715566
 const ROOT=['#332d36','#473946','#5c4351','#725462'];
 const WATER=['#183b3d','#20494a','#2a5550','#3d7370'];
 const GLOW=['#326964','#407f7d','#548c88'];
+const DIRT=['#453e34','#554b3d','#625644'];
+const STONE=['#3e504a','#52615c','#69736a'];
 const entries=[
   [1,'tile_patch_mf_moss_a.png',128,128,6,110,104,'patch',[...F,...M]],
   [2,'tile_patch_mf_moss_b.png',128,128,6,120,80,'patch',[...F,...M]],
@@ -20,6 +22,14 @@ const entries=[
   [4,'tile_patch_mf_roots_a.png',128,128,6,120,108,'patch',[...F,...M,...ROOT]],
   [5,'tile_patch_mf_glowmoss_a.png',128,128,6,90,88,'patch',[...F,...M,...GLOW]],
   [6,'tile_patch_mf_puddle_a.png',128,128,6,118,90,'patch',[...F,...M,...WATER,...LEAF]],
+  [7,'tile_road_mf_a.png',64,64,8,56,52,'road',[...F,...DIRT]],
+  [8,'tile_road_mf_b.png',64,64,8,56,52,'road',[...F,...DIRT,...STONE]],
+  [9,'tile_road_mf_c.png',64,64,8,56,52,'road',[...F,...DIRT,...ROOT]],
+  [10,'tile_decal_mf_shrooms_tiny.png',32,32,16,20,15,'decal',[...F,...WATER,...GLOW,'#647354','#83916d']],
+  [11,'tile_decal_mf_spores.png',32,32,16,20,20,'decal',GLOW],
+  [12,'tile_decal_mf_twigs.png',32,32,16,24,18,'decal',[...ROOT,...LEAF]],
+  [13,'tile_decal_mf_pebbles_moss.png',32,32,16,24,18,'decal',[...F,...M,...STONE]],
+  [24,'tile_fx_mf_lightshaft.png',64,128,6,60,120,'fx',['#9db5a7']],
 ].map(([order,file,w,h,scale,tw,th,kind,palette])=>({order,file,w,h,scale,tw,th,kind,palette}));
 const inputs=JSON.parse(fs.readFileSync('art/source/n43-generation-inputs.json','utf8'));
 const only=process.argv.find(s=>s.startsWith('--only='))?.slice(7).split(',');
@@ -37,7 +47,9 @@ function normalize(a,src){
  for(let y=0;y<a.th;y++)for(let x=0;x<a.tw;x++){const sx=Math.min(bounds[2],Math.floor(bounds[0]+(x+.5)*sw/a.tw)),sy=Math.min(bounds[3],Math.floor(bounds[1]+(y+.5)*sh/a.th)),i=(sy*p.width+sx)*4;if(p.rgba[i+3]<240)continue;n.rgba.set(nearest([...p.rgba.subarray(i,i+4)],pal),((oy+y)*a.w+ox+x)*4);}
  // Technical fringe colour remap only; preserve generated silhouette and all interior geometry.
  const floor=F.map(col),before=new Uint8Array(n.rgba);
- for(let y=0;y<a.h;y++)for(let x=0;x<a.w;x++){const i=(y*a.w+x)*4;if(!before[i+3])continue;let rim=false;for(let dy=-2;dy<=2&&!rim;dy++)for(let dx=-2;dx<=2;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=a.w||yy>=a.h||!before[(yy*a.w+xx)*4+3]){rim=true;break;}}if(rim)n.rgba.set(nearest([...before.subarray(i,i+4)],floor),i);}
+ if(['patch','road'].includes(a.kind))for(let y=0;y<a.h;y++)for(let x=0;x<a.w;x++){const i=(y*a.w+x)*4;if(!before[i+3])continue;let rim=false;for(let dy=-2;dy<=2&&!rim;dy++)for(let dx=-2;dx<=2;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=a.w||yy>=a.h||!before[(yy*a.w+xx)*4+3]){rim=true;break;}}if(rim)n.rgba.set(nearest([...before.subarray(i,i+4)],floor),i);}
+ // Shared road overlap colour is a small technical cleanup, preserving the generated stamp mask.
+ if(a.kind==='road')for(let y=29;y<=35;y++)for(let x=24;x<=40;x++){const i=(y*a.w+x)*4;assert(n.rgba[i+3]===255);n.rgba.set(col(DIRT[0]),i);}
  return n;
 }
 const manifestFile='docs/art-previews/n43-stage-kit.json';
@@ -48,10 +60,10 @@ for(const a of entries){
  if(src&&(!only||only.includes(a.file))){const n=normalize(a,src),up=canvas(a.w*a.scale,a.h*a.scale);paste(up,n,0,0,a.scale);writePng(file,up.width,up.height,up.rgba);}
  if(!fs.existsSync(file))continue;
  const p=readPng(file),n=down(p,a.w,a.h),colors=new Set(),bounds=[a.w,a.h,-1,-1];let opaque=0,maxL=0;const fringe=new Set();
- for(let y=0;y<a.h;y++)for(let x=0;x<a.w;x++){const i=(y*a.w+x)*4,c=[...n.rgba.subarray(i,i+4)];assert([0,255].includes(c[3]));if(!c[3])continue;const hex='#'+Buffer.from(c.slice(0,3)).toString('hex');colors.add(hex);opaque++;maxL=Math.max(maxL,luma(c));bounds[0]=Math.min(bounds[0],x);bounds[1]=Math.min(bounds[1],y);bounds[2]=Math.max(bounds[2],x);bounds[3]=Math.max(bounds[3],y);if([[x-1,y],[x+1,y],[x,y-1],[x,y+1]].some(([xx,yy])=>xx<0||yy<0||xx>=a.w||yy>=a.h||!n.rgba[(yy*a.w+xx)*4+3])){fringe.add(hex);assert(F.includes(hex),a.file+' wrong fringe '+hex);}}
- assert(colors.size<=32);assert(maxL<=.33);assert.equal(p.width,a.w*a.scale);assert.equal(p.height,a.h*a.scale);
+ for(let y=0;y<a.h;y++)for(let x=0;x<a.w;x++){const i=(y*a.w+x)*4,c=[...n.rgba.subarray(i,i+4)];assert([0,255].includes(c[3]));if(!c[3])continue;const hex='#'+Buffer.from(c.slice(0,3)).toString('hex');colors.add(hex);opaque++;maxL=Math.max(maxL,luma(c));bounds[0]=Math.min(bounds[0],x);bounds[1]=Math.min(bounds[1],y);bounds[2]=Math.max(bounds[2],x);bounds[3]=Math.max(bounds[3],y);if(['patch','road'].includes(a.kind)&&[[x-1,y],[x+1,y],[x,y-1],[x,y+1]].some(([xx,yy])=>xx<0||yy<0||xx>=a.w||yy>=a.h||!n.rgba[(yy*a.w+xx)*4+3])){fringe.add(hex);assert(F.includes(hex),a.file+' wrong fringe '+hex);}}
+ assert(colors.size<=32);if(a.kind!=='fx')assert(maxL<=.33);else assert.equal(colors.size,1);assert.equal(p.width,a.w*a.scale);assert.equal(p.height,a.h*a.scale);
  for(let y=0;y<p.height;y++)for(let x=0;x<p.width;x++){const i=(y*p.width+x)*4,j=(Math.floor(y/a.scale)*a.w+Math.floor(x/a.scale))*4;for(let c=0;c<4;c++)assert.equal(p.rgba[i+c],n.rgba[j+c]);}
- records.set(a.file,{file:a.file,order:a.order,path:file,grid:[a.w,a.h],scale:a.scale,size:[p.width,p.height],kind:a.kind,colors:colors.size,palette:[...colors].sort(),bounds,opaquePixels:opaque,maxLuminance:maxL,fringePalette:[...fringe],alpha:[0,255],sha256:hash(file),sourceSha256:src?hash(src):records.get(a.file)?.sourceSha256,sourceMode:'Original built-in image_gen per asset; nearest-neighbour, palette and binary-alpha normalization; fringe remapped to actual forest tile palette',sourcePrompt:'art/prompts/52-stage-environment-kit.md Part B',pipeline:'pending'});
+ records.set(a.file,{file:a.file,order:a.order,path:file,grid:[a.w,a.h],scale:a.scale,size:[p.width,p.height],kind:a.kind,colors:colors.size,palette:[...colors].sort(),bounds,opaquePixels:opaque,maxLuminance:maxL,fringePalette:[...fringe],alpha:[0,255],sha256:hash(file),sourceSha256:src?hash(src):records.get(a.file)?.sourceSha256,sourceMode:'Original built-in image_gen per asset; nearest-neighbour, palette and binary-alpha normalization; patch/road fringe remapped to actual forest tile palette; road centre overlap colour cleanup only',sourcePrompt:'art/prompts/52-stage-environment-kit.md Part B',pipeline:records.get(a.file)?.sha256===hash(file)?records.get(a.file)?.pipeline:'pending'});
 }
 const assets=[...records.values()].sort((a,b)=>a.order-b.order),preview=canvas(1680,Math.max(400,Math.ceil(assets.length/3)*340),'#f6e7c1');
 function text(s,x,y){for(const ch of s.toUpperCase()){const rows=glyphs[ch];if(rows)for(let yy=0;yy<7;yy++)for(let xx=0;xx<5;xx++)if(rows[yy][xx]==='1')preview.rgba.set(col('#304a3a'),((y+yy)*preview.width+x+xx)*4);x+=6;}}

@@ -50,7 +50,7 @@
       ],
       "sha256": "0a10df8de7d393f498636bae03eb6508501cfd32a6b5e4ce4a9d89e00d2c069d",
       "sourceSha256": "63baf35d92b43f149c60d3df1dd6a0ed83c2681e3a05468c7cfeda954aa11349",
-      "sourceMode": "Original built-in image_gen per asset; nearest-neighbour, palette and binary-alpha normalization; fringe remapped to actual forest tile palette",
+      "sourceMode": "Original built-in image_gen per asset; nearest-neighbour, palette and binary-alpha normalization; patch/road fringe remapped to actual forest tile palette; road centre overlap colour cleanup only",
       "sourcePrompt": "art/prompts/52-stage-environment-kit.md Part B",
       "pipeline": "passed exact x6 ->128x128; full output RGBA equals native source"
     },
@@ -101,7 +101,7 @@
       ],
       "sha256": "4d10327c333909f9c46994f623172ca20957d6f86e1526d0661e3a6044416e18",
       "sourceSha256": "32a6631e44c8f3982e4ae2fa9a093335016e4b92746fe3b1d934de6256bd40fb",
-      "sourceMode": "Original built-in image_gen per asset; nearest-neighbour, palette and binary-alpha normalization; fringe remapped to actual forest tile palette",
+      "sourceMode": "Original built-in image_gen per asset; nearest-neighbour, palette and binary-alpha normalization; patch/road fringe remapped to actual forest tile palette; road centre overlap colour cleanup only",
       "sourcePrompt": "art/prompts/52-stage-environment-kit.md Part B",
       "pipeline": "passed exact x6 ->128x128; full output RGBA equals native source"
     },
@@ -162,7 +162,7 @@
       ],
       "sha256": "411ea089916dfeacb134ec9bbf5ae8c8a2cbadebfd64e20a50d5567735a0c18a",
       "sourceSha256": "effaad1c68b857eaff3dd3200a60aa32291eb4116e207333bfc3f46b244596dd",
-      "sourceMode": "Original built-in image_gen per asset; nearest-neighbour, palette and binary-alpha normalization; fringe remapped to actual forest tile palette",
+      "sourceMode": "Original built-in image_gen per asset; nearest-neighbour, palette and binary-alpha normalization; patch/road fringe remapped to actual forest tile palette; road centre overlap colour cleanup only",
       "sourcePrompt": "art/prompts/52-stage-environment-kit.md Part B",
       "pipeline": "passed exact x6 ->128x128; full output RGBA equals native source"
     },
@@ -220,7 +220,7 @@
       ],
       "sha256": "fcbe5cd9a7b74fa0b9319afe223ac024ad8c59342ced644134eb5993a79ef959",
       "sourceSha256": "e67cdbd2d03084cc35e776e4f2f99e001f1d83d5ea47560aa20a716591200447",
-      "sourceMode": "Original built-in image_gen per asset; nearest-neighbour, palette and binary-alpha normalization; fringe remapped to actual forest tile palette",
+      "sourceMode": "Original built-in image_gen per asset; nearest-neighbour, palette and binary-alpha normalization; patch/road fringe remapped to actual forest tile palette; road centre overlap colour cleanup only",
       "sourcePrompt": "art/prompts/52-stage-environment-kit.md Part B",
       "pipeline": "passed exact x6 ->128x128; full output RGBA equals native source"
     },
@@ -274,7 +274,7 @@
       ],
       "sha256": "d5e8cb616ad2f414c18327ecc35f12e69c62ea133bc452dbaf0c2d42ba67911f",
       "sourceSha256": "9101f5172c9e9f38e2ecc14984d847853636074a2cb88277f0878fbda4ef5f06",
-      "sourceMode": "Original built-in image_gen per asset; nearest-neighbour, palette and binary-alpha normalization; fringe remapped to actual forest tile palette",
+      "sourceMode": "Original built-in image_gen per asset; nearest-neighbour, palette and binary-alpha normalization; patch/road fringe remapped to actual forest tile palette; road centre overlap colour cleanup only",
       "sourcePrompt": "art/prompts/52-stage-environment-kit.md Part B",
       "pipeline": "passed exact x6 ->128x128; full output RGBA equals native source"
     },
@@ -334,16 +334,382 @@
       ],
       "sha256": "57b1266e61ec183b61dcee903ca119d56c2a34e7132a099f5bf61ef93af55139",
       "sourceSha256": "e6078a562a336f890639ba6db29939654eddecd30a9693b0314471f66943d1a9",
-      "sourceMode": "Original built-in image_gen per asset; nearest-neighbour, palette and binary-alpha normalization; fringe remapped to actual forest tile palette",
+      "sourceMode": "Original built-in image_gen per asset; nearest-neighbour, palette and binary-alpha normalization; patch/road fringe remapped to actual forest tile palette; road centre overlap colour cleanup only",
       "sourcePrompt": "art/prompts/52-stage-environment-kit.md Part B",
       "pipeline": "passed exact x6 ->128x128; full output RGBA equals native source"
+    },
+    {
+      "file": "tile_road_mf_a.png",
+      "order": 7,
+      "path": "art/incoming/tile_road_mf_a.png",
+      "grid": [
+        64,
+        64
+      ],
+      "scale": 8,
+      "size": [
+        512,
+        512
+      ],
+      "kind": "road",
+      "colors": 8,
+      "palette": [
+        "#293f33",
+        "#2c4436",
+        "#2f4a3a",
+        "#35503e",
+        "#3b5742",
+        "#435d48",
+        "#453e34",
+        "#554b3d"
+      ],
+      "bounds": [
+        4,
+        6,
+        59,
+        57
+      ],
+      "opaquePixels": 2428,
+      "maxLuminance": 0.09489872838841244,
+      "fringePalette": [
+        "#3b5742",
+        "#35503e",
+        "#293f33",
+        "#2f4a3a",
+        "#2c4436"
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "a17a8465c7b1ff698add516ddbd48f01df33b74925a467f15b417daab22770a9",
+      "sourceSha256": "eb14ffe65b3fec04015b1eb25c5b7e266a15cdaaf42390418ce1bda2766190ac",
+      "sourceMode": "Original built-in image_gen per asset; nearest-neighbour, palette and binary-alpha normalization; patch/road fringe remapped to actual forest tile palette; road centre overlap colour cleanup only",
+      "sourcePrompt": "art/prompts/52-stage-environment-kit.md Part B",
+      "pipeline": "passed exact x8 ->64x64; full output RGBA equals native source"
+    },
+    {
+      "file": "tile_road_mf_b.png",
+      "order": 8,
+      "path": "art/incoming/tile_road_mf_b.png",
+      "grid": [
+        64,
+        64
+      ],
+      "scale": 8,
+      "size": [
+        512,
+        512
+      ],
+      "kind": "road",
+      "colors": 10,
+      "palette": [
+        "#293f33",
+        "#2c4436",
+        "#2f4a3a",
+        "#35503e",
+        "#3b5742",
+        "#3e504a",
+        "#435d48",
+        "#453e34",
+        "#52615c",
+        "#554b3d"
+      ],
+      "bounds": [
+        4,
+        6,
+        59,
+        57
+      ],
+      "opaquePixels": 2449,
+      "maxLuminance": 0.11115933430658174,
+      "fringePalette": [
+        "#293f33",
+        "#3b5742",
+        "#2c4436",
+        "#2f4a3a",
+        "#35503e",
+        "#435d48"
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "50f48f8caf000081da781de8c48aa3a0b8723f3e58148112c41b30c7fc867213",
+      "sourceSha256": "4ef760414f3389b2bda80c65abf1a82dfbbc3d06b7f948ad1e513569f19722e5",
+      "sourceMode": "Original built-in image_gen per asset; nearest-neighbour, palette and binary-alpha normalization; patch/road fringe remapped to actual forest tile palette; road centre overlap colour cleanup only",
+      "sourcePrompt": "art/prompts/52-stage-environment-kit.md Part B",
+      "pipeline": "passed exact x8 ->64x64; full output RGBA equals native source"
+    },
+    {
+      "file": "tile_road_mf_c.png",
+      "order": 9,
+      "path": "art/incoming/tile_road_mf_c.png",
+      "grid": [
+        64,
+        64
+      ],
+      "scale": 8,
+      "size": [
+        512,
+        512
+      ],
+      "kind": "road",
+      "colors": 10,
+      "palette": [
+        "#293f33",
+        "#2c4436",
+        "#2f4a3a",
+        "#35503e",
+        "#3b5742",
+        "#435d48",
+        "#453e34",
+        "#473946",
+        "#554b3d",
+        "#5c4351"
+      ],
+      "bounds": [
+        4,
+        6,
+        59,
+        57
+      ],
+      "opaquePixels": 2400,
+      "maxLuminance": 0.09489872838841244,
+      "fringePalette": [
+        "#2f4a3a",
+        "#3b5742",
+        "#2c4436",
+        "#35503e",
+        "#293f33",
+        "#435d48"
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "f48648fd1d4191edb6a2b027ccc39a42884cb2b450ceafe5a0986c28bfd73c75",
+      "sourceSha256": "13c1d2f167d95052a2875091b370f475decf3d8ff313f9fcc1cd40eddfe888cd",
+      "sourceMode": "Original built-in image_gen per asset; nearest-neighbour, palette and binary-alpha normalization; patch/road fringe remapped to actual forest tile palette; road centre overlap colour cleanup only",
+      "sourcePrompt": "art/prompts/52-stage-environment-kit.md Part B",
+      "pipeline": "passed exact x8 ->64x64; full output RGBA equals native source"
+    },
+    {
+      "file": "tile_decal_mf_shrooms_tiny.png",
+      "order": 10,
+      "path": "art/incoming/tile_decal_mf_shrooms_tiny.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 16,
+      "size": [
+        512,
+        512
+      ],
+      "kind": "decal",
+      "colors": 6,
+      "palette": [
+        "#20494a",
+        "#2a5550",
+        "#326964",
+        "#548c88",
+        "#647354",
+        "#83916d"
+      ],
+      "bounds": [
+        6,
+        8,
+        25,
+        22
+      ],
+      "opaquePixels": 106,
+      "maxLuminance": 0.2618021920378993,
+      "fringePalette": [],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "4492cc591bd4c09b0e96ee7baa9c4440510b1c0ca44d7f7a4ba670003faf8656",
+      "sourceSha256": "a30c15d85adfb0c8eaada28548284e4ca68eb28cf9f07fd4bf3f5263c53604d5",
+      "sourceMode": "Original built-in image_gen per asset; nearest-neighbour, palette and binary-alpha normalization; patch/road fringe remapped to actual forest tile palette; road centre overlap colour cleanup only",
+      "sourcePrompt": "art/prompts/52-stage-environment-kit.md Part B",
+      "pipeline": "passed exact x16 ->32x32; full output RGBA equals native source"
+    },
+    {
+      "file": "tile_decal_mf_spores.png",
+      "order": 11,
+      "path": "art/incoming/tile_decal_mf_spores.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 16,
+      "size": [
+        512,
+        512
+      ],
+      "kind": "decal",
+      "colors": 3,
+      "palette": [
+        "#326964",
+        "#407f7d",
+        "#548c88"
+      ],
+      "bounds": [
+        6,
+        6,
+        25,
+        25
+      ],
+      "opaquePixels": 11,
+      "maxLuminance": 0.22418558369789976,
+      "fringePalette": [],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "2ce0d82b9b4aa9a7c86ce4e22c3129b135a3be8076b1eaaea334bf847ab3ec1d",
+      "sourceSha256": "64e24e53b25ee0a7aafb915ca4feba0affe38e86858f67a27d3c1874dce9df2b",
+      "sourceMode": "Original built-in image_gen per asset; nearest-neighbour, palette and binary-alpha normalization; patch/road fringe remapped to actual forest tile palette; road centre overlap colour cleanup only",
+      "sourcePrompt": "art/prompts/52-stage-environment-kit.md Part B",
+      "pipeline": "passed exact x16 ->32x32; full output RGBA equals native source"
+    },
+    {
+      "file": "tile_decal_mf_twigs.png",
+      "order": 12,
+      "path": "art/incoming/tile_decal_mf_twigs.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 16,
+      "size": [
+        512,
+        512
+      ],
+      "kind": "decal",
+      "colors": 9,
+      "palette": [
+        "#332d36",
+        "#443c35",
+        "#473946",
+        "#493c48",
+        "#544237",
+        "#5c4351",
+        "#654b3c",
+        "#725462",
+        "#785a49"
+      ],
+      "bounds": [
+        4,
+        7,
+        27,
+        24
+      ],
+      "opaquePixels": 128,
+      "maxLuminance": 0.11786437646581457,
+      "fringePalette": [],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "58d741ab329b8d748a35f3c54308027dd1b15247ab86ed35621f0d8fb9652073",
+      "sourceSha256": "0457e9bd4680b56a181fb30e50074e5306386256966efeb8f1723965cd57ae33",
+      "sourceMode": "Original built-in image_gen per asset; nearest-neighbour, palette and binary-alpha normalization; patch/road fringe remapped to actual forest tile palette; road centre overlap colour cleanup only",
+      "sourcePrompt": "art/prompts/52-stage-environment-kit.md Part B",
+      "pipeline": "passed exact x16 ->32x32; full output RGBA equals native source"
+    },
+    {
+      "file": "tile_decal_mf_pebbles_moss.png",
+      "order": 13,
+      "path": "art/incoming/tile_decal_mf_pebbles_moss.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 16,
+      "size": [
+        512,
+        512
+      ],
+      "kind": "decal",
+      "colors": 11,
+      "palette": [
+        "#2c4436",
+        "#2f4a3a",
+        "#35503e",
+        "#3b5742",
+        "#3e504a",
+        "#435d48",
+        "#456d50",
+        "#4e7754",
+        "#52615c",
+        "#59825a",
+        "#69736a"
+      ],
+      "bounds": [
+        4,
+        7,
+        27,
+        24
+      ],
+      "opaquePixels": 214,
+      "maxLuminance": 0.18827295782727876,
+      "fringePalette": [],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "a1d30d564466ed1bf7a8d60290581789cf74852bfdba595653c99ec3a1293650",
+      "sourceSha256": "4c76ce1f4189b7516fc54ec04ac1ae14b76b789dd3073e2c1dba350d862d99fa",
+      "sourceMode": "Original built-in image_gen per asset; nearest-neighbour, palette and binary-alpha normalization; patch/road fringe remapped to actual forest tile palette; road centre overlap colour cleanup only",
+      "sourcePrompt": "art/prompts/52-stage-environment-kit.md Part B",
+      "pipeline": "passed exact x16 ->32x32; full output RGBA equals native source"
+    },
+    {
+      "file": "tile_fx_mf_lightshaft.png",
+      "order": 24,
+      "path": "art/incoming/tile_fx_mf_lightshaft.png",
+      "grid": [
+        64,
+        128
+      ],
+      "scale": 6,
+      "size": [
+        384,
+        768
+      ],
+      "kind": "fx",
+      "colors": 1,
+      "palette": [
+        "#9db5a7"
+      ],
+      "bounds": [
+        2,
+        4,
+        61,
+        123
+      ],
+      "opaquePixels": 2354,
+      "maxLuminance": 0.4300586598315319,
+      "fringePalette": [],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "633b81837e73c9bb29fcd34b88b58044e7cc7fc63b5ac4fb5abad29fd0a5468a",
+      "sourceSha256": "01d91e50bbcdb4bcbd96cee9065455477aa480ee35801250a7c826c99e49e9f3",
+      "sourceMode": "Original built-in image_gen per asset; nearest-neighbour, palette and binary-alpha normalization; patch/road fringe remapped to actual forest tile palette; road centre overlap colour cleanup only",
+      "sourcePrompt": "art/prompts/52-stage-environment-kit.md Part B",
+      "pipeline": "passed exact x6 ->64x128; full output RGBA equals native source"
     }
   ],
   "task": "N43",
   "date": "2026-12-05",
   "status": "in progress",
   "required": 24,
-  "delivered": 6,
+  "delivered": 14,
   "selected": false,
   "integrated": false,
   "groundLuminanceCap": 0.33,
@@ -358,9 +724,55 @@
     "#435d48"
   ],
   "validation": {
-    "pipeline": "6/6 passed",
-    "rgbaPixels": 98304,
-    "visual": "2x sheet and 1x forest overlay with Warrior/mushrooms reviewed",
+    "pipeline": "14/14 passed",
+    "rgbaPixels": 122880,
+    "visual": "2x sheet, 1x actual-forest overlay, 2-pass road overlap vs naive alpha-composite, decals and 30% ADD beam reviewed",
     "offspec": []
+  },
+  "roadComposite": {
+    "spacing": 36,
+    "curveSpacing": 32,
+    "jitter": 2,
+    "mossPalette": [
+      "#293f33",
+      "#2c4436",
+      "#2f4a3a",
+      "#35503e",
+      "#3b5742",
+      "#435d48"
+    ],
+    "passes": [
+      "moss-palette pixels of ALL stamps",
+      "remaining opaque pixels of ALL stamps"
+    ],
+    "sharedCentre": {
+      "rect": [
+        24,
+        29,
+        17,
+        7
+      ],
+      "color": "#453e34"
+    },
+    "minCentreDirtWidth": 36,
+    "ordinaryWeights": {
+      "a": 0.7,
+      "b": 0.3,
+      "c": 0
+    },
+    "forestTrailWeights": {
+      "a": 0.6,
+      "b": 0.25,
+      "c": 0.15
+    }
+  },
+  "fx": {
+    "lightshaft": {
+      "file": "tile_fx_mf_lightshaft.png",
+      "color": "#9db5a7",
+      "alpha": 0.3,
+      "blend": "ADD",
+      "maxPer960x540": 3
+    }
   }
 }
