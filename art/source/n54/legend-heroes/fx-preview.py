@@ -8,7 +8,8 @@ layers=data['layers'];font=ImageFont.load_default(size=22);small=ImageFont.load_
 def picture(canvas,im,point,origin,scale,opacity=1):
     im=im.copy()
     if opacity!=1:im.putalpha(im.getchannel('A').point(lambda a:round(a*opacity)))
-    im=im.resize((round(im.width*scale),round(im.height*scale)),Image.Resampling.NEAREST)
+    sampling=Image.Resampling.NEAREST if float(scale).is_integer() else Image.Resampling.BILINEAR
+    im=im.resize((round(im.width*scale),round(im.height*scale)),sampling)
     canvas.alpha_composite(im,(round(point[0]-origin[0]*scale),round(point[1]-origin[1]*scale)))
 def effect(canvas,key,n,point,scale,opacity=1):
     if key not in layers:return
@@ -60,4 +61,7 @@ detail[0].save(OUT/'n54-legend-hero-effects-detail.png')
 detail[0].save(OUT/'n54-legend-hero-effects-detail.gif',save_all=True,append_images=detail[1:],duration=140,loop=0,disposal=2)
 for key in ['effects','effects-detail']:
     with Image.open(OUT/f'n54-legend-hero-{key}.gif') as check:assert check.n_frames==4
+decoded=Image.new('RGB',(1400,780),(20,17,34))
+for n,frame in enumerate(detail):decoded.paste(frame.resize((700,390),Image.Resampling.NEAREST),((n%2)*700,(n//2)*390))
+decoded.save(OUT/'n54-legend-hero-fx-decoded.png')
 print(json.dumps({'fxLayers':len(layers),'gifFrames':4,'bodyMotion':False,'missing':data['missing']}))

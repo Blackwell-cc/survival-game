@@ -55,7 +55,8 @@ def tile_panel(w,h, kind):
     return canvas.convert('RGBA'), {'source':p.relative_to(ROOT).as_posix(),'sha256':sha(p),
         'brightness':1 if kind=='grass' else .36,'note':'floor readability proof; not N54 arena art'}
 def place(canvas, actor, ground, scale):
-    pic=actor.resize((round(actor.width*scale),round(actor.height*scale)),Image.Resampling.NEAREST)
+    sampling=Image.Resampling.NEAREST if float(scale).is_integer() else Image.Resampling.BILINEAR
+    pic=actor.resize((round(actor.width*scale),round(actor.height*scale)),sampling)
     canvas.alpha_composite(pic,(round(ground[0]-actor.width/2*scale),round(ground[1]-169*scale)))
 def normal(cls): return Image.open(OWN/'identity'/f'{cls}-neutral.png').convert('RGBA')
 

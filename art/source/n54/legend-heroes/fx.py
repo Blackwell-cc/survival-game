@@ -14,7 +14,7 @@ CONFIG={
  'mage-halo-ribbons':dict(cell=256,maxSize=[234,228],origin=[128,240],role='behind mage body; halo and flowing ribbons',placement=[0,0]),
  'mage-book':dict(cell=128,maxSize=[68,76],origin=[64,64],role='floating book in front/right of mage',placement=[82,-78]),
  'warrior-weapon-flame':dict(cell=128,maxSize=[105,105],origin=[64,64],role='sword-attached flame overlay',placement=[-71,-29]),
- 'mage-staff-flame':dict(cell=128,maxSize=[58,76],origin=[64,64],role='staff gem attached flame overlay',placement=[51,-127]),
+ 'mage-staff-flame':dict(cell=128,maxSize=[58,76],origin=[64,84],role='staff gem attached flame overlay',placement=[51,-127],sourceFrameAnchors=[[330.86,366.74],[294.62,366.86],[331.98,359.51],[293.62,359.95]],targetAttachment=[64,84]),
  'mage-crystals':dict(cell=256,maxSize=[230,230],origin=[128,230],role='floating crystals around sides, clear centre',placement=[0,0]),
  'embers':dict(cell=256,maxSize=[228,220],origin=[128,228],role='sparse front/back sparks',placement=[0,0]),
 }
@@ -38,17 +38,28 @@ for key,cfg in CONFIG.items():
     union=(max(0,union[0]-4),max(0,union[1]-4),min(w//2,union[2]+4),min(h//2,union[3]+4))
     scale=min(cfg['maxSize'][0]/(union[2]-union[0]),cfg['maxSize'][1]/(union[3]-union[1]))
     size=(round((union[2]-union[0])*scale),round((union[3]-union[1])*scale))
+    reduced=[crop.crop(union).resize(size,Image.Resampling.LANCZOS) for crop in crops]
+    sample=Image.new('RGB',(size[0]*4,size[1]))
+    for i,image in enumerate(reduced):sample.paste(image.convert('RGB'),(i*size[0],0))
+    palette=sample.quantize(colors=64,method=Image.Quantize.MEDIANCUT)
     frames=[]
     for frame_index,crop in enumerate(crops):
-        small=crop.crop(union).resize(size,Image.Resampling.LANCZOS)
+        small=reduced[frame_index]
         # Palette only, no generated geometry: retain source alpha and draw every source phase.
-        colour=small.convert('RGB').quantize(colors=64,method=Image.Quantize.MEDIANCUT).convert('RGB');colour.putalpha(small.getchannel('A'))
+        colour=small.convert('RGB').quantize(palette=palette,dither=Image.Dither.NONE).convert('RGB')
+        # N53 A2 genuine-alpha levels, mapped only after resizing. Raw remains byte-identical.
+        levels=[0,64,128,192,255]
+        alpha=small.getchannel('A').point(lambda a:min(levels,key=lambda level:abs(level-a)))
+        colour.putalpha(alpha)
         frame=Image.new('RGBA',(cfg['cell'],cfg['cell']))
         pos=((cfg['cell']-size[0])//2,(cfg['cell']-size[1])//2)
         if 'sourceFrameAnchors' in cfg:
             # Measured front-sun centres: keep circle grounded, retaining flame motion.
             ref=cfg['sourceFrameAnchors'][0];a=cfg['sourceFrameAnchors'][frame_index]
             pos=(pos[0]+round((ref[0]-a[0])*scale),pos[1]+round((ref[1]-a[1])*scale))
+            if 'targetAttachment' in cfg:
+                t=cfg['targetAttachment']
+                pos=(round(t[0]-(a[0]-union[0])*scale),round(t[1]-(a[1]-union[1])*scale))
         frame.alpha_composite(colour,pos);frames.append(frame)
     sheet=Image.new('RGBA',(cfg['cell']*4,cfg['cell']))
     for i,frame in enumerate(frames):sheet.alpha_composite(frame,(i*cfg['cell'],0))
@@ -56,8 +67,11 @@ for key,cfg in CONFIG.items():
     decoded[key]=frames
     records[key]={**cfg,'source':src.relative_to(ROOT).as_posix(),'sourceSha256':sha(src),'sourceSize':[w,h],
       'sourceLayout':[2,2],'sourceUnionCrop':union,'commonScale':scale,'output':p.relative_to(ROOT).as_posix(),
-      'sha256':sha(p),'frames':4,'frameMs':140,'alpha':'genuine generated source alpha, faint noise below12 discarded',
-      'palettePerFrameMax':64,'frameBounds':[f.getbbox() for f in frames],
+      'sha256':sha(p),'frames':4,'frameMs':140,'alpha':'genuine generated source alpha normalized to N53 A2 levels after resizing','alphaLevels':[0,64,128,192,255],
+      'paletteSharedLoopMax':64,'blend':'NORMAL','startDelayMs':0,'repeat':-1,
+      'occlusion':'BELOW_BODY' if key in ['ground-fire','warrior-dragon-spirit','mage-halo-ribbons','mage-crystals'] else 'ABOVE_BODY',
+      'hotCoreBlend':'Keep violet/body colour NORMAL; ADD only on a separate masked hot-core, never the whole coloured sheet.',
+      'frameBounds':[f.getbbox() for f in frames],
       'frameSha256':[hashlib.sha256(f.tobytes()).hexdigest() for f in frames],
       'status':'source FX pack, not registered/runtime integrated; positions provisional until cover rig'}
 write(OUT/'n54-legend-hero-fx.json',{'task':'N54 A5','layers':records,'missing':[k for k in CONFIG if k not in records],
