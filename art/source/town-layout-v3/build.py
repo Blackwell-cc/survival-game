@@ -6,6 +6,9 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 import json, hashlib, math, random, sys
 
+if '--historical-only' not in sys.argv:
+    raise SystemExit('OWNER REJECTED town-layout-v3. Do not rebuild or activate. Current work: town-reference-v4. --historical-only permits an explicit historical reproduction only.')
+
 ROOT = Path.cwd()
 OWN = ROOT / 'art/source/town-layout-v3'
 OUT = ROOT / 'docs/art-previews'

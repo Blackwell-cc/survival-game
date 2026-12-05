@@ -2,10 +2,10 @@
   "task": "HUB-LAYOUT-UI-v3",
   "date": "2026-12-06",
   "reviewer": "Codex deputy / root",
-  "ownerDirectionSelected": true,
-  "ownerReviewedTheseNewPreviews": false,
+  "ownerDirectionSelected": false,
+  "ownerReviewedTheseNewPreviews": true,
   "runtimeIntegrationClaimed": false,
-  "designStatus": "ready-for-Code-implementation",
+  "designStatus": "owner-rejected-superseded-v4",
   "counts": {
     "sources": 79,
     "placements": 349,
@@ -44,5 +44,12 @@
     "Code integration or deployed URL"
   ],
   "pipeline": "No new canonical pixels: no conversion/registry mutation required; unchanged source assets only",
-  "reproduce": "py -3.11 art/source/town-layout-v3/audit.py"
+  "reproduce": "py -3.11 art/source/town-layout-v3/audit.py",
+  "ownerCorrection": {
+    "date": "2026-12-06",
+    "decision": "rejected",
+    "supersededBy": "town-reference-v4",
+    "reason": "Owner requires exact UI art/crops/positions and city/NPC reference proportions; v3 approximate layout is not accepted",
+    "onlyFlattenedImageAvailable": true
+  }
 }
