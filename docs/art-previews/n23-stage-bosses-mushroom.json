@@ -1,0 +1,530 @@
+{
+  "task": "N23",
+  "date": "2026-12-05",
+  "status": "in progress",
+  "required": 8,
+  "delivered": 4,
+  "prompt": "art/prompts/32-stage-bosses-mushroom.md",
+  "sourceMode": "One built-in image_gen original two-pose guide per boss; alpha threshold200, remove tiny components, nearest native material sampling, shared24-color palette, baseline alignment",
+  "cell": 160,
+  "frameBaseline": 154,
+  "alpha": [
+    0,
+    255
+  ],
+  "originalIP": true,
+  "selected": false,
+  "integrated": false,
+  "integrationScope": "Artist has not integrated or playtested; Claude imports and registers",
+  "referenceFiles": [
+    {
+      "file": "art/incoming/mon_mushroom_move_2f.png",
+      "sha256": "5e506747b7e957b71ce7d1e8b7e216b745c35710f3881f626362d7dea282bffb"
+    },
+    {
+      "file": "art/incoming/mon_bat_move_2f.png",
+      "sha256": "94b01632f39ab544dc0212487a82102eb2f3931f549f5ed2b0a098c4f5acdf65"
+    },
+    {
+      "file": "art/incoming/mon_wolf_move_2f.png",
+      "sha256": "43a720240ba451cfd8b6948a21a855a6061aada3f9c54d0faa74e7e46b85f4d4"
+    },
+    {
+      "file": "art/incoming/boss_mushroom_queen_move_2f.png",
+      "sha256": "2e0a2293f3d005ad3a228b6309ed59c3bd95a97ede2a6674889f083f6f3a1d5f"
+    },
+    {
+      "file": "art/incoming/boss_bristle_wolf_move_2f.png",
+      "sha256": "b47a7cf9c56c09bd171e01d8649ef5c26b4566794f1a3be852809b61210da577"
+    }
+  ],
+  "assets": [
+    {
+      "file": "boss_elder_mushroom_move_2f.png",
+      "id": "elderMushroom",
+      "base": "mon_mushroom_move_2f.png",
+      "target": [
+        114,
+        102
+      ],
+      "frameSizes": [
+        [
+          118,
+          98
+        ],
+        [
+          110,
+          106
+        ]
+      ],
+      "prompt": "Production sprite sheet for original all-ages UP Class Online game. ONE original boss character shown in TWO DISTINCT animation poses side-by-side, left-to-right in two equally sized square cells, one horizontal row. Sheet aspect2:1, transparent background TRUE ALPHA, generous transparent gutter between poses, neither touches cell edge. Both poses face RIGHT in3/4front view and are the SAME individual with exactly same palette and accessories. Cute-but-cool high-quality native pixel art like the UPClass original mushroom/wingedbat/wolf sprites already shown and the detailed Bristle Wolf stageboss: crisp UNIFORM SMALL SQUARE PIXELS, dark material-colored ONE-PIXEL outline, top-left light,3-4flattones per material, maximum24colors total, no anti-aliasing or softgradients. Intended final320x160 sheet, each160x160cell, lowest paintedpixel row154. Body approx120x105 logicalpixels percell. No ground/shadow, floor, labels, letters, numbers, UI, frameborder, externalstockdesign, crown, skull, gore or scary horror face. No white stickerborder. Keep feet grounded on samebaseline in both poses; animation moves upperbody not canvas baseline. Draw actual distinct poses, no duplicate-frame shortcut. ELDER MUSHROOM: bigger older relative of our small mushroom with broad rounded redcap and cream stalkface. This elder has a WIDE FADED PEACH-TAN CAP #ffd9ae, pale worn irregular spots, a few soft mossgreen lichen patches, a LONG DROOPY MOSS BEARD, bushy WHITE EYEBROWS above simple original dark roundblock eyes, little cream stalk-arms and short rootfeet. In front/right stalkhand holds a GNARLED BROWN TWIG WALKING STICK. Wise slightlygrumpy but kind, NO mouthteeth, no crown. LEFTcell/frame0: heavy hop DOWN, cap wide/squashed, leaning on stick, feet planted. RIGHTcell/frame1: hop UP through the body, cap raised, stalk straighter, beardandarm bob, keep bottomfoot/stick on samebaseline. A few tiny sporedots allowed near cap within eachcell. Wholebodyapprox114wide102tall, no othercharacter.",
+      "source": "C:/Users/Phanu/.codex/generated_images/01a2428b-6eba-7540-abd2-561f939530f7/exec-ae393e63-8bc7-4e5b-8385-a33d6b9de621.png",
+      "path": "art/incoming/boss_elder_mushroom_move_2f.png",
+      "size": [
+        320,
+        160
+      ],
+      "cell": 160,
+      "frames": [
+        {
+          "name": "move-0",
+          "sourceMainBounds": [
+            81,
+            296,
+            784,
+            823
+          ],
+          "targetBodySize": [
+            118,
+            98
+          ],
+          "baseline": 154,
+          "bounds": {
+            "x0": 21,
+            "x1": 138,
+            "y0": 56,
+            "y1": 154
+          },
+          "bodySize": [
+            118,
+            98
+          ],
+          "bodyBounds": {
+            "x0": 21,
+            "x1": 138,
+            "y0": 57,
+            "y1": 154
+          }
+        },
+        {
+          "name": "move-1",
+          "sourceMainBounds": [
+            88,
+            113,
+            753,
+            823
+          ],
+          "targetBodySize": [
+            110,
+            106
+          ],
+          "baseline": 154,
+          "bounds": {
+            "x0": 25,
+            "x1": 139,
+            "y0": 49,
+            "y1": 154
+          },
+          "bodySize": [
+            110,
+            106
+          ],
+          "bodyBounds": {
+            "x0": 25,
+            "x1": 134,
+            "y0": 49,
+            "y1": 154
+          }
+        }
+      ],
+      "colors": 24,
+      "palette": [
+        "#321f18",
+        "#3c281e",
+        "#51412a",
+        "#59552d",
+        "#754b35",
+        "#7a753a",
+        "#82693f",
+        "#8e8441",
+        "#979140",
+        "#a59f43",
+        "#a7a144",
+        "#b57c58",
+        "#b8875e",
+        "#d1a46e",
+        "#d88e5f",
+        "#e5b788",
+        "#f2ab77",
+        "#f2b380",
+        "#f2d1ad",
+        "#f3b17d",
+        "#f5b27d",
+        "#fae7d3",
+        "#fbdbb6",
+        "#fcddbd"
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "poseDifferencePixels": 8271,
+      "sha256": "23365e85c24e844d74fa9db5a0b97ff4377651b49e26d975ea45c2fee1a6b181"
+    },
+    {
+      "file": "boss_sporekeeper_move_2f.png",
+      "id": "sporekeeper",
+      "base": "mon_mushroom_move_2f.png",
+      "target": [
+        122,
+        109
+      ],
+      "frameSizes": [
+        [
+          126,
+          105
+        ],
+        [
+          118,
+          113
+        ]
+      ],
+      "prompt": "Production sprite sheet for original all-ages UP Class Online game. ONE original boss character shown in TWO DISTINCT animation poses side-by-side, left-to-right in two equally sized square cells, one horizontal row. Sheet aspect2:1, transparent background TRUE ALPHA, generous transparent gutter between poses, neither touches cell edge. Both poses face RIGHT in3/4front view and are the SAME individual with exactly same palette and accessories. Cute-but-cool high-quality native pixel art like the UPClass original mushroom/wingedbat/wolf sprites already shown and the detailed Bristle Wolf stageboss: crisp UNIFORM SMALL SQUARE PIXELS, dark material-colored ONE-PIXEL outline, top-left light,3-4flattones per material, maximum24colors total, no anti-aliasing or softgradients. Intended final320x160 sheet, each160x160cell, lowest paintedpixel row154. Body approx120x105 logicalpixels percell. No ground/shadow, floor, labels, letters, numbers, UI, frameborder, externalstockdesign, crown, skull, gore or scary horror face. No white stickerborder. Keep feet grounded on samebaseline in both poses; animation moves upperbody not canvas baseline. Draw actual distinct poses, no duplicate-frame shortcut. SPOREKEEPER: bigger guardian relative of our tiny round redcapped cream-stalk mushroom, here SKY-BLUE cap #9fd2ff. Broad smooth cap has a RING OF ROUND SPORE PODS along the rim, each with a pale luminous dot, not spikes. Cream sturdy stalk with simple dark roundblock eyes and calm watchful face, short little stalkarms and rootfeet. Mossy GREEN SATCHEL and green strap diagonally across stalk. Two or three tiny pale blue spore dots above cap, no large fog. LEFTframe0: hopDOWN, cap low and squashedwide, satchel rests. RIGHTframe1: hopUP throughstalk, cap raised, arms and satchel bob outward. Same bottomrow and identical accessories. No crown, beard,shield or extra mushrooms; distinct from mushroomqueen. Nativebody122x109 approx, crispflatpixelclusters.",
+      "source": "C:/Users/Phanu/.codex/generated_images/01a2428b-6eba-7540-abd2-561f939530f7/exec-863e7e6d-c363-4dc4-b3c0-73ef3badda3a.png",
+      "path": "art/incoming/boss_sporekeeper_move_2f.png",
+      "size": [
+        320,
+        160
+      ],
+      "cell": 160,
+      "frames": [
+        {
+          "name": "move-0",
+          "sourceMainBounds": [
+            82,
+            362,
+            805,
+            833
+          ],
+          "targetBodySize": [
+            126,
+            105
+          ],
+          "baseline": 154,
+          "bounds": {
+            "x0": 17,
+            "x1": 142,
+            "y0": 32,
+            "y1": 154
+          },
+          "bodySize": [
+            126,
+            105
+          ],
+          "bodyBounds": {
+            "x0": 17,
+            "x1": 142,
+            "y0": 50,
+            "y1": 154
+          }
+        },
+        {
+          "name": "move-1",
+          "sourceMainBounds": [
+            65,
+            181,
+            760,
+            833
+          ],
+          "targetBodySize": [
+            118,
+            113
+          ],
+          "baseline": 154,
+          "bounds": {
+            "x0": 21,
+            "x1": 138,
+            "y0": 29,
+            "y1": 154
+          },
+          "bodySize": [
+            118,
+            113
+          ],
+          "bodyBounds": {
+            "x0": 21,
+            "x1": 138,
+            "y0": 42,
+            "y1": 154
+          }
+        }
+      ],
+      "colors": 24,
+      "palette": [
+        "#2e386b",
+        "#312931",
+        "#34324b",
+        "#403d4b",
+        "#40507f",
+        "#43462a",
+        "#566981",
+        "#69743c",
+        "#708fd0",
+        "#76809a",
+        "#798db1",
+        "#7d8c44",
+        "#80b9f8",
+        "#89c5fb",
+        "#909cbc",
+        "#97b0d5",
+        "#acc55a",
+        "#b5cede",
+        "#bbb3a1",
+        "#d2f7f0",
+        "#d4b59d",
+        "#fce0c2",
+        "#fceccf",
+        "#fde2c4"
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "poseDifferencePixels": 8519,
+      "sha256": "bf73607aa1ce1e6d1c020775f8426d2a4c7c87a9d8988609cafe7dd8c29bb95c"
+    },
+    {
+      "file": "boss_glow_guardian_move_2f.png",
+      "id": "glowGuardian",
+      "base": "mon_mushroom_move_2f.png",
+      "target": [
+        129,
+        116
+      ],
+      "frameSizes": [
+        [
+          133,
+          112
+        ],
+        [
+          125,
+          120
+        ]
+      ],
+      "prompt": "Production sprite sheet for original all-ages UP Class Online game. ONE original boss character shown in TWO DISTINCT animation poses side-by-side, left-to-right in two equally sized square cells, one horizontal row. Sheet aspect2:1, transparent background TRUE ALPHA, generous transparent gutter between poses, neither touches cell edge. Both poses face RIGHT in3/4front view and are the SAME individual with exactly same palette and accessories. Cute-but-cool high-quality native pixel art like the UPClass original mushroom/wingedbat/wolf sprites already shown and the detailed Bristle Wolf stageboss: crisp UNIFORM SMALL SQUARE PIXELS, dark material-colored ONE-PIXEL outline, top-left light,3-4flattones per material, maximum24colors total, no anti-aliasing or softgradients. Intended final320x160 sheet, each160x160cell, lowest paintedpixel row154. Body approx120x105 logicalpixels percell. No ground/shadow, floor, labels, letters, numbers, UI, frameborder, externalstockdesign, crown, skull, gore or scary horror face. No white stickerborder. Keep feet grounded on samebaseline in both poses; animation moves upperbody not canvas baseline. Draw actual distinct poses, no duplicate-frame shortcut. GLOW GUARDIAN: a sturdy MINT-GREEN MUSHROOM guardian #bfff9f, wide roundcap with brightly luminous PALE YELLOW-GREEN SPOTS in crisp opaque pixels (NOT gradientglow). On captop stands a LOW CREST OF EXACTLY THREE SMALL GLOWING MUSHROOMS, each tiny stalkandcap, centralonea littlebigger, not a crown. Cream broad stout stalk, protective determined simpleblockeyes, short rootfeet. On FRONT/RIGHT stalk-arm holds a ROUND BARK SHIELD with woodrings, otherlittlearm visible. Cute firmguard, no teeth or scaryface. LEFTframe0: HEAVY HOP DOWN, widecap/body squashed, shieldlow. RIGHTframe1: cap/bodylift through stretchedstalk, shieldbobshigher, littlearmsmove, feet stillbottomsamebaseline. Body129x116nativeapprox. A few tiny sporedotsnearcap, no groundshadow, no crown.",
+      "source": "C:/Users/Phanu/.codex/generated_images/01a2428b-6eba-7540-abd2-561f939530f7/exec-1141d9ad-8a07-4e43-8177-9ee75becb213.png",
+      "path": "art/incoming/boss_glow_guardian_move_2f.png",
+      "size": [
+        320,
+        160
+      ],
+      "cell": 160,
+      "frames": [
+        {
+          "name": "move-0",
+          "sourceMainBounds": [
+            113,
+            343,
+            775,
+            841
+          ],
+          "targetBodySize": [
+            133,
+            112
+          ],
+          "baseline": 154,
+          "bounds": {
+            "x0": 13,
+            "x1": 145,
+            "y0": 43,
+            "y1": 154
+          },
+          "bodySize": [
+            133,
+            112
+          ],
+          "bodyBounds": {
+            "x0": 13,
+            "x1": 145,
+            "y0": 43,
+            "y1": 154
+          }
+        },
+        {
+          "name": "move-1",
+          "sourceMainBounds": [
+            115,
+            164,
+            771,
+            841
+          ],
+          "targetBodySize": [
+            125,
+            120
+          ],
+          "baseline": 154,
+          "bounds": {
+            "x0": 17,
+            "x1": 141,
+            "y0": 35,
+            "y1": 154
+          },
+          "bodySize": [
+            125,
+            120
+          ],
+          "bodyBounds": {
+            "x0": 17,
+            "x1": 141,
+            "y0": 35,
+            "y1": 154
+          }
+        }
+      ],
+      "colors": 24,
+      "palette": [
+        "#1f2b16",
+        "#242b18",
+        "#24301b",
+        "#254427",
+        "#2c2e1b",
+        "#3c4c30",
+        "#578359",
+        "#68855e",
+        "#76a375",
+        "#7b533b",
+        "#87d18e",
+        "#88d390",
+        "#89d491",
+        "#8bd591",
+        "#b18058",
+        "#b6cc9b",
+        "#bbeb7b",
+        "#d6baa0",
+        "#e1f872",
+        "#e6fa71",
+        "#e6fa73",
+        "#f4f1ae",
+        "#f7e2c6",
+        "#fae7cc"
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "poseDifferencePixels": 10325,
+      "sha256": "1e663677a5865b18ee29fd3a03bd75eb2b66a12d95e2fbd6c24fb36fc7b8840f"
+    },
+    {
+      "file": "boss_giant_mushroom_move_2f.png",
+      "id": "giantMushroom",
+      "base": "mon_mushroom_move_2f.png",
+      "target": [
+        152,
+        136
+      ],
+      "frameSizes": [
+        [
+          154,
+          132
+        ],
+        [
+          148,
+          140
+        ]
+      ],
+      "prompt": "Production sprite sheet for original all-ages UP Class Online game. ONE original boss character shown in TWO DISTINCT animation poses side-by-side, left-to-right in two equally sized square cells, one horizontal row. Sheet aspect2:1, transparent background TRUE ALPHA, generous transparent gutter between poses, neither touches cell edge. Both poses face RIGHT in3/4front view and are the SAME individual with exactly same palette and accessories. Cute-but-cool high-quality native pixel art like the UPClass original mushroom/wingedbat/wolf sprites already shown and the detailed Bristle Wolf stageboss: crisp UNIFORM SMALL SQUARE PIXELS, dark material-colored ONE-PIXEL outline, top-left light,3-4flattones per material, maximum24colors total, no anti-aliasing or softgradients. Intended final320x160 sheet, each160x160cell, lowest paintedpixel row154. Body approx120x105 logicalpixels percell. No ground/shadow, floor, labels, letters, numbers, UI, frameborder, externalstockdesign, crown, skull, gore or scary horror face. No white stickerborder. Keep feet grounded on samebaseline in both poses; animation moves upperbody not canvas baseline. Draw actual distinct poses, no duplicate-frame shortcut. GIANT MUSHROOM: largest stageboss, a towering broadcap ROSY-RED mushroom #ffa5a5 with BIG CREAM SPOTS, mossgreen tufts on capedge, thick sturdy CREAM STALK and thick short ROOT-LIKE FEET. TWO SMALLER MUSHROOMS GROW FROM ITS SHOULDERS, one eachside, palecreamstalkandrosyredcap. Simple darkblock eyes under firm brows, stern butallages, no scarymouth, NO CROWN, NO gold, NO queen's teal spots or frillyskirt. Nativebody152x136 per160cell almostfillframewithfewpixelspadding. LEFTframe0: BIG HOP DOWN, widest cap and body squash, rootfeet planted, shouldermushrooms low. RIGHTframe1: stretchbody and caphigher, armsbob, shouldermushrooms bobup, stilllowestfoot samebaseline. Keep same redcapspotpattern and moss locations acrossbothposes. A few tiny sporepixels onlyabove/aroundcap, no floor or groundshadow.",
+      "source": "C:/Users/Phanu/.codex/generated_images/01a2428b-6eba-7540-abd2-561f939530f7/exec-1217d520-fdf7-43e8-9e9f-e02f411b4e00.png",
+      "path": "art/incoming/boss_giant_mushroom_move_2f.png",
+      "size": [
+        320,
+        160
+      ],
+      "cell": 160,
+      "frames": [
+        {
+          "name": "move-0",
+          "sourceMainBounds": [
+            46,
+            244,
+            834,
+            854
+          ],
+          "targetBodySize": [
+            154,
+            132
+          ],
+          "baseline": 154,
+          "bounds": {
+            "x0": 3,
+            "x1": 156,
+            "y0": 11,
+            "y1": 154
+          },
+          "bodySize": [
+            154,
+            132
+          ],
+          "bodyBounds": {
+            "x0": 3,
+            "x1": 156,
+            "y0": 23,
+            "y1": 154
+          }
+        },
+        {
+          "name": "move-1",
+          "sourceMainBounds": [
+            59,
+            58,
+            817,
+            854
+          ],
+          "targetBodySize": [
+            148,
+            140
+          ],
+          "baseline": 154,
+          "bounds": {
+            "x0": 6,
+            "x1": 153,
+            "y0": 11,
+            "y1": 154
+          },
+          "bodySize": [
+            148,
+            140
+          ],
+          "bodyBounds": {
+            "x0": 6,
+            "x1": 153,
+            "y0": 15,
+            "y1": 154
+          }
+        }
+      ],
+      "colors": 23,
+      "palette": [
+        "#351d18",
+        "#3f261e",
+        "#656023",
+        "#785237",
+        "#7e7e2b",
+        "#8f8041",
+        "#9da038",
+        "#a4a93a",
+        "#bd4e4e",
+        "#bea46e",
+        "#cea589",
+        "#d0b183",
+        "#d18a78",
+        "#e86968",
+        "#e86a69",
+        "#e96e6c",
+        "#f5d4b4",
+        "#fae4c7",
+        "#fae5c9",
+        "#fce4c6",
+        "#fce5c8",
+        "#fde5c6",
+        "#fde7ca"
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "poseDifferencePixels": 14465,
+      "sha256": "d1243c700f9b03dd793bc7bfb8586f98e46c7a4ccb47ae5fad2f4eaebabd408a"
+    }
+  ]
+}

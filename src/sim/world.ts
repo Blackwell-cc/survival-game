@@ -10,7 +10,7 @@ import { createBossBrain, updateBoss, type BossBrain } from './boss';
 import { personalPhase, steerEnemy } from './behaviour';
 import { DT } from './constants';
 import { SpatialGrid } from './grid';
-import { ObstacleIndex, buildMap } from './mapgen';
+import { ObstacleIndex, buildMap, objectiveClearZones } from './mapgen';
 import { Objective } from './objectives';
 import { MAX_CHAR_LEVEL } from './charLevel';
 import { SLOT_LEVELS, rollChoices, slotsAt, xpToNext } from './progression';
@@ -162,7 +162,7 @@ export class World {
     this.rng = new Rng(options.seed);
     this.spawnRadius = options.spawnRadius;
     this.arrivals = monsterArrivals(options.stage);
-    this.map = buildMap(options.stage.map, options.seed);
+    this.map = buildMap(options.stage.map, options.seed, objectiveClearZones(options.stage.objective));
     this.objective = options.stage.objective ? new Objective(options.stage.objective) : null;
     this.blockers = new ObstacleIndex(this.map.obstacles, this.map.half);
     const charLevel = Math.max(1, Math.floor(options.charLevel));
