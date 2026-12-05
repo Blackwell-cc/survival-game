@@ -5,6 +5,8 @@ from functools import lru_cache
 import json,hashlib,sys
 ROOT=Path(__file__).resolve().parents[2]
 skill=sys.argv[1];OUT=Path(sys.argv[2]).resolve() if len(sys.argv)>2 else ROOT/'art/.scratch/n53'
+SOURCE_ROOT=Path(sys.argv[3]).resolve() if len(sys.argv)>3 else ROOT
+assert SOURCE_ROOT==ROOT or OUT!=ROOT/'art/incoming','External sources are scratch-only; merge source commits before canonical production.'
 OUT.mkdir(parents=True,exist_ok=True)
 PREVIEW=ROOT/'docs/art-previews' if OUT==ROOT/'art/incoming' else OUT
 prefix='n53-'+skill if PREVIEW!=OUT else skill
@@ -16,8 +18,12 @@ if fixPath.exists():
 ALPHA=[0,64,128,192,255];assets=[]
 for spec in plan['assets']:
  if spec['skill']!=skill or not spec['source']:continue
- source=ROOT/spec['source'];raw=Image.open(source).convert('RGBA');cols,rows=spec['layout'];cell=spec['cell'];count=spec['frames']
- frames=[raw.crop((round(i%cols*raw.width/cols),round(i//cols*raw.height/rows),round((i%cols+1)*raw.width/cols),round((i//cols+1)*raw.height/rows))) for i in range(count)]
+ source=SOURCE_ROOT/spec['source'];raw=Image.open(source).convert('RGBA');cols,rows=spec['layout'];cell=spec['cell'];count=spec['frames']
+ recordedCrops=spec.get('frameCrops',spec.get('sourceCrops'))
+ if recordedCrops:
+  assert len(recordedCrops)==count
+  frames=[raw.crop((x,y,x+w,y+h)) for x,y,w,h in recordedCrops]
+ else:frames=[raw.crop((round(i%cols*raw.width/cols),round(i//cols*raw.height/rows),round((i%cols+1)*raw.width/cols),round((i//cols+1)*raw.height/rows))) for i in range(count)]
  boxes=[f.getchannel('A').point(lambda a:255 if a>=48 else 0).getbbox() for f in frames];valid=[b for b in boxes if b]
  union=(min(b[0] for b in valid),min(b[1] for b in valid),max(b[2] for b in valid),max(b[3] for b in valid))
  if spec.get('preserveCell'):union=(0,0,frames[0].width,frames[0].height)
@@ -68,6 +74,13 @@ for spec in plan['assets']:
  assets.append(dict(file=spec['file'],path=str(path.relative_to(ROOT)).replace('\\','/'),grid=sheet.size,size=sheet.size,cell=cell,frameCount=count,frames=meta,colors=colors,alphaSteps=alpha,kind=spec['kind'],element=spec['element'],scale=1,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),provenance=dict(sourcePath=spec['source'],sourceSha256=hashlib.sha256(source.read_bytes()).hexdigest(),prompt=spec['prompt'],layout=spec['layout'],commonCrop=union,fitBox=spec['fit'],normalization=normalization)))
  for key in ['editPrompt','referenceImage','referenceSha256','discardedDraft']:
   if key in spec:assets[-1]['provenance'][key]=spec[key]
+ for key in ['sourceMetadata','producer','generatorOutputPath','authoredPhases','peakFrame','referenceRoles']:
+  if key in spec:assets[-1]['provenance'][key]=spec[key]
+ if recordedCrops:assets[-1]['provenance']['sourceFrameCrops']=recordedCrops
+ if spec.get('sourceGroundAnchorPerCell'):
+  ax,ay=spec['sourceGroundAnchorPerCell'];sx=size[0]/(union[2]-union[0]);sy=size[1]/(union[3]-union[1])
+  assets[-1]['nativeGroundAnchor']=[round((cell-size[0])//2+(ax-union[0])*sx,3),round((cell-size[1])//2+(ay-union[1])*sy,3)]
+  assets[-1]['provenance']['sourceGroundAnchorPerCell']=[ax,ay]
  if clearedCounts:assets[-1]['provenance']['alphaCleanup']=dict(box=spec['centralClearBox'],deletedVisiblePixelsPerFrame=clearedCounts,method='Only delete residual alpha in the explicitly required central third; no generated rim/shard body added or constructed.')
  if 'discardedEdits' in spec:assets[-1]['provenance']['discardedEdits']=spec['discardedEdits']
 (PREVIEW/(prefix+'-manifest.json')).write_text(json.dumps(dict(task='N53',skill=skill,assets=assets),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
@@ -75,7 +88,7 @@ grass=Image.open(ROOT/'public/assets/tile_grass_a.png').convert('RGBA')
 W=max(a['cell']*a['frameCount']*2 for a in assets)+160;H=sum(a['cell']*4+56 for a in assets)
 proof=Image.new('RGB',(W,H),'#1a1526');draw=ImageDraw.Draw(proof);y=0
 for a in assets:
- cold=a['element'] in ('arcane','arcane-ice','ice','storm-max');darkBlend='ADD' if cold or a['kind']=='light' else 'NORMAL';grassBlend='NORMAL' if cold else darkBlend
+ cold=a['element'] in ('arcane','arcane-ice','ice','storm-max') or (a['element']=='storm' and a['kind']=='solid');darkBlend='ADD' if cold or a['kind']=='light' else 'NORMAL';grassBlend='NORMAL' if cold else darkBlend
  draw.text((8,y+4),a['file']+' | all frames 2x / dark '+darkBlend+' then grass '+grassBlend,fill='white');sheet=Image.open(ROOT/a['path']).convert('RGBA');c=a['cell'];y+=28
  for row in range(2):
   for i in range(a['frameCount']):

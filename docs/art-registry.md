@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-06 (Asia/Bangkok) · 703 ไฟล์ใน 54 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-06 (Asia/Bangkok) · 706 ไฟล์ใน 54 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -59,7 +59,7 @@
 | N51 ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 · ใช้ในเกมแล้ว) | 16 | 1 | 16 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n51-hero-hd-sheets.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N50 ตึกหมู่บ้าน N50 55 PNG — MAP-POIปรับบอร์ด/น้ำพุ/น้ำ3แล้ว; รอนำเข้ารุ่นใหม่ | 55 | 2 | 55 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-poi-native-atlas.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N52b เอฟเฟกต์ Mage รอบสองครบ25/25: น้ำแข็ง/ร่าย16และไฟ5เจ้าของผ่าน · Claudeผ่านอีก3 ขอบแสง และแสงร้อนN52d | 25 | 2 | 25 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) · [GIF](art-previews/n52-mage-vfx-frost.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N53 เอฟเฟกต์ Mage ส่วนที่เหลือ N53 — 22/27 ไฟล์ | 22 | 2 | 22 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n53-bolt.png) · [GIF](art-previews/n53-bolt.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N53 เอฟเฟกต์ Mage ส่วนที่เหลือ N53 — 25/27 ไฟล์ | 25 | 2 | 25 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n53-bolt.png) · [GIF](art-previews/n53-bolt.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | MAP-TEX ของตกแต่งแมพใหม่ — มอส ใบไม้ และซากหิน 4 PNG | 4 | 2 | 4 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-tex-additions-backgrounds.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | MAP-POI ประตูผ่านโซนและหลักนำทาง — 5 PNG (น้ำพุ/บอร์ด3ไฟล์แทนใน N50) | 5 | 2 | 5 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-poi-gate-native-atlas.png) · [GIF](art-previews/map-poi-gate-staged-compact.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
@@ -73,7 +73,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 703 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 706 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -1109,7 +1109,7 @@
 | [fx_fire_ground_8f.png](../art/incoming/fx_fire_ground_8f.png) | 1024×128 | `cc7618791018` | พร้อมให้ Claude นำเข้า |
 | [fx_fire_scorch_1f.png](../art/incoming/fx_fire_scorch_1f.png) | 128×128 | `03c8935dc5c3` | พร้อมให้ Claude นำเข้า |
 
-### N53 — เอฟเฟกต์ Mage ส่วนที่เหลือ N53 — 22/27 ไฟล์
+### N53 — เอฟเฟกต์ Mage ส่วนที่เหลือ N53 — 25/27 ไฟล์
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n53-mage-vfx.md)
 
@@ -1137,6 +1137,9 @@
 | [fx_icelance_8f.png](../art/incoming/fx_icelance_8f.png) | 1024×128 | `41ee93d1a860` | พร้อมให้ Claude นำเข้า |
 | [fx_icelance_max_8f.png](../art/incoming/fx_icelance_max_8f.png) | 1536×192 | `0350ebc2cd62` | พร้อมให้ Claude นำเข้า |
 | [fx_icelance_trail_1f.png](../art/incoming/fx_icelance_trail_1f.png) | 64×64 | `e798920c6afd` | พร้อมให้ Claude นำเข้า |
+| [fx_storm_cloud_8f.png](../art/incoming/fx_storm_cloud_8f.png) | 1280×160 | `51ea5c6e6ee5` | พร้อมให้ Claude นำเข้า |
+| [fx_storm_strike_12f.png](../art/incoming/fx_storm_strike_12f.png) | 3072×256 | `c68c5cfdc89c` | พร้อมให้ Claude นำเข้า |
+| [fx_storm_strike_max_12f.png](../art/incoming/fx_storm_strike_max_12f.png) | 3072×256 | `93e3be4c9b66` | พร้อมให้ Claude นำเข้า |
 
 ### MAP-TEX — ของตกแต่งแมพใหม่ — มอส ใบไม้ และซากหิน 4 PNG
 

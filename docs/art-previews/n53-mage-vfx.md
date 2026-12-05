@@ -99,3 +99,15 @@ COPY3/3 binary/RGBAเต็ม430,080พิกเซล/17unique/64RGB/allowed5
 ## ผลตรวจล่าสุดจาก Claude
 
 Claude ตรวจ N53e ที่30e602b/54c08ae ผ่านทั้งBreakและMaxแล้ว ตามprompt57และusageOverridesที่รับจากAUTO11d17f0 ข้อความรอตรวจด้านบนเป็นประวัติตอนส่ง ชุดแก้พร้อมนำเข้าตามClaude ยังไม่อ้างเข้าruntime ส่วนBlinkสามภาพและpreview NORMALฉบับ0a70eaeผ่านด้วย
+
+## พายุสายฟ้า — เพิ่ม3ไฟล์/32เฟรม รวม25/27/227เฟรม
+
+`fx_storm_cloud_8f.png`160×8, `fx_storm_strike_12f.png`256×12, `fx_storm_strike_max_12f.png`256×12 รับrawbuiltin image_genจากW2ที่Headตรวจ44sourcecellsรวมเสาแสงแล้ว ไม่genพายุซ้ำ เก็บต้นฉบับ/prompt/phase/refrolesใน `art/source/n53-storm-guides/generation.json` ลด64RGB/alpha5ระดับด้วยcommonunionfitร่วมทั้งsheet ไม่ขยายช่วงfadeแยก ใช้frameCropsที่ผู้สร้างระบุสำหรับcloud443/444px
+
+![เมฆและสายฟ้า Lv1/Lv3/Max](n53-storm.gif)
+
+![ครบ32เฟรม พิสูจน์ม่วงNORMALหญ้า/ADDมืด](n53-storm-native.png)
+
+เมฆเป็นbody NORMAL สายฟ้าทองADD ส่วนMaxม่วงNORMALบนหญ้า/เฉพาะแกนขาวADD25% จุดพื้น native Regular(123.09,236.584), Max(129.526,232.523) คำนวณจากsourcecontact90%/84%เดียวกันทุกเฟรม จึงไม่ใช้จุดยึด.9แบบเดาทั้งสองไฟล์ เมฆยึดcentre Hero neutralidle0/cast6ชาร์จstaffGem คงrigจริง ไม่มีท่าidle/runใหม่
+
+GIF128×50ms/1,360,443ไบต์ ชาร์จ0–15 เมฆ16–112 เริ่มฟ้าผ่า32/stagger6/highlevelwave2delay44 จบ124–127 สาธิต1/3/5เป้าเป็นภาพสกิล ไม่ใช่runtimeผลดาเมจ COPY3/3 binary/RGBAเต็ม1,777,664พิกเซล/32unique/64RGB/5alpha/ขอบ2/sourceSHAผ่าน ถอดGIFครบ128และเปิดnative32+actualdecoded10/25/42/51/64/88แล้ว อีก22N53และN52b25ไฟล์ไบต์เดิม ผล `n53-storm-qa.json` ส่งClaudeตรวจ ไม่อ้างownerอนุมัติหรือเข้าเกมแล้ว เหลือMoments2/24เฟรม
