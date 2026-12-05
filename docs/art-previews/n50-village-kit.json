@@ -1,6 +1,6 @@
 {
   "task": "N50",
-  "created": 1,
+  "created": 7,
   "plannedCount": 55,
   "countNote": "Queue says approximately56; exact current prompt55B has55 named PNG. No unrequested extra asset added. Root confirmed55.",
   "sourcePlan": "art/source/n50-plan.json",
@@ -78,7 +78,7 @@
         }
       },
       "path": "art/incoming/prop_town_house_red.png",
-      "status": "created; style anchor for root review",
+      "status": "root style PASS; published3301e2c; canonical frozen",
       "sha256": "73aca3a3899fd96c999c45c636b8c2af3686eacabdd9de5794db1f490cd0c6e5",
       "colors": 44,
       "palette": [
@@ -243,10 +243,1169 @@
           "#73656b"
         ],
         "shadowFinishing": "Extract source neutral near-black floor shadow at lower-right; binary threshold and end above frontbase, preserving right/bottom canvas margin."
-      }
+      },
+      "pipelineArgs": []
+    },
+    {
+      "key": "bell_tower",
+      "file": "prop_town_bell_tower.png",
+      "worldSize": [
+        120,
+        300
+      ],
+      "grid": [
+        240,
+        600
+      ],
+      "scale": 2,
+      "colorLimit": 48,
+      "pin": 2,
+      "group": "town-frame",
+      "description": "Stone landmark tower with gold bell under pointed red roof, gold sun disc with8short rays, sunflowers.",
+      "conceptWorldAnchor": [
+        960,
+        490
+      ],
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          120,
+          598
+        ],
+        "frontBaseRow": 598,
+        "doorCentre": [
+          111,
+          539
+        ],
+        "doorBase": [
+          111,
+          585
+        ],
+        "interaction": [
+          111,
+          598
+        ],
+        "chimneyTop": null,
+        "lanterns": [
+          [
+            58,
+            510
+          ],
+          [
+            157,
+            510
+          ]
+        ],
+        "windowLights": [
+          [
+            110,
+            334
+          ],
+          [
+            171,
+            337
+          ],
+          [
+            174,
+            418
+          ]
+        ],
+        "bellCentre": [
+          111,
+          264
+        ],
+        "sunCentre": [
+          108,
+          398
+        ],
+        "gatePassage": null,
+        "blockingFootprint": {
+          "x": 29,
+          "y": 554,
+          "width": 184,
+          "depth": 45,
+          "bottom": 599
+        }
+      },
+      "path": "art/incoming/prop_town_bell_tower.png",
+      "status": "created; root batch review",
+      "sha256": "2fbd0e0187f690a190d2ba5fb89e787a9cd9bbbf1eb1e725cd44c7ab7bbf8205",
+      "colors": 41,
+      "palette": [
+        "#572a29",
+        "#392925",
+        "#f5cb54",
+        "#e7a52d",
+        "#f5edc9",
+        "#df773b",
+        "#fae69c",
+        "#b87121",
+        "#b94e2d",
+        "#9b3f2a",
+        "#916334",
+        "#7d3328",
+        "#cf6032",
+        "#ec9149",
+        "#c4934a",
+        "#744325",
+        "#b28f6b",
+        "#f0ac60",
+        "#dcba92",
+        "#e8cda8",
+        "#553b29",
+        "#75502f",
+        "#ad7839",
+        "#9c8b7a",
+        "#8b7059",
+        "#625650",
+        "#73656b",
+        "#caa47c",
+        "#f2ddbd",
+        "#4c4447",
+        "#d7aa60",
+        "#deccb4",
+        "#b7a38d",
+        "#817166",
+        "#cbb69f",
+        "#536733",
+        "#71853c",
+        "#adba64",
+        "#91a451",
+        "#384c32",
+        "#000000"
+      ],
+      "guide": "art/source/n50-bell_tower-guide.png",
+      "guideSHA256": "85d14cd09a53f63f1d7dfe47aa5f547ce511e5233577499154f19a59e53fe229",
+      "prompt": "Use-case stylized-concept. A BRAND NEW standalone original pixel-art game building/prop for UP Class Online. References are our approved OWN village identity and finished red-house style anchor ONLY, never crop/paste or trace their pixels. Fresh new raster per asset. Genuine transparent background. Game camera top-down three-quarter FRONT view, slight visible right side, visible roof planes, horizontal front foundation base. Warm sunrise light upper-left. HD2nativepixels/worldpixel, crisp thin1nativepixel local dark-hue outline (no white sticker border), detailed small native pixels and4-5clean material ramps, not a blurred painting. Palette≤48 except smaller pieces≤24 as specified. No text/letters/numbers, no human/animals, no environment or ground plane baked in. Complete full piece visible, all roofs and bases in frame. Pureblack#000000 reserved ONLY for a SHORT cast FLOOR SHADOW down-right from back footprint, with clear right/bottom canvas room; never use black for outlines/windows/doors/voids. Front-base bottomcentre on last2rows of final grid. Match warm grey-beige stone blocks, cream plaster/dark timber and red-orange terracotta roof family of approved N48/N50 red house.\nSPECIFIC ASSET: Native240x600grid / world120x300 (portrait tall). Pin02 SUN BELL TOWER landmark: tall slender warm-grey stone tower, a GOLD BELL visible in an open upper belfry under a pointed red-orange roof, a large golden SUN DISC on its middle front, exactly one circle with EIGHT SHORT rays (ray length~one-third disc radius, NEVER long wheel spokes). Sunflowers grow around its lower stone base. Small arched wooden lower door, tiny warm lit windows, no church cross, no real religious imagery. Bell tower should feel6timesheroheight, it is NOT an ordinary cottage. No smoke. Full high spire and all sunflowers visible.",
+      "bodyBounds": [
+        13,
+        5,
+        211,
+        598
+      ],
+      "shadowMaskBounds": [
+        199,
+        582,
+        225,
+        597
+      ],
+      "visibleShadowBounds": [
+        199,
+        582,
+        225,
+        597
+      ],
+      "visibleBlackShadowPixels": 146,
+      "bodyBlackPixels": 0,
+      "finishing": {
+        "key": "bell_tower",
+        "source": "art/source/n50-bell_tower-guide.png",
+        "sourceSize": [
+          793,
+          1983
+        ],
+        "sourceCrop": [
+          49,
+          13,
+          742,
+          1947
+        ],
+        "sourceCleanup": {
+          "allAlphaPixels": 731495,
+          "mainBodyPixels": 727855,
+          "enclosedCavityPixels": 11423,
+          "shadowPixels": 2566,
+          "discardedOtherComponents": true
+        },
+        "grid": [
+          240,
+          600
+        ],
+        "scale": 2,
+        "colorLimit": 48,
+        "bodyBounds": [
+          13,
+          5,
+          211,
+          598
+        ],
+        "visibleShadowBounds": [
+          199,
+          582,
+          225,
+          597
+        ],
+        "frontBase": 598,
+        "fit": {
+          "uniform": true,
+          "factor": 0.30749354005167956,
+          "placement": [
+            13,
+            5,
+            213,
+            595
+          ]
+        },
+        "gateCalibration": null,
+        "sha256": "2fbd0e0187f690a190d2ba5fb89e787a9cd9bbbf1eb1e725cd44c7ab7bbf8205"
+      },
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": []
+    },
+    {
+      "key": "gate_north",
+      "file": "prop_town_gate_north.png",
+      "worldSize": [
+        260,
+        220
+      ],
+      "grid": [
+        520,
+        440
+      ],
+      "scale": 2,
+      "colorLimit": 48,
+      "pin": 1,
+      "group": "town-frame",
+      "description": "Twin round stone towers with red cone roofs, open arch and red sun banners.104worldpx passage.",
+      "conceptWorldAnchor": [
+        1200,
+        300
+      ],
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          260,
+          438
+        ],
+        "frontBaseRow": 438,
+        "doorCentre": [
+          260,
+          390
+        ],
+        "doorLeafCentres": [
+          [
+            145,
+            348
+          ],
+          [
+            357,
+            348
+          ]
+        ],
+        "interaction": [
+          260,
+          438
+        ],
+        "chimneyTop": null,
+        "lanterns": [
+          [
+            138,
+            267
+          ],
+          [
+            383,
+            267
+          ]
+        ],
+        "windowLights": [
+          [
+            78,
+            233
+          ],
+          [
+            436,
+            233
+          ]
+        ],
+        "gatePassage": {
+          "x": 156,
+          "y": 344,
+          "width": 208,
+          "height": 96,
+          "worldWidth": 104,
+          "openingTop": 234,
+          "foot": [
+            260,
+            438
+          ]
+        },
+        "blockingFootprint": {
+          "kind": "two-piers-no-collider-across-passage",
+          "boxes": [
+            {
+              "x": 14,
+              "y": 352,
+              "width": 142,
+              "depth": 87
+            },
+            {
+              "x": 364,
+              "y": 352,
+              "width": 139,
+              "depth": 87
+            }
+          ],
+          "passageHole": {
+            "x": 156,
+            "width": 208
+          },
+          "width": 489,
+          "depth": 87,
+          "bottom": 439
+        }
+      },
+      "requiredPassageWidth": 208,
+      "path": "art/incoming/prop_town_gate_north.png",
+      "status": "created; root batch review",
+      "sha256": "99be4a29c6847f23ea5734ccc2e1cf600112f9bb87d624cc5eb20986161e2971",
+      "colors": 37,
+      "palette": [
+        "#572a29",
+        "#392925",
+        "#744325",
+        "#c4934a",
+        "#b87121",
+        "#ad7839",
+        "#916334",
+        "#e7a52d",
+        "#f5cb54",
+        "#ec9149",
+        "#fae69c",
+        "#df773b",
+        "#b94e2d",
+        "#f0ac60",
+        "#f5edc9",
+        "#7d3328",
+        "#9b3f2a",
+        "#553b29",
+        "#cf6032",
+        "#75502f",
+        "#e8cda8",
+        "#d7aa60",
+        "#dcba92",
+        "#cbb69f",
+        "#caa47c",
+        "#b28f6b",
+        "#b7a38d",
+        "#8b7059",
+        "#f2ddbd",
+        "#9c8b7a",
+        "#73656b",
+        "#4c4447",
+        "#f3d4cc",
+        "#625650",
+        "#817166",
+        "#deccb4",
+        "#000000"
+      ],
+      "guide": "art/source/n50-gate_north-guide.png",
+      "guideSHA256": "077a121f529577754a540d38a9cd6181b5b0c760165b077e41498ed8fbcc153e",
+      "prompt": "Use-case stylized-concept. A BRAND NEW standalone original pixel-art game building/prop for UP Class Online. References are our approved OWN village identity and finished red-house style anchor ONLY, never crop/paste or trace their pixels. Fresh new raster per asset. Genuine transparent background. Game camera top-down three-quarter FRONT view, slight visible right side, visible roof planes, horizontal front foundation base. Warm sunrise light upper-left. HD2nativepixels/worldpixel, crisp thin1nativepixel local dark-hue outline (no white sticker border), detailed small native pixels and4-5clean material ramps, not a blurred painting. Palette≤48 except smaller pieces≤24 as specified. No text/letters/numbers, no human/animals, no environment or ground plane baked in. Complete full piece visible, all roofs and bases in frame. Pureblack#000000 reserved ONLY for a SHORT cast FLOOR SHADOW down-right from back footprint, with clear right/bottom canvas room; never use black for outlines/windows/doors/voids. Front-base bottomcentre on last2rows of final grid. Match warm grey-beige stone blocks, cream plaster/dark timber and red-orange terracotta roof family of approved N48/N50 red house.\nSPECIFIC ASSET: Native520x440grid / world260x220. Pin01 ADVENTURE NORTH GATE: two ROUND grey-beige stone towers with crenellated upper gallery and red-orange CONE roofs, connected by one broad stone arch. Front opening is fully OPEN and truly TRANSPARENT through to the background; clear passage EXACTLY208nativepixels=104worldpixels wide at the base, centredx260. Twin wooden gate doors swung against the sides, no closed doors or bars blocking the opening. Red banners with gold sun circle+8SHORT rays on tower fronts, small lit lanterns. Symmetrical recognizable N48 gate, no attached long wall segments, no floor painted through passage, NO black void; opening must be transparent.",
+      "bodyBounds": [
+        7,
+        4,
+        497,
+        438
+      ],
+      "shadowMaskBounds": [
+        481,
+        401,
+        513,
+        434
+      ],
+      "visibleShadowBounds": [
+        481,
+        401,
+        513,
+        434
+      ],
+      "visibleBlackShadowPixels": 354,
+      "bodyBlackPixels": 0,
+      "finishing": {
+        "key": "gate_north",
+        "source": "art/source/n50-gate_north-guide.png",
+        "sourceSize": [
+          1363,
+          1154
+        ],
+        "sourceCrop": [
+          45,
+          17,
+          1312,
+          1108
+        ],
+        "sourceCleanup": {
+          "allAlphaPixels": 777591,
+          "mainBodyPixels": 773995,
+          "enclosedCavityPixels": 69,
+          "shadowPixels": 2609,
+          "discardedOtherComponents": true
+        },
+        "grid": [
+          520,
+          440
+        ],
+        "scale": 2,
+        "colorLimit": 48,
+        "bodyBounds": [
+          7,
+          4,
+          497,
+          438
+        ],
+        "visibleShadowBounds": [
+          481,
+          401,
+          513,
+          434
+        ],
+        "frontBase": 438,
+        "fit": {
+          "uniform": true,
+          "factor": 0.3983516483516483,
+          "placement": [
+            7,
+            4,
+            505,
+            435
+          ]
+        },
+        "gateCalibration": {
+          "sourceGap": [
+            169,
+            332
+          ],
+          "sourceGapWidth": 163,
+          "scanY": 420,
+          "targetGap": [
+            156,
+            364
+          ],
+          "targetWidth": 208,
+          "worldWidth": 104,
+          "clearLowerRows": [
+            344,
+            439
+          ],
+          "openingTop": 234,
+          "method": "native three-segment horizontal pixel warp, transparent lower208px passage, source stone jamb extension if needed; goldsun pixel shapes restored from same prewarp generated raster atuniformaspect"
+        },
+        "sha256": "99be4a29c6847f23ea5734ccc2e1cf600112f9bb87d624cc5eb20986161e2971"
+      },
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": []
+    },
+    {
+      "key": "gate_south",
+      "file": "prop_town_gate_south.png",
+      "worldSize": [
+        240,
+        200
+      ],
+      "grid": [
+        480,
+        400
+      ],
+      "scale": 2,
+      "colorLimit": 48,
+      "pin": 22,
+      "group": "town-frame",
+      "description": "Smaller same family south gate.104worldpx passage.",
+      "conceptWorldAnchor": [
+        1200,
+        1620
+      ],
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          240,
+          398
+        ],
+        "frontBaseRow": 398,
+        "doorCentre": [
+          240,
+          350
+        ],
+        "doorLeafCentres": [
+          [
+            124,
+            339
+          ],
+          [
+            354,
+            339
+          ]
+        ],
+        "interaction": [
+          240,
+          398
+        ],
+        "chimneyTop": null,
+        "lanterns": [
+          [
+            108,
+            237
+          ],
+          [
+            372,
+            237
+          ]
+        ],
+        "windowLights": [
+          [
+            29,
+            284
+          ],
+          [
+            446,
+            284
+          ]
+        ],
+        "gatePassage": {
+          "x": 136,
+          "y": 304,
+          "width": 208,
+          "height": 96,
+          "worldWidth": 104,
+          "openingTop": 223,
+          "foot": [
+            240,
+            398
+          ]
+        },
+        "blockingFootprint": {
+          "kind": "two-piers-no-collider-across-passage",
+          "boxes": [
+            {
+              "x": 8,
+              "y": 312,
+              "width": 128,
+              "depth": 87
+            },
+            {
+              "x": 344,
+              "y": 312,
+              "width": 124,
+              "depth": 87
+            }
+          ],
+          "passageHole": {
+            "x": 136,
+            "width": 208
+          },
+          "width": 460,
+          "depth": 87,
+          "bottom": 399
+        }
+      },
+      "requiredPassageWidth": 208,
+      "path": "art/incoming/prop_town_gate_south.png",
+      "status": "created; root batch review",
+      "sha256": "dd7a6d0e547ebdcf70299beabb2cf3b9e1f8af9de6ca843a13eea726865a418f",
+      "colors": 36,
+      "palette": [
+        "#572a29",
+        "#392925",
+        "#75502f",
+        "#744325",
+        "#9b3f2a",
+        "#e7a52d",
+        "#f5cb54",
+        "#b87121",
+        "#df773b",
+        "#f5edc9",
+        "#ec9149",
+        "#fae69c",
+        "#cf6032",
+        "#b94e2d",
+        "#f0ac60",
+        "#7d3328",
+        "#553b29",
+        "#916334",
+        "#c4934a",
+        "#d7aa60",
+        "#ad7839",
+        "#e8cda8",
+        "#dcba92",
+        "#b28f6b",
+        "#8b7059",
+        "#caa47c",
+        "#4c4447",
+        "#9c8b7a",
+        "#f2ddbd",
+        "#73656b",
+        "#625650",
+        "#cbb69f",
+        "#817166",
+        "#b7a38d",
+        "#deccb4",
+        "#000000"
+      ],
+      "guide": "art/source/n50-gate_south-guide.png",
+      "guideSHA256": "f54a1a937ff655b498c134f8f3af0f6b5aa90e0ffd8ac2781cdde093995e81b2",
+      "prompt": "Use-case stylized-concept. A BRAND NEW standalone original pixel-art game building/prop for UP Class Online. References are our approved OWN village identity and finished red-house style anchor ONLY, never crop/paste or trace their pixels. Fresh new raster per asset. Genuine transparent background. Game camera top-down three-quarter FRONT view, slight visible right side, visible roof planes, horizontal front foundation base. Warm sunrise light upper-left. HD2nativepixels/worldpixel, crisp thin1nativepixel local dark-hue outline (no white sticker border), detailed small native pixels and4-5clean material ramps, not a blurred painting. Palette≤48 except smaller pieces≤24 as specified. No text/letters/numbers, no human/animals, no environment or ground plane baked in. Complete full piece visible, all roofs and bases in frame. Pureblack#000000 reserved ONLY for a SHORT cast FLOOR SHADOW down-right from back footprint, with clear right/bottom canvas room; never use black for outlines/windows/doors/voids. Front-base bottomcentre on last2rows of final grid. Match warm grey-beige stone blocks, cream plaster/dark timber and red-orange terracotta roof family of approved N48/N50 red house.\nSPECIFIC ASSET: Native480x400grid / world240x200. Pin22 SOUTH GATE: slightly smaller matching twin ROUND grey-beige stone towers with red-orange CONE roofs, crenellated gallery and broad arch, red sun banners with circle+8SHORT rays, warm lanterns. OPEN truly transparent centre passage EXACTLY208nativepixels=104worldpixels wide at base, centredx240, no floor or black void. Wooden doors swung to sides leaving all passage clear. No attached long wall segments. Same identity as north gate, modest lower ornament.",
+      "bodyBounds": [
+        6,
+        26,
+        468,
+        398
+      ],
+      "shadowMaskBounds": [
+        444,
+        381,
+        474,
+        397
+      ],
+      "visibleShadowBounds": [
+        444,
+        381,
+        474,
+        397
+      ],
+      "visibleBlackShadowPixels": 161,
+      "bodyBlackPixels": 0,
+      "finishing": {
+        "key": "gate_south",
+        "source": "art/source/n50-gate_south-guide.png",
+        "sourceSize": [
+          1374,
+          1145
+        ],
+        "sourceCrop": [
+          63,
+          48,
+          1333,
+          1065
+        ],
+        "sourceCleanup": {
+          "allAlphaPixels": 751034,
+          "mainBodyPixels": 746211,
+          "enclosedCavityPixels": 38,
+          "shadowPixels": 2398,
+          "discardedOtherComponents": true
+        },
+        "grid": [
+          480,
+          400
+        ],
+        "scale": 2,
+        "colorLimit": 48,
+        "bodyBounds": [
+          6,
+          26,
+          468,
+          398
+        ],
+        "visibleShadowBounds": [
+          444,
+          381,
+          474,
+          397
+        ],
+        "frontBase": 398,
+        "fit": {
+          "uniform": true,
+          "factor": 0.36664044059795436,
+          "placement": [
+            7,
+            26,
+            466,
+            373
+          ]
+        },
+        "gateCalibration": {
+          "sourceGap": [
+            174,
+            298
+          ],
+          "sourceGapWidth": 124,
+          "scanY": 380,
+          "targetGap": [
+            136,
+            344
+          ],
+          "targetWidth": 208,
+          "worldWidth": 104,
+          "clearLowerRows": [
+            304,
+            399
+          ],
+          "openingTop": 223,
+          "method": "native three-segment horizontal pixel warp, transparent lower208px passage, source stone jamb extension if needed; goldsun pixel shapes restored from same prewarp generated raster atuniformaspect"
+        },
+        "sha256": "dd7a6d0e547ebdcf70299beabb2cf3b9e1f8af9de6ca843a13eea726865a418f"
+      },
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": []
+    },
+    {
+      "key": "wall_h",
+      "file": "prop_town_wall_h.png",
+      "worldSize": [
+        64,
+        70
+      ],
+      "grid": [
+        128,
+        140
+      ],
+      "scale": 3,
+      "colorLimit": 24,
+      "pin": "wall",
+      "group": "town-frame",
+      "description": "Crenellated stone wall horizontal seamless section.",
+      "conceptWorldAnchor": null,
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          64,
+          138
+        ],
+        "frontBaseRow": 138,
+        "doorCentre": null,
+        "chimneyTop": null,
+        "lanterns": [],
+        "windowLights": [],
+        "gatePassage": null,
+        "wallConnections": {
+          "left": [
+            0,
+            138
+          ],
+          "right": [
+            127,
+            138
+          ]
+        },
+        "blockingFootprint": {
+          "x": 0,
+          "y": 118,
+          "width": 128,
+          "depth": 21,
+          "bottom": 139
+        },
+        "wrap": "LR",
+        "tileEdgeException": "Shadow row139 touches canvas lower boundary intentionally for horizontal tiling; full shape is retained."
+      },
+      "wrap": "LR",
+      "path": "art/incoming/prop_town_wall_h.png",
+      "status": "created; root batch review",
+      "sha256": "eddcce702bf18dc70ef84a095b511863391c13abbc7738dc4941376f10c0da2c",
+      "colors": 17,
+      "palette": [
+        "#392925",
+        "#4f4a47",
+        "#625650",
+        "#75502f",
+        "#b28f6b",
+        "#d7aa60",
+        "#b7a38d",
+        "#938273",
+        "#c4934a",
+        "#deccb4",
+        "#cbb69f",
+        "#8b7059",
+        "#ead9be",
+        "#75665c",
+        "#817166",
+        "#a39280",
+        "#000000"
+      ],
+      "guide": "art/source/n50-wall_h-guide.png",
+      "guideSHA256": "7640aa373f267a37c65fe2fce7680ca29a4c35fc3840c23f1cf53f72bdb8276b",
+      "prompt": "Use-case stylized-concept. A BRAND NEW standalone original pixel-art game building/prop for UP Class Online. References are our approved OWN village identity and finished red-house style anchor ONLY, never crop/paste or trace their pixels. Fresh new raster per asset. Genuine transparent background. Game camera top-down three-quarter FRONT view, slight visible right side, visible roof planes, horizontal front foundation base. Warm sunrise light upper-left. HD2nativepixels/worldpixel, crisp thin1nativepixel local dark-hue outline (no white sticker border), detailed small native pixels and4-5clean material ramps, not a blurred painting. Palette≤48 except smaller pieces≤24 as specified. No text/letters/numbers, no human/animals, no environment or ground plane baked in. Complete full piece visible, all roofs and bases in frame. Pureblack#000000 reserved ONLY for a SHORT cast FLOOR SHADOW down-right from back footprint, with clear right/bottom canvas room; never use black for outlines/windows/doors/voids. Front-base bottomcentre on last2rows of final grid. Match warm grey-beige stone blocks, cream plaster/dark timber and red-orange terracotta roof family of approved N48/N50 red house.\nSPECIFIC ASSET: Native128x140grid / world64x70. Wall HORIZONTAL SEAMLESS stone section,≤24colours: warm grey-beige masonry blocks, crenellated parapet along top. The wall extends completely LEFT TO RIGHT edges with NO endcaps or posts; adjoining pieces repeat seamlessly including stone courses and battlements. Use4merlon periods across width, a merlon centred on each left/right boundary so top silhouette matches. Front side below crenellations visible, base ends last2rows. NO round tower, doors, banners, grass or roof. Short pureblack floor shadow along lower-right. A clean side-on wall strip with top depth, not an isolated wall chunk on an island.",
+      "bodyBounds": [
+        0,
+        0,
+        127,
+        138
+      ],
+      "shadowMaskBounds": [
+        0,
+        139,
+        127,
+        139
+      ],
+      "visibleShadowBounds": [
+        0,
+        139,
+        127,
+        139
+      ],
+      "visibleBlackShadowPixels": 128,
+      "bodyBlackPixels": 0,
+      "finishing": {
+        "key": "wall_h",
+        "source": "art/source/n50-wall_h-guide.png",
+        "sourceSize": [
+          1470,
+          1070
+        ],
+        "sourceCrop": [
+          52,
+          564,
+          1430,
+          1042
+        ],
+        "sourceCleanup": {
+          "allAlphaPixels": 595832,
+          "mainBodyPixels": 586990,
+          "enclosedCavityPixels": 0,
+          "shadowPixels": 4886,
+          "discardedOtherComponents": true
+        },
+        "grid": [
+          128,
+          140
+        ],
+        "scale": 3,
+        "colorLimit": 24,
+        "bodyBounds": [
+          0,
+          0,
+          127,
+          138
+        ],
+        "visibleShadowBounds": [
+          0,
+          139,
+          127,
+          139
+        ],
+        "frontBase": 138,
+        "fit": {
+          "nativeTile": true,
+          "uniformMaterialScale": 0.29018789144050106,
+          "materialSourceWidth": 400,
+          "materialCrop": "Own new generated raster sampled uniformly to wall height; H uses complete cap bitmap repeated at64px period, V side parapet alpha cut32px period; masonry source remains original raster, no concept crop",
+          "axis": "LR",
+          "method": "half-period source raster offset, minimum-error seam cut using intact original centre pixels, exact connection pixels; no colour averaging",
+          "tileEdgeException": "Continuous wall/floor-shadow connection reaches tiled canvas boundary intentionally; no standalone endcaps."
+        },
+        "gateCalibration": null,
+        "sha256": "eddcce702bf18dc70ef84a095b511863391c13abbc7738dc4941376f10c0da2c"
+      },
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": []
+    },
+    {
+      "key": "wall_v",
+      "file": "prop_town_wall_v.png",
+      "worldSize": [
+        28,
+        96
+      ],
+      "grid": [
+        56,
+        192
+      ],
+      "scale": 3,
+      "colorLimit": 24,
+      "pin": "wall",
+      "group": "town-frame",
+      "description": "Crenellated stone wall vertical seamless section.",
+      "conceptWorldAnchor": null,
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          28,
+          191
+        ],
+        "frontBaseRow": 191,
+        "doorCentre": null,
+        "chimneyTop": null,
+        "lanterns": [],
+        "windowLights": [],
+        "gatePassage": null,
+        "wallConnections": {
+          "top": [
+            26,
+            0
+          ],
+          "bottom": [
+            26,
+            191
+          ]
+        },
+        "blockingFootprint": {
+          "x": 7,
+          "y": 0,
+          "width": 38,
+          "depth": 192,
+          "bottom": 192
+        },
+        "wrap": "TB",
+        "tileEdgeException": "North-south wall and side floor-shadow continue through top/bottom tile boundary; frontbase row191."
+      },
+      "wrap": "TB",
+      "path": "art/incoming/prop_town_wall_v.png",
+      "status": "created; root batch review",
+      "sha256": "adae9c9c46049266dc6c1b94de4bf009eb8e50b4d0aa8476415952022cce00ad",
+      "colors": 17,
+      "palette": [
+        "#392925",
+        "#d7aa60",
+        "#b7a38d",
+        "#b28f6b",
+        "#a39280",
+        "#625650",
+        "#cbb69f",
+        "#ead9be",
+        "#deccb4",
+        "#938273",
+        "#75665c",
+        "#000000",
+        "#c4934a",
+        "#817166",
+        "#4f4a47",
+        "#8b7059",
+        "#75502f"
+      ],
+      "guide": "art/source/n50-wall_v-guide.png",
+      "guideSHA256": "ebed4ec1b811a14e3bbb3a8758128ad49dc4dca7622527e205d45f55d16a70ae",
+      "prompt": "Use-case stylized-concept. A BRAND NEW standalone original pixel-art game building/prop for UP Class Online. References are our approved OWN village identity and finished red-house style anchor ONLY, never crop/paste or trace their pixels. Fresh new raster per asset. Genuine transparent background. Game camera top-down three-quarter FRONT view, slight visible right side, visible roof planes, horizontal front foundation base. Warm sunrise light upper-left. HD2nativepixels/worldpixel, crisp thin1nativepixel local dark-hue outline (no white sticker border), detailed small native pixels and4-5clean material ramps, not a blurred painting. Palette≤48 except smaller pieces≤24 as specified. No text/letters/numbers, no human/animals, no environment or ground plane baked in. Complete full piece visible, all roofs and bases in frame. Pureblack#000000 reserved ONLY for a SHORT cast FLOOR SHADOW down-right from back footprint, with clear right/bottom canvas room; never use black for outlines/windows/doors/voids. Front-base bottomcentre on last2rows of final grid. Match warm grey-beige stone blocks, cream plaster/dark timber and red-orange terracotta roof family of approved N48/N50 red house.\nSPECIFIC ASSET: Native56x192grid / world28x96. Wall VERTICAL SEAMLESS north-south stone section,≤24colours: narrow strip of warm grey-beige masonry, crenellated upper ledge running vertically, front/east side visible from game camera. Extend completely TOP TO BOTTOM canvas edges, NO endcaps or posts at either end, identical connection silhouette/material at both ends so repeated vertical pieces form a continuous wall. NO horizontal wall, tower, roof, ground slab, grass or banners. Short pureblack floor shadow at right. Treat this as a vertical map wall tile, not a tall standalone tower.",
+      "bodyBounds": [
+        7,
+        0,
+        44,
+        191
+      ],
+      "shadowMaskBounds": [
+        45,
+        0,
+        48,
+        191
+      ],
+      "visibleShadowBounds": [
+        45,
+        0,
+        48,
+        191
+      ],
+      "visibleBlackShadowPixels": 768,
+      "bodyBlackPixels": 0,
+      "finishing": {
+        "key": "wall_v",
+        "source": "art/source/n50-wall_v-guide.png",
+        "sourceSize": [
+          724,
+          2172
+        ],
+        "sourceCrop": [
+          182,
+          225,
+          544,
+          2147
+        ],
+        "sourceCleanup": {
+          "allAlphaPixels": 603342,
+          "mainBodyPixels": 602413,
+          "enclosedCavityPixels": 0,
+          "shadowPixels": 958,
+          "discardedOtherComponents": true
+        },
+        "grid": [
+          56,
+          192
+        ],
+        "scale": 3,
+        "colorLimit": 24,
+        "bodyBounds": [
+          7,
+          0,
+          44,
+          191
+        ],
+        "visibleShadowBounds": [
+          45,
+          0,
+          48,
+          191
+        ],
+        "frontBase": 191,
+        "fit": {
+          "nativeTile": true,
+          "uniformMaterialScale": 0.12121212121212122,
+          "materialSourceWidth": 44,
+          "materialCrop": "Own new generated raster sampled uniformly to Hwallheight or Vwallwidth then centre-cropped along tile axis; H uses complete cap bitmap repeated at64px period, V side parapet alpha cut32px period; masonry source remains original raster, no concept crop",
+          "axis": "TB",
+          "method": "half-period source raster offset, minimum-error seam cut using intact original centre pixels, exact connection pixels; no colour averaging",
+          "tileEdgeException": "Continuous wall/floor-shadow connection reaches tiled canvas boundary intentionally; no standalone endcaps."
+        },
+        "gateCalibration": null,
+        "sha256": "adae9c9c46049266dc6c1b94de4bf009eb8e50b4d0aa8476415952022cce00ad"
+      },
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": [
+        "--min-grid=56"
+      ]
+    },
+    {
+      "key": "wall_corner",
+      "file": "prop_town_wall_corner.png",
+      "worldSize": [
+        70,
+        90
+      ],
+      "grid": [
+        140,
+        180
+      ],
+      "scale": 3,
+      "colorLimit": 48,
+      "pin": "wall",
+      "group": "town-frame",
+      "description": "Round corner tower with terracotta cone roof.",
+      "conceptWorldAnchor": null,
+      "anchors": {
+        "units": "nativeGridPixels",
+        "origin": [
+          70,
+          178
+        ],
+        "frontBaseRow": 178,
+        "doorCentre": null,
+        "chimneyTop": null,
+        "lanterns": [],
+        "windowLights": [
+          [
+            67,
+            123
+          ]
+        ],
+        "gatePassage": null,
+        "blockingFootprint": {
+          "x": 33,
+          "y": 151,
+          "width": 78,
+          "depth": 28,
+          "bottom": 179
+        }
+      },
+      "path": "art/incoming/prop_town_wall_corner.png",
+      "status": "created; root batch review",
+      "sha256": "d47906050eb30e9af41d3595370fc6a21443c01857aa7a584302832c9a8e7b31",
+      "colors": 37,
+      "palette": [
+        "#572a29",
+        "#392925",
+        "#ad7839",
+        "#f5cb54",
+        "#e7a52d",
+        "#ec9149",
+        "#f5edc9",
+        "#fae69c",
+        "#df773b",
+        "#b87121",
+        "#b94e2d",
+        "#553b29",
+        "#744325",
+        "#7d3328",
+        "#916334",
+        "#c4934a",
+        "#9b3f2a",
+        "#d7aa60",
+        "#cf6032",
+        "#f0ac60",
+        "#75502f",
+        "#e8cda8",
+        "#8b7059",
+        "#73656b",
+        "#625650",
+        "#b28f6b",
+        "#9c8b7a",
+        "#caa47c",
+        "#817166",
+        "#dcba92",
+        "#4c4447",
+        "#f2ddbd",
+        "#71853c",
+        "#536733",
+        "#cbb69f",
+        "#b7a38d",
+        "#000000"
+      ],
+      "guide": "art/source/n50-wall_corner-guide.png",
+      "guideSHA256": "17ec93e43c8f231e5c61aee9f2a8a08167a3d9dadb000a0e6b66dd3702125e41",
+      "prompt": "Use-case stylized-concept. A BRAND NEW standalone original pixel-art game building/prop for UP Class Online. References are our approved OWN village identity and finished red-house style anchor ONLY, never crop/paste or trace their pixels. Fresh new raster per asset. Genuine transparent background. Game camera top-down three-quarter FRONT view, slight visible right side, visible roof planes, horizontal front foundation base. Warm sunrise light upper-left. HD2nativepixels/worldpixel, crisp thin1nativepixel local dark-hue outline (no white sticker border), detailed small native pixels and4-5clean material ramps, not a blurred painting. Palette≤48 except smaller pieces≤24 as specified. No text/letters/numbers, no human/animals, no environment or ground plane baked in. Complete full piece visible, all roofs and bases in frame. Pureblack#000000 reserved ONLY for a SHORT cast FLOOR SHADOW down-right from back footprint, with clear right/bottom canvas room; never use black for outlines/windows/doors/voids. Front-base bottomcentre on last2rows of final grid. Match warm grey-beige stone blocks, cream plaster/dark timber and red-orange terracotta roof family of approved N48/N50 red house.\nSPECIFIC ASSET: Native140x180grid / world70x90. A compact ROUND stone corner wall TOWER with a terracotta red-orange CONE roof and small gold finial, warm-grey beige stone blocks, one simple narrow arched warm window. N48 round corner tower identity. No long wall arms attached, no doors or banners needed, no ground slab. Whole tower base front ends last2rows, short pureblack floor shadow down-right. Sparse small moss, no overgrown foliage.",
+      "bodyBounds": [
+        27,
+        4,
+        110,
+        178
+      ],
+      "shadowMaskBounds": [
+        93,
+        168,
+        111,
+        177
+      ],
+      "visibleShadowBounds": [
+        93,
+        168,
+        111,
+        177
+      ],
+      "visibleBlackShadowPixels": 49,
+      "bodyBlackPixels": 0,
+      "finishing": {
+        "key": "wall_corner",
+        "source": "art/source/n50-wall_corner-guide.png",
+        "sourceSize": [
+          1106,
+          1422
+        ],
+        "sourceCrop": [
+          231,
+          66,
+          861,
+          1366
+        ],
+        "sourceCleanup": {
+          "allAlphaPixels": 560892,
+          "mainBodyPixels": 558392,
+          "enclosedCavityPixels": 0,
+          "shadowPixels": 2576,
+          "discardedOtherComponents": true
+        },
+        "grid": [
+          140,
+          180
+        ],
+        "scale": 3,
+        "colorLimit": 48,
+        "bodyBounds": [
+          27,
+          4,
+          110,
+          178
+        ],
+        "visibleShadowBounds": [
+          93,
+          168,
+          111,
+          177
+        ],
+        "frontBase": 178,
+        "fit": {
+          "uniform": true,
+          "factor": 0.1345119139123751,
+          "placement": [
+            27,
+            4,
+            85,
+            175
+          ]
+        },
+        "gateCalibration": null,
+        "sha256": "d47906050eb30e9af41d3595370fc6a21443c01857aa7a584302832c9a8e7b31"
+      },
+      "renderedShadowOpacity": 0.2,
+      "pipelineArgs": []
     }
   ],
-  "styleReview": "Root review required before producing further canonical pieces; approved concept identity itself is owner-approved.",
+  "styleReview": "Redhouse style anchor root PASS and published3301e2c; new frameA6 submitted for root review. N48 owner-approved identity; no runtime integration claim.",
   "preview": {
     "pair": "n50-house-red-scale.png",
     "nativeGridScale": 1,
@@ -285,7 +1444,35 @@
       832
     ],
     "shadowOpacity": 0.2,
-    "gameIsScaleProofNotApprovedTownRebuild": true
+    "gameIsScaleProofNotApprovedTownRebuild": true,
+    "nativeAtlas": "n50-native-atlas.png",
+    "wallWrap": "n50-wall-wrap.png",
+    "gateWalk": {
+      "file": "n50-gate-passage-gameview.png",
+      "screen": [
+        1920,
+        1080
+      ],
+      "nativeCanvas": [
+        2276,
+        1280
+      ],
+      "worldHeight": 640,
+      "worldScale": 1.6875,
+      "artScale": 0.84375,
+      "gatePlacement": [
+        878,
+        340
+      ],
+      "heroPlacement": [
+        1074,
+        670
+      ],
+      "sharedNativeBaseline": 778,
+      "requiredPassageNative": 208,
+      "requiredPassageWorld": 104,
+      "shadowOpacity": 0.2
+    }
   },
   "references": [
     {
@@ -317,7 +1504,19 @@
   "previews": [
     {
       "file": "n50-village-kit.png",
-      "sha256": "b8a085c8f2bb4155f4e039febbe16b6fd667c0e0109e3a5a3263eb376d572cea"
+      "sha256": "c4df15a2ceae3afe0e4da22c94a5a248ceb39e2fc657a82265df1968b8c5ef30"
+    },
+    {
+      "file": "n50-native-atlas.png",
+      "sha256": "55e4b5215db62fde97d9ee7c1683d2c16c49c89df068b92b68f06096fde4974e"
+    },
+    {
+      "file": "n50-wall-wrap.png",
+      "sha256": "7aac198109487588391f610d07057d9f91c85dc7be0810c86150c983a81e8405"
+    },
+    {
+      "file": "n50-gate-passage-gameview.png",
+      "sha256": "00734bdcfa6cb079e5b6a9b4c0ee500db6dfcc7ac2a15a831e7de5d88c539322"
     },
     {
       "file": "n50-house-red-scale.png",
@@ -327,5 +1526,6 @@
       "file": "n50-house-red-gameview.png",
       "sha256": "f0cbfc7e6196751682d90114ec00d585fc209e081b5f73a60645729d332a4d75"
     }
-  ]
+  ],
+  "validationReport": "art/source/n50-validation.json"
 }
