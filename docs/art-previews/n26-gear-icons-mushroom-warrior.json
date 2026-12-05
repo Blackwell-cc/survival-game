@@ -1,13 +1,13 @@
 {
   "task": "N26",
   "date": "2026-12-05",
-  "status": "partial delivery; production continues",
+  "status": "complete; awaiting Claude import",
   "ownerStyleApproval": "N19 approved 2026-12-05: ผ่าน ผลิตเลย",
   "sourcePrompt": "art/prompts/36-gear-icons-mushroom-warrior.md",
   "commonRules": "art/prompts/33-gear-icons-style.md",
   "method": "Original built-in image_gen guide per new item, 32x32 native pixel normalization with approved shared ink/inner-shadow and material shading; approved N19 helm is a native constrained edit.",
   "totalRequired": 11,
-  "delivered": 6,
+  "delivered": 11,
   "selected": false,
   "integrated": false,
   "preview": {
@@ -45,6 +45,24 @@
       "presentAtDelivery": false,
       "reviewed": false,
       "sha256": null
+    },
+    {
+      "file": "art/incoming/off_shield_alpha.png",
+      "presentAtDelivery": false,
+      "reviewed": false,
+      "sha256": null
+    },
+    {
+      "file": "art/incoming/hat_helm_horned.png",
+      "presentAtDelivery": true,
+      "reviewed": true,
+      "sha256": "6e793808df22e22390f80059775d094636a7052a64a6dbfdf232c5223d574d99"
+    },
+    {
+      "file": "art/incoming/wpn_axe_battle.png",
+      "presentAtDelivery": true,
+      "reviewed": true,
+      "sha256": "19bb987922c029d5c1050a589b9a9fdcf2d3e6dbb38bf881b8cea166d6786bda"
     }
   ],
   "assets": [
@@ -441,6 +459,465 @@
         "presentAtDelivery": false,
         "reviewed": false,
         "sha256": null
+      }
+    },
+    {
+      "id": 7,
+      "key": "shield_alpha",
+      "file": "art/incoming/icon_gear_shield_alpha.png",
+      "rarity": "rare",
+      "set": "alphaWarden",
+      "onHero": "off_shield_alpha.png",
+      "source": "built-in image_gen new original guide",
+      "guideSha256": "a07615cb7025638280d5dc1f12d598a5b86643e42aada671f7d3602d0f75d022",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "crop": {
+        "x": 75,
+        "y": 71,
+        "w": 1098,
+        "h": 1158
+      },
+      "discardedRawComponents": [],
+      "discardedNativeComponents": [],
+      "bounds": [
+        2,
+        2,
+        28,
+        29
+      ],
+      "colors": 19,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#ffffff",
+        "#d3d1da",
+        "#b35c10",
+        "#fbd858",
+        "#fcca41",
+        "#9994a9",
+        "#b7b4c2",
+        "#c1771a",
+        "#eea621",
+        "#5e3522",
+        "#f9b72c",
+        "#726c82",
+        "#363042",
+        "#9b5818",
+        "#dd8918",
+        "#555064",
+        "#bdbacc"
+      ],
+      "sparkles": [],
+      "scale": 32,
+      "grid": [
+        32,
+        32
+      ],
+      "output": [
+        1024,
+        1024
+      ],
+      "sha256": "695702c4babfea0de4018d721bd09e5731ecdf47568e62c9e89e0701960258a3",
+      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nALPHA WARDEN SHIELD: polished SILVER SHIELD shaped as an ORIGINAL ROUND CARTOON WOLF HEAD with two ears, muzzle plate, and TWO AMBER GEM EYES. Front at slight3/4 angle, thick GOLD RIM and gold fittings, dark-grey recessed steel between faceted silver plates, broad upper-left metallic highlight, beveled edges. Amber eyes shine through material facets with bright white point, no surrounding glow cloud. Friendly-tough wolf mask shape, not scary, NO teeth/bones/skulls. RARE rarity: rich gold and polished amber gemstones, NO floating particles, sparkles, halo, magic runes or aura. Compact chunky readable silhouette filling frame.",
+      "nativeEyeFinishing": {
+        "left": [
+          [
+            12,
+            14
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            13,
+            15
+          ]
+        ],
+        "right": [
+          [
+            21,
+            14
+          ],
+          [
+            22,
+            14
+          ],
+          [
+            21,
+            15
+          ]
+        ],
+        "changes": [
+          {
+            "x": 12,
+            "y": 14,
+            "before": "#eea621",
+            "after": "#ffffff"
+          },
+          {
+            "x": 12,
+            "y": 15,
+            "before": "#eea621",
+            "after": "#f9b72c"
+          },
+          {
+            "x": 13,
+            "y": 15,
+            "before": "#b35c10",
+            "after": "#eea621"
+          },
+          {
+            "x": 22,
+            "y": 14,
+            "before": "#b35c10",
+            "after": "#f9b72c"
+          },
+          {
+            "x": 21,
+            "y": 15,
+            "before": "#b35c10",
+            "after": "#eea621"
+          }
+        ],
+        "note": "Two amber gemstone eyes: white glint, bright amber and mid amber inside the wolf face; original palette, no particles. Forehead gold boss remains a metal fitting."
+      },
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "n21Reference": {
+        "file": "art/incoming/off_shield_alpha.png",
+        "presentAtDelivery": false,
+        "reviewed": false,
+        "sha256": null
+      }
+    },
+    {
+      "id": 8,
+      "key": "helm_horned",
+      "file": "art/incoming/icon_gear_helm_horned.png",
+      "rarity": "rare",
+      "set": "alphaWarden",
+      "onHero": "hat_helm_horned.png",
+      "source": "Native constrained edit of owner-approved N19 draft; not regenerated.",
+      "sourceDraft": "art/style-test/n19/styletest_helm_rare.png",
+      "sourceDraftSha256": "57befba6c08c4a2192110c52577c67f7ca2711d94381026e19189a23c0b4650e",
+      "sameSilhouetteAsN19": true,
+      "unchangedPlume": true,
+      "changedNativePixels": 4,
+      "changes": [
+        {
+          "x": 11,
+          "y": 15,
+          "before": "#a2a2b2",
+          "after": "#fcd340"
+        },
+        {
+          "x": 13,
+          "y": 16,
+          "before": "#df1b36",
+          "after": "#fcd340"
+        },
+        {
+          "x": 12,
+          "y": 17,
+          "before": "#df1b36",
+          "after": "#eeac21"
+        },
+        {
+          "x": 12,
+          "y": 18,
+          "before": "#fcd340",
+          "after": "#773d0b"
+        }
+      ],
+      "wasCanonicalBeforeN26": false,
+      "bounds": [
+        2,
+        2,
+        29,
+        29
+      ],
+      "colors": 19,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#df1b36",
+        "#c2bcc0",
+        "#713f31",
+        "#773d0b",
+        "#ffffff",
+        "#86869a",
+        "#a2a2b2",
+        "#eeac21",
+        "#cf891c",
+        "#504366",
+        "#67677e",
+        "#444158",
+        "#5f6076",
+        "#fcd340",
+        "#412f2e",
+        "#bb700e",
+        "#845931"
+      ],
+      "sparkles": [],
+      "scale": 32,
+      "grid": [
+        32,
+        32
+      ],
+      "output": [
+        1024,
+        1024
+      ],
+      "sha256": "a819e7fb56b4488a4a5188aee9251ad38a9fb39afbc8012a5f33d47b496835d5",
+      "prompt": "Native edit of approved N19 helm rare draft: preserve dome/short cream curved horns/gold rim/red plume design and material colors; finish alphaWarden mark with amber brow gem and tiny wolf-head gold fitting. No particles.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "n21Reference": {
+        "file": "art/incoming/hat_helm_horned.png",
+        "presentAtDelivery": true,
+        "reviewed": true,
+        "sha256": "6e793808df22e22390f80059775d094636a7052a64a6dbfdf232c5223d574d99"
+      }
+    },
+    {
+      "id": 9,
+      "key": "armor_plate",
+      "file": "art/incoming/icon_gear_armor_plate.png",
+      "rarity": "epic",
+      "set": "alphaWarden",
+      "onHero": null,
+      "source": "built-in image_gen new original guide",
+      "guideSha256": "5b774ab9a08a97c2324e4d6b32431399b9a169373c5b2c73f8f5e6ce9e289fe0",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "crop": {
+        "x": 34,
+        "y": 82,
+        "w": 1188,
+        "h": 1141
+      },
+      "discardedRawComponents": [
+        4354,
+        3796,
+        3081
+      ],
+      "discardedNativeComponents": [],
+      "bounds": [
+        2,
+        2,
+        29,
+        28
+      ],
+      "colors": 19,
+      "palette": [
+        "#1c1725",
+        "#f9c52b",
+        "#33283f",
+        "#fddc59",
+        "#e79e22",
+        "#ffffff",
+        "#442f32",
+        "#494157",
+        "#893c1e",
+        "#918aa3",
+        "#b54025",
+        "#d1c69e",
+        "#cb7917",
+        "#6e667c",
+        "#bbb8cd",
+        "#645d75",
+        "#797188",
+        "#966e82",
+        "#db4b20"
+      ],
+      "sparkles": [
+        {
+          "x": 3,
+          "y": 4,
+          "radius": 1
+        },
+        {
+          "x": 29,
+          "y": 12,
+          "radius": 0
+        },
+        {
+          "x": 26,
+          "y": 27,
+          "radius": 0
+        }
+      ],
+      "scale": 32,
+      "grid": [
+        32,
+        32
+      ],
+      "output": [
+        1024,
+        1024
+      ],
+      "sha256": "0d857c820b27e9ce850e0771a18795ff0150cf05d31565afff36bf6324312786",
+      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nALPHA WARDEN PLATE ARMOR: full empty STEEL BREASTPLATE with large rounded SHOULDER PLATES, sculpted GOLD TRIM and RED SASH at waist, front-on slight3/4, no body/mannequin. Dark-grey and polished silver plate3-4tones with bright metallic bevel lines. Original rounded WOLF-HEAD relief at centre with a VIVID AMBER GEM and amber decorative edge channels; these GLOW moderately with a clear pale1logicalpixel halo touching glowing parts, stronger/saturated than N19 epic sword but do not hide plate shape. Exactly3 small amber sparkle points around armour inside margin, no broad aura. Epic alphaWarden family silver/dark-grey/gold/wolf/amber. No skulls, bones, sharp teeth, religious icons, writing or letters.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true
+    },
+    {
+      "id": 10,
+      "key": "boots_warden",
+      "file": "art/incoming/icon_gear_boots_warden.png",
+      "rarity": "rare",
+      "set": "alphaWarden",
+      "onHero": null,
+      "source": "built-in image_gen new original guide",
+      "guideSha256": "3a7bc0178fb6aca6174fd47051928b2ea7ecd46f328559588c8bd7f67b71260c",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "crop": {
+        "x": 114,
+        "y": 120,
+        "w": 1003,
+        "h": 1072
+      },
+      "discardedRawComponents": [],
+      "discardedNativeComponents": [],
+      "bounds": [
+        3,
+        2,
+        28,
+        29
+      ],
+      "colors": 19,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#e7aa3e",
+        "#ad6a1e",
+        "#fbc652",
+        "#623c1e",
+        "#393146",
+        "#fadc83",
+        "#ffffff",
+        "#f7f5f0",
+        "#e89f26",
+        "#5e5771",
+        "#504262",
+        "#6d5e7d",
+        "#9b96ae",
+        "#89839c",
+        "#bdbacc",
+        "#d27113",
+        "#93561a"
+      ],
+      "sparkles": [],
+      "scale": 32,
+      "grid": [
+        32,
+        32
+      ],
+      "output": [
+        1024,
+        1024
+      ],
+      "sha256": "36f1fcb4de9f66c2177f9cf6c2252f2743b61d7a2479d4d156785e3ea8678c78",
+      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nALPHA WARDEN BOOTS: PAIR of DARK-GREY ARMOURED BOOTS with polished SILVER plate overlays, GOLD TRIM and small rounded AMBER CLAW-SHAPED TOE TIPS. Side-on slight3/4, one boot slightly behind, both visible. Dark grey/silver segmented shin plates3-4tones, gold rim and fittings, subtle original rounded wolf-head fitting on one shin, clean polished amber inserts with white shine. RARE rarity: gem/amber material SHINE only, NO floating particles, sparkles, halo, aura or external glow. Tips rounded cartoon amber/metal, not real claws/bones. Match alphaWarden silver/gold/wolf/amber family.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true
+    },
+    {
+      "id": 11,
+      "key": "axe_battle",
+      "file": "art/incoming/icon_gear_axe_battle.png",
+      "rarity": "epic",
+      "set": "alphaWarden",
+      "onHero": "wpn_axe_battle.png",
+      "source": "built-in image_gen new original guide",
+      "guideSha256": "545b9e7875dbc3c78d15264dd72a4716468d828b596b1adeadb009cca30c7fa9",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "crop": {
+        "x": 138,
+        "y": 43,
+        "w": 1008,
+        "h": 1188
+      },
+      "discardedRawComponents": [
+        2255,
+        1830,
+        1555
+      ],
+      "discardedNativeComponents": [],
+      "bounds": [
+        4,
+        2,
+        29,
+        29
+      ],
+      "colors": 18,
+      "palette": [
+        "#1c1725",
+        "#f5bb3f",
+        "#33283f",
+        "#ffffff",
+        "#9996a0",
+        "#f5d173",
+        "#cfbec1",
+        "#7b7884",
+        "#b26d34",
+        "#fdc20d",
+        "#cd8436",
+        "#643320",
+        "#a1530e",
+        "#aaa1a9",
+        "#b87919",
+        "#5e5767",
+        "#4a2d39",
+        "#8e5a4d"
+      ],
+      "sparkles": [
+        {
+          "x": 28,
+          "y": 3,
+          "radius": 1
+        },
+        {
+          "x": 28,
+          "y": 16,
+          "radius": 0
+        },
+        {
+          "x": 5,
+          "y": 18,
+          "radius": 0
+        }
+      ],
+      "scale": 32,
+      "grid": [
+        32,
+        32
+      ],
+      "output": [
+        1024,
+        1024
+      ],
+      "sha256": "f960633d170ff354b62e11499cdb2d35480a47a23a453feff2687d5baaf88734",
+      "prompt": "Use case: stylized-concept. Asset: ONE original UP Class Online inventory item in the OWNER-APPROVED N19 commercial pixel RPG style. Reference image is our own N19 style sheet; use its outline, material shading, level of detail and chunky readable silhouette. Genuine coarse32x32 logical pixel grid, displayed enlarged1024x1024. Crisp hard square pixel blocks; no subpixel details, no AA, no blur, no smooth illustration or vector-flat look. Rich3-4 tone shading per material, upper-left light; one-logical-pixel outer outline cool near-black #1c1725, second dark-purple #33283f JUST INSIDE bottom-right edge. Bright1px metallic specular line, jewels dark/mid/bright with a white shine point. Single centred object fills26-28logicalpixels, all pixels inside rows/columns2..29. True transparent alpha, no frame, slot, background circle, floor or cast shadow, checkerboard, letters/text, numbers, watermark or UI. Original IP, cute but cool all-ages, no skulls, bones, gore, demon face or real religious symbol. Fang/claw shapes are rounded CARTOON METAL features, never real animal bones. Weapons diagonal45degrees grip bottom-left/head or tip top-right.\nSubject and rarity constraints:\nALPHA WARDEN BATTLE AXE, match the SECOND reference image exactly in object identity: ONE SINGLE-SIDED CRESCENT STEEL AXE HEAD (not double axe), long natural WOOD HAFT with brown LEATHER WRAP and BRASS RIVETS, NO red grip. Diagonal45degrees grip lower-left/head upper-right, long two-handed weapon runs corner to corner. Chunky dark-grey/silver crescent blade3-4tones, gold/brass socket and trim, tiny original rounded wolf-head fitting and polished AMBER GEM/edge detail. EPIC: saturated AMBER GLOW on blade edge or fitting, pale1pixel halo touching glowing edge, exactly3 tiny amber sparkles outside item inside margins, a little brighter than N19 epic sword but coherent metal shape stays clear. No second blade, red handle, skulls/bones/real religious icon, no text/runes or large atmospheric aura.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "n21Reference": {
+        "file": "art/incoming/wpn_axe_battle.png",
+        "presentAtDelivery": true,
+        "reviewed": true,
+        "sha256": "19bb987922c029d5c1050a589b9a9fdcf2d3e6dbb38bf881b8cea166d6786bda"
       }
     }
   ]
