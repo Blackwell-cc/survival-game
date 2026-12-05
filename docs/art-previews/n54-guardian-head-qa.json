@@ -1,7 +1,7 @@
 {
-  "task": "N54-A2 batch1",
+  "task": "N54-A2 batches1+2",
   "reviewer": "Codex head",
-  "sourceConcepts": 3,
+  "sourceConcepts": 6,
   "artConceptPass": true,
   "complete": false,
   "totalConcepts": 8,
@@ -10,14 +10,16 @@
   "canonicalCount": 0,
   "preview": {
     "file": "docs/art-previews/n54-guardian-options.png",
-    "sha256": "fee9f8f18c0dd58e057ed2744350b5607b00ac38b86ce029471ef855d590c9d0"
+    "sha256": "879dc29fdd0bb6778e84afe6b9266124e456e5c82a002bdf7619f364fc652068"
   },
-  "visualInspection": "Opened full first3 options and true-scale comparisons: broad halberd obsidian/gold guard, richer captain and slender slate/indigo greatsword option; distinct silhouettes/materials. Full-body concept sources have no text/gore/real religious marks. Actual neutral HERO5 body126.56screen and guard52world87.75/capt80world135 shown with separate detail art. Pending5 cards remain clearly labelled, not faked complete.",
+  "visualInspection": "Opened all6 option details and true-scale rows, plus all9 skill phase thumbnails. Richer slender captain is distinct from normal; ember drake and slate/teal flying drake silhouettes differ clearly and fit current dark-purple city theme. Bodies are fully contained, no skull/cult/gore/letters in source. Skills show distinct dual wake, teal cinder projectile, and slipstream talons. Actual hero126.56 with captain135/drake60.75screen; pending2bodies/5skills labelled honestly.",
   "sourceBindings": [
     {
       "key": "melee-a",
       "file": "art/source/n54/guardians/raw/melee-a.png",
       "sha256": "4fc5769281c0bd9dceda47ad3faa4155fc5cc2e2a40963e7842d28be7283b158",
+      "originalGeneratorBytesExact": true,
+      "trueAlpha0": true,
       "worldBody": 52,
       "expectedScreenBody": 87.75
     },
@@ -25,16 +27,147 @@
       "key": "melee-a-captain",
       "file": "art/source/n54/guardians/raw/melee-a-captain.png",
       "sha256": "7867bd5ab6fe3ebc7b9106db80e819fc0ee798f7efb96ca6075ccdca1c85ecd6",
+      "originalGeneratorBytesExact": true,
+      "trueAlpha0": true,
       "worldBody": 80,
-      "expectedScreenBody": 135
+      "expectedScreenBody": 135.0
     },
     {
       "key": "melee-b",
       "file": "art/source/n54/guardians/raw/melee-b.png",
       "sha256": "bff08cc47d38bcab1e97febf8dd45ed9eb105b452c24fb030921af3703d31bd5",
+      "originalGeneratorBytesExact": true,
+      "trueAlpha0": true,
       "worldBody": 52,
       "expectedScreenBody": 87.75
+    },
+    {
+      "key": "melee-b-captain",
+      "file": "art/source/n54/guardians/raw/melee-b-captain.png",
+      "sha256": "c19bf62a0d50c475859fa4007a896a8c1cb8fc4fe664b1ecf11ddeeb42634baa",
+      "originalGeneratorBytesExact": true,
+      "trueAlpha0": true,
+      "worldBody": 80,
+      "expectedScreenBody": 135.0
+    },
+    {
+      "key": "swarm-a",
+      "file": "art/source/n54/guardians/raw/swarm-a.png",
+      "sha256": "f91d9afe5497469d39ee4239d9cda5e9e724f902f8f550ef4de590f36c90e683",
+      "originalGeneratorBytesExact": true,
+      "trueAlpha0": true,
+      "worldBody": 36,
+      "expectedScreenBody": 60.75
+    },
+    {
+      "key": "swarm-b",
+      "file": "art/source/n54/guardians/raw/swarm-b.png",
+      "sha256": "4f934ee75f2b078fbcfe72b69a2889cdb31eb175011dc27b4cf0792a91b3f376",
+      "originalGeneratorBytesExact": true,
+      "trueAlpha0": true,
+      "worldBody": 36,
+      "expectedScreenBody": 60.75
     }
   ],
-  "runtimeIntegrated": false
+  "runtimeIntegrated": false,
+  "skillConcepts": 3,
+  "skillsBindings": [
+    {
+      "key": "melee-b-captain",
+      "source": "art/source/n54/guardians/raw-fx/melee-b-captain-attack.png",
+      "sha256": "e55bd120198e97047cc11b429f0357d389edc8b641b2dd7a6b2188a92dc868b8",
+      "phaseCrops": [
+        [
+          0,
+          0,
+          420,
+          724
+        ],
+        [
+          420,
+          0,
+          1040,
+          724
+        ],
+        [
+          1460,
+          0,
+          712,
+          724
+        ]
+      ],
+      "trueAlpha0": true,
+      "authoredBeats": 3,
+      "canonicalAnimation": false
+    },
+    {
+      "key": "swarm-a",
+      "source": "art/source/n54/guardians/raw-fx/swarm-a-attack.png",
+      "sha256": "84faa03ebb08c4efe027de6c185f0981d54ace36783363c1d3e053b9a8330988",
+      "phaseCrops": [
+        [
+          0,
+          0,
+          724,
+          724
+        ],
+        [
+          724,
+          0,
+          724,
+          724
+        ],
+        [
+          1448,
+          0,
+          724,
+          724
+        ]
+      ],
+      "trueAlpha0": true,
+      "authoredBeats": 3,
+      "canonicalAnimation": false
+    },
+    {
+      "key": "swarm-b",
+      "source": "art/source/n54/guardians/raw-fx/swarm-b-attack.png",
+      "sha256": "61cac7f38681c042c2c28bd2f2cf12f7bc779516baabb05614c307ddac24fe5f",
+      "phaseCrops": [
+        [
+          0,
+          0,
+          450,
+          724
+        ],
+        [
+          450,
+          0,
+          1020,
+          724
+        ],
+        [
+          1470,
+          0,
+          702,
+          724
+        ]
+      ],
+      "trueAlpha0": true,
+      "authoredBeats": 3,
+      "canonicalAnimation": false
+    }
+  ],
+  "skillsPreview": {
+    "file": "docs/art-previews/n54-guardian-skills.png",
+    "sha256": "bb32f3315cdb9b70c9d1fc42351414a1f18e32fc27073e034691af85b900b86a"
+  },
+  "headReviewedCommits": [
+    "00e4129",
+    "2142fcf88e21a0a35a2c52c62c0f873edae9d4f4"
+  ],
+  "limitations": [
+    "Concept source only, no canonical palette/grid/COPY claim.",
+    "Unequal skill phase crops are recorded; not a native timed animation.",
+    "All HERO5 proof sources will bind deputy current idle2/run4 after publish."
+  ]
 }

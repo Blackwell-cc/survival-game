@@ -11,3 +11,5 @@ Body scale uses the documented artist-selected main helmet/body top and lowest o
 All concepts: original closed-armour/creature identity, front-right three-quarter view, top-left light, obsidian/slate/indigo/gold family, all ages, sun circle with eight short rays only. Check complete silhouettes, real transparency, no text or scenery baked in. Rich raw concept palettes/alpha are not claimed to satisfy future native palette/converter requirements.
 
 Tentative names and suitability are suggestions for the owner's choices. No dragon design has been selected: A ember / B storm / C contrasting crystal are only the direction labels in prompt61.
+
+Latest owner mood reference was opened read-only: deep violet and teal fire; exact source/SHA recorded in guardian manifest. Existing approved3bodyraws stay unchanged. Every design also gets a separate authored3-beat skillconcept source (gather/release/break-fade). These are inspection thumbnails, independently framed, not canonical attacks/timing/anchors/combatbalance. Unequal phase regions are explicitly recorded rather than claimed square native frames. Attackeffect art never enters the bodyraw.
