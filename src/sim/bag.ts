@@ -296,27 +296,34 @@ export interface EnhanceNeed {
   mat?: { id: MaterialId; n: number };
 }
 
-/** What the next + costs, and whether the bag can pay. null at +10. */
-export function enhanceNeed(bag: Bag, item: GearItem): (EnhanceNeed & { chance: number; target: number; dropOnFail: boolean; canPay: boolean; lacks: ('coins' | 'stones' | MaterialId)[] }) | null {
+/**
+ * What the next + costs, and whether the bag can pay. null at +10. `free` is the admin testing switch
+ * (src/adminFlags.ts): the cost is still reported, but nothing is lacking and nothing is taken.
+ */
+export function enhanceNeed(bag: Bag, item: GearItem, free = false): (EnhanceNeed & { chance: number; target: number; dropOnFail: boolean; canPay: boolean; lacks: ('coins' | 'stones' | MaterialId)[] }) | null {
   const step = enhanceStep(item);
   if (!step) return null;
   const lacks: ('coins' | 'stones' | MaterialId)[] = [];
-  if (bag.coins < step.coinsDue) lacks.push('coins');
-  if (matCount(bag, 'enhanceStone') < step.stones) lacks.push('stones');
-  if (step.mat && matCount(bag, step.mat.id) < step.mat.n) lacks.push(step.mat.id);
+  if (!free) {
+    if (bag.coins < step.coinsDue) lacks.push('coins');
+    if (matCount(bag, 'enhanceStone') < step.stones) lacks.push('stones');
+    if (step.mat && matCount(bag, step.mat.id) < step.mat.n) lacks.push(step.mat.id);
+  }
   return { coins: step.coinsDue, stones: step.stones, mat: step.mat, chance: step.chance, target: step.target, dropOnFail: !!step.dropOnFail, canPay: lacks.length === 0, lacks };
 }
 
-/** One try at the next +. The cost is paid whatever happens; gear never breaks. */
-export function enhanceItem(bag: Bag, id: string, rng: Rng): EnhanceOutcome {
+/** One try at the next +. The cost is paid whatever happens (unless `free`, the admin testing switch); gear never breaks. */
+export function enhanceItem(bag: Bag, id: string, rng: Rng, free = false): EnhanceOutcome {
   const item = itemById(bag, id);
   if (!item) return { status: 'missing' };
-  const need = enhanceNeed(bag, item);
+  const need = enhanceNeed(bag, item, free);
   if (!need) return { status: 'max' };
   if (!need.canPay) return { status: need.lacks.includes('coins') ? 'coins' : 'materials' };
-  bag.coins -= need.coins;
-  addMaterial(bag, 'enhanceStone', -need.stones);
-  if (need.mat) addMaterial(bag, need.mat.id, -need.mat.n);
+  if (!free) {
+    bag.coins -= need.coins;
+    addMaterial(bag, 'enhanceStone', -need.stones);
+    if (need.mat) addMaterial(bag, need.mat.id, -need.mat.n);
+  }
   if (rng.next() < need.chance) {
     item.plus = need.target;
     return { status: 'success', item };

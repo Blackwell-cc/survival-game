@@ -2122,106 +2122,6 @@
       }
     },
     {
-      "id": "N14",
-      "title": "รูปหน้า NPC หมู่บ้านสำหรับกล่องคุย",
-      "phase": 2,
-      "pr": 16,
-      "preview": "docs/art-previews/n14-npc-portraits.png",
-      "notes": "docs/art-previews/n14-npc-portraits.md",
-      "manifest": "docs/art-previews/n14-npc-portraits.json",
-      "mode": "exact-grid",
-      "prompt": "art/prompts/23-npc-portraits.md",
-      "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "คืน 2026-12-05: เลือกเวอร์ชันเดียวตามสิทธิ์เจ้าของ ส่งใน codex/night-art ให้ Claude นำเข้า auto/v0.2.0 ยังไม่อ้างว่าเข้าเกมแล้ว"
-      },
-      "initialDeliveryCommit": "ea8ba614353dca09e70b390f0e74b461ee37198b",
-      "files": [
-        "portrait_npc_guard.png",
-        "portrait_npc_apothecary.png",
-        "portrait_npc_trainer.png",
-        "portrait_npc_blacksmith.png",
-        "portrait_npc_stylist.png",
-        "portrait_npc_merchant.png",
-        "portrait_npc_elder.png",
-        "portrait_npc_innkeeper.png"
-      ],
-      "usageOverrides": {
-        "portrait_npc_guard.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/ui/hubUi.ts:57, src/data/hub.ts:322, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
-        },
-        "portrait_npc_apothecary.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/ui/hubUi.ts:58, src/data/hub.ts:323, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
-        },
-        "portrait_npc_trainer.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/ui/hubUi.ts:59, src/data/hub.ts:325, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
-        },
-        "portrait_npc_blacksmith.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/ui/hubUi.ts:60, src/data/hub.ts:326, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
-        },
-        "portrait_npc_stylist.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/ui/hubUi.ts:61, src/data/hub.ts:327, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
-        },
-        "portrait_npc_merchant.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/ui/hubUi.ts:62, src/data/hub.ts:329, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
-        },
-        "portrait_npc_elder.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/ui/hubUi.ts:63, src/data/hub.ts:331, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
-        },
-        "portrait_npc_innkeeper.png": {
-          "status": "integrated-code-referenced",
-          "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-          "evidence": "src/ui/hubUi.ts:64, src/data/hub.ts:332, src/ui/hubUi.ts:69, src/ui/hubUi.ts:243, src/ui/hubUi.ts:248",
-          "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-          "auditEvidence": "art/source/night/integration-evidence.json",
-          "referenceKind": "dynamic",
-          "notes": "ตรวจเส้นทางโค้ดและไฟล์ runtime; ไม่ได้ทดลองเล่นซ้ำโดย Codex"
-        }
-      }
-    },
-    {
       "id": "N15",
       "title": "บอสหมาป่าจ่าฝูง ท่าวิ่งและหอน",
       "phase": 2,
@@ -3083,7 +2983,7 @@
     },
     {
       "id": "N39",
-      "title": "หน้าเลือกตัวละครและหีบรางวัล (ชุดแรก 7: แท่นหิน การ์ด 3 แบบ ปุ่มบวก หีบธรรมดาปิด/เปิด)",
+      "title": "หน้าเลือกตัวละครและหีบรางวัล (ครบ 15: แท่นหิน การ์ด 3 แบบ ปุ่มบวก หีบ 5 ระดับปิด/เปิด)",
       "phase": 2,
       "pr": 16,
       "preview": "docs/art-previews/n39-ui-select-chests.png",
@@ -3092,11 +2992,9 @@
       "mode": "exact-grid",
       "prompt": "art/prompts/49-ui-select-chests.md",
       "defaultUsage": {
-        "status": "integrated-code-referenced",
-        "description": "แท่นหิน การ์ดตัวละคร 3 แบบ และรูปบวก ใช้ในหน้าเลือกตัวละคร · ตรวจในเบราว์เซอร์แล้ว",
-        "evidence": "src/ui/lobbyScreen.ts kitArt(ui_select_pedestal) + PEDESTAL_TOP=15, artIcon(ui_plus); src/ui/menu.css html.k-ui_select_card*",
-        "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art eadb641 (first 7). Chests for the other four rarities and the select-screen mockup are still with Codex; the mockup needs the owner's approval."
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt (ui_plus เพิ่มใน THIN_GRIDS) · รอแชต ui-overhaul ใส่ในหน้าเลือกตัวละครและหน้ารางวัล · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art eadb641 (first 7) and c42d68b (chests good/rare/epic/legendary). The select-screen mockup is still with Codex; it needs the owner's approval."
       },
       "initialDeliveryCommit": "eadb641",
       "files": [
@@ -3106,24 +3004,106 @@
         "ui_select_card_empty.png",
         "ui_plus.png",
         "ui_chest_common_closed.png",
-        "ui_chest_common_open.png"
-      ],
-      "usageOverrides": {
-        "ui_chest_common_closed.png": {
-          "status": "ready-to-integrate",
-          "description": "ยังไม่มีหน้าเปิดหีบรางวัล",
-          "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
-          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
-          "referenceKind": "not-found"
-        },
-        "ui_chest_common_open.png": {
-          "status": "ready-to-integrate",
-          "description": "ยังไม่มีหน้าเปิดหีบรางวัล",
-          "evidence": "src/ui/kit.ts lists it; no screen draws it yet",
-          "integrationRevision": "claude/ui-overhaul-14d300 (ui-overhaul side session, 2026-12-05; checked in the browser at 1280×720 and the mobile preset)",
-          "referenceKind": "not-found"
-        }
-      }
+        "ui_chest_common_open.png",
+        "ui_chest_good_closed.png",
+        "ui_chest_good_open.png",
+        "ui_chest_rare_closed.png",
+        "ui_chest_rare_open.png",
+        "ui_chest_epic_closed.png",
+        "ui_chest_epic_open.png",
+        "ui_chest_legendary_closed.png",
+        "ui_chest_legendary_open.png"
+      ]
+    },
+    {
+      "id": "N40",
+      "title": "รูปหน้า NPC วาดใหม่ให้ตรงตัว N17 (ครบ 8/8: ยาม คนขายยา ครูฝึก ช่างตีเหล็ก ช่างแต่งตัว พ่อค้า ผู้เฒ่า เจ้าของโรงเตี๊ยม)",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n40-npc-portraits-redo.png",
+      "notes": "docs/art-previews/n40-npc-portraits-redo.md",
+      "manifest": "docs/art-previews/n40-npc-portraits-redo.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/50-npc-portraits-redo.md",
+      "defaultUsage": {
+        "status": "integrated-code-referenced",
+        "description": "กล่องคุยในหมู่บ้านโหลด portrait_npc_<id>.png ตามชื่อเดิม (ไม่ต้องแก้โค้ด) · Claude เปิดหมู่บ้าน 2026-12-05 คุยกับ NPC ครบ 8 ตัว ทุกตัวขึ้นรูปใหม่ 64×64 (ภาพหน้าจอผู้ใหญ่บ้าน)",
+        "evidence": "src/ui/hubUi.ts:59, src/ui/hubUi.ts:62, src/ui/hub.css:353",
+        "integrationRevision": "1c5360e",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 5208d2d (5 of 8) and 1c5360e (last 3). Replaced the N14 files in place under the same names; the N14 group is retired and older versions stay in Git history."
+      },
+      "initialDeliveryCommit": "5208d2d",
+      "files": [
+        "portrait_npc_guard.png",
+        "portrait_npc_apothecary.png",
+        "portrait_npc_trainer.png",
+        "portrait_npc_blacksmith.png",
+        "portrait_npc_stylist.png",
+        "portrait_npc_merchant.png",
+        "portrait_npc_elder.png",
+        "portrait_npc_innkeeper.png"
+      ]
+    },
+    {
+      "id": "N41",
+      "title": "หน้าต่างคุยกับ NPC + ชุดปุ่มของเมือง (ครบ 15/15: กรอบ ป้ายชื่อ กรอบรูปหน้า ปุ่มหลัก/รอง 3 สภาพ ปุ่มปิด หัวข้อ 3 สภาพ โน้ตสรุป ลูกศรอ่านต่อ)",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n41-dialog-ui.png",
+      "notes": "docs/art-previews/n41-dialog-ui.md",
+      "manifest": "docs/art-previews/n41-dialog-ui.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/51-dialog-talk-window.md",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt · รอแชต ui-overhaul ใส่แทน CSS ของกล่องคุย (border-image) พร้อมบทสนทนาแบบหัวข้อ+บทสรุป · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art b090b25 (7 of 15) and d194b0d (last 8). Colours for the HTML text: docs/art-previews/n41-dialog-ui-colors.json."
+      },
+      "initialDeliveryCommit": "b090b25",
+      "files": [
+        "ui_dialog_frame.png",
+        "ui_dialog_nameplate.png",
+        "ui_dialog_portrait_frame.png",
+        "ui_button_town_primary.png",
+        "ui_button_town_primary_hover.png",
+        "ui_button_town_primary_pressed.png",
+        "ui_button_town_secondary.png",
+        "ui_button_town_secondary_hover.png",
+        "ui_button_town_secondary_pressed.png",
+        "ui_button_town_disabled.png",
+        "ui_dialog_choice.png",
+        "ui_dialog_choice_hover.png",
+        "ui_dialog_choice_read.png",
+        "ui_dialog_note.png",
+        "ui_dialog_next.png"
+      ]
+    },
+    {
+      "id": "N42",
+      "title": "ชุดตกแต่งด่านทุ่งหญ้า (ชุดแรก 7/30: แผ่นหญ้าแดด 2 หญ้าเข้ม โคลเวอร์ ดอกไม้ ดิน 2)",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n42-stage-kit-sheet.png",
+      "notes": "docs/art-previews/n42-stage-kit.md",
+      "manifest": "docs/art-previews/n42-stage-kit.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/52-stage-environment-kit.md",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว 128×128 ตรง prompt · ยังไม่มีโค้ดใน auto/v0.2.0 ที่วางแผ่นพื้นเหล่านี้ในด่าน (เจ้าของให้ทำ UI ก่อน แล้วแผนที่เมือง แล้วพื้นทุ่งหญ้า)",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 404cfdd (7 of 30). Roads, decals, props, treelines, cloud shadow and mock-ups are still with Codex."
+      },
+      "initialDeliveryCommit": "404cfdd",
+      "files": [
+        "tile_patch_md_sungrass_a.png",
+        "tile_patch_md_sungrass_b.png",
+        "tile_patch_md_lushgrass_a.png",
+        "tile_patch_md_clover_a.png",
+        "tile_patch_md_flowers_a.png",
+        "tile_patch_md_dirt_a.png",
+        "tile_patch_md_dirt_b.png"
+      ]
     }
   ]
 }
