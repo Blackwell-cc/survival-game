@@ -252,3 +252,5 @@
 - 2026-12-05 · N47 · เริ่ม N47 · ผู้รับ X3 (worktree x5a-code-review) · fetchmergeล่าสุดauto fec3ee7/night789c08bแล้ว คิว19:10ด่วน8พร้อมไม่มีผู้รับ จึงรับนำร่องprompt54PartA: WarriorShowcaseใหม่กริด192x5 + Warrior/Mage idle2/run4 cell128 feet108 พร้อมเทียบgameview/anchors · เก็บเฉพาะart/style-test/n47และsource54/preview ไม่ทับcanonical ไม่ทำN51จนเจ้าของผ่าน ไม่แก้src/tools/public/tasks/selectionตามprompt
 
 - 2026-12-05 19:13 · N48 · เริ่ม · ผู้รับ Codex UPCLASS-CODEX · ภาคA prompt55 ภาพแนวคิดหมู่บ้านทั้งเมือง/ลานน้ำพุ/ตลาดริมแม่น้ำ3ภาพพร้อมpinและขนาดworld ตามผังdocs03 ใช้เฉพาะdocs/art-previewsและart/source ไม่ผลิตN50ก่อนเจ้าของผ่าน ไม่แก้registry/runtime · จะใช้titleBGของโครงการเป็นidentityและfallbackWarriorเดิมถ้าN47ยังไม่เสร็จ
+
+- 2026-12-05 19:13 · N49 · เริ่ม · ผู้รับ Codex UPCLASS-CODEX · ทำคู่ขนานคนละไฟล์กับN48ตามprompt55/56 พื้นเมืองHD2x นับ37รายการรวมwater3เฟรม ส่ง35PNGเป็นชุด5–8พร้อมseam/palette/RGBA/เกมviewเทียบเก่าใหม่ · อ่านผังและtitleidentity ไม่แก้registry/runtime/tools/tasksตามคำสั่งรอบกลางวัน Claudeลงทะเบียนเอง
