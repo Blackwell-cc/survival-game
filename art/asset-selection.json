@@ -3766,6 +3766,34 @@
         "fx_env_wave_gate_open_12f.png",
         "fx_env_waystone_8f.png"
       ]
+    },
+    {
+      "id": "N55",
+      "title": "ไอคอนพาสซีฟใหม่ 3 อัน (เกราะแกร่ง สายตาคม ใฝ่รู้) — แปลงแล้ว ยังไม่ใส่ในเกม",
+      "phase": 1,
+      "pr": 16,
+      "preview": "docs/art-previews/n55-passive-icons.png",
+      "notes": "docs/art-previews/n55-passive-icons.md",
+      "prompt": "art/prompts/62-passive-icons-round7.md",
+      "mode": "raw-pixel-art",
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "conversionArgs": [
+        "--colors=12"
+      ],
+      "initialDeliveryCommit": "28dd4c5",
+      "files": [
+        "icon_passive_guard.png",
+        "icon_passive_focus.png",
+        "icon_passive_wisdom.png"
+      ],
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "สร้างและเผยแพร่แล้ว แปลงเข้า public/assets แล้ว (--colors=12) แต่โค้ดยังไม่โหลด รอแชตหลักเปลี่ยนไอคอนที่ยืมใน passives.ts",
+        "notes": "Claude review 2026-12-06 (N55, 28dd4c5/e291b10): pass. Match the seven X3 icons in outline, shading and size; three distinct main colours (teal-silver buckler with 8-ray sun emblem, gold eye with red diamond pupil, purple book with cyan EXP gem). No cross, no text. Converted with node tools/pixelate.mjs --colors=12 (REQUIRED for these three); public/assets PNGs are byte-identical to Codex's checked native SHA in docs/art-previews/n55-passive-icons.json. Created/published and converted only; not integrated in game code."
+      }
     }
   ]
 }

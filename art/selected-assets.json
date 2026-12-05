@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 708,
+  "totalSelectedFiles": 711,
   "tasks": [
     {
       "id": "X3",
@@ -726,6 +726,19 @@
       "notes": "docs/art-previews/map-poi-kit.md",
       "usageCounts": {
         "ready-to-integrate": 5
+      }
+    },
+    {
+      "id": "N55",
+      "title": "ไอคอนพาสซีฟใหม่ 3 อัน (เกราะแกร่ง สายตาคม ใฝ่รู้) — แปลงแล้ว ยังไม่ใส่ในเกม",
+      "phase": 1,
+      "count": 3,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "28dd4c5",
+      "preview": "docs/art-previews/n55-passive-icons.png",
+      "notes": "docs/art-previews/n55-passive-icons.md",
+      "usageCounts": {
+        "ready-to-integrate": 3
       }
     }
   ],
@@ -22969,6 +22982,99 @@
         "status": "ready-to-integrate",
         "description": "Headตรวจภาพ/converterครบ5แล้ว รอClaudeนำเข้าตามanchorsใหม่ แยกจากownerapprovalผัง",
         "notes": "Claude review 2026-12-06 (MAP-POI G2, 0c15c98): pass. Exact sizes (gate 384x320 x3, waystone 128x192 x3, FX 256x8 / 256x12 / 128x8 native), clean 2 px edges, unique frames, gate passage clear. Sun emblem only, no crosses. Created/selected and published only; not integrated in game code. Map-scene proofs are simulated placement, not runtime and not an owner-approved layout. MAP-POI total8 complete: new5 here; replacement board/fountain/water3 in N50. Native props384x320/128x192 exact3; FX256x8/256x12/128x8 COPY, per-frame worldSize=cell*0.5. Passage208x183 alpha0 with two pier colliders; centre never blocking. Ground FX under actors; waystone glint above stone body/below actors, sun[67,59]. Compact3.3MB art staging, not runtime. Source/preview SHA-bound head QA; art/created/selected distinct from owner layout approval and integration."
+      }
+    },
+    {
+      "task": "N55",
+      "file": "art/incoming/icon_passive_guard.png",
+      "sha256": "630c0dc6577f5de05788ffedb4ab363ce4b43af687b7600aa3d194e04d3e1c6d",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "raw-pixel-art",
+      "conversionArgs": [
+        "--colors=12"
+      ],
+      "runtimeTarget": "public/assets/icon_passive_guard.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "b01390e45ff7b8fba78ea82e81dc7c3ea817d4c8b28716c99989f5a0cebaf1bb"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "สร้างและเผยแพร่แล้ว แปลงเข้า public/assets แล้ว (--colors=12) แต่โค้ดยังไม่โหลด รอแชตหลักเปลี่ยนไอคอนที่ยืมใน passives.ts",
+        "notes": "Claude review 2026-12-06 (N55, 28dd4c5/e291b10): pass. Match the seven X3 icons in outline, shading and size; three distinct main colours (teal-silver buckler with 8-ray sun emblem, gold eye with red diamond pupil, purple book with cyan EXP gem). No cross, no text. Converted with node tools/pixelate.mjs --colors=12 (REQUIRED for these three); public/assets PNGs are byte-identical to Codex's checked native SHA in docs/art-previews/n55-passive-icons.json. Created/published and converted only; not integrated in game code."
+      }
+    },
+    {
+      "task": "N55",
+      "file": "art/incoming/icon_passive_focus.png",
+      "sha256": "669520711227c69c79298d839d3147a7b6a3487a6b54895e72c191afa33a660b",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "raw-pixel-art",
+      "conversionArgs": [
+        "--colors=12"
+      ],
+      "runtimeTarget": "public/assets/icon_passive_focus.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "1bb2937c802ccee8e79e0dc1a021d7a72e8b46897bb96494e4642158750dc3c7"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "สร้างและเผยแพร่แล้ว แปลงเข้า public/assets แล้ว (--colors=12) แต่โค้ดยังไม่โหลด รอแชตหลักเปลี่ยนไอคอนที่ยืมใน passives.ts",
+        "notes": "Claude review 2026-12-06 (N55, 28dd4c5/e291b10): pass. Match the seven X3 icons in outline, shading and size; three distinct main colours (teal-silver buckler with 8-ray sun emblem, gold eye with red diamond pupil, purple book with cyan EXP gem). No cross, no text. Converted with node tools/pixelate.mjs --colors=12 (REQUIRED for these three); public/assets PNGs are byte-identical to Codex's checked native SHA in docs/art-previews/n55-passive-icons.json. Created/published and converted only; not integrated in game code."
+      }
+    },
+    {
+      "task": "N55",
+      "file": "art/incoming/icon_passive_wisdom.png",
+      "sha256": "60a3293f2d8d22882a700b8d05144c0a269f597cdc781a47f2484a42677e3405",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "raw-pixel-art",
+      "conversionArgs": [
+        "--colors=12"
+      ],
+      "runtimeTarget": "public/assets/icon_passive_wisdom.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "e81986935bd76f2bb5d930f39317e7e78985511ac65bde92728789f9f5fa57f4"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "สร้างและเผยแพร่แล้ว แปลงเข้า public/assets แล้ว (--colors=12) แต่โค้ดยังไม่โหลด รอแชตหลักเปลี่ยนไอคอนที่ยืมใน passives.ts",
+        "notes": "Claude review 2026-12-06 (N55, 28dd4c5/e291b10): pass. Match the seven X3 icons in outline, shading and size; three distinct main colours (teal-silver buckler with 8-ray sun emblem, gold eye with red diamond pupil, purple book with cyan EXP gem). No cross, no text. Converted with node tools/pixelate.mjs --colors=12 (REQUIRED for these three); public/assets PNGs are byte-identical to Codex's checked native SHA in docs/art-previews/n55-passive-icons.json. Created/published and converted only; not integrated in game code."
       }
     }
   ]
