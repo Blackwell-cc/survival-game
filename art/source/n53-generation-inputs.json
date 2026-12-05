@@ -1,16 +1,17 @@
 {
   "task": "N53",
   "date": "2026-12-05",
-  "status": "read-only preparation; no canonical production until N52b25/25 published",
+  "status": "Production in progress: bolt4 canonical checked; chain3 raw designs prepared. Continue until27/251 per owner continuation via lead.",
   "required": 27,
   "dependency": {
-    "task": "N52b",
-    "requiredFiles": 25,
-    "observedFiles": 21,
-    "observedRevision": "0b161fb"
+    "task": "N52b + urgent N52d",
+    "observedFiles": 25,
+    "observedRevision": "a264d5a",
+    "n52dPublished": "eebdc4703cc280519a78e248b52a478b417af510",
+    "n52dReview": "Head visual passed dffccb8; lead276dd5b authorizes N53 production without waiting Claude usagehold"
   },
   "prompt": "art/prompts/57-mage-skill-vfx.md PartB + latestA2 rules",
-  "namingDecision": "PartB still lists round1 suffixes2/4/6/10. The latest queue requires all A2 rules:8-frame loops,12–16-frame bursts and1-frame stills. Proposed suffixes below encode the actual upgraded counts; no existing runtime consumers were found for these old N53 keys. Recheck prompt before production; preserve an explicit legacy-name mapping for Claude integration.",
+  "namingDecision": "Final canonical suffixes match prompt PartB revised by lead276dd5b: loops8, bursts12-16, stills1. Legacy mapping retained solely for code handoff; no duplicate aliases.",
   "ownerReferencePolicy": "Read D:/GAME ONLINE/art/references/ref_vfx_* only for energy, rhythm and density. No external reference images copied or passed as shape inputs; use only own approved N52b pieces for finish consistency.",
   "assets": [
     {
@@ -30,8 +31,9 @@
         56,
         32
       ],
-      "source": null,
-      "prompt": null
+      "source": "art/source/n53-raw/fx_bolt_8f.png",
+      "prompt": "Use case: original action-game PIXEL VFX sprite-sheet for UP Class Online, magic bolt basic attack. Exactly EIGHT coherent looping animation frames, 4 equal square columns by2 equal square rows, rowmajor, one projectile per cell. True transparent alpha background with empty gutters and ample margins, no painted matte/checkerboard. Final native cell64px, entire projectile fits56wide32high, pointing RIGHT, fixed centre/pivot and footprint. ARCANE violet-blue luminous energy orb with bright tiny white/e8ddff heart at right, translucent lavender/b9a6ff shell with rich purple/8a6cf0/5b3fb8 shading and a few flowing slim magical trails tapering LEFT. Body reads pure energy, not a rock/arrow/weapon/fireball/planet. Fine polished commercial pixel-art, 8-16 hue-shifted tones, tiny crisp pixels, no dark outlines on light, no smooth blur filter. Only small central light hot-white, avoid big opaque pale fog/discs. Shell and trails have clear transparent gaps and semi-transparent alpha64/128/192; strongest core255. Across8phases internal energy curls, brightness ripples, trails bend/waver/recover for seamless loop; no translational motion. Every frame distinct, same subject silhouette and orientation. Refined magical gemlike light with controlled white-lavender glints; no stars yet, no gold yet, since this is basic attack level1. This is an additive LIGHT texture intended over both meadow green and dark purple: clean saturated violet with fully alpha0 outside. All8poses designed together in one image, uncropped, no text/labels/numbers/borders/gridlines/runes/symbols/scenery/characters. Original design only.\n",
+      "sourceSha256": "cadaf9d6b5314d99e8b8e955d6ff07c7842580b4331507c7511a1f5a1db129e6"
     },
     {
       "skill": "bolt",
@@ -50,8 +52,9 @@
         58,
         58
       ],
-      "source": null,
-      "prompt": null
+      "source": "art/source/n53-raw/fx_bolt_hit_12f.png",
+      "prompt": "Use case: original UP Class Online fine PIXEL VFX, ARCANE magic-bolt HIT BURST, not a projectile. ONE sprite-sheet containing exactly TWELVE sequential frames arranged4equal square columns x3equal square rows, true transparent alpha with blank gutters, no matte/checkerboard. Finalnative64px cells, each effect fits58x58, identical pivot atcellcentre. Design complete12frame temporal sequence: 1 tiny white-violet contact flash,2 compact diagonal glints gathering,3-4 rapid bright lavender burst,5-6 peak expanding delicate curved arcane shards and broken circular light wave,7-9 shell breaks into fine purple slivers and motes,10-12 sparse small fading lavender motes with empty centre. Peak atframe5, clean disappearing ending, each framedistinct, ampleblankmarginsnocropping. This is LIGHT not solidmatter: white/e8ddff tinyhotcentre, lavender b9a6ff, violet8a6cf0, royalpurple5b3fb8 dark2e2370 onlydeepcolour, 8-16hue-shiftedtones, up to64RGB. Translucentalpha64/128/192onarcaneedges, alpha255onlysmallglints; outsidealpha0. Professionalcommercialpixel-art, refinedorganicenergycurvesandglints, no simplepolygonconstruction, no darkoutline, no blurfilter. Avoid large whitefog/disc, no debrisrocks/flames/smoke, no 3arm pinwheel, no concentricbullseye. Needs readable clean saturated violet LIGHT over meadowgreen and darkpurple with ADD. All12 poses together in ONE image, coherentvariation, fixedcamera andpivot. No text/gridlines/borders/numbers/labels/runes/religioussymbols/scenery/characters. Original design only.\n",
+      "sourceSha256": "88ffe5b0afc37479124f8de128b08c0f8cc53cb1860166bd76b9731a928735c4"
     },
     {
       "skill": "bolt",
@@ -70,8 +73,9 @@
         88,
         60
       ],
-      "source": null,
-      "prompt": null
+      "source": "art/source/n53-raw/fx_bolt_max_8f.png",
+      "prompt": "Use case: original UP Class Online fine professional PIXEL VFX. MAX-FORM ARCANE MAGIC COMET, upgraded silhouette compared to basic orb: a crystalline four-point white-violet LIGHT COMET head, sweeping long violet ribbons with golden starry filaments and small four-point glints along its tapering tail. Head onRIGHT, tailLEFT; luminous comet not fireball/weapon/rock. Exactly8distinct looping phases4equal square columns x2equal square rows in ONE truealpha transparent image with ample emptygutters. Nativecell96px each, visiblecometfits88wide60high. Samefixedcentrepivot/scale/facingeveryframe, enoughblankmarginstocontainribbons/glints. White/e8ddffhotcore, b9a6ff/8a6cf0/5b3fb8violet with restrained brightgold#ffd34d/fff3b0accentstrands; rich8-16huetones, refined fine crisp pixels. This is additive LIGHT with no darkoutline, no blurfilter: brightcrystalfacets/glints partlyalpha255, translucentenergytrailsalpha192/128/64 taper to0, cleargapsbetweenlongribbons. Only smallheadcentrewhitenotfogwash. Across8frames the4pointcometheadpulses, violetcurvedtrailsfluidlychangeandgoldglintstravelbackwards,recoverforseamless8loop, no translationalmotion. Max shouldlookstrongerandnewshapedesign, NOT merelylargerordinarypurpleorb. Densebeautifulpixelshadingbutnotsimplisticgeometricproceduralplanes. Original IP only, no runes/letters/religioussymbols/no pentagram, no characters/scenery/text/numbers/labels/gridlines/borders/matte/checkerboardpaint. All8 matchingposes designedtogether inONEsheet.\n",
+      "sourceSha256": "5102a3c7df8bf5a3cf121189e1cc21e8045fb0f97d3588671bc804f4de43e78f"
     },
     {
       "skill": "bolt",
@@ -90,8 +94,9 @@
         56,
         56
       ],
-      "source": null,
-      "prompt": null
+      "source": "art/source/n53-raw/fx_cast_orb_arcane_8f.png",
+      "prompt": "Use case: original UP Class Online fine professional PIXEL ART VFX, ARCANE CASTING ORB at a mage staff tip. ONE transparent sprite-sheet exactly8sequentialframes4equal square columns x2equal square rows. Nativecell64px, orbplusfinewispsfit56x56, centredsamepivotall8, generousblankgutters. A compact luminous lavender sphere of gatheringmagic, tiny white/palevioletheart, rich b9a6ff/8a6cf0/5b3fb8 curvedenergyfilamentsswirlingINWARD, a fewsmallfloating4pointglints attractedtocentre. Fluid8phase chargepulse: quietfewthinfilaments→strongerbrighterdefinedpurplecore→briefbrightpeak→settlesintocoherentloop, everyframedistinct, no translation, fixedcamera. Pure LIGHT not a solid marble/stone/shield. Partlytransparent shellwith clearalpha0spacesbetweenarcs, alpha64/128/192wisps,255onlysmallhotcore/glints. 8-16hue-shiftedcolourtones upto64RGB, finelyshadedcrispnativepixels, no darkoutline orblurfilter, no broadwhitefog/filleddiscs, no blackoutline. Shape rounderandshorterthanprojectile, no longcomettail; no groundring or runes. Intended ADD on meadowgreen anddarkpurple: saturatedbeautifulvioletlightwithcontrolledsmallwhitecentre. TrueRGBAtransparentbackground, no matte/checkerboardpaint, no text/labels/numbers/gridlines/borders/symbols/characters/scenery. Each cellfullycontainswholeobject withampleemptyspace, all8 matchingposesinONEimage. OriginalIPonly.\n",
+      "sourceSha256": "b505680cee38f7553a6a31d3031c049ce80691761560162a0d7814776ba96408"
     },
     {
       "skill": "chain",
@@ -110,8 +115,9 @@
         58,
         58
       ],
-      "source": null,
-      "prompt": null
+      "source": "art/source/n53-raw/fx_spark_hit_12f.png",
+      "prompt": "Use case: original UP Class Online fine PIXEL VFX, CHAIN LIGHTNING IMPACT, yellow-white electricity. ONE sprite-sheet exactlyTWELVEframes arranged4equal square columns x3equal square rows. Nativecell64px, fullsparkburstfits58x58 withfixedcentre and ampleblankmargin. TrueRGBAtransparentcanvas, nobackgroundmatte/checkerboard. Sequentialburst:1thincontactspark→2-3jaggedcracklegrowing→4-5peakcompactwhitehotflashwithseveralsharpbranchingyellowelectricforks→6-8branchesbreakintosmallcurlingbolts→9-12tinyscatteredelectricflecksdiminishandfade,emptycentre. Eachframeuniquewithcoherentchange, enoughblankmarginstocontainallbranches. WHITE/fffbd0hotcore, fff27a/ffd34dyellowgold, warmochreundertones8-16toneramp, no grey/greenwash. Fine polishedpixelart, crispnativepixels, no darkoutline/no blurfilter. Thisis additiveLIGHT not solidspikes: thinsteppedjaggedenergyforks havebrightcentres/translucentalpha64/128/192/255edges, outsidealpha0. Not symmetricstaricon/notrunes/notconcentricrings, irregularbranchpatterns. Mustlooklikecleanbriefhighvoltagecontacteffectovergrassordarkpurple, withtinywhitecentreandmostlyfineyelowfilaments. No text/gridlines/borders/numbers/labels/letters/religioussymbols/characters/scenery/rocks/flames/smoke. All12posesdesignedtogether inONEimage, originalIP.\n",
+      "sourceSha256": "4eab1ea62bd3fd49ead2a8157c65f8248693f47a164b55c5260efa2cd38a2461"
     },
     {
       "skill": "chain",
@@ -130,8 +136,9 @@
         90,
         90
       ],
-      "source": null,
-      "prompt": null
+      "source": "art/source/n53-raw/fx_spark_hit_max_12f.png",
+      "prompt": "Use case: UP Class Online original professional fine PIXEL VFX, MAX FORM CHAIN LIGHTNING HIT. One RGBAtransparent sprite-sheet EXACT12frames4equal square columns x3equal square rows. Nativecell96px fits90x90, samefixedcentre, clearblankmargins. This is a grand violet-white electric IMPACT burst with a broken elliptical electric shock ring and sharp jaggedforks, a new moredramatic silhouettethanordinaryyellowshock. White/e8ddffhotfilaments, lavenderd9a6ff, purple8a5cf0, deepviolet, tinygoldaccentfff3b0sparks only. Rich8-16huetones upto64RGB, crispfinepixels, no darkoutline/no blurfilter. LIGHT: largelytransparentclearinteriorbetweenbranches/ringfragments, partialalpha64/128/192/255edges andalpha0outside, noopaqueenergyplate/fogdisk. Frame1tinyspark,2-3rapidgatheringbranchingcontact,4-5peakwhite-violetwebwithexpandingbrokenring,6-8ringexpandsandtearsapartforks,9-12sparsefadingelectricfragmentsmotes,emptycentre. Coherent12frameburstnotloop, all12uniqueposesdesignedtogetherinONEimage. Avoidrealrunes/symbols/characters/scenery/rockpieces/flames/smoke. NO textlabelsgridlinesbordersnumbers orpaintedcheckerboard/matte. OriginalIP, uncropped.\n",
+      "sourceSha256": "60e41f18d1e049f3f15c561129834e23cd5b9c093f25ea02c7dfa326b24854d4"
     },
     {
       "skill": "chain",
@@ -150,8 +157,9 @@
         56,
         56
       ],
-      "source": null,
-      "prompt": null
+      "source": "art/source/n53-raw/fx_cast_orb_storm_8f.png",
+      "prompt": "Use case: original UP Class Online fine PIXEL VFX, STORM CAST ORB at staff tip. One TRUE RGBAtransparent sprite-sheet exactly8loopingframes4equal square columns x2equal square rows. Nativecell64px, effectfits56x56, samefixedpivotcentre, ampleemptygutters. Compact white-yellow luminous knot of gathering ELECTRICITY with thin irregular jagged gold forks wrapping around a mostly CLEAR empty roundedshape, sparksdrawnINWARD. NO solidfogdisc/nofilledsphere/noopaqueplate. White/fffbd0tinyhotcentreandforkcentres, fff27a/ffd34dgoldedges, rich8-16hue-shiftedtoneramp. Fine professionalpolishedpixelart, crispnativepixels, no darkoutline orblurfilter. Filaments visibly changebranch/arc/crackle everyframe, glowchargesquiet→brightpeak→quietetorepeat8uniquecoherentphases withouttranslation. Electricalbranchesnotflames/notcrystalshards/notfractalblackshadows. Transparentgapslarge, alpha64/128/192edges with255onlythinwhitegoldcentres, outsidealpha0. Mustlookcleanpowerfulgatheringlight overmeadowgreenanddarkpurple ADD, notmuddygreenwash. No text/letters/labels/numbers/gridlines/borders/runes/religioussymbols/characters/scenery/paintedcheckerboard/matte. All8matchingposesdesignedtogetherinONEimage.\n",
+      "sourceSha256": "cfbb2e28c10f981d521706e76798a8cfa8cec81305ace91ec746d1c7ad8ee45b"
     },
     {
       "skill": "meteor",
