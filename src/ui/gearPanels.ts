@@ -1,3 +1,4 @@
+import { freeCraft } from '../adminFlags';
 import { characterById, charLevel, saveCharacters, type Character, type LootReport } from '../characters';
 import { ATK_PER_CHAR_LEVEL, CLASSES, HP_PER_CHAR_LEVEL, classNameKey, type ClassId } from '../data/classes';
 import {
@@ -428,14 +429,16 @@ export function smithPanel(ctx: GearCtx): HTMLElement {
     if (!item) {
       panel.append(h('div', { class: 'gp-hint' }, t('smith.nothing')));
     } else {
-      const need = enhanceNeed(bag, item);
+      // Admin testing switch (src/adminFlags.ts): enhancing then takes no coins and no materials.
+      const free = freeCraft();
+      const need = enhanceNeed(bag, item, free);
       const now = mainStats(item);
       const next = need ? mainStats({ ...item, plus: item.plus + 1 }) : null;
       const rows = (Object.keys(now) as StatId[]).map((stat) =>
         h('div', { class: 'gp-row' }, h('span', {}, t(statNameKey(stat))), h('b', {}, fmtSigned(stat, now[stat] ?? 0)), next ? h('i', { class: 'up' }, `→ ${fmtSigned(stat, next[stat] ?? 0)}`) : null),
       );
       const needRow = (icon: HTMLElement, name: string, have: number, want: number) =>
-        h('div', { class: `gp-need${have < want ? ' lack' : ''}` }, icon, h('span', {}, name), h('b', {}, `${have.toLocaleString()} / ${want.toLocaleString()}`));
+        h('div', { class: `gp-need${have < want && !free ? ' lack' : ''}` }, icon, h('span', {}, name), h('b', {}, `${have.toLocaleString()} / ${want.toLocaleString()}`));
       const costs: HTMLElement[] = [];
       if (need) {
         costs.push(needRow(pixelIcon('icon_coin', 24), t('coin'), bag.coins, need.coins));
@@ -456,6 +459,7 @@ export function smithPanel(ctx: GearCtx): HTMLElement {
           ? h('div', { class: 'gp-sec' }, t('smith.to', { n: need.target }))
           : h('div', { class: 'gp-sec' }, t('smith.maxed', { max: MAX_PLUS })),
         h('div', { class: 'gp-rows' }, rows),
+        need && free ? h('div', { class: 'gp-note' }, t('smith.adminFree')) : null,
         need ? h('div', { class: 'gp-needs' }, costs) : null,
         need
           ? h(
@@ -474,7 +478,7 @@ export function smithPanel(ctx: GearCtx): HTMLElement {
                 type: 'button',
                 disabled: !need.canPay,
                 onclick: () => {
-                  const out = enhanceItem(bag, item.id, rng);
+                  const out = enhanceItem(bag, item.id, rng, free);
                   if (out.status === 'success') {
                     sfx.play('levelUp');
                     result = { kind: 'ok', text: t('smith.success', { n: out.item.plus }) };

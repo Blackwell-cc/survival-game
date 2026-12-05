@@ -30,6 +30,8 @@ import { textStyle } from '../render/ui';
 import { DT } from '../sim/constants';
 import { wornGearLook } from '../sim/gearLook';
 import { HubWorld, buildHub, type HubLayout } from '../sim/hub';
+import { adminAllowed } from '../ui/adminPanel';
+import { HubAdmin } from '../ui/hubAdmin';
 import { HubUi } from '../ui/hubUi';
 import type { RunData } from './RunScene';
 
@@ -199,6 +201,8 @@ let cachedLayout: HubLayout | null = null;
 export class HubScene extends Phaser.Scene {
   private world!: HubWorld;
   private ui!: HubUi;
+  /** Testing tools (dev server or ?admin only): src/ui/hubAdmin.ts. */
+  private admin: HubAdmin | null = null;
   private character!: Character;
   private account = '';
   private hero!: Phaser.GameObjects.Sprite;
@@ -317,6 +321,17 @@ export class HubScene extends Phaser.Scene {
       { account: this.account, characterId: character.id },
     );
     this.ui.setHeader(character.name, t(`class.${character.classId}.name`), charLevel(character));
+    this.admin = adminAllowed()
+      ? new HubAdmin({
+          account: this.account,
+          characterId: character.id,
+          opened: () => this.ui.close(),
+          changed: () => {
+            this.dressHero();
+            this.ui.setHeader(this.character.name, t(`class.${this.character.classId}.name`), charLevel(this.character));
+          },
+        })
+      : null;
     const { x, y, faceX } = this.world;
     this.online = new HubOnline(this, { name: character.name, classId: character.classId, look: character.look, x, y, faceX }, { shadow: DEPTH.shadow, label: DEPTH.labels });
 
@@ -326,6 +341,8 @@ export class HubScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.scale.off(Phaser.Scale.Events.RESIZE, this.applySize, this);
       this.ui.destroy();
+      this.admin?.destroy();
+      this.admin = null;
       this.online?.destroy();
       this.online = null;
     });
