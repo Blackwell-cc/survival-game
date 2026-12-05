@@ -37,7 +37,7 @@ for a in opts:
  aa=np.array(raw);pixels=aa[aa[:,:,3]>=192,:3];unique=np.unique(pixels,axis=0);sw=[]
  for col in a['paletteTargets']:
   target=np.array([int(col[i:i+2],16) for i in [1,3,5]]);idx=np.argmin(((unique.astype(float)-target)**2).sum(axis=1));sw.append('#%02x%02x%02x'%tuple(unique[idx]))
- card=Image.new('RGBA',(2600,1200),'#181421');text(card,(30,18),f'{label}  {a["nameEnglish"]} / {a["nameThai"]}',36);text(card,(30,70),a['oneLineThai'],26,fill='#dec6e6');text(card,(30,115),f'PARTIAL A1 {len(opts)}/3 / concept option, owner choice not recorded',22,fill='#6be0c4')
+ card=Image.new('RGBA',(2600,1200),'#181421');text(card,(30,18),f'{label}  {a["nameEnglish"]} / {a["nameThai"]}',36);text(card,(30,70),a['oneLineThai'],26,fill='#dec6e6');text(card,(30,115),f'{"COMPLETE OPTIONS" if len(opts)==3 else "PARTIAL A1"} {len(opts)}/3 / owner choice not recorded',22,fill='#6be0c4')
  # Camera crop kept at exact original pixels: hero126.56screen and dragon actual density unchanged.
  cameraCrop=[350,230,1600,940];over(card,camera.crop(cameraCrop),20,185);text(card,(25,160),'GAME-SCALE CAMERA CROP 1:1 / full1920x1080 camera supplied separately',21);text(card,(1340,160),'HEAD / ARMOUR DETAIL 2x GAME-VIEW',22)
  over(card,piece,1450,180)
@@ -51,7 +51,7 @@ for a in opts:
  # Source-prompt/raw invariant, exact bytes of the generator source retained.
  for row in generation:
   if row['option']!=label:continue
-  assert sha(R/row['source'])==row['sourceSha256'];assert (S/(stem+'-'+('base' if row['kind']=='base' else 'poses')+'.prompt.txt')).read_text(encoding='utf-8')==row['prompt']
+  assert sha(R/row['source'])==row['sourceSha256'];assert (R/row.get('promptFile',str((S/(stem+'-'+('base' if row['kind']=='base' else 'poses')+'.prompt.txt')).relative_to(R)))).read_text(encoding='utf-8')==row['prompt']
 canvas=Image.new('RGBA',(2600,1200*len(cards)),'#181421')
 for i,card in enumerate(cards):over(canvas,card,0,i*1200)
 canvas.convert('RGB').save(O/'n54-dragon-options.png')
