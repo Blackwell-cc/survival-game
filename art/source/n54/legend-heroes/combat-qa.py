@@ -15,6 +15,7 @@ for cls,cm in meta['classes'].items():
             _,black=clean_black_outer_edge(f,tuple(e['outlineReplacementRGB']));assert not black
             assert hashlib.sha256(f.tobytes()).hexdigest()==e['frameSha256'][n]==r['frameSha256']
             for key in ['grip','weaponTip','weaponAxisPoint','offhand','brimPoint','emitter']:
+                if r.get(key) is None:assert key=='offhand' and r.get('offhandReason');continue
                 assert f.getpixel(tuple(r[key]))[3]==255,(cls,state,n,key)
             g=r['grip'];b=r['fist'];assert b[0]<=g[0]<b[2] and b[1]<=g[1]<b[3]
             assert r['headBoundsIncludingHat'][1]<=r['brim']<r['headBoundsIncludingHat'][3]
