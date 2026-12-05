@@ -2639,6 +2639,99 @@
           "notes": "Goals 192x192 (x4 source), origin y 187/192; cores three 128x128 frames, origin y 123/128, frame by HP (>50%, >25%, else). Static code check plus pipeline check; dev server 2026-12-05 loaded all four as image files (not the code stand-ins). Not playtested inside an escort or defend stage."
         }
       }
+    },
+    {
+      "id": "N20",
+      "title": "ตัวฮีโร่แบบไม่มีอาวุธ Warrior + Mage (ระบบชุดแต่งตัว)",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n20-hero-base-sheets.png",
+      "animation": "docs/art-previews/n20-hero-base-sheets.gif",
+      "notes": "docs/art-previews/n20-hero-base-sheets.md",
+      "manifest": "docs/art-previews/n20-hero-base-sheets.json",
+      "mode": "native-sheet",
+      "prompt": "art/prompts/29-hero-base-sheets.md",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "2026-12-05: ส่งใน codex/night-art"
+      },
+      "initialDeliveryCommit": "be886ad",
+      "files": [
+        "hero_warrior_base_idle_2f.png",
+        "hero_warrior_base_run_4f.png",
+        "hero_warrior_base_attack_3f.png",
+        "hero_warrior_base_hurt_1f.png",
+        "hero_mage_base_idle_2f.png",
+        "hero_mage_base_run_4f.png",
+        "hero_mage_base_attack_3f.png",
+        "hero_mage_base_hurt_1f.png"
+      ],
+      "usageOverrides": {
+        "hero_warrior_base_idle_2f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมใช้แผ่นตัวเปล่าเองเมื่อมีครบ 4 แผ่นของคลาสนั้น แล้ววาดอาวุธ โล่ หมวกทับ (ด้วยโค้ดจนกว่า N21 จะมา); Claude เปิดหน้าเลือกตัวละครและหน้าสร้าง Mage 2026-12-05 เห็นตัวเปล่าโหลดเป็นไฟล์ภาพ ดาบ โล่ หมวก คทาวาดทับได้",
+          "evidence": "src/render/heroTextures.ts:57, src/render/heroTextures.ts:62, src/render/heroTextures.ts:99, src/scenes/BootScene.ts:44",
+          "integrationRevision": "c00bfb4",
+          "referenceKind": "optional-file",
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art be886ad. Mage head drawn in full per prompt 29 (Codex suggests Mage brim [31,13], neckY 21, face [25,13,38,20]); the paper-doll chat re-measures the Mage anchors in src/data/heroAnchors.ts. Checked on the character-select and class-pick screens only, not in the hub or a run."
+        },
+        "hero_warrior_base_run_4f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมใช้แผ่นตัวเปล่าเองเมื่อมีครบ 4 แผ่นของคลาสนั้น แล้ววาดอาวุธ โล่ หมวกทับ (ด้วยโค้ดจนกว่า N21 จะมา); Claude เปิดหน้าเลือกตัวละครและหน้าสร้าง Mage 2026-12-05 เห็นตัวเปล่าโหลดเป็นไฟล์ภาพ ดาบ โล่ หมวก คทาวาดทับได้",
+          "evidence": "src/render/heroTextures.ts:57, src/render/heroTextures.ts:62, src/render/heroTextures.ts:99, src/scenes/BootScene.ts:44",
+          "integrationRevision": "c00bfb4",
+          "referenceKind": "optional-file",
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art be886ad. Mage head drawn in full per prompt 29 (Codex suggests Mage brim [31,13], neckY 21, face [25,13,38,20]); the paper-doll chat re-measures the Mage anchors in src/data/heroAnchors.ts. Checked on the character-select and class-pick screens only, not in the hub or a run."
+        },
+        "hero_warrior_base_attack_3f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมใช้แผ่นตัวเปล่าเองเมื่อมีครบ 4 แผ่นของคลาสนั้น แล้ววาดอาวุธ โล่ หมวกทับ (ด้วยโค้ดจนกว่า N21 จะมา); Claude เปิดหน้าเลือกตัวละครและหน้าสร้าง Mage 2026-12-05 เห็นตัวเปล่าโหลดเป็นไฟล์ภาพ ดาบ โล่ หมวก คทาวาดทับได้",
+          "evidence": "src/render/heroTextures.ts:57, src/render/heroTextures.ts:62, src/render/heroTextures.ts:99, src/scenes/BootScene.ts:44",
+          "integrationRevision": "c00bfb4",
+          "referenceKind": "optional-file",
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art be886ad. Mage head drawn in full per prompt 29 (Codex suggests Mage brim [31,13], neckY 21, face [25,13,38,20]); the paper-doll chat re-measures the Mage anchors in src/data/heroAnchors.ts. Checked on the character-select and class-pick screens only, not in the hub or a run."
+        },
+        "hero_warrior_base_hurt_1f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมใช้แผ่นตัวเปล่าเองเมื่อมีครบ 4 แผ่นของคลาสนั้น แล้ววาดอาวุธ โล่ หมวกทับ (ด้วยโค้ดจนกว่า N21 จะมา); Claude เปิดหน้าเลือกตัวละครและหน้าสร้าง Mage 2026-12-05 เห็นตัวเปล่าโหลดเป็นไฟล์ภาพ ดาบ โล่ หมวก คทาวาดทับได้",
+          "evidence": "src/render/heroTextures.ts:57, src/render/heroTextures.ts:62, src/render/heroTextures.ts:99, src/scenes/BootScene.ts:44",
+          "integrationRevision": "c00bfb4",
+          "referenceKind": "optional-file",
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art be886ad. Mage head drawn in full per prompt 29 (Codex suggests Mage brim [31,13], neckY 21, face [25,13,38,20]); the paper-doll chat re-measures the Mage anchors in src/data/heroAnchors.ts. Checked on the character-select and class-pick screens only, not in the hub or a run."
+        },
+        "hero_mage_base_idle_2f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมใช้แผ่นตัวเปล่าเองเมื่อมีครบ 4 แผ่นของคลาสนั้น แล้ววาดอาวุธ โล่ หมวกทับ (ด้วยโค้ดจนกว่า N21 จะมา); Claude เปิดหน้าเลือกตัวละครและหน้าสร้าง Mage 2026-12-05 เห็นตัวเปล่าโหลดเป็นไฟล์ภาพ ดาบ โล่ หมวก คทาวาดทับได้",
+          "evidence": "src/render/heroTextures.ts:57, src/render/heroTextures.ts:62, src/render/heroTextures.ts:99, src/scenes/BootScene.ts:44",
+          "integrationRevision": "c00bfb4",
+          "referenceKind": "optional-file",
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art be886ad. Mage head drawn in full per prompt 29 (Codex suggests Mage brim [31,13], neckY 21, face [25,13,38,20]); the paper-doll chat re-measures the Mage anchors in src/data/heroAnchors.ts. Checked on the character-select and class-pick screens only, not in the hub or a run."
+        },
+        "hero_mage_base_run_4f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมใช้แผ่นตัวเปล่าเองเมื่อมีครบ 4 แผ่นของคลาสนั้น แล้ววาดอาวุธ โล่ หมวกทับ (ด้วยโค้ดจนกว่า N21 จะมา); Claude เปิดหน้าเลือกตัวละครและหน้าสร้าง Mage 2026-12-05 เห็นตัวเปล่าโหลดเป็นไฟล์ภาพ ดาบ โล่ หมวก คทาวาดทับได้",
+          "evidence": "src/render/heroTextures.ts:57, src/render/heroTextures.ts:62, src/render/heroTextures.ts:99, src/scenes/BootScene.ts:44",
+          "integrationRevision": "c00bfb4",
+          "referenceKind": "optional-file",
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art be886ad. Mage head drawn in full per prompt 29 (Codex suggests Mage brim [31,13], neckY 21, face [25,13,38,20]); the paper-doll chat re-measures the Mage anchors in src/data/heroAnchors.ts. Checked on the character-select and class-pick screens only, not in the hub or a run."
+        },
+        "hero_mage_base_attack_3f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมใช้แผ่นตัวเปล่าเองเมื่อมีครบ 4 แผ่นของคลาสนั้น แล้ววาดอาวุธ โล่ หมวกทับ (ด้วยโค้ดจนกว่า N21 จะมา); Claude เปิดหน้าเลือกตัวละครและหน้าสร้าง Mage 2026-12-05 เห็นตัวเปล่าโหลดเป็นไฟล์ภาพ ดาบ โล่ หมวก คทาวาดทับได้",
+          "evidence": "src/render/heroTextures.ts:57, src/render/heroTextures.ts:62, src/render/heroTextures.ts:99, src/scenes/BootScene.ts:44",
+          "integrationRevision": "c00bfb4",
+          "referenceKind": "optional-file",
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art be886ad. Mage head drawn in full per prompt 29 (Codex suggests Mage brim [31,13], neckY 21, face [25,13,38,20]); the paper-doll chat re-measures the Mage anchors in src/data/heroAnchors.ts. Checked on the character-select and class-pick screens only, not in the hub or a run."
+        },
+        "hero_mage_base_hurt_1f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมใช้แผ่นตัวเปล่าเองเมื่อมีครบ 4 แผ่นของคลาสนั้น แล้ววาดอาวุธ โล่ หมวกทับ (ด้วยโค้ดจนกว่า N21 จะมา); Claude เปิดหน้าเลือกตัวละครและหน้าสร้าง Mage 2026-12-05 เห็นตัวเปล่าโหลดเป็นไฟล์ภาพ ดาบ โล่ หมวก คทาวาดทับได้",
+          "evidence": "src/render/heroTextures.ts:57, src/render/heroTextures.ts:62, src/render/heroTextures.ts:99, src/scenes/BootScene.ts:44",
+          "integrationRevision": "c00bfb4",
+          "referenceKind": "optional-file",
+          "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art be886ad. Mage head drawn in full per prompt 29 (Codex suggests Mage brim [31,13], neckY 21, face [25,13,38,20]); the paper-doll chat re-measures the Mage anchors in src/data/heroAnchors.ts. Checked on the character-select and class-pick screens only, not in the hub or a run."
+        }
+      }
     }
   ]
 }
