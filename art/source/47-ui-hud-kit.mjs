@@ -64,6 +64,9 @@ function roundButton(){const p=new Pixels(24,24);p.ellipse(11.5,11.5,11.5,11.5,C
 function toggle(on){const p=new Pixels(24,12);p.round(0,C.ink,5);p.round(1,on?C.greenDark:C.deep,4);p.round(2,on?C.green:C.face,3);const cx=on?18:5;p.ellipse(cx,5.5,5,5,C.ink);p.ellipse(cx,5,4,4,C.brass);p.ellipse(cx,4.5,3,3,C.gold);p.put(cx-1,3,C.hi);p.put(cx,3,C.hi);return p;}
 function slider(){const p=track();p.rect(4,3,24,2,C.ink);p.rect(4,5,24,1,C.deep);return p;}
 function knob(){const p=new Pixels(12,14);for(let y=0;y<14;y++)for(let x=0;x<12;x++){if(Math.abs(x-5.5)/5.5+Math.abs(y-6.5)/6.5<=1){p.put(x,y,C.ink);if(Math.abs(x-5.5)/4.2+Math.abs(y-6.5)/5.2<=1)p.put(x,y,x+y<12?C.hi:C.shade);if(Math.abs(x-5.5)/2.7+Math.abs(y-6.5)/3.7<=1)p.put(x,y,C.gold);}}return p;}
+function check(on){const p=new Pixels(12,12);p.round(0,C.ink,1);bevel(p,1,false,1);p.round(2,C.brass,0);p.round(3,C.inset,0);if(on){for(const[x,y]of[[3,6],[4,7],[5,8],[6,7],[7,6],[8,5],[9,4]]){p.put(x,y,C.green);if(y>3)p.put(x,y-1,C.green);}}return p;}
+function danger(pressed=false){const p=new Pixels(48,16);p.round(0,C.ink,3);bevel(p,1,false,2);p.round(2,'#712735',1);p.rect(3,3,42,11,pressed?'#a52e35':'#cf3f37');if(pressed){p.rect(3,3,42,1,'#712735');p.rect(3,4,42,1,'#cf3f37');}else{p.rect(3,3,42,1,'#ef6a50');p.rect(3,12,42,2,'#712735');}p.rect(2,6,1,4,C.mid);p.rect(45,6,1,4,C.shade);return p;}
+function tab(active){const p=new Pixels(48,16),face=active?C.wood:C.woodDark;for(let y=0;y<16;y++){const skip=y<3?3-y:0;p.rect(skip,y,48-2*skip,1,C.ink);}p.rect(3,1,42,1,active?C.hi:C.gold);p.rect(2,2,44,1,C.gold);p.rect(1,3,2,13,C.shade);p.rect(45,3,2,13,C.brass);p.rect(1,3,1,13,active?C.hi:C.gold);p.rect(3,3,42,13,face);p.rect(3,3,42,1,C.ink);p.rect(4,4,40,1,active?C.woodHi:C.wood);if(active)p.rect(3,14,42,2,C.wood);else p.rect(3,14,42,2,C.woodDark);for(const x of[4,43]){p.put(x,4,C.hi);p.put(x,5,C.gold);}return p;}
 
 const items=[
   {key:'ui_hud_portrait',scale:16,p:portrait(),slice:null,note:'Transparent 28px clear face inside 30px dark inner ring; separate empty level socket.'},
@@ -86,6 +89,12 @@ const items=[
   {key:'ui_toggle_on',scale:32,p:toggle(true),slice:null},
   {key:'ui_slider_track',scale:24,p:slider(),slice:{left:4,right:4,top:0,bottom:0}},
   {key:'ui_slider_knob',scale:32,p:knob(),slice:null},
+  {key:'ui_check_off',scale:32,p:check(false),slice:null},
+  {key:'ui_check_on',scale:32,p:check(true),slice:null},
+  {key:'ui_button_danger',scale:16,p:danger(),slice:6,note:'48x16 and 6px caps; same X9 primary geometry, ruby face.'},
+  {key:'ui_button_danger_pressed',scale:16,p:danger(true),slice:6},
+  {key:'ui_tab',scale:16,p:tab(false),slice:6},
+  {key:'ui_tab_active',scale:16,p:tab(true),slice:6,note:'48x16 / 6px caps as N9; open bottom joins wood window body.'},
 ];
 
 const crcTable=Uint32Array.from({length:256},(_,n)=>{let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0;});
