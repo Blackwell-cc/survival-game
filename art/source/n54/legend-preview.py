@@ -40,8 +40,8 @@ def weapon_attachment(cls,index,key):
 def place(canvas,im,point,origin,angle=0,opacity=1):
  if opacity!=1:im=im.copy();im.putalpha(im.getchannel('A').point(lambda a:round(a*opacity)))
  if angle:
-  assert origin==[im.width/2,im.height/2]
-  im=im.rotate(-angle,Image.Resampling.BICUBIC,expand=True);origin=[im.width/2,im.height/2]
+  rx=max(origin[0],im.width-origin[0]);ry=max(origin[1],im.height-origin[1]);padded=Image.new('RGBA',(round(rx*2),round(ry*2)));padded.alpha_composite(im,(round(rx-origin[0]),round(ry-origin[1])))
+  im=padded.rotate(-angle,Image.Resampling.BICUBIC,expand=True);origin=[im.width/2,im.height/2]
  pos=[round(point[i]-origin[i]) for i in [0,1]];b=im.getbbox();assert b and pos[0]+b[0]>=0 and pos[1]+b[1]>=0 and pos[0]+b[2]<=384 and pos[1]+b[3]<=384,('visible clipping',pos,b)
  canvas.alpha_composite(im,tuple(pos))
 
