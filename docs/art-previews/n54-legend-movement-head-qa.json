@@ -9,33 +9,41 @@
       "class": "warrior",
       "state": "idle",
       "path": "art/source/n54/legend-heroes/covers/hero_warrior_legendary_idle_2f.png",
-      "sha256": "e7d020acc0afc9d6d6a3e38fd42eb300ddbee0220463104655862d7e3d491d50",
+      "sha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
       "frames": 2,
-      "file": "hero_warrior_legendary_idle_2f.png"
+      "file": "hero_warrior_legendary_idle_2f.png",
+      "previousReviewedSha256": "e7d020acc0afc9d6d6a3e38fd42eb300ddbee0220463104655862d7e3d491d50",
+      "outlineRGBOnlyChanges": 6
     },
     {
       "class": "warrior",
       "state": "run",
       "path": "art/source/n54/legend-heroes/covers/hero_warrior_legendary_run_4f.png",
-      "sha256": "1d68f4f4a9a03600190e75f202bd4ec0f983d42dc4d0c492f004e6919da5f7ea",
+      "sha256": "965243f4262a3261f6c48bf564690992654a01764084516cba4ac11b19e939d7",
       "frames": 4,
-      "file": "hero_warrior_legendary_run_4f.png"
+      "file": "hero_warrior_legendary_run_4f.png",
+      "previousReviewedSha256": "1d68f4f4a9a03600190e75f202bd4ec0f983d42dc4d0c492f004e6919da5f7ea",
+      "outlineRGBOnlyChanges": 21
     },
     {
       "class": "mage",
       "state": "idle",
       "path": "art/source/n54/legend-heroes/covers/hero_mage_legendary_idle_2f.png",
-      "sha256": "1f35a91130fa4d589fd97b6e1f76bca98a3c4e9b191302445417953a20c23c0c",
+      "sha256": "aab99c43ea096f1043ba47d26e4abeaf2e2e583d80e458fef7f881c2044a2100",
       "frames": 2,
-      "file": "hero_mage_legendary_idle_2f.png"
+      "file": "hero_mage_legendary_idle_2f.png",
+      "previousReviewedSha256": "1f35a91130fa4d589fd97b6e1f76bca98a3c4e9b191302445417953a20c23c0c",
+      "outlineRGBOnlyChanges": 4
     },
     {
       "class": "mage",
       "state": "run",
       "path": "art/source/n54/legend-heroes/covers/hero_mage_legendary_run_4f.png",
-      "sha256": "807b14841687fd31948cd41e9e15b74dac8874deb9e5cf8f57c8b3ff1bf04557",
+      "sha256": "c4a5f0ba7c584a0b3857c7563465445023aa37ec3a698f1cb0925f96df440703",
       "frames": 4,
-      "file": "hero_mage_legendary_run_4f.png"
+      "file": "hero_mage_legendary_run_4f.png",
+      "previousReviewedSha256": "807b14841687fd31948cd41e9e15b74dac8874deb9e5cf8f57c8b3ff1bf04557",
+      "outlineRGBOnlyChanges": 69
     }
   ],
   "pipeline": {
@@ -93,8 +101,56 @@
     "scope": "first4source only"
   },
   "canonicalReady": false,
-  "pendingTechnicalCleanup": "Replace sparse pureblack outer-edge pixels with an existing local dark-purple palette colour; retain original raws/static169 and record explicit processing delta. Producer has accepted fix.",
   "otherStatesPass": false,
   "runtimeIntegrated": false,
-  "CodeAdapterAcknowledged": false
+  "CodeAdapterAcknowledged": false,
+  "outlineCleanupVerified": {
+    "producerCommit": "bb3cdd5392d090bccd39d681c36f18c2e7f19458",
+    "headImport": "688b68a",
+    "onlyAllowedRGBChanges": true,
+    "records": [
+      {
+        "file": "hero_warrior_legendary_idle_2f.png",
+        "changedOpaqueOuterBlackPixels": 6,
+        "newRGB": [
+          20,
+          7,
+          17
+        ],
+        "alphaAndGeometry100PercentUnchanged": true
+      },
+      {
+        "file": "hero_warrior_legendary_run_4f.png",
+        "changedOpaqueOuterBlackPixels": 21,
+        "newRGB": [
+          20,
+          7,
+          17
+        ],
+        "alphaAndGeometry100PercentUnchanged": true
+      },
+      {
+        "file": "hero_mage_legendary_idle_2f.png",
+        "changedOpaqueOuterBlackPixels": 4,
+        "newRGB": [
+          17,
+          6,
+          22
+        ],
+        "alphaAndGeometry100PercentUnchanged": true
+      },
+      {
+        "file": "hero_mage_legendary_run_4f.png",
+        "changedOpaqueOuterBlackPixels": 69,
+        "newRGB": [
+          17,
+          6,
+          22
+        ],
+        "alphaAndGeometry100PercentUnchanged": true
+      }
+    ],
+    "motionPassRetained": true
+  },
+  "readyForCanonicalCopy": true
 }
