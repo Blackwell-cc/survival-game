@@ -87,3 +87,5 @@
 
 - 2026-12-05 14:24 · N19 · เสร็จ · commit c0a0d57 · ไฟล์: art/style-test/n19/styletest_*.png (8) และ docs/art-previews/n19-item-style-test.png/md/json · ส่งrawครบตามขอบเขตล่าสุดของเจ้าของ ตรวจpipelineซ้ำ8/8 exact32gridx32 สีไม่เกิน20/legend22 alpha0/255 ขอบว่าง2px · ใช้ชุดที่ทำค้างไว้ ไม่วาดซ้ำ ไม่มีภาพrefภายนอกในcommit ยังรอเจ้าของอนุมัติสไตล์ ไม่ลงregistryและไม่เข้าเกม
 - 2026-12-05 14:24 · N20 · เริ่ม · ต่อจากN19ที่ส่งครบแล้ว ทำbaseWarrior/Mage8แผ่นตามprompt29 คงdefaultเดิมและพิกเซลนอกพื้นที่แก้; rootคุมGit/statusและส่งcodex/night-artเท่านั้น
+
+- 2026-12-05 14:27 · R1 · เสร็จ · commit 93efa4c · ไฟล์: docs/reviews/r1-review-2026-12-05.md · เจ้าของอนุญาตเพิ่มdocs/reviewsและart/style-testแล้ว ส่งรายงานreadonlysnapshota0b9019พร้อมเทียบจุดที่พบกับ16af724ล่าสุด · พบP3สองข้อ: เส้นทาง/ปลายทางคุ้มกันบางseedทับobstacleกับป้าย2Hไม่ผ่านt; มีreproseed1mushroom-8 ไม่อ้างsoftlock ไม่พบP0–P2ที่ยืนยันในขอบเขตที่ตรวจ ไม่แก้เกม · ยืนยันN19raw8ไฟล์ในc0a0d57hashตรงชุดfrozenเดิมทุกไฟล์ แก้publicationmetadataให้ตรงว่าขึ้นbranchแล้ว ยังรอเลือกสไตล์ ไม่selectedและไม่เข้าเกม
