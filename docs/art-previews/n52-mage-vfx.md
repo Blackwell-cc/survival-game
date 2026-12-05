@@ -65,3 +65,7 @@
 - fire: 6ไฟล์ / 6/6 passed; independentRGBA 1380352พิกเซล; Opened native atlas and game-view composite; distinct poses and readable actors.
 
 ทุกไฟล์ที่ส่งตรวจด้วย npm run art -- --out=art/.scratch/n52/<batch>-check เฉพาะไฟล์ชุดนั้น ตรวจRGBAต้นฉบับกับpipelineทุกพิกเซล alpha0/255 palette≤32/hash/uniqueframes เปิดดูatlasและภาพgameviewแล้ว การชาร์จเป็นภาพประกอบจังหวะ ไม่เปลี่ยนคูลดาวน์/ดาเมจ ไม่สร้างN53ก่อนคิวพร้อม
+
+## ภาพเคลื่อนไหวร่างเต็ม
+
+[n52-mage-vfx-frost.gif](n52-mage-vfx-frost.gif) — 640×640,30เฟรม×100ms=3วินาที วงนอก/วงในหมุนสวน เม็ดน้ำแข็งโคจรและหมุนfacet หนาม1pulseพุ่ง/ค้าง/แตก เหลือrimeบนพื้น และก้อนแช่แข็งสองตัวเกิด/ร้าว/แตก ใช้สีGIF≤256เฉพาะpreviewเท่านั้น ค่าSHAอยู่ในJSON สคริปต์ --gif ตรวจ28canonicalและ6staticPNGว่าไม่เปลี่ยนทุกไบต์ ไม่ใช่gameplaycapture
