@@ -981,15 +981,15 @@
 | [tile_town_grass_a.png](../art/incoming/tile_town_grass_a.png) | 128×128 | `d1ad47e75f24` | พร้อมให้ Claude นำเข้า |
 | [tile_town_grass_b.png](../art/incoming/tile_town_grass_b.png) | 128×128 | `3f69e07a76f1` | พร้อมให้ Claude นำเข้า |
 | [tile_town_grass_c.png](../art/incoming/tile_town_grass_c.png) | 128×128 | `e0b2e815cec8` | พร้อมให้ Claude นำเข้า |
-| [tile_town_cobble_a.png](../art/incoming/tile_town_cobble_a.png) | 128×128 | `84f9914d2c1a` | รอแก้ตามที่ตรวจ |
-| [tile_town_cobble_b.png](../art/incoming/tile_town_cobble_b.png) | 128×128 | `a7a2e16d25cd` | รอแก้ตามที่ตรวจ |
-| [tile_town_cobble_c.png](../art/incoming/tile_town_cobble_c.png) | 128×128 | `65d89c71ebeb` | รอแก้ตามที่ตรวจ |
-| [tile_town_cobble_warm_a.png](../art/incoming/tile_town_cobble_warm_a.png) | 128×128 | `e9bfbde4dd21` | รอแก้ตามที่ตรวจ |
-| [tile_town_cobble_warm_b.png](../art/incoming/tile_town_cobble_warm_b.png) | 128×128 | `56851a970c37` | รอแก้ตามที่ตรวจ |
-| [tile_town_dirt_a.png](../art/incoming/tile_town_dirt_a.png) | 128×128 | `45b9e3556a49` | รอแก้ตามที่ตรวจ |
-| [tile_town_dirt_b.png](../art/incoming/tile_town_dirt_b.png) | 128×128 | `887d959400d3` | รอแก้ตามที่ตรวจ |
-| [tile_town_sand_a.png](../art/incoming/tile_town_sand_a.png) | 128×128 | `0fecb56f2964` | รอแก้ตามที่ตรวจ |
-| [tile_town_sand_b.png](../art/incoming/tile_town_sand_b.png) | 128×128 | `33272b49ddb1` | รอแก้ตามที่ตรวจ |
+| [tile_town_cobble_a.png](../art/incoming/tile_town_cobble_a.png) | 128×128 | `97f2f43dc1b6` | รอแก้ตามที่ตรวจ |
+| [tile_town_cobble_b.png](../art/incoming/tile_town_cobble_b.png) | 128×128 | `b58af13a6af8` | รอแก้ตามที่ตรวจ |
+| [tile_town_cobble_c.png](../art/incoming/tile_town_cobble_c.png) | 128×128 | `e545ca719991` | รอแก้ตามที่ตรวจ |
+| [tile_town_cobble_warm_a.png](../art/incoming/tile_town_cobble_warm_a.png) | 128×128 | `cf79563f24ea` | รอแก้ตามที่ตรวจ |
+| [tile_town_cobble_warm_b.png](../art/incoming/tile_town_cobble_warm_b.png) | 128×128 | `ef8461d96ab1` | รอแก้ตามที่ตรวจ |
+| [tile_town_dirt_a.png](../art/incoming/tile_town_dirt_a.png) | 128×128 | `4dabb957ad45` | รอแก้ตามที่ตรวจ |
+| [tile_town_dirt_b.png](../art/incoming/tile_town_dirt_b.png) | 128×128 | `7929869dbaab` | รอแก้ตามที่ตรวจ |
+| [tile_town_sand_a.png](../art/incoming/tile_town_sand_a.png) | 128×128 | `a79a96db338e` | รอแก้ตามที่ตรวจ |
+| [tile_town_sand_b.png](../art/incoming/tile_town_sand_b.png) | 128×128 | `52e0a2f3d0c5` | รอแก้ตามที่ตรวจ |
 | [tile_town_soil_a.png](../art/incoming/tile_town_soil_a.png) | 128×128 | `f87d7bf07dc9` | พร้อมให้ Claude นำเข้า |
 | [tile_town_plaza_mosaic.png](../art/incoming/tile_town_plaza_mosaic.png) | 384×384 | `dd8d0d96dbd6` | พร้อมให้ Claude นำเข้า |
 | [tile_town_road_stamp_a.png](../art/incoming/tile_town_road_stamp_a.png) | 128×128 | `ad42bb201b3a` | พร้อมให้ Claude นำเข้า |
