@@ -271,3 +271,7 @@
 - 2026-12-05 19:31 · N49-G3 · เสร็จบางส่วนเพิ่ม7รวม21/35PNG · ผู้รับCodex UPCLASS-CODEX/ผู้ช่วยn34 · commit5ca4b36 · ไฟล์art/incoming/tile_town_road_stamp_a/b/c.png,path_stamp_a/b.png,patch_grass_over_a/b.png + sourceguides/normalizer/preview + docs/art-previews/n49-town-ground.png/md/json · rootnpmart7/7exactx4/x5 independentรวมRGBA6424576pixels/hash/colors4–24/alpha0/255/allvariantpairsLR/TBผ่าน centreRGBAถนน3ตรงกัน เปิดatlas1xแล้วfringeเป็นวัสดุจริงไม่มีoutline แรก14PNGคงเดิม · เหลือ14PNG+gameview ไม่แก้registry/runtime
 
 - 2026-12-05 19:36 · N52 · เริ่ม · ผู้รับCodex UPCLASS-CODEX · prompt57ภาคA วงชาร์จ/วงน้ำแข็ง3ขั้น/ลูกไฟnormalและmax สคริปต์พิกเซลจริง ส่งfrost+castก่อนfireเป็นชุด5–8 พร้อมpreviewเทียบLv1/Lv3/Max · ไม่ทำN53จนคิวพร้อม ไม่แก้registry/src/tools/public/tasksตามคำสั่งรอบกลางวัน
+
+- 2026-12-05 19:37 · N51 · เริ่มเตรียมอ่านอย่างเดียว · ผู้รับCodex UPCLASS-CODEX · เจ้าของผ่านN47แล้วตามคิว20:20 แต่ผลิตหลังN52ชุดน้ำแข็งตามลำดับ ขณะนี้ตรวจprompt54ภาคB/N47ต้นฉบับ/anchors/แผนmaskbaseในscratch ไม่เขียนcanonicalก่อนN52frostส่งครบ · ส่งWarrior8ก่อนMage8พร้อมdefault/base ไม่ทำshowcaseซ้ำ ไม่แก้runtime/registry
+
+- 2026-12-05 19:37 · N49 · เริ่มแก้ตามรีวิว20:00ของClaude · หยุดpublishชุดG4ที่ทำไว้7ภาพจนแก้9รายการเดิม: cobble3ต้องเห็นstoneข้ามขอบจริง/warm2ลดชมพูเป็นbeige/dirt2+sand2ปรับbrightnessvariantsไม่เป็นแถบ · ข้อจำกัดQAก่อนหน้าตรวจpixelขอบเท่ากันแต่ยังจับtexturebandไม่ได้ จึงเพิ่มrandom3x3หลายseed/meanluminance/การดูstoneข้ามขอบ · คงอีก19canonicalเดิมทุกไบต์และneeds-revision9จากClaude ไม่เปลี่ยนflagเอง
