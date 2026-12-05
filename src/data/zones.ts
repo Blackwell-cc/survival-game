@@ -141,10 +141,10 @@ export interface StageTuning {
 }
 export const ZONE_TUNING: Record<string, StageTuning> = {
   'meadow-1': { scale: 2, bossHpMul: 2.94 },
-  'meadow-2': { scale: 2, bossHpMul: 0.52 },
-  'meadow-3': { scale: 0.41, toughness: 0.05, bossHpMul: 0.74, objectiveHp: 2.5 },
-  'meadow-4': { scale: 1.13, bossHpMul: 0.46 },
-  'meadow-5': { scale: 0.65, bossHpMul: 1.2 },
+  'meadow-2': { scale: 1.13, toughness: 0.7, bossHpMul: 1.89 },
+  'meadow-3': { scale: 0.56, toughness: 0.05, bossHpMul: 0.12, objectiveHp: 2.5 },
+  'meadow-4': { scale: 0.86, bossHpMul: 0.35 },
+  'meadow-5': { scale: 0.39, toughness: 0.5, bossHpMul: 0.84 },
   'meadow-6': { scale: 0.51, toughness: 0.2, bossHpMul: 3.15 },
   'meadow-7': { scale: 0.44, toughness: 0.05, bossHpMul: 0.15 },
   'meadow-8': { scale: 0.04, toughness: 0.05, bossHpMul: 0.62, objectiveHp: 3 },
