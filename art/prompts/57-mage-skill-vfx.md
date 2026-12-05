@@ -134,12 +134,16 @@ Redo it with the same name, cell size and frame count, and replace the file in p
 - **Check before pushing:** composite it over the meadow grass (`public/assets/tile_grass_a.png`) with ADD and with NORMAL, and over `#1a1526` with ADD. Over grass it must read as **warm orange light, not a yellow or green disk**. Over dark it must glow, not look muddy. Add the proof to the fire previews.
 - Until it passes, the game draws its own soft code glow, tinted orange, in place of this sheet.
 
+**N52d review (Claude, 2026-12-06, 52e3f7d): passes.** A soft glow with a small white-yellow centre that fades through orange to alpha 0, no grey or brown fill; over grass with ADD it is a small yellow light, not a disk, and over dark it is a soft orange. The frames breathe from 25 to 61 px. All 25 N52b files are now ready to integrate.
+
 **Old previews:** `docs/art-previews/n52-mage-vfx-frost-gameview.png`, `n52-mage-vfx-frost-atlas.png`, `n52-mage-vfx-fire-gameview.png`, `n52-mage-vfx-fire-atlas.png` and the old `n52-mage-vfx-fire.png` still show the rejected round 1 (crystals growing out of the ground). Delete them, or replace them with round-2 versions when the fire set is done, so nobody reviews the wrong image.
 
 ## Part B — N53 the rest of the mage (wait until the queue row says "พร้อม")
 After the owner approves Part A2, use the same **round-2** style and technical rules: frame sheets only, `_1f` for stills, 8–16 animated frames, rich ramps and alpha steps.
 
 **Naming/count clarification by the art lead, 2026-12-06:** the ready queue requires all A2 rules. The canonical names below encode the actual upgraded frame counts, replacing the old round-1 2/4/6/10-frame proposals. This is 27 native sheets / 251 frames including three stills. `art/source/n53-generation-inputs.json` records each old name as `legacyName` for code handoff; do not create or select a second old-name alias. Native sheets stay at 1×, with the same square cell sizes below.
+
+**Claude review of the first 7 (magic bolt + chain lightning, 61ca761), 2026-12-06: pass.** The renamed frame counts in this part are fine; the game reads the count from the name. Over dark, the violet comet, the star bolt with its gold tail and the gold/violet strikes read clearly. Over grass with ADD the violet washes out to pale lilac, so **the game draws violet/arcane pieces with NORMAL blending** (ADD only for a small bright core), like the frost set. For the rest of N53, check every violet or blue piece over the meadow grass with **NORMAL** (it must keep its colour there) as well as over dark with ADD; gold and orange pieces may keep the ADD check.
 
 - **Magic bolt (basic attack, arcane):** `fx_bolt_8f` (cell 64), `fx_bolt_hit_12f` (64), `fx_bolt_max_8f` (96, a violet-gold comet with a star tail), `fx_cast_orb_arcane_8f` (64).
 - **Chain lightning (storm):** `fx_spark_hit_12f` (64), `fx_spark_hit_max_12f` (96, violet ring burst), `fx_cast_orb_storm_8f` (64). The bolts themselves stay code-drawn.
