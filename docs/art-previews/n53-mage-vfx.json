@@ -3342,7 +3342,7 @@
       ],
       "frames": 128,
       "fps": 20,
-      "bytes": 581582,
+      "bytes": 601088,
       "hdScale": 0.84375,
       "worldScale": 1.6875,
       "heroCell": 192,
@@ -3411,6 +3411,10 @@
       },
       "heroIdleFrame": 0,
       "motionNote": "Composition uses neutral idle0 and actual cast6 rig; no new idle/run motion proposal or runtime claim. Owner motion revision is handled separately.",
+      "blendPolicy": {
+        "grass": "Violet/arcane/cyan light textures NORMAL; ADD only source pure-white hot-core pixels at25%. Fire/gold may use ADD. Solid/mixed bodies NORMAL.",
+        "darkAudit": "Cold-colour pieces checked with ADD over dark to expose interior fog; main grass scene uses NORMAL."
+      },
       "heroEmitterKinds": [
         "staffGem",
         "palm"
@@ -3446,7 +3450,8 @@
           245,
           260
         ]
-      }
+      },
+      "blendRevision": "Preview-only NORMAL grass update after Head review; all three canonical PNGs byte-identical to03da2b5; native audit ADD dark."
     }
   },
   "prompt": "art/prompts/57-mage-skill-vfx.md PartB",
