@@ -78,6 +78,11 @@ const rawAnchors={
  class_hall:{doorCentre:[639,921],doorBase:[639,1040],chimneyTop:[380,121],lanterns:[[479,839],[800,839]],windowLights:[[642,455],[574,606],[730,606],[231,685],[1066,685],[233,900],[1060,900]],footprint:[112,1000,1250,1092]},
  guild_house:{doorCentre:[584,950],doorBase:[584,1080],chimneyTop:[312,121],lanterns:[[411,871],[746,871]],windowLights:[],footprint:[110,1060,1090,1142]},
  wardrobe_tent:{doorCentre:[569,843],doorBase:[569,1015],chimneyTop:null,lanterns:[],windowLights:[],mirrorCentre:[835,900],footprint:[149,944,1073,1075]},
+ stall_red:{doorCentre:null,doorBase:null,chimneyTop:null,lanterns:[[159,618]],windowLights:[],counterCentre:[656,844],footprint:[199,1030,1057,1114]},
+ stall_blue:{doorCentre:null,doorBase:null,chimneyTop:null,lanterns:[],windowLights:[],counterCentre:[643,800],footprint:[252,955,1030,1043]},
+ stall_green:{doorCentre:null,doorBase:null,chimneyTop:null,lanterns:[],windowLights:[],counterCentre:[600,856],footprint:[150,987,966,1080]},
+ quest_board:{doorCentre:null,doorBase:null,chimneyTop:null,lanterns:[],windowLights:[],noticeCentre:[515,834],footprint:[181,1170,854,1289]},
+ market_board:{doorCentre:null,doorBase:null,chimneyTop:null,lanterns:[],windowLights:[],noticeCentre:[494,668],footprint:[156,1118,940,1250]},
 };
 function mapAnchors(key,clean,fit,body){
  const r=rawAnchors[key];assert(r,`raw landmarks missing ${key}`);const[ox,oy]=fit.placement,[cx,cy]=clean.crop,f=fit.factor;
@@ -85,7 +90,7 @@ function mapAnchors(key,clean,fit,body){
   if(body.get(x,y)[3])return[x,y];for(let d=1;d<9;d++)for(let yy=y-d;yy<=y+d;yy++)for(let xx=x-d;xx<=x+d;xx++)if(xx>=0&&yy>=0&&xx<body.width&&yy<body.height&&body.get(xx,yy)[3])return[xx,yy];throw Error(`${key} anchor not on body ${xy}`);};
  const fp=r.footprint,l=Math.round((fp[0]-cx)*f+ox),t=Math.round((fp[1]-cy)*f+oy),right=Math.round((fp[2]-cx)*f+ox),bottom=Math.min(body.height-1,Math.round((fp[3]-cy)*f+oy));
  const a={units:'nativeGridPixels',origin:[body.width/2,body.height-2],frontBaseRow:body.height-2,doorCentre:point(r.doorCentre),doorBase:point(r.doorBase),chimneyTop:point(r.chimneyTop),lanterns:(r.lanterns||[]).map(point),windowLights:(r.windowLights||[]).map(point),gatePassage:null,blockingFootprint:{x:l,y:t,width:right-l+1,depth:bottom-t+1,bottom:bottom+1,anchor:[body.width/2,body.height-2]},sourceLandmarks:r,method:'Manual landmarks visually located on new own raster, transformed into fitted native grid; light/door points verified opaque body pixels'};
- if(r.forgeLight)a.forgeLight=point(r.forgeLight);if(r.mirrorCentre)a.mirrorCentre=point(r.mirrorCentre);a.interaction=[a.doorCentre?.[0]??body.width/2,body.height-2];return a;
+ for(const k of ['forgeLight','mirrorCentre','counterCentre','noticeCentre'])if(r[k])a[k]=point(r[k]);a.interaction=[a.doorCentre?.[0]??a.counterCentre?.[0]??a.noticeCentre?.[0]??body.width/2,body.height-2];return a;
 }
 function stats(p){
  const colors=new Set();let black=0,opaque=0;for(let i=0;i<p.rgba.length;i+=4){const c=p.rgba.subarray(i,i+4);assert(c[3]===0||c[3]===255,'binary alpha');if(c[3]){opaque++;colors.add(hex(c));if(c[0]===0&&c[1]===0&&c[2]===0)black++;}else assert(c[0]===0&&c[1]===0&&c[2]===0,'transparent RGB zero');}
