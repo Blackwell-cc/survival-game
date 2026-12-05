@@ -3385,7 +3385,7 @@
     },
     {
       "id": "N50",
-      "title": "ตึกและของตกแต่งหมู่บ้าน HD (48/55 แปลงแล้ว: ตึก โครงเมือง น้ำพุ ต้นไม้ ตลาด ริมน้ำ ค่าย กังหันลม ของตกแต่ง 14 · ยังไม่ใส่ในเมือง)",
+      "title": "ตึกและของตกแต่งหมู่บ้าน HD (ครบ 55/55 แปลงเข้า public/assets แล้ว · ยังไม่ใส่ในเมือง)",
       "phase": 2,
       "pr": 16,
       "preview": "docs/art-previews/n50-village-kit.png",
@@ -3397,8 +3397,8 @@
       "intendedUse": "New town buildings/props at2 image pixels per world pixel, matching owner-approvedN48. World sizes follow prompt table, not measured concept proportions.",
       "defaultUsage": {
         "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets แล้ว ขนาด 2 เท่าของขนาดโลกในโจทย์ 55 (เช่นบ้านแดง 150×160 → 300×320 · หอระฆัง 120×300 → 240×600) ยังไม่ใส่ในเมือง แชตหลักจะวางผังเมืองใหม่ใน hub.ts เอง · Codex หัวหน้าตรวจผ่าน (เจ้าของผ่าน N48 แล้ว ไม่ต้องรอเจ้าของอีกรอบ)",
-        "notes": "N48 owner approval is recorded in prompt55; this head art review is not an additional owner approval. Existing producer n34 continues batches under prompt55 without waiting for a new owner response. Converted by the art-codex Claude session 2026-12-05 from codex/night-art 3301e2c (red house) 8d02e29 (bell tower, gates, walls) 230ae53 (river wall, fountain + 3-frame water, three trees), 7dccaf7 (class hall, guild house, inn, potion shop, smithy, wardrobe tent), 89862b8 (three market stalls, quest and market boards), 58f594a (blue and green houses, bridge, dock, well), 4b93bb3 (camp tent, camp stall, 3-frame campfire, rock group, windmill), 9e56dd8 and a2dfca9 (14 small props)."
+        "description": "แปลงเข้า public/assets ครบ 55 ไฟล์แล้ว ขนาด 2 เท่าของขนาดโลกในโจทย์ 55 (เช่นบ้านแดง 150×160 → 300×320 · หอระฆัง 120×300 → 240×600) ยังไม่ใส่ในเมือง แชตหลักจะวางผังเมืองใหม่ใน hub.ts เอง · Codex หัวหน้าตรวจผ่าน (เจ้าของผ่าน N48 แล้ว ไม่ต้องรอเจ้าของอีกรอบ)",
+        "notes": "N48 owner approval is recorded in prompt55; this head art review is not an additional owner approval. Existing producer n34 continues batches under prompt55 without waiting for a new owner response. Converted by the art-codex Claude session 2026-12-05 from codex/night-art 3301e2c (red house) 8d02e29 (bell tower, gates, walls) 230ae53 (river wall, fountain + 3-frame water, three trees), 7dccaf7 (class hall, guild house, inn, potion shop, smithy, wardrobe tent), 89862b8 (three market stalls, quest and market boards), 58f594a (blue and green houses, bridge, dock, well), 4b93bb3 (camp tent, camp stall, 3-frame campfire, rock group, windmill), 9e56dd8 and a2dfca9 (14 small props) and 01e8da8 (last 7: chicken coop, fences, inn table set, lantern string, market rug, signpost)."
       },
       "files": [
         "prop_town_house_red.png",
@@ -3448,7 +3448,40 @@
         "prop_town_training_dummy.png",
         "prop_town_weapon_rack.png",
         "prop_town_anvil.png",
-        "prop_town_vegetable_patch.png"
+        "prop_town_vegetable_patch.png",
+        "prop_town_chicken_coop.png",
+        "prop_town_fence_h.png",
+        "prop_town_fence_v.png",
+        "prop_town_inn_table_set.png",
+        "prop_town_lantern_string.png",
+        "prop_town_market_rug.png",
+        "prop_town_signpost.png"
+      ]
+    },
+    {
+      "id": "N52b",
+      "title": "เอฟเฟกต์ Mage รอบสอง 6/25: ผลึกโคจร ออรา และวงร่าย · รอเจ้าของดู",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n52-mage-vfx-frost.png",
+      "animation": "docs/art-previews/n52-mage-vfx-frost.gif",
+      "notes": "docs/art-previews/n52-mage-vfx.md",
+      "manifest": "docs/art-previews/n52-mage-vfx.json",
+      "mode": "native-sheet",
+      "prompt": "art/prompts/57-mage-vfx-redesign.md",
+      "initialDeliveryCommit": "fcf1aed6d4aa017e4c3b287acf6761f018cce209",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "หัวหน้าตรวจชุดแรก6ไฟล์แล้ว รอเจ้าของดูสไตล์รอบสอง ยังไม่ครบชุดน้ำแข็ง16/รวม25 และยังไม่อ้างนำเข้าเกม",
+        "notes": "Owner review pending. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1; old physical assets removed only when replacement stage is complete."
+      },
+      "files": [
+        "fx_frost_shard_8f.png",
+        "fx_frost_shard_big_8f.png",
+        "fx_frost_lance_max_8f.png",
+        "fx_frost_aura_8f.png",
+        "fx_cast_circle_frost_1f.png",
+        "fx_cast_circle_fire_1f.png"
       ]
     }
   ]
