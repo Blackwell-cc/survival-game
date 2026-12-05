@@ -1,0 +1,100 @@
+{
+  "task": "N54 selected legendary first4movement source batch",
+  "sourceCommit": "69797d221b5b51d6cde5cf65bc6a4388d0be02cf",
+  "headImport": "71f7cb6",
+  "reviewer": "Codex head",
+  "motionPass": true,
+  "files": [
+    {
+      "class": "warrior",
+      "state": "idle",
+      "path": "art/source/n54/legend-heroes/covers/hero_warrior_legendary_idle_2f.png",
+      "sha256": "e7d020acc0afc9d6d6a3e38fd42eb300ddbee0220463104655862d7e3d491d50",
+      "frames": 2,
+      "file": "hero_warrior_legendary_idle_2f.png"
+    },
+    {
+      "class": "warrior",
+      "state": "run",
+      "path": "art/source/n54/legend-heroes/covers/hero_warrior_legendary_run_4f.png",
+      "sha256": "1d68f4f4a9a03600190e75f202bd4ec0f983d42dc4d0c492f004e6919da5f7ea",
+      "frames": 4,
+      "file": "hero_warrior_legendary_run_4f.png"
+    },
+    {
+      "class": "mage",
+      "state": "idle",
+      "path": "art/source/n54/legend-heroes/covers/hero_mage_legendary_idle_2f.png",
+      "sha256": "1f35a91130fa4d589fd97b6e1f76bca98a3c4e9b191302445417953a20c23c0c",
+      "frames": 2,
+      "file": "hero_mage_legendary_idle_2f.png"
+    },
+    {
+      "class": "mage",
+      "state": "run",
+      "path": "art/source/n54/legend-heroes/covers/hero_mage_legendary_run_4f.png",
+      "sha256": "807b14841687fd31948cd41e9e15b74dac8874deb9e5cf8f57c8b3ff1bf04557",
+      "frames": 4,
+      "file": "hero_mage_legendary_run_4f.png"
+    }
+  ],
+  "pipeline": {
+    "COPY4": true,
+    "cell": 256,
+    "PNGBytesExact": true,
+    "fullRGBAExact": true,
+    "nativePixels": 786432
+  },
+  "gifs": [
+    {
+      "file": "docs/art-previews/n54-legend-hero-cover-walk-detail.gif",
+      "sha256": "002e9229976ba372fa2168e14cd8ce16f5334cad08ec8bccf6ac957f87b89fe4",
+      "decodedRGBAHashes": [
+        "78403fd7c68f40faba8e5fb0ed7aca4101c24687677ad5f75bd94887d49c55b1",
+        "9a6e50809fdc9779f796a8f6e3676c111437a3d2699870ba78535b363ed121bf",
+        "164103d0123fc18e696a37de007537c731db72b47f79caba9928f284d257b76f",
+        "d4e3b7315e8ae01df8888a484614d608b7c4f55f829a37fe6ccc34704a9e0ff5"
+      ],
+      "frames": 4,
+      "durationMs": 640
+    },
+    {
+      "file": "docs/art-previews/n54-legend-hero-cover-walk-game-scale.gif",
+      "sha256": "43a5a3820b48b6108203b5a46c4d4eca77bbc68cd7590b3fa97b30740babaead",
+      "decodedRGBAHashes": [
+        "17ffc7eda9aa6cd7522c01a76137d670718ebbb8b48b6f09fe81258ceacb970f",
+        "21e1ecc57d9d47620c3818fa7bd602b974c7f2d2dfa73c222cbd5f0bbd36836b",
+        "baef0dca8d147835d2a5393e01d0914c53e91bc66658282362c3fdeda21aebaf",
+        "82f98034333d409bc8ea6b9fa63c893c0218e9039722021eaf7af93d16c3a913"
+      ],
+      "frames": 4,
+      "durationMs": 640
+    }
+  ],
+  "headVisual": {
+    "opened": [
+      "n54-legend-hero-cover-keys.png",
+      "n54-legend-hero-cover-anchors.png",
+      "n54-legend-hero-cover-walk-decoded.png",
+      "n54-legend-hero-cover-walk-game-scale.png",
+      "independent lower-body A/pass/B extracts"
+    ],
+    "pass": true,
+    "notes": [
+      "Warrior violet-gem knee switches hip-to-sole chain from forward image-right boot in A to rear image-left boot in B; the smooth gold knee takes the forward leg. Same projected front-boot position is compatible with walking in place.",
+      "Mage B puts image-left sole flat under weight while other heel lifts backward; passing differs clearly from both contacts.",
+      "Short steps, modest arm counter-move, stable identity/weapon hand; no shield on selected Warrior.",
+      "Quiet idle2 is held neutral; actual walk follows A/pass/B/pass4x160ms at126.56screen body, no rigid static cover over animated base."
+    ]
+  },
+  "independentReview": {
+    "report": "docs/art-previews/n54-legend-independent-qa.json",
+    "commit": "45fcc417008f401d901d0be4935888a661db225f",
+    "scope": "first4source only"
+  },
+  "canonicalReady": false,
+  "pendingTechnicalCleanup": "Replace sparse pureblack outer-edge pixels with an existing local dark-purple palette colour; retain original raws/static169 and record explicit processing delta. Producer has accepted fix.",
+  "otherStatesPass": false,
+  "runtimeIntegrated": false,
+  "CodeAdapterAcknowledged": false
+}
