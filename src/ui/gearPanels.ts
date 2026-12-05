@@ -749,6 +749,7 @@ export function dropListEl(stageId: string, opts: DropListOpts = {}): HTMLElemen
       const sub: (HTMLElement | string)[] = [];
       for (const r of rarities) sub.push(rarityDot(r), `${t(rarityNameKey(r))}${rarities.length > 1 ? ` ${fmtChance(byRarity[r] ?? e.chance)}` : ''}  `);
       sub.push(`· ${t(slotNameKey(GEAR[base].slot))}`);
+      if (e.set && className !== 'set') sub.push(` · ${t(setNameKey(e.set))}`);
       return h(
         'div',
         { class: `gp-drop ${className} ${e.exclusive ? 'excl' : ''}`.trim() },

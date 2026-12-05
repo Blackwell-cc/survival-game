@@ -25,7 +25,7 @@ import {
   type Stats,
 } from '../data/gear';
 import { RARITY_LOOK } from '../data/rarityLook';
-import { SETS, setNameKey, type SetId } from '../data/sets';
+import { SETS, setMax, setNameKey, type SetId } from '../data/sets';
 import { t } from '../i18n';
 import { SLOT_SHADOW, gearIconFile, hasArt } from '../render/optionalArt';
 import { wornItems } from '../sim/bag';
@@ -179,16 +179,28 @@ export function statsText(stats: Stats): string {
     .join(', ');
 }
 
-/** One set: its name with how many pieces are worn, the pieces, and the bonuses (lit when active). */
+/**
+ * One set: its name with how many pieces are worn (of the biggest bonus), plain or special, its zone and class, the
+ * pieces (worn ones lit; a two-handed great weapon is marked 2H, it takes the weapon and off-hand slots), and the
+ * 2/3/4/5-piece bonuses, which stack, lit when active.
+ */
 export function setBlock(id: SetId, worn: readonly GearItem[]): HTMLElement {
   const set = SETS[id];
   const progress = setProgress(worn).find((p) => p.set.id === id);
   const count = progress?.count ?? 0;
+  const who = set.classes ? set.classes.map((c) => t(gearClassNameKey(c))).join(' / ') : t('set.anyClass');
   return h(
     'div',
-    { class: 'gp-set' },
-    h('div', { class: 'gp-set-name' }, t('set.line', { name: t(setNameKey(id)), n: count, max: set.pieces.length })),
-    h('ul', { class: 'gp-set-pieces' }, set.pieces.map((piece) => h('li', { class: progress?.have.has(piece) ? 'on' : '' }, t(gearNameKey(piece))))),
+    { class: `gp-set ${set.grade}` },
+    h('div', { class: 'gp-set-name' }, t('set.line', { name: t(setNameKey(id)), n: count, max: setMax(id) })),
+    h('div', { class: 'gp-set-meta' }, h('span', { class: `gp-set-tag ${set.grade}` }, t(`set.grade.${set.grade}`)), ` ${t(`zone.${set.zone}`)} · ${who}`),
+    h(
+      'ul',
+      { class: 'gp-set-pieces' },
+      set.pieces.map((piece) =>
+        h('li', { class: progress?.have.has(piece) ? 'on' : '' }, t(gearNameKey(piece)), GEAR[piece].twoHanded ? h('small', { title: t('set.twoHand') }, ' 2H') : null),
+      ),
+    ),
     set.bonuses.map((b) => h('div', { class: `gp-set-bonus${count >= b.pieces ? ' on' : ''}` }, h('b', {}, t('set.bonus', { n: b.pieces })), ' ', statsText(b.stats))),
   );
 }

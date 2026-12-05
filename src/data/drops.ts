@@ -1,4 +1,5 @@
-import type { GearBaseId, MaterialId, RarityId } from './gear';
+import { GEAR, type GearBaseId, type MaterialId, type RarityId } from './gear';
+import { SETS, type SetId, type SetZone } from './sets';
 
 /**
  * What a finished run pays out, per map (docs/06-items-economy.md "ความหายาก", "ตีบวก", "ตารางดรอป"). The game rolls it
@@ -10,6 +11,10 @@ import type { GearBaseId, MaterialId, RarityId } from './gear';
  *  - The POOL (`items`, `gear`, `rarity`): Common and Good pieces, a few every run. Easy to get.
  *  - The RARES (`rares`): Rare, Epic and Legendary pieces, each with its own small chance per cleared stage
  *    (Rare 0.5-1%, Epic 0.1-0.3%, Legendary 0.05-0.1%). Several different ones in every stage to hope for.
+ *
+ * Owner 2026-12-05 (round 4, themed sets, src/data/sets.ts): the POOL is the zone's PLAIN sets and the RARES are its
+ * SPECIAL sets, so every piece of a set drops in its own way: a plain set comes together in a few wins, a special set
+ * is spread over the zone's stages (each table lists a different slice of it) and takes real farming.
  */
 
 /** Chance (0..1) per event, per material. */
@@ -60,37 +65,38 @@ export interface DropTable {
 /** Winning pays more: kills, jellies and stones count this many times (the boss rewards come on top). */
 export const WIN_BONUS = 1.4;
 
-const STARTER_ITEMS: DropTable['items'] = [
-  { base: 'swordIron', weight: 3 },
-  { base: 'greatswordIron', weight: 2 },
-  { base: 'wandOak', weight: 3 },
-  { base: 'staffOak', weight: 2 },
-  { base: 'shieldWood', weight: 4 },
-  { base: 'spellbook', weight: 4 },
-  { base: 'helmIron', weight: 3 },
-  { base: 'hatCloth', weight: 3 },
-  { base: 'headbandLeather', weight: 2 },
-  { base: 'armorIron', weight: 3 },
-  { base: 'robeCloth', weight: 3 },
-  { base: 'tunicLeather', weight: 2 },
-  { base: 'greavesIron', weight: 3 },
-  { base: 'pantsCloth', weight: 2 },
-  { base: 'bootsIron', weight: 3 },
-  { base: 'bootsLeather', weight: 2 },
-  { base: 'ringRuby', weight: 3 },
-  { base: 'ringSapphire', weight: 3 },
-  // The classes that are not playable yet already have their starters, so the pools work the day they arrive.
-  { base: 'bowShort', weight: 3 },
-  { base: 'quiverLeather', weight: 4 },
-  { base: 'hoodLeather', weight: 2 },
-  { base: 'daggerIron', weight: 3 },
-  { base: 'knifeParry', weight: 4 },
-  { base: 'maceWood', weight: 3 },
-  { base: 'bucklerSun', weight: 4 },
-  { base: 'robeLinen', weight: 3 },
-];
+// ---------------------------------------------------------------- the pool: the zone's plain sets
 
-// ---------------------------------------------------------------- the rare lists
+type Role = 'W' | 'O' | 'H' | 'B' | 'F' | 'G' | 'L' | 'R';
+
+/** What a piece is in a set: weapon, off-hand, head, body, feet, great (two-handed) weapon, legs or ring. */
+function roleOf(base: GearBaseId): Role {
+  const def = GEAR[base];
+  switch (def.slot) {
+    case 'rightHand': return def.twoHanded ? 'G' : 'W';
+    case 'leftHand': return 'O';
+    case 'head': return 'H';
+    case 'body': return 'B';
+    case 'feet': return 'F';
+    case 'legs': return 'L';
+    default: return 'R';
+  }
+}
+
+/** How often each kind of piece comes out of a pool roll (a bigger number = more often). Great weapons are a little rarer. */
+const ROLE_WEIGHT: Record<Role, number> = { W: 3, O: 4, H: 3, B: 3, F: 3, G: 2, L: 3, R: 3 };
+
+/** Every piece of the zone's plain sets (the starter and everyday gear) with its weight; `boost` sets drop twice as often (the stage's own theme). */
+function pool(zone: SetZone, boost: readonly SetId[] = []): DropTable['items'] {
+  const items: { base: GearBaseId; weight: number }[] = [];
+  for (const set of Object.values(SETS)) {
+    if (set.zone !== zone || set.grade !== 'plain') continue;
+    for (const base of set.pieces) items.push({ base, weight: ROLE_WEIGHT[roleOf(base)] * (boost.includes(set.id) ? 2 : 1) });
+  }
+  return items;
+}
+
+// ---------------------------------------------------------------- the rare lists: the zone's special sets
 
 /** Percent in, chance out: `rare('ringEmerald', 0.6)` is a 0.6% chance. */
 const rare = (base: GearBaseId, percent: number): RareDrop => ({ base, chance: percent / 100, rarity: 'rare' });
@@ -100,24 +106,18 @@ const legend = (base: GearBaseId, percent: number): RareDrop => ({ base, chance:
 const own = (drop: RareDrop): RareDrop => ({ ...drop, exclusive: true });
 
 /**
- * The class pieces in steps, every class the same shape: 0 weapon, 1 off-hand, 2 head, 3 legs or feet (all Rare),
- * 4 body and 5 two-handed weapon (Epic), 6 the legendary weapon. `classRares` picks steps by [step, percent] and
- * gives every class its own piece at that step; a character only ever rolls the pieces its class can wear.
+ * One slice of every class's special set of a zone: `[role, percent]` gives each class its own piece in that slot
+ * (a character only ever rolls the pieces its class can wear). Bodies are Epic, the great weapon is Legendary in the
+ * meadow and Epic in the mushroom forest (a higher tier), everything else is Rare.
  */
-const CLASS_LADDER: readonly (readonly GearBaseId[])[] = [
-  ['swordKnight', 'shieldTower', 'helmHorned', 'greavesPlate', 'armorPlate', 'axeBattle', 'greatswordSun'],
-  ['wandCrystal', 'tomeArcane', 'hatWizard', 'pantsSilk', 'robeArcane', 'staffArcane', 'staffStar'],
-  ['bowLong', 'quiverHunter', 'hatFeather', 'pantsRanger', 'vestRanger', 'bowHunter', 'bowFeather'],
-  ['daggerSteel', 'knifeThrowing', 'hoodShadow', 'bootsSoft', 'vestShadow', 'daggerTwin', 'daggerShadow'],
-  ['maceIron', 'shieldHoly', 'hoodSun', 'pantsBlessed', 'robeHoly', 'hammerHoly', 'hammerSun'],
-];
-
-function classRares(picks: readonly (readonly [step: number, percent: number])[]): RareDrop[] {
+function classSpecial(zone: SetZone, picks: readonly (readonly [role: Role, percent: number])[]): RareDrop[] {
   const out: RareDrop[] = [];
-  for (const ladder of CLASS_LADDER) {
-    for (const [step, percent] of picks) {
-      const base = ladder[step];
-      out.push(step >= 6 ? legend(base, percent) : step >= 4 ? epic(base, percent) : rare(base, percent));
+  for (const set of Object.values(SETS)) {
+    if (set.zone !== zone || set.grade !== 'special' || !set.classes) continue;
+    for (const [role, percent] of picks) {
+      const base = set.pieces.find((piece) => roleOf(piece) === role);
+      if (!base) throw new Error(`special set ${set.id} has no ${role} piece`);
+      out.push(role === 'G' && zone === 'meadow' ? legend(base, percent) : role === 'B' || role === 'G' ? epic(base, percent) : rare(base, percent));
     }
   }
   return out;
@@ -147,7 +147,7 @@ const STONE_T2 = 0.00015;
  * Slime Field (tier 1). Assumes about 3,000 kills in a win and 1,000 in a defeat at the 5-minute mark
  * (the spawn curve in src/data/stages.ts), which pays roughly: win 330 coins, 35 green and 25 purple
  * jellies, 1-2 stones, 1-2 crown shards, 4-5 common/good pieces; defeat 60 coins, 10 jellies, a stone now and
- * then, 1 piece. Its rares: the King Slime's own sword and staff, his crown (legendary) and a few for every class.
+ * then, 1 piece. Its rares: the King Slime's own sword and staff, his crown (legendary) and one slice of every class's special set.
  */
 const SLIME_FIELD_DROPS: DropTable = {
   tier: 1,
@@ -164,13 +164,14 @@ const SLIME_FIELD_DROPS: DropTable = {
   bossMats: { enhanceStone: [1, 2, 0.7], crownShard: [1, 2] },
   gear: { kill: 0.0002, elite: 0.35, chest: 0.18, bossRolls: 2 },
   rarity: POOL_RARITY,
-  items: STARTER_ITEMS,
+  items: pool('meadow'),
   rares: [
     own(rare('swordSlime', 1)),
     own(rare('staffSlime', 1)),
     own(legend('crownSlime', 0.08)),
-    ...classRares([[4, 0.25], [6, 0.06]]),
-    rare('ringEmerald', 0.6),
+    // Special sets: the weapon, the body and the legendary great weapon of every class; the gilded greaves.
+    ...classSpecial('meadow', [['W', 0.5], ['B', 0.2], ['G', 0.06]]),
+    rare('greavesPlate', 0.4),
   ],
   boss: true,
   typical: { killsBy: { slimeGreen: 2000, slimePoison: 1000 }, elites: 3, chests: 3 },
@@ -180,27 +181,26 @@ const SLIME_FIELD_DROPS: DropTable = {
  * Zone 1 stage drafts: the world-map session (docs/03-stages-monsters.md "ร่างโซน 1") should key its stages
  * with these ids, or move these tables to its ids. Not playable until those stages exist.
  */
-/** Wagon road (escort stage): the Caravan Guard set drops here (Common/Good), and the traveller's cloak is the stage's own rare. */
+/** Wagon road (escort stage): the guard sets (Recruit Iron, Road Guard) drop twice as often here, the traveller's cloak is the stage's own rare, and the special sets' off-hands come out. */
 const MEADOW_CARAVAN_DROPS: DropTable = {
   ...SLIME_FIELD_DROPS,
   coins: { kill: 0.04, elite: 14, chest: 9, boss: 90 },
   // A cleared escort stage has no boss: the clear bonus is a 25% stone, a wagon part or two, and one sure pool roll.
   bossMats: { enhanceStone: [1, 1, 0.25], wagonPart: [1, 2] },
   gear: { kill: 0.0003, elite: 0.4, chest: 0.2, bossRolls: 1 },
-  items: [...STARTER_ITEMS, { base: 'helmCaravan', weight: 6 }, { base: 'armorCaravan', weight: 6 }, { base: 'bootsCaravan', weight: 6 }],
+  items: pool('meadow', ['ironRecruit', 'roadGuard']),
   rares: [
     own(rare('cloakWagon', 1)),
-    ...classRares([[1, 0.6], [4, 0.2]]),
+    ...classSpecial('meadow', [['O', 0.8]]),
     rare('pantsTraveler', 0.5),
-    rare('ringGuardian', 0.5),
   ],
   boss: false,
   typical: { killsBy: { slimeGreen: 1000, slimePoison: 500 }, elites: 2, chests: 2 },
 };
 
 /**
- * Bandit stages (the raid at the camp site and the bandit camp): the Meadow Bandit set drops here (Common/Good). The chief's hat and
- * club are the Bandit Chief's own stage rares (MEADOW_CHIEF_DROPS), since a zone stage with that boss now exists.
+ * Bandit stages (the raid at the camp site and the bandit camp): the bandit sets (Meadow Bandit, Bandit's Take) drop twice as often here
+ * (Common/Good). The chief's hat and club are the Bandit Chief's own stage rares (MEADOW_CHIEF_DROPS).
  */
 const MEADOW_BANDIT_DROPS: DropTable = {
   ...SLIME_FIELD_DROPS,
@@ -216,12 +216,11 @@ const MEADOW_BANDIT_DROPS: DropTable = {
       banditArcher: { banditBadge: 0.03, enhanceStone: STONE_T1 },
     },
   },
-  items: [...STARTER_ITEMS, { base: 'daggerBandit', weight: 6 }, { base: 'headbandBandit', weight: 6 }, { base: 'ringBandit', weight: 6 }],
+  items: pool('meadow', ['meadowBandit', 'banditTake']),
   rares: [
-    ...classRares([[2, 0.6], [5, 0.15]]),
-    rare('ringGuardian', 0.5),
-    rare('cloakForest', 0.5),
-    epic('circletSilver', 0.15),
+    ...classSpecial('meadow', [['W', 0.6], ['H', 0.5]]),
+    rare('ringEmerald', 0.4),
+    epic('ringSun', 0.12),
   ],
   boss: false,
   typical: { killsBy: { slimeGreen: 800, slimePoison: 400 }, elites: 3, chests: 2 },
@@ -232,34 +231,31 @@ const MEADOW_BANDIT_DROPS: DropTable = {
 // `typical` numbers of these tables are placeholders: the stage info works the real ones out from each stage's own
 // spawn curve (typicalOf in zones.ts), so a short stage shows lower rates than a long one.
 
-/** Plain meadow stages with no set of their own (slime meadow, flower field, windmill farm, forest edge): starter gear, a small clear bonus. */
+/** Plain meadow stages (slime meadow, flower field, windmill farm, forest edge): the plain sets of every class, a small clear bonus; the heads and boots of the special sets. */
 const MEADOW_FIELD_DROPS: DropTable = {
   ...SLIME_FIELD_DROPS,
   coins: { kill: 0.04, elite: 14, chest: 9, boss: 80 },
   bossMats: { enhanceStone: [1, 1, 0.25] },
   gear: { kill: 0.0003, elite: 0.4, chest: 0.2, bossRolls: 1 },
   rares: [
-    ...classRares([[0, 0.8], [3, 0.6]]),
+    ...classSpecial('meadow', [['H', 0.6], ['F', 0.5]]),
     rare('ringEmerald', 0.6),
-    rare('bootsSwift', 0.5),
-    epic('ringMoon', 0.15),
   ],
   boss: false,
   typical: { killsBy: { slimeGreen: 800, slimePoison: 400 }, elites: 2, chests: 2 },
 };
 
-/** The north wagon road: the Caravan Guard set again, without the cloak (that is the first wagon road's own rare). */
+/** The north wagon road: the same guard sets again, without the cloak (that is the first wagon road's own rare). */
 const MEADOW_CARAVAN_NORTH_DROPS: DropTable = {
   ...MEADOW_CARAVAN_DROPS,
   coins: { kill: 0.045, elite: 15, chest: 10, boss: 110 },
   rares: [
-    ...classRares([[0, 0.7], [3, 0.5]]),
-    rare('pantsTraveler', 0.5),
-    epic('bootsWind', 0.15),
+    ...classSpecial('meadow', [['O', 0.6], ['F', 0.5]]),
+    rare('greavesPlate', 0.4),
   ],
 };
 
-/** The Bandit Chief (a boss stage, so it has the reward chest): the bandit set in the pool, his own hat, club and coat as the stage's rares. */
+/** The Bandit Chief (a boss stage, so it has the reward chest): the bandit sets in the pool, his own hat, club and coat as the stage's rares, and the special sets' bodies. */
 const MEADOW_CHIEF_DROPS: DropTable = {
   ...MEADOW_BANDIT_DROPS,
   coins: { kill: 0.045, elite: 16, chest: 10, boss: 180 },
@@ -269,7 +265,8 @@ const MEADOW_CHIEF_DROPS: DropTable = {
     own(rare('hatChief', 1)),
     own(rare('clubChief', 1)),
     own(legend('coatChief', 0.08)),
-    ...classRares([[1, 0.6], [5, 0.25]]),
+    ...classSpecial('meadow', [['B', 0.25], ['G', 0.05]]),
+    epic('ringSun', 0.15),
   ],
   boss: true,
   typical: { killsBy: { slimeGreen: 500, bandit: 400 }, elites: 2, chests: 2 },
@@ -300,11 +297,12 @@ const MUSHROOM_FOREST_DROPS: DropTable = {
   bossMats: { enhanceStone: [1, 2, 0.8], queenSpore: [1, 2], crownShard: [1, 2] },
   gear: { kill: 0.0004, elite: 0.45, chest: 0.22, bossRolls: 2 },
   rarity: POOL_RARITY_T2,
-  items: STARTER_ITEMS,
+  items: pool('mushroom'),
   rares: [
     own(legend('veilQueen', 0.08)),
     own(epic('ringSpore', 0.3)),
-    ...classRares([[1, 0.6], [4, 0.25], [6, 0.05]]),
+    ...classSpecial('mushroom', [['O', 0.5], ['H', 0.4], ['B', 0.2], ['G', 0.15]]),
+    epic('ringMoon', 0.15),
   ],
   boss: true,
   typical: { killsBy: { other: 4000 }, elites: 4, chests: 3 },
@@ -317,22 +315,22 @@ const MUSHROOM_ALPHA_DROPS: DropTable = {
   rares: [
     own(rare('ringWolf', 1)),
     own(legend('bootsAlpha', 0.08)),
-    ...classRares([[3, 0.6], [5, 0.25]]),
-    epic('cloakSpore', 0.2),
+    ...classSpecial('mushroom', [['W', 0.5], ['B', 0.2], ['F', 0.5], ['G', 0.2]]),
+    rare('pantsBlessed', 0.5),
+    rare('pantsWolf', 0.5),
   ],
 };
 
-/** Mushroom zone stages without a boss: the forest's tier-2 gear with only a small clear bonus (the two boss stages use their own tables, with the chest). */
+/** Mushroom zone stages without a boss: the forest's tier-2 plain sets with only a small clear bonus (the two boss stages use their own tables, with the chest). */
 const MUSHROOM_FIELD_DROPS: DropTable = {
   ...MUSHROOM_FOREST_DROPS,
   coins: { kill: 0.05, elite: 22, chest: 14, boss: 140 },
   bossMats: { enhanceStone: [1, 1, 0.3] },
   gear: { kill: 0.0004, elite: 0.45, chest: 0.22, bossRolls: 1 },
   rares: [
-    ...classRares([[0, 0.8], [2, 0.6]]),
-    rare('capMushroom', 0.6),
-    rare('greavesMoss', 0.5),
-    epic('cloakSpore', 0.15),
+    ...classSpecial('mushroom', [['W', 0.6], ['O', 0.6], ['H', 0.5], ['F', 0.4]]),
+    rare('pantsSilk', 0.5),
+    epic('ringMoon', 0.15),
   ],
   boss: false,
   typical: { killsBy: { other: 1500 }, elites: 2, chests: 2 },
