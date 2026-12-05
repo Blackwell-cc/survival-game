@@ -129,7 +129,7 @@
         348
       ],
       [
-        357,
+        372,
         348
       ]
     ],
@@ -365,6 +365,291 @@
       "width": 78,
       "depth": 28,
       "bottom": 179
+    }
+  },
+  "wall_water": {
+    "units": "nativeGridPixels",
+    "doorCentre": null,
+    "chimneyTop": null,
+    "lanterns": [],
+    "windowLights": [],
+    "gatePassage": null,
+    "origin": [
+      96,
+      138
+    ],
+    "frontBaseRow": 138,
+    "wrap": "LR",
+    "sharedWall": "prop_town_wall_h.png",
+    "wallConnections": {
+      "left": [
+        0,
+        138
+      ],
+      "right": [
+        191,
+        138
+      ]
+    },
+    "riverFlowPassage": {
+      "x": 40,
+      "y": 92,
+      "width": 112,
+      "height": 48,
+      "worldWidth": 56,
+      "fullyTransparent": true
+    },
+    "blockingFootprint": {
+      "kind": "two-river-piers-no-collider-across-flow",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 100,
+          "width": 40,
+          "depth": 39
+        },
+        {
+          "x": 152,
+          "y": 100,
+          "width": 40,
+          "depth": 39
+        }
+      ],
+      "flowHole": {
+        "x": 40,
+        "width": 112
+      },
+      "width": 192,
+      "depth": 39,
+      "bottom": 139
+    }
+  },
+  "fountain": {
+    "units": "nativeGridPixels",
+    "doorCentre": null,
+    "chimneyTop": null,
+    "lanterns": [],
+    "windowLights": [],
+    "gatePassage": null,
+    "origin": [
+      200,
+      298
+    ],
+    "frontBaseRow": 298,
+    "groundBasinCenter": [
+      200,
+      243
+    ],
+    "basinWaterCenter": [
+      200,
+      199
+    ],
+    "upperBowlWaterCenter": [
+      200,
+      108
+    ],
+    "spoutPoint": [
+      200,
+      79
+    ],
+    "waterOverlayOrigin": [
+      136,
+      71
+    ],
+    "waterOverlay": {
+      "file": "prop_town_fountain_water_3f.png",
+      "origin": [
+        136,
+        71
+      ],
+      "frameSize": [
+        128,
+        128
+      ],
+      "localSpout": [
+        64,
+        8
+      ],
+      "globalSpout": [
+        200,
+        79
+      ],
+      "localUpperPoolLanding": [
+        64,
+        37
+      ],
+      "sideEmitters": [
+        [
+          148,
+          123
+        ],
+        [
+          252,
+          123
+        ]
+      ],
+      "lowerPoolImpacts": [
+        [
+          160,
+          187
+        ],
+        [
+          240,
+          187
+        ]
+      ]
+    },
+    "sunEmblem": {
+      "centre": [
+        200,
+        40
+      ],
+      "rayCount": 8,
+      "style": "circle with8short rays; lower ray meets finial stem"
+    },
+    "mosaicAlignment": {
+      "align": "groundBasinCenter to N49mosaic centre, not bottomfront origin",
+      "originOffsetFromMosaicCentre": [
+        0,
+        55
+      ]
+    },
+    "blockingFootprint": {
+      "kind": "ground-ellipse-bounds",
+      "x": 43,
+      "y": 188,
+      "width": 314,
+      "depth": 111,
+      "bottom": 299,
+      "ellipse": {
+        "cx": 200,
+        "cy": 243,
+        "rx": 157,
+        "ry": 55
+      }
+    }
+  },
+  "fountain_water_3f": {
+    "units": "nativeGridPixels",
+    "doorCentre": null,
+    "chimneyTop": null,
+    "lanterns": [],
+    "windowLights": [],
+    "gatePassage": null,
+    "origin": [
+      64,
+      8
+    ],
+    "frontBaseRow": null,
+    "noGroundFoot": true,
+    "effectRole": "airborne-water-overlay-no-floor-shadow",
+    "spoutPoint": [
+      64,
+      8
+    ],
+    "emitterAnchors": [
+      [
+        64,
+        8
+      ],
+      [
+        12,
+        52
+      ],
+      [
+        116,
+        52
+      ]
+    ],
+    "upperPoolLanding": [
+      64,
+      37
+    ],
+    "impactPoints": [
+      [
+        24,
+        116
+      ],
+      [
+        104,
+        116
+      ]
+    ],
+    "blockingFootprint": null
+  },
+  "tree_mushroom": {
+    "units": "nativeGridPixels",
+    "doorCentre": null,
+    "chimneyTop": null,
+    "lanterns": [],
+    "windowLights": [],
+    "gatePassage": null,
+    "origin": [
+      150,
+      378
+    ],
+    "frontBaseRow": 378,
+    "blockingFootprint": {
+      "x": 63,
+      "y": 335,
+      "width": 158,
+      "depth": 44,
+      "bottom": 379,
+      "sourceRootSpan": [
+        26,
+        257
+      ],
+      "policy": "conservative trunk/root core; excludes canopy,longdecorative roots andshadow"
+    }
+  },
+  "tree_oak": {
+    "units": "nativeGridPixels",
+    "doorCentre": null,
+    "chimneyTop": null,
+    "lanterns": [],
+    "windowLights": [],
+    "gatePassage": null,
+    "origin": [
+      140,
+      338
+    ],
+    "frontBaseRow": 338,
+    "blockingFootprint": {
+      "x": 94,
+      "y": 307,
+      "width": 79,
+      "depth": 32,
+      "bottom": 339,
+      "sourceRootSpan": [
+        76,
+        191
+      ],
+      "policy": "conservative trunk/root core; excludes canopy,longdecorative roots andshadow"
+    }
+  },
+  "tree_pine": {
+    "units": "nativeGridPixels",
+    "doorCentre": null,
+    "chimneyTop": null,
+    "lanterns": [],
+    "windowLights": [],
+    "gatePassage": null,
+    "origin": [
+      80,
+      278
+    ],
+    "frontBaseRow": 278,
+    "blockingFootprint": {
+      "x": 60,
+      "y": 247,
+      "width": 33,
+      "depth": 32,
+      "bottom": 279,
+      "sourceRootSpan": [
+        53,
+        100
+      ],
+      "policy": "conservative trunk/root core; excludes canopy,longdecorative roots andshadow"
     }
   }
 }

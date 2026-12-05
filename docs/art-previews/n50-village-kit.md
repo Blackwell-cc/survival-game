@@ -1,6 +1,6 @@
-# N50 หมู่บ้าน HD — 7/55 PNG
+# N50 หมู่บ้าน HD — 13/55 PNG
 
-บ้านแดงstyleanchor rootผ่านและเผยแพร่3301e2cแล้ว; ชุดใหม่FrameA6ประกอบด้วยหอระฆัง ประตูเหนือ–ใต้ wallH/V และcornertower ส่งrootตรวจต่อ ไม่มีการแก้runtime/registry และไม่อ้างN48เมืองใหม่integrated
+บ้านแดงstyleanchor rootผ่านและเผยแพร่3301e2cแล้ว; FrameA6เผยแพร่8d02e29แล้ว; ชุดใหม่FrameB6คืองานช่องน้ำ/น้ำพุstatic/น้ำFX3f/ต้นไม้3แบบ ส่งrootตรวจต่อ ไม่มีการแก้runtime/registry และไม่อ้างN48เมืองใหม่integrated
 
 รายชื่อจริงในprompt55Bคือ55PNG (queueใช้ราว56เป็นประมาณการ): anchor1 + townframe12 + shops11 + riverhomes10 + small21 แผนworld/native/scale/capทุกไฟล์อยู่ art/source/n50-plan.json
 
@@ -34,5 +34,25 @@ npm run art -- --out=art/.scratch/n50/check <file> ผ่านexactgridทั�
 | prop_town_wall_h.png | 128×140 ×3 | 17/24 | 0,0,127,138 | 128 |
 | prop_town_wall_v.png | 56×192 ×3 | 17/24 | 7,0,44,191 | 768 |
 | prop_town_wall_corner.png | 140×180 ×3 | 37/48 | 27,4,110,178 | 49 |
+| prop_town_wall_water.png | 192×140 ×3 | 17/24 | 0,0,191,138 | 60 |
+| prop_town_fountain.png | 400×300 ×3 | 43/48 | 32,6,366,298 | 820 |
+| prop_town_fountain_water_3f.png | 384×128 ×1 | 13/24 | 7,7,376,120 | 0 |
+| prop_town_tree_mushroom.png | 300×380 ×3 | 32/48 | 7,54,292,378 | 196 |
+| prop_town_tree_oak.png | 280×340 ×3 | 29/48 | 7,47,272,338 | 110 |
+| prop_town_tree_pine.png | 160×280 ×3 | 30/48 | 17,4,142,278 | 83 |
 
-Independent full RGBA report: art/source/n50-validation.json (node art/source/n50-audit.mjs). Current7PNG =3,608,048expandedpixels, binaryalpha, caps48/24, source-bodyblack0, both208nativepassages/lower96rowsclear andwallRGBAjoinsPASS.
+Independent full RGBA report: art/source/n50-validation.json (node art/source/n50-audit.mjs). Current13PNG =7,265,120expandedpixels, binaryalpha, caps48/24, source-bodyblack0, both208nativepassages/lower96rowsclear andwallRGBAjoinsPASS.
+
+## FrameB6 / 13/55
+
+[Atlas1×ทุกชิ้น](n50-native-atlas.png) วางN47ข้างhouseแดงที่baselineเดียวกัน · [H–water–H](n50-wall-water-wrap.png) · [น้ำพุ3poses](n50-fountain-overlay-3poses.png) / [GIF](n50-fountain-overlay.gif)
+
+wall_waterใช้edgeRGBA/stonecourses/merlonheightจากwallHที่เผยแพร่แล้ว และarchrasterใหม่กลางชิ้น เลือกclearflowrect[40,92,112,48]native=56worldกว้าง เหลือpiers20worldในwall96worldให้เหมาะN48inlet ทั้งH→water/water→Hและselfขอบ140แถวRGBAตรงทุกค่า ไม่มีRGBblackปิดช่องน้ำ
+
+Fountainnative400×300×3 ไม่มีfallingbaked/mosaic/staticfloor Spout[200,79], upperpool[200,108], lowerpool[200,199], **groundBasinCenter[200,243]**ให้alignกับmosaiccentre ไม่ใช้originbottomfront[200,298] ซึ่งต่ำกว่าจุดกลาง55native ระบุwaterOverlayOrigin[136,71] / localspout[64,8]ตรงกันทุกpose
+
+WaterFXsheetเป็นnative**gridtotal384×128 scale1 / frameInfo3cells128×128** ไม่ขยาย และไม่มีgroundblackshadowเพราะstaticfountainมีแล้ว การเลือกsemanticblueflowเก็บdropletsตั้งใจ20components (ไม่ใช้largestcomponentลบทิ้ง) แล้วทำ3keyposesของtexture/ripples/dropletsต่างจริง1090/1048/1147RGBApixels emitter3จุดนิ่งทุกpose · เป็นexceptionเชิงบทบาทFXจากกฎฐาน/เงาวัตถุตั้งพื้น
+
+ต้นไม้3ชนิดตามN48 ไม่มีหน้า/propsอื่นฝัง เก็บlocalgreenoutlineและshadowpureblackขวาล่าง (oak/pineใช้sourceflooralpha16thresholdเพื่อเก็บเงาอ่อนเดิม แล้วทำbinaryshapeให้rendererคุมopacity ไม่ใช่halo)
+
+รัน6ไฟล์ด้วยnpm run art -- --out=art/.scratch/n50/check <files>: static5 exact×3 / FX COPY3×128ผ่าน ทั้ง7canonicalก่อนหน้าคงSHAทุกไบต์ ตรวจเต็ม13PNGรวม7,265,120expandedpixelsด้วย n50-audit.mjs SourceFXเพิ่มn50-effects.mjs และn50-water-preview.mjs / anchorsจริงทั้งหมดในn50-anchors.json
