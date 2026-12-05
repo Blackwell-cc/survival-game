@@ -17,7 +17,7 @@ for i,f in enumerate(frames):
   if not a:data.append((0,0,0,0));continue
   if g>=166:c=(255,243,176);a=255
   else:
-   t=max(0,min(1,(g-70)/100));c=(255,round(20+45*t),round(3+9*t))
+   t=max(0,min(1,(g-70)/96));c=(round(232+23*t),round(80+86*t*t),round(30+28*t*t))
   data.append(c+(a,))
  f.putdata(data);sheet.alpha_composite(f,(i*128+24,24))
 px=[p[:3] for p in sheet.get_flattened_data() if p[3] and p[:3]!=(255,243,176)];sw=Image.new('RGB',(len(px),1));sw.putdata(px);p=sw.quantize(colors=15,method=Image.Quantize.MEDIANCUT).getpalette();pal=[tuple(p[i:i+3]) for i in range(0,45,3)]+[(255,243,176)]
