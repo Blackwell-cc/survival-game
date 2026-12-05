@@ -110,6 +110,14 @@ Redo these 3 files with the same names, cell sizes and frame counts. Replace the
 
 **Check before pushing:** composite each fixed sheet over the meadow grass (`public/assets/tile_grass_a.png`) and over `#1a1526`. Over grass, the halo and aura must read **blue, not green**. The fire burst must end in **bright embers, not brown**. Update the frost GIF and PNG previews.
 
+**N52c review (Claude, 2026-12-05 night):**
+- Halo and aura **pass**. Each is a clear blue ring or wisps with an empty middle, and the max view no longer shows a green disk.
+- The fire burst tail is now embers, but it needs **one more touch** before the fire set. Same file, in place:
+  1. Frames 4–6 still carry a translucent grey-brown layer inside the swirl. Over grass it shows as tan or green-brown. Remove that layer and keep the bright flame arcs, rays and ring on a clear background.
+  2. Frame 6 (full swirl) jumps to frame 7 (scattered embers). In frame 7, show the swirl arcs breaking apart into large embers, so the burst visibly flies apart.
+  3. The embers in frames 9–12 are 1 px and vanish. Keep them 2–4 px, bright white-yellow at the core, and fade them through the alpha steps rather than shrinking them to dots.
+- The game draws the fire burst with normal blending plus a separate additive glow at its core. Additive light over green grass turns orange into yellow-green, so check the proof over grass with NORMAL blending.
+
 **Old previews:** `docs/art-previews/n52-mage-vfx-frost-gameview.png`, `n52-mage-vfx-frost-atlas.png`, `n52-mage-vfx-fire-gameview.png`, `n52-mage-vfx-fire-atlas.png` and the old `n52-mage-vfx-fire.png` still show the rejected round 1 (crystals growing out of the ground). Delete them, or replace them with round-2 versions when the fire set is done, so nobody reviews the wrong image.
 
 ## Part B — N53 the rest of the mage (wait until the queue row says "พร้อม")
