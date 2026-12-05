@@ -1,6 +1,6 @@
-# N50 หมู่บ้าน HD — 34/55 PNG
+# N50 หมู่บ้าน HD — 41/55 PNG
 
-First29เผยแพร่และrootตรวจผ่านแล้ว (ล่าสุด58f594a). ชุดใหม่G4last5: windmill/camp_tent/camp_stall/campfire_3f/rock_group. สี่ภาพstaticรับจากoriginalbuiltin nativecandidateเดิม ตรวจguide/nativeSHAแล้ว ไม่generateซ้ำ; กองไฟเป็นoriginalscriptวาดnative3posesตามข้อยกเว้นที่rootอนุญาต ไม่อ้างว่าเป็นbuiltin ทุก29canonicalเดิมคงSHAทุกไบต์ ไม่แตะruntime/status/registry
+First34เผยแพร่และrootตรวจผ่านแล้ว (ล่าสุด4b93bb3). ชุดใหม่G5first7: lamp_post/bench/planter/flower_bed/herb_garden_bed/barrel_group/crate_group รับoriginalbuiltin nativecandidateเดิม ตรวจguide/nativeSHAก่อนขยาย ไม่generateซ้ำ ทุก34canonicalเดิมคงSHAทุกไบต์ ไม่แตะruntime/status/registry
 
 ## ภาพตรวจ
 
@@ -22,7 +22,7 @@ FountaingroundBasinCenter[200,243]alignN49mosaiccentreไม่ใช่originbo
 
 ## Checksและsource
 
-Current34PNG =18,076,208expandedpixels ตรวจทุกRGBAblock/pipeline/native/alpha0,255/caps/bodyBlack0แล้ว รายงานart/source/n50-validation.json. ชุดใหม่5npm run artผ่าน: windmill320×480×2, camp_tent240×200×3, camp_stall200×160×3, rock120×80×3 และcampfiretotal192×64scale1COPY3cells64. สี35/26/26/22/22ตามลำดับstatic4และsheet; shadows#000000เฉพาะfloorขวาล่าง bodyoutline1pxlocalhueไม่ใช้black. Canonical sourcegroundshadowแสดงopacity0.2ในpreview
+Current41PNG =18,564,944expandedpixels ตรวจทุกRGBAblock/pipeline/native/alpha0,255/caps/bodyBlack0แล้ว รายงานart/source/n50-validation.json. ชุดใหม่7npm run artผ่านexact×3: lamp52×120, bench120×60, planter64×68, flower120×60, herb120×80, barrel112×88, crate112×88 สี23/10/23/22/24/15/14ไม่เกิน24ทุกไฟล์; shadows#000000เฉพาะfloorขวาล่าง bodyoutline1pxlocalhueไม่ใช้black. Canonical sourcegroundshadowแสดงopacity0.2ในpreview
 
 Sourceart/source/n50-g4-generation.json/candidates.json/finish.mjs/pixels/ มีprovenanceและrawguideใหม่. รับcanonicalด้วย n50-adopt.mjs --group=g4 <approvedkeys>; n50-preview.mjs stagingkitJSON/MD/mainPNGก่อนpublishfinalbundleเท่านั้น และn50-audit.mjsตรวจครบ. WallVexplicit--min-grid56เป็นflagที่ระบุกริด ไม่ใช่ข้อจำกัดMIN_GRID16เดิม
 
@@ -60,6 +60,13 @@ Sourceart/source/n50-g4-generation.json/candidates.json/finish.mjs/pixels/ ม�
 | prop_town_tree_mushroom.png | 300×380 ×3 | 32/48 | 196 |
 | prop_town_tree_oak.png | 280×340 ×3 | 29/48 | 110 |
 | prop_town_tree_pine.png | 160×280 ×3 | 30/48 | 83 |
+| prop_town_lamp_post.png | 52×120 ×3 | 23/24 | 6 |
+| prop_town_bench.png | 120×60 ×3 | 10/24 | 161 |
+| prop_town_planter.png | 64×68 ×3 | 23/24 | 7 |
+| prop_town_flower_bed.png | 120×60 ×3 | 22/24 | 10 |
+| prop_town_herb_garden_bed.png | 120×80 ×3 | 24/24 | 15 |
+| prop_town_barrel_group.png | 112×88 ×3 | 15/24 | 13 |
+| prop_town_crate_group.png | 112×88 ×3 | 14/24 | 18 |
 | prop_town_camp_tent.png | 240×200 ×3 | 26/48 | 568 |
 | prop_town_camp_stall.png | 200×160 ×3 | 26/48 | 403 |
 | prop_town_campfire_3f.png | 192×64 ×1 | 22/24 | 111 |
@@ -67,6 +74,12 @@ Sourceart/source/n50-g4-generation.json/candidates.json/finish.mjs/pixels/ ม�
 
 ## G4last5 และแหล่งที่มาตามจริง
 
-Windmillสี่ใบพัด/ประตู, camp_tentผ้าใบและpennants, camp_stallโครงไม้, rockgroupหินแสงซ้ายบน ใช้nativecandidateเดิมขยายexactตามtable. รวม34PNG:33builtin rasterguides +1originalscriptasset (campfire_3f). ไม่อ้างeveryassetbuiltin; script art/source/n50-g4-campfire.mjs กับcandidateSHAอยู่finishingJSON
+Windmillสี่ใบพัด/ประตู, camp_tentผ้าใบและpennants, camp_stallโครงไม้, rockgroupหินแสงซ้ายบน ใช้nativecandidateเดิมขยายexactตามtable. สถานะG4เผยแพร่34PNG:33builtin rasterguides +1originalscriptasset (campfire_3f). ไม่อ้างeveryassetbuiltin; script art/source/n50-g4-campfire.mjs กับcandidateSHAอยู่finishingJSON
 
 Campfireสามnative64×64มีstone/logsupportนิ่ง ฐานหน้า62ทุกเฟรม; flame/sparksสามposesต่างจริง. fireLight[32,45]คงที่และsmokeTopByFrame[33,12]/[39,10]/[31,8]เป็นจุดให้futureFXemit ไม่ได้วาดควันเทาติดbody. Origin[32,62]รายcell ไม่ใช้sheetcentre96. Floorblack37pixelsต่อframe/111ทั้งsheet แสดงopacity.2 ไม่มีglowลงพื้นนอกsprite. blockingFootprintรายcellไม่ใช้sheetwidth192. หลักฐานcampfireแยกอยู่n50-campfire-proof.json
+
+## G5first7 — พร็อพเล็ก
+
+Current41PNGมี40builtin rasterguides+1originalscriptcampfire ทุก7ภาพใหม่cap24และoutline1nativepixelเฉดวัสดุ แสงซ้ายบน เงาพื้นpureblackลงขวาล่าง แสดงopacity.2ในpreview: lampเสาเหล็ก/โคมทองอำพัน, benchไม้, planterกระถางดอกไม้, flowerbedขอบหิน, herbbedผักสมุนไพร, barrelgroupถังไม้, crategroupลังไม้ ไม่ฝังNPCหรืออักษร. Actualorigin/groundOrigin/frontBaseRow/footprint/lanternอยู่JSON nativegridpixelsและตรวจlandmarkทึบจริง ไม่มีtextหรือพื้นสี่เหลี่ยมติดมา
+
+Source n50-g5-generation.json/candidates.json/finish.mjs/pixels/ ใช้freshguidesที่ทีมสร้างไว้ รับexactcandidateผ่านn50-adopt.mjs --group=g5; หลักฐานsourceSHA/finisherSHAแยกรายfile. ไม่อ้างownerอนุมัติN50หรือintegratedruntime. Baseline34SHAอยู่n50-frozen-first34.json

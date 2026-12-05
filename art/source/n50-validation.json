@@ -1,4 +1,5 @@
 {
+  "frozenFirst34SHA": "unchanged",
   "frozenFirst29SHA": "unchanged",
   "campfire": {
     "file": "prop_town_campfire_3f.png",
@@ -85,10 +86,14 @@
     "smokeAnchorRole": "Emitter placement for future smoke FX; no painted grey smoke/no floor glow baked into ground.",
     "pipeline": "COPY3x64/fullRGBA identical",
     "sourceCounts": {
-      "builtinRasterGuides": 33,
+      "builtinRasterGuides": 40,
       "originalScriptAssets": 1
     },
-    "bodyBlackPixels": 0
+    "bodyBlackPixels": 0,
+    "staticVisibleWoodPixels": {
+      "count": 43,
+      "test": "All wood-material pixels exposed in all3frames have identicalRGBA; flame occlusion varies intentionally."
+    }
   },
   "frozenFirst24SHA": "unchanged",
   "frozenFirst19SHA": "unchanged",
@@ -97,8 +102,8 @@
   "waterWallCrossPairs": "all4pairs×140rowsRGBA PASS",
   "riverFlow": "112×48clearalpha0",
   "FXemitter": "3pointsfixedacross3poses",
-  "PNG": 34,
-  "fullExpandedPixels": 18076208,
+  "PNG": 41,
+  "fullExpandedPixels": 18564944,
   "alpha": "0/255",
   "paletteCaps": "PASS48/24",
   "pipelineRGBA": "identical",
@@ -756,6 +761,153 @@
       "gatePassage": null,
       "wrap": null,
       "sha256": "0be846bff93ce20082774a46baa54aeef071de43c7dda41f0848acf307ba4eb7"
+    },
+    {
+      "file": "prop_town_lamp_post.png",
+      "grid": [
+        52,
+        120
+      ],
+      "scale": 3,
+      "colors": 23,
+      "colorLimit": 24,
+      "bodyBounds": [
+        4,
+        4,
+        35,
+        118
+      ],
+      "visibleBlackShadowPixels": 6,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "4a6503ec2152aff0af8902dd92852b590be46c28b9fedce1b9d7c47c6ea53c32"
+    },
+    {
+      "file": "prop_town_bench.png",
+      "grid": [
+        120,
+        60
+      ],
+      "scale": 3,
+      "colors": 10,
+      "colorLimit": 24,
+      "bodyBounds": [
+        13,
+        4,
+        106,
+        58
+      ],
+      "visibleBlackShadowPixels": 161,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "c26b7e703a0202301d21c9084924635db6e5fbf2170e5431349316cc86a31927"
+    },
+    {
+      "file": "prop_town_planter.png",
+      "grid": [
+        64,
+        68
+      ],
+      "scale": 3,
+      "colors": 23,
+      "colorLimit": 24,
+      "bodyBounds": [
+        7,
+        13,
+        58,
+        66
+      ],
+      "visibleBlackShadowPixels": 7,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "b8c658f996668ab54fc07e5d4bb957d8b69e248ac6a86d049be735705b2034fd"
+    },
+    {
+      "file": "prop_town_flower_bed.png",
+      "grid": [
+        120,
+        60
+      ],
+      "scale": 3,
+      "colors": 22,
+      "colorLimit": 24,
+      "bodyBounds": [
+        7,
+        19,
+        114,
+        58
+      ],
+      "visibleBlackShadowPixels": 10,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "182a6193c43d3092bb33f7fd74ed53d8f7907781af4dc9696146ef0e7d87ab2c"
+    },
+    {
+      "file": "prop_town_herb_garden_bed.png",
+      "grid": [
+        120,
+        80
+      ],
+      "scale": 3,
+      "colors": 24,
+      "colorLimit": 24,
+      "bodyBounds": [
+        10,
+        19,
+        117,
+        78
+      ],
+      "visibleBlackShadowPixels": 15,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "884085d8b7f45c41bb5ef851e37a33cf931e2a71290295af642c49f4c8a8dce6"
+    },
+    {
+      "file": "prop_town_barrel_group.png",
+      "grid": [
+        112,
+        88
+      ],
+      "scale": 3,
+      "colors": 15,
+      "colorLimit": 24,
+      "bodyBounds": [
+        17,
+        4,
+        96,
+        86
+      ],
+      "visibleBlackShadowPixels": 13,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "bc62034258c77f310e31a06e0b0ee020117e277b17b19327eae86d0271db24c7"
+    },
+    {
+      "file": "prop_town_crate_group.png",
+      "grid": [
+        112,
+        88
+      ],
+      "scale": 3,
+      "colors": 14,
+      "colorLimit": 24,
+      "bodyBounds": [
+        15,
+        4,
+        97,
+        86
+      ],
+      "visibleBlackShadowPixels": 18,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "d48ead17cafc828632ab34823a78c42d8d00e58a135a1a429d60058812e42b7d"
     },
     {
       "file": "prop_town_camp_tent.png",

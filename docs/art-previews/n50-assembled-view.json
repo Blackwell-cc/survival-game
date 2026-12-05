@@ -2,17 +2,13 @@
   "task": "N50",
   "role": "X1 independent actual-asset compositor; does not author canonical assets",
   "schemaVersion": 1,
-  "gitSnapshot": "04d79a38c6d31a6f0e53966e81521dde1c3809b2",
+  "gitSnapshot": "c5bc4b05a8b24675b0932c1bd00717aed5a9f8bc",
   "state": "PARTIAL-NOT-A-COMPLETE-VILLAGE",
-  "final": false,
-  "delivered": 29,
+  "final": "partial",
+  "complete": false,
+  "delivered": 34,
   "expected": 55,
   "missing": [
-    {
-      "key": "windmill",
-      "file": "art/incoming/prop_town_windmill.png",
-      "reason": "not delivered in N50 manifest"
-    },
     {
       "key": "lamp_post",
       "file": "art/incoming/prop_town_lamp_post.png",
@@ -116,26 +112,6 @@
     {
       "key": "fence_v",
       "file": "art/incoming/prop_town_fence_v.png",
-      "reason": "not delivered in N50 manifest"
-    },
-    {
-      "key": "camp_tent",
-      "file": "art/incoming/prop_town_camp_tent.png",
-      "reason": "not delivered in N50 manifest"
-    },
-    {
-      "key": "camp_stall",
-      "file": "art/incoming/prop_town_camp_stall.png",
-      "reason": "not delivered in N50 manifest"
-    },
-    {
-      "key": "campfire_3f",
-      "file": "art/incoming/prop_town_campfire_3f.png",
-      "reason": "not delivered in N50 manifest"
-    },
-    {
-      "key": "rock_group",
-      "file": "art/incoming/prop_town_rock_group.png",
       "reason": "not delivered in N50 manifest"
     }
   ],
@@ -578,6 +554,21 @@
       "nativeRGBA": "4b078c772723f598705d39d03ae009250dc8a530d02c644c1a7746088632b58a"
     },
     {
+      "file": "art/incoming/prop_town_windmill.png",
+      "sha256": "5c20468ae197ffa435e009e1103b43dddd5e2f232fdc2112461585e28716be18",
+      "grid": [
+        320,
+        480
+      ],
+      "scale": 2,
+      "exactBlocks": true,
+      "blockCheck": "full source RGBA",
+      "colors": 35,
+      "blackPixels": 1117,
+      "opaquePixels": 67109,
+      "nativeRGBA": "a789e1ca540218e2607b81262c9588750b33601e5f342a7b5d9dceb8f858ff2c"
+    },
+    {
       "file": "art/incoming/prop_town_tree_mushroom.png",
       "sha256": "8dfaa4de35cdff6cbf60ef543cd14dd720f2a646500fa223be8059ca656ce60b",
       "grid": [
@@ -621,6 +612,66 @@
       "blackPixels": 83,
       "opaquePixels": 15815,
       "nativeRGBA": "2a8e10cb068db9d2b742161710dbc6558d60457d96d10499cc8daf2f555e1428"
+    },
+    {
+      "file": "art/incoming/prop_town_camp_tent.png",
+      "sha256": "fdda5e6b36849657320c1f1f56bdcc4aeb038c43fde0cba58cd557106ebe7f7a",
+      "grid": [
+        240,
+        200
+      ],
+      "scale": 3,
+      "exactBlocks": true,
+      "blockCheck": "full source RGBA",
+      "colors": 26,
+      "blackPixels": 568,
+      "opaquePixels": 20381,
+      "nativeRGBA": "e963c8f89824a240fabcc7b6ff8b6a4ee021011d7e26f0d8e79ff8b5dfaec2eb"
+    },
+    {
+      "file": "art/incoming/prop_town_camp_stall.png",
+      "sha256": "5cb90b6bec5359fbdb53a86fa82b9b43e11165ebd0e273c8982ba11767dabdc1",
+      "grid": [
+        200,
+        160
+      ],
+      "scale": 3,
+      "exactBlocks": true,
+      "blockCheck": "full source RGBA",
+      "colors": 26,
+      "blackPixels": 403,
+      "opaquePixels": 19017,
+      "nativeRGBA": "2b861789464f496fa51fea49900093e8bf7978c24755f6cd9f5eba17bfa4ff44"
+    },
+    {
+      "file": "art/incoming/prop_town_campfire_3f.png",
+      "sha256": "23fbbb6c4b0d110b487c096410b231fcb0f3ea1b939a5dd4e18b334c196823a9",
+      "grid": [
+        192,
+        64
+      ],
+      "scale": 1,
+      "exactBlocks": true,
+      "blockCheck": "full source RGBA",
+      "colors": 22,
+      "blackPixels": 111,
+      "opaquePixels": 3527,
+      "nativeRGBA": "1a45c8ae3f52487f2fe301e524a2a4764b3c2a135eff75a0dde5e8161ee60d4b"
+    },
+    {
+      "file": "art/incoming/prop_town_rock_group.png",
+      "sha256": "c802bc5be4444101a35eb953eee652d52d8c495de4487f19baaf2cbfecf69b80",
+      "grid": [
+        120,
+        80
+      ],
+      "scale": 3,
+      "exactBlocks": true,
+      "blockCheck": "full source RGBA",
+      "colors": 22,
+      "blackPixels": 30,
+      "opaquePixels": 5111,
+      "nativeRGBA": "9fb26542274a9cb1f0c3c03b177c59fc592f49f980c730015c5698dbb3f92921"
     },
     {
       "file": "art/incoming/tile_town_grass_a.png",
@@ -911,12 +962,12 @@
   "inputs": [
     {
       "file": "art/source/n50-plan.json",
-      "sha256": "0f96b5953d82e58b440374165be8f0ab27d59f386cb5438a7b9fafa50be0c114",
+      "sha256": "04ca214a4b302cf07495a7b5dc6295760c8ba4b9733af9fbe9f474e86ede51b2",
       "role": "metadata only"
     },
     {
       "file": "docs/art-previews/n50-village-kit.json",
-      "sha256": "36e1d4d16b28173d5372fd5ec25c6a5bc34576bd276bd85b1eb1003f5b0c4210",
+      "sha256": "a47c9c767602f5685552b08965ae0885edc2bd60eba6684a6dccc291cbad8946",
       "role": "metadata only"
     },
     {
@@ -1065,6 +1116,11 @@
       "role": "canonical pixel input"
     },
     {
+      "file": "art/incoming/prop_town_windmill.png",
+      "sha256": "5c20468ae197ffa435e009e1103b43dddd5e2f232fdc2112461585e28716be18",
+      "role": "canonical pixel input"
+    },
+    {
       "file": "art/incoming/prop_town_tree_mushroom.png",
       "sha256": "8dfaa4de35cdff6cbf60ef543cd14dd720f2a646500fa223be8059ca656ce60b",
       "role": "canonical pixel input"
@@ -1077,6 +1133,26 @@
     {
       "file": "art/incoming/prop_town_tree_pine.png",
       "sha256": "0be846bff93ce20082774a46baa54aeef071de43c7dda41f0848acf307ba4eb7",
+      "role": "canonical pixel input"
+    },
+    {
+      "file": "art/incoming/prop_town_camp_tent.png",
+      "sha256": "fdda5e6b36849657320c1f1f56bdcc4aeb038c43fde0cba58cd557106ebe7f7a",
+      "role": "canonical pixel input"
+    },
+    {
+      "file": "art/incoming/prop_town_camp_stall.png",
+      "sha256": "5cb90b6bec5359fbdb53a86fa82b9b43e11165ebd0e273c8982ba11767dabdc1",
+      "role": "canonical pixel input"
+    },
+    {
+      "file": "art/incoming/prop_town_campfire_3f.png",
+      "sha256": "23fbbb6c4b0d110b487c096410b231fcb0f3ea1b939a5dd4e18b334c196823a9",
+      "role": "canonical pixel input"
+    },
+    {
+      "file": "art/incoming/prop_town_rock_group.png",
+      "sha256": "c802bc5be4444101a35eb953eee652d52d8c495de4487f19baaf2cbfecf69b80",
       "role": "canonical pixel input"
     },
     {
@@ -1333,8 +1409,7 @@
       "lantern_string-170",
       "fence_h-172",
       "fence_h-173",
-      "fence_h-174",
-      "rock_group-181"
+      "fence_h-174"
     ]
   },
   "views": [
@@ -1491,14 +1566,13 @@
         "lantern_string-170",
         "fence_h-172",
         "fence_h-173",
-        "fence_h-174",
-        "rock_group-181"
+        "fence_h-174"
       ]
     },
     {
       "name": "market",
       "file": "docs/art-previews/n50-village-assembled-market.png",
-      "sha256": "27ca33ce5f6d91b037ae16bbff5b2fb420455d21c4242a983135f80a6d1c31d3",
+      "sha256": "32f7791b8370d727124fa2d71a896cf29e0cffb736e564c3b877b9a190064e2e",
       "screen": [
         1920,
         1080
@@ -1549,6 +1623,8 @@
         "tree_oak-108",
         "tree_oak-110",
         "tree_pine-119",
+        "rock_group-181",
+        "rock_group-182",
         "fountain-water-overlay"
       ],
       "visibleUniqueAssets": [
@@ -1567,6 +1643,7 @@
         "wall_v",
         "tree_oak",
         "tree_pine",
+        "rock_group",
         "fountain_water_3f"
       ],
       "depthOrder": [
@@ -1635,6 +1712,10 @@
           "depthWorld": 1210
         },
         {
+          "id": "rock_group-181",
+          "depthWorld": 1235
+        },
+        {
           "id": "wall_v-98",
           "depthWorld": 1260
         },
@@ -1652,6 +1733,10 @@
         },
         {
           "id": "house_red-0",
+          "depthWorld": 1360
+        },
+        {
+          "id": "rock_group-182",
           "depthWorld": 1360
         },
         {
@@ -1693,9 +1778,7 @@
         "market_rug-167",
         "market_rug-168",
         "lantern_string-170",
-        "fence_v-180",
-        "rock_group-181",
-        "rock_group-182"
+        "fence_v-180"
       ]
     }
   ],
@@ -4098,7 +4181,15 @@
               "width": 157,
               "depth": 55.5
             }
-          ]
+          ],
+          "ellipse": {
+            "centre": [
+              1200,
+              922.5
+            ],
+            "rx": 78.5,
+            "ry": 27.5
+          }
         },
         "anchorsWorld": {
           "spoutPoint": [
@@ -4849,6 +4940,425 @@
             "depth": 20,
             "bottom": 139
           }
+        }
+      },
+      {
+        "id": "windmill-21",
+        "key": "windmill",
+        "worldAnchor": [
+          350,
+          120
+        ],
+        "layoutSource": "n50-plan.conceptWorldAnchor",
+        "pin": 24,
+        "originNative": [
+          160,
+          478
+        ],
+        "depthWorld": 120,
+        "topLeftNative": [
+          540,
+          -238
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 302,
+              "y": 98.5,
+              "width": 90,
+              "depth": 22
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "doorCentre": [
+            348,
+            101
+          ],
+          "doorBase": [
+            348,
+            117
+          ],
+          "windowLights": [
+            [
+              348,
+              44.5
+            ]
+          ]
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_windmill.png",
+        "sha256": "5c20468ae197ffa435e009e1103b43dddd5e2f232fdc2112461585e28716be18",
+        "nativeOrigin": [
+          160,
+          478
+        ],
+        "frontBaseNative": 478,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            160,
+            478
+          ],
+          "frontBaseRow": 478,
+          "doorCentre": [
+            156,
+            440
+          ],
+          "doorBase": [
+            156,
+            472
+          ],
+          "windowLights": [
+            [
+              156,
+              327
+            ]
+          ],
+          "sailCentre": [
+            156,
+            227
+          ],
+          "sailTips": [
+            [
+              33,
+              94
+            ],
+            [
+              276,
+              99
+            ],
+            [
+              33,
+              350
+            ],
+            [
+              271,
+              361
+            ]
+          ],
+          "blockingFootprint": {
+            "x": 64,
+            "y": 435,
+            "width": 180,
+            "depth": 44,
+            "bottom": 479
+          }
+        }
+      },
+      {
+        "id": "camp_tent-22",
+        "key": "camp_tent",
+        "worldAnchor": [
+          1120,
+          2020
+        ],
+        "pin": 23,
+        "layoutSource": "pin23 plus -80,0",
+        "originNative": [
+          120,
+          198
+        ],
+        "depthWorld": 2020,
+        "topLeftNative": [
+          2120,
+          3842
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1075.5,
+              "y": 2005.5,
+              "width": 86,
+              "depth": 15
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "doorCentre": [
+            1106.5,
+            1995.5
+          ],
+          "doorBase": [
+            1106.5,
+            2014
+          ]
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_camp_tent.png",
+        "sha256": "fdda5e6b36849657320c1f1f56bdcc4aeb038c43fde0cba58cd557106ebe7f7a",
+        "nativeOrigin": [
+          120,
+          198
+        ],
+        "frontBaseNative": 198,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            120,
+            198
+          ],
+          "frontBaseRow": 198,
+          "doorCentre": [
+            93,
+            149
+          ],
+          "doorBase": [
+            93,
+            186
+          ],
+          "pennant": [
+            111,
+            21
+          ],
+          "guyRopePegs": [
+            [
+              13,
+              181
+            ],
+            [
+              220,
+              147
+            ],
+            [
+              169,
+              193
+            ]
+          ],
+          "blockingFootprint": {
+            "x": 31,
+            "y": 169,
+            "width": 172,
+            "depth": 30,
+            "bottom": 199
+          }
+        }
+      },
+      {
+        "id": "camp_stall-23",
+        "key": "camp_stall",
+        "worldAnchor": [
+          1290,
+          1990
+        ],
+        "pin": 23,
+        "layoutSource": "pin23 plus +90,-30",
+        "originNative": [
+          100,
+          158
+        ],
+        "depthWorld": 1990,
+        "topLeftNative": [
+          2480,
+          3822
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1250.5,
+              "y": 1979,
+              "width": 75.5,
+              "depth": 11.5
+            }
+          ]
+        },
+        "anchorsWorld": {
+          "interaction": [
+            1292.5,
+            1990
+          ]
+        },
+        "layer": "body",
+        "file": "art/incoming/prop_town_camp_stall.png",
+        "sha256": "5cb90b6bec5359fbdb53a86fa82b9b43e11165ebd0e273c8982ba11767dabdc1",
+        "nativeOrigin": [
+          100,
+          158
+        ],
+        "frontBaseNative": 158,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            100,
+            158
+          ],
+          "frontBaseRow": 158,
+          "interaction": [
+            105,
+            158
+          ],
+          "counterCentre": [
+            105,
+            130
+          ],
+          "blockingFootprint": {
+            "x": 21,
+            "y": 136,
+            "width": 151,
+            "depth": 23,
+            "bottom": 159
+          }
+        }
+      },
+      {
+        "id": "campfire_3f-24",
+        "key": "campfire_3f",
+        "worldAnchor": [
+          1210,
+          2040
+        ],
+        "pin": 23,
+        "layoutSource": "pin23 plus +10,+20",
+        "originNative": [
+          32,
+          62
+        ],
+        "depthWorld": 2040,
+        "topLeftNative": [
+          2388,
+          4018
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1198,
+              "y": 2029,
+              "width": 24.5,
+              "depth": 11.5
+            }
+          ]
+        },
+        "anchorsWorld": {},
+        "layer": "body",
+        "file": "art/incoming/prop_town_campfire_3f.png",
+        "sha256": "23fbbb6c4b0d110b487c096410b231fcb0f3ea1b939a5dd4e18b334c196823a9",
+        "nativeOrigin": [
+          32,
+          62
+        ],
+        "frontBaseNative": 62,
+        "anchorsNative": {
+          "units": "nativeCellPixels",
+          "origin": [
+            32,
+            62
+          ],
+          "frontBaseRow": 62,
+          "fireLight": [
+            32,
+            45
+          ],
+          "smokeTop": [
+            32,
+            8
+          ],
+          "smokeTopByFrame": [
+            [
+              33,
+              12
+            ],
+            [
+              39,
+              10
+            ],
+            [
+              31,
+              8
+            ]
+          ],
+          "blockingFootprint": {
+            "x": 8,
+            "y": 40,
+            "width": 49,
+            "depth": 23,
+            "bottom": 63
+          },
+          "frameInfo": {
+            "count": 3,
+            "grid": [
+              64,
+              64
+            ]
+          },
+          "frames": [
+            {
+              "index": 0,
+              "units": "nativeCellPixels",
+              "origin": [
+                32,
+                62
+              ],
+              "frontBaseRow": 62,
+              "fireLight": [
+                32,
+                45
+              ],
+              "smokeTop": [
+                33,
+                12
+              ],
+              "blockingFootprint": {
+                "x": 8,
+                "y": 40,
+                "width": 49,
+                "depth": 23,
+                "bottom": 63
+              }
+            },
+            {
+              "index": 1,
+              "units": "nativeCellPixels",
+              "origin": [
+                32,
+                62
+              ],
+              "frontBaseRow": 62,
+              "fireLight": [
+                32,
+                45
+              ],
+              "smokeTop": [
+                39,
+                10
+              ],
+              "blockingFootprint": {
+                "x": 8,
+                "y": 40,
+                "width": 49,
+                "depth": 23,
+                "bottom": 63
+              }
+            },
+            {
+              "index": 2,
+              "units": "nativeCellPixels",
+              "origin": [
+                32,
+                62
+              ],
+              "frontBaseRow": 62,
+              "fireLight": [
+                32,
+                45
+              ],
+              "smokeTop": [
+                31,
+                8
+              ],
+              "blockingFootprint": {
+                "x": 8,
+                "y": 40,
+                "width": 49,
+                "depth": 23,
+                "bottom": 63
+              }
+            }
+          ],
+          "smokeAnchorRole": "Emitter placement for future smoke FX; no painted grey smoke/no floor glow baked into ground."
         }
       },
       {
@@ -12937,6 +13447,218 @@
         }
       },
       {
+        "id": "rock_group-181",
+        "key": "rock_group",
+        "worldAnchor": [
+          1875,
+          1235
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          60,
+          78
+        ],
+        "depthWorld": 1235,
+        "topLeftNative": [
+          3690,
+          2392
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1853,
+              "y": 1225.5,
+              "width": 41,
+              "depth": 10
+            }
+          ]
+        },
+        "anchorsWorld": {},
+        "layer": "body",
+        "file": "art/incoming/prop_town_rock_group.png",
+        "sha256": "c802bc5be4444101a35eb953eee652d52d8c495de4487f19baaf2cbfecf69b80",
+        "nativeOrigin": [
+          60,
+          78
+        ],
+        "frontBaseNative": 78,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            60,
+            78
+          ],
+          "frontBaseRow": 78,
+          "blockingFootprint": {
+            "x": 16,
+            "y": 59,
+            "width": 82,
+            "depth": 20,
+            "bottom": 79
+          }
+        }
+      },
+      {
+        "id": "rock_group-182",
+        "key": "rock_group",
+        "worldAnchor": [
+          2075,
+          1360
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          60,
+          78
+        ],
+        "depthWorld": 1360,
+        "topLeftNative": [
+          4090,
+          2642
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 2053,
+              "y": 1350.5,
+              "width": 41,
+              "depth": 10
+            }
+          ]
+        },
+        "anchorsWorld": {},
+        "layer": "body",
+        "file": "art/incoming/prop_town_rock_group.png",
+        "sha256": "c802bc5be4444101a35eb953eee652d52d8c495de4487f19baaf2cbfecf69b80",
+        "nativeOrigin": [
+          60,
+          78
+        ],
+        "frontBaseNative": 78,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            60,
+            78
+          ],
+          "frontBaseRow": 78,
+          "blockingFootprint": {
+            "x": 16,
+            "y": 59,
+            "width": 82,
+            "depth": 20,
+            "bottom": 79
+          }
+        }
+      },
+      {
+        "id": "rock_group-183",
+        "key": "rock_group",
+        "worldAnchor": [
+          370,
+          1900
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          60,
+          78
+        ],
+        "depthWorld": 1900,
+        "topLeftNative": [
+          680,
+          3722
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 348,
+              "y": 1890.5,
+              "width": 41,
+              "depth": 10
+            }
+          ]
+        },
+        "anchorsWorld": {},
+        "layer": "body",
+        "file": "art/incoming/prop_town_rock_group.png",
+        "sha256": "c802bc5be4444101a35eb953eee652d52d8c495de4487f19baaf2cbfecf69b80",
+        "nativeOrigin": [
+          60,
+          78
+        ],
+        "frontBaseNative": 78,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            60,
+            78
+          ],
+          "frontBaseRow": 78,
+          "blockingFootprint": {
+            "x": 16,
+            "y": 59,
+            "width": 82,
+            "depth": 20,
+            "bottom": 79
+          }
+        }
+      },
+      {
+        "id": "rock_group-184",
+        "key": "rock_group",
+        "worldAnchor": [
+          2000,
+          1860
+        ],
+        "layoutSource": "district cluster around approved pins; no concept pixel measurement",
+        "originNative": [
+          60,
+          78
+        ],
+        "depthWorld": 1860,
+        "topLeftNative": [
+          3940,
+          3642
+        ],
+        "blockingFootprintWorld": {
+          "kind": "box",
+          "boxes": [
+            {
+              "x": 1978,
+              "y": 1850.5,
+              "width": 41,
+              "depth": 10
+            }
+          ]
+        },
+        "anchorsWorld": {},
+        "layer": "body",
+        "file": "art/incoming/prop_town_rock_group.png",
+        "sha256": "c802bc5be4444101a35eb953eee652d52d8c495de4487f19baaf2cbfecf69b80",
+        "nativeOrigin": [
+          60,
+          78
+        ],
+        "frontBaseNative": 78,
+        "anchorsNative": {
+          "units": "nativeGridPixels",
+          "origin": [
+            60,
+            78
+          ],
+          "frontBaseRow": 78,
+          "blockingFootprint": {
+            "x": 16,
+            "y": 59,
+            "width": 82,
+            "depth": 20,
+            "bottom": 79
+          }
+        }
+      },
+      {
         "id": "fountain-water-overlay",
         "key": "fountain_water_3f",
         "originNative": [
@@ -15009,7 +15731,7 @@
         "layoutSource": "district cluster around approved pins; no concept pixel measurement"
       }
     ],
-    "missingInstanceCount": 67,
+    "missingInstanceCount": 59,
     "referenceOnly": [
       {
         "path": "docs/art-previews/n48-village-concept.png",
@@ -15061,7 +15783,7 @@
     "depthSort": "ascending inspected front-base with stable per-instance ties"
   },
   "limitations": [
-    "29/55 canonical assets delivered: missing props are omitted, never placeholders; this is not the finished town.",
+    "34/55 canonical assets delivered: missing props are omitted, never placeholders; this is not the finished town.",
     "No runtime playtest, walk/collision test, NPC conversion or N50 art approval claimed.",
     "Bridge is a single canonical sprite: hero stands on the market apron. Front-rail traversal requires runtime occlusion logic or inspected masks.",
     "No smoke/lantern glow invented. Door/chimney/light positions are preserved as metadata for Claude; no game systems modified.",
