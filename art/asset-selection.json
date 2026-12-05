@@ -3268,36 +3268,6 @@
       ]
     },
     {
-      "id": "N47",
-      "title": "ตัวละคร HD ต้นแบบ N47 — ภาพโชว์ถูกแทนด้วย HERO5; รอนำเข้ารุ่นใหม่",
-      "phase": 1,
-      "pr": 16,
-      "preview": "docs/art-previews/n47-hero-hd-pilot.png",
-      "notes": "docs/art-previews/n47-hero-hd-pilot.md",
-      "manifest": "docs/art-previews/n47-hero-hd-pilot.json",
-      "mode": "exact-grid",
-      "prompt": "art/prompts/54-hero-hd.md",
-      "defaultUsage": {
-        "status": "integrated-code-referenced",
-        "description": "เจ้าของผ่าน N47 แล้ว (\"ผ่าน ทำครบชุดเลย\") · แชทหลักนำภาพโชว์ Warrior ใหม่ไปทับไฟล์เดิมใน public/assets ใช้ในหน้าสร้างและหน้าเลือกตัวละครทันที · ไฟล์ยืน/วิ่ง 4 แผ่นใน art/style-test/n47 ยังไม่เลือก รอชุดเต็ม N51",
-        "evidence": "src/ui/createScreen.ts:25, src/ui/createScreen.ts:32, src/ui/lobbyScreen.ts:17",
-        "integrationRevision": "fba54a8",
-        "referenceKind": "direct",
-        "notes": "Owner approval relayed by the main session 2026-12-05 (fba54a8). Registered by the art-codex Claude session."
-      },
-      "initialDeliveryCommit": "0dee9f3",
-      "files": [
-        "hero_warrior_default_showcase.png"
-      ],
-      "usageOverrides": {
-        "hero_warrior_default_showcase.png": {
-          "status": "ready-to-integrate",
-          "description": "ไฟล์ปัจจุบันเป็น HERO5 Warrior showcase ที่เจ้าของเลือก identity ใหม่และHeadตรวจแล้ว; รอนำเข้าตามHERO5 integration handoff ไม่ใช้หลักฐานN47เก่าเป็นการยืนยันรุ่นนี้",
-          "notes": "Current source SHA645bbcdcfaa9bab385bb8443030fdf761c6913992590467eaa54346bc8f03db2. Historical N47 approval/integration fba54a8 and old source SHA c5f4083c48aa4ec260961e129129a7e003085b64df1ab2268f6044aa1a12402e remain in defaultUsage/Git history; they do not certify the replacement HERO5 pixels. Whole35 art delivery fa11746; code handoff docs/art-previews/hero5-integration.md. No new owner approval gate."
-        }
-      }
-    },
-    {
       "id": "N49",
       "title": "พื้นเมือง HD35PNG — MAP-TEXปรับพื้น/รอยต่อ12แล้ว; รอประกอบแมพใหม่",
       "phase": 2,
@@ -3413,44 +3383,6 @@
           "notes": "2026-12-06 MAP refresh revision (MAP-TEX G3, art/prompts/59-map-texture-and-landmarks.md, owner-ordered map refresh; Claude review 2026-12-06, 252d31a: pass, exact size, clean edges, blends with the new grass and cobble). The N48 owner pass (2026-12-05 19:49) covered the earlier N49 version, which stays in git history. Same native sizes and names, 32RGB/binaryalpha, source/preview docs/art-previews/map-tex-kit.json. Removes mismatched pale grass/stone grain. No new runtime or owner map-layout approval inferred."
         }
       }
-    },
-    {
-      "id": "N51",
-      "title": "ตัวละคร HD ชุดเต็ม ช่อง 128 (Warrior 8 + Mage 8 · ใช้ในเกมแล้ว)",
-      "phase": 1,
-      "pr": 16,
-      "preview": "docs/art-previews/n51-hero-hd-sheets.png",
-      "notes": "docs/art-previews/n51-hero-hd-sheets.md",
-      "manifest": "docs/art-previews/n51-hero-hd-sheets.json",
-      "mode": "native-sheet",
-      "prompt": "art/prompts/54-hero-hd.md",
-      "defaultUsage": {
-        "status": "integrated-code-referenced",
-        "description": "ใช้ในเกมแล้ว: เกมโหลดแผ่น 128 ทั้งสองคลาสแล้ววาดครึ่งขนาด (BootScene, heroTextures) · สีผม ผิว ตา ของผู้เล่นย้อมบนแผ่น 128 ได้ (CLASS_PARTS_HD) · แชตหลักเปิดเบราว์เซอร์เช็ก 2026-12-05: Warrior คมบนแท่นหน้าเลือกตัว ในหมู่บ้าน และในด่าน ขนาดถูก เท้าติดพื้น · Mage คมในหน้าสร้างพร้อมคทาและหมวก · ย้อมสีครบทุกเฟรม ดาบ โล่ หมวก คทาไม่เพี้ยน · ยังไม่ทำ: ย้อมสีชุด (CLOTHES_HD ว่าง) และของสวมใส่ยังเป็นภาพ 1x ขยาย x2",
-        "evidence": "src/scenes/BootScene.ts:23, src/render/heroTextures.ts:17, src/render/heroTextures.ts:178, src/render/heroStyle.ts:108, src/render/heroStyle.ts:168, vite.config.ts:20",
-        "integrationRevision": "2136f96",
-        "referenceKind": "direct",
-        "notes": "Integration checked in the browser by the main Claude session (3bebbc9 no-gear heroes use their own 128 px sheets; 2136f96 hair/skin/eye recolor on 128 px sheets). Converted by the art-codex Claude session (2410c7f Warrior, 1195c43 Mage) after the paper-doll merge b8edfda. Redraws of N6 and N20 files, which are retired."
-      },
-      "initialDeliveryCommit": "8f26a73",
-      "files": [
-        "hero_warrior_default_idle_2f.png",
-        "hero_warrior_default_run_4f.png",
-        "hero_warrior_default_attack_3f.png",
-        "hero_warrior_default_hurt_1f.png",
-        "hero_warrior_base_idle_2f.png",
-        "hero_warrior_base_run_4f.png",
-        "hero_warrior_base_attack_3f.png",
-        "hero_warrior_base_hurt_1f.png",
-        "hero_mage_default_idle_2f.png",
-        "hero_mage_default_run_4f.png",
-        "hero_mage_default_attack_3f.png",
-        "hero_mage_default_hurt_1f.png",
-        "hero_mage_base_idle_2f.png",
-        "hero_mage_base_run_4f.png",
-        "hero_mage_base_attack_3f.png",
-        "hero_mage_base_hurt_1f.png"
-      ]
     },
     {
       "id": "N50",
@@ -3724,6 +3656,62 @@
         "fx_env_wave_gate_open_12f.png",
         "fx_env_waystone_8f.png"
       ]
+    },
+    {
+      "id": "HERO5",
+      "title": "ตัวละครหลักทั้ง5 HERO5 native192 — เดินก้าวสั้นv2ตามที่เจ้าของผ่าน +ยืนนิ่ง ครบ35PNG",
+      "phase": 1,
+      "pr": 16,
+      "preview": "docs/art-previews/hero5-walk-v2-party.png",
+      "animation": "docs/art-previews/hero5-walk-v2-party.gif",
+      "notes": "docs/art-previews/hero5-walk-v2-handoff.md",
+      "manifest": "art/source/hero5/motion-v2/registry.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/58-five-hero-identity-animation.md",
+      "initialDeliveryCommit": "5da2426",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "เจ้าของผ่านMagev2และให้ทำครบ5 พร้อมสั่งฝั่งโค้ดนำเข้า/อัปให้เล่นจริง ภาพพร้อมครบ35 แต่ยังต้องยืนยันcode/deploymentแยก",
+        "notes": "Owner approved Mage v2 from67d129b and authorized the four-class rollout. New run4=three keys A/pass/B/pass,160ms6.25fps; idle2 holds original neutral0 exactly. Native192/body150/origin[96,169]/draw0.5.10movementPNG fresh COPY+RGBA exact,25nonmovement retain SHA/pipeline evidence. Replaces N47/N51 selection; do not apply old128 base/masks/rig, inherit old integrated flags or load rejected run8/idle4. Use hero5-runtime-v2.json for all35current paths/SHAs/rig. Code lead owns integration and deployment; no runtime claim until verified."
+      },
+      "files": [
+        "hero_warrior_default_idle_2f.png",
+        "hero_warrior_default_run_4f.png",
+        "hero_warrior_default_attack_6f.png",
+        "hero_warrior_default_cast_6f.png",
+        "hero_warrior_default_hurt_2f.png",
+        "hero_warrior_default_death_6f.png",
+        "hero_warrior_default_showcase.png",
+        "hero_archer_default_idle_2f.png",
+        "hero_archer_default_run_4f.png",
+        "hero_archer_default_attack_6f.png",
+        "hero_archer_default_cast_6f.png",
+        "hero_archer_default_hurt_2f.png",
+        "hero_archer_default_death_6f.png",
+        "hero_archer_default_showcase.png",
+        "hero_assassin_default_idle_2f.png",
+        "hero_assassin_default_run_4f.png",
+        "hero_assassin_default_attack_6f.png",
+        "hero_assassin_default_cast_6f.png",
+        "hero_assassin_default_hurt_2f.png",
+        "hero_assassin_default_death_6f.png",
+        "hero_assassin_default_showcase.png",
+        "hero_cleric_default_idle_2f.png",
+        "hero_cleric_default_run_4f.png",
+        "hero_cleric_default_attack_6f.png",
+        "hero_cleric_default_cast_6f.png",
+        "hero_cleric_default_hurt_2f.png",
+        "hero_cleric_default_death_6f.png",
+        "hero_cleric_default_showcase.png",
+        "hero_mage_default_idle_2f.png",
+        "hero_mage_default_run_4f.png",
+        "hero_mage_default_attack_6f.png",
+        "hero_mage_default_cast_6f.png",
+        "hero_mage_default_hurt_2f.png",
+        "hero_mage_default_death_6f.png",
+        "hero_mage_default_showcase.png"
+      ],
+      "runtimeManifest": "docs/art-previews/hero5-runtime-v2.json"
     }
   ]
 }

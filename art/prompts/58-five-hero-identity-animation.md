@@ -23,6 +23,8 @@ The owner explicitly requests the exact five characters in the newly attached pa
 
 ## Deliverable contract
 
+**Owner approval / rollout:** The owner has now approved Mage v2 walking and explicitly instructed the other four classes to use it, then hand the completed set to the code side for integration/upload and actual playability. The one-character gate is satisfied. Current contract is `docs/art-previews/hero5-walk-v2-handoff.md` and `hero5-runtime-v2.json`: idle2 held neutral, run4 A-pass-B-pass at160ms, unchanged attack6/cast6/hurt2/death6. Source foot row168 and world ground origin edge169 are explicitly distinguished. Do not ask for the already-approved walking style again or return to old8run/v1. Record artwork publication and verified game integration separately.
+
 ### Owner playtest correction — 2026-12-06, supersedes earlier run/idle motion guidance
 
 The owner played the game and rejected the walk/run motion for **all five characters**: steps are much too long and unnatural. Use small, low, compact alternating footsteps below the hips. Idle sway is too strong; only a tiny movement or a completely still idle is permitted. Earlier deputy/head visual checks do not constitute owner acceptance of this motion.
