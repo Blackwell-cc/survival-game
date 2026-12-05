@@ -138,3 +138,4 @@
 
 
 - 2026-12-05 15:37 · N37 · เริ่ม · ผู้รับX2root · คิวด่วนUIล่าสุด7e85019: รับชุดHUD26ชิ้น+mockupเมือง/ตั้งค่าตามprompt47/docs07-ui ใช้code-nativeต่อจากX9ด้วยart/source/47-ui-hud-kit.mjs · N27/N28และN26alignmentผู้ช่วยทำต่อคนละรหัสไฟล์ ส่งทุก5–8ภาพ ไม่แก้registry/src/tools/public/tasksหรือD-GAMEONLINE
+- 2026-12-05 · N38 · เริ่ม N38 · ผู้รับ X3 (worktree x5a-code-review) · fetch/merge auto194782a แล้ว N37มีผู้รับจึงรับแถวด่วน2ที่ยังว่าง · ไอคอนเมนู/ตั้งค่า/HUD26ชิ้นตามprompt48/docs07-ui/N19 ใช้ref_uiในD-GAMEONLINEอ่านอย่างเดียว ไม่คัดลอกภาพrefหรือแก้โฟลเดอร์นั้น · ส่งแบ่ง6–7ชิ้นพร้อมpreview/status ไม่แตะregistry/src/tools/public/tasksหรืองานN37/N27/N28ของผู้อื่น
