@@ -57,7 +57,7 @@
 | N45 สไลม์หนืด สไลม์ระเบิด และเอฟเฟกต์เมือก (ครบ 12: หนืด 4 ท่า ระเบิด 4 ท่า ก้อนเมือกพิษ แอ่งพิษ แอ่งหนืด ระเบิดเมือก) | 12 | 1 | 12 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n45-slime-sticky-boom-fx.png) · [GIF](art-previews/n45-slime-sticky-boom-fx.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N46 ราชาสไลม์: แอนิเมชัน 5 แผ่น + เอฟเฟกต์ 3 (กระแทกพื้น ก้อนเมือกเขียว แอ่งเขียว) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n46-king-slime.png) · [GIF](art-previews/n46-king-slime.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N47 ตัวละคร HD ต้นแบบ (ผ่านแล้ว · ภาพโชว์ Warrior ใหม่ใช้ในเกม · ชุดยืน/วิ่งรอ N51) | 1 | 1 | 1 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n47-hero-hd-pilot.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N49 พื้นเมือง HD คมขึ้น 2 เท่า (35 PNG / 37 รายการ · ภาพและตัวแปลงผ่านครบ · รอประกอบหมู่บ้านใหม่) | 35 | 2 | 35 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n49-town-ground.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N49 พื้นเมือง HD คมขึ้น 2 เท่า (35 PNG / 37 รายการ ครบ · แปลงเข้า public/assets ครบ · รอประกอบหมู่บ้านใหม่) | 35 | 2 | 35 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n49-town-ground.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N52 เอฟเฟกต์สกิลจอมเวทนำร่อง (28/28 ไฟล์ · รอเจ้าของดู) | 28 | 1 | 28 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
