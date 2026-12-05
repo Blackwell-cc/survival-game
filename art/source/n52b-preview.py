@@ -136,9 +136,10 @@ if FROST_COMPLETE:
     for k,idx in enumerate([43,49,56,64]):
         g.seek(idx);hits.paste(g.convert('RGB'),((k%2)*960,(k//2)*540))
     hits.save('docs/art-previews/n52-mage-vfx-frost-hits-decoded.png')
-height=sum(a['cell']+32 for a in m['assets'])+580;width=max(1536,max(a['cell']*a['frameCount'] for a in m['assets']))
+aa=[a for a in m['assets'] if a['element']=='ice' or a['file'].startswith('fx_cast_')]
+height=sum(a['cell']+32 for a in aa)+580;width=max(1536,max(a['cell']*a['frameCount'] for a in aa))
 atlas=Image.new('RGB',(width,height),'#1a1526');ad=ImageDraw.Draw(atlas);y=0
-for a in m['assets']:
+for a in aa:
     ad.text((8,y+4),f"{a['file']} | {a['cell']}px x{a['frameCount']} | RGB {a['colors']} | {a['kind']}",font=ImageFont.load_default(size=15),fill='#e6fbff')
     sheet=loaded[a['file']];atlas.paste(sheet,(0,y+28),sheet);y+=a['cell']+32
 atlas.paste(render(24),(0,y+24));atlas.save('docs/art-previews/n52-mage-vfx-frost.png')
