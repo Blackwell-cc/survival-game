@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 616,
+  "totalSelectedFiles": 617,
   "tasks": [
     {
       "id": "X3",
@@ -687,6 +687,19 @@
       "notes": "docs/art-previews/n52-mage-vfx.md",
       "usageCounts": {
         "ready-to-integrate": 28
+      }
+    },
+    {
+      "id": "N50",
+      "title": "ตึกและของตกแต่งหมู่บ้าน HD (บ้านแดงต้นแบบ1/55 · รอชุดกรอบเมือง)",
+      "phase": 2,
+      "count": 1,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "3301e2c",
+      "preview": "docs/art-previews/n50-village-kit.png",
+      "notes": "docs/art-previews/n50-village-kit.md",
+      "usageCounts": {
+        "ready-to-integrate": 1
       }
     }
   ],
@@ -20364,6 +20377,28 @@
         "status": "ready-to-integrate",
         "description": "สร้างและตรวจไฟล์นำร่องเพื่อส่งต่อให้เจ้าของดูแล้ว ยังรออนุมัติภาพ N52 และยังไม่มีหลักฐานว่าโค้ดเกมใช้ชุดนี้",
         "notes": "Owner review pending. Canonical art and scratch conversion were checked separately; no runtime assets or game code changed by the deputy. N53 remains gated by the queue."
+      }
+    },
+    {
+      "task": "N50",
+      "file": "art/incoming/prop_town_house_red.png",
+      "sha256": "73aca3a3899fd96c999c45c636b8c2af3686eacabdd9de5794db1f490cd0c6e5",
+      "sourceSize": [
+        900,
+        960
+      ],
+      "nativeGrid": [
+        300,
+        320
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 3,
+      "runtimeTarget": "public/assets/prop_town_house_red.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Head reviewed red-house anchor at native1x and smooth fullHD gameview; exact300x320grid x3 canonical passes. New original pixel building matches approvedN48 identity. Canonical selected; not runtime-imported or town-integrated.",
+        "notes": "N48 owner approval is recorded in prompt55; this head art review is not an additional owner approval. Existing producer n34 continues batches under prompt55 without waiting for a new owner response."
       }
     }
   ]
