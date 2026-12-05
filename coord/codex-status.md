@@ -204,3 +204,5 @@
 
 - 2026-12-05 · N35 · เริ่ม · ผู้รับ W1 (หัวหน้างานภาพแชตเดียว) · worktree D:/UPCLASS-W1 จาก origin/codex/night-art · prompt33+45 ไอคอนนักบวชป่าเห็ด11ชิ้น ส่ง6+5 ให้หัวหน้าตรวจแล้วpush ไม่แก้registry/runtime/statusของงานอื่น
 - 2026-12-05 · N36 · เริ่ม · ผู้รับ W2 (หัวหน้างานภาพแชตเดียว) · worktree D:/UPCLASS-W2 จาก origin/codex/night-art · prompt33+46 วัตถุดิบ/เหรียญ/ของดรอป16ชิ้น ส่ง8+8 ให้หัวหน้าตรวจแล้วpush ไม่แก้registry/runtime/statusของงานอื่น
+
+- 2026-12-05 · N43 · เริ่มเตรียม · ผู้รับ W3 (หัวหน้างานภาพแชตเดียว) · worktree D:/UPCLASS-W3 · อ่านprompt52ภาคBและตรวจพาเลต/สเกลเท่านั้นก่อน; ยังไม่ผลิตcanonicalจนกว่าN42ครบและpushตามSteps3 แล้วหัวหน้าจะปล่อยผลิต ส่ง6–8ต่อชุด ไม่แก้registry/runtime · หัวหน้ารวมงานในworktree D:/UPCLASS-LEAD เพื่อเก็บไฟล์ค้างN32ในD:/UPCLASS-CODEXของผู้รับเดิมไว้
