@@ -19,5 +19,75 @@
     ],
     "externalFlameStillIncludedForIdentityReview": true,
     "bodyOnlyMotionSourceReady": false
+  },
+  {
+    "task": "N54-M1",
+    "monster": "axe",
+    "kind": "body-neutral",
+    "prompt": "Use case: precise-object-edit. Edit ONLY our own approved axe-monster neutral source. Remove the hovering purple flame plume above the helmet completely, leaving fully transparent alpha in its place. NO other changes: keep the entire same hunched crouched monster, exact mask/magenta eyes, plates, sun disk, two arms/two legs, same HUGE CLAW on IMAGE LEFT arm, same AXE gripped in IMAGE RIGHT hand with axehead above IMAGE RIGHT shoulder, identical grip/fingers/weapon and shoulder/feet. DO NOT mirror or swap hands, change pose/proportions, recolor, resize canvas, move the creature, crop any axe/claw/toe or add anything. Keep all original solid weapon, helmet and armour. Inherent magenta eyes stay. No external flame, sparks, smoke, aura or broad glow remaining. True transparency. Rich crisp pixel material unchanged, not a new monster. This will be the body-only identity reference for authored motion, not a poster.",
+    "promptFile": "art/source/n54/selected-monsters/axe/body-neutral.prompt.txt",
+    "source": "art/source/n54/selected-monsters/axe/body-neutral.raw.png",
+    "sourceSha256": "3d867f36a2df8c2e8b460c3f282b88cdc72a06e1123d121c22ea072aeb2d6457",
+    "generatorOutputPath": "C:/Users/Phanu/.codex/generated_images/01a245df-d0d5-7102-8c7c-39626e92c70a/exec-314241a2-f972-4791-8b99-60a13995094b.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "referenceRoles": [
+      {
+        "path": "art/source/n54/selected-monsters/axe/neutral.raw.png",
+        "role": "own approved neutral identity edit target, remove external flame only",
+        "sha256": "903cb7ba7d891cc072695e95810b84f7903f1fcfa10f44e3aaa2aced2962edff"
+      }
+    ],
+    "externalFlameRemoved": true
+  },
+  {
+    "task": "N54-M1",
+    "monster": "axe",
+    "kind": "move",
+    "prompt": "Use case: identity-preserve. Our OWN body-only approved axe berserker is the identity edit target. Create a FOUR-FRAME WALK CYCLE source sheet in2x2 order (0top-left,1top-right,2bottom-left,3bottom-right), real transparent background, NO text/borders. Each627square quadrant on1254canvas contains one COMPLETE smaller monster with large blank margins. All four are the SAME identity, proportions, camera distance/body scale, armor/palette,3/4front facingRIGHT. Body helmet-to-feet roughly320rawpixels in every view; full axe can extend higher but not change actor scale to fit it.\nLOCK HANDEDNESS: huge brass four-claw gauntlet always IMAGE LEFT, same arm as reference; axe-gripping humanoid gauntlet always IMAGE RIGHT, SAME hand permanently around same red-wrapped handle. Same enormous double-crescent axehead above IMAGE RIGHT shoulder, no weapon handed to opposite limb, no mirror frames. Same inhuman black grillemask/magenta eye slits, purple-black spiked plates/brass trim, short bent legs and torn magenta tabard, own eight-ray sun chest, exactly2arms2legs. No external fire/plume/glow/smoke; inherent eyes stay.\nAnimate a HEAVY CROUCHED STOMP WALK, not a static torso with feet wiggling. Four distinct authored body/hip/shoulder weight poses with SHORT strides under its mass:\n0: IMAGE LEFT near foot steps a short distance forward/right and makes heavy heel/claw contact, knee compresses, hips/armoured shoulder lean subtly over that planted leg, giant free claw swings slightly BACK. Axe hand stays on shoulder grip.\n1: weight settles on that planted near leg, far IMAGE RIGHT foot lifts underneath hip to pass forward, pelvis rises slightly from compression, free claw sweeps forward/down as counterweight, head stays threatening.\n2: far IMAGE RIGHT foot takes short forward contact while near foot trails, hips and shoulder counterrotate to the opposite support, low body sinks into the stomp; giant free claw extends a little FORWARD and outward. Entire body shape/cloth/armor reacts naturally, not a duplicated pose.\n3: near IMAGE LEFT foot lifts close beneath body for passing back toward0, far leg bears mass, hip/shoulder countertwist and claw returns rearward. Four poses loop0\u21921\u21922\u21923\u21920 with low controlled body bounce, no running leap, no wide straddle stride.\nFeet and knees must be visibly different in each, arms/hip mass counterbalance. Keep same solid axe and hand size, no multiple motion-ghost blades or trailing FX. Every complete view centered in its own quadrant, toes at same local ground abouty550, axe and claw never touch edges; full silhouettes under520\u00d7520pixels with\u226540pixels clear margin. No shadow floor, text, symbols beyond own sun, human faces, wings, blood/gore, copy of other monsters. Fine crisp rich pixel-art clusters exactly compatible with our original monster, not smooth render.",
+    "promptFile": "art/source/n54/selected-monsters/axe/move.prompt.txt",
+    "source": "art/source/n54/selected-monsters/axe/move.raw.png",
+    "sourceSha256": "f5421e899211530de6f209ec924a395ab7a58409ae675742c9f324895bfa9b77",
+    "generatorOutputPath": "C:/Users/Phanu/.codex/generated_images/01a245df-d0d5-7102-8c7c-39626e92c70a/exec-7d987f28-749b-43c5-8886-c535aa786743.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "referenceRoles": [
+      {
+        "path": "art/source/n54/selected-monsters/axe/body-neutral.raw.png",
+        "role": "own body-only approved identity edit target, handedness locked",
+        "sha256": "3d867f36a2df8c2e8b460c3f282b88cdc72a06e1123d121c22ea072aeb2d6457"
+      }
+    ],
+    "authoredFrames": 4,
+    "layout": [
+      2,
+      2
+    ],
+    "runtimeTimingPending": true
+  },
+  {
+    "task": "N54-M1",
+    "monster": "axe",
+    "kind": "attack",
+    "prompt": "Use case: identity-preserve. Input is our OWN approved body-only axe berserker, exact identity reference. Generate ONE FOUR-FRAME AXE ATTACK animation SOURCE in a2x2 layout, chronological0top-left/1top-right/2bottom-left/3bottom-right. True transparent background and clean gutters, no text or frame. Four matching complete views at SAME camera distance and body/armour scale, body crown-to-feet roughly310px each; do NOT shrink the actor when the axe lifts/extends. Use larger empty source space instead. Each whole weapon/monster fits entirely inside its quadrant with\u226535pxblank margin.\nLOCKED: crouched massive purple-black plated monster with jagged mask crown, black grilleface/magenta eyes, brass plate edges, sun disk, torn magenta cloth. Exactly2arms2legs. HUGE FOUR-CLAW gauntlet always IMAGE LEFT arm; AXE gripped permanently by IMAGE RIGHT hand, same red handle/crescent axe, no swapping hands or mirror flips even during twist. Character stays3/4FRONT RIGHT. NO external flame/plume/trail, no sparks, ghosts, FX, floor or shadow. Solid weapon and body only.\nAttack sequence with visibly different shoulders/hips/armored body/feet, not a staticbody and rotating weapon:\n0 ANTICIPATE: sink into a low squat, weight back on near IMAGE LEFT foot, IMAGE RIGHT axe-hand lifts handle so broad axehead draws up/back over right shoulder, free giant claw reaches slightly forward low for balance.\n1 WINDUP/COIL: whole torso twists back and rises modestly, IMAGE RIGHT elbow bends and raises axe HIGH ABOVE/BEHIND right side of head, hips counterturn and short rear foot plants, free left claw opens forward. Full blade/tip inside quadrant. Same hand stays firmly attached to grip.\n2 RELEASE/STRIKE: explosive short forward weight transfer and knee bend, torso leans forward-right, SAME IMAGE RIGHT arm drives axe diagonally DOWN/FORWARD RIGHT. Blade ends well to the right and slightly low of mask, claw braces on IMAGE LEFT side. This is the active hit pose with strong body twist and clearly extended axe, full axe blade and pommel visible.\n3 RECOVER: settle low onto forward foot, torso returns toward crouched guard, SAME right hand holds axe low-forward-right then drawing back toward shoulder, free left claw returns under mass. Recovery visibly different from0but loops back naturally.\nNo target/victim, no blood/gore, no skull/cult marks, no human face or hero redesign. Premium crisp small pixel clusters and original rich material shading preserved. Exact stable anatomy/handedness, every weapon/foot/claw complete. Draw the four new poses, do NOT duplicate neutral with tiny leg edits.",
+    "promptFile": "art/source/n54/selected-monsters/axe/attack.prompt.txt",
+    "source": "art/source/n54/selected-monsters/axe/attack.raw.png",
+    "sourceSha256": "12c21052772291a090bbc6e43e959aacfd9a537970f4cb062dfa52e2207d6b56",
+    "generatorOutputPath": "C:/Users/Phanu/.codex/generated_images/01a245df-d0d5-7102-8c7c-39626e92c70a/exec-2371af30-3d5a-4a8a-bc6f-1768043a2360.png",
+    "tool": "built-in image_gen",
+    "transparent_background": true,
+    "referenceRoles": [
+      {
+        "path": "art/source/n54/selected-monsters/axe/body-neutral.raw.png",
+        "role": "own body-only approved identity edit target, handedness locked",
+        "sha256": "3d867f36a2df8c2e8b460c3f282b88cdc72a06e1123d121c22ea072aeb2d6457"
+      }
+    ],
+    "authoredFrames": 4,
+    "layout": [
+      2,
+      2
+    ],
+    "runtimeTimingPending": true
   }
 ]
