@@ -3017,6 +3017,32 @@
         "icon_menu_guild.png",
         "icon_menu_settings.png"
       ]
+    },
+    {
+      "id": "N39",
+      "title": "หน้าเลือกตัวละครและหีบรางวัล (ชุดแรก 7: แท่นหิน การ์ด 3 แบบ ปุ่มบวก หีบธรรมดาปิด/เปิด)",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n39-ui-select-chests.png",
+      "notes": "docs/art-previews/n39-ui-select-chests.md",
+      "manifest": "docs/art-previews/n39-ui-select-chests.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/49-ui-select-chests.md",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt (ui_plus เพิ่มใน THIN_GRIDS) · รอแชต ui-overhaul ใส่ในหน้าเลือกตัวละครและหน้ารางวัล · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art eadb641 (first 7). Chests for the other four rarities and the select-screen mockup are still with Codex; the mockup needs the owner's approval."
+      },
+      "initialDeliveryCommit": "eadb641",
+      "files": [
+        "ui_select_pedestal.png",
+        "ui_select_card.png",
+        "ui_select_card_on.png",
+        "ui_select_card_empty.png",
+        "ui_plus.png",
+        "ui_chest_common_closed.png",
+        "ui_chest_common_open.png"
+      ]
     }
   ]
 }

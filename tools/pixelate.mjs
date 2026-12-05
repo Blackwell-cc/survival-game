@@ -72,6 +72,7 @@ const THIN_GRIDS = {
   'ui_slider_knob.png': 12, // 12×14
   'ui_check_off.png': 12, // 12×12
   'ui_check_on.png': 12,
+  'ui_plus.png': 12, // N39 (art/prompts/49-ui-select-chests.md) 12×12
 };
 /** Sprite sheets: frame count in the name, frames are squares of one of SHEET_CELLS px in one row. */
 const SHEET = /_(\d+)f\.png$/i;

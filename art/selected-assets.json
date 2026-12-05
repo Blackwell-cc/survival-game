@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 346,
+  "totalSelectedFiles": 353,
   "tasks": [
     {
       "id": "X3",
@@ -475,6 +475,19 @@
       "notes": "docs/art-previews/n38-ui-menu-icons.md",
       "usageCounts": {
         "ready-to-integrate": 8
+      }
+    },
+    {
+      "id": "N39",
+      "title": "หน้าเลือกตัวละครและหีบรางวัล (ชุดแรก 7: แท่นหิน การ์ด 3 แบบ ปุ่มบวก หีบธรรมดาปิด/เปิด)",
+      "phase": 2,
+      "count": 7,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "eadb641",
+      "preview": "docs/art-previews/n39-ui-select-chests.png",
+      "notes": "docs/art-previews/n39-ui-select-chests.md",
+      "usageCounts": {
+        "ready-to-integrate": 7
       }
     }
   ],
@@ -11842,6 +11855,227 @@
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (first 8 dock icons)."
+      }
+    },
+    {
+      "task": "N39",
+      "file": "art/incoming/ui_select_pedestal.png",
+      "sha256": "7a668b435019b9e1bd61ea45244b707d3e3e0bd4ebf200be766113c17c47077e",
+      "sourceSize": [
+        768,
+        256
+      ],
+      "nativeGrid": [
+        96,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 8,
+      "runtimeTarget": "public/assets/ui_select_pedestal.png",
+      "runtimeSnapshot": {
+        "size": [
+          96,
+          32
+        ],
+        "sha256": "8f9d7adc7c3f3eea284e082360567e754223f3efa80bdbe7d705f8d479bb0e3c"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt (ui_plus เพิ่มใน THIN_GRIDS) · รอแชต ui-overhaul ใส่ในหน้าเลือกตัวละครและหน้ารางวัล · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art eadb641 (first 7). Chests for the other four rarities and the select-screen mockup are still with Codex; the mockup needs the owner's approval."
+      }
+    },
+    {
+      "task": "N39",
+      "file": "art/incoming/ui_select_card.png",
+      "sha256": "7cfbef531d69c55018ed94b83204ab6a8da04ed92466d8ebf5d03ee8b4ed31e9",
+      "sourceSize": [
+        768,
+        384
+      ],
+      "nativeGrid": [
+        48,
+        24
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": {
+        "left": 8,
+        "right": 8,
+        "top": 8,
+        "bottom": 8
+      },
+      "runtimeTarget": "public/assets/ui_select_card.png",
+      "runtimeSnapshot": {
+        "size": [
+          48,
+          24
+        ],
+        "sha256": "f19b0e4f46928b2d2d2b2f837e510e68ec693103c18e4a4b2142b31f53dbb53d"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt (ui_plus เพิ่มใน THIN_GRIDS) · รอแชต ui-overhaul ใส่ในหน้าเลือกตัวละครและหน้ารางวัล · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art eadb641 (first 7). Chests for the other four rarities and the select-screen mockup are still with Codex; the mockup needs the owner's approval."
+      }
+    },
+    {
+      "task": "N39",
+      "file": "art/incoming/ui_select_card_on.png",
+      "sha256": "4aa961b252817d750ca79b282d0fc60d2a0831979d4e1fd69646c6d6f6742a68",
+      "sourceSize": [
+        768,
+        384
+      ],
+      "nativeGrid": [
+        48,
+        24
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": {
+        "left": 8,
+        "right": 8,
+        "top": 8,
+        "bottom": 8
+      },
+      "runtimeTarget": "public/assets/ui_select_card_on.png",
+      "runtimeSnapshot": {
+        "size": [
+          48,
+          24
+        ],
+        "sha256": "8deed4a88d21281fe3a2ca9a1c28e32fb9fd2a894bf5c599e428acf78a756520"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt (ui_plus เพิ่มใน THIN_GRIDS) · รอแชต ui-overhaul ใส่ในหน้าเลือกตัวละครและหน้ารางวัล · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art eadb641 (first 7). Chests for the other four rarities and the select-screen mockup are still with Codex; the mockup needs the owner's approval."
+      }
+    },
+    {
+      "task": "N39",
+      "file": "art/incoming/ui_select_card_empty.png",
+      "sha256": "01c66737c7dcb6a19a3e3f59c802cff762ad74fd05c60c9a628973e2090f03f2",
+      "sourceSize": [
+        768,
+        384
+      ],
+      "nativeGrid": [
+        48,
+        24
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": {
+        "left": 8,
+        "right": 8,
+        "top": 8,
+        "bottom": 8
+      },
+      "runtimeTarget": "public/assets/ui_select_card_empty.png",
+      "runtimeSnapshot": {
+        "size": [
+          48,
+          24
+        ],
+        "sha256": "d839c936bc24eccaa7c51ffd0e48a630d42aac17768226ba60d25ccf9a279a1e"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt (ui_plus เพิ่มใน THIN_GRIDS) · รอแชต ui-overhaul ใส่ในหน้าเลือกตัวละครและหน้ารางวัล · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art eadb641 (first 7). Chests for the other four rarities and the select-screen mockup are still with Codex; the mockup needs the owner's approval."
+      }
+    },
+    {
+      "task": "N39",
+      "file": "art/incoming/ui_plus.png",
+      "sha256": "6739a141abc1f35e1cb7f9f96bea8a75a2bfc8d97c01e447582898a4a2b6cfaa",
+      "sourceSize": [
+        384,
+        384
+      ],
+      "nativeGrid": [
+        12,
+        12
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/ui_plus.png",
+      "runtimeSnapshot": {
+        "size": [
+          12,
+          12
+        ],
+        "sha256": "7ecf689b6d07d82c469e3166a298be489cca693484d69ccc6af3297b8b9d9599"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt (ui_plus เพิ่มใน THIN_GRIDS) · รอแชต ui-overhaul ใส่ในหน้าเลือกตัวละครและหน้ารางวัล · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art eadb641 (first 7). Chests for the other four rarities and the select-screen mockup are still with Codex; the mockup needs the owner's approval."
+      }
+    },
+    {
+      "task": "N39",
+      "file": "art/incoming/ui_chest_common_closed.png",
+      "sha256": "7fa378b2c7aa99e4dfbc0e253f49de32b8f040dce1fd71d25428c72c39fd00e0",
+      "sourceSize": [
+        640,
+        640
+      ],
+      "nativeGrid": [
+        40,
+        40
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "runtimeTarget": "public/assets/ui_chest_common_closed.png",
+      "runtimeSnapshot": {
+        "size": [
+          40,
+          40
+        ],
+        "sha256": "3fef3753af79d2ee65a056f812a23bde607f1324093a28f81ae2dc0eaa6b43f1"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt (ui_plus เพิ่มใน THIN_GRIDS) · รอแชต ui-overhaul ใส่ในหน้าเลือกตัวละครและหน้ารางวัล · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art eadb641 (first 7). Chests for the other four rarities and the select-screen mockup are still with Codex; the mockup needs the owner's approval."
+      }
+    },
+    {
+      "task": "N39",
+      "file": "art/incoming/ui_chest_common_open.png",
+      "sha256": "53ecc1bd329d70e42d63c4d9c678c601f29c9f58021a1d1ab94e253b483726a5",
+      "sourceSize": [
+        640,
+        640
+      ],
+      "nativeGrid": [
+        40,
+        40
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "runtimeTarget": "public/assets/ui_chest_common_open.png",
+      "runtimeSnapshot": {
+        "size": [
+          40,
+          40
+        ],
+        "sha256": "9dc1d361f9f4d1bd52c9926a8ca9dd17763756d4cd50139b735a345cfe7f9581"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว ขนาดกริดตรง prompt (ui_plus เพิ่มใน THIN_GRIDS) · รอแชต ui-overhaul ใส่ในหน้าเลือกตัวละครและหน้ารางวัล · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art eadb641 (first 7). Chests for the other four rarities and the select-screen mockup are still with Codex; the mockup needs the owner's approval."
       }
     }
   ]
