@@ -11,7 +11,7 @@
  * LEVEL=+2 or LEVEL=-1 plays every stage that many levels above or below its recommended level.
  */
 import { ZONES } from '../src/data/zones';
-import { applyEnvSteps, isClassId, kitFor, play, type Result } from './bot-lib';
+import { applyEnvSteps, isClassId, kitFor, play, targetFor, type Result } from './bot-lib';
 
 const [, , runsArg = '6', filterArg = 'all', classArg = 'warrior'] = process.argv;
 const runs = Math.max(1, Number(runsArg) || 6);
@@ -19,11 +19,9 @@ const classId = isClassId(classArg) ? classArg : 'warrior';
 const wanted = filterArg.split(',').filter(Boolean);
 const levelShift = Number(process.env.LEVEL ?? 0) || 0;
 
-const THEME_TARGET: Record<string, number> = { survive: 0.85, wolves: 0.85, escort: 0.7, defend: 0.7, raid: 0.7, boss: 0.6, bigBoss: 0.6 };
-
 const rows: string[] = [];
-rows.push('| stage | name | theme | lv | win | avg time | min HP | boss left on loss | target |');
-rows.push('|---|---|---|---|---|---|---|---|---|');
+rows.push('| stage | name | theme | lv | win | avg time | end lv | boss fight | min HP | boss left on loss | target |');
+rows.push('|---|---|---|---|---|---|---|---|---|---|---|');
 const json: Record<string, number> = {};
 for (const zone of ZONES) {
   for (const stage of zone.stages) {
@@ -37,10 +35,12 @@ for (const zone of ZONES) {
     const avg = (f: (r: Result) => number) => results.reduce((a, r) => a + f(r), 0) / results.length;
     const losses = results.filter((r) => !r.won);
     const bossLeft = losses.filter((r) => r.bossReachedAt >= 0);
-    const target = THEME_TARGET[stage.theme] ?? 0.7;
+    const target = targetFor(stage);
+    const fights = results.filter((r) => r.won && r.bossReachedAt >= 0);
+    const fight = fights.length ? Math.round(fights.reduce((a, r) => a + (r.time - r.bossReachedAt), 0) / fights.length) + 's' : '-';
     json[stage.id] = wins / runs;
     rows.push(
-      `| ${stage.id} | ${stage.nameKey.replace('zstage.', '')} | ${stage.theme} | ${level} | ${wins}/${runs} (${Math.round((100 * wins) / runs)}%) | ${Math.round(avg((r) => r.time))}s | ${avg((r) => r.minHpRatio).toFixed(2)} | ${bossLeft.length ? Math.round((100 * bossLeft.reduce((a, r) => a + r.bossHpRatio, 0)) / bossLeft.length) + '%' : '-'} | ${Math.round(target * 100)}%+ |`,
+      `| ${stage.id} | ${stage.nameKey.replace('zstage.', '')} | ${stage.theme} | ${level} | ${wins}/${runs} (${Math.round((100 * wins) / runs)}%) | ${Math.round(avg((r) => r.time))}s | ${avg((r) => r.level).toFixed(1)} | ${fight} | ${avg((r) => r.minHpRatio).toFixed(2)} | ${bossLeft.length ? Math.round((100 * bossLeft.reduce((a, r) => a + r.bossHpRatio, 0)) / bossLeft.length) + '%' : '-'} | ${Math.round(target * 100)}% |`,
     );
     console.log(rows[rows.length - 1]);
   }

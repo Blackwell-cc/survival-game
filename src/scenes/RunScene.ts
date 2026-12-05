@@ -13,6 +13,7 @@ import { alphaPose as alphaPoseOf } from '../sim/alpha';
 import { RunTips } from '../render/tips';
 import { FOREST_TEX, makeForestArt } from '../render/forestArt';
 import { drawArcherGroundFx, drawArrowsTopFx } from '../render/archerFx';
+import { RedZoneFx } from '../render/redZoneFx';
 import { ForestAmbience, drawForestGroundFx, drawForestTopFx } from '../render/forestFx';
 import { RunHud, type CharGain, type ResultExtra } from '../render/hud';
 import { kitScale } from '../render/uikit';
@@ -23,7 +24,7 @@ import * as sfx from '../render/sfx';
 import { TEX, makeRunTextures } from '../render/textures';
 import { COLOR, textStyle } from '../render/ui';
 import { LIFT, Vfx } from '../render/vfx';
-import { makeWolfAlphaArt, makeZoneArt } from '../render/zoneArt';
+import { makeMiniBossArt, makeWolfAlphaArt, makeZoneArt } from '../render/zoneArt';
 import { recordRun } from '../save';
 import { loadSettings, saveSettings } from '../settings';
 import { charLevelFromExp, runCharExp } from '../sim/charLevel';
@@ -130,6 +131,7 @@ export class RunScene extends Phaser.Scene {
   private sails: Phaser.GameObjects.Image[] = [];
   /** Dim edges and drifting spores of the darker maps; null on the bright ones. */
   private ambience: ForestAmbience | null = null;
+  private redZoneFx: RedZoneFx | null = null;
   /** Item words that pop up together stack instead of covering each other. */
   private labelStack = 0;
   private lastLabelAt = -1;
@@ -170,6 +172,8 @@ export class RunScene extends Phaser.Scene {
     this.decorSprites = [];
     this.sails = [];
     this.ambience = null;
+    this.redZoneFx?.destroy();
+    this.redZoneFx = null;
     this.objectiveFx = null;
     this.zoneStage = null;
     this.labelStack = 0;
@@ -199,6 +203,7 @@ export class RunScene extends Phaser.Scene {
     const stage = this.zoneStage ? this.zoneStage.def : stageById(data.mapId ?? params.get('map'));
     makeForestArt(this, stage);
     makeWolfAlphaArt(this);
+    makeMiniBossArt(this);
     const seed = urlNumber('seed', 1, 2 ** 31) ?? Math.floor(Math.random() * 2 ** 31);
     this.forcedZoom = urlNumber('zoom', 0.25, 6) ?? 0;
     const settings = loadSettings();
@@ -266,6 +271,7 @@ export class RunScene extends Phaser.Scene {
     this.tips = new RunTips(this, (object) => this.inHud(object), () => kitScale(Math.min(this.scale.width, this.scale.height)), settings.tips);
     const mapLook = stage.map.look;
     if (mapLook.dim > 0 || mapLook.motes > 0) this.ambience = new ForestAmbience(this, mapLook, (object) => this.cameras.main.ignore(object));
+    this.redZoneFx = stage.swarms.some((s) => s.red) ? new RedZoneFx(this, (object) => this.inHud(object)) : null;
     this.admin = adminAllowed() ? this.makeAdmin() : null;
     this.setupInput();
     this.applySize();
@@ -277,6 +283,8 @@ export class RunScene extends Phaser.Scene {
       this.admin?.destroy();
       this.admin = null;
       this.ambience = null;
+      this.redZoneFx?.destroy();
+      this.redZoneFx = null;
     });
 
     this.hud.showBanner(this.startBanner(stage));
@@ -308,6 +316,7 @@ export class RunScene extends Phaser.Scene {
     this.syncPhase();
     this.draw(alpha, running ? seconds * this.speed : 0);
     this.hud.update(world);
+    this.redZoneFx?.update(seconds, this.clock);
     // Tips keep their own time while the cards are up (the world is stopped then), but not while paused.
     this.updateTips(this.paused || this.admin?.isOpen ? 0 : seconds);
   }
@@ -357,6 +366,7 @@ export class RunScene extends Phaser.Scene {
     this.objectiveFx?.layout(this.hud.objectiveSpace());
     this.tips?.relayout();
     this.ambience?.layout(width, height);
+    this.redZoneFx?.layout(width, height);
   }
 
   private setupInput(): void {
@@ -509,8 +519,8 @@ export class RunScene extends Phaser.Scene {
   /** The big banner when a run starts: a stage's name and what to do. */
   private startBanner(stage: World['stage']): string {
     const name = t(stageTitleKey(stage));
-    // A stage without a boss: its number, name and what to do (the theme's name, e.g. "Escort the wagon").
-    if (this.zoneStage && stage.noBoss) return `${this.zoneStage.index}. ${name} · ${t(`theme.${this.zoneStage.theme}`)}`;
+    // A zone stage: its number, name and what to do (the theme's name, e.g. "Escort the wagon").
+    if (this.zoneStage) return `${this.zoneStage.index}. ${name} · ${t(`theme.${this.zoneStage.theme}`)}`;
     return t('banner.startMap', { stage: name, boss: t(monsterNameKey(stage.boss)) });
   }
 
@@ -729,6 +739,21 @@ export class RunScene extends Phaser.Scene {
           this.hud.showBanner(t('banner.swarm'), COLOR.danger);
           sfx.play('alarm');
           break;
+        case 'redZone':
+          if (event.phase === 'warn') {
+            this.redZoneFx?.warn(event.secs);
+            this.hud.showBanner(t('banner.redZoneWarn', { s: event.secs }), COLOR.danger);
+            sfx.play('alarm');
+          } else if (event.phase === 'start') {
+            this.redZoneFx?.start();
+            this.hud.showBanner(t('banner.redZone'), COLOR.danger, true);
+            this.cameras.main.shake(300, 0.004);
+            sfx.play('alarm');
+          } else {
+            this.redZoneFx?.end();
+            this.hud.showBanner(t('banner.redZoneEnd'), COLOR.accent, true);
+          }
+          break;
         case 'monsterArrive':
           this.hud.showBanner(t('banner.newMonster', { name: t(monsterNameKey(event.monster)) }));
           break;
@@ -888,6 +913,12 @@ export class RunScene extends Phaser.Scene {
       }
       // The Chief's attack sheet: raised club while he winds up, club down once it has landed.
       if (casting && brain?.chief) frame = brain.chief.fired ? 1 : 0;
+      // A stage boss winding up crouches and widens; once the move lands it rocks forward.
+      if (brain?.mini && brain.state === 'cast') {
+        const pulse = Math.sin(this.clock * (brain.mini.fired ? 10 : 22)) * 0.03;
+        sx *= (brain.mini.fired ? 1.1 : 1.16) + pulse;
+        sy *= (brain.mini.fired ? 0.94 : 0.8) - pulse;
+      }
       if (casting && alphaPose) frame = alphaPose === 'howl' ? 1 : 0;
       if (brain) {
         if (casting) {

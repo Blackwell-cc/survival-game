@@ -1,3 +1,10 @@
+/** The stage bosses (src/sim/miniboss.ts): the boss every other zone stage ends with, a big recoloured copy of one of that stage's monsters. */
+export type MiniBossId =
+  // Meadow stages 1 2 3 4 6 7 8 9
+  | 'bigSlime' | 'toxicSlime' | 'wardenSlime' | 'gluttonSlime' | 'bristleWolf' | 'banditCaptain' | 'banditAmbusher' | 'banditBrute'
+  // Mushroom forest stages 1 2 3 4 6 7 8 9
+  | 'elderMushroom' | 'batMatriarch' | 'sporekeeper' | 'glowGuardian' | 'shadowWolf' | 'nightwing' | 'packmaster' | 'giantMushroom';
+
 export type MonsterId =
   | 'slimeGreen'
   | 'slimePoison'
@@ -12,7 +19,8 @@ export type MonsterId =
   | 'banditArcher'
   | 'banditChief'
   // Zone 2 (mushroom forest) stage 5 boss: the pack leader (src/sim/alpha.ts).
-  | 'wolfAlpha';
+  | 'wolfAlpha'
+  | MiniBossId;
 
 /**
  * Special moves a monster has besides walking at the hero (src/sim/behaviour.ts runs them).
@@ -43,6 +51,26 @@ export interface MonsterPuddle {
   kind?: 'poison' | 'spore';
 }
 
+/**
+ * What a stage boss does (src/sim/miniboss.ts). It stomps after the hero like every boss and, every few seconds, stops to wind up
+ * one of its moves, each with a warning the player can see. Painted art for it is `boss_<id>_move_2f` (320x160: two 160 px cells, feet on
+ * row 154); until that file exists `base`'s sheet drawn `scale` times as big and tinted stands in (src/render/zoneArt.ts).
+ */
+export interface MiniBossDef {
+  /** The ordinary monster this is a bigger copy of. */
+  base: MonsterId;
+  /** How many times bigger the stand-in is drawn than `base` (the hit radius of the def is set to match). */
+  scale: number;
+  /** Multiply tint of the stand-in (null = the base's own colours). */
+  tint: number | null;
+  /** Stomp: a warning circle in front of it, then everyone inside takes `damage` times its touch damage. Only starts when the hero is within `start` px. */
+  slam?: { radius: number; damage: number; start: number };
+  /** Shout: circles mark the ground, then `count` (min, max) of `monster` at 60% HP jump out; below half HP it calls one or two more. */
+  call?: { monster: MonsterId; count: readonly [number, number] };
+  /** Look of its blasts. */
+  blast: 'slime' | 'steel';
+}
+
 export interface MonsterDef {
   id: MonsterId;
   /** HP at minute 0; the stage scales it up over time. */
@@ -62,6 +90,8 @@ export interface MonsterDef {
   ai?: MonsterAi;
   /** Arrives in groups: `min`..`max` at once, spread over `spread` px. */
   pack?: { min: number; max: number; spread: number };
+  /** A stage boss (the boss flag is set too): its moves and its stand-in art. */
+  mini?: MiniBossDef;
   /** At most this many alive at once: the stage's ordinary spawns pick something else while it is full (archers: the screen never fills with arrows). */
   maxAlive?: number;
 }
@@ -107,7 +137,83 @@ export const MONSTERS: Record<MonsterId, MonsterDef> = {
   // Boss of mushroom stage 5 (src/sim/alpha.ts). hp is scaled up per stage (bossHpMul in src/data/zones.ts).
   wolfAlpha: { id: 'wolfAlpha', hp: 2400, speed: 48, damage: 18, radius: 42, xp: 160, knockResist: 1, boss: true },
   mushroomQueen: { id: 'mushroomQueen', hp: 6000, speed: 34, damage: 22, radius: 52, xp: 220, knockResist: 1, boss: true },
+
+  // ---- stage bosses (src/sim/miniboss.ts). hp is the base; each stage scales it (bossHpMul and the stage's monsterHpMul in src/data/zones.ts).
+  // Meadow
+  bigSlime: {
+    id: 'bigSlime', hp: 280, speed: 40, damage: 16, radius: 40, xp: 30, knockResist: 1, boss: true,
+    mini: { base: 'slimeGreen', scale: 3.4, tint: null, blast: 'slime', slam: { radius: 88, damage: 1.7, start: 190 } },
+  },
+  toxicSlime: {
+    id: 'toxicSlime', hp: 360, speed: 42, damage: 19, radius: 40, xp: 36, knockResist: 1, boss: true,
+    puddle: { radius: 80, dps: 12, life: 3.5 },
+    mini: { base: 'slimePoison', scale: 3.4, tint: null, blast: 'slime', slam: { radius: 92, damage: 1.6, start: 190 }, call: { monster: 'slimePoison', count: [3, 4] } },
+  },
+  wardenSlime: {
+    id: 'wardenSlime', hp: 440, speed: 40, damage: 18, radius: 38, xp: 40, knockResist: 1, boss: true,
+    mini: { base: 'slimeGreen', scale: 3.2, tint: 0x8fb4ff, blast: 'slime', call: { monster: 'slimeGreen', count: [4, 6] } },
+  },
+  gluttonSlime: {
+    id: 'gluttonSlime', hp: 560, speed: 36, damage: 21, radius: 43, xp: 46, knockResist: 1, boss: true,
+    mini: { base: 'slimePoison', scale: 3.6, tint: 0xffb872, blast: 'slime', slam: { radius: 105, damage: 1.7, start: 210 }, call: { monster: 'slimeGreen', count: [4, 5] } },
+  },
+  bristleWolf: {
+    id: 'bristleWolf', hp: 520, speed: 56, damage: 22, radius: 41, xp: 50, knockResist: 1, boss: true,
+    mini: { base: 'wolf', scale: 2.3, tint: 0xc4c4dc, blast: 'steel', slam: { radius: 96, damage: 1.6, start: 210 }, call: { monster: 'wolf', count: [2, 3] } },
+  },
+  banditCaptain: {
+    id: 'banditCaptain', hp: 640, speed: 52, damage: 24, radius: 34, xp: 56, knockResist: 1, boss: true,
+    mini: { base: 'bandit', scale: 2.6, tint: 0xff9d8a, blast: 'steel', slam: { radius: 92, damage: 1.7, start: 200 }, call: { monster: 'bandit', count: [3, 4] } },
+  },
+  banditAmbusher: {
+    id: 'banditAmbusher', hp: 600, speed: 46, damage: 24, radius: 29, xp: 60, knockResist: 1, boss: true,
+    mini: { base: 'banditArcher', scale: 2.4, tint: 0xffe69a, blast: 'steel', slam: { radius: 84, damage: 1.5, start: 190 }, call: { monster: 'banditArcher', count: [2, 3] } },
+  },
+  banditBrute: {
+    id: 'banditBrute', hp: 820, speed: 46, damage: 29, radius: 39, xp: 66, knockResist: 1, boss: true,
+    mini: { base: 'bandit', scale: 3, tint: 0xcfa27e, blast: 'steel', slam: { radius: 112, damage: 1.9, start: 220 }, call: { monster: 'bandit', count: [3, 5] } },
+  },
+  // Mushroom forest
+  elderMushroom: {
+    id: 'elderMushroom', hp: 900, speed: 26, damage: 19, radius: 48, xp: 60, knockResist: 1, boss: true,
+    puddle: { radius: 90, dps: 0, life: 4, slow: 0.45, kind: 'spore' },
+    mini: { base: 'mushroom', scale: 3, tint: 0xffd9ae, blast: 'slime', slam: { radius: 100, damage: 1.7, start: 200 } },
+  },
+  batMatriarch: {
+    id: 'batMatriarch', hp: 700, speed: 70, damage: 18, radius: 34, xp: 66, knockResist: 1, boss: true,
+    mini: { base: 'bat', scale: 3.4, tint: 0xd7a8ff, blast: 'steel', call: { monster: 'bat', count: [4, 6] } },
+  },
+  sporekeeper: {
+    id: 'sporekeeper', hp: 1100, speed: 26, damage: 21, radius: 51, xp: 72, knockResist: 1, boss: true,
+    puddle: { radius: 90, dps: 0, life: 4, slow: 0.45, kind: 'spore' },
+    mini: { base: 'mushroom', scale: 3.2, tint: 0x9fd2ff, blast: 'slime', slam: { radius: 100, damage: 1.6, start: 200 }, call: { monster: 'mushroom', count: [3, 4] } },
+  },
+  glowGuardian: {
+    id: 'glowGuardian', hp: 1250, speed: 24, damage: 22, radius: 54, xp: 80, knockResist: 1, boss: true,
+    puddle: { radius: 100, dps: 0, life: 4.5, slow: 0.5, kind: 'spore' },
+    mini: { base: 'mushroom', scale: 3.4, tint: 0xbfff9f, blast: 'slime', slam: { radius: 118, damage: 1.8, start: 220 }, call: { monster: 'bat', count: [4, 5] } },
+  },
+  shadowWolf: {
+    id: 'shadowWolf', hp: 1000, speed: 60, damage: 27, radius: 45, xp: 86, knockResist: 1, boss: true,
+    mini: { base: 'wolf', scale: 2.5, tint: 0x7a7aa6, blast: 'steel', slam: { radius: 100, damage: 1.7, start: 220 }, call: { monster: 'wolf', count: [2, 3] } },
+  },
+  nightwing: {
+    id: 'nightwing', hp: 1100, speed: 72, damage: 22, radius: 36, xp: 92, knockResist: 1, boss: true,
+    mini: { base: 'bat', scale: 3.6, tint: 0x8a66b4, blast: 'steel', call: { monster: 'bat', count: [5, 7] } },
+  },
+  packmaster: {
+    id: 'packmaster', hp: 1400, speed: 58, damage: 29, radius: 49, xp: 100, knockResist: 1, boss: true,
+    mini: { base: 'wolf', scale: 2.7, tint: 0xffc789, blast: 'steel', slam: { radius: 108, damage: 1.8, start: 230 }, call: { monster: 'wolf', count: [3, 4] } },
+  },
+  giantMushroom: {
+    id: 'giantMushroom', hp: 1800, speed: 24, damage: 26, radius: 62, xp: 110, knockResist: 1, boss: true,
+    puddle: { radius: 120, dps: 0, life: 5, slow: 0.5, kind: 'spore' },
+    mini: { base: 'mushroom', scale: 4, tint: 0xffa5a5, blast: 'slime', slam: { radius: 130, damage: 1.9, start: 240 }, call: { monster: 'mushroom', count: [3, 5] } },
+  },
 };
+
+/** The stage bosses, for lists and checks. */
+export const MINI_BOSS_IDS: readonly MonsterId[] = (Object.values(MONSTERS) as MonsterDef[]).filter((m) => m.mini).map((m) => m.id);
 
 /** How an elite differs from the normal monster it is built from. */
 export const ELITE = { hp: 14, damage: 1.6, speed: 0.85, scale: 1.7, xp: 12, knockResist: 0.7 };

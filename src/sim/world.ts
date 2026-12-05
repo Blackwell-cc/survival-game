@@ -4,7 +4,7 @@ import { BIG_GEM_LEVELS, BOMB, BREAD_HEAL, CHEST, CHEST_LOOT, CRATE, CRATE_LOOT,
 import { ELITE, MONSTERS, type MonsterId } from '../data/monsters';
 import { PASSIVES, type PassiveId } from '../data/passives';
 import { MAX_SKILL_LEVEL, SKILLS, skillStats, type SkillId } from '../data/skills';
-import { monsterArrivals, swarmAt, type StageDef, type StageEvent } from '../data/stages';
+import { monsterArrivals, RED_WARN_SECONDS, swarmRateMul, type StageDef, type StageEvent } from '../data/stages';
 import { updateArrows, type Arrow } from './archer';
 import { createBossBrain, updateBoss, type BossBrain } from './boss';
 import { personalPhase, steerEnemy } from './behaviour';
@@ -141,6 +141,9 @@ export class World {
   private spawnCarry = 0;
   private nextStageEvent = 0;
   private nextSwarm = 0;
+  /** The next Red Zone that has not been warned about yet, and the second the one going on ends (-1: none). */
+  private nextWarn = 0;
+  private redUntil = -1;
   private nextArrival = 0;
   private readonly arrivals: { at: number; monster: MonsterId }[];
   private nextEnemyId = 1;
@@ -249,6 +252,7 @@ export class World {
       this.nextStageEvent++;
     }
     while (this.nextSwarm < this.stage.swarms.length && this.stage.swarms[this.nextSwarm].from < seconds) this.nextSwarm++;
+    while (this.nextWarn < this.stage.swarms.length && this.stage.swarms[this.nextWarn].from < seconds) this.nextWarn++;
     while (this.nextArrival < this.arrivals.length && this.arrivals[this.nextArrival].at < seconds) this.nextArrival++;
     // Jump the chest timer in one step (a loop here never ended for ?t=Infinity, review X5a #1).
     if (this.nextWoodChest < seconds) this.nextWoodChest += Math.ceil((seconds - this.nextWoodChest) / CHEST.woodEvery) * CHEST.woodEvery;
@@ -629,14 +633,27 @@ export class World {
       this.runStageEvent(stage.events[this.nextStageEvent++]);
     }
     if (this.winTimer >= 0) return;
+    while (this.nextWarn < stage.swarms.length && stage.swarms[this.nextWarn].from - RED_WARN_SECONDS <= this.time) {
+      const warned = stage.swarms[this.nextWarn++];
+      if (warned.red && warned.from > this.time) this.emit({ type: 'redZone', phase: 'warn', secs: Math.max(1, Math.ceil(warned.from - this.time)) });
+    }
     while (this.nextSwarm < stage.swarms.length && stage.swarms[this.nextSwarm].from <= this.time) {
-      this.nextSwarm++;
-      this.emit({ type: 'swarm' });
+      const swarm = stage.swarms[this.nextSwarm++];
+      if (swarm.red) {
+        this.redUntil = swarm.to;
+        this.emit({ type: 'redZone', phase: 'start', secs: Math.round(swarm.to - swarm.from) });
+      } else {
+        this.emit({ type: 'swarm' });
+      }
+    }
+    if (this.redUntil >= 0 && this.time >= this.redUntil) {
+      this.redUntil = -1;
+      this.emit({ type: 'redZone', phase: 'end', secs: 0 });
     }
     while (this.nextArrival < this.arrivals.length && this.arrivals[this.nextArrival].at <= this.time) {
       this.emit({ type: 'monsterArrive', monster: this.arrivals[this.nextArrival++].monster });
     }
-    if (!this.bossSpawned && !stage.noBoss && this.time >= stage.bossAt) this.spawnBoss();
+    if (!this.bossSpawned && !stage.noBoss && !stage.bossOnObjective && this.time >= stage.bossAt) this.spawnBoss();
 
     this.spawnCarry += this.spawnRate() * DT;
     while (this.spawnCarry >= 1) {
@@ -666,7 +683,8 @@ export class World {
   }
 
   private spawnRate(): number {
-    return this.baseSpawnRate() * (swarmAt(this.stage, this.time)?.rateMul ?? 1);
+    const field = this.bossSpawned ? this.stage.bossFieldMul ?? 1 : 1;
+    return this.baseSpawnRate() * swarmRateMul(this.stage, this.time) * field;
   }
 
   private baseSpawnRate(): number {
@@ -722,8 +740,13 @@ export class World {
         this.spawnEnemy(event.monster, at.x, at.y);
       }
     } else {
-      const at = this.pointAround(this.spawnRadius);
-      this.spawnEnemy(event.monster, at.x, at.y, true);
+      // An elite pack arrives together, spread round the hero.
+      const count = Math.min(event.count ?? 1, Math.max(1, this.roomForMonsters(RING_HEADROOM)));
+      const first = this.rng.range(0, Math.PI * 2);
+      for (let i = 0; i < count; i++) {
+        const at = this.pointAround(this.spawnRadius, first + (i / count) * Math.PI * 2, count > 1 ? 0.5 : undefined);
+        this.spawnEnemy(event.monster, at.x, at.y, true);
+      }
     }
   }
 
@@ -1094,7 +1117,7 @@ export class World {
     if (this.boss && e === this.boss.enemy) this.bossDown();
   }
 
-  /** The objective's verdict: a lost wagon, farm or raid ends the run; a delivered wagon wins it. */
+  /** The objective's verdict: a lost wagon, farm or raid ends the run; a delivered wagon brings out the stage boss (or wins a stage without one). */
   private updateObjective(): void {
     const objective = this.objective;
     if (!objective || this.winTimer >= 0) return;
@@ -1103,7 +1126,11 @@ export class World {
       this.failedByObjective = true;
       this.phase = 'lost';
     } else if (objective.result === 'won') {
-      this.stageCleared();
+      if (this.stage.bossOnObjective && !this.stage.noBoss) {
+        if (!this.bossSpawned) this.spawnBoss();
+      } else {
+        this.stageCleared();
+      }
     }
   }
 

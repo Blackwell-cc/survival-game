@@ -1,12 +1,13 @@
 import type { DropTable } from './drops';
 import type { MonsterId } from './monsters';
-import { MUSHROOM_FOREST, SLIME_FIELD, type ObjectiveDef, type StageDef, type StageEvent, type StageSwarm, type StageTheme } from './stages';
+import { BREATHER_RATE, MUSHROOM_FOREST, SLIME_FIELD, type ObjectiveDef, type StageDef, type StageEvent, type StageSwarm, type StageTheme } from './stages';
 
 /**
  * The world map's big zones and their ten stages each (docs/03-stages-monsters.md "แผนที่โลก: โซนใหญ่ → ด่านย่อย").
  * Each stage is a StageDef built from a map template (the slime field or the mushroom forest) plus a short spec below:
- * how long it lasts, what spawns, which theme (escort, defend, raid, wolves, boss), and how much tougher monsters are than
- * in stage 1 of the zone. Bosses stand at stages 5 and 10. Names are in the i18n files as `zstage.<zone>.<n>`.
+ * how long it lasts, what spawns, when its Red Zones come, which theme (escort, defend, raid, wolves, boss), and how much
+ * tougher monsters are than in stage 1 of the zone. Every stage ends with a boss: a stage boss (src/sim/miniboss.ts) on most,
+ * the zone's own bosses at stages 5 and 10. Names are in the i18n files as `zstage.<zone>.<n>`.
  */
 
 export type ZoneId = 'meadow' | 'mushroom' | 'graveyard' | 'rockValley' | 'brigandFort';
@@ -34,11 +35,13 @@ export interface ZoneStage {
   recommendedLevel: number;
   /** Where the node sits on the zone map's 320×200 grid. */
   node: { x: number; y: number };
-  /** Normal run time in seconds (a boss stage: the short wave before the boss). */
+  /** Seconds until the boss arrives (the wave before the boss fight; the fight adds a minute or so). */
   durationSec: number;
   /** Monsters that appear, for the stage info panel. */
   monsters: readonly MonsterId[];
-  /** The boss, for stages 5 and 10. */
+  /** The boss every stage ends with. */
+  stageBoss: MonsterId;
+  /** The zone's own boss, for stages 5 and 10 (the ones with the reward chest). */
   boss: MonsterId | null;
   /** The drop table this stage pays from (src/data/drops.ts); the same id as `def.drops`. */
   dropId: string;
@@ -70,71 +73,144 @@ export interface ZoneDef {
 // ---------------------------------------------------------------------------------------------------------------
 // Stage specs
 
+/**
+ * A Red Zone: a short, warned surge (the banner says "Red Zone in 6 s", the screen edge glows red while it lasts, src/render/redZone.ts).
+ * It opens with a ring of monsters and maybe an elite pack, spawns `mul` times faster for `len` seconds, then the field is thin for a breather.
+ */
+interface RedSpec {
+  /** Where it starts, as a fraction of the stage's duration. */
+  at: number;
+  /** How many seconds it lasts. */
+  len: number;
+  /** Spawn rate multiplier while it lasts. */
+  mul: number;
+  /** The ring that opens it: [monster, count]. */
+  ring?: readonly [MonsterId, number];
+  /** The elite pack that comes with it: [monster, how many]. */
+  elites?: readonly [MonsterId, number];
+}
+
 interface StageSpec {
   theme: StageTheme;
   icon: StageIconKey;
   node: readonly [number, number];
-  /** Seconds the stage lasts; for boss stages, the wave before the boss. */
+  /** Seconds until the stage boss arrives; an escort stage's boss comes when the wagon does (`objective.seconds`, the same number). */
   duration: number;
   /** Monster weights: [from fraction of the duration, weights]. */
   mix: readonly (readonly [number, Partial<Record<MonsterId, number>>])[];
-  /** Rings: [fraction of the duration, monster, count]. */
+  /** Plain rings between the Red Zones: [fraction of the duration, monster, count]. */
   rings?: readonly (readonly [number, MonsterId, number])[];
-  /** Elites: [fraction of the duration, monster]. */
+  /** Lone elites between the Red Zones: [fraction of the duration, monster]. */
   elites?: readonly (readonly [number, MonsterId])[];
-  /** Swarms: [from fraction, to fraction, spawn rate multiplier]. */
-  swarms?: readonly (readonly [number, number, number])[];
+  /** The Red Zones: two or three a stage. */
+  reds: readonly RedSpec[];
   /** Spawn rate relative to a normal stage (raid stages are quieter so the hero can chase bandits). */
   rate?: number;
-  /**
-   * Difficulty scalar found with the balance bot (tools/tune-zones.ts): multiplies the spawn rate and the ring events' counts
-   * (and a raid's bandits come 1/scale as far apart)
-   * (1 = untouched). Boss stages tune the boss's HP with `bossHpMul` next to it.
-   */
-  scale?: number;
-  /** How much of the per-stage growth in monster HP and touch damage (STEP) this stage keeps; found with the balance bot, 1 = all of it. */
-  toughness?: number;
   objective?: ObjectiveDef;
+  /** The boss this stage ends with: a stage boss (src/sim/miniboss.ts), or the zone's own boss on stages 5 and 10. */
+  stageBoss: MonsterId;
+  /** Stages 5 and 10: the zone's own boss (it has its own drop table with the reward chest). */
   boss?: MonsterId;
-  bossHpMul?: number;
   bossScale?: number;
   hpMulBy?: Partial<Record<MonsterId, number>>;
   dmgMulBy?: Partial<Record<MonsterId, number>>;
 }
 
-/** Spawn rate along a normal stage, as [fraction of the duration, spawns per second] (the slime field's own curve, squeezed). */
+/** Spawn rate along a stage, as [fraction of the duration, spawns per second]: a slow start that builds steadily to the boss. */
 const RAMP: readonly (readonly [number, number])[] = [
-  [0, 1.0],
-  [0.12, 2.2],
-  [0.4, 4.4],
-  [0.75, 6.4],
-  [1, 7.2],
+  [0, 0.6],
+  [0.15, 1.4],
+  [0.45, 3.3],
+  [0.8, 5.2],
+  [1, 6.2],
 ];
 
+/**
+ * The numbers found with the balance bot (tools/tune-zones.ts, results in docs/03-stages-monsters.md), so the bot wins about as
+ * often as the targets there with a character that wears no gear:
+ *   scale     multiplies the spawn rate and the ring events' counts (and a raid's bandits come 1/scale as far apart); 1 = untouched.
+ *   toughness how much of the per-stage growth in monster HP and touch damage (STEP) the stage keeps; 1 = all of it, >1 = more.
+ *   bossHpMul the stage boss's HP multiplied.
+ *   objectiveHp the wagon's or farm's HP multiplied (a long drive or a long defence needs a sturdier one than the spec's first guess).
+ */
+export interface StageTuning {
+  scale: number;
+  toughness?: number;
+  bossHpMul?: number;
+  objectiveHp?: number;
+}
+export const ZONE_TUNING: Record<string, StageTuning> = {
+  'meadow-1': { scale: 2, bossHpMul: 2.94 },
+  'meadow-2': { scale: 2, bossHpMul: 0.52 },
+  'meadow-3': { scale: 0.89, bossHpMul: 2.69 },
+  'meadow-4': { scale: 0.57, bossHpMul: 1.29 },
+  'meadow-5': { scale: 0.65, bossHpMul: 1.2 },
+  'meadow-6': { scale: 0.51, toughness: 0.2, bossHpMul: 3.15 },
+  'meadow-7': { scale: 0.44, toughness: 0.05, bossHpMul: 0.15 },
+  'meadow-8': { scale: 0.18, toughness: 0.05, bossHpMul: 1.65, objectiveHp: 2.5 },
+  'meadow-9': { scale: 0.25, toughness: 0.05, bossHpMul: 0.57 },
+  'meadow-10': { scale: 0.24, toughness: 0.05, bossHpMul: 3.42 },
+  'mushroom-1': { scale: 0.45, bossHpMul: 0.88 },
+  'mushroom-2': { scale: 0.61, bossHpMul: 0.48 },
+  'mushroom-3': { scale: 0.5, toughness: 0.7, bossHpMul: 0.79 },
+  'mushroom-4': { scale: 0.6, bossHpMul: 0.36 },
+  'mushroom-5': { scale: 0.52, toughness: 0.2, bossHpMul: 3.42 },
+  'mushroom-6': { scale: 0.45, toughness: 0.05, bossHpMul: 2.95 },
+  'mushroom-7': { scale: 0.49, toughness: 0.2, bossHpMul: 0.78 },
+  'mushroom-8': { scale: 0.5, toughness: 0.05, bossHpMul: 3.33 },
+  'mushroom-9': { scale: 0.45, toughness: 0.05, bossHpMul: 1.46 },
+  'mushroom-10': { scale: 0.36, toughness: 0.05, bossHpMul: 0.5 },
+};
+
 /** How much harder than stage 1 of its zone each stage is: monster HP, touch damage and spawn rate, per stage step. */
-const STEP = { hp: 0.1, damage: 0.05, rate: 0.05 };
+const STEP = { hp: 0.16, damage: 0.07, rate: 0.05 };
+
+/**
+ * How much a monster's HP grows every minute of a run (the maps' own rates, 0.18 and 0.05, were made for 9–10 minute maps and a hero
+ * that levels fast): on stages this long and a hero that levels slowly, the balance bot found it was the biggest single reason the
+ * late stages could not be won, so a stage's own ramp is the spawn curve and the Red Zones, and the HP creeps up gently.
+ */
+const HP_PER_MINUTE: Record<ZoneId, number> = { meadow: 0.07, mushroom: 0.03, graveyard: 0.05, rockValley: 0.05, brigandFort: 0.05 };
+
+/** Once the boss is out, the wave drops to this share of its rate (the minions the boss calls are the main thing). */
+const BOSS_FIELD = 0.35;
+/** Seconds of thin field after a Red Zone. */
+const BREATHER = 14;
+/** The elite pack steps out this many seconds after its Red Zone begins. */
+const ELITES_LATE = 3;
+
+/** The objective with the tuning applied: a raid's bandits come 1/scale as far apart (the same knob as the spawn rate), a wagon or farm has more or less HP. */
+function tunedObjective(objective: ObjectiveDef | undefined, scale: number, hpMul: number): ObjectiveDef | undefined {
+  if (!objective) return undefined;
+  if (objective.kind === 'raid') return { ...objective, every: objective.every / scale };
+  return { ...objective, hp: Math.round(objective.hp * hpMul) };
+}
 
 function buildStage(template: StageDef, zone: ZoneId, index: number, spec: StageSpec, rateBase: number): StageDef {
   const step = index - 1;
   const d = spec.duration;
-  const scale = spec.scale ?? 1;
-  const tough = spec.toughness ?? 1;
+  const tuning = ZONE_TUNING[`${zone}-${index}`] ?? { scale: 1 };
+  const scale = tuning.scale;
+  const tough = tuning.toughness ?? 1;
   const rate = rateBase * (1 + STEP.rate * step) * (spec.rate ?? 1) * scale;
-  const isBoss = spec.boss !== undefined;
-  const spawnRate: [number, number][] = [];
-  if (isBoss) {
-    // A short wave that builds up, then a quiet field with the boss.
-    spawnRate.push([0, 1.6 * rate], [d * 0.5, 4.2 * rate], [d - 4, 6.4 * rate], [d, 2 * rate], [d + 300, 4 * rate]);
-  } else {
-    for (const [f, r] of RAMP) spawnRate.push([Math.round(d * f), r * rate]);
-  }
+  const spawnRate: [number, number][] = RAMP.map(([f, r]) => [Math.round(d * f), r * rate]);
   const mix = spec.mix.map(([from, weights]) => ({ from: Math.round(d * from), weights }));
   const growth = 1 + 0.04 * step;
+  const ring = (at: number, monster: MonsterId, count: number): StageEvent => ({ at, kind: 'ring', monster, count: Math.max(3, Math.round(count * growth * scale)) });
   const events: StageEvent[] = [
-    ...(spec.rings ?? []).map(([f, monster, count]): StageEvent => ({ at: Math.round(d * f), kind: 'ring', monster, count: Math.max(3, Math.round(count * growth * scale)) })),
+    ...(spec.rings ?? []).map(([f, monster, count]) => ring(Math.round(d * f), monster, count)),
     ...(spec.elites ?? []).map(([f, monster]): StageEvent => ({ at: Math.round(d * f), kind: 'elite', monster })),
-  ].sort((a, b) => a.at - b.at);
-  const swarms: StageSwarm[] = (spec.swarms ?? []).map(([from, to, rateMul]) => ({ from: Math.round(d * from), to: Math.round(d * to), rateMul }));
+  ];
+  const swarms: StageSwarm[] = [];
+  for (const red of spec.reds) {
+    const from = Math.round(d * red.at);
+    swarms.push({ from, to: from + red.len, rateMul: red.mul, red: true, breather: BREATHER });
+    if (red.ring) events.push(ring(from, red.ring[0], red.ring[1]));
+    // The elite pack shrinks with the stage's spawn scale like the ring does (never below one).
+    if (red.elites) events.push({ at: from + ELITES_LATE, kind: 'elite', monster: red.elites[0], count: Math.max(1, Math.round(red.elites[1] * Math.min(1, scale))) });
+  }
+  events.sort((a, b) => a.at - b.at);
+  swarms.sort((a, b) => a.from - b.from);
   const id = `${zone}-${index}`;
   return {
     ...template,
@@ -142,11 +218,14 @@ function buildStage(template: StageDef, zone: ZoneId, index: number, spec: Stage
     nameKey: `zstage.${zone}.${index}`,
     theme: spec.theme,
     bossAt: d,
-    boss: spec.boss ?? template.boss,
-    noBoss: !isBoss,
-    winAt: isBoss || spec.objective?.kind === 'escort' ? undefined : d,
+    boss: spec.stageBoss,
+    noBoss: false,
+    bossOnObjective: spec.objective?.kind === 'escort',
+    bossFieldMul: BOSS_FIELD,
+    winAt: undefined,
     // A raid's bandits come 1/scale as far apart (the same knob as the spawn rate, so one number tunes the stage).
-    objective: spec.objective?.kind === 'raid' ? { ...spec.objective, every: spec.objective.every / scale } : spec.objective,
+    objective: tunedObjective(spec.objective, scale, tuning.objectiveHp ?? 1),
+    hpPerMinute: HP_PER_MINUTE[zone],
     spawnRate,
     mix,
     events,
@@ -155,19 +234,37 @@ function buildStage(template: StageDef, zone: ZoneId, index: number, spec: Stage
     monsterDmgMul: 1 + STEP.damage * step * tough,
     hpMulBy: spec.hpMulBy,
     dmgMulBy: spec.dmgMulBy,
-    bossHpMul: spec.bossHpMul,
+    bossHpMul: tuning.bossHpMul,
     bossScale: spec.bossScale,
   };
 }
 
-/** Monsters that can show up in a stage, for the info panel: everything in the mix, the raiders, the boss. */
+/** Monsters that can show up in a stage, for the info panel: everything in the mix, the rings and elites, the raiders (not the boss). */
 function monstersOf(spec: StageSpec): MonsterId[] {
   const found = new Set<MonsterId>();
   for (const [, weights] of spec.mix) for (const id of Object.keys(weights) as MonsterId[]) found.add(id);
   for (const [, id] of spec.elites ?? []) found.add(id);
   for (const [, id] of spec.rings ?? []) found.add(id);
+  for (const red of spec.reds) {
+    if (red.ring) found.add(red.ring[0]);
+    if (red.elites) found.add(red.elites[0]);
+  }
   if (spec.objective?.kind === 'raid') found.add('bandit');
+  found.delete(spec.stageBoss);
   return [...found];
+}
+
+/** The spawn rate the curve gives at this second (the blend World.baseSpawnRate does). */
+function rateAt(curve: StageDef['spawnRate'], seconds: number): number {
+  if (seconds <= curve[0][0]) return curve[0][1];
+  for (let i = 1; i < curve.length; i++) {
+    if (seconds <= curve[i][0]) {
+      const [t0, r0] = curve[i - 1];
+      const [t1, r1] = curve[i];
+      return r0 + ((r1 - r0) * (seconds - t0)) / Math.max(1, t1 - t0);
+    }
+  }
+  return curve[curve.length - 1][1];
 }
 
 /** Monsters spawned from second 0 to `until`, following the blended spawn curve. */
@@ -189,28 +286,42 @@ const KILLED_SHARE = 0.8;
 
 /**
  * What a typical win of a stage looks like, for the drop rates on the info panel: kills by monster from the spawn curve and the
- * mix, plus the ring events and the elites. Winning an escort ends when the wagon arrives; a boss stage adds about a minute of boss fight.
+ * mix, plus the Red Zones' extra spawns (and the breathers' missing ones), the ring events and the elites. The fight with the
+ * stage boss comes after the wave and adds little.
  */
 function typicalOf(def: StageDef, spec: StageSpec): DropTable['typical'] {
-  const isBoss = spec.boss !== undefined;
-  const horizon = isBoss ? spec.duration + 60 : spec.objective?.kind === 'escort' ? spec.objective.seconds : spec.duration;
+  const horizon = spec.duration;
   const killsBy: Record<string, number> = {};
   const add = (monster: string, n: number) => {
     killsBy[monster] = (killsBy[monster] ?? 0) + n;
+  };
+  const weightsAt = (seconds: number) => {
+    let weights = def.mix[0].weights;
+    for (const entry of def.mix) if (entry.from <= seconds) weights = entry.weights;
+    return weights;
+  };
+  const addSpawns = (seconds: number, n: number) => {
+    const weights = weightsAt(seconds);
+    const total = Object.values(weights).reduce((sum, w) => sum + (w ?? 0), 0) || 1;
+    for (const [monster, w] of Object.entries(weights)) add(monster, (n * (w ?? 0)) / total);
   };
   def.mix.forEach((entry, i) => {
     const from = entry.from;
     const to = Math.min(horizon, def.mix[i + 1]?.from ?? horizon);
     if (to <= from) return;
-    const spawned = spawnedBy(def.spawnRate, to) - spawnedBy(def.spawnRate, from);
-    const total = Object.values(entry.weights).reduce((sum, w) => sum + (w ?? 0), 0) || 1;
-    for (const [monster, w] of Object.entries(entry.weights)) add(monster, (spawned * (w ?? 0)) / total);
+    addSpawns(from, spawnedBy(def.spawnRate, to) - spawnedBy(def.spawnRate, from));
   });
+  for (const swarm of def.swarms) {
+    if (swarm.from >= horizon) continue;
+    const mid = (swarm.from + swarm.to) / 2;
+    addSpawns(swarm.from, (swarm.rateMul - 1) * rateAt(def.spawnRate, mid) * (swarm.to - swarm.from));
+    if (swarm.breather) addSpawns(swarm.to, (BREATHER_RATE - 1) * rateAt(def.spawnRate, swarm.to + swarm.breather / 2) * swarm.breather);
+  }
   let elites = 0;
   for (const event of def.events) {
     if (event.at > horizon) continue;
     if (event.kind === 'ring') add(event.monster, event.count);
-    else elites++;
+    else elites += event.count ?? 1;
   }
   let kills = 0;
   for (const monster of Object.keys(killsBy)) {
@@ -243,6 +354,7 @@ function makeStages(template: StageDef, zone: ZoneId, levels: readonly number[],
       node: { x: spec.node[0], y: spec.node[1] },
       durationSec: spec.duration,
       monsters: monstersOf(spec),
+      stageBoss: spec.stageBoss,
       boss: spec.boss ?? null,
       dropId: drops[i],
       typical: typicalOf(def, spec),
@@ -254,171 +366,294 @@ function makeStages(template: StageDef, zone: ZoneId, levels: readonly number[],
 // ---------------------------------------------------------------------------------------------------------------
 // Zone 1: Dawn Meadow (Lv 1–10)
 
+type Road = readonly (readonly [number, number])[];
+
+/** A longer drive: the road stretched from its first point by `scale` and given S-bends worth `wind` of each leg's length. */
+function longRoad(path: Road, scale: number, wind: number): Road {
+  const [x0, y0] = path[0];
+  const pts = path.map(([x, y]) => [x0 + (x - x0) * scale, y0 + (y - y0) * scale] as const);
+  const out: [number, number][] = [[pts[0][0], pts[0][1]]];
+  for (let i = 1; i < pts.length; i++) {
+    const [ax, ay] = pts[i - 1];
+    const [bx, by] = pts[i];
+    const dx = bx - ax;
+    const dy = by - ay;
+    const length = Math.hypot(dx, dy) || 1;
+    const side = (i % 2 ? 1 : -1) * wind * length;
+    const nx = (-dy / length) * side;
+    const ny = (dx / length) * side;
+    out.push([ax + dx / 3 + nx, ay + dy / 3 + ny], [ax + (dx * 2) / 3 - nx, ay + (dy * 2) / 3 - ny], [bx, by]);
+  }
+  return out;
+}
+
 /** Wagon roads: a few gentle bends, starting just beside the hero. Different roads for stage 3 and stage 8. */
-const ROAD_EAST: readonly (readonly [number, number])[] = [
+const ROAD_EAST: Road = [
   [-560, 140], [-120, 60], [380, 260], [980, 200], [1500, -40], [2100, -180], [2700, -60], [3300, 220],
 ];
-const ROAD_NORTH: readonly (readonly [number, number])[] = [
+const ROAD_NORTH: Road = longRoad([
   [-120, 460], [140, 160], [-200, -140], [160, -520], [640, -900], [320, -1300], [-280, -1640], [-180, -2100], [320, -2500],
-];
+], 1, 0.2);
 
 const MEADOW_SPECS: readonly StageSpec[] = [
-  // 1 Slime Meadow: the friendly first stage.
+  // 1 Slime Meadow: the friendly first stage, about four minutes with the boss.
   {
-    theme: 'survive', icon: 'slime', node: [44, 168], duration: 240,
+    theme: 'survive', icon: 'slime', node: [44, 168], duration: 200, stageBoss: 'bigSlime',
     mix: [[0, { slimeGreen: 1 }]],
-    rings: [[0.35, 'slimeGreen', 16]], elites: [[0.6, 'slimeGreen']], swarms: [[0.35, 0.42, 2]], rate: 0.45,
+    elites: [[0.55, 'slimeGreen']],
+    reds: [
+      { at: 0.4, len: 20, mul: 2, ring: ['slimeGreen', 12] },
+      { at: 0.75, len: 22, mul: 2.2, ring: ['slimeGreen', 16], elites: ['slimeGreen', 1] },
+    ],
+    rate: 0.45,
   },
   // 2 Flower Field: poison slimes join.
   {
-    theme: 'survive', icon: 'slime', node: [88, 146], duration: 300,
+    theme: 'survive', icon: 'slime', node: [88, 146], duration: 250, stageBoss: 'toxicSlime',
     mix: [[0, { slimeGreen: 1 }], [0.3, { slimeGreen: 3, slimePoison: 1 }]],
-    rings: [[0.3, 'slimeGreen', 14], [0.65, 'slimePoison', 14]], elites: [[0.5, 'slimePoison']], swarms: [[0.3, 0.37, 2], [0.65, 0.72, 2]], rate: 0.4,
+    elites: [[0.5, 'slimePoison']],
+    reds: [
+      { at: 0.35, len: 22, mul: 2, ring: ['slimeGreen', 14] },
+      { at: 0.7, len: 24, mul: 2.2, ring: ['slimePoison', 16], elites: ['slimePoison', 1] },
+    ],
+    rate: 0.4,
   },
-  // 3 Wagon Road: escort.
+  // 3 Wagon Road: escort. The Road Warden meets the wagon at the end of the road.
   {
-    theme: 'escort', icon: 'escort', node: [132, 168], duration: 270,
+    theme: 'escort', icon: 'escort', node: [132, 168], duration: 330, stageBoss: 'wardenSlime',
     mix: [[0, { slimeGreen: 3, slimePoison: 1 }]],
-    rings: [[0.4, 'slimeGreen', 14]], elites: [[0.65, 'slimeGreen']], swarms: [[0.5, 0.58, 1.8]], rate: 0.42,
-    objective: { kind: 'escort', path: ROAD_EAST, hp: 780, seconds: 270 },
+    elites: [[0.45, 'slimeGreen']],
+    reds: [
+      { at: 0.3, len: 22, mul: 1.8, ring: ['slimeGreen', 12] },
+      { at: 0.55, len: 24, mul: 2, ring: ['slimePoison', 12], elites: ['slimeGreen', 1] },
+      { at: 0.8, len: 22, mul: 2, ring: ['slimeGreen', 16], elites: ['slimePoison', 1] },
+    ],
+    rate: 0.42,
+    objective: { kind: 'escort', path: ROAD_EAST, hp: 950, seconds: 330 },
   },
-  // 4 Windmill Farm: defend.
+  // 4 Windmill Farm: defend. The Glutton wants the farm's harvest.
   {
-    theme: 'defend', icon: 'defend', node: [172, 142], duration: 300,
+    theme: 'defend', icon: 'defend', node: [172, 142], duration: 360, stageBoss: 'gluttonSlime',
     mix: [[0, { slimeGreen: 2, slimePoison: 1 }]],
-    rings: [[0.3, 'slimeGreen', 18], [0.7, 'slimePoison', 22]], elites: [[0.45, 'slimeGreen'], [0.8, 'slimePoison']], swarms: [[0.3, 0.37, 2], [0.7, 0.78, 2]], rate: 0.42,
-    objective: { kind: 'defend', at: [0, -250], hp: 2160 },
+    elites: [[0.4, 'slimeGreen']],
+    reds: [
+      { at: 0.25, len: 24, mul: 2, ring: ['slimeGreen', 16] },
+      { at: 0.5, len: 26, mul: 2.1, ring: ['slimePoison', 18], elites: ['slimeGreen', 1] },
+      { at: 0.78, len: 28, mul: 2.2, ring: ['slimePoison', 22], elites: ['slimePoison', 2] },
+    ],
+    rate: 0.42,
+    objective: { kind: 'defend', at: [0, -250], hp: 2600 },
   },
-  // 5 King Slime's Lair: a short wave, then the boss.
+  // 5 King Slime's Lair: a long wave, then the zone's first big boss.
   {
-    theme: 'boss', icon: 'boss', node: [214, 168], duration: 100,
-    mix: [[0, { slimeGreen: 3, slimePoison: 1 }]],
-    rings: [[0.5, 'slimeGreen', 18]], elites: [[0.7, 'slimePoison']],
-    boss: 'kingSlime', bossHpMul: 4.4,
+    theme: 'boss', icon: 'boss', node: [214, 168], duration: 600, stageBoss: 'kingSlime', boss: 'kingSlime',
+    mix: [[0, { slimeGreen: 3, slimePoison: 1 }], [0.5, { slimeGreen: 2, slimePoison: 2 }]],
+    elites: [[0.35, 'slimePoison']],
+    reds: [
+      { at: 0.2, len: 26, mul: 2, ring: ['slimeGreen', 18] },
+      { at: 0.5, len: 28, mul: 2.2, ring: ['slimePoison', 20], elites: ['slimeGreen', 2] },
+      { at: 0.78, len: 30, mul: 2.4, ring: ['slimeGreen', 26], elites: ['slimePoison', 2] },
+    ],
+    rate: 0.5,
   },
-  // 6 Forest Edge: wolves in fast waves. Gentler wolves than the mushroom forest's (they meet a hero of level 6).
+  // 6 Forest Edge: wolves in fast waves. A little gentler than the mushroom forest's wolves (they meet a hero of level 6).
   {
-    theme: 'wolves', icon: 'wolves', node: [262, 134], duration: 270,
+    theme: 'wolves', icon: 'wolves', node: [262, 134], duration: 540, stageBoss: 'bristleWolf',
     mix: [[0, { slimeGreen: 2, wolf: 2 }], [0.3, { slimeGreen: 1, wolf: 3 }]],
-    rings: [[0.3, 'wolf', 8], [0.6, 'wolf', 10], [0.85, 'wolf', 12]], elites: [[0.5, 'wolf']],
-    swarms: [[0.2, 0.28, 2], [0.45, 0.53, 2.2], [0.7, 0.78, 2.4]],
-    hpMulBy: { wolf: 0.45 }, dmgMulBy: { wolf: 0.6 }, rate: 0.9,
+    elites: [[0.38, 'wolf']],
+    reds: [
+      { at: 0.25, len: 26, mul: 2, ring: ['wolf', 8] },
+      { at: 0.5, len: 28, mul: 2.2, ring: ['wolf', 10], elites: ['wolf', 1] },
+      { at: 0.78, len: 30, mul: 2.4, ring: ['wolf', 12], elites: ['wolf', 2] },
+    ],
+    hpMulBy: { wolf: 0.6 }, dmgMulBy: { wolf: 0.75 }, rate: 0.9,
   },
-  // 7 Camp Site: a bandit raid on the camp's crates.
+  // 7 Camp Site: a bandit raid on the camp's crates, then the Bandit Captain.
   {
-    theme: 'raid', icon: 'raid', node: [222, 104], duration: 300,
+    theme: 'raid', icon: 'raid', node: [222, 104], duration: 540, stageBoss: 'banditCaptain',
     mix: [[0, { slimeGreen: 3, banditArcher: 1 }], [0.4, { slimeGreen: 2, wolf: 1, banditArcher: 1 }]],
-    rings: [[0.5, 'slimeGreen', 12]], elites: [[0.7, 'slimeGreen']], rate: 0.5, scale: 0.57,
-    hpMulBy: { wolf: 0.45 }, dmgMulBy: { wolf: 0.6 },
-    objective: { kind: 'raid', camp: [0, -110], crates: 10, needed: 3, firstAt: 14, every: 26, groupMin: 1, groupMax: 2 },
+    elites: [[0.42, 'slimeGreen']],
+    reds: [
+      { at: 0.3, len: 26, mul: 2, ring: ['slimeGreen', 14] },
+      { at: 0.55, len: 28, mul: 2.1, ring: ['slimeGreen', 16], elites: ['slimeGreen', 1] },
+      { at: 0.8, len: 28, mul: 2.2, ring: ['wolf', 8], elites: ['slimeGreen', 2] },
+    ],
+    rate: 0.5,
+    hpMulBy: { wolf: 0.6 }, dmgMulBy: { wolf: 0.75 },
+    objective: { kind: 'raid', camp: [0, -110], crates: 10, needed: 3, firstAt: 14, every: 34, groupMin: 1, groupMax: 2 },
   },
-  // 8 North Wagon Road: escort again, with bandits and wolves in the way.
+  // 8 North Wagon Road: escort again, with bandits and wolves in the way, and the Ambusher at the end.
   {
-    theme: 'escort', icon: 'escort', node: [170, 86], duration: 330,
+    theme: 'escort', icon: 'escort', node: [170, 86], duration: 540, stageBoss: 'banditAmbusher',
     mix: [[0, { bandit: 2, slimeGreen: 1, banditArcher: 1 }], [0.4, { bandit: 2, wolf: 2, banditArcher: 1 }]],
-    rings: [[0.35, 'bandit', 10], [0.7, 'wolf', 8]], elites: [[0.55, 'bandit']], swarms: [[0.35, 0.42, 1.8], [0.7, 0.77, 2]], rate: 0.5, scale: 0.5, toughness: 0.55,
-    hpMulBy: { wolf: 0.45 }, dmgMulBy: { wolf: 0.6 },
-    objective: { kind: 'escort', path: ROAD_NORTH, hp: 930, seconds: 330 },
+    elites: [[0.42, 'bandit']],
+    reds: [
+      { at: 0.3, len: 26, mul: 1.8, ring: ['bandit', 10] },
+      { at: 0.55, len: 28, mul: 2, ring: ['wolf', 8], elites: ['bandit', 1] },
+      { at: 0.8, len: 28, mul: 2.1, ring: ['bandit', 12], elites: ['bandit', 2] },
+    ],
+    rate: 0.5,
+    hpMulBy: { wolf: 0.6 }, dmgMulBy: { wolf: 0.75 },
+    objective: { kind: 'escort', path: ROAD_NORTH, hp: 1500, seconds: 540 },
   },
-  // 9 Bandit Camp: plain survival against bandits and their archers (src/sim/archer.ts).
+  // 9 Bandit Camp: plain survival against bandits and their archers (src/sim/archer.ts); the Brute guards the camp.
   {
-    theme: 'survive', icon: 'raid', node: [116, 64], duration: 360,
+    theme: 'survive', icon: 'raid', node: [116, 64], duration: 540, stageBoss: 'banditBrute',
     mix: [[0, { bandit: 3, slimeGreen: 1, banditArcher: 1 }], [0.4, { bandit: 3, wolf: 1, banditArcher: 2 }]],
-    rings: [[0.25, 'bandit', 16], [0.55, 'bandit', 20], [0.85, 'wolf', 10]], elites: [[0.4, 'bandit'], [0.75, 'bandit']],
-    swarms: [[0.25, 0.31, 2], [0.55, 0.62, 2.1], [0.85, 0.92, 2.2]],
-    hpMulBy: { wolf: 0.45 }, dmgMulBy: { wolf: 0.6 }, scale: 0.5, toughness: 0.15,
+    elites: [[0.38, 'bandit']],
+    reds: [
+      { at: 0.25, len: 28, mul: 2, ring: ['bandit', 16] },
+      { at: 0.5, len: 30, mul: 2.1, ring: ['bandit', 20], elites: ['bandit', 2] },
+      { at: 0.78, len: 30, mul: 2.2, ring: ['wolf', 10], elites: ['bandit', 3] },
+    ],
+    hpMulBy: { wolf: 0.6 }, dmgMulBy: { wolf: 0.75 },
   },
   // 10 Bandit Chief's Fort: the big boss.
   // The Bandit Chief (src/sim/chief.ts): stomps, slams his club and calls his gang.
   {
-    theme: 'bigBoss', icon: 'boss', node: [184, 32], duration: 120,
+    theme: 'bigBoss', icon: 'boss', node: [184, 32], duration: 660, stageBoss: 'banditChief', boss: 'banditChief',
     mix: [[0, { bandit: 2, slimeGreen: 2, banditArcher: 1 }], [0.5, { bandit: 3, slimePoison: 1, wolf: 1, banditArcher: 1 }]],
-    rings: [[0.4, 'bandit', 18]], elites: [[0.6, 'bandit']],
-    hpMulBy: { wolf: 0.45 }, dmgMulBy: { wolf: 0.6 },
-    boss: 'banditChief', bossHpMul: 1.6, scale: 0.5, toughness: 0.41,
+    elites: [[0.35, 'bandit']],
+    reds: [
+      { at: 0.2, len: 28, mul: 2, ring: ['bandit', 16] },
+      { at: 0.5, len: 30, mul: 2.2, ring: ['bandit', 20], elites: ['bandit', 2] },
+      { at: 0.8, len: 30, mul: 2.4, ring: ['wolf', 12], elites: ['bandit', 3] },
+    ],
+    hpMulBy: { wolf: 0.6 }, dmgMulBy: { wolf: 0.75 },
   },
 ];
 
 // ---------------------------------------------------------------------------------------------------------------
 // Zone 2: Mushroom Forest (Lv 10–20)
 
-const FOREST_ROAD_A: readonly (readonly [number, number])[] = [
+const FOREST_ROAD_A: Road = longRoad([
   [-520, 200], [-60, 100], [420, 320], [900, 120], [1400, -120], [1900, 40], [2500, 320], [3100, 160],
-];
-const FOREST_ROAD_B: readonly (readonly [number, number])[] = [
+], 1.15, 0.2);
+const FOREST_ROAD_B: Road = longRoad([
   [140, 460], [-160, 180], [220, -120], [-120, -480], [420, -820], [60, -1220], [-380, -1580], [-60, -2000], [380, -2400],
-];
+], 1.2, 0.2);
 
 const MUSHROOM_SPECS: readonly StageSpec[] = [
-  // 1 Mushroom Edge
+  // 1 Mushroom Edge: the Elder Mushroom.
   {
-    theme: 'survive', icon: 'mushroom', node: [40, 170], duration: 270,
+    theme: 'survive', icon: 'mushroom', node: [40, 170], duration: 420, stageBoss: 'elderMushroom',
     mix: [[0, { mushroom: 1 }], [0.3, { mushroom: 3, bat: 1 }]],
-    rings: [[0.35, 'mushroom', 14]], elites: [[0.6, 'mushroom']], swarms: [[0.35, 0.42, 2]],
+    elites: [[0.38, 'mushroom']],
+    reds: [
+      { at: 0.25, len: 24, mul: 2, ring: ['mushroom', 12] },
+      { at: 0.5, len: 26, mul: 2.1, ring: ['mushroom', 14], elites: ['mushroom', 1] },
+      { at: 0.78, len: 28, mul: 2.2, ring: ['bat', 14], elites: ['mushroom', 1] },
+    ],
   },
-  // 2 Bat Hollow
+  // 2 Bat Hollow: the Bat Matriarch.
   {
-    theme: 'survive', icon: 'bat', node: [92, 150], duration: 300,
+    theme: 'survive', icon: 'bat', node: [92, 150], duration: 480, stageBoss: 'batMatriarch',
     mix: [[0, { mushroom: 2, bat: 2 }], [0.4, { mushroom: 2, bat: 3 }]],
-    rings: [[0.3, 'bat', 18], [0.65, 'bat', 22]], elites: [[0.5, 'bat']], swarms: [[0.3, 0.37, 2], [0.65, 0.72, 2]],
+    elites: [[0.38, 'bat']],
+    reds: [
+      { at: 0.25, len: 24, mul: 2, ring: ['bat', 16] },
+      { at: 0.5, len: 26, mul: 2.1, ring: ['bat', 18], elites: ['bat', 1] },
+      { at: 0.78, len: 28, mul: 2.2, ring: ['bat', 22], elites: ['mushroom', 2] },
+    ],
   },
-  // 3 Forest Cart Track: escort
+  // 3 Forest Cart Track: escort, and the Spore Keeper waits at the end.
   {
-    theme: 'escort', icon: 'escort', node: [140, 172], duration: 300,
+    theme: 'escort', icon: 'escort', node: [140, 172], duration: 540, stageBoss: 'sporekeeper',
     mix: [[0, { mushroom: 3, bat: 2 }]],
-    rings: [[0.4, 'mushroom', 14]], elites: [[0.65, 'mushroom']], swarms: [[0.5, 0.58, 1.8]], rate: 0.42,
-    objective: { kind: 'escort', path: FOREST_ROAD_A, hp: 1600, seconds: 300 },
+    elites: [[0.42, 'mushroom']],
+    reds: [
+      { at: 0.3, len: 24, mul: 1.8, ring: ['mushroom', 12] },
+      { at: 0.55, len: 26, mul: 2, ring: ['bat', 14], elites: ['mushroom', 1] },
+      { at: 0.8, len: 26, mul: 2, ring: ['mushroom', 16], elites: ['bat', 2] },
+    ],
+    rate: 0.45,
+    objective: { kind: 'escort', path: FOREST_ROAD_A, hp: 2900, seconds: 540 },
   },
-  // 4 Glow Garden: defend
+  // 4 Glow Garden: defend; the Glow Guardian.
   {
-    theme: 'defend', icon: 'defend', node: [186, 146], duration: 300,
+    theme: 'defend', icon: 'defend', node: [186, 146], duration: 540, stageBoss: 'glowGuardian',
     mix: [[0, { mushroom: 3, bat: 2 }]],
-    rings: [[0.3, 'mushroom', 16], [0.7, 'bat', 22]], elites: [[0.45, 'mushroom'], [0.8, 'bat']], swarms: [[0.3, 0.37, 2], [0.7, 0.78, 2]], rate: 0.42,
-    objective: { kind: 'defend', at: [0, -260], hp: 3600 },
+    elites: [[0.4, 'mushroom']],
+    reds: [
+      { at: 0.25, len: 26, mul: 2, ring: ['mushroom', 14] },
+      { at: 0.5, len: 28, mul: 2.1, ring: ['bat', 18], elites: ['mushroom', 1] },
+      { at: 0.78, len: 28, mul: 2.2, ring: ['bat', 22], elites: ['mushroom', 2] },
+    ],
+    rate: 0.45,
+    objective: { kind: 'defend', at: [0, -260], hp: 6500 },
   },
   // 5 Wolf Alpha's Den: mid-zone boss.
   // The Wolf Alpha (src/sim/alpha.ts): charges down a marked lane and howls to call the pack.
   {
-    theme: 'boss', icon: 'boss', node: [236, 168], duration: 110,
-    mix: [[0, { mushroom: 3, bat: 2 }]],
-    rings: [[0.5, 'bat', 16]], elites: [[0.7, 'mushroom']],
-    boss: 'wolfAlpha', bossHpMul: 2.2,
+    theme: 'boss', icon: 'boss', node: [236, 168], duration: 660, stageBoss: 'wolfAlpha', boss: 'wolfAlpha',
+    mix: [[0, { mushroom: 3, bat: 2 }], [0.5, { mushroom: 2, bat: 2, wolf: 1 }]],
+    elites: [[0.35, 'mushroom']],
+    reds: [
+      { at: 0.2, len: 26, mul: 2, ring: ['mushroom', 14] },
+      { at: 0.5, len: 28, mul: 2.2, ring: ['bat', 18], elites: ['mushroom', 2] },
+      { at: 0.78, len: 30, mul: 2.3, ring: ['wolf', 8], elites: ['wolf', 1] },
+    ],
+    rate: 0.6,
   },
-  // 6 Wolf Glade: fast waves
+  // 6 Wolf Glade: fast waves; the Shadow Wolf.
   {
-    theme: 'wolves', icon: 'wolves', node: [276, 126], duration: 300,
+    theme: 'wolves', icon: 'wolves', node: [276, 126], duration: 540, stageBoss: 'shadowWolf',
     mix: [[0, { mushroom: 1, wolf: 2 }], [0.3, { bat: 1, wolf: 3 }]],
-    rings: [[0.3, 'wolf', 8], [0.6, 'wolf', 10], [0.85, 'wolf', 12]], elites: [[0.5, 'wolf']],
-    swarms: [[0.2, 0.28, 2], [0.45, 0.53, 2.2], [0.7, 0.78, 2.4]], rate: 0.9, scale: 0.59,
+    elites: [[0.38, 'wolf']],
+    reds: [
+      { at: 0.25, len: 26, mul: 2.1, ring: ['wolf', 8] },
+      { at: 0.5, len: 28, mul: 2.2, ring: ['wolf', 10], elites: ['wolf', 1] },
+      { at: 0.78, len: 30, mul: 2.4, ring: ['wolf', 12], elites: ['wolf', 2] },
+    ],
+    rate: 0.9,
   },
-  // 7 Abandoned Hut: bandit raid
+  // 7 Abandoned Hut: bandit raid; the Nightwing.
   {
-    theme: 'raid', icon: 'raid', node: [226, 98], duration: 320,
+    theme: 'raid', icon: 'raid', node: [226, 98], duration: 600, stageBoss: 'nightwing',
     mix: [[0, { mushroom: 2, bat: 1 }], [0.4, { mushroom: 2, bat: 1, wolf: 1 }]],
-    rings: [[0.5, 'mushroom', 12]], elites: [[0.7, 'mushroom']], rate: 0.5, scale: 0.65,
-    objective: { kind: 'raid', camp: [0, -110], crates: 10, needed: 3, firstAt: 14, every: 28, groupMin: 1, groupMax: 2 },
+    elites: [[0.42, 'mushroom']],
+    reds: [
+      { at: 0.3, len: 26, mul: 2, ring: ['mushroom', 12] },
+      { at: 0.55, len: 28, mul: 2.1, ring: ['bat', 14], elites: ['mushroom', 1] },
+      { at: 0.8, len: 28, mul: 2.2, ring: ['wolf', 8], elites: ['mushroom', 2] },
+    ],
+    rate: 0.5,
+    objective: { kind: 'raid', camp: [0, -110], crates: 10, needed: 3, firstAt: 14, every: 36, groupMin: 1, groupMax: 2 },
   },
-  // 8 Dark Cart Track: escort with wolves
+  // 8 Dark Cart Track: escort with wolves, led by the Pack Master.
   {
-    theme: 'escort', icon: 'escort', node: [170, 80], duration: 340,
+    theme: 'escort', icon: 'escort', node: [170, 80], duration: 660, stageBoss: 'packmaster',
     mix: [[0, { wolf: 2, bat: 2 }], [0.4, { wolf: 3, bat: 2, mushroom: 1 }]],
-    rings: [[0.35, 'wolf', 8], [0.7, 'bat', 22]], elites: [[0.55, 'wolf']], swarms: [[0.35, 0.42, 1.8], [0.7, 0.77, 2]], rate: 0.5,
-    objective: { kind: 'escort', path: FOREST_ROAD_B, hp: 2000, seconds: 340 },
+    elites: [[0.42, 'wolf']],
+    reds: [
+      { at: 0.3, len: 26, mul: 1.8, ring: ['wolf', 8] },
+      { at: 0.55, len: 28, mul: 2, ring: ['bat', 20], elites: ['wolf', 1] },
+      { at: 0.8, len: 28, mul: 2.1, ring: ['wolf', 10], elites: ['wolf', 2] },
+    ],
+    rate: 0.5,
+    objective: { kind: 'escort', path: FOREST_ROAD_B, hp: 3900, seconds: 660 },
   },
-  // 9 Giant Mushroom Glade
+  // 9 Giant Mushroom Glade: the Giant Mushroom.
   {
-    theme: 'survive', icon: 'mushroom', node: [112, 58], duration: 360,
+    theme: 'survive', icon: 'mushroom', node: [112, 58], duration: 660, stageBoss: 'giantMushroom',
     mix: [[0, { mushroom: 2, bat: 2, wolf: 1 }], [0.5, { mushroom: 2, bat: 2, wolf: 3 }]],
-    rings: [[0.25, 'mushroom', 20], [0.55, 'bat', 28], [0.85, 'wolf', 10]], elites: [[0.4, 'mushroom'], [0.75, 'wolf']],
-    swarms: [[0.25, 0.31, 2], [0.55, 0.62, 2.1], [0.85, 0.92, 2.2]],
-    scale: 0.5, toughness: 0.55,
+    elites: [[0.38, 'mushroom']],
+    reds: [
+      { at: 0.25, len: 28, mul: 2, ring: ['mushroom', 18] },
+      { at: 0.5, len: 30, mul: 2.1, ring: ['bat', 24], elites: ['mushroom', 2] },
+      { at: 0.78, len: 30, mul: 2.2, ring: ['wolf', 10], elites: ['wolf', 2] },
+    ],
   },
   // 10 Mushroom Queen's Court
   {
-    theme: 'bigBoss', icon: 'queen', node: [186, 30], duration: 150,
+    theme: 'bigBoss', icon: 'queen', node: [186, 30], duration: 780, stageBoss: 'mushroomQueen', boss: 'mushroomQueen',
     mix: [[0, { mushroom: 3, bat: 2 }], [0.5, { mushroom: 2, bat: 2, wolf: 2 }]],
-    rings: [[0.4, 'mushroom', 18]], elites: [[0.6, 'wolf']],
-    boss: 'mushroomQueen', bossHpMul: 0.5, scale: 0.5, toughness: 0.35,
+    elites: [[0.35, 'mushroom']],
+    reds: [
+      { at: 0.2, len: 28, mul: 2, ring: ['mushroom', 16] },
+      { at: 0.5, len: 30, mul: 2.2, ring: ['bat', 22], elites: ['mushroom', 2] },
+      { at: 0.8, len: 32, mul: 2.4, ring: ['wolf', 12], elites: ['wolf', 3] },
+    ],
   },
 ];
 
@@ -463,5 +698,5 @@ export function nextZoneStage(stage: ZoneStage): ZoneStage | null {
 
 /** Stages that appear in the stage info panel's monster list: all but the boss. */
 export function regularMonsters(stage: ZoneStage): MonsterId[] {
-  return stage.monsters.filter((m) => m !== stage.boss);
+  return stage.monsters.filter((m) => m !== stage.stageBoss);
 }

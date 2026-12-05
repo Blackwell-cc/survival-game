@@ -293,6 +293,19 @@ export function applyEnvSteps(stage: ZoneStage): void {
   if (process.env.DMGSTEP !== undefined) def.monsterDmgMul = 1 + Number(process.env.DMGSTEP) * (stage.index - 1);
 }
 
+/**
+ * The win rate the balance bot should reach on each stage with a character at the stage's recommended level and NO gear
+ * (GEAR=none): the targets of docs/03-stages-monsters.md. A player with gear or a better hand than the bot wins clearly more.
+ */
+const WIN_TARGETS: Record<string, readonly number[]> = {
+  meadow: [0.92, 0.9, 0.85, 0.8, 0.45, 0.72, 0.7, 0.66, 0.62, 0.35],
+  mushroom: [0.85, 0.8, 0.74, 0.7, 0.42, 0.68, 0.64, 0.6, 0.57, 0.33],
+};
+
+export function targetFor(stage: ZoneStage): number {
+  return WIN_TARGETS[stage.zone]?.[stage.index - 1] ?? 0.7;
+}
+
 /** The pieces a class wears, in the order a player fills the slots: weapon, left hand, head, body, then legs, feet, ring. */
 const KIT_PIECES: Record<ClassId, readonly GearBaseId[]> = {
   warrior: ['swordIron', 'shieldWood', 'helmIron', 'armorIron', 'greavesIron', 'bootsIron', 'ringRuby'],
