@@ -1118,7 +1118,7 @@
         384,
         128
       ],
-      "scale": 4,
+      "scale": 1,
       "frameInfo": {
         "count": 3,
         "grid": [
@@ -1148,6 +1148,7 @@
       "prompt": "Use-case stylized-concept. Original fantasy RPG crisp PIXEL ART raster ground material, orthographic directly top down. No perspective, labels, text, frames, characters or scene. Native HD detail, calm medium value slightly desaturated warm sunrise setting. Genuine transparent background unless material fills canvas. Hard pixel edges, no antialiasing, no external outline or drop shadow. Native128x128 seamless RIVER WATER tile, full-frame edge-to-edge water, NOT transparent. Frame1 of three gentle loop frames. Muted blue-grey teal river water with broad quiet tonal currents and a FEW small low-contrast short horizontal ripple dashes. Same base water colour and calm density all frames; frame1 highlight displacement only 0px horizontally, not dramatic motion. No riverbanks, rocks, sea foam or large waves, no bright sparkles, no shallow pebbles. Palette muted #5a8585 #648f8e #6e9895 #7ca29b #8aaca2 #9bb8ac #adc2b4. Most tile should be quiet mid-tone. Wrap both directions.\n\nUse-case stylized-concept. Original fantasy RPG crisp PIXEL ART raster ground material, orthographic directly top down. No perspective, labels, text, frames, characters or scene. Native HD detail, calm medium value slightly desaturated warm sunrise setting. Genuine transparent background unless material fills canvas. Hard pixel edges, no antialiasing, no external outline or drop shadow. Native128x128 seamless RIVER WATER tile, full-frame edge-to-edge water, NOT transparent. Frame2 of three gentle loop frames. Muted blue-grey teal river water with broad quiet tonal currents and a FEW small low-contrast short horizontal ripple dashes. Same base water colour and calm density all frames; frame2 highlight displacement only 1px horizontally, not dramatic motion. No riverbanks, rocks, sea foam or large waves, no bright sparkles, no shallow pebbles. Palette muted #5a8585 #648f8e #6e9895 #7ca29b #8aaca2 #9bb8ac #adc2b4. Most tile should be quiet mid-tone. Wrap both directions.\n\nUse-case stylized-concept. Original fantasy RPG crisp PIXEL ART raster ground material, orthographic directly top down. No perspective, labels, text, frames, characters or scene. Native HD detail, calm medium value slightly desaturated warm sunrise setting. Genuine transparent background unless material fills canvas. Hard pixel edges, no antialiasing, no external outline or drop shadow. Native128x128 seamless RIVER WATER tile, full-frame edge-to-edge water, NOT transparent. Frame3 of three gentle loop frames. Muted blue-grey teal river water with broad quiet tonal currents and a FEW small low-contrast short horizontal ripple dashes. Same base water colour and calm density all frames; frame3 highlight displacement only 2px horizontally, not dramatic motion. No riverbanks, rocks, sea foam or large waves, no bright sparkles, no shallow pebbles. Palette muted #5a8585 #648f8e #6e9895 #7ca29b #8aaca2 #9bb8ac #adc2b4. Most tile should be quiet mid-tone. Wrap both directions.",
       "wrap": "each frame LR+TB, compatible edges between all frames",
       "transparent": false,
+      "deliveryNote": "Prompt56 updated by Claude: native384x128, three128px cells, no blow-up.",
       "path": "art/incoming/tile_town_water_3f.png",
       "colors": 6,
       "palette": [
@@ -1158,7 +1159,7 @@
         "#739e98",
         "#7ea8a1"
       ],
-      "sha256": "72b2a7a3fe2c256645e86acde17cb1c1785e858fc224726399ffb86b7c15e4f8",
+      "sha256": "ec5a5fee86d8d1060081f5d2c522c05d11d697904160d58504bc19fdd863a2b6",
       "guidePaths": [
         "art/source/n49-water_frame_1-guide.png",
         "art/source/n49-water_frame_2-guide.png",
@@ -1174,7 +1175,7 @@
   ],
   "validation": {
     "PNG": 35,
-    "fullExpandedPixels": 10837504,
+    "fullSourcePixels": 10100224,
     "allBinaryAlpha": true,
     "paletteMax": 24,
     "baseVariantPairEdges": "all LR+TB PASS",
@@ -1190,8 +1191,10 @@
     "canonicalPipeline": {
       "standardExactGrids": 32,
       "perFileGridFlags": 2,
-      "expandedWaterUnsupported": 1,
-      "nativeWaterCopy": "3frames128x128 unchanged, full RGBA matches expanded x4"
+      "nativeWaterCopy": 1,
+      "canonicalPassed": 35,
+      "canonicalFailed": 0,
+      "note": "Water delivered native384x128 per updated prompt56; COPY3frames128x128 unchanged."
     },
     "assets": [
       {
@@ -1574,10 +1577,10 @@
           384,
           128
         ],
-        "scale": 4,
+        "scale": 1,
         "colors": 6,
-        "sha256": "72b2a7a3fe2c256645e86acde17cb1c1785e858fc224726399ffb86b7c15e4f8",
-        "pipelineRGBA": "identical native output (native COPY workaround; canonical expanded rejected)"
+        "sha256": "ec5a5fee86d8d1060081f5d2c522c05d11d697904160d58504bc19fdd863a2b6",
+        "pipelineRGBA": "identical native output (native COPY3frames128x128)"
       }
     ]
   },
@@ -1897,6 +1900,6 @@
     }
   ],
   "sunEmblem": "circle with exactly8 SHORT rays~18nativepx beyondring; native source-preserving sun-tip correction",
-  "knownConverterLimit": "Expanded canonical1536x512 water_3f rejected by sheet detector max256frame; native384x128 COPY3frames128 succeeds, full RGBA matches canonical exactx4. Per-file min-grid32 wall/48blob. No tools/runtime edits.",
-  "pending": "Revision9 still needs Claude review; N47 hero pilot was owner-approved on 2026-12-05 20:20; sheet runtime integration is not claimed; this handoff does not edit registry/runtime."
+  "knownConverterLimit": "Resolved by updated prompt56: water canonical is native384x128, COPY3frames128 succeeds. All35 canonical files pass including per-file min-grid32 wall/48blob. No tools/runtime edits.",
+  "pending": "Revision9 was accepted by Claude main review5599504 per queue19:52; N47 hero pilot was owner-approved on 2026-12-05 20:20; sheet runtime integration is not claimed; this handoff does not edit registry/runtime."
 }
