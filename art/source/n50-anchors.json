@@ -1478,5 +1478,798 @@
       59,
       158
     ]
+  },
+  "house_blue": {
+    "units": "nativeGridPixels",
+    "origin": [
+      150,
+      318
+    ],
+    "frontBaseRow": 318,
+    "doorCentre": [
+      184,
+      262
+    ],
+    "doorBase": [
+      184,
+      305
+    ],
+    "chimneyTop": [
+      208,
+      29
+    ],
+    "lanterns": [
+      [
+        140,
+        237
+      ]
+    ],
+    "windowLights": [
+      [
+        125,
+        147
+      ],
+      [
+        84,
+        251
+      ]
+    ],
+    "blockingFootprint": {
+      "x": 31,
+      "y": 277,
+      "width": 231,
+      "depth": 42,
+      "bottom": 319
+    }
+  },
+  "house_green": {
+    "units": "nativeGridPixels",
+    "origin": [
+      130,
+      278
+    ],
+    "frontBaseRow": 278,
+    "doorCentre": [
+      70,
+      237
+    ],
+    "doorBase": [
+      70,
+      268
+    ],
+    "chimneyTop": [
+      145,
+      91
+    ],
+    "lanterns": [
+      [
+        40,
+        211
+      ]
+    ],
+    "windowLights": [
+      [
+        92,
+        162
+      ],
+      [
+        126,
+        228
+      ]
+    ],
+    "laundryLine": [
+      [
+        173,
+        215
+      ],
+      [
+        242,
+        207
+      ]
+    ],
+    "blockingFootprint": {
+      "x": 20,
+      "y": 247,
+      "width": 163,
+      "depth": 32,
+      "bottom": 279
+    },
+    "additionalBlockers": [
+      {
+        "part": "laundry pole only; cloth is not a wall",
+        "x": 235,
+        "y": 260,
+        "width": 9,
+        "depth": 11
+      }
+    ]
+  },
+  "bridge": {
+    "units": "nativeGridPixels",
+    "origin": [
+      180,
+      218
+    ],
+    "frontBaseRow": 218,
+    "lanterns": [
+      [
+        72,
+        78
+      ],
+      [
+        277,
+        78
+      ],
+      [
+        46,
+        130
+      ],
+      [
+        305,
+        130
+      ]
+    ],
+    "walkableDeck": [
+      [
+        24,
+        191
+      ],
+      [
+        70,
+        129
+      ],
+      [
+        122,
+        117
+      ],
+      [
+        173,
+        114
+      ],
+      [
+        225,
+        117
+      ],
+      [
+        277,
+        129
+      ],
+      [
+        326,
+        191
+      ],
+      [
+        326,
+        198
+      ],
+      [
+        277,
+        149
+      ],
+      [
+        225,
+        135
+      ],
+      [
+        173,
+        132
+      ],
+      [
+        122,
+        135
+      ],
+      [
+        70,
+        149
+      ],
+      [
+        24,
+        198
+      ]
+    ],
+    "railCollisions": [
+      {
+        "shape": "polyline",
+        "points": [
+          [
+            72,
+            109
+          ],
+          [
+            122,
+            98
+          ],
+          [
+            173,
+            93
+          ],
+          [
+            225,
+            98
+          ],
+          [
+            277,
+            109
+          ]
+        ],
+        "radius": 3,
+        "blocksMovement": true
+      },
+      {
+        "shape": "polyline",
+        "points": [
+          [
+            46,
+            179
+          ],
+          [
+            98,
+            157
+          ],
+          [
+            173,
+            151
+          ],
+          [
+            249,
+            157
+          ],
+          [
+            305,
+            179
+          ]
+        ],
+        "radius": 3,
+        "blocksMovement": true
+      }
+    ],
+    "deckEntryPoints": [
+      [
+        24,
+        194
+      ],
+      [
+        324,
+        194
+      ]
+    ],
+    "blockingFootprint": null,
+    "blockingFootprintNote": "No filled bridge-body rectangle. Use the two rail collision polygons only; walkableDeck stays open."
+  },
+  "dock": {
+    "units": "nativeGridPixels",
+    "origin": [
+      120,
+      138
+    ],
+    "frontBaseRow": 138,
+    "boatCentre": [
+      185,
+      89
+    ],
+    "boatBow": [
+      199,
+      127
+    ],
+    "boatBounds": [
+      152,
+      38,
+      220,
+      134
+    ],
+    "dockEntry": [
+      42,
+      21
+    ],
+    "mooringPoints": [
+      [
+        38,
+        46
+      ],
+      [
+        137,
+        42
+      ],
+      [
+        40,
+        92
+      ],
+      [
+        142,
+        93
+      ]
+    ],
+    "walkableDeck": [
+      [
+        40,
+        50
+      ],
+      [
+        136,
+        50
+      ],
+      [
+        141,
+        109
+      ],
+      [
+        38,
+        109
+      ]
+    ],
+    "blockingFootprint": null,
+    "blockingFootprintNote": "Deck is walkable; use mooring-post supports and separate boat bounds, not one filled rectangle across the deck.",
+    "postCollisions": [
+      {
+        "shape": "circle",
+        "centre": [
+          38,
+          46
+        ],
+        "radius": 3
+      },
+      {
+        "shape": "circle",
+        "centre": [
+          137,
+          42
+        ],
+        "radius": 3
+      },
+      {
+        "shape": "circle",
+        "centre": [
+          40,
+          92
+        ],
+        "radius": 3
+      },
+      {
+        "shape": "circle",
+        "centre": [
+          142,
+          93
+        ],
+        "radius": 3
+      }
+    ],
+    "boatPlacement": {
+      "centre": [
+        185,
+        89
+      ],
+      "bow": [
+        199,
+        127
+      ],
+      "bounds": [
+        152,
+        38,
+        220,
+        134
+      ]
+    }
+  },
+  "well": {
+    "units": "nativeGridPixels",
+    "origin": [
+      60,
+      138
+    ],
+    "frontBaseRow": 138,
+    "bucketCentre": [
+      66,
+      99
+    ],
+    "lanterns": [],
+    "windowLights": [],
+    "blockingFootprint": {
+      "x": 20,
+      "y": 119,
+      "width": 76,
+      "depth": 20,
+      "bottom": 139
+    }
+  },
+  "windmill": {
+    "units": "nativeGridPixels",
+    "origin": [
+      160,
+      478
+    ],
+    "frontBaseRow": 478,
+    "doorCentre": [
+      156,
+      440
+    ],
+    "doorBase": [
+      156,
+      472
+    ],
+    "windowLights": [
+      [
+        156,
+        327
+      ]
+    ],
+    "sailCentre": [
+      156,
+      227
+    ],
+    "sailTips": [
+      [
+        33,
+        94
+      ],
+      [
+        276,
+        99
+      ],
+      [
+        33,
+        350
+      ],
+      [
+        271,
+        361
+      ]
+    ],
+    "blockingFootprint": {
+      "x": 64,
+      "y": 435,
+      "width": 180,
+      "depth": 44,
+      "bottom": 479
+    }
+  },
+  "camp_tent": {
+    "units": "nativeGridPixels",
+    "origin": [
+      120,
+      198
+    ],
+    "frontBaseRow": 198,
+    "doorCentre": [
+      93,
+      149
+    ],
+    "doorBase": [
+      93,
+      186
+    ],
+    "pennant": [
+      111,
+      21
+    ],
+    "guyRopePegs": [
+      [
+        13,
+        181
+      ],
+      [
+        220,
+        147
+      ],
+      [
+        169,
+        193
+      ]
+    ],
+    "blockingFootprint": {
+      "x": 31,
+      "y": 169,
+      "width": 172,
+      "depth": 30,
+      "bottom": 199
+    }
+  },
+  "camp_stall": {
+    "units": "nativeGridPixels",
+    "origin": [
+      100,
+      158
+    ],
+    "frontBaseRow": 158,
+    "interaction": [
+      105,
+      158
+    ],
+    "counterCentre": [
+      105,
+      130
+    ],
+    "blockingFootprint": {
+      "x": 21,
+      "y": 136,
+      "width": 151,
+      "depth": 23,
+      "bottom": 159
+    }
+  },
+  "rock_group": {
+    "units": "nativeGridPixels",
+    "origin": [
+      60,
+      78
+    ],
+    "frontBaseRow": 78,
+    "blockingFootprint": {
+      "x": 16,
+      "y": 59,
+      "width": 82,
+      "depth": 20,
+      "bottom": 79
+    }
+  },
+  "campfire_3f": {
+    "units": "nativeCellPixels",
+    "origin": [
+      32,
+      62
+    ],
+    "frontBaseRow": 62,
+    "fireLight": [
+      32,
+      45
+    ],
+    "smokeTop": [
+      32,
+      8
+    ],
+    "smokeTopByFrame": [
+      [
+        33,
+        12
+      ],
+      [
+        39,
+        10
+      ],
+      [
+        31,
+        8
+      ]
+    ],
+    "blockingFootprint": {
+      "x": 8,
+      "y": 40,
+      "width": 49,
+      "depth": 23,
+      "bottom": 63
+    },
+    "frameInfo": {
+      "count": 3,
+      "grid": [
+        64,
+        64
+      ]
+    },
+    "frames": [
+      {
+        "index": 0,
+        "units": "nativeCellPixels",
+        "origin": [
+          32,
+          62
+        ],
+        "frontBaseRow": 62,
+        "fireLight": [
+          32,
+          45
+        ],
+        "smokeTop": [
+          33,
+          12
+        ],
+        "blockingFootprint": {
+          "x": 8,
+          "y": 40,
+          "width": 49,
+          "depth": 23,
+          "bottom": 63
+        }
+      },
+      {
+        "index": 1,
+        "units": "nativeCellPixels",
+        "origin": [
+          32,
+          62
+        ],
+        "frontBaseRow": 62,
+        "fireLight": [
+          32,
+          45
+        ],
+        "smokeTop": [
+          39,
+          10
+        ],
+        "blockingFootprint": {
+          "x": 8,
+          "y": 40,
+          "width": 49,
+          "depth": 23,
+          "bottom": 63
+        }
+      },
+      {
+        "index": 2,
+        "units": "nativeCellPixels",
+        "origin": [
+          32,
+          62
+        ],
+        "frontBaseRow": 62,
+        "fireLight": [
+          32,
+          45
+        ],
+        "smokeTop": [
+          31,
+          8
+        ],
+        "blockingFootprint": {
+          "x": 8,
+          "y": 40,
+          "width": 49,
+          "depth": 23,
+          "bottom": 63
+        }
+      }
+    ],
+    "smokeAnchorRole": "Emitter placement for future smoke FX; no painted grey smoke/no floor glow baked into ground."
+  },
+  "lamp_post": {
+    "units": "nativeGridPixels",
+    "origin": [
+      26,
+      118
+    ],
+    "groundOrigin": [
+      26,
+      118
+    ],
+    "frontBaseRow": 118,
+    "lanterns": [
+      [
+        12,
+        39
+      ]
+    ],
+    "windowLights": [],
+    "blockingFootprint": {
+      "x": 17,
+      "y": 110,
+      "width": 19,
+      "depth": 9,
+      "bottom": 119
+    }
+  },
+  "bench": {
+    "units": "nativeGridPixels",
+    "origin": [
+      60,
+      58
+    ],
+    "groundOrigin": [
+      60,
+      58
+    ],
+    "frontBaseRow": 58,
+    "lanterns": [],
+    "windowLights": [],
+    "blockingFootprint": {
+      "x": 16,
+      "y": 43,
+      "width": 89,
+      "depth": 16,
+      "bottom": 59
+    }
+  },
+  "planter": {
+    "units": "nativeGridPixels",
+    "origin": [
+      32,
+      66
+    ],
+    "groundOrigin": [
+      32,
+      66
+    ],
+    "frontBaseRow": 66,
+    "lanterns": [],
+    "windowLights": [],
+    "blockingFootprint": {
+      "x": 17,
+      "y": 55,
+      "width": 31,
+      "depth": 12,
+      "bottom": 67
+    }
+  },
+  "flower_bed": {
+    "units": "nativeGridPixels",
+    "origin": [
+      60,
+      58
+    ],
+    "groundOrigin": [
+      60,
+      58
+    ],
+    "frontBaseRow": 58,
+    "lanterns": [],
+    "windowLights": [],
+    "blockingFootprint": {
+      "x": 7,
+      "y": 41,
+      "width": 108,
+      "depth": 18,
+      "bottom": 59
+    }
+  },
+  "herb_garden_bed": {
+    "units": "nativeGridPixels",
+    "origin": [
+      60,
+      78
+    ],
+    "groundOrigin": [
+      60,
+      78
+    ],
+    "frontBaseRow": 78,
+    "lanterns": [],
+    "windowLights": [],
+    "blockingFootprint": {
+      "x": 10,
+      "y": 60,
+      "width": 103,
+      "depth": 19,
+      "bottom": 79
+    }
+  },
+  "barrel_group": {
+    "units": "nativeGridPixels",
+    "origin": [
+      56,
+      86
+    ],
+    "groundOrigin": [
+      56,
+      86
+    ],
+    "frontBaseRow": 86,
+    "lanterns": [],
+    "windowLights": [],
+    "blockingFootprint": {
+      "x": 18,
+      "y": 72,
+      "width": 78,
+      "depth": 15,
+      "bottom": 87
+    }
+  },
+  "crate_group": {
+    "units": "nativeGridPixels",
+    "origin": [
+      56,
+      86
+    ],
+    "groundOrigin": [
+      56,
+      86
+    ],
+    "frontBaseRow": 86,
+    "lanterns": [],
+    "windowLights": [],
+    "blockingFootprint": {
+      "x": 15,
+      "y": 71,
+      "width": 83,
+      "depth": 16,
+      "bottom": 87
+    }
   }
 }

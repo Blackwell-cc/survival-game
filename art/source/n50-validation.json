@@ -1,12 +1,109 @@
 {
+  "frozenFirst34SHA": "unchanged",
+  "frozenFirst29SHA": "unchanged",
+  "campfire": {
+    "file": "prop_town_campfire_3f.png",
+    "tool": "original-script-pixel-art",
+    "sourceScript": "art/source/n50-g4-campfire.mjs",
+    "sourceScriptSHA256": "557db73bbb326e2f6965fc0376b4aa2121d7b9256e7192261f09bc3f4ef25ede",
+    "totalGrid": [
+      192,
+      64
+    ],
+    "frameInfo": {
+      "count": 3,
+      "grid": [
+        64,
+        64
+      ]
+    },
+    "RGBAHashes": [
+      "eee8aa67067c55e614d6b1bb58d5c1aa1aea04cdee0b85324dd7979103e9d2c9",
+      "1a4afd42ad629e6e65109422ccce3b81c8af017b457eb0747c53bd58bf130e4f",
+      "a21fc91c1b540a88435e01e5705d1d061a3b5fa49b8746bb7298991525ba27c7"
+    ],
+    "pairwiseDifferences": [
+      {
+        "pair": [
+          0,
+          1
+        ],
+        "pixels": 469
+      },
+      {
+        "pair": [
+          0,
+          2
+        ],
+        "pixels": 411
+      },
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "pixels": 483
+      }
+    ],
+    "frontBaseRows": [
+      62,
+      62,
+      62
+    ],
+    "staticStoneBandRows": [
+      59,
+      62
+    ],
+    "staticStoneBand": "allRGBAidentical",
+    "fireLightByFrame": [
+      [
+        32,
+        45
+      ],
+      [
+        32,
+        45
+      ],
+      [
+        32,
+        45
+      ]
+    ],
+    "smokeAnchorByFrame": [
+      [
+        33,
+        12
+      ],
+      [
+        39,
+        10
+      ],
+      [
+        31,
+        8
+      ]
+    ],
+    "smokeAnchorRole": "Emitter placement for future smoke FX; no painted grey smoke/no floor glow baked into ground.",
+    "pipeline": "COPY3x64/fullRGBA identical",
+    "sourceCounts": {
+      "builtinRasterGuides": 40,
+      "originalScriptAssets": 1
+    },
+    "bodyBlackPixels": 0,
+    "staticVisibleWoodPixels": {
+      "count": 43,
+      "test": "All wood-material pixels exposed in all3frames have identicalRGBA; flame occlusion varies intentionally."
+    }
+  },
+  "frozenFirst24SHA": "unchanged",
   "frozenFirst19SHA": "unchanged",
   "frozenFirst13SHA": "unchanged",
   "frozenFirst7SHA": "unchanged",
   "waterWallCrossPairs": "all4pairs×140rowsRGBA PASS",
   "riverFlow": "112×48clearalpha0",
   "FXemitter": "3pointsfixedacross3poses",
-  "PNG": 24,
-  "fullExpandedPixels": 13957520,
+  "PNG": 41,
+  "fullExpandedPixels": 18564944,
   "alpha": "0/255",
   "paletteCaps": "PASS48/24",
   "pipelineRGBA": "identical",
@@ -35,6 +132,48 @@
       "gatePassage": null,
       "wrap": null,
       "sha256": "73aca3a3899fd96c999c45c636b8c2af3686eacabdd9de5794db1f490cd0c6e5"
+    },
+    {
+      "file": "prop_town_house_blue.png",
+      "grid": [
+        300,
+        320
+      ],
+      "scale": 3,
+      "colors": 42,
+      "colorLimit": 48,
+      "bodyBounds": [
+        9,
+        24,
+        283,
+        318
+      ],
+      "visibleBlackShadowPixels": 751,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "e6eff0e66255fb6bbb743f8edee9550a69b2b8333f689b1c59dc740ecb7df952"
+    },
+    {
+      "file": "prop_town_house_green.png",
+      "grid": [
+        260,
+        280
+      ],
+      "scale": 3,
+      "colors": 39,
+      "colorLimit": 48,
+      "bodyBounds": [
+        8,
+        69,
+        245,
+        278
+      ],
+      "visibleBlackShadowPixels": 689,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "75ed633b13cb80eec538b4a56e0fbfeaf869ec79d952e98e5575e5f1b959d6ed"
     },
     {
       "file": "prop_town_inn.png",
@@ -477,6 +616,90 @@
       "sha256": "5094e9cf1fe3a394fefc53642b2e22b1a3281bc52666778dd78cab864b5110c1"
     },
     {
+      "file": "prop_town_bridge.png",
+      "grid": [
+        360,
+        220
+      ],
+      "scale": 3,
+      "colors": 23,
+      "colorLimit": 48,
+      "bodyBounds": [
+        10,
+        59,
+        340,
+        218
+      ],
+      "visibleBlackShadowPixels": 277,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "90db0e915beec59c690147fdd7ef48648223755bcef57fbe806f769b02afe0b8"
+    },
+    {
+      "file": "prop_town_dock.png",
+      "grid": [
+        240,
+        140
+      ],
+      "scale": 3,
+      "colors": 27,
+      "colorLimit": 48,
+      "bodyBounds": [
+        16,
+        5,
+        217,
+        138
+      ],
+      "visibleBlackShadowPixels": 817,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "3be53067de7e3d44831500f6eb1f05b38682c2c4f7fa92dbc2dd607c85111aa0"
+    },
+    {
+      "file": "prop_town_well.png",
+      "grid": [
+        120,
+        140
+      ],
+      "scale": 3,
+      "colors": 23,
+      "colorLimit": 24,
+      "bodyBounds": [
+        6,
+        5,
+        109,
+        138
+      ],
+      "visibleBlackShadowPixels": 84,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "30672a1e92cde6df0137b433fa254475468800a972979096ff2dcc0edfd57b1e"
+    },
+    {
+      "file": "prop_town_windmill.png",
+      "grid": [
+        320,
+        480
+      ],
+      "scale": 2,
+      "colors": 35,
+      "colorLimit": 48,
+      "bodyBounds": [
+        9,
+        69,
+        302,
+        478
+      ],
+      "visibleBlackShadowPixels": 1117,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "5c20468ae197ffa435e009e1103b43dddd5e2f232fdc2112461585e28716be18"
+    },
+    {
       "file": "prop_town_tree_mushroom.png",
       "grid": [
         300,
@@ -538,6 +761,237 @@
       "gatePassage": null,
       "wrap": null,
       "sha256": "0be846bff93ce20082774a46baa54aeef071de43c7dda41f0848acf307ba4eb7"
+    },
+    {
+      "file": "prop_town_lamp_post.png",
+      "grid": [
+        52,
+        120
+      ],
+      "scale": 3,
+      "colors": 23,
+      "colorLimit": 24,
+      "bodyBounds": [
+        4,
+        4,
+        35,
+        118
+      ],
+      "visibleBlackShadowPixels": 6,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "4a6503ec2152aff0af8902dd92852b590be46c28b9fedce1b9d7c47c6ea53c32"
+    },
+    {
+      "file": "prop_town_bench.png",
+      "grid": [
+        120,
+        60
+      ],
+      "scale": 3,
+      "colors": 10,
+      "colorLimit": 24,
+      "bodyBounds": [
+        13,
+        4,
+        106,
+        58
+      ],
+      "visibleBlackShadowPixels": 161,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "c26b7e703a0202301d21c9084924635db6e5fbf2170e5431349316cc86a31927"
+    },
+    {
+      "file": "prop_town_planter.png",
+      "grid": [
+        64,
+        68
+      ],
+      "scale": 3,
+      "colors": 23,
+      "colorLimit": 24,
+      "bodyBounds": [
+        7,
+        13,
+        58,
+        66
+      ],
+      "visibleBlackShadowPixels": 7,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "b8c658f996668ab54fc07e5d4bb957d8b69e248ac6a86d049be735705b2034fd"
+    },
+    {
+      "file": "prop_town_flower_bed.png",
+      "grid": [
+        120,
+        60
+      ],
+      "scale": 3,
+      "colors": 22,
+      "colorLimit": 24,
+      "bodyBounds": [
+        7,
+        19,
+        114,
+        58
+      ],
+      "visibleBlackShadowPixels": 10,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "182a6193c43d3092bb33f7fd74ed53d8f7907781af4dc9696146ef0e7d87ab2c"
+    },
+    {
+      "file": "prop_town_herb_garden_bed.png",
+      "grid": [
+        120,
+        80
+      ],
+      "scale": 3,
+      "colors": 24,
+      "colorLimit": 24,
+      "bodyBounds": [
+        10,
+        19,
+        117,
+        78
+      ],
+      "visibleBlackShadowPixels": 15,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "884085d8b7f45c41bb5ef851e37a33cf931e2a71290295af642c49f4c8a8dce6"
+    },
+    {
+      "file": "prop_town_barrel_group.png",
+      "grid": [
+        112,
+        88
+      ],
+      "scale": 3,
+      "colors": 15,
+      "colorLimit": 24,
+      "bodyBounds": [
+        17,
+        4,
+        96,
+        86
+      ],
+      "visibleBlackShadowPixels": 13,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "bc62034258c77f310e31a06e0b0ee020117e277b17b19327eae86d0271db24c7"
+    },
+    {
+      "file": "prop_town_crate_group.png",
+      "grid": [
+        112,
+        88
+      ],
+      "scale": 3,
+      "colors": 14,
+      "colorLimit": 24,
+      "bodyBounds": [
+        15,
+        4,
+        97,
+        86
+      ],
+      "visibleBlackShadowPixels": 18,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "d48ead17cafc828632ab34823a78c42d8d00e58a135a1a429d60058812e42b7d"
+    },
+    {
+      "file": "prop_town_camp_tent.png",
+      "grid": [
+        240,
+        200
+      ],
+      "scale": 3,
+      "colors": 26,
+      "colorLimit": 48,
+      "bodyBounds": [
+        9,
+        5,
+        224,
+        198
+      ],
+      "visibleBlackShadowPixels": 568,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "fdda5e6b36849657320c1f1f56bdcc4aeb038c43fde0cba58cd557106ebe7f7a"
+    },
+    {
+      "file": "prop_town_camp_stall.png",
+      "grid": [
+        200,
+        160
+      ],
+      "scale": 3,
+      "colors": 26,
+      "colorLimit": 48,
+      "bodyBounds": [
+        18,
+        5,
+        176,
+        158
+      ],
+      "visibleBlackShadowPixels": 403,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "5cb90b6bec5359fbdb53a86fa82b9b43e11165ebd0e273c8982ba11767dabdc1"
+    },
+    {
+      "file": "prop_town_campfire_3f.png",
+      "grid": [
+        192,
+        64
+      ],
+      "scale": 1,
+      "colors": 22,
+      "colorLimit": 24,
+      "bodyBounds": [
+        8,
+        7,
+        184,
+        62
+      ],
+      "visibleBlackShadowPixels": 111,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "23fbbb6c4b0d110b487c096410b231fcb0f3ea1b939a5dd4e18b334c196823a9"
+    },
+    {
+      "file": "prop_town_rock_group.png",
+      "grid": [
+        120,
+        80
+      ],
+      "scale": 3,
+      "colors": 22,
+      "colorLimit": 24,
+      "bodyBounds": [
+        6,
+        6,
+        109,
+        78
+      ],
+      "visibleBlackShadowPixels": 30,
+      "bodyBlackPixels": 0,
+      "gatePassage": null,
+      "wrap": null,
+      "sha256": "c802bc5be4444101a35eb953eee652d52d8c495de4487f19baaf2cbfecf69b80"
     }
   ]
 }
