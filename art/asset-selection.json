@@ -1077,8 +1077,12 @@
       "prompt": "art/source/town-reference-v4/npc.prompt.txt",
       "replaces": "Earlier N17/N1c64-cell classic-proportion sprites, same8filenames; historical source/integration evidence retained separately",
       "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
+        "status": "integrated-code-referenced",
+        "description": "เมือง v4 (C21) โหลดแผ่น 192 ช่อง วาดครึ่งขนาด จุดเท้า 169 เท่าตัวฮีโร่ HERO5 v2; ยืนเป็น NPC คุยได้และชาวเมืองประกอบฉาก ท่ายืนเดียวกัน 2 ช่อง (ไม่ใช่แอนิเมชัน); รูปหน้าในหน้าต่างคุยตัดจากเฟรมแรก. Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-06 (1536×1024, 1920×1080, 390×844, 844×390) คุยกับครูฝึก เจ้าของบ้านพัก พ่อค้าได้และเห็นรูปหน้า",
+        "evidence": "src/data/town.ts:172, src/render/townArt.ts:27, src/render/townArt.ts:46, src/render/townArt.ts:144, src/scenes/HubScene.ts:116, src/scenes/HubScene.ts:248, src/scenes/HubScene.ts:262, src/scenes/HubScene.ts:457",
+        "integrationRevision": "fba87a9a3360165ae962202a8e9f3c1b62742b65",
+        "referenceKind": "dynamic",
+        "notes": "Code integration and Claude's own headless-browser check; not an owner playtest."
       },
       "initialDeliveryCommit": "e71624e",
       "latestRevisionCommit": "bd858ea6b4fdcc26bebdd7966e18b01270c0c6e8",
@@ -1094,36 +1098,68 @@
       ],
       "usageOverrides": {
         "npc_guard_idle_2f.png": {
-          "status": "ready-to-integrate",
-          "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
+          "status": "integrated-code-referenced",
+          "description": "เมือง v4 (C21) โหลดแผ่น 192 ช่อง วาดครึ่งขนาด จุดเท้า 169 เท่าตัวฮีโร่ HERO5 v2; ยืนเป็น NPC คุยได้และชาวเมืองประกอบฉาก ท่ายืนเดียวกัน 2 ช่อง (ไม่ใช่แอนิเมชัน); รูปหน้าในหน้าต่างคุยตัดจากเฟรมแรก. Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-06 (1536×1024, 1920×1080, 390×844, 844×390) คุยกับครูฝึก เจ้าของบ้านพัก พ่อค้าได้และเห็นรูปหน้า",
+          "evidence": "src/data/town.ts:172, src/render/townArt.ts:27, src/render/townArt.ts:46, src/render/townArt.ts:144, src/scenes/HubScene.ts:116, src/scenes/HubScene.ts:248, src/scenes/HubScene.ts:262, src/scenes/HubScene.ts:457",
+          "integrationRevision": "fba87a9a3360165ae962202a8e9f3c1b62742b65",
+          "referenceKind": "dynamic",
+          "notes": "Code integration and Claude's own headless-browser check; not an owner playtest. File: npc_guard_idle_2f.png."
         },
         "npc_apothecary_idle_2f.png": {
-          "status": "ready-to-integrate",
-          "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
+          "status": "integrated-code-referenced",
+          "description": "เมือง v4 (C21) โหลดแผ่น 192 ช่อง วาดครึ่งขนาด จุดเท้า 169 เท่าตัวฮีโร่ HERO5 v2; ยืนเป็น NPC คุยได้และชาวเมืองประกอบฉาก ท่ายืนเดียวกัน 2 ช่อง (ไม่ใช่แอนิเมชัน); รูปหน้าในหน้าต่างคุยตัดจากเฟรมแรก. Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-06 (1536×1024, 1920×1080, 390×844, 844×390) คุยกับครูฝึก เจ้าของบ้านพัก พ่อค้าได้และเห็นรูปหน้า",
+          "evidence": "src/data/town.ts:172, src/render/townArt.ts:27, src/render/townArt.ts:46, src/render/townArt.ts:144, src/scenes/HubScene.ts:116, src/scenes/HubScene.ts:248, src/scenes/HubScene.ts:262, src/scenes/HubScene.ts:457",
+          "integrationRevision": "fba87a9a3360165ae962202a8e9f3c1b62742b65",
+          "referenceKind": "dynamic",
+          "notes": "Code integration and Claude's own headless-browser check; not an owner playtest. File: npc_apothecary_idle_2f.png."
         },
         "npc_trainer_idle_2f.png": {
-          "status": "ready-to-integrate",
-          "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
+          "status": "integrated-code-referenced",
+          "description": "เมือง v4 (C21) โหลดแผ่น 192 ช่อง วาดครึ่งขนาด จุดเท้า 169 เท่าตัวฮีโร่ HERO5 v2; ยืนเป็น NPC คุยได้และชาวเมืองประกอบฉาก ท่ายืนเดียวกัน 2 ช่อง (ไม่ใช่แอนิเมชัน); รูปหน้าในหน้าต่างคุยตัดจากเฟรมแรก. Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-06 (1536×1024, 1920×1080, 390×844, 844×390) คุยกับครูฝึก เจ้าของบ้านพัก พ่อค้าได้และเห็นรูปหน้า",
+          "evidence": "src/data/town.ts:172, src/render/townArt.ts:27, src/render/townArt.ts:46, src/render/townArt.ts:144, src/scenes/HubScene.ts:116, src/scenes/HubScene.ts:248, src/scenes/HubScene.ts:262, src/scenes/HubScene.ts:457",
+          "integrationRevision": "fba87a9a3360165ae962202a8e9f3c1b62742b65",
+          "referenceKind": "dynamic",
+          "notes": "Code integration and Claude's own headless-browser check; not an owner playtest. File: npc_trainer_idle_2f.png."
         },
         "npc_blacksmith_idle_2f.png": {
-          "status": "ready-to-integrate",
-          "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
+          "status": "integrated-code-referenced",
+          "description": "เมือง v4 (C21) โหลดแผ่น 192 ช่อง วาดครึ่งขนาด จุดเท้า 169 เท่าตัวฮีโร่ HERO5 v2; ยืนเป็น NPC คุยได้และชาวเมืองประกอบฉาก ท่ายืนเดียวกัน 2 ช่อง (ไม่ใช่แอนิเมชัน); รูปหน้าในหน้าต่างคุยตัดจากเฟรมแรก. Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-06 (1536×1024, 1920×1080, 390×844, 844×390) คุยกับครูฝึก เจ้าของบ้านพัก พ่อค้าได้และเห็นรูปหน้า",
+          "evidence": "src/data/town.ts:172, src/render/townArt.ts:27, src/render/townArt.ts:46, src/render/townArt.ts:144, src/scenes/HubScene.ts:116, src/scenes/HubScene.ts:248, src/scenes/HubScene.ts:262, src/scenes/HubScene.ts:457",
+          "integrationRevision": "fba87a9a3360165ae962202a8e9f3c1b62742b65",
+          "referenceKind": "dynamic",
+          "notes": "Code integration and Claude's own headless-browser check; not an owner playtest. File: npc_blacksmith_idle_2f.png."
         },
         "npc_stylist_idle_2f.png": {
-          "status": "ready-to-integrate",
-          "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
+          "status": "integrated-code-referenced",
+          "description": "เมือง v4 (C21) โหลดแผ่น 192 ช่อง วาดครึ่งขนาด จุดเท้า 169 เท่าตัวฮีโร่ HERO5 v2; ยืนเป็น NPC คุยได้และชาวเมืองประกอบฉาก ท่ายืนเดียวกัน 2 ช่อง (ไม่ใช่แอนิเมชัน); รูปหน้าในหน้าต่างคุยตัดจากเฟรมแรก. Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-06 (1536×1024, 1920×1080, 390×844, 844×390) คุยกับครูฝึก เจ้าของบ้านพัก พ่อค้าได้และเห็นรูปหน้า",
+          "evidence": "src/data/town.ts:172, src/render/townArt.ts:27, src/render/townArt.ts:46, src/render/townArt.ts:144, src/scenes/HubScene.ts:116, src/scenes/HubScene.ts:248, src/scenes/HubScene.ts:262, src/scenes/HubScene.ts:457",
+          "integrationRevision": "fba87a9a3360165ae962202a8e9f3c1b62742b65",
+          "referenceKind": "dynamic",
+          "notes": "Code integration and Claude's own headless-browser check; not an owner playtest. File: npc_stylist_idle_2f.png."
         },
         "npc_merchant_idle_2f.png": {
-          "status": "ready-to-integrate",
-          "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
+          "status": "integrated-code-referenced",
+          "description": "เมือง v4 (C21) โหลดแผ่น 192 ช่อง วาดครึ่งขนาด จุดเท้า 169 เท่าตัวฮีโร่ HERO5 v2; ยืนเป็น NPC คุยได้และชาวเมืองประกอบฉาก ท่ายืนเดียวกัน 2 ช่อง (ไม่ใช่แอนิเมชัน); รูปหน้าในหน้าต่างคุยตัดจากเฟรมแรก. Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-06 (1536×1024, 1920×1080, 390×844, 844×390) คุยกับครูฝึก เจ้าของบ้านพัก พ่อค้าได้และเห็นรูปหน้า",
+          "evidence": "src/data/town.ts:172, src/render/townArt.ts:27, src/render/townArt.ts:46, src/render/townArt.ts:144, src/scenes/HubScene.ts:116, src/scenes/HubScene.ts:248, src/scenes/HubScene.ts:262, src/scenes/HubScene.ts:457",
+          "integrationRevision": "fba87a9a3360165ae962202a8e9f3c1b62742b65",
+          "referenceKind": "dynamic",
+          "notes": "Code integration and Claude's own headless-browser check; not an owner playtest. File: npc_merchant_idle_2f.png."
         },
         "npc_elder_idle_2f.png": {
-          "status": "ready-to-integrate",
-          "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
+          "status": "integrated-code-referenced",
+          "description": "เมือง v4 (C21) โหลดแผ่น 192 ช่อง วาดครึ่งขนาด จุดเท้า 169 เท่าตัวฮีโร่ HERO5 v2; ยืนเป็น NPC คุยได้และชาวเมืองประกอบฉาก ท่ายืนเดียวกัน 2 ช่อง (ไม่ใช่แอนิเมชัน); รูปหน้าในหน้าต่างคุยตัดจากเฟรมแรก. Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-06 (1536×1024, 1920×1080, 390×844, 844×390) คุยกับครูฝึก เจ้าของบ้านพัก พ่อค้าได้และเห็นรูปหน้า",
+          "evidence": "src/data/town.ts:172, src/render/townArt.ts:27, src/render/townArt.ts:46, src/render/townArt.ts:144, src/scenes/HubScene.ts:116, src/scenes/HubScene.ts:248, src/scenes/HubScene.ts:262, src/scenes/HubScene.ts:457",
+          "integrationRevision": "fba87a9a3360165ae962202a8e9f3c1b62742b65",
+          "referenceKind": "dynamic",
+          "notes": "Code integration and Claude's own headless-browser check; not an owner playtest. File: npc_elder_idle_2f.png."
         },
         "npc_innkeeper_idle_2f.png": {
-          "status": "ready-to-integrate",
-          "description": "Owner2026-12-06: sameHERO5style/native192/body150/origin96,169/draw.5. Requires NPC192loader+origin+towncamera adapter before activation. Both idle slots hold the same1authored neutral pose; not2authoredposes. Old64-cell integration is historical only."
+          "status": "integrated-code-referenced",
+          "description": "เมือง v4 (C21) โหลดแผ่น 192 ช่อง วาดครึ่งขนาด จุดเท้า 169 เท่าตัวฮีโร่ HERO5 v2; ยืนเป็น NPC คุยได้และชาวเมืองประกอบฉาก ท่ายืนเดียวกัน 2 ช่อง (ไม่ใช่แอนิเมชัน); รูปหน้าในหน้าต่างคุยตัดจากเฟรมแรก. Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-06 (1536×1024, 1920×1080, 390×844, 844×390) คุยกับครูฝึก เจ้าของบ้านพัก พ่อค้าได้และเห็นรูปหน้า",
+          "evidence": "src/data/town.ts:172, src/render/townArt.ts:27, src/render/townArt.ts:46, src/render/townArt.ts:144, src/scenes/HubScene.ts:116, src/scenes/HubScene.ts:248, src/scenes/HubScene.ts:262, src/scenes/HubScene.ts:457",
+          "integrationRevision": "fba87a9a3360165ae962202a8e9f3c1b62742b65",
+          "referenceKind": "dynamic",
+          "notes": "Code integration and Claude's own headless-browser check; not an owner playtest. File: npc_innkeeper_idle_2f.png."
         }
       },
       "historicalRevisions": [
