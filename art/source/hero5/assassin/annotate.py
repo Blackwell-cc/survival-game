@@ -42,9 +42,16 @@ def main():
    print(st,i);tile=im.crop((i*192,0,(i+1)*192,192));g,d=snap(tile,g);g2,d2=snap(tile,g2);t,dt=snap(tile,t)
    if t2 is not None:t2,dt2=snap(tile,t2)
    m={'headBoxIncludingBrim':head,'headBoxIncludesHat':True,'brim':br,'grip':g,'fist':[g[0]-4,g[1]-4,g[0]+5,g[1]+5],'offhand':g2,'secondaryGrip':g2,'secondaryFist':[g2[0]-4,g2[1]-4,g2[0]+5,g2[1]+5],'weaponTip':t,'secondaryWeaponTip':t2,'weaponAngleDegrees':round(math.degrees(math.atan2(t[0]-g[0],g[1]-t[1]))%360,2),'secondaryWeaponAngleDegrees':None if t2 is None else round(math.degrees(math.atan2(t2[0]-g2[0],g2[1]-t2[1]))%360,2),'emitter':t if st in ['attack','cast'] else None,'emitterRole':'primary blade tip' if st in ['attack','cast'] else None,'landmarksStatus':'visually located on delivered class art; nearest opaque snap','maxGripSnapDistance':max(d,d2)}
+   m['activeBlade']=None
+   if st=='attack' and i==2:m.update({'emitter':t,'emitterRole':'release from active primary blade tip','activeBlade':'primary'})
+   if st=='attack' and i==3:m.update({'emitter':t2,'emitterRole':'release from active secondary rightward thrust blade','activeBlade':'secondary'})
+   if st=='cast' and i==2:m.update({'emitter':None,'emitterRole':'charge only - no projectile release','chargePoints':[t,t2],'activeBlade':None})
+   if st=='cast' and i==3:m.update({'emitter':t2,'emitterRole':'release from active secondary rightward thrust blade','activeBlade':'secondary'})
    if t2 is None:m['secondaryWeaponVisibility']='occluded by robe during braced fall; no visible tip anchor supplied'
    marks.append(m)
   cfg[st]['landmarks']=marks
- cfg['status']='art-complete-awaiting-deputy-motion-review';cfg['knownLimits']=['Deputy to verify opposing near/far run stride before marking animation final.']
+ cfg['attack']['releaseFrames']=[2,3];cfg['cast']['releaseFrames']=[3]
+ cfg['status']='art-complete-deputy-approved';cfg['knownLimits']=[]
+ cfg['deputyVisualReview']='All7 artworks and corrected opposite stride approved 2026-12-05. Active-blade emitter review corrected as requested; primary hand anatomy unchanged.'
  p.write_text(json.dumps(cfg,indent=2)+'\n')
 if __name__=='__main__':main()

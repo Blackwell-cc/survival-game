@@ -55,7 +55,7 @@ def main():
    rendered[0].save(PRE/f'hero5-{CLASS}-{st}.gif',save_all=True,append_images=rendered[1:],duration=dur,loop=0,disposal=2)
    screen=[im.resize((162,162),Image.Resampling.LANCZOS) for im in rendered]
    screen[0].save(PRE/f'hero5-{CLASS}-{st}-game-scale.gif',save_all=True,append_images=screen[1:],duration=dur,loop=0,disposal=2)
-  doc['states'][st]={'file':path.relative_to(ROOT).as_posix(),'sha256':sha(path),'dimensions':list(Image.open(path).size),'integerUpscale':5 if st=='showcase' else 1,'loop':st in ['idle','run'],'completion':'loop' if st in ['idle','run'] else 'hold-last' if st=='death' else 'once-return-idle','releaseFrames':[3] if st in ['attack','cast'] else [],'contactFrames':[2,3] if st=='attack' else [],'frames':metas,'uniqueFrames':len({f.tobytes() for f in fs})}
+  doc['states'][st]={'file':path.relative_to(ROOT).as_posix(),'sha256':sha(path),'dimensions':list(Image.open(path).size),'integerUpscale':5 if st=='showcase' else 1,'loop':st in ['idle','run'],'completion':'loop' if st in ['idle','run'] else 'hold-last' if st=='death' else 'once-return-idle','releaseFrames':cfg[st].get('releaseFrames',[3] if st in ['attack','cast'] else []),'contactFrames':[2,3] if st=='attack' else [],'frames':metas,'uniqueFrames':len({f.tobytes() for f in fs})}
   row=Image.new('RGB',(1536,192),'#27383a');row.paste(native,(0,0));pack.append(row)
  review=Image.new('RGB',(1536,192*len(pack)),'#27383a')
  for i,row in enumerate(pack):review.paste(row,(0,i*192))
