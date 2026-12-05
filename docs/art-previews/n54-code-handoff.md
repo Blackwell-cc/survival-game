@@ -2,7 +2,7 @@
 
 The owner selected the two exact Warrior/Mage identities in `art/source/n54/owner-selected-legendary.png`, including weapons and animated FX, for maximum-level legendary gear. Do not ask for A5 a/b choice again. Creature/guardian/lair Part B remains separate and unselected.
 
-Current delivery: canonicalFX8/8 are copied under art/incoming, converter checked and selected in groupN54-LEGEND. The full set is8/20, not complete: first4idle/run body sources have passed Head and independent motion review but canonical cleanup is pending; attack/cast/hurt/death are in production. Do not activate a frozen cover over an animated base or enable an incomplete outfit. See n54-legend-runtime.json for exact available/missing filenames, sourceSHA, per-look origin and per-layer anchors. Publication is not an integration/deployment claim.
+Current delivery:14/20 checked canonical sheets (8FX plus idle/run/attack for both classes), selected in groupN54-LEGEND. All6body sheets pass converterCOPY and exact source/converted RGBA checks. Cast/hurt/death source is delivered for final review, not yet canonical. Do not activate an incomplete outfit. Read n54-legend-runtime.json for available/missing filenames, exact sourceSHA, per-look origin and measured pose rigs. Publication is not an integration/deployment claim.
 
 ## Required renderer contract
 
@@ -50,4 +50,4 @@ Head owns `n54-code-handoff.md`; X1 owns the legend-heroes source and n54-legend
 | `fx_legend_mage_staff_flame_4f.png` | mage-staff-flame |
 | `fx_legend_embers_4f.png` | embers |
 
-Registry: `N54-LEGEND`. Runtime handoff: `docs/art-previews/n54-legend-runtime.json`. Pipeline evidence: `n54-legend-batch1-head-qa.json`. These8files retain exact reviewed source bytes,64RGB/fivealpha/2pxmargins/32authoredphases. No body states are yet published as canonical.
+Registry: `N54-LEGEND`. Runtime handoff: `docs/art-previews/n54-legend-runtime.json`. Pipeline evidence: `n54-legend-batch1-head-qa.json`. These8files retain exact reviewed source bytes,64RGB/fivealpha/2pxmargins/32authoredphases. Batch2 adds6body sheets: hero_{warrior,mage}_legendary_idle_2f.png, run_4f.png and attack_6f.png. Head evidence:n54-legend-batch2-head-qa.json. Native cell256; runtime attack67ms/frame, releases2/3; inspectionGIF140ms is slower review only.
