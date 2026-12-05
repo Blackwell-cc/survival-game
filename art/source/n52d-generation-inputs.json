@@ -1,0 +1,46 @@
+{
+  "task": "N52d",
+  "date": "2026-12-06",
+  "file": "fx_fire_glow_8f.png",
+  "cell": 128,
+  "frames": 8,
+  "layout": [
+    4,
+    2
+  ],
+  "fit": [
+    64,
+    64
+  ],
+  "translation": [
+    0,
+    0
+  ],
+  "kind": "light",
+  "element": "fire",
+  "peakFrame": 3,
+  "source": "art/source/n52d-raw/heat-light-guide.png",
+  "prompt": "Use case: game VFX production sprite-sheet. Original UP Class Online pixel-art WARM HEAT GLOW, exactly EIGHT animation frames in 4 columns by 2 rows of equal square cells, transparent canvas with real alpha and generous blank margins. This is illumination ONLY: a tiny round white-yellow #fff3b0 core, about10px wide at final128cell resolution, surrounded by a soft irregular orange glow fading to red-orange at the edges then fully alpha0. Entire glow about64px wide inside128cell. Mostly translucent64 and128 alpha;192 near centre,255 only tiny core. Light's gradient must be smooth in VISUAL ENERGY but made of fine crisp pixel steps and 8-16 warm hues. Show a SMALL BRIGHT CORE with a SUBTLE FAINT ORANGE AIR-HALO around it, not an opaque body. No spokes, no pinwheel, no three curved arms, no rays, no star, no spiral, no circle outline. No large flat opacity disk. The halo is loose/soft with gently irregular outer contour, soft low-alpha granularity that dissipates, not a defined ring. Use saturated orange #ffa63a near centre and #e8501e faint outer light; no beige/brown/grey/pink/green/blue. The white-yellow occupies only the10px core, not the halo. 8 coherent pulse phases (small→medium→large→medium→small) with subtly changing lopsided soft orange falloff, same fixed pivot and no movement. Must read like warm orange LIGHT on grass when added, not a yellow-green disk or a solid fireball. Render truly semi-transparent coloured light on actual TRANSPARENT background; no matte/painted checkerboard, no black square, no scenery, characters, text, numbers, grids, borders, ground/shadow. Deliver all8frames in one 4x2 sheet, evenly spaced. Light has no dark outline. This replaces a rejected filled-disk glow and a rejected sparse 3-arm pinwheel; make a softly fading heat aura instead.",
+  "baselineRevision": "a264d5a",
+  "baselineSha256": "198cca27a5370e6aba50ad93046ff4292e936f558fb43a929667f9c626370728",
+  "discardedDrafts": [
+    {
+      "source": "exec-40d9e16c-2c29-4de7-be09-f8e2b7726e78.png",
+      "reason": "Broad peach field still yellow over grass and muddy on dark; not selected"
+    },
+    {
+      "source": "exec-551dc801-3e27-4b4c-87c5-98b0d1406f3c.png",
+      "reason": "Sparse false-matte residue and remaining filled glow; not selected"
+    },
+    {
+      "source": "exec-37792db6-3b6e-4297-bdfb-8339c9035c7d.png",
+      "reason": "Head draft feedback: sparse curved spokes read as pinwheel rather than soft heat light; not final"
+    }
+  ],
+  "normalization": "Generated soft heat falloff; fixed equal-cell BOX resample80px; warm fire RGB grading, shared15RGB plus preserved #fff3b0 core, generated alpha scaled0.7 and error-diffused to0/64/128/192/255 (core255). No procedural masks or light-body geometry.",
+  "reviewStatus": "Revised; awaiting Claude review. Preserve needs-revision integration flag until Claude checks.",
+  "nativeResample": [
+    80,
+    80
+  ]
+}

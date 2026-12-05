@@ -116,7 +116,23 @@ Redo these 3 files with the same names, cell sizes and frame counts. Replace the
   1. Frames 4–6 still carry a translucent grey-brown layer inside the swirl. Over grass it shows as tan or green-brown. Remove that layer and keep the bright flame arcs, rays and ring on a clear background.
   2. Frame 6 (full swirl) jumps to frame 7 (scattered embers). In frame 7, show the swirl arcs breaking apart into large embers, so the burst visibly flies apart.
   3. The embers in frames 9–12 are 1 px and vanish. Keep them 2–4 px, bright white-yellow at the core, and fade them through the alpha steps rather than shrinking them to dots.
+- **Round 2 (19974d3) passes:** frames 4–8 are clean flame arcs breaking into embers. One small leftover to do together with the fire set (same file, in place): the outer halo of frames 1–3 is still a grey-brown rim that looks muddy on dark maps. Make it a warm orange glow that fades by alpha, like the arcs in frames 4–6.
 - The game draws the fire burst with normal blending plus a separate additive glow at its core. Additive light over green grass turns orange into yellow-green, so check the proof over grass with NORMAL blending.
+
+**N52b final fire review (Claude, 2026-12-05 night, a264d5a):**
+- `fx_fire_ground_8f`, `fx_fire_scorch_1f` and `fx_fire_ember_6f` **pass**. The ground fire reads as real low flames on grass and dark ground. The scorch is a dark burn with glowing ember dots, and the embers flicker cleanly.
+- `fx_cast_burst_fire_12f` frames 1–3 **pass**. The rim is now a warm orange glow; a slight olive tint on grass is acceptable.
+- `fx_fire_glow_8f` **does not pass**. Redo it as N52d (below).
+
+## Part A2 fix 2 — N52d: the fire glow (1 file)
+`fx_fire_glow_8f.png` (128 × 8, light) is the flickering heat light under a fireball and on the ground at an explosion. The delivered sheet is a **filled disk at alpha 128** (about 4,400 px per frame) in dull brick red, with a flat grey-white blob in the middle. Over a dark map with NORMAL blending it looks muddy. Over grass with ADD it becomes a **big flat yellow disk**, the same disk-on-grass problem the frost halo had.
+
+Redo it with the same name, cell size and frame count, and replace the file in place.
+- Make it a **soft glow that fades to alpha 0 at its edge** through the alpha steps, from a small bright centre. No flat fill and no hard disk edge.
+- Use the fire ramp only: a small white-yellow `#fff3b0` centre (about 8–12 px across), then orange `#ffa63a`, then a deep orange-red `#e8501e` outer band at the lowest alpha. No grey, brown, beige or white fill.
+- Make it about 64 px across at its widest, mostly in the low alpha steps. Each frame pulses and flickers a little in size and shape, like heat, and the sheet loops.
+- **Check before pushing:** composite it over the meadow grass (`public/assets/tile_grass_a.png`) with ADD and with NORMAL, and over `#1a1526` with ADD. Over grass it must read as **warm orange light, not a yellow or green disk**. Over dark it must glow, not look muddy. Add the proof to the fire previews.
+- Until it passes, the game draws its own soft code glow, tinted orange, in place of this sheet.
 
 **Old previews:** `docs/art-previews/n52-mage-vfx-frost-gameview.png`, `n52-mage-vfx-frost-atlas.png`, `n52-mage-vfx-fire-gameview.png`, `n52-mage-vfx-fire-atlas.png` and the old `n52-mage-vfx-fire.png` still show the rejected round 1 (crystals growing out of the ground). Delete them, or replace them with round-2 versions when the fire set is done, so nobody reviews the wrong image.
 

@@ -136,13 +136,14 @@ if FROST_COMPLETE:
     for k,idx in enumerate([43,49,56,64]):
         g.seek(idx);hits.paste(g.convert('RGB'),((k%2)*960,(k//2)*540))
     hits.save('docs/art-previews/n52-mage-vfx-frost-hits-decoded.png')
-height=sum(a['cell']+32 for a in m['assets'])+580;width=max(1536,max(a['cell']*a['frameCount'] for a in m['assets']))
+aa=[a for a in m['assets'] if a['element']=='ice' or a['file'].startswith('fx_cast_')]
+height=sum(a['cell']+32 for a in aa)+580;width=max(1536,max(a['cell']*a['frameCount'] for a in aa))
 atlas=Image.new('RGB',(width,height),'#1a1526');ad=ImageDraw.Draw(atlas);y=0
-for a in m['assets']:
+for a in aa:
     ad.text((8,y+4),f"{a['file']} | {a['cell']}px x{a['frameCount']} | RGB {a['colors']} | {a['kind']}",font=ImageFont.load_default(size=15),fill='#e6fbff')
     sheet=loaded[a['file']];atlas.paste(sheet,(0,y+28),sheet);y+=a['cell']+32
 atlas.paste(render(24),(0,y+24));atlas.save('docs/art-previews/n52-mage-vfx-frost.png')
-m['preview']=dict(status=f'{len(assets)}/25 partial; only available generated textures rendered',frostGif=str(gif).replace('\\','/'),size=[960,540],composeSize=[1920,1080],worldRenderScale=WORLD,hdRenderScale=HD,exportScale=EXPORT,exportFilter='Lanczos smooth game view; sprite native PNGs remain crisp',fps=FPS,frames=N,actualMage='public/assets/hero_mage_default_idle_2f.png frame0 128x128',orbitCounts=[3,6,dict(inner=8,outer=10)],orbitRadiiWorld=[60,75,dict(inner=68,outer=95)],lightBlend='additive RGB multiplied by texture alpha',decodedFrames=decoded_indices,decodedContact='docs/art-previews/n52-mage-vfx-frost-decoded.png',gifBytes=gif.stat().st_size)
+m['preview']=dict(status='25/25 complete art handoff; frost/cast16 and fire9 pending review' if len(assets)==25 else f'{len(assets)}/25 partial; only available generated textures rendered',frostGif=str(gif).replace('\\','/'),size=[960,540],composeSize=[1920,1080],worldRenderScale=WORLD,hdRenderScale=HD,exportScale=EXPORT,exportFilter='Lanczos smooth game view; sprite native PNGs remain crisp',fps=FPS,frames=N,actualMage='public/assets/hero_mage_default_idle_2f.png frame0 128x128',orbitCounts=[3,6,dict(inner=8,outer=10)],orbitRadiiWorld=[60,75,dict(inner=68,outer=95)],lightBlend='additive RGB multiplied by texture alpha',decodedFrames=decoded_indices,decodedContact='docs/art-previews/n52-mage-vfx-frost-decoded.png',gifBytes=gif.stat().st_size)
 if FROST_COMPLETE:m['preview']['timeline']=dict(chargeOrb=[0,7],releaseBurst=[8,19],summon=[12,23],orbit=[20,87],firstFlight=[40,47],firstShatter=[48,59],maxSecondFlight=[46,53],maxSecondShatter=[54,65],maxFreezeTwo=[[48,71],[54,77]],fadeOut=[89,95],hitsDecodedFrames=[43,49,56,64],hitsDecodedContact='docs/art-previews/n52-mage-vfx-frost-hits-decoded.png')
 manifestpath.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps(m['preview'],indent=2))
