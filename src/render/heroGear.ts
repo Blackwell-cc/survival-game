@@ -17,7 +17,7 @@ import {
   type WeaponLook,
   type WeaponLookId,
 } from '../data/gearLooks';
-import { HERO_RIG, type Box, type HeroAnim } from '../data/heroAnchors';
+import type { Box, ClassRig, HeroAnim } from '../data/heroAnchors';
 import { STRIP, stripColors } from './heroBridge';
 import { FRAME, type PartMap, type SheetPixels } from './heroStyle';
 
@@ -32,11 +32,50 @@ import { FRAME, type PartMap, type SheetPixels } from './heroStyle';
  *   4. the weapon at the hand, turned to the frame's angle, with the fingers drawn back over its grip
  * Codex's PNGs (`wpn_<look>.png` 24×48 grip at (12, 30), `hat_<look>.png` 32×32 brim at (16, 22)) replace
  * the code-drawn stand-ins below the moment they exist.
+ *
+ * Sizes and points here are for the 64 px sheets. On the sharper 128 px sheets (docs/01 "ภาพคมขึ้น 2 เท่า")
+ * everything is twice as big: art drawn at the old size is doubled with nearest neighbour (fitArt) until Codex
+ * redraws it at double size, which is recognised by its image size.
  */
 
 export const WEAPON_ART = { w: 24, h: 48, gripX: 12, gripY: 30 } as const;
-export const HAT_ART = { w: 32, h: 32, brimX: 16, brimY: 22 } as const;
+/**
+ * maxRise: rows a hat may reach above its brim, outline included (canvas rows 10–31, the same 12 rows that
+ * cover the standard skull). The N20 Mage's brim sits on frame row 12 and the head never rises, so anything
+ * higher is cut off by the top of the 64×64 frame.
+ */
+export const HAT_ART = { w: 32, h: 32, brimX: 16, brimY: 22, maxRise: 12 } as const;
 export const OFFHAND_ART = { w: 24, h: 24, gripX: 12, gripY: 12 } as const;
+
+/**
+ * A gear image at `k` times its 64 px size: used as is when it already has that size, else scaled by a whole
+ * number with nearest neighbour (old art on the 128 px sheets is doubled; double-size art on 64 px sheets halved).
+ */
+function fitArt(img: SheetPixels, baseW: number, k: number): SheetPixels {
+  const want = baseW * k;
+  if (img.width === want) return img;
+  const cached = fitCache.get(img)?.get(want);
+  if (cached) return cached;
+  const up = img.width < want;
+  const n = up ? Math.max(1, Math.round(want / img.width)) : Math.max(1, Math.round(img.width / want));
+  const w = up ? img.width * n : Math.floor(img.width / n);
+  const h = up ? img.height * n : Math.floor(img.height / n);
+  const out = blank(w, h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      // Up: every pixel becomes an n×n block. Down: the middle pixel of each n×n block.
+      const sx = up ? Math.floor(x / n) : x * n + (n >> 1);
+      const sy = up ? Math.floor(y / n) : y * n + (n >> 1);
+      copyPixel(img.data, (sy * img.width + sx) * 4, out.data, (y * w + x) * 4);
+    }
+  }
+  let sizes = fitCache.get(img);
+  if (!sizes) fitCache.set(img, (sizes = new Map()));
+  sizes.set(want, out);
+  return out;
+}
+
+const fitCache = new WeakMap<SheetPixels, Map<number, SheetPixels>>();
 
 /** Delivered art for a look, or null to use the code-drawn stand-in. */
 export interface GearArt {
@@ -71,6 +110,16 @@ const WARRIOR_METAL: Record<string, Slot> = {
   '#d0c7d4': ['main', 2],
   '#fff8ed': ['main', 3],
 };
+
+/**
+ * Clothing colors on the 128 px sheets: the HD art has its own palette, so these are filled in once Codex's N51
+ * sheets exist. Until then outfits keep the class art's own colors there (weapon, hat and shield still show).
+ */
+const CLOTHES_HD: Partial<Record<ClassId, ClassClothes>> = {};
+
+function clothesFor(classId: ClassId, cell: number): ClassClothes | undefined {
+  return cell === FRAME ? CLOTHES[classId] : cell === FRAME * 2 ? CLOTHES_HD[classId] : undefined;
+}
 
 const CLOTHES: Record<ClassId, ClassClothes> = {
   warrior: {
@@ -191,14 +240,20 @@ export interface ComposeInput {
   /** True when `source` is Codex's base art: no weapon and no hat drawn in, so every look is drawn. */
   base: boolean;
   art: GearArt;
+  /** Frame size of `source`: 64, or 128 for the sharper HD sheets (only base art there: old sheets need heroBridge). */
+  cell: number;
+  /** Hands, head and feet on these frames (src/data/heroAnchors.ts, or its HD table for 128 px frames). */
+  rig: ClassRig;
 }
 
 /** Returns a new sheet with the worn gear drawn on. Gear that matches the class's own look leaves the art untouched. */
 export function composeGear(input: ComposeInput): SheetPixels {
-  const { classId, anim, source, map, gear, base, art } = input;
+  const { classId, anim, source, map, gear, base, art, cell, rig } = input;
   const own = CLASS_GEAR_LOOK[classId];
-  const rig = HERO_RIG[classId];
-  const clothes = CLASS_CLOTHES(classId);
+  const k = cell / FRAME;
+  // No clothing table for this size: outfits keep the art's colors. The outline still bounds erased hair.
+  const clothes = clothesFor(classId, cell);
+  const outline = clothes?.outline ?? CLOTHES[classId].outline;
   const width = source.width;
   const out = new Uint8ClampedArray(input.painted.data);
   // A working copy of the original colors: erasing and hole-filling change both together.
@@ -206,21 +261,23 @@ export function composeGear(input: ComposeInput): SheetPixels {
   const erased = new Uint8Array(width * source.height);
 
   const weapon = gear.weapon ?? own.weapon;
-  const offhand = gear.offhand ?? own.offhand;
+  // 'none': the left hand is empty next to a worn weapon. The old sheets keep their drawn-in shield (a known limit).
+  const offhand = gear.offhand === 'none' ? null : (gear.offhand ?? own.offhand);
   const hat = gear.hat ?? own.hat;
   const outfit: Record<Region, OutfitLookId> = { body: gear.body ?? own.outfit, legs: gear.legs ?? own.outfit, feet: gear.feet ?? own.outfit };
   const drawWeapon = base || weapon !== own.weapon;
-  const frames = Math.min(rig.frames[anim].length, Math.floor(width / FRAME));
+  const frames = Math.min(rig.frames[anim].length, Math.floor(width / cell));
 
   for (let f = 0; f < frames; f++) {
     const frameRig = rig.frames[anim][f];
     const [hdx, hdy] = map.shifts[f] ?? [0, 0];
-    const ox = f * FRAME;
+    const ox = f * cell;
     const at = (x: number, y: number) => (y * width + ox + x) * 4;
 
     // 1. The weapon drawn into an old sheet: erased for another weapon, otherwise kept out of the recolors.
-    const oldWeapon = base ? [] : weaponPixels(classId, anim, f, src, width);
-    if (drawWeapon) stripWeapon(oldWeapon, f, src, out, erased, width, clothes.outline);
+    //    (heroBridge's lines are measured on the 64 px sheets; old sheets never come at 128 px.)
+    const oldWeapon = base || cell !== FRAME ? [] : weaponPixels(classId, anim, f, src, width);
+    if (drawWeapon) stripWeapon(oldWeapon, f, src, out, erased, width, outline);
     else for (const p of oldWeapon) erased[p] = 2;
     const shield = frameRig.offhand;
     const inShield = (x: number, y: number) => !!shield && ((x - shield.x) / shield.rx) ** 2 + ((y - shield.y) / shield.ry) ** 2 <= 1;
@@ -228,8 +285,8 @@ export function composeGear(input: ComposeInput): SheetPixels {
 
     // 2. Armour, legs and boots.
     const neckY = rig.neckY + hdy;
-    for (let y = Math.max(0, neckY); y < FRAME; y++) {
-      for (let x = 0; x < FRAME; x++) {
+    for (let y = Math.max(0, neckY); clothes && y < cell; y++) {
+      for (let x = 0; x < cell; x++) {
         const p = y * width + ox + x;
         const i = p * 4;
         if (src[i + 3] === 0 || map.part[p] !== 0 || erased[p] === 2 || inShield(x, y)) continue;
@@ -250,10 +307,10 @@ export function composeGear(input: ComposeInput): SheetPixels {
     }
 
     // The shield, recolored for another shield (until the shield-free base art draws left-hand items itself).
-    if (shield && clothes.shield && offhand && offhand !== own.offhand && SHIELD_SHAPES.has(OFFHAND_LOOKS[offhand].shape)) {
+    if (shield && clothes?.shield && offhand && offhand !== own.offhand && SHIELD_SHAPES.has(OFFHAND_LOOKS[offhand].shape)) {
       const look: OffhandLook = OFFHAND_LOOKS[offhand];
-      for (let y = Math.max(0, Math.floor(shield.y - shield.ry)); y <= Math.min(FRAME - 1, Math.ceil(shield.y + shield.ry)); y++) {
-        for (let x = Math.max(0, Math.floor(shield.x - shield.rx)); x <= Math.min(FRAME - 1, Math.ceil(shield.x + shield.rx)); x++) {
+      for (let y = Math.max(0, Math.floor(shield.y - shield.ry)); y <= Math.min(cell - 1, Math.ceil(shield.y + shield.ry)); y++) {
+        for (let x = Math.max(0, Math.floor(shield.x - shield.rx)); x <= Math.min(cell - 1, Math.ceil(shield.x + shield.rx)); x++) {
           const p = y * width + ox + x;
           if (src[p * 4 + 3] === 0 || !inShield(x, y) || map.part[p] !== 0) continue;
           const slot = clothes.shield[hex(src, p * 4)];
@@ -265,21 +322,21 @@ export function composeGear(input: ComposeInput): SheetPixels {
     }
 
     // 3. The hat.
-    if (!base && clothes.bakedHat) {
+    if (!base && clothes?.bakedHat) {
       if (hat && hat !== own.hat) recolorBakedHat(clothes.bakedHat, HAT_LOOKS[hat], src, out, map, width, f, hdx, hdy);
     } else if (hat) {
       const bx = rig.brim[0] + hdx;
       const by = rig.brim[1] + hdy;
       const look = HAT_LOOKS[hat];
-      if (HAT_HIDES_HAIR[look.shape]) hideHairAbove(out, src, map, width, f, by, clothes.outline);
-      const sprite = art.hat(hat, classId) ?? hatSprite(hat);
-      stamp(out, width, f, sprite, bx - HAT_ART.brimX, by - HAT_ART.brimY, 'over');
+      if (HAT_HIDES_HAIR[look.shape]) hideHairAbove(out, src, map, width, cell, f, by, outline);
+      const sprite = fitArt(art.hat(hat, classId) ?? hatSprite(hat), HAT_ART.w, k);
+      stamp(out, width, cell, f, sprite, bx - HAT_ART.brimX * k, by - HAT_ART.brimY * k, 'over');
     }
 
     // The left-hand item on base art (nothing drawn in): a shield goes where the old sheets had theirs.
     if (base && shield && offhand && SHIELD_SHAPES.has(OFFHAND_LOOKS[offhand].shape)) {
-      const sprite = art.offhand(offhand) ?? shieldSprite(offhand);
-      stamp(out, width, f, sprite, Math.round(shield.x) - OFFHAND_ART.gripX, Math.round(shield.y) - OFFHAND_ART.gripY, 'over');
+      const sprite = fitArt(art.offhand(offhand) ?? shieldSprite(offhand), OFFHAND_ART.w, k);
+      stamp(out, width, cell, f, sprite, Math.round(shield.x) - OFFHAND_ART.gripX * k, Math.round(shield.y) - OFFHAND_ART.gripY * k, 'over');
     }
 
     // 4. The weapon, with the fingers drawn back over the grip.
@@ -293,18 +350,16 @@ export function composeGear(input: ComposeInput): SheetPixels {
           if (out[i + 3] !== 0 && !erased[i / 4]) fist.push({ x, y, px: [out[i], out[i + 1], out[i + 2], out[i + 3]] });
         }
       }
-      drawRotated(out, width, f, weaponScaled(weapon, art), hand.x, hand.y, hand.angle, hand.front ? 'over' : 'under');
+      drawRotated(out, width, cell, f, weaponScaled(weapon, art, k), k, hand.x, hand.y, hand.angle, hand.front ? 'over' : 'under');
       if (hand.front) for (const { x, y, px } of fist) out.set(px, at(x, y));
     }
   }
   return { width, height: source.height, data: out };
 }
 
-const CLASS_CLOTHES = (classId: ClassId): ClassClothes => CLOTHES[classId];
-
 const SHIELD_SHAPES: ReadonlySet<OffhandShape> = new Set(['roundShield', 'towerShield', 'buckler']);
 
-/** The pixels of the sword or staff drawn into an old sheet (src/render/heroBridge.ts lines), frame f. */
+/** The pixels of the sword or staff drawn into an old 64 px sheet (src/render/heroBridge.ts lines), frame f. */
 function weaponPixels(classId: ClassId, anim: HeroAnim, f: number, src: Uint8ClampedArray, width: number): number[] {
   const lines = STRIP[classId][anim][f] ?? [];
   const ox = f * FRAME;
@@ -396,14 +451,14 @@ function stripWeapon(
       put(out, p * 4, outline);
     }
   }
-  pruneOutline(src, out, width, ox, outline, mine);
+  pruneOutline(src, out, width, FRAME, ox, outline, mine);
 }
 
 /**
  * Removes outline pixels near `removed` that no longer border anything (left over after erasing what they
  * outlined). Only pixels within 2 px of a removed one are looked at, so the body's own outline stays.
  */
-function pruneOutline(src: Uint8ClampedArray, out: Uint8ClampedArray, width: number, ox: number, outline: string, removed: readonly number[]): void {
+function pruneOutline(src: Uint8ClampedArray, out: Uint8ClampedArray, width: number, cell: number, ox: number, outline: string, removed: readonly number[]): void {
   const near = new Set<number>();
   for (const p of removed) {
     const x = (p % width) - ox;
@@ -412,7 +467,7 @@ function pruneOutline(src: Uint8ClampedArray, out: Uint8ClampedArray, width: num
       for (let dx = -2; dx <= 2; dx++) {
         const nx = x + dx;
         const ny = y + dy;
-        if (nx >= 0 && ny >= 0 && nx < FRAME && ny < FRAME) near.add(ny * width + ox + nx);
+        if (nx >= 0 && ny >= 0 && nx < cell && ny < cell) near.add(ny * width + ox + nx);
       }
     }
   }
@@ -425,7 +480,7 @@ function pruneOutline(src: Uint8ClampedArray, out: Uint8ClampedArray, width: num
       const keeps = NEIGHBORS.some(([dx, dy]) => {
         const nx = x + dx;
         const ny = y + dy;
-        if (nx < 0 || ny < 0 || nx >= FRAME || ny >= FRAME) return false;
+        if (nx < 0 || ny < 0 || nx >= cell || ny >= cell) return false;
         const q = (ny * width + ox + nx) * 4;
         return out[q + 3] !== 0 && hex(out, q) !== outline;
       });
@@ -440,11 +495,11 @@ function pruneOutline(src: Uint8ClampedArray, out: Uint8ClampedArray, width: num
 }
 
 /** Hair above the brim goes (with the ponytail stamp and the outline it leaves loose), so a covering hat sits on the head. */
-function hideHairAbove(out: Uint8ClampedArray, src: Uint8ClampedArray, map: PartMap, width: number, f: number, brimY: number, outline: string): void {
-  const ox = f * FRAME;
+function hideHairAbove(out: Uint8ClampedArray, src: Uint8ClampedArray, map: PartMap, width: number, cell: number, f: number, brimY: number, outline: string): void {
+  const ox = f * cell;
   const removed: number[] = [];
-  for (let y = 0; y < Math.min(FRAME, brimY); y++) {
-    for (let x = 0; x < FRAME; x++) {
+  for (let y = 0; y < Math.min(cell, brimY); y++) {
+    for (let x = 0; x < cell; x++) {
       const p = y * width + ox + x;
       const i = p * 4;
       if (out[i + 3] === 0) continue;
@@ -456,7 +511,7 @@ function hideHairAbove(out: Uint8ClampedArray, src: Uint8ClampedArray, map: Part
       }
     }
   }
-  pruneOutline(src, out, width, ox, outline, removed);
+  pruneOutline(src, out, width, cell, ox, outline, removed);
 }
 
 function recolorBakedHat(
@@ -486,15 +541,15 @@ function recolorBakedHat(
 }
 
 /** Draws a sprite onto frame f with its top-left at (x, y): 'over' covers the body, 'under' only fills empty pixels. */
-function stamp(out: Uint8ClampedArray, width: number, f: number, sprite: SheetPixels, x: number, y: number, mode: 'over' | 'under'): void {
-  const ox = f * FRAME;
+function stamp(out: Uint8ClampedArray, width: number, cell: number, f: number, sprite: SheetPixels, x: number, y: number, mode: 'over' | 'under'): void {
+  const ox = f * cell;
   for (let sy = 0; sy < sprite.height; sy++) {
     for (let sx = 0; sx < sprite.width; sx++) {
       const si = (sy * sprite.width + sx) * 4;
       if (sprite.data[si + 3] < 128) continue;
       const tx = x + sx;
       const ty = y + sy;
-      if (tx < 0 || ty < 0 || tx >= FRAME || ty >= FRAME) continue;
+      if (tx < 0 || ty < 0 || tx >= cell || ty >= cell) continue;
       const ti = (ty * width + ox + tx) * 4;
       if (mode === 'under' && out[ti + 3] !== 0) continue;
       copyPixel(sprite.data, si, out, ti);
@@ -510,12 +565,13 @@ function stamp(out: Uint8ClampedArray, width: number, f: number, sprite: SheetPi
 const SCALE = 8;
 const scaledCache = new Map<string, SheetPixels>();
 
-function weaponScaled(id: WeaponLookId, art: GearArt): SheetPixels {
+/** The weapon at `k` times its 64 px size (fitArt), then enlarged SCALE× for turning. */
+function weaponScaled(id: WeaponLookId, art: GearArt, k: number): SheetPixels {
   const delivered = art.weapon(id);
-  const key = `${id}:${delivered ? 'art' : 'code'}`;
+  const key = `${id}:${delivered ? 'art' : 'code'}:${k}`;
   let scaled = scaledCache.get(key);
   if (!scaled) {
-    scaled = scale2x(scale2x(scale2x(delivered ?? weaponSprite(id))));
+    scaled = scale2x(scale2x(scale2x(fitArt(delivered ?? weaponSprite(id), WEAPON_ART.w, k))));
     scaledCache.set(key, scaled);
   }
   return scaled;
@@ -551,25 +607,28 @@ export function scale2x(img: SheetPixels): SheetPixels {
   return out;
 }
 
+/** `scaled` is the weapon at `k` times its 64 px size, enlarged SCALE×; its grip goes on (hx, hy) of frame f. */
 function drawRotated(
   out: Uint8ClampedArray,
   width: number,
+  cell: number,
   f: number,
   scaled: SheetPixels,
+  k: number,
   hx: number,
   hy: number,
   angle: number,
   mode: 'over' | 'under',
 ): void {
-  const ox = f * FRAME;
+  const ox = f * cell;
   const rad = (angle * Math.PI) / 180;
   const cos = Math.cos(rad);
   const sin = Math.sin(rad);
-  const reach = Math.ceil(Math.hypot(WEAPON_ART.w, WEAPON_ART.h));
-  const gx = WEAPON_ART.gripX + 0.5;
-  const gy = WEAPON_ART.gripY + 0.5;
-  for (let ty = Math.max(0, hy - reach); ty <= Math.min(FRAME - 1, hy + reach); ty++) {
-    for (let tx = Math.max(0, hx - reach); tx <= Math.min(FRAME - 1, hx + reach); tx++) {
+  const reach = Math.ceil(Math.hypot(WEAPON_ART.w, WEAPON_ART.h) * k);
+  const gx = WEAPON_ART.gripX * k + 0.5;
+  const gy = WEAPON_ART.gripY * k + 0.5;
+  for (let ty = Math.max(0, hy - reach); ty <= Math.min(cell - 1, hy + reach); ty++) {
+    for (let tx = Math.max(0, hx - reach); tx <= Math.min(cell - 1, hx + reach); tx++) {
       // Frame offset from the grip, turned back into the upright sprite.
       const u = tx - hx;
       const v = ty - hy;
@@ -813,7 +872,7 @@ export function hatSprite(id: HatLookId): SheetPixels {
   switch (look.shape) {
     case 'helm':
     case 'hornHelm':
-      dome(by - 12, by - 1, 11);
+      dome(by - 11, by - 1, 11);
       band(by - 2, by - 1, 11, look.trim);
       // Neck guard at the back (left), cheek guard down the side.
       p.rect(cx - 11, by, cx - 8, by + 4, d);
@@ -822,10 +881,10 @@ export function hatSprite(id: HatLookId): SheetPixels {
       p.set(cx - 2, by - 10, l);
       if (look.shape === 'hornHelm') {
         for (let k = 0; k < 5; k++) {
-          p.set(cx - 10 - (k >> 1), by - 9 - k, k > 2 ? t1 : t0);
-          p.set(cx - 9 - (k >> 1), by - 9 - k, t1);
-          p.set(cx + 9 + (k >> 1), by - 9 - k, k > 2 ? t1 : t0);
-          p.set(cx + 10 + (k >> 1), by - 9 - k, t0);
+          p.set(cx - 10 - (k >> 1), by - 7 - k, k > 2 ? t1 : t0);
+          p.set(cx - 9 - (k >> 1), by - 7 - k, t1);
+          p.set(cx + 9 + (k >> 1), by - 7 - k, k > 2 ? t1 : t0);
+          p.set(cx + 10 + (k >> 1), by - 7 - k, t0);
         }
       }
       break;
@@ -846,14 +905,14 @@ export function hatSprite(id: HatLookId): SheetPixels {
       if (gem) gemDiamond(p, cx + 6, by - 2, gem, 1);
       break;
     case 'cap':
-      dome(by - 12, by - 1, 13);
+      dome(by - 11, by - 1, 13);
       for (const [x, y] of [[cx - 6, by - 8], [cx + 1, by - 10], [cx + 6, by - 5], [cx - 9, by - 3], [cx + 1, by - 4]] as const) {
         p.rect(x, y, x + 1, y + 1, t1);
       }
       band(by - 1, by, 12, look.trim);
       break;
     case 'crown': {
-      const top = by - 13;
+      const top = by - 12;
       p.rect(cx - 8, top + 3, cx + 8, top + 5, m);
       p.rect(cx - 8, top + 3, cx + 8, top + 3, l);
       for (const x of [cx - 8, cx - 4, cx, cx + 4, cx + 8]) {
@@ -869,17 +928,27 @@ export function hatSprite(id: HatLookId): SheetPixels {
       if (gem) gemDiamond(p, cx + 6, by - 2, gem, 1);
       break;
     case 'pointHat': {
-      // Wide brim, a cone that leans back at the tip, and a band.
+      // Wide brim, a short cone, and a soft tip folded back over the back of the head: there is no room
+      // above the Mage's head for a point that stands up (HAT_ART.maxRise).
       for (let y = by - 1; y <= by + 1; y++) {
         const half = y === by ? 15 : 13;
         for (let x = cx - half; x <= cx + half; x++) p.set(x, y, y === by - 1 ? m : d);
       }
-      for (let y = by - 2; y >= by - 20; y--) {
+      const top = by - HAT_ART.maxRise + 1;
+      for (let y = by - 2; y >= top + 1; y--) {
         const k = by - 2 - y;
-        const half = Math.max(0, Math.round(9 - k * 0.5));
-        const lean = Math.round((k * k) / 60);
-        for (let x = cx - half - lean; x <= cx + half - lean; x++) p.set(x, y, x - (cx - half - lean) < 3 ? l : x > cx + half - lean - 3 ? d : m);
+        const half = Math.round(9 - k * 0.5);
+        const lean = k >> 2;
+        const x0 = cx - half - lean;
+        const x1 = cx + half - lean;
+        for (let x = x0; x <= x1; x++) p.set(x, y, x - x0 < 3 ? l : x > x1 - 3 ? d : m);
       }
+      // The fold: over the crown, then down the back (left), lit on top.
+      for (let x = cx - 8; x <= cx; x++) p.set(x, top, x < cx - 4 ? l : m);
+      for (let x = cx - 11; x <= cx - 6; x++) p.set(x, top + 1, x < cx - 9 ? m : l);
+      for (let x = cx - 13; x <= cx - 9; x++) p.set(x, top + 2, x === cx - 13 ? d : m);
+      for (let x = cx - 14; x <= cx - 11; x++) p.set(x, top + 3, d);
+      p.rect(cx - 14, top + 4, cx - 13, top + 4, d);
       band(by - 4, by - 2, 8, look.trim);
       if (gem) gemDiamond(p, cx + 3, by - 3, gem, 1);
       break;
@@ -891,17 +960,17 @@ export function hatSprite(id: HatLookId): SheetPixels {
       }
       for (let y = by - 10; y <= by - 2; y++) for (let x = cx - 8; x <= cx + 8; x++) p.set(x, y, x < cx - 5 ? l : x > cx + 5 ? d : m);
       band(by - 4, by - 2, 8, look.trim);
-      if (gem) for (let k = 0; k < 7; k++) p.set(cx - 10 - (k >> 1), by - 6 - k, k % 2 ? gem[0] : gem[1]);
+      if (gem) for (let k = 0; k < 7; k++) p.set(cx - 10 - (k >> 1), by - 5 - k, k % 2 ? gem[0] : gem[1]);
       break;
     case 'featherCap':
       dome(by - 10, by - 1, 10);
       for (let x = cx + 4; x <= cx + 13; x++) p.set(x, by - 1, d);
-      for (let k = 0; k < 9; k++) p.set(cx - 9 - (k >> 1), by - 4 - k, k % 2 ? t0 : t1);
+      for (let k = 0; k < 9; k++) p.set(cx - 9 - (k >> 1), by - 3 - k, k % 2 ? t0 : t1);
       break;
     case 'hood': {
       // A soft cowl: a dome with a point that flops back, cloth down the back of the neck, the face left open.
       dome(by - 11, by - 1, 12, -1);
-      for (let k = 0; k < 4; k++) p.rect(cx - 9 - k, by - 12 - (k >> 1), cx - 6 - k, by - 11, k < 2 ? m : d);
+      for (let k = 0; k < 4; k++) p.rect(cx - 9 - k, by - 10 - (k >> 1), cx - 6 - k, by - 10, k < 2 ? m : d);
       for (let y = by; y <= by + 8; y++) {
         const x0 = cx - 13 + ((y - by) >> 2);
         for (let x = x0; x <= cx - 5; x++) p.set(x, y, x === x0 ? d : x > cx - 7 ? d : m);
