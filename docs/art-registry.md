@@ -57,7 +57,7 @@
 | N45 สไลม์หนืด สไลม์ระเบิด และเอฟเฟกต์เมือก (ครบ 12: หนืด 4 ท่า ระเบิด 4 ท่า ก้อนเมือกพิษ แอ่งพิษ แอ่งหนืด ระเบิดเมือก) | 12 | 1 | 12 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n45-slime-sticky-boom-fx.png) · [GIF](art-previews/n45-slime-sticky-boom-fx.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N46 ราชาสไลม์: แอนิเมชัน 5 แผ่น + เอฟเฟกต์ 3 (กระแทกพื้น ก้อนเมือกเขียว แอ่งเขียว) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n46-king-slime.png) · [GIF](art-previews/n46-king-slime.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N47 ตัวละคร HD ต้นแบบ (ผ่านแล้ว · ภาพโชว์ Warrior ใหม่ใช้ในเกม · ชุดยืน/วิ่งรอ N51) | 1 | 1 | 1 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n47-hero-hd-pilot.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N49 พื้นเมือง HD คมขึ้น 2 เท่า (28/35 · หญ้า ดินร่วน ลานโมเสกผ่าน · หินปู ดิน ทราย แก้แล้วรอแชตหลักยืนยัน · แสตมป์ถนน หญ้าทับขอบ รอยสึก เงา เขม่า แอ่งน้ำ ของตกพื้นรอตรวจ · น้ำยังไม่มา) | 28 | 2 | 19 พร้อมให้ Claude นำเข้า / 9 รอแก้ตามที่ตรวจ | [ดูภาพ](art-previews/n49-town-ground.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N49 พื้นเมือง HD คมขึ้น 2 เท่า (28/35 · หญ้า ดินร่วน ลานโมเสก หินปู ดิน ทราย ผ่าน · แสตมป์ถนน หญ้าทับขอบ รอยสึก เงา เขม่า แอ่งน้ำ ของตกพื้นรอตรวจ · น้ำยังไม่มา) | 28 | 2 | 28 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n49-town-ground.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -972,7 +972,7 @@
 |---|---|---|---|
 | [hero_warrior_default_showcase.png](../art/incoming/hero_warrior_default_showcase.png) | 192×192 | `c5f4083c48aa` | โค้ดโหลด/อ้างอิงแล้ว |
 
-### N49 — พื้นเมือง HD คมขึ้น 2 เท่า (28/35 · หญ้า ดินร่วน ลานโมเสกผ่าน · หินปู ดิน ทราย แก้แล้วรอแชตหลักยืนยัน · แสตมป์ถนน หญ้าทับขอบ รอยสึก เงา เขม่า แอ่งน้ำ ของตกพื้นรอตรวจ · น้ำยังไม่มา)
+### N49 — พื้นเมือง HD คมขึ้น 2 เท่า (28/35 · หญ้า ดินร่วน ลานโมเสก หินปู ดิน ทราย ผ่าน · แสตมป์ถนน หญ้าทับขอบ รอยสึก เงา เขม่า แอ่งน้ำ ของตกพื้นรอตรวจ · น้ำยังไม่มา)
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n49-town-ground.md)
 
@@ -981,15 +981,15 @@
 | [tile_town_grass_a.png](../art/incoming/tile_town_grass_a.png) | 128×128 | `d1ad47e75f24` | พร้อมให้ Claude นำเข้า |
 | [tile_town_grass_b.png](../art/incoming/tile_town_grass_b.png) | 128×128 | `3f69e07a76f1` | พร้อมให้ Claude นำเข้า |
 | [tile_town_grass_c.png](../art/incoming/tile_town_grass_c.png) | 128×128 | `e0b2e815cec8` | พร้อมให้ Claude นำเข้า |
-| [tile_town_cobble_a.png](../art/incoming/tile_town_cobble_a.png) | 128×128 | `97f2f43dc1b6` | รอแก้ตามที่ตรวจ |
-| [tile_town_cobble_b.png](../art/incoming/tile_town_cobble_b.png) | 128×128 | `b58af13a6af8` | รอแก้ตามที่ตรวจ |
-| [tile_town_cobble_c.png](../art/incoming/tile_town_cobble_c.png) | 128×128 | `e545ca719991` | รอแก้ตามที่ตรวจ |
-| [tile_town_cobble_warm_a.png](../art/incoming/tile_town_cobble_warm_a.png) | 128×128 | `cf79563f24ea` | รอแก้ตามที่ตรวจ |
-| [tile_town_cobble_warm_b.png](../art/incoming/tile_town_cobble_warm_b.png) | 128×128 | `ef8461d96ab1` | รอแก้ตามที่ตรวจ |
-| [tile_town_dirt_a.png](../art/incoming/tile_town_dirt_a.png) | 128×128 | `4dabb957ad45` | รอแก้ตามที่ตรวจ |
-| [tile_town_dirt_b.png](../art/incoming/tile_town_dirt_b.png) | 128×128 | `7929869dbaab` | รอแก้ตามที่ตรวจ |
-| [tile_town_sand_a.png](../art/incoming/tile_town_sand_a.png) | 128×128 | `a79a96db338e` | รอแก้ตามที่ตรวจ |
-| [tile_town_sand_b.png](../art/incoming/tile_town_sand_b.png) | 128×128 | `52e0a2f3d0c5` | รอแก้ตามที่ตรวจ |
+| [tile_town_cobble_a.png](../art/incoming/tile_town_cobble_a.png) | 128×128 | `97f2f43dc1b6` | พร้อมให้ Claude นำเข้า |
+| [tile_town_cobble_b.png](../art/incoming/tile_town_cobble_b.png) | 128×128 | `b58af13a6af8` | พร้อมให้ Claude นำเข้า |
+| [tile_town_cobble_c.png](../art/incoming/tile_town_cobble_c.png) | 128×128 | `e545ca719991` | พร้อมให้ Claude นำเข้า |
+| [tile_town_cobble_warm_a.png](../art/incoming/tile_town_cobble_warm_a.png) | 128×128 | `cf79563f24ea` | พร้อมให้ Claude นำเข้า |
+| [tile_town_cobble_warm_b.png](../art/incoming/tile_town_cobble_warm_b.png) | 128×128 | `ef8461d96ab1` | พร้อมให้ Claude นำเข้า |
+| [tile_town_dirt_a.png](../art/incoming/tile_town_dirt_a.png) | 128×128 | `4dabb957ad45` | พร้อมให้ Claude นำเข้า |
+| [tile_town_dirt_b.png](../art/incoming/tile_town_dirt_b.png) | 128×128 | `7929869dbaab` | พร้อมให้ Claude นำเข้า |
+| [tile_town_sand_a.png](../art/incoming/tile_town_sand_a.png) | 128×128 | `a79a96db338e` | พร้อมให้ Claude นำเข้า |
+| [tile_town_sand_b.png](../art/incoming/tile_town_sand_b.png) | 128×128 | `52e0a2f3d0c5` | พร้อมให้ Claude นำเข้า |
 | [tile_town_soil_a.png](../art/incoming/tile_town_soil_a.png) | 128×128 | `f87d7bf07dc9` | พร้อมให้ Claude นำเข้า |
 | [tile_town_plaza_mosaic.png](../art/incoming/tile_town_plaza_mosaic.png) | 384×384 | `dd8d0d96dbd6` | พร้อมให้ Claude นำเข้า |
 | [tile_town_road_stamp_a.png](../art/incoming/tile_town_road_stamp_a.png) | 128×128 | `ad42bb201b3a` | พร้อมให้ Claude นำเข้า |
