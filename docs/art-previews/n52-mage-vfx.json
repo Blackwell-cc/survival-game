@@ -1,0 +1,441 @@
+{
+  "task": "N52",
+  "status": "pilot for owner review",
+  "source": "art/source/57-mage-skill-vfx.mjs",
+  "method": "original code-drawn pixel shapes; no external image sources",
+  "targetFileCount": 28,
+  "numberingNote": "Prompt has26 numbered entries plus unnumbered frost_hit and frost_ground =28files.",
+  "assets": [
+    {
+      "file": "fx_cast_circle_arcane.png",
+      "path": "art/incoming/fx_cast_circle_arcane.png",
+      "kind": "light",
+      "element": "arcane",
+      "group": "cast",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "cell": null,
+      "frameCount": 1,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "static",
+          "opaquePixels": 1307,
+          "bounds": [
+            7,
+            7,
+            121,
+            121
+          ],
+          "rgbaSha256": "945212c7351b0b9ca9fdd9e65fdea861d0125491b68d9b0766f7ad385ce3418e"
+        }
+      ],
+      "peakFrame": 0,
+      "colors": 3,
+      "palette": [
+        "#e8ddff",
+        "#b9a6ff",
+        "#ffffff"
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "1ec744a8cac5d64c7bac71398e072f4296309020d2c6210348085cea99be0bd9",
+      "notes": "Thin ring, abstract marks, element-specific centre motif; additive at runtime.",
+      "qa": {
+        "pipeline": "passed exact x4 or native COPY",
+        "rgba": "source and pipeline pixel exact",
+        "alpha": "0/255",
+        "framesUnique": true
+      }
+    },
+    {
+      "file": "fx_cast_circle_fire.png",
+      "path": "art/incoming/fx_cast_circle_fire.png",
+      "kind": "light",
+      "element": "fire",
+      "group": "cast",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "cell": null,
+      "frameCount": 1,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "static",
+          "opaquePixels": 1424,
+          "bounds": [
+            7,
+            7,
+            121,
+            121
+          ],
+          "rgbaSha256": "c9dd20c30db488515fa3ec8858ffa2c1f605341557af13556bb48ee559475d69"
+        }
+      ],
+      "peakFrame": 0,
+      "colors": 4,
+      "palette": [
+        "#ffd34d",
+        "#ff9a2e",
+        "#ffffff",
+        "#fff3b0"
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "6a75973e0038bbe194b86929c8289cfb1958c63290b7c9d4c4b4b1a99dbcc462",
+      "notes": "Thin ring, abstract marks, element-specific centre motif; additive at runtime.",
+      "qa": {
+        "pipeline": "passed exact x4 or native COPY",
+        "rgba": "source and pipeline pixel exact",
+        "alpha": "0/255",
+        "framesUnique": true
+      }
+    },
+    {
+      "file": "fx_cast_circle_frost.png",
+      "path": "art/incoming/fx_cast_circle_frost.png",
+      "kind": "light",
+      "element": "frost",
+      "group": "cast",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "cell": null,
+      "frameCount": 1,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "static",
+          "opaquePixels": 1142,
+          "bounds": [
+            7,
+            7,
+            121,
+            121
+          ],
+          "rgbaSha256": "95260ec1dcc0ceb78c7a86ab61a5a3c0f03aad2a852740b468044f590b818ac6"
+        }
+      ],
+      "peakFrame": 0,
+      "colors": 3,
+      "palette": [
+        "#a8ecff",
+        "#5cc8f0",
+        "#ffffff"
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "aa8d9faddc6d7ebd09171a9a0772111f9ded01be30a71e6d88501c6babcefdc2",
+      "notes": "Thin ring, abstract marks, element-specific centre motif; additive at runtime.",
+      "qa": {
+        "pipeline": "passed exact x4 or native COPY",
+        "rgba": "source and pipeline pixel exact",
+        "alpha": "0/255",
+        "framesUnique": true
+      }
+    },
+    {
+      "file": "fx_cast_circle_storm.png",
+      "path": "art/incoming/fx_cast_circle_storm.png",
+      "kind": "light",
+      "element": "storm",
+      "group": "cast",
+      "grid": [
+        128,
+        128
+      ],
+      "scale": 4,
+      "cell": null,
+      "frameCount": 1,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "static",
+          "opaquePixels": 1334,
+          "bounds": [
+            7,
+            7,
+            121,
+            121
+          ],
+          "rgbaSha256": "70761960e09f6b06f26efaa61ba0479eab10d03af2225747e205a89229733ea7"
+        }
+      ],
+      "peakFrame": 0,
+      "colors": 4,
+      "palette": [
+        "#fff27a",
+        "#ffd34d",
+        "#ffffff",
+        "#fffbd0"
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "d1de4ca7ede3f8b20d4df84231ef852b28294ff9e0e9f21b4c20f30523abc2de",
+      "notes": "Thin ring, abstract marks, element-specific centre motif; additive at runtime.",
+      "qa": {
+        "pipeline": "passed exact x4 or native COPY",
+        "rgba": "source and pipeline pixel exact",
+        "alpha": "0/255",
+        "framesUnique": true
+      }
+    },
+    {
+      "file": "fx_cast_orb_fire_6f.png",
+      "path": "art/incoming/fx_cast_orb_fire_6f.png",
+      "kind": "light",
+      "element": "fire",
+      "group": "cast",
+      "grid": [
+        384,
+        64
+      ],
+      "scale": 1,
+      "cell": 64,
+      "frameCount": 6,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "drifting sparks",
+          "opaquePixels": 24,
+          "bounds": [
+            8,
+            7,
+            54,
+            57
+          ],
+          "rgbaSha256": "379e4b4ed3b0f48c8c724b0204fd74dadf3e8c7ad9715b2e0a7cc1aeccbb7949"
+        },
+        {
+          "index": 1,
+          "phase": "converging streams",
+          "opaquePixels": 99,
+          "bounds": [
+            5,
+            6,
+            57,
+            55
+          ],
+          "rgbaSha256": "c82a5586309e07e8656ecfb710c8f45fe7a7a15bbf6b3541e58bd47f61f5c8ca"
+        },
+        {
+          "index": 2,
+          "phase": "broken orbit and seed",
+          "opaquePixels": 238,
+          "bounds": [
+            9,
+            9,
+            55,
+            53
+          ],
+          "rgbaSha256": "8906bb129a515b7edde53755166ff6d788e791bce5165e8ff430567826a9d6a5"
+        },
+        {
+          "index": 3,
+          "phase": "condensed elemental core",
+          "opaquePixels": 573,
+          "bounds": [
+            9,
+            8,
+            55,
+            56
+          ],
+          "rgbaSha256": "66566e80d9ac82990895e70316258cae5c7b4b40c2b0233af2db65e2de2d775a"
+        },
+        {
+          "index": 4,
+          "phase": "peak gathering aura",
+          "opaquePixels": 961,
+          "bounds": [
+            10,
+            10,
+            57,
+            57
+          ],
+          "rgbaSha256": "8967c079683a5b0f9d338fc49fe9d06b953b74cb97adf3be8267f75666fbf67a"
+        },
+        {
+          "index": 5,
+          "phase": "release flash",
+          "opaquePixels": 609,
+          "bounds": [
+            4,
+            5,
+            59,
+            59
+          ],
+          "rgbaSha256": "ddff5833824124daffe91382ba6c8f250f9db03a1693b98cfc1620cee73c427e"
+        }
+      ],
+      "peakFrame": 5,
+      "colors": 4,
+      "palette": [
+        "#ffd34d",
+        "#ff9a2e",
+        "#fff3b0",
+        "#ffffff"
+      ],
+      "size": [
+        384,
+        64
+      ],
+      "sha256": "3fdda9f59b8df6522b7f1cfbb91488abe4e787b8e163f35471eaafdae6307532",
+      "notes": "Convergence streams, elemental condensation, release star are separately drawn poses, not scaled copies.",
+      "qa": {
+        "pipeline": "passed exact x4 or native COPY",
+        "rgba": "source and pipeline pixel exact",
+        "alpha": "0/255",
+        "framesUnique": true
+      }
+    },
+    {
+      "file": "fx_cast_orb_frost_6f.png",
+      "path": "art/incoming/fx_cast_orb_frost_6f.png",
+      "kind": "light",
+      "element": "frost",
+      "group": "cast",
+      "grid": [
+        384,
+        64
+      ],
+      "scale": 1,
+      "cell": 64,
+      "frameCount": 6,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "drifting sparks",
+          "opaquePixels": 24,
+          "bounds": [
+            8,
+            7,
+            54,
+            57
+          ],
+          "rgbaSha256": "acfa1dc0aad53717702f20edf182a9f3ce87dae07b5ece2dea01aa09334317f5"
+        },
+        {
+          "index": 1,
+          "phase": "converging streams",
+          "opaquePixels": 99,
+          "bounds": [
+            5,
+            6,
+            57,
+            55
+          ],
+          "rgbaSha256": "2ff42a648dd7102dbd1e49d9f3e9875f42b6996aa49813a4a0da4897668fc296"
+        },
+        {
+          "index": 2,
+          "phase": "broken orbit and seed",
+          "opaquePixels": 238,
+          "bounds": [
+            9,
+            9,
+            55,
+            53
+          ],
+          "rgbaSha256": "43a24f9f5ceaab8f3876e3a8585126cd38985dfa7fcd326cd49cf8f76668d661"
+        },
+        {
+          "index": 3,
+          "phase": "condensed elemental core",
+          "opaquePixels": 453,
+          "bounds": [
+            9,
+            8,
+            55,
+            56
+          ],
+          "rgbaSha256": "4aa1db69d18d56d82f7faa90bb1545473102a9993f253192c662cc773288563e"
+        },
+        {
+          "index": 4,
+          "phase": "peak gathering aura",
+          "opaquePixels": 553,
+          "bounds": [
+            8,
+            8,
+            56,
+            57
+          ],
+          "rgbaSha256": "c03e90f20638b3c6a5740b091c2bae89ff4742a6beb96c175d30e1d924b935b8"
+        },
+        {
+          "index": 5,
+          "phase": "release flash",
+          "opaquePixels": 609,
+          "bounds": [
+            4,
+            5,
+            59,
+            59
+          ],
+          "rgbaSha256": "23708d41e6d377a5ccec3f344a541fd55472554a357933a7bbbe8d0892fbf3ed"
+        }
+      ],
+      "peakFrame": 5,
+      "colors": 4,
+      "palette": [
+        "#a8ecff",
+        "#5cc8f0",
+        "#e6fbff",
+        "#ffffff"
+      ],
+      "size": [
+        384,
+        64
+      ],
+      "sha256": "c405491453540d3843ac9220a7428d2a4db944728290947b61c5597cfe4ccbcc",
+      "notes": "Convergence streams, elemental condensation, release star are separately drawn poses, not scaled copies.",
+      "qa": {
+        "pipeline": "passed exact x4 or native COPY",
+        "rgba": "source and pipeline pixel exact",
+        "alpha": "0/255",
+        "framesUnique": true
+      }
+    }
+  ],
+  "previewMage": {
+    "path": "art/style-test/n47/hero_mage_default_idle_2f.png",
+    "sha256": "46d52a008aa418de89ee89a228ab5ed1c00eafabe4b79f9e07c7b24cc0b12b11",
+    "pilotUnapproved": false,
+    "pilotApproval": "owner-approved-2026-12-05-20:20",
+    "runtimeIntegration": "HD pilot sheet runtime integration not asserted",
+    "cell": 128,
+    "scale": 0.84375,
+    "feet": [
+      64,
+      108
+    ]
+  },
+  "productionComplete": false,
+  "reviewState": "owner approval pending; not integrated",
+  "batches": {
+    "cast": {
+      "files": 6,
+      "pipeline": "6/6 passed",
+      "independentRgbaPixels": 1097728,
+      "colors": "3–4",
+      "frameCount": 16,
+      "visual": "Opened native atlas and N47 Mage charge composite; four motifs and charge-to-release poses distinct."
+    }
+  }
+}
