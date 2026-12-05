@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 573,
+  "totalSelectedFiles": 574,
   "tasks": [
     {
       "id": "X3",
@@ -648,6 +648,19 @@
       "notes": "docs/art-previews/n46-king-slime.md",
       "usageCounts": {
         "integrated-code-referenced": 8
+      }
+    },
+    {
+      "id": "N47",
+      "title": "ตัวละคร HD ต้นแบบ (ผ่านแล้ว · ภาพโชว์ Warrior ใหม่ใช้ในเกม · ชุดยืน/วิ่งรอ N51)",
+      "phase": 1,
+      "count": 1,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "0dee9f3",
+      "preview": "docs/art-previews/n47-hero-hd-pilot.png",
+      "notes": "docs/art-previews/n47-hero-hd-pilot.md",
+      "usageCounts": {
+        "integrated-code-referenced": 1
       }
     },
     {
@@ -18652,6 +18665,40 @@
         "referenceKind": "optional-file",
         "integrationRevision": "52d9e66",
         "notes": "Delivered and registered by Codex (c98a097, 473e90b, 52d9e66); imported to public/assets by the art-codex Claude session 2026-12-05 (native sheets copied unchanged)."
+      }
+    },
+    {
+      "task": "N47",
+      "file": "art/incoming/hero_warrior_default_showcase.png",
+      "sha256": "c5f4083c48aa4ec260961e129129a7e003085b64df1ab2268f6044aa1a12402e",
+      "sourceSize": [
+        960,
+        960
+      ],
+      "nativeGrid": [
+        192,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 5,
+      "cellSize": 192,
+      "frames": 1,
+      "runtimeTarget": "public/assets/hero_warrior_default_showcase.png",
+      "runtimeSnapshot": {
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "28fafdfc0c734de64088401c0a79c58a797554d58aabf27fe4825ac4005df3ae"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "เจ้าของผ่าน N47 แล้ว (\"ผ่าน ทำครบชุดเลย\") · แชทหลักนำภาพโชว์ Warrior ใหม่ไปทับไฟล์เดิมใน public/assets ใช้ในหน้าสร้างและหน้าเลือกตัวละครทันที · ไฟล์ยืน/วิ่ง 4 แผ่นใน art/style-test/n47 ยังไม่เลือก รอชุดเต็ม N51",
+        "evidence": "src/ui/createScreen.ts:25, src/ui/createScreen.ts:32, src/ui/lobbyScreen.ts:17",
+        "integrationRevision": "fba54a8",
+        "referenceKind": "direct",
+        "notes": "Owner approval relayed by the main session 2026-12-05 (fba54a8). Registered by the art-codex Claude session."
       }
     },
     {
