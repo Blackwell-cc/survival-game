@@ -1,4 +1,6 @@
-# N54 Part A ownership, assigned after N53 source batches
+# N54 ownership and latest direct owner decisions
+
+**LATEST OWNER OVERRIDE:** read art/source/n54/owner-decisions.json first. X1 already owns A5 in legend-heroes, and owner has now selected the attached two legendary looks directly; stop a/b alternatives. W1 never started A5 and must not duplicate X1. Owner dragon reference arrived directly via X1; Head opened it. A1 no longer waits for the filename alone, but W1 stays idle until a global helper slot returns. Earlier assignment sections below are historical wherever they differ. All other N54 PartB gates remain.
 
 **Round2 overrides (AUTOe37673b): A1 WAIT owner dragon refs, which W1 checked are absent. A2/A3/A5 proceed. W1 now takes A5 below, no dragon generation.** A1 scale/attack scope follows latest complete prompt, not the earlier200–260 rough length. No PartB until real owner choice and Claude ready queue. A3 can show honest background/hero/guardian partials while the dragon design is waiting; never invent a placeholder living dragon and call A1 complete.
 
