@@ -6,6 +6,7 @@ import { t } from '../i18n';
 import { skillIconUrl } from '../render/assets';
 import { charLevelFromExp } from '../sim/charLevel';
 import { gearStats, wornItem } from '../sim/bag';
+import { wornGearLook } from '../sim/gearLook';
 import { h, iconEl } from './dom';
 import { coinLabel, emptySlot, itemCell, itemTitle } from './gearUi';
 import { ICON } from './icons';
@@ -39,7 +40,7 @@ export function lobbyScreen(menu: MenuApi): HTMLElement {
       continue;
     }
     const on = character.id === chosen?.id;
-    const art = h('span', { class: 'm-card-art' }, heroBust(character.classId, character.look));
+    const art = h('span', { class: 'm-card-art' }, heroBust(character.classId, character.look, wornGearLook(character.bag)));
     slots.push(
       h(
         'button',
@@ -68,7 +69,7 @@ export function lobbyScreen(menu: MenuApi): HTMLElement {
   let right: HTMLElement | null = null;
   if (chosen) {
     const preview = new HeroPreview(previewScale());
-    preview.show(chosen.classId, chosen.look);
+    preview.show(chosen.classId, chosen.look, wornGearLook(chosen.bag));
     const level = charLevelFromExp(chosen.exp);
     const report = chosen.lastRun && !chosen.lastRun.seen ? lastRunReport(chosen) : null;
     if (report) markLastRunSeen(account, chosen.id);

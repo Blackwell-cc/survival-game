@@ -20,7 +20,7 @@ import type { ZoneId, ZoneStage, ZoneStageId } from '../data/zones';
 import { t } from '../i18n';
 import { HubOnline } from '../net/hubOnline';
 import { PROP_ORIGIN_Y, SHEET_ORIGIN_Y } from '../render/assets';
-import { registerHeroLook, setSheetSource } from '../render/heroTextures';
+import { registerHeroLook, useSceneSheets } from '../render/heroTextures';
 import { CHIMNEY, FOUNTAIN_BOWL, FOUNTAIN_POOL, LAMP_LIGHT, hubKey, isHubArt, makeHubArt } from '../render/hubArt';
 import { addHubGround } from '../render/hubGround';
 import { duckMusic, playMusic } from '../render/music';
@@ -28,6 +28,7 @@ import * as sfx from '../render/sfx';
 import { TEX, makeRunTextures } from '../render/textures';
 import { textStyle } from '../render/ui';
 import { DT } from '../sim/constants';
+import { wornGearLook } from '../sim/gearLook';
 import { HubWorld, buildHub, type HubLayout } from '../sim/hub';
 import { HubUi } from '../ui/hubUi';
 import type { RunData } from './RunScene';
@@ -269,7 +270,7 @@ export class HubScene extends Phaser.Scene {
 
     makeRunTextures(this);
     makeHubArt(this);
-    setSheetSource((key) => this.textures.get(key).getSourceImage() as HTMLImageElement);
+    useSceneSheets(this);
     for (const [key, frames, fps] of [['hub-novice-idle', 2, 2], ['hub-novice-run', 4, 10]] as const) {
       if (!this.anims.exists(key)) this.anims.create({ key, frames: this.anims.generateFrameNumbers(key, { start: 0, end: frames - 1 }), frameRate: fps, repeat: -1 });
     }
@@ -293,7 +294,7 @@ export class HubScene extends Phaser.Scene {
     this.buildLabels();
     this.buildAmbience(cachedLayout);
 
-    const look = registerHeroLook(this, character.classId, character.look);
+    const look = registerHeroLook(this, character.classId, character.look, wornGearLook(character.bag));
     this.heroAnims = { idle: look.idle, run: look.run };
     this.heroShadow = this.add.image(0, 0, TEX.shadow).setDepth(DEPTH.shadow).setScale(34 / 24, 1.2);
     this.hero = this.add.sprite(this.world.x, this.world.y, look.idle, 0).setOrigin(0.5, SHEET_ORIGIN_Y);
@@ -311,6 +312,7 @@ export class HubScene extends Phaser.Scene {
         soundOn: () => !sfx.isMuted(),
         toggleSound: () => sfx.setMuted(!sfx.isMuted()),
         click: () => sfx.play('select'),
+        gearChanged: () => this.dressHero(),
       },
       { account: this.account, characterId: character.id },
     );
@@ -758,10 +760,18 @@ export class HubScene extends Phaser.Scene {
   private enterStage(stage: ZoneStage): void {
     sfx.play('select');
     setActiveCharacter(this.account, this.character.id);
-    const look = registerHeroLook(this, this.character.classId, this.character.look);
+    const look = registerHeroLook(this, this.character.classId, this.character.look, wornGearLook(this.character.bag));
     const data: RunData = { classId: this.character.classId, charLevel: charLevel(this.character), look, mapId: stage.def.id, zoneStageId: stage.id };
     this.cameras.main.fadeOut(260, 20, 17, 28);
     this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.start('Run', data));
+  }
+
+  /** The worn gear changed in the bag: the hero shows it at once (composed once here, never per frame). */
+  private dressHero(): void {
+    const look = registerHeroLook(this, this.character.classId, this.character.look, wornGearLook(this.character.bag));
+    if (look.idle === this.heroAnims.idle) return;
+    this.heroAnims = { idle: look.idle, run: look.run };
+    this.hero.play(this.world.moving ? look.run : look.idle);
   }
 
   private leave(): void {

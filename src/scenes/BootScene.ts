@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { GROUND_TILE_KEYS, groundTileUrl } from '../render/groundTiles';
 import { makePendingSkillIcons } from '../render/pendingSkillIcons';
 import { ITEM_SLOT_KEYS } from '../data/rarityLook';
+import { heroGearArtFiles } from '../render/heroTextures';
 import { gearIconFiles, hasArt } from '../render/optionalArt';
 import { UI_KIT_KEYS, kitUrl } from '../render/uikit';
 import { FOREST_PROPS, FOREST_SHEETS } from '../render/forestAssets';
@@ -39,6 +40,8 @@ export class BootScene extends Phaser.Scene {
     // Zone stage art (bandits, the escort wagon, the Bandit Chief) is optional too (src/render/zoneArt.ts).
     loadZoneArt(this, present);
     for (const file of gearIconFiles()) this.load.image(file, `assets/${file}.png`);
+    // Worn-gear art (docs/06 "แสดงของที่สวมบนตัวละคร"): weapon-free base sheets, weapons, hats, shields.
+    for (const file of heroGearArtFiles(__PUBLIC_ASSETS__)) this.load.image(file, `assets/${file}.png`);
     // Optional art (src/render/optionalArt.ts): only what has been delivered.
     for (const key of [...ITEM_SLOT_KEYS, 'prop_chest_reward_closed', 'prop_chest_reward_open']) if (hasArt(key)) this.load.image(key, `assets/${key}.png`);
   }
