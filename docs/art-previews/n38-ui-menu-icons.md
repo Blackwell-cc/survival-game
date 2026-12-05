@@ -1,6 +1,6 @@
 # N38 — เมนู ตั้งค่า และ HUD
 
-2026-12-05 · ส่งแล้วในชุดนี้ 8/26 ชิ้น · ภาพใหม่สำหรับ Claude นำเข้า ยังไม่ใช่หลักฐานว่าเกมโหลดแล้ว
+2026-12-05 · ส่งแล้วในชุดนี้ 26/26 ชิ้น · ภาพใหม่สำหรับ Claude นำเข้า ยังไม่ใช่หลักฐานว่าเกมโหลดแล้ว
 
 ต้นฉบับสร้างด้วย built-in image_gen แยกชิ้น ตาม prompt 48 และสไตล์ N19 ที่อนุมัติ ดูเรฟ UI ทั้ง 4 ภาพแบบอ่านอย่างเดียว ไม่คัดลอกหรือ trace รูปทรง ไม่ใช้ stock icon pack
 
@@ -20,6 +20,24 @@
 | icon_menu_friends.png | 20 | 3, 9, 29, 22 |
 | icon_menu_guild.png | 20 | 2, 2, 28, 29 |
 | icon_menu_settings.png | 20 | 2, 2, 28, 29 |
+| icon_menu_mail.png | 20 | 2, 4, 29, 26 |
+| icon_menu_gift.png | 20 | 3, 2, 27, 29 |
+| icon_menu_wardrobe.png | 20 | 4, 2, 26, 29 |
+| icon_menu_ranking.png | 20 | 2, 4, 29, 26 |
+| icon_menu_chat.png | 19 | 2, 3, 29, 27 |
+| icon_set_sound_on.png | 19 | 2, 5, 29, 25 |
+| icon_set_sound_off.png | 19 | 2, 5, 29, 25 |
+| icon_set_music.png | 17 | 2, 3, 29, 28 |
+| icon_set_graphics.png | 20 | 2, 2, 29, 28 |
+| icon_set_language.png | 20 | 5, 2, 25, 29 |
+| icon_set_gameplay.png | 20 | 2, 5, 29, 25 |
+| icon_set_account.png | 20 | 2, 2, 28, 29 |
+| icon_set_logout.png | 19 | 3, 2, 27, 29 |
+| icon_set_fullscreen.png | 19 | 2, 2, 29, 28 |
+| icon_hud_hp.png | 19 | 2, 3, 29, 27 |
+| icon_hud_exp.png | 16 | 2, 2, 29, 28 |
+| icon_hud_power.png | 19 | 2, 2, 29, 29 |
+| icon_lock.png | 19 | 5, 2, 26, 29 |
 
 ## การตรวจ
 
@@ -29,4 +47,10 @@ npm run art -- --out=D:/UPCLASS-UI2-work/pipeline art/incoming/&lt;file&gt; ร�
 
 ไม่มีข้อยกเว้นด้านขนาด สี margin หรือ alpha ที่ยอมรับไว้ รายละเอียดเครื่องหมายเล็กเป็นพิกเซลตามขนาด 32 px ต้องตัดสินความอ่านง่ายจากภาพรวมเพิ่มเติม ส่วน 24 px เป็น nearest preview ซึ่งบางเส้นกว้างไม่เท่ากันตามการย่อ 3/4
 
-งานเหลือ: 18 ชิ้น
+งานเหลือ: 0 ชิ้น
+
+ตรวจสุดท้าย: pipeline ผ่าน 26/26 exact x32 → 32×32; RGBA native ตรง 26,624 พิกเซล; สี 16–20; alpha 0/255; margins ≥2; ไม่มีข้อผิดสเปกที่ทราบหลังตรวจภาพรวม
+
+เฉพาะดาว EXP รักษา halo สีทองอ่อน 1 px ไว้นอกเส้นขอบเข้มตาม prompt48; ปุ่มเสียงปิดใช้ image_gen แก้จากต้นฉบับเสียงเปิด; prompt จริงและ hash ต้นฉบับ/ไฟล์ส่งอยู่ใน JSON
+
+การนำเข้าเกม/การทดลองเล่นไม่ได้ทำในงานภาพนี้ การ merge อาจมีไฟล์ runtime จากผู้ประกอบเกมมาก่อนแล้ว จึงไม่ใช้สถานะส่งภาพแทนผลทดสอบในเกม
