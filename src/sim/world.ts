@@ -761,7 +761,8 @@ export class World {
         continue;
       }
 
-      // Escort and defend stages: monsters near the wagon or farm go for it instead of the hero (src/sim/objectives.ts).
+      // Escort and defend stages: raiders (about 60% of the monsters on an escort stage, all of them on a defend stage)
+      // go for the wagon or farm instead of the hero, stop beside it and hit it (src/sim/objectives.ts).
       const aim = this.objective?.aimFor(e) ?? null;
       const dx = (aim ? aim.x : p.x) - e.x;
       const dy = (aim ? aim.y : p.y) - e.y;
@@ -773,9 +774,9 @@ export class World {
       }
       // Bats, wolves, raiders: their own heading and speed (src/sim/behaviour.ts); everyone else walks straight at the hero.
       const steer = e.def.ai ? steerEnemy(this, e, dx, dy, dist) : null;
-      // Standing on the wagon or farm: stop and chew.
+      // Beside the wagon or farm: stand still and hit it (the blows are timed in objectives.ts).
       const holding = aim !== null && dist < aim.radius + e.radius * 0.5;
-      const speed = e.speed * (1 - e.slow) * (steer ? steer.speedMul : 1) * (holding ? 0.1 : 1);
+      const speed = e.speed * (1 - e.slow) * (steer ? steer.speedMul : 1) * (holding ? 0 : 1);
       let mx = (steer ? steer.dirX : dx / dist) * speed * DT + e.vx * DT;
       let my = (steer ? steer.dirY : dy / dist) * speed * DT + e.vy * DT;
       e.vx *= 0.82;

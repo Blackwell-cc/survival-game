@@ -1,6 +1,5 @@
 import type { Character } from '../characters';
 import { charLevel } from '../characters';
-import { classNameKey } from '../data/classes';
 import {
   COIN_ICON,
   RARITY_IDS,
@@ -18,6 +17,7 @@ import {
   statNameKey,
   type FullStats,
   type GearBase,
+  gearClassNameKey,
   type GearBaseId,
   type MaterialId,
   type RarityId,
@@ -240,7 +240,7 @@ export function itemCard(item: GearItem, who: WearerInfo | null, compare?: GearI
     h(
       'div',
       { class: `gp-req${problem === 'class' ? ' bad' : ''}` },
-      classes ? t('gear.classOnly', { class: classes.map((c) => t(classNameKey(c))).join(' / ') }) : t('gear.anyClass'),
+      classes ? t('gear.classOnly', { class: classes.map((c) => t(gearClassNameKey(c))).join(' / ') }) : t('gear.anyClass'),
     ),
     reqLevel(item) > 1 ? h('div', { class: `gp-req${problem === 'level' ? ' bad' : ''}` }, t('gear.needLevel', { n: reqLevel(item) })) : null,
     preview ? null : h('div', { class: 'gp-price' }, t('gear.sellPrice'), coinLabel(sellValue(item))),
@@ -286,6 +286,19 @@ export class Tooltip {
   }
 }
 
+/**
+ * A drop chance as text: 100%, 18%, 4.5%, 0.8%, 0.15%, 0.05%. Small chances keep their decimals, so it never reads 0%
+ * (anything below 0.01% shows as <0.01%).
+ */
+export function fmtChance(p: number): string {
+  if (p >= 0.995) return '100%';
+  if (p >= 0.1) return `${Math.round(p * 100)}%`;
+  const pct = p * 100;
+  if (pct < 0.01) return '<0.01%';
+  const text = pct >= 1 ? pct.toFixed(1) : pct.toFixed(2);
+  return `${text.replace(/\.?0+$/, '')}%`;
+}
+
 // ---------------------------------------------------------------- reusable popup
 
 export interface PopupOpts {
@@ -295,6 +308,8 @@ export interface PopupOpts {
   compare?: GearItem | null;
   /** For a piece that has not dropped: the rarities it can come in, which the popup lets the reader switch between. */
   rarities?: readonly RarityId[];
+  /** For a piece that has not dropped: the chance (0..1) of getting it in each rarity from the stage being looked at. */
+  chances?: Partial<Record<RarityId, number>>;
   onClose?: () => void;
 }
 
@@ -322,6 +337,7 @@ export function openItemPopup(host: HTMLElement, what: GearItem | { base: GearBa
   };
   const render = () => {
     const item = 'id' in what ? what : previewItem(what.base, what.tier, rarity);
+    const chance = 'id' in what ? undefined : opts.chances?.[rarity];
     const chips =
       !('id' in what) && rarities && rarities.length > 1
         ? h(
@@ -338,6 +354,7 @@ export function openItemPopup(host: HTMLElement, what: GearItem | { base: GearBa
         { class: 'gp-popup-box' },
         h('button', { class: 'gp-x small', type: 'button', 'aria-label': t('gear.close'), onclick: close }, iconEl(ICON.close, 16)),
         chips,
+        chance !== undefined ? h('div', { class: 'gp-popup-chance' }, t('drops.chance', { rate: fmtChance(chance) })) : null,
         itemCard(item, opts.who ?? null, opts.compare),
       ),
     );

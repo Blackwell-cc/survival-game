@@ -278,6 +278,6 @@ export type SimEvent =
   /** A potion was drunk (from the slot, or straight away when the bag was full). */
   | { type: 'potion' }
   /** Something happened to the stage's objective: a bandit grabbed a crate, got away, or was stopped; the wagon or farm fell; the wagon arrived. */
-  | { type: 'objective'; what: 'grab' | 'stolen' | 'saved' | 'failed' | 'done'; x: number; y: number }
+  | { type: 'objective'; what: 'grab' | 'stolen' | 'saved' | 'failed' | 'done' | 'half' | 'low'; x: number; y: number }
   /** A stage without a boss was won by lasting to the end or by its objective. */
   | { type: 'stageClear' };

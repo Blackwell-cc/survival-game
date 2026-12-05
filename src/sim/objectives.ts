@@ -9,22 +9,20 @@ import type { World } from './world';
  * stop a bandit raid. Pure rules, no Phaser; World owns one Objective per run and calls `update` every tick.
  * The pictures are drawn by src/render/objectiveFx.ts from the fields below.
  *
- * - escort: a wagon follows a path. Monsters near it chew on it. Many monsters at once block it (it slows down).
- *   It arrives after `seconds` of free driving: that wins. HP 0 loses.
- * - defend: a fixed farm. Same chewing; HP 0 loses, the stage's `winAt` timer wins.
+ * - escort: a wagon follows a path. Every normal monster gets a role when it appears: about 60% are "raiders" that walk
+ *   to the wagon, stop beside it and hit it on a timer; the other 40% chase the hero as usual. Bosses always chase the
+ *   hero. Many monsters at once block the wagon (it slows down). It arrives after `seconds` of free driving: that wins.
+ *   HP 0 loses.
+ * - defend: a fixed structure (farm, granary). Every normal monster is a raider; the hero has to intercept them. HP 0
+ *   loses, the stage's timer (`winAt`, or `bossAt` when the stage ends with a boss) wins.
+ * - Once the result is 'won' or 'lost' the wagon or farm takes no more damage and nobody aims at it any more.
+ *   `result` flips to 'won' once; World.updateObjective reads it (a boss may follow).
  * - raid: crates stand in a camp. Bandits (monster 'bandit') run to the nearest free crate, grab it and run for the
  *   camp's edge. Kill the carrier and the crate goes back. Fewer than `needed` crates left loses; lasting until
  *   `winAt` with enough crates left wins.
  * - wolves has no objective (fast waves live in the stage's spawn data).
  */
 
-/** Damage per second one monster does to the wagon or farm, as a share of its touch damage. */
-const CHEW_DEFAULT = 0.2;
-/**
- * Monsters this close to the wagon or farm turn to it (a third of them keep chasing the hero). Kept small on purpose:
- * a big pull draws the swarm away from the hero, who then neither levels nor protects it (tested with a bot).
- */
-const AGGRO_DEFAULT = 24;
 /** Seconds between extra monsters that appear round the wagon or farm, so it is never safe to ignore. */
 const PRESSURE_DEFAULT = 9;
 /** The wagon drives at this share of its speed while two or more monsters hold it up. */
@@ -32,8 +30,35 @@ const BLOCKED_DEFAULT = 0.5;
 /** A bandit carrying a crate has escaped this far from the camp. */
 const FLEE_DEFAULT = 1000;
 
-/** The balance knobs of escort, defend and raid stages (a plain object so a test console can try other values). */
-export const TUNE = { chew: CHEW_DEFAULT, aggro: AGGRO_DEFAULT, pressureEvery: PRESSURE_DEFAULT, blockedSpeed: BLOCKED_DEFAULT, fleeDistance: FLEE_DEFAULT, raidGrowth: 8 };
+/**
+ * The balance knobs of escort, defend and raid stages (a plain object so a test console can try other values).
+ * - wagonShare / farmShare: the share of normal monsters that go for the wagon / the farm (the rest chase the hero).
+ * - strikeEvery: seconds between one raider's blows once it stands at the target.
+ * - strike / farmStrike: a blow's damage on the wagon / the farm as a share of the monster's touch damage (the farm is
+ *   hit by every monster, not 60% of them, and is sturdier per blow).
+ * - reachExtra: how far past the target's edge a monster can still hit it.
+ */
+export const TUNE = {
+  pressureEvery: PRESSURE_DEFAULT,
+  blockedSpeed: BLOCKED_DEFAULT,
+  fleeDistance: FLEE_DEFAULT,
+  raidGrowth: 8,
+  wagonShare: 0.6,
+  farmShare: 1,
+  strikeEvery: 1,
+  strike: 0.2,
+  farmStrike: 0.08,
+  reachExtra: 12,
+};
+
+/** A fixed number between 0 and 1 for a monster id (an integer hash, so the role never changes and uses no random draw). */
+export function roleRoll(id: number, salt = 0): number {
+  let h = Math.imul(id + 0x9e3779b9 + salt * 0x632be5ab, 0x85ebca6b);
+  h ^= h >>> 13;
+  h = Math.imul(h, 0xc2b2ae35);
+  h ^= h >>> 16;
+  return (h >>> 0) / 4294967296;
+}
 
 /** A bandit grabs a crate when this close. */
 const GRAB_RANGE = 26;
@@ -51,13 +76,23 @@ export interface ObjectiveTarget {
   hp: number;
   maxHp: number;
   radius: number;
-  /** Seconds of red flash left after a bite. */
+  /** Seconds of red flash left after a blow. */
   hit: number;
   /** The wagon is rolling (draws its walk frames). */
   moving: boolean;
   /** 1 facing right, -1 left. */
   face: 1 | -1;
 }
+
+/** One blow on the wagon or farm: where the monster stood, for the sparks the picture draws. `seq` counts up. */
+export interface Strike {
+  x: number;
+  y: number;
+  seq: number;
+}
+
+/** Strikes kept for the picture to catch up on (it reads those newer than the last `seq` it saw). */
+const STRIKES_KEPT = 24;
 
 /** A crate in the raid camp. */
 export interface RaidCrate {
@@ -91,6 +126,10 @@ export class Objective {
   stolen = 0;
   /** Escort: 0 at the start, 1 at the end of the path. */
   progress = 0;
+  /** Escort and defend: the latest blows on the target (newest last), for sparks and the sound. */
+  readonly strikes: Strike[] = [];
+  /** Total blows so far (the `seq` of the newest strike). */
+  strikeCount = 0;
 
   private readonly path: readonly (readonly [number, number])[];
   private readonly speed: number;
@@ -98,6 +137,11 @@ export class Objective {
   private pressure = 2;
   private nextRaid = 0;
   private raids = 0;
+  /** Monster id → the world time of its next blow on the target. */
+  private readonly nextBlow = new Map<number, number>();
+  private pruneAt = 5;
+  private warnedHalf = false;
+  private warnedLow = false;
 
   constructor(def: ObjectiveDef) {
     this.def = def;
@@ -155,13 +199,21 @@ export class Objective {
     else this.updateTarget(world, def);
   }
 
-  /** Where a monster should go instead of the hero: the wagon or farm when it is close, null to chase the hero. */
+  /**
+   * Is this monster a raider, one that goes for the wagon or farm instead of the hero? Decided once by its id (about
+   * `TUNE.wagonShare` of them on an escort stage, `TUNE.farmShare` on a defend stage); bosses always chase the hero.
+   */
+  isRaider(e: Enemy): boolean {
+    if (e.def.boss) return false;
+    const share = this.def.kind === 'defend' ? TUNE.farmShare : TUNE.wagonShare;
+    return share >= 1 || roleRoll(e.id) < share;
+  }
+
+  /** Where a monster should go instead of the hero: the wagon or farm for a raider, null to chase the hero (or once the stage is decided). */
   aimFor(e: Enemy): ObjectiveTarget | null {
     const t = this.target;
-    if (!t || this.result !== 'running' || e.def.boss || e.id % 3 === 0) return null;
-    const dx = t.x - e.x;
-    const dy = t.y - e.y;
-    return dx * dx + dy * dy <= TUNE.aggro * TUNE.aggro ? t : null;
+    if (!t || this.result !== 'running' || !this.isRaider(e)) return null;
+    return t;
   }
 
   /** A bandit's heading in a raid, or null to walk at the hero like anyone else (outside a raid they are plain chasers). */
@@ -215,22 +267,29 @@ export class Objective {
     t.prevY = t.y;
     if (t.hit > 0) t.hit -= DT;
 
-    let dps = 0;
+    // Anyone standing on the wagon holds it up; raiders that have reached it also hit it, one blow each per `strikeEvery`.
     let near = 0;
     world.forEachEnemyNear(t.x, t.y, t.radius, (e) => {
-      if (e.z > 10 || e.def.ai?.kind === 'raider') return;
-      near++;
-      dps += e.damage * TUNE.chew;
+      if (e.z <= 10) near++;
     });
-    if (dps > 0) {
-      t.hp -= dps * DT;
-      t.hit = 0.18;
-    }
+    this.blows(world, t);
+    this.prune(world.time);
     if (t.hp <= 0) {
       t.hp = 0;
       this.result = 'lost';
       world.emit({ type: 'objective', what: 'failed', x: t.x, y: t.y });
       return;
+    }
+    this.warn(world, t);
+
+    // A farm that outlasted the stage's clock is saved (the wagon is won on arrival, in drive()).
+    if (def.kind === 'defend') {
+      const until = world.stage.winAt ?? world.stage.bossAt;
+      if (world.time >= until) {
+        this.result = 'won';
+        world.emit({ type: 'objective', what: 'done', x: t.x, y: t.y });
+        return;
+      }
     }
 
     if (def.kind === 'escort') this.drive(world, near);
@@ -239,6 +298,45 @@ export class Objective {
     if (this.pressure <= 0) {
       this.pressure = TUNE.pressureEvery;
       world.spawnMixAround(t.x, t.y, world.spawnRadius + 40, 1 + Math.floor(world.time / 100));
+    }
+  }
+
+  /** Raiders standing at the target hit it, each on its own timer (the first blow comes a moment after it arrives). */
+  private blows(world: World, t: ObjectiveTarget): void {
+    const share = this.def.kind === 'defend' ? TUNE.farmStrike : TUNE.strike;
+    world.forEachEnemyNear(t.x, t.y, t.radius + TUNE.reachExtra, (e) => {
+      if (e.z > 10 || e.stunTime > 0 || !this.isRaider(e)) return;
+      const due = this.nextBlow.get(e.id);
+      if (due === undefined) {
+        this.nextBlow.set(e.id, world.time + TUNE.strikeEvery * (0.25 + 0.75 * roleRoll(e.id, 1)));
+        return;
+      }
+      if (world.time < due) return;
+      this.nextBlow.set(e.id, world.time + TUNE.strikeEvery);
+      t.hp -= e.damage * share;
+      t.hit = 0.18;
+      this.strikes.push({ x: e.x, y: e.y, seq: ++this.strikeCount });
+      if (this.strikes.length > STRIKES_KEPT) this.strikes.shift();
+    });
+  }
+
+  /** Forgets the timers of monsters that are long gone. */
+  private prune(time: number): void {
+    if (time < this.pruneAt) return;
+    this.pruneAt = time + 5;
+    for (const [id, due] of this.nextBlow) if (due < time - 3) this.nextBlow.delete(id);
+  }
+
+  /** One warning each when the wagon or farm falls to half and to a quarter of its HP. */
+  private warn(world: World, t: ObjectiveTarget): void {
+    const ratio = t.maxHp > 0 ? t.hp / t.maxHp : 0;
+    if (!this.warnedHalf && ratio <= 0.5) {
+      this.warnedHalf = true;
+      world.emit({ type: 'objective', what: 'half', x: t.x, y: t.y });
+    }
+    if (!this.warnedLow && ratio <= 0.25) {
+      this.warnedLow = true;
+      world.emit({ type: 'objective', what: 'low', x: t.x, y: t.y });
     }
   }
 

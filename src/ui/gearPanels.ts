@@ -19,6 +19,7 @@ import {
   statNameKey,
   type GearBaseId,
   type MaterialId,
+  type RarityId,
   type SlotId,
   type StatId,
 } from '../data/gear';
@@ -51,7 +52,7 @@ import { mainStats, reqLevel, sellValue, setProgress, wearProblem, type GearItem
 import { dropTable, type DropEntry } from '../sim/loot';
 import { Rng } from '../sim/rng';
 import { h, iconEl } from './dom';
-import { applyRarityTheme, coinLabel, emptySlot, fmtSigned, fmtValue, gearIcon, itemCard, itemCell, itemTitle, looksBetter, matLabel, openItemPopup, pixelIcon, previewItem, setBlock, Tooltip, wearerOf, type WearerInfo } from './gearUi';
+import { applyRarityTheme, coinLabel, emptySlot, fmtChance, fmtSigned, fmtValue, gearIcon, itemCard, itemCell, itemTitle, looksBetter, matLabel, openItemPopup, pixelIcon, previewItem, setBlock, Tooltip, wearerOf, type WearerInfo } from './gearUi';
 import { ICON } from './icons';
 import './gear.css';
 
@@ -717,12 +718,15 @@ export interface DropListOpts {
   typical?: DropTable['typical'];
 }
 
-const fmtRate = (p: number): string => (p >= 0.995 ? '100%' : p < 0.001 ? '<0.1%' : `${p < 0.1 ? (p * 100).toFixed(1) : Math.round(p * 100)}%`);
+/** Little square in a rarity's frame color, before the rarity name (a colored name would vanish on the light panel). */
+const rarityDot = (r: RarityId): HTMLElement => h('i', { class: 'gp-dot', style: `background:${RARITIES[r].color}` });
 
 /**
- * The list of what a stage drops with a rate on every line (owner 2026-12-05): the stage's own rare first,
- * then the set pieces, other gear, materials and coins. Tap a piece for its detail (the rarity switches in the
- * popup). Reusable: the stage info panel puts this inside itself; `dropListPanel` wraps it as a window.
+ * The list of what a stage drops with a rate on every line (owner 2026-12-05): first the Common and Good pieces
+ * (the set pieces apart), then the rares grouped by rarity with the rarest last, each with its own small chance
+ * (shown as 0.6%, 0.15%, never 0%); the stage's own pieces stand out in gold. Then materials and coins. Tap a piece
+ * for its detail (the rarity switches in the popup). Reusable: the stage info panel puts this inside itself;
+ * `dropListPanel` wraps it as a window.
  */
 export function dropListEl(stageId: string, opts: DropListOpts = {}): HTMLElement {
   applyRarityTheme();
@@ -733,33 +737,44 @@ export function dropListEl(stageId: string, opts: DropListOpts = {}): HTMLElemen
     entries.map((e) => {
       const base = e.id as GearBaseId;
       const rarities = e.rarities ?? ['common'];
+      const byRarity = e.byRarity ?? {};
       const cell = itemCell(previewItem(base, list.tier, rarities[0]), null, {
         size: 40,
         onclick: () => {
           click();
-          openItemPopup(root, { base, tier: list.tier }, { who, rarities, onClose: click });
+          openItemPopup(root, { base, tier: list.tier }, { who, rarities, chances: byRarity, onClose: click });
         },
       });
-      const range = rarities.length > 1 ? `${t(rarityNameKey(rarities[0]))} – ${t(rarityNameKey(rarities[rarities.length - 1]))}` : t(rarityNameKey(rarities[0]));
+      // Pieces that come in more than one rarity show the chance of each; a rare shows its one rarity name.
+      const sub: (HTMLElement | string)[] = [];
+      for (const r of rarities) sub.push(rarityDot(r), `${t(rarityNameKey(r))}${rarities.length > 1 ? ` ${fmtChance(byRarity[r] ?? e.chance)}` : ''}  `);
+      sub.push(`· ${t(slotNameKey(GEAR[base].slot))}`);
       return h(
         'div',
-        { class: `gp-drop ${className}`.trim() },
+        { class: `gp-drop ${className} ${e.exclusive ? 'excl' : ''}`.trim() },
         cell,
-        h('div', { class: 'gp-drop-text' }, h('b', {}, t(gearNameKey(base))), h('small', {}, `${range} · ${t(slotNameKey(GEAR[base].slot))}`)),
-        h('span', { class: 'gp-drop-rate' }, fmtRate(e.chance)),
+        h('div', { class: 'gp-drop-text' }, h('b', {}, t(gearNameKey(base))), h('small', {}, sub), e.exclusive ? h('small', { class: 'gp-excl-tag' }, `★ ${t('drops.exclusiveTag')}`) : null),
+        h('span', { class: 'gp-drop-rate' }, fmtChance(e.chance)),
       );
     });
 
-  const exclusive = list.entries.filter((e) => e.kind === 'gear' && e.exclusive);
-  const gear = list.entries.filter((e) => e.kind === 'gear' && !e.exclusive);
-  const sets = [...new Set(gear.map((e) => e.set).filter((s): s is SetId => !!s))];
-  const plain = gear.filter((e) => !e.set);
+  const gear = list.entries.filter((e) => e.kind === 'gear');
+  const pool = gear.filter((e) => !e.rare);
+  const rares = gear.filter((e) => e.rare);
+  const sets = [...new Set(pool.map((e) => e.set).filter((s): s is SetId => !!s))];
+  const plain = pool.filter((e) => !e.set);
 
-  if (exclusive.length > 0) put(root, h('div', { class: 'gp-sec gold' }, t('drops.exclusive')), h('div', { class: 'gp-drop-note' }, t('drops.exclusiveNote')), ...rows(exclusive, 'excl'));
   for (const setId of sets) {
-    put(root, h('div', { class: 'gp-sec green' }, t('drops.setPieces', { name: t(setNameKey(setId)) })), ...rows(gear.filter((e) => e.set === setId), 'set'));
+    put(root, h('div', { class: 'gp-sec green' }, t('drops.setPieces', { name: t(setNameKey(setId)) })), ...rows(pool.filter((e) => e.set === setId), 'set'));
   }
-  if (plain.length > 0) put(root, h('div', { class: 'gp-sec' }, t('drops.gear')), ...rows(plain));
+  if (plain.length > 0) put(root, h('div', { class: 'gp-sec' }, t('drops.pool')), ...rows(plain));
+
+  // Rares, grouped by rarity, the rarest last (the stage's own pieces first inside their group).
+  if (rares.length > 0) put(root, h('div', { class: 'gp-drop-note raresnote' }, t('drops.raresNote')));
+  for (const r of RARITY_IDS) {
+    const group = rares.filter((e) => e.rarities?.[0] === r).sort((a, b) => Number(!!b.exclusive) - Number(!!a.exclusive) || b.chance - a.chance);
+    if (group.length > 0) put(root, h('div', { class: `gp-sec rr-${r}` }, rarityDot(r), t(`drops.tier.${r}`)), ...rows(group, 'rare'));
+  }
 
   const coin = list.entries.find((e) => e.kind === 'coin');
   const mats = list.entries.filter((e) => e.kind === 'mat');
@@ -767,7 +782,7 @@ export function dropListEl(stageId: string, opts: DropListOpts = {}): HTMLElemen
   if (coin?.amount) chips.push(h('span', { class: 'gp-mat', title: t('drops.coins') }, pixelIcon(COIN_ICON, 24), h('b', {}, t('drops.coinRange', { lo: coin.amount[0], hi: coin.amount[1] }))));
   for (const e of mats) {
     const id = e.id as MaterialId;
-    chips.push(h('span', { class: 'gp-mat', title: t(materialNameKey(id)) }, pixelIcon(MATERIALS[id].icon, 24), h('b', {}, `${t(materialNameKey(id))} ${fmtRate(e.chance)}`)));
+    chips.push(h('span', { class: 'gp-mat', title: t(materialNameKey(id)) }, pixelIcon(MATERIALS[id].icon, 24), h('b', {}, `${t(materialNameKey(id))} ${fmtChance(e.chance)}`)));
   }
   put(root, h('div', { class: 'gp-sec' }, t('drops.mats')), h('div', { class: 'gp-mats' }, chips));
   put(root, list.bossChest ? h('div', { class: 'gp-drop-note chest' }, t('drops.chest')) : null, h('div', { class: 'gp-drop-note' }, t('drops.footnote')));
