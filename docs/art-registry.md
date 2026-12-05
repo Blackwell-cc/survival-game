@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-05 (Asia/Bangkok) · 337 ไฟล์ใน 35 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-05 (Asia/Bangkok) · 346 ไฟล์ใน 35 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -20,10 +20,10 @@
 | N3 มอนป่าเห็ดและบอสราชินีเห็ด | 5 | 2 | 5 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n3-mushroom-forest-monsters.png) · [GIF](art-previews/n3-mushroom-forest-monsters.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N4 ของประกอบฉากป่าเห็ด | 15 | 2 | 15 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n4-mushroom-props.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N17 NPC หมู่บ้าน 8 ตัว (วาดใหม่) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n17-npc-sprites-redo.png) · [GIF](art-previews/n17-npc-sprites-redo.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N9 ชิ้นส่วน UI กระเป๋า ไอเทมและหีบรางวัล | 19 | 2 | 14 โค้ดโหลด/อ้างอิงแล้ว / 5 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n9-item-ui.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N9 ชิ้นส่วน UI กระเป๋า ไอเทมและหีบรางวัล | 17 | 2 | 14 โค้ดโหลด/อ้างอิงแล้ว / 3 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n9-item-ui.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N8 แผนที่โซนทุ่งหญ้า หมุดและสัญลักษณ์ด่าน | 12 | 2 | 10 โค้ดโหลด/อ้างอิงแล้ว / 2 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n8-zone-meadow.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N10 โจร หัวหน้าโจรและเกวียนคุ้มกัน | 6 | 2 | 6 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n10-bandits-caravan.png) · [GIF](art-previews/n10-bandits-caravan.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N11 ของชุดเซต ของแรร์และวัตถุดิบโซน1 | 10 | 2 | 9 โค้ดโหลด/อ้างอิงแล้ว / 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n11-set-gear-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N11 ของชุดเซต ของแรร์และวัตถุดิบโซน1 | 9 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว / 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n11-set-gear-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N1b รั้วเมืองและของตกแต่งหมู่บ้าน | 11 | 2 | 11 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n1b-hub-props.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N12 ไอคอนสกิลเลเวล8และ10 | 4 | 1 | 4 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n12-skill-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N6 ท่าโจมตีและโดนตี Warrior Mage | 4 | 1 | 4 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n6-hero-action-frames.png) · [GIF](art-previews/n6-hero-action-frames.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
@@ -40,8 +40,8 @@
 | N25 ไอคอนของสวมใส่สไตล์ใหม่ จอมเวทเขตทุ่งหญ้า (ครบ 13) | 13 | 2 | 13 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n25-gear-icons-meadow-mage.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N26 ไอคอนของสวมใส่สไตล์ใหม่ นักรบเขตป่าเห็ด (ครบ 11) | 11 | 2 | 11 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n26-gear-icons-mushroom-warrior.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N27 ไอคอนของสวมใส่สไตล์ใหม่ จอมเวทเขตป่าเห็ด (ครบ 11) | 11 | 2 | 11 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n27-gear-icons-mushroom-mage.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N28 ไอคอนของสวมใส่สไตล์ใหม่ ทุกคลาสเขตทุ่งหญ้า (ชุดแรก 7/13) | 7 | 2 | 7 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n28-gear-icons-meadow-shared.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N37 ชุด UI รอบใหม่: HUD ในเมือง หน้าต่าง ปุ่มตั้งค่า (20/26 · ยังขาดกล่องติ๊ก ปุ่มแดง แท็บ 2 แบบ) | 20 | 2 | 20 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n37-ui-hud-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N28 ไอคอนของสวมใส่สไตล์ใหม่ ทุกคลาสเขตทุ่งหญ้า (ครบ 13) | 13 | 2 | 13 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n28-gear-icons-meadow-shared.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N37 ชุด UI รอบใหม่: HUD ในเมือง หน้าต่าง ปุ่มตั้งค่า (ครบ 26) | 26 | 2 | 26 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n37-ui-hud-kit.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N38 ไอคอนเมนูในเมืองแบบวัตถุมีสี (ชุดแรก 8/26: ตัวละคร กระเป๋า สกิล แผนที่โลก เควส เพื่อน กิลด์ ตั้งค่า) | 8 | 2 | 8 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n38-ui-menu-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
@@ -54,7 +54,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 337 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 346 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -261,8 +261,6 @@
 | [ui_item_slot_legendary.png](../art/incoming/ui_item_slot_legendary.png) | 32×32 | `db3c124b015c` | โค้ดโหลด/อ้างอิงแล้ว |
 | [ui_window.png](../art/incoming/ui_window.png) | 48×48 | `10bba916bf89` | พร้อมให้ Claude นำเข้า |
 | [ui_tooltip.png](../art/incoming/ui_tooltip.png) | 48×48 | `ba44f1d86d0c` | พร้อมให้ Claude นำเข้า |
-| [ui_tab.png](../art/incoming/ui_tab.png) | 48×16 | `3f30ea6b9d70` | พร้อมให้ Claude นำเข้า |
-| [ui_tab_active.png](../art/incoming/ui_tab_active.png) | 48×16 | `3103bba1f683` | พร้อมให้ Claude นำเข้า |
 | [ui_close.png](../art/incoming/ui_close.png) | 16×16 | `0de08395ecee` | พร้อมให้ Claude นำเข้า |
 | [icon_slot_weapon.png](../art/incoming/icon_slot_weapon.png) | 32×32 | `f72ff0d82ab5` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_slot_offhand.png](../art/incoming/icon_slot_offhand.png) | 32×32 | `eab76a72184a` | โค้ดโหลด/อ้างอิงแล้ว |
@@ -314,7 +312,6 @@
 |---|---|---|---|
 | [icon_gear_dagger_bandit.png](../art/incoming/icon_gear_dagger_bandit.png) | 32×32 | `05e744622ae9` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_headband_bandit.png](../art/incoming/icon_gear_headband_bandit.png) | 32×32 | `ebed5783656f` | โค้ดโหลด/อ้างอิงแล้ว |
-| [icon_gear_ring_bandit.png](../art/incoming/icon_gear_ring_bandit.png) | 32×32 | `d038e1df0931` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_ring_wolf.png](../art/incoming/icon_gear_ring_wolf.png) | 32×32 | `008b405059b6` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_cloak_wagon.png](../art/incoming/icon_gear_cloak_wagon.png) | 32×32 | `26d39d66ddff` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_hat_chief.png](../art/incoming/icon_gear_hat_chief.png) | 32×32 | `8cc895bc2b3a` | โค้ดโหลด/อ้างอิงแล้ว |
@@ -587,7 +584,7 @@
 | [icon_gear_boots_wind.png](../art/incoming/icon_gear_boots_wind.png) | 32×32 | `2789fbb073b4` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_staff_arcane.png](../art/incoming/icon_gear_staff_arcane.png) | 32×32 | `1dd2fd989c86` | โค้ดโหลด/อ้างอิงแล้ว |
 
-### N28 — ไอคอนของสวมใส่สไตล์ใหม่ ทุกคลาสเขตทุ่งหญ้า (ชุดแรก 7/13)
+### N28 — ไอคอนของสวมใส่สไตล์ใหม่ ทุกคลาสเขตทุ่งหญ้า (ครบ 13)
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n28-gear-icons-meadow-shared.md)
 
@@ -600,8 +597,14 @@
 | [icon_gear_ring_ruby.png](../art/incoming/icon_gear_ring_ruby.png) | 32×32 | `2b4992234fe4` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_greaves_iron.png](../art/incoming/icon_gear_greaves_iron.png) | 32×32 | `459852a2a157` | โค้ดโหลด/อ้างอิงแล้ว |
 | [icon_gear_ring_guardian.png](../art/incoming/icon_gear_ring_guardian.png) | 32×32 | `1833c1826e43` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_pants_bandit.png](../art/incoming/icon_gear_pants_bandit.png) | 32×32 | `a66a7aee8fa4` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_ring_bandit.png](../art/incoming/icon_gear_ring_bandit.png) | 32×32 | `bc76e7997f9b` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_pants_traveler.png](../art/incoming/icon_gear_pants_traveler.png) | 32×32 | `a56a6ff0315e` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_ring_emerald.png](../art/incoming/icon_gear_ring_emerald.png) | 32×32 | `10d1cbb49b7b` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_greaves_plate.png](../art/incoming/icon_gear_greaves_plate.png) | 32×32 | `29b9badc7201` | โค้ดโหลด/อ้างอิงแล้ว |
+| [icon_gear_ring_sun.png](../art/incoming/icon_gear_ring_sun.png) | 32×32 | `58ffbd6a61e4` | โค้ดโหลด/อ้างอิงแล้ว |
 
-### N37 — ชุด UI รอบใหม่: HUD ในเมือง หน้าต่าง ปุ่มตั้งค่า (20/26 · ยังขาดกล่องติ๊ก ปุ่มแดง แท็บ 2 แบบ)
+### N37 — ชุด UI รอบใหม่: HUD ในเมือง หน้าต่าง ปุ่มตั้งค่า (ครบ 26)
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n37-ui-hud-kit.md)
 
@@ -627,6 +630,12 @@
 | [ui_toggle_on.png](../art/incoming/ui_toggle_on.png) | 24×12 | `31d48c86c689` | พร้อมให้ Claude นำเข้า |
 | [ui_slider_track.png](../art/incoming/ui_slider_track.png) | 32×8 | `813e532a127b` | พร้อมให้ Claude นำเข้า |
 | [ui_slider_knob.png](../art/incoming/ui_slider_knob.png) | 12×14 | `9023cc2a4d9a` | พร้อมให้ Claude นำเข้า |
+| [ui_check_off.png](../art/incoming/ui_check_off.png) | 12×12 | `b554611e7896` | พร้อมให้ Claude นำเข้า |
+| [ui_check_on.png](../art/incoming/ui_check_on.png) | 12×12 | `72905ff9a46b` | พร้อมให้ Claude นำเข้า |
+| [ui_button_danger.png](../art/incoming/ui_button_danger.png) | 48×16 | `d21b96a8d369` | พร้อมให้ Claude นำเข้า |
+| [ui_button_danger_pressed.png](../art/incoming/ui_button_danger_pressed.png) | 48×16 | `7c940219acdc` | พร้อมให้ Claude นำเข้า |
+| [ui_tab.png](../art/incoming/ui_tab.png) | 48×16 | `9f884306727b` | พร้อมให้ Claude นำเข้า |
+| [ui_tab_active.png](../art/incoming/ui_tab_active.png) | 48×16 | `d4d6a05c27c3` | พร้อมให้ Claude นำเข้า |
 
 ### N38 — ไอคอนเมนูในเมืองแบบวัตถุมีสี (ชุดแรก 8/26: ตัวละคร กระเป๋า สกิล แผนที่โลก เควส เพื่อน กิลด์ ตั้งค่า)
 

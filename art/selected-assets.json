@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 337,
+  "totalSelectedFiles": 346,
   "tasks": [
     {
       "id": "X3",
@@ -173,14 +173,14 @@
       "id": "N9",
       "title": "ชิ้นส่วน UI กระเป๋า ไอเทมและหีบรางวัล",
       "phase": 2,
-      "count": 19,
+      "count": 17,
       "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
       "initialDeliveryCommit": "da02c0c25c5149463a0e91e522680a4f1e498caf",
       "preview": "docs/art-previews/n9-item-ui.png",
       "notes": "docs/art-previews/n9-item-ui.md",
       "usageCounts": {
         "integrated-code-referenced": 14,
-        "ready-to-integrate": 5
+        "ready-to-integrate": 3
       }
     },
     {
@@ -215,13 +215,13 @@
       "id": "N11",
       "title": "ของชุดเซต ของแรร์และวัตถุดิบโซน1",
       "phase": 2,
-      "count": 10,
+      "count": 9,
       "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
       "initialDeliveryCommit": "3ce0527f8ddcbb7c5677db863db07139f5e0c81e",
       "preview": "docs/art-previews/n11-set-gear-icons.png",
       "notes": "docs/art-previews/n11-set-gear-icons.md",
       "usageCounts": {
-        "integrated-code-referenced": 9,
+        "integrated-code-referenced": 8,
         "ready-to-integrate": 1
       }
     },
@@ -440,28 +440,28 @@
     },
     {
       "id": "N28",
-      "title": "ไอคอนของสวมใส่สไตล์ใหม่ ทุกคลาสเขตทุ่งหญ้า (ชุดแรก 7/13)",
+      "title": "ไอคอนของสวมใส่สไตล์ใหม่ ทุกคลาสเขตทุ่งหญ้า (ครบ 13)",
       "phase": 2,
-      "count": 7,
+      "count": 13,
       "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
       "initialDeliveryCommit": "ba26f97",
       "preview": "docs/art-previews/n28-gear-icons-meadow-shared.png",
       "notes": "docs/art-previews/n28-gear-icons-meadow-shared.md",
       "usageCounts": {
-        "integrated-code-referenced": 7
+        "integrated-code-referenced": 13
       }
     },
     {
       "id": "N37",
-      "title": "ชุด UI รอบใหม่: HUD ในเมือง หน้าต่าง ปุ่มตั้งค่า (20/26 · ยังขาดกล่องติ๊ก ปุ่มแดง แท็บ 2 แบบ)",
+      "title": "ชุด UI รอบใหม่: HUD ในเมือง หน้าต่าง ปุ่มตั้งค่า (ครบ 26)",
       "phase": 2,
-      "count": 20,
+      "count": 26,
       "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
       "initialDeliveryCommit": "90b6938",
       "preview": "docs/art-previews/n37-ui-hud-kit.png",
       "notes": "docs/art-previews/n37-ui-hud-kit.md",
       "usageCounts": {
-        "ready-to-integrate": 20
+        "ready-to-integrate": 26
       }
     },
     {
@@ -4213,84 +4213,6 @@
     },
     {
       "task": "N9",
-      "file": "art/incoming/ui_tab.png",
-      "sha256": "3f30ea6b9d7092398288390c02e4abbd8b6bad04b0f21af48ccc60962d4305b2",
-      "sourceSize": [
-        768,
-        256
-      ],
-      "nativeGrid": [
-        48,
-        16
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 16,
-      "slice": {
-        "left": 6,
-        "right": 6,
-        "top": 6,
-        "bottom": 6
-      },
-      "runtimeTarget": "public/assets/ui_tab.png",
-      "runtimeSnapshot": {
-        "size": [
-          48,
-          16
-        ],
-        "sha256": "5eb92c286938080a36ac843a81dd1a678e77fd6ab20e954b8cfe80d0671bb468"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "ready-to-integrate",
-        "description": "Converted runtime PNG exists, but exact-name search and inspected filename-producing/loader paths show no consumer in src/. Existing inventory UI continues to use CSS/SVG for this part; do not mark integrated merely because N9 slot/shadow/chest subsets are integrated.",
-        "evidence": "src/ui/gearPanels.ts:253, src/ui/gear.css:553",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "not-found",
-        "notes": "Converted runtime PNG exists, but exact-name search and inspected filename-producing/loader paths show no consumer in src/. Existing inventory UI continues to use CSS/SVG for this part; do not mark integrated merely because N9 slot/shadow/chest subsets are integrated."
-      }
-    },
-    {
-      "task": "N9",
-      "file": "art/incoming/ui_tab_active.png",
-      "sha256": "3103bba1f683f908a3dd92646029cb755b5fb524a17f61e8e9d512d83ad1a4d0",
-      "sourceSize": [
-        768,
-        256
-      ],
-      "nativeGrid": [
-        48,
-        16
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 16,
-      "slice": {
-        "left": 6,
-        "right": 6,
-        "top": 6,
-        "bottom": 6
-      },
-      "runtimeTarget": "public/assets/ui_tab_active.png",
-      "runtimeSnapshot": {
-        "size": [
-          48,
-          16
-        ],
-        "sha256": "34f208b75728bb9da1e5997f6cc0242a6378917fc810a9d87f89ecfe6ffc8d1e"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "ready-to-integrate",
-        "description": "Converted runtime PNG exists, but exact-name search and inspected filename-producing/loader paths show no consumer in src/. Existing inventory UI continues to use CSS/SVG for this part; do not mark integrated merely because N9 slot/shadow/chest subsets are integrated.",
-        "evidence": "src/ui/gearPanels.ts:253, src/ui/gear.css:559",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "not-found",
-        "notes": "Converted runtime PNG exists, but exact-name search and inspected filename-producing/loader paths show no consumer in src/. Existing inventory UI continues to use CSS/SVG for this part; do not mark integrated merely because N9 slot/shadow/chest subsets are integrated."
-      }
-    },
-    {
-      "task": "N9",
       "file": "art/incoming/ui_close.png",
       "sha256": "0de08395ecee111995225f1d6af2d2d61190f2b18139eedce9145f615cb16aca",
       "sourceSize": [
@@ -5285,39 +5207,6 @@
         "status": "integrated-code-referenced",
         "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
         "evidence": "src/data/gear.ts:153, src/data/drops.ts:131, src/render/optionalArt.ts:58, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133",
-        "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
-        "auditEvidence": "art/source/night/integration-evidence.json",
-        "referenceKind": "dynamic",
-        "notes": "Selected when the startup image HEAD probe succeeds; otherwise the existing fallback remains. Static code/data audit only; no browser/network/playtest was performed."
-      }
-    },
-    {
-      "task": "N11",
-      "file": "art/incoming/icon_gear_ring_bandit.png",
-      "sha256": "d038e1df0931679c6cbc9fee032e8c43d8e1e762d2c4ff3a5d9bb7b9b41729da",
-      "sourceSize": [
-        1024,
-        1024
-      ],
-      "nativeGrid": [
-        32,
-        32
-      ],
-      "mode": "exact-grid",
-      "upscaleFactor": 32,
-      "runtimeTarget": "public/assets/icon_gear_ring_bandit.png",
-      "runtimeSnapshot": {
-        "size": [
-          32,
-          32
-        ],
-        "sha256": "c2016f94adf4ffe0879081fd1aa84977ff08de020e8d29fd272ba33622c4ed30"
-      },
-      "selection": "current-canonical",
-      "usage": {
-        "status": "integrated-code-referenced",
-        "description": "ตรวจพบเส้นทางโหลดและใช้งานภาพในโค้ด พร้อมไฟล์ runtime ที่ revision อ้างอิง; Codex ไม่ได้ทดลองเล่นซ้ำ",
-        "evidence": "src/data/gear.ts:154, src/data/drops.ts:131, src/render/optionalArt.ts:58, src/render/optionalArt.ts:64, src/scenes/BootScene.ts:41, src/ui/gearUi.ts:71, src/ui/gearUi.ts:133",
         "integrationRevision": "16d22ab9992caaf2ea5c5a42947c32f06f862334",
         "auditEvidence": "art/source/night/integration-evidence.json",
         "referenceKind": "dynamic",
@@ -10496,9 +10385,9 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "0026917",
+        "integrationRevision": "06eed10",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (7 of 13; the rest are still with Codex). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Older versions stay in Git history."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (first 7) and b5b22e6 (last 6). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Also N11:icon_gear_ring_bandit.png. Older versions stay in Git history."
       }
     },
     {
@@ -10528,9 +10417,9 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "0026917",
+        "integrationRevision": "06eed10",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (7 of 13; the rest are still with Codex). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Older versions stay in Git history."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (first 7) and b5b22e6 (last 6). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Also N11:icon_gear_ring_bandit.png. Older versions stay in Git history."
       }
     },
     {
@@ -10560,9 +10449,9 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "0026917",
+        "integrationRevision": "06eed10",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (7 of 13; the rest are still with Codex). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Older versions stay in Git history."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (first 7) and b5b22e6 (last 6). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Also N11:icon_gear_ring_bandit.png. Older versions stay in Git history."
       }
     },
     {
@@ -10592,9 +10481,9 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "0026917",
+        "integrationRevision": "06eed10",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (7 of 13; the rest are still with Codex). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Older versions stay in Git history."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (first 7) and b5b22e6 (last 6). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Also N11:icon_gear_ring_bandit.png. Older versions stay in Git history."
       }
     },
     {
@@ -10624,9 +10513,9 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "0026917",
+        "integrationRevision": "06eed10",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (7 of 13; the rest are still with Codex). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Older versions stay in Git history."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (first 7) and b5b22e6 (last 6). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Also N11:icon_gear_ring_bandit.png. Older versions stay in Git history."
       }
     },
     {
@@ -10656,9 +10545,9 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "0026917",
+        "integrationRevision": "06eed10",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (7 of 13; the rest are still with Codex). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Older versions stay in Git history."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (first 7) and b5b22e6 (last 6). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Also N11:icon_gear_ring_bandit.png. Older versions stay in Git history."
       }
     },
     {
@@ -10688,9 +10577,201 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "0026917",
+        "integrationRevision": "06eed10",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (7 of 13; the rest are still with Codex). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Older versions stay in Git history."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (first 7) and b5b22e6 (last 6). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Also N11:icon_gear_ring_bandit.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N28",
+      "file": "art/incoming/icon_gear_pants_bandit.png",
+      "sha256": "a66a7aee8fa4e06d8acc0c5ead9d2a5aa6c7ccf168f5670f5591d74a7cb816c8",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_pants_bandit.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "39a957a00aaa732a1509ac0c9f99ba0c5227e2c0f8bf1f41d1303b18b742be0e"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "06eed10",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (first 7) and b5b22e6 (last 6). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Also N11:icon_gear_ring_bandit.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N28",
+      "file": "art/incoming/icon_gear_ring_bandit.png",
+      "sha256": "bc76e7997f9b19104e82dce381d795349a2f64737bdf6d2450b3782f0fc53c9b",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_ring_bandit.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "be76f9d02a1e2ddb89bc075bca8c0191f10335a088721a72205035b17c01aed8"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "06eed10",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (first 7) and b5b22e6 (last 6). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Also N11:icon_gear_ring_bandit.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N28",
+      "file": "art/incoming/icon_gear_pants_traveler.png",
+      "sha256": "a56a6ff0315ee18cde942a3b6a4fae8232ba1609c084ab327b6a99e0d472cda5",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_pants_traveler.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "382fa0bfa7e4d633dcf97ce6719dc2b4f5ed1accc7da6fb1dd88325821ead756"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "06eed10",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (first 7) and b5b22e6 (last 6). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Also N11:icon_gear_ring_bandit.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N28",
+      "file": "art/incoming/icon_gear_ring_emerald.png",
+      "sha256": "10d1cbb49b7b8ce430ad629d03b9843d1f8c14c428ebc9dd02ab838ef9a46d14",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_ring_emerald.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "6ce60a82aead575b516b8e995bf194a50523067f08e60c6f89912afb0c64b676"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "06eed10",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (first 7) and b5b22e6 (last 6). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Also N11:icon_gear_ring_bandit.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N28",
+      "file": "art/incoming/icon_gear_greaves_plate.png",
+      "sha256": "29b9badc7201baf347e928318dbd1220b39ba645c87222f3bdba83c5df1f1dfc",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_greaves_plate.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "71180942bc801ad8796a4b9737bbedc86a826837dffe0687b874267ff708d40d"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "06eed10",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (first 7) and b5b22e6 (last 6). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Also N11:icon_gear_ring_bandit.png. Older versions stay in Git history."
+      }
+    },
+    {
+      "task": "N28",
+      "file": "art/incoming/icon_gear_ring_sun.png",
+      "sha256": "58ffbd6a61e460998e78c9a04f91d6a5939190d9a64fac574cb71ba62d24cbad",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/icon_gear_ring_sun.png",
+      "runtimeSnapshot": {
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "a296f3643685099332e4643ae7c4192aac4ade642697cfdd6c5951fefcf34aef"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
+        "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
+        "integrationRevision": "06eed10",
+        "referenceKind": "optional-file",
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art ba26f97 (first 7) and b5b22e6 (last 6). Redraws moved here from their older groups under the same names: X8:icon_gear_headband_leather.png, X8:icon_gear_tunic_leather.png, X8:icon_gear_boots_leather.png, X8:icon_gear_pants_cloth.png, X8:icon_gear_ring_ruby.png, X8:icon_gear_greaves_iron.png. Also N11:icon_gear_ring_bandit.png. Older versions stay in Git history."
       }
     },
     {
@@ -10719,7 +10800,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938 (first 8), ed0cbee (menu button states, minimap frame, chat panel, pill, round button) and fa35d07 (window plaque, switches, slider). Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
     {
@@ -10748,7 +10829,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938 (first 8), ed0cbee (menu button states, minimap frame, chat panel, pill, round button) and fa35d07 (window plaque, switches, slider). Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
     {
@@ -10783,7 +10864,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938 (first 8), ed0cbee (menu button states, minimap frame, chat panel, pill, round button) and fa35d07 (window plaque, switches, slider). Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
     {
@@ -10812,7 +10893,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938 (first 8), ed0cbee (menu button states, minimap frame, chat panel, pill, round button) and fa35d07 (window plaque, switches, slider). Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
     {
@@ -10841,7 +10922,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938 (first 8), ed0cbee (menu button states, minimap frame, chat panel, pill, round button) and fa35d07 (window plaque, switches, slider). Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
     {
@@ -10870,7 +10951,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938 (first 8), ed0cbee (menu button states, minimap frame, chat panel, pill, round button) and fa35d07 (window plaque, switches, slider). Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
     {
@@ -10905,7 +10986,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938 (first 8), ed0cbee (menu button states, minimap frame, chat panel, pill, round button) and fa35d07 (window plaque, switches, slider). Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
     {
@@ -10940,7 +11021,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938 (first 8), ed0cbee (menu button states, minimap frame, chat panel, pill, round button) and fa35d07 (window plaque, switches, slider). Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
     {
@@ -10975,7 +11056,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938 (first 8), ed0cbee (menu button states, minimap frame, chat panel, pill, round button) and fa35d07 (window plaque, switches, slider). Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
     {
@@ -11010,7 +11091,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938 (first 8), ed0cbee (menu button states, minimap frame, chat panel, pill, round button) and fa35d07 (window plaque, switches, slider). Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
     {
@@ -11045,7 +11126,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938 (first 8), ed0cbee (menu button states, minimap frame, chat panel, pill, round button) and fa35d07 (window plaque, switches, slider). Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
     {
@@ -11074,7 +11155,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938 (first 8), ed0cbee (menu button states, minimap frame, chat panel, pill, round button) and fa35d07 (window plaque, switches, slider). Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
     {
@@ -11109,7 +11190,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938 (first 8), ed0cbee (menu button states, minimap frame, chat panel, pill, round button) and fa35d07 (window plaque, switches, slider). Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
     {
@@ -11144,7 +11225,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938 (first 8), ed0cbee (menu button states, minimap frame, chat panel, pill, round button) and fa35d07 (window plaque, switches, slider). Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
     {
@@ -11179,7 +11260,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938 (first 8), ed0cbee (menu button states, minimap frame, chat panel, pill, round button) and fa35d07 (window plaque, switches, slider). Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
     {
@@ -11208,7 +11289,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938 (first 8), ed0cbee (menu button states, minimap frame, chat panel, pill, round button) and fa35d07 (window plaque, switches, slider). Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
     {
@@ -11237,7 +11318,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938 (first 8), ed0cbee (menu button states, minimap frame, chat panel, pill, round button) and fa35d07 (window plaque, switches, slider). Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
     {
@@ -11266,7 +11347,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938 (first 8), ed0cbee (menu button states, minimap frame, chat panel, pill, round button) and fa35d07 (window plaque, switches, slider). Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
     {
@@ -11301,7 +11382,7 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938 (first 8), ed0cbee (menu button states, minimap frame, chat panel, pill, round button) and fa35d07 (window plaque, switches, slider). Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
     {
@@ -11330,7 +11411,205 @@
       "usage": {
         "status": "ready-to-integrate",
         "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
-        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938 (first 8), ed0cbee (menu button states, minimap frame, chat panel, pill, round button) and fa35d07 (window plaque, switches, slider). Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+      }
+    },
+    {
+      "task": "N37",
+      "file": "art/incoming/ui_check_off.png",
+      "sha256": "b554611e7896b9a9dcdfa57f9c0f28b28fc09247e85cd4df802166c3e468407d",
+      "sourceSize": [
+        384,
+        384
+      ],
+      "nativeGrid": [
+        12,
+        12
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/ui_check_off.png",
+      "runtimeSnapshot": {
+        "size": [
+          12,
+          12
+        ],
+        "sha256": "3eac6b877312c01b6d84dca9ecd49bab7d427e6067e64d141d6b1ef1bd009272"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+      }
+    },
+    {
+      "task": "N37",
+      "file": "art/incoming/ui_check_on.png",
+      "sha256": "72905ff9a46b2dab4a70b52150472ed44e42a66e8773c019b5f7710b7c7c55ca",
+      "sourceSize": [
+        384,
+        384
+      ],
+      "nativeGrid": [
+        12,
+        12
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 32,
+      "runtimeTarget": "public/assets/ui_check_on.png",
+      "runtimeSnapshot": {
+        "size": [
+          12,
+          12
+        ],
+        "sha256": "5d503b2acc3ea67e8d66caab5b3223ad1b486e3ddf3311118769b71aae21d602"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+      }
+    },
+    {
+      "task": "N37",
+      "file": "art/incoming/ui_button_danger.png",
+      "sha256": "d21b96a8d3695caba0015be2fc23b98485739cd4447ef7c9854e214ddbbbf000",
+      "sourceSize": [
+        768,
+        256
+      ],
+      "nativeGrid": [
+        48,
+        16
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": {
+        "left": 6,
+        "right": 6,
+        "top": 6,
+        "bottom": 6
+      },
+      "runtimeTarget": "public/assets/ui_button_danger.png",
+      "runtimeSnapshot": {
+        "size": [
+          48,
+          16
+        ],
+        "sha256": "69628399f19ceb2c151bc6d393fda2a8dd3a0b5b33ba54ab9a84a55c5af4309f"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+      }
+    },
+    {
+      "task": "N37",
+      "file": "art/incoming/ui_button_danger_pressed.png",
+      "sha256": "7c940219acdc15c4aa16b45c72a170d98d01ecbf14c68dcd877fd49eb099df73",
+      "sourceSize": [
+        768,
+        256
+      ],
+      "nativeGrid": [
+        48,
+        16
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": {
+        "left": 6,
+        "right": 6,
+        "top": 6,
+        "bottom": 6
+      },
+      "runtimeTarget": "public/assets/ui_button_danger_pressed.png",
+      "runtimeSnapshot": {
+        "size": [
+          48,
+          16
+        ],
+        "sha256": "1df4538ab685e577e7ed28612af9f47a89ad155207e94c05db80f9f151cf6976"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+      }
+    },
+    {
+      "task": "N37",
+      "file": "art/incoming/ui_tab.png",
+      "sha256": "9f884306727b8ed721733f2a2f7d392079cc3b72f0ac16aa434d3531cfd5054f",
+      "sourceSize": [
+        768,
+        256
+      ],
+      "nativeGrid": [
+        48,
+        16
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": {
+        "left": 6,
+        "right": 6,
+        "top": 6,
+        "bottom": 6
+      },
+      "runtimeTarget": "public/assets/ui_tab.png",
+      "runtimeSnapshot": {
+        "size": [
+          48,
+          16
+        ],
+        "sha256": "c027a1918b1e3324f6c8c891bfb70751a25a4f942c05f31cddd7cb71b0266ddf"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
+      }
+    },
+    {
+      "task": "N37",
+      "file": "art/incoming/ui_tab_active.png",
+      "sha256": "d4d6a05c27c3ed6cd8f8afe793443330b2eb634f157f27c2fc8307620b371c7c",
+      "sourceSize": [
+        768,
+        256
+      ],
+      "nativeGrid": [
+        48,
+        16
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 16,
+      "slice": {
+        "left": 6,
+        "right": 6,
+        "top": 6,
+        "bottom": 6
+      },
+      "runtimeTarget": "public/assets/ui_tab_active.png",
+      "runtimeSnapshot": {
+        "size": [
+          48,
+          16
+        ],
+        "sha256": "0fd4b845cba868824b489e11fe6701f5136ece46d6740b5f44fb4cca25ddb58e"
+      },
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว (ขนาดกริดถูกต้องทุกไฟล์ แถบบางเพิ่มใน THIN_GRIDS ของ tools/pixelate.mjs) · รอแชต ui-overhaul ใส่ในหน้าจอเมืองตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 90b6938, ed0cbee, fa35d07 and 06eed10 (checkboxes, red button, tabs). Redraws moved here from their older groups under the same names: N9:ui_tab.png, N9:ui_tab_active.png. Mockups (n37-mockup-hub/settings) not delivered yet; they need the owner's approval."
       }
     },
     {
