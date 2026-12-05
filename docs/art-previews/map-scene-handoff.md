@@ -46,6 +46,10 @@ Idle gate8×120ms, open12 durations80/80/80/90/70/60/80/90/100/120/140/180ms, wa
 
 Preserve existing semantic IDs/callbacks for town landmarks, routes and exit/wave transitions. These files specify visuals and proposed placement, not new combat stats, gate requirements or gameplay systems. Do not infer implementation from publication.
 
+## Portable hashes and frozen code
+
+Every tracked-text source binding explicitly uses sha256-utf8-lf: strict UTF-8 decode, remove optional BOM, CRLF/CR→LF, encode UTF-8 without BOM. Spaces, JSON formatting and EOF newline are retained. No shared source file is rewritten. PNG/GIF/container and nativeRGBA hashes retain exact bytes (sha256-bytes); never apply text normalization to art. The code is committed before rebuilding; start/end code snapshots must match, and the audit checks normalized working text against HEAD Git blobs as well as the manifest.
+
 ## Reproduce and final guard
 
 From repo root with Pillow+NumPy available: python art/source/map-scene/render.py --final. Fetch/sync latest night first. Guard rejects incomplete16/8 metadata, absent or mismatched current PNG SHA, wrong native/integer grids, unsupported palette/alpha, missing transparent gate passage, invalid stationary hero source, stale night metadata, or blocked approach geometry. It rejects any --partial-*-commit use in final mode. Partial snapshots are explicit committed read-only inputs, never substituted legacy art, and visibly labelled until all current inputs exist.

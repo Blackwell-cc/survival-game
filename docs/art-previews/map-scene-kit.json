@@ -1,6 +1,12 @@
 {
   "task": "MAP-SCENE",
-  "nightReference": "183152c539eb2ccac2abedc9f3c852ed80bf0115",
+  "hashPolicies": {
+    "sha256-utf8-lf": "Strict UTF-8; remove optional BOM; CRLF/CR to LF; encode UTF-8 without BOM; retain whitespace and EOF newline exactly",
+    "sha256-bytes": "Exact original byte stream; PNG/GIF/native RGBA never text-normalized"
+  },
+  "sourceCodeStableAcrossBuild": true,
+  "sourceCodeCommit": "2d48d07f876e83fb7588084804b990d10f39c230",
+  "nightReference": "fd9926c7c792a1d709817c67d9030120906867a6",
   "partialSnapshots": {
     "tex": null,
     "poi": null
@@ -39,17 +45,20 @@
     {
       "path": "docs/art-previews/map-tex-kit.json",
       "sha256": "4ea3608e9337187dae1cca6c0cd681fe184035b5cf91bbd8fff1028b53a5bb0c",
+      "hashPolicy": "sha256-utf8-lf",
       "role": "current authoritative metadata"
     },
     {
       "path": "docs/art-previews/map-poi-kit.json",
       "sha256": "2b88124e7ca385c9fbd6ea07fea0d836282c03b8250ce482f117ecb109965d06",
+      "hashPolicy": "sha256-utf8-lf",
       "role": "current authoritative metadata"
     },
     {
       "path": "art/incoming/tile_town_grass_a.png",
       "file": "tile_town_grass_a.png",
       "sha256": "4f091fe8dcceacbc38db0415e2e9cc7ac7c25b56e4f565b287dc934028b08e5b",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         128,
         128
@@ -67,6 +76,7 @@
       "path": "art/incoming/tile_town_grass_b.png",
       "file": "tile_town_grass_b.png",
       "sha256": "5ee389e9d3231a198c836535fcc54fbe94270a1b9f8e63e12ec98848b9e455cd",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         128,
         128
@@ -84,6 +94,7 @@
       "path": "art/incoming/tile_town_grass_c.png",
       "file": "tile_town_grass_c.png",
       "sha256": "3da22582d011ae59d9ad9d6159efcfe2031a586dec74770f33f85e1dad2e2c70",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         128,
         128
@@ -101,6 +112,7 @@
       "path": "art/incoming/tile_town_cobble_a.png",
       "file": "tile_town_cobble_a.png",
       "sha256": "0af595661a8821604ffb2097edd2deffd219927bc839a33bce07008d08d25000",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         128,
         128
@@ -118,6 +130,7 @@
       "path": "art/incoming/tile_town_cobble_b.png",
       "file": "tile_town_cobble_b.png",
       "sha256": "fbe4203d7d89dc9de7b2cde387ac0062f9e0b07a93cdfc1334c8af02d7cd2b46",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         128,
         128
@@ -135,6 +148,7 @@
       "path": "art/incoming/tile_town_cobble_c.png",
       "file": "tile_town_cobble_c.png",
       "sha256": "6d679f60dab6afe7fe9ea90461f851ca348913457cd83315bb3402c2c9c40643",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         128,
         128
@@ -152,6 +166,7 @@
       "path": "art/incoming/tile_town_patch_moss_edge.png",
       "file": "tile_town_patch_moss_edge.png",
       "sha256": "7394abb3ea902b3655f688a16da6b8c076e4edb8be74213fec6eb9d3193d8737",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         192,
         192
@@ -170,6 +185,7 @@
       "path": "art/incoming/tile_town_patch_leaf_litter.png",
       "file": "tile_town_patch_leaf_litter.png",
       "sha256": "9b83afe22feb21356cdd970b7f2df86bb35887ecf2fa777b9876fb78d0452f8d",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         192,
         192
@@ -188,6 +204,7 @@
       "path": "art/incoming/prop_env_ruined_wall_moss.png",
       "file": "prop_env_ruined_wall_moss.png",
       "sha256": "d01da3f038859243e674b29b8f382521a359544c6051b50748f74ca9cf0f1975",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         320,
         240
@@ -206,6 +223,7 @@
       "path": "art/incoming/prop_env_broken_pillar_moss.png",
       "file": "prop_env_broken_pillar_moss.png",
       "sha256": "211efe0a844364ada9800b42490cddaa605635f3d4c3194e0a5bb95be5672e65",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         160,
         240
@@ -224,6 +242,7 @@
       "path": "art/incoming/tile_town_road_stamp_a.png",
       "file": "tile_town_road_stamp_a.png",
       "sha256": "a904f98deeced720b505ae37d193e5373c5179d18ad76cd45bdae7e08fff3410",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         128,
         128
@@ -242,6 +261,7 @@
       "path": "art/incoming/tile_town_road_stamp_b.png",
       "file": "tile_town_road_stamp_b.png",
       "sha256": "4d57733ed836a46d95a0a15a1b50c9b50d7e3ac94ede81988c1d748a33037e8d",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         128,
         128
@@ -260,6 +280,7 @@
       "path": "art/incoming/tile_town_road_stamp_c.png",
       "file": "tile_town_road_stamp_c.png",
       "sha256": "65fd0bef8c90d924f897a07ca06319ae2125bad5aa6565b732506410720dbd40",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         128,
         128
@@ -278,6 +299,7 @@
       "path": "art/incoming/tile_town_patch_grass_over_a.png",
       "file": "tile_town_patch_grass_over_a.png",
       "sha256": "e4ea246c5240d8f19225887d36af453c83b4bd6dabf8be7bd7feb86f53614ff8",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         192,
         192
@@ -296,6 +318,7 @@
       "path": "art/incoming/tile_town_patch_grass_over_b.png",
       "file": "tile_town_patch_grass_over_b.png",
       "sha256": "393dd89c6e922db887044d179f6264cc51f2f96e5b6961043cd61ccacb4064e3",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         192,
         192
@@ -314,6 +337,7 @@
       "path": "art/incoming/tile_town_patch_shade.png",
       "file": "tile_town_patch_shade.png",
       "sha256": "a7221dd6952c82b81de077fb9ffab84da38396c6dfcc376920282003d0fa624e",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         192,
         192
@@ -332,6 +356,7 @@
       "path": "art/incoming/prop_town_quest_board.png",
       "file": "prop_town_quest_board.png",
       "sha256": "c79befb2d00d784cb9d260dcdc4e1a751245d9e1066a908db1deb3c5ca4fcd3d",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         140,
         160
@@ -350,6 +375,7 @@
       "path": "art/incoming/prop_town_fountain.png",
       "file": "prop_town_fountain.png",
       "sha256": "f53f150a55974064e0a65acb2ca3fd201b3e0a2651e8652f632dd7064f249dd7",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         400,
         300
@@ -368,6 +394,7 @@
       "path": "art/incoming/prop_town_fountain_water_3f.png",
       "file": "prop_town_fountain_water_3f.png",
       "sha256": "cd5c781d11ccacd9f193a8ee86d13c111950718edce55c300e148c9875ee0f28",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         384,
         128
@@ -386,6 +413,7 @@
       "path": "art/incoming/prop_env_wave_gate.png",
       "file": "prop_env_wave_gate.png",
       "sha256": "330a56052114c3a7b7b782353e545f7c2d7d9ef9ba38d1960716a27e4c717048",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         384,
         320
@@ -404,6 +432,7 @@
       "path": "art/incoming/fx_env_wave_gate_idle_8f.png",
       "file": "fx_env_wave_gate_idle_8f.png",
       "sha256": "b053fa89972e8accf2c390c59cecbdbab6dd5ffc61b67d65bd9b865af02e64f2",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         2048,
         256
@@ -425,6 +454,7 @@
       "path": "art/incoming/fx_env_wave_gate_open_12f.png",
       "file": "fx_env_wave_gate_open_12f.png",
       "sha256": "6e9ae37c679aa79224b1e37649e6399a6c9464722d799147e72e8248d5d6e93c",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         3072,
         256
@@ -446,6 +476,7 @@
       "path": "art/incoming/prop_env_waystone.png",
       "file": "prop_env_waystone.png",
       "sha256": "781313aa728db1c5f23b42f28466266591a467900dd85bfa470bd17c19287a78",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         128,
         192
@@ -464,6 +495,7 @@
       "path": "art/incoming/fx_env_waystone_8f.png",
       "file": "fx_env_waystone_8f.png",
       "sha256": "63707d6dc18cd51d9772bc09e3985cc033c52e59a776521ce55263f9f988d06b",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         1024,
         128
@@ -484,6 +516,7 @@
     {
       "path": "art/incoming/hero_warrior_default_idle_4f.png",
       "sha256": "519ec701b46bca71cdc525bab0a798120316b5cd585ba2038578aa463001b705",
+      "hashPolicy": "sha256-bytes",
       "role": "stationary exact neutral frame0 only; owner rejected existing motion",
       "nativeGrid": [
         768,
@@ -495,6 +528,7 @@
     {
       "path": "art/incoming/hero_archer_default_idle_4f.png",
       "sha256": "e720a19a7acc3836294e7089e27674b8e6ef3d4323a5c01f55d307037d1dcbff",
+      "hashPolicy": "sha256-bytes",
       "role": "stationary exact neutral frame0 only; owner rejected existing motion",
       "nativeGrid": [
         768,
@@ -506,6 +540,7 @@
     {
       "path": "art/incoming/hero_assassin_default_idle_4f.png",
       "sha256": "8e71f6cf04c577a4156edd7142a752b817d8e3508a49528ea5a68b70394a36c0",
+      "hashPolicy": "sha256-bytes",
       "role": "stationary exact neutral frame0 only; owner rejected existing motion",
       "nativeGrid": [
         768,
@@ -517,6 +552,7 @@
     {
       "path": "art/incoming/hero_cleric_default_idle_4f.png",
       "sha256": "c8f3b8c41565815a2a0910d4c3ecbdd30802b1d34cf2dd52c21d4fc55c05d65a",
+      "hashPolicy": "sha256-bytes",
       "role": "stationary exact neutral frame0 only; owner rejected existing motion",
       "nativeGrid": [
         768,
@@ -528,6 +564,7 @@
     {
       "path": "art/incoming/hero_mage_default_idle_4f.png",
       "sha256": "c468927602a9eeb93fcadd7aaf1c66ebd8c75a950c962149e92a10a6e91487a0",
+      "hashPolicy": "sha256-bytes",
       "role": "stationary exact neutral frame0 only; owner rejected existing motion",
       "nativeGrid": [
         768,
@@ -539,37 +576,44 @@
     {
       "path": "art/prompts/59-map-texture-and-landmarks.md",
       "sha256": "90ee4f93ed978873c9e8abf74f3ced468a20103a4f2fbc2c829945673aafacae",
+      "hashPolicy": "sha256-utf8-lf",
       "role": "read-only requirements/current anchors"
     },
     {
       "path": "art/prompts/60-map-assembled-proof.md",
       "sha256": "e29991dc02077951b5b3f127548160381dbb911c724bf88d1db9c77577b37a50",
+      "hashPolicy": "sha256-utf8-lf",
       "role": "read-only requirements/current anchors"
     },
     {
       "path": "art/source/map-refresh/owner-brief.json",
       "sha256": "e8e9510dd614fad1cbbd7a601cee25fce9b4f716e069f3ca440784968cf5778b",
+      "hashPolicy": "sha256-utf8-lf",
       "role": "read-only requirements/current anchors"
     },
     {
       "path": "docs/art-previews/n50-village-kit.json",
       "sha256": "9cf391e6361b4f9f06601085f34e6c6fdadf09f3a4d383bf5967a2c8dbadc8a1",
+      "hashPolicy": "sha256-utf8-lf",
       "role": "read-only requirements/current anchors"
     },
     {
       "path": "art/source/n50-plan.json",
       "sha256": "04ca214a4b302cf07495a7b5dc6295760c8ba4b9733af9fbe9f474e86ede51b2",
+      "hashPolicy": "sha256-utf8-lf",
       "role": "read-only requirements/current anchors"
     },
     {
       "path": "docs/art-previews/hero5-head-qa.json",
       "sha256": "85b8cc6b9a64a75942415ab762ca2f124a7d601a508db239fc896fd58ac10da9",
+      "hashPolicy": "sha256-utf8-lf",
       "role": "read-only requirements/current anchors"
     },
     {
       "path": "art/incoming/prop_town_inn.png",
       "file": "prop_town_inn.png",
       "sha256": "8973959bb8dd4d2d4d3a154babeed8efad096ab630567223bf6eee1c121b775b",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         440,
         380
@@ -588,6 +632,7 @@
       "path": "art/incoming/prop_town_house_blue.png",
       "file": "prop_town_house_blue.png",
       "sha256": "e6eff0e66255fb6bbb743f8edee9550a69b2b8333f689b1c59dc740ecb7df952",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         300,
         320
@@ -606,6 +651,7 @@
       "path": "art/incoming/prop_town_potion_shop.png",
       "file": "prop_town_potion_shop.png",
       "sha256": "9673c8e8525866de8631a5d20d80e3dbe0430106373497ea59cfdb9eadbd6767",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         340,
         360
@@ -624,6 +670,7 @@
       "path": "art/incoming/prop_town_house_green.png",
       "file": "prop_town_house_green.png",
       "sha256": "75ed633b13cb80eec538b4a56e0fbfeaf869ec79d952e98e5575e5f1b959d6ed",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         260,
         280
@@ -642,6 +689,7 @@
       "path": "art/incoming/prop_town_stall_red.png",
       "file": "prop_town_stall_red.png",
       "sha256": "fe439f85c426787cb9b07eb8c4c9103a7c93cedc11dacd5f3b65f6ac4c989ba2",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         200,
         180
@@ -660,6 +708,7 @@
       "path": "art/incoming/prop_town_stall_blue.png",
       "file": "prop_town_stall_blue.png",
       "sha256": "9992df9cad9f003ef500c6eb4651b970d9e82d06a3b042a6864d8c54a730baab",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         200,
         180
@@ -678,6 +727,7 @@
       "path": "art/incoming/prop_town_market_rug.png",
       "file": "prop_town_market_rug.png",
       "sha256": "75e630027c129932a26970e83c9aa67e438b83a49057ca35cfeeb3f63f4298ec",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         120,
         80
@@ -696,6 +746,7 @@
       "path": "art/incoming/prop_town_crate_group.png",
       "file": "prop_town_crate_group.png",
       "sha256": "d48ead17cafc828632ab34823a78c42d8d00e58a135a1a429d60058812e42b7d",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         112,
         88
@@ -714,6 +765,7 @@
       "path": "art/incoming/prop_town_barrel_group.png",
       "file": "prop_town_barrel_group.png",
       "sha256": "bc62034258c77f310e31a06e0b0ee020117e277b17b19327eae86d0271db24c7",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         112,
         88
@@ -732,6 +784,7 @@
       "path": "art/incoming/prop_town_sacks.png",
       "file": "prop_town_sacks.png",
       "sha256": "623c13d71548df0a3344c1cbc17f39db8c4ce46ac16280af284bb1c22305522a",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         88,
         60
@@ -750,6 +803,7 @@
       "path": "art/incoming/prop_town_hand_cart.png",
       "file": "prop_town_hand_cart.png",
       "sha256": "41db1eca583dce155359732deb69fa5139966765345b8c4d486f8fd599a8ab41",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         120,
         96
@@ -768,6 +822,7 @@
       "path": "art/incoming/prop_town_inn_table_set.png",
       "file": "prop_town_inn_table_set.png",
       "sha256": "3106e46fc87d9ece630de8d7eab1f4eb0343947eb8beb5938dc1810074a09302",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         120,
         96
@@ -786,6 +841,7 @@
       "path": "art/incoming/prop_town_bench.png",
       "file": "prop_town_bench.png",
       "sha256": "c26b7e703a0202301d21c9084924635db6e5fbf2170e5431349316cc86a31927",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         120,
         60
@@ -804,6 +860,7 @@
       "path": "art/incoming/prop_town_planter.png",
       "file": "prop_town_planter.png",
       "sha256": "b8c658f996668ab54fc07e5d4bb957d8b69e248ac6a86d049be735705b2034fd",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         64,
         68
@@ -822,6 +879,7 @@
       "path": "art/incoming/prop_town_flower_bed.png",
       "file": "prop_town_flower_bed.png",
       "sha256": "182a6193c43d3092bb33f7fd74ed53d8f7907781af4dc9696146ef0e7d87ab2c",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         120,
         60
@@ -840,6 +898,7 @@
       "path": "art/incoming/prop_town_lamp_post.png",
       "file": "prop_town_lamp_post.png",
       "sha256": "4a6503ec2152aff0af8902dd92852b590be46c28b9fedce1b9d7c47c6ea53c32",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         52,
         120
@@ -858,6 +917,7 @@
       "path": "art/incoming/prop_town_herb_garden_bed.png",
       "file": "prop_town_herb_garden_bed.png",
       "sha256": "884085d8b7f45c41bb5ef851e37a33cf931e2a71290295af642c49f4c8a8dce6",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         120,
         80
@@ -876,6 +936,7 @@
       "path": "art/incoming/prop_town_vegetable_patch.png",
       "file": "prop_town_vegetable_patch.png",
       "sha256": "3413694b8af900f61d3407b0a79991eb0226450a444961a56da741bd94345709",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         120,
         96
@@ -894,6 +955,7 @@
       "path": "art/incoming/prop_town_chicken_coop.png",
       "file": "prop_town_chicken_coop.png",
       "sha256": "1433cd34629217023dd7c78f04095d77f9d6614cb639a880dc06b0cda3dcf5cd",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         120,
         120
@@ -912,6 +974,7 @@
       "path": "art/incoming/prop_town_fence_h.png",
       "file": "prop_town_fence_h.png",
       "sha256": "f98dec4780305900c479e54a736cab80d893c8502df571d60dc91373215fb14a",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         120,
         64
@@ -930,6 +993,7 @@
       "path": "art/incoming/prop_town_signpost.png",
       "file": "prop_town_signpost.png",
       "sha256": "55f44b8d33cec2f1ae9aa9e2ca0f4b898107084bbc7c965181fb8ede012a7440",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         68,
         112
@@ -948,6 +1012,7 @@
       "path": "art/incoming/prop_town_tree_oak.png",
       "file": "prop_town_tree_oak.png",
       "sha256": "e39f50c85a19dc48f37077018bba92d8ef22dadd0d484d86f70ba31f1162f158",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         280,
         340
@@ -966,6 +1031,7 @@
       "path": "art/incoming/prop_town_tree_pine.png",
       "file": "prop_town_tree_pine.png",
       "sha256": "0be846bff93ce20082774a46baa54aeef071de43c7dda41f0848acf307ba4eb7",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         160,
         280
@@ -984,6 +1050,7 @@
       "path": "art/incoming/prop_town_tree_mushroom.png",
       "file": "prop_town_tree_mushroom.png",
       "sha256": "8dfaa4de35cdff6cbf60ef543cd14dd720f2a646500fa223be8059ca656ce60b",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         300,
         380
@@ -1002,6 +1069,7 @@
       "path": "art/incoming/tile_town_shadow_blob.png",
       "file": "tile_town_shadow_blob.png",
       "sha256": "ed5d41fad62b8df53441fe965a69b8318d6eab803c8f6efabe5fd4fb1a98a545",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         96,
         48
@@ -1020,6 +1088,7 @@
       "path": "art/incoming/prop_town_rock_group.png",
       "file": "prop_town_rock_group.png",
       "sha256": "c802bc5be4444101a35eb953eee652d52d8c495de4487f19baaf2cbfecf69b80",
+      "hashPolicy": "sha256-bytes",
       "nativeGrid": [
         120,
         80
@@ -1036,18 +1105,33 @@
     },
     {
       "path": "art/source/map-scene/render.py",
-      "sha256": "27ff2d23f54b2f1679774cf96bb807d62644bffcffffd9355e5baa7eb8afa425",
-      "role": "exact compositor source"
+      "sha256": "dc414640482a981fb426e0b7b83e8d0b33a0dc7fc2581d6d2117996b857830dd",
+      "hashPolicy": "sha256-utf8-lf",
+      "role": "frozen compositor/audit source"
     },
     {
       "path": "art/source/map-scene/geometry.py",
-      "sha256": "681c4bb8e0c2d8696dac15407d1d1529c75fa3a53fafa5b805ec048a75acbab7",
-      "role": "exact compositor source"
+      "sha256": "01db87f3c31055e97bf5dfca10b7b5d241e62138ba58b7eaf640147495e127de",
+      "hashPolicy": "sha256-utf8-lf",
+      "role": "frozen compositor/audit source"
     },
     {
       "path": "art/source/map-scene/handoff.py",
-      "sha256": "5410d114b96a576917816fbb3e56c5de5422f8088a2f76ce67813d058442ee9a",
-      "role": "exact compositor source"
+      "sha256": "a95c8f7d047d533bd0b4e4e107a2cf29c49b95c477c3da9e81ec907765448e76",
+      "hashPolicy": "sha256-utf8-lf",
+      "role": "frozen compositor/audit source"
+    },
+    {
+      "path": "art/source/map-scene/hash_policy.py",
+      "sha256": "4bcbd208b44f9ae6df57c6a200f99d45079e199df070258d6a2bcc679ed590ef",
+      "hashPolicy": "sha256-utf8-lf",
+      "role": "frozen compositor/audit source"
+    },
+    {
+      "path": "art/source/map-scene/audit.py",
+      "sha256": "47f65e56a6f8a3330535a1b61f8b1f17b61948cb52ab2eab3e29bf7890006469",
+      "hashPolicy": "sha256-utf8-lf",
+      "role": "frozen compositor/audit source"
     }
   ],
   "camera": {
@@ -8869,6 +8953,7 @@
     "plaza": {
       "path": "docs/art-previews/map-scene-plaza.gif",
       "sha256": "130203e062e4e8be84300f93dc91a1d045820088f777e7f9feccacf297330b40",
+      "hashPolicy": "sha256-bytes",
       "sizeBytes": 354930,
       "displaySize": [
         960,
@@ -8907,6 +8992,7 @@
     "gate": {
       "path": "docs/art-previews/map-scene-gate.gif",
       "sha256": "fa59db6218feeb871215377558ef0b9093d23df787829874c421290c5c23878b",
+      "hashPolicy": "sha256-bytes",
       "sizeBytes": 662402,
       "displaySize": [
         960,
