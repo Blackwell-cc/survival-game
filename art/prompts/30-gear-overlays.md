@@ -40,6 +40,8 @@ Drawn **upright**: blade tip or staff head pointing straight up, handle down. Th
 ## Hats (16) · `hat_<look>.png`
 Seen from the same 3/4 front-right angle as the hero. The front brim centre (where the hat meets the forehead) is pixel (16, 22). A hat must cover the standard head of the Master Plan: about 22 px wide (columns 5–27) and 12 px tall above the brim (rows 10–22). Tall parts (points, horns, feathers) may rise up to row 1; hoods, veils and band tails may hang down to row 31. Hats that cover the head (helmets, hoods, the mushroom cap, pointed hats, the brimmed hat) hide the hair above the brim; the game erases that hair itself. Headbands, the circlet and the crown sit on the hair, so draw only the band or ring.
 
+**One hat set for every class.** Every class has the same Master Plan head (the N20 Mage head is drawn at full size), so draw each hat once for that standard skull. Never shift or resize a hat in the art to suit one class: the game places it on each class's measured brim point (the paper-doll chat measures them from the base sheets), and code never scales hats because that breaks the 1 px outlines. If a hat still looks wrong on one class in the preview, redraw **only that one** as `hat_<look>_<class>.png` (same 32×32 canvas, brim centre (16, 22), ×4 blow-up), for example `hat_helm_iron_mage.png`. The game prefers that file for that class automatically, with no code change. Say in the notes which ones you made and why.
+
 | File | Item | Value | Description |
 |---|---|---|---|
 | `hat_helm_iron.png` | Iron Helm (Warrior) | plain | Round grey iron helmet with short cheek guards and a row of rivets along the rim. |
@@ -69,10 +71,10 @@ Shield face toward the front-right at 3/4 like the hero, centre at (12, 12), at 
 ## Preview
 `docs/art-previews/n21-gear-overlays.png` at ×6 on `#7aa05a`:
 - the 13 weapons upright in a row, each with its grip pixel marked by a small cyan cross;
-- the 16 hats on the Warrior **and** on the Mage idle frame 0 (use the N20 base sheets if they are in, otherwise the default sheets), each hat's (16, 22) placed on the class's brim point (Warrior 30,20 · Mage 31,12);
+- the 16 hats on the Warrior **and** on the Mage base idle frame 0 (the N20 sheets), each hat's (16, 22) placed on the class's brim point: Warrior 30,20 · Mage the centre of the N20 Mage hairline on idle frame 0 (the old value 31,12 was measured on the wizard hat; if the paper-doll chat has posted a new Mage brim in `docs/06-items-economy.md` or `src/data/heroAnchors.ts`, use that). Show any `hat_<look>_<class>.png` next to its shared version;
 - the 2 shields on the Warrior idle frame 0 at the shield centre (21.5, 37.5);
 - one row with each weapon held in the Warrior or Mage idle frame 0: rotate the weapon by the frame's angle (Warrior 26°, Mage -4°, clockwise from up) around its grip and put the grip on the hand point (Warrior 42,36 · Mage 16,29), nearest-neighbour.
-Plus a short `docs/art-previews/n21-gear-overlays.md` with colours per file and anything off-spec (for example a hat that looks too large on the Mage's head).
+Plus a short `docs/art-previews/n21-gear-overlays.md` with colours per file, anything off-spec, and every class-specific hat you made and why.
 
 ## Steps for Codex
 1. Work on `codex/night-art` in `D:\UPCLASS-CODEX`: `git fetch origin`, merge `origin/auto/v0.2.0`.
