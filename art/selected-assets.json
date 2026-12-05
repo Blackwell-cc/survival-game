@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 520,
+  "totalSelectedFiles": 525,
   "tasks": [
     {
       "id": "X3",
@@ -634,6 +634,20 @@
       "notes": "docs/art-previews/n45-slime-sticky-boom-fx.md",
       "usageCounts": {
         "ready-to-integrate": 6
+      }
+    },
+    {
+      "id": "N46",
+      "title": "ราชาสไลม์: แอนิเมชันและเอฟเฟกต์เมือก",
+      "phase": 2,
+      "count": 5,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "473e90beac881c6024e03d59ec5e67d84be30c03",
+      "preview": "docs/art-previews/n46-king-slime.png",
+      "animation": "docs/art-previews/n46-king-slime.gif",
+      "notes": "docs/art-previews/n46-king-slime.md",
+      "usageCounts": {
+        "ready-to-integrate": 5
       }
     }
   ],
@@ -17474,6 +17488,126 @@
         "status": "ready-to-integrate",
         "description": "slime family motion, src/render/slimeArt.ts",
         "notes": "Artist delivery checked at native size; runtime import and playtest not verified by this task"
+      }
+    },
+    {
+      "task": "N46",
+      "file": "art/incoming/boss_slime_king_hop_8f.png",
+      "sha256": "fa8d737fe935063358b9667a29c9923b90d7ce13a4857b6582c3aa92f13785dc",
+      "sourceSize": [
+        1280,
+        160
+      ],
+      "nativeGrid": [
+        1280,
+        160
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "cellSize": 160,
+      "frames": 8,
+      "runtimeTarget": "public/assets/boss_slime_king_hop_8f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "slime family motion, src/render/slimeArt.ts: พร้อมให้ Claude นำเข้า 5 แผ่นตัวบอส native160px หลังหัวหน้าตรวจ 28 เฟรม/pipeline/GIF100ms และแก้จังหวะละลาย; เอฟเฟกต์อีก 3 แผ่นกำลังผลิต ยังไม่มีหลักฐานว่า runtime ใช้ชุดใหม่นี้แล้ว",
+        "evidence": "art/prompts/53-slime-family-motion.md; docs/art-previews/n46-king-slime.json"
+      }
+    },
+    {
+      "task": "N46",
+      "file": "art/incoming/boss_slime_king_jump_6f.png",
+      "sha256": "369ee8e031e254f367b633c705b6d07e02a60bf3685fb314fc0f67fd6269f93f",
+      "sourceSize": [
+        960,
+        160
+      ],
+      "nativeGrid": [
+        960,
+        160
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "cellSize": 160,
+      "frames": 6,
+      "runtimeTarget": "public/assets/boss_slime_king_jump_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "slime family motion, src/render/slimeArt.ts: พร้อมให้ Claude นำเข้า 5 แผ่นตัวบอส native160px หลังหัวหน้าตรวจ 28 เฟรม/pipeline/GIF100ms และแก้จังหวะละลาย; เอฟเฟกต์อีก 3 แผ่นกำลังผลิต ยังไม่มีหลักฐานว่า runtime ใช้ชุดใหม่นี้แล้ว",
+        "evidence": "art/prompts/53-slime-family-motion.md; docs/art-previews/n46-king-slime.json"
+      }
+    },
+    {
+      "task": "N46",
+      "file": "art/incoming/boss_slime_king_roar_4f.png",
+      "sha256": "bea1cf58c527af578fd6cc7d5d31f43c030b8c19364edb213d6d9212e6e0c372",
+      "sourceSize": [
+        640,
+        160
+      ],
+      "nativeGrid": [
+        640,
+        160
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "cellSize": 160,
+      "frames": 4,
+      "runtimeTarget": "public/assets/boss_slime_king_roar_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "slime family motion, src/render/slimeArt.ts: พร้อมให้ Claude นำเข้า 5 แผ่นตัวบอส native160px หลังหัวหน้าตรวจ 28 เฟรม/pipeline/GIF100ms และแก้จังหวะละลาย; เอฟเฟกต์อีก 3 แผ่นกำลังผลิต ยังไม่มีหลักฐานว่า runtime ใช้ชุดใหม่นี้แล้ว",
+        "evidence": "art/prompts/53-slime-family-motion.md; docs/art-previews/n46-king-slime.json"
+      }
+    },
+    {
+      "task": "N46",
+      "file": "art/incoming/boss_slime_king_hurt_2f.png",
+      "sha256": "ad26883082351a591c459c0c2918ac6e6b80bf4aa1072571b3a82c80b65270c9",
+      "sourceSize": [
+        320,
+        160
+      ],
+      "nativeGrid": [
+        320,
+        160
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "cellSize": 160,
+      "frames": 2,
+      "runtimeTarget": "public/assets/boss_slime_king_hurt_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "slime family motion, src/render/slimeArt.ts: พร้อมให้ Claude นำเข้า 5 แผ่นตัวบอส native160px หลังหัวหน้าตรวจ 28 เฟรม/pipeline/GIF100ms และแก้จังหวะละลาย; เอฟเฟกต์อีก 3 แผ่นกำลังผลิต ยังไม่มีหลักฐานว่า runtime ใช้ชุดใหม่นี้แล้ว",
+        "evidence": "art/prompts/53-slime-family-motion.md; docs/art-previews/n46-king-slime.json"
+      }
+    },
+    {
+      "task": "N46",
+      "file": "art/incoming/boss_slime_king_death_8f.png",
+      "sha256": "59c7d15be32a64bfb1537bbee2cfd805ec8a7f84a67a550adfdc52b60a5bfff3",
+      "sourceSize": [
+        1280,
+        160
+      ],
+      "nativeGrid": [
+        1280,
+        160
+      ],
+      "mode": "native-sheet",
+      "upscaleFactor": 1,
+      "cellSize": 160,
+      "frames": 8,
+      "runtimeTarget": "public/assets/boss_slime_king_death_8f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "slime family motion, src/render/slimeArt.ts: พร้อมให้ Claude นำเข้า 5 แผ่นตัวบอส native160px หลังหัวหน้าตรวจ 28 เฟรม/pipeline/GIF100ms และแก้จังหวะละลาย; เอฟเฟกต์อีก 3 แผ่นกำลังผลิต ยังไม่มีหลักฐานว่า runtime ใช้ชุดใหม่นี้แล้ว",
+        "evidence": "art/prompts/53-slime-family-motion.md; docs/art-previews/n46-king-slime.json"
       }
     }
   ]
