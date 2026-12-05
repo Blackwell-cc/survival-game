@@ -2889,9 +2889,9 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "7f9f231",
+        "integrationRevision": "2b4671e",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 17b4ccf (first 6) and 2cfdb69 + 4433732 (last 5, Horned Helm matched to the N21 look). All eleven are new files. Five redrawn 2026-12-05 to match the on-body N21 art (Codex 0ad8e4c: sword_fang, sword_alpha, shield_hide, shield_alpha, helm_hide), replaced in place."
       },
       "initialDeliveryCommit": "17b4ccf",
       "files": [
@@ -2910,7 +2910,7 @@
     },
     {
       "id": "N27",
-      "title": "ไอคอนของสวมใส่สไตล์ใหม่ จอมเวทเขตป่าเห็ด (ชุดแรก 6/11)",
+      "title": "ไอคอนของสวมใส่สไตล์ใหม่ จอมเวทเขตป่าเห็ด (ครบ 11)",
       "phase": 2,
       "pr": 16,
       "preview": "docs/art-previews/n27-gear-icons-mushroom-mage.png",
@@ -2922,9 +2922,9 @@
         "status": "integrated-code-referenced",
         "description": "ไอคอนของสวมใส่ เกมโหลดตามชื่อไอคอนของแต่ละชิ้นใน src/data/gear.ts (ใช้ไฟล์สำรองจนกว่าจะมี) · Claude เปิดเกม 2026-12-05 ยืนยันว่าโหลดเป็นไฟล์ภาพ 32×32 และเกมเลือกใช้",
         "evidence": "src/render/optionalArt.ts:56, src/render/optionalArt.ts:62, src/scenes/BootScene.ts:42",
-        "integrationRevision": "0026917",
+        "integrationRevision": "2b4671e",
         "referenceKind": "optional-file",
-        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 4e21574 (6 of 11; the rest are still with Codex). All are new files."
+        "notes": "Imported by the art-codex Claude session 2026-12-05 from codex/night-art 4e21574 (first 6) and bbd07ab (last 5). All are new files."
       },
       "initialDeliveryCommit": "4e21574",
       "files": [
@@ -2933,7 +2933,12 @@
         "icon_gear_cap_mushroom.png",
         "icon_gear_robe_moss.png",
         "icon_gear_boots_moss.png",
-        "icon_gear_wand_spore.png"
+        "icon_gear_wand_spore.png",
+        "icon_gear_tome_spore.png",
+        "icon_gear_hat_spore.png",
+        "icon_gear_cloak_spore.png",
+        "icon_gear_boots_wind.png",
+        "icon_gear_staff_arcane.png"
       ]
     },
     {
@@ -2990,6 +2995,33 @@
         "ui_bar_fill_mp.png",
         "ui_bar_track.png",
         "ui_skillbar.png"
+      ]
+    },
+    {
+      "id": "N38",
+      "title": "ไอคอนเมนูในเมืองแบบวัตถุมีสี (ชุดแรก 8/26: ตัวละคร กระเป๋า สกิล แผนที่โลก เควส เพื่อน กิลด์ ตั้งค่า)",
+      "phase": 2,
+      "pr": 16,
+      "preview": "docs/art-previews/n38-ui-menu-icons.png",
+      "notes": "docs/art-previews/n38-ui-menu-icons.md",
+      "manifest": "docs/art-previews/n38-ui-menu-icons.json",
+      "mode": "exact-grid",
+      "prompt": "art/prompts/48-ui-menu-icons.md",
+      "defaultUsage": {
+        "status": "ready-to-integrate",
+        "description": "แปลงเข้า public/assets แล้ว 32×32 · รอแชต ui-overhaul ใส่ในปุ่มเมนูขวาล่างตาม docs/07-ui.md · ยังไม่มีโค้ดใน auto/v0.2.0 ที่โหลดไฟล์เหล่านี้",
+        "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 6780f79 (first 8 dock icons)."
+      },
+      "initialDeliveryCommit": "6780f79",
+      "files": [
+        "icon_menu_character.png",
+        "icon_menu_bag.png",
+        "icon_menu_skills.png",
+        "icon_menu_worldmap.png",
+        "icon_menu_quests.png",
+        "icon_menu_friends.png",
+        "icon_menu_guild.png",
+        "icon_menu_settings.png"
       ]
     }
   ]
