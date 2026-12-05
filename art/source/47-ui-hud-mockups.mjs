@@ -94,6 +94,49 @@ if(process.argv.includes('--town-only')){console.log('Built read-only existing-a
 const kit=JSON.parse(fs.readFileSync('docs/art-previews/n37-ui-hud-kit.json','utf8'));
 assert.equal(kit.assets.length,26,'receive all N37 pieces before producing final mockups');
 const specs=new Map(kit.assets.map(a=>[a.file.replace(/\.png$/,''),a]));
+// Independently check the delivery against prompt 47, not only its own manifest.
+const expected=[
+  ['ui_hud_portrait',40,40,16,null],['ui_hud_level',16,16,32,null],['ui_hud_plate',48,24,16,8],
+  ['ui_bar_fill_hp',8,6,32,0],['ui_bar_fill_exp',8,6,32,0],['ui_bar_fill_mp',8,6,32,0],
+  ['ui_bar_track',32,8,24,4],['ui_skillbar',64,32,12,10],
+  ['ui_menu_btn',32,32,24,8],['ui_menu_btn_hover',32,32,24,8],['ui_menu_btn_pressed',32,32,24,8],
+  ['ui_minimap_frame',64,64,12,null],['ui_pill',32,12,24,6],['ui_chat_panel',32,32,24,8],
+  ['ui_window_header',96,24,8,24],['ui_round_btn',24,24,32,null],
+  ['ui_toggle_off',24,12,32,null],['ui_toggle_on',24,12,32,null],['ui_slider_track',32,8,24,4],
+  ['ui_slider_knob',12,14,32,null],['ui_check_off',12,12,32,null],['ui_check_on',12,12,32,null],
+  ['ui_button_danger',48,16,16,6],['ui_button_danger_pressed',48,16,16,6],
+  ['ui_tab',48,16,16,6],['ui_tab_active',48,16,16,6],
+];
+const horizontalOnly=new Set(['ui_bar_track','ui_pill','ui_window_header','ui_slider_track']);
+const qa=[];
+for(const [name,w,h,n,cap] of expected){
+  const spec=specs.get(name);assert(spec,name);assert.deepEqual(spec.grid,[w,h]);assert.equal(spec.scale,n);
+  const wantedSlice=cap?{left:cap,right:cap,top:horizontalOnly.has(name)?0:cap,bottom:horizontalOnly.has(name)?0:cap}:null;
+  assert.deepEqual(spec.slice,wantedSlice,`${name}: correct native slice`);
+  const file='art/incoming/'+name+'.png',p=input(file),small=resize(p,w,h);
+  assert.equal(p.width,w*n);assert.equal(p.height,h*n);
+  const palette=new Set();
+  for(let i=0;i<small.rgba.length;i+=4)if(small.rgba[i+3])palette.add(Buffer.from(small.rgba.subarray(i,i+3)).toString('hex'));
+  const rawWords=new Uint32Array(p.rgba.buffer,p.rgba.byteOffset,p.rgba.byteLength/4);
+  const nativeWords=new Uint32Array(small.rgba.buffer,small.rgba.byteOffset,small.rgba.byteLength/4);
+  for(let y=0;y<p.height;y++)for(let x=0;x<p.width;x++){
+    const i=y*p.width+x,k=Math.floor(y/n)*w+Math.floor(x/n),a=p.rgba[i*4+3];
+    if(a!==0&&a!==255)throw new Error(`${name}: non-binary alpha at ${x},${y}`);
+    if(rawWords[i]!==nativeWords[k])throw new Error(`${name}: nonuniform ${n}px block at ${x},${y}`);
+  }
+  assert(palette.size<=16,`${name}: ${palette.size} opaque colors`);
+  assert.equal(hash(file),spec.sha256,`${name}: current manifest hash`);
+  if(wantedSlice){
+    const s=wantedSlice;
+    for(let y=0;y<h;y++)for(let x=s.left+1;x<w-s.right;x++)assert.deepEqual(small.get(x,y),small.get(s.left,y),`${name}: ornament-free horizontal stretch`);
+    if(s.top)for(let x=0;x<w;x++)for(let y=s.top+1;y<h-s.bottom;y++)assert.deepEqual(small.get(x,y),small.get(x,s.top),`${name}: ornament-free vertical stretch`);
+  }
+  if(name.startsWith('ui_bar_fill'))for(let y=0;y<h;y++)for(let x=1;x<w;x++)assert.deepEqual(small.get(x,y),small.get(0,y),`${name}: horizontally flat fill`);
+  const converted=load('art/.scratch/n37-ui1/check/'+name+'.png');
+  assert.equal(converted.width,w);assert.equal(converted.height,h);
+  assert.equal(Buffer.compare(Buffer.from(converted.rgba),Buffer.from(small.rgba)),0,`${name}: full RGBA matches npm run art result`);
+  qa.push({file:name+'.png',grid:[w,h],scale:n,colors:palette.size,checkedRawPixels:p.width*p.height,pipelineMatchesNativeRGBA:true,sha256:hash(file)});
+}
 const uiCache=new Map();
 function ui(name){
   if(!uiCache.has(name)){
@@ -142,17 +185,19 @@ bar(hub,'ui_bar_fill_hp',116,56,224,.87);
 bar(hub,'ui_bar_fill_exp',116,82,224,.55);
 word(hub,194,62,44,3);word(hub,194,88,35,3);
 // Power beneath the name plate is a pill with bars for its localized label/value.
-piece(hub,'ui_pill',28,130,2,172,24);
-word(hub,48,140,36,4,C.gold);word(hub,98,140,72,4);
-piece(hub,'ui_pill',1048,22,2,208,24);
-blit(hub,resize(runtime('icon_coin'),20,20),1058,24);word(hub,1090,32,136,4);
+piece(hub,'ui_pill',24,130,3,180,36);
+const powerPath='art/incoming/icon_hud_power.png';
+if(fs.existsSync(powerPath))blit(hub,resize(input(powerPath),32,32),30,132);
+word(hub,72,145,30,4,C.gold);word(hub,114,145,66,4);
+piece(hub,'ui_pill',1046,20,3,210,36);
+blit(hub,runtime('icon_coin'),1052,22);word(hub,1094,36,136,4);
 // Minimap is a circular, nearest-neighbour overview of this same town scene.
 const map=resize(town,152,152);masked(hub,map,1074,92,76,76,75,75);
 piece(hub,'ui_minimap_frame',1054,72,3);
 circle(hub,1150,168,3,3,C.cream);circle(hub,1150,168,1,1,C.gold);
 for(let i=0;i<2;i++){
   const y=326+i*58;piece(hub,'ui_round_btn',1208,y,2);
-  const f='art/incoming/icon_ui_'+(i===0?'mail':'gift')+'.png';
+  const f='art/incoming/icon_menu_'+(i===0?'mail':'gift')+'.png';
   if(fs.existsSync(f))blit(hub,resize(input(f),32,32),1216,y+8);
 }
 // Chat stays below the world interaction area, aligned with the bottom dock.
@@ -181,7 +226,9 @@ save('docs/art-previews/n37-mockup-hub.png',hub);
 const settings=new Image(W,H);blit(settings,hub,0,0);
 // This is only the screenshot's modal scrim, not an asset shadow or alpha fringe.
 const scrim=new Image(W,H,C.inset);blit(settings,scrim,0,0,.72);
-const body=sliced(runtime('ui_panel_dark'),376,250,12);
+const parchment=runtime('ui_panel_parchment');
+assert.deepEqual(ui('ui_tab_active').get(24,15),parchment.get(24,24),'Active tab foot matches the actual window field');
+const body=sliced(parchment,376,250,12);
 blit(settings,scale(body,2),264,122);
 piece(settings,'ui_window_header',316,92,2,648,48);
 word(settings,548,112,184,6);
@@ -191,12 +238,11 @@ for(let i=0;i<4;i++){
   word(settings,x+46,176,64,4,i===0?C.cream:C.gold);
 }
 piece(settings,'ui_round_btn',934,104,2);
-const closePath='art/incoming/icon_ui_close.png';
-if(fs.existsSync(closePath))blit(settings,resize(input(closePath),32,32),942,112);
+blit(settings,scale(runtime('ui_close'),2),942,112);
 // Three roomy control rows with a clear horizontal baseline and reading order.
 for(const y of [222,318,414]){
-  word(settings,312,y+63,656,2,'#503546');
-  word(settings,330,y+13,188,5);word(settings,330,y+29,252,3,C.muted);
+  word(settings,312,y+63,656,2,'#dbc5a2');
+  word(settings,330,y+13,188,5,C.ink);word(settings,330,y+29,252,3,'#8d735d');
 }
 piece(settings,'ui_toggle_off',778,232,3);
 piece(settings,'ui_toggle_on',880,232,3);
@@ -215,13 +261,13 @@ for(let y=0;y<primary.height;y++)for(let x=0;x<primary.width;x++){
 }
 blit(settings,scale(tinted,2),720,546);word(settings,798,562,64,4,C.ink);
 piece(settings,'ui_button_danger',328,546,2,224,36);word(settings,396,562,84,4);
-word(settings,312,600,76,3,C.muted);
+word(settings,312,600,76,3,'#8d735d');
 save('docs/art-previews/n37-mockup-settings.png',settings);
 
 const provenance={task:'N37',date:'2026-12-05',size:[W,H],method:'Actual PNG component assembly on integer display scales; placeholders are short bars, no fonts.',
   background:{requested:'docs/art-previews/hub-village.png',kind:'asset contact sheet, not a screenshot',crop:[1000,300,80,60],resolution:[W,H],adaptation:'Clean grass crop from the requested file with existing canonical town pieces and tiled path; contact-sheet labels excluded. Not a runtime capture.'},
   goldenDone:'Four ruby FACE colors of existing ui_button_primary are tinted to X9 gold in the mockup only; original geometry and all source files unchanged.',
-  inputs:[...inputs.values()],placements,menuIcons:menuNames.map(name=>({name,present:fs.existsSync('art/incoming/icon_menu_'+name+'.png')})),
+  inputs:[...inputs.values()],qa:{passed:qa.length,assets:qa,totalRawPixels:qa.reduce((sum,a)=>sum+a.checkedRawPixels,0),command:'npm run art -- --min-grid=6 --out=art/.scratch/n37-ui1/check '+expected.map(a=>'art/incoming/'+a[0]+'.png').join(' ')},placements,menuIcons:menuNames.map(name=>({name,present:fs.existsSync('art/incoming/icon_menu_'+name+'.png')})),
   integrated:false,outputs:['n37-mockup-hub.png','n37-mockup-settings.png'].map(name=>({file:name,sha256:hash('docs/art-previews/'+name)}))};
 fs.writeFileSync('docs/art-previews/n37-mockup-assembly.json',JSON.stringify(provenance,null,2)+'\n');
 console.log('N37 actual-piece mockups built: 1280x720 x2. Read-only source provenance recorded.');
