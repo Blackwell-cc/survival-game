@@ -1,6 +1,6 @@
 # N50 — ภาพเมืองจากชิ้นจริง (X1)
 
-สถานะ: **ภาพตรวจบางส่วน 7/55 — เมืองยังไม่ครบ** · มุมหลัก north · ไม่ใช่ภาพจับจากเกม
+สถานะ: **ภาพตรวจบางส่วน 13/55 — เมืองยังไม่ครบ** · มุมหลัก fountain · ไม่ใช่ภาพจับจากเกม
 
 ![ภาพประกอบจาก canonical จริง](n50-village-assembled-gameview.png)
 
@@ -42,22 +42,22 @@
 | prop_town_wall_h.png | 64×70 | พร้อมประกอบ |
 | prop_town_wall_v.png | 28×96 | พร้อมประกอบ |
 | prop_town_wall_corner.png | 70×90 | พร้อมประกอบ |
-| prop_town_wall_water.png | 96×70 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
+| prop_town_wall_water.png | 96×70 | พร้อมประกอบ |
 | prop_town_wardrobe_tent.png | 130×110 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
 | prop_town_stall_red.png | 100×90 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
 | prop_town_stall_blue.png | 100×90 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
 | prop_town_stall_green.png | 100×90 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
 | prop_town_quest_board.png | 70×80 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
 | prop_town_market_board.png | 70×80 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_fountain.png | 200×150 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_fountain_water_3f.png | 64×64 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
+| prop_town_fountain.png | 200×150 | พร้อมประกอบ |
+| prop_town_fountain_water_3f.png | 64×64 | พร้อมประกอบ |
 | prop_town_bridge.png | 180×110 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
 | prop_town_dock.png | 120×70 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
 | prop_town_well.png | 60×70 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
 | prop_town_windmill.png | 160×240 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_tree_mushroom.png | 150×190 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_tree_oak.png | 140×170 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
-| prop_town_tree_pine.png | 80×140 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
+| prop_town_tree_mushroom.png | 150×190 | พร้อมประกอบ |
+| prop_town_tree_oak.png | 140×170 | พร้อมประกอบ |
+| prop_town_tree_pine.png | 80×140 | พร้อมประกอบ |
 | prop_town_lamp_post.png | 26×60 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
 | prop_town_bench.png | 60×30 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
 | prop_town_planter.png | 32×34 | ยังไม่ส่ง/ยังใช้ไม่ได้ |
@@ -86,7 +86,7 @@
 
 พบ invalid 0, overlayรอanchor 0, มีไฟล์แต่ยังวางไม่ได้ 0 รายละเอียด/ตำแหน่งจริง/hash/front-base/footprint/depth order และภาพกล้องอยู่ใน [JSON](n50-assembled-view.json)
 
-- 7/55 canonical assets delivered: missing props are omitted, never placeholders; this is not the finished town.
+- 13/55 canonical assets delivered: missing props are omitted, never placeholders; this is not the finished town.
 - No runtime playtest, walk/collision test, NPC conversion or N50 art approval claimed.
 - Bridge is a single canonical sprite: hero stands on the market apron. Front-rail traversal requires runtime occlusion logic or inspected masks.
 - No smoke/lantern glow invented. Door/chimney/light positions are preserved as metadata for Claude; no game systems modified.
