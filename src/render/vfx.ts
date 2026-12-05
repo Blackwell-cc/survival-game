@@ -6,6 +6,7 @@ import { DT } from '../sim/constants';
 import { ORBIT_SPEED, orbitBlades } from '../sim/skills';
 import type { World } from '../sim/world';
 import { MONSTER_SPLASH, SKILL_COLOR } from './looks';
+import { loadSettings, type Quality } from '../settings';
 
 /**
  * Skill effects drawn in code: particles, soft glows, shock rings, ground marks and afterimages.
@@ -19,9 +20,15 @@ export const LIFT = 18;
 export const VFX_TEX = { glow: 'vfx-glow' } as const;
 
 const GLOW_SIZE = 64;
-const MAX_PARTICLES = 1100;
-const MAX_GLOWS = 140;
-const MAX_GHOSTS = 24;
+/**
+ * Effect budgets per graphics quality (Settings → Graphics): how many particles, soft glows and afterimages
+ * may be alive at once, and what share of each burst is drawn. High is the game as designed.
+ */
+export const VFX_QUALITY: Record<Quality, { particles: number; glows: number; ghosts: number; share: number }> = {
+  high: { particles: 1100, glows: 140, ghosts: 24, share: 1 },
+  medium: { particles: 650, glows: 70, ghosts: 12, share: 0.65 },
+  low: { particles: 280, glows: 24, ghosts: 4, share: 0.35 },
+};
 /** Hit sparks and kill bursts per frame; criticals always get theirs. */
 const MAX_HITS_PER_FRAME = 10;
 const MAX_KILLS_PER_FRAME = 12;
@@ -177,6 +184,7 @@ export class Vfx {
   private hitsThisFrame = 0;
   private killsThisFrame = 0;
   private ghostTimer = 0;
+  private readonly budget = VFX_QUALITY[loadSettings().quality];
 
   constructor(
     scene: Phaser.Scene,
@@ -352,8 +360,11 @@ export class Vfx {
   // ---------------------------------------------------------------- building blocks
 
   private burst(o: BurstOptions): void {
-    for (let i = 0; i < o.count; i++) {
-      if (this.particles.length >= MAX_PARTICLES) return;
+    // Lower quality draws a share of every burst (rounded by chance, so small bursts still show sometimes).
+    const want = o.count * this.budget.share;
+    const count = Math.floor(want) + (Math.random() < want % 1 ? 1 : 0);
+    for (let i = 0; i < count; i++) {
+      if (this.particles.length >= this.budget.particles) return;
       const p = this.spare.pop() ?? ({} as Particle);
       const angle = o.spread !== undefined ? (o.angle ?? 0) + (Math.random() - 0.5) * o.spread : Math.random() * Math.PI * 2;
       const speed = range(o.speed);
@@ -388,7 +399,7 @@ export class Vfx {
     x: number, y: number, color: number, radius: number, life: number,
     o: { grow?: number; alpha?: number; sx?: number; sy?: number } = {},
   ): void {
-    if (this.glows.length >= MAX_GLOWS) return;
+    if (this.glows.length >= this.budget.glows) return;
     const image = this.spareGlows.pop() ?? this.makeGlowImage(TOP_DEPTH - 3);
     image.setPosition(x, y).setTint(color).setVisible(true);
     this.glows.push({ image, life, maxLife: life, radius, grow: o.grow ?? 1.25, alpha: o.alpha ?? 0.8, sx: o.sx ?? 1, sy: o.sy ?? 1 });
@@ -401,7 +412,7 @@ export class Vfx {
 
   /** A fading copy of the hero's current frame, where the hero is now or at (x, y). */
   private ghost(color: number, life: number, x = this.hero.x, y = this.hero.y): void {
-    if (this.ghosts.length >= MAX_GHOSTS) return;
+    if (this.ghosts.length >= this.budget.ghosts) return;
     const hero = this.hero;
     const sprite = this.spareGhosts.pop() ?? this.add(this.scene.add.sprite(0, 0, hero.texture.key)).setBlendMode(Phaser.BlendModes.ADD);
     sprite
