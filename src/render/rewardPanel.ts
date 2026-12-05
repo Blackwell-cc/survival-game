@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { dropTableFor } from '../data/drops';
+import { dropTableFor, exclusiveBases } from '../data/drops';
 import { COIN_ICON, COIN_PILE_FROM, COIN_PILE_ICON, GEAR, MATERIALS, MATERIAL_IDS, RARITIES, RARITY_IDS, STAT_IDS, gearNameKey, materialNameKey, type GearBaseId, type RarityId } from '../data/gear';
 import { COIN_RARITY, MATERIAL_RARITY, RARITY_LOOK } from '../data/rarityLook';
 import { t } from '../i18n';
@@ -110,7 +110,7 @@ function starPoints(r: number): Phaser.Math.Vector2[] {
 export function buildRewardBlock(host: RewardHost, cx: number, y0: number, innerW: number, loot: AppliedRewards, opts: RewardOptions): number {
   const { scene, px } = host;
   const table = dropTableFor(opts.mapId);
-  const entries = entriesOf(loot, table.exclusive?.items.map((i) => i.base) ?? []);
+  const entries = entriesOf(loot, exclusiveBases(table));
   const root = host.track(scene.add.container(cx, y0)).setDepth(host.depth);
   const endless: Phaser.Tweens.Tween[] = [];
   root.once('destroy', () => {
