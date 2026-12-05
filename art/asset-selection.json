@@ -3542,7 +3542,7 @@
       "manifest": "docs/art-previews/n53-mage-vfx.json",
       "mode": "native-sheet",
       "prompt": "art/prompts/57-mage-skill-vfx.md",
-      "title": "เอฟเฟกต์ Mage ส่วนที่เหลือ N53 — 25/27 ไฟล์",
+      "title": "เอฟเฟกต์ Mage ส่วนที่เหลือ N53 — 27/27 ไฟล์",
       "files": [
         "fx_bolt_8f.png",
         "fx_bolt_hit_12f.png",
@@ -3568,7 +3568,9 @@
         "fx_icelance_trail_1f.png",
         "fx_storm_cloud_8f.png",
         "fx_storm_strike_12f.png",
-        "fx_storm_strike_max_12f.png"
+        "fx_storm_strike_max_12f.png",
+        "fx_maxform_pillar_12f.png",
+        "fx_levelup_ring_12f.png"
       ],
       "defaultUsage": {
         "status": "ready-to-integrate",
@@ -3606,6 +3608,46 @@
           "status": "ready-to-integrate",
           "description": "เงาน้ำแข็งร่างเต็ม — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
           "notes": "Claude review 2026-12-06 (blink): pass. 12 unique frames, 128 cells, clean edges. Ice Mage afterimage shattering into shards; NORMAL on grass and dark reads clearly. Silhouette follows the HERO5 Mage identity."
+        },
+        "fx_icelance_8f.png": {
+          "status": "ready-to-integrate",
+          "description": "หอกน้ำแข็ง — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
+          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Clear ice spear; blue keeps its colour over grass with NORMAL."
+        },
+        "fx_icelance_max_8f.png": {
+          "status": "ready-to-integrate",
+          "description": "หอกน้ำแข็งร่างเต็ม — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
+          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Big frost lance with a spiral ring; reads well over grass with NORMAL. Minor: a few grey fringe pixels along the top edge over dark, not worth a fix."
+        },
+        "fx_icelance_trail_1f.png": {
+          "status": "ready-to-integrate",
+          "description": "รอยหอกน้ำแข็ง — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
+          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Small frost trail; fine on grass and dark."
+        },
+        "fx_storm_cloud_8f.png": {
+          "status": "ready-to-integrate",
+          "description": "เมฆพายุ — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
+          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Violet storm cloud with inner flashes; keeps its colour over grass with NORMAL."
+        },
+        "fx_storm_strike_12f.png": {
+          "status": "ready-to-integrate",
+          "description": "สายฟ้าฟาด — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
+          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Gold lightning bolt with ground burst; ADD is fine on grass and dark."
+        },
+        "fx_storm_strike_max_12f.png": {
+          "status": "ready-to-integrate",
+          "description": "สายฟ้าฟาดร่างเต็ม — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
+          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Violet/white branching strike with gold ground ring; reads well over grass with NORMAL."
+        },
+        "fx_maxform_pillar_12f.png": {
+          "status": "ready-to-integrate",
+          "description": "เสาแสงร่างเต็ม — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
+          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Twin gold light pillars; good over grass with NORMAL. Minor: over dark the pillars carry a faint grey film; fine if drawn NORMAL or ADD in game."
+        },
+        "fx_levelup_ring_12f.png": {
+          "status": "ready-to-integrate",
+          "description": "วงแสงอัปเลเวล — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
+          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Gold sun-ray ring that bursts into sparkles; clear on grass and dark."
         }
       }
     },
