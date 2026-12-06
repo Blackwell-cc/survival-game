@@ -1,0 +1,115 @@
+{
+  "task": "TOWN-V5-PART-A-R2-GRASS-EDGES",
+  "technicalPass": true,
+  "sourceOnly": true,
+  "availableAssets": 3,
+  "expectedAssets": 10,
+  "newCanonical": 0,
+  "HeadAccepted": false,
+  "ownerApproved": false,
+  "PartBAndCAllowed": false,
+  "runtimeIntegrated": false,
+  "deployed": false,
+  "nativePixels": 61440,
+  "nativeRGBABytes": 245760,
+  "candidatePixels": 245760,
+  "candidateRGBABytes": 983040,
+  "pipelineOutOutsideRepo": "D:\\UPCLASS-QA\\town-v5-r2-grass-w1",
+  "pipeline": "\n> game-online@0.0.1 art\n> node tools/pixelate.mjs --out=D:\\UPCLASS-QA\\town-v5-r2-grass-w1 art/source/town-v5/round2/grass-edges/candidates/tile_town5_grass_fringe_a.png art/source/town-v5/round2/grass-edges/candidates/tile_town5_grass_fringe_b.png art/source/town-v5/round2/grass-edges/candidates/tile_town5_grass_fringe_c.png\n\nOK   tile_town5_grass_fringe_a.png: 512x160 is an exact x2 pixel grid -> 256x80, unchanged otherwise\nOK   tile_town5_grass_fringe_b.png: 512x160 is an exact x2 pixel grid -> 256x80, unchanged otherwise\nOK   tile_town5_grass_fringe_c.png: 512x160 is an exact x2 pixel grid -> 256x80, unchanged otherwise\n\n3 converted, 0 failed -> D:\\UPCLASS-QA\\town-v5-r2-grass-w1\n",
+  "files": [
+    {
+      "id": "fringe_a",
+      "nativeSHA256": "10f7b86536805d9e53be732e9fcae21e58623230ecc9a9b665ee8c2f06f942cc",
+      "candidateSHA256": "c827649df87672b355e6c43167f0a831fe4b752e51b8b9638a64705fa6ec56ae",
+      "allCandidateInteger2RGBAExact": true,
+      "allPipelineRGBAExact": true,
+      "nativePixels": 20480,
+      "opaqueRGBBlackPixels": 0,
+      "RGBCount": 4,
+      "binaryAlpha": true
+    },
+    {
+      "id": "fringe_b",
+      "nativeSHA256": "1c7a9718847185edcee429d2da4d2cb2d40f47787abc5ab9e183e5a117368a59",
+      "candidateSHA256": "c275d80d5711c067003c4b10c4084f5e99086e4fb0f336ab654480c4cda70cb4",
+      "allCandidateInteger2RGBAExact": true,
+      "allPipelineRGBAExact": true,
+      "nativePixels": 20480,
+      "opaqueRGBBlackPixels": 0,
+      "RGBCount": 4,
+      "binaryAlpha": true
+    },
+    {
+      "id": "fringe_c",
+      "nativeSHA256": "6c352bff8df1663fc8a62de09be5ef4fb6a50bde26755a3079b4231d0eb0f4f1",
+      "candidateSHA256": "1bc8ecdae1371026c88e01d542deb22856d1b0388c8ac8f5d5b0b70fb581aaa6",
+      "allCandidateInteger2RGBAExact": true,
+      "allPipelineRGBAExact": true,
+      "nativePixels": 20480,
+      "opaqueRGBBlackPixels": 0,
+      "RGBCount": 4,
+      "binaryAlpha": true
+    }
+  ],
+  "allNineOrderedEndpointJoins": [
+    {
+      "left": "fringe_a",
+      "right": "fringe_a",
+      "endpoint8RGBAExact": true,
+      "boundaryColumnRGBAExact": true
+    },
+    {
+      "left": "fringe_a",
+      "right": "fringe_b",
+      "endpoint8RGBAExact": true,
+      "boundaryColumnRGBAExact": true
+    },
+    {
+      "left": "fringe_a",
+      "right": "fringe_c",
+      "endpoint8RGBAExact": true,
+      "boundaryColumnRGBAExact": true
+    },
+    {
+      "left": "fringe_b",
+      "right": "fringe_a",
+      "endpoint8RGBAExact": true,
+      "boundaryColumnRGBAExact": true
+    },
+    {
+      "left": "fringe_b",
+      "right": "fringe_b",
+      "endpoint8RGBAExact": true,
+      "boundaryColumnRGBAExact": true
+    },
+    {
+      "left": "fringe_b",
+      "right": "fringe_c",
+      "endpoint8RGBAExact": true,
+      "boundaryColumnRGBAExact": true
+    },
+    {
+      "left": "fringe_c",
+      "right": "fringe_a",
+      "endpoint8RGBAExact": true,
+      "boundaryColumnRGBAExact": true
+    },
+    {
+      "left": "fringe_c",
+      "right": "fringe_b",
+      "endpoint8RGBAExact": true,
+      "boundaryColumnRGBAExact": true
+    },
+    {
+      "left": "fringe_c",
+      "right": "fringe_c",
+      "endpoint8RGBAExact": true,
+      "boundaryColumnRGBAExact": true
+    }
+  ],
+  "originalBytesAndPromptsVerified": true,
+  "noV4PixelsCropped": true,
+  "noProceduralLeaves": true,
+  "sharedGroundOnlyInsideBlendBand": true,
+  "producerVisualInspectionComplete": true
+}
