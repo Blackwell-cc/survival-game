@@ -9,11 +9,20 @@ GENERATOR_ROOT = Path('C:/Users/Phanu/.codex/generated_images/01a24a84-9219-7113
 SPECS = {
  'guild-pilot': {
   'generatorFile':'exec-9a7602a1-b156-4a3d-8517-6a29b0bffacd.png',
-  'part':'A2', 'nativeTarget':[1560,880], 'worldTarget':[780,440],
+  'part':'A2-study-superseded', 'nativeTarget':[1560,880], 'worldTarget':[780,440],
   'groundFoot':[769,784], 'doorBase':[769,779], 'doorTop':[769,572], 'doorApproach':[769,800],
   'blockingFootprint':[[72,725],[1438,720],[1609,627],[1609,672],[1447,783],[73,779]],
   'lightPoints':[],
   'issues':['Canvas1672x941 has requested1.777landscape ratio, actual opaque silhouette1556x623 is2.498wide. Root must review aspect/scale without nonuniform stretching.', 'Large door visible height207raw; root must verify ~200native and hero150native at uniform normalization.', 'Fresh widened wings and low attached towers, not stretched first guild. No wide staircase.', 'Rawalpha core252/253 with fringe; binary alpha/palette root-owned.']},
+ 'guild-pilot-tall': {
+  'generatorFile':'exec-7e88a384-21f9-4585-bfbd-e922363b35ce.png',
+  'part':'A2-current-candidate-awaiting-root-final-fit', 'nativeTarget':[1560,880], 'worldTarget':[780,440],
+  'editTargetRaw':'guild-pilot.raw.png', 'editTargetSHA256':'f5a59bb01f477c57dc15654290d711724eb36054a15366bfd98f5d7f3ee3fd98',
+  'groundFoot':[733,929], 'doorBase':[733,913], 'doorTop':[733,704], 'doorApproach':[733,940],
+  'blockingFootprint':[[124,871],[1379,871],[1495,794],[1495,833],[1379,929],[124,926]],
+  'lightPoints':[],
+  'uniformFitMath':{'sourceCore250Size':[1401,917], 'scaleTo1560x880':880/917, 'visibleNativeSize':[1401*880/917,880], 'visibleWorldSize':[1401*440/917,440], 'widthDifferenceFrom780Percent':((1401*440/917)/780-1)*100, 'doorHeightNativeApprox':209*880/917},
+  'issues':['Tool produced actual contentaspect1.528 rather than requested1.75–1.90. With uniformheightfit visiblewidth672.24world is13.82percent below780 and height440world exact, withinCode15percent width/height tolerances. Root must verify final padding-fit does not shrink outside tolerance.', 'New two-full-storey walls, higher attached towers, deeper centralroof freshly rendered; no scriptstretch.', 'Door remains209raw tall approximately200.6native afterfit. No wide staircase.', 'Topfinialcore startsy13, shape complete but root may need canvasmargin.', 'Rawalpha core252/253 and edgefringe are normalizer-owned.']},
  'guild_stairs': {
   'generatorFile':'exec-549d6015-fd73-4eec-8b7b-a335086b1526.png',
   'part':'A2', 'nativeTarget':[640,300], 'worldTarget':[320,150],
@@ -58,7 +67,9 @@ for name,spec in SPECS.items():
  assets.append(item)
 
 report={
- 'task':'PROMPT63 TOWN-V5 PartA civic pilot4', 'date':'2026-12-06',
+ 'task':'PROMPT63 TOWN-V5 PartA civic pilot4 with superseded guildstudy', 'date':'2026-12-06',
+ 'currentPilotAssets':['guild-pilot-tall','guild_stairs','banner_pole','flower_bed_curved'],
+ 'supersededStudyAssets':['guild-pilot'],
  'status':'raw-pilot-sources-awaiting-root-normalization-and-full-PartA-owner-review',
  'partBAndC':'HOLD until owner passes PartA; previous civic8 are held studies, not active canonical PartB.',
  'generator':'built-in image_gen.imagegen, one fresh toolcall per asset, transparent_background=true',
