@@ -1,0 +1,198 @@
+{
+  "task": "N54 boss and lair PartB production",
+  "date": "2026-12-06",
+  "ownerExplicitUnlock": true,
+  "brief": "art/source/n54/production-brief-20261206.md",
+  "boss": {
+    "owner": "X1",
+    "taskId": "N54-BOSS-PROD",
+    "cell": 384,
+    "drawScale": 1,
+    "groundOrigin": [
+      192,
+      352
+    ],
+    "normalizedOrigin": [
+      0.5,
+      0.9166666666666666
+    ],
+    "measuredBodyWorldHeight": 330.9,
+    "splitIntoTiles": false,
+    "states": [
+      {
+        "state": "hover",
+        "frames": 4,
+        "file": "boss_lair_dragon_hover_4f.png"
+      },
+      {
+        "state": "move",
+        "frames": 4,
+        "file": "boss_lair_dragon_move_4f.png"
+      },
+      {
+        "state": "claw",
+        "frames": 4,
+        "file": "boss_lair_dragon_claw_4f.png"
+      },
+      {
+        "state": "breath_charge",
+        "frames": 4,
+        "file": "boss_lair_dragon_breath_charge_4f.png"
+      },
+      {
+        "state": "wing_gust",
+        "frames": 4,
+        "file": "boss_lair_dragon_wing_gust_4f.png"
+      },
+      {
+        "state": "tail_sweep",
+        "frames": 4,
+        "file": "boss_lair_dragon_tail_sweep_4f.png"
+      },
+      {
+        "state": "roar",
+        "frames": 4,
+        "file": "boss_lair_dragon_roar_4f.png"
+      },
+      {
+        "state": "dive",
+        "frames": 4,
+        "file": "boss_lair_dragon_dive_4f.png"
+      },
+      {
+        "state": "ultimate",
+        "frames": 6,
+        "file": "boss_lair_dragon_ultimate_6f.png"
+      },
+      {
+        "state": "hurt",
+        "frames": 2,
+        "file": "boss_lair_dragon_hurt_2f.png"
+      }
+    ],
+    "totalAuthoredFrames": 40,
+    "sourceNamespace": "art/source/n54/boss-production/",
+    "runtimeTarget": "docs/art-previews/n54-boss-runtime.json"
+  },
+  "ground": {
+    "owner": "W1",
+    "taskId": "N54-LAIR-GROUND",
+    "sourceNamespace": "art/source/n54/lair-ground/",
+    "files": [
+      "lair_tile_scorched_stone_a.png",
+      "lair_tile_scorched_stone_b.png",
+      "lair_tile_scorched_stone_c.png",
+      "lair_tile_scorched_stone_d.png",
+      "lair_decal_lava_cracks.png",
+      "lair_decal_ash_scatter.png"
+    ],
+    "baseTileGrid": [
+      128,
+      128
+    ],
+    "baseIncomingEnlargement": 4,
+    "drawScale": 0.5,
+    "allVariantAdjacencies": true
+  },
+  "props": {
+    "owner": "W2",
+    "taskId": "N54-LAIR-PROPS",
+    "sourceNamespace": "art/source/n54/lair-props/",
+    "nativeSizes": {
+      "lair_prop_broken_pillar_tall.png": [
+        192,
+        320
+      ],
+      "lair_prop_broken_pillar_stump.png": [
+        192,
+        144
+      ],
+      "lair_prop_dragon_statue_ruined.png": [
+        256,
+        320
+      ],
+      "lair_prop_fallen_statue_wing.png": [
+        256,
+        160
+      ],
+      "lair_prop_treasure_gold_pile.png": [
+        192,
+        128
+      ],
+      "lair_prop_treasure_chest_open.png": [
+        160,
+        144
+      ],
+      "lair_prop_broken_arch_left.png": [
+        192,
+        320
+      ],
+      "lair_prop_broken_arch_right.png": [
+        192,
+        320
+      ],
+      "lair_prop_brazier_base.png": [
+        128,
+        160
+      ],
+      "lair_prop_charred_banner.png": [
+        128,
+        256
+      ],
+      "lair_prop_rubble_heap.png": [
+        256,
+        144
+      ],
+      "lair_prop_burnt_tree_stump.png": [
+        160,
+        192
+      ]
+    },
+    "animatedFile": "lair_fx_brazier_fire_4f.png",
+    "animatedCell": 128,
+    "incomingStaticEnlargement": 3,
+    "drawScale": 0.5
+  },
+  "lairCounts": {
+    "baseTiles": 4,
+    "edgePiecesIncludingTwoGroundDecalsAndSeparateBrazierFire": 15,
+    "canonicalCandidates": 19
+  },
+  "maximumActiveHelpersGlobally": 3,
+  "producerCanonicalWrites": false,
+  "HeadOwnsIncomingRegistryAndPublication": true,
+  "references": [
+    {
+      "file": "art/source/n54/dragons/a-base.raw.png",
+      "sha256": "ee034bc6ddf8befd7aa97e1235dfdcced86d8819705006759fceb7d8d385d37d"
+    },
+    {
+      "file": "art/source/n54/boss-contract-study/dragon-a-384-neutral.png",
+      "sha256": "3bce3576bace8a2b48daa8182ffca77b959f7eb0bc5f31c4c465d634a83d98ad"
+    },
+    {
+      "file": "art/source/n54/arena/lair-a-city-v2.raw.png",
+      "sha256": "cfe84d467e4723d21fb316177261cc991169941d3e45a40a6e7111d8f7241b23"
+    },
+    {
+      "file": "docs/art-previews/n54-lair-mood.json",
+      "sha256": "bf7d71dc8e8880cdd66fcf6f42a434af3d9220dc451ed633271fa45d90e6d75d"
+    },
+    {
+      "file": "docs/art-previews/n54-minions-runtime.json",
+      "sha256": "dc9e07c50b5de7843ce47b9f439d75ef320412885d32f0147c83445c7e3e452f"
+    },
+    {
+      "file": "docs/art-previews/n54-legend-runtime.json",
+      "sha256": "f464e402800d5999537347f83547e03af865a8188c6f1eecf598cc85cd94a759"
+    },
+    {
+      "file": "art/source/hero5/references/owner-five-heroes.png",
+      "sha256": "9086556e59b12dd274605f604c6fb194823f1fe78a839cc6bbacfeb0652c5d14"
+    }
+  ],
+  "TOWNV5PartBC": "HELD until owner approves PartA; no change",
+  "productionRuntimeIntegrated": false,
+  "scene1PriorIntegrationReport": "art/source/n54/integration/scene1-code-ack-20261206.json",
+  "CodeBalanceNumbersAssignedByArt": false
+}
