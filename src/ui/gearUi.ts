@@ -342,6 +342,11 @@ export function openItemPopup(host: HTMLElement, what: GearItem | { base: GearBa
     opts.onClose?.();
   };
   const onKey = (e: KeyboardEvent) => {
+    // The popup was removed with its window (without its own close): stop listening, leave the key alone.
+    if (!pop.isConnected) {
+      document.removeEventListener('keydown', onKey, true);
+      return;
+    }
     if (e.key === 'Escape') {
       e.stopPropagation();
       close();

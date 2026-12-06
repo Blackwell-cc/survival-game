@@ -11,7 +11,7 @@ import { hubKey, makeHubArt } from '../render/hubArt';
 import { duckMusic, playMusic } from '../render/music';
 import * as sfx from '../render/sfx';
 import { TEX, makeRunTextures } from '../render/textures';
-import { TOWN_CITY, addOccluders, addSigns, addTownActor, npcHeadUrl, preloadTownArt, setupTownArt } from '../render/townArt';
+import { TOWN_CITY, addOccluders, addSigns, addTownActor, fitSign, npcHeadUrl, preloadTownArt, setupTownArt } from '../render/townArt';
 import { textStyle } from '../render/ui';
 import { DT } from '../sim/constants';
 import { wornGearLook } from '../sim/gearLook';
@@ -93,7 +93,7 @@ export class HubScene extends Phaser.Scene {
   private heroShadow!: Phaser.GameObjects.Image;
   private heroAnims: Anims = { idle: 'heroWarriorIdle', run: 'heroWarriorRun' };
   private keepers: Keeper[] = [];
-  private labels: { text: Phaser.GameObjects.Text; key: string; near?: [number, number] }[] = [];
+  private labels: { text: Phaser.GameObjects.Text; key: string; near?: [number, number]; room?: number }[] = [];
   private bubble!: Phaser.GameObjects.Image;
   private arrow: Phaser.GameObjects.Image | null = null;
   private guideIndex = 0;
@@ -105,6 +105,8 @@ export class HubScene extends Phaser.Scene {
   /** The bridge opens the world map once per visit to its end, not every frame the hero stands there. */
   private exitArmed = true;
   private spot: TownSpot | null = null;
+  /** A stage was entered: the camera is fading out to the run. */
+  private leaving = false;
   /** Other players in the town (online prototype); stays solo when no server answers. */
   private online: HubOnline | null = null;
 
@@ -117,6 +119,7 @@ export class HubScene extends Phaser.Scene {
   }
 
   create(data: HubData = {}): void {
+    this.leaving = false;
     this.keepers = [];
     this.labels = [];
     this.arrow = null;
@@ -148,7 +151,7 @@ export class HubScene extends Phaser.Scene {
     this.add.image(0, 0, TOWN_CITY).setOrigin(0, 0).setScale(TOWN_SCALE).setDepth(DEPTH.plate);
     addOccluders(this);
     this.buildPeople();
-    for (const sign of addSigns(this, DEPTH.signs, t)) this.labels.push({ text: sign.text, key: sign.key });
+    for (const sign of addSigns(this, DEPTH.signs, t)) this.labels.push({ text: sign.text, key: sign.key, room: sign.room });
 
     const look = registerHeroLook(this, character.classId, character.look, wornGearLook(character.bag));
     this.heroAnims = { idle: look.idle, run: look.run };
@@ -173,8 +176,17 @@ export class HubScene extends Phaser.Scene {
     this.ui.addLog(t('hud.log.welcome', { name: character.name }), 'system');
     this.ui.addLog(t(`hub.tip.${Math.floor(Math.random() * 4)}`), 'tip');
     // Sign and keeper names follow a language change made in Settings (the HTML HUD rebuilds itself).
-    const stopLang = onLangChange(() => {
-      for (const label of this.labels) label.text.setText(t(label.key));
+    const relabel = () => {
+      for (const label of this.labels) {
+        if (!label.text.active) continue;
+        label.text.setText(t(label.key));
+        if (label.room) fitSign(label.text, label.room);
+      }
+    };
+    const stopLang = onLangChange(relabel);
+    // The game font may arrive after the town is drawn, at a different width: fit the signs again then.
+    void document.fonts?.ready.then(() => {
+      if (this.sys.isActive()) relabel();
     });
     this.admin = adminAllowed()
       ? new HubAdmin({
@@ -208,9 +220,10 @@ export class HubScene extends Phaser.Scene {
       this.online = null;
     });
 
-    this.greet(arrival);
-    // Back from a stage: the zone map opens at once with the next stage glowing.
-    if (data.openZone) this.ui.openWorldMap(character, { zone: data.openZone, stage: data.focusStage });
+    // Back from a stage: the zone map opens with the next stage glowing, after the loot window if the run dropped anything.
+    const openZone = data.openZone;
+    const zoneMap = openZone ? () => this.ui.openWorldMap(character, { zone: openZone, stage: data.focusStage }) : null;
+    if (!this.greet(arrival, zoneMap)) zoneMap?.();
     sfx.unlock();
     duckMusic(false);
     playMusic('title');
@@ -433,7 +446,8 @@ export class HubScene extends Phaser.Scene {
     }
   }
 
-  private greet(arrival: HubArrival): void {
+  /** The arrival's banner and messages; returns true when it opened the loot window (which runs `then` when it closes). */
+  private greet(arrival: HubArrival, then: (() => void) | null): boolean {
     const last = this.character.lastRun;
     if (arrival === 'gate' && last && !last.seen) {
       const sub = last.levelAfter > last.levelBefore ? t('menu.lobby.levelUp', { from: last.levelBefore, to: last.levelAfter }) : undefined;
@@ -443,11 +457,15 @@ export class HubScene extends Phaser.Scene {
       markLastRunSeen(this.account, this.character.id);
       // What the run dropped (docs/06-items-economy.md): shown once, over the town.
       const loot = last.loot;
-      if (loot && (loot.coins > 0 || loot.items.length > 0 || Object.keys(loot.mats).length > 0)) this.ui.openLoot(loot);
-      return;
+      if (loot && (loot.coins > 0 || loot.items.length > 0 || Object.keys(loot.mats).length > 0)) {
+        this.ui.openLoot(loot, then);
+        return true;
+      }
+      return false;
     }
     if (arrival === 'forest') this.ui.banner(t('hub.banner.wake'), t('hub.banner.wakeSub'));
     else if (arrival === 'square') this.ui.banner(t('hub.banner.town'), t('hub.banner.townSub'));
+    return false;
   }
 
   private interact(): void {
@@ -470,6 +488,9 @@ export class HubScene extends Phaser.Scene {
 
   /** Enter on a stage's info panel: the character's level and the stage's unlock are checked by the map; this starts the run. */
   private enterStage(stage: ZoneStage): void {
+    // A double click or a held Enter must start the run once, not restart it.
+    if (this.leaving) return;
+    this.leaving = true;
     sfx.play('select');
     setActiveCharacter(this.account, this.character.id);
     const look = registerHeroLook(this, this.character.classId, this.character.look, wornGearLook(this.character.bag));

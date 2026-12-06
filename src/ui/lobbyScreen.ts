@@ -238,12 +238,12 @@ function characterPanel(menu: MenuApi, character: Character, level: { level: num
   const gear = gearStats(character.bag, character.classId, lv);
   const totals = { hp: hp + gear.hp, atk: Math.round((atk + gear.atk) * 10) / 10, def: def.def + gear.def, speed: def.speed + gear.speed, crit: def.crit + gear.crit, cdr: def.cdr + gear.cdr };
   const stats: [string, number, number, string][] = [
-    ['HP', totals.hp, totals.hp / STAT_MAX.hp, String(totals.hp)],
-    ['ATK', totals.atk, totals.atk / STAT_MAX.atk, String(totals.atk)],
-    ['DEF', totals.def, totals.def / STAT_MAX.def, String(totals.def)],
-    ['SPD', totals.speed, totals.speed / STAT_MAX.speed, String(totals.speed)],
-    ['CRIT', totals.crit, totals.crit / STAT_MAX.crit, `${Math.round(totals.crit * 100)}%`],
-    ['CDR', totals.cdr, totals.cdr / STAT_MAX.cdr, `${Math.round(totals.cdr * 100)}%`],
+    [t('stat.short.hp'), totals.hp, totals.hp / STAT_MAX.hp, String(totals.hp)],
+    [t('stat.short.atk'), totals.atk, totals.atk / STAT_MAX.atk, String(totals.atk)],
+    [t('stat.short.def'), totals.def, totals.def / STAT_MAX.def, String(totals.def)],
+    [t('stat.short.speed'), totals.speed, totals.speed / STAT_MAX.speed, String(totals.speed)],
+    [t('stat.short.crit'), totals.crit, totals.crit / STAT_MAX.crit, `${Math.round(totals.crit * 100)}%`],
+    [t('stat.short.cdr'), totals.cdr, totals.cdr / STAT_MAX.cdr, `${Math.round(totals.cdr * 100)}%`],
   ];
   const skills = [{ id: def.basic, unlock: 1, basic: true }, ...def.skills.map((s) => ({ ...s, basic: false }))];
   const power = powerScore(totalStats(character.classId, lv, gear));

@@ -23,7 +23,7 @@ export const PlayerState = schema(
     name: t.string(),
     classId: t.string(),
     look: LookState,
-    /** World pixels; the village is 3000 × 3400. */
+    /** World units; the town is TOWN_W × TOWN_H (src/data/town.ts, 3072 × 2048). */
     x: t.uint16(),
     y: t.uint16(),
     faceX: t.int8(),

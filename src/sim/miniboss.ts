@@ -1,6 +1,7 @@
 import type { MiniBossDef } from '../data/monsters';
 import { DT } from './constants';
 import type { BossBrain } from './boss';
+import { laneLength } from './bossKit';
 import type { SlimeTint } from './types';
 import type { World } from './world';
 
@@ -199,17 +200,6 @@ function startAttack(world: World, brain: BossBrain, s: MiniState): void {
       warn(spot.x, spot.y, def.rain.radius);
     }
   }
-}
-
-/** How far a charge can run from x,y along dx,dy before the map's edge stops it. */
-function laneLength(world: World, x: number, y: number, dx: number, dy: number, want: number, radius: number): number {
-  const w = world.map.walk - radius;
-  let length = want;
-  if (dx > 0) length = Math.min(length, (w - x) / dx);
-  if (dx < 0) length = Math.min(length, (-w - x) / dx);
-  if (dy > 0) length = Math.min(length, (w - y) / dy);
-  if (dy < 0) length = Math.min(length, (-w - y) / dy);
-  return Math.max(0, length);
 }
 
 /** One tick of a charge: the boss runs down the lane and hurts the hero once if it catches them. */

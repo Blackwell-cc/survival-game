@@ -79,6 +79,8 @@ export interface RunSummary {
   mapId: string;
   /** The drop table this run pays from: a zone stage's own table, else the map's. */
   dropId: string;
+  /** The zone stage played (src/data/zones.ts), or null for the old single maps and test runs. */
+  zoneStage: string | null;
   killsBy: Record<string, number>;
   elites: number;
   chests: number;
@@ -248,7 +250,7 @@ export class World {
       failedBy: this.failedByObjective ? 'objective' : null,
       hpRatio: p.maxHp > 0 ? Math.max(0, Math.min(1, p.hp / p.maxHp)) : 0,
       objectiveRatio: this.objective ? this.objective.ratio() : null,
-      mapId: this.stage.id, dropId: this.stage.drops ?? this.stage.id, killsBy: { ...this.killsBy }, elites: this.elitesKilled, chests: this.chestsOpened, potions: p.potions,
+      mapId: this.stage.id, dropId: this.stage.drops ?? this.stage.id, zoneStage: this.stage.zoneStage ?? null, killsBy: { ...this.killsBy }, elites: this.elitesKilled, chests: this.chestsOpened, potions: p.potions,
     };
   }
 
@@ -650,10 +652,11 @@ export class World {
 
   private spawnMonsters(): void {
     const stage = this.stage;
+    // Nothing new arrives once the stage is won (the short victory pause before the results).
+    if (this.winTimer >= 0) return;
     while (this.nextStageEvent < stage.events.length && stage.events[this.nextStageEvent].at <= this.time) {
       this.runStageEvent(stage.events[this.nextStageEvent++]);
     }
-    if (this.winTimer >= 0) return;
     while (this.nextWarn < stage.swarms.length && stage.swarms[this.nextWarn].from - RED_WARN_SECONDS <= this.time) {
       const warned = stage.swarms[this.nextWarn++];
       if (warned.red && warned.from > this.time) this.emit({ type: 'redZone', phase: 'warn', secs: Math.max(1, Math.ceil(warned.from - this.time)) });
@@ -961,9 +964,9 @@ export class World {
     skill.timer = Math.max(0.05, skill.timer + cooldown);
   }
 
-  /** Manual mode: asks for the skill in slot 0–3 to fire on the next tick, if it is ready. */
+  /** Manual mode: asks for the skill in slot 0–4 (keys 1–5) to fire on the next tick, if it is ready. */
   requestCast(slot: number): void {
-    if (slot < 0 || slot >= 4) return;
+    if (slot < 0 || slot >= SLOT_LEVELS.length) return;
     const waiting = this.castQueue.find((press) => press.slot === slot);
     if (waiting) waiting.wait = CAST_BUFFER;
     else this.castQueue.push({ slot, wait: CAST_BUFFER });

@@ -1,6 +1,6 @@
 import { Callbacks, Client, type Room } from '@colyseus/sdk';
 import { cleanAppearance } from '../data/appearance';
-import { HUB_PORT, HUB_ROOM, HUB_SEND_RATE, type HubJoin, type HubPlayerView } from './hubProtocol';
+import { HUB_OUTDATED, HUB_PORT, HUB_PROTOCOL, HUB_ROOM, HUB_SEND_RATE, type HubJoin, type HubPlayerView } from './hubProtocol';
 import type { HubState, PlayerState } from './hubState';
 
 /**
@@ -9,8 +9,11 @@ import type { HubState, PlayerState } from './hubState';
  * other players. With no server the game simply stays solo: no popups, one line in the console.
  */
 
-/** off = no server set up for this page · connecting · online · offline = the server can't be reached. */
-export type HubNetStatus = 'off' | 'connecting' | 'online' | 'offline';
+/**
+ * off = no server set up for this page · connecting · online · offline = the server can't be reached ·
+ * outdated = the server runs another version of the game (the page needs a reload).
+ */
+export type HubNetStatus = 'off' | 'connecting' | 'online' | 'offline' | 'outdated';
 
 export interface HubNetHooks {
   status(status: HubNetStatus, count: number): void;
@@ -20,7 +23,8 @@ export interface HubNetHooks {
 }
 
 const FIRST_RETRY = 4000;
-const MAX_RETRY = 60000;
+/** A friend waiting for a restarted server shouldn't wait more than this. */
+const MAX_RETRY = 15000;
 /** One console line per page load, not one per retry. */
 let toldOffline = false;
 
@@ -40,9 +44,16 @@ export function hubServerUrl(): string | null {
   const value = param?.trim() ?? '';
   if (value) {
     if (/^(off|no|false|0)$/i.test(value)) return null;
-    if (/^wss?:\/\//i.test(value)) return value;
-    if (/^https?:\/\//i.test(value)) return value.replace(/^http/i, 'ws');
-    return `${secure ? 'wss' : 'ws'}://${/:\d+$/.test(value) ? value : `${value}:${HUB_PORT}`}`;
+    let url: string;
+    if (/^wss?:\/\//i.test(value)) url = value;
+    else if (/^https?:\/\//i.test(value)) url = value.replace(/^http/i, 'ws');
+    else if (/:\d+$/.test(value)) url = `${secure ? 'wss' : 'ws'}://${value}`;
+    // A computer on the same network (an IP address, localhost or a one-word name) runs "npm run server" on port
+    // 2567; a domain name (a tunnel or a host) answers on the normal secure port.
+    else if (/^(\d{1,3}(\.\d{1,3}){3}|localhost|[^.]+)$/i.test(value)) url = `${secure ? 'wss' : 'ws'}://${value}:${HUB_PORT}`;
+    else url = `wss://${value}`;
+    if (secure && /^ws:\/\//i.test(url)) console.warn(`[online] This page is https, so the browser blocks the plain server address ${url}. Use a wss:// address.`);
+    return url;
   }
   const built: unknown = import.meta.env.VITE_HUB_SERVER;
   if (typeof built === 'string' && built) return built;
@@ -73,19 +84,30 @@ export class HubNet {
   private retryTimer = 0;
   private retryDelay = FIRST_RETRY;
   private nextSend = 0;
+  private readonly me: HubJoin;
+  /** Try again straight away when the computer comes back online or the player returns to the tab. */
+  private readonly wake = (): void => {
+    if (this.destroyed || this.room || this.retryTimer === 0) return;
+    window.clearTimeout(this.retryTimer);
+    this.retryTimer = 0;
+    void this.connect();
+  };
   private sent = { x: Number.NaN, y: Number.NaN, faceX: 0, moving: false };
 
   /** `me` is who joins; its position follows send() so a late join starts where the hero stands. */
   constructor(
-    private readonly me: HubJoin,
+    me: Omit<HubJoin, 'v'>,
     private readonly hooks: HubNetHooks,
   ) {
+    this.me = { ...me, v: HUB_PROTOCOL };
     this.url = hubServerUrl();
     if (!this.url) {
       this.hooks.status('off', 0);
       return;
     }
     this.client = new Client(this.url);
+    window.addEventListener('online', this.wake);
+    window.addEventListener('focus', this.wake);
     void this.connect();
   }
 
@@ -115,6 +137,8 @@ export class HubNet {
   destroy(): void {
     this.destroyed = true;
     window.clearTimeout(this.retryTimer);
+    window.removeEventListener('online', this.wake);
+    window.removeEventListener('focus', this.wake);
     const room = this.room;
     this.room = null;
     if (room) {
@@ -132,6 +156,11 @@ export class HubNet {
       room = await client.joinOrCreate<HubState>(HUB_ROOM, { ...this.me });
     } catch (error) {
       if (this.destroyed) return;
+      if ((error as { code?: unknown } | null)?.code === HUB_OUTDATED) {
+        console.warn(`[online] The hub server at ${this.url} runs another version of the game. Reload the page to play online.`);
+        this.hooks.status('outdated', 0);
+        return;
+      }
       if (!toldOffline) {
         toldOffline = true;
         console.info(`[online] No hub server at ${this.url} — playing solo. Start one with "npm run server". (${error instanceof Error ? error.message : String(error)})`);
@@ -191,7 +220,10 @@ export class HubNet {
 
   private retryLater(): void {
     window.clearTimeout(this.retryTimer);
-    this.retryTimer = window.setTimeout(() => void this.connect(), this.retryDelay);
+    this.retryTimer = window.setTimeout(() => {
+      this.retryTimer = 0;
+      void this.connect();
+    }, this.retryDelay);
     this.retryDelay = Math.min(MAX_RETRY, this.retryDelay * 2);
   }
 }

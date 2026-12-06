@@ -1,7 +1,7 @@
 import { Client, type Room } from '@colyseus/sdk';
 import { DEFAULT_APPEARANCE, type Appearance } from '../src/data/appearance';
 import { TOWN_SCALE, TOWN_SPAWN } from '../src/data/town';
-import { HUB_PORT, HUB_ROOM, HUB_SEND_RATE, type HubJoin } from '../src/net/hubProtocol';
+import { HUB_PORT, HUB_PROTOCOL, HUB_ROOM, HUB_SEND_RATE, type HubJoin } from '../src/net/hubProtocol';
 
 /**
  * Test players for the online village, so one person can check it alone: `npm run bot` (1 bot) or
@@ -26,6 +26,7 @@ function startBot(index: number): void {
   const centre = { x: cx * TOWN_SCALE, y: (cy + (index % 2) * 30) * TOWN_SCALE };
   const radius = 70 + index * 25;
   const join: HubJoin = {
+    v: HUB_PROTOCOL,
     name: `Bot${index + 1}`,
     classId: index % 2 === 0 ? 'mage' : 'warrior',
     look: { ...DEFAULT_APPEARANCE, ...LOOKS[index % LOOKS.length] },

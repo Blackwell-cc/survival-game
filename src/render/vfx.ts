@@ -32,6 +32,8 @@ export const VFX_QUALITY: Record<Quality, { particles: number; glows: number; gh
 };
 /** Hit sparks and kill bursts per frame; criticals always get theirs. */
 const MAX_HITS_PER_FRAME = 10;
+/** Critical hit bursts are bigger; they get their own allowance so a crit storm on a big horde stays cheap. */
+const MAX_CRIT_HITS_PER_FRAME = 8;
 const MAX_KILLS_PER_FRAME = 12;
 const GOLD = 0xffd34d;
 const WHITE = 0xffffff;
@@ -182,6 +184,7 @@ export class Vfx {
   private shieldGlow: Phaser.GameObjects.Image;
   private seen = new WeakSet<Effect>();
   private hitsThisFrame = 0;
+  private critHitsThisFrame = 0;
   private killsThisFrame = 0;
   private ghostTimer = 0;
   private readonly budget = VFX_QUALITY[loadSettings().quality];
@@ -220,6 +223,7 @@ export class Vfx {
 
   update(frame: VfxFrame): void {
     this.hitsThisFrame = 0;
+    this.critHitsThisFrame = 0;
     this.killsThisFrame = 0;
     this.groundG.clear();
     this.fxG.clear();
@@ -245,7 +249,7 @@ export class Vfx {
 
   /** Sparks where a monster was hit; a critical also leaves a red-orange splat. */
   hit(x: number, y: number, crit: boolean): void {
-    if (!crit && this.hitsThisFrame++ >= MAX_HITS_PER_FRAME) return;
+    if (crit ? this.critHitsThisFrame++ >= MAX_CRIT_HITS_PER_FRAME : this.hitsThisFrame++ >= MAX_HITS_PER_FRAME) return;
     const cy = y + 10;
     this.burst({
       count: crit ? 7 : 3, x, y: cy, jitter: 4, speed: crit ? [120, 220] : [80, 170], life: [0.12, 0.24], size: [2, 3],

@@ -68,7 +68,11 @@ export class TitleScene extends Phaser.Scene {
     }
   }
 
+  /** Play was pressed: the next scene is starting. */
+  private starting = false;
+
   create(): void {
+    this.starting = false;
     makeRunTextures(this);
     useSceneSheets(this);
     this.drawField();
@@ -98,6 +102,9 @@ export class TitleScene extends Phaser.Scene {
    * straight into the first stage instead, and reaches the village after it (C18: a new player should be fighting within seconds).
    */
   private play(account: string, character: Character): void {
+    // Once: a double click must not start the next scene twice.
+    if (this.starting) return;
+    this.starting = true;
     sfx.unlock();
     sfx.play('select');
     setActiveCharacter(account, character.id);

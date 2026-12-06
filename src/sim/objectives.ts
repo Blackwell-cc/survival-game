@@ -67,6 +67,8 @@ export function roleRoll(id: number, salt = 0): number {
 const GRAB_RANGE = 26;
 /** Bandits appear this far from the camp. */
 const RAID_SPAWN_DISTANCE = 660;
+/** Raid waves may go this far over the stage's monster cap. */
+const RAID_HEADROOM = 30;
 const WAGON_RADIUS = 46;
 const FARM_RADIUS = 40;
 
@@ -431,7 +433,9 @@ export class Objective {
     }
     // Raid waves: more bandits, a little faster, as the clock runs.
     if (world.time >= this.nextRaid) {
-      const count = def.groupMin + world.rng.int(def.groupMax - def.groupMin + 1) + Math.floor(this.raids / TUNE.raidGrowth);
+      // The waves grow, but never past the stage's monster cap (with the same headroom as boss minions).
+      const want = def.groupMin + world.rng.int(def.groupMax - def.groupMin + 1) + Math.floor(this.raids / TUNE.raidGrowth);
+      const count = Math.min(want, world.roomForMonsters(RAID_HEADROOM));
       for (let k = 0; k < count; k++) {
         const angle = world.rng.range(0, Math.PI * 2);
         const at = world.clearSpot(def.camp[0] + Math.cos(angle) * RAID_SPAWN_DISTANCE, def.camp[1] + Math.sin(angle) * RAID_SPAWN_DISTANCE);

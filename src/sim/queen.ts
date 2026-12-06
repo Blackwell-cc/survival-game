@@ -1,5 +1,6 @@
 import { DT } from './constants';
 import type { BossBrain } from './boss';
+import { bossHit } from './bossKit';
 import type { Effect, Enemy } from './types';
 import type { World } from './world';
 
@@ -55,6 +56,8 @@ const CHAIN = 0.35;
 
 const ORB = { count: [14, 16], speed: [150, 180], radius: 10, damage: 18, life: 4.4, gap: 0.85 } as const;
 const SUMMON = { count: [4, 6], minionHp: 0.45, near: 110, far: 230, warn: 30 } as const;
+/** Sprouts may go this far over the monster cap. */
+const SUMMON_HEADROOM = 30;
 const PATCH = { count: [4, 6], radius: 56, damage: 28, dps: 9, life: 4.5, spread: [70, 240] } as const;
 
 const ORDER: readonly QueenAttack[] = ['spores', 'patches', 'summon'];
@@ -73,7 +76,7 @@ export function queenChaseTime(q: QueenState): number {
 export function updateQueen(world: World, brain: BossBrain, q: QueenState): void {
   const boss = brain.enemy;
   if (!q.angry && boss.hp < boss.maxHp / 2) enrage(world, brain, q);
-  moveOrbs(world, q);
+  moveOrbs(world, q, boss);
 
   if (brain.state === 'chase') {
     brain.timer -= DT;
@@ -178,7 +181,8 @@ function release(world: World, boss: Enemy, q: QueenState, attack: QueenAttack):
     }
     world.emit({ type: 'impact', big: false });
   } else if (attack === 'summon') {
-    for (const m of q.marks) {
+    // Like every other boss, her sprouts respect the stage's monster cap (with a little headroom).
+    for (const m of q.marks.slice(0, world.roomForMonsters(SUMMON_HEADROOM))) {
       const minion = world.spawnEnemy('mushroom', m.x, m.y);
       minion.hp = minion.maxHp = Math.max(1, Math.round(minion.maxHp * SUMMON.minionHp));
       world.addEffect({ kind: 'blast', x: m.x, y: m.y, radius: 36, color: 'slime', life: 0.25, maxLife: 0.25 });
@@ -188,8 +192,8 @@ function release(world: World, boss: Enemy, q: QueenState, attack: QueenAttack):
     const p = world.player;
     for (const m of q.marks) {
       world.addEffect({ kind: 'blast', x: m.x, y: m.y, radius: PATCH.radius, color: 'slime', life: 0.3, maxLife: 0.3 });
-      world.hazards.push({ alive: true, x: m.x, y: m.y, radius: PATCH.radius, dps: PATCH.dps, life: PATCH.life, maxLife: PATCH.life, kind: 'poison' });
-      if (Math.hypot(p.x - m.x, p.y - m.y) < PATCH.radius + p.radius) world.hurtPlayer(PATCH.damage);
+      world.hazards.push({ alive: true, x: m.x, y: m.y, radius: PATCH.radius, dps: bossHit(boss, PATCH.dps), life: PATCH.life, maxLife: PATCH.life, kind: 'poison' });
+      if (Math.hypot(p.x - m.x, p.y - m.y) < PATCH.radius + p.radius) world.hurtPlayer(bossHit(boss, PATCH.damage));
     }
     world.emit({ type: 'shake', strength: 0.008, duration: 220 });
     world.emit({ type: 'impact', big: false });
@@ -197,7 +201,7 @@ function release(world: World, boss: Enemy, q: QueenState, attack: QueenAttack):
   q.follow = null;
 }
 
-function moveOrbs(world: World, q: QueenState): void {
+function moveOrbs(world: World, q: QueenState, boss: Enemy): void {
   const p = world.player;
   let write = 0;
   for (const orb of q.orbs) {
@@ -207,7 +211,7 @@ function moveOrbs(world: World, q: QueenState): void {
     if (orb.age > ORB.life) continue;
     // An orb bursts on the hero; while the hero is safe (just hit, or dashing) it flies on through.
     if (Math.hypot(p.x - orb.x, p.y - orb.y) < ORB.radius + p.radius && p.invulnerable <= 0 && !p.dash) {
-      world.hurtPlayer(ORB.damage);
+      world.hurtPlayer(bossHit(boss, ORB.damage));
       continue;
     }
     q.orbs[write++] = orb;

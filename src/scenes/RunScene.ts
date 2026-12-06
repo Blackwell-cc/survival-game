@@ -55,6 +55,8 @@ const SEE_THROUGH = 0.5;
 const GHOST_ALPHA = 0.75;
 /** Damage numbers are capped per frame so big fights stay readable (and cheap). */
 const MAX_NUMBERS_PER_FRAME = 8;
+/** Criticals have their own, larger allowance: a lucky big hit is rarely hidden, but a crit storm can't flood the screen. */
+const MAX_CRIT_NUMBERS_PER_FRAME = 8;
 const NUMBER_POOL = 48;
 const CRIT_COLOR = '#ffd84a';
 /** Hits worth at least this many times the hero's ATK show in orange. */
@@ -216,6 +218,8 @@ export class RunScene extends Phaser.Scene {
   private joy = { id: -1, ox: 0, oy: 0, x: 0, y: 0, radius: 56 };
   private accumulator = 0;
   private paused = false;
+  /** The run was already saved as a loss on the way out (quit). */
+  private quitSaved = false;
   /** Admin panel (testing only); null when not allowed. The run pauses while it is open. */
   private admin: AdminPanel | null = null;
   /** Game speed from the admin panel (1 = normal). */
@@ -257,6 +261,8 @@ export class RunScene extends Phaser.Scene {
     this.ambience = null;
     this.redZoneFx?.destroy();
     this.redZoneFx = null;
+    this.redWarnings = 0;
+    this.quitSaved = false;
     this.objectiveFx = null;
     this.zoneStage = null;
     this.labelStack = 0;
@@ -355,7 +361,7 @@ export class RunScene extends Phaser.Scene {
       next: () => this.nextStage(),
       // Back to the hub village, just inside the north gate (the Hub scene falls back to the menus if no character is set).
       // A zone stage goes back to its zone map, with the stage to try next glowing.
-      home: () => this.leave(),
+      home: () => this.quit(),
       toggleSound: () => sfx.setMuted(!sfx.isMuted()),
       soundOn: () => !sfx.isMuted(),
     }, this.world.stage);
@@ -604,6 +610,19 @@ export class RunScene extends Phaser.Scene {
   }
 
   /**
+   * The pause menu's "Main menu" (and the result screen's way out). Leaving mid-run counts as a loss: the EXP, coins
+   * and drops so far are kept like any defeat (docs/02 "แพ้ก็ได้ EXP ครบ"), and potions drunk stay drunk.
+   */
+  private quit(): void {
+    const phase = this.world.phase;
+    if ((phase === 'playing' || phase === 'choosing') && !this.quitSaved) {
+      this.quitSaved = true;
+      recordRun({ ...this.world.summary(), won: false });
+    }
+    this.leave();
+  }
+
+  /**
    * Leaves the run: a zone stage goes back to its zone map (the stage to try next glows: the one after a win, else
    * the same one); anything else back to the village gate.
    */
@@ -808,6 +827,7 @@ export class RunScene extends Phaser.Scene {
 
   private handleEvents(events: SimEvent[]): void {
     let numbers = 0;
+    let critNumbers = 0;
     for (const event of events) {
       this.slimeFx.onEvent(event, this.world.player.x);
       switch (event.type) {
@@ -816,8 +836,8 @@ export class RunScene extends Phaser.Scene {
             this.spawnNumber(event.x, event.y, event.amount, true);
             sfx.play('hurt');
           } else {
-            // Criticals always show, so a lucky big hit is never hidden by the per-frame cap.
-            if (event.crit || numbers++ < MAX_NUMBERS_PER_FRAME) this.spawnNumber(event.x, event.y, event.amount, false, event.crit);
+            // Criticals have their own allowance, so a lucky big hit is not hidden behind ordinary numbers.
+            if (event.crit ? critNumbers++ < MAX_CRIT_NUMBERS_PER_FRAME : numbers++ < MAX_NUMBERS_PER_FRAME) this.spawnNumber(event.x, event.y, event.amount, false, event.crit);
             this.vfx.hit(event.x, event.y, event.crit ?? false);
             sfx.play(event.crit ? 'crit' : 'hit');
           }

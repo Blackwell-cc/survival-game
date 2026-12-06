@@ -1,5 +1,6 @@
 import { DT } from './constants';
 import type { BossBrain } from './boss';
+import { bossHit, laneLength } from './bossKit';
 import type { World } from './world';
 
 /**
@@ -114,7 +115,8 @@ function startAttack(world: World, brain: BossBrain, a: AlphaState): void {
     const d = Math.hypot(dx, dy) || 1;
     a.dx = dx / d;
     a.dy = dy / d;
-    a.length = Math.min(CHARGE.max, d + CHARGE.over);
+    // Stopped by the map's edge, so he never runs out of the field (where the hero can't reach him).
+    a.length = laneLength(world, boss.x, boss.y, a.dx, a.dy, Math.min(CHARGE.max, d + CHARGE.over), boss.radius);
     for (let k = 1; k <= CHARGE.lane; k++) {
       const along = (a.length * k) / CHARGE.lane;
       const mark = { x: boss.x + a.dx * along, y: boss.y + a.dy * along };
@@ -144,7 +146,7 @@ function dash(world: World, brain: BossBrain, a: AlphaState): void {
   const p = world.player;
   if (!a.hit && Math.hypot(p.x - boss.x, p.y - boss.y) < CHARGE.hitRadius + p.radius) {
     a.hit = true;
-    world.hurtPlayer(CHARGE.damage);
+    world.hurtPlayer(bossHit(boss, CHARGE.damage));
     world.emit({ type: 'impact', big: true });
   }
   if (a.travelled < a.length - 0.01) return;

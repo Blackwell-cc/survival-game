@@ -44,6 +44,11 @@ const TAB_ICON: Record<SettingsTab, { file: string; svg: string }> = {
 export function settingsDialog(ctx: SettingsCtx): HTMLElement {
   let tab: SettingsTab = ctx.tab ?? 'sound';
   const onKey = (e: KeyboardEvent) => {
+    // Another window replaced this one without closing it: stop listening, leave the key alone.
+    if (!body.isConnected) {
+      document.removeEventListener('keydown', onKey, true);
+      return;
+    }
     if (e.key === 'Escape') {
       e.stopPropagation();
       done();
@@ -118,17 +123,21 @@ export function settingsDialog(ctx: SettingsCtx): HTMLElement {
   /** On/off switch (N37 ui_toggle_on/off when delivered, else drawn in CSS). */
   const toggle = (label: string, current: () => boolean, set: (on: boolean) => void) => {
     const button = h('button', { class: 'set-toggle', role: 'switch', 'aria-label': label });
-    const draw = () => {
-      const on = current();
+    const draw = (on = current()) => {
       button.classList.toggle('on', on);
       button.setAttribute('aria-checked', String(on));
       button.replaceChildren(h('i', {}), h('b', {}, on ? t('menu.on') : t('menu.off')));
     };
     button.addEventListener('click', () => {
-      set(!current());
+      // Draw what was asked for: some changes (full screen) only happen a moment later.
+      const want = !current();
+      set(want);
       ctx.click();
-      draw();
+      draw(want);
     });
+    // Full screen can also change from outside (the Esc key, the browser): follow it while the switch is on screen.
+    const follow = () => (button.isConnected ? draw() : document.removeEventListener('fullscreenchange', follow));
+    document.addEventListener('fullscreenchange', follow);
     draw();
     return button;
   };
@@ -279,7 +288,7 @@ export function settingsDialog(ctx: SettingsCtx): HTMLElement {
         t('set.signOutNote'),
         h('button', { class: 'k-btn set-btn danger', onclick: () => (ctx.click(), done(), ctx.signOut()) }, t('menu.signOut')),
       ),
-      h('p', { class: 'set-version' }, `UP Class Online ${VERSION}`),
+      h('p', { class: 'set-version' }, `${t('title.name')} ${VERSION}`),
     ]).filter((el): el is HTMLElement => el !== null),
   };
 

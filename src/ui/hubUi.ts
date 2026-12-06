@@ -161,6 +161,8 @@ function fitText(el: HTMLElement): void {
 export class HubUi {
   private readonly root: HTMLDivElement;
   private readonly hud: HTMLDivElement;
+  /** Runs once when the open window closes (the zone map after the loot window). */
+  private afterClose: (() => void) | null = null;
   private readonly prompt: HTMLButtonElement;
   private readonly bannerEl: HTMLDivElement;
   private readonly toastEl: HTMLDivElement;
@@ -233,7 +235,7 @@ export class HubUi {
     this.setMinimapHero(...this.heroAt);
     this.setChannel(this.channel.status, this.channel.count);
     for (const el of this.hud.querySelectorAll<HTMLElement>(FIT_LABELS)) fitText(el);
-    // Kanit may arrive after the first draw and is wider than the fallback: fit again once it has.
+    // The game font (Prompt) may arrive after the first draw, at another width: fit again once it has.
     document.fonts?.ready.then(() => this.hud.querySelectorAll<HTMLElement>(FIT_LABELS).forEach(fitText));
   }
 
@@ -249,14 +251,15 @@ export class HubUi {
   layout(): void {
     const w = window.innerWidth;
     const hgt = window.innerHeight;
-    const narrow = w < NARROW_AT;
+    // The stacked layout is for phones held upright; a phone on its side keeps the wide layout, scaled down to fit.
+    const narrow = w < NARROW_AT && hgt > w;
     if (narrow !== this.narrow) {
       this.narrow = narrow;
       this.chatOpen = !narrow;
       this.render();
       return;
     }
-    const s = narrow ? clamp(w / NARROW_W, 0.5, 1.2) : clamp(Math.min(w / TOWN_REF_W, hgt / TOWN_REF_H), 0.5, 1.6);
+    const s = narrow ? clamp(w / NARROW_W, 0.5, 1.2) : clamp(Math.min(w / TOWN_REF_W, hgt / TOWN_REF_H), 0.4, 1.6);
     const frameW = narrow ? NARROW_W : TOWN_REF_W;
     const places = narrow ? NARROW : WIDE;
     this.hud.classList.toggle('narrow', narrow);
@@ -380,6 +383,7 @@ export class HubUi {
     const { status, count } = this.channel;
     if (status === 'online') return `${t('hub.online.count', { n: count })} · ${t('hub.online.tip')}`;
     if (status === 'connecting') return t('hub.online.connecting');
+    if (status === 'outdated') return t('hub.online.outdated');
     return t('hud.channel.soloTip');
   }
 
@@ -587,12 +591,12 @@ export class HubUi {
     const bust = heroBust(c.classId, c.look, wornGearLook(c.bag));
     const pct = (v: number) => `${Math.round(v * 100)}%`;
     const rows: [string, string, number][] = [
-      ['HP', fmtCount(stats.hp), gear.hp],
-      ['ATK', String(stats.atk), gear.atk],
-      ['DEF', String(stats.def), gear.def],
-      ['SPD', String(stats.speed), gear.speed],
-      ['CRIT', pct(stats.crit), gear.crit],
-      ['CDR', pct(stats.cdr), gear.cdr],
+      [t('stat.short.hp'), fmtCount(stats.hp), gear.hp],
+      [t('stat.short.atk'), String(stats.atk), gear.atk],
+      [t('stat.short.def'), String(stats.def), gear.def],
+      [t('stat.short.speed'), String(stats.speed), gear.speed],
+      [t('stat.short.crit'), pct(stats.crit), gear.crit],
+      [t('stat.short.cdr'), pct(stats.cdr), gear.cdr],
     ];
     return h(
       'div',
@@ -825,10 +829,12 @@ export class HubUi {
   }
 
   /** What the last run paid out; also noted in the message box. */
-  openLoot(loot: LootReport): void {
+  openLoot(loot: LootReport, then: (() => void) | null = null): void {
     const mats = Object.values(loot.mats).reduce((sum, n) => sum + (n ?? 0), 0);
     this.addLog(t('hud.log.lootLine', { coins: fmtCount(loot.coins + loot.soldCoins), items: loot.items.length, mats }), 'loot');
     this.show(lootPanel(this.gearCtx(), loot, { openBag: () => this.openBag() }), 'loot');
+    // Kept until a window closes (also when the player looks in the bag first).
+    this.afterClose = then;
   }
 
   close(): void {
@@ -837,7 +843,11 @@ export class HubUi {
     this.panel = null;
     this.panelKind = '';
     this.root.classList.remove('has-window');
+    this.hud.inert = false;
     this.hooks.closed();
+    const after = this.afterClose;
+    this.afterClose = null;
+    after?.();
   }
 
   private gearCtx(): GearCtx {
@@ -863,6 +873,12 @@ export class HubUi {
     this.root.append(panel);
     // Floating tools (the testing-only admin button) step aside while a window is up.
     this.root.classList.add('has-window');
+    // Keys belong to the window now: a HUD button that kept focus after a click must not be "pressed" again by
+    // Space or Enter, and the HUD can't be tabbed into behind the window.
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    this.hud.inert = true;
+    panel.tabIndex = -1;
+    panel.focus({ preventScroll: true });
   }
 }
 

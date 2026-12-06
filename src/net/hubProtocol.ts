@@ -10,6 +10,13 @@ import { TOWN_H, TOWN_W } from '../data/town';
 
 export const HUB_ROOM = 'hub';
 export const HUB_PORT = 2567;
+/**
+ * Bump when the join or move rules change (a new class, new look options, new fields). The server turns away a
+ * client with another number, and that client asks the player to reload instead of retrying forever.
+ */
+export const HUB_PROTOCOL = 1;
+/** The close code the server uses for "your game is a different version". */
+export const HUB_OUTDATED = 4426;
 /** One village holds this many; the server opens another copy of the village when it is full. */
 export const HUB_MAX_PLAYERS = 30;
 /** How often a client sends its own position while it moves (per second). */
@@ -22,6 +29,8 @@ const NAME_MAX_CODE_POINTS = NAME_MAX * 3;
 
 /** What a player sends when joining the village. */
 export interface HubJoin {
+  /** HUB_PROTOCOL of the sender's game. */
+  v: number;
   name: string;
   classId: ClassId;
   look: Appearance;
@@ -82,6 +91,7 @@ export function cleanJoin(value: unknown): HubJoin | null {
   const name = cleanName(source.name);
   if (!name || !isClassId(source.classId) || !finite(source.x) || !finite(source.y)) return null;
   return {
+    v: finite(source.v) ? source.v : 0,
     name,
     classId: source.classId,
     look: cleanAppearance(source.look),

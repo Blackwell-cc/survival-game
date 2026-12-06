@@ -1,5 +1,6 @@
 import { DT } from './constants';
 import type { BossBrain } from './boss';
+import { bossHit } from './bossKit';
 import type { World } from './world';
 
 /**
@@ -59,7 +60,7 @@ export function updateChief(world: World, brain: BossBrain, c: ChiefState): void
   if (!attack) return;
   if (!c.fired) {
     if (c.cast < c.windup) return;
-    release(world, c, attack);
+    release(world, brain, c, attack);
     c.fired = true;
     c.cast = 0;
     return;
@@ -110,14 +111,14 @@ function startAttack(world: World, brain: BossBrain, c: ChiefState): void {
   }
 }
 
-function release(world: World, c: ChiefState, attack: ChiefAttack): void {
+function release(world: World, brain: BossBrain, c: ChiefState, attack: ChiefAttack): void {
   if (attack === 'slam') {
     const mark = c.marks[0];
     world.addEffect({ kind: 'blast', x: mark.x, y: mark.y, radius: SLAM.radius, color: 'steel', life: 0.35, maxLife: 0.35 });
     world.emit({ type: 'shake', strength: 0.012, duration: 300 });
     world.emit({ type: 'impact', big: true });
     const p = world.player;
-    if (Math.hypot(p.x - mark.x, p.y - mark.y) < SLAM.radius + p.radius) world.hurtPlayer(SLAM.damage);
+    if (Math.hypot(p.x - mark.x, p.y - mark.y) < SLAM.radius + p.radius) world.hurtPlayer(bossHit(brain.enemy, SLAM.damage));
     return;
   }
   const room = world.roomForMonsters(HEADROOM);

@@ -78,7 +78,7 @@ export function buildStageInfo(opts: StageInfoOptions): HTMLElement {
       h(
         'div',
         { class: 'si-facts' },
-        h('div', { class: `si-fact${underLevel ? ' warn' : ''}` }, h('small', {}, t('si.recommended')), h('b', {}, `Lv ${stage.recommendedLevel}`)),
+        h('div', { class: `si-fact${underLevel ? ' warn' : ''}` }, h('small', {}, t('si.recommended')), h('b', {}, t('menu.lv', { n: stage.recommendedLevel }))),
         h('div', { class: 'si-fact' }, h('small', {}, t('si.time')), h('b', {}, t('si.timeBoss', { n: Math.max(1, Math.round(stage.durationSec / 60)) }))),
         h('div', { class: 'si-fact boss' }, h('small', {}, t('si.boss')), h('b', {}, t(monsterNameKey(stage.stageBoss)))),
       ),

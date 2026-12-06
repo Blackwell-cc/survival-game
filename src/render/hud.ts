@@ -154,6 +154,9 @@ export class RunHud {
   /** When the current cards were revealed (spin finished or skipped), for PICK_GUARD_MS. */
   private revealedAt = 0;
 
+  /** The pause screen's "Main menu" was pressed once: the next press leaves the run. */
+  private leaveArmed = false;
+
   constructor(
     private readonly scene: Phaser.Scene,
     private readonly hideFromWorld: (object: Phaser.GameObjects.GameObject) => void,
@@ -480,7 +483,9 @@ export class RunHud {
     this.finishSpin();
   }
 
-  showPause(world: World): void {
+  /** The pause screen. Leaving the run asks once more first (a second press on the same button). */
+  showPause(world: World, leaveArmed = false): void {
+    this.leaveArmed = leaveArmed;
     this.setOverlay(() => this.buildPause(world));
   }
 
@@ -915,7 +920,7 @@ export class RunHud {
     const columns = innerW >= 380 && passives.length > 0 ? [skills, passives] : [[...skills, ...passives]];
     const rows = Math.max(1, ...columns.map((c) => c.length));
 
-    const labels = [t('hud.resume'), t(this.actions.soundOn() ? 'hud.soundOn' : 'hud.soundOff'), t('hud.home')];
+    const labels = [t('hud.resume'), t(this.actions.soundOn() ? 'hud.soundOn' : 'hud.soundOff'), t(this.leaveArmed ? 'hud.homeSure' : 'hud.home')];
     const btn = this.buttonSize(labels);
     const gap = 10;
     // Buttons go in one row when they fit, so they never drop off a short landscape screen.
@@ -956,10 +961,10 @@ export class RunHud {
         primary: false,
         run: () => {
           this.actions.toggleSound();
-          this.showPause(world);
+          this.showPause(world, this.leaveArmed);
         },
       },
-      { label: labels[2], primary: false, run: () => this.actions.home() },
+      { label: labels[2], primary: false, run: () => (this.leaveArmed ? this.actions.home() : this.showPause(world, true)) },
     ];
     actions.forEach((a, i) => {
       const bx = inRow ? cx + (i - 1) * (btn.w + gap) : cx;
@@ -973,7 +978,7 @@ export class RunHud {
     const icon = rowH - 6;
     const cy = top + rowH / 2;
     this.track(this.scene.add.image(left + icon / 2, cy, entry.icon)).setDisplaySize(icon, icon).setDepth(DEPTH.overlay + 2);
-    const level = this.overlayText(left + width, cy, entry.max ? 'MAX' : `Lv ${entry.level}`, size, entry.max ? COLOR.accent : COLOR.muted, '600').setOrigin(1, 0.5);
+    const level = this.overlayText(left + width, cy, entry.max ? t('hud.max') : t('menu.lv', { n: entry.level }), size, entry.max ? COLOR.accent : COLOR.muted, '600').setOrigin(1, 0.5);
     const nameLeft = left + icon + 8;
     const name = this.overlayText(nameLeft, cy, entry.name, size, COLOR.text, 'normal', 'left').setOrigin(0, 0.5);
     const room = level.x - level.width - 6 - nameLeft;

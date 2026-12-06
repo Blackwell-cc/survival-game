@@ -212,7 +212,9 @@ export function applyRewards(bag: Bag, rewards: RunRewards): AppliedRewards {
       applied.mats[id] = n;
     }
   }
-  for (const item of rewards.items) {
+  // Best pieces first, so when the bag fills up it is a common piece that gets sold, never the boss's legendary.
+  const best = [...rewards.items].sort((a, b) => RARITY_IDS.indexOf(b.rarity) - RARITY_IDS.indexOf(a.rarity));
+  for (const item of best) {
     if (bagUsed(bag) >= BAG_LIMIT) {
       const coins = sellValue(item);
       addCoins(bag, coins);

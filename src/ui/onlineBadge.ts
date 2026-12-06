@@ -19,6 +19,7 @@ export class OnlineBadge {
     this.root.className = status;
     if (status === 'online') this.text.textContent = t('hub.online.count', { n: count });
     else if (status === 'connecting') this.text.textContent = t('hub.online.connecting');
+    else if (status === 'outdated') this.text.textContent = t('hub.online.outdated');
     else this.text.textContent = t('hub.online.offline');
     this.root.title = status === 'online' ? t('hub.online.tip') : '';
   }

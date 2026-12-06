@@ -108,8 +108,14 @@ function cutOccluder(scene: Phaser.Scene, plate: HTMLImageElement, o: Occluder, 
 }
 
 /** The reference's five place signs, standing in the world where the reference has them, with our own names in the blank. */
-export function addSigns(scene: Phaser.Scene, depth: number, label: (key: string) => string): { text: Phaser.GameObjects.Text; key: string }[] {
-  const texts: { text: Phaser.GameObjects.Text; key: string }[] = [];
+/** Shrinks a sign's name to fit its blank (or back to full size when it fits): after drawing, a language change or the font arriving. */
+export function fitSign(text: Phaser.GameObjects.Text, room: number): void {
+  text.setScale(1);
+  if (text.width > room) text.setScale(room / text.width);
+}
+
+export function addSigns(scene: Phaser.Scene, depth: number, label: (key: string) => string): { text: Phaser.GameObjects.Text; key: string; room: number }[] {
+  const texts: { text: Phaser.GameObjects.Text; key: string; room: number }[] = [];
   for (const sign of TOWN_SIGNS) {
     const [rx, ry] = sign.rect;
     const [tx1, ty1, tx2, ty2] = sign.text;
@@ -123,7 +129,8 @@ export function addSigns(scene: Phaser.Scene, depth: number, label: (key: string
     scene.add.image(x, y, signKey(sign.id)).setOrigin(0, 0).setScale(TOWN_SCALE).setDepth(depth + 1);
     const text = scene.add
       .text(x + ((tx1 + tx2) / 2) * TOWN_SCALE, y + ((ty1 + ty2) / 2) * TOWN_SCALE, label(sign.key), {
-        fontFamily: '"Kanit", "Noto Sans Thai", system-ui, sans-serif',
+        // Prompt is the game's font (index.html); the others stand in until it has loaded.
+        fontFamily: '"Prompt", "Noto Sans Thai", system-ui, sans-serif',
         fontSize: `${15 * TOWN_SCALE}px`,
         fontStyle: '600',
         color: '#fff4d6',
@@ -134,8 +141,8 @@ export function addSigns(scene: Phaser.Scene, depth: number, label: (key: string
       .setDepth(depth + 2);
     // Long names (Thai or English) shrink to fit the blank.
     const room = (tx2 - tx1 - 6) * TOWN_SCALE;
-    if (text.width > room) text.setScale(room / text.width);
-    texts.push({ text, key: sign.key });
+    fitSign(text, room);
+    texts.push({ text, key: sign.key, room });
   }
   return texts;
 }

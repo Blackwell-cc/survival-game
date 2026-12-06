@@ -33,7 +33,10 @@ export function emptyRewards(): RunRewards {
   return { coins: 0, mats: {}, items: [] };
 }
 
-/** How many times an event with this chance happens out of n tries (exact for small n, normal estimate for big n). */
+/**
+ * How many times an event with this chance happens out of n tries: exact for small n; for big n a Poisson count
+ * while the expected number is small (rare drops like enhance stones), else a bell curve round the mean.
+ */
 function binomial(n: number, p: number, rng: Rng): number {
   if (n <= 0 || p <= 0) return 0;
   if (p >= 1) return n;
@@ -43,6 +46,17 @@ function binomial(n: number, p: number, rng: Rng): number {
     return hits;
   }
   const mean = n * p;
+  if (mean < 30) {
+    // Knuth: multiply uniform numbers until the product drops below e^-mean.
+    const limit = Math.exp(-mean);
+    let k = 0;
+    let product = rng.next();
+    while (product > limit && k < n) {
+      k++;
+      product *= rng.next();
+    }
+    return k;
+  }
   const sd = Math.sqrt(n * p * (1 - p));
   // Box-Muller: a bell curve around the mean, so rare drops across thousands of kills still vary run to run.
   const u = Math.max(rng.next(), 1e-9);
@@ -91,7 +105,20 @@ function rollFrom(items: readonly { base: GearBaseId; weight: number }[], tier: 
 }
 
 /** Rolls the rewards of one finished run. A defeat pays what was earned along the way; a win pays more, plus the boss. */
-export function rollRewards(run: RunFacts, table: DropTable, rng: Rng): RunRewards {
+/**
+ * Zone stages run longer and spawn far more monsters than the drop tables were tuned for (each table's `typical`
+ * win). Their per-kill material and gear chances are scaled down by this much, so a win pays about what docs/06
+ * plans (enhance stones stay scarce) instead of two or three times more. 1 for a stage no bigger than the table's own.
+ */
+export function killScale(table: DropTable, typicalWin?: DropTable['typical']): number {
+  if (!typicalWin) return 1;
+  const tuned = Object.values(table.typical.killsBy).reduce((sum, n) => sum + n, 0);
+  const stage = Object.values(typicalWin.killsBy).reduce((sum, n) => sum + n, 0);
+  return stage > tuned && tuned > 0 ? tuned / stage : 1;
+}
+
+/** `scale` is killScale for the stage that was played (1 for the old single maps). */
+export function rollRewards(run: RunFacts, table: DropTable, rng: Rng, scale = 1): RunRewards {
   const out = emptyRewards();
   const bonus = run.won ? WIN_BONUS : 1;
 
@@ -102,7 +129,7 @@ export function rollRewards(run: RunFacts, table: DropTable, rng: Rng): RunRewar
 
   // Materials: each kind of monster, elites, chests and the boss
   for (const [monster, count] of Object.entries(run.killsBy)) {
-    rollMats(out, table.killMats.byMonster[monster] ?? table.killMats.other, count, rng, bonus);
+    rollMats(out, table.killMats.byMonster[monster] ?? table.killMats.other, count, rng, bonus * scale);
   }
   rollMats(out, table.eliteMats, run.elites, rng);
   rollMats(out, table.chestMats, run.chests, rng);
@@ -119,7 +146,7 @@ export function rollRewards(run: RunFacts, table: DropTable, rng: Rng): RunRewar
   const push = (source: keyof DropTable['rarity'], n: number) => {
     for (let k = 0; k < n; k++) rolls.push(source);
   };
-  push('kill', binomial(run.kills, Math.min(1, table.gear.kill * bonus), rng));
+  push('kill', binomial(run.kills, Math.min(1, table.gear.kill * bonus * scale), rng));
   push('elite', binomial(run.elites, table.gear.elite, rng));
   push('chest', binomial(run.chests, table.gear.chest, rng));
   if (run.won) push('boss', table.gear.bossRolls);
@@ -196,6 +223,7 @@ export function dropTable(stageId: string, classId?: ClassId, typicalWin?: DropT
   // A zone stage works out what a typical win looks like from its own spawn curve (typicalOf in src/data/zones.ts).
   const typical = typicalWin ?? table.typical;
   const kills = Object.values(typical.killsBy).reduce((sum, n) => sum + n, 0);
+  const scale = killScale(table, typicalWin);
   const entries: DropEntry[] = [];
 
   // Coins: a short run to a full win.
@@ -206,7 +234,7 @@ export function dropTable(stageId: string, classId?: ClassId, typicalWin?: DropT
   // Materials
   for (const id of MATERIAL_IDS) {
     let expected = 0;
-    for (const [monster, n] of Object.entries(typical.killsBy)) expected += n * (table.killMats.byMonster[monster]?.[id] ?? table.killMats.other[id] ?? 0) * WIN_BONUS;
+    for (const [monster, n] of Object.entries(typical.killsBy)) expected += n * (table.killMats.byMonster[monster]?.[id] ?? table.killMats.other[id] ?? 0) * WIN_BONUS * scale;
     expected += typical.elites * (table.eliteMats[id] ?? 0) + typical.chests * (table.chestMats[id] ?? 0);
     const range = table.bossMats[id];
     const clear = clearOf(range);
@@ -218,7 +246,7 @@ export function dropTable(stageId: string, classId?: ClassId, typicalWin?: DropT
 
   // Pool gear (Common/Good): the number of rolls a typical win makes, split by each piece's share of the pool and by rarity.
   const rolls = {
-    kill: kills * table.gear.kill * WIN_BONUS,
+    kill: kills * table.gear.kill * WIN_BONUS * scale,
     elite: typical.elites * table.gear.elite,
     chest: typical.chests * table.gear.chest,
     boss: table.gear.bossRolls,

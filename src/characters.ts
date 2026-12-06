@@ -5,7 +5,9 @@ import { MATERIAL_IDS, isMaterialId, type FullStats, type MaterialId } from './d
 import { applyRewards, cleanBag, emptyBag, gearStats, type AppliedRewards, type Bag } from './sim/bag';
 import { charExpForLevel, charLevelFromExp, runCharExp } from './sim/charLevel';
 import { cleanItem, type GearItem } from './sim/gear';
-import { rollRewards } from './sim/loot';
+import { killScale, rollRewards } from './sim/loot';
+import { zoneStageById } from './data/zones';
+import { forgetProgress } from './zoneProgress';
 import { Rng } from './sim/rng';
 import type { RunSummary } from './sim/world';
 import { POTION } from './data/items';
@@ -154,6 +156,15 @@ function writeRoster(account: string, roster: Roster): void {
 /** In-memory copy, so a blocked storage still keeps characters for this visit. */
 const rosters = new Map<string, Roster>();
 
+// Another tab of the game saved its characters: drop our copy so the next read takes theirs, instead of this tab
+// later writing its older copy over a run the other tab just saved.
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (e) => {
+    if (e.key === null) rosters.clear();
+    else if (e.key.startsWith('upclass.chars.v1.')) rosters.delete(e.key.slice('upclass.chars.v1.'.length));
+  });
+}
+
 function roster(account: string): Roster {
   const key = accountKey(account);
   let r = rosters.get(key);
@@ -199,6 +210,8 @@ export function nameProblem(account: string, name: string): NameProblem | null {
   const length = visibleLength(name);
   if (length < NAME_MIN) return 'short';
   if (length > NAME_MAX) return 'long';
+  // The online town refuses names with endless stacks of marks (src/net/hubProtocol.ts cleanName): same limit here.
+  if (Array.from(name).length > NAME_MAX * 3) return 'long';
   if (!/^[\p{L}\p{M}\p{N}]+$/u.test(name)) return 'chars';
   const lower = name.toLowerCase();
   if (listCharacters(account).some((c) => c.name.toLowerCase() === lower)) return 'taken';
@@ -235,6 +248,8 @@ export function deleteCharacter(account: string, id: string): void {
   r.characters = r.characters.filter((c) => c.id !== id);
   if (r.selected === id) r.selected = r.characters[0]?.id ?? null;
   writeRoster(account, r);
+  // Its stage progress goes with it.
+  forgetProgress(account, id);
 }
 
 /** Marks the last-run report as shown, so the lobby shows it only once. */
@@ -296,7 +311,9 @@ export function creditRun(run: RunSummary): AppliedRewards | null {
     if (character.fastestWin === null || run.time < character.fastestWin) character.fastestWin = run.time;
   }
   // The drops are rolled here, once, from the run's tallies (src/sim/loot.ts); the potions left over stay with the character.
-  const loot = applyRewards(character.bag, rollRewards(run, dropTableFor(run.dropId), new Rng(Math.floor(Math.random() * 2 ** 31))));
+  const table = dropTableFor(run.dropId);
+  const scale = killScale(table, zoneStageById(run.zoneStage)?.typical);
+  const loot = applyRewards(character.bag, rollRewards(run, table, new Rng(Math.floor(Math.random() * 2 ** 31)), scale));
   character.bag.potions = Math.max(0, Math.min(POTION.max, Math.floor(run.potions)));
   // Several runs in a row (retry) add up until the lobby shows the report.
   const previous = character.lastRun && !character.lastRun.seen ? character.lastRun : null;

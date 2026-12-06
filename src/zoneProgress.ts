@@ -32,6 +32,14 @@ const key = (account: string, characterId: string) => `upclass.zones.v1.${accoun
 /** In-memory copy, so blocked storage still remembers clears for this visit. */
 const cache = new Map<string, ZoneProgress>();
 
+// Another tab saved stage progress: drop our copy so clears made there are not written over from here.
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (e) => {
+    if (e.key === null) cache.clear();
+    else if (e.key.startsWith('upclass.zones.v1.')) cache.delete(e.key);
+  });
+}
+
 function whole(value: unknown, min: number, max: number, fallback: number): number {
   const n = typeof value === 'number' ? value : typeof value === 'string' ? Number(value) : NaN;
   return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.floor(n))) : fallback;
@@ -47,6 +55,17 @@ function clean(value: unknown): ZoneProgress {
     out[id] = { stars: whole(r.stars, 1, 3, 1), best, clears: whole(r.clears, 1, 1e6, 1) };
   }
   return out;
+}
+
+/** A deleted character's progress: removed from storage and memory. */
+export function forgetProgress(account: string, characterId: string): void {
+  const id = key(account, characterId);
+  cache.delete(id);
+  try {
+    localStorage.removeItem(id);
+  } catch {
+    // Blocked storage: nothing was saved there anyway.
+  }
 }
 
 export function loadProgress(account: string, characterId: string): ZoneProgress {

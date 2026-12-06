@@ -1,5 +1,6 @@
 import { alphaChaseTime, createAlphaState, updateAlpha, type AlphaState } from './alpha';
 import { chiefChaseTime, createChiefState, updateChief, type ChiefState } from './chief';
+import { bossHit } from './bossKit';
 import { DT } from './constants';
 import { createMiniState, miniChaseTime, updateMini, type MiniState } from './miniboss';
 import { createQueenState, queenChaseTime, updateQueen, type QueenState } from './queen';
@@ -70,7 +71,15 @@ export function createBossBrain(enemy: Enemy): BossBrain {
 
 export function updateBoss(world: World, brain: BossBrain): void {
   const boss = brain.enemy;
-  if (!boss.alive) return;
+  if (!boss.alive) {
+    // Nothing of hers lingers after the win: orbs in flight and a half-cast spore warning would hang frozen on screen.
+    if (brain.queen) {
+      brain.queen.orbs.length = 0;
+      brain.queen.attack = null;
+      brain.queen.follow = null;
+    }
+    return;
+  }
   if (brain.queen) {
     updateQueen(world, brain, brain.queen);
     return;
@@ -141,7 +150,7 @@ function slam(world: World, boss: Enemy): void {
   world.emit({ type: 'shake', strength: 0.012, duration: 300 });
   world.emit({ type: 'impact', big: true });
   const p = world.player;
-  if (Math.hypot(p.x - boss.x, p.y - boss.y) < SLAM_RADIUS + p.radius) world.hurtPlayer(SLAM_DAMAGE);
+  if (Math.hypot(p.x - boss.x, p.y - boss.y) < SLAM_RADIUS + p.radius) world.hurtPlayer(bossHit(boss, SLAM_DAMAGE));
   world.emit({ type: 'splat', x: boss.x, y: boss.y, radius: SLAM_RADIUS, tint: 'green' });
   const goo = SLAM_RADIUS * SLAM_GOO.size;
   world.hazards.push({ alive: true, x: boss.x, y: boss.y, radius: goo, dps: 0, life: SLAM_GOO.life, maxLife: SLAM_GOO.life, kind: 'slime', slow: SLAM_GOO.slow });
@@ -164,7 +173,7 @@ function barrage(world: World, boss: Enemy): void {
     const dist = i === 0 ? 0 : world.rng.range(40, BARRAGE.spread);
     const spot = world.clearSpot(p.x + Math.cos(angle) * dist, p.y + Math.sin(angle) * dist);
     launchGlob(world, {
-      x0: boss.x, y0: boss.y, tx: spot.x, ty: spot.y, z0: 60, damage: SLAM_DAMAGE * BARRAGE.damage, splash: BARRAGE.splash,
+      x0: boss.x, y0: boss.y, tx: spot.x, ty: spot.y, z0: 60, damage: bossHit(boss, SLAM_DAMAGE * BARRAGE.damage), splash: BARRAGE.splash,
       puddle: RAIN.puddle, tint: 'green', time: 0.9 + i * 0.1, height: 190,
     });
   }
@@ -178,7 +187,7 @@ function gooRain(world: World, boss: Enemy): void {
     const dist = i === 0 ? 0 : world.rng.range(40, RAIN.spread);
     const spot = world.clearSpot(p.x + Math.cos(angle) * dist, p.y + Math.sin(angle) * dist);
     launchGlob(world, {
-      x0: boss.x, y0: boss.y, tx: spot.x, ty: spot.y, z0: 60, damage: SLAM_DAMAGE * RAIN.damage, splash: RAIN.splash,
+      x0: boss.x, y0: boss.y, tx: spot.x, ty: spot.y, z0: 60, damage: bossHit(boss, SLAM_DAMAGE * RAIN.damage), splash: RAIN.splash,
       puddle: RAIN.puddle, tint: 'green', time: 0.95 + i * 0.12, height: 170,
     });
   }

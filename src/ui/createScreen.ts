@@ -172,10 +172,10 @@ function classInfoPanel(entry: RosterEntry): HTMLElement {
         { class: 'm-stats' },
         (
           [
-            ['HP', def.maxHp / STAT_MAX.maxHp],
-            ['ATK', def.atk / STAT_MAX.atk],
-            ['DEF', def.def / STAT_MAX.def],
-            ['SPD', def.speed / STAT_MAX.speed],
+            [t('stat.short.hp'), def.maxHp / STAT_MAX.maxHp],
+            [t('stat.short.atk'), def.atk / STAT_MAX.atk],
+            [t('stat.short.def'), def.def / STAT_MAX.def],
+            [t('stat.short.speed'), def.speed / STAT_MAX.speed],
           ] as const
         ).flatMap(([label, share]) => [h('b', {}, label), h('div', { class: 'm-bar' }, h('i', { style: `width:${Math.min(100, Math.round(share * 100))}%` })), h('span')]),
       )
