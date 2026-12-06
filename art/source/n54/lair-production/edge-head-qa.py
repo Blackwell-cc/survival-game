@@ -10,8 +10,8 @@ OUT = R / 'scratch/n54-lair-head/remaining07'
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def rgba(p): return np.asarray(Image.open(p).convert('RGBA'))
 rows = []
-manifests = ['art/source/n54/lair-ground/decals-manifest.json',
-             'art/source/n54/lair-props/batch01/manifest.json']
+manifests = ['art/source/n54/lair-ground/decals-manifest.json'] + [
+    str(p.relative_to(R)).replace('\\','/') for p in sorted((R/'art/source/n54/lair-props').glob('batch*/manifest.json'))]
 for mp in manifests:
     m = json.loads((R/mp).read_text(encoding='utf-8-sig'))
     for s in m['records']:
@@ -55,6 +55,11 @@ for mp in manifests:
                 assert xs.min() >= 2 and xs.max() <= w-3
             for x,y in s['blockingFootprint']:
                 assert body[y,x] and not shadow[y,x]
+            if s['fireAttachment']:
+                x,y=s['fireAttachment']['native']
+                assert body[y,x] and a[y,x,3]==255
+                gx,gy=s['groundOrigin']
+                assert s['fireAttachment']['worldOffsetFromGroundOrigin']==[(x-gx)*.5,(y-gy)*.5]
             result.update(blackBodyPixels=0,blackFloorShadowPixels=int(black.sum()),
                           bodyBaseRow=h-2,footprintVerticesOnActualBody=True)
         else:
@@ -64,13 +69,26 @@ for mp in manifests:
             assert not visible[:,:2].any() and not visible[:,-2:].any()
             result.update(coverage=float(visible.mean()),collider=None,damageOrDangerArea=None)
         rows.append(result)
+    if 'archPairContract' in m:
+        pair=m['archPairContract']; pw,ph=pair['nativePairCanvas']
+        combined=Image.new('RGBA',(pw,ph))
+        for name,offset in [('left',pair['leftOffset']),('right',pair['rightOffset'])]:
+            s=next(s for s in m['records'] if s['file']=='lair_prop_broken_arch_'+name+'.png')
+            combined.alpha_composite(Image.open(R/s['nativePath']).convert('RGBA'),tuple(offset))
+        x0,y0,x1,y1=pair['clearMiddleNativeRect']
+        assert np.asarray(combined)[y0:y1,x0:x1,3].sum()==0
+        assert pair['middleCollider'] is None and pair['clearWidthWorld']==(x1-x0)*.5
 
-views = ['n54-lair-ground-decals-native-overlay.png','n54-lair-ground-decals-gameview-1920.png',
-         'n54-lair-props-batch01-native.png','n54-lair-props-batch01-gameview.png']
-report = {'task':'N54-LAIR-EDGE-CHECKPOINT01','date':'2026-12-06','reviewer':'Head',
+views = ['n54-lair-ground-decals-native-overlay.png','n54-lair-ground-decals-gameview-1920.png']
+for mp in manifests[1:]:
+    batch=json.loads((R/mp).read_text(encoding='utf-8-sig'))['batch']
+    views += ['n54-lair-props-batch'+batch+'-native.png','n54-lair-props-batch'+batch+'-gameview.png']
+    if batch=='02':
+        views += ['n54-lair-props-batch02-arch-passage.png','n54-lair-props-batch02-bowl-attachment.png']
+report = {'task':'N54-LAIR-EDGE-HEAD','date':'2026-12-06','reviewer':'Head',
           'passed':True,'files':rows,'nativePixelsCompared':sum(r['nativeSize'][0]*r['nativeSize'][1] for r in rows),
           'headVisualReview':[{'file':'docs/art-previews/'+v,'sha256':sha(R/'docs/art-previews'/v)} for v in views],
-          'visualFinding':'Two sparse irregular decals and five complete purple-ash/aged-gold edge objects match selected scorched city. Shadow kept in floor band; centre remains clear in art composition.',
+          'visualFinding':'Sparse irregular decals and complete purple-ash/aged-gold edge objects match selected scorched city. Shadow kept in floor band; centre remains clear in art composition. Arch opening and brazier bowl attachment are separately inspected where present.',
           'CodeACK':False,'runtimeIntegrated':False,'deployed':False,
           'scope':'New static lair pieces only; actual collision and layout testing belongs to Code.'}
 (R/'docs/art-previews/n54-lair-edge-head-qa.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

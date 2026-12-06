@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-06 (Asia/Bangkok) · 833 ไฟล์ใน 59 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-06 (Asia/Bangkok) · 838 ไฟล์ใน 59 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -65,7 +65,7 @@
 | N55 ไอคอนพาสซีฟใหม่ 3 อัน (เกราะแกร่ง สายตาคม ใฝ่รู้) — แปลงแล้ว ยังไม่ใส่ในเกม | 3 | 1 | 3 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n55-passive-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N54-MINIONS มอนสเตอร์รังมังกร4ตัวตามภาพที่เจ้าของเลือก — 20/20ไฟล์ | 20 | 2 | 20 ใช้แล้วตามรายงานจากผู้ใช้ | [ดูภาพ](art-previews/n54-minions-four-gameproof.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N54-LEGEND-SKILLS สกิลตำนาน18จาก18สกิล — 49แผ่น | 49 | 2 | 41 ใช้แล้วตามรายงานจากผู้ใช้ / 8 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-legend-skills-batch10-game-scale.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N54-LAIR รังมังกร A เมืองไหม้ — พื้น4 รอยพื้น2 ของขอบฉาก5 ชุดแรก | 11 | 1 | 11 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-lair-props-batch01-gameview.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N54-LAIR รังมังกร A เมืองไหม้ — พื้น4 รอยพื้น2 ของขอบฉาก10 | 16 | 1 | 16 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-lair-props-batch02-gameview.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N54-LEGEND-SMOOTH Legend skill smooth revision: ice rotor, ground seal and fading scars | 4 | 2 | 4 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-legend-smooth-frost-1920.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
@@ -78,7 +78,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 833 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 838 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -1302,7 +1302,7 @@
 | [fx_legend_mage_icelance_trail_4f.png](../art/incoming/fx_legend_mage_icelance_trail_4f.png) | 1024×256 | `52fdb2cb1b65` | พร้อมให้ Claude นำเข้า |
 | [fx_legend_mage_icelance_shatter_4f.png](../art/incoming/fx_legend_mage_icelance_shatter_4f.png) | 1024×256 | `aeba34f7696b` | ใช้แล้วตามรายงานจากผู้ใช้ |
 
-### N54-LAIR — รังมังกร A เมืองไหม้ — พื้น4 รอยพื้น2 ของขอบฉาก5 ชุดแรก
+### N54-LAIR — รังมังกร A เมืองไหม้ — พื้น4 รอยพื้น2 ของขอบฉาก10
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n54-lair-production-handoff.md)
 
@@ -1319,6 +1319,11 @@
 | [lair_prop_dragon_statue_ruined.png](../art/incoming/lair_prop_dragon_statue_ruined.png) | 256×320 | `0c3bc7516a32` | พร้อมให้ Claude นำเข้า |
 | [lair_prop_fallen_statue_wing.png](../art/incoming/lair_prop_fallen_statue_wing.png) | 256×160 | `cd38748f76ae` | พร้อมให้ Claude นำเข้า |
 | [lair_prop_treasure_gold_pile.png](../art/incoming/lair_prop_treasure_gold_pile.png) | 192×128 | `437b47b53085` | พร้อมให้ Claude นำเข้า |
+| [lair_prop_treasure_chest_open.png](../art/incoming/lair_prop_treasure_chest_open.png) | 160×144 | `f11a526b968d` | พร้อมให้ Claude นำเข้า |
+| [lair_prop_broken_arch_left.png](../art/incoming/lair_prop_broken_arch_left.png) | 192×320 | `a4f514b6a8ac` | พร้อมให้ Claude นำเข้า |
+| [lair_prop_broken_arch_right.png](../art/incoming/lair_prop_broken_arch_right.png) | 192×320 | `82e7ff698eef` | พร้อมให้ Claude นำเข้า |
+| [lair_prop_brazier_base.png](../art/incoming/lair_prop_brazier_base.png) | 128×160 | `27dc4bbcfa4a` | พร้อมให้ Claude นำเข้า |
+| [lair_prop_charred_banner.png](../art/incoming/lair_prop_charred_banner.png) | 128×256 | `50194801be9b` | พร้อมให้ Claude นำเข้า |
 
 ### N54-LEGEND-SMOOTH — Legend skill smooth revision: ice rotor, ground seal and fading scars
 
