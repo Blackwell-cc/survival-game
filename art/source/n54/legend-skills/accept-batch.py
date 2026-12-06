@@ -29,7 +29,7 @@ for r in src['records']:
  elif component in ['depart','start']:mode='cast-origin-world'
  else:mode='actor-local'
  sourceMode=r.get('proposedWorldAnchorMode',mode)
- mode={'weapon-local':'actor-local','world-ground':'impact-world','target-ground':'target-world','world-travel':'fall-world','start-world':'cast-origin-world','trail-world':'motion-trail-world'}.get(sourceMode,sourceMode)
+ mode={'weapon-local':'actor-local','world-ground':'impact-world','target-ground':'target-world','world-travel':'fall-world','start-world':'cast-origin-world','trail-world':'motion-trail-world','departure-world':'cast-origin-world','travel-world':'link-world','arrival-world':'impact-world'}.get(sourceMode,sourceMode)
  assert mode in ['actor-local','actor-ground','projectile-world','impact-world','target-world','orbit-world','fall-world','link-world','beam-world','motion-trail-world','cast-origin-world']
  socket=r.get('targetBodyAnchor') or (('grip' if classid=='warrior' else 'freePalmCentre') if mode=='actor-local' else 'groundOrigin' if mode=='actor-ground' else None)
  asset={'file':name,'path':dest.relative_to(R).as_posix(),'source':p.relative_to(R).as_posix(),'sha256':sha(p),'skillId':r['skillId'],'classId':classid,'part':component,'cell':c,'size':[c*4,c],'frameCount':4,'frames':frames,'origin':frames[0]['nativeOrigin'],'normalizedOrigin':[v/c for v in frames[0]['nativeOrigin']],'drawScaleProposal':view['FXDrawScaleProposals'][key],'worldAnchorMode':mode,'actorSocket':socket,'loopWhileEntityAlive':component in ['loop','aura','field'] or mode in ['projectile-world','orbit-world','motion-trail-world'],'runtimeTimingConfirmed':False,'inspectionFrameMs':view.get('fourPhaseInspectionMs',160),'blend':'NORMAL','baselineAxis':'+X/right for directional FX; convert sim0east versus weapon0upCW explicitly','hitboxDefinedByImage':False,'batch':b}
@@ -45,6 +45,9 @@ for r in src['records']:
   for f,original in zip(frames,r['frames']):
    f['nativeFeatures']={k:original[k] for k in ['leadingTipNative','leadingTipLowerEdge','leadingTipStatus']}
   asset['worldAnchorRule']='Per-frame actual leadingTipLowerEdge reaches the same authoritative target ground as warning and impact; origin is the core, not the leading edge.'
+ if key=='mage-blink-depart':asset['worldAnchorRule']='Fixed authoritative departure ground; does not follow the hero after teleport.'
+ if key=='mage-blink-trail':asset['worldAnchorRule']='Transient link between fixed authoritative departure and arrival ground using per-frame from/to sockets; not a moving-actor trail or extra gameplay entity.'
+ if key=='mage-blink-arrive':asset['worldAnchorRule']='Fixed authoritative arrival ground; no extra damage or invulnerability inferred from the graphic.'
  assets.append(asset);skills.setdefault(r['skillId'],{'classId':classid,'files':[],'combatFXArtComplete':True,'actualGameVerified':False})['files'].append(asset['path'])
 assert 1<=len(assets)<=10 and 1<=len(skills)<=2
 existing=read(O/'n54-legend-skills-runtime.json');assert not set(skills).intersection(existing['skills'])

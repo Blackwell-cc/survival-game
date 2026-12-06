@@ -6,7 +6,7 @@
     "Ordinary monsters should be easy enough to clear",
     "Dragon boss should feel closely matched"
   ],
-  "status": "Art12of18combat skills delivered; remaining6notcomplete; actualgameverificationpending",
+  "status": "Art14of18combat skills delivered; remaining4notcomplete; actualgameverificationpending",
   "sourceContract": {
     "file": "src/data/skills.ts",
     "sha256": "d0849f258b64e318205cc75af30dadbc85e5c0e53c1c6649a5aa82b02c97d698",
@@ -186,17 +186,27 @@
       "skillId": "manaShield",
       "class": "mage",
       "visualDirectionByHead": "Structured translucent arcane barrier, moving facets and a clear hit/break response.",
-      "legendCombatFXComplete": false,
+      "legendCombatFXComplete": true,
       "actualGameVerified": false,
-      "gameplayNumbers": "Code-owned; none assigned by art"
+      "gameplayNumbers": "Code-owned; none assigned by art",
+      "canonicalAssets": [
+        "art/incoming/fx_legend_mage_manashield_loop_4f.png",
+        "art/incoming/fx_legend_mage_manashield_hit_4f.png",
+        "art/incoming/fx_legend_mage_manashield_break_4f.png"
+      ]
     },
     {
       "skillId": "blink",
       "class": "mage",
       "visualDirectionByHead": "Distinct departure and arrival spell seals with a short teleport trail and clean fade.",
-      "legendCombatFXComplete": false,
+      "legendCombatFXComplete": true,
       "actualGameVerified": false,
-      "gameplayNumbers": "Code-owned; none assigned by art"
+      "gameplayNumbers": "Code-owned; none assigned by art",
+      "canonicalAssets": [
+        "art/incoming/fx_legend_mage_blink_depart_4f.png",
+        "art/incoming/fx_legend_mage_blink_trail_4f.png",
+        "art/incoming/fx_legend_mage_blink_arrive_4f.png"
+      ]
     },
     {
       "skillId": "iceLance",
@@ -220,12 +230,12 @@
     "legendaryBodyAndAmbientFX": 20,
     "selectedMinionBodyAndFX": 20
   },
-  "newlyGeneratedAssets": 32,
+  "newlyGeneratedAssets": 38,
   "CodeAcknowledged": false,
   "runtimeIntegrated": false,
   "playURL": null,
-  "generatedOriginalsIncludingRejectedHistory": 33,
-  "newCanonicalAssets": 32,
+  "generatedOriginalsIncludingRejectedHistory": 39,
+  "newCanonicalAssets": 38,
   "artCompletedSkillIDs": [
     "broadSlash",
     "magicBolt",
@@ -238,7 +248,9 @@
     "groundSlam",
     "meteor",
     "warCry",
-    "charge"
+    "charge",
+    "manaShield",
+    "blink"
   ],
   "newCanonicalIsSeparateFromExistingLegendaryOutfit20": true
 }

@@ -33,18 +33,18 @@
     "groundSlam",
     "meteor",
     "warCry",
-    "charge"
+    "charge",
+    "manaShield",
+    "blink"
   ],
   "missingSkillArt": [
     "bladeOrbit",
     "skyBlades",
-    "manaShield",
-    "blink",
     "iceLance",
     "thunderStorm"
   ],
   "allSkillsArtComplete": false,
-  "availableCanonical": 32,
+  "availableCanonical": 38,
   "artReadyForAvailableSkills": true,
   "assets": [
     {
@@ -3424,6 +3424,684 @@
       "attachmentOffsetNativeProposal": null,
       "sourceSocketStatus": null,
       "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch06.json"
+    },
+    {
+      "file": "fx_legend_mage_manashield_loop_4f.png",
+      "path": "art/incoming/fx_legend_mage_manashield_loop_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch07/inspection/mage-manashield-loop_4f.png",
+      "sha256": "bb440e6755def0c40cc8ef538a95fc811268259caa608c3af2f50040cc38ea9c",
+      "skillId": "manaShield",
+      "classId": "mage",
+      "part": "loop",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "structured-shell",
+          "nativeOrigin": [
+            128,
+            216
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            52,
+            43,
+            200,
+            229
+          ],
+          "rgbaSHA256": "7f382a3d025bbe85ccd6fc5b34ef0e89d76e3930acd1d9728bfc1883f4d74e36"
+        },
+        {
+          "index": 1,
+          "phase": "ascending-pulse",
+          "nativeOrigin": [
+            128,
+            216
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            42,
+            43,
+            202,
+            231
+          ],
+          "rgbaSHA256": "fdd815985f7907c669d609d43329cd08bd55933e60f4ab055246eaed80a56259"
+        },
+        {
+          "index": 2,
+          "phase": "protective-halo",
+          "nativeOrigin": [
+            128,
+            216
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            37,
+            38,
+            216,
+            234
+          ],
+          "rgbaSHA256": "ef2e905e7ddc7823d56319ef251b28f3be6f2604164b16ac6725b423b545460b"
+        },
+        {
+          "index": 3,
+          "phase": "rejoining-current",
+          "nativeOrigin": [
+            128,
+            216
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            48,
+            42,
+            207,
+            230
+          ],
+          "rgbaSHA256": "ae6e56959641000e6b756360f3f11764d2743ed48474d32609d70243c6860ed4"
+        }
+      ],
+      "origin": [
+        128,
+        216
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.84375
+      ],
+      "drawScaleProposal": 0.62,
+      "worldAnchorMode": "actor-ground",
+      "actorSocket": "groundOrigin",
+      "loopWhileEntityAlive": true,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "07",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": [
+        0,
+        0
+      ],
+      "sourceSocketStatus": null,
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch07.json"
+    },
+    {
+      "file": "fx_legend_mage_manashield_hit_4f.png",
+      "path": "art/incoming/fx_legend_mage_manashield_hit_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch07/inspection/mage-manashield-hit_4f.png",
+      "sha256": "89f709bb46f1b9d6dd62b05f7499576db8a258e80ff85bb8025129ee9df41122",
+      "skillId": "manaShield",
+      "classId": "mage",
+      "part": "hit",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "pinpoint-deflection",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            120,
+            83,
+            176,
+            159
+          ],
+          "rgbaSHA256": "b930cb69fb6ecc2953c92634a5fce57c82b86fae8668eb1c057ab429a2a9f615"
+        },
+        {
+          "index": 1,
+          "phase": "refracted-facets",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            120,
+            52,
+            248,
+            193
+          ],
+          "rgbaSHA256": "1c4503df71ab1c58e089788f41882b0984d00f6f26807f4aec2709d464f2c9dd"
+        },
+        {
+          "index": 2,
+          "phase": "scattered-fragments",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            70,
+            46,
+            200,
+            184
+          ],
+          "rgbaSHA256": "5c5d3b1ad829a1cecfd98ed8c03430aedd299d204c6182cf8543db30c044ebd9"
+        },
+        {
+          "index": 3,
+          "phase": "fading-facets",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            89,
+            59,
+            186,
+            167
+          ],
+          "rgbaSHA256": "503ec0aaddc903d2af7e5dcdaa789870468ba5ef21ab43d8f83ad9c62317d579"
+        }
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.5
+      ],
+      "drawScaleProposal": 0.38,
+      "worldAnchorMode": "impact-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "07",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": null,
+      "sourceSocketStatus": null,
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch07.json"
+    },
+    {
+      "file": "fx_legend_mage_manashield_break_4f.png",
+      "path": "art/incoming/fx_legend_mage_manashield_break_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch07/inspection/mage-manashield-break_4f.png",
+      "sha256": "47c9212a591eb2ac2ab274dcc4debd609c04de1d32935592b78eafc8011da26b",
+      "skillId": "manaShield",
+      "classId": "mage",
+      "part": "break",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "cracked-shell",
+          "nativeOrigin": [
+            128,
+            216
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            57,
+            38,
+            199,
+            233
+          ],
+          "rgbaSHA256": "33dca90ff2a3d6ea2a43a6dd5f42a59e174d6d753201611bc04ad5f0ddd9adef"
+        },
+        {
+          "index": 1,
+          "phase": "broken-panels",
+          "nativeOrigin": [
+            128,
+            216
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            46,
+            38,
+            211,
+            233
+          ],
+          "rgbaSHA256": "832b153bd579ebe9afc6442e1f65f315d6cae3c15ffbbd5a948ee4726ec5a7b9"
+        },
+        {
+          "index": 2,
+          "phase": "falling-fragments",
+          "nativeOrigin": [
+            128,
+            216
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            41,
+            32,
+            217,
+            232
+          ],
+          "rgbaSHA256": "7a3a2037d74a97af30398f83da9d437315f68ba9a08b806172d23c8c67dad2e1"
+        },
+        {
+          "index": 3,
+          "phase": "low-remnants",
+          "nativeOrigin": [
+            128,
+            216
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            42,
+            63,
+            210,
+            232
+          ],
+          "rgbaSHA256": "9d25740e470df3187b56ea932e15df615b81da4a630e21135a938745c1859522"
+        }
+      ],
+      "origin": [
+        128,
+        216
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.84375
+      ],
+      "drawScaleProposal": 0.62,
+      "worldAnchorMode": "actor-ground",
+      "actorSocket": "groundOrigin",
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "07",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": [
+        0,
+        0
+      ],
+      "sourceSocketStatus": null,
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch07.json"
+    },
+    {
+      "file": "fx_legend_mage_blink_depart_4f.png",
+      "path": "art/incoming/fx_legend_mage_blink_depart_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch07/inspection/mage-blink-depart_4f.png",
+      "sha256": "4381d6ea30379848b99243bb5cbb54730c912f68516803f9b5a59b928de8b399",
+      "skillId": "blink",
+      "classId": "mage",
+      "part": "depart",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "gather-seal",
+          "nativeOrigin": [
+            128,
+            208
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            61,
+            115,
+            195,
+            228
+          ],
+          "rgbaSHA256": "35fadab0e9ed74a8dc2a763f07ed986533c5f8383afe110f03d8b1476441b11d"
+        },
+        {
+          "index": 1,
+          "phase": "open-slit",
+          "nativeOrigin": [
+            128,
+            208
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            61,
+            24,
+            198,
+            228
+          ],
+          "rgbaSHA256": "85031ffdfc5277af0d072fb319a685d3beb571947d238ee520b91abfac2114a7"
+        },
+        {
+          "index": 2,
+          "phase": "collapse-seam",
+          "nativeOrigin": [
+            128,
+            208
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            61,
+            41,
+            194,
+            228
+          ],
+          "rgbaSHA256": "31d7ecd13080558ecf37085967aef767a9d1d667f0b3f9111c58cd04e2acefe9"
+        },
+        {
+          "index": 3,
+          "phase": "vanish-knot",
+          "nativeOrigin": [
+            128,
+            208
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            62,
+            108,
+            196,
+            228
+          ],
+          "rgbaSHA256": "3fcc2f56eca3245bc0b228d64c32c7041adb48819943156ea302cc698e55d6ef"
+        }
+      ],
+      "origin": [
+        128,
+        208
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.8125
+      ],
+      "drawScaleProposal": 0.58,
+      "worldAnchorMode": "cast-origin-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "07",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": null,
+      "sourceSocketStatus": null,
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch07.json",
+      "sourceWorldAnchorProposal": "departure-world",
+      "sourceTargetBodyAnchorDescription": null,
+      "worldAnchorRule": "Fixed authoritative departure ground; does not follow the hero after teleport."
+    },
+    {
+      "file": "fx_legend_mage_blink_trail_4f.png",
+      "path": "art/incoming/fx_legend_mage_blink_trail_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch07/inspection/mage-blink-trail_4f.png",
+      "sha256": "3c96d54c7480a5d6733f0cdb01add6af16a93fd5f9d76be777a8cd99479bf20b",
+      "skillId": "blink",
+      "classId": "mage",
+      "part": "trail",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "gather-streaks",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {
+            "from": [
+              29.88,
+              128.0
+            ],
+            "to": [
+              226.12,
+              128.0
+            ]
+          },
+          "bounds": [
+            19,
+            92,
+            236,
+            156
+          ],
+          "rgbaSHA256": "94a3cf1f26c52982c025325ee01b402451e569cbf8d8916eab72ef6d03fa4e7c"
+        },
+        {
+          "index": 1,
+          "phase": "connected-ribbons",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {
+            "from": [
+              26.8,
+              128.0
+            ],
+            "to": [
+              229.2,
+              128.0
+            ]
+          },
+          "bounds": [
+            22,
+            92,
+            239,
+            161
+          ],
+          "rgbaSHA256": "360af6be0ec8267621163f0e22b5ed231fc4a647ed648fa5410320a41f1e3e0c"
+        },
+        {
+          "index": 2,
+          "phase": "fragmented-cuts",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {
+            "from": [
+              29.44,
+              128.0
+            ],
+            "to": [
+              226.56,
+              128.0
+            ]
+          },
+          "bounds": [
+            19,
+            99,
+            235,
+            152
+          ],
+          "rgbaSHA256": "0f54a5e44c4ca94acb7b81dcd5e2d5ab3a0967481b8b30b30d1489e76753f7cd"
+        },
+        {
+          "index": 3,
+          "phase": "fading-glints",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {
+            "from": [
+              26.8,
+              128.0
+            ],
+            "to": [
+              229.2,
+              128.0
+            ]
+          },
+          "bounds": [
+            21,
+            109,
+            239,
+            142
+          ],
+          "rgbaSHA256": "81a4e01dff3aeebd73032ef0e87e7dd4f58be2f32b7e22c0ad22f4902838c42a"
+        }
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.5
+      ],
+      "drawScaleProposal": 0.45,
+      "worldAnchorMode": "link-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "07",
+      "nativeSockets": {
+        "from": [
+          28.23,
+          128.0
+        ],
+        "to": [
+          227.77,
+          128.0
+        ]
+      },
+      "attachmentOffsetNativeProposal": null,
+      "sourceSocketStatus": null,
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch07.json",
+      "sourceWorldAnchorProposal": "travel-world",
+      "sourceTargetBodyAnchorDescription": null,
+      "worldAnchorRule": "Transient link between fixed authoritative departure and arrival ground using per-frame from/to sockets; not a moving-actor trail or extra gameplay entity."
+    },
+    {
+      "file": "fx_legend_mage_blink_arrive_4f.png",
+      "path": "art/incoming/fx_legend_mage_blink_arrive_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch07/inspection/mage-blink-arrive_4f.png",
+      "sha256": "583ffdf535cf5689ae5f02c76e3e355c14b1237cbee5501eb4c070a89eb7533e",
+      "skillId": "blink",
+      "classId": "mage",
+      "part": "arrive",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "reforming-seal",
+          "nativeOrigin": [
+            128,
+            208
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            66,
+            144,
+            188,
+            248
+          ],
+          "rgbaSHA256": "cd7bfbfd0a159741ef761ab4f07ecc958fc74960146a2901ecc88e4d7d5fc262"
+        },
+        {
+          "index": 1,
+          "phase": "rising-spiral",
+          "nativeOrigin": [
+            128,
+            208
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            64,
+            71,
+            192,
+            230
+          ],
+          "rgbaSHA256": "6154922bf778bab8e15fb08b8b5bc40f1f0d228593f86357c0ccc4b5f622e227"
+        },
+        {
+          "index": 2,
+          "phase": "arrival-halo",
+          "nativeOrigin": [
+            128,
+            208
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            43,
+            52,
+            206,
+            227
+          ],
+          "rgbaSHA256": "c3517d1fd606fd9821c458b0931912bb6f2ffea371d4025c1ae2ae419f5da075"
+        },
+        {
+          "index": 3,
+          "phase": "settling-sparks",
+          "nativeOrigin": [
+            128,
+            208
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            64,
+            143,
+            195,
+            223
+          ],
+          "rgbaSHA256": "edebe12c05642405930281990b8d66fe7afbe4c72fe663c356d41187e7e9c7a5"
+        }
+      ],
+      "origin": [
+        128,
+        208
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.8125
+      ],
+      "drawScaleProposal": 0.58,
+      "worldAnchorMode": "impact-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "07",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": null,
+      "sourceSocketStatus": null,
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch07.json",
+      "sourceWorldAnchorProposal": "arrival-world",
+      "sourceTargetBodyAnchorDescription": null,
+      "worldAnchorRule": "Fixed authoritative arrival ground; no extra damage or invulnerability inferred from the graphic."
     }
   ],
   "skills": {
@@ -3542,6 +4220,26 @@
       ],
       "combatFXArtComplete": true,
       "actualGameVerified": false
+    },
+    "manaShield": {
+      "classId": "mage",
+      "files": [
+        "art/incoming/fx_legend_mage_manashield_loop_4f.png",
+        "art/incoming/fx_legend_mage_manashield_hit_4f.png",
+        "art/incoming/fx_legend_mage_manashield_break_4f.png"
+      ],
+      "combatFXArtComplete": true,
+      "actualGameVerified": false
+    },
+    "blink": {
+      "classId": "mage",
+      "files": [
+        "art/incoming/fx_legend_mage_blink_depart_4f.png",
+        "art/incoming/fx_legend_mage_blink_trail_4f.png",
+        "art/incoming/fx_legend_mage_blink_arrive_4f.png"
+      ],
+      "combatFXArtComplete": true,
+      "actualGameVerified": false
     }
   },
   "bodyManifest": "docs/art-previews/n54-legend-runtime.json",
@@ -3551,7 +4249,7 @@
   ],
   "bodyDrawScale": 0.5,
   "presentationMode": "Selected legendary/prologue context only; not ordinaryskillLv5 alone",
-  "preview": "docs/art-previews/n54-legend-skills-batch06-game-scale.gif",
+  "preview": "docs/art-previews/n54-legend-skills-batch07-game-scale.gif",
   "sourceBindings": [
     {
       "file": "docs/art-previews/n54-legend-skills-canonical-batch01.json",
@@ -3582,6 +4280,11 @@
       "file": "docs/art-previews/n54-legend-skills-canonical-batch06.json",
       "sha256": "f99452a27b715c9a6d60309d5c571336767c60e6ab43d47994adbba2d9d5185c",
       "hashPolicy": "sha256-utf8-lf"
+    },
+    {
+      "file": "docs/art-previews/n54-legend-skills-canonical-batch07.json",
+      "sha256": "ae5222eed5d58d1e90e32e568f1cf6601bec5c8fbc6792127f1bcd33bb3ef7f1",
+      "hashPolicy": "sha256-utf8-lf"
     }
   ],
   "handoff": "docs/art-previews/n54-legend-skill-event-handoff.md",
@@ -3595,5 +4298,5 @@
   "CodeAcknowledged": false,
   "runtimeIntegrated": false,
   "deployed": false,
-  "lastArtBatch": "06"
+  "lastArtBatch": "07"
 }
