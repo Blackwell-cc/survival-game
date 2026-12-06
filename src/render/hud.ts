@@ -79,6 +79,9 @@ const SPIN_FACES = [14, 19, 24];
 const PICK_GUARD_MS = 250;
 /** Pixel icons are framed into a face texture this many pixels square for the reel. */
 const FACE_PX = 80;
+/** The shortest level-up card that still holds its label, icon, name, level and description: side by side, and stacked. */
+const MIN_CARD_TALL = 200;
+const MIN_CARD_WIDE = 84;
 
 /** A spin in progress: when it started, the faces each card rolls through (the last one is the real choice), and which cards have landed. */
 interface Spin {
@@ -537,16 +540,24 @@ export class RunHud {
     const ribbonH = KIT_HEIGHT.ui_ribbon * this.ribbonPx();
     // Round 8 (owner 2026-12-06): the title, the cards and the hint are one block in the middle of the screen. It never
     // covers the progress bar and its label above, nor the skill bar below.
-    const minTop = this.bar.y + this.bar.h + this.fontSize(0.03, 13, 20) * 1.3;
-    const maxBottom = Math.min(this.height - 6, this.skillBar.top - 6);
+    let minTop = this.bar.y + this.bar.h + this.fontSize(0.03, 13, 20) * 1.3;
+    let maxBottom = Math.min(this.height - 6, this.skillBar.top - 6);
     const titleGap = 14;
     const hintH = hintSize * 2.2;
-    const room = maxBottom - minTop - ribbonH - titleGap - hintH;
+    let room = maxBottom - minTop - ribbonH - titleGap - hintH;
+    // A phone on its side (740 × 360) leaves only ~60 px between the two bars: the cards' text then ran out over the skill bar.
+    // When the cards would be too short to read, the block takes the whole height instead; the dim already covers the bars.
+    const squeezed = row ? room < MIN_CARD_TALL : (room - gap * (count - 1)) / count < MIN_CARD_WIDE;
+    if (squeezed) {
+      minTop = 6;
+      maxBottom = this.height - 4;
+      room = maxBottom - minTop - ribbonH - titleGap - hintH;
+    }
     let cardW: number;
     let cardH: number;
     if (row) {
       cardW = Math.min(270, (this.width - 40 - gap * (count - 1)) / count);
-      cardH = Math.min(256, room);
+      cardH = Math.min(squeezed ? 244 : 256, room);
     } else {
       cardW = Math.min(460, this.width - 32);
       cardH = Math.min(140, (room - gap * (count - 1)) / count);
@@ -569,6 +580,8 @@ export class RunHud {
     });
 
     this.choiceHint = this.overlayText(this.width / 2, areaTop + cardsH + hintSize * 0.8, t(this.spin ? 'choice.skip' : 'choice.hint'), hintSize, COLOR.muted).setOrigin(0.5, 0);
+    // Over the skill bar (short screens) the hint gets a dark plate so the slots behind it don't show through the letters.
+    if (squeezed) this.choiceHint.setBackgroundColor('rgba(12, 10, 18, 0.85)').setPadding(10, 3, 10, 3);
     this.updateSpin();
   }
 
@@ -783,7 +796,8 @@ export class RunHud {
     // The key number sits in the top-right corner, between the corner studs.
     this.overlayText(x + w / 2 - 11 * px, y - h / 2 + 3 * px, String(index + 1), descSize, COLOR.muted).setOrigin(1, 0);
 
-    const box = this.iconBox(tall ? Math.min(80, h * 0.3) : Math.min(80, h - pad * 2));
+    // A short side-by-side card (phone on its side) gives the description more of its height.
+    const box = this.iconBox(tall ? Math.min(80, h * (h < 250 ? 0.22 : 0.3)) : Math.min(80, h - pad * 2));
     if (tall) {
       const label = this.typeLabel(x, cursorY, info, labelSize, 0.5);
       cursorY += label + 8;
@@ -1202,7 +1216,14 @@ export class RunHud {
     bg.setInteractive({ useHandCursor: true }).on('pointerdown', () => this.scene.time.delayedCall(0, () => this.actions.pause()));
     this.pauseButton = [bg, icon];
     this.killsText.setX(x - size / 2 - 10);
-    this.comboText.setPosition(x + size / 2, y + size / 2 + 6);
+    // Under the pause button; on a narrow screen the progress bar runs the full width and its boss badge sits right
+    // there, so the combo goes below the badge instead.
+    let comboY = y + size / 2 + 6;
+    if (this.width < NARROW && !this.stage.noBoss) {
+      const badgeBottom = this.bar.y + this.bar.h / 2 + this.badgeSize(this.bar.scale, true) / 2;
+      comboY = Math.max(comboY, badgeBottom + 6);
+    }
+    this.comboText.setPosition(x + size / 2, comboY);
   }
 
   /**
