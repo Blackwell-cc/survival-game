@@ -1,6 +1,6 @@
 {
   "task": "N56-A-BOARDS",
-  "status": "PALETTE CHECKPOINT INTEGRITY PASS / latest soft-shape style NOT approved",
+  "status": "INTEGRITY PASS / READY FOR OWNER PALETTE CHOICE ONLY / NOT ALL9 STYLE PASS",
   "boards": 2,
   "skillsPerOption": 9,
   "backgroundsPerSkill": 2,
@@ -223,9 +223,9 @@
       "captionSourceBatchAndPhaseMatch": true
     }
   ],
-  "gradedNativeSinglePhaseWitnesses": 38,
-  "nativeAlphaBytesChecked": 2490368,
-  "nativeAlphaChecks": [
+  "gradedLegacySinglePhaseWitnesses": 36,
+  "nativeLegacyAlphaBytesChecked": 2359296,
+  "nativeLegacyAlphaChecks": [
     {
       "option": "a",
       "key": "mage-magicbolt-projectile",
@@ -310,15 +310,6 @@
     {
       "option": "a",
       "key": "mage-chainlightning-node",
-      "phase": 1,
-      "all65536NativeAlphaBytesUnchanged": true,
-      "boundsUnchanged": true,
-      "sourceEmptyPixelsRemainEmpty": true,
-      "accentFraction": 0.0
-    },
-    {
-      "option": "a",
-      "key": "mage-meteor-impact",
       "phase": 1,
       "all65536NativeAlphaBytesUnchanged": true,
       "boundsUnchanged": true,
@@ -489,15 +480,6 @@
     },
     {
       "option": "b",
-      "key": "mage-meteor-impact",
-      "phase": 1,
-      "all65536NativeAlphaBytesUnchanged": true,
-      "boundsUnchanged": true,
-      "sourceEmptyPixelsRemainEmpty": true,
-      "accentFraction": 0.05982905982905983
-    },
-    {
-      "option": "b",
       "key": "mage-manashield-loop",
       "phase": 2,
       "all65536NativeAlphaBytesUnchanged": true,
@@ -660,27 +642,91 @@
     241,
     244,
     251,
+    253,
     255,
     256
   ],
-  "legacyAlphaPolicy": "Native existing five-level channels retained byte-exact by owner-prescribed preserve-alpha concept grade; scaled render uses continuous8bit, no new5level quantization/cutoff/halo painting.",
   "readOnlyBaselineFiles31SHAUnchanged": true,
   "new27ProductionPacks": 0,
-  "newFXShapes": 0,
-  "imageGenCalls": 0,
+  "newFXShapesByBoards": 0,
+  "imageGenCallsByBoards": 0,
   "referencePixelsUsed": 0,
   "NORMALOnly": true,
   "ADDUsed": false,
   "heroBodyScreenReference": 126.5625,
   "heroOrAmbientPixelsGraded": false,
-  "visualReview": "Opened both complete saved boards. Element colours distinguish a; b is pink/magenta/violet with small elemental accents. Actual grass and darklair remain visible, no new grey/brown plate; Mage face visible inside ring/shield/blink. Debris/cracks retain source geometry. Latest soft/plump/no-outline correction supersedes conflicting legacy outline and alpha-lock requirements for future artwork. This report checks history integrity only, not style approval.",
+  "correctedMeteorV2": {
+    "sixNativeSheetsAll24PhaseRGBAExact": [
+      {
+        "option": "a",
+        "part": "warning",
+        "nativePath": "art/source/n56/style-v2/palettes/a/fx_legend_mage_meteor_warning_4f.png",
+        "sheetSHA256": "4e176a0625385b1c0a37d59807c7b006b65a867165f48ed383cedb2200bb474e",
+        "fourPhasesRGBAExact": true,
+        "sourceContractSHAExact": true
+      },
+      {
+        "option": "a",
+        "part": "impact",
+        "nativePath": "art/source/n56/style-v2/palettes/a/fx_legend_mage_meteor_impact_4f.png",
+        "sheetSHA256": "63e640cdc0d2d77c5ac33d9ae726dc9a1f59fab0bcd4672e49cc6ac453321c78",
+        "fourPhasesRGBAExact": true,
+        "sourceContractSHAExact": true
+      },
+      {
+        "option": "a",
+        "part": "fall",
+        "nativePath": "art/source/n56/style-v2/palettes/a/fx_legend_mage_meteor_fall_4f.png",
+        "sheetSHA256": "0c22287605f9debd1b44376f9752b7bf579d133a26fb4f9f818aab996b84f22c",
+        "fourPhasesRGBAExact": true,
+        "sourceContractSHAExact": true
+      },
+      {
+        "option": "b",
+        "part": "warning",
+        "nativePath": "art/source/n56/style-v2/palettes/b/fx_legend_mage_meteor_warning_4f.png",
+        "sheetSHA256": "fea8dc7588e6178f3b359111d8644be019d63b38369eba0d60a7d3ce1fd1bdec",
+        "fourPhasesRGBAExact": true,
+        "sourceContractSHAExact": true
+      },
+      {
+        "option": "b",
+        "part": "impact",
+        "nativePath": "art/source/n56/style-v2/palettes/b/fx_legend_mage_meteor_impact_4f.png",
+        "sheetSHA256": "aa863e1796cd87d26d493363d8a3d286371c809d3f6079fadcbfb7ca36e094ff",
+        "fourPhasesRGBAExact": true,
+        "sourceContractSHAExact": true
+      },
+      {
+        "option": "b",
+        "part": "fall",
+        "nativePath": "art/source/n56/style-v2/palettes/b/fx_legend_mage_meteor_fall_4f.png",
+        "sheetSHA256": "4af1d973a36dcd15657061d05ccc7f4be7e9ca5fde78c914b7d161ffaeead3a2",
+        "fourPhasesRGBAExact": true,
+        "sourceContractSHAExact": true
+      }
+    ],
+    "all12PhaseAlphaExactBetweenAandB": true,
+    "impactPeakPhase": 1,
+    "impactGround": [
+      128,
+      204
+    ],
+    "drawScaleProposal": 0.75,
+    "actualSavedMeteorCardsReconstructedRGBAExact": 4,
+    "noLegacyMeteorRendered": true,
+    "oldWitnessesUnusedHistoryOnly": [
+      "art/source/n56/boards/concept-components/a/mage-meteor-impact-phase1.png",
+      "art/source/n56/boards/concept-components/b/mage-meteor-impact-phase1.png"
+    ]
+  },
+  "visualReview": "Opened both complete saved final boards after rebuild: new meteor rounded white/pink or warm core reads clearly on darklair and actual grass, no legacy sharp meteor, no dark plate, body and FX unclipped. Other8 cards explicitly palette-only legacygeometry, not finalsoftstyle. Meteor actual new V2 Head variants, NORMAL without board grading.",
   "ownerChoice": null,
   "PartBAllowed": false,
+  "readyForOwnerPaletteChoice": true,
+  "ownerStyleApprovalAllNine": false,
   "runtimeCapture": false,
   "CodeIntegrated": false,
-  "sourceReportSHA256": "d57a9c26a948ba2948bb68ef4c03408f71caddc664b15bdef2bc605596c90cef",
-  "paletteOnlyOldGeometry": true,
-  "latestSoftShapeStyleApproved": false,
-  "awaitingCorrectedMeteorSource": true,
-  "readyForOwnerStyleChoice": false
+  "sourceReportSHA256": "7fd61e80fe64a1faf5e0adef1c71839cd97e1ca288c780aa4058a3d17108dcd9",
+  "verifierSHA256": "4568531a6475269d4cd5fe75bb0a9b4fc430f1a20d279380bf7a6c8e27307b56"
 }

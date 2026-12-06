@@ -1,18 +1,22 @@
 {
   "task": "N56-A-BOARDS",
-  "status": "PALETTE-ONLY HISTORY CHECKPOINT / OLD N54 GEOMETRY / NOT LATEST STYLE APPROVAL",
+  "status": "READY FOR OWNER PALETTE CHOICE / V2 METEOR +8 LEGACY PALETTE CONCEPTS",
   "ownerChoice": null,
   "PartBAllowed": false,
+  "readyForOwnerPaletteChoice": true,
+  "readyForOwnerStyleChoice": false,
+  "ownerStyleApprovalAllNine": false,
+  "awaitingCorrectedMeteorSource": false,
   "boards": [
     {
       "option": "a",
       "path": "docs/art-previews/n56-board-a.png",
-      "sha256": "4a6aedf3e72fee13dc8b4ee4fc8c094f6bc43f5ae0711b9a707c6a9783bf7537",
+      "sha256": "38ebe30fef911064a0a2e07367ec20edeb4d45b356957af49482bdd2f8d6acca",
       "size": [
         1920,
         5022
       ],
-      "RGBA_SHA256": "9fb7dcd7b39e347c73309a3bdb4e84794c2137ef923365fec5d503716b5a946f",
+      "RGBA_SHA256": "0caa074cc805e437c8cf60c77c5b62fe28645dda81f8e0bff57a5dcea9c05731",
       "skills": [
         "magicBolt",
         "fireball",
@@ -29,18 +33,19 @@
         "grass"
       ],
       "opaqueFinalBoard": true,
-      "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false
+      "containsEightLegacyPaletteRows": true,
+      "containsCorrectedMeteorV2": true,
+      "ownerStyleApprovalAllNine": false
     },
     {
       "option": "b",
       "path": "docs/art-previews/n56-board-b.png",
-      "sha256": "2b6806470041152fded110a6838359f299fd59954e3c114d29285e6f4a8f454f",
+      "sha256": "e3e481067607e152d854b0af3f2549e15728879294c2f5f58175b7658556995b",
       "size": [
         1920,
         5022
       ],
-      "RGBA_SHA256": "bd06d780a7fd04d7f582dd5d529761771bb59cc269c5e7d062d97e5896585a02",
+      "RGBA_SHA256": "08dbe18d85855d26941e6e7fe2d5e176ce28182ddb15512c8d37c688019fdc30",
       "skills": [
         "magicBolt",
         "fireball",
@@ -57,8 +62,9 @@
         "grass"
       ],
       "opaqueFinalBoard": true,
-      "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false
+      "containsEightLegacyPaletteRows": true,
+      "containsCorrectedMeteorV2": true,
+      "ownerStyleApprovalAllNine": false
     }
   ],
   "skillIDs": [
@@ -110,9 +116,13 @@
     }
   },
   "MageBodyReference": {
-    "file": {
+    "cast": {
       "path": "art/incoming/hero_mage_legendary_cast_6f.png",
       "sha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c"
+    },
+    "idle": {
+      "path": "art/incoming/hero_mage_legendary_idle_2f.png",
+      "sha256": "aab99c43ea096f1043ba47d26e4abeaf2e2e583d80e458fef7f881c2044a2100"
     },
     "sourceRuntime": {
       "path": "docs/art-previews/n54-legend-runtime.json",
@@ -1116,26 +1126,26 @@
     {
       "skillId": "meteor",
       "element": "fire",
-      "batch": "05",
-      "actualSourceTimelineIndex": 15,
-      "sourceTimelineTimeMs": 1200,
-      "selectionReason": "Published actual JSON peak chosen for its named part/phase, not blanket frame2.",
+      "batch": "N56-V2",
+      "actualSourceTimelineIndex": 33,
+      "sourceTimelineTimeMs": 1320,
+      "selectionReason": "New V2 rounded impact phase1 at actual Head peak1.32s; native ground[128,204], draw.75. Optional existing Head neon-crack concept, not legacy brown ground.",
       "sourceReport": {
-        "path": "docs/art-previews/n54-legend-skills-batch05.json",
-        "sha256": "64c60417ee6d439cc86ed24e6949cdb227df1cc6971e13761e4e0b4bec7dba40"
+        "path": "docs/art-previews/n56-pilot-motion.json",
+        "sha256": "c7bff0c778207ddff08ba64b50a6753f282e1126cf9ef818cb41909e1a6a5ca7"
       },
       "sourcePanelWasMirrored": false,
       "boardUsesOriginalPreMirrorRightFacingGeometry": true,
       "hero": {
         "file": {
-          "path": "art/incoming/hero_mage_legendary_cast_6f.png",
-          "sha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c"
+          "path": "art/incoming/hero_mage_legendary_idle_2f.png",
+          "sha256": "aab99c43ea096f1043ba47d26e4abeaf2e2e583d80e458fef7f881c2044a2100"
         },
-        "state": "cast",
-        "frame": 5,
+        "state": "idle",
+        "frame": 0,
         "groundScreen": [
-          1130,
-          500
+          650,
+          730
         ],
         "nativeGroundOrigin": [
           128,
@@ -1145,153 +1155,114 @@
         "screenScale": 0.84375,
         "bodyScreenReference": 126.5625,
         "actualRig": {
-          "grip": [
-            170,
-            118
+          "headBoundsIncludingHat": [
+            76,
+            43,
+            159,
+            107
           ],
-          "weaponTip": [
-            178,
-            43
-          ],
-          "offhand": [
-            96,
-            135
-          ],
+          "headIncludesHat": true,
+          "brim": 76,
           "brimPoint": [
             142,
-            80
+            76
           ],
-          "gemLightCenter": [
-            177,
-            65
-          ],
-          "headBoundsIncludingHat": [
-            77,
-            40,
-            158,
-            103
+          "grip": [
+            165,
+            117
           ],
           "fist": [
-            164,
-            112,
-            177,
+            158,
+            109,
+            173,
             125
           ],
           "offhandFist": [
-            89,
-            128,
-            104,
-            143
+            88,
+            126,
+            103,
+            142
           ],
-          "freePalmCentre": [
-            96,
-            135
+          "weaponTip": [
+            178,
+            41
           ],
           "weaponAxisPoint": [
-            177,
+            178,
+            64
+          ],
+          "gemLightCenter": [
+            178,
+            64
+          ],
+          "bookPoint": [
+            210,
+            114
+          ],
+          "weaponRole": "ring staff; floating book is independent layer",
+          "effectAnchor": [
+            179,
             65
           ],
-          "weaponAngleDegrees": 7.52,
-          "index": 5,
+          "weaponAngleDegrees": 13.78,
+          "cell": [
+            256,
+            256
+          ],
           "groundOrigin": [
             128,
             192
           ],
           "footPixelRow": 191,
-          "cell": [
-            256,
-            256
-          ],
-          "bodyBounds": [
-            78,
-            42,
-            199,
-            192
-          ],
-          "brim": 80,
-          "headIncludesHat": true,
-          "emitter": [
-            96,
-            135
-          ],
-          "emitterRole": "free palm",
-          "release": false,
-          "durationMs": 67,
-          "measuredPointAdjustments": [
-            {
-              "point": "weaponTip",
-              "before": [
-                180,
-                43
-              ],
-              "after": [
-                178,
-                43
-              ]
-            }
-          ],
-          "sourceSha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c",
-          "frameSha256": "1b000126239e7c81f915f0889ab9c1c4176ba35510b5d681be04649928cf9fb8",
           "angleConvention": "0 up,90 right,clockwise",
           "boxConvention": "maxima exclusive",
-          "chargePoint": [
-            96,
-            135
-          ]
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "aab99c43ea096f1043ba47d26e4abeaf2e2e583d80e458fef7f881c2044a2100",
+          "index": 0,
+          "bodyBounds": [
+            76,
+            39,
+            200,
+            192
+          ],
+          "frameSha256": "eaf662142e5b659736bb32c2a2c2f384985631e6f6e933b86bc1fbb8c707a6bc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            178,
+            64
+          ],
+          "emitterRole": "staff gem",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
         }
       },
       "parts": [
         {
-          "key": "mage-meteor-impact",
+          "key": "n56-v2-meteor-impact",
           "phase": 1,
-          "source": {
-            "path": "art/incoming/fx_legend_mage_meteor_impact_4f.png",
-            "sha256": "5b849153297fc6519ee9c9fd163d42f1ec7f53c507609a8f56a576e659807810"
-          },
-          "sourceCrop": [
+          "nativeOrigin": [
+            128,
+            204
+          ],
+          "drawScale": 0.75,
+          "screenScale": 1.265625,
+          "colourVariantIsHeadSource": true
+        },
+        {
+          "key": "head-neon-ground-crack-concept",
+          "phase": 0,
+          "nativeOrigin": [
             256,
-            0,
-            512,
             256
           ],
-          "nativeRGBA_SHA256": "cb828ade15bb86f7557094342f42dbc56bcfa7c94c06795c228640c014350ad2",
-          "nativeAlpha_SHA256": "f7ee68a839d53e61bd442e405b925e7e091e190d9facc15f6fdb52f40673db96",
-          "nativeAlphaLevels": [
-            0,
-            64,
-            128,
-            192,
-            255
-          ],
-          "placement": {
-            "view": "right",
-            "key": "mage-meteor-impact",
-            "phase": 1,
-            "occlusion": "impact above target, below hero",
-            "eventProposal": {
-              "triggerMs": 1040,
-              "phaseMs": 100,
-              "sameGroundAsWarningAndFall": true
-            },
-            "proposedWorldAnchorMode": "target-ground",
-            "targetBodyAnchor": "same meteor warning/leading-tip endpoint",
-            "screenPoint": [
-              1530,
-              500
-            ],
-            "origin": [
-              128,
-              224
-            ],
-            "screenScale": 1.265625,
-            "topLeft": [
-              1368,
-              216
-            ],
-            "flipped": false
-          }
+          "drawScale": 0.49,
+          "colourVariantIsHeadSource": true
         }
-      ]
+      ],
+      "paletteOnlyOldGeometry": false,
+      "correctedMeteorV2": true
     },
     {
       "skillId": "manaShield",
@@ -3113,86 +3084,6 @@
             250,
             255,
             255
-          ]
-        ]
-      },
-      "gradePolicy": {
-        "operation": "per-source-pixel RGB light/colour LUT only, explicitly authorized concept grade",
-        "tone": "(0.2126R+0.7152G+0.0722B)^0.78, channels normalized0..1",
-        "solidInkRole": "original A>=192 and original luminance<0.32: preserve original dark detail in low-luma indigo/plum; A unchanged",
-        "optionBAccents": "original source RGB colour roles only; choose rare bright elemental palette colours up to6% visible samples. No coordinate pattern, new spark, shape, alpha, rim or halo painted.",
-        "alpha": "Native source channel byte-exact, including legacy five-level N54 inputs. Continuous8bit rendering arises from ordinary premultiplied BILINEAR sampling only; no new five-level quantization or128cutoff.",
-        "blend": "NORMAL only; never ADD",
-        "newShapeOrAuthoredAnimation": false,
-        "sourceGeometryChanged": false
-      },
-      "centreSamples": []
-    },
-    {
-      "key": "mage-meteor-impact",
-      "phase": 1,
-      "option": "a",
-      "element": "fire",
-      "gradedNativeConceptWitness": {
-        "path": "art/source/n56/boards/concept-components/a/mage-meteor-impact-phase1.png",
-        "sha256": "6b964d5f6ed9a786f557f3bbbd089be560354e11ed956711ebfb281e0554347f"
-      },
-      "witnessIsSingleExistingPhaseNotProductionSheet": true,
-      "sourceNativeSheet": {
-        "path": "art/incoming/fx_legend_mage_meteor_impact_4f.png",
-        "sha256": "5b849153297fc6519ee9c9fd163d42f1ec7f53c507609a8f56a576e659807810"
-      },
-      "colourRole": "elemental neon",
-      "sourceRGBA_SHA256": "cb828ade15bb86f7557094342f42dbc56bcfa7c94c06795c228640c014350ad2",
-      "gradedRGBA_SHA256": "0c7cc3831810b0d2896dc56cc93acfc0817ffd11e7594a244ead2a57d2dd5d2c",
-      "alphaSHA256SourceAndGraded": "f7ee68a839d53e61bd442e405b925e7e091e190d9facc15f6fdb52f40673db96",
-      "alphaByteExact": true,
-      "boundsUnchanged": true,
-      "emptySourcePixelsAddedAlpha": 0,
-      "solidInkRolePixels": 3143,
-      "accentPixels": 0,
-      "visiblePixels": 13572,
-      "accentFraction": 0.0,
-      "accentSourceColours": [],
-      "palette": {
-        "stops": [
-          0,
-          0.18,
-          0.42,
-          0.62,
-          0.82,
-          1
-        ],
-        "RGB": [
-          [
-            32,
-            7,
-            55
-          ],
-          [
-            159,
-            22,
-            193
-          ],
-          [
-            255,
-            48,
-            143
-          ],
-          [
-            255,
-            95,
-            45
-          ],
-          [
-            255,
-            202,
-            53
-          ],
-          [
-            255,
-            255,
-            235
           ]
         ]
       },
@@ -5498,120 +5389,6 @@
       "centreSamples": []
     },
     {
-      "key": "mage-meteor-impact",
-      "phase": 1,
-      "option": "b",
-      "element": "fire",
-      "gradedNativeConceptWitness": {
-        "path": "art/source/n56/boards/concept-components/b/mage-meteor-impact-phase1.png",
-        "sha256": "97187c35838cd26d429bb4817b7611c2e72dd78f1825894310613cd38de6f827"
-      },
-      "witnessIsSingleExistingPhaseNotProductionSheet": true,
-      "sourceNativeSheet": {
-        "path": "art/incoming/fx_legend_mage_meteor_impact_4f.png",
-        "sha256": "5b849153297fc6519ee9c9fd163d42f1ec7f53c507609a8f56a576e659807810"
-      },
-      "colourRole": "unified pink-magenta-violet with small original-colour elemental accents",
-      "sourceRGBA_SHA256": "cb828ade15bb86f7557094342f42dbc56bcfa7c94c06795c228640c014350ad2",
-      "gradedRGBA_SHA256": "a4719c45a593ac6103d6c6579502119d109e02ded8ae33a55b0782d29f090da8",
-      "alphaSHA256SourceAndGraded": "f7ee68a839d53e61bd442e405b925e7e091e190d9facc15f6fdb52f40673db96",
-      "alphaByteExact": true,
-      "boundsUnchanged": true,
-      "emptySourcePixelsAddedAlpha": 0,
-      "solidInkRolePixels": 3143,
-      "accentPixels": 812,
-      "visiblePixels": 13572,
-      "accentFraction": 0.05982905982905983,
-      "accentSourceColours": [
-        {
-          "sourceRGB": [
-            251,
-            252,
-            222
-          ],
-          "pixels": 445,
-          "targetAccentRGB": [
-            255,
-            184,
-            78
-          ]
-        },
-        {
-          "sourceRGB": [
-            251,
-            250,
-            187
-          ],
-          "pixels": 313,
-          "targetAccentRGB": [
-            255,
-            184,
-            78
-          ]
-        },
-        {
-          "sourceRGB": [
-            249,
-            216,
-            137
-          ],
-          "pixels": 54,
-          "targetAccentRGB": [
-            255,
-            184,
-            78
-          ]
-        }
-      ],
-      "palette": {
-        "stops": [
-          0,
-          0.24,
-          0.53,
-          0.78,
-          1
-        ],
-        "RGB": [
-          [
-            59,
-            15,
-            112
-          ],
-          [
-            124,
-            39,
-            216
-          ],
-          [
-            204,
-            63,
-            243
-          ],
-          [
-            255,
-            134,
-            241
-          ],
-          [
-            255,
-            244,
-            255
-          ]
-        ]
-      },
-      "gradePolicy": {
-        "operation": "per-source-pixel RGB light/colour LUT only, explicitly authorized concept grade",
-        "tone": "(0.2126R+0.7152G+0.0722B)^0.78, channels normalized0..1",
-        "solidInkRole": "original A>=192 and original luminance<0.32: preserve original dark detail in low-luma indigo/plum; A unchanged",
-        "optionBAccents": "original source RGB colour roles only; choose rare bright elemental palette colours up to6% visible samples. No coordinate pattern, new spark, shape, alpha, rim or halo painted.",
-        "alpha": "Native source channel byte-exact, including legacy five-level N54 inputs. Continuous8bit rendering arises from ordinary premultiplied BILINEAR sampling only; no new five-level quantization or128cutoff.",
-        "blend": "NORMAL only; never ADD",
-        "newShapeOrAuthoredAnimation": false,
-        "sourceGeometryChanged": false
-      },
-      "centreSamples": []
-    },
-    {
       "key": "mage-manashield-loop",
       "phase": 2,
       "option": "b",
@@ -6774,8 +6551,8 @@
       "contentRGBA_SHA256": "a5eb0d2ed071cdd088801134e4e21c9084221a0665a385edb55602b26ec4327a",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "a",
@@ -6856,8 +6633,8 @@
       "contentRGBA_SHA256": "a5eb0d2ed071cdd088801134e4e21c9084221a0665a385edb55602b26ec4327a",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "a",
@@ -6944,8 +6721,8 @@
       "contentRGBA_SHA256": "d024f902d7fb2475484f1ba5b29b1504b5347a1e5c86c953deec02f20fb3618f",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "a",
@@ -7032,8 +6809,8 @@
       "contentRGBA_SHA256": "d024f902d7fb2475484f1ba5b29b1504b5347a1e5c86c953deec02f20fb3618f",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "a",
@@ -7201,8 +6978,8 @@
       "contentRGBA_SHA256": "6a6de65e116556461178dd4a93a182e248b89f48f5634c9ab8d6cbeb78a17767",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "a",
@@ -7370,8 +7147,8 @@
       "contentRGBA_SHA256": "6a6de65e116556461178dd4a93a182e248b89f48f5634c9ab8d6cbeb78a17767",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "a",
@@ -7697,8 +7474,8 @@
       "contentRGBA_SHA256": "d51341dfd3782966411bfeac97518fbb9d50ca988cfa8d75db2eea699da998a4",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "a",
@@ -8024,8 +7801,8 @@
       "contentRGBA_SHA256": "d51341dfd3782966411bfeac97518fbb9d50ca988cfa8d75db2eea699da998a4",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "a",
@@ -8038,84 +7815,129 @@
         2800
       ],
       "contentRect": [
-        188,
-        2436,
-        771,
-        2668
+        99,
+        2355,
+        860,
+        2748
       ],
       "contentPixelScale": 1,
       "heroBodyScreenReference": 126.5625,
-      "partsCount": 1,
+      "partsCount": 2,
       "render": {
         "contentCropFromOriginalScene": [
-          1083,
-          297,
-          1666,
-          529
+          602,
+          526,
+          1363,
+          919
         ],
-        "contentRGBA_SHA256": "ef0b4dc32c00f9cdaa4b84137887c1ae1004773e7732439e448e2d9a31181cec",
+        "contentRGBA_SHA256": "e1901aa9978f7493ed5a6449c122d040d0c5cb80899f792e48e790def3fad53b",
         "sourceSceneSize": [
           1920,
           1080
         ],
         "heroSourceTopLeft": [
-          1022,
-          338
+          542,
+          568
         ],
-        "heroFrameRGBA_SHA256": "1b000126239e7c81f915f0889ab9c1c4176ba35510b5d681be04649928cf9fb8",
+        "heroFrameRGBA_SHA256": "eaf662142e5b659736bb32c2a2c2f384985631e6f6e933b86bc1fbb8c707a6bc",
         "parts": [
           {
-            "key": "mage-meteor-impact",
-            "phase": 1,
-            "gradedRGBA_SHA256": "0c7cc3831810b0d2896dc56cc93acfc0817ffd11e7594a244ead2a57d2dd5d2c",
-            "originalPlacement": {
-              "view": "right",
-              "key": "mage-meteor-impact",
-              "phase": 1,
-              "occlusion": "impact above target, below hero",
-              "eventProposal": {
-                "triggerMs": 1040,
-                "phaseMs": 100,
-                "sameGroundAsWarningAndFall": true
-              },
-              "proposedWorldAnchorMode": "target-ground",
-              "targetBodyAnchor": "same meteor warning/leading-tip endpoint",
-              "screenPoint": [
-                1530,
-                500
-              ],
-              "origin": [
-                128,
-                224
-              ],
-              "screenScale": 1.265625,
-              "topLeft": [
-                1368,
-                216
-              ],
-              "flipped": false
+            "key": "head-neon-ground-crack-concept",
+            "phase": 0,
+            "source": {
+              "path": "art/source/n56/compositor/neon-ground-crack-a-concept.png",
+              "sha256": "a93e3b8bbe82cb327a14d42dadd05d70b2ca5ac0f6fb3f16bf775060a6fc91fa"
             },
-            "frontBackSplitNativeRow": null,
-            "operation": "original source-scale/position, no bbox fitting",
-            "topLeft": [
-              1368,
-              216
+            "nativeRGBA_SHA256": "ff0581a1c31797f6b835857a4c411b73995a5b4c8e7add54b287b25fcf5261c5",
+            "nativeAlpha_SHA256": "f8bff48918f723d58c3c6ebc97c2acc11007578d136436b273f80a1c62218e51",
+            "sourceCrop": [
+              0,
+              0,
+              512,
+              512
             ],
+            "nativeOrigin": [
+              256,
+              256
+            ],
+            "groundScreen": [
+              1180,
+              730
+            ],
+            "drawScaleProposal": 0.49,
+            "screenScale": 0.826875,
+            "topLeft": [
+              968,
+              518
+            ],
+            "renderedSize": [
+              423,
+              423
+            ],
+            "renderedAlphaLevels": 253,
+            "renderedRGBA_SHA256": "849873a8a57609d3403006f9eb99a8010d1e8638e6426b410070e049c5a337ba",
+            "colourGradeAppliedByBoards": false,
+            "blend": "NORMAL",
+            "sourceManifest": {
+              "path": "art/source/n56/compositor/ground-crack-concepts.json",
+              "sha256": "70cd760187276559a840a228061dafda3648f38e0640d52d275dd0f31833d6da"
+            }
+          },
+          {
+            "key": "n56-v2-meteor-impact",
+            "phase": 1,
+            "source": {
+              "path": "art/source/n56/style-v2/palettes/a/fx_legend_mage_meteor_impact_4f.png",
+              "sha256": "63e640cdc0d2d77c5ac33d9ae726dc9a1f59fab0bcd4672e49cc6ac453321c78"
+            },
+            "nativeRGBA_SHA256": "b60c40ed141e67d366fa48e0411483365b551c52996fc087d113680aff2febd8",
+            "nativeAlpha_SHA256": "cfcbf64f04a2e4ccf683b250801fdf0f2d9c38c4c27c204bc0533f911ca5a57d",
+            "sourceCrop": [
+              256,
+              0,
+              512,
+              256
+            ],
+            "nativeOrigin": [
+              128,
+              204
+            ],
+            "groundScreen": [
+              1180,
+              730
+            ],
+            "drawScaleProposal": 0.75,
             "screenScale": 1.265625,
+            "topLeft": [
+              1018,
+              472
+            ],
             "renderedSize": [
               324,
               324
             ],
             "renderedAlphaLevels": 256,
-            "blend": "NORMAL"
+            "renderedRGBA_SHA256": "821e00b3e6ad9d0154f436a4308ea0e839198dfcc6021f9b7762c0fad59f9207",
+            "colourGradeAppliedByBoards": false,
+            "blend": "NORMAL",
+            "sourceManifest": {
+              "path": "art/source/n56/style-v2/palettes/manifest-a.json",
+              "sha256": "b5c10892bd7bcb5459cac841765d800dfb095b8de10767900b8cb1b4a35b4f85"
+            }
           }
+        ],
+        "headPeakTimeSeconds": 1.32,
+        "noLegacyMeteorRendered": true,
+        "impactNativeOrigin": [
+          128,
+          204
         ]
       },
-      "contentRGBA_SHA256": "ef0b4dc32c00f9cdaa4b84137887c1ae1004773e7732439e448e2d9a31181cec",
+      "contentRGBA_SHA256": "e1901aa9978f7493ed5a6449c122d040d0c5cb80899f792e48e790def3fad53b",
       "blend": "NORMAL",
-      "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": true
+      "paletteOnlyOldGeometry": false,
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": true
     },
     {
       "option": "a",
@@ -8128,84 +7950,129 @@
         2800
       ],
       "contentRect": [
-        1148,
-        2436,
-        1731,
-        2668
+        1059,
+        2355,
+        1820,
+        2748
       ],
       "contentPixelScale": 1,
       "heroBodyScreenReference": 126.5625,
-      "partsCount": 1,
+      "partsCount": 2,
       "render": {
         "contentCropFromOriginalScene": [
-          1083,
-          297,
-          1666,
-          529
+          602,
+          526,
+          1363,
+          919
         ],
-        "contentRGBA_SHA256": "ef0b4dc32c00f9cdaa4b84137887c1ae1004773e7732439e448e2d9a31181cec",
+        "contentRGBA_SHA256": "e1901aa9978f7493ed5a6449c122d040d0c5cb80899f792e48e790def3fad53b",
         "sourceSceneSize": [
           1920,
           1080
         ],
         "heroSourceTopLeft": [
-          1022,
-          338
+          542,
+          568
         ],
-        "heroFrameRGBA_SHA256": "1b000126239e7c81f915f0889ab9c1c4176ba35510b5d681be04649928cf9fb8",
+        "heroFrameRGBA_SHA256": "eaf662142e5b659736bb32c2a2c2f384985631e6f6e933b86bc1fbb8c707a6bc",
         "parts": [
           {
-            "key": "mage-meteor-impact",
-            "phase": 1,
-            "gradedRGBA_SHA256": "0c7cc3831810b0d2896dc56cc93acfc0817ffd11e7594a244ead2a57d2dd5d2c",
-            "originalPlacement": {
-              "view": "right",
-              "key": "mage-meteor-impact",
-              "phase": 1,
-              "occlusion": "impact above target, below hero",
-              "eventProposal": {
-                "triggerMs": 1040,
-                "phaseMs": 100,
-                "sameGroundAsWarningAndFall": true
-              },
-              "proposedWorldAnchorMode": "target-ground",
-              "targetBodyAnchor": "same meteor warning/leading-tip endpoint",
-              "screenPoint": [
-                1530,
-                500
-              ],
-              "origin": [
-                128,
-                224
-              ],
-              "screenScale": 1.265625,
-              "topLeft": [
-                1368,
-                216
-              ],
-              "flipped": false
+            "key": "head-neon-ground-crack-concept",
+            "phase": 0,
+            "source": {
+              "path": "art/source/n56/compositor/neon-ground-crack-a-concept.png",
+              "sha256": "a93e3b8bbe82cb327a14d42dadd05d70b2ca5ac0f6fb3f16bf775060a6fc91fa"
             },
-            "frontBackSplitNativeRow": null,
-            "operation": "original source-scale/position, no bbox fitting",
-            "topLeft": [
-              1368,
-              216
+            "nativeRGBA_SHA256": "ff0581a1c31797f6b835857a4c411b73995a5b4c8e7add54b287b25fcf5261c5",
+            "nativeAlpha_SHA256": "f8bff48918f723d58c3c6ebc97c2acc11007578d136436b273f80a1c62218e51",
+            "sourceCrop": [
+              0,
+              0,
+              512,
+              512
             ],
+            "nativeOrigin": [
+              256,
+              256
+            ],
+            "groundScreen": [
+              1180,
+              730
+            ],
+            "drawScaleProposal": 0.49,
+            "screenScale": 0.826875,
+            "topLeft": [
+              968,
+              518
+            ],
+            "renderedSize": [
+              423,
+              423
+            ],
+            "renderedAlphaLevels": 253,
+            "renderedRGBA_SHA256": "849873a8a57609d3403006f9eb99a8010d1e8638e6426b410070e049c5a337ba",
+            "colourGradeAppliedByBoards": false,
+            "blend": "NORMAL",
+            "sourceManifest": {
+              "path": "art/source/n56/compositor/ground-crack-concepts.json",
+              "sha256": "70cd760187276559a840a228061dafda3648f38e0640d52d275dd0f31833d6da"
+            }
+          },
+          {
+            "key": "n56-v2-meteor-impact",
+            "phase": 1,
+            "source": {
+              "path": "art/source/n56/style-v2/palettes/a/fx_legend_mage_meteor_impact_4f.png",
+              "sha256": "63e640cdc0d2d77c5ac33d9ae726dc9a1f59fab0bcd4672e49cc6ac453321c78"
+            },
+            "nativeRGBA_SHA256": "b60c40ed141e67d366fa48e0411483365b551c52996fc087d113680aff2febd8",
+            "nativeAlpha_SHA256": "cfcbf64f04a2e4ccf683b250801fdf0f2d9c38c4c27c204bc0533f911ca5a57d",
+            "sourceCrop": [
+              256,
+              0,
+              512,
+              256
+            ],
+            "nativeOrigin": [
+              128,
+              204
+            ],
+            "groundScreen": [
+              1180,
+              730
+            ],
+            "drawScaleProposal": 0.75,
             "screenScale": 1.265625,
+            "topLeft": [
+              1018,
+              472
+            ],
             "renderedSize": [
               324,
               324
             ],
             "renderedAlphaLevels": 256,
-            "blend": "NORMAL"
+            "renderedRGBA_SHA256": "821e00b3e6ad9d0154f436a4308ea0e839198dfcc6021f9b7762c0fad59f9207",
+            "colourGradeAppliedByBoards": false,
+            "blend": "NORMAL",
+            "sourceManifest": {
+              "path": "art/source/n56/style-v2/palettes/manifest-a.json",
+              "sha256": "b5c10892bd7bcb5459cac841765d800dfb095b8de10767900b8cb1b4a35b4f85"
+            }
           }
+        ],
+        "headPeakTimeSeconds": 1.32,
+        "noLegacyMeteorRendered": true,
+        "impactNativeOrigin": [
+          128,
+          204
         ]
       },
-      "contentRGBA_SHA256": "ef0b4dc32c00f9cdaa4b84137887c1ae1004773e7732439e448e2d9a31181cec",
+      "contentRGBA_SHA256": "e1901aa9978f7493ed5a6449c122d040d0c5cb80899f792e48e790def3fad53b",
       "blend": "NORMAL",
-      "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": true
+      "paletteOnlyOldGeometry": false,
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": true
     },
     {
       "option": "a",
@@ -8329,8 +8196,8 @@
       "contentRGBA_SHA256": "22603df10ea3b1e11fd3e548a690e471bf46c551db2cb190778043e3d9422f97",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "a",
@@ -8454,8 +8321,8 @@
       "contentRGBA_SHA256": "22603df10ea3b1e11fd3e548a690e471bf46c551db2cb190778043e3d9422f97",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "a",
@@ -8537,8 +8404,8 @@
       "contentRGBA_SHA256": "9a11b379d4382de110d61546dcb95d832ea775acbadcd9ca30170f563584c0a2",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "a",
@@ -8620,8 +8487,8 @@
       "contentRGBA_SHA256": "9a11b379d4382de110d61546dcb95d832ea775acbadcd9ca30170f563584c0a2",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "a",
@@ -8764,8 +8631,8 @@
       "contentRGBA_SHA256": "d434d0634de334b85fa4ac481df9b4feb0dd3ada595104bb40df8ad11c0c1f47",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "a",
@@ -8908,8 +8775,8 @@
       "contentRGBA_SHA256": "d434d0634de334b85fa4ac481df9b4feb0dd3ada595104bb40df8ad11c0c1f47",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "a",
@@ -9092,8 +8959,8 @@
       "contentRGBA_SHA256": "80eccd2edc05302a830d35336069ecac407058b6fe79ebfefce34319eb456478",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "a",
@@ -9276,8 +9143,8 @@
       "contentRGBA_SHA256": "80eccd2edc05302a830d35336069ecac407058b6fe79ebfefce34319eb456478",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "b",
@@ -9358,8 +9225,8 @@
       "contentRGBA_SHA256": "ef8bdbd7d81c6a8a189a5a841aea480122da33c16c89ed9f1a8f932de53f9ea0",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "b",
@@ -9440,8 +9307,8 @@
       "contentRGBA_SHA256": "ef8bdbd7d81c6a8a189a5a841aea480122da33c16c89ed9f1a8f932de53f9ea0",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "b",
@@ -9528,8 +9395,8 @@
       "contentRGBA_SHA256": "0ae72a7367c90910690579adbcce56d20f06d7cf419ff882acfcf4f4628cd20d",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "b",
@@ -9616,8 +9483,8 @@
       "contentRGBA_SHA256": "0ae72a7367c90910690579adbcce56d20f06d7cf419ff882acfcf4f4628cd20d",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "b",
@@ -9785,8 +9652,8 @@
       "contentRGBA_SHA256": "6033b2227f7a83132a11b7622187a72f1219c08ed8b1ef6976609b1dbe4545e8",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "b",
@@ -9954,8 +9821,8 @@
       "contentRGBA_SHA256": "6033b2227f7a83132a11b7622187a72f1219c08ed8b1ef6976609b1dbe4545e8",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "b",
@@ -10281,8 +10148,8 @@
       "contentRGBA_SHA256": "c6e76eb0eda5f3d41d5c31ac7ab3eff8634126b3646e8a3da1270c89346ed81c",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "b",
@@ -10608,8 +10475,8 @@
       "contentRGBA_SHA256": "c6e76eb0eda5f3d41d5c31ac7ab3eff8634126b3646e8a3da1270c89346ed81c",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "b",
@@ -10622,84 +10489,129 @@
         2800
       ],
       "contentRect": [
-        188,
-        2436,
-        771,
-        2668
+        99,
+        2355,
+        860,
+        2748
       ],
       "contentPixelScale": 1,
       "heroBodyScreenReference": 126.5625,
-      "partsCount": 1,
+      "partsCount": 2,
       "render": {
         "contentCropFromOriginalScene": [
-          1083,
-          297,
-          1666,
-          529
+          602,
+          526,
+          1363,
+          919
         ],
-        "contentRGBA_SHA256": "5f535875a5495b7277a8eda6e9f72c65bfe87642cf0b96fabb994b5fa15555e8",
+        "contentRGBA_SHA256": "ca6e25ba78414cd69d32d569d1b44d20be020fcb8c163fe3092486695d6bf7cd",
         "sourceSceneSize": [
           1920,
           1080
         ],
         "heroSourceTopLeft": [
-          1022,
-          338
+          542,
+          568
         ],
-        "heroFrameRGBA_SHA256": "1b000126239e7c81f915f0889ab9c1c4176ba35510b5d681be04649928cf9fb8",
+        "heroFrameRGBA_SHA256": "eaf662142e5b659736bb32c2a2c2f384985631e6f6e933b86bc1fbb8c707a6bc",
         "parts": [
           {
-            "key": "mage-meteor-impact",
-            "phase": 1,
-            "gradedRGBA_SHA256": "a4719c45a593ac6103d6c6579502119d109e02ded8ae33a55b0782d29f090da8",
-            "originalPlacement": {
-              "view": "right",
-              "key": "mage-meteor-impact",
-              "phase": 1,
-              "occlusion": "impact above target, below hero",
-              "eventProposal": {
-                "triggerMs": 1040,
-                "phaseMs": 100,
-                "sameGroundAsWarningAndFall": true
-              },
-              "proposedWorldAnchorMode": "target-ground",
-              "targetBodyAnchor": "same meteor warning/leading-tip endpoint",
-              "screenPoint": [
-                1530,
-                500
-              ],
-              "origin": [
-                128,
-                224
-              ],
-              "screenScale": 1.265625,
-              "topLeft": [
-                1368,
-                216
-              ],
-              "flipped": false
+            "key": "head-neon-ground-crack-concept",
+            "phase": 0,
+            "source": {
+              "path": "art/source/n56/compositor/neon-ground-crack-b-concept.png",
+              "sha256": "827703b6c85c8277e0ea1d37b28a02b4697945cc7c7cb5a08c5540ec24686af7"
             },
-            "frontBackSplitNativeRow": null,
-            "operation": "original source-scale/position, no bbox fitting",
-            "topLeft": [
-              1368,
-              216
+            "nativeRGBA_SHA256": "ae3c055102188adf47c694bdd488eb308297d45f646ddc49df08f6951f6f8fde",
+            "nativeAlpha_SHA256": "f8bff48918f723d58c3c6ebc97c2acc11007578d136436b273f80a1c62218e51",
+            "sourceCrop": [
+              0,
+              0,
+              512,
+              512
             ],
+            "nativeOrigin": [
+              256,
+              256
+            ],
+            "groundScreen": [
+              1180,
+              730
+            ],
+            "drawScaleProposal": 0.49,
+            "screenScale": 0.826875,
+            "topLeft": [
+              968,
+              518
+            ],
+            "renderedSize": [
+              423,
+              423
+            ],
+            "renderedAlphaLevels": 253,
+            "renderedRGBA_SHA256": "3ac76c1cc34717c51772942e4d1fe1718c8e84783c8f49dc450bfd363e02b091",
+            "colourGradeAppliedByBoards": false,
+            "blend": "NORMAL",
+            "sourceManifest": {
+              "path": "art/source/n56/compositor/ground-crack-concepts.json",
+              "sha256": "70cd760187276559a840a228061dafda3648f38e0640d52d275dd0f31833d6da"
+            }
+          },
+          {
+            "key": "n56-v2-meteor-impact",
+            "phase": 1,
+            "source": {
+              "path": "art/source/n56/style-v2/palettes/b/fx_legend_mage_meteor_impact_4f.png",
+              "sha256": "aa863e1796cd87d26d493363d8a3d286371c809d3f6079fadcbfb7ca36e094ff"
+            },
+            "nativeRGBA_SHA256": "015eeee4012c33e3503c0a3fb509fcaadba1012e2212b57525236c07abc14a58",
+            "nativeAlpha_SHA256": "cfcbf64f04a2e4ccf683b250801fdf0f2d9c38c4c27c204bc0533f911ca5a57d",
+            "sourceCrop": [
+              256,
+              0,
+              512,
+              256
+            ],
+            "nativeOrigin": [
+              128,
+              204
+            ],
+            "groundScreen": [
+              1180,
+              730
+            ],
+            "drawScaleProposal": 0.75,
             "screenScale": 1.265625,
+            "topLeft": [
+              1018,
+              472
+            ],
             "renderedSize": [
               324,
               324
             ],
             "renderedAlphaLevels": 256,
-            "blend": "NORMAL"
+            "renderedRGBA_SHA256": "4c1d1148498c071c857f6d299f8563cc9c879c5ed594155e56dbc3cac9b24d03",
+            "colourGradeAppliedByBoards": false,
+            "blend": "NORMAL",
+            "sourceManifest": {
+              "path": "art/source/n56/style-v2/palettes/manifest-b.json",
+              "sha256": "dbdb29b2904b9d94b6ed720b3a661a75bcd5fa7ee1956587737af813afdfa33e"
+            }
           }
+        ],
+        "headPeakTimeSeconds": 1.32,
+        "noLegacyMeteorRendered": true,
+        "impactNativeOrigin": [
+          128,
+          204
         ]
       },
-      "contentRGBA_SHA256": "5f535875a5495b7277a8eda6e9f72c65bfe87642cf0b96fabb994b5fa15555e8",
+      "contentRGBA_SHA256": "ca6e25ba78414cd69d32d569d1b44d20be020fcb8c163fe3092486695d6bf7cd",
       "blend": "NORMAL",
-      "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": true
+      "paletteOnlyOldGeometry": false,
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": true
     },
     {
       "option": "b",
@@ -10712,84 +10624,129 @@
         2800
       ],
       "contentRect": [
-        1148,
-        2436,
-        1731,
-        2668
+        1059,
+        2355,
+        1820,
+        2748
       ],
       "contentPixelScale": 1,
       "heroBodyScreenReference": 126.5625,
-      "partsCount": 1,
+      "partsCount": 2,
       "render": {
         "contentCropFromOriginalScene": [
-          1083,
-          297,
-          1666,
-          529
+          602,
+          526,
+          1363,
+          919
         ],
-        "contentRGBA_SHA256": "5f535875a5495b7277a8eda6e9f72c65bfe87642cf0b96fabb994b5fa15555e8",
+        "contentRGBA_SHA256": "ca6e25ba78414cd69d32d569d1b44d20be020fcb8c163fe3092486695d6bf7cd",
         "sourceSceneSize": [
           1920,
           1080
         ],
         "heroSourceTopLeft": [
-          1022,
-          338
+          542,
+          568
         ],
-        "heroFrameRGBA_SHA256": "1b000126239e7c81f915f0889ab9c1c4176ba35510b5d681be04649928cf9fb8",
+        "heroFrameRGBA_SHA256": "eaf662142e5b659736bb32c2a2c2f384985631e6f6e933b86bc1fbb8c707a6bc",
         "parts": [
           {
-            "key": "mage-meteor-impact",
-            "phase": 1,
-            "gradedRGBA_SHA256": "a4719c45a593ac6103d6c6579502119d109e02ded8ae33a55b0782d29f090da8",
-            "originalPlacement": {
-              "view": "right",
-              "key": "mage-meteor-impact",
-              "phase": 1,
-              "occlusion": "impact above target, below hero",
-              "eventProposal": {
-                "triggerMs": 1040,
-                "phaseMs": 100,
-                "sameGroundAsWarningAndFall": true
-              },
-              "proposedWorldAnchorMode": "target-ground",
-              "targetBodyAnchor": "same meteor warning/leading-tip endpoint",
-              "screenPoint": [
-                1530,
-                500
-              ],
-              "origin": [
-                128,
-                224
-              ],
-              "screenScale": 1.265625,
-              "topLeft": [
-                1368,
-                216
-              ],
-              "flipped": false
+            "key": "head-neon-ground-crack-concept",
+            "phase": 0,
+            "source": {
+              "path": "art/source/n56/compositor/neon-ground-crack-b-concept.png",
+              "sha256": "827703b6c85c8277e0ea1d37b28a02b4697945cc7c7cb5a08c5540ec24686af7"
             },
-            "frontBackSplitNativeRow": null,
-            "operation": "original source-scale/position, no bbox fitting",
-            "topLeft": [
-              1368,
-              216
+            "nativeRGBA_SHA256": "ae3c055102188adf47c694bdd488eb308297d45f646ddc49df08f6951f6f8fde",
+            "nativeAlpha_SHA256": "f8bff48918f723d58c3c6ebc97c2acc11007578d136436b273f80a1c62218e51",
+            "sourceCrop": [
+              0,
+              0,
+              512,
+              512
             ],
+            "nativeOrigin": [
+              256,
+              256
+            ],
+            "groundScreen": [
+              1180,
+              730
+            ],
+            "drawScaleProposal": 0.49,
+            "screenScale": 0.826875,
+            "topLeft": [
+              968,
+              518
+            ],
+            "renderedSize": [
+              423,
+              423
+            ],
+            "renderedAlphaLevels": 253,
+            "renderedRGBA_SHA256": "3ac76c1cc34717c51772942e4d1fe1718c8e84783c8f49dc450bfd363e02b091",
+            "colourGradeAppliedByBoards": false,
+            "blend": "NORMAL",
+            "sourceManifest": {
+              "path": "art/source/n56/compositor/ground-crack-concepts.json",
+              "sha256": "70cd760187276559a840a228061dafda3648f38e0640d52d275dd0f31833d6da"
+            }
+          },
+          {
+            "key": "n56-v2-meteor-impact",
+            "phase": 1,
+            "source": {
+              "path": "art/source/n56/style-v2/palettes/b/fx_legend_mage_meteor_impact_4f.png",
+              "sha256": "aa863e1796cd87d26d493363d8a3d286371c809d3f6079fadcbfb7ca36e094ff"
+            },
+            "nativeRGBA_SHA256": "015eeee4012c33e3503c0a3fb509fcaadba1012e2212b57525236c07abc14a58",
+            "nativeAlpha_SHA256": "cfcbf64f04a2e4ccf683b250801fdf0f2d9c38c4c27c204bc0533f911ca5a57d",
+            "sourceCrop": [
+              256,
+              0,
+              512,
+              256
+            ],
+            "nativeOrigin": [
+              128,
+              204
+            ],
+            "groundScreen": [
+              1180,
+              730
+            ],
+            "drawScaleProposal": 0.75,
             "screenScale": 1.265625,
+            "topLeft": [
+              1018,
+              472
+            ],
             "renderedSize": [
               324,
               324
             ],
             "renderedAlphaLevels": 256,
-            "blend": "NORMAL"
+            "renderedRGBA_SHA256": "4c1d1148498c071c857f6d299f8563cc9c879c5ed594155e56dbc3cac9b24d03",
+            "colourGradeAppliedByBoards": false,
+            "blend": "NORMAL",
+            "sourceManifest": {
+              "path": "art/source/n56/style-v2/palettes/manifest-b.json",
+              "sha256": "dbdb29b2904b9d94b6ed720b3a661a75bcd5fa7ee1956587737af813afdfa33e"
+            }
           }
+        ],
+        "headPeakTimeSeconds": 1.32,
+        "noLegacyMeteorRendered": true,
+        "impactNativeOrigin": [
+          128,
+          204
         ]
       },
-      "contentRGBA_SHA256": "5f535875a5495b7277a8eda6e9f72c65bfe87642cf0b96fabb994b5fa15555e8",
+      "contentRGBA_SHA256": "ca6e25ba78414cd69d32d569d1b44d20be020fcb8c163fe3092486695d6bf7cd",
       "blend": "NORMAL",
-      "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": true
+      "paletteOnlyOldGeometry": false,
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": true
     },
     {
       "option": "b",
@@ -10913,8 +10870,8 @@
       "contentRGBA_SHA256": "1405883a0764407a60e4e49808cf53a0f3cec7d26fef052a83ec5e45bdfe119e",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "b",
@@ -11038,8 +10995,8 @@
       "contentRGBA_SHA256": "1405883a0764407a60e4e49808cf53a0f3cec7d26fef052a83ec5e45bdfe119e",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "b",
@@ -11121,8 +11078,8 @@
       "contentRGBA_SHA256": "fabcc0bc2995edd8ba1f2ed38f1e2a1fb6da85b31d00f7705fb692473d91f334",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "b",
@@ -11204,8 +11161,8 @@
       "contentRGBA_SHA256": "fabcc0bc2995edd8ba1f2ed38f1e2a1fb6da85b31d00f7705fb692473d91f334",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "b",
@@ -11348,8 +11305,8 @@
       "contentRGBA_SHA256": "d5bc1d3d0a8188598eb789ec26b6d48df22fc33503a38c56a94603c525e98a5c",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "b",
@@ -11492,8 +11449,8 @@
       "contentRGBA_SHA256": "d5bc1d3d0a8188598eb789ec26b6d48df22fc33503a38c56a94603c525e98a5c",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "b",
@@ -11676,8 +11633,8 @@
       "contentRGBA_SHA256": "e682f95310e46d0567a862267b0890ae9c96dba9a267a44ddea9afd51f01fafc",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     },
     {
       "option": "b",
@@ -11860,8 +11817,8 @@
       "contentRGBA_SHA256": "e682f95310e46d0567a862267b0890ae9c96dba9a267a44ddea9afd51f01fafc",
       "blend": "NORMAL",
       "paletteOnlyOldGeometry": true,
-      "latestSoftShapeStyleApproved": false,
-      "meteorRequiresCorrectedSource": false
+      "latestSoftShapeStyleApprovedByOwner": false,
+      "correctedMeteorV2": false
     }
   ],
   "gradePolicy": {
@@ -11888,12 +11845,14 @@
   },
   "readOnlyBaseline": {
     "path": "art/source/n56/read-only-baseline.json",
-    "sha256": "401287685263e4f1d33c926989517207cbc611da3669b11717cf4eea1ed14816"
+    "sha256": "f6ea5d57fe0ee53a93a5726433795a886476a24964bbead0c01614a542b2347e"
   },
   "readOnlyFilesChecked": 31,
   "ownerRequest": {
     "path": "art/source/n56/owner-request-20261206.txt",
-    "sha256": "827698e776087e10000ec43f147b52a142d1f96a59017aa5a8179e23a0a814aa"
+    "sha256": "2adee717c39a1ddb2ff1947f059bc139c741a98646afcd86159352b588283814",
+    "originalAttachmentSHA256": "827698e776087e10000ec43f147b52a142d1f96a59017aa5a8179e23a0a814aa",
+    "hashEncoding": "sha256-utf8-lf"
   },
   "ownerReference": {
     "path": "art/source/n56/references/owner-neon-line-light.png",
@@ -11901,7 +11860,7 @@
   },
   "builder": {
     "path": "art/source/n56/boards/build.py",
-    "sha256": "58c67d495fdd51dd5de37c8b1d4f46b8a6845d9c7c9d0921118558503e9b99cd"
+    "sha256": "576376bddebac3b8a8f019060f8cb65e5f223f44c3064ae377983012268c7c01"
   },
   "builtInImageGenCallsByBoards": 0,
   "newAuthoredFXShapes": 0,
@@ -11912,27 +11871,59 @@
   "runtimeCapture": false,
   "CodeIntegrated": false,
   "HeadAccepted": false,
-  "limits": [
-    "Original N54 native alpha is preserved byte-exact, including its legacy5level inputs. Ordinary scaled rendering uses continuous8bit alpha; this is not a claim of newly authored soft27packs.",
-    "Only RGB/light grades and existing source-part assembly are shown. Existing geometry/debris/cracks/phase positions remain; no procedural new aura, spark or outline was painted.",
-    "Board meteor is a legacy-peak colour concept, not either W1/W2 freshly edited meteor pilot.",
-    "No owner selection, PartB, gameplay or damage claim."
-  ],
-  "paletteOnlyOldGeometry": true,
-  "latestSoftShapeStyleApproved": false,
-  "readyForOwnerStyleChoice": false,
-  "awaitingCorrectedMeteorSource": true,
-  "latestOwnerRevision": {
-    "source": "Owner direct instruction relayed by Head2026-12-06 during checkpoint",
-    "newReferenceIDs": [
-      "8cf99b5c",
-      "40232ebe",
-      "8ea98cd3"
+  "correctedMeteorV2": {
+    "paletteManifests": [
+      {
+        "path": "art/source/n56/style-v2/palettes/manifest-a.json",
+        "sha256": "b5c10892bd7bcb5459cac841765d800dfb095b8de10767900b8cb1b4a35b4f85"
+      },
+      {
+        "path": "art/source/n56/style-v2/palettes/manifest-b.json",
+        "sha256": "dbdb29b2904b9d94b6ed720b3a661a75bcd5fa7ee1956587737af813afdfa33e"
+      }
     ],
-    "primaryNewReferenceID": "8ea98cd3",
-    "target": "NO OUTLINE; soft plump white-pink/magenta-violet rounded masses; no sharp legacy ribbons",
-    "supersedesConflictingDarkOutlineAndLegacySharpAlphaLock": true,
-    "newReferenceImagesInspectedByThisCheckpoint": false,
-    "nextStep": "Wait for corrected shared meteor sources. Replace meteor peak then; other8 remain palette concepts on legacy geometry. No new9packs or PartB."
-  }
+    "peakPhase": 1,
+    "peakTimeSeconds": 1.32,
+    "sourceReferenceIndexAt25fps": 33,
+    "nativeGroundOrigin": [
+      128,
+      204
+    ],
+    "drawScaleProposal": 0.75,
+    "cameraScale": 1.6875,
+    "sourceNativeByteExact": true,
+    "boardGradeApplied": false,
+    "legacyMeteorUsed": false,
+    "headPilotProof": {
+      "path": "docs/art-previews/n56-pilot-motion.json",
+      "sha256": "c7bff0c778207ddff08ba64b50a6753f282e1126cf9ef818cb41909e1a6a5ca7"
+    },
+    "headCrackConcept": {
+      "path": "art/source/n56/compositor/ground-crack-concepts.json",
+      "sha256": "70cd760187276559a840a228061dafda3648f38e0640d52d275dd0f31833d6da"
+    },
+    "readyForPaletteChoiceOnly": true
+  },
+  "latestOwnerRevision": {
+    "primaryReference": {
+      "path": "art/source/n56/style-v2/references/primary-owner-light-style.png",
+      "sha256": "ceb03b093dacc6237149e54ab8e4c830bba01f1501f42ad04c622c808c358727"
+    },
+    "primaryReferenceOpened": true,
+    "target": "No outline; soft plump white-pink/magenta-violet rounded light masses",
+    "supersedesLegacyOutlineAndAlphaLock": true,
+    "ownerLatest": {
+      "path": "art/source/n56/style-v2/owner-latest.json",
+      "sha256": "49e7d1714544f8b6b8a12bfa38746dcb1ef848717631ebc1bcc0526feb2aa6ad"
+    }
+  },
+  "historicalUnusedWitnesses": [
+    "art/source/n56/boards/concept-components/a/mage-meteor-impact-phase1.png",
+    "art/source/n56/boards/concept-components/b/mage-meteor-impact-phase1.png"
+  ],
+  "limits": [
+    "Eight other skill rows are palette-only concepts on legacy N54 geometry, NOT final soft style or owner approved shapes.",
+    "Meteor uses actual new V2 impact phase1, not old meteor; optional existing Head neon-crack layer is a separate concept. Warning/fall phases are linked in the existing Head GIFs, not simultaneous peak layers.",
+    "No owner palette choice, PartB27, runtime integration or damage claim."
+  ]
 }

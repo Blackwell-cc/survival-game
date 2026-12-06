@@ -1,27 +1,28 @@
-# N56 — PALETTE-ONLY HISTORY CHECKPOINT
+# N56 — A/B palette choice boards
 
-**NOT latest soft-shape style approval.** Owner subsequently required no outline and soft plump white-pink/magenta-violet masses. This checkpoint preserves only colour options on legacy geometry. The old meteor is awaiting corrected shared sources; the other eight are palette-only legacy-geometry concepts. Owner choice and PartB remain pending. New reference IDs were relayed, not inspected by this checkpoint.
-**PartA only. Owner has not chosen a/b; PartB has not started.**
+**PartA ready for OWNER PALETTE choice only; owner has not chosen A/B. No PartB or runtime claim.**
 
-- [Optiona — elemental neon](n56-board-a.png)
-- [Optionb — unified pink/magenta/violet](n56-board-b.png)
+- [A — elemental colours](n56-board-a.png)
+- [B — unified pink / magenta / violet](n56-board-b.png)
 
-Each skill row compares actual dark-lair stone(left) and public/assets/tile_grass_a.png(right), both NORMAL with no tinted floor overlay. Actual unchanged Mage reference126.5625screenpx; content is translated/cropped for layout at1:1pixels, never shrunk to fit. Board sizes: [1920, 5022].
+Meteor now uses actual corrected **V2 impact phase1** (native ground[128,204], draw.75, camera1.6875), not the superseded sharp meteor. The separate existing Head neon-crack concept is placed with the same world ground as the new impact. No board colour grade is applied to these Head variants.
 
-These are explicitly requested RGB/light concept grades on original N54 peaks, not9newpacks or gameplay. Geometry, phase shapes, rocks/debris/cracks, native source alpha and source socket placements are preserved. No new aura, halo, glyph, star, outline or effect shape was painted. The current native alpha is copied exactly, including legacy5level inputs; only ordinary premultiplied BILINEAR rendering creates continuous8bit screenalpha. Freshly edited meteor pilots are supplied separately byW1/W2.
+The other **eight rows are palette-only / legacy geometry / NOT final soft style**. They illustrate colour selection and do not claim that their shapes meet the latest rounded/borderless direction.
 
-| Skill | Actual source peak | Rationale |
+Both backgrounds are actual dark-lair stone and public/assets/tile_grass_a.png with NORMAL blending. Unchanged Mage reference126.5625screenpx; content pixels are translated at1:1, not shrunk. Board size: [1920, 5022].
+
+| Skill | Actual source peak | Scope |
 | --- | --- | --- |
-| magicBolt | batch01 tick6: mage-magicbolt-projectile:2 | Actual flight peak: projectile phase2 at timeline6. Legacy impact phase1 is an explicit eight-ray star; excluded by N56 rule using stage selection, not painted away. |
-| fireball | batch02 tick13: mage-fireball-explosion:1 | Published actual JSON peak chosen for its named part/phase, not blanket frame2. |
-| frostRing | batch04 tick4: mage-frostring-loop:2, mage-frostring-spikes:2, mage-frostring-hit:0 | Published actual JSON peak chosen for its named part/phase, not blanket frame2. |
-| chainLightning | batch04 tick5: mage-chainlightning-segment:1, mage-chainlightning-segment:2, mage-chainlightning-node:0, mage-chainlightning-hit:0, mage-chainlightning-node:1, mage-chainlightning-hit:0 | Actual first two-link discharge at timeline5 with node0/node1 and hit0; retains measured endpoints and avoids maximal spiky node2. Not a frame2 blanket selection. |
-| meteor | batch05 tick15: mage-meteor-impact:1 | Published actual JSON peak chosen for its named part/phase, not blanket frame2. |
-| manaShield | batch07 tick4: mage-manashield-loop:2, mage-manashield-hit:0 | Published actual JSON peak chosen for its named part/phase, not blanket frame2. |
-| blink | batch07 tick10: mage-blink-arrive:1 | Published actual JSON peak chosen for its named part/phase, not blanket frame2. |
-| iceLance | batch10 tick9: mage-icelance-trail:3, mage-icelance-flight:1 | Published actual JSON peak chosen for its named part/phase, not blanket frame2. |
-| thunderStorm | batch08 tick10: mage-thunderstorm-field:1, mage-thunderstorm-strike:1, mage-thunderstorm-impact:0 | Published actual JSON peak chosen for its named part/phase, not blanket frame2. |
+| magicBolt | batch01 tick6: mage-magicbolt-projectile:2 | Palette-only legacy geometry |
+| fireball | batch02 tick13: mage-fireball-explosion:1 | Palette-only legacy geometry |
+| frostRing | batch04 tick4: mage-frostring-loop:2, mage-frostring-spikes:2, mage-frostring-hit:0 | Palette-only legacy geometry |
+| chainLightning | batch04 tick5: mage-chainlightning-segment:1, mage-chainlightning-segment:2, mage-chainlightning-node:0, mage-chainlightning-hit:0, mage-chainlightning-node:1, mage-chainlightning-hit:0 | Palette-only legacy geometry |
+| meteor | batchN56-V2 tick33: n56-v2-meteor-impact:1, head-neon-ground-crack-concept:0 | Corrected V2 meteor |
+| manaShield | batch07 tick4: mage-manashield-loop:2, mage-manashield-hit:0 | Palette-only legacy geometry |
+| blink | batch07 tick10: mage-blink-arrive:1 | Palette-only legacy geometry |
+| iceLance | batch10 tick9: mage-icelance-trail:3, mage-icelance-flight:1 | Palette-only legacy geometry |
+| thunderStorm | batch08 tick10: mage-thunderstorm-field:1, mage-thunderstorm-strike:1, mage-thunderstorm-impact:0 | Palette-only legacy geometry |
 
-Optiona: fire/meteor white-yellow-orange-hotpink/magentarim; icewhite-aqua-cyan-blue/indigo; lightningwhite-electricblue-violet; magicwhite-pink-magenta-purple. Optionb: core#fff4ff/pink#ff86f1/magenta#cc3ff3/rim#7c27d8/ink#3b0f70 with <=6% small original-colour element accents. Dark source components remain solid plum/indigo ink, light rims follow existing geometry.
+Meteor motion examples (existing Head proofs, not new board animations): [A](n56-meteor-a.gif) / [B](n56-meteor-b.gif). Exact peak time1.32s, impactphase1.
 
-[Full provenance, sourcefiles/framecrops/socket transforms, RGBgrade/palette/alpha witnesses and board rectangles](n56-boards.json). Head owns finalmeteorGIFs, publication and the ownerchoice prompt; no independent push from this producer.
+[Source bindings, exact native frame hashes, origins, board crops, colour/alpha witnesses and scope](n56-boards.json). Previous sharp meteor and palette-only checkpoints remain in Git history. Two old meteor witness files are retained as unused history only. Head controls publication and the owner palette-choice prompt.
