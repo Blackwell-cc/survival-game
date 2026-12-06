@@ -4368,9 +4368,11 @@
         "fx_legend_embers_4f.png"
       ],
       "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
-        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): ร่างฮีโร่ตำนานของบทนำฉาก 1 (Warrior/Mage ท่ายืน วิ่ง โจมตี ร่าย เจ็บ ตาย) วงไฟใต้เท้า ประกายไฟ วิญญาณมังกรและไฟที่ปลายดาบ (Warrior) วงแสง คริสตัล หนังสือ ไฟที่ไม้เท้า (Mage) วางตามจุดที่ Codex วัดไว้ทุกเฟรม",
+        "evidence": "src/render/prologueArt.ts (BODY_SHEETS, legendLook, drawAura ใช้ grip/tip/palm จาก __N54_POINTS__.legend), vite.config.ts n54Points, src/scenes/RunScene.ts (heroLook ในบทนำ) · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Classes without a legend body (Archer, Assassin, Cleric) play the prologue in the Warrior legend body until theirs exist.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -4437,9 +4439,11 @@
         "fx_lair_mounted_hoof_wake_4f.png"
       ],
       "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
-        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): องครักษ์รังมังกร 4 แบบ (lairAxe lairBrute lairCaster lairMounted) ในบทนำฉาก 1 ใช้ท่ายืน เดิน โจมตีของตัวเอง และเอฟเฟกต์ขนนก คบไฟ เปลวไฟ ลูกไฟ ฝุ่นกีบม้า ตามจุดยึดที่ Codex วัดไว้",
+        "evidence": "src/data/monsters.ts (4 ตัวใหม่), src/render/looks.ts lairLook, src/render/prologueArt.ts (lairPose, drawGuards, drawCasterBolts), src/scenes/RunScene.ts drawEnemies · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Balance is prologue-only (the legend is meant to sweep them). Hit flash is a soft additive glow instead of solid white for these four.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -4504,9 +4508,53 @@
         "fx_legend_mage_icelance_shatter_4f.png"
       ],
       "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
+      },
+      "usageOverrides": {
+        "fx_legend_mage_magicbolt_charge_4f.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่วาด: เกมยิงทันทีไม่มีช่วงชาร์จ",
+          "notes": "Loaded with the prologue art but not drawn yet."
+        },
+        "fx_legend_mage_fireball_charge_4f.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่วาด: เกมยิงทันทีไม่มีช่วงชาร์จ",
+          "notes": "Loaded with the prologue art but not drawn yet."
+        },
+        "fx_legend_warrior_swordwave_charge_4f.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่วาด: เกมยิงทันทีไม่มีช่วงชาร์จ",
+          "notes": "Loaded with the prologue art but not drawn yet."
+        },
+        "fx_legend_warrior_warcry_aura_4f.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่วาด: ใช้แค่จังหวะระเบิด ส่วนออร่าค้างรอสกิลนี้เข้าชุดบทนำ",
+          "notes": "Loaded with the prologue art but not drawn yet."
+        },
+        "fx_legend_mage_manashield_loop_4f.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่วาด: โล่มานาไม่อยู่ในชุดสกิลบทนำ",
+          "notes": "Loaded with the prologue art but not drawn yet."
+        },
+        "fx_legend_mage_manashield_break_4f.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่วาด: โล่มานาไม่อยู่ในชุดสกิลบทนำ",
+          "notes": "Loaded with the prologue art but not drawn yet."
+        },
+        "fx_legend_warrior_bladeorbit_hit_4f.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่วาด: เกมไม่ส่งเหตุการณ์ตอนดาบวนโดนศัตรู",
+          "notes": "Loaded with the prologue art but not drawn yet."
+        },
+        "fx_legend_mage_icelance_trail_4f.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่วาด: หอกน้ำแข็งไม่อยู่ในชุดสกิลบทนำ",
+          "notes": "Loaded with the prologue art but not drawn yet."
+        }
       }
     }
   ]

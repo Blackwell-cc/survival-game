@@ -742,7 +742,7 @@
       "animation": "docs/art-previews/n54-legend-hero-effects.gif",
       "notes": "docs/art-previews/n54-code-handoff.md",
       "usageCounts": {
-        "ready-to-integrate": 20
+        "integrated-code-referenced": 20
       }
     },
     {
@@ -767,7 +767,7 @@
       "preview": "docs/art-previews/n54-minions-four-gameproof.png",
       "notes": "docs/art-previews/n54-minions-handoff.md",
       "usageCounts": {
-        "ready-to-integrate": 20
+        "integrated-code-referenced": 20
       }
     },
     {
@@ -779,7 +779,8 @@
       "preview": "docs/art-previews/n54-legend-skills-batch10-game-scale.png",
       "notes": "docs/art-previews/n54-legend-skill-event-handoff.md",
       "usageCounts": {
-        "ready-to-integrate": 49
+        "integrated-code-referenced": 41,
+        "ready-to-integrate": 8
       }
     }
   ],
@@ -24212,11 +24213,20 @@
       "cellSize": 256,
       "frames": 2,
       "runtimeTarget": "public/assets/hero_warrior_legendary_idle_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          512,
+          256
+        ],
+        "sha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
-        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): ร่างฮีโร่ตำนานของบทนำฉาก 1 (Warrior/Mage ท่ายืน วิ่ง โจมตี ร่าย เจ็บ ตาย) วงไฟใต้เท้า ประกายไฟ วิญญาณมังกรและไฟที่ปลายดาบ (Warrior) วงแสง คริสตัล หนังสือ ไฟที่ไม้เท้า (Mage) วางตามจุดที่ Codex วัดไว้ทุกเฟรม",
+        "evidence": "src/render/prologueArt.ts (BODY_SHEETS, legendLook, drawAura ใช้ grip/tip/palm จาก __N54_POINTS__.legend), vite.config.ts n54Points, src/scenes/RunScene.ts (heroLook ในบทนำ) · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Classes without a legend body (Archer, Assassin, Cleric) play the prologue in the Warrior legend body until theirs exist.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24235,11 +24245,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/hero_warrior_legendary_run_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "965243f4262a3261f6c48bf564690992654a01764084516cba4ac11b19e939d7"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
-        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): ร่างฮีโร่ตำนานของบทนำฉาก 1 (Warrior/Mage ท่ายืน วิ่ง โจมตี ร่าย เจ็บ ตาย) วงไฟใต้เท้า ประกายไฟ วิญญาณมังกรและไฟที่ปลายดาบ (Warrior) วงแสง คริสตัล หนังสือ ไฟที่ไม้เท้า (Mage) วางตามจุดที่ Codex วัดไว้ทุกเฟรม",
+        "evidence": "src/render/prologueArt.ts (BODY_SHEETS, legendLook, drawAura ใช้ grip/tip/palm จาก __N54_POINTS__.legend), vite.config.ts n54Points, src/scenes/RunScene.ts (heroLook ในบทนำ) · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Classes without a legend body (Archer, Assassin, Cleric) play the prologue in the Warrior legend body until theirs exist.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24258,11 +24277,20 @@
       "cellSize": 256,
       "frames": 6,
       "runtimeTarget": "public/assets/hero_warrior_legendary_attack_6f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1536,
+          256
+        ],
+        "sha256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
-        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): ร่างฮีโร่ตำนานของบทนำฉาก 1 (Warrior/Mage ท่ายืน วิ่ง โจมตี ร่าย เจ็บ ตาย) วงไฟใต้เท้า ประกายไฟ วิญญาณมังกรและไฟที่ปลายดาบ (Warrior) วงแสง คริสตัล หนังสือ ไฟที่ไม้เท้า (Mage) วางตามจุดที่ Codex วัดไว้ทุกเฟรม",
+        "evidence": "src/render/prologueArt.ts (BODY_SHEETS, legendLook, drawAura ใช้ grip/tip/palm จาก __N54_POINTS__.legend), vite.config.ts n54Points, src/scenes/RunScene.ts (heroLook ในบทนำ) · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Classes without a legend body (Archer, Assassin, Cleric) play the prologue in the Warrior legend body until theirs exist.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24281,11 +24309,20 @@
       "cellSize": 256,
       "frames": 6,
       "runtimeTarget": "public/assets/hero_warrior_legendary_cast_6f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1536,
+          256
+        ],
+        "sha256": "051fbc8d451ddf3285f9ae866c727fec6603ee64e5a9893af2ff87813147dce3"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
-        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): ร่างฮีโร่ตำนานของบทนำฉาก 1 (Warrior/Mage ท่ายืน วิ่ง โจมตี ร่าย เจ็บ ตาย) วงไฟใต้เท้า ประกายไฟ วิญญาณมังกรและไฟที่ปลายดาบ (Warrior) วงแสง คริสตัล หนังสือ ไฟที่ไม้เท้า (Mage) วางตามจุดที่ Codex วัดไว้ทุกเฟรม",
+        "evidence": "src/render/prologueArt.ts (BODY_SHEETS, legendLook, drawAura ใช้ grip/tip/palm จาก __N54_POINTS__.legend), vite.config.ts n54Points, src/scenes/RunScene.ts (heroLook ในบทนำ) · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Classes without a legend body (Archer, Assassin, Cleric) play the prologue in the Warrior legend body until theirs exist.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24304,11 +24341,20 @@
       "cellSize": 256,
       "frames": 2,
       "runtimeTarget": "public/assets/hero_warrior_legendary_hurt_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          512,
+          256
+        ],
+        "sha256": "6f33b8e95998325efe91d69d566f286ceae4868648799af3a189ee0e35ab9499"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
-        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): ร่างฮีโร่ตำนานของบทนำฉาก 1 (Warrior/Mage ท่ายืน วิ่ง โจมตี ร่าย เจ็บ ตาย) วงไฟใต้เท้า ประกายไฟ วิญญาณมังกรและไฟที่ปลายดาบ (Warrior) วงแสง คริสตัล หนังสือ ไฟที่ไม้เท้า (Mage) วางตามจุดที่ Codex วัดไว้ทุกเฟรม",
+        "evidence": "src/render/prologueArt.ts (BODY_SHEETS, legendLook, drawAura ใช้ grip/tip/palm จาก __N54_POINTS__.legend), vite.config.ts n54Points, src/scenes/RunScene.ts (heroLook ในบทนำ) · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Classes without a legend body (Archer, Assassin, Cleric) play the prologue in the Warrior legend body until theirs exist.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24327,11 +24373,20 @@
       "cellSize": 256,
       "frames": 6,
       "runtimeTarget": "public/assets/hero_warrior_legendary_death_6f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1536,
+          256
+        ],
+        "sha256": "102769a8369b976f8d7f7ed39b786d2a1fc08962daa22e07c3e50478c2190b07"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
-        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): ร่างฮีโร่ตำนานของบทนำฉาก 1 (Warrior/Mage ท่ายืน วิ่ง โจมตี ร่าย เจ็บ ตาย) วงไฟใต้เท้า ประกายไฟ วิญญาณมังกรและไฟที่ปลายดาบ (Warrior) วงแสง คริสตัล หนังสือ ไฟที่ไม้เท้า (Mage) วางตามจุดที่ Codex วัดไว้ทุกเฟรม",
+        "evidence": "src/render/prologueArt.ts (BODY_SHEETS, legendLook, drawAura ใช้ grip/tip/palm จาก __N54_POINTS__.legend), vite.config.ts n54Points, src/scenes/RunScene.ts (heroLook ในบทนำ) · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Classes without a legend body (Archer, Assassin, Cleric) play the prologue in the Warrior legend body until theirs exist.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24350,11 +24405,20 @@
       "cellSize": 256,
       "frames": 2,
       "runtimeTarget": "public/assets/hero_mage_legendary_idle_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          512,
+          256
+        ],
+        "sha256": "aab99c43ea096f1043ba47d26e4abeaf2e2e583d80e458fef7f881c2044a2100"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
-        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): ร่างฮีโร่ตำนานของบทนำฉาก 1 (Warrior/Mage ท่ายืน วิ่ง โจมตี ร่าย เจ็บ ตาย) วงไฟใต้เท้า ประกายไฟ วิญญาณมังกรและไฟที่ปลายดาบ (Warrior) วงแสง คริสตัล หนังสือ ไฟที่ไม้เท้า (Mage) วางตามจุดที่ Codex วัดไว้ทุกเฟรม",
+        "evidence": "src/render/prologueArt.ts (BODY_SHEETS, legendLook, drawAura ใช้ grip/tip/palm จาก __N54_POINTS__.legend), vite.config.ts n54Points, src/scenes/RunScene.ts (heroLook ในบทนำ) · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Classes without a legend body (Archer, Assassin, Cleric) play the prologue in the Warrior legend body until theirs exist.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24373,11 +24437,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/hero_mage_legendary_run_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "c4a5f0ba7c584a0b3857c7563465445023aa37ec3a698f1cb0925f96df440703"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
-        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): ร่างฮีโร่ตำนานของบทนำฉาก 1 (Warrior/Mage ท่ายืน วิ่ง โจมตี ร่าย เจ็บ ตาย) วงไฟใต้เท้า ประกายไฟ วิญญาณมังกรและไฟที่ปลายดาบ (Warrior) วงแสง คริสตัล หนังสือ ไฟที่ไม้เท้า (Mage) วางตามจุดที่ Codex วัดไว้ทุกเฟรม",
+        "evidence": "src/render/prologueArt.ts (BODY_SHEETS, legendLook, drawAura ใช้ grip/tip/palm จาก __N54_POINTS__.legend), vite.config.ts n54Points, src/scenes/RunScene.ts (heroLook ในบทนำ) · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Classes without a legend body (Archer, Assassin, Cleric) play the prologue in the Warrior legend body until theirs exist.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24396,11 +24469,20 @@
       "cellSize": 256,
       "frames": 6,
       "runtimeTarget": "public/assets/hero_mage_legendary_attack_6f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1536,
+          256
+        ],
+        "sha256": "b13b6cb4f6f2031ddf34379998748e0ba3e311fd378caad7806d855e9074837c"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
-        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): ร่างฮีโร่ตำนานของบทนำฉาก 1 (Warrior/Mage ท่ายืน วิ่ง โจมตี ร่าย เจ็บ ตาย) วงไฟใต้เท้า ประกายไฟ วิญญาณมังกรและไฟที่ปลายดาบ (Warrior) วงแสง คริสตัล หนังสือ ไฟที่ไม้เท้า (Mage) วางตามจุดที่ Codex วัดไว้ทุกเฟรม",
+        "evidence": "src/render/prologueArt.ts (BODY_SHEETS, legendLook, drawAura ใช้ grip/tip/palm จาก __N54_POINTS__.legend), vite.config.ts n54Points, src/scenes/RunScene.ts (heroLook ในบทนำ) · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Classes without a legend body (Archer, Assassin, Cleric) play the prologue in the Warrior legend body until theirs exist.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24419,11 +24501,20 @@
       "cellSize": 256,
       "frames": 6,
       "runtimeTarget": "public/assets/hero_mage_legendary_cast_6f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1536,
+          256
+        ],
+        "sha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
-        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): ร่างฮีโร่ตำนานของบทนำฉาก 1 (Warrior/Mage ท่ายืน วิ่ง โจมตี ร่าย เจ็บ ตาย) วงไฟใต้เท้า ประกายไฟ วิญญาณมังกรและไฟที่ปลายดาบ (Warrior) วงแสง คริสตัล หนังสือ ไฟที่ไม้เท้า (Mage) วางตามจุดที่ Codex วัดไว้ทุกเฟรม",
+        "evidence": "src/render/prologueArt.ts (BODY_SHEETS, legendLook, drawAura ใช้ grip/tip/palm จาก __N54_POINTS__.legend), vite.config.ts n54Points, src/scenes/RunScene.ts (heroLook ในบทนำ) · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Classes without a legend body (Archer, Assassin, Cleric) play the prologue in the Warrior legend body until theirs exist.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24442,11 +24533,20 @@
       "cellSize": 256,
       "frames": 2,
       "runtimeTarget": "public/assets/hero_mage_legendary_hurt_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          512,
+          256
+        ],
+        "sha256": "0971f9d717992337869c72cb83adfef89152b1df3e0f7bbbff17e840b5f03f9e"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
-        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): ร่างฮีโร่ตำนานของบทนำฉาก 1 (Warrior/Mage ท่ายืน วิ่ง โจมตี ร่าย เจ็บ ตาย) วงไฟใต้เท้า ประกายไฟ วิญญาณมังกรและไฟที่ปลายดาบ (Warrior) วงแสง คริสตัล หนังสือ ไฟที่ไม้เท้า (Mage) วางตามจุดที่ Codex วัดไว้ทุกเฟรม",
+        "evidence": "src/render/prologueArt.ts (BODY_SHEETS, legendLook, drawAura ใช้ grip/tip/palm จาก __N54_POINTS__.legend), vite.config.ts n54Points, src/scenes/RunScene.ts (heroLook ในบทนำ) · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Classes without a legend body (Archer, Assassin, Cleric) play the prologue in the Warrior legend body until theirs exist.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24465,11 +24565,20 @@
       "cellSize": 256,
       "frames": 6,
       "runtimeTarget": "public/assets/hero_mage_legendary_death_6f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1536,
+          256
+        ],
+        "sha256": "a3510cf8b5a0ce8669a827756f4175cf975b7ced53e06be878168bae8da7366d"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
-        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): ร่างฮีโร่ตำนานของบทนำฉาก 1 (Warrior/Mage ท่ายืน วิ่ง โจมตี ร่าย เจ็บ ตาย) วงไฟใต้เท้า ประกายไฟ วิญญาณมังกรและไฟที่ปลายดาบ (Warrior) วงแสง คริสตัล หนังสือ ไฟที่ไม้เท้า (Mage) วางตามจุดที่ Codex วัดไว้ทุกเฟรม",
+        "evidence": "src/render/prologueArt.ts (BODY_SHEETS, legendLook, drawAura ใช้ grip/tip/palm จาก __N54_POINTS__.legend), vite.config.ts n54Points, src/scenes/RunScene.ts (heroLook ในบทนำ) · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Classes without a legend body (Archer, Assassin, Cleric) play the prologue in the Warrior legend body until theirs exist.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24488,11 +24597,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_ground_circle_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "168c663e3b6af13437202918d1a93e3dac9ce8aa9702822aeb16888e91d145ac"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
-        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): ร่างฮีโร่ตำนานของบทนำฉาก 1 (Warrior/Mage ท่ายืน วิ่ง โจมตี ร่าย เจ็บ ตาย) วงไฟใต้เท้า ประกายไฟ วิญญาณมังกรและไฟที่ปลายดาบ (Warrior) วงแสง คริสตัล หนังสือ ไฟที่ไม้เท้า (Mage) วางตามจุดที่ Codex วัดไว้ทุกเฟรม",
+        "evidence": "src/render/prologueArt.ts (BODY_SHEETS, legendLook, drawAura ใช้ grip/tip/palm จาก __N54_POINTS__.legend), vite.config.ts n54Points, src/scenes/RunScene.ts (heroLook ในบทนำ) · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Classes without a legend body (Archer, Assassin, Cleric) play the prologue in the Warrior legend body until theirs exist.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24511,11 +24629,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_dragon_spirit_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "356de2083c21af62f449680d7814d28a0e25433b687b244f91d640a883b64bb4"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
-        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): ร่างฮีโร่ตำนานของบทนำฉาก 1 (Warrior/Mage ท่ายืน วิ่ง โจมตี ร่าย เจ็บ ตาย) วงไฟใต้เท้า ประกายไฟ วิญญาณมังกรและไฟที่ปลายดาบ (Warrior) วงแสง คริสตัล หนังสือ ไฟที่ไม้เท้า (Mage) วางตามจุดที่ Codex วัดไว้ทุกเฟรม",
+        "evidence": "src/render/prologueArt.ts (BODY_SHEETS, legendLook, drawAura ใช้ grip/tip/palm จาก __N54_POINTS__.legend), vite.config.ts n54Points, src/scenes/RunScene.ts (heroLook ในบทนำ) · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Classes without a legend body (Archer, Assassin, Cleric) play the prologue in the Warrior legend body until theirs exist.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24534,11 +24661,20 @@
       "cellSize": 128,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_weapon_flame_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          512,
+          128
+        ],
+        "sha256": "30fd4d79b88a1cd598a715583650fe8aa7c8114d6c2ef72b832809dc5a153324"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
-        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): ร่างฮีโร่ตำนานของบทนำฉาก 1 (Warrior/Mage ท่ายืน วิ่ง โจมตี ร่าย เจ็บ ตาย) วงไฟใต้เท้า ประกายไฟ วิญญาณมังกรและไฟที่ปลายดาบ (Warrior) วงแสง คริสตัล หนังสือ ไฟที่ไม้เท้า (Mage) วางตามจุดที่ Codex วัดไว้ทุกเฟรม",
+        "evidence": "src/render/prologueArt.ts (BODY_SHEETS, legendLook, drawAura ใช้ grip/tip/palm จาก __N54_POINTS__.legend), vite.config.ts n54Points, src/scenes/RunScene.ts (heroLook ในบทนำ) · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Classes without a legend body (Archer, Assassin, Cleric) play the prologue in the Warrior legend body until theirs exist.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24557,11 +24693,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_halo_ribbons_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "412a47f26c6fdb57afb9ef58037a7f4fe1daac85f2103359935f29642be706b7"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
-        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): ร่างฮีโร่ตำนานของบทนำฉาก 1 (Warrior/Mage ท่ายืน วิ่ง โจมตี ร่าย เจ็บ ตาย) วงไฟใต้เท้า ประกายไฟ วิญญาณมังกรและไฟที่ปลายดาบ (Warrior) วงแสง คริสตัล หนังสือ ไฟที่ไม้เท้า (Mage) วางตามจุดที่ Codex วัดไว้ทุกเฟรม",
+        "evidence": "src/render/prologueArt.ts (BODY_SHEETS, legendLook, drawAura ใช้ grip/tip/palm จาก __N54_POINTS__.legend), vite.config.ts n54Points, src/scenes/RunScene.ts (heroLook ในบทนำ) · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Classes without a legend body (Archer, Assassin, Cleric) play the prologue in the Warrior legend body until theirs exist.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24580,11 +24725,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_crystals_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "86a2939181eb02bbf874c859883e2f812bba68c26d41395b40a18911f0cff9b4"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
-        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): ร่างฮีโร่ตำนานของบทนำฉาก 1 (Warrior/Mage ท่ายืน วิ่ง โจมตี ร่าย เจ็บ ตาย) วงไฟใต้เท้า ประกายไฟ วิญญาณมังกรและไฟที่ปลายดาบ (Warrior) วงแสง คริสตัล หนังสือ ไฟที่ไม้เท้า (Mage) วางตามจุดที่ Codex วัดไว้ทุกเฟรม",
+        "evidence": "src/render/prologueArt.ts (BODY_SHEETS, legendLook, drawAura ใช้ grip/tip/palm จาก __N54_POINTS__.legend), vite.config.ts n54Points, src/scenes/RunScene.ts (heroLook ในบทนำ) · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Classes without a legend body (Archer, Assassin, Cleric) play the prologue in the Warrior legend body until theirs exist.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24603,11 +24757,20 @@
       "cellSize": 128,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_book_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          512,
+          128
+        ],
+        "sha256": "729c5787940f19db2932cfbedbfbbf6596c4afdbb57a2acdf424187827607f03"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
-        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): ร่างฮีโร่ตำนานของบทนำฉาก 1 (Warrior/Mage ท่ายืน วิ่ง โจมตี ร่าย เจ็บ ตาย) วงไฟใต้เท้า ประกายไฟ วิญญาณมังกรและไฟที่ปลายดาบ (Warrior) วงแสง คริสตัล หนังสือ ไฟที่ไม้เท้า (Mage) วางตามจุดที่ Codex วัดไว้ทุกเฟรม",
+        "evidence": "src/render/prologueArt.ts (BODY_SHEETS, legendLook, drawAura ใช้ grip/tip/palm จาก __N54_POINTS__.legend), vite.config.ts n54Points, src/scenes/RunScene.ts (heroLook ในบทนำ) · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Classes without a legend body (Archer, Assassin, Cleric) play the prologue in the Warrior legend body until theirs exist.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24626,11 +24789,20 @@
       "cellSize": 128,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_staff_flame_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          512,
+          128
+        ],
+        "sha256": "bd78cb439503586ccdc536428207acb9d29a1ebf83314af010970577b7e40321"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
-        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): ร่างฮีโร่ตำนานของบทนำฉาก 1 (Warrior/Mage ท่ายืน วิ่ง โจมตี ร่าย เจ็บ ตาย) วงไฟใต้เท้า ประกายไฟ วิญญาณมังกรและไฟที่ปลายดาบ (Warrior) วงแสง คริสตัล หนังสือ ไฟที่ไม้เท้า (Mage) วางตามจุดที่ Codex วัดไว้ทุกเฟรม",
+        "evidence": "src/render/prologueArt.ts (BODY_SHEETS, legendLook, drawAura ใช้ grip/tip/palm จาก __N54_POINTS__.legend), vite.config.ts n54Points, src/scenes/RunScene.ts (heroLook ในบทนำ) · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Classes without a legend body (Archer, Assassin, Cleric) play the prologue in the Warrior legend body until theirs exist.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24649,11 +24821,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_embers_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "31dd0e3a769c6cef4be1d4afb7d313fde6d619fd183596d28077fff90f925687"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
-        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): ร่างฮีโร่ตำนานของบทนำฉาก 1 (Warrior/Mage ท่ายืน วิ่ง โจมตี ร่าย เจ็บ ตาย) วงไฟใต้เท้า ประกายไฟ วิญญาณมังกรและไฟที่ปลายดาบ (Warrior) วงแสง คริสตัล หนังสือ ไฟที่ไม้เท้า (Mage) วางตามจุดที่ Codex วัดไว้ทุกเฟรม",
+        "evidence": "src/render/prologueArt.ts (BODY_SHEETS, legendLook, drawAura ใช้ grip/tip/palm จาก __N54_POINTS__.legend), vite.config.ts n54Points, src/scenes/RunScene.ts (heroLook ในบทนำ) · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Classes without a legend body (Archer, Assassin, Cleric) play the prologue in the Warrior legend body until theirs exist.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24774,11 +24955,20 @@
       "cellSize": 256,
       "frames": 2,
       "runtimeTarget": "public/assets/mon_lair_axe_idle_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          512,
+          256
+        ],
+        "sha256": "c0d28b0c4ab8e0d99997a32fbeffd874189ed65fe8db45a75730b4f2a095aafc"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
-        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): องครักษ์รังมังกร 4 แบบ (lairAxe lairBrute lairCaster lairMounted) ในบทนำฉาก 1 ใช้ท่ายืน เดิน โจมตีของตัวเอง และเอฟเฟกต์ขนนก คบไฟ เปลวไฟ ลูกไฟ ฝุ่นกีบม้า ตามจุดยึดที่ Codex วัดไว้",
+        "evidence": "src/data/monsters.ts (4 ตัวใหม่), src/render/looks.ts lairLook, src/render/prologueArt.ts (lairPose, drawGuards, drawCasterBolts), src/scenes/RunScene.ts drawEnemies · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Balance is prologue-only (the legend is meant to sweep them). Hit flash is a soft additive glow instead of solid white for these four.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24797,11 +24987,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/mon_lair_axe_move_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "264ffdfe2595d1673802ce5f9ede88ad40ec5560000674b1aedbf158d7974577"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
-        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): องครักษ์รังมังกร 4 แบบ (lairAxe lairBrute lairCaster lairMounted) ในบทนำฉาก 1 ใช้ท่ายืน เดิน โจมตีของตัวเอง และเอฟเฟกต์ขนนก คบไฟ เปลวไฟ ลูกไฟ ฝุ่นกีบม้า ตามจุดยึดที่ Codex วัดไว้",
+        "evidence": "src/data/monsters.ts (4 ตัวใหม่), src/render/looks.ts lairLook, src/render/prologueArt.ts (lairPose, drawGuards, drawCasterBolts), src/scenes/RunScene.ts drawEnemies · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Balance is prologue-only (the legend is meant to sweep them). Hit flash is a soft additive glow instead of solid white for these four.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24820,11 +25019,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/mon_lair_axe_attack_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "0b08eea609c4f35b94703845b5612b683b306bf2546aea10521c86fb78c15d23"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
-        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): องครักษ์รังมังกร 4 แบบ (lairAxe lairBrute lairCaster lairMounted) ในบทนำฉาก 1 ใช้ท่ายืน เดิน โจมตีของตัวเอง และเอฟเฟกต์ขนนก คบไฟ เปลวไฟ ลูกไฟ ฝุ่นกีบม้า ตามจุดยึดที่ Codex วัดไว้",
+        "evidence": "src/data/monsters.ts (4 ตัวใหม่), src/render/looks.ts lairLook, src/render/prologueArt.ts (lairPose, drawGuards, drawCasterBolts), src/scenes/RunScene.ts drawEnemies · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Balance is prologue-only (the legend is meant to sweep them). Hit flash is a soft additive glow instead of solid white for these four.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24843,11 +25051,20 @@
       "cellSize": 256,
       "frames": 2,
       "runtimeTarget": "public/assets/mon_lair_brute_idle_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          512,
+          256
+        ],
+        "sha256": "4a35e6617e63b3ff3ee0434c848edbfb4ef2c2a4c60b6f3ae5311b9381e99428"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
-        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): องครักษ์รังมังกร 4 แบบ (lairAxe lairBrute lairCaster lairMounted) ในบทนำฉาก 1 ใช้ท่ายืน เดิน โจมตีของตัวเอง และเอฟเฟกต์ขนนก คบไฟ เปลวไฟ ลูกไฟ ฝุ่นกีบม้า ตามจุดยึดที่ Codex วัดไว้",
+        "evidence": "src/data/monsters.ts (4 ตัวใหม่), src/render/looks.ts lairLook, src/render/prologueArt.ts (lairPose, drawGuards, drawCasterBolts), src/scenes/RunScene.ts drawEnemies · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Balance is prologue-only (the legend is meant to sweep them). Hit flash is a soft additive glow instead of solid white for these four.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24866,11 +25083,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/mon_lair_brute_move_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "2ba89687539986383336ef59d79bb38309b59c81e28c0135bdac6e4bfcaea6ba"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
-        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): องครักษ์รังมังกร 4 แบบ (lairAxe lairBrute lairCaster lairMounted) ในบทนำฉาก 1 ใช้ท่ายืน เดิน โจมตีของตัวเอง และเอฟเฟกต์ขนนก คบไฟ เปลวไฟ ลูกไฟ ฝุ่นกีบม้า ตามจุดยึดที่ Codex วัดไว้",
+        "evidence": "src/data/monsters.ts (4 ตัวใหม่), src/render/looks.ts lairLook, src/render/prologueArt.ts (lairPose, drawGuards, drawCasterBolts), src/scenes/RunScene.ts drawEnemies · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Balance is prologue-only (the legend is meant to sweep them). Hit flash is a soft additive glow instead of solid white for these four.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24889,11 +25115,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/mon_lair_brute_attack_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "8904fb1d68f87207407d568c758f25ee4fdd91eab8d1364e0ee950b89924b3f3"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
-        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): องครักษ์รังมังกร 4 แบบ (lairAxe lairBrute lairCaster lairMounted) ในบทนำฉาก 1 ใช้ท่ายืน เดิน โจมตีของตัวเอง และเอฟเฟกต์ขนนก คบไฟ เปลวไฟ ลูกไฟ ฝุ่นกีบม้า ตามจุดยึดที่ Codex วัดไว้",
+        "evidence": "src/data/monsters.ts (4 ตัวใหม่), src/render/looks.ts lairLook, src/render/prologueArt.ts (lairPose, drawGuards, drawCasterBolts), src/scenes/RunScene.ts drawEnemies · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Balance is prologue-only (the legend is meant to sweep them). Hit flash is a soft additive glow instead of solid white for these four.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24912,11 +25147,20 @@
       "cellSize": 96,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_lair_axe_plume_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          384,
+          96
+        ],
+        "sha256": "d979880a2811118b509233f7bdbda4372c02c89f24a891397a3cbfd778df4df2"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
-        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): องครักษ์รังมังกร 4 แบบ (lairAxe lairBrute lairCaster lairMounted) ในบทนำฉาก 1 ใช้ท่ายืน เดิน โจมตีของตัวเอง และเอฟเฟกต์ขนนก คบไฟ เปลวไฟ ลูกไฟ ฝุ่นกีบม้า ตามจุดยึดที่ Codex วัดไว้",
+        "evidence": "src/data/monsters.ts (4 ตัวใหม่), src/render/looks.ts lairLook, src/render/prologueArt.ts (lairPose, drawGuards, drawCasterBolts), src/scenes/RunScene.ts drawEnemies · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Balance is prologue-only (the legend is meant to sweep them). Hit flash is a soft additive glow instead of solid white for these four.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24935,11 +25179,20 @@
       "cellSize": 128,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_lair_axe_strike_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          512,
+          128
+        ],
+        "sha256": "70f9bb68fe15b22afd40e37744e34eb5a1471efcce5200f5fabfcf3578edf776"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
-        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): องครักษ์รังมังกร 4 แบบ (lairAxe lairBrute lairCaster lairMounted) ในบทนำฉาก 1 ใช้ท่ายืน เดิน โจมตีของตัวเอง และเอฟเฟกต์ขนนก คบไฟ เปลวไฟ ลูกไฟ ฝุ่นกีบม้า ตามจุดยึดที่ Codex วัดไว้",
+        "evidence": "src/data/monsters.ts (4 ตัวใหม่), src/render/looks.ts lairLook, src/render/prologueArt.ts (lairPose, drawGuards, drawCasterBolts), src/scenes/RunScene.ts drawEnemies · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Balance is prologue-only (the legend is meant to sweep them). Hit flash is a soft additive glow instead of solid white for these four.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24958,11 +25211,20 @@
       "cellSize": 64,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_lair_brute_torch_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          256,
+          64
+        ],
+        "sha256": "3db5c8dcf89e66c8c3f6925162cee3b0f4477eb9171485380984c3df9d0a6792"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
-        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): องครักษ์รังมังกร 4 แบบ (lairAxe lairBrute lairCaster lairMounted) ในบทนำฉาก 1 ใช้ท่ายืน เดิน โจมตีของตัวเอง และเอฟเฟกต์ขนนก คบไฟ เปลวไฟ ลูกไฟ ฝุ่นกีบม้า ตามจุดยึดที่ Codex วัดไว้",
+        "evidence": "src/data/monsters.ts (4 ตัวใหม่), src/render/looks.ts lairLook, src/render/prologueArt.ts (lairPose, drawGuards, drawCasterBolts), src/scenes/RunScene.ts drawEnemies · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Balance is prologue-only (the legend is meant to sweep them). Hit flash is a soft additive glow instead of solid white for these four.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -24981,11 +25243,20 @@
       "cellSize": 128,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_lair_brute_punch_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          512,
+          128
+        ],
+        "sha256": "b7703ce16cf22faa22659dd37784250c5a25c23ee57275741f08696bd9ec9b70"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
-        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): องครักษ์รังมังกร 4 แบบ (lairAxe lairBrute lairCaster lairMounted) ในบทนำฉาก 1 ใช้ท่ายืน เดิน โจมตีของตัวเอง และเอฟเฟกต์ขนนก คบไฟ เปลวไฟ ลูกไฟ ฝุ่นกีบม้า ตามจุดยึดที่ Codex วัดไว้",
+        "evidence": "src/data/monsters.ts (4 ตัวใหม่), src/render/looks.ts lairLook, src/render/prologueArt.ts (lairPose, drawGuards, drawCasterBolts), src/scenes/RunScene.ts drawEnemies · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Balance is prologue-only (the legend is meant to sweep them). Hit flash is a soft additive glow instead of solid white for these four.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25004,11 +25275,20 @@
       "cellSize": 256,
       "frames": 2,
       "runtimeTarget": "public/assets/mon_lair_caster_idle_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          512,
+          256
+        ],
+        "sha256": "c05b275189cd84958e95b4f020123fa117d2cf90569317a56d8156278231a072"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
-        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): องครักษ์รังมังกร 4 แบบ (lairAxe lairBrute lairCaster lairMounted) ในบทนำฉาก 1 ใช้ท่ายืน เดิน โจมตีของตัวเอง และเอฟเฟกต์ขนนก คบไฟ เปลวไฟ ลูกไฟ ฝุ่นกีบม้า ตามจุดยึดที่ Codex วัดไว้",
+        "evidence": "src/data/monsters.ts (4 ตัวใหม่), src/render/looks.ts lairLook, src/render/prologueArt.ts (lairPose, drawGuards, drawCasterBolts), src/scenes/RunScene.ts drawEnemies · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Balance is prologue-only (the legend is meant to sweep them). Hit flash is a soft additive glow instead of solid white for these four.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25027,11 +25307,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/mon_lair_caster_move_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "20f2b9c204bd9b3543e4ad3c2ee9d480f9bf89222d89175279e1315b59b2f191"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
-        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): องครักษ์รังมังกร 4 แบบ (lairAxe lairBrute lairCaster lairMounted) ในบทนำฉาก 1 ใช้ท่ายืน เดิน โจมตีของตัวเอง และเอฟเฟกต์ขนนก คบไฟ เปลวไฟ ลูกไฟ ฝุ่นกีบม้า ตามจุดยึดที่ Codex วัดไว้",
+        "evidence": "src/data/monsters.ts (4 ตัวใหม่), src/render/looks.ts lairLook, src/render/prologueArt.ts (lairPose, drawGuards, drawCasterBolts), src/scenes/RunScene.ts drawEnemies · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Balance is prologue-only (the legend is meant to sweep them). Hit flash is a soft additive glow instead of solid white for these four.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25050,11 +25339,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/mon_lair_caster_attack_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "c1a6d0facc0d41863cc11f8054d41588cc7742692cfc44d2faf117af8787c337"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
-        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): องครักษ์รังมังกร 4 แบบ (lairAxe lairBrute lairCaster lairMounted) ในบทนำฉาก 1 ใช้ท่ายืน เดิน โจมตีของตัวเอง และเอฟเฟกต์ขนนก คบไฟ เปลวไฟ ลูกไฟ ฝุ่นกีบม้า ตามจุดยึดที่ Codex วัดไว้",
+        "evidence": "src/data/monsters.ts (4 ตัวใหม่), src/render/looks.ts lairLook, src/render/prologueArt.ts (lairPose, drawGuards, drawCasterBolts), src/scenes/RunScene.ts drawEnemies · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Balance is prologue-only (the legend is meant to sweep them). Hit flash is a soft additive glow instead of solid white for these four.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25073,11 +25371,20 @@
       "cellSize": 256,
       "frames": 2,
       "runtimeTarget": "public/assets/mon_lair_mounted_idle_2f.png",
+      "runtimeSnapshot": {
+        "size": [
+          512,
+          256
+        ],
+        "sha256": "09ee68f7cfc2916f36b02442514274393a0f0fcae3b33927ad03dd7f17f8ac01"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
-        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): องครักษ์รังมังกร 4 แบบ (lairAxe lairBrute lairCaster lairMounted) ในบทนำฉาก 1 ใช้ท่ายืน เดิน โจมตีของตัวเอง และเอฟเฟกต์ขนนก คบไฟ เปลวไฟ ลูกไฟ ฝุ่นกีบม้า ตามจุดยึดที่ Codex วัดไว้",
+        "evidence": "src/data/monsters.ts (4 ตัวใหม่), src/render/looks.ts lairLook, src/render/prologueArt.ts (lairPose, drawGuards, drawCasterBolts), src/scenes/RunScene.ts drawEnemies · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Balance is prologue-only (the legend is meant to sweep them). Hit flash is a soft additive glow instead of solid white for these four.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25096,11 +25403,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/mon_lair_mounted_move_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "a06d8cd2a4948940ffdebce4a7f3c2decf14e6fd43119b642c48abf06fc6abbd"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
-        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): องครักษ์รังมังกร 4 แบบ (lairAxe lairBrute lairCaster lairMounted) ในบทนำฉาก 1 ใช้ท่ายืน เดิน โจมตีของตัวเอง และเอฟเฟกต์ขนนก คบไฟ เปลวไฟ ลูกไฟ ฝุ่นกีบม้า ตามจุดยึดที่ Codex วัดไว้",
+        "evidence": "src/data/monsters.ts (4 ตัวใหม่), src/render/looks.ts lairLook, src/render/prologueArt.ts (lairPose, drawGuards, drawCasterBolts), src/scenes/RunScene.ts drawEnemies · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Balance is prologue-only (the legend is meant to sweep them). Hit flash is a soft additive glow instead of solid white for these four.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25119,11 +25435,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/mon_lair_mounted_attack_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "02f5e72790be7c38f92f879078c649ffb370dfdad21112974c7460ecebde8359"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
-        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): องครักษ์รังมังกร 4 แบบ (lairAxe lairBrute lairCaster lairMounted) ในบทนำฉาก 1 ใช้ท่ายืน เดิน โจมตีของตัวเอง และเอฟเฟกต์ขนนก คบไฟ เปลวไฟ ลูกไฟ ฝุ่นกีบม้า ตามจุดยึดที่ Codex วัดไว้",
+        "evidence": "src/data/monsters.ts (4 ตัวใหม่), src/render/looks.ts lairLook, src/render/prologueArt.ts (lairPose, drawGuards, drawCasterBolts), src/scenes/RunScene.ts drawEnemies · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Balance is prologue-only (the legend is meant to sweep them). Hit flash is a soft additive glow instead of solid white for these four.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25142,11 +25467,20 @@
       "cellSize": 64,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_lair_caster_brazier_flame_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          256,
+          64
+        ],
+        "sha256": "00fa021dd5cea1b4194534bfadaa0dc1dab0df5b5b6a8aa971e86cd4c0c4ed59"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
-        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): องครักษ์รังมังกร 4 แบบ (lairAxe lairBrute lairCaster lairMounted) ในบทนำฉาก 1 ใช้ท่ายืน เดิน โจมตีของตัวเอง และเอฟเฟกต์ขนนก คบไฟ เปลวไฟ ลูกไฟ ฝุ่นกีบม้า ตามจุดยึดที่ Codex วัดไว้",
+        "evidence": "src/data/monsters.ts (4 ตัวใหม่), src/render/looks.ts lairLook, src/render/prologueArt.ts (lairPose, drawGuards, drawCasterBolts), src/scenes/RunScene.ts drawEnemies · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Balance is prologue-only (the legend is meant to sweep them). Hit flash is a soft additive glow instead of solid white for these four.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25165,11 +25499,20 @@
       "cellSize": 48,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_lair_caster_palm_flame_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          192,
+          48
+        ],
+        "sha256": "63255005e7c38a49bc12823add10001e0ad81739515e534fadcf823585fa1d60"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
-        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): องครักษ์รังมังกร 4 แบบ (lairAxe lairBrute lairCaster lairMounted) ในบทนำฉาก 1 ใช้ท่ายืน เดิน โจมตีของตัวเอง และเอฟเฟกต์ขนนก คบไฟ เปลวไฟ ลูกไฟ ฝุ่นกีบม้า ตามจุดยึดที่ Codex วัดไว้",
+        "evidence": "src/data/monsters.ts (4 ตัวใหม่), src/render/looks.ts lairLook, src/render/prologueArt.ts (lairPose, drawGuards, drawCasterBolts), src/scenes/RunScene.ts drawEnemies · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Balance is prologue-only (the legend is meant to sweep them). Hit flash is a soft additive glow instead of solid white for these four.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25188,11 +25531,20 @@
       "cellSize": 128,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_lair_caster_projectile_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          512,
+          128
+        ],
+        "sha256": "5439401ea9a2b6e0947acdbbba10ca86a4ffe73bd04372c14187ada289250325"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
-        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): องครักษ์รังมังกร 4 แบบ (lairAxe lairBrute lairCaster lairMounted) ในบทนำฉาก 1 ใช้ท่ายืน เดิน โจมตีของตัวเอง และเอฟเฟกต์ขนนก คบไฟ เปลวไฟ ลูกไฟ ฝุ่นกีบม้า ตามจุดยึดที่ Codex วัดไว้",
+        "evidence": "src/data/monsters.ts (4 ตัวใหม่), src/render/looks.ts lairLook, src/render/prologueArt.ts (lairPose, drawGuards, drawCasterBolts), src/scenes/RunScene.ts drawEnemies · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Balance is prologue-only (the legend is meant to sweep them). Hit flash is a soft additive glow instead of solid white for these four.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25211,11 +25563,20 @@
       "cellSize": 96,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_lair_mounted_hoof_wake_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          384,
+          96
+        ],
+        "sha256": "b34ce0398d3723b04c563177edf1cd9e6edd23220e67de4e3c47ae1f06aa3421"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
-        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): องครักษ์รังมังกร 4 แบบ (lairAxe lairBrute lairCaster lairMounted) ในบทนำฉาก 1 ใช้ท่ายืน เดิน โจมตีของตัวเอง และเอฟเฟกต์ขนนก คบไฟ เปลวไฟ ลูกไฟ ฝุ่นกีบม้า ตามจุดยึดที่ Codex วัดไว้",
+        "evidence": "src/data/monsters.ts (4 ตัวใหม่), src/render/looks.ts lairLook, src/render/prologueArt.ts (lairPose, drawGuards, drawCasterBolts), src/scenes/RunScene.ts drawEnemies · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Balance is prologue-only (the legend is meant to sweep them). Hit flash is a soft additive glow instead of solid white for these four.",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25234,11 +25595,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_broadslash_sweep_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "e1f08c23690e124e689d3ad291e6f49b329793ee67700c50620d52f361d4d203"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25257,11 +25627,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_broadslash_impact_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "0dffd1a023f7c83a2435c694042b815f1e8e706e984751d7031fdf4dfc7b4db9"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25280,11 +25659,18 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_magicbolt_charge_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "86fc3eee1012a6be708bbb61b1819d4bde1c2d3c1369fdd51426f3fbf0eba466"
+      },
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "description": "ยังไม่วาด: เกมยิงทันทีไม่มีช่วงชาร์จ",
+        "notes": "Loaded with the prologue art but not drawn yet."
       }
     },
     {
@@ -25303,11 +25689,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_magicbolt_projectile_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "ec117f0740377bd4f560852207cf7d36ab44629fbb163d23fcd35236221a2e84"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25326,11 +25721,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_magicbolt_impact_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "75c2c0a222362b175a32b13ef5b9f29d5c1a3b9757f4186627bda4941a9d5200"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25349,11 +25753,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_whirlslash_loop_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "25dcd1d9b3f7d906b5a947ce230f5173df69cd9abe3e92891e21a0becfe171b7"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25372,11 +25785,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_whirlslash_hit_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "979aa7011a3cabc7db516a7663315c59dfd4b6e009d853ccf10542e719b0dce3"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25395,11 +25817,18 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_fireball_charge_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "72ac4033e4ff26c14279c77d377ee12faef7b23444e91dd8c9e4c973a346362c"
+      },
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "description": "ยังไม่วาด: เกมยิงทันทีไม่มีช่วงชาร์จ",
+        "notes": "Loaded with the prologue art but not drawn yet."
       }
     },
     {
@@ -25418,11 +25847,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_fireball_flight_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "63e82fd429e73087410a2141a38b0d985b6f8d8695c0eb17c5be179193bfd03f"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25441,11 +25879,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_fireball_explosion_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "fcc3829b968354f2ecd67816cd5eac19983f807dc415345e98834cf0eb726f00"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25464,11 +25911,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_shieldbash_brace_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "328cd81af7b57030934e1422d1b88ade21aa33b2171da727df07de046245f181"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25487,11 +25943,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_shieldbash_hit_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "15f8b75b1e89e1c9da654a224917604a88d14a736321a0c6d38defd6069f5956"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25510,11 +25975,18 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_swordwave_charge_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "a32e9964b38014a8e9f80655f9492936c90abf98c53c0ec5c1dec1c59df113ef"
+      },
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "description": "ยังไม่วาด: เกมยิงทันทีไม่มีช่วงชาร์จ",
+        "notes": "Loaded with the prologue art but not drawn yet."
       }
     },
     {
@@ -25533,11 +26005,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_swordwave_flight_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "eefa001c234cbb2b95071a531825079e3df7a2984a5565bd777660e5fe28e0a9"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25556,11 +26037,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_swordwave_hit_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "36726cf29904478f0be43ab8255707163449f8e61880a8026edafb11e179cdeb"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25579,11 +26069,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_frostring_loop_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "7fb4c497b00ffb4a29db25684852a876f57dfad826aa7538f7dd806455e738e9"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25602,11 +26101,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_frostring_spikes_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "532e55d47c0120e17cdc661ea3837f9fca514c98d71711a6fef37cad29701c1e"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25625,11 +26133,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_frostring_hit_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "c3cb26864997a7b852abdd5197f276a0b54b7a49e288c8d76c7d1dd4748c8517"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25648,11 +26165,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_chainlightning_segment_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "c9988fd5f95613bd25e289a260a939ec67ebda78253a4305f589b2dcf81a6367"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25671,11 +26197,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_chainlightning_node_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "63ae384513b4eb3d7cbd5ba726d786a5a959a42e11799a1c098667c313032d44"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25694,11 +26229,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_chainlightning_hit_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "e4dd8d17c67307e7a5c15cebbd53c2e4ab58b0366b4a671680905026900821f5"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25717,11 +26261,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_groundslam_charge_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "e43efa665c60e6c7bfe11ebbfd6dd7b3f232ddb127ac5a03c41515cb0ae7e3bd"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25740,11 +26293,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_groundslam_impact_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "547f5b6994ecdb6a6b102700fdb9fcbf6f2772bcbdc23bd567808ef0ced3522c"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25763,11 +26325,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_groundslam_debris_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "3d7191f40c36011cf1b9eb44f01c6e7bf747f4696ff2ff8db65a6bcb9c829d70"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25786,11 +26357,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_meteor_warning_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "6a61b45d01decda75b5e5727c3156f6f5e77f9c4e4329a2add2401f73f467740"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25809,11 +26389,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_meteor_fall_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "272146e1b5c0777be0f5f456872788e677d5c0fae58ae170b9cbd71ad5117dd1"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25832,11 +26421,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_meteor_impact_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "5b849153297fc6519ee9c9fd163d42f1ec7f53c507609a8f56a576e659807810"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25855,11 +26453,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_warcry_burst_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "8f704d2aac5a8bf6424b47a744b561a33fc11f972eb5a8c0e9294be8d9bc053f"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25878,11 +26485,18 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_warcry_aura_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "784091df147562067b4f84e206a4e71d01672fa2ba895d05051250aa521025ff"
+      },
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "description": "ยังไม่วาด: ใช้แค่จังหวะระเบิด ส่วนออร่าค้างรอสกิลนี้เข้าชุดบทนำ",
+        "notes": "Loaded with the prologue art but not drawn yet."
       }
     },
     {
@@ -25901,11 +26515,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_charge_start_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "a4984a376f856667f5d0709c113cc66348fd1f979f2f1ee1166e0effcfcf24f1"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25924,11 +26547,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_charge_trail_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "01980b152e990521afa3d20dcce172c55cb61863320872de570215dfe8357e9a"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25947,11 +26579,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_charge_arrival_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "7cfb1502248d19c8c18891fe45159f3204472bb3058995695e7b2b1358613ed7"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -25970,11 +26611,18 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_manashield_loop_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "bb440e6755def0c40cc8ef538a95fc811268259caa608c3af2f50040cc38ea9c"
+      },
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "description": "ยังไม่วาด: โล่มานาไม่อยู่ในชุดสกิลบทนำ",
+        "notes": "Loaded with the prologue art but not drawn yet."
       }
     },
     {
@@ -25993,11 +26641,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_manashield_hit_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "89f709bb46f1b9d6dd62b05f7499576db8a258e80ff85bb8025129ee9df41122"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -26016,11 +26673,18 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_manashield_break_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "47c9212a591eb2ac2ab274dcc4debd609c04de1d32935592b78eafc8011da26b"
+      },
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "description": "ยังไม่วาด: โล่มานาไม่อยู่ในชุดสกิลบทนำ",
+        "notes": "Loaded with the prologue art but not drawn yet."
       }
     },
     {
@@ -26039,11 +26703,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_blink_depart_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "4381d6ea30379848b99243bb5cbb54730c912f68516803f9b5a59b928de8b399"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -26062,11 +26735,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_blink_trail_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "3c96d54c7480a5d6733f0cdb01add6af16a93fd5f9d76be777a8cd99479bf20b"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -26085,11 +26767,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_blink_arrive_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "583ffdf535cf5689ae5f02c76e3e355c14b1237cbee5501eb4c070a89eb7533e"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -26108,11 +26799,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_skyblades_warning_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "37565762c682b322385967fca81eea525345e271da0953acd66d8a74210fdbd8"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -26131,11 +26831,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_skyblades_blade_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "9384a59257fdcf2648817d6b98fc55ef109b11e5120f6d8450beb76220deb216"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -26154,11 +26863,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_skyblades_impact_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "286949ccd4a85ae1d78f743d70ed6572b196666fd0daa54c4b78c216564084d9"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -26177,11 +26895,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_thunderstorm_field_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "f90aa9c0caab9324f586b04d2e2bddfd274e3155be82762cbeb1967a34442655"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -26200,11 +26927,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_thunderstorm_strike_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "f4fd33cdcc6338199ea602a2b8dcfd30afb62d8c78fcf93926e09b0860547a50"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -26223,11 +26959,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_thunderstorm_impact_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "00fec3e559a461be8fa3f35949a75bc5c35617d6f5d35a27661be3b0d5f75324"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -26246,11 +26991,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_bladeorbit_blade_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "4163af1f2dc5caf23640e6c42308cf2e98f2b932f90598c6cdc51420a1a669bc"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -26269,11 +27023,18 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_warrior_bladeorbit_hit_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "755bae1305f3c68963c6576ee7dc7091bfd33df413b61fac2a79de238eef3f3f"
+      },
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "description": "ยังไม่วาด: เกมไม่ส่งเหตุการณ์ตอนดาบวนโดนศัตรู",
+        "notes": "Loaded with the prologue art but not drawn yet."
       }
     },
     {
@@ -26292,11 +27053,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_icelance_flight_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "276095d1416d1d3374f9059ec80a61c02d754790349a05fb64d6b4172073c7b7"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     },
     {
@@ -26315,11 +27085,18 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_icelance_trail_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "52fdb2cb1b6512ae296162ac88b30e0904da4b26be42bcac89f66d028503bce2"
+      },
       "selection": "current-canonical",
       "usage": {
         "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "description": "ยังไม่วาด: หอกน้ำแข็งไม่อยู่ในชุดสกิลบทนำ",
+        "notes": "Loaded with the prologue art but not drawn yet."
       }
     },
     {
@@ -26338,11 +27115,20 @@
       "cellSize": 256,
       "frames": 4,
       "runtimeTarget": "public/assets/fx_legend_mage_icelance_shatter_4f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          256
+        ],
+        "sha256": "aeba34f7696b8da5468502af606a68fad447b8324b57aadda3988f02c65d7e69"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude): สกิลตำนาน 18 สกิลแทนเอฟเฟกต์ปกติในบทนำ (ฟัน คลื่นดาบ หมุน ทุบพื้น ดาบวน ดาบฟ้า ลูกพลัง ลูกไฟ วงน้ำแข็ง สายฟ้า อุกกาบาต พายุฟ้า ฯลฯ) · ลองในเบราว์เซอร์เฉพาะสกิลที่บทนำใช้ (Warrior 6 Mage 6) อีก 6 สกิลมีโค้ดแต่ยังไม่ได้เห็นในเกม · 8 แผ่นยังไม่ได้วาด (ดูรายไฟล์)",
+        "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
+        "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
+        "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
       }
     }
   ]
