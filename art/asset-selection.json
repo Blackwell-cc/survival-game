@@ -3184,8 +3184,10 @@
       "mode": "exact-grid",
       "prompt": "art/prompts/52-stage-environment-kit.md",
       "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets ครบ 30 ขนาดตรง prompt ทุกไฟล์ · ยังไม่ใส่ในเกมจนถึงขั้นแผนที่เมือง (ลำดับเจ้าของ: UI → แผนที่เมือง → พื้นทุ่งหญ้า) · กติกาการวางอยู่ใน docs/art-previews/n42-stage-kit.md · ภาพจำลองก่อน/หลัง docs/art-previews/n42-stage-meadow-mockup.png",
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude) ในด่านทุ่งหญ้า: กลุ่มต้นโอ๊ก/เบิร์ช 70 กลุ่ม กลุ่มหิน 40 กลุ่ม แผ่นพื้น ลายโรย ทางคุ้มกันแบบวาดสองรอบ เงาเมฆ · ยกเว้นแนวป่าขอบแมป 2 ชิ้น (ดูรายไฟล์)",
+        "evidence": "src/render/stageKitArt.ts (ตารางภาพ STANDING/FLAT/LIGHT_SHAFT/CLOUD_SHADOW/ROAD_STAMPS), src/scenes/BootScene.ts (โหลด STAGE_KIT_KEYS), src/render/assets.ts (DECOR_LOOK), src/scenes/RunScene.ts drawDecor, src/render/objectiveFx.ts stampRoad, src/render/cloudShadows.ts, src/data/maps.ts clusters/patches/scatter, src/sim/mapgen.ts · ดูในเบราว์เซอร์แล้ว ทุ่งหญ้า 2 3 6 ป่าเห็ด 3 · tools/check-clear.ts 0 จุดทับทางเกวียน",
+        "integrationRevision": "807864b423cbaeca18f2be69ad0617c9ef36716f",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 404cfdd, 04625f5, 9383dd6 and 7cb9806 (last 8 props, roads redrawn, before/after mock-up). Kit sheet: docs/art-previews/n42-stage-kit-sheet.png."
       },
       "initialDeliveryCommit": "404cfdd",
@@ -3220,7 +3222,19 @@
         "prop_md_hay_bale.png",
         "prop_md_treeline_a.png",
         "prop_md_treeline_b.png"
-      ]
+      ],
+      "usageOverrides": {
+        "prop_md_treeline_a.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่ใส่ในเกม: ขอบแมปมีแถวต้นสนของเดิมอยู่แล้ว และอยู่ห่างจุดเกิดราว 4,700 px ผู้เล่นแทบไม่เห็น",
+          "notes": "Kept for a later edge pass (kit rule 5: centres 200 px apart along the edge, back row 28 px out at RGB x0.78)."
+        },
+        "prop_md_treeline_b.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่ใส่ในเกม: ขอบแมปมีแถวต้นสนของเดิมอยู่แล้ว และอยู่ห่างจุดเกิดราว 4,700 px ผู้เล่นแทบไม่เห็น",
+          "notes": "Kept for a later edge pass (kit rule 5: centres 200 px apart along the edge, back row 28 px out at RGB x0.78)."
+        }
+      }
     },
     {
       "id": "N43",
@@ -3233,8 +3247,10 @@
       "mode": "exact-grid",
       "prompt": "art/prompts/52-stage-environment-kit.md",
       "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "แปลงเข้า public/assets ครบ 24 ขนาดตรง prompt ทุกไฟล์ · ยังไม่ใส่ในเกมจนถึงขั้นแผนที่เมือง (ลำดับเจ้าของ: UI → แผนที่เมือง → พื้นด่าน) · กติกาการวางอยู่ใน docs/art-previews/n43-stage-kit.md · ภาพจำลองก่อน/หลัง docs/art-previews/n43-stage-mushroom-mockup.png",
+        "status": "integrated-code-referenced",
+        "description": "ใส่ในเกมแล้ว 2026-12-06 (Claude) ในด่านป่าเห็ด: กลุ่มต้นไม้มืด/เห็ดยักษ์ 70 กลุ่ม กลุ่มซากโบราณ 26 กลุ่ม แผ่นพื้น ลายโรย ทางคุ้มกันแบบวาดสองรอบ ลำแสง 190 ลำ · ยกเว้นแนวป่าขอบแมป 2 ชิ้น (ดูรายไฟล์)",
+        "evidence": "src/render/stageKitArt.ts (ตารางภาพ STANDING/FLAT/LIGHT_SHAFT/CLOUD_SHADOW/ROAD_STAMPS), src/scenes/BootScene.ts (โหลด STAGE_KIT_KEYS), src/render/assets.ts (DECOR_LOOK), src/scenes/RunScene.ts drawDecor, src/render/objectiveFx.ts stampRoad, src/render/cloudShadows.ts, src/data/maps.ts clusters/patches/scatter, src/sim/mapgen.ts · ดูในเบราว์เซอร์แล้ว ทุ่งหญ้า 2 3 6 ป่าเห็ด 3 · tools/check-clear.ts 0 จุดทับทางเกวียน",
+        "integrationRevision": "807864b423cbaeca18f2be69ad0617c9ef36716f",
         "notes": "Converted by the art-codex Claude session 2026-12-05 from codex/night-art 45ed05b (patches), a01a4f4 (trails, decals, light shaft), 6cfab97 (props) and 9aa1fc2 (ruin wall, signpost, treelines, mock-up). Kit sheet: docs/art-previews/n43-stage-kit-sheet.png."
       },
       "initialDeliveryCommit": "45ed05b",
@@ -3263,7 +3279,19 @@
         "prop_mf_signpost.png",
         "prop_mf_treeline_a.png",
         "prop_mf_treeline_b.png"
-      ]
+      ],
+      "usageOverrides": {
+        "prop_mf_treeline_a.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่ใส่ในเกม: ขอบแมปมีแถวต้นสนของเดิมอยู่แล้ว และอยู่ห่างจุดเกิดราว 4,700 px ผู้เล่นแทบไม่เห็น",
+          "notes": "Kept for a later edge pass (kit rule 5: centres 200 px apart along the edge, back row 28 px out at RGB x0.78)."
+        },
+        "prop_mf_treeline_b.png": {
+          "status": "ready-to-integrate",
+          "description": "ยังไม่ใส่ในเกม: ขอบแมปมีแถวต้นสนของเดิมอยู่แล้ว และอยู่ห่างจุดเกิดราว 4,700 px ผู้เล่นแทบไม่เห็น",
+          "notes": "Kept for a later edge pass (kit rule 5: centres 200 px apart along the edge, back row 28 px out at RGB x0.78)."
+        }
+      }
     },
     {
       "id": "N44",

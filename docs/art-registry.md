@@ -49,8 +49,8 @@
 | N39 หน้าเลือกตัวละครและหีบรางวัล (ครบ 15: แท่นหิน การ์ด 3 แบบ ปุ่มบวก หีบ 5 ระดับปิด/เปิด) | 15 | 2 | 15 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n39-ui-select-chests.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N40 รูปหน้า NPC วาดใหม่ให้ตรงตัว N17 (ครบ 8/8: ยาม คนขายยา ครูฝึก ช่างตีเหล็ก ช่างแต่งตัว พ่อค้า ผู้เฒ่า เจ้าของโรงเตี๊ยม) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n40-npc-portraits-redo.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N41 หน้าต่างคุยกับ NPC + ชุดปุ่มของเมือง (ครบ 15/15: กรอบ ป้ายชื่อ กรอบรูปหน้า ปุ่มหลัก/รอง 3 สภาพ ปุ่มปิด หัวข้อ 3 สภาพ โน้ตสรุป ลูกศรอ่านต่อ) | 15 | 2 | 15 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n41-dialog-ui.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N42 ชุดตกแต่งด่านทุ่งหญ้า (ครบ 30: แผ่นหญ้า/ดิน 7 ทางดิน 3 ลายโรย 4 ต้นไม้ 2 พุ่มไม้ 2 หญ้าสูง กก ขอนไม้ ก้อนหิน กองหิน รั้วพัง ฟาง ป้ายทาง ตอไม้ แนวป่า 2 เงาเมฆ) | 30 | 2 | 30 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n42-stage-meadow-mockup.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N43 ชุดตกแต่งด่านป่าเห็ด (ครบ 24: แผ่นพื้น 6 ทางเดิน 3 ลายโรย 4 ลำแสง ซุ้มราก ตอไม้เห็ดชั้น พุ่มมืด กกเรืองแสง ก้อนหิน เสาซาก กำแพงซาก ป้ายทาง แนวป่า 2) | 24 | 2 | 24 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n43-stage-mushroom-mockup.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N42 ชุดตกแต่งด่านทุ่งหญ้า (ครบ 30: แผ่นหญ้า/ดิน 7 ทางดิน 3 ลายโรย 4 ต้นไม้ 2 พุ่มไม้ 2 หญ้าสูง กก ขอนไม้ ก้อนหิน กองหิน รั้วพัง ฟาง ป้ายทาง ตอไม้ แนวป่า 2 เงาเมฆ) | 30 | 2 | 28 โค้ดโหลด/อ้างอิงแล้ว / 2 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n42-stage-meadow-mockup.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N43 ชุดตกแต่งด่านป่าเห็ด (ครบ 24: แผ่นพื้น 6 ทางเดิน 3 ลายโรย 4 ลำแสง ซุ้มราก ตอไม้เห็ดชั้น พุ่มมืด กกเรืองแสง ก้อนหิน เสาซาก กำแพงซาก ป้ายทาง แนวป่า 2) | 24 | 2 | 22 โค้ดโหลด/อ้างอิงแล้ว / 2 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n43-stage-mushroom-mockup.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N44 ครอบครัวสไลม์เขียวและพิษ: กระโดด โจมตี เจ็บ และละลาย (8 แผ่น 44 เฟรม) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n44-slime-family.png) · [GIF](art-previews/n44-slime-family.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N45 สไลม์หนืด สไลม์ระเบิด และเอฟเฟกต์เมือก (ครบ 12: หนืด 4 ท่า ระเบิด 4 ท่า ก้อนเมือกพิษ แอ่งพิษ แอ่งหนืด ระเบิดเมือก) | 12 | 1 | 12 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n45-slime-sticky-boom-fx.png) · [GIF](art-previews/n45-slime-sticky-boom-fx.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N46 ราชาสไลม์: แอนิเมชัน 5 แผ่น + เอฟเฟกต์ 3 (กระแทกพื้น ก้อนเมือกเขียว แอ่งเขียว) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n46-king-slime.png) · [GIF](art-previews/n46-king-slime.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
@@ -833,34 +833,34 @@
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [tile_patch_md_sungrass_a.png](../art/incoming/tile_patch_md_sungrass_a.png) | 128×128 | `95958e5741da` | พร้อมให้ Claude นำเข้า |
-| [tile_patch_md_sungrass_b.png](../art/incoming/tile_patch_md_sungrass_b.png) | 128×128 | `7e137a076987` | พร้อมให้ Claude นำเข้า |
-| [tile_patch_md_lushgrass_a.png](../art/incoming/tile_patch_md_lushgrass_a.png) | 128×128 | `441a14335f9a` | พร้อมให้ Claude นำเข้า |
-| [tile_patch_md_clover_a.png](../art/incoming/tile_patch_md_clover_a.png) | 128×128 | `d4d23478d85a` | พร้อมให้ Claude นำเข้า |
-| [tile_patch_md_flowers_a.png](../art/incoming/tile_patch_md_flowers_a.png) | 128×128 | `e97bab62c241` | พร้อมให้ Claude นำเข้า |
-| [tile_patch_md_dirt_a.png](../art/incoming/tile_patch_md_dirt_a.png) | 128×128 | `08232fdf3c3a` | พร้อมให้ Claude นำเข้า |
-| [tile_patch_md_dirt_b.png](../art/incoming/tile_patch_md_dirt_b.png) | 128×128 | `cbfb73f5a7c6` | พร้อมให้ Claude นำเข้า |
-| [tile_road_md_a.png](../art/incoming/tile_road_md_a.png) | 64×64 | `3098ad43f5b0` | พร้อมให้ Claude นำเข้า |
-| [tile_road_md_b.png](../art/incoming/tile_road_md_b.png) | 64×64 | `e5066ae82e92` | พร้อมให้ Claude นำเข้า |
-| [tile_road_md_c.png](../art/incoming/tile_road_md_c.png) | 64×64 | `66876ce863c6` | พร้อมให้ Claude นำเข้า |
-| [tile_decal_md_daisies.png](../art/incoming/tile_decal_md_daisies.png) | 32×32 | `b2fe488dc576` | พร้อมให้ Claude นำเข้า |
-| [tile_decal_md_twigs.png](../art/incoming/tile_decal_md_twigs.png) | 32×32 | `6cfc9a7a0f69` | พร้อมให้ Claude นำเข้า |
-| [tile_decal_md_pebbles_path.png](../art/incoming/tile_decal_md_pebbles_path.png) | 32×32 | `017518e6882d` | พร้อมให้ Claude นำเข้า |
-| [tile_decal_md_shrooms_tiny.png](../art/incoming/tile_decal_md_shrooms_tiny.png) | 32×32 | `e66269ba13b3` | พร้อมให้ Claude นำเข้า |
-| [prop_md_tree_oak.png](../art/incoming/prop_md_tree_oak.png) | 128×128 | `bccd7efe03c0` | พร้อมให้ Claude นำเข้า |
-| [prop_md_tree_birch.png](../art/incoming/prop_md_tree_birch.png) | 128×128 | `18d713f94498` | พร้อมให้ Claude นำเข้า |
-| [prop_md_bush_berry.png](../art/incoming/prop_md_bush_berry.png) | 64×64 | `85d1005e4e95` | พร้อมให้ Claude นำเข้า |
-| [prop_md_bush_flowering.png](../art/incoming/prop_md_bush_flowering.png) | 64×64 | `a084536643cd` | พร้อมให้ Claude นำเข้า |
-| [prop_md_tall_grass.png](../art/incoming/prop_md_tall_grass.png) | 48×48 | `6214929a5242` | พร้อมให้ Claude นำเข้า |
-| [prop_md_reeds.png](../art/incoming/prop_md_reeds.png) | 48×48 | `ed91f9841354` | พร้อมให้ Claude นำเข้า |
-| [prop_md_log.png](../art/incoming/prop_md_log.png) | 96×48 | `005115db1553` | พร้อมให้ Claude นำเข้า |
-| [tile_fx_md_cloud_shadow.png](../art/incoming/tile_fx_md_cloud_shadow.png) | 128×96 | `13103c8fa69d` | พร้อมให้ Claude นำเข้า |
-| [prop_md_stump.png](../art/incoming/prop_md_stump.png) | 48×48 | `d2b8856df723` | พร้อมให้ Claude นำเข้า |
-| [prop_md_boulders.png](../art/incoming/prop_md_boulders.png) | 96×96 | `9dde129897c1` | พร้อมให้ Claude นำเข้า |
-| [prop_md_cairn.png](../art/incoming/prop_md_cairn.png) | 48×48 | `089317dca78a` | พร้อมให้ Claude นำเข้า |
-| [prop_md_signpost.png](../art/incoming/prop_md_signpost.png) | 64×64 | `7c1c0a9dd287` | พร้อมให้ Claude นำเข้า |
-| [prop_md_fence_broken.png](../art/incoming/prop_md_fence_broken.png) | 64×64 | `a7c8138b4bf9` | พร้อมให้ Claude นำเข้า |
-| [prop_md_hay_bale.png](../art/incoming/prop_md_hay_bale.png) | 48×48 | `6d530584d748` | พร้อมให้ Claude นำเข้า |
+| [tile_patch_md_sungrass_a.png](../art/incoming/tile_patch_md_sungrass_a.png) | 128×128 | `95958e5741da` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_patch_md_sungrass_b.png](../art/incoming/tile_patch_md_sungrass_b.png) | 128×128 | `7e137a076987` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_patch_md_lushgrass_a.png](../art/incoming/tile_patch_md_lushgrass_a.png) | 128×128 | `441a14335f9a` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_patch_md_clover_a.png](../art/incoming/tile_patch_md_clover_a.png) | 128×128 | `d4d23478d85a` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_patch_md_flowers_a.png](../art/incoming/tile_patch_md_flowers_a.png) | 128×128 | `e97bab62c241` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_patch_md_dirt_a.png](../art/incoming/tile_patch_md_dirt_a.png) | 128×128 | `08232fdf3c3a` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_patch_md_dirt_b.png](../art/incoming/tile_patch_md_dirt_b.png) | 128×128 | `cbfb73f5a7c6` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_road_md_a.png](../art/incoming/tile_road_md_a.png) | 64×64 | `3098ad43f5b0` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_road_md_b.png](../art/incoming/tile_road_md_b.png) | 64×64 | `e5066ae82e92` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_road_md_c.png](../art/incoming/tile_road_md_c.png) | 64×64 | `66876ce863c6` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_decal_md_daisies.png](../art/incoming/tile_decal_md_daisies.png) | 32×32 | `b2fe488dc576` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_decal_md_twigs.png](../art/incoming/tile_decal_md_twigs.png) | 32×32 | `6cfc9a7a0f69` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_decal_md_pebbles_path.png](../art/incoming/tile_decal_md_pebbles_path.png) | 32×32 | `017518e6882d` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_decal_md_shrooms_tiny.png](../art/incoming/tile_decal_md_shrooms_tiny.png) | 32×32 | `e66269ba13b3` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_md_tree_oak.png](../art/incoming/prop_md_tree_oak.png) | 128×128 | `bccd7efe03c0` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_md_tree_birch.png](../art/incoming/prop_md_tree_birch.png) | 128×128 | `18d713f94498` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_md_bush_berry.png](../art/incoming/prop_md_bush_berry.png) | 64×64 | `85d1005e4e95` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_md_bush_flowering.png](../art/incoming/prop_md_bush_flowering.png) | 64×64 | `a084536643cd` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_md_tall_grass.png](../art/incoming/prop_md_tall_grass.png) | 48×48 | `6214929a5242` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_md_reeds.png](../art/incoming/prop_md_reeds.png) | 48×48 | `ed91f9841354` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_md_log.png](../art/incoming/prop_md_log.png) | 96×48 | `005115db1553` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_fx_md_cloud_shadow.png](../art/incoming/tile_fx_md_cloud_shadow.png) | 128×96 | `13103c8fa69d` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_md_stump.png](../art/incoming/prop_md_stump.png) | 48×48 | `d2b8856df723` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_md_boulders.png](../art/incoming/prop_md_boulders.png) | 96×96 | `9dde129897c1` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_md_cairn.png](../art/incoming/prop_md_cairn.png) | 48×48 | `089317dca78a` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_md_signpost.png](../art/incoming/prop_md_signpost.png) | 64×64 | `7c1c0a9dd287` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_md_fence_broken.png](../art/incoming/prop_md_fence_broken.png) | 64×64 | `a7c8138b4bf9` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_md_hay_bale.png](../art/incoming/prop_md_hay_bale.png) | 48×48 | `6d530584d748` | โค้ดโหลด/อ้างอิงแล้ว |
 | [prop_md_treeline_a.png](../art/incoming/prop_md_treeline_a.png) | 256×128 | `9fd954cd4e46` | พร้อมให้ Claude นำเข้า |
 | [prop_md_treeline_b.png](../art/incoming/prop_md_treeline_b.png) | 256×128 | `cb52a4ef5fc6` | พร้อมให้ Claude นำเข้า |
 
@@ -870,28 +870,28 @@
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [tile_patch_mf_moss_a.png](../art/incoming/tile_patch_mf_moss_a.png) | 128×128 | `0a10df8de7d3` | พร้อมให้ Claude นำเข้า |
-| [tile_patch_mf_moss_b.png](../art/incoming/tile_patch_mf_moss_b.png) | 128×128 | `4d10327c3339` | พร้อมให้ Claude นำเข้า |
-| [tile_patch_mf_leaves_a.png](../art/incoming/tile_patch_mf_leaves_a.png) | 128×128 | `411ea089916d` | พร้อมให้ Claude นำเข้า |
-| [tile_patch_mf_roots_a.png](../art/incoming/tile_patch_mf_roots_a.png) | 128×128 | `fcbe5cd9a7b7` | พร้อมให้ Claude นำเข้า |
-| [tile_patch_mf_glowmoss_a.png](../art/incoming/tile_patch_mf_glowmoss_a.png) | 128×128 | `d5e8cb616ad2` | พร้อมให้ Claude นำเข้า |
-| [tile_patch_mf_puddle_a.png](../art/incoming/tile_patch_mf_puddle_a.png) | 128×128 | `57b1266e61ec` | พร้อมให้ Claude นำเข้า |
-| [tile_road_mf_a.png](../art/incoming/tile_road_mf_a.png) | 64×64 | `a17a8465c7b1` | พร้อมให้ Claude นำเข้า |
-| [tile_road_mf_b.png](../art/incoming/tile_road_mf_b.png) | 64×64 | `50f48f8caf00` | พร้อมให้ Claude นำเข้า |
-| [tile_road_mf_c.png](../art/incoming/tile_road_mf_c.png) | 64×64 | `f48648fd1d41` | พร้อมให้ Claude นำเข้า |
-| [tile_decal_mf_shrooms_tiny.png](../art/incoming/tile_decal_mf_shrooms_tiny.png) | 32×32 | `4492cc591bd4` | พร้อมให้ Claude นำเข้า |
-| [tile_decal_mf_spores.png](../art/incoming/tile_decal_mf_spores.png) | 32×32 | `2ce0d82b9b4a` | พร้อมให้ Claude นำเข้า |
-| [tile_decal_mf_twigs.png](../art/incoming/tile_decal_mf_twigs.png) | 32×32 | `58d741ab329b` | พร้อมให้ Claude นำเข้า |
-| [tile_decal_mf_pebbles_moss.png](../art/incoming/tile_decal_mf_pebbles_moss.png) | 32×32 | `a1d30d564466` | พร้อมให้ Claude นำเข้า |
-| [prop_mf_root_arch.png](../art/incoming/prop_mf_root_arch.png) | 128×128 | `b36ca7f06d21` | พร้อมให้ Claude นำเข้า |
-| [prop_mf_shelf_stump.png](../art/incoming/prop_mf_shelf_stump.png) | 64×64 | `4583dfb445dd` | พร้อมให้ Claude นำเข้า |
-| [prop_mf_bush_dark.png](../art/incoming/prop_mf_bush_dark.png) | 64×64 | `e7da70a0d183` | พร้อมให้ Claude นำเข้า |
-| [prop_mf_glow_reeds.png](../art/incoming/prop_mf_glow_reeds.png) | 48×48 | `5d2ce3118e62` | พร้อมให้ Claude นำเข้า |
-| [prop_mf_rocks.png](../art/incoming/prop_mf_rocks.png) | 96×96 | `382b4d8a10e3` | พร้อมให้ Claude นำเข้า |
-| [prop_mf_ruin_pillar.png](../art/incoming/prop_mf_ruin_pillar.png) | 64×64 | `aa3aa17c78d2` | พร้อมให้ Claude นำเข้า |
-| [tile_fx_mf_lightshaft.png](../art/incoming/tile_fx_mf_lightshaft.png) | 64×128 | `633b81837e73` | พร้อมให้ Claude นำเข้า |
-| [prop_mf_ruin_wall.png](../art/incoming/prop_mf_ruin_wall.png) | 96×64 | `da21ffaad923` | พร้อมให้ Claude นำเข้า |
-| [prop_mf_signpost.png](../art/incoming/prop_mf_signpost.png) | 64×64 | `814d0f172406` | พร้อมให้ Claude นำเข้า |
+| [tile_patch_mf_moss_a.png](../art/incoming/tile_patch_mf_moss_a.png) | 128×128 | `0a10df8de7d3` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_patch_mf_moss_b.png](../art/incoming/tile_patch_mf_moss_b.png) | 128×128 | `4d10327c3339` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_patch_mf_leaves_a.png](../art/incoming/tile_patch_mf_leaves_a.png) | 128×128 | `411ea089916d` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_patch_mf_roots_a.png](../art/incoming/tile_patch_mf_roots_a.png) | 128×128 | `fcbe5cd9a7b7` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_patch_mf_glowmoss_a.png](../art/incoming/tile_patch_mf_glowmoss_a.png) | 128×128 | `d5e8cb616ad2` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_patch_mf_puddle_a.png](../art/incoming/tile_patch_mf_puddle_a.png) | 128×128 | `57b1266e61ec` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_road_mf_a.png](../art/incoming/tile_road_mf_a.png) | 64×64 | `a17a8465c7b1` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_road_mf_b.png](../art/incoming/tile_road_mf_b.png) | 64×64 | `50f48f8caf00` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_road_mf_c.png](../art/incoming/tile_road_mf_c.png) | 64×64 | `f48648fd1d41` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_decal_mf_shrooms_tiny.png](../art/incoming/tile_decal_mf_shrooms_tiny.png) | 32×32 | `4492cc591bd4` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_decal_mf_spores.png](../art/incoming/tile_decal_mf_spores.png) | 32×32 | `2ce0d82b9b4a` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_decal_mf_twigs.png](../art/incoming/tile_decal_mf_twigs.png) | 32×32 | `58d741ab329b` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_decal_mf_pebbles_moss.png](../art/incoming/tile_decal_mf_pebbles_moss.png) | 32×32 | `a1d30d564466` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_mf_root_arch.png](../art/incoming/prop_mf_root_arch.png) | 128×128 | `b36ca7f06d21` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_mf_shelf_stump.png](../art/incoming/prop_mf_shelf_stump.png) | 64×64 | `4583dfb445dd` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_mf_bush_dark.png](../art/incoming/prop_mf_bush_dark.png) | 64×64 | `e7da70a0d183` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_mf_glow_reeds.png](../art/incoming/prop_mf_glow_reeds.png) | 48×48 | `5d2ce3118e62` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_mf_rocks.png](../art/incoming/prop_mf_rocks.png) | 96×96 | `382b4d8a10e3` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_mf_ruin_pillar.png](../art/incoming/prop_mf_ruin_pillar.png) | 64×64 | `aa3aa17c78d2` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_fx_mf_lightshaft.png](../art/incoming/tile_fx_mf_lightshaft.png) | 64×128 | `633b81837e73` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_mf_ruin_wall.png](../art/incoming/prop_mf_ruin_wall.png) | 96×64 | `da21ffaad923` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_mf_signpost.png](../art/incoming/prop_mf_signpost.png) | 64×64 | `814d0f172406` | โค้ดโหลด/อ้างอิงแล้ว |
 | [prop_mf_treeline_a.png](../art/incoming/prop_mf_treeline_a.png) | 256×128 | `5f870af828cd` | พร้อมให้ Claude นำเข้า |
 | [prop_mf_treeline_b.png](../art/incoming/prop_mf_treeline_b.png) | 256×128 | `7675b54cc7db` | พร้อมให้ Claude นำเข้า |
 
