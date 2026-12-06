@@ -121,6 +121,9 @@ interface ProgressMarker {
  * level-up cards and the pause and result panels. The scene gives it a function that hides objects
  * from the world camera.
  */
+/** The kill chain shows on the HUD from this many kills. */
+const COMBO_SHOW = 10;
+
 export class RunHud {
   private width = 0;
   private height = 0;
@@ -135,6 +138,12 @@ export class RunHud {
   private joystick!: Phaser.GameObjects.Graphics;
   private levelText!: Phaser.GameObjects.Text;
   private killsText!: Phaser.GameObjects.Text;
+  /** The kill chain under the kill count: "37 COMBO", popping on every kill, warmer colours as it grows. */
+  private comboText!: Phaser.GameObjects.Text;
+  private comboShown = 0;
+  private comboPop = 0;
+  /** The run's longest kill chain, for the results screen. */
+  bestCombo = 0;
   private progress!: Phaser.GameObjects.Graphics;
   private progressLabel!: Phaser.GameObjects.Text;
   private markers: ProgressMarker[] = [];
@@ -171,6 +180,7 @@ export class RunHud {
     this.levelText = this.add(scene.add.text(0, 0, '', textStyle(16, COLOR.text, '600'))).setOrigin(0, 0).setDepth(DEPTH.hud);
     this.progressLabel = this.add(scene.add.text(0, 0, '', textStyle(14, COLOR.danger, '600'))).setOrigin(0.5, 0).setDepth(DEPTH.hud);
     this.killsText = this.add(scene.add.text(0, 0, '', textStyle(16, COLOR.text))).setOrigin(1, 0).setDepth(DEPTH.hud);
+    this.comboText = this.add(scene.add.text(0, 0, '', textStyle(18, '#ffffff', '800'))).setOrigin(1, 0).setDepth(DEPTH.hud).setVisible(false);
     this.bossText = this.add(scene.add.text(0, 0, t(monsterNameKey(stage.boss)), textStyle(15, COLOR.text, '600')))
       .setOrigin(0.5, 1)
       .setDepth(DEPTH.hud)
@@ -189,6 +199,8 @@ export class RunHud {
     const top = this.barHeight() + 6;
     this.levelText.setStyle(textStyle(small, COLOR.text, '600')).setPosition(10, top);
     this.killsText.setStyle(textStyle(small, COLOR.text)).setPosition(width - 58, top);
+    this.comboText.setStyle(textStyle(Math.round(small * 1.25), '#ffffff', '800', { stroke: '#14111c', strokeThickness: 4 }));
+    this.comboShown = -1;
     this.bossText.setStyle(textStyle(small, COLOR.text, '600'));
     this.progressLabel.setStyle(textStyle(small, COLOR.danger, '600', { stroke: '#14111c', strokeThickness: 3 }));
     this.shown = { level: '', kills: -1, label: '' };
@@ -1023,7 +1035,7 @@ export class RunHud {
     let y = stageTitle(this.rewardHost(), cx, 0, summary.mapId, extra?.nameKey);
     const stats = [
       t('result.time', { v: formatTime(Math.floor(summary.time)) }),
-      t('result.kills', { n: summary.kills }),
+      this.bestCombo >= 10 ? `${t('result.kills', { n: summary.kills })} · ${t('result.combo', { n: this.bestCombo })}` : t('result.kills', { n: summary.kills }),
       t('result.level', { n: summary.level, class: t(classNameKey(summary.classId)) }),
     ];
     const statText = short ? wrapText(stats.join('  ·  '), body, 'normal', innerW) : stats.join('\n');
@@ -1190,6 +1202,28 @@ export class RunHud {
     bg.setInteractive({ useHandCursor: true }).on('pointerdown', () => this.scene.time.delayedCall(0, () => this.actions.pause()));
     this.pauseButton = [bg, icon];
     this.killsText.setX(x - size / 2 - 10);
+    this.comboText.setPosition(x + size / 2, y + size / 2 + 6);
+  }
+
+  /**
+   * The kill chain (RunScene keeps it): shown from 10 kills, it pops on every new kill and fades as the chain's
+   * time runs out. `left` is 0–1 of that time; `dt` the frame's seconds.
+   */
+  setCombo(n: number, left: number, dt: number): void {
+    const show = n >= COMBO_SHOW;
+    if (!show) {
+      if (this.comboText.visible) this.comboText.setVisible(false);
+      this.comboShown = 0;
+      return;
+    }
+    if (n !== this.comboShown) {
+      if (n > this.comboShown) this.comboPop = 0.16;
+      this.comboShown = n;
+      this.comboText.setText(t('hud.combo', { n })).setColor(n >= 300 ? '#ff6a4a' : n >= 150 ? '#ffa44a' : n >= 50 ? '#ffe08a' : '#ffffff');
+    }
+    this.comboPop = Math.max(0, this.comboPop - dt);
+    const pop = 1 + (this.comboPop / 0.16) * 0.28;
+    this.comboText.setVisible(true).setScale(pop).setAlpha(0.35 + 0.65 * Math.min(1, left * 2.5));
   }
 
   private dim(alpha: number): Phaser.GameObjects.Rectangle {

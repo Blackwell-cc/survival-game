@@ -277,11 +277,24 @@ export class Vfx {
     this.glow(x, y - 6, colors[0], 14 * scale, 0.16, { alpha: 0.5 });
   }
 
+  /** A kill-chain milestone: a gold ring and a spray of stars round the hero, bigger for bigger chains. */
+  comboBurst(milestone: number): void {
+    const { x, y } = this.world.player;
+    const big = Math.min(2, 0.8 + Math.log10(milestone) / 3);
+    this.ring(x, y - 10, GOLD, 12, 70 * big, 0.4, 4, 0.95);
+    this.glow(x, y - 20, GOLD, 34 * big, 0.3, { grow: 1.3, alpha: 0.55 });
+    this.burst({
+      count: Math.round(14 * big), x, y: y - 24, jitter: 10, speed: [80, 200 * big], rise: 60, drag: 2, life: [0.35, 0.7], size: [2, 4],
+      colors: [GOLD, WHITE, 0xffb347], add: true, shape: 'star',
+    });
+  }
+
   /** A skill reached its top level: a pillar of gold light on the hero. */
   maxForm(id: SkillId): void {
     const { x, y } = this.world.player;
     const color = SKILL_COLOR[id];
-    this.glow(x, y - 40, GOLD, 46, 0.9, { sx: 0.55, sy: 2.6, alpha: 0.9 });
+    // The painted pillar (src/render/paintedFx.ts) stands in for the tall glow when its sheet loaded.
+    if (!this.scene.textures.exists(MAGE_FX.maxFormPillar.key)) this.glow(x, y - 40, GOLD, 46, 0.9, { sx: 0.55, sy: 2.6, alpha: 0.9 });
     this.glow(x, y - 16, color, 60, 0.6, { grow: 1.4, alpha: 0.6 });
     this.ring(x, y, GOLD, 10, 96, 0.6, 5);
     this.ring(x, y, color, 10, 70, 0.5, 3, 0.9, 0.15);
@@ -554,11 +567,11 @@ export class Vfx {
         break;
       }
       case 'blast':
-        if (fx.color === 'frost') this.frostBurst(fx.x, fx.y, fx.radius, level, maxed, fx.skill === 'blink' && !fx.landing);
+        if (fx.color === 'frost') this.frostBurst(fx.x, fx.y, fx.radius, level, maxed, fx.skill === 'blink' && !fx.landing, fx.skill === 'blink');
         else if (fx.color === 'slime') this.slimeSplash(fx.x, fx.y, fx.radius);
         else if (fx.color === 'steel') this.swordImpact(fx.x, fx.y, fx.radius, level, maxed);
         else if (fx.color === 'storm') this.thunderImpact(fx.x, fx.y, fx.radius, level, maxed);
-        else this.explosion(fx.x, fx.y, fx.radius, level, maxed, fx.skill === 'meteor');
+        else this.explosion(fx.x, fx.y, fx.radius, level, maxed, fx.skill === 'meteor', this.paintedBlast(fx.skill));
         break;
       case 'dash': {
         const angle = Math.atan2(fx.y2 - fx.y1, fx.x2 - fx.x1);
@@ -712,9 +725,32 @@ export class Vfx {
     }
   }
 
-  private explosion(x: number, y: number, radius: number, level: number, maxed: boolean, big: boolean): void {
+  /** True when src/render/paintedFx.ts draws this skill's blast body (Fireball, Meteor), so only sparks are added here. */
+  private paintedBlast(skill: SkillId | undefined): boolean {
+    if (skill === 'fireball') return this.scene.textures.exists(MAGE_FX.fireExplode.key);
+    if (skill === 'meteor') return this.scene.textures.exists(MAGE_FX.meteorImpact.key);
+    return false;
+  }
+
+  private explosion(x: number, y: number, radius: number, level: number, maxed: boolean, big: boolean, painted = false): void {
     const s = big ? 1.6 : 1;
     const cy = y - 6;
+    if (painted) {
+      // The painted fire is the body; add a flash of light and flying sparks for the punch.
+      this.glow(x, cy, 0xff9a3d, radius * 1.2, 0.18, { alpha: big ? 0.55 : 0.35 });
+      this.burst({
+        count: Math.round((6 + level) * s), x, y: cy, speed: [80, 220 * s], gravity: 260, rise: 120, life: [0.4, 0.8],
+        size: [2, 2], colors: [0xffe08a, 0xffb347], add: true,
+      });
+      if (big) {
+        this.burst({
+          count: 8 + level * 2, x, y, jitter: radius * 0.3, speed: [60, 160], rise: 140, gravity: 460, life: [0.5, 0.8],
+          size: [2, 4], endSize: 0.8, colors: [0x5a3a2a, 0x3a2a22, 0x7a4a2a],
+        });
+        if (maxed) this.cracks(x, y, radius, 7, true, 2.2);
+      }
+      return;
+    }
     this.glow(x, cy, maxed ? 0xff6a2a : 0xff9a3d, radius * 1.3, 0.3, { alpha: big ? 0.75 : 0.5 });
     this.glow(x, cy, maxed ? WHITE : 0xfff1b0, radius * 0.6, 0.16, { alpha: big ? 0.8 : 0.5 });
     this.ring(x, y - 4, 0xffb060, radius * 0.3, radius * 1.15, 0.3, 4 * s);
@@ -744,10 +780,12 @@ export class Vfx {
     }
   }
 
-  private frostBurst(x: number, y: number, radius: number, level: number, maxed: boolean, fromBlink: boolean): void {
+  private frostBurst(x: number, y: number, radius: number, level: number, maxed: boolean, fromBlink: boolean, blink = false): void {
     const cy = y - 6;
-    this.glow(x, cy, 0x9fe3ff, radius * 1.3, 0.32, { alpha: 0.7 });
-    this.ring(x, y - 4, 0xdff6ff, radius * 0.2, radius, 0.3, 4);
+    // Blink's painted vanish and arrival (src/render/paintedFx.ts) carry the look: a softer flash so they stay readable.
+    const painted = blink && this.scene.textures.exists(MAGE_FX.blinkOut.key);
+    this.glow(x, cy, 0x9fe3ff, radius * (painted ? 0.9 : 1.3), 0.32, { alpha: painted ? 0.3 : 0.7 });
+    this.ring(x, y - 4, 0xdff6ff, radius * 0.2, radius, 0.3, painted ? 2 : 4, painted ? 0.6 : 0.9);
     this.burst({
       count: 10 + level * 2, x, y: cy, speed: [80, 200], drag: 3, life: [0.3, 0.5], size: [3, 5], endSize: 0.5,
       colors: [WHITE, 0xbfefff, 0x7fd0ff], shape: 'shard',
@@ -758,7 +796,7 @@ export class Vfx {
     });
     this.mark('frost', x, y, radius * 0.8, 1.2);
     // The hero has already moved; leave a ghost where they stood.
-    if (fromBlink) this.ghost(SKILL_COLOR.blink, 0.35, Math.round(x), Math.round(y + 6));
+    if (fromBlink && !(maxed && painted)) this.ghost(SKILL_COLOR.blink, 0.35, Math.round(x), Math.round(y + 6));
   }
 
   private slimeSplash(x: number, y: number, radius: number): void {
@@ -857,9 +895,10 @@ export class Vfx {
         break;
       }
       case 'blast': {
-        if (fx.color === 'storm') this.drawThunderBolt(fx.x, fx.y, fade, this.levelOf('thunderStorm'));
-        // A bright core in the first moments; the burst particles do the rest.
-        if (progress > 0.35) break;
+        const paintedStorm = fx.color === 'storm' && fx.skill === 'thunderStorm' && this.scene.textures.exists(MAGE_FX.stormStrike.key);
+        if (fx.color === 'storm' && !paintedStorm) this.drawThunderBolt(fx.x, fx.y, fade, this.levelOf('thunderStorm'));
+        // A bright core in the first moments; the burst particles do the rest (the painted fire and bolt have their own).
+        if (progress > 0.35 || paintedStorm || this.paintedBlast(fx.skill)) break;
         const core = 1 - progress / 0.35;
         const color = fx.color === 'fire' ? 0xfff1b0 : fx.color === 'frost' || fx.color === 'steel' ? 0xe8fbff : fx.color === 'storm' ? 0xfffbd0 : 0xe0ffb0;
         this.addG.fillStyle(color, 0.6 * core).fillCircle(fx.x, fx.y - 6, fx.radius * (0.3 + 0.3 * progress));
@@ -952,6 +991,8 @@ export class Vfx {
 
   /** Thunderstorm: a small dark cloud gathers over the target and crackles until the bolt lands. */
   private drawGatheringStorm(x: number, y: number, timer: number, delay: number, level: number, dt: number): void {
+    // The painted cloud (src/render/paintedFx.ts) gathers instead.
+    if (this.scene.textures.exists(MAGE_FX.stormCloud.key)) return;
     const charge = 1 - timer / delay;
     const cy = y - 96;
     const r = 10 + level * 1.5;
@@ -1026,7 +1067,9 @@ export class Vfx {
       const flicker = 0.85 + 0.15 * Math.sin(frame.clock * 40 + i);
       const look = shotLook(b, level, maxed);
       // Under the painted violet bolt only a faint glow: added light turns violet pale over the grass.
-      const painted = b.kind === 'bolt' && this.scene.textures.exists(MAGE_FX.bolt.key);
+      const painted =
+        (b.kind === 'bolt' && this.scene.textures.exists(MAGE_FX.bolt.key)) ||
+        (b.kind === 'lance' && this.scene.textures.exists(MAGE_FX.iceLance.key));
       image
         .setVisible(true)
         .setPosition(x, y)
@@ -1034,7 +1077,7 @@ export class Vfx {
         .setAlpha((painted ? 0.35 : 0.75) * flicker)
         .setScale((look.radius * 2 * look.sx) / GLOW_SIZE, (look.radius * 2) / GLOW_SIZE)
         .setRotation(Math.atan2(b.vy, b.vx));
-      if (b.kind === 'lance') {
+      if (b.kind === 'lance' && !this.scene.textures.exists(MAGE_FX.iceLance.key)) {
         const a = Math.atan2(b.vy, b.vx);
         const size = 9 + level * 0.8 + (maxed ? 2 : 0);
         drawShard(this.fxG, x, y, a, size * 1.15, 0x4aa8e0, 1);
@@ -1104,6 +1147,17 @@ export class Vfx {
         continue;
       }
       if (strike.timer > FALL) continue;
+      if (strike.skill === 'meteor' && this.scene.textures.exists(MAGE_FX.meteor.key)) {
+        // The painted rock falls (src/render/paintedFx.ts, same path); only a few loose embers here.
+        const drop = (strike.timer / FALL) * 240;
+        if (frame.dt > 0) {
+          this.trail(30 + level * 4, frame.dt, {
+            count: 0, x: strike.x + drop * 0.9, y: strike.y - drop - 12, jitter: 8, speed: [20, 50], angle: -Math.PI / 4, spread: 0.8,
+            life: [0.2, 0.35], size: [2, 3], colors: [0xffe08a, 0xffb347], add: true,
+          });
+        }
+        continue;
+      }
       const drop = (strike.timer / FALL) * 260;
       const x = strike.x + drop * 0.45;
       const y = strike.y - drop - 6;
@@ -1146,8 +1200,10 @@ export class Vfx {
       }
     }
 
-    this.shieldGlow.setVisible(p.shield > 0);
-    if (p.shield > 0) {
+    // The painted bubble (src/render/paintedFx.ts) replaces the code one when its sheet loaded.
+    const paintedShield = this.scene.textures.exists(MAGE_FX.shieldBubble.key);
+    this.shieldGlow.setVisible(p.shield > 0 && !paintedShield);
+    if (p.shield > 0 && !paintedShield) {
       const level = this.levelOf('manaShield');
       const maxed = level >= MAX_SKILL_LEVEL;
       const strength = 0.4 + 0.6 * (p.shield / Math.max(1, p.shieldMax));

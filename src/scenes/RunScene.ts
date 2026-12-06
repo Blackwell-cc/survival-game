@@ -3,7 +3,7 @@ import { REWARD_CHEST, hasArt } from '../render/optionalArt';
 import { CLASSES, isClassId, type ClassId } from '../data/classes';
 import { BREAD_HEAL, LEAF_HEAL, itemGotKey, type ChestKind } from '../data/items';
 import { DECOR } from '../data/maps';
-import { monsterNameKey } from '../data/monsters';
+import { MONSTER_SIZE, monsterNameKey } from '../data/monsters';
 import { MAX_SKILL_LEVEL, SKILLS, skillNameKey, type SkillId, type SkillKind } from '../data/skills';
 import { stageById, stageTitleKey } from '../data/stages';
 import { nextZoneStage, zoneStageById, type ZoneStage } from '../data/zones';
@@ -30,6 +30,7 @@ import { LIFT, VFX_TEX, Vfx } from '../render/vfx';
 import { makeSlimeArt } from '../render/slimeArt';
 import { SlimeFx } from '../render/slimeFx';
 import { FrostOrbitFx } from '../render/frostOrbitFx';
+import { PaintedFx } from '../render/paintedFx';
 import { FX_ART_SCALE, MAGE_FX } from '../render/mageFxArt';
 import { slimePose } from '../render/slimeMotion';
 import { makeMiniBossArt, makeWolfAlphaArt, makeZoneArt } from '../render/zoneArt';
@@ -55,6 +56,10 @@ const SEE_THROUGH = 0.5;
 const GHOST_ALPHA = 0.75;
 /** Damage numbers are capped per frame so big fights stay readable (and cheap). */
 const MAX_NUMBERS_PER_FRAME = 8;
+/** Seconds a kill chain waits for the next kill. */
+const COMBO_WINDOW = 2.5;
+/** Kill chains that earn a gold word and a sparkle. */
+const COMBO_MILESTONES = [50, 100, 200, 300, 500, 750, 1000, 1500, 2000, 3000, 5000];
 /** Criticals have their own, larger allowance: a lucky big hit is rarely hidden, but a crit storm can't flood the screen. */
 const MAX_CRIT_NUMBERS_PER_FRAME = 8;
 const NUMBER_POOL = 48;
@@ -167,6 +172,7 @@ export class RunScene extends Phaser.Scene {
   private slimeFx!: SlimeFx;
   /** The mage's Frost Orbit: shards, aura, cast light and breaks (src/render/frostOrbitFx.ts). */
   private frostFx!: FrostOrbitFx;
+  private painted!: PaintedFx;
   private worldLayer!: Phaser.GameObjects.Layer;
   private hudCam!: Phaser.Cameras.Scene2D.Camera;
   private ground!: Phaser.GameObjects.TileSprite;
@@ -217,6 +223,15 @@ export class RunScene extends Phaser.Scene {
   private keys!: Record<'up' | 'down' | 'left' | 'right' | 'w' | 'a' | 's' | 'd', Phaser.Input.Keyboard.Key>;
   private joy = { id: -1, ox: 0, oy: 0, x: 0, y: 0, radius: 56 };
   private accumulator = 0;
+  /**
+   * Game feel: the kill chain (kills that follow each other within COMBO_WINDOW s), and hit-stop: the world holds still
+   * for a few hundredths of a second when something big dies or the hero takes a heavy blow, so it lands.
+   */
+  private combo = 0;
+  private comboLeft = 0;
+  private bestCombo = 0;
+  private hitStop = 0;
+  private lastHitStop = -1;
   private paused = false;
   /** The run was already saved as a loss on the way out (quit). */
   private quitSaved = false;
@@ -263,6 +278,11 @@ export class RunScene extends Phaser.Scene {
     this.redZoneFx = null;
     this.redWarnings = 0;
     this.quitSaved = false;
+    this.combo = 0;
+    this.comboLeft = 0;
+    this.bestCombo = 0;
+    this.hitStop = 0;
+    this.lastHitStop = -1;
     this.objectiveFx = null;
     this.zoneStage = null;
     this.labelStack = 0;
@@ -348,6 +368,7 @@ export class RunScene extends Phaser.Scene {
     this.vfx = new Vfx(this, this.world, this.hero, (object) => this.inWorld(object));
     this.slimeFx = new SlimeFx(this, this.world, this.vfx, (object) => this.inWorld(object));
     this.frostFx = new FrostOrbitFx(this, this.world, (object) => this.inWorld(object));
+    this.painted = new PaintedFx(this, this.world, (object) => this.inWorld(object));
 
     this.hud = new RunHud(this, (object) => this.cameras.main.ignore(object), {
       pick: (index) => this.pick(index),
@@ -404,7 +425,12 @@ export class RunScene extends Phaser.Scene {
     const seconds = Math.min(delta, 100) / 1000;
     this.readInput();
     const running = !this.paused && !this.admin?.isOpen && world.phase === 'playing';
-    if (running) {
+    // Hit-stop: the world skips its steps for a moment (the screen keeps drawing).
+    const frozen = running && this.hitStop > 0;
+    if (frozen) this.hitStop -= seconds;
+    if (running && !frozen) {
+      this.comboLeft -= seconds * this.speed;
+      if (this.comboLeft <= 0) this.combo = 0;
       this.accumulator += seconds * this.speed;
       let steps = 0;
       while (this.accumulator >= DT && steps < 4 * this.speed && world.phase === 'playing') {
@@ -418,8 +444,9 @@ export class RunScene extends Phaser.Scene {
     const alpha = running ? this.accumulator / DT : 1;
     this.handleEvents(world.drainEvents());
     this.syncPhase();
-    this.draw(alpha, running ? seconds * this.speed : 0);
+    this.draw(alpha, running && !frozen ? seconds * this.speed : 0);
     this.hud.update(world);
+    this.hud.setCombo(this.combo, Math.max(0, this.comboLeft) / COMBO_WINDOW, seconds);
     this.redZoneFx?.update(seconds, this.clock);
     // Tips keep their own time while the cards are up (the world is stopped then), but not while paused.
     this.updateTips(this.paused || this.admin?.isOpen ? 0 : seconds);
@@ -583,6 +610,7 @@ export class RunScene extends Phaser.Scene {
   /** Max form: a pillar of light, a fanfare and a banner, so reaching the top level feels like an event. */
   private showMaxForm(id: SkillId): void {
     this.vfx.maxForm(id);
+    this.painted.maxForm();
     sfx.play('maxForm');
     this.hud.showBanner(t('banner.maxForm', { skill: t(skillNameKey(id)) }), COLOR.accent);
   }
@@ -793,6 +821,7 @@ export class RunScene extends Phaser.Scene {
   private syncPhase(): void {
     const phase = this.world.phase;
     if (phase === this.shownPhase) return;
+    const before = this.shownPhase;
     this.shownPhase = phase;
     this.joy.id = -1;
     if (phase === 'choosing') {
@@ -802,6 +831,8 @@ export class RunScene extends Phaser.Scene {
     } else if (phase === 'playing') {
       duckMusic(this.paused);
       this.hud.clearOverlay();
+      // Back from picking a card: the level-up ring plays now that the run moves again.
+      if (before === 'choosing') this.painted.levelUp();
     } else {
       const summary = this.world.summary();
       const before = activeCharacter();
@@ -825,9 +856,35 @@ export class RunScene extends Phaser.Scene {
     return { exp: runCharExp(summary), won: summary.won, levelBefore, levelAfter: level, into, need, unlocked };
   }
 
+  /** Kills extend the chain; passing a milestone gets a gold word and a sparkle round the hero. */
+  private addKills(kills: number): void {
+    const before = this.combo;
+    this.combo += kills;
+    this.comboLeft = COMBO_WINDOW;
+    this.bestCombo = Math.max(this.bestCombo, this.combo);
+    this.hud.bestCombo = this.bestCombo;
+    const milestone = COMBO_MILESTONES.find((m) => before < m && this.combo >= m);
+    if (milestone) {
+      const p = this.world.player;
+      this.spawnLabel(p.x, p.y - 70, t('hud.comboMilestone', { n: milestone }));
+      this.vfx.comboBurst(milestone);
+      sfx.play('crit');
+    }
+    // A whole crowd popping in one frame shakes the screen a touch.
+    if (kills >= 12) this.shake(90, 0.0022);
+  }
+
+  /** Hit-stop for `seconds`, at most once every 0.3 s so a stream of elite kills doesn't stutter (`force` for the boss). */
+  private freeze(seconds: number, force = false): void {
+    if (!force && this.clock - this.lastHitStop < 0.3) return;
+    this.lastHitStop = this.clock;
+    this.hitStop = Math.max(this.hitStop, seconds);
+  }
+
   private handleEvents(events: SimEvent[]): void {
     let numbers = 0;
     let critNumbers = 0;
+    let kills = 0;
     for (const event of events) {
       this.slimeFx.onEvent(event, this.world.player.x);
       switch (event.type) {
@@ -835,6 +892,8 @@ export class RunScene extends Phaser.Scene {
           if (event.target === 'player') {
             this.spawnNumber(event.x, event.y, event.amount, true);
             sfx.play('hurt');
+            // A heavy blow (an eighth of the hero's life or more) makes the world catch its breath.
+            if (event.amount >= this.world.player.maxHp * 0.125) this.freeze(0.07);
           } else {
             // Criticals have their own allowance, so a lucky big hit is not hidden behind ordinary numbers.
             if (event.crit ? critNumbers++ < MAX_CRIT_NUMBERS_PER_FRAME : numbers++ < MAX_NUMBERS_PER_FRAME) this.spawnNumber(event.x, event.y, event.amount, false, event.crit);
@@ -845,6 +904,9 @@ export class RunScene extends Phaser.Scene {
         case 'kill':
           this.vfx.kill(event.x, event.y, event.scale, event.monster);
           sfx.play('pop');
+          kills++;
+          // An elite (or bigger) going down lands with a short hit-stop.
+          if (event.scale >= MONSTER_SIZE * 1.5) this.freeze(event.scale >= 2.5 ? 0.12 : 0.05);
           break;
         case 'shake':
           this.shake(event.duration, event.strength);
@@ -852,6 +914,7 @@ export class RunScene extends Phaser.Scene {
         case 'cast': {
           const sound = SKILL_SOUND[event.skill];
           if (sound) sfx.play(sound);
+          this.painted.cast(event.skill);
           // Swing or cast pose, at most every ATTACK_GAP s so many quick skills don't freeze the run cycle.
           const kind = SKILLS[event.skill].kind;
           const pose = ATTACK_POSE.has(kind) ? 'attack' : CAST_POSE.has(kind) ? 'cast' : null;
@@ -904,6 +967,7 @@ export class RunScene extends Phaser.Scene {
           this.hud.showBanner(t('banner.newMonster', { name: t(monsterNameKey(event.monster)) }));
           break;
         case 'bossDown':
+          this.freeze(0.2, true);
           this.hud.showBanner(t('banner.bossDownNamed', { name: t(monsterNameKey(this.world.stage.boss)) }));
           sfx.play('slam');
           this.dropBossChest();
@@ -955,6 +1019,7 @@ export class RunScene extends Phaser.Scene {
           break;
       }
     }
+    if (kills > 0) this.addKills(kills);
   }
 
   // ---------------------------------------------------------------- drawing
@@ -993,6 +1058,7 @@ export class RunScene extends Phaser.Scene {
     this.drawTopFx();
     this.ambience?.update(this.clock, dt, cx, cy, this.zoom);
     for (const sail of this.sails) sail.setRotation(this.clock * 0.7);
+    this.painted.draw({ dt, clock: this.clock, hx, hy, face: this.hero.flipX ? -1 : 1 });
     this.vfx.update({ alpha, dt, clock: this.clock, hx, hy });
     this.drawHeroBar(hx, hy);
     this.updateNumbers(dt);
@@ -1165,17 +1231,28 @@ export class RunScene extends Phaser.Scene {
     const boltLevel = this.world.player.basic.level;
     const boltArt = boltLevel >= MAX_SKILL_LEVEL ? MAGE_FX.boltMax : MAGE_FX.bolt;
     const painted = this.textures.exists(boltArt.key);
+    // Fireball and Ice Lance use their painted sheets too (N52b/N53), the head at the shot's point.
+    const fireLevel = this.vfx.levelOf('fireball');
+    const fireArt = fireLevel >= MAX_SKILL_LEVEL ? MAGE_FX.fireballMax : MAGE_FX.fireball;
+    const lanceLevel = this.vfx.levelOf('iceLance');
+    const lanceArt = lanceLevel >= MAX_SKILL_LEVEL ? MAGE_FX.iceLanceMax : MAGE_FX.iceLance;
     for (let i = 0; i < shots.length; i++) {
       const b = shots[i];
       const sprite = this.shotSprites[i] ?? (this.shotSprites[i] = this.inWorld(this.add.image(0, 0, TEX.bolt)));
-      const art = b.kind === 'bolt' && painted;
-      const key = art ? boltArt.key : b.kind === 'fireball' ? TEX.fireball : b.kind === 'wave' ? TEX.wave : TEX.bolt;
+      const sheet = b.kind === 'bolt' && painted ? boltArt : b.kind === 'fireball' ? fireArt : b.kind === 'lance' ? lanceArt : null;
+      const art = sheet !== null && this.textures.exists(sheet.key) ? sheet : null;
+      const key = art ? art.key : b.kind === 'fireball' ? TEX.fireball : b.kind === 'wave' ? TEX.wave : TEX.bolt;
       if (sprite.texture.key !== key) sprite.setTexture(key);
-      if (art) sprite.setFrame((Math.floor(this.clock * 14) + i * 3) % boltArt.frames);
+      if (art) sprite.setFrame((Math.floor(this.clock * 14) + i * 3) % art.frames);
+      sprite.setOrigin(art === fireArt ? 0.78 : art === lanceArt ? 0.74 : 0.5, art === fireArt ? 0.55 : 0.5);
       const x = lerp(b.prevX, b.x, alpha);
       const y = lerp(b.prevY, b.y, alpha);
       const angle = Math.atan2(b.vy, b.vx);
-      const size = art ? FX_ART_SCALE * (0.8 + 0.07 * boltLevel) : b.kind === 'wave' ? b.radius / 9 : this.vfx.shotScale(b.kind);
+      const size = !art
+        ? b.kind === 'wave' ? b.radius / 9 : this.vfx.shotScale(b.kind)
+        : art === boltArt ? FX_ART_SCALE * (0.8 + 0.07 * boltLevel)
+          : art === fireArt ? FX_ART_SCALE * (fireLevel >= MAX_SKILL_LEVEL ? 0.72 : 0.6 + 0.05 * fireLevel)
+            : FX_ART_SCALE * (lanceLevel >= MAX_SKILL_LEVEL ? 0.62 : 0.66 + 0.05 * lanceLevel);
       sprite
         .setVisible(true)
         .setPosition(x, y - LIFT)
@@ -1449,8 +1526,14 @@ export class RunScene extends Phaser.Scene {
       const progress = 1 - fx.life / fx.maxLife;
       this.drawWarning(g, fx.x, fx.y, fx.radius, progress, 0xff4d4d);
     }
+    // A meteor's painted warning ring (src/render/paintedFx.ts) replaces the outline; the filling circle still counts down.
+    const paintedRing = this.textures.exists(MAGE_FX.meteorTarget.key);
     for (const strike of this.world.strikes) {
-      this.drawWarning(g, strike.x, strike.y, strike.radius, 1 - strike.timer / strike.delay, 0xff9a3d);
+      const progress = 1 - strike.timer / strike.delay;
+      if (paintedRing && strike.skill === 'meteor') {
+        g.fillStyle(0xff9a3d, 0.1).fillEllipse(strike.x, strike.y, strike.radius * 2, strike.radius * 1.2);
+        g.fillStyle(0xff9a3d, 0.18).fillEllipse(strike.x, strike.y, strike.radius * 2 * Math.min(1, progress), strike.radius * 1.2 * Math.min(1, progress));
+      } else this.drawWarning(g, strike.x, strike.y, strike.radius, progress, 0xff9a3d);
     }
     drawForestGroundFx(g, this.world, this.clock);
     drawArcherGroundFx(g, this.world);
