@@ -1,0 +1,20 @@
+{
+  "command": [
+    "npm.cmd",
+    "run",
+    "art",
+    "--",
+    "--out=D:/UPCLASS-W2-BOSS-FINALE-CHECK",
+    "D:\\UPCLASS-W2\\art\\source\\n54\\boss-production-finale\\inspection\\boss_lair_dragon_ultimate_6f.png",
+    "D:\\UPCLASS-W2\\art\\source\\n54\\boss-production-finale\\inspection\\boss_lair_dragon_hurt_2f.png"
+  ],
+  "returnCode": 1,
+  "stdout": "\n> game-online@0.0.1 art\n> node tools/pixelate.mjs --out=D:/UPCLASS-W2-BOSS-FINALE-CHECK D:\\UPCLASS-W2\\art\\source\\n54\\boss-production-finale\\inspection\\boss_lair_dragon_ultimate_6f.png D:\\UPCLASS-W2\\art\\source\\n54\\boss-production-finale\\inspection\\boss_lair_dragon_hurt_2f.png\n\n\n0 converted, 2 failed -> D:/UPCLASS-W2-BOSS-FINALE-CHECK\n",
+  "stderr": "FAIL boss_lair_dragon_ultimate_6f.png: sheet must be 6 square frames in one row (288x48, 384x64, 576x96, 768x128, 960x160, 1152x192, 1536x256), got 2304x384\nFAIL boss_lair_dragon_hurt_2f.png: sheet must be 2 square frames in one row (96x48, 128x64, 192x96, 256x128, 320x160, 384x192, 512x256), got 768x384\n",
+  "status": "PENDING actual upstream384 converter rejection; source remains correct384, no tool change",
+  "passed": false,
+  "sourceFrames": 8,
+  "expectedCell": 384,
+  "fallbackCellUsed": false,
+  "toolsModified": false
+}
