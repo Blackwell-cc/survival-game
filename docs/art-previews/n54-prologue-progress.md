@@ -18,3 +18,5 @@
 แผ่นที่ยังไม่มีevent: magicbolt_charge,fireball_charge,swordwave_charge,warcry_aura,manashield_loop,manashield_break,bladeorbit_hit,icelance_trail เก็บภาพเดิมทั้งหมด QAเก่าที่runtime=falseเป็นsnapshotก่อนCode ACK ไม่ใช่สถานะนำเข้าฉาก1ล่าสุด
 
 การนำเข้า/เล่นผ่านฉาก1กับการเผยแพร่ให้เปิดเล่นเป็นคนละสถานะ ยังไม่อ้างว่าดวลบอส/คัตซีน/Storytellingครบทั้งบทหรือบาลานซ์บอสแล้ว TOWN-V5ภาคB/Cยังพักรอเจ้าของผ่านภาคAตามเดิม ไม่ปลดตามN54
+
+อัปเดตผลิตจริง 2026-12-06: รังAผ่านHeadพร้อมนำเข้า11/19ชิ้นแรก (พื้น4+decals2+props5), ดูn54-lair-production-handoff.md/runtime. Newlairยังไม่CodeACK/runtime/deploy. มังกรfirst8sourceกำลังตรวจรอบแก้torso, 384converterยังรอCodepublish. Ownerเพิ่มไฟแฟนตาซีตามreference3966ccd7(ลายเส้น/แสง) ให้W1หลังgroundเสร็จรับ4sheet20phaseแยกจาก40body ตามboss-fire-brief. ชุดส่งต่อCodeรวมอยู่n54-code-package-20261206.md. ผู้ช่วยรวม3เหมือนเดิม; ไม่ทำTownB/C.
