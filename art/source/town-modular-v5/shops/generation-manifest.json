@@ -1,0 +1,519 @@
+{
+  "task": "TOWN-MODULAR-v5",
+  "batch": "shops",
+  "created": "2026-12-06",
+  "producer": "town_v5_shops",
+  "generationTool": "built-in image_gen.imagegen",
+  "mode": "original isolated generation from structure/material/style references",
+  "rawFilesUnchanged": true,
+  "normalizationOwner": "root",
+  "canonicalOrRuntime": false,
+  "referenceRoles": [
+    {
+      "path": "art/source/town-reference-v4/reference.png",
+      "role": "STRUCTURE/MATERIAL only; no pixels cropped or copied into building raw",
+      "sha256": "5481443b63b8116b861dc280ae9860132cfaa3c8e430abd9e3e2451a60b38e15"
+    },
+    {
+      "path": "docs/art-previews/town-reference-v4-npc-hero-native.png",
+      "role": "STYLE/TEXTURE only; no actors included"
+    }
+  ],
+  "contract": {
+    "nativePixelsPerWorld": 2,
+    "gameCameraAtFHD": 1.6875,
+    "actorPreserved": "HERO5/NPC8 unchanged",
+    "lighting": "upper-left",
+    "view": "elevated front-threequarter orthographic RPG town",
+    "alpha": "generator raw preserved; root must normalize alpha0/255",
+    "palette": "not reduced by source worker; root target48",
+    "sourceLandmarks": "visually observed approximate SOURCE PIXEL coordinates, not final collision/rig. Typical uncertainty20–35px. Root must remeasure normalized output."
+  },
+  "assets": [
+    {
+      "id": "potion_shop",
+      "rawPath": "art/source/town-modular-v5/shops/potion_shop.raw.png",
+      "promptPath": "art/source/town-modular-v5/shops/potion_shop.prompt.txt",
+      "generatorOriginalPath": "C:/Users/Phanu/.codex/generated_images/01a24a86-1a42-77e2-bc13-b4f1f72dab0c/exec-a9a2da91-57f3-471e-910e-7c28af91524c.png",
+      "nativeTarget": [
+        896,
+        896
+      ],
+      "worldTarget": [
+        448,
+        448
+      ],
+      "approximateSourceLandmarks": {
+        "groundFoot": [
+          525,
+          1185
+        ],
+        "doorBase": [
+          550,
+          1048
+        ],
+        "doorApproach": [
+          525,
+          1180
+        ],
+        "footprintPolygon": [
+          [
+            183,
+            1045
+          ],
+          [
+            520,
+            1002
+          ],
+          [
+            1107,
+            1000
+          ],
+          [
+            1123,
+            1076
+          ],
+          [
+            850,
+            1160
+          ],
+          [
+            696,
+            1185
+          ],
+          [
+            340,
+            1185
+          ],
+          [
+            182,
+            1125
+          ]
+        ],
+        "lightPoints": [
+          [
+            439,
+            870
+          ],
+          [
+            653,
+            867
+          ]
+        ],
+        "lightMeaning": "front attached lantern flame centers"
+      },
+      "observations": [
+        "Purple layered roofs, cream stone/dark timber/gold trim, purple/cream awnings, red-flask icon and no lettering.",
+        "Full silhouette and front steps visible; no ground plane, people or detached furniture.",
+        "Generator alpha contains faint edge noise and interior alpha252/253; preserve raw then threshold in parent normalizer."
+      ],
+      "sha256": "5383bce1f215d4cea6ad36f1e713e84132b4b8445cae4aeec9fc9b5cf15b2a06",
+      "rawDimensions": [
+        1254,
+        1254
+      ],
+      "promptSha256": "744dbc561bf48fc42873bc938df08b7e902aa81493f891578f34e46691ee6f45",
+      "alphaStats": {
+        "range": [
+          0,
+          255
+        ],
+        "mode": 253,
+        "zero": 659169,
+        "partial1to229": 36074,
+        "230to254": 876711,
+        "opaque255": 562,
+        "bboxAnyNonzero": [
+          0,
+          23,
+          1192,
+          1254
+        ],
+        "bboxAt128": [
+          80,
+          68,
+          1174,
+          1191
+        ],
+        "bboxAt230": [
+          81,
+          69,
+          1174,
+          1190
+        ]
+      },
+      "rawByteExactToGenerator": true
+    },
+    {
+      "id": "smithy",
+      "rawPath": "art/source/town-modular-v5/shops/smithy.raw.png",
+      "promptPath": "art/source/town-modular-v5/shops/smithy.prompt.txt",
+      "generatorOriginalPath": "C:/Users/Phanu/.codex/generated_images/01a24a86-1a42-77e2-bc13-b4f1f72dab0c/exec-d011cfe0-d009-4057-af0d-dd638c447470.png",
+      "nativeTarget": [
+        1152,
+        768
+      ],
+      "worldTarget": [
+        576,
+        384
+      ],
+      "approximateSourceLandmarks": {
+        "groundFoot": [
+          665,
+          976
+        ],
+        "doorBase": [
+          663,
+          864
+        ],
+        "doorApproach": [
+          665,
+          972
+        ],
+        "footprintPolygon": [
+          [
+            132,
+            871
+          ],
+          [
+            424,
+            839
+          ],
+          [
+            1075,
+            844
+          ],
+          [
+            1416,
+            806
+          ],
+          [
+            1429,
+            882
+          ],
+          [
+            1240,
+            952
+          ],
+          [
+            864,
+            952
+          ],
+          [
+            827,
+            981
+          ],
+          [
+            445,
+            981
+          ],
+          [
+            441,
+            938
+          ],
+          [
+            132,
+            937
+          ]
+        ],
+        "lightPoints": [
+          [
+            1074,
+            742
+          ],
+          [
+            549,
+            707
+          ],
+          [
+            794,
+            704
+          ],
+          [
+            373,
+            661
+          ]
+        ],
+        "lightMeaning": "enclosed furnace ember center then three attached lanterns"
+      },
+      "observations": [
+        "Wide navy-roof smithy with cream stone arched furnace, warm enclosed fire, eight-ray sun detail and hammer icon plaque; no lettering.",
+        "Anvil/hammer bay is contained within architecture; no standalone surrounding props.",
+        "Black/glow-looking hidden RGB exists in alpha0 pixels; sampled backdrop alpha0. Meaningful alpha128 bbox82,36–1461,986. No actual opaque backdrop observed.",
+        "Raw has no alpha255 interior (mode252); parent normalizer must binarize."
+      ],
+      "sha256": "6a7c3e7323da4dd69e9ae64e6b20e60ddbb27e157f5fb5cfcdbe6265dded458d",
+      "rawDimensions": [
+        1536,
+        1024
+      ],
+      "promptSha256": "db9c9903428092d723075ba9087d1e3b64f56ec283561df0cd3a58f3fcdfedc7",
+      "alphaStats": {
+        "range": [
+          0,
+          254
+        ],
+        "mode": 252,
+        "zero": 620602,
+        "partial1to229": 24246,
+        "230to254": 928016,
+        "opaque255": 0,
+        "bboxAnyNonzero": [
+          0,
+          21,
+          1518,
+          1004
+        ],
+        "bboxAt128": [
+          82,
+          36,
+          1461,
+          986
+        ],
+        "bboxAt230": [
+          83,
+          36,
+          1461,
+          985
+        ]
+      },
+      "rawByteExactToGenerator": true
+    },
+    {
+      "id": "social_pavilion",
+      "rawPath": "art/source/town-modular-v5/shops/social_pavilion.raw.png",
+      "promptPath": "art/source/town-modular-v5/shops/social_pavilion.prompt.txt",
+      "generatorOriginalPath": "C:/Users/Phanu/.codex/generated_images/01a24a86-1a42-77e2-bc13-b4f1f72dab0c/exec-ffdc7de2-10e1-4f97-bd6e-2b4dd4a9b619.png",
+      "nativeTarget": [
+        1024,
+        768
+      ],
+      "worldTarget": [
+        512,
+        384
+      ],
+      "approximateSourceLandmarks": {
+        "groundFoot": [
+          724,
+          1058
+        ],
+        "doorBase": null,
+        "doorApproach": [
+          724,
+          1053
+        ],
+        "openEntryBase": [
+          724,
+          930
+        ],
+        "footprintPolygon": [
+          [
+            238,
+            808
+          ],
+          [
+            409,
+            744
+          ],
+          [
+            1010,
+            744
+          ],
+          [
+            1212,
+            812
+          ],
+          [
+            1216,
+            970
+          ],
+          [
+            962,
+            1037
+          ],
+          [
+            948,
+            1057
+          ],
+          [
+            500,
+            1057
+          ],
+          [
+            488,
+            1037
+          ],
+          [
+            237,
+            970
+          ]
+        ],
+        "lightPoints": [],
+        "lightMeaning": "No emissive lamp; gold ornaments receive upper-left light only."
+      },
+      "observations": [
+        "Open round wood stage with short front steps, purple/ivory scalloped canopy, gold-trimmed wood posts.",
+        "No tables, furniture, people or detached props; interior openings are transparent.",
+        "Complete silhouette but generator vertical transparent padding is only roughly2%, below requested5–8%; add padding during normalization instead of cropping.",
+        "Round symmetric structure reads closer to frontal than buildings; no rear view or perspective reangle. Root should assess camera match in composite.",
+        "Source aspect4:3 but object tall relative target; normalize whole silhouette without cropping."
+      ],
+      "sha256": "12cf03dc899d6221b5549341d4cce87110d1c6a6b6d1802ab11c7908546985ef",
+      "rawDimensions": [
+        1448,
+        1086
+      ],
+      "promptSha256": "dfd993dccb51218038d0bad4acf7ef4d1cc31b73b48c5e5faf9a283d485ffdec",
+      "alphaStats": {
+        "range": [
+          0,
+          255
+        ],
+        "mode": 253,
+        "zero": 856851,
+        "partial1to229": 35531,
+        "230to254": 679386,
+        "opaque255": 760,
+        "bboxAnyNonzero": [
+          0,
+          14,
+          1388,
+          1086
+        ],
+        "bboxAt128": [
+          206,
+          17,
+          1245,
+          1061
+        ],
+        "bboxAt230": [
+          206,
+          18,
+          1244,
+          1060
+        ]
+      },
+      "rawByteExactToGenerator": true
+    },
+    {
+      "id": "house_blue",
+      "rawPath": "art/source/town-modular-v5/shops/house_blue.raw.png",
+      "promptPath": "art/source/town-modular-v5/shops/house_blue.prompt.txt",
+      "generatorOriginalPath": "C:/Users/Phanu/.codex/generated_images/01a24a86-1a42-77e2-bc13-b4f1f72dab0c/exec-bca9c2d6-bef0-4b93-8740-9b8a5a6aee27.png",
+      "nativeTarget": [
+        768,
+        768
+      ],
+      "worldTarget": [
+        384,
+        384
+      ],
+      "approximateSourceLandmarks": {
+        "groundFoot": [
+          575,
+          1195
+        ],
+        "doorBase": [
+          619,
+          1062
+        ],
+        "doorApproach": [
+          575,
+          1191
+        ],
+        "footprintPolygon": [
+          [
+            163,
+            1011
+          ],
+          [
+            579,
+            974
+          ],
+          [
+            1074,
+            993
+          ],
+          [
+            1084,
+            1132
+          ],
+          [
+            850,
+            1179
+          ],
+          [
+            748,
+            1195
+          ],
+          [
+            378,
+            1195
+          ],
+          [
+            378,
+            1154
+          ],
+          [
+            164,
+            1154
+          ]
+        ],
+        "lightPoints": [
+          [
+            495,
+            896
+          ],
+          [
+            744,
+            891
+          ]
+        ],
+        "lightMeaning": "two attached front lantern centers"
+      },
+      "observations": [
+        "Blue pitched roof home, cream stone/dark timber and restrained gold accents, small balcony, south front door.",
+        "Residential silhouette distinct from guild/training architecture; no commercial sign or awnings.",
+        "Complete building, balcony/roof/steps all in frame; no people or external ground plane.",
+        "Generator alpha252/253 interior and faint fringe need parent normalization."
+      ],
+      "sha256": "3f532e6fab4faac8187454f1c592c3e16986d8e5565becd52c350aeb454fa6b5",
+      "rawDimensions": [
+        1254,
+        1254
+      ],
+      "promptSha256": "e6e9b90c4a8bf520e7db8e335a2a1d990a84c3e8671cf74d633651a85999727f",
+      "alphaStats": {
+        "range": [
+          0,
+          255
+        ],
+        "mode": 253,
+        "zero": 686103,
+        "partial1to229": 23999,
+        "230to254": 862076,
+        "opaque255": 338,
+        "bboxAnyNonzero": [
+          0,
+          31,
+          1230,
+          1245
+        ],
+        "bboxAt128": [
+          106,
+          81,
+          1149,
+          1201
+        ],
+        "bboxAt230": [
+          106,
+          82,
+          1148,
+          1200
+        ]
+      },
+      "rawByteExactToGenerator": true
+    }
+  ],
+  "next": "Root normalizes native grids, measures exact ground/door/footprint anchors from final pixels, quantizes48colors and creates canonical/art checks; worker makes no integration or palette-pass claim."
+}
