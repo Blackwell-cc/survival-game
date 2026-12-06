@@ -1,5 +1,11 @@
 # ส่งต่อ Claude Code — N54 ฉากบทนำ / มังกร / รัง / ไฟ
 
+## ล่าสุด: Warrior ตำนานเปลี่ยนสไตล์และเพิ่มพลังจากการเล่นจริง
+
+เจ้าของไม่ผ่านพลัง/coverageของWarriorที่มอนธรรมดายังเข้าถึงจนเสียเลือด และไม่ชอบริ้วแหลมคมเดิม. อาร์ตใหม่9static512mastersครบแล้ว ครอบคลุม9Warriorskills ใช้เส้นหนาโค้งมนแกนขาวชมพู/ม่วงตามเรฟที่เลือก คงMageและตัวละครเดิม. รับ [Warrior-v3 handoff](n54-warrior-v3-code-handoff.md), [runtime9](n54-warrior-v3-runtime.json), [HeadQA](n54-warrior-v3-head-qa.json) และคลิป [Whirl](n54-warrior-v3-whirl-60fps.mp4)/[Sky](n54-warrior-v3-sky-60fps.mp4). HeadCOPY9/fullRGBA9,437,184bytesผ่าน; 60fps204samples×2/decodedGIF170frames/9profilelayoutตรวจแล้ว เป็นartstudyไม่ใช่เกมจริง. ทะเบียน832/62เลือกWarrior9ใหม่แทนold22พร้อมเก็บoldsourcebytes+19used/3deferredhistory; Mage27ไม่เปลี่ยน.
+
+Codeเพิ่มactualradius/damage/tick/targetcoverageควบคู่ภาพ โดยเฉพาะWhirlกว้างเร็ว/ดาบตกimpact+realAoE. Radius280world/5rpsเป็นproposal ไม่ใช่ผลปรับเกมแล้ว. ต้องทำatomicadapterจากold4fถึงnewstatic512/continuousmotion และรายงานordinarypackก่อนหลังHP/killtime/powerจริงพร้อมbossยังสูสี. ไม่ต้องรอboss384หรือTownAเพื่อแก้Warrior. NewrevisionCodeACK/runtimeIntegrated/deployedยังfalse; scene1reportเก่าไม่รับรองงานแก้นี้.
+
 ## งานที่รับทราบแล้ว: ฉาก1
 
 เจ้าของส่งCODE ACKของClaude commits `ee8652b` + `fd86f11`: LEGEND20/20, MINIONS20/20 และ LEGEND-SKILLS41/49ใช้งานแล้ว. Warrior/Mageชนะปากทางรัง75วินาที ไม่พบerror ตามรายงานClaude; Headไม่ได้ทดลองเล่นซ้ำ. บันทึก `CodeACK=true`, `runtimeIntegrated=true` **เฉพาะฉาก1**, `deployed=false`, ยังไม่มีURLเปิดเล่น. รายงานรายไฟล์อยู่ `art/source/n54/integration/scene1-code-ack-20261206.json`.

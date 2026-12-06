@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-06 (Asia/Bangkok) · 845 ไฟล์ใน 61 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-06 (Asia/Bangkok) · 832 ไฟล์ใน 62 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -64,11 +64,12 @@
 | N54-LEGEND ชุดตำนาน Warrior/Mage ที่เจ้าของเลือก — ส่งแล้ว20/20ไฟล์ | 20 | 2 | 20 ใช้แล้วตามรายงานจากผู้ใช้ | [ดูภาพ](art-previews/n54-legend-hero-effects.png) · [GIF](art-previews/n54-legend-hero-effects.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N55 ไอคอนพาสซีฟใหม่ 3 อัน (เกราะแกร่ง สายตาคม ใฝ่รู้) — แปลงแล้ว ยังไม่ใส่ในเกม | 3 | 1 | 3 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n55-passive-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N54-MINIONS มอนสเตอร์รังมังกร4ตัวตามภาพที่เจ้าของเลือก — 20/20ไฟล์ | 20 | 2 | 20 ใช้แล้วตามรายงานจากผู้ใช้ | [ดูภาพ](art-previews/n54-minions-four-gameproof.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N54-LEGEND-SKILLS สกิลตำนาน18จาก18สกิล — 49แผ่น | 49 | 2 | 41 ใช้แล้วตามรายงานจากผู้ใช้ / 8 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-legend-skills-batch10-game-scale.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N54-LEGEND-SKILLS Mage legendary9skills /27sheets; Warrior old22 archived after owner style revision | 27 | 2 | 5 พร้อมให้ Claude นำเข้า / 22 ใช้แล้วตามรายงานจากผู้ใช้ | [ดูภาพ](art-previews/n54-legend-skills-batch10-game-scale.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N54-LAIR รังมังกร A เมืองไหม้ — พื้น4 รอยพื้น2 ของขอบฉาก12 | 18 | 1 | 18 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-lair-props-batch03-gameview.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N54-LEGEND-SMOOTH Legend skill smooth revision: ice rotor, ground seal and fading scars | 4 | 2 | 4 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-legend-smooth-frost-1920.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N54-LAIR-FX รังมังกร A — ไฟกระถาง teal4เฟรมผูกชามจริง | 1 | 1 | 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-lair-props-batch03-anchors.png) · [GIF](art-previews/n54-lair-props-batch03-gameview.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N54-BOSS-FIRE ไฟมังกรตามเรฟเส้นพลังม่วงชมพู — 4sheet20phase softglow | 4 | 1 | 4 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-boss-fire-production-socket.png) · [GIF](art-previews/n54-boss-fire-game-scale.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N54-WARRIOR-SOFT-V3 Warrior9skills rounded white-pink/magenta-violet energy /9staticmasters | 9 | 2 | 9 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-warrior-v3-whirl-1920.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -80,7 +81,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 845 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 832 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -1248,58 +1249,36 @@
 | [fx_lair_caster_projectile_4f.png](../art/incoming/fx_lair_caster_projectile_4f.png) | 512×128 | `5439401ea9a2` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_lair_mounted_hoof_wake_4f.png](../art/incoming/fx_lair_mounted_hoof_wake_4f.png) | 384×96 | `b34ce0398d37` | ใช้แล้วตามรายงานจากผู้ใช้ |
 
-### N54-LEGEND-SKILLS — สกิลตำนาน18จาก18สกิล — 49แผ่น
+### N54-LEGEND-SKILLS — Mage legendary9skills /27sheets; Warrior old22 archived after owner style revision
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n54-legend-skill-event-handoff.md)
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [fx_legend_warrior_broadslash_sweep_4f.png](../art/incoming/fx_legend_warrior_broadslash_sweep_4f.png) | 1024×256 | `e1f08c23690e` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [fx_legend_warrior_broadslash_impact_4f.png](../art/incoming/fx_legend_warrior_broadslash_impact_4f.png) | 1024×256 | `0dffd1a023f7` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_magicbolt_charge_4f.png](../art/incoming/fx_legend_mage_magicbolt_charge_4f.png) | 1024×256 | `86fc3eee1012` | พร้อมให้ Claude นำเข้า |
 | [fx_legend_mage_magicbolt_projectile_4f.png](../art/incoming/fx_legend_mage_magicbolt_projectile_4f.png) | 1024×256 | `ec117f074037` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_magicbolt_impact_4f.png](../art/incoming/fx_legend_mage_magicbolt_impact_4f.png) | 1024×256 | `75c2c0a22236` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [fx_legend_warrior_whirlslash_loop_4f.png](../art/incoming/fx_legend_warrior_whirlslash_loop_4f.png) | 1024×256 | `25dcd1d9b3f7` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [fx_legend_warrior_whirlslash_hit_4f.png](../art/incoming/fx_legend_warrior_whirlslash_hit_4f.png) | 1024×256 | `979aa7011a3c` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_fireball_charge_4f.png](../art/incoming/fx_legend_mage_fireball_charge_4f.png) | 1024×256 | `72ac4033e4ff` | พร้อมให้ Claude นำเข้า |
 | [fx_legend_mage_fireball_flight_4f.png](../art/incoming/fx_legend_mage_fireball_flight_4f.png) | 1024×256 | `63e82fd429e7` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_fireball_explosion_4f.png](../art/incoming/fx_legend_mage_fireball_explosion_4f.png) | 1024×256 | `fcc3829b9683` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [fx_legend_warrior_shieldbash_brace_4f.png](../art/incoming/fx_legend_warrior_shieldbash_brace_4f.png) | 1024×256 | `328cd81af7b5` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [fx_legend_warrior_shieldbash_hit_4f.png](../art/incoming/fx_legend_warrior_shieldbash_hit_4f.png) | 1024×256 | `15f8b75b1e89` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [fx_legend_warrior_swordwave_charge_4f.png](../art/incoming/fx_legend_warrior_swordwave_charge_4f.png) | 1024×256 | `a32e9964b380` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_warrior_swordwave_flight_4f.png](../art/incoming/fx_legend_warrior_swordwave_flight_4f.png) | 1024×256 | `eefa001c234c` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [fx_legend_warrior_swordwave_hit_4f.png](../art/incoming/fx_legend_warrior_swordwave_hit_4f.png) | 1024×256 | `36726cf29904` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_frostring_loop_4f.png](../art/incoming/fx_legend_mage_frostring_loop_4f.png) | 1024×256 | `7fb4c497b00f` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_frostring_spikes_4f.png](../art/incoming/fx_legend_mage_frostring_spikes_4f.png) | 1024×256 | `532e55d47c01` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_frostring_hit_4f.png](../art/incoming/fx_legend_mage_frostring_hit_4f.png) | 1024×256 | `c3cb26864997` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_chainlightning_segment_4f.png](../art/incoming/fx_legend_mage_chainlightning_segment_4f.png) | 1024×256 | `c9988fd5f956` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_chainlightning_node_4f.png](../art/incoming/fx_legend_mage_chainlightning_node_4f.png) | 1024×256 | `63ae384513b4` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_chainlightning_hit_4f.png](../art/incoming/fx_legend_mage_chainlightning_hit_4f.png) | 1024×256 | `e4dd8d17c673` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [fx_legend_warrior_groundslam_charge_4f.png](../art/incoming/fx_legend_warrior_groundslam_charge_4f.png) | 1024×256 | `e43efa665c60` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [fx_legend_warrior_groundslam_impact_4f.png](../art/incoming/fx_legend_warrior_groundslam_impact_4f.png) | 1024×256 | `547f5b6994ec` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [fx_legend_warrior_groundslam_debris_4f.png](../art/incoming/fx_legend_warrior_groundslam_debris_4f.png) | 1024×256 | `3d7191f40c36` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_meteor_warning_4f.png](../art/incoming/fx_legend_mage_meteor_warning_4f.png) | 1024×256 | `6a61b45d01de` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_meteor_fall_4f.png](../art/incoming/fx_legend_mage_meteor_fall_4f.png) | 1024×256 | `272146e1b5c0` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_meteor_impact_4f.png](../art/incoming/fx_legend_mage_meteor_impact_4f.png) | 1024×256 | `5b849153297f` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [fx_legend_warrior_warcry_burst_4f.png](../art/incoming/fx_legend_warrior_warcry_burst_4f.png) | 1024×256 | `8f704d2aac5a` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [fx_legend_warrior_warcry_aura_4f.png](../art/incoming/fx_legend_warrior_warcry_aura_4f.png) | 1024×256 | `784091df1475` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_warrior_charge_start_4f.png](../art/incoming/fx_legend_warrior_charge_start_4f.png) | 1024×256 | `a4984a376f85` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [fx_legend_warrior_charge_trail_4f.png](../art/incoming/fx_legend_warrior_charge_trail_4f.png) | 1024×256 | `01980b152e99` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [fx_legend_warrior_charge_arrival_4f.png](../art/incoming/fx_legend_warrior_charge_arrival_4f.png) | 1024×256 | `7cfb1502248d` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_manashield_loop_4f.png](../art/incoming/fx_legend_mage_manashield_loop_4f.png) | 1024×256 | `bb440e6755de` | พร้อมให้ Claude นำเข้า |
 | [fx_legend_mage_manashield_hit_4f.png](../art/incoming/fx_legend_mage_manashield_hit_4f.png) | 1024×256 | `89f709bb46f1` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_manashield_break_4f.png](../art/incoming/fx_legend_mage_manashield_break_4f.png) | 1024×256 | `47c9212a591e` | พร้อมให้ Claude นำเข้า |
 | [fx_legend_mage_blink_depart_4f.png](../art/incoming/fx_legend_mage_blink_depart_4f.png) | 1024×256 | `4381d6ea3037` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_blink_trail_4f.png](../art/incoming/fx_legend_mage_blink_trail_4f.png) | 1024×256 | `3c96d54c7480` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_blink_arrive_4f.png](../art/incoming/fx_legend_mage_blink_arrive_4f.png) | 1024×256 | `583ffdf535cf` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [fx_legend_warrior_skyblades_warning_4f.png](../art/incoming/fx_legend_warrior_skyblades_warning_4f.png) | 1024×256 | `37565762c682` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [fx_legend_warrior_skyblades_blade_4f.png](../art/incoming/fx_legend_warrior_skyblades_blade_4f.png) | 1024×256 | `9384a59257fd` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [fx_legend_warrior_skyblades_impact_4f.png](../art/incoming/fx_legend_warrior_skyblades_impact_4f.png) | 1024×256 | `286949ccd4a8` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_thunderstorm_field_4f.png](../art/incoming/fx_legend_mage_thunderstorm_field_4f.png) | 1024×256 | `f90aa9c0caab` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_thunderstorm_strike_4f.png](../art/incoming/fx_legend_mage_thunderstorm_strike_4f.png) | 1024×256 | `f4fd33cdcc63` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_thunderstorm_impact_4f.png](../art/incoming/fx_legend_mage_thunderstorm_impact_4f.png) | 1024×256 | `00fec3e559a4` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [fx_legend_warrior_bladeorbit_blade_4f.png](../art/incoming/fx_legend_warrior_bladeorbit_blade_4f.png) | 1024×256 | `4163af1f2dc5` | ใช้แล้วตามรายงานจากผู้ใช้ |
-| [fx_legend_warrior_bladeorbit_hit_4f.png](../art/incoming/fx_legend_warrior_bladeorbit_hit_4f.png) | 1024×256 | `755bae1305f3` | พร้อมให้ Claude นำเข้า |
 | [fx_legend_mage_icelance_flight_4f.png](../art/incoming/fx_legend_mage_icelance_flight_4f.png) | 1024×256 | `276095d1416d` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_icelance_trail_4f.png](../art/incoming/fx_legend_mage_icelance_trail_4f.png) | 1024×256 | `52fdb2cb1b65` | พร้อมให้ Claude นำเข้า |
 | [fx_legend_mage_icelance_shatter_4f.png](../art/incoming/fx_legend_mage_icelance_shatter_4f.png) | 1024×256 | `aeba34f7696b` | ใช้แล้วตามรายงานจากผู้ใช้ |
@@ -1358,6 +1337,22 @@
 | [boss_lair_dragon_fire_breath_6f.png](../art/incoming/boss_lair_dragon_fire_breath_6f.png) | 1536×256 | `d54dbb49460a` | พร้อมให้ Claude นำเข้า |
 | [boss_lair_dragon_fire_impact_4f.png](../art/incoming/boss_lair_dragon_fire_impact_4f.png) | 768×192 | `1e4df2a05911` | พร้อมให้ Claude นำเข้า |
 | [boss_lair_dragon_fire_embers_6f.png](../art/incoming/boss_lair_dragon_fire_embers_6f.png) | 768×128 | `02bf653234b6` | พร้อมให้ Claude นำเข้า |
+
+### N54-WARRIOR-SOFT-V3 — Warrior9skills rounded white-pink/magenta-violet energy /9staticmasters
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/n54-warrior-v3-code-handoff.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [fx_legend_warrior_whirl_rotor_smooth.png](../art/incoming/fx_legend_warrior_whirl_rotor_smooth.png) | 512×512 | `61c378f583f1` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_warrior_contact_pop_smooth.png](../art/incoming/fx_legend_warrior_contact_pop_smooth.png) | 512×512 | `669a9eed81a0` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_warrior_pressure_wave_smooth.png](../art/incoming/fx_legend_warrior_pressure_wave_smooth.png) | 512×512 | `8dec6f74e630` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_warrior_sky_sword_smooth.png](../art/incoming/fx_legend_warrior_sky_sword_smooth.png) | 512×512 | `ae04837520dc` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_warrior_sky_warning_smooth.png](../art/incoming/fx_legend_warrior_sky_warning_smooth.png) | 512×512 | `0f45030cf4c7` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_warrior_sky_impact_smooth.png](../art/incoming/fx_legend_warrior_sky_impact_smooth.png) | 512×512 | `67bf8109bcb8` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_warrior_crescent_sweep_smooth.png](../art/incoming/fx_legend_warrior_crescent_sweep_smooth.png) | 512×512 | `8752b5f922a9` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_warrior_sword_wave_smooth.png](../art/incoming/fx_legend_warrior_sword_wave_smooth.png) | 512×512 | `b7fdb3a5e8cd` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_warrior_charge_trail_smooth.png](../art/incoming/fx_legend_warrior_charge_trail_smooth.png) | 512×512 | `13847af23936` | พร้อมให้ Claude นำเข้า |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 

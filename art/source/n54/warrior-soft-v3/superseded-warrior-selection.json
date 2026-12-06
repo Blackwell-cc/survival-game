@@ -1,0 +1,131 @@
+{
+  "reason": "Owner rejected prior Warrior line/light style after playtest on2026-12-06. Historical Code usage is preserved; new9 require atomic adapter and are not yet integrated.",
+  "group": {
+    "id": "N54-LEGEND-SKILLS",
+    "title": "สกิลตำนาน18จาก18สกิล — 49แผ่น",
+    "phase": 2,
+    "pr": 16,
+    "mode": "native-sheet",
+    "manifest": "docs/art-previews/n54-legend-skills-runtime.json",
+    "prompt": "art/source/n54/legend-skills/first-batch.md",
+    "preview": "docs/art-previews/n54-legend-skills-batch10-game-scale.png",
+    "notes": "docs/art-previews/n54-legend-skill-event-handoff.md",
+    "files": [
+      "fx_legend_warrior_broadslash_sweep_4f.png",
+      "fx_legend_warrior_broadslash_impact_4f.png",
+      "fx_legend_warrior_whirlslash_loop_4f.png",
+      "fx_legend_warrior_whirlslash_hit_4f.png",
+      "fx_legend_warrior_shieldbash_brace_4f.png",
+      "fx_legend_warrior_shieldbash_hit_4f.png",
+      "fx_legend_warrior_swordwave_charge_4f.png",
+      "fx_legend_warrior_swordwave_flight_4f.png",
+      "fx_legend_warrior_swordwave_hit_4f.png",
+      "fx_legend_warrior_groundslam_charge_4f.png",
+      "fx_legend_warrior_groundslam_impact_4f.png",
+      "fx_legend_warrior_groundslam_debris_4f.png",
+      "fx_legend_warrior_warcry_burst_4f.png",
+      "fx_legend_warrior_warcry_aura_4f.png",
+      "fx_legend_warrior_charge_start_4f.png",
+      "fx_legend_warrior_charge_trail_4f.png",
+      "fx_legend_warrior_charge_arrival_4f.png",
+      "fx_legend_warrior_skyblades_warning_4f.png",
+      "fx_legend_warrior_skyblades_blade_4f.png",
+      "fx_legend_warrior_skyblades_impact_4f.png",
+      "fx_legend_warrior_bladeorbit_blade_4f.png",
+      "fx_legend_warrior_bladeorbit_hit_4f.png"
+    ],
+    "defaultUsage": {
+      "status": "integrated-user-reported",
+      "description": "Scene1 uses41of49 sheets according to Claude Code report relayed by owner;8 deferred sheets have no game event yet and must not be redrawn.",
+      "integrationScope": "scene1: lair entrance",
+      "CodeACK": true,
+      "runtimeIntegrated": true,
+      "deployed": false,
+      "reportedCodeCommits": [
+        "ee8652b",
+        "fd86f11"
+      ],
+      "evidence": "art/source/n54/integration/scene1-code-ack-20261206.json",
+      "notes": "Full remote Code commits not yet available after fetch at acknowledgement. Preserve the distinction between owner-relayed Claude report, Code-source verification, gameplay scene scope and deploy."
+    },
+    "integrationHistory": [
+      {
+        "stage": "before owner-relayed Scene1 Code ACK on2026-12-06",
+        "defaultUsage": {
+          "status": "ready-to-integrate",
+          "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+          "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        },
+        "usageOverrides": {}
+      }
+    ],
+    "usageOverrides": {
+      "fx_legend_warrior_swordwave_charge_4f.png": {
+        "status": "ready-to-integrate",
+        "description": "Existing approved art retained; Scene1 has no matching runtime event yet. Do not redraw.",
+        "integrationScope": "scene1 deferred event",
+        "CodeACK": true,
+        "runtimeIntegrated": false,
+        "deployed": false,
+        "reportedCodeCommits": [
+          "ee8652b",
+          "fd86f11"
+        ],
+        "evidence": "art/source/n54/integration/scene1-code-ack-20261206.json"
+      },
+      "fx_legend_warrior_bladeorbit_hit_4f.png": {
+        "status": "ready-to-integrate",
+        "description": "Existing approved art retained; Scene1 has no matching runtime event yet. Do not redraw.",
+        "integrationScope": "scene1 deferred event",
+        "CodeACK": true,
+        "runtimeIntegrated": false,
+        "deployed": false,
+        "reportedCodeCommits": [
+          "ee8652b",
+          "fd86f11"
+        ],
+        "evidence": "art/source/n54/integration/scene1-code-ack-20261206.json"
+      },
+      "fx_legend_warrior_warcry_aura_4f.png": {
+        "status": "ready-to-integrate",
+        "description": "Existing approved art retained; Scene1 has no matching runtime event yet. Do not redraw.",
+        "integrationScope": "scene1 deferred event",
+        "CodeACK": true,
+        "runtimeIntegrated": false,
+        "deployed": false,
+        "reportedCodeCommits": [
+          "ee8652b",
+          "fd86f11"
+        ],
+        "evidence": "art/source/n54/integration/scene1-code-ack-20261206.json"
+      }
+    }
+  },
+  "sourceBindings": {
+    "fx_legend_warrior_broadslash_sweep_4f.png": "e1f08c23690e124e689d3ad291e6f49b329793ee67700c50620d52f361d4d203",
+    "fx_legend_warrior_broadslash_impact_4f.png": "0dffd1a023f7c83a2435c694042b815f1e8e706e984751d7031fdf4dfc7b4db9",
+    "fx_legend_warrior_whirlslash_loop_4f.png": "25dcd1d9b3f7d906b5a947ce230f5173df69cd9abe3e92891e21a0becfe171b7",
+    "fx_legend_warrior_whirlslash_hit_4f.png": "979aa7011a3cabc7db516a7663315c59dfd4b6e009d853ccf10542e719b0dce3",
+    "fx_legend_warrior_shieldbash_brace_4f.png": "328cd81af7b57030934e1422d1b88ade21aa33b2171da727df07de046245f181",
+    "fx_legend_warrior_shieldbash_hit_4f.png": "15f8b75b1e89e1c9da654a224917604a88d14a736321a0c6d38defd6069f5956",
+    "fx_legend_warrior_swordwave_charge_4f.png": "a32e9964b38014a8e9f80655f9492936c90abf98c53c0ec5c1dec1c59df113ef",
+    "fx_legend_warrior_swordwave_flight_4f.png": "eefa001c234cbb2b95071a531825079e3df7a2984a5565bd777660e5fe28e0a9",
+    "fx_legend_warrior_swordwave_hit_4f.png": "36726cf29904478f0be43ab8255707163449f8e61880a8026edafb11e179cdeb",
+    "fx_legend_warrior_groundslam_charge_4f.png": "e43efa665c60e6c7bfe11ebbfd6dd7b3f232ddb127ac5a03c41515cb0ae7e3bd",
+    "fx_legend_warrior_groundslam_impact_4f.png": "547f5b6994ecdb6a6b102700fdb9fcbf6f2772bcbdc23bd567808ef0ced3522c",
+    "fx_legend_warrior_groundslam_debris_4f.png": "3d7191f40c36011cf1b9eb44f01c6e7bf747f4696ff2ff8db65a6bcb9c829d70",
+    "fx_legend_warrior_warcry_burst_4f.png": "8f704d2aac5a8bf6424b47a744b561a33fc11f972eb5a8c0e9294be8d9bc053f",
+    "fx_legend_warrior_warcry_aura_4f.png": "784091df147562067b4f84e206a4e71d01672fa2ba895d05051250aa521025ff",
+    "fx_legend_warrior_charge_start_4f.png": "a4984a376f856667f5d0709c113cc66348fd1f979f2f1ee1166e0effcfcf24f1",
+    "fx_legend_warrior_charge_trail_4f.png": "01980b152e990521afa3d20dcce172c55cb61863320872de570215dfe8357e9a",
+    "fx_legend_warrior_charge_arrival_4f.png": "7cfb1502248d19c8c18891fe45159f3204472bb3058995695e7b2b1358613ed7",
+    "fx_legend_warrior_skyblades_warning_4f.png": "37565762c682b322385967fca81eea525345e271da0953acd66d8a74210fdbd8",
+    "fx_legend_warrior_skyblades_blade_4f.png": "9384a59257fdcf2648817d6b98fc55ef109b11e5120f6d8450beb76220deb216",
+    "fx_legend_warrior_skyblades_impact_4f.png": "286949ccd4a85ae1d78f743d70ed6572b196666fd0daa54c4b78c216564084d9",
+    "fx_legend_warrior_bladeorbit_blade_4f.png": "4163af1f2dc5caf23640e6c42308cf2e98f2b932f90598c6cdc51420a1a669bc",
+    "fx_legend_warrior_bladeorbit_hit_4f.png": "755bae1305f3c68963c6576ee7dc7091bfd33df413b61fac2a79de238eef3f3f"
+  },
+  "sourcePNGsRetained": true,
+  "newGroup": "N54-WARRIOR-SOFT-V3",
+  "historicalScene1Evidence": "art/source/n54/integration/scene1-code-ack-20261206.json"
+}

@@ -4,7 +4,11 @@
 
 เจ้าของลองเล่นแล้วชมMageและรูปลักษณ์Warriorว่าดีขึ้น แต่Warriorยังpower/พื้นที่โจมตีไม่พอ มอนเข้าถึงจนเสียเลือด. ขอWhirlหมุนกว้างและเร็วขึ้นมาก, skyBladesดาบตกเอฟเฟกต์และimpactมากขึ้น, เปลี่ยนWarriorทุกสกิลจากริ้วแหลมคมเป็นเส้นพลังหนาโค้งมน/แกนสว่าง/แสงนุ่มตามref956ca0ba. คงMage ตัวละคร อาวุธgreatswordไม่มีโล่ และrig/สเกลที่ผ่านแล้ว. Scopeชุดตำนานบทนำ/MaxตามN54 ไม่เปลี่ยนLv1ทุกคลาสโดยอัตโนมัติ.
 
-อาร์ตกำลังผลิต9static512mastersแยกWhirl3/Sky3/Flow3ตาม`art/source/n54/warrior-soft-v3/brief.md`; ใช้continuousmotion ไม่สลับ4ภาพเป็นการหมุน. แสงwhite-pink/magenta-violetlocalizedsoftglow ไม่copyตัวละครแมว/hexagram/อักษร/UIในเรฟ. Newmasterต้องใช้adapterแยกจากold49sheetformats: input1024exact×2→native512. ห้ามเอาไฟล์incoming1024ไปวาดแทนnative512. ข้อมูลorigin/rim/tip/contactจริงจะอยู่runtimeเมื่อHeadตรวจแล้ว. Old49bytesเก็บไว้เป็นbaseline ไม่ใช่latestWarriorstyleapproval.
+อาร์ตครบ9static512mastersแยกWhirl3/Sky3/Flow3ตาม`art/source/n54/warrior-soft-v3/brief.md`; ใช้continuousmotion ไม่สลับ4ภาพเป็นการหมุน. แสงwhite-pink/magenta-violetlocalizedsoftglow ไม่copyตัวละครแมว/hexagram/อักษร/UIในเรฟ. Newmasterต้องใช้adapterแยกจากold49sheetformats: input1024exact×2→native512. ห้ามเอาไฟล์incoming1024ไปวาดแทนnative512. จุดorigin/rim/tip/contactจริงและSHAทุกชิ้นอยู่ [runtime](n54-warrior-v3-runtime.json); [selection](n54-warrior-v3-selection.json) ใช้กับart:registry และ [HeadQA](n54-warrior-v3-head-qa.json) ตรวจCOPY9/fullRGBA9,437,184bytes. ไฟล์เดิม845ทุกภาพรวมold49/body/Mageไม่เปลี่ยนbytes.
+
+เก็บoldWarrior22sheetและประวัติ19used/3deferredไว้ใน `art/source/n54/warrior-soft-v3/superseded-warrior-selection.json`; ทะเบียนที่เลือกปัจจุบันเหลือMage27จากกลุ่มเดิมและเพิ่มWarrior9mastersใหม่ ไม่เลือกสองสไตล์พร้อมกัน. เกมเดิมยังอาจใช้oldWarriorจนCodeทำatomicadapter; การเก็บประวัติและนำอาร์ตเก่าออกจากapprovedselectionไม่ได้อ้างว่าเกมเปลี่ยนแล้ว. อย่าลบsourceเก่าหรือเอาscene1ACKมาใส่9ใหม่.
+
+ดูภาพทั้ง9profilesใน `n54-warrior-v3-skills-page01.png` ถึง `page03.png` (แต่ละviewFHDไม่ย่อhero), วงหมุน [60fps](n54-warrior-v3-whirl-60fps.mp4)/[GIF](n54-warrior-v3-whirl.gif) และดาบตก [60fps](n54-warrior-v3-sky-60fps.mp4)/[GIF](n54-warrior-v3-sky.gif). เป็นartmotionstudy ไม่ใช่runtimecapture/ผลHP. ดูsource bindings/decoded timelineใน `n54-warrior-v3-motion-proof.json`. SourceONEswordใช้กับจำนวนliveentitiesจริงที่Codeกำหนด ไม่อ่านจำนวนดาบในตัวอย่างเป็นค่าบังคับ.
 
 ## Power ต้องเปลี่ยนใน simulation จริง
 

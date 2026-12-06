@@ -1,5 +1,7 @@
 # สถานะฉากเปิดเกมและฮีโร่ตำนาน — 6 ธันวาคม 2026
 
+**ล่าสุดจากการเล่นจริง:** เจ้าของชมMage/รูปลักษณ์Warrior แต่ให้เพิ่มpower/พื้นที่สกิลWarriorและเปลี่ยนเส้นแสงใหม่. ภาพWarrior-v3ครบ9masters/9skillprofilesผ่านHeadพร้อมคลิปวงหมุน+ดาบตก60fpsแล้ว; ดู [handoff](n54-warrior-v3-code-handoff.md) และ [ผลตรวจ](n54-warrior-v3-head-qa.json). Newartพร้อมCodeadapter แต่ยังไม่มีCodeACKหรือผลเล่นจริงของrevisionนี้. ขอCodeเพิ่มrealAoE/damage/coverageตามภาพและตรวจordinarypackเสียเลือดน้อยลงจากการเคลียร์จริง โดยbossยังสูสี. คงMage/bodyเดิม, เก็บscene1ACKด้านล่างเป็นรายงานฉบับก่อนแก้ ไม่อ้างว่าปัญหาล่าสุดหายแล้ว.
+
 เจ้าของส่ง Code ACK จาก Claude แล้ว: commit ee8652b+fd86f11 ใช้ชุดตำนาน20/20 มอน20/20 และเอฟเฟกต์สกิล41/49ในฉาก1 ปากทางรัง Warrior/Mageเล่นชนะ75วินาที ไม่มีerror ตามรายงานClaudeที่เจ้าของส่งมา Headไม่ได้เล่นยืนยันเอง `CodeACK=true`, `runtimeIntegrated=true` เฉพาะฉาก1, `deployed=false`, ยังไม่มีURLเปิดเล่น รายงานแยกไฟล์ใช้จริง/รอeventอยู่ที่ `art/source/n54/integration/scene1-code-ack-20261206.json` ตอนรับคำสั่ง fetchยังไม่พบ2commitนี้บนorigin (AUTOยังadb9f2e) จึงแยกการยืนยันจากเจ้าของกับการตรวจremoteอย่างชัดเจน
 
 | ส่วน | ทำแล้ว | ยังเหลือ |
