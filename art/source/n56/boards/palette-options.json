@@ -1,0 +1,216 @@
+{
+  "palettes": {
+    "a": {
+      "fire": {
+        "stops": [
+          0,
+          0.18,
+          0.42,
+          0.62,
+          0.82,
+          1
+        ],
+        "RGB": [
+          [
+            32,
+            7,
+            55
+          ],
+          [
+            159,
+            22,
+            193
+          ],
+          [
+            255,
+            48,
+            143
+          ],
+          [
+            255,
+            95,
+            45
+          ],
+          [
+            255,
+            202,
+            53
+          ],
+          [
+            255,
+            255,
+            235
+          ]
+        ]
+      },
+      "ice": {
+        "stops": [
+          0,
+          0.2,
+          0.45,
+          0.68,
+          0.85,
+          1
+        ],
+        "RGB": [
+          [
+            9,
+            15,
+            45
+          ],
+          [
+            48,
+            41,
+            151
+          ],
+          [
+            25,
+            87,
+            255
+          ],
+          [
+            30,
+            207,
+            246
+          ],
+          [
+            126,
+            255,
+            250
+          ],
+          [
+            245,
+            255,
+            255
+          ]
+        ]
+      },
+      "lightning": {
+        "stops": [
+          0,
+          0.22,
+          0.45,
+          0.65,
+          0.85,
+          1
+        ],
+        "RGB": [
+          [
+            12,
+            12,
+            45
+          ],
+          [
+            69,
+            24,
+            151
+          ],
+          [
+            85,
+            51,
+            243
+          ],
+          [
+            75,
+            129,
+            255
+          ],
+          [
+            150,
+            226,
+            255
+          ],
+          [
+            250,
+            255,
+            255
+          ]
+        ]
+      },
+      "magic": {
+        "stops": [
+          0,
+          0.24,
+          0.53,
+          0.78,
+          1
+        ],
+        "RGB": [
+          [
+            40,
+            11,
+            70
+          ],
+          [
+            104,
+            31,
+            188
+          ],
+          [
+            213,
+            47,
+            237
+          ],
+          [
+            255,
+            132,
+            242
+          ],
+          [
+            255,
+            245,
+            255
+          ]
+        ]
+      }
+    },
+    "b": {
+      "unified": {
+        "stops": [
+          0,
+          0.24,
+          0.53,
+          0.78,
+          1
+        ],
+        "RGB": [
+          [
+            59,
+            15,
+            112
+          ],
+          [
+            124,
+            39,
+            216
+          ],
+          [
+            204,
+            63,
+            243
+          ],
+          [
+            255,
+            134,
+            241
+          ],
+          [
+            255,
+            244,
+            255
+          ]
+        ]
+      }
+    }
+  },
+  "policy": {
+    "operation": "per-source-pixel RGB light/colour LUT only, explicitly authorized concept grade",
+    "tone": "(0.2126R+0.7152G+0.0722B)^0.78, channels normalized0..1",
+    "solidInkRole": "original A>=192 and original luminance<0.32: preserve original dark detail in low-luma indigo/plum; A unchanged",
+    "optionBAccents": "original source RGB colour roles only; choose rare bright elemental palette colours up to6% visible samples. No coordinate pattern, new spark, shape, alpha, rim or halo painted.",
+    "alpha": "Native source channel byte-exact, including legacy five-level N54 inputs. Continuous8bit rendering arises from ordinary premultiplied BILINEAR sampling only; no new five-level quantization or128cutoff.",
+    "blend": "NORMAL only; never ADD",
+    "newShapeOrAuthoredAnimation": false,
+    "sourceGeometryChanged": false
+  }
+}
