@@ -1,0 +1,24 @@
+{
+  "states": {
+    "claw": {
+      "phases": ["windup", "anticipation", "strike", "recover"],
+      "events": {"activeFrameProposals": [2], "releaseFrames": [], "feature": "near foreclaw actual measured point", "actualDamageVerified": false, "externalFXIncluded": false},
+      "poses": [
+        {"key":"claw","grid":[2,2],"index":0,"scale":0.6,"translation":[4,8]},
+        {"key":"claw","grid":[2,2],"index":1,"scale":0.6,"translation":[4,8]},
+        {"key":"claw","grid":[2,2],"index":2,"scale":0.6,"translation":[4,8]},
+        {"key":"claw","grid":[2,2],"index":3,"scale":0.6,"translation":[4,8]}
+      ]
+    },
+    "breath_charge": {
+      "phases": ["inhale", "gather", "ready", "release body only"],
+      "events": {"releaseFrameProposals": [3], "activeDamageFrames": [], "feature": "three logical mouth apertures/directions", "actualDamageVerified": false, "externalFXIncluded": false},
+      "poses": [
+        {"key":"breath_charge","grid":[2,2],"index":0,"scale":0.6,"translation":[4,2]},
+        {"key":"breath_charge","grid":[2,2],"index":1,"scale":0.6,"translation":[4,2]},
+        {"key":"breath-ready","scale":0.3,"translation":[4.5,5]},
+        {"key":"breath-release-v2","scale":0.3,"translation":[4.5,5]}
+      ]
+    }
+  }
+}
