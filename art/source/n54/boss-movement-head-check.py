@@ -51,7 +51,9 @@ for rec in m['records']:
                        'opaqueFeaturesChecked':True,'logicalMouthAlphaRecorded':True,
                        'groundOrigin':[192,352],'mouthAngleMeasured':True})
 assert len(checks)==8 and len(union)<=64
-generation=json.loads((R/'art/source/n54/boss-production/generation.json').read_text(encoding='utf-8-sig'))
+generation_path=R/m['rawProvenance']['path']
+assert sha(generation_path)==m['rawProvenance']['sha256']
+generation=json.loads(generation_path.read_text(encoding='utf-8-sig'))
 for g in generation:
     assert sha(R/g['rawPath'])==g['originalSHA256']==g['rawSHA256']
     assert sha(Path(g['generatedAbsolutePath']))==g['originalSHA256']
