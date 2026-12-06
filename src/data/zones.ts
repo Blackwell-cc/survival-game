@@ -199,27 +199,31 @@ export const BOSS_HP: Record<string, number> = {
   'mushroom-6': 8320, 'mushroom-7': 8790, 'mushroom-8': 9970, 'mushroom-9': 10540, 'mushroom-10': 16350,
 };
 
+// Round 9 (2026-12-06): the Lv 5 max forms of round 8 made the hero stronger, so the later stages had drifted far easier than
+// their targets (mushroom 5 with its gear 88-100% against 50%). `might` of meadow 4-10 and mushroom 1-10 was searched again
+// (tools/tune-zones.ts, boss HP left as BOSS_HP sets it) and checked on other seeds; meadow 7's raid groups come further apart.
+// Stages 1-3 and mushroom 7 kept their numbers. Tune again after the skills get levels 6-10 (task C19).
 export const ZONE_TUNING: Record<string, StageTuning> = {
   'meadow-1': { scale: 1, might: 1.43 },
   'meadow-2': { scale: 1, might: 0.47 },
   'meadow-3': { scale: 1, might: 0.07, objectiveHp: 3.00 },
-  'meadow-4': { scale: 1, might: 0.38 },
-  'meadow-5': { scale: 1, might: 0.215 },
-  'meadow-6': { scale: 1, might: 0.37 },
-  'meadow-7': { scale: 1, might: 0.13, raidEvery: 2.18 },
-  'meadow-8': { scale: 1, might: 0.26, objectiveHp: 9.00 },
-  'meadow-9': { scale: 1, might: 0.22 },
-  'meadow-10': { scale: 1, might: 0.29 },
-  'mushroom-1': { scale: 1, might: 1.15 },
-  'mushroom-2': { scale: 1, might: 1.05 },
-  'mushroom-3': { scale: 1, might: 0.82, objectiveHp: 1.50 },
-  'mushroom-4': { scale: 1, might: 1.42, objectiveHp: 1.00 },
-  'mushroom-5': { scale: 1, might: 0.78 },
-  'mushroom-6': { scale: 1, might: 0.68 },
+  'meadow-4': { scale: 1, might: 0.40 },
+  'meadow-5': { scale: 1, might: 0.43 },
+  'meadow-6': { scale: 1, might: 0.49 },
+  'meadow-7': { scale: 1, might: 0.13, raidEvery: 3.00 },
+  'meadow-8': { scale: 1, might: 0.30, objectiveHp: 9.00 },
+  'meadow-9': { scale: 1, might: 0.25 },
+  'meadow-10': { scale: 1, might: 0.44 },
+  'mushroom-1': { scale: 1, might: 1.17 },
+  'mushroom-2': { scale: 1, might: 1.21 },
+  'mushroom-3': { scale: 1, might: 1.15, objectiveHp: 1.50 },
+  'mushroom-4': { scale: 1, might: 2.48, objectiveHp: 1.00 },
+  'mushroom-5': { scale: 1, might: 1.36 },
+  'mushroom-6': { scale: 1, might: 1.04 },
   'mushroom-7': { scale: 1, might: 0.35, raidEvery: 2.48 },
-  'mushroom-8': { scale: 1, might: 0.59, objectiveHp: 4.00 },
-  'mushroom-9': { scale: 1, might: 0.56 },
-  'mushroom-10': { scale: 1, might: 0.52 },
+  'mushroom-8': { scale: 1, might: 1.00, objectiveHp: 4.00 },
+  'mushroom-9': { scale: 1, might: 0.94 },
+  'mushroom-10': { scale: 1, might: 1.00 },
 };
 
 /** How much harder than stage 1 of its zone each stage is: monster HP, touch damage and spawn rate, per stage step. */

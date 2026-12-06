@@ -8,7 +8,9 @@
  * The horde's size is set by hand (HORDE in src/data/zones.ts); three knobs are searched, each against its own goal:
  *   might m (0.04 .. 3): how hard each monster is (touch damage times m, HP times the square root of m). Goal: the share of runs that
  *     reach the boss.
- *   bossHpMul b (0.1 .. 12): the boss's HP, as a multiplier on top of BOSS_HP in src/data/zones.ts. Goal: the share of runs that reached the boss and then won.
+ *   bossHpMul b (0.1 .. 12), only with BOSS=search: the boss's HP, as a multiplier on top of BOSS_HP in src/data/zones.ts. Goal: the share
+ *     of runs that reached the boss and then won. By default (since round 8) the boss keeps BOSS_HP and might alone is searched
+ *     against the stage's whole win target.
  *   raidEvery e (1 .. 8): on a bandit raid stage, how far apart the raid's groups come (the crates they carry off decide a raid stage
  *     however weak the horde is), searched first.
  *   objectiveHp h (1 .. 2.5): on an escort or defend stage, when even a gentle horde cannot be survived with the wagon's or farm's own
@@ -32,6 +34,12 @@ const M_MAX = Number(process.env.MMAX ?? 3) || 3;
 const B_MIN = 0.1;
 const B_MAX = 12;
 const E_MAX = 8;
+/**
+ * Round 8 (owner 2026-12-06, "bosses die far too easily"): each boss's HP is BOSS_HP in src/data/zones.ts, set by hand from the
+ * fight's length and kept apart from the horde. So the tuner leaves the boss alone and searches might alone against the stage's
+ * win target; BOSS=search brings back the old search of bossHpMul as well.
+ */
+const SEARCH_BOSS = process.env.BOSS === 'search';
 /** A wagon or farm may be made this many times sturdier than the spec's first guess (and never more than 3 times a plain one in all). */
 const H_MAX = 2.5;
 const H_TOTAL_MAX = 3;
@@ -118,23 +126,29 @@ for (const zone of ZONES) {
     // 1. Might until enough runs reach the boss. A wagon or farm that cannot live through even a gentle horde gets its extra HP first.
     if (baseObjHp !== undefined && reach(0.25, 1, 1) < reachGoal - 0.04) h = hMax;
     if (baseEvery !== undefined && reach(0.25, 1, 1) < reachGoal - 0.04) e = search(1, E_MAX, (v) => ((e = v), reach(0.25, 1, 1)), reachGoal, 5, true).v;
-    m = search(M_MIN, M_MAX, (v) => reach(v, h, 1), reachGoal, 6).v;
-    // A wagon that did not need the extra HP keeps its own.
-    if (h > 1 && reach(m, 1, 1) >= reachGoal - 0.04) h = 1;
-    // 2. The boss's HP, so that the share of those who reach the boss and win matches; then might once more (the hero meets the boss in another state).
-    const bossGoal = () => Math.min(0.99, target / Math.max(0.2, reach()));
-    const fightGoal = FIGHT_SECONDS[stage.zone]?.[stage.index - 1] ?? 0;
-    if (fightGoal === 0) m = search(m / 1.6, Math.min(M_MAX, m * 1.6), (v) => reach(v, h, b), reachGoal, 3).v;
-    if (fightGoal > 0) {
-      // A stage boss: its HP makes the fight last about as long as the goal, as long as the fight is still won.
-      b = search(B_MIN, B_MAX, (v) => Math.min(3, fullMeasure(m, v, h).fight / fightGoal), 1, 5, true).v;
-      if (fullMeasure(m, b, h).winGivenReach < bossGoal() - 0.06) b = search(B_MIN, b, (v) => fullMeasure(m, v, h).winGivenReach, bossGoal(), 4).v;
+    if (!SEARCH_BOSS) {
+      m = search(M_MIN, M_MAX, (v) => fullMeasure(v, 1, h).win, target, 7).v;
+      // A wagon that did not need the extra HP keeps its own.
+      if (h > 1 && fullMeasure(m, 1, 1).win >= target - 0.06) h = 1;
     } else {
-      b = search(B_MIN, B_MAX, (v) => fullMeasure(m, v, h).winGivenReach, bossGoal(), 5).v;
+      m = search(M_MIN, M_MAX, (v) => reach(v, h, 1), reachGoal, 6).v;
+      // A wagon that did not need the extra HP keeps its own.
+      if (h > 1 && reach(m, 1, 1) >= reachGoal - 0.04) h = 1;
+      // 2. The boss's HP, so that the share of those who reach the boss and win matches; then might once more (the hero meets the boss in another state).
+      const bossGoal = () => Math.min(0.99, target / Math.max(0.2, reach()));
+      const fightGoal = FIGHT_SECONDS[stage.zone]?.[stage.index - 1] ?? 0;
+      if (fightGoal === 0) m = search(m / 1.6, Math.min(M_MAX, m * 1.6), (v) => reach(v, h, b), reachGoal, 3).v;
+      if (fightGoal > 0) {
+        // A stage boss: its HP makes the fight last about as long as the goal, as long as the fight is still won.
+        b = search(B_MIN, B_MAX, (v) => Math.min(3, fullMeasure(m, v, h).fight / fightGoal), 1, 5, true).v;
+        if (fullMeasure(m, b, h).winGivenReach < bossGoal() - 0.06) b = search(B_MIN, b, (v) => fullMeasure(m, v, h).winGivenReach, bossGoal(), 4).v;
+      } else {
+        b = search(B_MIN, B_MAX, (v) => fullMeasure(m, v, h).winGivenReach, bossGoal(), 5).v;
+      }
     }
     let final = fullMeasure(m, b, h);
     // 3. A boss that is too easy (or too hard) whatever its HP leaves the win rate off: then might is searched on the win rate itself.
-    if (Math.abs(final.win - target) > 0.1) {
+    if (SEARCH_BOSS && Math.abs(final.win - target) > 0.1) {
       m = search(Math.max(M_MIN, m / 4), Math.min(M_MAX, m * 4), (v) => fullMeasure(v, b, h).win, target, 5).v;
       final = fullMeasure(m, b, h);
     }
