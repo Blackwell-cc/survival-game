@@ -1,0 +1,865 @@
+{
+  "task": "N54-BOSS-FIRE",
+  "date": "2026-12-06",
+  "HeadAccepted": true,
+  "status": "ready-to-integrate",
+  "canonicalSheets": 4,
+  "authoredPhases": 20,
+  "effects": [
+    {
+      "part": "charge",
+      "file": "art/incoming/boss_lair_dragon_fire_charge_4f.png",
+      "sha256": "302eb8908b8370bdbf62a9d991ea1782d84e79ffbf96e25fc610c9be771a7c07",
+      "cell": 128,
+      "frames": 4,
+      "nativeSize": [
+        512,
+        128
+      ],
+      "nativeOrigin": [
+        44,
+        64
+      ],
+      "originNormalized": [
+        0.34375,
+        0.5
+      ],
+      "drawScaleProposal": 1,
+      "anchorMode": "actor-mouth-local",
+      "alphaPolicy": "Continuous8bit source glow retained; onlyalpha<3/neutralmatte<=32 cleared. No5level quantization or128threshold.",
+      "sampling": "LINEAR for FX only; preserve actor sampling",
+      "timelineProposal": {
+        "frameMs": 160,
+        "oneShot": true,
+        "lifetimeMs": 640
+      },
+      "perFrame": [
+        {
+          "index": 0,
+          "phase": "gather",
+          "bounds": [
+            30,
+            39,
+            70,
+            84
+          ],
+          "RGBA_SHA256": "544bbaad0dbaf5e31eb48f86d54f9aba11b39a8ebb70a3adc5337c4e7e8371de",
+          "nativeSockets": {
+            "mouthAttachment": [
+              44,
+              64
+            ],
+            "leadingHotPoint": [
+              56,
+              70
+            ],
+            "leadingHotEdge": [
+              57,
+              70.5
+            ]
+          },
+          "origin": [
+            44,
+            64
+          ]
+        },
+        {
+          "index": 1,
+          "phase": "condense",
+          "bounds": [
+            26,
+            33,
+            88,
+            91
+          ],
+          "RGBA_SHA256": "a4db678500aafeff322ab09e4429eb9bf398e30dd63b86474c20a626d84f111e",
+          "nativeSockets": {
+            "mouthAttachment": [
+              44,
+              64
+            ],
+            "leadingHotPoint": [
+              71,
+              64
+            ],
+            "leadingHotEdge": [
+              72,
+              64.5
+            ]
+          },
+          "origin": [
+            44,
+            64
+          ]
+        },
+        {
+          "index": 2,
+          "phase": "ready",
+          "bounds": [
+            25,
+            24,
+            100,
+            94
+          ],
+          "RGBA_SHA256": "cb30a5d07b122924e5402b2a6378af47fd222f6b0034d192bf5b4c71712033bf",
+          "nativeSockets": {
+            "mouthAttachment": [
+              44,
+              64
+            ],
+            "leadingHotPoint": [
+              83,
+              60
+            ],
+            "leadingHotEdge": [
+              84,
+              60.5
+            ]
+          },
+          "origin": [
+            44,
+            64
+          ]
+        },
+        {
+          "index": 3,
+          "phase": "release-transition",
+          "bounds": [
+            13,
+            23,
+            103,
+            93
+          ],
+          "RGBA_SHA256": "793b91f7e56393eff18c18f43899807f5eb53bbb18b38b3581e8ac3602102003",
+          "nativeSockets": {
+            "mouthAttachment": [
+              44,
+              64
+            ],
+            "leadingHotPoint": [
+              90,
+              62
+            ],
+            "leadingHotEdge": [
+              91,
+              62.5
+            ]
+          },
+          "origin": [
+            44,
+            64
+          ]
+        }
+      ]
+    },
+    {
+      "part": "breath",
+      "file": "art/incoming/boss_lair_dragon_fire_breath_6f.png",
+      "sha256": "d54dbb49460a233daf77a78f712a47fd03f8c9c0f8ae3c2ede6036466613f21e",
+      "cell": 256,
+      "frames": 6,
+      "nativeSize": [
+        1536,
+        256
+      ],
+      "nativeOrigin": [
+        34,
+        128
+      ],
+      "originNormalized": [
+        0.1328125,
+        0.5
+      ],
+      "drawScaleProposal": 1,
+      "anchorMode": "mouth-stream-world",
+      "alphaPolicy": "Continuous8bit source glow retained; onlyalpha<3/neutralmatte<=32 cleared. No5level quantization or128threshold.",
+      "sampling": "LINEAR for FX only; preserve actor sampling",
+      "timelineProposal": {
+        "frameMs": 120,
+        "loopWhileAttackAlive": true,
+        "demoAttackWindow": [
+          480,
+          1440
+        ]
+      },
+      "perFrame": [
+        {
+          "index": 0,
+          "phase": "upper-fork",
+          "bounds": [
+            11,
+            81,
+            198,
+            164
+          ],
+          "RGBA_SHA256": "db9f26fc52cee15e7435e087aa550c428b6cc4eee4e8d8657a3119c75c404360",
+          "nativeSockets": {
+            "mouthAttachment": [
+              34,
+              128
+            ],
+            "leadingHotPoint": [
+              184,
+              123
+            ],
+            "leadingHotEdge": [
+              185,
+              123.5
+            ]
+          },
+          "origin": [
+            34,
+            128
+          ]
+        },
+        {
+          "index": 1,
+          "phase": "lower-lick",
+          "bounds": [
+            12,
+            72,
+            205,
+            161
+          ],
+          "RGBA_SHA256": "0ff3962ae64e514a2ce892aee5cab5efca54af01fbc9dedf8f1cb89fc67e4cce",
+          "nativeSockets": {
+            "mouthAttachment": [
+              34,
+              128
+            ],
+            "leadingHotPoint": [
+              191,
+              123
+            ],
+            "leadingHotEdge": [
+              192,
+              123.5
+            ]
+          },
+          "origin": [
+            34,
+            128
+          ]
+        },
+        {
+          "index": 2,
+          "phase": "broad-flow",
+          "bounds": [
+            11,
+            67,
+            212,
+            170
+          ],
+          "RGBA_SHA256": "29b10bb968bbc874b4a221648ca76a447ae30f332c30cbc4fe84d8377e52ba11",
+          "nativeSockets": {
+            "mouthAttachment": [
+              34,
+              128
+            ],
+            "leadingHotPoint": [
+              198,
+              121
+            ],
+            "leadingHotEdge": [
+              199,
+              121.5
+            ]
+          },
+          "origin": [
+            34,
+            128
+          ]
+        },
+        {
+          "index": 3,
+          "phase": "crest-curl",
+          "bounds": [
+            10,
+            73,
+            203,
+            174
+          ],
+          "RGBA_SHA256": "223c42d7b6b164ed455f8d6e82d8eb81b8175b37d2ae47f3353023bc76ed2b84",
+          "nativeSockets": {
+            "mouthAttachment": [
+              34,
+              128
+            ],
+            "leadingHotPoint": [
+              190,
+              129
+            ],
+            "leadingHotEdge": [
+              191,
+              129.5
+            ]
+          },
+          "origin": [
+            34,
+            128
+          ]
+        },
+        {
+          "index": 4,
+          "phase": "double-ribbon",
+          "bounds": [
+            12,
+            76,
+            206,
+            161
+          ],
+          "RGBA_SHA256": "fdb91b6f50abbb45fcb072ee7a09b5c2a37acebcdcb9425554ba3f326aef816e",
+          "nativeSockets": {
+            "mouthAttachment": [
+              34,
+              128
+            ],
+            "leadingHotPoint": [
+              192,
+              122
+            ],
+            "leadingHotEdge": [
+              193,
+              122.5
+            ]
+          },
+          "origin": [
+            34,
+            128
+          ]
+        },
+        {
+          "index": 5,
+          "phase": "rejoin",
+          "bounds": [
+            14,
+            92,
+            212,
+            171
+          ],
+          "RGBA_SHA256": "552bf8d23f2fa53f9e8e9c0a5bd4526ec724f8e0f5e1885814c148bea70912f7",
+          "nativeSockets": {
+            "mouthAttachment": [
+              34,
+              128
+            ],
+            "leadingHotPoint": [
+              199,
+              134
+            ],
+            "leadingHotEdge": [
+              200,
+              134.5
+            ]
+          },
+          "origin": [
+            34,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "part": "impact",
+      "file": "art/incoming/boss_lair_dragon_fire_impact_4f.png",
+      "sha256": "1e4df2a0591121cf8f632dd16759e1cb2b6d5f7dea1dc876b251d6cc7b69ef26",
+      "cell": 192,
+      "frames": 4,
+      "nativeSize": [
+        768,
+        192
+      ],
+      "nativeOrigin": [
+        64,
+        96
+      ],
+      "originNormalized": [
+        0.3333333333333333,
+        0.5
+      ],
+      "drawScaleProposal": 0.5,
+      "anchorMode": "impact-world",
+      "alphaPolicy": "Continuous8bit source glow retained; onlyalpha<3/neutralmatte<=32 cleared. No5level quantization or128threshold.",
+      "sampling": "LINEAR for FX only; preserve actor sampling",
+      "timelineProposal": {
+        "frameMs": 100,
+        "oneShot": true,
+        "lifetimeMs": 400
+      },
+      "perFrame": [
+        {
+          "index": 0,
+          "phase": "contact-flare",
+          "bounds": [
+            40,
+            63,
+            109,
+            128
+          ],
+          "RGBA_SHA256": "6511137bc1cbfd096e6ef087019618cfaaa4845bef47922ec60cd874d0f879b0",
+          "nativeSockets": {
+            "contact": [
+              64,
+              96
+            ]
+          },
+          "origin": [
+            64,
+            96
+          ]
+        },
+        {
+          "index": 1,
+          "phase": "peak-splash",
+          "bounds": [
+            33,
+            39,
+            161,
+            145
+          ],
+          "RGBA_SHA256": "e19dd68d443d22ee955c131b58a63550faaf7de8f1d5f5d4638ccb74f77ce7ee",
+          "nativeSockets": {
+            "contact": [
+              64,
+              96
+            ]
+          },
+          "origin": [
+            64,
+            96
+          ]
+        },
+        {
+          "index": 2,
+          "phase": "breakup",
+          "bounds": [
+            48,
+            44,
+            143,
+            130
+          ],
+          "RGBA_SHA256": "d3025118596102cf54a88184a84302768509067a7234f471137d7b922891890c",
+          "nativeSockets": {
+            "contact": [
+              64,
+              96
+            ]
+          },
+          "origin": [
+            64,
+            96
+          ]
+        },
+        {
+          "index": 3,
+          "phase": "fade",
+          "bounds": [
+            26,
+            52,
+            111,
+            126
+          ],
+          "RGBA_SHA256": "c6faf39a6402d43d4fed0ebe5462a31305784a29d43a73fd2bbe05a5f648dc3c",
+          "nativeSockets": {
+            "contact": [
+              64,
+              96
+            ]
+          },
+          "origin": [
+            64,
+            96
+          ]
+        }
+      ]
+    },
+    {
+      "part": "embers",
+      "file": "art/incoming/boss_lair_dragon_fire_embers_6f.png",
+      "sha256": "02bf653234b663a4c6ddd0847a108432bb820ed2b94addbc34d4d139409a1f9c",
+      "cell": 128,
+      "frames": 6,
+      "nativeSize": [
+        768,
+        128
+      ],
+      "nativeOrigin": [
+        64,
+        64
+      ],
+      "originNormalized": [
+        0.5,
+        0.5
+      ],
+      "drawScaleProposal": 1,
+      "anchorMode": "particle-world",
+      "alphaPolicy": "Continuous8bit source glow retained; onlyalpha<3/neutralmatte<=32 cleared. No5level quantization or128threshold.",
+      "sampling": "LINEAR for FX only; preserve actor sampling",
+      "timelineProposal": {
+        "frameMs": 120,
+        "oneShotParticleGroupLifetime": true,
+        "lifetimeMs": 720,
+        "repeatEmissionCodeOwned": true
+      },
+      "perFrame": [
+        {
+          "index": 0,
+          "phase": "fresh-curls",
+          "bounds": [
+            13,
+            31,
+            98,
+            100
+          ],
+          "RGBA_SHA256": "cdc44d6aa470139993ce16e35869c11471cc00ef15fd1550d10a8202b1cfefcf",
+          "nativeSockets": {
+            "spawnOrigin": [
+              64,
+              64
+            ]
+          },
+          "origin": [
+            64,
+            64
+          ]
+        },
+        {
+          "index": 1,
+          "phase": "elongate",
+          "bounds": [
+            15,
+            24,
+            106,
+            105
+          ],
+          "RGBA_SHA256": "45a3ca2d72b58cd01b8aeeb8a933a26cd6353667e6b4897f2a15341057a804a4",
+          "nativeSockets": {
+            "spawnOrigin": [
+              64,
+              64
+            ]
+          },
+          "origin": [
+            64,
+            64
+          ]
+        },
+        {
+          "index": 2,
+          "phase": "split",
+          "bounds": [
+            16,
+            22,
+            112,
+            106
+          ],
+          "RGBA_SHA256": "42a3d5beacef51441d3a39aa362bc73e1461b267717c0b10b7bc3860b96bb33e",
+          "nativeSockets": {
+            "spawnOrigin": [
+              64,
+              64
+            ]
+          },
+          "origin": [
+            64,
+            64
+          ]
+        },
+        {
+          "index": 3,
+          "phase": "thinning",
+          "bounds": [
+            13,
+            28,
+            103,
+            101
+          ],
+          "RGBA_SHA256": "56ae4166185b982a022ffe62542bfdfc60f5b683123c8cdfb6d212f95d0fda51",
+          "nativeSockets": {
+            "spawnOrigin": [
+              64,
+              64
+            ]
+          },
+          "origin": [
+            64,
+            64
+          ]
+        },
+        {
+          "index": 4,
+          "phase": "two-wisps",
+          "bounds": [
+            27,
+            36,
+            94,
+            93
+          ],
+          "RGBA_SHA256": "fbae03f6c9cd89982260a9ce59a7c709316aba047739fe2e345fa9421fe79357",
+          "nativeSockets": {
+            "spawnOrigin": [
+              64,
+              64
+            ]
+          },
+          "origin": [
+            64,
+            64
+          ]
+        },
+        {
+          "index": 5,
+          "phase": "last-mote",
+          "bounds": [
+            45,
+            45,
+            90,
+            80
+          ],
+          "RGBA_SHA256": "d0ade234449e6ba55f78254e7204f3c0c2e3961f3a24db2402bca775f435f93f",
+          "nativeSockets": {
+            "spawnOrigin": [
+              64,
+              64
+            ]
+          },
+          "origin": [
+            64,
+            64
+          ]
+        }
+      ]
+    }
+  ],
+  "actualProductionBodyBinding": {
+    "sourceManifest": "docs/art-previews/n54-boss-production-attacks-a.json",
+    "sourceManifestSHA256_UTF8_LF": "b8e28870098ca22e70856542642542e031ac8e4792ae15d9997d29fd9f406ad9",
+    "sourceBody": {
+      "path": "art/source/n54/boss-production/inspection/boss_lair_dragon_breath_charge_4f.png",
+      "sha256": "ae45e98d3f115209db485031142f1db830be63b49b27f38df47304acf2a26b4f"
+    },
+    "state": "breath_charge",
+    "frame": 3,
+    "cell": 384,
+    "drawScale": 1,
+    "groundOrigin": [
+      192,
+      352
+    ],
+    "normalizedOrigin": [
+      0.5,
+      0.9166666666666666
+    ],
+    "threeActualMouths": [
+      {
+        "id": "upper",
+        "logicalAperture": {
+          "point": [
+            280,
+            121
+          ],
+          "alphaAtPoint": 255,
+          "opaqueClaim": false
+        },
+        "opaqueLip": {
+          "point": [
+            276,
+            126
+          ],
+          "visibility": "visible",
+          "alpha": 255,
+          "manualProposal": [
+            276,
+            126
+          ],
+          "snapDelta": [
+            0,
+            0
+          ],
+          "maxSnapRadius": 3
+        },
+        "opaqueNose": {
+          "point": [
+            285,
+            109
+          ],
+          "visibility": "visible",
+          "alpha": 255,
+          "manualProposal": [
+            285,
+            109
+          ],
+          "snapDelta": [
+            0,
+            0
+          ],
+          "maxSnapRadius": 3
+        },
+        "forwardPoint": [
+          296,
+          124
+        ],
+        "forwardPointIsLogicalDirectionNotHitbox": true,
+        "angleDegreesCW0Up": 100.61965527615514,
+        "faceBox": [
+          240,
+          94,
+          293,
+          138
+        ]
+      },
+      {
+        "id": "nearLower",
+        "logicalAperture": {
+          "point": [
+            183,
+            194
+          ],
+          "alphaAtPoint": 255,
+          "opaqueClaim": false
+        },
+        "opaqueLip": {
+          "point": [
+            179,
+            199
+          ],
+          "visibility": "visible",
+          "alpha": 255,
+          "manualProposal": [
+            179,
+            199
+          ],
+          "snapDelta": [
+            0,
+            0
+          ],
+          "maxSnapRadius": 3
+        },
+        "opaqueNose": {
+          "point": [
+            188,
+            182
+          ],
+          "visibility": "visible",
+          "alpha": 255,
+          "manualProposal": [
+            188,
+            182
+          ],
+          "snapDelta": [
+            0,
+            0
+          ],
+          "maxSnapRadius": 3
+        },
+        "forwardPoint": [
+          199,
+          199
+        ],
+        "forwardPointIsLogicalDirectionNotHitbox": true,
+        "angleDegreesCW0Up": 107.35402463626133,
+        "faceBox": [
+          143,
+          167,
+          196,
+          211
+        ]
+      },
+      {
+        "id": "farLower",
+        "logicalAperture": {
+          "point": [
+            342,
+            200
+          ],
+          "alphaAtPoint": 255,
+          "opaqueClaim": false
+        },
+        "opaqueLip": {
+          "point": [
+            338,
+            205
+          ],
+          "visibility": "visible",
+          "alpha": 255,
+          "manualProposal": [
+            338,
+            205
+          ],
+          "snapDelta": [
+            0,
+            0
+          ],
+          "maxSnapRadius": 3
+        },
+        "opaqueNose": {
+          "point": [
+            347,
+            188
+          ],
+          "visibility": "visible",
+          "alpha": 255,
+          "manualProposal": [
+            347,
+            188
+          ],
+          "snapDelta": [
+            0,
+            0
+          ],
+          "maxSnapRadius": 3
+        },
+        "forwardPoint": [
+          358,
+          205
+        ],
+        "forwardPointIsLogicalDirectionNotHitbox": true,
+        "angleDegreesCW0Up": 107.35402463626133,
+        "faceBox": [
+          302,
+          173,
+          355,
+          217
+        ]
+      }
+    ],
+    "bodySourceHeadAccepted": true,
+    "bodyCanonicalSelected": false,
+    "bodyPipeline384Pending": true,
+    "eventScope": "release-frame3 proposal; Code owns authoritative attack timing/damage",
+    "coordinates": "Feature integerXY indexes sample pixels; render their centres atXY+.5. Ground origin is continuous image-edge pivot. Pixel mirror383-x, continuous384-x, angle360-angle."
+  },
+  "beamTransform": "Use two actual per-frame native sockets: map mouthAttachment to worldMouth and leadingHotPoint to Code-owned beam end with uniform FX-only similarity transform. Do not use glow bbox or actor draw scale as beam range.",
+  "mirror": "Reflect body sample points383-x and continuous coordinates384-x; angleCW0Up=(360-angle)%360. Recompute beam transform once for reflected world points; avoid a second flip.",
+  "contact": "Spawn once at authoritative target/hit world position; lock that world point for400ms art-proposed one-shot. Never follow later body/beam animation or damage once perFXframe.",
+  "proof": {
+    "file": "docs/art-previews/n54-boss-fire-production-socket.png",
+    "sha256": "86a06c355658adc93f5761df721a09655ebc80406dfa98ed196e80639bfb0ad2",
+    "bodyFrame": 3,
+    "head": "farLower",
+    "startScreen": [
+      583.96875,
+      584.34375
+    ],
+    "endScreen": [
+      809.4646448107758,
+      654.8112171283675
+    ],
+    "targetHeroNativePixel": [
+      128,
+      140
+    ],
+    "targetAlpha": 255,
+    "FXUniformScreenScale": 1.4392383516446066,
+    "FXRotationRadians": 0.3455419031235321,
+    "FXAttachResidual": 0.0,
+    "FXTipResidual": 0.0,
+    "rangeWorldArtProposal": 140,
+    "notCodeDamageRange": true,
+    "runtimeCapture": false
+  },
+  "CodeACK": false,
+  "runtimeIntegrated": false,
+  "deployed": false,
+  "headQA": "docs/art-previews/n54-boss-fire-head-qa.json"
+}

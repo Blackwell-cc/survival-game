@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-06 (Asia/Bangkok) · 841 ไฟล์ใน 60 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-06 (Asia/Bangkok) · 845 ไฟล์ใน 61 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -68,6 +68,7 @@
 | N54-LAIR รังมังกร A เมืองไหม้ — พื้น4 รอยพื้น2 ของขอบฉาก12 | 18 | 1 | 18 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-lair-props-batch03-gameview.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N54-LEGEND-SMOOTH Legend skill smooth revision: ice rotor, ground seal and fading scars | 4 | 2 | 4 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-legend-smooth-frost-1920.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N54-LAIR-FX รังมังกร A — ไฟกระถาง teal4เฟรมผูกชามจริง | 1 | 1 | 1 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-lair-props-batch03-anchors.png) · [GIF](art-previews/n54-lair-props-batch03-gameview.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N54-BOSS-FIRE ไฟมังกรตามเรฟเส้นพลังม่วงชมพู — 4sheet20phase softglow | 4 | 1 | 4 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-boss-fire-production-socket.png) · [GIF](art-previews/n54-boss-fire-game-scale.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -79,7 +80,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 841 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 845 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -1346,6 +1347,17 @@
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
 | [lair_fx_brazier_fire_4f.png](../art/incoming/lair_fx_brazier_fire_4f.png) | 512×128 | `70d0fd053eaf` | พร้อมให้ Claude นำเข้า |
+
+### N54-BOSS-FIRE — ไฟมังกรตามเรฟเส้นพลังม่วงชมพู — 4sheet20phase softglow
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/n54-boss-fire-head-handoff.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [boss_lair_dragon_fire_charge_4f.png](../art/incoming/boss_lair_dragon_fire_charge_4f.png) | 512×128 | `302eb8908b83` | พร้อมให้ Claude นำเข้า |
+| [boss_lair_dragon_fire_breath_6f.png](../art/incoming/boss_lair_dragon_fire_breath_6f.png) | 1536×256 | `d54dbb49460a` | พร้อมให้ Claude นำเข้า |
+| [boss_lair_dragon_fire_impact_4f.png](../art/incoming/boss_lair_dragon_fire_impact_4f.png) | 768×192 | `1e4df2a05911` | พร้อมให้ Claude นำเข้า |
+| [boss_lair_dragon_fire_embers_6f.png](../art/incoming/boss_lair_dragon_fire_embers_6f.png) | 768×128 | `02bf653234b6` | พร้อมให้ Claude นำเข้า |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 

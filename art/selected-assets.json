@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 841,
+  "totalSelectedFiles": 845,
   "tasks": [
     {
       "id": "X3",
@@ -801,6 +801,19 @@
       "notes": "docs/art-previews/n54-lair-production-handoff.md",
       "usageCounts": {
         "ready-to-integrate": 1
+      }
+    },
+    {
+      "id": "N54-BOSS-FIRE",
+      "title": "ไฟมังกรตามเรฟเส้นพลังม่วงชมพู — 4sheet20phase softglow",
+      "phase": 1,
+      "count": 4,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "preview": "docs/art-previews/n54-boss-fire-production-socket.png",
+      "animation": "docs/art-previews/n54-boss-fire-game-scale.gif",
+      "notes": "docs/art-previews/n54-boss-fire-head-handoff.md",
+      "usageCounts": {
+        "ready-to-integrate": 4
       }
     }
   ],
@@ -26821,6 +26834,110 @@
         "status": "ready-to-integrate",
         "description": "Headตรวจไฟ4phaseและจุดชามจริงแล้ว รอCodeนำเข้า",
         "evidence": "docs/art-previews/n54-lair-fire-head-qa.json",
+        "CodeACK": false,
+        "runtimeIntegrated": false,
+        "deployed": false
+      }
+    },
+    {
+      "task": "N54-BOSS-FIRE",
+      "file": "art/incoming/boss_lair_dragon_fire_charge_4f.png",
+      "sha256": "302eb8908b8370bdbf62a9d991ea1782d84e79ffbf96e25fc610c9be771a7c07",
+      "sourceSize": [
+        512,
+        128
+      ],
+      "nativeGrid": [
+        512,
+        128
+      ],
+      "mode": "native-sheet",
+      "cellSize": 128,
+      "frames": 4,
+      "runtimeTarget": "public/assets/boss_lair_dragon_fire_charge_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Headตรวจไฟ20phaseตามownerstyleพร้อมactualproductionmouthbinding รอCodeนำเข้า",
+        "evidence": "docs/art-previews/n54-boss-fire-head-qa.json + n54-boss-fire-runtime.json",
+        "CodeACK": false,
+        "runtimeIntegrated": false,
+        "deployed": false
+      }
+    },
+    {
+      "task": "N54-BOSS-FIRE",
+      "file": "art/incoming/boss_lair_dragon_fire_breath_6f.png",
+      "sha256": "d54dbb49460a233daf77a78f712a47fd03f8c9c0f8ae3c2ede6036466613f21e",
+      "sourceSize": [
+        1536,
+        256
+      ],
+      "nativeGrid": [
+        1536,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 6,
+      "runtimeTarget": "public/assets/boss_lair_dragon_fire_breath_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Headตรวจไฟ20phaseตามownerstyleพร้อมactualproductionmouthbinding รอCodeนำเข้า",
+        "evidence": "docs/art-previews/n54-boss-fire-head-qa.json + n54-boss-fire-runtime.json",
+        "CodeACK": false,
+        "runtimeIntegrated": false,
+        "deployed": false
+      }
+    },
+    {
+      "task": "N54-BOSS-FIRE",
+      "file": "art/incoming/boss_lair_dragon_fire_impact_4f.png",
+      "sha256": "1e4df2a0591121cf8f632dd16759e1cb2b6d5f7dea1dc876b251d6cc7b69ef26",
+      "sourceSize": [
+        768,
+        192
+      ],
+      "nativeGrid": [
+        768,
+        192
+      ],
+      "mode": "native-sheet",
+      "cellSize": 192,
+      "frames": 4,
+      "runtimeTarget": "public/assets/boss_lair_dragon_fire_impact_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Headตรวจไฟ20phaseตามownerstyleพร้อมactualproductionmouthbinding รอCodeนำเข้า",
+        "evidence": "docs/art-previews/n54-boss-fire-head-qa.json + n54-boss-fire-runtime.json",
+        "CodeACK": false,
+        "runtimeIntegrated": false,
+        "deployed": false
+      }
+    },
+    {
+      "task": "N54-BOSS-FIRE",
+      "file": "art/incoming/boss_lair_dragon_fire_embers_6f.png",
+      "sha256": "02bf653234b663a4c6ddd0847a108432bb820ed2b94addbc34d4d139409a1f9c",
+      "sourceSize": [
+        768,
+        128
+      ],
+      "nativeGrid": [
+        768,
+        128
+      ],
+      "mode": "native-sheet",
+      "cellSize": 128,
+      "frames": 6,
+      "runtimeTarget": "public/assets/boss_lair_dragon_fire_embers_6f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Headตรวจไฟ20phaseตามownerstyleพร้อมactualproductionmouthbinding รอCodeนำเข้า",
+        "evidence": "docs/art-previews/n54-boss-fire-head-qa.json + n54-boss-fire-runtime.json",
         "CodeACK": false,
         "runtimeIntegrated": false,
         "deployed": false

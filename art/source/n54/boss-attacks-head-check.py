@@ -79,7 +79,10 @@ report={'task':'N54-BOSS-ATTACKS-'+args.batch.upper()+'-HEAD','date':'2026-12-06
         'artEvents':events,'generationRecords':len(generation),'actualEncodedGIFs':gifs,
         'headViews':[{'file':prefix+'-'+v+'.png','sha256':sha(R/(prefix+'-'+v+'.png'))}
                      for v in ['native','anchors','decoded','game-scale']],
-        'visualFinding':'Three-head identity/scale intact. Claw gather/reach/contact/recovery and breath closed/charge/open/release were visually inspected on native/decoded/anchor/FHD proofs. Only the named source batch is accepted; Code owns real damage and hit timing.',
+        'visualFinding':{'a':'Three-head identity/scale intact. Claw gather/reach/contact/recovery and breath closed/charge/open/release were visually inspected on native/decoded/anchor/FHD proofs.',
+                         'b':'Three-head identity/scale intact. Wing gather/spread/downstroke/recovery and coiled/side/forward-tail strike/recovery were inspected on native/decoded/anchor/FHD proofs; hidden tail base and hind claw are explicitly occluded.',
+                         'c':'Roar and dive source phases inspected on native/decoded/anchor/FHD proofs.',
+                         'd':'Only this source batch is accepted; Code owns real damage and hit timing.'}[args.batch],
         'pipeline':{'passed':proc.returncode==0,'exitCode':proc.returncode,'command':cmd,
                     'stdout':proc.stdout,'stderr':proc.stderr},
         'canonicalSelected':False,'CodeACK':False,'runtimeIntegrated':False,'deployed':False}
