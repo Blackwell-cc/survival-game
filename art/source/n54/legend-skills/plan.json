@@ -6,7 +6,7 @@
     "Ordinary monsters should be easy enough to clear",
     "Dragon boss should feel closely matched"
   ],
-  "status": "Art4of18combat skills delivered; remaining14notcomplete; actualgameverificationpending",
+  "status": "Art6of18combat skills delivered; remaining12notcomplete; actualgameverificationpending",
   "sourceContract": {
     "file": "src/data/skills.ts",
     "sha256": "d0849f258b64e318205cc75af30dadbc85e5c0e53c1c6649a5aa82b02c97d698",
@@ -42,17 +42,26 @@
       "skillId": "shieldBash",
       "class": "warrior",
       "visualDirectionByHead": "Greatsword/armour impact shockwave for the selected no-shield outfit; retain code ID pending Code naming decision.",
-      "legendCombatFXComplete": false,
+      "legendCombatFXComplete": true,
       "actualGameVerified": false,
-      "gameplayNumbers": "Code-owned; none assigned by art"
+      "gameplayNumbers": "Code-owned; none assigned by art",
+      "canonicalAssets": [
+        "art/incoming/fx_legend_warrior_shieldbash_brace_4f.png",
+        "art/incoming/fx_legend_warrior_shieldbash_hit_4f.png"
+      ]
     },
     {
       "skillId": "swordWave",
       "class": "warrior",
       "visualDirectionByHead": "Travelling layered sword crescents, dragon-flame wake and separate enemy impact.",
-      "legendCombatFXComplete": false,
+      "legendCombatFXComplete": true,
       "actualGameVerified": false,
-      "gameplayNumbers": "Code-owned; none assigned by art"
+      "gameplayNumbers": "Code-owned; none assigned by art",
+      "canonicalAssets": [
+        "art/incoming/fx_legend_warrior_swordwave_charge_4f.png",
+        "art/incoming/fx_legend_warrior_swordwave_flight_4f.png",
+        "art/incoming/fx_legend_warrior_swordwave_hit_4f.png"
+      ]
     },
     {
       "skillId": "warCry",
@@ -182,17 +191,19 @@
     "legendaryBodyAndAmbientFX": 20,
     "selectedMinionBodyAndFX": 20
   },
-  "newlyGeneratedAssets": 10,
+  "newlyGeneratedAssets": 15,
   "CodeAcknowledged": false,
   "runtimeIntegrated": false,
   "playURL": null,
-  "generatedOriginalsIncludingRejectedHistory": 11,
-  "newCanonicalAssets": 10,
+  "generatedOriginalsIncludingRejectedHistory": 16,
+  "newCanonicalAssets": 15,
   "artCompletedSkillIDs": [
     "broadSlash",
     "magicBolt",
     "whirlSlash",
-    "fireball"
+    "fireball",
+    "shieldBash",
+    "swordWave"
   ],
   "newCanonicalIsSeparateFromExistingLegendaryOutfit20": true
 }
