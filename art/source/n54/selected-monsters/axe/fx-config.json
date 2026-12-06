@@ -1,0 +1,63 @@
+[
+  {
+    "monster": "axe",
+    "id": "plume",
+    "source": "fx-plume.raw.png",
+    "cell": 96,
+    "origin": [
+      48,
+      82
+    ],
+    "scale": 0.104,
+    "attachment": "base-auto-alpha128",
+    "kind": "light",
+    "blend": "ADD",
+    "targetRole": "plumeCrest",
+    "loop": true,
+    "phase": [
+      "right-curl",
+      "divided-forks",
+      "left-rise",
+      "return-hook"
+    ]
+  },
+  {
+    "monster": "axe",
+    "id": "axestrike",
+    "source": "fx-axestrike.raw.png",
+    "cell": 128,
+    "origin": [
+      24,
+      64
+    ],
+    "scale": 0.14,
+    "attachment": [
+      [
+        330,
+        320
+      ],
+      [
+        130,
+        315
+      ],
+      [
+        90,
+        315
+      ],
+      [
+        160,
+        315
+      ]
+    ],
+    "kind": "light",
+    "blend": "ADD",
+    "targetRole": "emitter",
+    "loop": false,
+    "phase": [
+      "anticipate",
+      "windup",
+      "release",
+      "recover"
+    ]
+  }
+]

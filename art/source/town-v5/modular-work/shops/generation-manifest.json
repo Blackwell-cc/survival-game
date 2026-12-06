@@ -1,0 +1,1417 @@
+{
+  "task": "TOWN-MODULAR-v5",
+  "batch": "shops4 + market-garden7",
+  "created": "2026-12-06",
+  "producer": "town_v5_shops",
+  "generationTool": "built-in image_gen.imagegen",
+  "mode": "original isolated generation from structure/material/style references",
+  "rawFilesUnchanged": true,
+  "normalizationOwner": "root",
+  "canonicalOrRuntime": false,
+  "referenceRoles": [
+    {
+      "path": "art/source/town-reference-v4/reference.png",
+      "role": "STRUCTURE/MATERIAL only; no pixels cropped or copied into building raw",
+      "sha256": "5481443b63b8116b861dc280ae9860132cfaa3c8e430abd9e3e2451a60b38e15"
+    },
+    {
+      "path": "docs/art-previews/town-reference-v4-npc-hero-native.png",
+      "role": "STYLE/TEXTURE only; no actors included"
+    }
+  ],
+  "contract": {
+    "nativePixelsPerWorld": 2,
+    "gameCameraAtFHD": 1.6875,
+    "actorPreserved": "HERO5/NPC8 unchanged",
+    "lighting": "upper-left",
+    "view": "elevated front-threequarter orthographic RPG town",
+    "alpha": "generator raw preserved; root must normalize alpha0/255",
+    "palette": "not reduced by source worker; root target48",
+    "sourceLandmarks": "visually observed approximate SOURCE PIXEL coordinates, not final collision/rig. Typical uncertainty20–35px. Root must remeasure normalized output.",
+    "smallPropPaletteMax": 24,
+    "treePaletteMax": 48
+  },
+  "assets": [
+    {
+      "id": "potion_shop",
+      "rawPath": "art/source/town-v5/modular-work/shops/potion_shop.raw.png",
+      "promptPath": "art/source/town-v5/modular-work/shops/potion_shop.prompt.txt",
+      "generatorOriginalPath": "C:/Users/Phanu/.codex/generated_images/01a24a86-1a42-77e2-bc13-b4f1f72dab0c/exec-a9a2da91-57f3-471e-910e-7c28af91524c.png",
+      "nativeTarget": [
+        896,
+        896
+      ],
+      "worldTarget": [
+        448,
+        448
+      ],
+      "approximateSourceLandmarks": {
+        "groundFoot": [
+          525,
+          1185
+        ],
+        "doorBase": [
+          550,
+          1048
+        ],
+        "doorApproach": [
+          525,
+          1180
+        ],
+        "footprintPolygon": [
+          [
+            183,
+            1045
+          ],
+          [
+            520,
+            1002
+          ],
+          [
+            1107,
+            1000
+          ],
+          [
+            1123,
+            1076
+          ],
+          [
+            850,
+            1160
+          ],
+          [
+            696,
+            1185
+          ],
+          [
+            340,
+            1185
+          ],
+          [
+            182,
+            1125
+          ]
+        ],
+        "lightPoints": [
+          [
+            439,
+            870
+          ],
+          [
+            653,
+            867
+          ]
+        ],
+        "lightMeaning": "front attached lantern flame centers"
+      },
+      "observations": [
+        "Purple layered roofs, cream stone/dark timber/gold trim, purple/cream awnings, red-flask icon and no lettering.",
+        "Full silhouette and front steps visible; no ground plane, people or detached furniture.",
+        "Generator alpha contains faint edge noise and interior alpha252/253; preserve raw then threshold in parent normalizer."
+      ],
+      "sha256": "5383bce1f215d4cea6ad36f1e713e84132b4b8445cae4aeec9fc9b5cf15b2a06",
+      "rawDimensions": [
+        1254,
+        1254
+      ],
+      "promptSha256": "744dbc561bf48fc42873bc938df08b7e902aa81493f891578f34e46691ee6f45",
+      "alphaStats": {
+        "range": [
+          0,
+          255
+        ],
+        "mode": 253,
+        "zero": 659169,
+        "partial1to229": 36074,
+        "230to254": 876711,
+        "opaque255": 562,
+        "bboxAnyNonzero": [
+          0,
+          23,
+          1192,
+          1254
+        ],
+        "bboxAt128": [
+          80,
+          68,
+          1174,
+          1191
+        ],
+        "bboxAt230": [
+          81,
+          69,
+          1174,
+          1190
+        ]
+      },
+      "rawByteExactToGenerator": true
+    },
+    {
+      "id": "smithy",
+      "rawPath": "art/source/town-v5/modular-work/shops/smithy.raw.png",
+      "promptPath": "art/source/town-v5/modular-work/shops/smithy.prompt.txt",
+      "generatorOriginalPath": "C:/Users/Phanu/.codex/generated_images/01a24a86-1a42-77e2-bc13-b4f1f72dab0c/exec-d011cfe0-d009-4057-af0d-dd638c447470.png",
+      "nativeTarget": [
+        1152,
+        768
+      ],
+      "worldTarget": [
+        576,
+        384
+      ],
+      "approximateSourceLandmarks": {
+        "groundFoot": [
+          665,
+          976
+        ],
+        "doorBase": [
+          663,
+          864
+        ],
+        "doorApproach": [
+          665,
+          972
+        ],
+        "footprintPolygon": [
+          [
+            132,
+            871
+          ],
+          [
+            424,
+            839
+          ],
+          [
+            1075,
+            844
+          ],
+          [
+            1416,
+            806
+          ],
+          [
+            1429,
+            882
+          ],
+          [
+            1240,
+            952
+          ],
+          [
+            864,
+            952
+          ],
+          [
+            827,
+            981
+          ],
+          [
+            445,
+            981
+          ],
+          [
+            441,
+            938
+          ],
+          [
+            132,
+            937
+          ]
+        ],
+        "lightPoints": [
+          [
+            1074,
+            742
+          ],
+          [
+            549,
+            707
+          ],
+          [
+            794,
+            704
+          ],
+          [
+            373,
+            661
+          ]
+        ],
+        "lightMeaning": "enclosed furnace ember center then three attached lanterns"
+      },
+      "observations": [
+        "Wide navy-roof smithy with cream stone arched furnace, warm enclosed fire, eight-ray sun detail and hammer icon plaque; no lettering.",
+        "Anvil/hammer bay is contained within architecture; no standalone surrounding props.",
+        "Black/glow-looking hidden RGB exists in alpha0 pixels; sampled backdrop alpha0. Meaningful alpha128 bbox82,36–1461,986. No actual opaque backdrop observed.",
+        "Raw has no alpha255 interior (mode252); parent normalizer must binarize."
+      ],
+      "sha256": "6a7c3e7323da4dd69e9ae64e6b20e60ddbb27e157f5fb5cfcdbe6265dded458d",
+      "rawDimensions": [
+        1536,
+        1024
+      ],
+      "promptSha256": "db9c9903428092d723075ba9087d1e3b64f56ec283561df0cd3a58f3fcdfedc7",
+      "alphaStats": {
+        "range": [
+          0,
+          254
+        ],
+        "mode": 252,
+        "zero": 620602,
+        "partial1to229": 24246,
+        "230to254": 928016,
+        "opaque255": 0,
+        "bboxAnyNonzero": [
+          0,
+          21,
+          1518,
+          1004
+        ],
+        "bboxAt128": [
+          82,
+          36,
+          1461,
+          986
+        ],
+        "bboxAt230": [
+          83,
+          36,
+          1461,
+          985
+        ]
+      },
+      "rawByteExactToGenerator": true
+    },
+    {
+      "id": "social_pavilion",
+      "rawPath": "art/source/town-v5/modular-work/shops/social_pavilion.raw.png",
+      "promptPath": "art/source/town-v5/modular-work/shops/social_pavilion.prompt.txt",
+      "generatorOriginalPath": "C:/Users/Phanu/.codex/generated_images/01a24a86-1a42-77e2-bc13-b4f1f72dab0c/exec-ffdc7de2-10e1-4f97-bd6e-2b4dd4a9b619.png",
+      "nativeTarget": [
+        1024,
+        768
+      ],
+      "worldTarget": [
+        512,
+        384
+      ],
+      "approximateSourceLandmarks": {
+        "groundFoot": [
+          724,
+          1058
+        ],
+        "doorBase": null,
+        "doorApproach": [
+          724,
+          1053
+        ],
+        "openEntryBase": [
+          724,
+          930
+        ],
+        "footprintPolygon": [
+          [
+            238,
+            808
+          ],
+          [
+            409,
+            744
+          ],
+          [
+            1010,
+            744
+          ],
+          [
+            1212,
+            812
+          ],
+          [
+            1216,
+            970
+          ],
+          [
+            962,
+            1037
+          ],
+          [
+            948,
+            1057
+          ],
+          [
+            500,
+            1057
+          ],
+          [
+            488,
+            1037
+          ],
+          [
+            237,
+            970
+          ]
+        ],
+        "lightPoints": [],
+        "lightMeaning": "No emissive lamp; gold ornaments receive upper-left light only."
+      },
+      "observations": [
+        "Open round wood stage with short front steps, purple/ivory scalloped canopy, gold-trimmed wood posts.",
+        "No tables, furniture, people or detached props; interior openings are transparent.",
+        "Complete silhouette but generator vertical transparent padding is only roughly2%, below requested5–8%; add padding during normalization instead of cropping.",
+        "Round symmetric structure reads closer to frontal than buildings; no rear view or perspective reangle. Root should assess camera match in composite.",
+        "Source aspect4:3 but object tall relative target; normalize whole silhouette without cropping."
+      ],
+      "sha256": "12cf03dc899d6221b5549341d4cce87110d1c6a6b6d1802ab11c7908546985ef",
+      "rawDimensions": [
+        1448,
+        1086
+      ],
+      "promptSha256": "dfd993dccb51218038d0bad4acf7ef4d1cc31b73b48c5e5faf9a283d485ffdec",
+      "alphaStats": {
+        "range": [
+          0,
+          255
+        ],
+        "mode": 253,
+        "zero": 856851,
+        "partial1to229": 35531,
+        "230to254": 679386,
+        "opaque255": 760,
+        "bboxAnyNonzero": [
+          0,
+          14,
+          1388,
+          1086
+        ],
+        "bboxAt128": [
+          206,
+          17,
+          1245,
+          1061
+        ],
+        "bboxAt230": [
+          206,
+          18,
+          1244,
+          1060
+        ]
+      },
+      "rawByteExactToGenerator": true
+    },
+    {
+      "id": "house_blue",
+      "rawPath": "art/source/town-v5/modular-work/shops/house_blue.raw.png",
+      "promptPath": "art/source/town-v5/modular-work/shops/house_blue.prompt.txt",
+      "generatorOriginalPath": "C:/Users/Phanu/.codex/generated_images/01a24a86-1a42-77e2-bc13-b4f1f72dab0c/exec-bca9c2d6-bef0-4b93-8740-9b8a5a6aee27.png",
+      "nativeTarget": [
+        768,
+        768
+      ],
+      "worldTarget": [
+        384,
+        384
+      ],
+      "approximateSourceLandmarks": {
+        "groundFoot": [
+          575,
+          1195
+        ],
+        "doorBase": [
+          619,
+          1062
+        ],
+        "doorApproach": [
+          575,
+          1191
+        ],
+        "footprintPolygon": [
+          [
+            163,
+            1011
+          ],
+          [
+            579,
+            974
+          ],
+          [
+            1074,
+            993
+          ],
+          [
+            1084,
+            1132
+          ],
+          [
+            850,
+            1179
+          ],
+          [
+            748,
+            1195
+          ],
+          [
+            378,
+            1195
+          ],
+          [
+            378,
+            1154
+          ],
+          [
+            164,
+            1154
+          ]
+        ],
+        "lightPoints": [
+          [
+            495,
+            896
+          ],
+          [
+            744,
+            891
+          ]
+        ],
+        "lightMeaning": "two attached front lantern centers"
+      },
+      "observations": [
+        "Blue pitched roof home, cream stone/dark timber and restrained gold accents, small balcony, south front door.",
+        "Residential silhouette distinct from guild/training architecture; no commercial sign or awnings.",
+        "Complete building, balcony/roof/steps all in frame; no people or external ground plane.",
+        "Generator alpha252/253 interior and faint fringe need parent normalization."
+      ],
+      "sha256": "3f532e6fab4faac8187454f1c592c3e16986d8e5565becd52c350aeb454fa6b5",
+      "rawDimensions": [
+        1254,
+        1254
+      ],
+      "promptSha256": "e6e9b90c4a8bf520e7db8e335a2a1d990a84c3e8671cf74d633651a85999727f",
+      "alphaStats": {
+        "range": [
+          0,
+          255
+        ],
+        "mode": 253,
+        "zero": 686103,
+        "partial1to229": 23999,
+        "230to254": 862076,
+        "opaque255": 338,
+        "bboxAnyNonzero": [
+          0,
+          31,
+          1230,
+          1245
+        ],
+        "bboxAt128": [
+          106,
+          81,
+          1149,
+          1201
+        ],
+        "bboxAt230": [
+          106,
+          82,
+          1148,
+          1200
+        ]
+      },
+      "rawByteExactToGenerator": true
+    },
+    {
+      "id": "stall_red",
+      "rawPath": "art/source/town-v5/modular-work/shops/stall_red.raw.png",
+      "promptPath": "art/source/town-v5/modular-work/shops/stall_red.prompt.txt",
+      "generatorOriginalPath": "C:/Users/Phanu/.codex/generated_images/01a24a86-1a42-77e2-bc13-b4f1f72dab0c/exec-3cad6d82-4c9d-4ef3-b152-29091b4b8ea5.png",
+      "nativeTarget": [
+        384,
+        448
+      ],
+      "worldTarget": [
+        192,
+        224
+      ],
+      "paletteTarget": 24,
+      "sourceBatch": "market-garden-7",
+      "approximateSourceLandmarks": {
+        "groundFoot": [
+          525,
+          1236
+        ],
+        "doorBase": null,
+        "doorApproach": null,
+        "interactionFront": [
+          525,
+          1150
+        ],
+        "physicalCore": {
+          "type": "provisional contact hull; exclude canopy/goods",
+          "polygon": [
+            [
+              153,
+              1204
+            ],
+            [
+              899,
+              1236
+            ],
+            [
+              1061,
+              1106
+            ],
+            [
+              332,
+              1069
+            ]
+          ],
+          "observedSupportFeet": [
+            [
+              153,
+              1204
+            ],
+            [
+              899,
+              1236
+            ],
+            [
+              1061,
+              1106
+            ]
+          ],
+          "occludedSupport": "rear-left foot occluded; hull point332,1069 is a visual projection estimate and MUST be remeasured/designed by root"
+        },
+        "lightPoints": []
+      },
+      "observations": [
+        "Red/ivory first series reference.",
+        "Four posts/canopy/counter/contained goods complete; no detached floor props/people/letters/ground.",
+        "Same source dimensions and very close silhouette bboxes across3; source variation is not mathematically identical geometry. Root should register to shared canonical pivot/scale.",
+        "Warm upper-left light; non-emissive. Generator alpha252/253 interior/faint fringe requires parent binarization."
+      ],
+      "sha256": "66ea93c3ff53afa6e81bda3f221fe24a82dd94f3ef1daa1826e918c92545d772",
+      "rawDimensions": [
+        1199,
+        1312
+      ],
+      "promptSha256": "e79de22f2842fc0a4e6b0d8d06a7dd6ec9ba4ea4ccd94932b5f6c70bf05b270a",
+      "alphaStats": {
+        "range": [
+          0,
+          255
+        ],
+        "mode": 253,
+        "zero": 618354,
+        "partial1to229": 28660,
+        "230to254": 924791,
+        "opaque255": 1283,
+        "bboxAnyNonzero": [
+          79,
+          25,
+          1177,
+          1294
+        ],
+        "bboxAt128": [
+          82,
+          83,
+          1113,
+          1242
+        ],
+        "bboxAt230": [
+          83,
+          84,
+          1113,
+          1241
+        ]
+      },
+      "rawByteExactToGenerator": true
+    },
+    {
+      "id": "stall_blue",
+      "rawPath": "art/source/town-v5/modular-work/shops/stall_blue.raw.png",
+      "promptPath": "art/source/town-v5/modular-work/shops/stall_blue.prompt.txt",
+      "generatorOriginalPath": "C:/Users/Phanu/.codex/generated_images/01a24a86-1a42-77e2-bc13-b4f1f72dab0c/exec-cec2cf81-c96c-45ad-b76e-cfecf4aed800.png",
+      "nativeTarget": [
+        384,
+        448
+      ],
+      "worldTarget": [
+        192,
+        224
+      ],
+      "paletteTarget": 24,
+      "sourceBatch": "market-garden-7",
+      "approximateSourceLandmarks": {
+        "groundFoot": [
+          525,
+          1236
+        ],
+        "doorBase": null,
+        "doorApproach": null,
+        "interactionFront": [
+          525,
+          1150
+        ],
+        "physicalCore": {
+          "type": "provisional contact hull; exclude canopy/goods",
+          "polygon": [
+            [
+              153,
+              1204
+            ],
+            [
+              899,
+              1236
+            ],
+            [
+              1061,
+              1106
+            ],
+            [
+              332,
+              1069
+            ]
+          ],
+          "observedSupportFeet": [
+            [
+              153,
+              1204
+            ],
+            [
+              899,
+              1236
+            ],
+            [
+              1061,
+              1106
+            ]
+          ],
+          "occludedSupport": "rear-left foot occluded; hull point332,1069 is a visual projection estimate and MUST be remeasured/designed by root"
+        },
+        "lightPoints": []
+      },
+      "observations": [
+        "Blue/ivory generated with red raw as reference, not program hue shift.",
+        "Four posts/canopy/counter/contained goods complete; no detached floor props/people/letters/ground.",
+        "Same source dimensions and very close silhouette bboxes across3; source variation is not mathematically identical geometry. Root should register to shared canonical pivot/scale.",
+        "Warm upper-left light; non-emissive. Generator alpha252/253 interior/faint fringe requires parent binarization."
+      ],
+      "sha256": "df1f009b5380c542fc6cbcc2e279d3f57f0737535db904e47798549f8f9840be",
+      "rawDimensions": [
+        1199,
+        1312
+      ],
+      "promptSha256": "a3f5e2444283d59f6094adbb357aec354d336243132501e3dacf754843a7a863",
+      "alphaStats": {
+        "range": [
+          0,
+          255
+        ],
+        "mode": 253,
+        "zero": 613995,
+        "partial1to229": 26622,
+        "230to254": 931878,
+        "opaque255": 593,
+        "bboxAnyNonzero": [
+          0,
+          65,
+          1179,
+          1302
+        ],
+        "bboxAt128": [
+          81,
+          80,
+          1115,
+          1245
+        ],
+        "bboxAt230": [
+          82,
+          80,
+          1115,
+          1244
+        ]
+      },
+      "rawByteExactToGenerator": true
+    },
+    {
+      "id": "stall_yellow",
+      "rawPath": "art/source/town-v5/modular-work/shops/stall_yellow.raw.png",
+      "promptPath": "art/source/town-v5/modular-work/shops/stall_yellow.prompt.txt",
+      "generatorOriginalPath": "C:/Users/Phanu/.codex/generated_images/01a24a86-1a42-77e2-bc13-b4f1f72dab0c/exec-82d98f4b-8184-4615-b6c0-35b1831fc65c.png",
+      "nativeTarget": [
+        384,
+        448
+      ],
+      "worldTarget": [
+        192,
+        224
+      ],
+      "paletteTarget": 24,
+      "sourceBatch": "market-garden-7",
+      "approximateSourceLandmarks": {
+        "groundFoot": [
+          525,
+          1236
+        ],
+        "doorBase": null,
+        "doorApproach": null,
+        "interactionFront": [
+          525,
+          1150
+        ],
+        "physicalCore": {
+          "type": "provisional contact hull; exclude canopy/goods",
+          "polygon": [
+            [
+              153,
+              1204
+            ],
+            [
+              899,
+              1236
+            ],
+            [
+              1061,
+              1106
+            ],
+            [
+              332,
+              1069
+            ]
+          ],
+          "observedSupportFeet": [
+            [
+              153,
+              1204
+            ],
+            [
+              899,
+              1236
+            ],
+            [
+              1061,
+              1106
+            ]
+          ],
+          "occludedSupport": "rear-left foot occluded; hull point332,1069 is a visual projection estimate and MUST be remeasured/designed by root"
+        },
+        "lightPoints": []
+      },
+      "observations": [
+        "Yellow/ivory generated with red raw as reference, not program hue shift.",
+        "Four posts/canopy/counter/contained goods complete; no detached floor props/people/letters/ground.",
+        "Same source dimensions and very close silhouette bboxes across3; source variation is not mathematically identical geometry. Root should register to shared canonical pivot/scale.",
+        "Warm upper-left light; non-emissive. Generator alpha252/253 interior/faint fringe requires parent binarization."
+      ],
+      "sha256": "0a42e4c8358970a765c1d41d3b723472cdf7c72422a168e4614b1139e134c6e5",
+      "rawDimensions": [
+        1199,
+        1312
+      ],
+      "promptSha256": "7fe9e0009edd0e5d498c18a9d3f78274d77a38fcb51290eeaec9d37c6e0ecbdb",
+      "alphaStats": {
+        "range": [
+          0,
+          255
+        ],
+        "mode": 253,
+        "zero": 612680,
+        "partial1to229": 31936,
+        "230to254": 927936,
+        "opaque255": 536,
+        "bboxAnyNonzero": [
+          0,
+          0,
+          1196,
+          1312
+        ],
+        "bboxAt128": [
+          81,
+          81,
+          1112,
+          1242
+        ],
+        "bboxAt230": [
+          81,
+          81,
+          1111,
+          1241
+        ]
+      },
+      "rawByteExactToGenerator": true
+    },
+    {
+      "id": "lamp_post",
+      "rawPath": "art/source/town-v5/modular-work/shops/lamp_post.raw.png",
+      "promptPath": "art/source/town-v5/modular-work/shops/lamp_post.prompt.txt",
+      "generatorOriginalPath": "C:/Users/Phanu/.codex/generated_images/01a24a86-1a42-77e2-bc13-b4f1f72dab0c/exec-45106421-1e2f-40bd-b775-c38816759136.png",
+      "nativeTarget": [
+        192,
+        384
+      ],
+      "worldTarget": [
+        96,
+        192
+      ],
+      "paletteTarget": 24,
+      "sourceBatch": "market-garden-7",
+      "approximateSourceLandmarks": {
+        "groundFoot": [
+          321,
+          1720
+        ],
+        "doorBase": null,
+        "physicalCore": {
+          "type": "pedestal base only; excludes pole scroll/lantern",
+          "polygon": [
+            [
+              198,
+              1645
+            ],
+            [
+              319,
+              1602
+            ],
+            [
+              443,
+              1649
+            ],
+            [
+              428,
+              1693
+            ],
+            [
+              322,
+              1721
+            ],
+            [
+              199,
+              1688
+            ]
+          ]
+        },
+        "lightPoints": [
+          [
+            538,
+            391
+          ]
+        ],
+        "lightMeaning": "flame/glass luminous center, warm contained light"
+      },
+      "observations": [
+        "Ornate dark iron/bronze-gold single-lantern post, full pedestal and finial visible, no ground or cast shadow.",
+        "Generator vertical padding is roughly1.5%top/2.8%bottom despite requested6–8%; complete silhouette and raw preserved. Add padding at normalization.",
+        "Light and base horizontally offset intentionally by bracket; root should pivot at pedestal rather than image center."
+      ],
+      "sha256": "b3ad71029b41a45ea291d5127afdb89a1ac4d07890e416ff46c9fe442aa83394",
+      "rawDimensions": [
+        887,
+        1774
+      ],
+      "promptSha256": "0610b5900c6e4f8163d72d981fafd088fc2c7edc9fb38bf2156b79be0e668f15",
+      "alphaStats": {
+        "range": [
+          0,
+          255
+        ],
+        "mode": 253,
+        "zero": 1339736,
+        "partial1to229": 22712,
+        "230to254": 210240,
+        "opaque255": 850,
+        "bboxAnyNonzero": [
+          17,
+          22,
+          851,
+          1742
+        ],
+        "bboxAt128": [
+          196,
+          26,
+          699,
+          1724
+        ],
+        "bboxAt230": [
+          196,
+          26,
+          699,
+          1723
+        ]
+      },
+      "rawByteExactToGenerator": true
+    },
+    {
+      "id": "bench",
+      "rawPath": "art/source/town-v5/modular-work/shops/bench.raw.png",
+      "promptPath": "art/source/town-v5/modular-work/shops/bench.prompt.txt",
+      "generatorOriginalPath": "C:/Users/Phanu/.codex/generated_images/01a24a86-1a42-77e2-bc13-b4f1f72dab0c/exec-16aef8f6-e84e-4ec8-906d-52765d99fd98.png",
+      "nativeTarget": [
+        256,
+        160
+      ],
+      "worldTarget": [
+        128,
+        80
+      ],
+      "paletteTarget": 24,
+      "sourceBatch": "market-garden-7",
+      "approximateSourceLandmarks": {
+        "groundFoot": [
+          683,
+          878
+        ],
+        "doorBase": null,
+        "physicalCore": {
+          "type": "four separate foot pad polygons ONLY, exclude seat/backrest/arms",
+          "footPadPolygons": [
+            [
+              [
+                247,
+                817
+              ],
+              [
+                326,
+                818
+              ],
+              [
+                337,
+                846
+              ],
+              [
+                293,
+                862
+              ],
+              [
+                240,
+                850
+              ]
+            ],
+            [
+              [
+                1021,
+                842
+              ],
+              [
+                1097,
+                841
+              ],
+              [
+                1118,
+                866
+              ],
+              [
+                1075,
+                883
+              ],
+              [
+                1015,
+                870
+              ]
+            ],
+            [
+              [
+                411,
+                723
+              ],
+              [
+                477,
+                721
+              ],
+              [
+                492,
+                742
+              ],
+              [
+                446,
+                758
+              ],
+              [
+                404,
+                747
+              ]
+            ],
+            [
+              [
+                1183,
+                748
+              ],
+              [
+                1248,
+                745
+              ],
+              [
+                1265,
+                768
+              ],
+              [
+                1218,
+                784
+              ],
+              [
+                1176,
+                772
+              ]
+            ]
+          ],
+          "observedSupportFeet": [
+            [
+              287,
+              853
+            ],
+            [
+              1074,
+              878
+            ],
+            [
+              448,
+              751
+            ],
+            [
+              1219,
+              778
+            ]
+          ]
+        },
+        "lightPoints": []
+      },
+      "observations": [
+        "Warm wood slat bench, dark iron and gold scrollwork;4 full legs visible and no floor/shadow.",
+        "Physical core hints explicitly use leg contact pads only. GroundFoot is provisional midpoint projected to near-front contact row, not sprite center.",
+        "No emissive lamp, text, people or external props."
+      ],
+      "sha256": "4829064f17bff36278ee3892170dc6d8bb10d8082d6f47310a0c4bc42a7b3e3c",
+      "rawDimensions": [
+        1586,
+        992
+      ],
+      "promptSha256": "f58e55a0150669881ce67d184a35766b8658cad5ac899a016eca7ab7f2bc1ba8",
+      "alphaStats": {
+        "range": [
+          0,
+          255
+        ],
+        "mode": 252,
+        "zero": 1042967,
+        "partial1to229": 50610,
+        "230to254": 478576,
+        "opaque255": 1159,
+        "bboxAnyNonzero": [
+          0,
+          17,
+          1566,
+          992
+        ],
+        "bboxAt128": [
+          224,
+          131,
+          1326,
+          885
+        ],
+        "bboxAt230": [
+          225,
+          131,
+          1325,
+          884
+        ]
+      },
+      "rawByteExactToGenerator": true
+    },
+    {
+      "id": "planter",
+      "rawPath": "art/source/town-v5/modular-work/shops/planter.raw.png",
+      "promptPath": "art/source/town-v5/modular-work/shops/planter.prompt.txt",
+      "generatorOriginalPath": "C:/Users/Phanu/.codex/generated_images/01a24a86-1a42-77e2-bc13-b4f1f72dab0c/exec-3995bac1-6e05-4999-abb6-58ecaf79c8fc.png",
+      "nativeTarget": [
+        384,
+        256
+      ],
+      "worldTarget": [
+        192,
+        128
+      ],
+      "paletteTarget": 24,
+      "sourceBatch": "market-garden-7",
+      "approximateSourceLandmarks": {
+        "groundFoot": [
+          773,
+          839
+        ],
+        "doorBase": null,
+        "physicalCore": {
+          "type": "stone trough floor footprint only, exclude leaf/flower extents",
+          "polygon": [
+            [
+              155,
+              716
+            ],
+            [
+              1000,
+              744
+            ],
+            [
+              1356,
+              661
+            ],
+            [
+              1383,
+              710
+            ],
+            [
+              1181,
+              834
+            ],
+            [
+              1071,
+              839
+            ],
+            [
+              173,
+              777
+            ]
+          ]
+        },
+        "lightPoints": []
+      },
+      "observations": [
+        "Curved rectangular cream-stone trough with pink/white/yellow blooms and green leaves, complete corner feet visible.",
+        "Gold sun medallions and trim non-emissive. Hidden alpha0 RGB contains background-like gradients; preserve raw and parent normalize alpha.",
+        "No surrounding soil or floor, no people or separate props."
+      ],
+      "sha256": "742ace5f1a53689eabe22e2ddf5ca903220a6cd563266dadecda8054b8e5db3e",
+      "rawDimensions": [
+        1536,
+        1024
+      ],
+      "promptSha256": "6a287ef71853e328c66f42da50c00ff9a9bef4d0c5668113e41a7b11aa615a96",
+      "alphaStats": {
+        "range": [
+          0,
+          254
+        ],
+        "mode": 252,
+        "zero": 885142,
+        "partial1to229": 65696,
+        "230to254": 622026,
+        "opaque255": 0,
+        "bboxAnyNonzero": [
+          0,
+          0,
+          1520,
+          1024
+        ],
+        "bboxAt128": [
+          141,
+          172,
+          1391,
+          843
+        ],
+        "bboxAt230": [
+          142,
+          173,
+          1391,
+          842
+        ]
+      },
+      "rawByteExactToGenerator": true
+    },
+    {
+      "id": "oak_green",
+      "rawPath": "art/source/town-v5/modular-work/shops/oak_green.raw.png",
+      "promptPath": "art/source/town-v5/modular-work/shops/oak_green.prompt.txt",
+      "generatorOriginalPath": "C:/Users/Phanu/.codex/generated_images/01a24a86-1a42-77e2-bc13-b4f1f72dab0c/exec-64a7673a-cd11-4fd7-ac59-c7c88858d53a.png",
+      "nativeTarget": [
+        640,
+        768
+      ],
+      "worldTarget": [
+        320,
+        384
+      ],
+      "paletteTarget": 48,
+      "sourceBatch": "market-garden-7",
+      "approximateSourceLandmarks": {
+        "groundFoot": [
+          563,
+          1277
+        ],
+        "doorBase": null,
+        "physicalCore": {
+          "type": "trunk/root contact only; EXCLUDES canopy/foliage/branches",
+          "polygon": [
+            [
+              454,
+              1128
+            ],
+            [
+              492,
+              1086
+            ],
+            [
+              646,
+              1087
+            ],
+            [
+              697,
+              1142
+            ],
+            [
+              786,
+              1207
+            ],
+            [
+              796,
+              1226
+            ],
+            [
+              708,
+              1215
+            ],
+            [
+              741,
+              1258
+            ],
+            [
+              675,
+              1257
+            ],
+            [
+              629,
+              1239
+            ],
+            [
+              613,
+              1270
+            ],
+            [
+              573,
+              1253
+            ],
+            [
+              545,
+              1277
+            ],
+            [
+              503,
+              1263
+            ],
+            [
+              457,
+              1268
+            ],
+            [
+              406,
+              1261
+            ],
+            [
+              444,
+              1224
+            ],
+            [
+              334,
+              1231
+            ],
+            [
+              351,
+              1199
+            ],
+            [
+              416,
+              1161
+            ]
+          ]
+        },
+        "lightPoints": []
+      },
+      "observations": [
+        "Mature GREEN broadleaf oak, textured bark and visible full root feet, no soil/grass disk and no cast ground shadow.",
+        "Complete canopy but horizontal padding~20px/1.7%, below requested6–8%; root should add padding without crop.",
+        "Tree alpha252/253 interior; parent root handles48colors and alpha0/255. Trunk footprint is provisional and must not turn canopy into collider."
+      ],
+      "sha256": "de1197530928ddbd905d6b2cc39da767b67a3dd9a1c594ba3e3eadc6c8c35ee7",
+      "rawDimensions": [
+        1145,
+        1374
+      ],
+      "promptSha256": "dcda1d1eb89ae471fef37dc7d84a4f0def2fbd92f6a70a1c52b15243821a3689",
+      "alphaStats": {
+        "range": [
+          0,
+          255
+        ],
+        "mode": 252,
+        "zero": 770236,
+        "partial1to229": 60749,
+        "230to254": 741791,
+        "opaque255": 454,
+        "bboxAnyNonzero": [
+          0,
+          23,
+          1129,
+          1374
+        ],
+        "bboxAt128": [
+          20,
+          80,
+          1125,
+          1280
+        ],
+        "bboxAt230": [
+          21,
+          80,
+          1124,
+          1279
+        ]
+      },
+      "rawByteExactToGenerator": true
+    }
+  ],
+  "next": "Root normalizes11assets to target native grids, measures exact ground/physical cores/interaction/light anchors from final pixels, quantizes building/tree48 and smallprops24, then runs canonical/art checks; raw worker makes no integration or palette-pass claim.",
+  "batchHistory": [
+    {
+      "name": "shops4",
+      "commit": "9db237932cf87aa94e75a6c9e4c5351a143b41b1",
+      "assetCount": 4
+    },
+    {
+      "name": "market-garden7",
+      "assetCount": 7,
+      "status": "raw-complete-awaiting-parent-normalization"
+    }
+  ],
+  "latestScopeChange": {
+    "reportedBy": "root",
+    "source": "Code PROMPT63 / AUTO adb9f2e received during raw production",
+    "scope": "PartA pilot first; PartB/C held pending owner passA",
+    "pilotRawIds": [
+      "lamp_post",
+      "bench",
+      "planter",
+      "oak_green"
+    ],
+    "heldSourceIds": [
+      "potion_shop",
+      "smithy",
+      "social_pavilion",
+      "house_blue",
+      "stall_red",
+      "stall_blue",
+      "stall_yellow"
+    ],
+    "rootLatestPilotNativeTargets": {
+      "lamp_post": [
+        160,
+        384
+      ],
+      "bench": [
+        256,
+        160
+      ],
+      "planter": [
+        384,
+        256
+      ],
+      "oak_green": [
+        448,
+        448
+      ]
+    },
+    "note": "Per-asset nativeTarget fields above preserve the original raw-generation brief. Root owns uniform fit to the latest pilot targets and move to allowed art/source/town-v5 namespace. Worker does not resize raw."
+  }
+}

@@ -1,0 +1,369 @@
+{
+  "task": "N54-M2 neutral rig metadata only",
+  "canonical": false,
+  "bodyPNGBytesUnchanged": true,
+  "originalNeutralCommit": "ce4cd7fa470cefdf952b1eba863716df261215a6",
+  "assets": [
+    {
+      "owner": "caster",
+      "bodyPath": "art/source/n54/selected-monsters/caster/checkpoint/neutral-body.png",
+      "sha256": "b4bddf97f50018024dba84e2298feb6d64ed8fc9d1b11fcd02000e434ee82afe",
+      "size": [
+        128,
+        128
+      ],
+      "cell": 128,
+      "groundOrigin": [
+        64,
+        120
+      ],
+      "bodyReferenceNative": 104,
+      "drawScale": 0.5,
+      "source": {
+        "path": "art/source/n54/selected-monsters/caster/raw/neutral-original.png",
+        "sha256": "96f08594507c059d9e888a61d42a980d04299e07eae27243c2a6bc155aa63088",
+        "rawPoints": {
+          "freePalm": [
+            1007,
+            610
+          ],
+          "brazierAperture": [
+            326,
+            383
+          ],
+          "staffGrip": [
+            350,
+            571
+          ],
+          "head": [
+            733,
+            410
+          ],
+          "visibleBoot": null
+        },
+        "transform": {
+          "sourceCrop": [
+            189,
+            70,
+            877,
+            1073
+          ],
+          "scale": 0.09692451071761417,
+          "x": 22,
+          "y": 16,
+          "roundedSize": [
+            85,
+            104
+          ],
+          "method": "nearest full-body resample, single uniform scale; alpha threshold128 then quantize64. No body painting, replacement or procedural anatomy."
+        }
+      },
+      "points": {
+        "ground": [
+          64,
+          120
+        ],
+        "freePalm": [
+          101,
+          68
+        ],
+        "brazierAperture": [
+          35,
+          46
+        ],
+        "staffGrip": [
+          38,
+          65
+        ],
+        "head": [
+          75,
+          49
+        ],
+        "visibleBoot": null
+      },
+      "anchorPixelRGBA": {
+        "ground": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "freePalm": [
+          166,
+          90,
+          152,
+          255
+        ],
+        "brazierAperture": [
+          251,
+          216,
+          157,
+          255
+        ],
+        "staffGrip": [
+          136,
+          74,
+          100,
+          255
+        ],
+        "head": [
+          46,
+          22,
+          49,
+          255
+        ],
+        "visibleBoot": null
+      },
+      "idle2": {
+        "method": "hold same approved neutral frame twice",
+        "authoredDistinctNeutralPoses": 1,
+        "newGeneration": false
+      },
+      "notes": "VisibleBoot null: robe covers both boots in the selected neutral; no invented hidden boot point. BrazierAperture is projected open-bowl centre partly behind front-prong hardware; render flame behind body so rim/prong occludes its base."
+    },
+    {
+      "owner": "mounted",
+      "bodyPath": "art/source/n54/selected-monsters/mounted/checkpoint/neutral-body.png",
+      "sha256": "61e98566f4fa77b0f8a7836ac46cbd4382ca570125bda8a936bf48403b4393f7",
+      "size": [
+        256,
+        256
+      ],
+      "cell": 256,
+      "groundOrigin": [
+        128,
+        224
+      ],
+      "bodyReferenceNative": 160,
+      "drawScale": 0.5,
+      "source": {
+        "path": "art/source/n54/selected-monsters/mounted/raw/neutral-original.png",
+        "sha256": "035bf998aa9df4133de427310366c31082768d520fab84a6bdbff135011c1b13",
+        "rawPoints": {
+          "bannerGrip": [
+            480,
+            451
+          ],
+          "reinsGrip": [
+            799,
+            527
+          ],
+          "headHorse": [
+            1063,
+            531
+          ],
+          "headRider": [
+            670,
+            353
+          ],
+          "hoofContact": {
+            "nearFore": [
+              754,
+              1167
+            ],
+            "farFore": [
+              948,
+              1149
+            ],
+            "nearHind": [
+              341,
+              1164
+            ],
+            "farHind": [
+              548,
+              1140
+            ]
+          }
+        },
+        "transform": {
+          "sourceCrop": [
+            171,
+            9,
+            962,
+            1161
+          ],
+          "scale": 0.16210739614994935,
+          "x": 50,
+          "y": 36,
+          "roundedSize": [
+            156,
+            188
+          ],
+          "method": "nearest full-body resample, single uniform scale; alpha threshold128 then quantize64. No body painting, replacement or procedural anatomy."
+        }
+      },
+      "points": {
+        "ground": [
+          128,
+          224
+        ],
+        "bannerGrip": [
+          100,
+          108
+        ],
+        "reinsGrip": [
+          152,
+          120
+        ],
+        "headHorse": [
+          195,
+          121
+        ],
+        "headRider": [
+          131,
+          92
+        ],
+        "hoofContact": {
+          "nearFore": {
+            "point": [
+              145,
+              223
+            ],
+            "edgePoint": [
+              145,
+              224
+            ],
+            "contact": true,
+            "rawPoint": [
+              754,
+              1167
+            ],
+            "rawMappedApproximation": [
+              145,
+              224
+            ],
+            "pixelRGBA": [
+              6,
+              3,
+              9,
+              255
+            ],
+            "measurement": "Inspect actual lowest opaque sole pixel within1x2 of projected raw sole; distinguish pixel from edge one row below. No pixels painted."
+          },
+          "farFore": {
+            "point": [
+              176,
+              220
+            ],
+            "edgePoint": [
+              176,
+              221
+            ],
+            "contact": true,
+            "rawPoint": [
+              948,
+              1149
+            ],
+            "rawMappedApproximation": [
+              176,
+              221
+            ],
+            "pixelRGBA": [
+              6,
+              3,
+              9,
+              255
+            ],
+            "measurement": "Inspect actual lowest opaque sole pixel within1x2 of projected raw sole; distinguish pixel from edge one row below. No pixels painted."
+          },
+          "nearHind": {
+            "point": [
+              78,
+              222
+            ],
+            "edgePoint": [
+              78,
+              223
+            ],
+            "contact": true,
+            "rawPoint": [
+              341,
+              1164
+            ],
+            "rawMappedApproximation": [
+              78,
+              223
+            ],
+            "pixelRGBA": [
+              119,
+              64,
+              89,
+              255
+            ],
+            "measurement": "Inspect actual lowest opaque sole pixel within1x2 of projected raw sole; distinguish pixel from edge one row below. No pixels painted."
+          },
+          "farHind": {
+            "point": [
+              111,
+              219
+            ],
+            "edgePoint": [
+              111,
+              220
+            ],
+            "contact": true,
+            "rawPoint": [
+              548,
+              1140
+            ],
+            "rawMappedApproximation": [
+              111,
+              219
+            ],
+            "pixelRGBA": [
+              19,
+              9,
+              25,
+              255
+            ],
+            "measurement": "Inspect actual lowest opaque sole pixel within1x2 of projected raw sole; distinguish pixel from edge one row below. No pixels painted."
+          }
+        }
+      },
+      "anchorPixelRGBA": {
+        "ground": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "bannerGrip": [
+          19,
+          9,
+          25,
+          255
+        ],
+        "reinsGrip": [
+          56,
+          28,
+          60,
+          255
+        ],
+        "headHorse": [
+          56,
+          28,
+          60,
+          255
+        ],
+        "headRider": [
+          56,
+          137,
+          130,
+          255
+        ]
+      },
+      "idle2": {
+        "method": "hold same approved neutral frame twice",
+        "authoredDistinctNeutralPoses": 1,
+        "newGeneration": false
+      },
+      "notes": "Hoof point is actual opaque sole PIXEL; edgePoint is one row below. Far-leg sole y differs because of3/4 perspective. All4 stand in neutral. Ground origin is sorting/camera reference."
+    }
+  ],
+  "preview": {
+    "path": "docs/art-previews/n54-selected-monsters-m2-neutral-rig.png",
+    "sha256": "a7f83d25b562ec1beb6cf06b8e04d7fe701defff22ff58fdd4149b907b96f63f"
+  },
+  "runtimeClaim": false,
+  "codeAcknowledged": false
+}

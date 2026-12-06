@@ -1,0 +1,11 @@
+# N54-LSKILL-09 — bladeOrbit single-entity source
+
+Two source sheets /8 genuinely authored phases: ONE summoned energy blade with internally changing channels, edge flares and tail wisps, plus a separate target-hit puncture/shard response. There is no fixed-count blade ring baked into either sheet. Code chooses actual blade count, world entity positions, orbit/heading and hit events.
+
+Originals are byte-exact1536×1024 built-in images with complete prompts, references, paths/SHA and source crops. Inspection sheets each have four256cells, one common1/3 source scale and measured core translation only. Native blade core stays128128; actual opaque tip is measured per phase and recorded in nativeSockets. The two sheets share64RGB and alpha0/64/128/192/255, with≥2px safe margins. No body or painted procedural energy was created by code.
+
+Producer opened all8 native phases on dark/grass, the actual FHD saved composition and encoded/decoded4+24 frames. These show the unchanged selected Warrior held-idle body150native ×draw0.5 ×camera1.6875 =126.5625screenpx on both facings. Only the FX entity rotates with the inspection heading; the hero is never rotated or regenerated. Far/near entity depth is an ordering proposal; no old hero masks are used.
+
+The FHD demonstration shows ONE source entity around each facing solely to inspect core/heading and depth. It does not prescribe the real skill count or radius. Blade internal phase loop160ms, illustration orbit1920ms and target-hit120ms are independent art proposals. At illustration960ms, phase2 actual blade tip and guardian overlap629opaque pixels on both facings. Chosen impact points676,654(right) and1243,654(left) are within0.62screenpx of the measured tip. Hit stays at that world contact while the blade continues its separate path. These are art-layout tests, not damage, collision, cooldown or balance proof.
+
+npm art COPY2 compares both native PNG bytes and524,288RGBA pixels /2,097,152bytes exactly. Actual decoded frame/duration/hash data and unchanged body/reference bindings are in the QA and preview JSON. Head acceptance, Code acknowledgement, runtime integration and newCanonical remain false/0. Head will combine this source pair with batch10 for the planned five-file canonical delivery.

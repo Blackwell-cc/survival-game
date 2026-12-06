@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 749,
+  "totalSelectedFiles": 818,
   "tasks": [
     {
       "id": "X3",
@@ -756,6 +756,30 @@
       "notes": "docs/art-previews/n55-passive-icons.md",
       "usageCounts": {
         "integrated-code-referenced": 3
+      }
+    },
+    {
+      "id": "N54-MINIONS",
+      "title": "มอนสเตอร์รังมังกร4ตัวตามภาพที่เจ้าของเลือก — 20/20ไฟล์",
+      "phase": 2,
+      "count": 20,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "preview": "docs/art-previews/n54-minions-four-gameproof.png",
+      "notes": "docs/art-previews/n54-minions-handoff.md",
+      "usageCounts": {
+        "ready-to-integrate": 20
+      }
+    },
+    {
+      "id": "N54-LEGEND-SKILLS",
+      "title": "สกิลตำนาน18จาก18สกิล — 49แผ่น",
+      "phase": 2,
+      "count": 49,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "preview": "docs/art-previews/n54-legend-skills-batch10-game-scale.png",
+      "notes": "docs/art-previews/n54-legend-skill-event-handoff.md",
+      "usageCounts": {
+        "ready-to-integrate": 49
       }
     }
   ],
@@ -24732,6 +24756,1593 @@
         "integrationRevision": "auto/v0.2.0 (Claude main, 2026-12-06)",
         "referenceKind": "pattern",
         "notes": "Claude review 2026-12-06 (N55, 28dd4c5/e291b10): pass. Match the seven X3 icons in outline, shading and size; three distinct main colours (teal-silver buckler with 8-ray sun emblem, gold eye with red diamond pupil, purple book with cyan EXP gem). No cross, no text. Converted with node tools/pixelate.mjs --colors=12 (REQUIRED for these three); public/assets PNGs are byte-identical to Codex's checked native SHA in docs/art-previews/n55-passive-icons.json. Created/published and converted only; not integrated in game code. Integrated by Claude main 2026-12-06: the borrowed gear icons were removed from src/data/passives.ts, so passiveIconKey() gives icon_passive_<id> and the asset list loads these three PNGs."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/mon_lair_axe_idle_2f.png",
+      "sha256": "c0d28b0c4ab8e0d99997a32fbeffd874189ed65fe8db45a75730b4f2a095aafc",
+      "sourceSize": [
+        512,
+        256
+      ],
+      "nativeGrid": [
+        512,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 2,
+      "runtimeTarget": "public/assets/mon_lair_axe_idle_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/mon_lair_axe_move_4f.png",
+      "sha256": "264ffdfe2595d1673802ce5f9ede88ad40ec5560000674b1aedbf158d7974577",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/mon_lair_axe_move_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/mon_lair_axe_attack_4f.png",
+      "sha256": "0b08eea609c4f35b94703845b5612b683b306bf2546aea10521c86fb78c15d23",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/mon_lair_axe_attack_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/mon_lair_brute_idle_2f.png",
+      "sha256": "4a35e6617e63b3ff3ee0434c848edbfb4ef2c2a4c60b6f3ae5311b9381e99428",
+      "sourceSize": [
+        512,
+        256
+      ],
+      "nativeGrid": [
+        512,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 2,
+      "runtimeTarget": "public/assets/mon_lair_brute_idle_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/mon_lair_brute_move_4f.png",
+      "sha256": "2ba89687539986383336ef59d79bb38309b59c81e28c0135bdac6e4bfcaea6ba",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/mon_lair_brute_move_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/mon_lair_brute_attack_4f.png",
+      "sha256": "8904fb1d68f87207407d568c758f25ee4fdd91eab8d1364e0ee950b89924b3f3",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/mon_lair_brute_attack_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/fx_lair_axe_plume_4f.png",
+      "sha256": "d979880a2811118b509233f7bdbda4372c02c89f24a891397a3cbfd778df4df2",
+      "sourceSize": [
+        384,
+        96
+      ],
+      "nativeGrid": [
+        384,
+        96
+      ],
+      "mode": "native-sheet",
+      "cellSize": 96,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_lair_axe_plume_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/fx_lair_axe_strike_4f.png",
+      "sha256": "70f9bb68fe15b22afd40e37744e34eb5a1471efcce5200f5fabfcf3578edf776",
+      "sourceSize": [
+        512,
+        128
+      ],
+      "nativeGrid": [
+        512,
+        128
+      ],
+      "mode": "native-sheet",
+      "cellSize": 128,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_lair_axe_strike_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/fx_lair_brute_torch_4f.png",
+      "sha256": "3db5c8dcf89e66c8c3f6925162cee3b0f4477eb9171485380984c3df9d0a6792",
+      "sourceSize": [
+        256,
+        64
+      ],
+      "nativeGrid": [
+        256,
+        64
+      ],
+      "mode": "native-sheet",
+      "cellSize": 64,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_lair_brute_torch_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/fx_lair_brute_punch_4f.png",
+      "sha256": "b7703ce16cf22faa22659dd37784250c5a25c23ee57275741f08696bd9ec9b70",
+      "sourceSize": [
+        512,
+        128
+      ],
+      "nativeGrid": [
+        512,
+        128
+      ],
+      "mode": "native-sheet",
+      "cellSize": 128,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_lair_brute_punch_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/mon_lair_caster_idle_2f.png",
+      "sha256": "c05b275189cd84958e95b4f020123fa117d2cf90569317a56d8156278231a072",
+      "sourceSize": [
+        512,
+        256
+      ],
+      "nativeGrid": [
+        512,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 2,
+      "runtimeTarget": "public/assets/mon_lair_caster_idle_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/mon_lair_caster_move_4f.png",
+      "sha256": "20f2b9c204bd9b3543e4ad3c2ee9d480f9bf89222d89175279e1315b59b2f191",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/mon_lair_caster_move_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/mon_lair_caster_attack_4f.png",
+      "sha256": "c1a6d0facc0d41863cc11f8054d41588cc7742692cfc44d2faf117af8787c337",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/mon_lair_caster_attack_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/mon_lair_mounted_idle_2f.png",
+      "sha256": "09ee68f7cfc2916f36b02442514274393a0f0fcae3b33927ad03dd7f17f8ac01",
+      "sourceSize": [
+        512,
+        256
+      ],
+      "nativeGrid": [
+        512,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 2,
+      "runtimeTarget": "public/assets/mon_lair_mounted_idle_2f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/mon_lair_mounted_move_4f.png",
+      "sha256": "a06d8cd2a4948940ffdebce4a7f3c2decf14e6fd43119b642c48abf06fc6abbd",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/mon_lair_mounted_move_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/mon_lair_mounted_attack_4f.png",
+      "sha256": "02f5e72790be7c38f92f879078c649ffb370dfdad21112974c7460ecebde8359",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/mon_lair_mounted_attack_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/fx_lair_caster_brazier_flame_4f.png",
+      "sha256": "00fa021dd5cea1b4194534bfadaa0dc1dab0df5b5b6a8aa971e86cd4c0c4ed59",
+      "sourceSize": [
+        256,
+        64
+      ],
+      "nativeGrid": [
+        256,
+        64
+      ],
+      "mode": "native-sheet",
+      "cellSize": 64,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_lair_caster_brazier_flame_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/fx_lair_caster_palm_flame_4f.png",
+      "sha256": "63255005e7c38a49bc12823add10001e0ad81739515e534fadcf823585fa1d60",
+      "sourceSize": [
+        192,
+        48
+      ],
+      "nativeGrid": [
+        192,
+        48
+      ],
+      "mode": "native-sheet",
+      "cellSize": 48,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_lair_caster_palm_flame_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/fx_lair_caster_projectile_4f.png",
+      "sha256": "5439401ea9a2b6e0947acdbbba10ca86a4ffe73bd04372c14187ada289250325",
+      "sourceSize": [
+        512,
+        128
+      ],
+      "nativeGrid": [
+        512,
+        128
+      ],
+      "mode": "native-sheet",
+      "cellSize": 128,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_lair_caster_projectile_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-MINIONS",
+      "file": "art/incoming/fx_lair_mounted_hoof_wake_4f.png",
+      "sha256": "b34ce0398d3723b04c563177edf1cd9e6edd23220e67de4e3c47ae1f06aa3421",
+      "sourceSize": [
+        384,
+        96
+      ],
+      "nativeGrid": [
+        384,
+        96
+      ],
+      "mode": "native-sheet",
+      "cellSize": 96,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_lair_mounted_hoof_wake_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
+        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_warrior_broadslash_sweep_4f.png",
+      "sha256": "e1f08c23690e124e689d3ad291e6f49b329793ee67700c50620d52f361d4d203",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_broadslash_sweep_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_warrior_broadslash_impact_4f.png",
+      "sha256": "0dffd1a023f7c83a2435c694042b815f1e8e706e984751d7031fdf4dfc7b4db9",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_broadslash_impact_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_magicbolt_charge_4f.png",
+      "sha256": "86fc3eee1012a6be708bbb61b1819d4bde1c2d3c1369fdd51426f3fbf0eba466",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_magicbolt_charge_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_magicbolt_projectile_4f.png",
+      "sha256": "ec117f0740377bd4f560852207cf7d36ab44629fbb163d23fcd35236221a2e84",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_magicbolt_projectile_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_magicbolt_impact_4f.png",
+      "sha256": "75c2c0a222362b175a32b13ef5b9f29d5c1a3b9757f4186627bda4941a9d5200",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_magicbolt_impact_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_warrior_whirlslash_loop_4f.png",
+      "sha256": "25dcd1d9b3f7d906b5a947ce230f5173df69cd9abe3e92891e21a0becfe171b7",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_whirlslash_loop_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_warrior_whirlslash_hit_4f.png",
+      "sha256": "979aa7011a3cabc7db516a7663315c59dfd4b6e009d853ccf10542e719b0dce3",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_whirlslash_hit_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_fireball_charge_4f.png",
+      "sha256": "72ac4033e4ff26c14279c77d377ee12faef7b23444e91dd8c9e4c973a346362c",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_fireball_charge_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_fireball_flight_4f.png",
+      "sha256": "63e82fd429e73087410a2141a38b0d985b6f8d8695c0eb17c5be179193bfd03f",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_fireball_flight_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_fireball_explosion_4f.png",
+      "sha256": "fcc3829b968354f2ecd67816cd5eac19983f807dc415345e98834cf0eb726f00",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_fireball_explosion_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_warrior_shieldbash_brace_4f.png",
+      "sha256": "328cd81af7b57030934e1422d1b88ade21aa33b2171da727df07de046245f181",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_shieldbash_brace_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_warrior_shieldbash_hit_4f.png",
+      "sha256": "15f8b75b1e89e1c9da654a224917604a88d14a736321a0c6d38defd6069f5956",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_shieldbash_hit_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_warrior_swordwave_charge_4f.png",
+      "sha256": "a32e9964b38014a8e9f80655f9492936c90abf98c53c0ec5c1dec1c59df113ef",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_swordwave_charge_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_warrior_swordwave_flight_4f.png",
+      "sha256": "eefa001c234cbb2b95071a531825079e3df7a2984a5565bd777660e5fe28e0a9",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_swordwave_flight_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_warrior_swordwave_hit_4f.png",
+      "sha256": "36726cf29904478f0be43ab8255707163449f8e61880a8026edafb11e179cdeb",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_swordwave_hit_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_frostring_loop_4f.png",
+      "sha256": "7fb4c497b00ffb4a29db25684852a876f57dfad826aa7538f7dd806455e738e9",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_frostring_loop_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_frostring_spikes_4f.png",
+      "sha256": "532e55d47c0120e17cdc661ea3837f9fca514c98d71711a6fef37cad29701c1e",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_frostring_spikes_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_frostring_hit_4f.png",
+      "sha256": "c3cb26864997a7b852abdd5197f276a0b54b7a49e288c8d76c7d1dd4748c8517",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_frostring_hit_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_chainlightning_segment_4f.png",
+      "sha256": "c9988fd5f95613bd25e289a260a939ec67ebda78253a4305f589b2dcf81a6367",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_chainlightning_segment_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_chainlightning_node_4f.png",
+      "sha256": "63ae384513b4eb3d7cbd5ba726d786a5a959a42e11799a1c098667c313032d44",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_chainlightning_node_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_chainlightning_hit_4f.png",
+      "sha256": "e4dd8d17c67307e7a5c15cebbd53c2e4ab58b0366b4a671680905026900821f5",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_chainlightning_hit_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_warrior_groundslam_charge_4f.png",
+      "sha256": "e43efa665c60e6c7bfe11ebbfd6dd7b3f232ddb127ac5a03c41515cb0ae7e3bd",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_groundslam_charge_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_warrior_groundslam_impact_4f.png",
+      "sha256": "547f5b6994ecdb6a6b102700fdb9fcbf6f2772bcbdc23bd567808ef0ced3522c",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_groundslam_impact_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_warrior_groundslam_debris_4f.png",
+      "sha256": "3d7191f40c36011cf1b9eb44f01c6e7bf747f4696ff2ff8db65a6bcb9c829d70",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_groundslam_debris_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_meteor_warning_4f.png",
+      "sha256": "6a61b45d01decda75b5e5727c3156f6f5e77f9c4e4329a2add2401f73f467740",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_meteor_warning_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_meteor_fall_4f.png",
+      "sha256": "272146e1b5c0777be0f5f456872788e677d5c0fae58ae170b9cbd71ad5117dd1",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_meteor_fall_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_meteor_impact_4f.png",
+      "sha256": "5b849153297fc6519ee9c9fd163d42f1ec7f53c507609a8f56a576e659807810",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_meteor_impact_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_warrior_warcry_burst_4f.png",
+      "sha256": "8f704d2aac5a8bf6424b47a744b561a33fc11f972eb5a8c0e9294be8d9bc053f",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_warcry_burst_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_warrior_warcry_aura_4f.png",
+      "sha256": "784091df147562067b4f84e206a4e71d01672fa2ba895d05051250aa521025ff",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_warcry_aura_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_warrior_charge_start_4f.png",
+      "sha256": "a4984a376f856667f5d0709c113cc66348fd1f979f2f1ee1166e0effcfcf24f1",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_charge_start_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_warrior_charge_trail_4f.png",
+      "sha256": "01980b152e990521afa3d20dcce172c55cb61863320872de570215dfe8357e9a",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_charge_trail_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_warrior_charge_arrival_4f.png",
+      "sha256": "7cfb1502248d19c8c18891fe45159f3204472bb3058995695e7b2b1358613ed7",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_charge_arrival_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_manashield_loop_4f.png",
+      "sha256": "bb440e6755def0c40cc8ef538a95fc811268259caa608c3af2f50040cc38ea9c",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_manashield_loop_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_manashield_hit_4f.png",
+      "sha256": "89f709bb46f1b9d6dd62b05f7499576db8a258e80ff85bb8025129ee9df41122",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_manashield_hit_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_manashield_break_4f.png",
+      "sha256": "47c9212a591eb2ac2ab274dcc4debd609c04de1d32935592b78eafc8011da26b",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_manashield_break_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_blink_depart_4f.png",
+      "sha256": "4381d6ea30379848b99243bb5cbb54730c912f68516803f9b5a59b928de8b399",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_blink_depart_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_blink_trail_4f.png",
+      "sha256": "3c96d54c7480a5d6733f0cdb01add6af16a93fd5f9d76be777a8cd99479bf20b",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_blink_trail_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_blink_arrive_4f.png",
+      "sha256": "583ffdf535cf5689ae5f02c76e3e355c14b1237cbee5501eb4c070a89eb7533e",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_blink_arrive_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_warrior_skyblades_warning_4f.png",
+      "sha256": "37565762c682b322385967fca81eea525345e271da0953acd66d8a74210fdbd8",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_skyblades_warning_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_warrior_skyblades_blade_4f.png",
+      "sha256": "9384a59257fdcf2648817d6b98fc55ef109b11e5120f6d8450beb76220deb216",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_skyblades_blade_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_warrior_skyblades_impact_4f.png",
+      "sha256": "286949ccd4a85ae1d78f743d70ed6572b196666fd0daa54c4b78c216564084d9",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_skyblades_impact_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_thunderstorm_field_4f.png",
+      "sha256": "f90aa9c0caab9324f586b04d2e2bddfd274e3155be82762cbeb1967a34442655",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_thunderstorm_field_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_thunderstorm_strike_4f.png",
+      "sha256": "f4fd33cdcc6338199ea602a2b8dcfd30afb62d8c78fcf93926e09b0860547a50",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_thunderstorm_strike_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_thunderstorm_impact_4f.png",
+      "sha256": "00fec3e559a461be8fa3f35949a75bc5c35617d6f5d35a27661be3b0d5f75324",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_thunderstorm_impact_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_warrior_bladeorbit_blade_4f.png",
+      "sha256": "4163af1f2dc5caf23640e6c42308cf2e98f2b932f90598c6cdc51420a1a669bc",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_bladeorbit_blade_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_warrior_bladeorbit_hit_4f.png",
+      "sha256": "755bae1305f3c68963c6576ee7dc7091bfd33df413b61fac2a79de238eef3f3f",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_warrior_bladeorbit_hit_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_icelance_flight_4f.png",
+      "sha256": "276095d1416d1d3374f9059ec80a61c02d754790349a05fb64d6b4172073c7b7",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_icelance_flight_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_icelance_trail_4f.png",
+      "sha256": "52fdb2cb1b6512ae296162ac88b30e0904da4b26be42bcac89f66d028503bce2",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_icelance_trail_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+      }
+    },
+    {
+      "task": "N54-LEGEND-SKILLS",
+      "file": "art/incoming/fx_legend_mage_icelance_shatter_4f.png",
+      "sha256": "aeba34f7696b8da5468502af606a68fad447b8324b57aadda3988f02c65d7e69",
+      "sourceSize": [
+        1024,
+        256
+      ],
+      "nativeGrid": [
+        1024,
+        256
+      ],
+      "mode": "native-sheet",
+      "cellSize": 256,
+      "frames": 4,
+      "runtimeTarget": "public/assets/fx_legend_mage_icelance_shatter_4f.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
       }
     }
   ]

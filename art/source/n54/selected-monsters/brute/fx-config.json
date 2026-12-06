@@ -1,0 +1,63 @@
+[
+  {
+    "monster": "brute",
+    "id": "torch",
+    "source": "fx-torch.raw.png",
+    "cell": 64,
+    "origin": [
+      32,
+      54
+    ],
+    "scale": 0.075,
+    "attachment": "base-auto-alpha128",
+    "kind": "light",
+    "blend": "ADD",
+    "targetRole": "torchCup",
+    "loop": true,
+    "phase": [
+      "right-hook",
+      "split",
+      "left-rise",
+      "fold-back"
+    ]
+  },
+  {
+    "monster": "brute",
+    "id": "punchenergy",
+    "source": "fx-punchenergy.raw.png",
+    "cell": 128,
+    "origin": [
+      48,
+      64
+    ],
+    "scale": 0.16,
+    "attachment": [
+      [
+        315,
+        315
+      ],
+      [
+        315,
+        315
+      ],
+      [
+        315,
+        315
+      ],
+      [
+        315,
+        315
+      ]
+    ],
+    "kind": "light",
+    "blend": "ADD",
+    "targetRole": "knuckleEmitter",
+    "loop": false,
+    "phase": [
+      "anticipate",
+      "windup",
+      "release",
+      "recover"
+    ]
+  }
+]

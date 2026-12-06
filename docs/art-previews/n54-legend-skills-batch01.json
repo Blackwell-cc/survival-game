@@ -1,0 +1,5502 @@
+{
+  "task": "N54-LSKILL-01",
+  "scope": "source development of broadSlash and magicBolt, not all18skills",
+  "createdSourceSheets": 5,
+  "authoredFXPhases": 20,
+  "newCanonicalAssets": 0,
+  "HeadAccepted": false,
+  "CodeAcknowledged": false,
+  "runtimeIntegrated": false,
+  "gameplayCapture": false,
+  "pipeline": "Technical crop, common per-asset scale, measured socket translation, alpha<32 cleanup and low-alpha neutral matte removal; one RGB64 palette per whole class; five alpha levels. No scripted painted effect or repeated source drawing.",
+  "generation": {
+    "path": "art/source/n54/legend-skills/source-batch01/generation.json",
+    "sha256": "749ff72d338f14b4f3f05ea9e5727bec363bd9878e73840af60ab48e0826b810"
+  },
+  "builder": {
+    "path": "art/source/n54/legend-skills/source-batch01/build.py",
+    "sha256": "1af2df9f09cb999cdf2533fb7f1794efd22d35199d0958608496c89f44b2a67a"
+  },
+  "sourceReadOnlyBindings": [
+    {
+      "path": "docs/art-previews/n54-legend-runtime.json",
+      "sha256": "f464e402800d5999537347f83547e03af865a8188c6f1eecf598cc85cd94a759"
+    },
+    {
+      "path": "docs/art-previews/n54-minions-runtime.json",
+      "sha256": "dc9e07c50b5de7843ce47b9f439d75ef320412885d32f0147c83445c7e3e452f"
+    },
+    {
+      "path": "art/source/n54/owner-selected-legendary.png",
+      "sha256": "659adf1e0bc67a1312e075813dd8d87e186c6693d1305d59d1d9535b21a3d990"
+    },
+    {
+      "path": "art/incoming/tile_town_grass_a.png",
+      "sha256": "4f091fe8dcceacbc38db0415e2e9cc7ac7c25b56e4f565b287dc934028b08e5b"
+    },
+    {
+      "path": "art/incoming/mon_lair_axe_idle_2f.png",
+      "sha256": "c0d28b0c4ab8e0d99997a32fbeffd874189ed65fe8db45a75730b4f2a095aafc"
+    }
+  ],
+  "bodyBindings": [
+    {
+      "path": "art/incoming/hero_warrior_legendary_attack_6f.png",
+      "sha256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+      "classId": "warrior",
+      "state": "attack",
+      "frameRGBA": [
+        "05753341a27b82d794fbaea388ecd050a00ac154d0305007dd189c38132a99dd",
+        "23e20a3e581c81f960c2b6f5f812b411f69bb97e7771991a6d7d85e516eaeb67",
+        "833acd9f1b94fce4bc52a56206892eaf774d8f92b3709756ada30fd6dc0a25bc",
+        "4f65cfa47f6c1e3687f7d9b8a34b292eefdf78c890299e830f897519b00c96f6",
+        "12eb03e9c2f80a2f4e00f73c002124e0ce59c13aaa173943a729b07b91704045",
+        "6864f611282eea36c843bbdd667473b3f8d41d8145c19790692303b73c1252fb"
+      ],
+      "rigFrames": [
+        {
+          "grip": [
+            88,
+            78
+          ],
+          "weaponTip": [
+            167,
+            38
+          ],
+          "offhand": [
+            168,
+            132
+          ],
+          "brimPoint": [
+            151,
+            73
+          ],
+          "headBoundsIncludingHat": [
+            97,
+            50,
+            169,
+            109
+          ],
+          "fist": [
+            82,
+            72,
+            95,
+            85
+          ],
+          "offhandFist": [
+            161,
+            125,
+            176,
+            140
+          ],
+          "freePalmCentre": [
+            168,
+            132
+          ],
+          "weaponAxisPoint": [
+            167,
+            38
+          ],
+          "weaponAngleDegrees": 63.15,
+          "index": 0,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            57,
+            37,
+            175,
+            192
+          ],
+          "brim": 73,
+          "headIncludesHat": true,
+          "emitter": [
+            167,
+            38
+          ],
+          "emitterRole": "sword tip",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [
+            {
+              "point": "weaponTip",
+              "before": [
+                168,
+                38
+              ],
+              "after": [
+                167,
+                38
+              ]
+            }
+          ],
+          "sourceSha256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+          "frameSha256": "05753341a27b82d794fbaea388ecd050a00ac154d0305007dd189c38132a99dd",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive"
+        },
+        {
+          "grip": [
+            85,
+            70
+          ],
+          "weaponTip": [
+            158,
+            4
+          ],
+          "offhand": [
+            174,
+            134
+          ],
+          "brimPoint": [
+            149,
+            71
+          ],
+          "headBoundsIncludingHat": [
+            99,
+            45,
+            166,
+            105
+          ],
+          "fist": [
+            79,
+            64,
+            92,
+            77
+          ],
+          "offhandFist": [
+            167,
+            127,
+            182,
+            142
+          ],
+          "freePalmCentre": [
+            174,
+            134
+          ],
+          "weaponAxisPoint": [
+            158,
+            4
+          ],
+          "weaponAngleDegrees": 47.88,
+          "index": 1,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            47,
+            4,
+            181,
+            192
+          ],
+          "brim": 71,
+          "headIncludesHat": true,
+          "emitter": [
+            158,
+            4
+          ],
+          "emitterRole": "sword tip",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [],
+          "sourceSha256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+          "frameSha256": "23e20a3e581c81f960c2b6f5f812b411f69bb97e7771991a6d7d85e516eaeb67",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive"
+        },
+        {
+          "grip": [
+            153,
+            138
+          ],
+          "weaponTip": [
+            240,
+            192
+          ],
+          "offhand": [
+            161,
+            118
+          ],
+          "brimPoint": [
+            158,
+            73
+          ],
+          "headBoundsIncludingHat": [
+            102,
+            49,
+            172,
+            114
+          ],
+          "fist": [
+            147,
+            132,
+            160,
+            145
+          ],
+          "offhandFist": [
+            154,
+            111,
+            169,
+            126
+          ],
+          "freePalmCentre": [
+            161,
+            118
+          ],
+          "weaponAxisPoint": [
+            240,
+            192
+          ],
+          "weaponAngleDegrees": 121.83,
+          "index": 2,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            57,
+            52,
+            241,
+            193
+          ],
+          "brim": 73,
+          "headIncludesHat": true,
+          "emitter": [
+            240,
+            192
+          ],
+          "emitterRole": "sword tip",
+          "release": true,
+          "durationMs": 67,
+          "measuredPointAdjustments": [
+            {
+              "point": "weaponTip",
+              "before": [
+                241,
+                192
+              ],
+              "after": [
+                240,
+                192
+              ]
+            }
+          ],
+          "sourceSha256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+          "frameSha256": "833acd9f1b94fce4bc52a56206892eaf774d8f92b3709756ada30fd6dc0a25bc",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive"
+        },
+        {
+          "grip": [
+            156,
+            144
+          ],
+          "weaponTip": [
+            239,
+            193
+          ],
+          "offhand": [
+            159,
+            124
+          ],
+          "brimPoint": [
+            153,
+            71
+          ],
+          "headBoundsIncludingHat": [
+            102,
+            47,
+            169,
+            109
+          ],
+          "fist": [
+            150,
+            138,
+            163,
+            151
+          ],
+          "offhandFist": [
+            152,
+            117,
+            167,
+            132
+          ],
+          "freePalmCentre": [
+            159,
+            124
+          ],
+          "weaponAxisPoint": [
+            239,
+            193
+          ],
+          "weaponAngleDegrees": 120.56,
+          "index": 3,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            48,
+            50,
+            240,
+            194
+          ],
+          "brim": 71,
+          "headIncludesHat": true,
+          "emitter": [
+            239,
+            193
+          ],
+          "emitterRole": "sword tip",
+          "release": true,
+          "durationMs": 67,
+          "measuredPointAdjustments": [
+            {
+              "point": "weaponTip",
+              "before": [
+                240,
+                194
+              ],
+              "after": [
+                239,
+                193
+              ]
+            }
+          ],
+          "sourceSha256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+          "frameSha256": "4f65cfa47f6c1e3687f7d9b8a34b292eefdf78c890299e830f897519b00c96f6",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive"
+        },
+        {
+          "grip": [
+            88,
+            135
+          ],
+          "weaponTip": [
+            189,
+            96
+          ],
+          "offhand": [
+            179,
+            129
+          ],
+          "brimPoint": [
+            150,
+            68
+          ],
+          "headBoundsIncludingHat": [
+            99,
+            42,
+            167,
+            106
+          ],
+          "fist": [
+            82,
+            129,
+            95,
+            142
+          ],
+          "offhandFist": [
+            172,
+            122,
+            187,
+            137
+          ],
+          "freePalmCentre": [
+            179,
+            129
+          ],
+          "weaponAxisPoint": [
+            189,
+            96
+          ],
+          "weaponAngleDegrees": 68.89,
+          "index": 4,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            53,
+            45,
+            190,
+            192
+          ],
+          "brim": 68,
+          "headIncludesHat": true,
+          "emitter": [
+            189,
+            96
+          ],
+          "emitterRole": "sword tip",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [
+            {
+              "point": "grip",
+              "before": [
+                87,
+                134
+              ],
+              "after": [
+                88,
+                135
+              ]
+            },
+            {
+              "point": "weaponTip",
+              "before": [
+                190,
+                96
+              ],
+              "after": [
+                189,
+                96
+              ]
+            }
+          ],
+          "sourceSha256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+          "frameSha256": "12eb03e9c2f80a2f4e00f73c002124e0ce59c13aaa173943a729b07b91704045",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive"
+        },
+        {
+          "grip": [
+            103,
+            147
+          ],
+          "weaponTip": [
+            19,
+            191
+          ],
+          "offhand": [
+            169,
+            141
+          ],
+          "brimPoint": [
+            141,
+            65
+          ],
+          "headBoundsIncludingHat": [
+            81,
+            40,
+            155,
+            102
+          ],
+          "fist": [
+            97,
+            141,
+            110,
+            154
+          ],
+          "offhandFist": [
+            162,
+            134,
+            177,
+            149
+          ],
+          "freePalmCentre": [
+            169,
+            141
+          ],
+          "weaponAxisPoint": [
+            19,
+            191
+          ],
+          "weaponAngleDegrees": 242.35,
+          "index": 5,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            18,
+            43,
+            185,
+            192
+          ],
+          "brim": 65,
+          "headIncludesHat": true,
+          "emitter": [
+            19,
+            191
+          ],
+          "emitterRole": "sword tip",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [
+            {
+              "point": "grip",
+              "before": [
+                101,
+                146
+              ],
+              "after": [
+                103,
+                147
+              ]
+            },
+            {
+              "point": "weaponTip",
+              "before": [
+                19,
+                193
+              ],
+              "after": [
+                19,
+                191
+              ]
+            },
+            {
+              "point": "offhand",
+              "before": [
+                169,
+                145
+              ],
+              "after": [
+                169,
+                141
+              ]
+            }
+          ],
+          "sourceSha256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+          "frameSha256": "6864f611282eea36c843bbdd667473b3f8d41d8145c19790692303b73c1252fb",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive"
+        }
+      ]
+    },
+    {
+      "path": "art/incoming/hero_mage_legendary_cast_6f.png",
+      "sha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c",
+      "classId": "mage",
+      "state": "cast",
+      "frameRGBA": [
+        "53466aa1a7e2d49de2251bf751b61542fe82d0ef08a7bc925a0ce73da94d131f",
+        "7cfad94e52ca40b422ce7d906bba13f0b42d482e5e8c51848af909c1df6019c3",
+        "fa96894a9201322eeb20fb0ef68087acf533ff7514022e04bfab4af15983215a",
+        "8629faed84565f9fabdbd4b285d50f6348c9ab8c9bb6a92de5fd25955718aac5",
+        "cfd1cea184b27a03999b329693c34ae3a08fe99a9f211a1db0d68f559100fc4e",
+        "1b000126239e7c81f915f0889ab9c1c4176ba35510b5d681be04649928cf9fb8"
+      ],
+      "rigFrames": [
+        {
+          "grip": [
+            168,
+            119
+          ],
+          "weaponTip": [
+            179,
+            42
+          ],
+          "offhand": [
+            120,
+            118
+          ],
+          "brimPoint": [
+            142,
+            80
+          ],
+          "gemLightCenter": [
+            177,
+            65
+          ],
+          "headBoundsIncludingHat": [
+            79,
+            42,
+            159,
+            103
+          ],
+          "fist": [
+            162,
+            113,
+            175,
+            126
+          ],
+          "offhandFist": [
+            113,
+            111,
+            128,
+            126
+          ],
+          "freePalmCentre": [
+            120,
+            118
+          ],
+          "weaponAxisPoint": [
+            177,
+            65
+          ],
+          "weaponAngleDegrees": 9.46,
+          "index": 0,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            79,
+            41,
+            201,
+            192
+          ],
+          "brim": 80,
+          "headIncludesHat": true,
+          "emitter": [
+            120,
+            118
+          ],
+          "emitterRole": "free palm",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [],
+          "sourceSha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c",
+          "frameSha256": "53466aa1a7e2d49de2251bf751b61542fe82d0ef08a7bc925a0ce73da94d131f",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "chargePoint": [
+            120,
+            118
+          ]
+        },
+        {
+          "grip": [
+            168,
+            119
+          ],
+          "weaponTip": [
+            179,
+            42
+          ],
+          "offhand": [
+            105,
+            106
+          ],
+          "brimPoint": [
+            143,
+            80
+          ],
+          "gemLightCenter": [
+            177,
+            65
+          ],
+          "headBoundsIncludingHat": [
+            79,
+            42,
+            160,
+            103
+          ],
+          "fist": [
+            162,
+            113,
+            175,
+            126
+          ],
+          "offhandFist": [
+            98,
+            99,
+            113,
+            114
+          ],
+          "freePalmCentre": [
+            105,
+            106
+          ],
+          "weaponAxisPoint": [
+            177,
+            65
+          ],
+          "weaponAngleDegrees": 9.46,
+          "index": 1,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            79,
+            41,
+            201,
+            192
+          ],
+          "brim": 80,
+          "headIncludesHat": true,
+          "emitter": [
+            105,
+            106
+          ],
+          "emitterRole": "free palm",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [],
+          "sourceSha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c",
+          "frameSha256": "7cfad94e52ca40b422ce7d906bba13f0b42d482e5e8c51848af909c1df6019c3",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "chargePoint": [
+            105,
+            106
+          ]
+        },
+        {
+          "grip": [
+            175,
+            109
+          ],
+          "weaponTip": [
+            193,
+            37
+          ],
+          "offhand": [
+            160,
+            109
+          ],
+          "brimPoint": [
+            146,
+            80
+          ],
+          "gemLightCenter": [
+            190,
+            60
+          ],
+          "headBoundsIncludingHat": [
+            81,
+            43,
+            163,
+            103
+          ],
+          "fist": [
+            169,
+            103,
+            182,
+            116
+          ],
+          "offhandFist": [
+            153,
+            102,
+            168,
+            117
+          ],
+          "freePalmCentre": [
+            160,
+            109
+          ],
+          "weaponAxisPoint": [
+            190,
+            60
+          ],
+          "weaponAngleDegrees": 17.02,
+          "index": 2,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            78,
+            37,
+            213,
+            192
+          ],
+          "brim": 80,
+          "headIncludesHat": true,
+          "emitter": [
+            160,
+            109
+          ],
+          "emitterRole": "free palm",
+          "release": true,
+          "durationMs": 67,
+          "measuredPointAdjustments": [],
+          "sourceSha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c",
+          "frameSha256": "fa96894a9201322eeb20fb0ef68087acf533ff7514022e04bfab4af15983215a",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "chargePoint": [
+            160,
+            109
+          ]
+        },
+        {
+          "grip": [
+            157,
+            92
+          ],
+          "weaponTip": [
+            183,
+            37
+          ],
+          "offhand": [
+            169,
+            104
+          ],
+          "brimPoint": [
+            142,
+            79
+          ],
+          "gemLightCenter": [
+            179,
+            57
+          ],
+          "headBoundsIncludingHat": [
+            76,
+            43,
+            160,
+            104
+          ],
+          "fist": [
+            151,
+            86,
+            164,
+            99
+          ],
+          "offhandFist": [
+            162,
+            97,
+            177,
+            112
+          ],
+          "freePalmCentre": [
+            169,
+            104
+          ],
+          "weaponAxisPoint": [
+            179,
+            57
+          ],
+          "weaponAngleDegrees": 32.15,
+          "index": 3,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            73,
+            36,
+            201,
+            192
+          ],
+          "brim": 79,
+          "headIncludesHat": true,
+          "emitter": [
+            169,
+            104
+          ],
+          "emitterRole": "free palm",
+          "release": true,
+          "durationMs": 67,
+          "measuredPointAdjustments": [],
+          "sourceSha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c",
+          "frameSha256": "8629faed84565f9fabdbd4b285d50f6348c9ab8c9bb6a92de5fd25955718aac5",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "chargePoint": [
+            169,
+            104
+          ]
+        },
+        {
+          "grip": [
+            165,
+            117
+          ],
+          "weaponTip": [
+            182,
+            43
+          ],
+          "offhand": [
+            115,
+            115
+          ],
+          "brimPoint": [
+            144,
+            79
+          ],
+          "gemLightCenter": [
+            179,
+            65
+          ],
+          "headBoundsIncludingHat": [
+            79,
+            39,
+            161,
+            103
+          ],
+          "fist": [
+            159,
+            111,
+            172,
+            124
+          ],
+          "offhandFist": [
+            108,
+            108,
+            123,
+            123
+          ],
+          "freePalmCentre": [
+            115,
+            115
+          ],
+          "weaponAxisPoint": [
+            179,
+            65
+          ],
+          "weaponAngleDegrees": 15.07,
+          "index": 4,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            79,
+            42,
+            201,
+            192
+          ],
+          "brim": 79,
+          "headIncludesHat": true,
+          "emitter": [
+            115,
+            115
+          ],
+          "emitterRole": "free palm",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [],
+          "sourceSha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c",
+          "frameSha256": "cfd1cea184b27a03999b329693c34ae3a08fe99a9f211a1db0d68f559100fc4e",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "chargePoint": [
+            115,
+            115
+          ]
+        },
+        {
+          "grip": [
+            170,
+            118
+          ],
+          "weaponTip": [
+            178,
+            43
+          ],
+          "offhand": [
+            96,
+            135
+          ],
+          "brimPoint": [
+            142,
+            80
+          ],
+          "gemLightCenter": [
+            177,
+            65
+          ],
+          "headBoundsIncludingHat": [
+            77,
+            40,
+            158,
+            103
+          ],
+          "fist": [
+            164,
+            112,
+            177,
+            125
+          ],
+          "offhandFist": [
+            89,
+            128,
+            104,
+            143
+          ],
+          "freePalmCentre": [
+            96,
+            135
+          ],
+          "weaponAxisPoint": [
+            177,
+            65
+          ],
+          "weaponAngleDegrees": 7.52,
+          "index": 5,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            78,
+            42,
+            199,
+            192
+          ],
+          "brim": 80,
+          "headIncludesHat": true,
+          "emitter": [
+            96,
+            135
+          ],
+          "emitterRole": "free palm",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [
+            {
+              "point": "weaponTip",
+              "before": [
+                180,
+                43
+              ],
+              "after": [
+                178,
+                43
+              ]
+            }
+          ],
+          "sourceSha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c",
+          "frameSha256": "1b000126239e7c81f915f0889ab9c1c4176ba35510b5d681be04649928cf9fb8",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "chargePoint": [
+            96,
+            135
+          ]
+        }
+      ]
+    }
+  ],
+  "preview": {
+    "camera": 1.6875,
+    "heroDrawScale": 0.5,
+    "heroBodyNative": 150,
+    "heroBodyScreen": 126.5625,
+    "bodyCell": 256,
+    "groundOrigin": [
+      128,
+      192
+    ],
+    "filter": "BILINEAR per runtime smoothPixelArt; no actor pixels regenerated",
+    "sourceFXInspectionCell": 256,
+    "sourceFXDimensionsFinal": false,
+    "FXDrawScaleProposals": {
+      "warrior-broadslash-sweep": 0.5,
+      "warrior-broadslash-impact": 0.4,
+      "mage-magicbolt-charge": 0.25,
+      "mage-magicbolt-projectile": 0.4,
+      "mage-magicbolt-impact": 0.4
+    },
+    "blend": "NORMAL for these source proofs; optional ADD hot cores must be separated later",
+    "fourPhaseInspectionMs": 160,
+    "compositeTimeline": [
+      {
+        "index": 0,
+        "inspectionDurationMs": 100,
+        "warriorBodyFrame": 0,
+        "mageBodyFrame": 0,
+        "actualWarriorRig": {
+          "grip": [
+            88,
+            78
+          ],
+          "weaponTip": [
+            167,
+            38
+          ],
+          "offhand": [
+            168,
+            132
+          ],
+          "brimPoint": [
+            151,
+            73
+          ],
+          "headBoundsIncludingHat": [
+            97,
+            50,
+            169,
+            109
+          ],
+          "fist": [
+            82,
+            72,
+            95,
+            85
+          ],
+          "offhandFist": [
+            161,
+            125,
+            176,
+            140
+          ],
+          "freePalmCentre": [
+            168,
+            132
+          ],
+          "weaponAxisPoint": [
+            167,
+            38
+          ],
+          "weaponAngleDegrees": 63.15,
+          "index": 0,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            57,
+            37,
+            175,
+            192
+          ],
+          "brim": 73,
+          "headIncludesHat": true,
+          "emitter": [
+            167,
+            38
+          ],
+          "emitterRole": "sword tip",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [
+            {
+              "point": "weaponTip",
+              "before": [
+                168,
+                38
+              ],
+              "after": [
+                167,
+                38
+              ]
+            }
+          ],
+          "sourceSha256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+          "frameSha256": "05753341a27b82d794fbaea388ecd050a00ac154d0305007dd189c38132a99dd",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive"
+        },
+        "actualMageRig": {
+          "grip": [
+            168,
+            119
+          ],
+          "weaponTip": [
+            179,
+            42
+          ],
+          "offhand": [
+            120,
+            118
+          ],
+          "brimPoint": [
+            142,
+            80
+          ],
+          "gemLightCenter": [
+            177,
+            65
+          ],
+          "headBoundsIncludingHat": [
+            79,
+            42,
+            159,
+            103
+          ],
+          "fist": [
+            162,
+            113,
+            175,
+            126
+          ],
+          "offhandFist": [
+            113,
+            111,
+            128,
+            126
+          ],
+          "freePalmCentre": [
+            120,
+            118
+          ],
+          "weaponAxisPoint": [
+            177,
+            65
+          ],
+          "weaponAngleDegrees": 9.46,
+          "index": 0,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            79,
+            41,
+            201,
+            192
+          ],
+          "brim": 80,
+          "headIncludesHat": true,
+          "emitter": [
+            120,
+            118
+          ],
+          "emitterRole": "free palm",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [],
+          "sourceSha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c",
+          "frameSha256": "53466aa1a7e2d49de2251bf751b61542fe82d0ef08a7bc925a0ce73da94d131f",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "chargePoint": [
+            120,
+            118
+          ]
+        },
+        "placements": [
+          {
+            "key": "warrior-broadslash-sweep",
+            "phase": 0,
+            "point": [
+              346.25,
+              503.8125
+            ],
+            "anchor": [
+              77,
+              133
+            ],
+            "drawScreenScale": 0.84375,
+            "topLeft": [
+              281,
+              392
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          },
+          {
+            "key": "mage-magicbolt-charge",
+            "phase": 0,
+            "point": [
+              1123.25,
+              537.5625
+            ],
+            "anchor": [
+              128,
+              128
+            ],
+            "drawScreenScale": 0.421875,
+            "topLeft": [
+              1069,
+              484
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          }
+        ],
+        "heroGroundScreen": {
+          "warrior": [
+            380,
+            600
+          ],
+          "mage": [
+            1130,
+            600
+          ]
+        },
+        "targetGroundScreen": {
+          "warrior": [
+            570,
+            600
+          ],
+          "mage": [
+            1540,
+            600
+          ]
+        },
+        "decorativeWarningBoundsScreen": [
+          805,
+          450,
+          1015,
+          550
+        ]
+      },
+      {
+        "index": 1,
+        "inspectionDurationMs": 100,
+        "warriorBodyFrame": 0,
+        "mageBodyFrame": 0,
+        "actualWarriorRig": {
+          "grip": [
+            88,
+            78
+          ],
+          "weaponTip": [
+            167,
+            38
+          ],
+          "offhand": [
+            168,
+            132
+          ],
+          "brimPoint": [
+            151,
+            73
+          ],
+          "headBoundsIncludingHat": [
+            97,
+            50,
+            169,
+            109
+          ],
+          "fist": [
+            82,
+            72,
+            95,
+            85
+          ],
+          "offhandFist": [
+            161,
+            125,
+            176,
+            140
+          ],
+          "freePalmCentre": [
+            168,
+            132
+          ],
+          "weaponAxisPoint": [
+            167,
+            38
+          ],
+          "weaponAngleDegrees": 63.15,
+          "index": 0,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            57,
+            37,
+            175,
+            192
+          ],
+          "brim": 73,
+          "headIncludesHat": true,
+          "emitter": [
+            167,
+            38
+          ],
+          "emitterRole": "sword tip",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [
+            {
+              "point": "weaponTip",
+              "before": [
+                168,
+                38
+              ],
+              "after": [
+                167,
+                38
+              ]
+            }
+          ],
+          "sourceSha256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+          "frameSha256": "05753341a27b82d794fbaea388ecd050a00ac154d0305007dd189c38132a99dd",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive"
+        },
+        "actualMageRig": {
+          "grip": [
+            168,
+            119
+          ],
+          "weaponTip": [
+            179,
+            42
+          ],
+          "offhand": [
+            120,
+            118
+          ],
+          "brimPoint": [
+            142,
+            80
+          ],
+          "gemLightCenter": [
+            177,
+            65
+          ],
+          "headBoundsIncludingHat": [
+            79,
+            42,
+            159,
+            103
+          ],
+          "fist": [
+            162,
+            113,
+            175,
+            126
+          ],
+          "offhandFist": [
+            113,
+            111,
+            128,
+            126
+          ],
+          "freePalmCentre": [
+            120,
+            118
+          ],
+          "weaponAxisPoint": [
+            177,
+            65
+          ],
+          "weaponAngleDegrees": 9.46,
+          "index": 0,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            79,
+            41,
+            201,
+            192
+          ],
+          "brim": 80,
+          "headIncludesHat": true,
+          "emitter": [
+            120,
+            118
+          ],
+          "emitterRole": "free palm",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [],
+          "sourceSha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c",
+          "frameSha256": "53466aa1a7e2d49de2251bf751b61542fe82d0ef08a7bc925a0ce73da94d131f",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "chargePoint": [
+            120,
+            118
+          ]
+        },
+        "placements": [
+          {
+            "key": "warrior-broadslash-sweep",
+            "phase": 0,
+            "point": [
+              346.25,
+              503.8125
+            ],
+            "anchor": [
+              77,
+              133
+            ],
+            "drawScreenScale": 0.84375,
+            "topLeft": [
+              281,
+              392
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          },
+          {
+            "key": "mage-magicbolt-charge",
+            "phase": 1,
+            "point": [
+              1123.25,
+              537.5625
+            ],
+            "anchor": [
+              128,
+              128
+            ],
+            "drawScreenScale": 0.421875,
+            "topLeft": [
+              1069,
+              484
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          }
+        ],
+        "heroGroundScreen": {
+          "warrior": [
+            380,
+            600
+          ],
+          "mage": [
+            1130,
+            600
+          ]
+        },
+        "targetGroundScreen": {
+          "warrior": [
+            570,
+            600
+          ],
+          "mage": [
+            1540,
+            600
+          ]
+        },
+        "decorativeWarningBoundsScreen": [
+          805,
+          450,
+          1015,
+          550
+        ]
+      },
+      {
+        "index": 2,
+        "inspectionDurationMs": 100,
+        "warriorBodyFrame": 1,
+        "mageBodyFrame": 1,
+        "actualWarriorRig": {
+          "grip": [
+            85,
+            70
+          ],
+          "weaponTip": [
+            158,
+            4
+          ],
+          "offhand": [
+            174,
+            134
+          ],
+          "brimPoint": [
+            149,
+            71
+          ],
+          "headBoundsIncludingHat": [
+            99,
+            45,
+            166,
+            105
+          ],
+          "fist": [
+            79,
+            64,
+            92,
+            77
+          ],
+          "offhandFist": [
+            167,
+            127,
+            182,
+            142
+          ],
+          "freePalmCentre": [
+            174,
+            134
+          ],
+          "weaponAxisPoint": [
+            158,
+            4
+          ],
+          "weaponAngleDegrees": 47.88,
+          "index": 1,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            47,
+            4,
+            181,
+            192
+          ],
+          "brim": 71,
+          "headIncludesHat": true,
+          "emitter": [
+            158,
+            4
+          ],
+          "emitterRole": "sword tip",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [],
+          "sourceSha256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+          "frameSha256": "23e20a3e581c81f960c2b6f5f812b411f69bb97e7771991a6d7d85e516eaeb67",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive"
+        },
+        "actualMageRig": {
+          "grip": [
+            168,
+            119
+          ],
+          "weaponTip": [
+            179,
+            42
+          ],
+          "offhand": [
+            105,
+            106
+          ],
+          "brimPoint": [
+            143,
+            80
+          ],
+          "gemLightCenter": [
+            177,
+            65
+          ],
+          "headBoundsIncludingHat": [
+            79,
+            42,
+            160,
+            103
+          ],
+          "fist": [
+            162,
+            113,
+            175,
+            126
+          ],
+          "offhandFist": [
+            98,
+            99,
+            113,
+            114
+          ],
+          "freePalmCentre": [
+            105,
+            106
+          ],
+          "weaponAxisPoint": [
+            177,
+            65
+          ],
+          "weaponAngleDegrees": 9.46,
+          "index": 1,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            79,
+            41,
+            201,
+            192
+          ],
+          "brim": 80,
+          "headIncludesHat": true,
+          "emitter": [
+            105,
+            106
+          ],
+          "emitterRole": "free palm",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [],
+          "sourceSha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c",
+          "frameSha256": "7cfad94e52ca40b422ce7d906bba13f0b42d482e5e8c51848af909c1df6019c3",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "chargePoint": [
+            105,
+            106
+          ]
+        },
+        "placements": [
+          {
+            "key": "warrior-broadslash-sweep",
+            "phase": 1,
+            "point": [
+              343.71875,
+              497.0625
+            ],
+            "anchor": [
+              77,
+              133
+            ],
+            "drawScreenScale": 0.84375,
+            "topLeft": [
+              279,
+              385
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          },
+          {
+            "key": "mage-magicbolt-charge",
+            "phase": 1,
+            "point": [
+              1110.59375,
+              527.4375
+            ],
+            "anchor": [
+              128,
+              128
+            ],
+            "drawScreenScale": 0.421875,
+            "topLeft": [
+              1057,
+              473
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          }
+        ],
+        "heroGroundScreen": {
+          "warrior": [
+            380,
+            600
+          ],
+          "mage": [
+            1130,
+            600
+          ]
+        },
+        "targetGroundScreen": {
+          "warrior": [
+            570,
+            600
+          ],
+          "mage": [
+            1540,
+            600
+          ]
+        },
+        "decorativeWarningBoundsScreen": [
+          805,
+          450,
+          1015,
+          550
+        ]
+      },
+      {
+        "index": 3,
+        "inspectionDurationMs": 100,
+        "warriorBodyFrame": 1,
+        "mageBodyFrame": 1,
+        "actualWarriorRig": {
+          "grip": [
+            85,
+            70
+          ],
+          "weaponTip": [
+            158,
+            4
+          ],
+          "offhand": [
+            174,
+            134
+          ],
+          "brimPoint": [
+            149,
+            71
+          ],
+          "headBoundsIncludingHat": [
+            99,
+            45,
+            166,
+            105
+          ],
+          "fist": [
+            79,
+            64,
+            92,
+            77
+          ],
+          "offhandFist": [
+            167,
+            127,
+            182,
+            142
+          ],
+          "freePalmCentre": [
+            174,
+            134
+          ],
+          "weaponAxisPoint": [
+            158,
+            4
+          ],
+          "weaponAngleDegrees": 47.88,
+          "index": 1,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            47,
+            4,
+            181,
+            192
+          ],
+          "brim": 71,
+          "headIncludesHat": true,
+          "emitter": [
+            158,
+            4
+          ],
+          "emitterRole": "sword tip",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [],
+          "sourceSha256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+          "frameSha256": "23e20a3e581c81f960c2b6f5f812b411f69bb97e7771991a6d7d85e516eaeb67",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive"
+        },
+        "actualMageRig": {
+          "grip": [
+            168,
+            119
+          ],
+          "weaponTip": [
+            179,
+            42
+          ],
+          "offhand": [
+            105,
+            106
+          ],
+          "brimPoint": [
+            143,
+            80
+          ],
+          "gemLightCenter": [
+            177,
+            65
+          ],
+          "headBoundsIncludingHat": [
+            79,
+            42,
+            160,
+            103
+          ],
+          "fist": [
+            162,
+            113,
+            175,
+            126
+          ],
+          "offhandFist": [
+            98,
+            99,
+            113,
+            114
+          ],
+          "freePalmCentre": [
+            105,
+            106
+          ],
+          "weaponAxisPoint": [
+            177,
+            65
+          ],
+          "weaponAngleDegrees": 9.46,
+          "index": 1,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            79,
+            41,
+            201,
+            192
+          ],
+          "brim": 80,
+          "headIncludesHat": true,
+          "emitter": [
+            105,
+            106
+          ],
+          "emitterRole": "free palm",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [],
+          "sourceSha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c",
+          "frameSha256": "7cfad94e52ca40b422ce7d906bba13f0b42d482e5e8c51848af909c1df6019c3",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "chargePoint": [
+            105,
+            106
+          ]
+        },
+        "placements": [
+          {
+            "key": "warrior-broadslash-sweep",
+            "phase": 1,
+            "point": [
+              343.71875,
+              497.0625
+            ],
+            "anchor": [
+              77,
+              133
+            ],
+            "drawScreenScale": 0.84375,
+            "topLeft": [
+              279,
+              385
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          },
+          {
+            "key": "mage-magicbolt-charge",
+            "phase": 2,
+            "point": [
+              1110.59375,
+              527.4375
+            ],
+            "anchor": [
+              128,
+              128
+            ],
+            "drawScreenScale": 0.421875,
+            "topLeft": [
+              1057,
+              473
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          }
+        ],
+        "heroGroundScreen": {
+          "warrior": [
+            380,
+            600
+          ],
+          "mage": [
+            1130,
+            600
+          ]
+        },
+        "targetGroundScreen": {
+          "warrior": [
+            570,
+            600
+          ],
+          "mage": [
+            1540,
+            600
+          ]
+        },
+        "decorativeWarningBoundsScreen": [
+          805,
+          450,
+          1015,
+          550
+        ]
+      },
+      {
+        "index": 4,
+        "inspectionDurationMs": 100,
+        "warriorBodyFrame": 2,
+        "mageBodyFrame": 2,
+        "actualWarriorRig": {
+          "grip": [
+            153,
+            138
+          ],
+          "weaponTip": [
+            240,
+            192
+          ],
+          "offhand": [
+            161,
+            118
+          ],
+          "brimPoint": [
+            158,
+            73
+          ],
+          "headBoundsIncludingHat": [
+            102,
+            49,
+            172,
+            114
+          ],
+          "fist": [
+            147,
+            132,
+            160,
+            145
+          ],
+          "offhandFist": [
+            154,
+            111,
+            169,
+            126
+          ],
+          "freePalmCentre": [
+            161,
+            118
+          ],
+          "weaponAxisPoint": [
+            240,
+            192
+          ],
+          "weaponAngleDegrees": 121.83,
+          "index": 2,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            57,
+            52,
+            241,
+            193
+          ],
+          "brim": 73,
+          "headIncludesHat": true,
+          "emitter": [
+            240,
+            192
+          ],
+          "emitterRole": "sword tip",
+          "release": true,
+          "durationMs": 67,
+          "measuredPointAdjustments": [
+            {
+              "point": "weaponTip",
+              "before": [
+                241,
+                192
+              ],
+              "after": [
+                240,
+                192
+              ]
+            }
+          ],
+          "sourceSha256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+          "frameSha256": "833acd9f1b94fce4bc52a56206892eaf774d8f92b3709756ada30fd6dc0a25bc",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive"
+        },
+        "actualMageRig": {
+          "grip": [
+            175,
+            109
+          ],
+          "weaponTip": [
+            193,
+            37
+          ],
+          "offhand": [
+            160,
+            109
+          ],
+          "brimPoint": [
+            146,
+            80
+          ],
+          "gemLightCenter": [
+            190,
+            60
+          ],
+          "headBoundsIncludingHat": [
+            81,
+            43,
+            163,
+            103
+          ],
+          "fist": [
+            169,
+            103,
+            182,
+            116
+          ],
+          "offhandFist": [
+            153,
+            102,
+            168,
+            117
+          ],
+          "freePalmCentre": [
+            160,
+            109
+          ],
+          "weaponAxisPoint": [
+            190,
+            60
+          ],
+          "weaponAngleDegrees": 17.02,
+          "index": 2,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            78,
+            37,
+            213,
+            192
+          ],
+          "brim": 80,
+          "headIncludesHat": true,
+          "emitter": [
+            160,
+            109
+          ],
+          "emitterRole": "free palm",
+          "release": true,
+          "durationMs": 67,
+          "measuredPointAdjustments": [],
+          "sourceSha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c",
+          "frameSha256": "fa96894a9201322eeb20fb0ef68087acf533ff7514022e04bfab4af15983215a",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "chargePoint": [
+            160,
+            109
+          ]
+        },
+        "placements": [
+          {
+            "key": "warrior-broadslash-sweep",
+            "phase": 2,
+            "point": [
+              401.09375,
+              554.4375
+            ],
+            "anchor": [
+              77,
+              133
+            ],
+            "drawScreenScale": 0.84375,
+            "topLeft": [
+              336,
+              442
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          },
+          {
+            "key": "warrior-broadslash-impact",
+            "phase": 0,
+            "point": [
+              525,
+              545
+            ],
+            "anchor": [
+              128,
+              128
+            ],
+            "drawScreenScale": 0.675,
+            "topLeft": [
+              439,
+              459
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          },
+          {
+            "key": "mage-magicbolt-charge",
+            "phase": 2,
+            "point": [
+              1157.0,
+              529.96875
+            ],
+            "anchor": [
+              128,
+              128
+            ],
+            "drawScreenScale": 0.421875,
+            "topLeft": [
+              1103,
+              476
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          },
+          {
+            "key": "mage-magicbolt-projectile",
+            "phase": 0,
+            "point": [
+              1157.0,
+              529.96875
+            ],
+            "anchor": [
+              174,
+              128
+            ],
+            "drawScreenScale": 0.675,
+            "topLeft": [
+              1040,
+              444
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          }
+        ],
+        "heroGroundScreen": {
+          "warrior": [
+            380,
+            600
+          ],
+          "mage": [
+            1130,
+            600
+          ]
+        },
+        "targetGroundScreen": {
+          "warrior": [
+            570,
+            600
+          ],
+          "mage": [
+            1540,
+            600
+          ]
+        },
+        "decorativeWarningBoundsScreen": [
+          805,
+          450,
+          1015,
+          550
+        ]
+      },
+      {
+        "index": 5,
+        "inspectionDurationMs": 100,
+        "warriorBodyFrame": 2,
+        "mageBodyFrame": 2,
+        "actualWarriorRig": {
+          "grip": [
+            153,
+            138
+          ],
+          "weaponTip": [
+            240,
+            192
+          ],
+          "offhand": [
+            161,
+            118
+          ],
+          "brimPoint": [
+            158,
+            73
+          ],
+          "headBoundsIncludingHat": [
+            102,
+            49,
+            172,
+            114
+          ],
+          "fist": [
+            147,
+            132,
+            160,
+            145
+          ],
+          "offhandFist": [
+            154,
+            111,
+            169,
+            126
+          ],
+          "freePalmCentre": [
+            161,
+            118
+          ],
+          "weaponAxisPoint": [
+            240,
+            192
+          ],
+          "weaponAngleDegrees": 121.83,
+          "index": 2,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            57,
+            52,
+            241,
+            193
+          ],
+          "brim": 73,
+          "headIncludesHat": true,
+          "emitter": [
+            240,
+            192
+          ],
+          "emitterRole": "sword tip",
+          "release": true,
+          "durationMs": 67,
+          "measuredPointAdjustments": [
+            {
+              "point": "weaponTip",
+              "before": [
+                241,
+                192
+              ],
+              "after": [
+                240,
+                192
+              ]
+            }
+          ],
+          "sourceSha256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+          "frameSha256": "833acd9f1b94fce4bc52a56206892eaf774d8f92b3709756ada30fd6dc0a25bc",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive"
+        },
+        "actualMageRig": {
+          "grip": [
+            175,
+            109
+          ],
+          "weaponTip": [
+            193,
+            37
+          ],
+          "offhand": [
+            160,
+            109
+          ],
+          "brimPoint": [
+            146,
+            80
+          ],
+          "gemLightCenter": [
+            190,
+            60
+          ],
+          "headBoundsIncludingHat": [
+            81,
+            43,
+            163,
+            103
+          ],
+          "fist": [
+            169,
+            103,
+            182,
+            116
+          ],
+          "offhandFist": [
+            153,
+            102,
+            168,
+            117
+          ],
+          "freePalmCentre": [
+            160,
+            109
+          ],
+          "weaponAxisPoint": [
+            190,
+            60
+          ],
+          "weaponAngleDegrees": 17.02,
+          "index": 2,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            78,
+            37,
+            213,
+            192
+          ],
+          "brim": 80,
+          "headIncludesHat": true,
+          "emitter": [
+            160,
+            109
+          ],
+          "emitterRole": "free palm",
+          "release": true,
+          "durationMs": 67,
+          "measuredPointAdjustments": [],
+          "sourceSha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c",
+          "frameSha256": "fa96894a9201322eeb20fb0ef68087acf533ff7514022e04bfab4af15983215a",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "chargePoint": [
+            160,
+            109
+          ]
+        },
+        "placements": [
+          {
+            "key": "warrior-broadslash-sweep",
+            "phase": 2,
+            "point": [
+              401.09375,
+              554.4375
+            ],
+            "anchor": [
+              77,
+              133
+            ],
+            "drawScreenScale": 0.84375,
+            "topLeft": [
+              336,
+              442
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          },
+          {
+            "key": "warrior-broadslash-impact",
+            "phase": 0,
+            "point": [
+              525,
+              545
+            ],
+            "anchor": [
+              128,
+              128
+            ],
+            "drawScreenScale": 0.675,
+            "topLeft": [
+              439,
+              459
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          },
+          {
+            "key": "mage-magicbolt-charge",
+            "phase": 3,
+            "point": [
+              1157.0,
+              529.96875
+            ],
+            "anchor": [
+              128,
+              128
+            ],
+            "drawScreenScale": 0.421875,
+            "topLeft": [
+              1103,
+              476
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          },
+          {
+            "key": "mage-magicbolt-projectile",
+            "phase": 1,
+            "point": [
+              1252.75,
+              533.7265625
+            ],
+            "anchor": [
+              174,
+              128
+            ],
+            "drawScreenScale": 0.675,
+            "topLeft": [
+              1135,
+              447
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          }
+        ],
+        "heroGroundScreen": {
+          "warrior": [
+            380,
+            600
+          ],
+          "mage": [
+            1130,
+            600
+          ]
+        },
+        "targetGroundScreen": {
+          "warrior": [
+            570,
+            600
+          ],
+          "mage": [
+            1540,
+            600
+          ]
+        },
+        "decorativeWarningBoundsScreen": [
+          805,
+          450,
+          1015,
+          550
+        ]
+      },
+      {
+        "index": 6,
+        "inspectionDurationMs": 100,
+        "warriorBodyFrame": 3,
+        "mageBodyFrame": 3,
+        "actualWarriorRig": {
+          "grip": [
+            156,
+            144
+          ],
+          "weaponTip": [
+            239,
+            193
+          ],
+          "offhand": [
+            159,
+            124
+          ],
+          "brimPoint": [
+            153,
+            71
+          ],
+          "headBoundsIncludingHat": [
+            102,
+            47,
+            169,
+            109
+          ],
+          "fist": [
+            150,
+            138,
+            163,
+            151
+          ],
+          "offhandFist": [
+            152,
+            117,
+            167,
+            132
+          ],
+          "freePalmCentre": [
+            159,
+            124
+          ],
+          "weaponAxisPoint": [
+            239,
+            193
+          ],
+          "weaponAngleDegrees": 120.56,
+          "index": 3,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            48,
+            50,
+            240,
+            194
+          ],
+          "brim": 71,
+          "headIncludesHat": true,
+          "emitter": [
+            239,
+            193
+          ],
+          "emitterRole": "sword tip",
+          "release": true,
+          "durationMs": 67,
+          "measuredPointAdjustments": [
+            {
+              "point": "weaponTip",
+              "before": [
+                240,
+                194
+              ],
+              "after": [
+                239,
+                193
+              ]
+            }
+          ],
+          "sourceSha256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+          "frameSha256": "4f65cfa47f6c1e3687f7d9b8a34b292eefdf78c890299e830f897519b00c96f6",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive"
+        },
+        "actualMageRig": {
+          "grip": [
+            157,
+            92
+          ],
+          "weaponTip": [
+            183,
+            37
+          ],
+          "offhand": [
+            169,
+            104
+          ],
+          "brimPoint": [
+            142,
+            79
+          ],
+          "gemLightCenter": [
+            179,
+            57
+          ],
+          "headBoundsIncludingHat": [
+            76,
+            43,
+            160,
+            104
+          ],
+          "fist": [
+            151,
+            86,
+            164,
+            99
+          ],
+          "offhandFist": [
+            162,
+            97,
+            177,
+            112
+          ],
+          "freePalmCentre": [
+            169,
+            104
+          ],
+          "weaponAxisPoint": [
+            179,
+            57
+          ],
+          "weaponAngleDegrees": 32.15,
+          "index": 3,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            73,
+            36,
+            201,
+            192
+          ],
+          "brim": 79,
+          "headIncludesHat": true,
+          "emitter": [
+            169,
+            104
+          ],
+          "emitterRole": "free palm",
+          "release": true,
+          "durationMs": 67,
+          "measuredPointAdjustments": [],
+          "sourceSha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c",
+          "frameSha256": "8629faed84565f9fabdbd4b285d50f6348c9ab8c9bb6a92de5fd25955718aac5",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "chargePoint": [
+            169,
+            104
+          ]
+        },
+        "placements": [
+          {
+            "key": "warrior-broadslash-sweep",
+            "phase": 3,
+            "point": [
+              403.625,
+              559.5
+            ],
+            "anchor": [
+              77,
+              133
+            ],
+            "drawScreenScale": 0.84375,
+            "topLeft": [
+              339,
+              447
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          },
+          {
+            "key": "warrior-broadslash-impact",
+            "phase": 1,
+            "point": [
+              525,
+              545
+            ],
+            "anchor": [
+              128,
+              128
+            ],
+            "drawScreenScale": 0.675,
+            "topLeft": [
+              439,
+              459
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          },
+          {
+            "key": "mage-magicbolt-projectile",
+            "phase": 2,
+            "point": [
+              1348.5,
+              537.484375
+            ],
+            "anchor": [
+              174,
+              128
+            ],
+            "drawScreenScale": 0.675,
+            "topLeft": [
+              1231,
+              451
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          }
+        ],
+        "heroGroundScreen": {
+          "warrior": [
+            380,
+            600
+          ],
+          "mage": [
+            1130,
+            600
+          ]
+        },
+        "targetGroundScreen": {
+          "warrior": [
+            570,
+            600
+          ],
+          "mage": [
+            1540,
+            600
+          ]
+        },
+        "decorativeWarningBoundsScreen": [
+          805,
+          450,
+          1015,
+          550
+        ]
+      },
+      {
+        "index": 7,
+        "inspectionDurationMs": 100,
+        "warriorBodyFrame": 3,
+        "mageBodyFrame": 3,
+        "actualWarriorRig": {
+          "grip": [
+            156,
+            144
+          ],
+          "weaponTip": [
+            239,
+            193
+          ],
+          "offhand": [
+            159,
+            124
+          ],
+          "brimPoint": [
+            153,
+            71
+          ],
+          "headBoundsIncludingHat": [
+            102,
+            47,
+            169,
+            109
+          ],
+          "fist": [
+            150,
+            138,
+            163,
+            151
+          ],
+          "offhandFist": [
+            152,
+            117,
+            167,
+            132
+          ],
+          "freePalmCentre": [
+            159,
+            124
+          ],
+          "weaponAxisPoint": [
+            239,
+            193
+          ],
+          "weaponAngleDegrees": 120.56,
+          "index": 3,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            48,
+            50,
+            240,
+            194
+          ],
+          "brim": 71,
+          "headIncludesHat": true,
+          "emitter": [
+            239,
+            193
+          ],
+          "emitterRole": "sword tip",
+          "release": true,
+          "durationMs": 67,
+          "measuredPointAdjustments": [
+            {
+              "point": "weaponTip",
+              "before": [
+                240,
+                194
+              ],
+              "after": [
+                239,
+                193
+              ]
+            }
+          ],
+          "sourceSha256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+          "frameSha256": "4f65cfa47f6c1e3687f7d9b8a34b292eefdf78c890299e830f897519b00c96f6",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive"
+        },
+        "actualMageRig": {
+          "grip": [
+            157,
+            92
+          ],
+          "weaponTip": [
+            183,
+            37
+          ],
+          "offhand": [
+            169,
+            104
+          ],
+          "brimPoint": [
+            142,
+            79
+          ],
+          "gemLightCenter": [
+            179,
+            57
+          ],
+          "headBoundsIncludingHat": [
+            76,
+            43,
+            160,
+            104
+          ],
+          "fist": [
+            151,
+            86,
+            164,
+            99
+          ],
+          "offhandFist": [
+            162,
+            97,
+            177,
+            112
+          ],
+          "freePalmCentre": [
+            169,
+            104
+          ],
+          "weaponAxisPoint": [
+            179,
+            57
+          ],
+          "weaponAngleDegrees": 32.15,
+          "index": 3,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            73,
+            36,
+            201,
+            192
+          ],
+          "brim": 79,
+          "headIncludesHat": true,
+          "emitter": [
+            169,
+            104
+          ],
+          "emitterRole": "free palm",
+          "release": true,
+          "durationMs": 67,
+          "measuredPointAdjustments": [],
+          "sourceSha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c",
+          "frameSha256": "8629faed84565f9fabdbd4b285d50f6348c9ab8c9bb6a92de5fd25955718aac5",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "chargePoint": [
+            169,
+            104
+          ]
+        },
+        "placements": [
+          {
+            "key": "warrior-broadslash-sweep",
+            "phase": 3,
+            "point": [
+              403.625,
+              559.5
+            ],
+            "anchor": [
+              77,
+              133
+            ],
+            "drawScreenScale": 0.84375,
+            "topLeft": [
+              339,
+              447
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          },
+          {
+            "key": "warrior-broadslash-impact",
+            "phase": 1,
+            "point": [
+              525,
+              545
+            ],
+            "anchor": [
+              128,
+              128
+            ],
+            "drawScreenScale": 0.675,
+            "topLeft": [
+              439,
+              459
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          },
+          {
+            "key": "mage-magicbolt-projectile",
+            "phase": 3,
+            "point": [
+              1444.25,
+              541.2421875
+            ],
+            "anchor": [
+              174,
+              128
+            ],
+            "drawScreenScale": 0.675,
+            "topLeft": [
+              1327,
+              455
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          }
+        ],
+        "heroGroundScreen": {
+          "warrior": [
+            380,
+            600
+          ],
+          "mage": [
+            1130,
+            600
+          ]
+        },
+        "targetGroundScreen": {
+          "warrior": [
+            570,
+            600
+          ],
+          "mage": [
+            1540,
+            600
+          ]
+        },
+        "decorativeWarningBoundsScreen": [
+          805,
+          450,
+          1015,
+          550
+        ]
+      },
+      {
+        "index": 8,
+        "inspectionDurationMs": 100,
+        "warriorBodyFrame": 4,
+        "mageBodyFrame": 4,
+        "actualWarriorRig": {
+          "grip": [
+            88,
+            135
+          ],
+          "weaponTip": [
+            189,
+            96
+          ],
+          "offhand": [
+            179,
+            129
+          ],
+          "brimPoint": [
+            150,
+            68
+          ],
+          "headBoundsIncludingHat": [
+            99,
+            42,
+            167,
+            106
+          ],
+          "fist": [
+            82,
+            129,
+            95,
+            142
+          ],
+          "offhandFist": [
+            172,
+            122,
+            187,
+            137
+          ],
+          "freePalmCentre": [
+            179,
+            129
+          ],
+          "weaponAxisPoint": [
+            189,
+            96
+          ],
+          "weaponAngleDegrees": 68.89,
+          "index": 4,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            53,
+            45,
+            190,
+            192
+          ],
+          "brim": 68,
+          "headIncludesHat": true,
+          "emitter": [
+            189,
+            96
+          ],
+          "emitterRole": "sword tip",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [
+            {
+              "point": "grip",
+              "before": [
+                87,
+                134
+              ],
+              "after": [
+                88,
+                135
+              ]
+            },
+            {
+              "point": "weaponTip",
+              "before": [
+                190,
+                96
+              ],
+              "after": [
+                189,
+                96
+              ]
+            }
+          ],
+          "sourceSha256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+          "frameSha256": "12eb03e9c2f80a2f4e00f73c002124e0ce59c13aaa173943a729b07b91704045",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive"
+        },
+        "actualMageRig": {
+          "grip": [
+            165,
+            117
+          ],
+          "weaponTip": [
+            182,
+            43
+          ],
+          "offhand": [
+            115,
+            115
+          ],
+          "brimPoint": [
+            144,
+            79
+          ],
+          "gemLightCenter": [
+            179,
+            65
+          ],
+          "headBoundsIncludingHat": [
+            79,
+            39,
+            161,
+            103
+          ],
+          "fist": [
+            159,
+            111,
+            172,
+            124
+          ],
+          "offhandFist": [
+            108,
+            108,
+            123,
+            123
+          ],
+          "freePalmCentre": [
+            115,
+            115
+          ],
+          "weaponAxisPoint": [
+            179,
+            65
+          ],
+          "weaponAngleDegrees": 15.07,
+          "index": 4,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            79,
+            42,
+            201,
+            192
+          ],
+          "brim": 79,
+          "headIncludesHat": true,
+          "emitter": [
+            115,
+            115
+          ],
+          "emitterRole": "free palm",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [],
+          "sourceSha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c",
+          "frameSha256": "cfd1cea184b27a03999b329693c34ae3a08fe99a9f211a1db0d68f559100fc4e",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "chargePoint": [
+            115,
+            115
+          ]
+        },
+        "placements": [
+          {
+            "key": "warrior-broadslash-impact",
+            "phase": 2,
+            "point": [
+              525,
+              545
+            ],
+            "anchor": [
+              128,
+              128
+            ],
+            "drawScreenScale": 0.675,
+            "topLeft": [
+              439,
+              459
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          },
+          {
+            "key": "mage-magicbolt-projectile",
+            "phase": 0,
+            "point": [
+              1540.0,
+              545.0
+            ],
+            "anchor": [
+              174,
+              128
+            ],
+            "drawScreenScale": 0.675,
+            "topLeft": [
+              1423,
+              459
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          },
+          {
+            "key": "mage-magicbolt-impact",
+            "phase": 0,
+            "point": [
+              1540,
+              545
+            ],
+            "anchor": [
+              128,
+              128
+            ],
+            "drawScreenScale": 0.675,
+            "topLeft": [
+              1454,
+              459
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          }
+        ],
+        "heroGroundScreen": {
+          "warrior": [
+            380,
+            600
+          ],
+          "mage": [
+            1130,
+            600
+          ]
+        },
+        "targetGroundScreen": {
+          "warrior": [
+            570,
+            600
+          ],
+          "mage": [
+            1540,
+            600
+          ]
+        },
+        "decorativeWarningBoundsScreen": [
+          805,
+          450,
+          1015,
+          550
+        ]
+      },
+      {
+        "index": 9,
+        "inspectionDurationMs": 100,
+        "warriorBodyFrame": 4,
+        "mageBodyFrame": 4,
+        "actualWarriorRig": {
+          "grip": [
+            88,
+            135
+          ],
+          "weaponTip": [
+            189,
+            96
+          ],
+          "offhand": [
+            179,
+            129
+          ],
+          "brimPoint": [
+            150,
+            68
+          ],
+          "headBoundsIncludingHat": [
+            99,
+            42,
+            167,
+            106
+          ],
+          "fist": [
+            82,
+            129,
+            95,
+            142
+          ],
+          "offhandFist": [
+            172,
+            122,
+            187,
+            137
+          ],
+          "freePalmCentre": [
+            179,
+            129
+          ],
+          "weaponAxisPoint": [
+            189,
+            96
+          ],
+          "weaponAngleDegrees": 68.89,
+          "index": 4,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            53,
+            45,
+            190,
+            192
+          ],
+          "brim": 68,
+          "headIncludesHat": true,
+          "emitter": [
+            189,
+            96
+          ],
+          "emitterRole": "sword tip",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [
+            {
+              "point": "grip",
+              "before": [
+                87,
+                134
+              ],
+              "after": [
+                88,
+                135
+              ]
+            },
+            {
+              "point": "weaponTip",
+              "before": [
+                190,
+                96
+              ],
+              "after": [
+                189,
+                96
+              ]
+            }
+          ],
+          "sourceSha256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+          "frameSha256": "12eb03e9c2f80a2f4e00f73c002124e0ce59c13aaa173943a729b07b91704045",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive"
+        },
+        "actualMageRig": {
+          "grip": [
+            165,
+            117
+          ],
+          "weaponTip": [
+            182,
+            43
+          ],
+          "offhand": [
+            115,
+            115
+          ],
+          "brimPoint": [
+            144,
+            79
+          ],
+          "gemLightCenter": [
+            179,
+            65
+          ],
+          "headBoundsIncludingHat": [
+            79,
+            39,
+            161,
+            103
+          ],
+          "fist": [
+            159,
+            111,
+            172,
+            124
+          ],
+          "offhandFist": [
+            108,
+            108,
+            123,
+            123
+          ],
+          "freePalmCentre": [
+            115,
+            115
+          ],
+          "weaponAxisPoint": [
+            179,
+            65
+          ],
+          "weaponAngleDegrees": 15.07,
+          "index": 4,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            79,
+            42,
+            201,
+            192
+          ],
+          "brim": 79,
+          "headIncludesHat": true,
+          "emitter": [
+            115,
+            115
+          ],
+          "emitterRole": "free palm",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [],
+          "sourceSha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c",
+          "frameSha256": "cfd1cea184b27a03999b329693c34ae3a08fe99a9f211a1db0d68f559100fc4e",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "chargePoint": [
+            115,
+            115
+          ]
+        },
+        "placements": [
+          {
+            "key": "warrior-broadslash-impact",
+            "phase": 2,
+            "point": [
+              525,
+              545
+            ],
+            "anchor": [
+              128,
+              128
+            ],
+            "drawScreenScale": 0.675,
+            "topLeft": [
+              439,
+              459
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          },
+          {
+            "key": "mage-magicbolt-impact",
+            "phase": 1,
+            "point": [
+              1540,
+              545
+            ],
+            "anchor": [
+              128,
+              128
+            ],
+            "drawScreenScale": 0.675,
+            "topLeft": [
+              1454,
+              459
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          }
+        ],
+        "heroGroundScreen": {
+          "warrior": [
+            380,
+            600
+          ],
+          "mage": [
+            1130,
+            600
+          ]
+        },
+        "targetGroundScreen": {
+          "warrior": [
+            570,
+            600
+          ],
+          "mage": [
+            1540,
+            600
+          ]
+        },
+        "decorativeWarningBoundsScreen": [
+          805,
+          450,
+          1015,
+          550
+        ]
+      },
+      {
+        "index": 10,
+        "inspectionDurationMs": 100,
+        "warriorBodyFrame": 5,
+        "mageBodyFrame": 5,
+        "actualWarriorRig": {
+          "grip": [
+            103,
+            147
+          ],
+          "weaponTip": [
+            19,
+            191
+          ],
+          "offhand": [
+            169,
+            141
+          ],
+          "brimPoint": [
+            141,
+            65
+          ],
+          "headBoundsIncludingHat": [
+            81,
+            40,
+            155,
+            102
+          ],
+          "fist": [
+            97,
+            141,
+            110,
+            154
+          ],
+          "offhandFist": [
+            162,
+            134,
+            177,
+            149
+          ],
+          "freePalmCentre": [
+            169,
+            141
+          ],
+          "weaponAxisPoint": [
+            19,
+            191
+          ],
+          "weaponAngleDegrees": 242.35,
+          "index": 5,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            18,
+            43,
+            185,
+            192
+          ],
+          "brim": 65,
+          "headIncludesHat": true,
+          "emitter": [
+            19,
+            191
+          ],
+          "emitterRole": "sword tip",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [
+            {
+              "point": "grip",
+              "before": [
+                101,
+                146
+              ],
+              "after": [
+                103,
+                147
+              ]
+            },
+            {
+              "point": "weaponTip",
+              "before": [
+                19,
+                193
+              ],
+              "after": [
+                19,
+                191
+              ]
+            },
+            {
+              "point": "offhand",
+              "before": [
+                169,
+                145
+              ],
+              "after": [
+                169,
+                141
+              ]
+            }
+          ],
+          "sourceSha256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+          "frameSha256": "6864f611282eea36c843bbdd667473b3f8d41d8145c19790692303b73c1252fb",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive"
+        },
+        "actualMageRig": {
+          "grip": [
+            170,
+            118
+          ],
+          "weaponTip": [
+            178,
+            43
+          ],
+          "offhand": [
+            96,
+            135
+          ],
+          "brimPoint": [
+            142,
+            80
+          ],
+          "gemLightCenter": [
+            177,
+            65
+          ],
+          "headBoundsIncludingHat": [
+            77,
+            40,
+            158,
+            103
+          ],
+          "fist": [
+            164,
+            112,
+            177,
+            125
+          ],
+          "offhandFist": [
+            89,
+            128,
+            104,
+            143
+          ],
+          "freePalmCentre": [
+            96,
+            135
+          ],
+          "weaponAxisPoint": [
+            177,
+            65
+          ],
+          "weaponAngleDegrees": 7.52,
+          "index": 5,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            78,
+            42,
+            199,
+            192
+          ],
+          "brim": 80,
+          "headIncludesHat": true,
+          "emitter": [
+            96,
+            135
+          ],
+          "emitterRole": "free palm",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [
+            {
+              "point": "weaponTip",
+              "before": [
+                180,
+                43
+              ],
+              "after": [
+                178,
+                43
+              ]
+            }
+          ],
+          "sourceSha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c",
+          "frameSha256": "1b000126239e7c81f915f0889ab9c1c4176ba35510b5d681be04649928cf9fb8",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "chargePoint": [
+            96,
+            135
+          ]
+        },
+        "placements": [
+          {
+            "key": "warrior-broadslash-impact",
+            "phase": 3,
+            "point": [
+              525,
+              545
+            ],
+            "anchor": [
+              128,
+              128
+            ],
+            "drawScreenScale": 0.675,
+            "topLeft": [
+              439,
+              459
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          },
+          {
+            "key": "mage-magicbolt-impact",
+            "phase": 2,
+            "point": [
+              1540,
+              545
+            ],
+            "anchor": [
+              128,
+              128
+            ],
+            "drawScreenScale": 0.675,
+            "topLeft": [
+              1454,
+              459
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          }
+        ],
+        "heroGroundScreen": {
+          "warrior": [
+            380,
+            600
+          ],
+          "mage": [
+            1130,
+            600
+          ]
+        },
+        "targetGroundScreen": {
+          "warrior": [
+            570,
+            600
+          ],
+          "mage": [
+            1540,
+            600
+          ]
+        },
+        "decorativeWarningBoundsScreen": [
+          805,
+          450,
+          1015,
+          550
+        ]
+      },
+      {
+        "index": 11,
+        "inspectionDurationMs": 100,
+        "warriorBodyFrame": 5,
+        "mageBodyFrame": 5,
+        "actualWarriorRig": {
+          "grip": [
+            103,
+            147
+          ],
+          "weaponTip": [
+            19,
+            191
+          ],
+          "offhand": [
+            169,
+            141
+          ],
+          "brimPoint": [
+            141,
+            65
+          ],
+          "headBoundsIncludingHat": [
+            81,
+            40,
+            155,
+            102
+          ],
+          "fist": [
+            97,
+            141,
+            110,
+            154
+          ],
+          "offhandFist": [
+            162,
+            134,
+            177,
+            149
+          ],
+          "freePalmCentre": [
+            169,
+            141
+          ],
+          "weaponAxisPoint": [
+            19,
+            191
+          ],
+          "weaponAngleDegrees": 242.35,
+          "index": 5,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            18,
+            43,
+            185,
+            192
+          ],
+          "brim": 65,
+          "headIncludesHat": true,
+          "emitter": [
+            19,
+            191
+          ],
+          "emitterRole": "sword tip",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [
+            {
+              "point": "grip",
+              "before": [
+                101,
+                146
+              ],
+              "after": [
+                103,
+                147
+              ]
+            },
+            {
+              "point": "weaponTip",
+              "before": [
+                19,
+                193
+              ],
+              "after": [
+                19,
+                191
+              ]
+            },
+            {
+              "point": "offhand",
+              "before": [
+                169,
+                145
+              ],
+              "after": [
+                169,
+                141
+              ]
+            }
+          ],
+          "sourceSha256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+          "frameSha256": "6864f611282eea36c843bbdd667473b3f8d41d8145c19790692303b73c1252fb",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive"
+        },
+        "actualMageRig": {
+          "grip": [
+            170,
+            118
+          ],
+          "weaponTip": [
+            178,
+            43
+          ],
+          "offhand": [
+            96,
+            135
+          ],
+          "brimPoint": [
+            142,
+            80
+          ],
+          "gemLightCenter": [
+            177,
+            65
+          ],
+          "headBoundsIncludingHat": [
+            77,
+            40,
+            158,
+            103
+          ],
+          "fist": [
+            164,
+            112,
+            177,
+            125
+          ],
+          "offhandFist": [
+            89,
+            128,
+            104,
+            143
+          ],
+          "freePalmCentre": [
+            96,
+            135
+          ],
+          "weaponAxisPoint": [
+            177,
+            65
+          ],
+          "weaponAngleDegrees": 7.52,
+          "index": 5,
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "cell": [
+            256,
+            256
+          ],
+          "bodyBounds": [
+            78,
+            42,
+            199,
+            192
+          ],
+          "brim": 80,
+          "headIncludesHat": true,
+          "emitter": [
+            96,
+            135
+          ],
+          "emitterRole": "free palm",
+          "release": false,
+          "durationMs": 67,
+          "measuredPointAdjustments": [
+            {
+              "point": "weaponTip",
+              "before": [
+                180,
+                43
+              ],
+              "after": [
+                178,
+                43
+              ]
+            }
+          ],
+          "sourceSha256": "eb7530cb7ad10829f21739980796772b02af05c96521d197b2cec4ccb88d427c",
+          "frameSha256": "1b000126239e7c81f915f0889ab9c1c4176ba35510b5d681be04649928cf9fb8",
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "chargePoint": [
+            96,
+            135
+          ]
+        },
+        "placements": [
+          {
+            "key": "warrior-broadslash-impact",
+            "phase": 3,
+            "point": [
+              525,
+              545
+            ],
+            "anchor": [
+              128,
+              128
+            ],
+            "drawScreenScale": 0.675,
+            "topLeft": [
+              439,
+              459
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          },
+          {
+            "key": "mage-magicbolt-impact",
+            "phase": 3,
+            "point": [
+              1540,
+              545
+            ],
+            "anchor": [
+              128,
+              128
+            ],
+            "drawScreenScale": 0.675,
+            "topLeft": [
+              1454,
+              459
+            ],
+            "flipped": false,
+            "occlusion": "FX below hero body, above target body; no occlusion masks"
+          }
+        ],
+        "heroGroundScreen": {
+          "warrior": [
+            380,
+            600
+          ],
+          "mage": [
+            1130,
+            600
+          ]
+        },
+        "targetGroundScreen": {
+          "warrior": [
+            570,
+            600
+          ],
+          "mage": [
+            1540,
+            600
+          ]
+        },
+        "decorativeWarningBoundsScreen": [
+          805,
+          450,
+          1015,
+          550
+        ]
+      }
+    ],
+    "actualDecodedGIFs": {
+      "effects.gif": {
+        "frames": 4,
+        "durationsMs": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "size": [
+          1600,
+          365
+        ],
+        "sha256": "e1838810511b70545f7e35413004e64632a291c79731f4f4fff7b6c1c9cfaf70"
+      },
+      "game-scale.gif": {
+        "frames": 12,
+        "durationsMs": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "sha256": "47fb839149117ac843e52e701f94747e7c039f906d19a71065d288b27be990fc"
+      }
+    },
+    "visualContactLayoutCheck": {
+      "screenPoint": [
+        525,
+        545
+      ],
+      "intersectionBounds": [
+        509,
+        487,
+        542,
+        585
+      ],
+      "sharedOpaquePixels": 1095,
+      "alphaThreshold": 128,
+      "calibratedAtWarriorAttackFrame": 2,
+      "sweepPhase": 2,
+      "targetGround": [
+        570,
+        600
+      ],
+      "layoutOnlyNotGameplayCollision": true
+    },
+    "sharedWholeClassPaletteCounts": {
+      "warrior": 64,
+      "mage": 64
+    }
+  },
+  "proposedEvents": {
+    "broadSlash": {
+      "sweep": "actual attack grip; anticipation/release geometry to be confirmed by Head/Code",
+      "impact": "actual Code collision event target point, not sprite bounds"
+    },
+    "magicBolt": {
+      "charge": "cast rig actual free palm emitter; NOT staff gem",
+      "projectile": "spawn from actual release palm, Code owns travel/lifetime",
+      "impact": "Code target contact event, separate from flight"
+    }
+  },
+  "knownLimits": [
+    "Source only, no incoming/registry/runtime changes or balance statistics.",
+    "Virtual sword-sweep origin and per-effect scale are art proposals; Head/Code must calibrate range/event contract.",
+    "Effects inspection GIF shows four phases independently; composited twelve-tick timeline is illustrative, not runtime timing.",
+    "No combined18skill performance or playtest claim; remaining16skills not produced by this batch.",
+    "Original generated low-alpha haze/noise is kept raw; preview maps alpha<32 to0 and quantizes to five levels.",
+    "Physical actor/body and weapon PNG bytes are unchanged.",
+    "Grey-matte charge original rejected and kept byte-exact; active charge is a targeted built-in cleanup edit, also stored byte-exact. Six built-in calls / five active source sheets."
+  ],
+  "records": [
+    {
+      "key": "warrior-broadslash-sweep",
+      "skillId": "broadSlash",
+      "raw": {
+        "path": "art/source/n54/legend-skills/source-batch01/raw/warrior-broadslash-sweep.png",
+        "sha256": "fc0332f84314cad0e4692084924b3da49d1776e4252c93cc8cf73558bf9d628e"
+      },
+      "inspectionSheet": {
+        "path": "art/source/n54/legend-skills/source-batch01/inspection/warrior-broadslash-sweep_4f.png",
+        "sha256": "e1f08c23690e124e689d3ad291e6f49b329793ee67700c50620d52f361d4d203"
+      },
+      "inspectionCell": 256,
+      "paletteRGBCount": 64,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "windup",
+          "rawCrop": [
+            0,
+            0,
+            627,
+            627
+          ],
+          "rawVisibleBoundsAlpha32": [
+            238,
+            83,
+            500,
+            316
+          ],
+          "rawLocalSemanticAnchor": [
+            188,
+            326
+          ],
+          "nativeOrigin": [
+            77,
+            133
+          ],
+          "commonRawToInspectionScale": 0.4082934609250399,
+          "translationOnlyToAlignMeasuredSocket": [
+            0.24082934609249662,
+            -0.10366826156300135
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 59720,
+            "alphaBelow32Cleared": 44831,
+            "neutralHazeAlpha32to127Cleared": 7,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 1,
+            "saturatedRedBlueRawPixelsAlpha128Plus": 1,
+            "RGBPaletteMappedNativePixels": 2458,
+            "saturatedRedBlueNativePixelsRemapped": 0,
+            "saturatedRedBlueNativePixelsRemaining": 0
+          },
+          "bounds": [
+            97,
+            34,
+            204,
+            129
+          ],
+          "rgbaSha256": "4c9fd88b3c0a883d57e7071ae3740b4ec9da18c54a2999ed294aaf69cb0cc875",
+          "opaqueOrSemitransparentPixels": 2459,
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ]
+        },
+        {
+          "index": 1,
+          "phase": "opening",
+          "rawCrop": [
+            627,
+            0,
+            1254,
+            627
+          ],
+          "rawVisibleBoundsAlpha32": [
+            93,
+            73,
+            522,
+            530
+          ],
+          "rawLocalSemanticAnchor": [
+            188,
+            326
+          ],
+          "nativeOrigin": [
+            77,
+            133
+          ],
+          "commonRawToInspectionScale": 0.4082934609250399,
+          "translationOnlyToAlignMeasuredSocket": [
+            0.24082934609249662,
+            -0.10366826156300135
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 103323,
+            "alphaBelow32Cleared": 53101,
+            "neutralHazeAlpha32to127Cleared": 15,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 0,
+            "saturatedRedBlueRawPixelsAlpha128Plus": 0,
+            "RGBPaletteMappedNativePixels": 8310,
+            "saturatedRedBlueNativePixelsRemapped": 0,
+            "saturatedRedBlueNativePixelsRemaining": 0
+          },
+          "bounds": [
+            38,
+            30,
+            213,
+            216
+          ],
+          "rgbaSha256": "20ed3e688e6e263d47d5248b9ec55c8785ed7ebd52bfc9ef5c3ab7b2b43c33ff",
+          "opaqueOrSemitransparentPixels": 8312,
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ]
+        },
+        {
+          "index": 2,
+          "phase": "full-strike",
+          "rawCrop": [
+            0,
+            627,
+            627,
+            1254
+          ],
+          "rawVisibleBoundsAlpha32": [
+            42,
+            54,
+            599,
+            550
+          ],
+          "rawLocalSemanticAnchor": [
+            188,
+            326
+          ],
+          "nativeOrigin": [
+            77,
+            133
+          ],
+          "commonRawToInspectionScale": 0.4082934609250399,
+          "translationOnlyToAlignMeasuredSocket": [
+            0.24082934609249662,
+            -0.10366826156300135
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 180212,
+            "alphaBelow32Cleared": 69529,
+            "neutralHazeAlpha32to127Cleared": 8,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 3,
+            "saturatedRedBlueRawPixelsAlpha128Plus": 3,
+            "RGBPaletteMappedNativePixels": 18331,
+            "saturatedRedBlueNativePixelsRemapped": 0,
+            "saturatedRedBlueNativePixelsRemaining": 0
+          },
+          "bounds": [
+            17,
+            22,
+            245,
+            225
+          ],
+          "rgbaSha256": "ac50f81f099d2fcb7a234907b31302386b803535ef36f46c6030ec5ce63a8be7",
+          "opaqueOrSemitransparentPixels": 18341,
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ]
+        },
+        {
+          "index": 3,
+          "phase": "torn-recovery",
+          "rawCrop": [
+            627,
+            627,
+            1254,
+            1254
+          ],
+          "rawVisibleBoundsAlpha32": [
+            92,
+            81,
+            577,
+            537
+          ],
+          "rawLocalSemanticAnchor": [
+            188,
+            326
+          ],
+          "nativeOrigin": [
+            77,
+            133
+          ],
+          "commonRawToInspectionScale": 0.4082934609250399,
+          "translationOnlyToAlignMeasuredSocket": [
+            0.24082934609249662,
+            -0.10366826156300135
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 111573,
+            "alphaBelow32Cleared": 89071,
+            "neutralHazeAlpha32to127Cleared": 31,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 0,
+            "saturatedRedBlueRawPixelsAlpha128Plus": 0,
+            "RGBPaletteMappedNativePixels": 3711,
+            "saturatedRedBlueNativePixelsRemapped": 0,
+            "saturatedRedBlueNativePixelsRemaining": 0
+          },
+          "bounds": [
+            38,
+            33,
+            236,
+            219
+          ],
+          "rgbaSha256": "ddcc28b53a3847f60b7d7a22c9d083260a9785c12970f06047b708c562209738",
+          "opaqueOrSemitransparentPixels": 3711,
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "key": "warrior-broadslash-impact",
+      "skillId": "broadSlash",
+      "raw": {
+        "path": "art/source/n54/legend-skills/source-batch01/raw/warrior-broadslash-impact.png",
+        "sha256": "35255ce5c59ac955714e87e76a2335f749a5ff5f0bde3272921843613e9e7fe5"
+      },
+      "inspectionSheet": {
+        "path": "art/source/n54/legend-skills/source-batch01/inspection/warrior-broadslash-impact_4f.png",
+        "sha256": "0dffd1a023f7c83a2435c694042b815f1e8e706e984751d7031fdf4dfc7b4db9"
+      },
+      "inspectionCell": 256,
+      "paletteRGBCount": 64,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "contact",
+          "rawCrop": [
+            0,
+            0,
+            627,
+            627
+          ],
+          "rawVisibleBoundsAlpha32": [
+            226,
+            208,
+            415,
+            393
+          ],
+          "rawLocalSemanticAnchor": [
+            311,
+            310
+          ],
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "commonRawToInspectionScale": 0.4082934609250399,
+          "translationOnlyToAlignMeasuredSocket": [
+            1.0207336523126003,
+            1.4290271132376375
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 21190,
+            "alphaBelow32Cleared": 9938,
+            "neutralHazeAlpha32to127Cleared": 1,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 0,
+            "saturatedRedBlueRawPixelsAlpha128Plus": 0,
+            "RGBPaletteMappedNativePixels": 1860,
+            "saturatedRedBlueNativePixelsRemapped": 0,
+            "saturatedRedBlueNativePixelsRemaining": 0
+          },
+          "bounds": [
+            93,
+            87,
+            170,
+            162
+          ],
+          "rgbaSha256": "579e8668b4be22e51f7e421ae0442585d1b85827816765479a074815e477426d",
+          "opaqueOrSemitransparentPixels": 1860,
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ]
+        },
+        {
+          "index": 1,
+          "phase": "burst",
+          "rawCrop": [
+            627,
+            0,
+            1254,
+            627
+          ],
+          "rawVisibleBoundsAlpha32": [
+            67,
+            71,
+            552,
+            518
+          ],
+          "rawLocalSemanticAnchor": [
+            310,
+            309
+          ],
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "commonRawToInspectionScale": 0.4082934609250399,
+          "translationOnlyToAlignMeasuredSocket": [
+            1.4290271132376375,
+            1.8373205741626748
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 126815,
+            "alphaBelow32Cleared": 54160,
+            "neutralHazeAlpha32to127Cleared": 0,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 7,
+            "saturatedRedBlueRawPixelsAlpha128Plus": 7,
+            "RGBPaletteMappedNativePixels": 12000,
+            "saturatedRedBlueNativePixelsRemapped": 0,
+            "saturatedRedBlueNativePixelsRemaining": 0
+          },
+          "bounds": [
+            29,
+            31,
+            227,
+            213
+          ],
+          "rgbaSha256": "8988f9a4cebd9317db92d8f8aa3ca04c61142137503df2e608fa82a918498e70",
+          "opaqueOrSemitransparentPixels": 12001,
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ]
+        },
+        {
+          "index": 2,
+          "phase": "fragment-petals",
+          "rawCrop": [
+            0,
+            627,
+            627,
+            1254
+          ],
+          "rawVisibleBoundsAlpha32": [
+            75,
+            58,
+            566,
+            525
+          ],
+          "rawLocalSemanticAnchor": [
+            311,
+            296
+          ],
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "commonRawToInspectionScale": 0.4082934609250399,
+          "translationOnlyToAlignMeasuredSocket": [
+            1.0207336523126003,
+            7.145135566188202
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 91343,
+            "alphaBelow32Cleared": 48261,
+            "neutralHazeAlpha32to127Cleared": 1,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 2,
+            "saturatedRedBlueRawPixelsAlpha128Plus": 2,
+            "RGBPaletteMappedNativePixels": 7115,
+            "saturatedRedBlueNativePixelsRemapped": 1,
+            "saturatedRedBlueNativePixelsRemaining": 0
+          },
+          "bounds": [
+            32,
+            31,
+            232,
+            222
+          ],
+          "rgbaSha256": "13635e9cbf51be9ff624447da5b12b8612a53cb821c3c817367cd531948eb8a6",
+          "opaqueOrSemitransparentPixels": 7117,
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ]
+        },
+        {
+          "index": 3,
+          "phase": "dying-sparks",
+          "rawCrop": [
+            627,
+            627,
+            1254,
+            1254
+          ],
+          "rawVisibleBoundsAlpha32": [
+            135,
+            112,
+            497,
+            487
+          ],
+          "rawLocalSemanticAnchor": [
+            312,
+            301
+          ],
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "commonRawToInspectionScale": 0.4082934609250399,
+          "translationOnlyToAlignMeasuredSocket": [
+            0.612440191387563,
+            5.103668261563001
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 17687,
+            "alphaBelow32Cleared": 12057,
+            "neutralHazeAlpha32to127Cleared": 7,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 1,
+            "saturatedRedBlueRawPixelsAlpha128Plus": 1,
+            "RGBPaletteMappedNativePixels": 930,
+            "saturatedRedBlueNativePixelsRemapped": 0,
+            "saturatedRedBlueNativePixelsRemaining": 0
+          },
+          "bounds": [
+            56,
+            51,
+            203,
+            204
+          ],
+          "rgbaSha256": "cf1bb170b61fd5a9d1e9d1637071e33979a18e0dc508f6c1923ebbb2decfc448",
+          "opaqueOrSemitransparentPixels": 930,
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mage-magicbolt-charge",
+      "skillId": "magicBolt",
+      "raw": {
+        "path": "art/source/n54/legend-skills/source-batch01/raw/mage-magicbolt-charge-clean.png",
+        "sha256": "f36df3006c403a9a0cd769904f05fa592f1a0a21f3e78e7d5202d46a92e2cbaf"
+      },
+      "inspectionSheet": {
+        "path": "art/source/n54/legend-skills/source-batch01/inspection/mage-magicbolt-charge_4f.png",
+        "sha256": "86fc3eee1012a6be708bbb61b1819d4bde1c2d3c1369fdd51426f3fbf0eba466"
+      },
+      "inspectionCell": 256,
+      "paletteRGBCount": 64,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "gather",
+          "rawCrop": [
+            0,
+            0,
+            627,
+            627
+          ],
+          "rawVisibleBoundsAlpha32": [
+            118,
+            102,
+            539,
+            492
+          ],
+          "rawLocalSemanticAnchor": [
+            325,
+            308
+          ],
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "commonRawToInspectionScale": 0.4082934609250399,
+          "translationOnlyToAlignMeasuredSocket": [
+            -4.69537480063795,
+            2.245614035087712
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 68593,
+            "alphaBelow32Cleared": 41223,
+            "neutralHazeAlpha32to127Cleared": 0,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 14,
+            "saturatedRedBlueRawPixelsAlpha128Plus": 14,
+            "RGBPaletteMappedNativePixels": 4557,
+            "saturatedRedBlueNativePixelsRemapped": 4,
+            "saturatedRedBlueNativePixelsRemaining": 0
+          },
+          "bounds": [
+            44,
+            44,
+            215,
+            203
+          ],
+          "rgbaSha256": "18df9373fd8caab59295a0ffd09e6a9b52246c4a3f9ccd282b0251b5096c8e93",
+          "opaqueOrSemitransparentPixels": 4559,
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ]
+        },
+        {
+          "index": 1,
+          "phase": "condense",
+          "rawCrop": [
+            627,
+            0,
+            1254,
+            627
+          ],
+          "rawVisibleBoundsAlpha32": [
+            113,
+            116,
+            483,
+            476
+          ],
+          "rawLocalSemanticAnchor": [
+            313,
+            309
+          ],
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "commonRawToInspectionScale": 0.4082934609250399,
+          "translationOnlyToAlignMeasuredSocket": [
+            0.20414673046252574,
+            1.8373205741626748
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 80702,
+            "alphaBelow32Cleared": 36837,
+            "neutralHazeAlpha32to127Cleared": 0,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 11,
+            "saturatedRedBlueRawPixelsAlpha128Plus": 11,
+            "RGBPaletteMappedNativePixels": 7287,
+            "saturatedRedBlueNativePixelsRemapped": 6,
+            "saturatedRedBlueNativePixelsRemaining": 0
+          },
+          "bounds": [
+            46,
+            49,
+            198,
+            196
+          ],
+          "rgbaSha256": "1ebb3fb41019df4d8eebda1ef2064816e16b71d7272d5d048f9a2ea3e755d07a",
+          "opaqueOrSemitransparentPixels": 7288,
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ]
+        },
+        {
+          "index": 2,
+          "phase": "release-seed",
+          "rawCrop": [
+            0,
+            627,
+            627,
+            1254
+          ],
+          "rawVisibleBoundsAlpha32": [
+            102,
+            72,
+            577,
+            484
+          ],
+          "rawLocalSemanticAnchor": [
+            306,
+            296
+          ],
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "commonRawToInspectionScale": 0.4082934609250399,
+          "translationOnlyToAlignMeasuredSocket": [
+            3.062200956937801,
+            7.145135566188202
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 114837,
+            "alphaBelow32Cleared": 42699,
+            "neutralHazeAlpha32to127Cleared": 0,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 46,
+            "saturatedRedBlueRawPixelsAlpha128Plus": 46,
+            "RGBPaletteMappedNativePixels": 11992,
+            "saturatedRedBlueNativePixelsRemapped": 7,
+            "saturatedRedBlueNativePixelsRemaining": 0
+          },
+          "bounds": [
+            45,
+            37,
+            239,
+            205
+          ],
+          "rgbaSha256": "10c7b0fe850bfd06b116d736047ec26664aefd7b4c809d6580abffbaef49e3ea",
+          "opaqueOrSemitransparentPixels": 11993,
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ]
+        },
+        {
+          "index": 3,
+          "phase": "residual",
+          "rawCrop": [
+            627,
+            627,
+            1254,
+            1254
+          ],
+          "rawVisibleBoundsAlpha32": [
+            110,
+            91,
+            509,
+            472
+          ],
+          "rawLocalSemanticAnchor": [
+            307,
+            295
+          ],
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "commonRawToInspectionScale": 0.4082934609250399,
+          "translationOnlyToAlignMeasuredSocket": [
+            2.6539074960127635,
+            7.553429027113239
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 43591,
+            "alphaBelow32Cleared": 26519,
+            "neutralHazeAlpha32to127Cleared": 0,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 2,
+            "saturatedRedBlueRawPixelsAlpha128Plus": 2,
+            "RGBPaletteMappedNativePixels": 2836,
+            "saturatedRedBlueNativePixelsRemapped": 0,
+            "saturatedRedBlueNativePixelsRemaining": 0
+          },
+          "bounds": [
+            47,
+            45,
+            210,
+            200
+          ],
+          "rgbaSha256": "de4c16464a42e1077425347cc8b58ee1105fa2816fb53711735cf7451bae8a9c",
+          "opaqueOrSemitransparentPixels": 2836,
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mage-magicbolt-projectile",
+      "skillId": "magicBolt",
+      "raw": {
+        "path": "art/source/n54/legend-skills/source-batch01/raw/mage-magicbolt-projectile.png",
+        "sha256": "230828794b7cdada0172df9c193c888dc1288f22309e8e9520c248817bbf7ecc"
+      },
+      "inspectionSheet": {
+        "path": "art/source/n54/legend-skills/source-batch01/inspection/mage-magicbolt-projectile_4f.png",
+        "sha256": "ec117f0740377bd4f560852207cf7d36ab44629fbb163d23fcd35236221a2e84"
+      },
+      "inspectionCell": 256,
+      "paletteRGBCount": 64,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "upper-filament",
+          "rawCrop": [
+            0,
+            0,
+            627,
+            627
+          ],
+          "rawVisibleBoundsAlpha32": [
+            74,
+            228,
+            549,
+            396
+          ],
+          "rawLocalSemanticAnchor": [
+            456,
+            310
+          ],
+          "nativeOrigin": [
+            174,
+            128
+          ],
+          "commonRawToInspectionScale": 0.4082934609250399,
+          "translationOnlyToAlignMeasuredSocket": [
+            -12.181818181818187,
+            1.4290271132376375
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 88628,
+            "alphaBelow32Cleared": 51088,
+            "neutralHazeAlpha32to127Cleared": 12,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 1,
+            "saturatedRedBlueRawPixelsAlpha128Plus": 1,
+            "RGBPaletteMappedNativePixels": 6228,
+            "saturatedRedBlueNativePixelsRemapped": 0,
+            "saturatedRedBlueNativePixelsRemaining": 0
+          },
+          "bounds": [
+            19,
+            95,
+            212,
+            163
+          ],
+          "rgbaSha256": "40634899c375b4e9d1a87b6c14631ebbb137539223d969463d7a5d6ef4462510",
+          "opaqueOrSemitransparentPixels": 6228,
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ]
+        },
+        {
+          "index": 1,
+          "phase": "forked-tail",
+          "rawCrop": [
+            627,
+            0,
+            1254,
+            627
+          ],
+          "rawVisibleBoundsAlpha32": [
+            61,
+            169,
+            533,
+            473
+          ],
+          "rawLocalSemanticAnchor": [
+            440,
+            309
+          ],
+          "nativeOrigin": [
+            174,
+            128
+          ],
+          "commonRawToInspectionScale": 0.4082934609250399,
+          "translationOnlyToAlignMeasuredSocket": [
+            -5.649122807017534,
+            1.8373205741626748
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 123804,
+            "alphaBelow32Cleared": 77917,
+            "neutralHazeAlpha32to127Cleared": 6,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 0,
+            "saturatedRedBlueRawPixelsAlpha128Plus": 0,
+            "RGBPaletteMappedNativePixels": 7569,
+            "saturatedRedBlueNativePixelsRemapped": 1,
+            "saturatedRedBlueNativePixelsRemaining": 0
+          },
+          "bounds": [
+            19,
+            71,
+            212,
+            195
+          ],
+          "rgbaSha256": "d86fe8405d3ae150a81b5cd95f7991a7e55235abcabf7c936e01d013f8bb6ef3",
+          "opaqueOrSemitransparentPixels": 7569,
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ]
+        },
+        {
+          "index": 2,
+          "phase": "lower-fan",
+          "rawCrop": [
+            0,
+            627,
+            627,
+            1254
+          ],
+          "rawVisibleBoundsAlpha32": [
+            81,
+            184,
+            555,
+            480
+          ],
+          "rawLocalSemanticAnchor": [
+            455,
+            300
+          ],
+          "nativeOrigin": [
+            174,
+            128
+          ],
+          "commonRawToInspectionScale": 0.4082934609250399,
+          "translationOnlyToAlignMeasuredSocket": [
+            -11.773524720893136,
+            5.511961722488039
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 128062,
+            "alphaBelow32Cleared": 74093,
+            "neutralHazeAlpha32to127Cleared": 11,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 0,
+            "saturatedRedBlueRawPixelsAlpha128Plus": 0,
+            "RGBPaletteMappedNativePixels": 8945,
+            "saturatedRedBlueNativePixelsRemapped": 0,
+            "saturatedRedBlueNativePixelsRemaining": 0
+          },
+          "bounds": [
+            21,
+            81,
+            215,
+            202
+          ],
+          "rgbaSha256": "94a712970c885bd5af69bb6ae263e3f12b3cdb5739cf6f4cf0e9175d8ba1ca9c",
+          "opaqueOrSemitransparentPixels": 8946,
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ]
+        },
+        {
+          "index": 3,
+          "phase": "hooked-ribbon",
+          "rawCrop": [
+            627,
+            627,
+            1254,
+            1254
+          ],
+          "rawVisibleBoundsAlpha32": [
+            68,
+            204,
+            534,
+            402
+          ],
+          "rawLocalSemanticAnchor": [
+            440,
+            301
+          ],
+          "nativeOrigin": [
+            174,
+            128
+          ],
+          "commonRawToInspectionScale": 0.4082934609250399,
+          "translationOnlyToAlignMeasuredSocket": [
+            -5.649122807017534,
+            5.103668261563001
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 111843,
+            "alphaBelow32Cleared": 66901,
+            "neutralHazeAlpha32to127Cleared": 8,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 0,
+            "saturatedRedBlueRawPixelsAlpha128Plus": 0,
+            "RGBPaletteMappedNativePixels": 7440,
+            "saturatedRedBlueNativePixelsRemapped": 0,
+            "saturatedRedBlueNativePixelsRemaining": 0
+          },
+          "bounds": [
+            22,
+            89,
+            212,
+            169
+          ],
+          "rgbaSha256": "86abe74340cb1ea78e59c39f6719bd3096dc7b53ce719b2704478f7ac6b78f85",
+          "opaqueOrSemitransparentPixels": 7440,
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mage-magicbolt-impact",
+      "skillId": "magicBolt",
+      "raw": {
+        "path": "art/source/n54/legend-skills/source-batch01/raw/mage-magicbolt-impact.png",
+        "sha256": "d2fe75b8e46622478e663d33d132a912051ddef11cbc42d1248ba753e594af33"
+      },
+      "inspectionSheet": {
+        "path": "art/source/n54/legend-skills/source-batch01/inspection/mage-magicbolt-impact_4f.png",
+        "sha256": "75c2c0a222362b175a32b13ef5b9f29d5c1a3b9757f4186627bda4941a9d5200"
+      },
+      "inspectionCell": 256,
+      "paletteRGBCount": 63,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "crystal-contact",
+          "rawCrop": [
+            0,
+            0,
+            627,
+            627
+          ],
+          "rawVisibleBoundsAlpha32": [
+            190,
+            172,
+            435,
+            431
+          ],
+          "rawLocalSemanticAnchor": [
+            311,
+            308
+          ],
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "commonRawToInspectionScale": 0.4082934609250399,
+          "translationOnlyToAlignMeasuredSocket": [
+            1.0207336523126003,
+            2.245614035087712
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 43422,
+            "alphaBelow32Cleared": 26820,
+            "neutralHazeAlpha32to127Cleared": 36,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 0,
+            "saturatedRedBlueRawPixelsAlpha128Plus": 0,
+            "RGBPaletteMappedNativePixels": 2728,
+            "saturatedRedBlueNativePixelsRemapped": 0,
+            "saturatedRedBlueNativePixelsRemaining": 0
+          },
+          "bounds": [
+            79,
+            73,
+            179,
+            178
+          ],
+          "rgbaSha256": "95788226a28c6be2e620305b6ee28c596ce254c1f7f4d65867518ec7c1cddd8c",
+          "opaqueOrSemitransparentPixels": 2728,
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ]
+        },
+        {
+          "index": 1,
+          "phase": "crystal-expansion",
+          "rawCrop": [
+            627,
+            0,
+            1254,
+            627
+          ],
+          "rawVisibleBoundsAlpha32": [
+            70,
+            62,
+            567,
+            539
+          ],
+          "rawLocalSemanticAnchor": [
+            314,
+            307
+          ],
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "commonRawToInspectionScale": 0.4082934609250399,
+          "translationOnlyToAlignMeasuredSocket": [
+            -0.20414673046252574,
+            2.6539074960127635
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 127256,
+            "alphaBelow32Cleared": 61531,
+            "neutralHazeAlpha32to127Cleared": 30,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 11,
+            "saturatedRedBlueRawPixelsAlpha128Plus": 11,
+            "RGBPaletteMappedNativePixels": 10867,
+            "saturatedRedBlueNativePixelsRemapped": 3,
+            "saturatedRedBlueNativePixelsRemaining": 0
+          },
+          "bounds": [
+            28,
+            28,
+            231,
+            223
+          ],
+          "rgbaSha256": "39b804fd2ab2b09d6cf1071c52ff70a233807f1f9c3ad86959abc4fc96ef2099",
+          "opaqueOrSemitransparentPixels": 10868,
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ]
+        },
+        {
+          "index": 2,
+          "phase": "fracture",
+          "rawCrop": [
+            0,
+            627,
+            627,
+            1254
+          ],
+          "rawVisibleBoundsAlpha32": [
+            64,
+            49,
+            557,
+            534
+          ],
+          "rawLocalSemanticAnchor": [
+            312,
+            305
+          ],
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "commonRawToInspectionScale": 0.4082934609250399,
+          "translationOnlyToAlignMeasuredSocket": [
+            0.612440191387563,
+            3.470494417862838
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 127917,
+            "alphaBelow32Cleared": 94425,
+            "neutralHazeAlpha32to127Cleared": 35,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 0,
+            "saturatedRedBlueRawPixelsAlpha128Plus": 0,
+            "RGBPaletteMappedNativePixels": 5460,
+            "saturatedRedBlueNativePixelsRemapped": 0,
+            "saturatedRedBlueNativePixelsRemaining": 0
+          },
+          "bounds": [
+            27,
+            24,
+            228,
+            222
+          ],
+          "rgbaSha256": "710fa937cf72c8ab6f1423db95ad5efa0ae847f6a3cacbfbab732d3742a4e7db",
+          "opaqueOrSemitransparentPixels": 5461,
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ]
+        },
+        {
+          "index": 3,
+          "phase": "dissipate",
+          "rawCrop": [
+            627,
+            627,
+            1254,
+            1254
+          ],
+          "rawVisibleBoundsAlpha32": [
+            160,
+            127,
+            478,
+            444
+          ],
+          "rawLocalSemanticAnchor": [
+            313,
+            300
+          ],
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "commonRawToInspectionScale": 0.4082934609250399,
+          "translationOnlyToAlignMeasuredSocket": [
+            0.20414673046252574,
+            5.511961722488039
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 33605,
+            "alphaBelow32Cleared": 29646,
+            "neutralHazeAlpha32to127Cleared": 31,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 0,
+            "saturatedRedBlueRawPixelsAlpha128Plus": 0,
+            "RGBPaletteMappedNativePixels": 643,
+            "saturatedRedBlueNativePixelsRemapped": 0,
+            "saturatedRedBlueNativePixelsRemaining": 0
+          },
+          "bounds": [
+            66,
+            58,
+            195,
+            187
+          ],
+          "rgbaSha256": "31a6171f4292dc3aea75d74b07121232b1df468162dd9665675ada3780a1ee32",
+          "opaqueOrSemitransparentPixels": 643,
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ]
+        }
+      ]
+    }
+  ]
+}

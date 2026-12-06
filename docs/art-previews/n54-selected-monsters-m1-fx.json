@@ -1,0 +1,1998 @@
+{
+  "task": "N54-M1 authored FX source layers",
+  "fxSheets": 4,
+  "authoredFxPhases": 16,
+  "records": [
+    {
+      "monster": "axe",
+      "id": "plume",
+      "source": "fx-plume.raw.png",
+      "cell": 96,
+      "origin": [
+        48,
+        82
+      ],
+      "scale": 0.104,
+      "attachment": "base-auto-alpha128",
+      "kind": "light",
+      "blend": "ADD",
+      "targetRole": "plumeCrest",
+      "loop": true,
+      "phase": [
+        "right-curl",
+        "divided-forks",
+        "left-rise",
+        "return-hook"
+      ],
+      "sourceSize": [
+        1240,
+        1269
+      ],
+      "sourceSha256": "0802dd6a3fb4ce80417bacb8664edb50e4109002105f90b18bb77240dcabb652",
+      "file": "art/source/n54/selected-monsters/axe/fx_plume_4f.png",
+      "size": [
+        384,
+        96
+      ],
+      "sha256": "d979880a2811118b509233f7bdbda4372c02c89f24a891397a3cbfd778df4df2",
+      "visibleRGB": 26,
+      "alphaSteps": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "phase": "right-curl",
+          "sourceCrop": [
+            0,
+            0,
+            620,
+            634
+          ],
+          "sourceRgbaSha256": "5459f3389758f3b52ca9224f0c560e99a7a65db303b7e9a545d612c8300e1fc7",
+          "attachmentSource": [
+            325,
+            544
+          ],
+          "origin": [
+            48,
+            82
+          ],
+          "offset": [
+            14,
+            25
+          ],
+          "authoredNewShape": true,
+          "nativeBounds": [
+            33,
+            31,
+            65,
+            82
+          ],
+          "rgbaSha256": "3c137d8673ac8813533f767b8c2b1d010da3072d87023ed5a8f3f43d05814ccf"
+        },
+        {
+          "index": 1,
+          "phase": "divided-forks",
+          "sourceCrop": [
+            620,
+            0,
+            620,
+            634
+          ],
+          "sourceRgbaSha256": "535686f2735c4133bf93fa7da29a39697e2f2fa5ad9be03924670d1496243a20",
+          "attachmentSource": [
+            290,
+            544
+          ],
+          "origin": [
+            48,
+            82
+          ],
+          "offset": [
+            18,
+            25
+          ],
+          "authoredNewShape": true,
+          "nativeBounds": [
+            30,
+            32,
+            65,
+            82
+          ],
+          "rgbaSha256": "c2485305034c010f53c93464a1309db166fe19130258d39f37084688f02e882d"
+        },
+        {
+          "index": 2,
+          "phase": "left-rise",
+          "sourceCrop": [
+            0,
+            634,
+            620,
+            635
+          ],
+          "sourceRgbaSha256": "e3dc2ae93c2dc1f77ee57c9b23feb3ad377a4e903bbf1110d2c0681098aac6ba",
+          "attachmentSource": [
+            324,
+            534
+          ],
+          "origin": [
+            48,
+            82
+          ],
+          "offset": [
+            14,
+            26
+          ],
+          "authoredNewShape": true,
+          "nativeBounds": [
+            31,
+            34,
+            61,
+            82
+          ],
+          "rgbaSha256": "b1348a31507084ea39685e30d42cb09f1c45f91070cd8e2c79ee8092358d533e"
+        },
+        {
+          "index": 3,
+          "phase": "return-hook",
+          "sourceCrop": [
+            620,
+            634,
+            620,
+            635
+          ],
+          "sourceRgbaSha256": "29d2a0e702d06a055f5444ccdab35e39cd26e5f72d9db1cad7b8c5dcfb64d687",
+          "attachmentSource": [
+            291,
+            534
+          ],
+          "origin": [
+            48,
+            82
+          ],
+          "offset": [
+            18,
+            26
+          ],
+          "authoredNewShape": true,
+          "nativeBounds": [
+            33,
+            33,
+            66,
+            82
+          ],
+          "rgbaSha256": "191febb0a43229ccccb60f7a0792b70b67d2deefedc96e0a6b939f11a0ce2aba"
+        }
+      ],
+      "uniformScaleAllFrames": true,
+      "normalization": "Original authored FX crops, one uniform resize factor; common64RGB palette and5alpha steps. No new flame/skill geometry or procedural particles drawn.",
+      "inspectionTimingMs": 140,
+      "runtimeTimingPending": true
+    },
+    {
+      "monster": "axe",
+      "id": "axestrike",
+      "source": "fx-axestrike.raw.png",
+      "cell": 128,
+      "origin": [
+        24,
+        64
+      ],
+      "scale": 0.14,
+      "attachment": [
+        [
+          330,
+          320
+        ],
+        [
+          130,
+          315
+        ],
+        [
+          90,
+          315
+        ],
+        [
+          160,
+          315
+        ]
+      ],
+      "kind": "light",
+      "blend": "ADD",
+      "targetRole": "emitter",
+      "loop": false,
+      "phase": [
+        "anticipate",
+        "windup",
+        "release",
+        "recover"
+      ],
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "sourceSha256": "3d644079b8978a5c7c1fec4055f06c1ee2e8c23ace7f17e49b2414759587718f",
+      "file": "art/source/n54/selected-monsters/axe/fx_axestrike_4f.png",
+      "size": [
+        512,
+        128
+      ],
+      "sha256": "70f9bb68fe15b22afd40e37744e34eb5a1471efcce5200f5fabfcf3578edf776",
+      "visibleRGB": 32,
+      "alphaSteps": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "phase": "anticipate",
+          "sourceCrop": [
+            0,
+            0,
+            627,
+            627
+          ],
+          "sourceRgbaSha256": "820a195b4d3a777291f23359071a4b7a1ccd61f40aa1afb16d2819b53c125cd2",
+          "attachmentSource": [
+            330,
+            320
+          ],
+          "origin": [
+            24,
+            64
+          ],
+          "offset": [
+            -22,
+            19
+          ],
+          "authoredNewShape": true,
+          "nativeBounds": [
+            16,
+            55,
+            33,
+            72
+          ],
+          "rgbaSha256": "8a5bbc840608f6da6586494f67531f4bd35d8b80c6640fdf89a8a9df38ab0a63"
+        },
+        {
+          "index": 1,
+          "phase": "windup",
+          "sourceCrop": [
+            627,
+            0,
+            627,
+            627
+          ],
+          "sourceRgbaSha256": "997776bb8aaaf621e75736c533f0f411670bb1bc8326a8ae1028250e9456c189",
+          "attachmentSource": [
+            130,
+            315
+          ],
+          "origin": [
+            24,
+            64
+          ],
+          "offset": [
+            6,
+            20
+          ],
+          "authoredNewShape": true,
+          "nativeBounds": [
+            19,
+            40,
+            80,
+            84
+          ],
+          "rgbaSha256": "37d542cfbc0bff8ed6362287eed33c7d4fe7f85de00704f352997c28d9c39a16"
+        },
+        {
+          "index": 2,
+          "phase": "release",
+          "sourceCrop": [
+            0,
+            627,
+            627,
+            627
+          ],
+          "sourceRgbaSha256": "b80387afee75034933b3cf425ad050bf01ecfd245e700ca497f65c0adf687d83",
+          "attachmentSource": [
+            90,
+            315
+          ],
+          "origin": [
+            24,
+            64
+          ],
+          "offset": [
+            11,
+            20
+          ],
+          "authoredNewShape": true,
+          "nativeBounds": [
+            18,
+            22,
+            96,
+            96
+          ],
+          "rgbaSha256": "e7eda9c4c0967a1d2fbd2c599bd25a4e6df598d3fe2a1d20af828d2a46975785"
+        },
+        {
+          "index": 3,
+          "phase": "recover",
+          "sourceCrop": [
+            627,
+            627,
+            627,
+            627
+          ],
+          "sourceRgbaSha256": "b917a5d3322a45f6e24307ae3990f598a8b2fa8b8e168da6c9a0fafbbe911bb0",
+          "attachmentSource": [
+            160,
+            315
+          ],
+          "origin": [
+            24,
+            64
+          ],
+          "offset": [
+            2,
+            20
+          ],
+          "authoredNewShape": true,
+          "nativeBounds": [
+            18,
+            30,
+            79,
+            89
+          ],
+          "rgbaSha256": "e71970027d3ff63bac25577f5a0302f9c0cbfc85198bec4616492bee1e7f9c60"
+        }
+      ],
+      "uniformScaleAllFrames": true,
+      "normalization": "Original authored FX crops, one uniform resize factor; common64RGB palette and5alpha steps. No new flame/skill geometry or procedural particles drawn.",
+      "inspectionTimingMs": 140,
+      "runtimeTimingPending": true
+    },
+    {
+      "monster": "brute",
+      "id": "torch",
+      "source": "fx-torch.raw.png",
+      "cell": 64,
+      "origin": [
+        32,
+        54
+      ],
+      "scale": 0.075,
+      "attachment": "base-auto-alpha128",
+      "kind": "light",
+      "blend": "ADD",
+      "targetRole": "torchCup",
+      "loop": true,
+      "phase": [
+        "right-hook",
+        "split",
+        "left-rise",
+        "fold-back"
+      ],
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "sourceSha256": "63452f3cac763d1b866fae661474dcdcae55748b2acb801e02649344d1b8d3d6",
+      "file": "art/source/n54/selected-monsters/brute/fx_torch_4f.png",
+      "size": [
+        256,
+        64
+      ],
+      "sha256": "3db5c8dcf89e66c8c3f6925162cee3b0f4477eb9171485380984c3df9d0a6792",
+      "visibleRGB": 26,
+      "alphaSteps": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "phase": "right-hook",
+          "sourceCrop": [
+            0,
+            0,
+            627,
+            627
+          ],
+          "sourceRgbaSha256": "06cbe52dcee7da1a1ed63fc171825ee49d9c67f67a0064e6024b41cdf4416b55",
+          "attachmentSource": [
+            328,
+            500
+          ],
+          "origin": [
+            32,
+            54
+          ],
+          "offset": [
+            7,
+            16
+          ],
+          "authoredNewShape": true,
+          "nativeBounds": [
+            23,
+            22,
+            43,
+            54
+          ],
+          "rgbaSha256": "6d633db7b0331388fc4d3d797402928d7e49dfc41d9f2e8c52a9fd490cbf5e3b"
+        },
+        {
+          "index": 1,
+          "phase": "split",
+          "sourceCrop": [
+            627,
+            0,
+            627,
+            627
+          ],
+          "sourceRgbaSha256": "bf3885d5b256300e409599310db6e1a8a7eea4cb082c2689101c50c105b719e5",
+          "attachmentSource": [
+            287,
+            500
+          ],
+          "origin": [
+            32,
+            54
+          ],
+          "offset": [
+            10,
+            16
+          ],
+          "authoredNewShape": true,
+          "nativeBounds": [
+            19,
+            25,
+            40,
+            54
+          ],
+          "rgbaSha256": "03f27b0ff8e489b29a57f9bf96afac547a52633c66302947039720a03f1ca6bd"
+        },
+        {
+          "index": 2,
+          "phase": "left-rise",
+          "sourceCrop": [
+            0,
+            627,
+            627,
+            627
+          ],
+          "sourceRgbaSha256": "97c12e9462f3f7035249c1958b01e776d8fdc62b7a928958ae4142f49b79856c",
+          "attachmentSource": [
+            326,
+            461
+          ],
+          "origin": [
+            32,
+            54
+          ],
+          "offset": [
+            8,
+            19
+          ],
+          "authoredNewShape": true,
+          "nativeBounds": [
+            24,
+            23,
+            43,
+            54
+          ],
+          "rgbaSha256": "ada6c7f8e84e1aaba945253807bf3b5a56f16e132c6c719babebf48c29f66c33"
+        },
+        {
+          "index": 3,
+          "phase": "fold-back",
+          "sourceCrop": [
+            627,
+            627,
+            627,
+            627
+          ],
+          "sourceRgbaSha256": "afa06b0ebfb68dd2cc04adea62e9c7815c7e365358e70b9eaffadaeface9ea7e",
+          "attachmentSource": [
+            287,
+            462
+          ],
+          "origin": [
+            32,
+            54
+          ],
+          "offset": [
+            10,
+            19
+          ],
+          "authoredNewShape": true,
+          "nativeBounds": [
+            22,
+            26,
+            45,
+            54
+          ],
+          "rgbaSha256": "e1ba56a4c40770747a4b39ab351a90ae7c441a992e68ee4810843676b57e0291"
+        }
+      ],
+      "uniformScaleAllFrames": true,
+      "normalization": "Original authored FX crops, one uniform resize factor; common64RGB palette and5alpha steps. No new flame/skill geometry or procedural particles drawn.",
+      "inspectionTimingMs": 140,
+      "runtimeTimingPending": true
+    },
+    {
+      "monster": "brute",
+      "id": "punchenergy",
+      "source": "fx-punchenergy.raw.png",
+      "cell": 128,
+      "origin": [
+        48,
+        64
+      ],
+      "scale": 0.16,
+      "attachment": [
+        [
+          315,
+          315
+        ],
+        [
+          315,
+          315
+        ],
+        [
+          315,
+          315
+        ],
+        [
+          315,
+          315
+        ]
+      ],
+      "kind": "light",
+      "blend": "ADD",
+      "targetRole": "knuckleEmitter",
+      "loop": false,
+      "phase": [
+        "anticipate",
+        "windup",
+        "release",
+        "recover"
+      ],
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "sourceSha256": "d67dd5e10d09c79f254d68f6a7a28410e42527f7b26fc8074d6a50f912856448",
+      "file": "art/source/n54/selected-monsters/brute/fx_punchenergy_4f.png",
+      "size": [
+        512,
+        128
+      ],
+      "sha256": "b7703ce16cf22faa22659dd37784250c5a25c23ee57275741f08696bd9ec9b70",
+      "visibleRGB": 25,
+      "alphaSteps": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "phase": "anticipate",
+          "sourceCrop": [
+            0,
+            0,
+            627,
+            627
+          ],
+          "sourceRgbaSha256": "1d2223116f41deb682385213117282eace3f379a87cc02e71c5be1a6e9909ac9",
+          "attachmentSource": [
+            315,
+            315
+          ],
+          "origin": [
+            48,
+            64
+          ],
+          "offset": [
+            -2,
+            14
+          ],
+          "authoredNewShape": true,
+          "nativeBounds": [
+            37,
+            50,
+            64,
+            75
+          ],
+          "rgbaSha256": "a32c4b87521b86235ace73618c5dced9e3861a13fb947a270bd566bd81e26cdf"
+        },
+        {
+          "index": 1,
+          "phase": "windup",
+          "sourceCrop": [
+            627,
+            0,
+            627,
+            627
+          ],
+          "sourceRgbaSha256": "21057e97318e7f5ef445f4518fe5b286771bf7431ab4ef0d5e03fceee60862aa",
+          "attachmentSource": [
+            315,
+            315
+          ],
+          "origin": [
+            48,
+            64
+          ],
+          "offset": [
+            -2,
+            14
+          ],
+          "authoredNewShape": true,
+          "nativeBounds": [
+            21,
+            39,
+            68,
+            85
+          ],
+          "rgbaSha256": "27c429a696fba46523ca5a5510b21422385e84680cbfd287b00fea29d8608a72"
+        },
+        {
+          "index": 2,
+          "phase": "release",
+          "sourceCrop": [
+            0,
+            627,
+            627,
+            627
+          ],
+          "sourceRgbaSha256": "3f05153b1391e05a292adbb35eaef41db1b911ec923bd2483c98c5dd7f2ec5e5",
+          "attachmentSource": [
+            315,
+            315
+          ],
+          "origin": [
+            48,
+            64
+          ],
+          "offset": [
+            -2,
+            14
+          ],
+          "authoredNewShape": true,
+          "nativeBounds": [
+            23,
+            30,
+            95,
+            90
+          ],
+          "rgbaSha256": "e44bd39456dedb29811ace6f66b533c7eee647d6f7039ac20491139115c80a55"
+        },
+        {
+          "index": 3,
+          "phase": "recover",
+          "sourceCrop": [
+            627,
+            627,
+            627,
+            627
+          ],
+          "sourceRgbaSha256": "f43642e0ce1f05fce51e95d4eb4f4e9cf981c85d57c6cb77158b19d855dc912a",
+          "attachmentSource": [
+            315,
+            315
+          ],
+          "origin": [
+            48,
+            64
+          ],
+          "offset": [
+            -2,
+            14
+          ],
+          "authoredNewShape": true,
+          "nativeBounds": [
+            25,
+            33,
+            78,
+            85
+          ],
+          "rgbaSha256": "bdf23b39d86c94a4de0bf5cc4cbac70fd69effc3af63746374dd215001570930"
+        }
+      ],
+      "uniformScaleAllFrames": true,
+      "normalization": "Original authored FX crops, one uniform resize factor; common64RGB palette and5alpha steps. No new flame/skill geometry or procedural particles drawn.",
+      "inspectionTimingMs": 140,
+      "runtimeTimingPending": true
+    }
+  ],
+  "placements": [
+    [
+      {
+        "monster": "axe",
+        "state": "move",
+        "frame": 0,
+        "panel": 0,
+        "fx": "plume",
+        "bodyRigRole": "plumeCrest",
+        "actualBodyEmitterNative": [
+          124.22500000000001,
+          121.85
+        ],
+        "fxOrigin": [
+          48,
+          82
+        ],
+        "screenAnchor": [
+          316.81484375,
+          134.1234375
+        ],
+        "screenTopLeft": [
+          276.31484375,
+          64.9359375
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "axe",
+        "state": "move",
+        "frame": 0,
+        "panel": 1,
+        "fx": "plume",
+        "bodyRigRole": "plumeCrest",
+        "actualBodyEmitterNative": [
+          124.22500000000001,
+          121.85
+        ],
+        "fxOrigin": [
+          48,
+          82
+        ],
+        "screenAnchor": [
+          796.81484375,
+          134.1234375
+        ],
+        "screenTopLeft": [
+          756.31484375,
+          64.9359375
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "axe",
+        "state": "attack",
+        "frame": 0,
+        "panel": 0,
+        "fx": "plume",
+        "bodyRigRole": "plumeCrest",
+        "actualBodyEmitterNative": [
+          129.78933333333333,
+          129.78666666666666
+        ],
+        "fxOrigin": [
+          48,
+          82
+        ],
+        "screenAnchor": [
+          321.50975,
+          410.82
+        ],
+        "screenTopLeft": [
+          281.00975,
+          341.6325
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "axe",
+        "state": "attack",
+        "frame": 0,
+        "panel": 0,
+        "fx": "axestrike",
+        "bodyRigRole": "emitter",
+        "actualBodyEmitterNative": [
+          179.70933333333332,
+          89.29599999999999
+        ],
+        "fxOrigin": [
+          24,
+          64
+        ],
+        "screenAnchor": [
+          363.62975,
+          378.3435
+        ],
+        "screenTopLeft": [
+          343.37975,
+          324.3435
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "axe",
+        "state": "attack",
+        "frame": 0,
+        "panel": 1,
+        "fx": "plume",
+        "bodyRigRole": "plumeCrest",
+        "actualBodyEmitterNative": [
+          129.78933333333333,
+          129.78666666666666
+        ],
+        "fxOrigin": [
+          48,
+          82
+        ],
+        "screenAnchor": [
+          801.5097499999999,
+          410.82
+        ],
+        "screenTopLeft": [
+          761.0097499999999,
+          341.6325
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "axe",
+        "state": "attack",
+        "frame": 0,
+        "panel": 1,
+        "fx": "axestrike",
+        "bodyRigRole": "emitter",
+        "actualBodyEmitterNative": [
+          179.70933333333332,
+          89.29599999999999
+        ],
+        "fxOrigin": [
+          24,
+          64
+        ],
+        "screenAnchor": [
+          843.6297500000001,
+          378.3435
+        ],
+        "screenTopLeft": [
+          823.3797500000001,
+          324.3435
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "move",
+        "frame": 0,
+        "panel": 0,
+        "fx": "torch",
+        "bodyRigRole": "torchCup",
+        "actualBodyEmitterNative": [
+          81.71428571428571,
+          78.28571428571428
+        ],
+        "fxOrigin": [
+          32,
+          54
+        ],
+        "screenAnchor": [
+          280.94642857142856,
+          639.0535714285714
+        ],
+        "screenTopLeft": [
+          253.94642857142856,
+          593.4910714285714
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "move",
+        "frame": 0,
+        "panel": 1,
+        "fx": "torch",
+        "bodyRigRole": "torchCup",
+        "actualBodyEmitterNative": [
+          81.71428571428571,
+          78.28571428571428
+        ],
+        "fxOrigin": [
+          32,
+          54
+        ],
+        "screenAnchor": [
+          760.9464285714286,
+          639.0535714285714
+        ],
+        "screenTopLeft": [
+          733.9464285714286,
+          593.4910714285714
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "attack",
+        "frame": 0,
+        "panel": 0,
+        "fx": "torch",
+        "bodyRigRole": "torchCup",
+        "actualBodyEmitterNative": [
+          77.23529411764706,
+          77.66666666666667
+        ],
+        "fxOrigin": [
+          32,
+          54
+        ],
+        "screenAnchor": [
+          277.1672794117647,
+          908.53125
+        ],
+        "screenTopLeft": [
+          250.1672794117647,
+          862.96875
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "attack",
+        "frame": 0,
+        "panel": 0,
+        "fx": "punchenergy",
+        "bodyRigRole": "knuckleEmitter",
+        "actualBodyEmitterNative": [
+          189.86274509803923,
+          159.54901960784315
+        ],
+        "fxOrigin": [
+          48,
+          64
+        ],
+        "screenAnchor": [
+          372.1966911764706,
+          977.6194852941177
+        ],
+        "screenTopLeft": [
+          331.6966911764706,
+          923.6194852941177
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "attack",
+        "frame": 0,
+        "panel": 1,
+        "fx": "torch",
+        "bodyRigRole": "torchCup",
+        "actualBodyEmitterNative": [
+          77.23529411764706,
+          77.66666666666667
+        ],
+        "fxOrigin": [
+          32,
+          54
+        ],
+        "screenAnchor": [
+          757.1672794117648,
+          908.53125
+        ],
+        "screenTopLeft": [
+          730.1672794117648,
+          862.96875
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "attack",
+        "frame": 0,
+        "panel": 1,
+        "fx": "punchenergy",
+        "bodyRigRole": "knuckleEmitter",
+        "actualBodyEmitterNative": [
+          189.86274509803923,
+          159.54901960784315
+        ],
+        "fxOrigin": [
+          48,
+          64
+        ],
+        "screenAnchor": [
+          852.1966911764706,
+          977.6194852941177
+        ],
+        "screenTopLeft": [
+          811.6966911764706,
+          923.6194852941177
+        ],
+        "blend": "ADD"
+      }
+    ],
+    [
+      {
+        "monster": "axe",
+        "state": "move",
+        "frame": 1,
+        "panel": 0,
+        "fx": "plume",
+        "bodyRigRole": "plumeCrest",
+        "actualBodyEmitterNative": [
+          119.72500000000001,
+          116.65
+        ],
+        "fxOrigin": [
+          48,
+          82
+        ],
+        "screenAnchor": [
+          313.01796875,
+          129.7359375
+        ],
+        "screenTopLeft": [
+          272.51796875,
+          60.548437500000006
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "axe",
+        "state": "move",
+        "frame": 1,
+        "panel": 1,
+        "fx": "plume",
+        "bodyRigRole": "plumeCrest",
+        "actualBodyEmitterNative": [
+          119.72500000000001,
+          116.65
+        ],
+        "fxOrigin": [
+          48,
+          82
+        ],
+        "screenAnchor": [
+          793.01796875,
+          129.7359375
+        ],
+        "screenTopLeft": [
+          752.51796875,
+          60.548437500000006
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "axe",
+        "state": "attack",
+        "frame": 1,
+        "panel": 0,
+        "fx": "plume",
+        "bodyRigRole": "plumeCrest",
+        "actualBodyEmitterNative": [
+          130,
+          121
+        ],
+        "fxOrigin": [
+          48,
+          82
+        ],
+        "screenAnchor": [
+          321.6875,
+          403.40625
+        ],
+        "screenTopLeft": [
+          281.1875,
+          334.21875
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "axe",
+        "state": "attack",
+        "frame": 1,
+        "panel": 0,
+        "fx": "axestrike",
+        "bodyRigRole": "emitter",
+        "actualBodyEmitterNative": [
+          110.32533333333333,
+          71.992
+        ],
+        "fxOrigin": [
+          24,
+          64
+        ],
+        "screenAnchor": [
+          305.087,
+          363.74325
+        ],
+        "screenTopLeft": [
+          284.837,
+          309.74325
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "axe",
+        "state": "attack",
+        "frame": 1,
+        "panel": 1,
+        "fx": "plume",
+        "bodyRigRole": "plumeCrest",
+        "actualBodyEmitterNative": [
+          130,
+          121
+        ],
+        "fxOrigin": [
+          48,
+          82
+        ],
+        "screenAnchor": [
+          801.6875,
+          403.40625
+        ],
+        "screenTopLeft": [
+          761.1875,
+          334.21875
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "axe",
+        "state": "attack",
+        "frame": 1,
+        "panel": 1,
+        "fx": "axestrike",
+        "bodyRigRole": "emitter",
+        "actualBodyEmitterNative": [
+          110.32533333333333,
+          71.992
+        ],
+        "fxOrigin": [
+          24,
+          64
+        ],
+        "screenAnchor": [
+          785.087,
+          363.74325
+        ],
+        "screenTopLeft": [
+          764.837,
+          309.74325
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "move",
+        "frame": 1,
+        "panel": 0,
+        "fx": "torch",
+        "bodyRigRole": "torchCup",
+        "actualBodyEmitterNative": [
+          82.85714285714286,
+          74.42857142857143
+        ],
+        "fxOrigin": [
+          32,
+          54
+        ],
+        "screenAnchor": [
+          281.9107142857143,
+          635.7991071428571
+        ],
+        "screenTopLeft": [
+          254.91071428571428,
+          590.2366071428571
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "move",
+        "frame": 1,
+        "panel": 1,
+        "fx": "torch",
+        "bodyRigRole": "torchCup",
+        "actualBodyEmitterNative": [
+          82.85714285714286,
+          74.42857142857143
+        ],
+        "fxOrigin": [
+          32,
+          54
+        ],
+        "screenAnchor": [
+          761.9107142857143,
+          635.7991071428571
+        ],
+        "screenTopLeft": [
+          734.9107142857143,
+          590.2366071428571
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "attack",
+        "frame": 1,
+        "panel": 0,
+        "fx": "torch",
+        "bodyRigRole": "torchCup",
+        "actualBodyEmitterNative": [
+          73.3921568627451,
+          74.7843137254902
+        ],
+        "fxOrigin": [
+          32,
+          54
+        ],
+        "screenAnchor": [
+          273.92463235294116,
+          906.0992647058823
+        ],
+        "screenTopLeft": [
+          246.92463235294116,
+          860.5367647058823
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "attack",
+        "frame": 1,
+        "panel": 0,
+        "fx": "punchenergy",
+        "bodyRigRole": "knuckleEmitter",
+        "actualBodyEmitterNative": [
+          170.64705882352942,
+          92.0392156862745
+        ],
+        "fxOrigin": [
+          48,
+          64
+        ],
+        "screenAnchor": [
+          355.9834558823529,
+          920.6580882352941
+        ],
+        "screenTopLeft": [
+          315.4834558823529,
+          866.6580882352941
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "attack",
+        "frame": 1,
+        "panel": 1,
+        "fx": "torch",
+        "bodyRigRole": "torchCup",
+        "actualBodyEmitterNative": [
+          73.3921568627451,
+          74.7843137254902
+        ],
+        "fxOrigin": [
+          32,
+          54
+        ],
+        "screenAnchor": [
+          753.9246323529412,
+          906.0992647058823
+        ],
+        "screenTopLeft": [
+          726.9246323529412,
+          860.5367647058823
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "attack",
+        "frame": 1,
+        "panel": 1,
+        "fx": "punchenergy",
+        "bodyRigRole": "knuckleEmitter",
+        "actualBodyEmitterNative": [
+          170.64705882352942,
+          92.0392156862745
+        ],
+        "fxOrigin": [
+          48,
+          64
+        ],
+        "screenAnchor": [
+          835.9834558823529,
+          920.6580882352941
+        ],
+        "screenTopLeft": [
+          795.4834558823529,
+          866.6580882352941
+        ],
+        "blend": "ADD"
+      }
+    ],
+    [
+      {
+        "monster": "axe",
+        "state": "move",
+        "frame": 2,
+        "panel": 0,
+        "fx": "plume",
+        "bodyRigRole": "plumeCrest",
+        "actualBodyEmitterNative": [
+          126.15,
+          121.575
+        ],
+        "fxOrigin": [
+          48,
+          82
+        ],
+        "screenAnchor": [
+          318.4390625,
+          133.89140625
+        ],
+        "screenTopLeft": [
+          277.9390625,
+          64.70390624999999
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "axe",
+        "state": "move",
+        "frame": 2,
+        "panel": 1,
+        "fx": "plume",
+        "bodyRigRole": "plumeCrest",
+        "actualBodyEmitterNative": [
+          126.15,
+          121.575
+        ],
+        "fxOrigin": [
+          48,
+          82
+        ],
+        "screenAnchor": [
+          798.4390625,
+          133.89140625
+        ],
+        "screenTopLeft": [
+          757.9390625,
+          64.70390624999999
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "axe",
+        "state": "attack",
+        "frame": 2,
+        "panel": 0,
+        "fx": "plume",
+        "bodyRigRole": "plumeCrest",
+        "actualBodyEmitterNative": [
+          114.26666666666667,
+          117.88533333333334
+        ],
+        "fxOrigin": [
+          48,
+          82
+        ],
+        "screenAnchor": [
+          308.4125,
+          400.77825
+        ],
+        "screenTopLeft": [
+          267.9125,
+          331.59075
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "axe",
+        "state": "attack",
+        "frame": 2,
+        "panel": 0,
+        "fx": "axestrike",
+        "bodyRigRole": "emitter",
+        "actualBodyEmitterNative": [
+          219.09866666666665,
+          204.69066666666666
+        ],
+        "fxOrigin": [
+          24,
+          64
+        ],
+        "screenAnchor": [
+          396.8645,
+          475.70775000000003
+        ],
+        "screenTopLeft": [
+          376.6145,
+          421.70775000000003
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "axe",
+        "state": "attack",
+        "frame": 2,
+        "panel": 1,
+        "fx": "plume",
+        "bodyRigRole": "plumeCrest",
+        "actualBodyEmitterNative": [
+          114.26666666666667,
+          117.88533333333334
+        ],
+        "fxOrigin": [
+          48,
+          82
+        ],
+        "screenAnchor": [
+          788.4125,
+          400.77825
+        ],
+        "screenTopLeft": [
+          747.9125,
+          331.59075
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "axe",
+        "state": "attack",
+        "frame": 2,
+        "panel": 1,
+        "fx": "axestrike",
+        "bodyRigRole": "emitter",
+        "actualBodyEmitterNative": [
+          219.09866666666665,
+          204.69066666666666
+        ],
+        "fxOrigin": [
+          24,
+          64
+        ],
+        "screenAnchor": [
+          876.8645,
+          475.70775000000003
+        ],
+        "screenTopLeft": [
+          856.6145,
+          421.70775000000003
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "move",
+        "frame": 2,
+        "panel": 0,
+        "fx": "torch",
+        "bodyRigRole": "torchCup",
+        "actualBodyEmitterNative": [
+          84.14285714285714,
+          69.85714285714286
+        ],
+        "fxOrigin": [
+          32,
+          54
+        ],
+        "screenAnchor": [
+          282.9955357142857,
+          631.9419642857143
+        ],
+        "screenTopLeft": [
+          255.99553571428572,
+          586.3794642857143
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "move",
+        "frame": 2,
+        "panel": 1,
+        "fx": "torch",
+        "bodyRigRole": "torchCup",
+        "actualBodyEmitterNative": [
+          84.14285714285714,
+          69.85714285714286
+        ],
+        "fxOrigin": [
+          32,
+          54
+        ],
+        "screenAnchor": [
+          762.9955357142857,
+          631.9419642857143
+        ],
+        "screenTopLeft": [
+          735.9955357142857,
+          586.3794642857143
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "attack",
+        "frame": 2,
+        "panel": 0,
+        "fx": "torch",
+        "bodyRigRole": "torchCup",
+        "actualBodyEmitterNative": [
+          74.31372549019608,
+          70.25490196078431
+        ],
+        "fxOrigin": [
+          32,
+          54
+        ],
+        "screenAnchor": [
+          274.7022058823529,
+          902.2775735294117
+        ],
+        "screenTopLeft": [
+          247.70220588235293,
+          856.7150735294117
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "attack",
+        "frame": 2,
+        "panel": 0,
+        "fx": "punchenergy",
+        "bodyRigRole": "knuckleEmitter",
+        "actualBodyEmitterNative": [
+          230.23529411764704,
+          110.09803921568627
+        ],
+        "fxOrigin": [
+          48,
+          64
+        ],
+        "screenAnchor": [
+          406.2610294117647,
+          935.8952205882352
+        ],
+        "screenTopLeft": [
+          365.7610294117647,
+          881.8952205882352
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "attack",
+        "frame": 2,
+        "panel": 1,
+        "fx": "torch",
+        "bodyRigRole": "torchCup",
+        "actualBodyEmitterNative": [
+          74.31372549019608,
+          70.25490196078431
+        ],
+        "fxOrigin": [
+          32,
+          54
+        ],
+        "screenAnchor": [
+          754.7022058823529,
+          902.2775735294117
+        ],
+        "screenTopLeft": [
+          727.7022058823529,
+          856.7150735294117
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "attack",
+        "frame": 2,
+        "panel": 1,
+        "fx": "punchenergy",
+        "bodyRigRole": "knuckleEmitter",
+        "actualBodyEmitterNative": [
+          230.23529411764704,
+          110.09803921568627
+        ],
+        "fxOrigin": [
+          48,
+          64
+        ],
+        "screenAnchor": [
+          886.2610294117646,
+          935.8952205882352
+        ],
+        "screenTopLeft": [
+          845.7610294117646,
+          881.8952205882352
+        ],
+        "blend": "ADD"
+      }
+    ],
+    [
+      {
+        "monster": "axe",
+        "state": "move",
+        "frame": 3,
+        "panel": 0,
+        "fx": "plume",
+        "bodyRigRole": "plumeCrest",
+        "actualBodyEmitterNative": [
+          118.775,
+          122.55000000000001
+        ],
+        "fxOrigin": [
+          48,
+          82
+        ],
+        "screenAnchor": [
+          312.21640625,
+          134.7140625
+        ],
+        "screenTopLeft": [
+          271.71640625,
+          65.52656250000001
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "axe",
+        "state": "move",
+        "frame": 3,
+        "panel": 1,
+        "fx": "plume",
+        "bodyRigRole": "plumeCrest",
+        "actualBodyEmitterNative": [
+          118.775,
+          122.55000000000001
+        ],
+        "fxOrigin": [
+          48,
+          82
+        ],
+        "screenAnchor": [
+          792.21640625,
+          134.7140625
+        ],
+        "screenTopLeft": [
+          751.71640625,
+          65.52656250000001
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "axe",
+        "state": "attack",
+        "frame": 3,
+        "panel": 0,
+        "fx": "plume",
+        "bodyRigRole": "plumeCrest",
+        "actualBodyEmitterNative": [
+          124.2,
+          125.928
+        ],
+        "fxOrigin": [
+          48,
+          82
+        ],
+        "screenAnchor": [
+          316.79375,
+          407.56425
+        ],
+        "screenTopLeft": [
+          276.29375,
+          338.37675
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "axe",
+        "state": "attack",
+        "frame": 3,
+        "panel": 0,
+        "fx": "axestrike",
+        "bodyRigRole": "emitter",
+        "actualBodyEmitterNative": [
+          207.4,
+          172.51999999999998
+        ],
+        "fxOrigin": [
+          24,
+          64
+        ],
+        "screenAnchor": [
+          386.99375,
+          448.56374999999997
+        ],
+        "screenTopLeft": [
+          366.74375,
+          394.56374999999997
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "axe",
+        "state": "attack",
+        "frame": 3,
+        "panel": 1,
+        "fx": "plume",
+        "bodyRigRole": "plumeCrest",
+        "actualBodyEmitterNative": [
+          124.2,
+          125.928
+        ],
+        "fxOrigin": [
+          48,
+          82
+        ],
+        "screenAnchor": [
+          796.79375,
+          407.56425
+        ],
+        "screenTopLeft": [
+          756.29375,
+          338.37675
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "axe",
+        "state": "attack",
+        "frame": 3,
+        "panel": 1,
+        "fx": "axestrike",
+        "bodyRigRole": "emitter",
+        "actualBodyEmitterNative": [
+          207.4,
+          172.51999999999998
+        ],
+        "fxOrigin": [
+          24,
+          64
+        ],
+        "screenAnchor": [
+          866.99375,
+          448.56374999999997
+        ],
+        "screenTopLeft": [
+          846.74375,
+          394.56374999999997
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "move",
+        "frame": 3,
+        "panel": 0,
+        "fx": "torch",
+        "bodyRigRole": "torchCup",
+        "actualBodyEmitterNative": [
+          84.0,
+          70.28571428571428
+        ],
+        "fxOrigin": [
+          32,
+          54
+        ],
+        "screenAnchor": [
+          282.875,
+          632.3035714285714
+        ],
+        "screenTopLeft": [
+          255.875,
+          586.7410714285714
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "move",
+        "frame": 3,
+        "panel": 1,
+        "fx": "torch",
+        "bodyRigRole": "torchCup",
+        "actualBodyEmitterNative": [
+          84.0,
+          70.28571428571428
+        ],
+        "fxOrigin": [
+          32,
+          54
+        ],
+        "screenAnchor": [
+          762.875,
+          632.3035714285714
+        ],
+        "screenTopLeft": [
+          735.875,
+          586.7410714285714
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "attack",
+        "frame": 3,
+        "panel": 0,
+        "fx": "torch",
+        "bodyRigRole": "torchCup",
+        "actualBodyEmitterNative": [
+          80.8235294117647,
+          71.82352941176471
+        ],
+        "fxOrigin": [
+          32,
+          54
+        ],
+        "screenAnchor": [
+          280.19485294117646,
+          903.6011029411765
+        ],
+        "screenTopLeft": [
+          253.19485294117646,
+          858.0386029411765
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "attack",
+        "frame": 3,
+        "panel": 0,
+        "fx": "punchenergy",
+        "bodyRigRole": "knuckleEmitter",
+        "actualBodyEmitterNative": [
+          173.68627450980392,
+          150.5686274509804
+        ],
+        "fxOrigin": [
+          48,
+          64
+        ],
+        "screenAnchor": [
+          358.5477941176471,
+          970.0422794117646
+        ],
+        "screenTopLeft": [
+          318.0477941176471,
+          916.0422794117646
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "attack",
+        "frame": 3,
+        "panel": 1,
+        "fx": "torch",
+        "bodyRigRole": "torchCup",
+        "actualBodyEmitterNative": [
+          80.8235294117647,
+          71.82352941176471
+        ],
+        "fxOrigin": [
+          32,
+          54
+        ],
+        "screenAnchor": [
+          760.1948529411765,
+          903.6011029411765
+        ],
+        "screenTopLeft": [
+          733.1948529411765,
+          858.0386029411765
+        ],
+        "blend": "ADD"
+      },
+      {
+        "monster": "brute",
+        "state": "attack",
+        "frame": 3,
+        "panel": 1,
+        "fx": "punchenergy",
+        "bodyRigRole": "knuckleEmitter",
+        "actualBodyEmitterNative": [
+          173.68627450980392,
+          150.5686274509804
+        ],
+        "fxOrigin": [
+          48,
+          64
+        ],
+        "screenAnchor": [
+          838.5477941176471,
+          970.0422794117646
+        ],
+        "screenTopLeft": [
+          798.0477941176471,
+          916.0422794117646
+        ],
+        "blend": "ADD"
+      }
+    ]
+  ],
+  "inspectionTimingMs": 140,
+  "runtimeTimingPending": true,
+  "bodyBlend": "NORMAL",
+  "lightBlend": "ADD",
+  "damageBalanceNone": true,
+  "canonicalFilesProduced": 0,
+  "runtimeClaimed": false,
+  "sourceBindings": [
+    {
+      "path": "art/source/n54/selected-monsters/axe/build-fx-proof.py",
+      "hashPolicy": "sha256-utf8-lf",
+      "sha256": "57306bb58d47b2c770b128bf682487e8fe844a9e85814562f30d22a3ff3916ac"
+    },
+    {
+      "path": "art/source/n54/selected-monsters/axe/fx-config.json",
+      "hashPolicy": "sha256-utf8-lf",
+      "sha256": "1632dc175c43e6a387c3a3c9a0578b02a6dbf98cce242458f15b5437adc172b1"
+    },
+    {
+      "path": "art/source/n54/selected-monsters/brute/fx-config.json",
+      "hashPolicy": "sha256-utf8-lf",
+      "sha256": "2b235541b10b02ac07cdbe4f699f833503ac4e7cb86213f1fe5efe410f2629fd"
+    },
+    {
+      "path": "art/source/n54/selected-monsters/axe/generation.json",
+      "hashPolicy": "sha256-utf8-lf",
+      "sha256": "ca6cc1c97c46e271f4353e1a58d833f08226b9d96928e8e79efd9c0b8c3b49cc"
+    },
+    {
+      "path": "art/source/n54/selected-monsters/brute/generation.json",
+      "hashPolicy": "sha256-utf8-lf",
+      "sha256": "55edbf76122530615c8b5c1c66de1ffe1e073a2fc3211fefb865e6f399ee68d2"
+    },
+    {
+      "path": "docs/art-previews/n54-selected-monsters-m1-motion.json",
+      "hashPolicy": "sha256-utf8-lf",
+      "sha256": "7ebab92bc69f60e23ec722171d51d981a330d15a3e3deb1d1a7ff04857c0685e"
+    }
+  ],
+  "proofBindings": [
+    {
+      "path": "docs/art-previews/n54-selected-monsters-m1-fx-atlas.png",
+      "hashPolicy": "sha256-bytes",
+      "sha256": "bf7f9a9851ee3c8fa84f5423bb51b9a2b6f7685e6a92804beb10019caff3c32a"
+    },
+    {
+      "path": "docs/art-previews/n54-selected-monsters-m1-fx-decoded.png",
+      "hashPolicy": "sha256-bytes",
+      "sha256": "e4e57f2799e776efe562b945220e6bb77772e381cf79b8e347fefbb022483f0b"
+    },
+    {
+      "path": "docs/art-previews/n54-selected-monsters-m1-fx-game-scale.gif",
+      "hashPolicy": "sha256-bytes",
+      "sha256": "4ddf9f73bb8d93264fe1cf11482e6e997635dce330d5fce3819930497208dd60"
+    },
+    {
+      "path": "docs/art-previews/n54-selected-monsters-m1-fx-game-scale.png",
+      "hashPolicy": "sha256-bytes",
+      "sha256": "d6d003bcbd2fa41eee4ff37e5d384addea89a3ee0ccecff8ba8d05bac82811a7"
+    }
+  ],
+  "visualReviewPending": false,
+  "visualReview": "W1 opened4raw FX dark sheets, all16normalized atlas phases, source rig and actualdecoded4frame GIF on grass/dark. Actual crest/cup/axeedge/knuckle attachments checked. No bodylight blend or paintedbody."
+}
