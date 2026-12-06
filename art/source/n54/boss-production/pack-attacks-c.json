@@ -1,0 +1,25 @@
+{
+  "normalizationNote": "Fixed0.6anatomy sampling. Grounded roar/claw landing translations align manually identified planted foreclaw loweredges535/538/564/557 and dive560/562 to352; no silhouette-height fitting or per-frame scale changes. Dive1/2retain airborne/claw-forward poses about same logical world ground.",
+  "states": {
+    "roar": {
+      "phases": ["intake", "rise", "roar peak", "settle"],
+      "events": {"releaseFrameProposals": [2], "activeDamageFrames": [], "feature": "three logical mouth apertures and raised jaw directions; summon VFX not included", "actualDamageVerified": false, "externalFXIncluded": false},
+      "poses": [
+        {"key":"roar","grid":[2,2],"index":0,"scale":0.6,"translation":[4,31]},
+        {"key":"roar","grid":[2,2],"index":1,"scale":0.6,"translation":[4,29.2]},
+        {"key":"roar","grid":[2,2],"index":2,"scale":0.6,"translation":[4,13.6]},
+        {"key":"roar","grid":[2,2],"index":3,"scale":0.6,"translation":[4,17.8]}
+      ]
+    },
+    "dive": {
+      "phases": ["gather", "lift and tuck", "dive strike", "rebrace"],
+      "events": {"activeFrameProposals": [2], "releaseFrames": [], "feature": "actual forward foreclaw point; Code owns movement/hitbox", "actualDamageVerified": false, "externalFXIncluded": false},
+      "poses": [
+        {"key":"dive","grid":[2,2],"index":0,"scale":0.6,"translation":[4,16]},
+        {"key":"dive","grid":[2,2],"index":1,"scale":0.6,"translation":[4,4]},
+        {"key":"dive","grid":[2,2],"index":2,"scale":0.6,"translation":[4,4]},
+        {"key":"dive","grid":[2,2],"index":3,"scale":0.6,"translation":[4,14.8]}
+      ]
+    }
+  }
+}
