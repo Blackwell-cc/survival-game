@@ -8,8 +8,8 @@
   "runtimeIntegrated": false,
   "owners": {
     "deputy": "Guild unified terrace+stairs generation and canonical, optional hall base edit, compositor/manifest/report/views; art/source/town-v5/round2/assembly/** +existingpilot scripts and all town-v5 preview docs",
-    "W1": "10 grass edge/tuft sources only art/source/town-v5/round2/grass-edges/**",
-    "W2": "4 seamless tile sources only art/source/town-v5/round2/ground-tiles/**",
+    "W1": "6 grass edge sources only: fringe_a/b/c, corner_out/in, curve; art/source/town-v5/round2/grass-edges/**",
+    "W2": "4 seamless tile sources +4 tufts after tile completion; ground-tiles/** and tufts/** under round2; no W1 namespace mutation",
     "Head": "claim/publish and independent visual/pipeline review"
   },
   "sourceContract": {
@@ -69,5 +69,19 @@
   },
   "views": "samecamera/center/actors asbefore3; north/main1920x1080+phone390x844; addcompareoldnewnorth+2xgrasscorner+2xguildjoin",
   "partBGate": "Owner must pass PartA and queue permit; noB/Cnow",
-  "N56": "PartAcompletewaitingA/Bchoice; no active producer/no PartB"
+  "N56": "PartAcompletewaitingA/Bchoice; no active producer/no PartB",
+  "sourceTransfer": {
+    "date": "2026-12-07",
+    "reason": "Use idle tile producer after4tiles finish to accelerate remainingtufts; globalcap3 unchanged",
+    "from": "W1",
+    "to": "W2",
+    "assets": [
+      "grass_tuft_a",
+      "grass_tuft_b",
+      "grass_tuft_c",
+      "grass_tuft_d"
+    ],
+    "W1ConfirmedNoTuftImageGenStarted": true,
+    "W2StartAfterTile4CheckpointAndPublishedClaim": true
+  }
 }
