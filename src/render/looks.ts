@@ -1,6 +1,6 @@
 import type { ClassId } from '../data/classes';
 import type { HeroAnim } from '../data/heroAnchors';
-import { MINI_BOSS_IDS, MONSTERS, type MiniBossId, type MonsterId } from '../data/monsters';
+import { MINI_BOSS_IDS, MONSTERS, MONSTER_SIZE, type MiniBossId, type MonsterId } from '../data/monsters';
 import type { SkillId } from '../data/skills';
 import type { MonsterSheetKey, SheetKey } from './assets';
 import type { SoundId } from './sfx';
@@ -61,6 +61,20 @@ export interface MonsterLook {
   portrait?: { key: string; frame: number };
   /** Drawn this many px above the foot point: bats fly, the shadow stays on the ground. */
   hover?: number;
+  /** Drawing size times the monster's own scale: the prologue guards' 256 px cells are drawn at half size, not MONSTER_SIZE. */
+  scale?: number;
+  /** Standing still (the prologue guards): this sheet loops at `fps` instead of the walk. */
+  idle?: string;
+  /** The attack sheet (the prologue guards, 4 frames): frames 0–1 while winding up or aiming, 2–3 as the blow or shot goes. */
+  attack?: string;
+}
+
+/** The prologue guards (Codex N54, docs/art-previews/n54-minions-runtime.json): 256 px cells, ground at row 224, drawn at half size. */
+function lairLook(name: string, fps: number): MonsterLook {
+  return {
+    key: `mon_lair_${name}_move_4f`, frames: 4, fps, originY: 224 / 256, scale: 0.5 / MONSTER_SIZE,
+    idle: `mon_lair_${name}_idle_2f`, attack: `mon_lair_${name}_attack_4f`,
+  };
 }
 
 const BASE_LOOK: Record<Exclude<MonsterId, MiniBossId>, MonsterLook> = {
@@ -83,6 +97,10 @@ const BASE_LOOK: Record<Exclude<MonsterId, MiniBossId>, MonsterLook> = {
   banditChief: { key: 'boss_bandit_chief_move_2f', frames: 2, fps: 3, originY: 155 / 160, cast: 'boss_bandit_chief_attack_2f' },
   // The Wolf Alpha: 160 px cells, feet on row 154; the howl sheet is `cast` (frame 0 crouched, frame 1 howling) and the entrance shows the howl. Stand-in drawn from the wolf until Codex's N15 files land (src/render/zoneArt.ts).
   wolfAlpha: { key: 'boss_wolf_alpha_move_2f', frames: 2, fps: 5, originY: 155 / 160, cast: 'boss_wolf_alpha_howl_2f', portrait: { key: 'boss_wolf_alpha_howl_2f', frame: 1 } },
+  lairAxe: lairLook('axe', 8),
+  lairBrute: lairLook('brute', 6),
+  lairCaster: lairLook('caster', 7),
+  lairMounted: lairLook('mounted', 9),
 };
 
 /** The painted sheet of a stage boss: `boss_<id in snake case>_move_2f` (320x160: two 160 px cells, feet on row 154). */
@@ -116,6 +134,10 @@ const BASE_ICON: Record<Exclude<MonsterId, MiniBossId>, string> = {
   banditArcher: 'tex-icon-bandit',
   banditChief: 'tex-icon-crown',
   wolfAlpha: 'tex-icon-crown',
+  lairAxe: 'tex-icon-bandit',
+  lairBrute: 'tex-icon-bandit',
+  lairCaster: 'tex-icon-bandit',
+  lairMounted: 'tex-icon-wolf',
 };
 
 /** Every stage boss wears the crown on the progress bar. */
@@ -139,6 +161,11 @@ const BASE_SPLASH: Record<Exclude<MonsterId, MiniBossId>, number[]> = {
   banditArcher: [0xc9a06a, 0xd8534a, 0x8a5a3a],
   banditChief: [0xb8503a, 0xffd34d, 0x8a5a3a],
   wolfAlpha: [0x9a9aa8, 0xffd23a, 0xd8d8e0],
+  // The guards break up into violet-gold light, no blood (all ages).
+  lairAxe: [0xb06ad8, 0xffd34d, 0x5a3a7a],
+  lairBrute: [0x8a5ab4, 0xe8a04a, 0x4a2a5a],
+  lairCaster: [0xc86ae0, 0xff9a4a, 0x6a3a8a],
+  lairMounted: [0xa070d0, 0xffd34d, 0x5a3a6a],
 };
 
 /** A stage boss pops like the monster it is a big copy of. */

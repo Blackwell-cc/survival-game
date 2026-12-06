@@ -64,6 +64,55 @@ function hero5Points(): Record<string, unknown> {
   }
 }
 
+/**
+ * Codex's measured points for the prologue art (N54, art/prompts/61): the legendary Warrior and Mage bodies
+ * (docs/art-previews/n54-legend-runtime.json), the four lair monsters (n54-minions-runtime.json) and the 49 legend
+ * skill sheets (n54-legend-skills-runtime.json). Only what the game draws from; {} parts until a file exists
+ * (src/render/prologueArt.ts then falls back to the sheet's centre).
+ */
+function n54Points(): Record<string, unknown> {
+  const read = (file: string): any => {
+    try {
+      return JSON.parse(readFileSync(file, 'utf8'));
+    } catch {
+      return undefined;
+    }
+  };
+  const pair = (v: unknown): Pair | undefined =>
+    Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number') ? [Math.round(v[0] * 10) / 10, Math.round(v[1] * 10) / 10] : undefined;
+  const legend: Record<string, Record<string, unknown[]>> = {};
+  const body = read('docs/art-previews/n54-legend-runtime.json');
+  for (const [classId, pack] of Object.entries<any>(body?.classes ?? {})) {
+    legend[classId] = {};
+    for (const [pose, state] of Object.entries<any>(pack.states ?? {})) {
+      legend[classId][pose] = (state.frames ?? []).map((f: any) => ({
+        grip: pair(f.grip),
+        tip: pair(f.weaponTip),
+        palm: pair(f.freePalmCentre) ?? pair(f.emitter),
+        emitter: pair(f.emitter),
+        release: f.release === true,
+      }));
+    }
+  }
+  const minions: Record<string, Record<string, Record<string, Pair>[]>> = {};
+  const lair = read('docs/art-previews/n54-minions-runtime.json');
+  for (const [kind, pack] of Object.entries<any>(lair?.characters ?? {})) {
+    minions[kind] = {};
+    for (const [pose, state] of Object.entries<any>(pack.states ?? {})) {
+      minions[kind][pose] = (state.frames ?? []).map((f: any) =>
+        Object.fromEntries(Object.entries<unknown>(f.anchors ?? {}).flatMap(([k, v]) => (pair(v) ? [[k, pair(v)!]] : []))),
+      );
+    }
+  }
+  const skills: Record<string, unknown> = {};
+  for (const a of read('docs/art-previews/n54-legend-skills-runtime.json')?.assets ?? []) {
+    const key = String(a.file ?? '').split('/').pop()?.replace(/\.png$/, '');
+    if (!key) continue;
+    skills[key] = { skill: a.skillId, part: a.part, cell: a.cell, origin: pair(a.origin), scale: a.drawScaleProposal, mode: a.worldAnchorMode, loop: a.loopWhileEntityAlive === true };
+  }
+  return { legend, minions, skills };
+}
+
 export default defineConfig({
   // Relative asset paths so the build works from any static host or sub-folder.
   base: './',
@@ -76,6 +125,7 @@ export default defineConfig({
     __PUBLIC_ASSETS__: JSON.stringify(publicAssetNames()),
     __HERO_HD_POINTS__: JSON.stringify(heroHdPoints()),
     __HERO5_POINTS__: JSON.stringify(hero5Points()),
+    __N54_POINTS__: JSON.stringify(n54Points()),
   },
   build: {
     target: 'es2022',

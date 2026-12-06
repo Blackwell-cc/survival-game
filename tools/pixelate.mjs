@@ -76,7 +76,8 @@ const THIN_GRIDS = {
 };
 /** Sprite sheets: frame count in the name, frames are squares of one of SHEET_CELLS px in one row. */
 const SHEET = /_(\d+)f\.png$/i;
-const SHEET_CELLS = [48, 64, 96, 128, 160, 192, 256];
+// 384: the prologue dragon (N54 boss contract, single-density cell drawn at scale 1).
+const SHEET_CELLS = [48, 64, 96, 128, 160, 192, 256, 384];
 const ALPHA_CUTOFF = 128; // below this a pixel counts as transparent (removes faint halo specks)
 const KEY_TOLERANCE = 60; // how far from the background color a pixel may be and still be keyed out
 const MIN_SPECK_SHARE = 0.0005; // solid areas smaller than this share of the main body are specks

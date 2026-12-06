@@ -23,6 +23,11 @@ export type MonsterId =
   | 'banditChief'
   // Zone 2 (mushroom forest) stage 5 boss: the pack leader (src/sim/alpha.ts).
   | 'wolfAlpha'
+  // The prologue (C20, docs/08-story.md scene 1): the dragon's guards at the lair gate, Codex N54 (art/prompts/61).
+  | 'lairAxe'
+  | 'lairBrute'
+  | 'lairCaster'
+  | 'lairMounted'
   | MiniBossId;
 
 /**
@@ -210,6 +215,30 @@ export const MONSTERS: Record<MonsterId, MonsterDef> = {
   banditChief: { id: 'banditChief', hp: 2600, speed: 40, damage: 20, radius: 46, xp: 140, knockResist: 1, boss: true },
   // Boss of mushroom stage 5 (src/sim/alpha.ts). hp is scaled up per stage (bossHpMul in src/data/zones.ts).
   wolfAlpha: { id: 'wolfAlpha', hp: 2400, speed: 48, damage: 18, radius: 42, xp: 160, knockResist: 1, boss: true },
+  // ---- the prologue (src/data/prologue.ts): the dragon's guards against a level 99 legend with every skill at its top level.
+  // Many and quick to fall (owner 2026-12-06: ordinary monsters clear without much trouble, the boss is the real fight), but each
+  // one hits like it means it. Numbers are a first pass, measured with the bot (docs/03 "บทนำ").
+  // Axe berserker: the bulk of the horde, lunges along a telegraphed lane like a wolf.
+  lairAxe: {
+    id: 'lairAxe', hp: 60, speed: 74, damage: 14, radius: 19, xp: 0, knockResist: 0.2,
+    ai: { kind: 'wolf', range: 210, windup: 0.5, lungeSpeed: 380, lungeTime: 0.34, recover: 0.6, cooldown: 3 },
+    pack: { min: 2, max: 4, spread: 80 },
+  },
+  // Heavy brute: slow, soaks up hits, a long windup before a short heavy rush.
+  lairBrute: {
+    id: 'lairBrute', hp: 260, speed: 48, damage: 26, radius: 31, xp: 0, knockResist: 0.75,
+    ai: { kind: 'wolf', range: 150, windup: 0.85, lungeSpeed: 300, lungeTime: 0.32, recover: 0.9, cooldown: 3.6 },
+  },
+  // Hooded caster: keeps back and throws a slow fire bolt the hero can sidestep (the archer's rules, src/sim/archer.ts).
+  lairCaster: {
+    id: 'lairCaster', hp: 45, speed: 60, damage: 16, radius: 17, xp: 0, knockResist: 0.1, maxAlive: 8,
+    ai: { kind: 'archer', hold: 260, near: 160, range: 360, windup: 0.8, recover: 0.5, cooldown: 2.6, arrowSpeed: 190, arrowLife: 2.4 },
+  },
+  // Mounted knight: rides in from far off and charges a long lane.
+  lairMounted: {
+    id: 'lairMounted', hp: 180, speed: 92, damage: 22, radius: 30, xp: 0, knockResist: 0.6, maxAlive: 10,
+    ai: { kind: 'wolf', range: 330, windup: 0.7, lungeSpeed: 520, lungeTime: 0.5, recover: 0.8, cooldown: 3.4 },
+  },
   mushroomQueen: { id: 'mushroomQueen', hp: 6000, speed: 34, damage: 22, radius: 52, xp: 220, knockResist: 1, boss: true },
 
   // ---- stage bosses (src/sim/miniboss.ts). hp is the base; each stage scales it (bossHpMul and the stage's monsterHpMul in src/data/zones.ts).

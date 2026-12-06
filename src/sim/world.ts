@@ -1196,7 +1196,7 @@ export class World {
     this.enemyCount--;
     this.emit({ type: 'kill', x: e.x, y: e.y, scale: e.scale * (e.def.boss ? 3 : 1), monster: e.def.id });
     this.dropGem(e);
-    if (e.elite && !e.def.boss) this.addChest('gold', e.x, e.y);
+    if (e.elite && !e.def.boss && !this.stage.noProps) this.addChest('gold', e.x, e.y);
     else if (this.rng.chance(HEART_CHANCE)) this.dropPickup('heart', e.x + 12, e.y, LEAF_HEAL);
     const puddle = e.def.puddle;
     if (puddle) {
@@ -1477,6 +1477,7 @@ export class World {
   /** Places the starting crates, brings new chests and crates over time, opens chests and breaks crates the hero touches. */
   private updateProps(): void {
     const p = this.player;
+    if (this.stage.noProps) return;
     if (!this.propsPlaced) {
       this.propsPlaced = true;
       for (const spot of this.map.crateSpots) this.placeCrate(spot.x, spot.y);

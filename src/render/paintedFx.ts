@@ -4,7 +4,7 @@ import type { Effect, Projectile, Strike } from '../sim/types';
 import type { World } from '../sim/world';
 import { loadSettings } from '../settings';
 import { FX_ART_SCALE, MAGE_FX, type MageFxName } from './mageFxArt';
-import { LIFT, VFX_QUALITY } from './vfx';
+import { coveredByLegend, LIFT, VFX_QUALITY } from './vfx';
 
 /**
  * Plays Codex's painted skill sheets (src/render/mageFxArt.ts, N52b and N53) on top of the code effects in vfx.ts:
@@ -87,6 +87,8 @@ export class PaintedFx {
   private readonly spare: Phaser.GameObjects.Image[] = [];
   private readonly seen = new WeakSet<Effect>();
   private readonly struck = new WeakSet<Strike>();
+  /** Skills the prologue's legend art draws instead (src/render/prologueArt.ts): their painted effects are skipped. */
+  legendSkills: ReadonlySet<SkillId> = new Set();
   private readonly lanceMarks = new WeakMap<Projectile, { x: number; y: number }>();
   /** Per-frame pieces, reused: meteor rings and rocks, storm clouds. */
   private readonly targets: Phaser.GameObjects.Image[] = [];
@@ -121,6 +123,7 @@ export class PaintedFx {
     for (const fx of this.world.effects) {
       if (this.seen.has(fx)) continue;
       this.seen.add(fx);
+      if (this.legendSkills.size > 0 && coveredByLegend(fx, this.legendSkills)) continue;
       this.spawn(fx);
     }
     this.drawStrikes(frame);
@@ -283,6 +286,7 @@ export class PaintedFx {
     let clouds = 0;
     let biggest = 0;
     for (const strike of this.world.strikes) {
+      if (this.legendSkills.has(strike.skill)) continue;
       if (strike.skill === 'meteor') {
         const maxed = meteorLevel >= MAX_SKILL_LEVEL;
         const fragment = maxed && !strike.shards;

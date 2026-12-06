@@ -6,6 +6,7 @@ import { DEFAULT_APPEARANCE } from '../data/appearance';
 import { zoneStageById } from '../data/zones';
 import { wornGearLook } from '../sim/gearLook';
 import { playMusic } from '../render/music';
+import { loadPrologueArt } from '../render/prologueArt';
 import * as sfx from '../render/sfx';
 import { TEX, makeRunTextures } from '../render/textures';
 import { Rng } from '../sim/rng';
@@ -79,6 +80,7 @@ export class TitleScene extends Phaser.Scene {
     this.scale.on(Phaser.Scale.Events.RESIZE, this.drawField, this);
     this.menu = new Menu({
       play: (account, character) => this.play(account, character),
+      prologue: (character) => this.prologue(character),
       click: () => {
         sfx.unlock();
         sfx.play('select');
@@ -117,6 +119,21 @@ export class TitleScene extends Phaser.Scene {
     const look = registerHeroLook(this, character.classId, character.look, wornGearLook(character.bag));
     const data: RunData = { classId: character.classId, charLevel: charLevel(character), look, mapId: first.def.id, zoneStageId: first.id, firstRun: true };
     this.scene.start('Run', data);
+  }
+
+  /**
+   * The prologue (C20): the character's class as the level 99 Hero of Legend at the dragon's lair gate. Its art (Codex N54)
+   * is loaded only now, so the menus and normal runs stay as light as before. Nothing of the character is changed.
+   */
+  private prologue(character: Character): void {
+    if (this.starting) return;
+    this.starting = true;
+    sfx.unlock();
+    sfx.play('select');
+    void loadPrologueArt(this).then(() => {
+      const data: RunData = { classId: character.classId, prologue: true };
+      this.scene.start('Run', data);
+    });
   }
 
   /** Rebuilds the field to fill the screen: grass, a ring of trees, a camp, a windmill, a pond and a few slimes. */

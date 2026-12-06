@@ -128,6 +128,8 @@ interface ProgressMarker {
 const COMBO_SHOW = 10;
 
 export class RunHud {
+  /** Shows the character level instead of the run level (the prologue's level 99 legend never levels up in the run). */
+  showCharLevel = false;
   private width = 0;
   private height = 0;
   private unit = 0;
@@ -216,7 +218,7 @@ export class RunHud {
   /** Called every frame. Texts only re-render when their value changes. */
   update(world: World): void {
     const p = world.player;
-    const level = `${t('hud.level', { n: p.level })} · ${t(classNameKey(p.classId))}`;
+    const level = `${t('hud.level', { n: this.showCharLevel ? p.charLevel : p.level })} · ${t(classNameKey(p.classId))}`;
     if (level !== this.shown.level) this.levelText.setText((this.shown.level = level));
     if (world.kills !== this.shown.kills) this.killsText.setText(t('hud.kills', { n: (this.shown.kills = world.kills) }));
 

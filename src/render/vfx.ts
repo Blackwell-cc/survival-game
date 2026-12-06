@@ -183,6 +183,8 @@ export class Vfx {
   private buffGlow: Phaser.GameObjects.Image;
   private shieldGlow: Phaser.GameObjects.Image;
   private seen = new WeakSet<Effect>();
+  /** Skills the prologue's legend art draws instead (src/render/prologueArt.ts): their code-drawn effects are skipped. */
+  legendSkills: ReadonlySet<SkillId> = new Set();
   private hitsThisFrame = 0;
   private critHitsThisFrame = 0;
   private killsThisFrame = 0;
@@ -229,6 +231,7 @@ export class Vfx {
     this.fxG.clear();
     this.addG.clear();
     for (const fx of this.world.effects) {
+      if (this.legendSkills.size > 0 && coveredByLegend(fx, this.legendSkills)) continue;
       if (!this.seen.has(fx)) {
         this.seen.add(fx);
         this.spawnEffect(fx);
@@ -921,7 +924,7 @@ export class Vfx {
   /** Spinning Blades: swords circling the hero, edge outwards, with a faint ring and sparkling tips. */
   private drawOrbitBlades(frame: VfxFrame): void {
     const blades = orbitBlades(this.world);
-    if (!blades) return;
+    if (!blades || this.legendSkills.has('bladeOrbit')) return;
     const { hx, hy, dt } = frame;
     const level = this.levelOf('bladeOrbit');
     const maxed = level >= MAX_SKILL_LEVEL;
@@ -1136,6 +1139,7 @@ export class Vfx {
   private drawStrikes(frame: VfxFrame): void {
     const FALL = 0.3;
     for (const strike of this.world.strikes) {
+      if (this.legendSkills.has(strike.skill)) continue;
       const level = this.levelOf(strike.skill);
       const maxed = level >= MAX_SKILL_LEVEL;
       if (strike.skill === 'skyBlades') {
@@ -1478,4 +1482,28 @@ function easeOut(t: number): number {
 
 function jitter(amount: number): number {
   return (Math.random() - 0.5) * amount;
+}
+
+/**
+ * True when the prologue's legend art draws this effect itself (src/render/prologueArt.ts LegendFx), so the code-drawn and
+ * painted versions stay out of its way. Monster blasts (no skill) are never covered.
+ */
+export function coveredByLegend(fx: Effect, skills: ReadonlySet<SkillId>): boolean {
+  switch (fx.kind) {
+    case 'arc':
+    case 'ring':
+    case 'dash':
+      return skills.has(fx.skill);
+    case 'blast':
+      return fx.skill !== undefined && skills.has(fx.skill);
+    case 'chain':
+      return skills.has('chainLightning');
+    case 'boltHit':
+      return skills.has('magicBolt');
+    case 'frostSummon':
+    case 'frostShatter':
+      return skills.has('frostRing');
+    default:
+      return false;
+  }
 }

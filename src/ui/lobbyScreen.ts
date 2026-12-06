@@ -180,6 +180,8 @@ export function lobbyScreen(menu: MenuApi): HTMLElement {
     chosen ? h('button', { class: 'm-btn danger', onclick: remove }, iconEl(ICON.trash, 20), t('menu.lobby.delete')) : null,
     h('div', { class: 'm-foot-info' }, t('menu.lobby.stage'), h('strong', {}, t('stage.slimeField'))),
     h('span', { class: 'm-foot-sep' }),
+    // The prologue (C20): play this class as the level 99 legend at the dragon's lair gate; it saves nothing.
+    chosen ? h('button', { class: 'm-btn', title: t('menu.lobby.prologueHint'), onclick: () => menu.prologue(chosen) }, iconEl(ICON.flame, 20), t('menu.lobby.prologue')) : null,
     chosen
       ? h('button', { class: 'm-btn primary', onclick: () => menu.play(chosen) }, t('menu.lobby.play'), iconEl(ICON.play, 22))
       : h('button', { class: 'm-btn primary', disabled: full, onclick: startCreate }, iconEl(ICON.plus, 22), t('menu.lobby.create')),

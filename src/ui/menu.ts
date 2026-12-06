@@ -16,6 +16,8 @@ export type Screen = 'login' | 'lobby' | 'create';
 export interface MenuHooks {
   /** Starts a run with this character. */
   play(account: string, character: Character): void;
+  /** Starts the prologue (C20) as this character's class, the level 99 Hero of Legend; nothing is saved. */
+  prologue(character: Character): void;
   /** Click sound for buttons. */
   click(): void;
   /** Called whenever a different screen is shown, so the field behind can match it. */
@@ -27,6 +29,7 @@ export interface MenuApi {
   readonly account: string;
   go(screen: Screen): void;
   play(character: Character): void;
+  prologue(character: Character): void;
   toast(text: string): void;
   confirm(options: { title: string; body: string; ok: string; danger?: boolean }): Promise<boolean>;
   openSettings(tab?: SettingsTab): void;
@@ -85,6 +88,10 @@ export class Menu implements MenuApi {
 
   play(character: Character): void {
     this.hooks.play(this.account, character);
+  }
+
+  prologue(character: Character): void {
+    this.hooks.prologue(character);
   }
 
   click(): void {

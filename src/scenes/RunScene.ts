@@ -6,6 +6,7 @@ import { DECOR } from '../data/maps';
 import { MONSTER_SIZE, monsterNameKey } from '../data/monsters';
 import { MAX_SKILL_LEVEL, SKILLS, skillNameKey, type SkillId, type SkillKind } from '../data/skills';
 import { stageById, stageTitleKey } from '../data/stages';
+import { PROLOGUE_CHAR_LEVEL, PROLOGUE_GEAR, PROLOGUE_LINES, PROLOGUE_POTIONS, PROLOGUE_SKILLS, PROLOGUE_STAGE } from '../data/prologue';
 import { nextZoneStage, zoneStageById, type ZoneStage } from '../data/zones';
 import { t } from '../i18n';
 import { DECOR_LOOK, PROP_ORIGIN_Y, WINDMILL_HUB, itemTexture, walkTimeScale, type SpriteKey } from '../render/assets';
@@ -19,6 +20,7 @@ import { ForestAmbience, drawForestGroundFx, drawForestTopFx } from '../render/f
 import { RunHud, type CharGain, type ResultExtra } from '../render/hud';
 import { kitScale } from '../render/uikit';
 import { ELITE_TINT, MONSTER_LOOK, SKILL_SOUND, type HeroLook } from '../render/looks';
+import { lairPose, legendClass, legendLook, LegendFx } from '../render/prologueArt';
 import { fitHeroSprite, heroShadowScale, registerHeroLook, sheetInfo } from '../render/heroTextures';
 import { DEFAULT_APPEARANCE } from '../data/appearance';
 import { duckMusic, playMusic, stopMusic } from '../render/music';
@@ -106,6 +108,12 @@ export interface RunData {
   look?: HeroLook;
   /** A new character's first run, started straight from character select (TitleScene, C18): leaving goes into the village, not the zone map. */
   firstRun?: boolean;
+  /**
+   * The prologue (C20, src/data/prologue.ts): the class's level 99 Hero of Legend at the dragon's lair gate, every skill at
+   * its top level with Codex's legend art. Pays nothing and leaves the save alone; leaving goes back to the menus.
+   * The scene that starts it loads the art first (loadPrologueArt).
+   */
+  prologue?: boolean;
 }
 
 interface FloatingNumber {
@@ -188,14 +196,18 @@ export class RunScene extends Phaser.Scene {
   private hero!: Phaser.GameObjects.Sprite;
   private heroShadow!: Phaser.GameObjects.Image;
   private heroGhost!: Phaser.GameObjects.Sprite;
-  private runData: Required<Omit<RunData, 'look'>> = { classId: 'warrior', charLevel: 1, mapId: 'slimeField', zoneStageId: '', firstRun: false };
+  private runData: Required<Omit<RunData, 'look'>> = { classId: 'warrior', charLevel: 1, mapId: 'slimeField', zoneStageId: '', firstRun: false, prologue: false };
+  /** The prologue's legend art (src/render/prologueArt.ts), only in the prologue. */
+  private legend: LegendFx | null = null;
+  /** The next of the prologue's floating lines (PROLOGUE_LINES). */
+  private storyLine = 0;
   /** The zone stage being played, or null on a plain map run (a test URL or the admin map switch). */
   private zoneStage: ZoneStage | null = null;
   /** Draws the wagon, farm or raid camp of a themed stage (null on plain stages). */
   private objectiveFx: ObjectiveFx | null = null;
   private heroLook!: HeroLook;
   private enemySprites: Phaser.GameObjects.Image[] = [];
-  /** The tint each enemy sprite wears now (0 none, 1 hit flash, 2 slowed, 3 elite, 4 enraged boss), so it is only set when it changes. */
+  /** The tint each enemy sprite wears now (0 none, 1 hit flash, 2 slowed, 3 elite, 4 enraged boss, 5 the prologue guards' soft hit flash), so it is only set when it changes. */
   private enemyTint: number[] = [];
   private enemyShadows: Phaser.GameObjects.Image[] = [];
   private shotSprites: Phaser.GameObjects.Image[] = [];
@@ -321,8 +333,11 @@ export class RunScene extends Phaser.Scene {
     };
     // Which map: the one the hub passed in, else ?map= (admin/dev only), else the slime field.
     // A zone stage (the world map's Enter, ?zone=meadow-3 for testing) brings its own StageDef instead.
-    this.zoneStage = zoneStageById(data.zoneStageId ?? params.get('zone'));
-    const stage = this.zoneStage ? this.zoneStage.def : stageById(data.mapId ?? params.get('map'));
+    const prologue = data.prologue === true;
+    this.zoneStage = prologue ? null : zoneStageById(data.zoneStageId ?? params.get('zone'));
+    const stage = prologue ? PROLOGUE_STAGE : this.zoneStage ? this.zoneStage.def : stageById(data.mapId ?? params.get('map'));
+    this.legend = null;
+    this.storyLine = 0;
     makeForestArt(this, stage);
     makeWolfAlphaArt(this);
     makeMiniBossArt(this);
@@ -333,13 +348,18 @@ export class RunScene extends Phaser.Scene {
     const urlCharLevel = urlNumber('cl', 1, 99);
     this.runData = {
       classId: isClassId(data.classId) ? data.classId : 'warrior',
-      charLevel: urlCharLevel !== null ? Math.floor(urlCharLevel) : Math.max(1, Math.floor(Number(data.charLevel) || 1)),
+      charLevel: prologue ? PROLOGUE_CHAR_LEVEL : urlCharLevel !== null ? Math.floor(urlCharLevel) : Math.max(1, Math.floor(Number(data.charLevel) || 1)),
       mapId: stage.id,
       zoneStageId: this.zoneStage?.id ?? '',
       firstRun: data.firstRun === true,
+      prologue,
     };
     // The character's worn gear and potions come along (docs/06-items-economy.md); runs without a character have none.
-    this.world = new World({ stage, seed, spawnRadius: 600, ...this.runData, ...activeLoadout() });
+    // The legend of the prologue brings nothing of the character's: it wears its own legendary kit.
+    this.world = new World({ stage, seed, spawnRadius: 600, ...this.runData, ...(prologue ? { gear: PROLOGUE_GEAR, potions: PROLOGUE_POTIONS } : activeLoadout()) });
+    if (prologue) {
+      for (const id of PROLOGUE_SKILLS[legendClass(this.runData.classId)] ?? []) this.world.adminSetSkill(id, MAX_SKILL_LEVEL);
+    }
     this.world.autoCast = settings.autoCast;
     this.spinCards = settings.spinCards;
     this.shakeOn = settings.shake;
@@ -364,7 +384,7 @@ export class RunScene extends Phaser.Scene {
     this.hpTrailWait = 0;
     // The character's own sprites from character creation (src/render/heroTextures.ts), else the class's own look.
     // The HERO5 sheets are drawn at half size (fitHeroSprite): 75 world px tall, the size the owner picked.
-    this.heroLook = data.look ?? registerHeroLook(this, this.runData.classId, DEFAULT_APPEARANCE);
+    this.heroLook = (prologue ? legendLook(this, this.runData.classId) : null) ?? data.look ?? registerHeroLook(this, this.runData.classId, DEFAULT_APPEARANCE);
     const look = this.heroLook;
     const [shadowX, shadowY] = heroShadowScale(look);
     this.heroShadow = this.inWorld(this.add.image(0, 0, TEX.shadow)).setDepth(DEPTH.shadow).setScale(shadowX, shadowY);
@@ -377,6 +397,11 @@ export class RunScene extends Phaser.Scene {
     this.slimeFx = new SlimeFx(this, this.world, this.vfx, (object) => this.inWorld(object));
     this.frostFx = new FrostOrbitFx(this, this.world, (object) => this.inWorld(object));
     this.painted = new PaintedFx(this, this.world, (object) => this.inWorld(object));
+    if (prologue) {
+      this.legend = new LegendFx(this, this.world, this.hero, this.runData.classId, (object) => this.inWorld(object));
+      this.vfx.legendSkills = this.legend.skills;
+      this.painted.legendSkills = this.legend.skills;
+    }
 
     this.hud = new RunHud(this, (object) => this.cameras.main.ignore(object), {
       pick: (index) => this.pick(index),
@@ -421,9 +446,13 @@ export class RunScene extends Phaser.Scene {
       this.clouds = null;
       this.redZoneFx?.destroy();
       this.redZoneFx = null;
+      this.legend?.destroy();
+      this.legend = null;
     });
 
     this.hud.showBanner(this.startBanner(stage));
+    this.hud.showCharLevel = prologue;
+    if (prologue) this.hud.showBanner(t('story.prologue.legend',{ class: t(`class.${legendClass(this.runData.classId)}.name`) }), COLOR.accent, true);
     // The move tip says the same thing more simply on a first run.
     if (!this.tips.active) this.hud.showBanner(t('hud.controls'), COLOR.muted, true);
     sfx.unlock();
@@ -454,6 +483,14 @@ export class RunScene extends Phaser.Scene {
     }
     const alpha = running ? this.accumulator / DT : 1;
     this.handleEvents(world.drainEvents());
+    // The prologue's story lines float up as the fight goes (docs/08 scene 1); the game does not stop for them.
+    if (this.legend && world.phase === 'playing') {
+      const line = PROLOGUE_LINES[this.storyLine];
+      if (line && world.time >= line.at) {
+        this.storyLine++;
+        this.hud.showBanner(t(line.key), COLOR.text, true);
+      }
+    }
     this.syncPhase();
     this.draw(alpha, running && !frozen ? seconds * this.speed : 0);
     this.hud.update(world);
@@ -631,6 +668,10 @@ export class RunScene extends Phaser.Scene {
    * that just ended counts, and keeps the chosen looks (review X5a #4 and #15).
    */
   private retry(): void {
+    if (this.runData.prologue) {
+      this.scene.restart({ classId: this.runData.classId, prologue: true });
+      return;
+    }
     const saved = activeCharacter();
     const level = saved && saved.classId === this.runData.classId ? charLevel(saved) : this.runData.charLevel;
     this.scene.restart({ ...this.runData, charLevel: level, look: this.heroLook });
@@ -654,7 +695,7 @@ export class RunScene extends Phaser.Scene {
    */
   private quit(): void {
     const phase = this.world.phase;
-    if ((phase === 'playing' || phase === 'choosing') && !this.quitSaved) {
+    if ((phase === 'playing' || phase === 'choosing') && !this.quitSaved && !this.runData.prologue) {
       this.quitSaved = true;
       recordRun({ ...this.world.summary(), won: false });
     }
@@ -666,6 +707,10 @@ export class RunScene extends Phaser.Scene {
    * the same one); anything else back to the village gate.
    */
   private leave(): void {
+    if (this.runData.prologue) {
+      this.scene.start('Title');
+      return;
+    }
     const zs = this.zoneStage;
     // A new character's first run (or the retries and next stages after it) lands in the village itself, which it has not seen yet.
     if (!zs || this.runData.firstRun) {
@@ -678,6 +723,7 @@ export class RunScene extends Phaser.Scene {
 
   /** The big banner when a run starts: a stage's name and what to do. */
   private startBanner(stage: World['stage']): string {
+    if (this.runData.prologue) return t('story.prologue.banner');
     const name = t(stageTitleKey(stage));
     // A zone stage: its number, name and what to do (the theme's name, e.g. "Escort the wagon").
     if (this.zoneStage) return `${this.zoneStage.index}. ${name} · ${t(`theme.${this.zoneStage.theme}`)}`;
@@ -844,6 +890,19 @@ export class RunScene extends Phaser.Scene {
       this.hud.clearOverlay();
       // Back from picking a card: the level-up ring plays now that the run moves again.
       if (before === 'choosing') this.painted.levelUp();
+    } else if (this.runData.prologue) {
+      // The prologue keeps no score: the dragon wakes (or the hero falls), then back to the menus.
+      stopMusic(1200);
+      const won = phase === 'won';
+      sfx.play(won ? 'victory' : 'defeat');
+      this.hud.showBanner(t(won ? 'story.prologue.end' : 'story.prologue.fell'), won ? COLOR.accent : COLOR.danger);
+      if (won) {
+        this.shake(900, 0.006);
+        this.time.delayedCall(2200, () => this.hud.showBanner(t('story.prologue.soon'), COLOR.text, true));
+      }
+      this.time.delayedCall(won ? 6000 : DEATH_RESULTS_DELAY_MS + 2500, () => {
+        if (this.scene.isActive()) this.leave();
+      });
     } else {
       const summary = this.world.summary();
       const before = activeCharacter();
@@ -1071,6 +1130,7 @@ export class RunScene extends Phaser.Scene {
     this.clouds?.update(dt, cx, cy, this.scale.width / 2 / this.zoom, this.scale.height / 2 / this.zoom);
     for (const sail of this.sails) sail.setRotation(this.clock * 0.7);
     this.painted.draw({ dt, clock: this.clock, hx, hy, face: this.hero.flipX ? -1 : 1 });
+    this.legend?.draw({ dt, clock: this.clock, hx, hy, view: cam.worldView });
     this.vfx.update({ alpha, dt, clock: this.clock, hx, hy });
     this.drawHeroBar(hx, hy);
     this.updateNumbers(dt);
@@ -1154,7 +1214,14 @@ export class RunScene extends Phaser.Scene {
       let sx = e.scale * (1 + wobble);
       let sy = e.scale * (1 - wobble);
       const archer = e.def.ai?.kind === 'archer';
-      if (archer) {
+      if (look.attack) {
+        // The prologue guards have their own idle, walk and attack sheets (Codex N54), drawn at their own size.
+        const lair = lairPose(e, look, this.clock);
+        key = lair.key;
+        frame = lair.frame;
+        sx = e.scale * (look.scale ?? 1);
+        sy = sx;
+      } else if (archer) {
         // The archer stands with its bow raised (frame 1) while it aims and just after the shot.
         frame = e.act === 1 || e.act === 2 ? 1 : 0;
       } else if (e.act === 1) {
@@ -1219,10 +1286,14 @@ export class RunScene extends Phaser.Scene {
         .setScale(sx, sy)
         .setFlipX(heroX < x);
       // The tint is only touched when it changes (a horde of hundreds that mostly wear none).
-      const tint = e.flash > 0 || pose?.flash ? 1 : e.slow > 0 ? 2 : e.elite ? 3 : brain?.angry ? 4 : 0;
+      // The prologue guards brighten instead of going solid white: the legend hits them nonstop, and a big guard
+      // flashing white every few frames read as a white blob in the 2026-12-06 browser check.
+      const hit = e.flash > 0 || pose?.flash ? (look.attack ? 5 : 1) : 0;
+      const tint = hit || (e.slow > 0 ? 2 : e.elite ? 3 : brain?.angry ? 4 : 0);
       if (this.enemyTint[i] !== tint) {
         this.enemyTint[i] = tint;
         if (tint === 1) sprite.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
+        else if (tint === 5) sprite.setTint(0x5a4a4a).setTintMode(Phaser.TintModes.ADD);
         else if (tint === 2) sprite.setTint(0xa8dcff).setTintMode(Phaser.TintModes.MULTIPLY);
         else if (tint === 3) sprite.setTint(ELITE_TINT).setTintMode(Phaser.TintModes.MULTIPLY);
         else if (tint === 4) sprite.setTint(0xff9a9a).setTintMode(Phaser.TintModes.MULTIPLY);
@@ -1251,6 +1322,20 @@ export class RunScene extends Phaser.Scene {
     for (let i = 0; i < shots.length; i++) {
       const b = shots[i];
       const sprite = this.shotSprites[i] ?? (this.shotSprites[i] = this.inWorld(this.add.image(0, 0, TEX.bolt)));
+      // The prologue's legend projectiles (src/render/prologueArt.ts) replace them all.
+      const legend = this.legend?.shotArt(b.kind) ?? null;
+      if (legend) {
+        if (sprite.texture.key !== legend.key) sprite.setTexture(legend.key);
+        sprite
+          .setFrame((Math.floor(this.clock * 10) + i) % 4)
+          .setOrigin(legend.originX, legend.originY)
+          .setVisible(true)
+          .setPosition(lerp(b.prevX, b.x, alpha), lerp(b.prevY, b.y, alpha) - LIFT)
+          .setDepth(b.y + 20)
+          .setRotation(Math.atan2(b.vy, b.vx))
+          .setScale(legend.scale);
+        continue;
+      }
       const sheet = b.kind === 'bolt' && painted ? boltArt : b.kind === 'fireball' ? fireArt : b.kind === 'lance' ? lanceArt : null;
       const art = sheet !== null && this.textures.exists(sheet.key) ? sheet : null;
       const key = art ? art.key : b.kind === 'fireball' ? TEX.fireball : b.kind === 'wave' ? TEX.wave : TEX.bolt;
@@ -1578,7 +1663,8 @@ export class RunScene extends Phaser.Scene {
       }
     }
     drawForestTopFx(g, this.world, this.clock);
-    drawArrowsTopFx(g, this.world);
+    // The prologue casters' fire bolts are painted by the legend art instead.
+    if (!this.legend) drawArrowsTopFx(g, this.world);
   }
 
   /**

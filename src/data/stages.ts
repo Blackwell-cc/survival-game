@@ -82,6 +82,8 @@ export interface StageDef {
   boss: MonsterId;
   /** true: no boss fight; the run is won by lasting until `winAt` or by the objective (only the legacy tests use it). */
   noBoss?: boolean;
+  /** true: no wood chests or crates on the field (the prologue: the legend is not there for loot). */
+  noProps?: boolean;
   /** true: the boss does not come at `bossAt` but when the objective is done (the wagon arrives); then the fight decides the run. */
   bossOnObjective?: boolean;
   /** Spawn rate multiplier once the boss is on the field (the wave dies down so the fight is the main thing). */
