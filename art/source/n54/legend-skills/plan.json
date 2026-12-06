@@ -6,7 +6,7 @@
     "Ordinary monsters should be easy enough to clear",
     "Dragon boss should feel closely matched"
   ],
-  "status": "requirements and coverage plan; no new combat skill sprites claimed complete",
+  "status": "First2of18combat skill art delivered; remaining16notcomplete; actualgameverificationpending",
   "sourceContract": {
     "file": "src/data/skills.ts",
     "sha256": "d0849f258b64e318205cc75af30dadbc85e5c0e53c1c6649a5aa82b02c97d698",
@@ -18,9 +18,13 @@
       "skillId": "broadSlash",
       "class": "warrior",
       "visualDirectionByHead": "Large gold-violet greatsword crescent with layered edge and a sharp contact burst.",
-      "legendCombatFXComplete": false,
+      "legendCombatFXComplete": true,
       "actualGameVerified": false,
-      "gameplayNumbers": "Code-owned; none assigned by art"
+      "gameplayNumbers": "Code-owned; none assigned by art",
+      "canonicalAssets": [
+        "art/incoming/fx_legend_warrior_broadslash_sweep_4f.png",
+        "art/incoming/fx_legend_warrior_broadslash_impact_4f.png"
+      ]
     },
     {
       "skillId": "whirlSlash",
@@ -90,9 +94,14 @@
       "skillId": "magicBolt",
       "class": "mage",
       "visualDirectionByHead": "Bright violet-gold arcane core, layered comet tail and crisp contact bloom.",
-      "legendCombatFXComplete": false,
+      "legendCombatFXComplete": true,
       "actualGameVerified": false,
-      "gameplayNumbers": "Code-owned; none assigned by art"
+      "gameplayNumbers": "Code-owned; none assigned by art",
+      "canonicalAssets": [
+        "art/incoming/fx_legend_mage_magicbolt_charge_4f.png",
+        "art/incoming/fx_legend_mage_magicbolt_projectile_4f.png",
+        "art/incoming/fx_legend_mage_magicbolt_impact_4f.png"
+      ]
     },
     {
       "skillId": "fireball",
@@ -164,8 +173,15 @@
     "legendaryBodyAndAmbientFX": 20,
     "selectedMinionBodyAndFX": 20
   },
-  "newlyGeneratedAssets": 0,
+  "newlyGeneratedAssets": 5,
   "CodeAcknowledged": false,
   "runtimeIntegrated": false,
-  "playURL": null
+  "playURL": null,
+  "generatedOriginalsIncludingRejectedHistory": 6,
+  "newCanonicalAssets": 5,
+  "artCompletedSkillIDs": [
+    "broadSlash",
+    "magicBolt"
+  ],
+  "newCanonicalIsSeparateFromExistingLegendaryOutfit20": true
 }
