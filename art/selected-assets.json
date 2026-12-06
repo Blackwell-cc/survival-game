@@ -6,7 +6,7 @@
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 834,
+  "totalSelectedFiles": 838,
   "tasks": [
     {
       "id": "X3",
@@ -776,6 +776,18 @@
       "notes": "docs/art-previews/n54-lair-production-handoff.md",
       "usageCounts": {
         "ready-to-integrate": 16
+      }
+    },
+    {
+      "id": "N54-LEGEND-SMOOTH",
+      "title": "Legend skill smooth revision: ice rotor, ground seal and fading scars",
+      "phase": 2,
+      "count": 4,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "preview": "docs/art-previews/n54-legend-smooth-frost-1920.png",
+      "notes": "docs/art-previews/n54-legend-smooth-code-handoff.md",
+      "usageCounts": {
+        "ready-to-integrate": 4
       }
     }
   ],
@@ -26624,6 +26636,102 @@
         "status": "ready-to-integrate",
         "description": "Headตรวจและเลือก16ชิ้นของฉากรังAแล้ว รอCodeจัดวาง/ทดสอบจริง",
         "evidence": "docs/art-previews/n54-lair-tiles-head-qa.json + n54-lair-edge-head-qa.json",
+        "CodeACK": false,
+        "runtimeIntegrated": false,
+        "deployed": false
+      }
+    },
+    {
+      "task": "N54-LEGEND-SMOOTH",
+      "file": "art/incoming/fx_legend_mage_frost_rotor_smooth.png",
+      "sha256": "0608164c0ebf8cc90465b7c4beb1b45410fa3f84325ee1e75081ba8ee823f1b6",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        512,
+        512
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/fx_legend_mage_frost_rotor_smooth.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner requested smoother, broader and stronger Legend effects. New masters preserve continuous alpha; all18 motion reference supplied. Replace old Frost presentation atomically after Code adapter is wired. Existing owner-reported scene1 ACK does not acknowledge these new files.",
+        "CodeACK": false,
+        "runtimeIntegrated": false,
+        "deployed": false
+      }
+    },
+    {
+      "task": "N54-LEGEND-SMOOTH",
+      "file": "art/incoming/fx_legend_mage_ground_seal_smooth.png",
+      "sha256": "adfac00e370e4ffe6e6b1f9bc5f003dd63caa815188061c4b5b1ac142bb58c4e",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        512,
+        512
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/fx_legend_mage_ground_seal_smooth.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner requested smoother, broader and stronger Legend effects. New masters preserve continuous alpha; all18 motion reference supplied. Replace old Frost presentation atomically after Code adapter is wired. Existing owner-reported scene1 ACK does not acknowledge these new files.",
+        "CodeACK": false,
+        "runtimeIntegrated": false,
+        "deployed": false
+      }
+    },
+    {
+      "task": "N54-LEGEND-SMOOTH",
+      "file": "art/incoming/fx_legend_ground_frost_fracture.png",
+      "sha256": "702acf1999edf052c5241880454d91f6617bb9c44b6fc9973c3df8a6cc9cd26f",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        512,
+        512
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/fx_legend_ground_frost_fracture.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner requested smoother, broader and stronger Legend effects. New masters preserve continuous alpha; all18 motion reference supplied. Replace old Frost presentation atomically after Code adapter is wired. Existing owner-reported scene1 ACK does not acknowledge these new files.",
+        "CodeACK": false,
+        "runtimeIntegrated": false,
+        "deployed": false
+      }
+    },
+    {
+      "task": "N54-LEGEND-SMOOTH",
+      "file": "art/incoming/fx_legend_ground_scorch_fracture.png",
+      "sha256": "91d321634906e5562fe51dc07eaa8c18c1980c4ff8b918f7b9c4930943684178",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "nativeGrid": [
+        512,
+        512
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/fx_legend_ground_scorch_fracture.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "Owner requested smoother, broader and stronger Legend effects. New masters preserve continuous alpha; all18 motion reference supplied. Replace old Frost presentation atomically after Code adapter is wired. Existing owner-reported scene1 ACK does not acknowledge these new files.",
         "CodeACK": false,
         "runtimeIntegrated": false,
         "deployed": false
