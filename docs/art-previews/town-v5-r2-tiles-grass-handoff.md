@@ -1,0 +1,11 @@
+# Round2 ground — grass pair first delivery
+
+Two original built-in grass sources are normalized to128square/64world, opaque255, exactnearest×2 candidates256square. Native/candidate paths, SHA, raw original path/SHA, literal prompts, mood-only reference role, exact crop and processing are in `art/source/town-v5/round2/ground-tiles/manifest.json`. No city/reference pixels are copied into the tiles and no procedural grass texture is painted. Cobble pair follows separately; this delivery is2of4.
+
+Actual shared `grass-palette.json` has4main greens: #355b36/#547c3e/#789b4b/#a0b55b; tiny generated flower accents #caa1a6/#c1ad49. Auses4colours, Buses6, cap32; no RGB000. Bhas20nativepetal pixels derived from the generated flowers, not newly painted flower shapes. W1 may quantize fringe/tuft material to this palette; same palette alone does not guarantee that a fringe top blends visually.
+
+Technical normalization uses A's768square sourcecrop to match Bfullsource blade scale,128area sampling, a16px periodic seam correction using opposite edges of the original generated Atexture, and an8px common outerband with8px transition. Binterior luminance ranks are mapped to Ainterior shade counts, preserving its different generated blade arrangement. No procedural noise is added. Petal colours have near-identical luminance to the replaced brightgrass shade. Rec709means A124.402839/B124.402869 (delta.000030), interior8delta.000039. Each pair of unrotated A/B joins has equal fullRGBA boundaries horizontally/vertically. Rotated-tile compatibility is not claimed.
+
+Actual npm accepts both256×256 exact×2inputs→128×128,32768nativepixels/131072RGBAbytes exact. Producer opened native2×, A/Bselfrepeat3×3, random3×3seeds17/61/109 and fullHDseed73 at camera1.6875, tile108screen, unchanged Magebody126.5625screenpx. No hard edge grid or alternating darkBbands was visible. Fine repeated grass detail is inherent to two periodic originals. The preview is a source test, not final town/runtime. Head independently reviewed another seed73native mix; final canonical import/publication belongs to Deputy/Head.
+
+`grass-proof.json` records saved preview hashes, layouts, actual pipeline output, seams, actor binding and producer review. Other pilot assets, actor pixels, protected code/tools/public files and registry remain untouched. No PartB/C or runtime integration claim.

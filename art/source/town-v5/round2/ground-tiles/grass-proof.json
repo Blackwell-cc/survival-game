@@ -1,0 +1,421 @@
+{
+  "family": "grass",
+  "sourcePair": [
+    {
+      "native": {
+        "path": "art/source/town-v5/round2/ground-tiles/native/tile_town5_grass_a.png",
+        "sha256": "3ca63134dbccfde6f91393ce97db3ac01351fd03fa73c5da72bc5e049deb1d86"
+      },
+      "candidate": {
+        "path": "art/source/town-v5/round2/ground-tiles/candidates/tile_town5_grass_a.png",
+        "sha256": "193e028982e8c0994991a6b8ddad3f85f9ab1f523e0f82bf6be53220797466e3"
+      }
+    },
+    {
+      "native": {
+        "path": "art/source/town-v5/round2/ground-tiles/native/tile_town5_grass_b.png",
+        "sha256": "edae291ecca3a373cc7f77c4710f3ff48623914f32e72bacb2ba6b8e5a8b5853"
+      },
+      "candidate": {
+        "path": "art/source/town-v5/round2/ground-tiles/candidates/tile_town5_grass_b.png",
+        "sha256": "ef6b2aba0fa4f1d2e76d19d1042ab25efee3ed2f65498b7593516f9c3513e619"
+      }
+    }
+  ],
+  "pipeline": {
+    "command": [
+      "npm.cmd",
+      "run",
+      "art",
+      "--",
+      "--out=D:/UPCLASS-W2-TOWN-R2-TILES-CHECK",
+      "D:\\UPCLASS-W2\\art\\source\\town-v5\\round2\\ground-tiles\\candidates\\tile_town5_grass_a.png",
+      "D:\\UPCLASS-W2\\art\\source\\town-v5\\round2\\ground-tiles\\candidates\\tile_town5_grass_b.png"
+    ],
+    "returnCode": 0,
+    "stdout": "\n> game-online@0.0.1 art\n> node tools/pixelate.mjs --out=D:/UPCLASS-W2-TOWN-R2-TILES-CHECK D:\\UPCLASS-W2\\art\\source\\town-v5\\round2\\ground-tiles\\candidates\\tile_town5_grass_a.png D:\\UPCLASS-W2\\art\\source\\town-v5\\round2\\ground-tiles\\candidates\\tile_town5_grass_b.png\n\nOK   tile_town5_grass_a.png: 256x256 is an exact x2 pixel grid -> 128x128, unchanged otherwise\nOK   tile_town5_grass_b.png: 256x256 is an exact x2 pixel grid -> 128x128, unchanged otherwise\n\n2 converted, 0 failed -> D:/UPCLASS-W2-TOWN-R2-TILES-CHECK\n",
+    "stderr": "",
+    "passed": true,
+    "checks": [
+      {
+        "id": "grass_a",
+        "fullRGBAExact": true,
+        "nativePixels": 16384,
+        "visibleRGB": 4,
+        "outSize": [
+          128,
+          128
+        ],
+        "sourceRGBA_SHA256": "41d3bf7cf1de0dc7510017192c25586c66e6bc35a5f92b8a9eee4a3a93ca7254",
+        "outputPNG_SHA256": "7931f8ac578a6c3b8889c476796dbb508ae85c64852432570f4382831b27aec3"
+      },
+      {
+        "id": "grass_b",
+        "fullRGBAExact": true,
+        "nativePixels": 16384,
+        "visibleRGB": 6,
+        "outSize": [
+          128,
+          128
+        ],
+        "sourceRGBA_SHA256": "9be11804f391c9bf9d0a5e60674ed2af64c3a4aeb11da55f4fc5c60dc896a52d",
+        "outputPNG_SHA256": "ed2623723894f36210b82e651866c801d7d712ee8077be08a463388de5dcef86"
+      }
+    ],
+    "nativePixels": 32768,
+    "RGBABytes": 131072
+  },
+  "seamPairChecks": [
+    {
+      "from": "grass_a",
+      "to": "grass_a",
+      "rightToLeftMaxRGBA": 0,
+      "bottomToTopMaxRGBA": 0
+    },
+    {
+      "from": "grass_a",
+      "to": "grass_b",
+      "rightToLeftMaxRGBA": 0,
+      "bottomToTopMaxRGBA": 0
+    },
+    {
+      "from": "grass_b",
+      "to": "grass_a",
+      "rightToLeftMaxRGBA": 0,
+      "bottomToTopMaxRGBA": 0
+    },
+    {
+      "from": "grass_b",
+      "to": "grass_b",
+      "rightToLeftMaxRGBA": 0,
+      "bottomToTopMaxRGBA": 0
+    }
+  ],
+  "edgeEqualityIsNotVisualPass": true,
+  "random3x3Layouts": [
+    {
+      "seed": 17,
+      "layout": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 61,
+      "layout": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "seed": 109,
+      "layout": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/art-previews/town-v5-r2-tiles-grass-random3seeds.png",
+      "sha256": "5cb0e17bbb86efc5c33267418d03b31052d68136264e3c37a045be5f90b74f5a"
+    },
+    {
+      "path": "docs/art-previews/town-v5-r2-tiles-grass-self-repeat.png",
+      "sha256": "0d3351b5237ceb3f09b94cb604dafe9d0f2adfb3bba7b1a9c5770b33ec991301"
+    },
+    {
+      "path": "docs/art-previews/town-v5-r2-tiles-grass-native2x.png",
+      "sha256": "6e2cc46635e2a1632135b5fcef78ceabf6e85636ab9f5fb117b68e29c905e18b"
+    },
+    {
+      "path": "docs/art-previews/town-v5-r2-tiles-grass-game-scale.png",
+      "sha256": "f4939e44c134fc2004a90b3fdeb82c5087a65c3a81f7996a488d0b825fcfc5d3"
+    }
+  ],
+  "camera": 1.6875,
+  "tileWorld": [
+    64,
+    64
+  ],
+  "tileScreen": [
+    108,
+    108
+  ],
+  "hero": {
+    "path": "art/incoming/hero_mage_default_idle_2f.png",
+    "sha256": "0ff7862cac754a5d27b5013e7f91cd4b7fc2d8dba9d9bebb58d94ca370efa7f3"
+  },
+  "heroBodyScreen": 126.5625,
+  "gameMixLayoutSeed73": [
+    [
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1
+    ]
+  ],
+  "producerVisualReviewCompleted": true,
+  "HeadAccepted": false,
+  "newCanonical": 0,
+  "runtimeIntegrated": false,
+  "builder": {
+    "path": "art/source/town-v5/round2/ground-tiles/proof_family.py",
+    "sha256": "1f26f92a65edbbe7d78ddd381b585662cd0509d29591c7be2345c7e26bd30887"
+  },
+  "producerVisualReview": {
+    "scope": "Personally opened all3random3x3 seeds, A/B selfrepeat native1x, native2x and FHDcamera1.6875 with unchangedhero127; no hard grid seams or a/b dark bands visible. Fine original blade repeats are inherent to two periodic tiles.",
+    "savedOutputs": [
+      {
+        "path": "docs/art-previews/town-v5-r2-tiles-grass-random3seeds.png",
+        "sha256": "5cb0e17bbb86efc5c33267418d03b31052d68136264e3c37a045be5f90b74f5a"
+      },
+      {
+        "path": "docs/art-previews/town-v5-r2-tiles-grass-self-repeat.png",
+        "sha256": "0d3351b5237ceb3f09b94cb604dafe9d0f2adfb3bba7b1a9c5770b33ec991301"
+      },
+      {
+        "path": "docs/art-previews/town-v5-r2-tiles-grass-native2x.png",
+        "sha256": "6e2cc46635e2a1632135b5fcef78ceabf6e85636ab9f5fb117b68e29c905e18b"
+      },
+      {
+        "path": "docs/art-previews/town-v5-r2-tiles-grass-game-scale.png",
+        "sha256": "f4939e44c134fc2004a90b3fdeb82c5087a65c3a81f7996a488d0b825fcfc5d3"
+      }
+    ],
+    "edgeEqualityNotOnlyCheck": true
+  }
+}
