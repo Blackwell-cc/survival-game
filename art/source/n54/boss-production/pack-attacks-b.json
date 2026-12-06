@@ -1,0 +1,24 @@
+{
+  "states": {
+    "wing_gust": {
+      "phases": ["gather", "windup", "gust beat", "recover"],
+      "events": {"releaseFrameProposals": [2], "activeDamageFrames": [], "feature": "near/far wing roots and tips, external gust not included", "actualDamageVerified": false, "externalFXIncluded": false},
+      "poses": [
+        {"key":"wing-gust-alpha","grid":[2,2],"index":0,"scale":0.6,"translation":[4,4]},
+        {"key":"wing-gust-alpha","grid":[2,2],"index":1,"scale":0.6,"translation":[4,4]},
+        {"key":"wing-gust-alpha","grid":[2,2],"index":2,"scale":0.6,"translation":[4,4]},
+        {"key":"wing-gust-alpha","grid":[2,2],"index":3,"scale":0.6,"translation":[4,4]}
+      ]
+    },
+    "tail_sweep": {
+      "phases": ["coil", "anticipate", "sweep across front", "recover"],
+      "events": {"activeFrameProposals": [2], "releaseFrames": [], "feature": "actual articulated tail blade tip, not body bounds", "actualDamageVerified": false, "externalFXIncluded": false},
+      "poses": [
+        {"key":"tail_sweep","grid":[2,2],"index":0,"scale":0.6,"translation":[4,4]},
+        {"key":"tail_sweep","grid":[2,2],"index":1,"scale":0.6,"translation":[4,4]},
+        {"key":"tail_sweep","grid":[2,2],"index":2,"scale":0.6,"translation":[4,4]},
+        {"key":"tail_sweep","grid":[2,2],"index":3,"scale":0.6,"translation":[4,4]}
+      ]
+    }
+  }
+}
