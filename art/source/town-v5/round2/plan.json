@@ -23,11 +23,12 @@
       40
     ],
     "stripOrientation": "landscape; grass interior at top, jagged grass fingers projecting toward stone at bottom; common identical endpoint 8nativepx to allow every a/b/c order",
-    "corners": "out/in top-down native128x128(world64x64), round; clear orientation diagram/metadata",
+    "corners": "out native128x128/world64; in native160x160/world80 so measured clean concave arc >=64world; both original uniformly normalized, no Y stretch or padding-only radius claim. User did not prescribe corner PNG dimensions.",
     "curve": "native256x256 quartercircle radius128world; actual grass band depth24-40world",
     "tufts": "4variants native64x64,80x64,64x64,96x96 corresponding grass/clover/tinyflower/grasswithgravel",
     "tiles": "grass_a/b+cobble_a/b native128x128 world64x64 opaque; each128grid exact×2 incoming256. ≤32RGB, no pureblack, matched a/b luminance, seamless random3x3.",
-    "palette": "edges≤32RGB,tufts≤24RGB,tiles≤32RGB; binaryalpha0/255 except opaque ground255. Topdown edges not cast directional shadow; standing stairsblackflooronly."
+    "palette": "edges≤32RGB,tufts≤24RGB,tiles≤32RGB; binaryalpha0/255 except opaque ground255. Topdown edges not cast directional shadow; standing stairsblackflooronly.",
+    "innerGrassMaterialMapping": "Static authored fringe/corner inner band can reveal a rectangular material seam at nonzero background tile phases. Per-placement compositor samples own new grass RGB at actual world tile phase only within inner blend band, preserving authored alpha and stone-side leaves. Record exact band/mapping and static-source limitations for Code C22; no new shape generation."
   },
   "guild": {
     "file": "art/incoming/prop_town5_guild_stairs.png",
