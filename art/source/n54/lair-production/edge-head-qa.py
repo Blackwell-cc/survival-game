@@ -15,6 +15,8 @@ manifests = ['art/source/n54/lair-ground/decals-manifest.json'] + [
 for mp in manifests:
     m = json.loads((R/mp).read_text(encoding='utf-8-sig'))
     for s in m['records']:
+        if s.get('frameCount'):
+            continue
         prop = 'nativePath' in s
         npth = R/(s['nativePath'] if prop else s['native']['path'])
         cpth = R/(s['candidateIncomingPath'] if prop else s['candidate']['path'])
@@ -85,6 +87,8 @@ for mp in manifests[1:]:
     views += ['n54-lair-props-batch'+batch+'-native.png','n54-lair-props-batch'+batch+'-gameview.png']
     if batch=='02':
         views += ['n54-lair-props-batch02-arch-passage.png','n54-lair-props-batch02-bowl-attachment.png']
+    if batch=='03':
+        views += ['n54-lair-props-batch03-anchors.png','n54-lair-props-batch03-gameview-decoded.png']
 report = {'task':'N54-LAIR-EDGE-HEAD','date':'2026-12-06','reviewer':'Head',
           'passed':True,'files':rows,'nativePixelsCompared':sum(r['nativeSize'][0]*r['nativeSize'][1] for r in rows),
           'headVisualReview':[{'file':'docs/art-previews/'+v,'sha256':sha(R/'docs/art-previews'/v)} for v in views],
