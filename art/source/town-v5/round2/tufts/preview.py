@@ -1,0 +1,19 @@
+"""Read-only floor/fringe snapshots + actual new decorative cutouts; no main preview edits."""
+from pathlib import Path
+from PIL import Image,ImageDraw,ImageFont
+import json,hashlib
+O=Path(__file__).resolve().parent;R=O.parents[4];OUT=R/'docs/art-previews';P='town-v5-r2-tufts';m=json.loads((O/'manifest.json').read_text('utf8'));G=R/'art/source/town-v5/round2/ground-tiles';F=ImageFont.truetype('C:/Windows/Fonts/tahoma.ttf',18);S=ImageFont.truetype('C:/Windows/Fonts/tahoma.ttf',12)
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def bind(p):return {'path':Path(p).relative_to(R).as_posix(),'sha256':sha(p)}
+def dump(p,d):Path(p).write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n')
+atlas=Image.new('RGBA',(1536,840),'#211c2a');d=ImageDraw.Draw(atlas);backdrops=[G/'native/tile_town5_cobble_a.png',G/'native/tile_town5_grass_a.png']
+for row,bp in enumerate(backdrops):
+ tile=Image.open(bp).convert('RGBA').resize((512,512),Image.Resampling.NEAREST)
+ for col,r in enumerate(m['records']):
+  x=col*384;y=row*420+32;atlas.alpha_composite(tile.crop((0,0,384,384)),(x,y));im=Image.open(R/r['nativePath']).convert('RGBA');q=im.resize((im.width*4,im.height*4),Image.Resampling.NEAREST);atlas.alpha_composite(q,(x+(384-q.width)//2,y+(384-q.height)//2));d.text((x+6,y-24),r['id']+f" / native{r['grid']} x4 / "+('cobble' if row==0 else 'grass'),font=S,fill='#f2e2bd')
+npth=OUT/f'{P}-native.png';atlas.convert('RGB').save(npth)
+source=OUT/'town-v5-r2-tiles-mixed-game-scale.png';game=Image.open(source).convert('RGBA');placements=[];scale=.5*1.6875;poses=[Image.Transpose.ROTATE_90,Image.Transpose.ROTATE_180,Image.Transpose.ROTATE_270]
+for i in range(16):
+ rec=m['records'][i%4];raw=Image.open(R/rec['nativePath']).convert('RGBA');rot=i%4;im=raw if rot==0 else raw.transpose(poses[rot-1]);q=im.resize((round(im.width*scale),round(im.height*scale)),Image.Resampling.BILINEAR);point=[75+i*115,[540,585,620][i%3]];pos=[round(point[0]-q.width/2),round(point[1]-q.height/2)];game.alpha_composite(q,tuple(pos));placements.append({'id':rec['id'],'native':bind(R/rec['nativePath']),'rotationDegrees':rot*90,'sourceNativeSize':rec['grid'],'rotatedNativeSize':list(im.size),'worldSizeBeforeRotation':rec['worldSize'],'drawScale':.5,'camera':1.6875,'screenPoint':point,'screenTopLeft':pos,'screenSize':list(q.size)})
+d=ImageDraw.Draw(game);d.rectangle((0,0,1919,119),fill='#211c2a');d.text((26,18),'FOUR NEW TUFTS / ACTUAL GROUND + W1 FRINGES / CAMERA1.6875 / HERO127px',font=F,fill='#f2e2bd');d.text((26,54),'Grass/clover/tinyflowers/gravel source cutouts. Rotations0/90/180/270 shown; decorative only, no collision object.',font=S,fill='#d9ccde');d.text((26,80),'16examples along1137.78world testedge =1.406tufts per100world. Source proof, not final town placement or runtime capture.',font=S,fill='#d9ccde');gp=OUT/f'{P}-game-scale.png';game.convert('RGB').save(gp);zoom=game.crop((180,440,1780,670)).resize((1920,276),Image.Resampling.NEAREST);zp=OUT/f'{P}-edge-detail.png';zoom.convert('RGB').save(zp)
+body=R/'art/incoming/hero_mage_default_idle_2f.png';proof={'outputs':[bind(npth),bind(gp),bind(zp)],'backdropTiles':[bind(p) for p in backdrops],'readonlyBaseMixedView':bind(source),'actualUnchangedHero':bind(body),'heroBodyScreen':126.5625,'placements':placements,'examples':16,'testEdgeWorldLength':1920/1.6875,'exampleDensityPer100World':16/(1920/1.6875)*100,'recommendedStraightEdgeDensityProposalPer100World':[1,2],'densityIsCompositorProposalNotRuntimeRule':True,'screenshotRuntime':False,'producerVisualReviewCompleted':False,'builder':bind(Path(__file__))};dump(O/'proof.json',proof);m['proof']=bind(O/'proof.json');dump(O/'manifest.json',m);print(json.dumps({'nativeProof':str(npth),'examples':16,'density':proof['exampleDensityPer100World'],'heroBodyScreen':126.5625}))

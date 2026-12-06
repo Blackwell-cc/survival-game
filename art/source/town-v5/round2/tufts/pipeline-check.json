@@ -1,0 +1,121 @@
+{
+  "command": [
+    "npm.cmd",
+    "run",
+    "art",
+    "--",
+    "--out=D:/UPCLASS-W2-TOWN-R2-TUFTS-CHECK",
+    "D:\\UPCLASS-W2\\art\\source\\town-v5\\round2\\tufts\\candidates\\tile_town5_grass_tuft_a.png",
+    "D:\\UPCLASS-W2\\art\\source\\town-v5\\round2\\tufts\\candidates\\tile_town5_grass_tuft_b.png",
+    "D:\\UPCLASS-W2\\art\\source\\town-v5\\round2\\tufts\\candidates\\tile_town5_grass_tuft_c.png",
+    "D:\\UPCLASS-W2\\art\\source\\town-v5\\round2\\tufts\\candidates\\tile_town5_grass_tuft_d.png"
+  ],
+  "returnCode": 0,
+  "stdout": "\n> game-online@0.0.1 art\n> node tools/pixelate.mjs --out=D:/UPCLASS-W2-TOWN-R2-TUFTS-CHECK D:\\UPCLASS-W2\\art\\source\\town-v5\\round2\\tufts\\candidates\\tile_town5_grass_tuft_a.png D:\\UPCLASS-W2\\art\\source\\town-v5\\round2\\tufts\\candidates\\tile_town5_grass_tuft_b.png D:\\UPCLASS-W2\\art\\source\\town-v5\\round2\\tufts\\candidates\\tile_town5_grass_tuft_c.png D:\\UPCLASS-W2\\art\\source\\town-v5\\round2\\tufts\\candidates\\tile_town5_grass_tuft_d.png\n\nOK   tile_town5_grass_tuft_a.png: 128x128 is an exact x2 pixel grid -> 64x64, unchanged otherwise\nOK   tile_town5_grass_tuft_b.png: 160x128 is an exact x2 pixel grid -> 80x64, unchanged otherwise\nOK   tile_town5_grass_tuft_c.png: 128x128 is an exact x2 pixel grid -> 64x64, unchanged otherwise\nOK   tile_town5_grass_tuft_d.png: 192x192 is an exact x2 pixel grid -> 96x96, unchanged otherwise\n\n4 converted, 0 failed -> D:/UPCLASS-W2-TOWN-R2-TUFTS-CHECK\n",
+  "stderr": "",
+  "passed": true,
+  "checks": [
+    {
+      "id": "grass_tuft_a",
+      "native": {
+        "path": "art/source/town-v5/round2/tufts/native/tile_town5_grass_tuft_a.png",
+        "sha256": "142ad4b9c923cf38c297d1e4c253a2dd939b75d1d9c25663b047e39d10132ced"
+      },
+      "candidate": {
+        "path": "art/source/town-v5/round2/tufts/candidates/tile_town5_grass_tuft_a.png",
+        "sha256": "c8973af6ed8d5665b8e5de5ab1e264124516d99809b1318b0725621fbd0833cc"
+      },
+      "size": [
+        64,
+        64
+      ],
+      "worldSize": [
+        32.0,
+        32.0
+      ],
+      "sourceRGBA_SHA256": "7e1dc16774929d833a7f2544f34c6d99d49fd0e8df28fcf52357e875d2de20db",
+      "outputPNG_SHA256": "13c8feb79eb928c78ea833e33206ba18b3f2543a9ea6ad96c9a7a234f2c59461",
+      "fullRGBAexact": true,
+      "paletteCount": 4,
+      "binaryAlpha": true,
+      "occupancyPixels": 907
+    },
+    {
+      "id": "grass_tuft_b",
+      "native": {
+        "path": "art/source/town-v5/round2/tufts/native/tile_town5_grass_tuft_b.png",
+        "sha256": "98e7c1465247728b2ab326e0cec34bfb61f377d810e6eb1a7fc4198cf6b60f15"
+      },
+      "candidate": {
+        "path": "art/source/town-v5/round2/tufts/candidates/tile_town5_grass_tuft_b.png",
+        "sha256": "2ebb75034f73add969b83de5723c15d70da58ec86a8d985457c8c0c89ecef418"
+      },
+      "size": [
+        80,
+        64
+      ],
+      "worldSize": [
+        40.0,
+        32.0
+      ],
+      "sourceRGBA_SHA256": "a2b05ab72562be1feef5a0769a2f52a4afda1670c9794621887d6de8b9d6fea5",
+      "outputPNG_SHA256": "7e327028d4b93eab1f4bf27d1101ed1efca6d43f5d3944ed68765e9856299e2b",
+      "fullRGBAexact": true,
+      "paletteCount": 4,
+      "binaryAlpha": true,
+      "occupancyPixels": 598
+    },
+    {
+      "id": "grass_tuft_c",
+      "native": {
+        "path": "art/source/town-v5/round2/tufts/native/tile_town5_grass_tuft_c.png",
+        "sha256": "d2e02c6ef87bcf7d40ec80fe4bb8b76e4fe79308aa329b8233e379cbcf575530"
+      },
+      "candidate": {
+        "path": "art/source/town-v5/round2/tufts/candidates/tile_town5_grass_tuft_c.png",
+        "sha256": "e4981a039e13c62bfd8070ec2b636c6035dc46507186eecaf6f5d4db5646aaa5"
+      },
+      "size": [
+        64,
+        64
+      ],
+      "worldSize": [
+        32.0,
+        32.0
+      ],
+      "sourceRGBA_SHA256": "8a33c5f1a50687bb8cd7d71a65e63b840f0c134ea4adca5a5dd2adc3700aa064",
+      "outputPNG_SHA256": "c76ad99fad000a1b5f9d550c07ee1e4bcb98aa6399107cf1f9add3773a876081",
+      "fullRGBAexact": true,
+      "paletteCount": 6,
+      "binaryAlpha": true,
+      "occupancyPixels": 1189
+    },
+    {
+      "id": "grass_tuft_d",
+      "native": {
+        "path": "art/source/town-v5/round2/tufts/native/tile_town5_grass_tuft_d.png",
+        "sha256": "f32675544a8486ce5a1710d6136a5c79d63068088940796a0e7d4aa36e624813"
+      },
+      "candidate": {
+        "path": "art/source/town-v5/round2/tufts/candidates/tile_town5_grass_tuft_d.png",
+        "sha256": "5486a770bdeb4c44a1435f19839550d699b319eb7734da85e8c88f69c8e880ce"
+      },
+      "size": [
+        96,
+        96
+      ],
+      "worldSize": [
+        48.0,
+        48.0
+      ],
+      "sourceRGBA_SHA256": "c6d020f5b7153143a8ee5a984d21f0232da608934b0db50a88363e3c87a076e1",
+      "outputPNG_SHA256": "ccef195b3e1e42a4f81473d88e1c65fefbca8652cbd483876e9d4468f35a766b",
+      "fullRGBAexact": true,
+      "paletteCount": 10,
+      "binaryAlpha": true,
+      "occupancyPixels": 2435
+    }
+  ],
+  "nativePixels": 22528,
+  "RGBABytes": 90112
+}
