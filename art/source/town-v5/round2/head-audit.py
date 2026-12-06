@@ -63,6 +63,11 @@ def main():
         assert sha(R/file) == digest, ('Registry changed', file)
     assert j['actors'] == base['actors'], 'Actor source, position, scale or pose changed'
     assert sha(R/j['sourceStructure']) == base['structureSHA256']
+    placements_before = read(R/'art/source/town-v5/round2/placement-baseline.json')['pilotPlacements']
+    current_placements = [(e['id'], tuple(e['footWorld'])) for e in j['pilotPlacements']]
+    for old in placements_before:
+        if old['id'] != 'guild_hall':
+            assert (old['id'], tuple(old['footWorld'])) in current_placements, ('Original prop moved', old)
     before = {v['file']: v for v in base['viewsBefore']}
     for v in j['views']:
         old = before[v['file']]
@@ -102,6 +107,7 @@ def main():
             ha['door'][i]-ha['origin'][i]+sa['origin'][i] for i in range(2)]
     top = sa['topStepCentre']
     assert (top[1]-door[1])/2 >= 60, 'Door-to-top-step landing must be >=60world'
+    assert 40 <= sa['retainingFaceHeightWorld'] <= 60
     start = np.asarray(door, dtype=float)
     end = np.asarray(sa.get('footBottom', sa['origin']), dtype=float)
     native = np.asarray(Image.open(R/stairs['nativeFile']).convert('RGBA'))
@@ -119,6 +125,8 @@ def main():
                   unchangedCameras=3, registryUnchanged=True,
                   doorProjectedNative=door, landingDepthWorld=(top[1]-door[1])/2,
                   hallSeatYNative=sa['hallSeatY'], worldRouteSamples=97,
+                  retainingFaceHeightWorld=sa['retainingFaceHeightWorld'],
+                  originalPropPlacementsPreserved=True,
                   actualOpaqueWalkSurface=True, wallBlocksExcludeRoute=True,
                   visualReviewPending=True, runtimeTested=False, ownerApproved=False,
                   PartBAndCAllowed=False, sourceManifestSHA256=sha(D/'town-v5-pilot-assets.json'))
