@@ -658,7 +658,7 @@
       "animation": "docs/art-previews/n52-mage-vfx-frost.gif",
       "notes": "docs/art-previews/n52-mage-vfx.md",
       "usageCounts": {
-        "ready-to-integrate": 25
+        "integrated-code-referenced": 25
       }
     },
     {
@@ -671,7 +671,7 @@
       "animation": "docs/art-previews/n53-bolt.gif",
       "notes": "docs/art-previews/n53-mage-vfx.md",
       "usageCounts": {
-        "ready-to-integrate": 27
+        "integrated-code-referenced": 27
       }
     },
     {
@@ -20998,9 +20998,12 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
-        "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21029,9 +21032,12 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
-        "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21060,9 +21066,12 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
-        "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21091,9 +21100,12 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
-        "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21122,9 +21134,12 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
-        "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21144,11 +21159,21 @@
       "cellSize": 128,
       "frames": 1,
       "runtimeTarget": "public/assets/fx_cast_circle_fire_1f.png",
+      "runtimeSnapshot": {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "aa43b828e6636f4ad0fc2dd96a044461133fa20bfad417214ded32678b032efa"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
-        "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21177,9 +21202,12 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
-        "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21199,11 +21227,21 @@
       "cellSize": 64,
       "frames": 8,
       "runtimeTarget": "public/assets/fx_cast_orb_fire_8f.png",
+      "runtimeSnapshot": {
+        "size": [
+          512,
+          64
+        ],
+        "sha256": "915106c8f143796007009d8bea48ccd46c60e668fcbda9cda9640cd065c072a8"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
-        "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21232,9 +21270,12 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
-        "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21254,11 +21295,21 @@
       "cellSize": 192,
       "frames": 12,
       "runtimeTarget": "public/assets/fx_cast_burst_fire_12f.png",
+      "runtimeSnapshot": {
+        "size": [
+          2304,
+          192
+        ],
+        "sha256": "6f632e4657d58bba3a6161cf0cf63a84577df6b52b03e34687b24e7d5e78e776"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "N52c-R2ผ่านClaude19974d3/16e6beeแล้ว และเก็บwarm-orange rimเฟรม1–3พร้อมชุดท้ายตามที่ขอ",
-        "notes": "Current SHA6f632e4657d58bba3a6161cf0cf63a84577df6b52b03e34687b24e7d5e78e776. Frames4–12 exact acceptedR2; first3 alpha geometry and opaque flare exact, only partial-alpha brown RGB normalized to warm252,156,64. NORMAL body and separate central core ADD. No runtime integration claim."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "notes": "Current SHA6f632e4657d58bba3a6161cf0cf63a84577df6b52b03e34687b24e7d5e78e776. Frames4–12 exact acceptedR2; first3 alpha geometry and opaque flare exact, only partial-alpha brown RGB normalized to warm252,156,64. NORMAL body and separate central core ADD. No runtime integration claim. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe"
       }
     },
     {
@@ -21287,9 +21338,12 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
-        "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21318,9 +21372,12 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
-        "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21349,9 +21406,12 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
-        "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21380,9 +21440,12 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
-        "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21411,9 +21474,12 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
-        "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21442,9 +21508,12 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
-        "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21464,11 +21533,21 @@
       "cellSize": 128,
       "frames": 8,
       "runtimeTarget": "public/assets/fx_fireball_8f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          128
+        ],
+        "sha256": "2137dcb216b4cdb26ede2c402f559f47654dbe16b05dac862c4fe203b5ac98fd"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
-        "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21488,11 +21567,21 @@
       "cellSize": 256,
       "frames": 14,
       "runtimeTarget": "public/assets/fx_fireball_explode_14f.png",
+      "runtimeSnapshot": {
+        "size": [
+          3584,
+          256
+        ],
+        "sha256": "b5a931a999b5c26b33e680fe9cf884e359e6b570d414d8f29fef119c7c3bf2c0"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
-        "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21512,11 +21601,21 @@
       "cellSize": 160,
       "frames": 8,
       "runtimeTarget": "public/assets/fx_fireball_max_8f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1280,
+          160
+        ],
+        "sha256": "896a404d8dd1c131048f77d5940dec5a4bb42c9737e24b2f6c2e75c9301eb053"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
-        "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21536,11 +21635,21 @@
       "cellSize": 256,
       "frames": 16,
       "runtimeTarget": "public/assets/fx_fireball_max_explode_16f.png",
+      "runtimeSnapshot": {
+        "size": [
+          4096,
+          256
+        ],
+        "sha256": "b9b78f28c4a01e2be9e701fc1742f99aeb67ff3175c6215c0faa69a23e78a713"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
-        "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21560,11 +21669,21 @@
       "cellSize": 128,
       "frames": 8,
       "runtimeTarget": "public/assets/fx_fire_smoke_8f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          128
+        ],
+        "sha256": "3ffc801a2562ae261b059035428f90c23c719b974f1ef1800dfd87c9873c6aaa"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
-        "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21584,11 +21703,21 @@
       "cellSize": 128,
       "frames": 8,
       "runtimeTarget": "public/assets/fx_fire_glow_8f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          128
+        ],
+        "sha256": "3d06e0366e6d21c6dc9cb914c200b52a6b8ddfc2c82bb9d7123bea9567b06236"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "N52dแสงนุ่มรุ่นใหม่Headตรวจผ่านและClaudeผ่านแล้วตามprompt57/AUTO8b3adc7 รอการนำเข้าตามruntimeจริง",
-        "notes": "Current SHA3d06e0366e6d21c6dc9cb914c200b52a6b8ddfc2c82bb9d7123bea9567b06236. Head independent dffccb8; Claude review in prompt57 says passes (52e3f7d, recorded8b3adc7). Previous filled disk/pinwheel stay superseded. No gameplay test claimed."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "notes": "Current SHA3d06e0366e6d21c6dc9cb914c200b52a6b8ddfc2c82bb9d7123bea9567b06236. Head independent dffccb8; Claude review in prompt57 says passes (52e3f7d, recorded8b3adc7). Previous filled disk/pinwheel stay superseded. No gameplay test claimed. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe"
       }
     },
     {
@@ -21608,11 +21737,21 @@
       "cellSize": 48,
       "frames": 6,
       "runtimeTarget": "public/assets/fx_fire_ember_6f.png",
+      "runtimeSnapshot": {
+        "size": [
+          288,
+          48
+        ],
+        "sha256": "308f38929d14215484d775dc83c4696c178aa6720b7e2d0f2878eb99b8523930"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
-        "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21632,11 +21771,21 @@
       "cellSize": 128,
       "frames": 8,
       "runtimeTarget": "public/assets/fx_fire_ground_8f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          128
+        ],
+        "sha256": "cc761879101801ed33c3084a257ae8f2d27fa3c8cc67c06ece7dcc2683db23f5"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
-        "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21656,11 +21805,21 @@
       "cellSize": 128,
       "frames": 1,
       "runtimeTarget": "public/assets/fx_fire_scorch_1f.png",
+      "runtimeSnapshot": {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "03c8935dc5c3324440a379572160749c2288c0e52f3b4574310bee2b7283c445"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
-        "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21689,9 +21848,12 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (bolt) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/scenes/RunScene.ts drawShots (bolt flight) · src/render/frostOrbitFx.ts (bolt hit)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/scenes/RunScene.ts drawShots (bolt flight) · src/render/frostOrbitFx.ts (bolt hit). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21720,9 +21882,12 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (bolt) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/scenes/RunScene.ts drawShots (bolt flight) · src/render/frostOrbitFx.ts (bolt hit)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/scenes/RunScene.ts drawShots (bolt flight) · src/render/frostOrbitFx.ts (bolt hit). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21751,9 +21916,12 @@
       },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (bolt) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/scenes/RunScene.ts drawShots (bolt flight) · src/render/frostOrbitFx.ts (bolt hit)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/scenes/RunScene.ts drawShots (bolt flight) · src/render/frostOrbitFx.ts (bolt hit). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21773,11 +21941,21 @@
       "cellSize": 64,
       "frames": 8,
       "runtimeTarget": "public/assets/fx_cast_orb_arcane_8f.png",
+      "runtimeSnapshot": {
+        "size": [
+          512,
+          64
+        ],
+        "sha256": "4107ffca40777df7ebc1043cdb1bf4fd5892360bd6a1b181f091866311e5a91f"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21797,11 +21975,21 @@
       "cellSize": 64,
       "frames": 12,
       "runtimeTarget": "public/assets/fx_spark_hit_12f.png",
+      "runtimeSnapshot": {
+        "size": [
+          768,
+          64
+        ],
+        "sha256": "4c93b405c4904aa2e8d027f9b29652c09576cc53e18cca703e7dc1ac5c68b5c3"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21821,11 +22009,21 @@
       "cellSize": 96,
       "frames": 12,
       "runtimeTarget": "public/assets/fx_spark_hit_max_12f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1152,
+          96
+        ],
+        "sha256": "e36b9e9654c4171ff56260bf07072a09da14cf8e65de39e26a901cfad1db3121"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21845,11 +22043,21 @@
       "cellSize": 64,
       "frames": 8,
       "runtimeTarget": "public/assets/fx_cast_orb_storm_8f.png",
+      "runtimeSnapshot": {
+        "size": [
+          512,
+          64
+        ],
+        "sha256": "15cea2d98d37ae8c0a5e5d19e9df00eb6396395f3f61d2d9d290516446cb6dc2"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21869,11 +22077,21 @@
       "cellSize": 128,
       "frames": 8,
       "runtimeTarget": "public/assets/fx_meteor_8f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          128
+        ],
+        "sha256": "d9a8ebd0ce3705d3901b08cd0e5ec4fee770631cbbd5bb47dfe60e42bf15d0f1"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21893,11 +22111,21 @@
       "cellSize": 256,
       "frames": 1,
       "runtimeTarget": "public/assets/fx_meteor_target_1f.png",
+      "runtimeSnapshot": {
+        "size": [
+          256,
+          256
+        ],
+        "sha256": "e85f80e2dcba2638e0c99160fa8b2615f98db59837b62e70de1e5a9169f5c596"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21917,11 +22145,21 @@
       "cellSize": 256,
       "frames": 12,
       "runtimeTarget": "public/assets/fx_meteor_impact_12f.png",
+      "runtimeSnapshot": {
+        "size": [
+          3072,
+          256
+        ],
+        "sha256": "23b92a94c03c92c3b79bee1c3bf7bf631d77caac501f5ba5360917cef76a8387"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21941,11 +22179,21 @@
       "cellSize": 128,
       "frames": 1,
       "runtimeTarget": "public/assets/fx_meteor_crater_1f.png",
+      "runtimeSnapshot": {
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "4300b15cb4b9469597ae6bc6264011638eaf303e695bb710cdf9a8a39bdeda94"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21965,11 +22213,21 @@
       "cellSize": 192,
       "frames": 8,
       "runtimeTarget": "public/assets/fx_meteor_max_8f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1536,
+          192
+        ],
+        "sha256": "c6a3dd7a6e949f2358458e22dd1b7e8f2e13a954e183bf441bba7df21885fc27"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -21989,11 +22247,21 @@
       "cellSize": 256,
       "frames": 16,
       "runtimeTarget": "public/assets/fx_meteor_max_impact_16f.png",
+      "runtimeSnapshot": {
+        "size": [
+          4096,
+          256
+        ],
+        "sha256": "76709cd9b54f0e784c282954cdb39e523ec7ce71548fca920672c6b87c36159a"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
-        "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe",
+        "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
       }
     },
     {
@@ -22013,11 +22281,21 @@
       "cellSize": 192,
       "frames": 8,
       "runtimeTarget": "public/assets/fx_shield_bubble_8f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1536,
+          192
+        ],
+        "sha256": "abcafa1d5b249f3e29dee751db4a34585d2620d1f23dfc0efdf8cab69b83c5a0"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "โล่เวทแบบฟอง — Claude ตรวจผ่าน 2026-12-06 (44cbe61) ยังไม่อ้างเข้า runtime",
-        "notes": "Claude review 2026-12-06 (44cbe61): pass. Clear interior, readable rim over grass (NORMAL) and dark (ADD). Not integrated in game code yet."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "notes": "Claude review 2026-12-06 (44cbe61): pass. Clear interior, readable rim over grass (NORMAL) and dark (ADD). Not integrated in game code yet. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe"
       }
     },
     {
@@ -22037,11 +22315,21 @@
       "cellSize": 192,
       "frames": 12,
       "runtimeTarget": "public/assets/fx_shield_break_12f.png",
+      "runtimeSnapshot": {
+        "size": [
+          2304,
+          192
+        ],
+        "sha256": "1a10d9fa90367fba5906080795418523ae8e98b149de061b1a063b2d13d9df8a"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "โล่เวทแตก (N53e) — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-        "notes": "Claude review 2026-12-06 (N53e, 30e602b/54c08ae): pass. Middle third of every cell is fully clear (alpha 0), clean edges, same name/grid/frame count. Hero reads clearly inside on grass (NORMAL) and dark (ADD). Rim, cracks and shards kept; inside clear. Earlier 44cbe61 version (milky film) stays in git history."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "notes": "Claude review 2026-12-06 (N53e, 30e602b/54c08ae): pass. Middle third of every cell is fully clear (alpha 0), clean edges, same name/grid/frame count. Hero reads clearly inside on grass (NORMAL) and dark (ADD). Rim, cracks and shards kept; inside clear. Earlier 44cbe61 version (milky film) stays in git history. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe"
       }
     },
     {
@@ -22061,11 +22349,21 @@
       "cellSize": 192,
       "frames": 8,
       "runtimeTarget": "public/assets/fx_shield_max_8f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1536,
+          192
+        ],
+        "sha256": "90ed6aeabe4c48ecb7700971de09f3a190cabf0ba40361057ba395ac3d253718"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "โล่เวทร่างเต็ม (N53e) — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-        "notes": "Claude review 2026-12-06 (N53e, 30e602b/54c08ae): pass. Middle third of every cell is fully clear (alpha 0), clean edges, same name/grid/frame count. Hero reads clearly inside on grass (NORMAL) and dark (ADD). Dome now matches the bubble silhouette and size, with gold rim trim and a small gold rune ring on the ground. The crystal facets read only as small glints, so Max is a subtle step up from the bubble; owner may ask for more. Earlier 44cbe61 version stays in git history."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "notes": "Claude review 2026-12-06 (N53e, 30e602b/54c08ae): pass. Middle third of every cell is fully clear (alpha 0), clean edges, same name/grid/frame count. Hero reads clearly inside on grass (NORMAL) and dark (ADD). Dome now matches the bubble silhouette and size, with gold rim trim and a small gold rune ring on the ground. The crystal facets read only as small glints, so Max is a subtle step up from the bubble; owner may ask for more. Earlier 44cbe61 version stays in git history. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe"
       }
     },
     {
@@ -22085,11 +22383,21 @@
       "cellSize": 128,
       "frames": 12,
       "runtimeTarget": "public/assets/fx_blink_out_12f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1536,
+          128
+        ],
+        "sha256": "12e4e4d4b13c1fa7511969fba985a5915d312d64ec90161508d0b9356ced7d67"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "วาร์ปออก — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-        "notes": "Claude review 2026-12-06 (blink): pass. 12 unique frames, 128 cells, clean edges. Violet: draw NORMAL over grass (ADD on grass goes pale lilac). Checked NORMAL on grass myself (Codex proof shows only ADD): colour holds; the thin tails read slightly grey-violet, acceptable at game scale."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "notes": "Claude review 2026-12-06 (blink): pass. 12 unique frames, 128 cells, clean edges. Violet: draw NORMAL over grass (ADD on grass goes pale lilac). Checked NORMAL on grass myself (Codex proof shows only ADD): colour holds; the thin tails read slightly grey-violet, acceptable at game scale. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe"
       }
     },
     {
@@ -22109,11 +22417,21 @@
       "cellSize": 128,
       "frames": 12,
       "runtimeTarget": "public/assets/fx_blink_in_12f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1536,
+          128
+        ],
+        "sha256": "68f5b8ce2d1b8c63bce86a7875f30dad0e5577ff2a8daf13f476ce0947805935"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "วาร์ปเข้า — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-        "notes": "Claude review 2026-12-06 (blink): pass. 12 unique frames, 128 cells, clean edges. Violet: draw NORMAL over grass (ADD on grass goes pale lilac). Checked NORMAL on grass myself (Codex proof shows only ADD): colour holds; the thin tails read slightly grey-violet, acceptable at game scale."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "notes": "Claude review 2026-12-06 (blink): pass. 12 unique frames, 128 cells, clean edges. Violet: draw NORMAL over grass (ADD on grass goes pale lilac). Checked NORMAL on grass myself (Codex proof shows only ADD): colour holds; the thin tails read slightly grey-violet, acceptable at game scale. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe"
       }
     },
     {
@@ -22133,11 +22451,21 @@
       "cellSize": 128,
       "frames": 12,
       "runtimeTarget": "public/assets/fx_blink_ghost_max_12f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1536,
+          128
+        ],
+        "sha256": "3e454e523a6c5a16750811fc1579cae8e11172083317bb7cf5215a02c17e6936"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เงาน้ำแข็งร่างเต็ม — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-        "notes": "Claude review 2026-12-06 (blink): pass. 12 unique frames, 128 cells, clean edges. Ice Mage afterimage shattering into shards; NORMAL on grass and dark reads clearly. Silhouette follows the HERO5 Mage identity."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "notes": "Claude review 2026-12-06 (blink): pass. 12 unique frames, 128 cells, clean edges. Ice Mage afterimage shattering into shards; NORMAL on grass and dark reads clearly. Silhouette follows the HERO5 Mage identity. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe"
       }
     },
     {
@@ -22157,11 +22485,21 @@
       "cellSize": 128,
       "frames": 8,
       "runtimeTarget": "public/assets/fx_icelance_8f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1024,
+          128
+        ],
+        "sha256": "41ee93d1a860e4801cea8199e3ab9b3d6382bfc1d8e9d0a476aff0e9c8deaee3"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "หอกน้ำแข็ง — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-        "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Clear ice spear; blue keeps its colour over grass with NORMAL."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Clear ice spear; blue keeps its colour over grass with NORMAL. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe"
       }
     },
     {
@@ -22181,11 +22519,21 @@
       "cellSize": 192,
       "frames": 8,
       "runtimeTarget": "public/assets/fx_icelance_max_8f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1536,
+          192
+        ],
+        "sha256": "0350ebc2cd6289a55c939d923088627b145431d981dd31576f8ad810c8206ef2"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "หอกน้ำแข็งร่างเต็ม — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-        "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Big frost lance with a spiral ring; reads well over grass with NORMAL. Minor: a few grey fringe pixels along the top edge over dark, not worth a fix."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Big frost lance with a spiral ring; reads well over grass with NORMAL. Minor: a few grey fringe pixels along the top edge over dark, not worth a fix. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe"
       }
     },
     {
@@ -22205,11 +22553,21 @@
       "cellSize": 64,
       "frames": 1,
       "runtimeTarget": "public/assets/fx_icelance_trail_1f.png",
+      "runtimeSnapshot": {
+        "size": [
+          64,
+          64
+        ],
+        "sha256": "e798920c6afd21996e33a59cbd7f30ff2e7d3a648aa83121defcc296561bf4d9"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "รอยหอกน้ำแข็ง — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-        "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Small frost trail; fine on grass and dark."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Small frost trail; fine on grass and dark. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe"
       }
     },
     {
@@ -22229,11 +22587,21 @@
       "cellSize": 160,
       "frames": 8,
       "runtimeTarget": "public/assets/fx_storm_cloud_8f.png",
+      "runtimeSnapshot": {
+        "size": [
+          1280,
+          160
+        ],
+        "sha256": "51ea5c6e6ee516143953c7fcff6db89bd6f33fd678385a91eecb23a91b1c3945"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เมฆพายุ — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-        "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Violet storm cloud with inner flashes; keeps its colour over grass with NORMAL."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Violet storm cloud with inner flashes; keeps its colour over grass with NORMAL. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe"
       }
     },
     {
@@ -22253,11 +22621,21 @@
       "cellSize": 256,
       "frames": 12,
       "runtimeTarget": "public/assets/fx_storm_strike_12f.png",
+      "runtimeSnapshot": {
+        "size": [
+          3072,
+          256
+        ],
+        "sha256": "c68c5cfdc89c7d3331e88c9b663c51edf520afef746153dea707c21c66f07250"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "สายฟ้าฟาด — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-        "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Gold lightning bolt with ground burst; ADD is fine on grass and dark."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Gold lightning bolt with ground burst; ADD is fine on grass and dark. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe"
       }
     },
     {
@@ -22277,11 +22655,21 @@
       "cellSize": 256,
       "frames": 12,
       "runtimeTarget": "public/assets/fx_storm_strike_max_12f.png",
+      "runtimeSnapshot": {
+        "size": [
+          3072,
+          256
+        ],
+        "sha256": "93e3be4c9b660849ee47d58436c3a0da0f17291688d255b2d3401bbef0040ba9"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "สายฟ้าฟาดร่างเต็ม — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-        "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Violet/white branching strike with gold ground ring; reads well over grass with NORMAL."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Violet/white branching strike with gold ground ring; reads well over grass with NORMAL. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe"
       }
     },
     {
@@ -22301,11 +22689,21 @@
       "cellSize": 256,
       "frames": 12,
       "runtimeTarget": "public/assets/fx_maxform_pillar_12f.png",
+      "runtimeSnapshot": {
+        "size": [
+          3072,
+          256
+        ],
+        "sha256": "ce38eaf942dd2a1366d39ad988c8b6ee3993c3416c8dc360de24303e7bf5dbf5"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "เสาแสงร่างเต็ม — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-        "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Twin gold light pillars; good over grass with NORMAL. Minor: over dark the pillars carry a faint grey film; fine if drawn NORMAL or ADD in game."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Twin gold light pillars; good over grass with NORMAL. Minor: over dark the pillars carry a faint grey film; fine if drawn NORMAL or ADD in game. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe"
       }
     },
     {
@@ -22325,11 +22723,21 @@
       "cellSize": 192,
       "frames": 12,
       "runtimeTarget": "public/assets/fx_levelup_ring_12f.png",
+      "runtimeSnapshot": {
+        "size": [
+          2304,
+          192
+        ],
+        "sha256": "2b88cd568026abcd1e2a99b9fb2c854e6faa2056745cd7deac81d43f65353731"
+      },
       "selection": "current-canonical",
       "usage": {
-        "status": "ready-to-integrate",
-        "description": "วงแสงอัปเลเวล — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-        "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Gold sun-ray ring that bursts into sparkles; clear on grass and dark."
+        "status": "integrated-code-referenced",
+        "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+        "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Gold sun-ray ring that bursts into sparkles; clear on grass and dark. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+        "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+        "referenceKind": "optional-file",
+        "integrationRevision": "85af0fe"
       }
     },
     {

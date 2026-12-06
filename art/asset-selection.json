@@ -3586,8 +3586,8 @@
       "prompt": "art/prompts/57-mage-skill-vfx.md",
       "initialDeliveryCommit": "fcf1aed6d4aa017e4c3b287acf6761f018cce209",
       "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "เจ้าของผ่านน้ำแข็ง/วงร่าย16และลูกไฟ/ระเบิด/ควัน5แล้ว (ผ่านทั้งหมด) Claudeผ่านถ่านไฟ ไฟบนพื้น รอยไหม้ และขอบแสงเฟรม1–3แล้ว แสงร้อนfx_fire_glow_8fไม่ผ่าน แก้เป็นN52d ยังไม่อ้างเข้าเกม",
+        "status": "integrated-code-referenced",
+        "description": "ทุกไฟล์ในชุดนี้เข้าเกมแล้ว 2026-12-06 (ดูรายไฟล์)",
         "notes": "Owner approved the round-2 frost orbit and cast set 2026-12-05 night with two fixes (N52c): fx_frost_halo_max_8f and fx_frost_aura_8f read as pale green on grass (near-white low-alpha fog), fx_cast_burst_fire_12f ends in beige/brown blotches. Those 3 files get redone in place. Native sheets preserve 0/64/128/192/255 alpha and <=64 visible RGB. Replaces rejected N52 round1. N52c corrected in place by W1, art2319863: clear blue ice wisps/ring without fog wash, bright ember tail in fire burst frames7–12, approved first6 exact, other13 exact. Head reviewed every frame on actual grass and dark with NORMAL/ADD plus actual GIF frames; this is head correction verification, not a claim of owner reapproval or runtime testing. Owner approved the first 5 fire files (fireball, fireball max, both explosions, smoke) 2026-12-05 night: \"ผ่านทั้งหมด\", including the current smoke tone (no smoke recolour). The last 4 fire files follow the same approved style and need only Claude review. Final delivery adds four fire sheets (art8c30de4) under the approved style and the frame1–3 warm-orange rim requested16e6bee. Head checked25 sheets/205frames, full5479424RGBA pixels, all allowed alpha and <=64 visible RGB, every cell border2, all hashes and source-output COPY preserved. Preview-only1151503 places scorch/ground effects at actual slime feet below actors. Earlier versions remain in merge history; current selection is round2 only. Last4 need Claude review, not another owner style gate. Claude final review 2026-12-05 night (a264d5a): fx_fire_ground_8f, fx_fire_scorch_1f, fx_fire_ember_6f pass; fx_cast_burst_fire_12f frames1–3 warm rim passes (slight olive on grass accepted); fx_fire_glow_8f fails (filled alpha-128 disk, dull brick red with a grey-white blob; big yellow disk over grass with ADD) and is redone in place as N52d. N52d (52e3f7d) passes Claude review 2026-12-06: all 25 N52b files are now ready."
       },
       "files": [
@@ -3619,14 +3619,204 @@
       ],
       "usageOverrides": {
         "fx_cast_burst_fire_12f.png": {
-          "status": "ready-to-integrate",
-          "description": "N52c-R2ผ่านClaude19974d3/16e6beeแล้ว และเก็บwarm-orange rimเฟรม1–3พร้อมชุดท้ายตามที่ขอ",
-          "notes": "Current SHA6f632e4657d58bba3a6161cf0cf63a84577df6b52b03e34687b24e7d5e78e776. Frames4–12 exact acceptedR2; first3 alpha geometry and opaque flare exact, only partial-alpha brown RGB normalized to warm252,156,64. NORMAL body and separate central core ADD. No runtime integration claim."
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "notes": "Current SHA6f632e4657d58bba3a6161cf0cf63a84577df6b52b03e34687b24e7d5e78e776. Frames4–12 exact acceptedR2; first3 alpha geometry and opaque flare exact, only partial-alpha brown RGB normalized to warm252,156,64. NORMAL body and separate central core ADD. No runtime integration claim. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe"
         },
         "fx_fire_glow_8f.png": {
-          "status": "ready-to-integrate",
-          "description": "N52dแสงนุ่มรุ่นใหม่Headตรวจผ่านและClaudeผ่านแล้วตามprompt57/AUTO8b3adc7 รอการนำเข้าตามruntimeจริง",
-          "notes": "Current SHA3d06e0366e6d21c6dc9cb914c200b52a6b8ddfc2c82bb9d7123bea9567b06236. Head independent dffccb8; Claude review in prompt57 says passes (52e3f7d, recorded8b3adc7). Previous filled disk/pinwheel stay superseded. No gameplay test claimed."
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "notes": "Current SHA3d06e0366e6d21c6dc9cb914c200b52a6b8ddfc2c82bb9d7123bea9567b06236. Head independent dffccb8; Claude review in prompt57 says passes (52e3f7d, recorded8b3adc7). Previous filled disk/pinwheel stay superseded. No gameplay test claimed. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe"
+        },
+        "fx_frost_shard_8f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_frost_shard_big_8f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_frost_lance_max_8f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_frost_aura_8f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_cast_circle_frost_1f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_cast_circle_fire_1f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_cast_orb_frost_8f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_cast_orb_fire_8f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_cast_burst_frost_12f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_frost_trail_8f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_frost_halo_max_8f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_frost_summon_12f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_frost_shatter_12f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_frost_freeze_8f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_frost_sparkle_6f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (frost) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/frostOrbitFx.ts (Frost Orbit: shards, trail, aura, halo, summon, shatter, freeze, sparkles, frost cast light). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_fireball_8f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_fireball_explode_14f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_fireball_max_8f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_fireball_max_explode_16f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_fire_smoke_8f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_fire_ember_6f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_fire_ground_8f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_fire_scorch_1f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
         }
       }
     },
@@ -3670,81 +3860,227 @@
         "fx_levelup_ring_12f.png"
       ],
       "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "ผลิตและตรวจภาพ/กริดตามสไตล์ A2 ที่เจ้าของผ่านแล้ว ส่งทีละสกิล ยังไม่อ้างเข้า runtime",
+        "status": "integrated-code-referenced",
+        "description": "ทุกไฟล์ในชุดนี้เข้าเกมแล้ว 2026-12-06 (ดูรายไฟล์)",
         "notes": "27 native sheets /251 frames target per prompt276dd5b. Legacy-name map in art/source/n53-generation-inputs.json; no old alias duplicates. Native 64RGB maximum, alpha0/64/128/192/255. Each skill has grass Lv1/Lv3/Max GIF plus dark/grass all-frame native proof and real HERO5 192px rig. Source image_gen sheets and cleanup recipes retained. Reviewer acceptance is recorded per file in usageOverrides and prompt57; this registration operation does not grant approval or claim runtime integration."
       },
       "pr": 16,
       "usageOverrides": {
         "fx_shield_bubble_8f.png": {
-          "status": "ready-to-integrate",
-          "description": "โล่เวทแบบฟอง — Claude ตรวจผ่าน 2026-12-06 (44cbe61) ยังไม่อ้างเข้า runtime",
-          "notes": "Claude review 2026-12-06 (44cbe61): pass. Clear interior, readable rim over grass (NORMAL) and dark (ADD). Not integrated in game code yet."
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "notes": "Claude review 2026-12-06 (44cbe61): pass. Clear interior, readable rim over grass (NORMAL) and dark (ADD). Not integrated in game code yet. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe"
         },
         "fx_shield_break_12f.png": {
-          "status": "ready-to-integrate",
-          "description": "โล่เวทแตก (N53e) — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-          "notes": "Claude review 2026-12-06 (N53e, 30e602b/54c08ae): pass. Middle third of every cell is fully clear (alpha 0), clean edges, same name/grid/frame count. Hero reads clearly inside on grass (NORMAL) and dark (ADD). Rim, cracks and shards kept; inside clear. Earlier 44cbe61 version (milky film) stays in git history."
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "notes": "Claude review 2026-12-06 (N53e, 30e602b/54c08ae): pass. Middle third of every cell is fully clear (alpha 0), clean edges, same name/grid/frame count. Hero reads clearly inside on grass (NORMAL) and dark (ADD). Rim, cracks and shards kept; inside clear. Earlier 44cbe61 version (milky film) stays in git history. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe"
         },
         "fx_shield_max_8f.png": {
-          "status": "ready-to-integrate",
-          "description": "โล่เวทร่างเต็ม (N53e) — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-          "notes": "Claude review 2026-12-06 (N53e, 30e602b/54c08ae): pass. Middle third of every cell is fully clear (alpha 0), clean edges, same name/grid/frame count. Hero reads clearly inside on grass (NORMAL) and dark (ADD). Dome now matches the bubble silhouette and size, with gold rim trim and a small gold rune ring on the ground. The crystal facets read only as small glints, so Max is a subtle step up from the bubble; owner may ask for more. Earlier 44cbe61 version stays in git history."
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "notes": "Claude review 2026-12-06 (N53e, 30e602b/54c08ae): pass. Middle third of every cell is fully clear (alpha 0), clean edges, same name/grid/frame count. Hero reads clearly inside on grass (NORMAL) and dark (ADD). Dome now matches the bubble silhouette and size, with gold rim trim and a small gold rune ring on the ground. The crystal facets read only as small glints, so Max is a subtle step up from the bubble; owner may ask for more. Earlier 44cbe61 version stays in git history. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe"
         },
         "fx_blink_out_12f.png": {
-          "status": "ready-to-integrate",
-          "description": "วาร์ปออก — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-          "notes": "Claude review 2026-12-06 (blink): pass. 12 unique frames, 128 cells, clean edges. Violet: draw NORMAL over grass (ADD on grass goes pale lilac). Checked NORMAL on grass myself (Codex proof shows only ADD): colour holds; the thin tails read slightly grey-violet, acceptable at game scale."
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "notes": "Claude review 2026-12-06 (blink): pass. 12 unique frames, 128 cells, clean edges. Violet: draw NORMAL over grass (ADD on grass goes pale lilac). Checked NORMAL on grass myself (Codex proof shows only ADD): colour holds; the thin tails read slightly grey-violet, acceptable at game scale. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe"
         },
         "fx_blink_in_12f.png": {
-          "status": "ready-to-integrate",
-          "description": "วาร์ปเข้า — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-          "notes": "Claude review 2026-12-06 (blink): pass. 12 unique frames, 128 cells, clean edges. Violet: draw NORMAL over grass (ADD on grass goes pale lilac). Checked NORMAL on grass myself (Codex proof shows only ADD): colour holds; the thin tails read slightly grey-violet, acceptable at game scale."
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "notes": "Claude review 2026-12-06 (blink): pass. 12 unique frames, 128 cells, clean edges. Violet: draw NORMAL over grass (ADD on grass goes pale lilac). Checked NORMAL on grass myself (Codex proof shows only ADD): colour holds; the thin tails read slightly grey-violet, acceptable at game scale. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe"
         },
         "fx_blink_ghost_max_12f.png": {
-          "status": "ready-to-integrate",
-          "description": "เงาน้ำแข็งร่างเต็ม — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-          "notes": "Claude review 2026-12-06 (blink): pass. 12 unique frames, 128 cells, clean edges. Ice Mage afterimage shattering into shards; NORMAL on grass and dark reads clearly. Silhouette follows the HERO5 Mage identity."
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "notes": "Claude review 2026-12-06 (blink): pass. 12 unique frames, 128 cells, clean edges. Ice Mage afterimage shattering into shards; NORMAL on grass and dark reads clearly. Silhouette follows the HERO5 Mage identity. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe"
         },
         "fx_icelance_8f.png": {
-          "status": "ready-to-integrate",
-          "description": "หอกน้ำแข็ง — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Clear ice spear; blue keeps its colour over grass with NORMAL."
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Clear ice spear; blue keeps its colour over grass with NORMAL. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe"
         },
         "fx_icelance_max_8f.png": {
-          "status": "ready-to-integrate",
-          "description": "หอกน้ำแข็งร่างเต็ม — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Big frost lance with a spiral ring; reads well over grass with NORMAL. Minor: a few grey fringe pixels along the top edge over dark, not worth a fix."
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Big frost lance with a spiral ring; reads well over grass with NORMAL. Minor: a few grey fringe pixels along the top edge over dark, not worth a fix. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe"
         },
         "fx_icelance_trail_1f.png": {
-          "status": "ready-to-integrate",
-          "description": "รอยหอกน้ำแข็ง — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Small frost trail; fine on grass and dark."
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Small frost trail; fine on grass and dark. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe"
         },
         "fx_storm_cloud_8f.png": {
-          "status": "ready-to-integrate",
-          "description": "เมฆพายุ — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Violet storm cloud with inner flashes; keeps its colour over grass with NORMAL."
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Violet storm cloud with inner flashes; keeps its colour over grass with NORMAL. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe"
         },
         "fx_storm_strike_12f.png": {
-          "status": "ready-to-integrate",
-          "description": "สายฟ้าฟาด — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Gold lightning bolt with ground burst; ADD is fine on grass and dark."
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Gold lightning bolt with ground burst; ADD is fine on grass and dark. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe"
         },
         "fx_storm_strike_max_12f.png": {
-          "status": "ready-to-integrate",
-          "description": "สายฟ้าฟาดร่างเต็ม — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Violet/white branching strike with gold ground ring; reads well over grass with NORMAL."
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Violet/white branching strike with gold ground ring; reads well over grass with NORMAL. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe"
         },
         "fx_maxform_pillar_12f.png": {
-          "status": "ready-to-integrate",
-          "description": "เสาแสงร่างเต็ม — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Twin gold light pillars; good over grass with NORMAL. Minor: over dark the pillars carry a faint grey film; fine if drawn NORMAL or ADD in game."
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Twin gold light pillars; good over grass with NORMAL. Minor: over dark the pillars carry a faint grey film; fine if drawn NORMAL or ADD in game. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe"
         },
         "fx_levelup_ring_12f.png": {
-          "status": "ready-to-integrate",
-          "description": "วงแสงอัปเลเวล — Claude ตรวจผ่าน 2026-12-06 ยังไม่อ้างเข้า runtime",
-          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Gold sun-ray ring that bursts into sparkles; clear on grass and dark."
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "notes": "Claude review 2026-12-06 (N53 final, a549c51/5605136): pass. Exact native size per manifest, clean 2 px edges, unique frames. Gold sun-ray ring that bursts into sparkles; clear on grass and dark. Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors.",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe"
+        },
+        "fx_bolt_8f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (bolt) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/scenes/RunScene.ts drawShots (bolt flight) · src/render/frostOrbitFx.ts (bolt hit)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/scenes/RunScene.ts drawShots (bolt flight) · src/render/frostOrbitFx.ts (bolt hit). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_bolt_hit_12f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (bolt) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/scenes/RunScene.ts drawShots (bolt flight) · src/render/frostOrbitFx.ts (bolt hit)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/scenes/RunScene.ts drawShots (bolt flight) · src/render/frostOrbitFx.ts (bolt hit). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_bolt_max_8f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (bolt) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/scenes/RunScene.ts drawShots (bolt flight) · src/render/frostOrbitFx.ts (bolt hit)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/scenes/RunScene.ts drawShots (bolt flight) · src/render/frostOrbitFx.ts (bolt hit). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_cast_orb_arcane_8f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_spark_hit_12f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_spark_hit_max_12f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_cast_orb_storm_8f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_meteor_8f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_meteor_target_1f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_meteor_impact_12f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_meteor_crater_1f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_meteor_max_8f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
+        },
+        "fx_meteor_max_impact_16f.png": {
+          "status": "integrated-code-referenced",
+          "description": "เกมโหลดและเล่นแล้ว (painted) · Claude เปิดเกม 2026-12-06 ร่าง Mage ด่านทุ่งหญ้า ทดสอบแบบช้า เห็นภาพจริง ไม่มี error · โค้ดเดิมถอยให้เมื่อโหลดภาพได้",
+          "evidence": "src/render/mageFxArt.ts (MAGE_FX registry, loadMageFx) · src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight)",
+          "referenceKind": "optional-file",
+          "integrationRevision": "85af0fe",
+          "notes": "Integrated by Claude main session 2026-12-06 (85af0fe): sheet copied unchanged to public/assets, registered in MAGE_FX, played by src/render/paintedFx.ts · src/scenes/RunScene.ts drawShots (fireball/ice lance flight). Browser check at slow speed on the slime field: visible, correct cell size, no console errors."
         }
       }
     },

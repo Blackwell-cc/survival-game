@@ -56,8 +56,8 @@
 | N46 ราชาสไลม์: แอนิเมชัน 5 แผ่น + เอฟเฟกต์ 3 (กระแทกพื้น ก้อนเมือกเขียว แอ่งเขียว) | 8 | 2 | 8 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n46-king-slime.png) · [GIF](art-previews/n46-king-slime.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N49 พื้นเมือง HD35PNG — MAP-TEXปรับพื้น/รอยต่อ12แล้ว; รอประกอบแมพใหม่ | 35 | 2 | 35 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-tex-native.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N50 ตึกหมู่บ้าน N50 55 PNG — MAP-POIปรับบอร์ด/น้ำพุ/น้ำ3แล้ว; รอนำเข้ารุ่นใหม่ | 55 | 2 | 55 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-poi-native-atlas.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N52b เอฟเฟกต์ Mage รอบสองครบ25/25: น้ำแข็ง/ร่าย16และไฟ5เจ้าของผ่าน · Claudeผ่านอีก3 ขอบแสง และแสงร้อนN52d | 25 | 2 | 25 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) · [GIF](art-previews/n52-mage-vfx-frost.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N53 เอฟเฟกต์ Mage ส่วนที่เหลือ N53 — 27/27 ไฟล์ | 27 | 2 | 27 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n53-bolt.png) · [GIF](art-previews/n53-bolt.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N52b เอฟเฟกต์ Mage รอบสองครบ25/25: น้ำแข็ง/ร่าย16และไฟ5เจ้าของผ่าน · Claudeผ่านอีก3 ขอบแสง และแสงร้อนN52d | 25 | 2 | 25 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n52-mage-vfx-frost.png) · [GIF](art-previews/n52-mage-vfx-frost.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N53 เอฟเฟกต์ Mage ส่วนที่เหลือ N53 — 27/27 ไฟล์ | 27 | 2 | 27 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n53-bolt.png) · [GIF](art-previews/n53-bolt.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | MAP-TEX ของตกแต่งแมพใหม่ — มอส ใบไม้ และซากหิน 4 PNG | 4 | 2 | 4 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-tex-additions-backgrounds.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | MAP-POI ประตูผ่านโซนและหลักนำทาง — 5 PNG (น้ำพุ/บอร์ด3ไฟล์แทนใน N50) | 5 | 2 | 5 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-poi-gate-native-atlas.png) · [GIF](art-previews/map-poi-gate-staged-compact.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | HERO5 ตัวละครหลักทั้งห้า HERO5 แผ่นท่า 30 แผ่น (ช่อง 192 · ท่าเดิน/ยืนชุด 2 เจ้าของผ่าน 2026-12-06 · Warrior/Mage ใช้ในเกมแล้ว · อีกสามคลาสรอเปิดเล่น) | 30 | 1 | 12 โค้ดโหลด/อ้างอิงแล้ว / 18 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/hero5-party-animations.png) · [GIF](art-previews/hero5-party-animations.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
@@ -1054,31 +1054,31 @@
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [fx_frost_shard_8f.png](../art/incoming/fx_frost_shard_8f.png) | 512×64 | `c1ebb760b5f7` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_shard_big_8f.png](../art/incoming/fx_frost_shard_big_8f.png) | 768×96 | `61e95f36d5f8` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_lance_max_8f.png](../art/incoming/fx_frost_lance_max_8f.png) | 1024×128 | `31afad1a0f7a` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_aura_8f.png](../art/incoming/fx_frost_aura_8f.png) | 1536×192 | `d5c55546ba09` | พร้อมให้ Claude นำเข้า |
-| [fx_cast_circle_frost_1f.png](../art/incoming/fx_cast_circle_frost_1f.png) | 128×128 | `50132c069d2b` | พร้อมให้ Claude นำเข้า |
-| [fx_cast_circle_fire_1f.png](../art/incoming/fx_cast_circle_fire_1f.png) | 128×128 | `aa43b828e663` | พร้อมให้ Claude นำเข้า |
-| [fx_cast_orb_frost_8f.png](../art/incoming/fx_cast_orb_frost_8f.png) | 512×64 | `e114bb76f1b1` | พร้อมให้ Claude นำเข้า |
-| [fx_cast_orb_fire_8f.png](../art/incoming/fx_cast_orb_fire_8f.png) | 512×64 | `915106c8f143` | พร้อมให้ Claude นำเข้า |
-| [fx_cast_burst_frost_12f.png](../art/incoming/fx_cast_burst_frost_12f.png) | 2304×192 | `c0805883bbd0` | พร้อมให้ Claude นำเข้า |
-| [fx_cast_burst_fire_12f.png](../art/incoming/fx_cast_burst_fire_12f.png) | 2304×192 | `6f632e4657d5` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_trail_8f.png](../art/incoming/fx_frost_trail_8f.png) | 768×96 | `f368979c1769` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_halo_max_8f.png](../art/incoming/fx_frost_halo_max_8f.png) | 2048×256 | `023207cfa9ba` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_summon_12f.png](../art/incoming/fx_frost_summon_12f.png) | 2304×192 | `ea965f9ee71f` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_shatter_12f.png](../art/incoming/fx_frost_shatter_12f.png) | 1152×96 | `f4291c10166f` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_freeze_8f.png](../art/incoming/fx_frost_freeze_8f.png) | 768×96 | `80c5361def58` | พร้อมให้ Claude นำเข้า |
-| [fx_frost_sparkle_6f.png](../art/incoming/fx_frost_sparkle_6f.png) | 288×48 | `c9bc70f793e5` | พร้อมให้ Claude นำเข้า |
-| [fx_fireball_8f.png](../art/incoming/fx_fireball_8f.png) | 1024×128 | `2137dcb216b4` | พร้อมให้ Claude นำเข้า |
-| [fx_fireball_explode_14f.png](../art/incoming/fx_fireball_explode_14f.png) | 3584×256 | `b5a931a999b5` | พร้อมให้ Claude นำเข้า |
-| [fx_fireball_max_8f.png](../art/incoming/fx_fireball_max_8f.png) | 1280×160 | `896a404d8dd1` | พร้อมให้ Claude นำเข้า |
-| [fx_fireball_max_explode_16f.png](../art/incoming/fx_fireball_max_explode_16f.png) | 4096×256 | `b9b78f28c4a0` | พร้อมให้ Claude นำเข้า |
-| [fx_fire_smoke_8f.png](../art/incoming/fx_fire_smoke_8f.png) | 1024×128 | `3ffc801a2562` | พร้อมให้ Claude นำเข้า |
-| [fx_fire_glow_8f.png](../art/incoming/fx_fire_glow_8f.png) | 1024×128 | `3d06e0366e6d` | พร้อมให้ Claude นำเข้า |
-| [fx_fire_ember_6f.png](../art/incoming/fx_fire_ember_6f.png) | 288×48 | `308f38929d14` | พร้อมให้ Claude นำเข้า |
-| [fx_fire_ground_8f.png](../art/incoming/fx_fire_ground_8f.png) | 1024×128 | `cc7618791018` | พร้อมให้ Claude นำเข้า |
-| [fx_fire_scorch_1f.png](../art/incoming/fx_fire_scorch_1f.png) | 128×128 | `03c8935dc5c3` | พร้อมให้ Claude นำเข้า |
+| [fx_frost_shard_8f.png](../art/incoming/fx_frost_shard_8f.png) | 512×64 | `c1ebb760b5f7` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_frost_shard_big_8f.png](../art/incoming/fx_frost_shard_big_8f.png) | 768×96 | `61e95f36d5f8` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_frost_lance_max_8f.png](../art/incoming/fx_frost_lance_max_8f.png) | 1024×128 | `31afad1a0f7a` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_frost_aura_8f.png](../art/incoming/fx_frost_aura_8f.png) | 1536×192 | `d5c55546ba09` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_cast_circle_frost_1f.png](../art/incoming/fx_cast_circle_frost_1f.png) | 128×128 | `50132c069d2b` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_cast_circle_fire_1f.png](../art/incoming/fx_cast_circle_fire_1f.png) | 128×128 | `aa43b828e663` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_cast_orb_frost_8f.png](../art/incoming/fx_cast_orb_frost_8f.png) | 512×64 | `e114bb76f1b1` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_cast_orb_fire_8f.png](../art/incoming/fx_cast_orb_fire_8f.png) | 512×64 | `915106c8f143` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_cast_burst_frost_12f.png](../art/incoming/fx_cast_burst_frost_12f.png) | 2304×192 | `c0805883bbd0` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_cast_burst_fire_12f.png](../art/incoming/fx_cast_burst_fire_12f.png) | 2304×192 | `6f632e4657d5` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_frost_trail_8f.png](../art/incoming/fx_frost_trail_8f.png) | 768×96 | `f368979c1769` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_frost_halo_max_8f.png](../art/incoming/fx_frost_halo_max_8f.png) | 2048×256 | `023207cfa9ba` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_frost_summon_12f.png](../art/incoming/fx_frost_summon_12f.png) | 2304×192 | `ea965f9ee71f` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_frost_shatter_12f.png](../art/incoming/fx_frost_shatter_12f.png) | 1152×96 | `f4291c10166f` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_frost_freeze_8f.png](../art/incoming/fx_frost_freeze_8f.png) | 768×96 | `80c5361def58` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_frost_sparkle_6f.png](../art/incoming/fx_frost_sparkle_6f.png) | 288×48 | `c9bc70f793e5` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_fireball_8f.png](../art/incoming/fx_fireball_8f.png) | 1024×128 | `2137dcb216b4` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_fireball_explode_14f.png](../art/incoming/fx_fireball_explode_14f.png) | 3584×256 | `b5a931a999b5` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_fireball_max_8f.png](../art/incoming/fx_fireball_max_8f.png) | 1280×160 | `896a404d8dd1` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_fireball_max_explode_16f.png](../art/incoming/fx_fireball_max_explode_16f.png) | 4096×256 | `b9b78f28c4a0` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_fire_smoke_8f.png](../art/incoming/fx_fire_smoke_8f.png) | 1024×128 | `3ffc801a2562` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_fire_glow_8f.png](../art/incoming/fx_fire_glow_8f.png) | 1024×128 | `3d06e0366e6d` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_fire_ember_6f.png](../art/incoming/fx_fire_ember_6f.png) | 288×48 | `308f38929d14` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_fire_ground_8f.png](../art/incoming/fx_fire_ground_8f.png) | 1024×128 | `cc7618791018` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_fire_scorch_1f.png](../art/incoming/fx_fire_scorch_1f.png) | 128×128 | `03c8935dc5c3` | โค้ดโหลด/อ้างอิงแล้ว |
 
 ### N53 — เอฟเฟกต์ Mage ส่วนที่เหลือ N53 — 27/27 ไฟล์
 
@@ -1086,33 +1086,33 @@
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [fx_bolt_8f.png](../art/incoming/fx_bolt_8f.png) | 512×64 | `b5a30762bcf6` | พร้อมให้ Claude นำเข้า |
-| [fx_bolt_hit_12f.png](../art/incoming/fx_bolt_hit_12f.png) | 768×64 | `295764e4ed1b` | พร้อมให้ Claude นำเข้า |
-| [fx_bolt_max_8f.png](../art/incoming/fx_bolt_max_8f.png) | 768×96 | `70ab3bb5e59e` | พร้อมให้ Claude นำเข้า |
-| [fx_cast_orb_arcane_8f.png](../art/incoming/fx_cast_orb_arcane_8f.png) | 512×64 | `4107ffca4077` | พร้อมให้ Claude นำเข้า |
-| [fx_spark_hit_12f.png](../art/incoming/fx_spark_hit_12f.png) | 768×64 | `4c93b405c490` | พร้อมให้ Claude นำเข้า |
-| [fx_spark_hit_max_12f.png](../art/incoming/fx_spark_hit_max_12f.png) | 1152×96 | `e36b9e9654c4` | พร้อมให้ Claude นำเข้า |
-| [fx_cast_orb_storm_8f.png](../art/incoming/fx_cast_orb_storm_8f.png) | 512×64 | `15cea2d98d37` | พร้อมให้ Claude นำเข้า |
-| [fx_meteor_8f.png](../art/incoming/fx_meteor_8f.png) | 1024×128 | `d9a8ebd0ce37` | พร้อมให้ Claude นำเข้า |
-| [fx_meteor_target_1f.png](../art/incoming/fx_meteor_target_1f.png) | 256×256 | `e85f80e2dcba` | พร้อมให้ Claude นำเข้า |
-| [fx_meteor_impact_12f.png](../art/incoming/fx_meteor_impact_12f.png) | 3072×256 | `23b92a94c03c` | พร้อมให้ Claude นำเข้า |
-| [fx_meteor_crater_1f.png](../art/incoming/fx_meteor_crater_1f.png) | 128×128 | `4300b15cb4b9` | พร้อมให้ Claude นำเข้า |
-| [fx_meteor_max_8f.png](../art/incoming/fx_meteor_max_8f.png) | 1536×192 | `c6a3dd7a6e94` | พร้อมให้ Claude นำเข้า |
-| [fx_meteor_max_impact_16f.png](../art/incoming/fx_meteor_max_impact_16f.png) | 4096×256 | `76709cd9b54f` | พร้อมให้ Claude นำเข้า |
-| [fx_shield_bubble_8f.png](../art/incoming/fx_shield_bubble_8f.png) | 1536×192 | `abcafa1d5b24` | พร้อมให้ Claude นำเข้า |
-| [fx_shield_break_12f.png](../art/incoming/fx_shield_break_12f.png) | 2304×192 | `1a10d9fa9036` | พร้อมให้ Claude นำเข้า |
-| [fx_shield_max_8f.png](../art/incoming/fx_shield_max_8f.png) | 1536×192 | `90ed6aeabe4c` | พร้อมให้ Claude นำเข้า |
-| [fx_blink_out_12f.png](../art/incoming/fx_blink_out_12f.png) | 1536×128 | `12e4e4d4b13c` | พร้อมให้ Claude นำเข้า |
-| [fx_blink_in_12f.png](../art/incoming/fx_blink_in_12f.png) | 1536×128 | `68f5b8ce2d1b` | พร้อมให้ Claude นำเข้า |
-| [fx_blink_ghost_max_12f.png](../art/incoming/fx_blink_ghost_max_12f.png) | 1536×128 | `3e454e523a6c` | พร้อมให้ Claude นำเข้า |
-| [fx_icelance_8f.png](../art/incoming/fx_icelance_8f.png) | 1024×128 | `41ee93d1a860` | พร้อมให้ Claude นำเข้า |
-| [fx_icelance_max_8f.png](../art/incoming/fx_icelance_max_8f.png) | 1536×192 | `0350ebc2cd62` | พร้อมให้ Claude นำเข้า |
-| [fx_icelance_trail_1f.png](../art/incoming/fx_icelance_trail_1f.png) | 64×64 | `e798920c6afd` | พร้อมให้ Claude นำเข้า |
-| [fx_storm_cloud_8f.png](../art/incoming/fx_storm_cloud_8f.png) | 1280×160 | `51ea5c6e6ee5` | พร้อมให้ Claude นำเข้า |
-| [fx_storm_strike_12f.png](../art/incoming/fx_storm_strike_12f.png) | 3072×256 | `c68c5cfdc89c` | พร้อมให้ Claude นำเข้า |
-| [fx_storm_strike_max_12f.png](../art/incoming/fx_storm_strike_max_12f.png) | 3072×256 | `93e3be4c9b66` | พร้อมให้ Claude นำเข้า |
-| [fx_maxform_pillar_12f.png](../art/incoming/fx_maxform_pillar_12f.png) | 3072×256 | `ce38eaf942dd` | พร้อมให้ Claude นำเข้า |
-| [fx_levelup_ring_12f.png](../art/incoming/fx_levelup_ring_12f.png) | 2304×192 | `2b88cd568026` | พร้อมให้ Claude นำเข้า |
+| [fx_bolt_8f.png](../art/incoming/fx_bolt_8f.png) | 512×64 | `b5a30762bcf6` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_bolt_hit_12f.png](../art/incoming/fx_bolt_hit_12f.png) | 768×64 | `295764e4ed1b` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_bolt_max_8f.png](../art/incoming/fx_bolt_max_8f.png) | 768×96 | `70ab3bb5e59e` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_cast_orb_arcane_8f.png](../art/incoming/fx_cast_orb_arcane_8f.png) | 512×64 | `4107ffca4077` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_spark_hit_12f.png](../art/incoming/fx_spark_hit_12f.png) | 768×64 | `4c93b405c490` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_spark_hit_max_12f.png](../art/incoming/fx_spark_hit_max_12f.png) | 1152×96 | `e36b9e9654c4` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_cast_orb_storm_8f.png](../art/incoming/fx_cast_orb_storm_8f.png) | 512×64 | `15cea2d98d37` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_meteor_8f.png](../art/incoming/fx_meteor_8f.png) | 1024×128 | `d9a8ebd0ce37` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_meteor_target_1f.png](../art/incoming/fx_meteor_target_1f.png) | 256×256 | `e85f80e2dcba` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_meteor_impact_12f.png](../art/incoming/fx_meteor_impact_12f.png) | 3072×256 | `23b92a94c03c` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_meteor_crater_1f.png](../art/incoming/fx_meteor_crater_1f.png) | 128×128 | `4300b15cb4b9` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_meteor_max_8f.png](../art/incoming/fx_meteor_max_8f.png) | 1536×192 | `c6a3dd7a6e94` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_meteor_max_impact_16f.png](../art/incoming/fx_meteor_max_impact_16f.png) | 4096×256 | `76709cd9b54f` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_shield_bubble_8f.png](../art/incoming/fx_shield_bubble_8f.png) | 1536×192 | `abcafa1d5b24` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_shield_break_12f.png](../art/incoming/fx_shield_break_12f.png) | 2304×192 | `1a10d9fa9036` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_shield_max_8f.png](../art/incoming/fx_shield_max_8f.png) | 1536×192 | `90ed6aeabe4c` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_blink_out_12f.png](../art/incoming/fx_blink_out_12f.png) | 1536×128 | `12e4e4d4b13c` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_blink_in_12f.png](../art/incoming/fx_blink_in_12f.png) | 1536×128 | `68f5b8ce2d1b` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_blink_ghost_max_12f.png](../art/incoming/fx_blink_ghost_max_12f.png) | 1536×128 | `3e454e523a6c` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_icelance_8f.png](../art/incoming/fx_icelance_8f.png) | 1024×128 | `41ee93d1a860` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_icelance_max_8f.png](../art/incoming/fx_icelance_max_8f.png) | 1536×192 | `0350ebc2cd62` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_icelance_trail_1f.png](../art/incoming/fx_icelance_trail_1f.png) | 64×64 | `e798920c6afd` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_storm_cloud_8f.png](../art/incoming/fx_storm_cloud_8f.png) | 1280×160 | `51ea5c6e6ee5` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_storm_strike_12f.png](../art/incoming/fx_storm_strike_12f.png) | 3072×256 | `c68c5cfdc89c` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_storm_strike_max_12f.png](../art/incoming/fx_storm_strike_max_12f.png) | 3072×256 | `93e3be4c9b66` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_maxform_pillar_12f.png](../art/incoming/fx_maxform_pillar_12f.png) | 3072×256 | `ce38eaf942dd` | โค้ดโหลด/อ้างอิงแล้ว |
+| [fx_levelup_ring_12f.png](../art/incoming/fx_levelup_ring_12f.png) | 2304×192 | `2b88cd568026` | โค้ดโหลด/อ้างอิงแล้ว |
 
 ### MAP-TEX — ของตกแต่งแมพใหม่ — มอส ใบไม้ และซากหิน 4 PNG
 
