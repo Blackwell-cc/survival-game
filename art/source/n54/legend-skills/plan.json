@@ -6,7 +6,7 @@
     "Ordinary monsters should be easy enough to clear",
     "Dragon boss should feel closely matched"
   ],
-  "status": "Art6of18combat skills delivered; remaining12notcomplete; actualgameverificationpending",
+  "status": "Art8of18combat skills delivered; remaining10notcomplete; actualgameverificationpending",
   "sourceContract": {
     "file": "src/data/skills.ts",
     "sha256": "d0849f258b64e318205cc75af30dadbc85e5c0e53c1c6649a5aa82b02c97d698",
@@ -133,17 +133,27 @@
       "skillId": "frostRing",
       "class": "mage",
       "visualDirectionByHead": "Faceted ice ring and erupting crystals with cold highlights; gold/violet accents do not replace ice.",
-      "legendCombatFXComplete": false,
+      "legendCombatFXComplete": true,
       "actualGameVerified": false,
-      "gameplayNumbers": "Code-owned; none assigned by art"
+      "gameplayNumbers": "Code-owned; none assigned by art",
+      "canonicalAssets": [
+        "art/incoming/fx_legend_mage_frostring_loop_4f.png",
+        "art/incoming/fx_legend_mage_frostring_spikes_4f.png",
+        "art/incoming/fx_legend_mage_frostring_hit_4f.png"
+      ]
     },
     {
       "skillId": "chainLightning",
       "class": "mage",
       "visualDirectionByHead": "Branching linked lightning with strong target nodes and visible individual jumps.",
-      "legendCombatFXComplete": false,
+      "legendCombatFXComplete": true,
       "actualGameVerified": false,
-      "gameplayNumbers": "Code-owned; none assigned by art"
+      "gameplayNumbers": "Code-owned; none assigned by art",
+      "canonicalAssets": [
+        "art/incoming/fx_legend_mage_chainlightning_segment_4f.png",
+        "art/incoming/fx_legend_mage_chainlightning_node_4f.png",
+        "art/incoming/fx_legend_mage_chainlightning_hit_4f.png"
+      ]
     },
     {
       "skillId": "meteor",
@@ -191,19 +201,21 @@
     "legendaryBodyAndAmbientFX": 20,
     "selectedMinionBodyAndFX": 20
   },
-  "newlyGeneratedAssets": 15,
+  "newlyGeneratedAssets": 21,
   "CodeAcknowledged": false,
   "runtimeIntegrated": false,
   "playURL": null,
-  "generatedOriginalsIncludingRejectedHistory": 16,
-  "newCanonicalAssets": 15,
+  "generatedOriginalsIncludingRejectedHistory": 22,
+  "newCanonicalAssets": 21,
   "artCompletedSkillIDs": [
     "broadSlash",
     "magicBolt",
     "whirlSlash",
     "fireball",
     "shieldBash",
-    "swordWave"
+    "swordWave",
+    "frostRing",
+    "chainLightning"
   ],
   "newCanonicalIsSeparateFromExistingLegendaryOutfit20": true
 }
