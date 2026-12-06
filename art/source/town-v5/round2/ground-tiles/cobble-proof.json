@@ -1,0 +1,421 @@
+{
+  "family": "cobble",
+  "sourcePair": [
+    {
+      "native": {
+        "path": "art/source/town-v5/round2/ground-tiles/native/tile_town5_cobble_a.png",
+        "sha256": "5f78b40d3bc4a2bcd0bf208a224933d95967d7dc134ef09f13f9594bcdb97dd6"
+      },
+      "candidate": {
+        "path": "art/source/town-v5/round2/ground-tiles/candidates/tile_town5_cobble_a.png",
+        "sha256": "6398e5ce8a6006e02348daa491692b383b01dec23e3544b6a0598635478d591d"
+      }
+    },
+    {
+      "native": {
+        "path": "art/source/town-v5/round2/ground-tiles/native/tile_town5_cobble_b.png",
+        "sha256": "fc4d384fbf2c0ed734d8ae24a43568e9d038fe66161cf0804246b06b1265f4e0"
+      },
+      "candidate": {
+        "path": "art/source/town-v5/round2/ground-tiles/candidates/tile_town5_cobble_b.png",
+        "sha256": "484b099aae7478e4f04f655fc060cba5fa742267dff74aa107ce5566c3f3ea65"
+      }
+    }
+  ],
+  "pipeline": {
+    "command": [
+      "npm.cmd",
+      "run",
+      "art",
+      "--",
+      "--out=D:/UPCLASS-W2-TOWN-R2-TILES-CHECK",
+      "D:\\UPCLASS-W2\\art\\source\\town-v5\\round2\\ground-tiles\\candidates\\tile_town5_cobble_a.png",
+      "D:\\UPCLASS-W2\\art\\source\\town-v5\\round2\\ground-tiles\\candidates\\tile_town5_cobble_b.png"
+    ],
+    "returnCode": 0,
+    "stdout": "\n> game-online@0.0.1 art\n> node tools/pixelate.mjs --out=D:/UPCLASS-W2-TOWN-R2-TILES-CHECK D:\\UPCLASS-W2\\art\\source\\town-v5\\round2\\ground-tiles\\candidates\\tile_town5_cobble_a.png D:\\UPCLASS-W2\\art\\source\\town-v5\\round2\\ground-tiles\\candidates\\tile_town5_cobble_b.png\n\nOK   tile_town5_cobble_a.png: 256x256 is an exact x2 pixel grid -> 128x128, unchanged otherwise\nOK   tile_town5_cobble_b.png: 256x256 is an exact x2 pixel grid -> 128x128, unchanged otherwise\n\n2 converted, 0 failed -> D:/UPCLASS-W2-TOWN-R2-TILES-CHECK\n",
+    "stderr": "",
+    "passed": true,
+    "checks": [
+      {
+        "id": "cobble_a",
+        "fullRGBAExact": true,
+        "nativePixels": 16384,
+        "visibleRGB": 32,
+        "outSize": [
+          128,
+          128
+        ],
+        "sourceRGBA_SHA256": "fa2201c82a89d9896385fe82dde577b14a85e4506d4725c5e6bae24903d13371",
+        "outputPNG_SHA256": "691959f302482ff123a353ee460a582a100837fac3850146468b174a216b34d0"
+      },
+      {
+        "id": "cobble_b",
+        "fullRGBAExact": true,
+        "nativePixels": 16384,
+        "visibleRGB": 32,
+        "outSize": [
+          128,
+          128
+        ],
+        "sourceRGBA_SHA256": "c4cc18e31a9430cad6f60b76445d4e4c865c3685ef209671419296ab5d7f6ffb",
+        "outputPNG_SHA256": "1462e6f964252579f05732d62e8b50678b8fb622548c0c004481278c9cf15801"
+      }
+    ],
+    "nativePixels": 32768,
+    "RGBABytes": 131072
+  },
+  "seamPairChecks": [
+    {
+      "from": "cobble_a",
+      "to": "cobble_a",
+      "rightToLeftMaxRGBA": 0,
+      "bottomToTopMaxRGBA": 0
+    },
+    {
+      "from": "cobble_a",
+      "to": "cobble_b",
+      "rightToLeftMaxRGBA": 0,
+      "bottomToTopMaxRGBA": 0
+    },
+    {
+      "from": "cobble_b",
+      "to": "cobble_a",
+      "rightToLeftMaxRGBA": 0,
+      "bottomToTopMaxRGBA": 0
+    },
+    {
+      "from": "cobble_b",
+      "to": "cobble_b",
+      "rightToLeftMaxRGBA": 0,
+      "bottomToTopMaxRGBA": 0
+    }
+  ],
+  "edgeEqualityIsNotVisualPass": true,
+  "random3x3Layouts": [
+    {
+      "seed": 17,
+      "layout": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 61,
+      "layout": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "seed": 109,
+      "layout": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/art-previews/town-v5-r2-tiles-cobble-random3seeds.png",
+      "sha256": "da8d11235485d2bd9b5afd358dd0dd6b3cd18955f13c08165a5b6f2f9dcaa3b1"
+    },
+    {
+      "path": "docs/art-previews/town-v5-r2-tiles-cobble-self-repeat.png",
+      "sha256": "6e935d9d076e7fb518b086857f5b57256142376838b565e5ec12c4b826cde0de"
+    },
+    {
+      "path": "docs/art-previews/town-v5-r2-tiles-cobble-native2x.png",
+      "sha256": "719537674248fd167ac89ee0a3ee8ed5c480996901f5932b6064611ffc12a137"
+    },
+    {
+      "path": "docs/art-previews/town-v5-r2-tiles-cobble-game-scale.png",
+      "sha256": "7bdd4bac157b9dbbba263f4a4743336f8e5a74614b1fe007528b3544729c0d65"
+    }
+  ],
+  "camera": 1.6875,
+  "tileWorld": [
+    64,
+    64
+  ],
+  "tileScreen": [
+    108,
+    108
+  ],
+  "hero": {
+    "path": "art/incoming/hero_mage_default_idle_2f.png",
+    "sha256": "0ff7862cac754a5d27b5013e7f91cd4b7fc2d8dba9d9bebb58d94ca370efa7f3"
+  },
+  "heroBodyScreen": 126.5625,
+  "gameMixLayoutSeed73": [
+    [
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1
+    ]
+  ],
+  "producerVisualReviewCompleted": true,
+  "HeadAccepted": false,
+  "newCanonical": 0,
+  "runtimeIntegrated": false,
+  "builder": {
+    "path": "art/source/town-v5/round2/ground-tiles/proof_family.py",
+    "sha256": "1f26f92a65edbbe7d78ddd381b585662cd0509d29591c7be2345c7e26bd30887"
+  },
+  "producerVisualReview": {
+    "scope": "Personally opened native2x, all3random3x3 seeds, A/Bselfrepeat and FHDcamera1.6875 actualhero127; warmgreybeige with no hard N49 horizontal seam or alternate darktile bands visible.",
+    "savedOutputs": [
+      {
+        "path": "docs/art-previews/town-v5-r2-tiles-cobble-random3seeds.png",
+        "sha256": "da8d11235485d2bd9b5afd358dd0dd6b3cd18955f13c08165a5b6f2f9dcaa3b1"
+      },
+      {
+        "path": "docs/art-previews/town-v5-r2-tiles-cobble-self-repeat.png",
+        "sha256": "6e935d9d076e7fb518b086857f5b57256142376838b565e5ec12c4b826cde0de"
+      },
+      {
+        "path": "docs/art-previews/town-v5-r2-tiles-cobble-native2x.png",
+        "sha256": "719537674248fd167ac89ee0a3ee8ed5c480996901f5932b6064611ffc12a137"
+      },
+      {
+        "path": "docs/art-previews/town-v5-r2-tiles-cobble-game-scale.png",
+        "sha256": "7bdd4bac157b9dbbba263f4a4743336f8e5a74614b1fe007528b3544729c0d65"
+      }
+    ],
+    "edgeEqualityNotOnlyCheck": true
+  }
+}
