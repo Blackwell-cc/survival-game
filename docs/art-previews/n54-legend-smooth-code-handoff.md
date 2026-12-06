@@ -8,6 +8,8 @@ New art delivery: four original transparent512 masters, exact2x inputs in `art/i
 
 Use an active simulation clock at display-frame cadence with interpolated transforms. Pause freezes spin, trail ageing, decal age and all envelopes. Do not drive a fast rotor solely by swapping four stills every160ms. Four lifecycle keys describe shapes, not the maximum screen refresh rate. [motion-reference.mjs](../../art/source/n54/legend-skills/smooth-v2/motion-reference.mjs) contains all18 profiles, smooth envelopes, pause clock, world-locked hit decals and cleanup; this remains integration reference outside runtime sources. Its times/area are proposals, never changes to authoritative damage.
 
+Profile hold durations are demonstration defaults: persistent shields/auras/orbits must follow actual live entity/buff duration, and projectile trails must follow actual projectile lifespan. Code must supply real release/hit/despawn lifecycle instead of ending a gameplay effect solely because a study envelope elapsed.
+
 ## Frost pilot
 
 Charge ground seal→expand rotor→fast sustained circular ice energy→ease off→frost fractures remain and fade. Rotor3.5 revolutions/sec; reverse seal slowly18degrees/sec. Native origin[256,256], square512 master, texture canvas560world, proposed logical AoE radius240world. Measure visible destructive rim against actual simulation radius and tune together; do not enlarge only the art. Keep glow outside the hit boundary non-destructive. Preserve isotropic world-plane coverage; do not squash a circular hitbox into an unexplained screen ellipse. If game uses a real ground-plane transform, rotate within the plane before projecting it.
