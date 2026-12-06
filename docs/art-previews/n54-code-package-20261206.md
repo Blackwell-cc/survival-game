@@ -1,0 +1,20 @@
+# ส่งต่อ Claude Code — N54 ฉากบทนำ / มังกร / รัง / ไฟ
+
+## งานที่รับทราบแล้ว: ฉาก1
+
+เจ้าของส่งCODE ACKของClaude commits `ee8652b` + `fd86f11`: LEGEND20/20, MINIONS20/20 และ LEGEND-SKILLS41/49ใช้งานแล้ว. Warrior/Mageชนะปากทางรัง75วินาที ไม่พบerror ตามรายงานClaude; Headไม่ได้ทดลองเล่นซ้ำ. บันทึก `CodeACK=true`, `runtimeIntegrated=true` **เฉพาะฉาก1**, `deployed=false`, ยังไม่มีURLเปิดเล่น. รายงานรายไฟล์อยู่ `art/source/n54/integration/scene1-code-ack-20261206.json`.
+
+8sheetเก็บไว้เพราะเกมยังไม่มีevent ไม่ต้องวาดใหม่: magicbolt_charge, fireball_charge, swordwave_charge, warcry_aura, manashield_loop, manashield_break, bladeorbit_hit, icelance_trail. รองหัวหน้ารับคำสั่งแก้ความไหลลื่น/ความอลังการสกิลตำนานแยกอีกงานแล้ว อย่านับคำสั่งแก้นี้เป็นการปฏิเสธ8ไฟล์ที่ยังไม่มีevent.
+
+## สิ่งที่ให้ Code ทำต่อ
+
+1. Push `ee8652b` + `fd86f11` เข้า `auto/v0.2.0` ให้fetchได้จริง. ตอนตรวจล่าสุดAUTOยัง `adb9f2ee777c112696ac65b843f2edf06e2f2ea3`; toolsในnightที่fetchได้ยังไม่รับ384. ฝั่งภาพไม่แก้toolsและไม่ย่อbossเพื่อหลบข้อกำหนด.
+2. รับรังA11ชิ้นพร้อมตรวจแล้วตาม [lair handoff](n54-lair-production-handoff.md) และ [runtime](n54-lair-runtime.json); ส่วนที่เหลือทยอยส่งจากผู้รับเดิม. ทดลองทางเดิน/collision/occlusionในสนามจริง โดยใช้ตำแหน่งและfootprintเป็นข้อมูลภาพ ไม่สร้างพื้นที่อันตรายจากรอยลาวาตกแต่งเอง.
+3. เตรียมโหลดมังกรA **single384, drawScale1, ground[192,352], origin[0.5,11/12]**, ไม่แบ่ง9ชิ้นหรือย่อร่าง331world. งานผลิต40frame/10sheetกำลังทำ; hover/move8sourceแก้torso popและผ่านHeadnative/actualrig/decodedGIF16แล้ว ดูn54-boss-production-movement-head-qa.json; npm384ยังติดตัวแปลงจึงยังไม่เลือกcanonical. Runtimeรายframeจะส่งปาก3 เท้า หาง ปีก ทิศปาก และcontact/release indicesที่วัดจริง. อย่าใช้candidateที่ยังไม่ผ่านหรือneutral studyเป็นproductionanimationครบ40.
+4. ไฟมังกรใหม่เจ้าของเลือกแนวเส้น/แสงตาม `art/source/n54/boss-fire/references/owner-fire-line-light.png`: แกนสว่างม่วงชมพูและแสงเรืองแบบแฟนตาซี. กำลังผลิตcharge/stream/contact/embersแยก4sheet20phaseตาม `art/source/n54/boss-fire-brief.md`; ยังไม่มีcanonicalไฟใหม่หรือCodeACK. วางระบบแยกlayer/alpha/timelineตามmouth socketsและworld target, mirrorทั้งจุด/ทิศให้ถูก. One-shotcharge/contactกับloopstream/embersแยกนาฬิกาและlifetime. ผูกdamageกับeventเกมหนึ่งครั้งตามdesign ไม่ตามจำนวนเฟรมFX. Scopeสี/ลายเส้นจากreference ไม่ใช้ตัวละครแมว/วงhexagram/ตัวหนังสือในreference.
+5. เมื่อรับภาพจริงครบ ให้เล่นWarrior/Mageทั้งสองทิศ ตรวจemitter/contact/flip/scale/พื้นที่เตือน/FPS/errorและการเคลียร์wave. มอนทั่วไปควรเคลียร์ได้ไม่ยาก ส่วนbossสูสีตามowner; Codeปรับbalanceจากเกม ไม่ใช้bbox/จำนวนframeเป็นdamage. แยกการจบบทนำ/แพ้scripted/storyeventจากการแพ้ด้วยbug.
+6. ส่ง Codecommit, รายชื่อภาพที่ใช้จริง/ที่ยังdeferred, ผลเล่นจริง, และURLหลังdeploy. อย่าใช้ลิงก์placeholderเป็นURLเปิดเล่น. จนมีหลักฐานdeploymentคง `deployed=false`.
+
+TOWN-V5 **B/Cห้ามเริ่ม** จนเจ้าของผ่านpilotA. งานไฟ/มังกร/รังไม่ปลดล็อกเมืองโดยอ้อม. ไม่เปลี่ยนHERO5ที่เจ้าของผ่านหรือสเกลbody150/draw0.5ของPC/NPC.
+
+ช่องประสานคือGitHub `coord/codex-status.md`/branchที่กำหนด. ไม่มีการส่งเข้าGUIClaudeหลังผู้ใช้กดEscape และไม่แก้privateworkspaceD:/GAME ONLINE. การลงrequestนี้ไม่ใช่หลักฐานว่าCodeได้รับหรือdeployแล้ว.

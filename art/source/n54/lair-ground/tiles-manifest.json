@@ -1,0 +1,826 @@
+{
+  "task": "N54-LAIR-GROUND",
+  "checkpoint": "first4tiles",
+  "sourceOnly": true,
+  "createdCandidates": 4,
+  "expectedGroundCandidates": 6,
+  "newCanonical": 0,
+  "HeadAccepted": false,
+  "CodeAcknowledged": false,
+  "runtimeIntegrated": false,
+  "rawOriginalsByteExact": 4,
+  "producerVisualReview": {
+    "nativeAtlas": true,
+    "all16HorizontalVerticalPairs": true,
+    "all256CornerJoins": true,
+    "threeNativeRandomSeeds": true,
+    "actualFHDWithUnchangedActors": true,
+    "observation": "Quiet large stone masses; no hard seam/frame or alternating brightness bands seen.",
+    "notHeadAcceptance": true
+  },
+  "brief": {
+    "path": "art/source/n54/production-brief-20261206.md",
+    "sha256": "29486dfff79fa2a7bea9118bcde708ca828dff4fb5a44cfd7f51a4803cb1b3ca"
+  },
+  "productionPlan": {
+    "path": "art/source/n54/production-plan-20261206.json",
+    "sha256": "45030793a1d77fa6e2a40b1cac61bbd5673a697ddee0a637b1115446a19eca7c"
+  },
+  "noReferencePixelsCroppedIntoAssets": true,
+  "records": [
+    {
+      "key": "lair_tile_scorched_stone_a",
+      "mode": "built-in image_gen",
+      "file": "lair_tile_scorched_stone_a.png",
+      "native": {
+        "path": "art/source/n54/lair-ground/native/lair_tile_scorched_stone_a.png",
+        "sha256": "c036946053e6f0924dd76272ada7ae69049023bb73d902a47245b1896f2c515d"
+      },
+      "candidate": {
+        "path": "art/source/n54/lair-ground/candidates/lair_tile_scorched_stone_a.png",
+        "sha256": "5815fd53a9e07c2dd83c80e678603ad0d17a0f5e72cb498a658843a4e815fbc7"
+      },
+      "nativeSize": [
+        128,
+        128
+      ],
+      "candidateSize": [
+        512,
+        512
+      ],
+      "integerEnlargement": 4,
+      "drawScale": 0.5,
+      "worldSize": [
+        64,
+        64
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "worldAnchorMode": "tile-grid-world",
+      "collider": null,
+      "paletteRGB": 32,
+      "alphaValues": [
+        255
+      ],
+      "meanLuminance": 65.37257445068359,
+      "interiorMeanLuminance": 65.56925173816569,
+      "raw": {
+        "path": "art/source/n54/lair-ground/raw/lair_tile_scorched_stone_a.png",
+        "sha256": "d769139ce913e66013fb7d67925544edd3a2ddc7265c48e010c9c7add057d4b0"
+      },
+      "generatedAbsolutePath": "C:/Users/Phanu/.codex/generated_images/01a24aad-c8c8-72b1-a0c0-d185bb7edbd5/exec-b570a8a1-532c-459c-be0c-0028bb7261c3.png",
+      "originalSHA256": "d769139ce913e66013fb7d67925544edd3a2ddc7265c48e010c9c7add057d4b0",
+      "rawSize": [
+        1254,
+        1254
+      ],
+      "rawCrop": [
+        320,
+        320,
+        832,
+        832
+      ],
+      "literalPrompt": "Use case: stylized-concept.\nAsset: ONE original UP Class Online game ground TEXTURE TILE, not an arena illustration. Input1 selected scorched city is material/mood only: never crop or copy its plaza, props or architecture. Other inputs, if any, are material continuity only.\nFill the entire square with a seamless flat top-down texture of quietly worn dark purple-grey city paving. NOT isometric blocks, not a floating object, no perspective, no borders. Big readable irregular rectangular-ish weathered stone masses with subtly uneven staggered recessed joints; avoid long straight grid lines across the image. Scorched smooth stone, sparse clustered muted grey ash patina, sparse tiny chipped edges. Surface shading stays shallow, low contrast, top-left soft light, deeply muted dark slate-purple tones. This is the calm playable middle beneath bright gold/violet heroes, hundreds of monsters and effects. No lava, no glow, no bright dots, no gems, no foliage, no ruins or props, no crater, no path strip, no stamp. NO vignette, no darker frame, no border or central medallion. Every area same average brightness and scale.\nUse a refined clustered pixel-art surface finish with crisp material-coloured contours, 5-7 restrained shade families; no photographic noise, no gradients. Think native128x128 tile with roughly 12-20 medium/large irregular stones, not hundreds of tiny pavers. All stone shapes lie flat without cast block shadows. Design a continuous toroidal surface: shapes cut by LEFT continue at RIGHT and TOP at BOTTOM, every corner joins. Full-bleed opaque texture, no transparent margins, no text, no grid overlay, no watermark. Entire image is solely authored paving surface, no hero or dragon.\n\nVariant A material master: cleanest low-contrast scorched slate paving, restrained clustered ash only. Original stone arrangement, no strong central feature.\n",
+      "promptFile": {
+        "path": "art/source/n54/lair-ground/prompts/lair_tile_scorched_stone_a.txt",
+        "sha256": "e8b42ff4396d27ba64f6157869bb22a52d6640625b9398b426575c3873027360"
+      },
+      "references": [
+        {
+          "path": "art/source/n54/arena/lair-a-city-v2.raw.png",
+          "sha256": "cfe84d467e4723d21fb316177261cc991169941d3e45a40a6e7111d8f7241b23",
+          "role": "Selected scorched-city material/mood only, no source pixels cropped into asset"
+        }
+      ],
+      "rgbaSHA256": "f6f02bed678c62ad8370b4321d2a0bd3ab0a2842610dd16bf26eab5c7bf9f836",
+      "normalization": {
+        "rawToNative": "Common generated-surface crop320320832832 LANCZOS to128 for readable slab size; same4:1 scale allvariants, no bbox fit",
+        "brightnessRGBOffset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seam": "Periodic-plus-smooth FFT decomposition; common A boundary with12px cosine taper; shared32RGB nearest palette, no dithering",
+        "seamCleanupIsTechnical": true,
+        "noProceduralSurfacePainting": true
+      },
+      "pipelineRGBAExact": true,
+      "pipelineOutput": {
+        "path": "art/source/n54/lair-ground/scratch/tiles/lair_tile_scorched_stone_a.png",
+        "sha256": "ca9edd297a4d12e1b54d66fee6161b9401ab8c647c5657e3b0a34c1ee0db151b"
+      }
+    },
+    {
+      "key": "lair_tile_scorched_stone_b",
+      "mode": "built-in image_gen",
+      "file": "lair_tile_scorched_stone_b.png",
+      "native": {
+        "path": "art/source/n54/lair-ground/native/lair_tile_scorched_stone_b.png",
+        "sha256": "785f34d83f6db88060d11904c564668e86bd433025c23422587305c24c1aaf4d"
+      },
+      "candidate": {
+        "path": "art/source/n54/lair-ground/candidates/lair_tile_scorched_stone_b.png",
+        "sha256": "aa4043258680ebea4e6f6b6ad319dc405b773663cf0a0fa22b83f0299455c445"
+      },
+      "nativeSize": [
+        128,
+        128
+      ],
+      "candidateSize": [
+        512,
+        512
+      ],
+      "integerEnlargement": 4,
+      "drawScale": 0.5,
+      "worldSize": [
+        64,
+        64
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "worldAnchorMode": "tile-grid-world",
+      "collider": null,
+      "paletteRGB": 32,
+      "alphaValues": [
+        255
+      ],
+      "meanLuminance": 65.26831334228515,
+      "interiorMeanLuminance": 65.52143753698225,
+      "raw": {
+        "path": "art/source/n54/lair-ground/raw/lair_tile_scorched_stone_b.png",
+        "sha256": "4e67c6eaba40a9e87adb7526c23cf1c73611aecc930f1f4282a9daca404250ee"
+      },
+      "generatedAbsolutePath": "C:/Users/Phanu/.codex/generated_images/01a24aad-c8c8-72b1-a0c0-d185bb7edbd5/exec-d384dc20-b5af-4c15-a78f-07753819f72b.png",
+      "originalSHA256": "4e67c6eaba40a9e87adb7526c23cf1c73611aecc930f1f4282a9daca404250ee",
+      "rawSize": [
+        1254,
+        1254
+      ],
+      "rawCrop": [
+        320,
+        320,
+        832,
+        832
+      ],
+      "literalPrompt": "Use case: stylized-concept.\nAsset: ONE original UP Class Online game ground TEXTURE TILE, not an arena illustration. Input1 selected scorched city is material/mood only: never crop or copy its plaza, props or architecture. Other inputs, if any, are material continuity only.\nFill the entire square with a seamless flat top-down texture of quietly worn dark purple-grey city paving. NOT isometric blocks, not a floating object, no perspective, no borders. Big readable irregular rectangular-ish weathered stone masses with subtly uneven staggered recessed joints; avoid long straight grid lines across the image. Scorched smooth stone, sparse clustered muted grey ash patina, sparse tiny chipped edges. Surface shading stays shallow, low contrast, top-left soft light, deeply muted dark slate-purple tones. This is the calm playable middle beneath bright gold/violet heroes, hundreds of monsters and effects. No lava, no glow, no bright dots, no gems, no foliage, no ruins or props, no crater, no path strip, no stamp. NO vignette, no darker frame, no border or central medallion. Every area same average brightness and scale.\nUse a refined clustered pixel-art surface finish with crisp material-coloured contours, 5-7 restrained shade families; no photographic noise, no gradients. Think native128x128 tile with roughly 12-20 medium/large irregular stones, not hundreds of tiny pavers. All stone shapes lie flat without cast block shadows. Design a continuous toroidal surface: shapes cut by LEFT continue at RIGHT and TOP at BOTTOM, every corner joins. Full-bleed opaque texture, no transparent margins, no text, no grid overlay, no watermark. Entire image is solely authored paving surface, no hero or dragon.\n\nVariant B: match input2 material master closely in paving grain, stone size and quiet values. Preserve the overall joint layout, vary only subtle worn patches/chips and small ash patina; no directional band, no dark soot island.\n",
+      "promptFile": {
+        "path": "art/source/n54/lair-ground/prompts/lair_tile_scorched_stone_b.txt",
+        "sha256": "ea2bf0259d21781aaf654e16eb262e0d6f6af2400e04893a34dcaaa03dcf1501"
+      },
+      "references": [
+        {
+          "path": "art/source/n54/arena/lair-a-city-v2.raw.png",
+          "sha256": "cfe84d467e4723d21fb316177261cc991169941d3e45a40a6e7111d8f7241b23",
+          "role": "Selected scorched-city material/mood only, no source pixels cropped into asset"
+        },
+        {
+          "path": "art/source/n54/lair-ground/raw/lair_tile_scorched_stone_a.png",
+          "sha256": "d769139ce913e66013fb7d67925544edd3a2ddc7265c48e010c9c7add057d4b0",
+          "role": "Generated variantA material continuity reference only"
+        }
+      ],
+      "rgbaSHA256": "003ac79c1faaa5492570e5aac227db772bc3b71f92de5fec18b3b279fbaa6d6b",
+      "normalization": {
+        "rawToNative": "Common generated-surface crop320320832832 LANCZOS to128 for readable slab size; same4:1 scale allvariants, no bbox fit",
+        "brightnessRGBOffset": [
+          2.417159763313606,
+          2.672337278106511,
+          2.820913461538467
+        ],
+        "seam": "Periodic-plus-smooth FFT decomposition; common A boundary with12px cosine taper; shared32RGB nearest palette, no dithering",
+        "seamCleanupIsTechnical": true,
+        "noProceduralSurfacePainting": true
+      },
+      "pipelineRGBAExact": true,
+      "pipelineOutput": {
+        "path": "art/source/n54/lair-ground/scratch/tiles/lair_tile_scorched_stone_b.png",
+        "sha256": "91d5d5b938ed57706c293c945928bdd0489f88058b03e268ed87e598197c372d"
+      }
+    },
+    {
+      "key": "lair_tile_scorched_stone_c",
+      "mode": "built-in image_gen",
+      "file": "lair_tile_scorched_stone_c.png",
+      "native": {
+        "path": "art/source/n54/lair-ground/native/lair_tile_scorched_stone_c.png",
+        "sha256": "f99ef3afa8ee27caea6bd3bb7e88b85914580088b9dcccd7840192cfcb2d5f89"
+      },
+      "candidate": {
+        "path": "art/source/n54/lair-ground/candidates/lair_tile_scorched_stone_c.png",
+        "sha256": "fe2b91cb50d97fa8324d18351b13d2cc4a64a633898fc0e7b6799e048cf9efbf"
+      },
+      "nativeSize": [
+        128,
+        128
+      ],
+      "candidateSize": [
+        512,
+        512
+      ],
+      "integerEnlargement": 4,
+      "drawScale": 0.5,
+      "worldSize": [
+        64,
+        64
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "worldAnchorMode": "tile-grid-world",
+      "collider": null,
+      "paletteRGB": 32,
+      "alphaValues": [
+        255
+      ],
+      "meanLuminance": 65.31318233642578,
+      "interiorMeanLuminance": 65.52062120931954,
+      "raw": {
+        "path": "art/source/n54/lair-ground/raw/lair_tile_scorched_stone_c.png",
+        "sha256": "225e932dce49edd8a8c58785bbee8d03321e5761ed003f14501e388ca9d535ed"
+      },
+      "generatedAbsolutePath": "C:/Users/Phanu/.codex/generated_images/01a24aad-c8c8-72b1-a0c0-d185bb7edbd5/exec-9e700728-0a41-4ac5-a179-17ab26880866.png",
+      "originalSHA256": "225e932dce49edd8a8c58785bbee8d03321e5761ed003f14501e388ca9d535ed",
+      "rawSize": [
+        1254,
+        1254
+      ],
+      "rawCrop": [
+        320,
+        320,
+        832,
+        832
+      ],
+      "literalPrompt": "Use case: stylized-concept.\nAsset: ONE original UP Class Online game ground TEXTURE TILE, not an arena illustration. Input1 selected scorched city is material/mood only: never crop or copy its plaza, props or architecture. Other inputs, if any, are material continuity only.\nFill the entire square with a seamless flat top-down texture of quietly worn dark purple-grey city paving. NOT isometric blocks, not a floating object, no perspective, no borders. Big readable irregular rectangular-ish weathered stone masses with subtly uneven staggered recessed joints; avoid long straight grid lines across the image. Scorched smooth stone, sparse clustered muted grey ash patina, sparse tiny chipped edges. Surface shading stays shallow, low contrast, top-left soft light, deeply muted dark slate-purple tones. This is the calm playable middle beneath bright gold/violet heroes, hundreds of monsters and effects. No lava, no glow, no bright dots, no gems, no foliage, no ruins or props, no crater, no path strip, no stamp. NO vignette, no darker frame, no border or central medallion. Every area same average brightness and scale.\nUse a refined clustered pixel-art surface finish with crisp material-coloured contours, 5-7 restrained shade families; no photographic noise, no gradients. Think native128x128 tile with roughly 12-20 medium/large irregular stones, not hundreds of tiny pavers. All stone shapes lie flat without cast block shadows. Design a continuous toroidal surface: shapes cut by LEFT continue at RIGHT and TOP at BOTTOM, every corner joins. Full-bleed opaque texture, no transparent margins, no text, no grid overlay, no watermark. Entire image is solely authored paving surface, no hero or dragon.\n\nVariant C: match input2 material master closely in paving grain, stone size and quiet values. Preserve the overall joint layout, change a few subdued worn edges and fine ash clusters. Neither brighter nor darker, no central focal feature.\n",
+      "promptFile": {
+        "path": "art/source/n54/lair-ground/prompts/lair_tile_scorched_stone_c.txt",
+        "sha256": "48fab93e74db81527aec4f0a0c8e08bcb17ebcc9d5afaadd8b5ded83cce76188"
+      },
+      "references": [
+        {
+          "path": "art/source/n54/arena/lair-a-city-v2.raw.png",
+          "sha256": "cfe84d467e4723d21fb316177261cc991169941d3e45a40a6e7111d8f7241b23",
+          "role": "Selected scorched-city material/mood only, no source pixels cropped into asset"
+        },
+        {
+          "path": "art/source/n54/lair-ground/raw/lair_tile_scorched_stone_a.png",
+          "sha256": "d769139ce913e66013fb7d67925544edd3a2ddc7265c48e010c9c7add057d4b0",
+          "role": "Generated variantA material continuity reference only"
+        }
+      ],
+      "rgbaSHA256": "0ff67316da532abb7d764ba0bf99728530a58d453c729e533438e7a87d5b9d26",
+      "normalization": {
+        "rawToNative": "Common generated-surface crop320320832832 LANCZOS to128 for readable slab size; same4:1 scale allvariants, no bbox fit",
+        "brightnessRGBOffset": [
+          3.368990384615387,
+          3.060558431952664,
+          3.746764053254438
+        ],
+        "seam": "Periodic-plus-smooth FFT decomposition; common A boundary with12px cosine taper; shared32RGB nearest palette, no dithering",
+        "seamCleanupIsTechnical": true,
+        "noProceduralSurfacePainting": true
+      },
+      "pipelineRGBAExact": true,
+      "pipelineOutput": {
+        "path": "art/source/n54/lair-ground/scratch/tiles/lair_tile_scorched_stone_c.png",
+        "sha256": "5b0d11d3228febccaba7ad7f51f14cb6e453f4294737972289710efc7c164af1"
+      }
+    },
+    {
+      "key": "lair_tile_scorched_stone_d",
+      "mode": "built-in image_gen",
+      "file": "lair_tile_scorched_stone_d.png",
+      "native": {
+        "path": "art/source/n54/lair-ground/native/lair_tile_scorched_stone_d.png",
+        "sha256": "7b115202ce04dec2ee597a9dc424057fb6b5e1b8d0b79667ef04d00b2f51d9a0"
+      },
+      "candidate": {
+        "path": "art/source/n54/lair-ground/candidates/lair_tile_scorched_stone_d.png",
+        "sha256": "b20dba8b3d6bd3d927a99d2615c8e81323ee38e632b6fe43a89e0047fd406455"
+      },
+      "nativeSize": [
+        128,
+        128
+      ],
+      "candidateSize": [
+        512,
+        512
+      ],
+      "integerEnlargement": 4,
+      "drawScale": 0.5,
+      "worldSize": [
+        64,
+        64
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "worldAnchorMode": "tile-grid-world",
+      "collider": null,
+      "paletteRGB": 32,
+      "alphaValues": [
+        255
+      ],
+      "meanLuminance": 65.37812437744141,
+      "interiorMeanLuminance": 65.52147252218934,
+      "raw": {
+        "path": "art/source/n54/lair-ground/raw/lair_tile_scorched_stone_d.png",
+        "sha256": "e8271ed28b735be5706c83dc76f72b9d6977848bdb2f7b5df8270d9689bb8992"
+      },
+      "generatedAbsolutePath": "C:/Users/Phanu/.codex/generated_images/01a24aad-c8c8-72b1-a0c0-d185bb7edbd5/exec-d3590aff-976c-48c0-b020-8d47703e6fba.png",
+      "originalSHA256": "e8271ed28b735be5706c83dc76f72b9d6977848bdb2f7b5df8270d9689bb8992",
+      "rawSize": [
+        1254,
+        1254
+      ],
+      "rawCrop": [
+        320,
+        320,
+        832,
+        832
+      ],
+      "literalPrompt": "Use case: stylized-concept.\nAsset: ONE original UP Class Online game ground TEXTURE TILE, not an arena illustration. Input1 selected scorched city is material/mood only: never crop or copy its plaza, props or architecture. Other inputs, if any, are material continuity only.\nFill the entire square with a seamless flat top-down texture of quietly worn dark purple-grey city paving. NOT isometric blocks, not a floating object, no perspective, no borders. Big readable irregular rectangular-ish weathered stone masses with subtly uneven staggered recessed joints; avoid long straight grid lines across the image. Scorched smooth stone, sparse clustered muted grey ash patina, sparse tiny chipped edges. Surface shading stays shallow, low contrast, top-left soft light, deeply muted dark slate-purple tones. This is the calm playable middle beneath bright gold/violet heroes, hundreds of monsters and effects. No lava, no glow, no bright dots, no gems, no foliage, no ruins or props, no crater, no path strip, no stamp. NO vignette, no darker frame, no border or central medallion. Every area same average brightness and scale.\nUse a refined clustered pixel-art surface finish with crisp material-coloured contours, 5-7 restrained shade families; no photographic noise, no gradients. Think native128x128 tile with roughly 12-20 medium/large irregular stones, not hundreds of tiny pavers. All stone shapes lie flat without cast block shadows. Design a continuous toroidal surface: shapes cut by LEFT continue at RIGHT and TOP at BOTTOM, every corner joins. Full-bleed opaque texture, no transparent margins, no text, no grid overlay, no watermark. Entire image is solely authored paving surface, no hero or dragon.\n\nVariant D: match input2 material master closely in paving grain, stone size and quiet values. Preserve overall joint layout with slightly different sparse clustered stone patina; never a darker/broken special tile. No strong lines/border or bright flecks.\n",
+      "promptFile": {
+        "path": "art/source/n54/lair-ground/prompts/lair_tile_scorched_stone_d.txt",
+        "sha256": "699d8ce380c80e0e87279ddf83ef8240ee684f7e076dd35cf8d220cbcad5577e"
+      },
+      "references": [
+        {
+          "path": "art/source/n54/arena/lair-a-city-v2.raw.png",
+          "sha256": "cfe84d467e4723d21fb316177261cc991169941d3e45a40a6e7111d8f7241b23",
+          "role": "Selected scorched-city material/mood only, no source pixels cropped into asset"
+        },
+        {
+          "path": "art/source/n54/lair-ground/raw/lair_tile_scorched_stone_a.png",
+          "sha256": "d769139ce913e66013fb7d67925544edd3a2ddc7265c48e010c9c7add057d4b0",
+          "role": "Generated variantA material continuity reference only"
+        }
+      ],
+      "rgbaSHA256": "1d02583f62687a8de5c867ae0c08a5c363546c494cee8caea58c53d75ad06231",
+      "normalization": {
+        "rawToNative": "Common generated-surface crop320320832832 LANCZOS to128 for readable slab size; same4:1 scale allvariants, no bbox fit",
+        "brightnessRGBOffset": [
+          2.937684911242613,
+          4.502126479289942,
+          2.1348002958579855
+        ],
+        "seam": "Periodic-plus-smooth FFT decomposition; common A boundary with12px cosine taper; shared32RGB nearest palette, no dithering",
+        "seamCleanupIsTechnical": true,
+        "noProceduralSurfacePainting": true
+      },
+      "pipelineRGBAExact": true,
+      "pipelineOutput": {
+        "path": "art/source/n54/lair-ground/scratch/tiles/lair_tile_scorched_stone_d.png",
+        "sha256": "e9ed11e2ecb0e36ceea3b78817f13a005009c0d4927f968e18bd9c59b35893f7"
+      }
+    }
+  ],
+  "sharedPaletteRGB": [
+    [
+      94,
+      75,
+      109
+    ],
+    [
+      87,
+      69,
+      103
+    ],
+    [
+      84,
+      66,
+      101
+    ],
+    [
+      82,
+      65,
+      99
+    ],
+    [
+      81,
+      64,
+      99
+    ],
+    [
+      80,
+      63,
+      98
+    ],
+    [
+      79,
+      63,
+      97
+    ],
+    [
+      79,
+      62,
+      97
+    ],
+    [
+      78,
+      62,
+      96
+    ],
+    [
+      77,
+      61,
+      95
+    ],
+    [
+      76,
+      61,
+      93
+    ],
+    [
+      77,
+      60,
+      94
+    ],
+    [
+      76,
+      60,
+      94
+    ],
+    [
+      75,
+      60,
+      93
+    ],
+    [
+      75,
+      59,
+      92
+    ],
+    [
+      74,
+      59,
+      92
+    ],
+    [
+      73,
+      59,
+      91
+    ],
+    [
+      74,
+      58,
+      91
+    ],
+    [
+      73,
+      58,
+      91
+    ],
+    [
+      73,
+      58,
+      90
+    ],
+    [
+      72,
+      58,
+      90
+    ],
+    [
+      72,
+      57,
+      90
+    ],
+    [
+      72,
+      57,
+      88
+    ],
+    [
+      72,
+      56,
+      89
+    ],
+    [
+      71,
+      57,
+      89
+    ],
+    [
+      71,
+      56,
+      88
+    ],
+    [
+      70,
+      56,
+      87
+    ],
+    [
+      69,
+      56,
+      86
+    ],
+    [
+      69,
+      55,
+      86
+    ],
+    [
+      67,
+      54,
+      84
+    ],
+    [
+      63,
+      50,
+      79
+    ],
+    [
+      55,
+      43,
+      69
+    ]
+  ],
+  "geometry": {
+    "nativeTile": [
+      128,
+      128
+    ],
+    "worldTile": [
+      64,
+      64
+    ],
+    "incomingExactEnlargement": 4,
+    "drawScale": 0.5,
+    "density": 2,
+    "colliders": null
+  },
+  "checks": {
+    "horizontalAndVerticalPairings": [
+      {
+        "a": "a",
+        "b": "a",
+        "horizontalRGBAEqual": true,
+        "verticalRGBAEqual": true
+      },
+      {
+        "a": "a",
+        "b": "b",
+        "horizontalRGBAEqual": true,
+        "verticalRGBAEqual": true
+      },
+      {
+        "a": "a",
+        "b": "c",
+        "horizontalRGBAEqual": true,
+        "verticalRGBAEqual": true
+      },
+      {
+        "a": "a",
+        "b": "d",
+        "horizontalRGBAEqual": true,
+        "verticalRGBAEqual": true
+      },
+      {
+        "a": "b",
+        "b": "a",
+        "horizontalRGBAEqual": true,
+        "verticalRGBAEqual": true
+      },
+      {
+        "a": "b",
+        "b": "b",
+        "horizontalRGBAEqual": true,
+        "verticalRGBAEqual": true
+      },
+      {
+        "a": "b",
+        "b": "c",
+        "horizontalRGBAEqual": true,
+        "verticalRGBAEqual": true
+      },
+      {
+        "a": "b",
+        "b": "d",
+        "horizontalRGBAEqual": true,
+        "verticalRGBAEqual": true
+      },
+      {
+        "a": "c",
+        "b": "a",
+        "horizontalRGBAEqual": true,
+        "verticalRGBAEqual": true
+      },
+      {
+        "a": "c",
+        "b": "b",
+        "horizontalRGBAEqual": true,
+        "verticalRGBAEqual": true
+      },
+      {
+        "a": "c",
+        "b": "c",
+        "horizontalRGBAEqual": true,
+        "verticalRGBAEqual": true
+      },
+      {
+        "a": "c",
+        "b": "d",
+        "horizontalRGBAEqual": true,
+        "verticalRGBAEqual": true
+      },
+      {
+        "a": "d",
+        "b": "a",
+        "horizontalRGBAEqual": true,
+        "verticalRGBAEqual": true
+      },
+      {
+        "a": "d",
+        "b": "b",
+        "horizontalRGBAEqual": true,
+        "verticalRGBAEqual": true
+      },
+      {
+        "a": "d",
+        "b": "c",
+        "horizontalRGBAEqual": true,
+        "verticalRGBAEqual": true
+      },
+      {
+        "a": "d",
+        "b": "d",
+        "horizontalRGBAEqual": true,
+        "verticalRGBAEqual": true
+      }
+    ],
+    "all256CornerJoins": 256,
+    "random3x3": [
+      {
+        "seed": 1807,
+        "variants": [
+          "b",
+          "b",
+          "a",
+          "b",
+          "d",
+          "a",
+          "a",
+          "b",
+          "d"
+        ],
+        "preview": {
+          "path": "docs/art-previews/n54-lair-ground-tiles-random-1807.png",
+          "sha256": "5bed4947ab3b8cf52ccd66b1ea0668985f27fedaa6b4822459159164e19949ba"
+        }
+      },
+      {
+        "seed": 4409,
+        "variants": [
+          "b",
+          "c",
+          "c",
+          "c",
+          "a",
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "preview": {
+          "path": "docs/art-previews/n54-lair-ground-tiles-random-4409.png",
+          "sha256": "bae3d4e175e6c475d4e43924d6cc82a8f26ae128680efc17c56f3a710a562f91"
+        }
+      },
+      {
+        "seed": 6911,
+        "variants": [
+          "d",
+          "c",
+          "d",
+          "a",
+          "a",
+          "a",
+          "a",
+          "b",
+          "b"
+        ],
+        "preview": {
+          "path": "docs/art-previews/n54-lair-ground-tiles-random-6911.png",
+          "sha256": "c4f7c3748be30348ceea535d0a34e6858afb37096638de12ea1e64c2775ee13e"
+        }
+      }
+    ],
+    "fullMeanLuminanceSpread": 0.10981103515625534,
+    "interiorMeanLuminanceSpread": 0.0486305288461466,
+    "npmCommand": [
+      "npm.cmd",
+      "run",
+      "art",
+      "--",
+      "--out=D:/UPCLASS-W1/art/source/n54/lair-ground/scratch/tiles",
+      "D:\\UPCLASS-W1\\art\\source\\n54\\lair-ground\\candidates\\lair_tile_scorched_stone_a.png",
+      "D:\\UPCLASS-W1\\art\\source\\n54\\lair-ground\\candidates\\lair_tile_scorched_stone_b.png",
+      "D:\\UPCLASS-W1\\art\\source\\n54\\lair-ground\\candidates\\lair_tile_scorched_stone_c.png",
+      "D:\\UPCLASS-W1\\art\\source\\n54\\lair-ground\\candidates\\lair_tile_scorched_stone_d.png"
+    ],
+    "npmReturnCode": 0,
+    "npmStdout": "\n> game-online@0.0.1 art\n> node tools/pixelate.mjs --out=D:/UPCLASS-W1/art/source/n54/lair-ground/scratch/tiles D:\\UPCLASS-W1\\art\\source\\n54\\lair-ground\\candidates\\lair_tile_scorched_stone_a.png D:\\UPCLASS-W1\\art\\source\\n54\\lair-ground\\candidates\\lair_tile_scorched_stone_b.png D:\\UPCLASS-W1\\art\\source\\n54\\lair-ground\\candidates\\lair_tile_scorched_stone_c.png D:\\UPCLASS-W1\\art\\source\\n54\\lair-ground\\candidates\\lair_tile_scorched_stone_d.png\n\nOK   lair_tile_scorched_stone_a.png: 512x512 is an exact x4 pixel grid -> 128x128, unchanged otherwise\nOK   lair_tile_scorched_stone_b.png: 512x512 is an exact x4 pixel grid -> 128x128, unchanged otherwise\nOK   lair_tile_scorched_stone_c.png: 512x512 is an exact x4 pixel grid -> 128x128, unchanged otherwise\nOK   lair_tile_scorched_stone_d.png: 512x512 is an exact x4 pixel grid -> 128x128, unchanged otherwise\n\n4 converted, 0 failed -> D:/UPCLASS-W1/art/source/n54/lair-ground/scratch/tiles\n",
+    "inputCandidatePixelsCompared": 1048576,
+    "fullNativePixelsRGBACompared": 65536,
+    "fullRGBAPixelBytesCompared": 262144,
+    "rawCandidateNativeRGBAExact": true
+  },
+  "readOnlyBodyBindings": [
+    {
+      "path": "art/source/n54/boss-contract-study/dragon-a-384-neutral.png",
+      "sha256": "3bce3576bace8a2b48daa8182ffca77b959f7eb0bc5f31c4c465d634a83d98ad",
+      "cell": [
+        384,
+        384
+      ],
+      "origin": [
+        192,
+        352
+      ],
+      "groundScreen": [
+        1080,
+        790
+      ],
+      "drawScale": 1,
+      "bodyRGBA": "27f1a2b543dc855a836c173ac83de5c2fd52b8274901ac8b45821f286021af5c",
+      "readOnly": true
+    },
+    {
+      "path": "art/incoming/hero_warrior_legendary_idle_2f.png",
+      "sha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+      "cell": [
+        256,
+        256
+      ],
+      "origin": [
+        128,
+        192
+      ],
+      "groundScreen": [
+        420,
+        820
+      ],
+      "drawScale": 0.5,
+      "bodyRGBA": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+      "readOnly": true
+    },
+    {
+      "path": "art/incoming/mon_lair_axe_idle_2f.png",
+      "sha256": "c0d28b0c4ab8e0d99997a32fbeffd874189ed65fe8db45a75730b4f2a095aafc",
+      "cell": [
+        256,
+        256
+      ],
+      "origin": [
+        128,
+        224
+      ],
+      "groundScreen": [
+        1520,
+        900
+      ],
+      "drawScale": 0.5,
+      "bodyRGBA": "db07288247d3028cc5116242a6fa776dfe1d45329f43f419e30ca23395c9f21f",
+      "readOnly": true
+    },
+    {
+      "path": "art/incoming/mon_lair_brute_idle_2f.png",
+      "sha256": "4a35e6617e63b3ff3ee0434c848edbfb4ef2c2a4c60b6f3ae5311b9381e99428",
+      "cell": [
+        256,
+        256
+      ],
+      "origin": [
+        128,
+        224
+      ],
+      "groundScreen": [
+        1700,
+        700
+      ],
+      "drawScale": 0.5,
+      "bodyRGBA": "fb5997ea55ee8a816e04d594279391449c4d011d1df0a8d3cb5a5c5bd78dec4b",
+      "readOnly": true
+    }
+  ],
+  "proof": {
+    "path": "docs/art-previews/n54-lair-ground-tiles-gameview-1920.png",
+    "sha256": "1361e9989e9262b431f122c9880c42cbbc76c4a901b92da88546119330a2f29d"
+  },
+  "builder": {
+    "path": "art/source/n54/lair-ground/build-tiles.py",
+    "sha256": "9a0f0f928339ba6951f4c173ac9fae3881d04a659dd1a098decb1be85707a041"
+  },
+  "limitations": [
+    "Source-only, not gameplay or activated new boss.",
+    "Common boundary reconciliation is not a visual acceptance substitute; Head opens native pairs/corners/random seeds and actual game-scale proof.",
+    "No lava or decorative danger in quiet playable centre. Edge decals2remain in authorized next checkpoint."
+  ]
+}

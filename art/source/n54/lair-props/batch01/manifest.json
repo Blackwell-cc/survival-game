@@ -1,0 +1,1271 @@
+{
+  "task": "N54-LAIR-PROPS",
+  "batch": "01",
+  "createdCandidates": 5,
+  "expectedProps": 13,
+  "sourceOnly": true,
+  "newCanonical": 0,
+  "HeadAccepted": false,
+  "CodeAcknowledged": false,
+  "runtimeIntegrated": false,
+  "builder": {
+    "path": "art/source/n54/lair-props/batch01/build.py",
+    "sha256": "92e0e934c4341bd58475786e8ed880488414842eca5ec5aab7c62282ce21e7fa"
+  },
+  "config": {
+    "path": "art/source/n54/lair-props/batch01/config.json",
+    "sha256": "68a8031372c826d75a55086e84a2b3a6aa5d1368344aa5f812771d9e317a696a"
+  },
+  "records": [
+    {
+      "key": "lair_prop_broken_pillar_tall",
+      "file": "lair_prop_broken_pillar_tall.png",
+      "candidateIncomingPath": "art/source/n54/lair-props/batch01/candidates/lair_prop_broken_pillar_tall.png",
+      "candidateIncomingSHA256": "8a13421aa9e3d11e4c28d60ace8cf2b50aa91db34b4ffaa6effadf7e8464a4f7",
+      "nativePath": "art/source/n54/lair-props/batch01/native/lair_prop_broken_pillar_tall.png",
+      "nativeSHA256": "454ec93e978496c16ce37153172d33dcd8e15898477fe0e25ef5c078f941b202",
+      "nativeSize": [
+        192,
+        320
+      ],
+      "grid": [
+        192,
+        320
+      ],
+      "scale": 3,
+      "integerEnlargement": 3,
+      "candidateSize": [
+        576,
+        960
+      ],
+      "drawScale": 0.5,
+      "worldSize": [
+        96.0,
+        160.0
+      ],
+      "groundOrigin": [
+        96,
+        319
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.996875
+      ],
+      "bodyBasePixelRow": 318,
+      "bodyBounds": [
+        25,
+        11,
+        168,
+        319
+      ],
+      "shadowBounds": [
+        133,
+        311,
+        170,
+        317
+      ],
+      "shadowNullReason": null,
+      "blackBodyPixels": 0,
+      "blackShadowPixels": 47,
+      "shadowFlattenRecipe": {
+        "sourceBounds": [
+          358,
+          1400,
+          823,
+          1529
+        ],
+        "sourceSelectedOpaquePixels": 4473,
+        "bodyUniformScaleForX": 0.21523410202655485,
+        "flattenedNativeSize": [
+          100,
+          7
+        ],
+        "nativeTopLeft": [
+          70,
+          311
+        ],
+        "reason": "Contained down-right flattened floor-projection convention; resampled actual generated shadow mask, no new painted shadow."
+      },
+      "bodyMask": {
+        "path": "art/source/n54/lair-props/batch01/masks/lair_prop_broken_pillar_tall-body.png",
+        "sha256": "3a09a71e9cfa2a533995d1a8a6b0e749505236c1cae8d25e93ac87527b8dbc5a"
+      },
+      "shadowMask": {
+        "path": "art/source/n54/lair-props/batch01/masks/lair_prop_broken_pillar_tall-shadow.png",
+        "sha256": "1230b10ff429a421911d3c1fd823599ab689590e04d8d7ffcc4967835c9da25d"
+      },
+      "blockingFootprint": [
+        [
+          25,
+          298
+        ],
+        [
+          27,
+          286
+        ],
+        [
+          157,
+          286
+        ],
+        [
+          167,
+          301
+        ],
+        [
+          139,
+          315
+        ],
+        [
+          126,
+          318
+        ],
+        [
+          58,
+          318
+        ],
+        [
+          28,
+          304
+        ],
+        [
+          26,
+          303
+        ],
+        [
+          25,
+          302
+        ]
+      ],
+      "footprintMethod": "Measured convex hull of opaque lower contact base; excludes all selected black floor shadow. Art geometry proposal, Code validates map placement.",
+      "footprintExcludesShadow": true,
+      "footprintVerticalDepthNative": 32,
+      "interaction": null,
+      "interactionNullReason": "Decorative edge prop only; no invented interaction or loot rule.",
+      "door": null,
+      "fireAttachment": null,
+      "fireAttachmentNullReason": "This component has no fire socket.",
+      "paletteRGBCount": 48,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "rgbaSha256": "1809d886a0281a942970a99530691c65675b907d9bf9882ee370388f40798b12",
+      "raw": {
+        "path": "art/source/n54/lair-props/batch01/raw/lair_prop_broken_pillar_tall.png",
+        "sha256": "49d16da70fbd335e7b20a68f17a4ef00638f0c68592c8f18a480b2765414b56e"
+      },
+      "rawSize": [
+        971,
+        1619
+      ],
+      "generatedAbsolutePath": "C:\\Users\\Phanu\\.codex\\generated_images\\01a24aae-2d6c-7370-ad42-473fb4747213\\exec-79c0c81a-ca97-4c7b-be5a-771efd8ce04b.png",
+      "originalSHA256": "49d16da70fbd335e7b20a68f17a4ef00638f0c68592c8f18a480b2765414b56e",
+      "literalPrompt": "Use case: stylized-concept.\nCreate ONE isolated original UP Class Online scorched ruined-city plaza EDGE PROP, true transparent PNG. Reference1 is the selected scorched-city arena: use ONLY the worn purple-ash masonry/aged bronze/gold material and top-down3/4camera feel, NEVER crop a building from it or recreate its whole composition. Reference2 is the owner-five-heroes poster for clustered pixel-detail finish ONLY. Reference3 is our actual legendary Mage for detail density/scale ONLY. DO NOT draw any actor, hero, monster, face from these references.\nSingle complete object, no variants/contactsheet, centred horizontally, viewed from elevated3/4front in an RPG, top-left illumination, dark material-coloured crisp stepped contours, tightly clustered detailed pixel-art-looking stone/metal/fabric surfaces. Muted ash-purple/grey stone, deep plum shadows, small worn aged-bronze/gold details. No active lava, fire, tealglow or bright pickup-like sparks unless explicitly requested. Calm masses with selective chips, scorch and weathering; highest-tier mysterious dragon-ruined city, not a volcanic hall, not clean palace ornaments.\nTransparent background; no floor tile, terrain patch, sky, rubble landscape, scene backdrop, opaque mat, text, writing, labels, number, UI, watermark, real religious symbol, skull/corpse/blood. Own sun means a small circle with8short rays ONLY if requested. No pure black body outline; darkest material is deep plum/blue. A TINY contained flat ground-contact shadow may project down-right, width~1.2xobjectfootprint and height<1/12width. It must sit BESIDE/BEHIND the contact base and never extend lower than the object's nearest front base edge. Keep shadow tightly inside the margin, no huge floating oval or rectangular floor. Generous transparent edge space of~8percent on every side; do not clip any tip, chip or shadow. Body base clearly defined.\nOriginal IP/all ages; not copied from any game. Rich but readable at small game size. No actor or dragon boss baked in, only the named static object.\n\nTarget proportions for native[192, 320].\nA tall broken octagonal ancient city PILLAR, upright. Full silhouette tall~1.6timeswidth including broad layered square plinth. Purple-ash stone blocks with bronze collar bands, asymmetrical jagged snapped capital, a few missing corner chips and small scorch streaks. No vegetation, no fire or extra scattered objects. Design original masonry, not Greek/Roman fluted column. Subtle small own8-ray sun medallion on one worn collar. Front base is heavy and grounded.",
+      "promptFile": {
+        "path": "art/source/n54/lair-props/batch01/prompts/lair_prop_broken_pillar_tall.txt",
+        "sha256": "96bafa6132a79e3ca435d50960d0de4b0400a78559e4a97a6d3fe8b2c38f811c"
+      },
+      "references": [
+        {
+          "path": "art/source/n54/arena/lair-a-city-v2.raw.png",
+          "sha256": "cfe84d467e4723d21fb316177261cc991169941d3e45a40a6e7111d8f7241b23",
+          "role": "selected city material/camera only; never cropped into asset"
+        },
+        {
+          "path": "art/source/hero5/references/owner-five-heroes.png",
+          "sha256": "9086556e59b12dd274605f604c6fb194823f1fe78a839cc6bbacfeb0652c5d14",
+          "role": "owner-selected cluster finish only; no actor copied"
+        },
+        {
+          "path": "art/incoming/hero_mage_legendary_idle_2f.png",
+          "sha256": "aab99c43ea096f1043ba47d26e4abeaf2e2e583d80e458fef7f881c2044a2100",
+          "role": "actual actor detail density only; no actor generated"
+        }
+      ],
+      "normalization": {
+        "sourceAlphaThreshold": 128,
+        "sourceAlphaBelow128Cleared": 29558,
+        "sourceBodyBounds": [
+          145,
+          92,
+          810,
+          1523
+        ],
+        "sourceBodyBaseCropY": 1522,
+        "rawShadowSelectionPolygons": [
+          [
+            [
+              772,
+              1387
+            ],
+            [
+              831,
+              1429
+            ],
+            [
+              653,
+              1516
+            ],
+            [
+              608,
+              1531
+            ],
+            [
+              358,
+              1531
+            ],
+            [
+              358,
+              1523
+            ],
+            [
+              608,
+              1523
+            ],
+            [
+              647,
+              1510
+            ],
+            [
+              645,
+              1504
+            ],
+            [
+              772,
+              1433
+            ]
+          ]
+        ],
+        "oneUniformBodyScale": 0.21523410202655485,
+        "sourceToNativeTranslation": [
+          -6.666666666666671,
+          -8.586303284416488
+        ],
+        "bodyBlackRemappedPixels": 0,
+        "paletteMaxBodyRGB": 47,
+        "noProcedurallyPaintedBodyOrShadow": true
+      },
+      "sourceOnly": true,
+      "HeadAccepted": false,
+      "CodeAcknowledged": false,
+      "runtimeIntegrated": false,
+      "newCanonical": 0
+    },
+    {
+      "key": "lair_prop_broken_pillar_stump",
+      "file": "lair_prop_broken_pillar_stump.png",
+      "candidateIncomingPath": "art/source/n54/lair-props/batch01/candidates/lair_prop_broken_pillar_stump.png",
+      "candidateIncomingSHA256": "8bfcab82cccdd2e17dbbdbfb9f701259828ff335bf220af2e4f7d07a8fc9b371",
+      "nativePath": "art/source/n54/lair-props/batch01/native/lair_prop_broken_pillar_stump.png",
+      "nativeSHA256": "878976a4854f9b71a7885d1d0fd645253caa3dd57ff28684d67d4dd2a596b645",
+      "nativeSize": [
+        192,
+        144
+      ],
+      "grid": [
+        192,
+        144
+      ],
+      "scale": 3,
+      "integerEnlargement": 3,
+      "candidateSize": [
+        576,
+        432
+      ],
+      "drawScale": 0.5,
+      "worldSize": [
+        96.0,
+        72.0
+      ],
+      "groundOrigin": [
+        96,
+        143
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.9930555555555556
+      ],
+      "bodyBasePixelRow": 142,
+      "bodyBounds": [
+        8,
+        15,
+        184,
+        143
+      ],
+      "shadowBounds": [
+        100,
+        136,
+        182,
+        142
+      ],
+      "shadowNullReason": null,
+      "blackBodyPixels": 0,
+      "blackShadowPixels": 23,
+      "shadowFlattenRecipe": {
+        "sourceBounds": [
+          700,
+          800,
+          1314,
+          993
+        ],
+        "sourceSelectedOpaquePixels": 5161,
+        "bodyUniformScaleForX": 0.15198618307426598,
+        "flattenedNativeSize": [
+          93,
+          6
+        ],
+        "nativeTopLeft": [
+          91,
+          136
+        ],
+        "reason": "Contained down-right flattened floor-projection convention; resampled actual generated shadow mask, no new painted shadow."
+      },
+      "bodyMask": {
+        "path": "art/source/n54/lair-props/batch01/masks/lair_prop_broken_pillar_stump-body.png",
+        "sha256": "51569f1b03124cefca64dedf1195eb4b3ac16abca3dddd43788bb9bb68d4b86a"
+      },
+      "shadowMask": {
+        "path": "art/source/n54/lair-props/batch01/masks/lair_prop_broken_pillar_stump-shadow.png",
+        "sha256": "08df0eef65393aac05959b7b2cbd537773f2dab89741c6e6dc3a461ffcb19aa7"
+      },
+      "blockingFootprint": [
+        [
+          24,
+          127
+        ],
+        [
+          159,
+          127
+        ],
+        [
+          147,
+          131
+        ],
+        [
+          129,
+          136
+        ],
+        [
+          106,
+          142
+        ],
+        [
+          80,
+          142
+        ],
+        [
+          56,
+          136
+        ],
+        [
+          34,
+          130
+        ],
+        [
+          27,
+          128
+        ]
+      ],
+      "footprintMethod": "Measured convex hull of opaque lower contact base; excludes all selected black floor shadow. Art geometry proposal, Code validates map placement.",
+      "footprintExcludesShadow": true,
+      "footprintVerticalDepthNative": 15,
+      "interaction": null,
+      "interactionNullReason": "Decorative edge prop only; no invented interaction or loot rule.",
+      "door": null,
+      "fireAttachment": null,
+      "fireAttachmentNullReason": "This component has no fire socket.",
+      "paletteRGBCount": 48,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "rgbaSha256": "f5c40200fdadb3e10ae62e4470f83994e2947f552606b62dacc4ea87eeab2da9",
+      "raw": {
+        "path": "art/source/n54/lair-props/batch01/raw/lair_prop_broken_pillar_stump.png",
+        "sha256": "b3e590b57f4230f95129949e5cc10487d5fc531cc513c2f2feaf6193e9cefb57"
+      },
+      "rawSize": [
+        1448,
+        1086
+      ],
+      "generatedAbsolutePath": "C:\\Users\\Phanu\\.codex\\generated_images\\01a24aae-2d6c-7370-ad42-473fb4747213\\exec-8bb41d73-4f56-47fa-b768-ddd94e966543.png",
+      "originalSHA256": "b3e590b57f4230f95129949e5cc10487d5fc531cc513c2f2feaf6193e9cefb57",
+      "literalPrompt": "Use case: stylized-concept.\nCreate ONE isolated original UP Class Online scorched ruined-city plaza EDGE PROP, true transparent PNG. Reference1 is the selected scorched-city arena: use ONLY the worn purple-ash masonry/aged bronze/gold material and top-down3/4camera feel, NEVER crop a building from it or recreate its whole composition. Reference2 is the owner-five-heroes poster for clustered pixel-detail finish ONLY. Reference3 is our actual legendary Mage for detail density/scale ONLY. DO NOT draw any actor, hero, monster, face from these references.\nSingle complete object, no variants/contactsheet, centred horizontally, viewed from elevated3/4front in an RPG, top-left illumination, dark material-coloured crisp stepped contours, tightly clustered detailed pixel-art-looking stone/metal/fabric surfaces. Muted ash-purple/grey stone, deep plum shadows, small worn aged-bronze/gold details. No active lava, fire, tealglow or bright pickup-like sparks unless explicitly requested. Calm masses with selective chips, scorch and weathering; highest-tier mysterious dragon-ruined city, not a volcanic hall, not clean palace ornaments.\nTransparent background; no floor tile, terrain patch, sky, rubble landscape, scene backdrop, opaque mat, text, writing, labels, number, UI, watermark, real religious symbol, skull/corpse/blood. Own sun means a small circle with8short rays ONLY if requested. No pure black body outline; darkest material is deep plum/blue. A TINY contained flat ground-contact shadow may project down-right, width~1.2xobjectfootprint and height<1/12width. It must sit BESIDE/BEHIND the contact base and never extend lower than the object's nearest front base edge. Keep shadow tightly inside the margin, no huge floating oval or rectangular floor. Generous transparent edge space of~8percent on every side; do not clip any tip, chip or shadow. Body base clearly defined.\nOriginal IP/all ages; not copied from any game. Rich but readable at small game size. No actor or dragon boss baked in, only the named static object.\n\nTarget proportions for native[192, 144].\nA LOW wide broken city PILLAR STUMP on a layered square plinth, width~1.4timesheight. Same ash-purple masonry/agedbronze bands as tall pillar, but only short cracked block shaft with uneven fractured top, tiny chips resting on the plinth. No tall intact shaft, no vegetation or fire. Clearly distinct short broad silhouette and heavy front contact base.",
+      "promptFile": {
+        "path": "art/source/n54/lair-props/batch01/prompts/lair_prop_broken_pillar_stump.txt",
+        "sha256": "fbf5de84a2abc7e01785d03bce95ee2f35c7a5cb2bfd5f4c643b6ce297981bbb"
+      },
+      "references": [
+        {
+          "path": "art/source/n54/arena/lair-a-city-v2.raw.png",
+          "sha256": "cfe84d467e4723d21fb316177261cc991169941d3e45a40a6e7111d8f7241b23",
+          "role": "selected city material/camera only; never cropped into asset"
+        },
+        {
+          "path": "art/source/hero5/references/owner-five-heroes.png",
+          "sha256": "9086556e59b12dd274605f604c6fb194823f1fe78a839cc6bbacfeb0652c5d14",
+          "role": "owner-selected cluster finish only; no actor copied"
+        },
+        {
+          "path": "art/incoming/hero_mage_legendary_idle_2f.png",
+          "sha256": "aab99c43ea096f1043ba47d26e4abeaf2e2e583d80e458fef7f881c2044a2100",
+          "role": "actual actor detail density only; no actor generated"
+        }
+      ],
+      "normalization": {
+        "sourceAlphaThreshold": 128,
+        "sourceAlphaBelow128Cleared": 29433,
+        "sourceBodyBounds": [
+          156,
+          139,
+          1314,
+          982
+        ],
+        "sourceBodyBaseCropY": 981,
+        "rawShadowSelectionPolygons": [
+          [
+            [
+              1269,
+              798
+            ],
+            [
+              1322,
+              828
+            ],
+            [
+              718,
+              998
+            ],
+            [
+              700,
+              985
+            ],
+            [
+              1269,
+              850
+            ]
+          ]
+        ],
+        "oneUniformBodyScale": 0.15198618307426598,
+        "sourceToNativeTranslation": [
+          -15.633851468048363,
+          -6.098445595854912
+        ],
+        "bodyBlackRemappedPixels": 0,
+        "paletteMaxBodyRGB": 47,
+        "noProcedurallyPaintedBodyOrShadow": true
+      },
+      "sourceOnly": true,
+      "HeadAccepted": false,
+      "CodeAcknowledged": false,
+      "runtimeIntegrated": false,
+      "newCanonical": 0
+    },
+    {
+      "key": "lair_prop_dragon_statue_ruined",
+      "file": "lair_prop_dragon_statue_ruined.png",
+      "candidateIncomingPath": "art/source/n54/lair-props/batch01/candidates/lair_prop_dragon_statue_ruined.png",
+      "candidateIncomingSHA256": "0c3bc7516a3259e037501fac31616d91ac79d404da14f585b578aa40a915f3a2",
+      "nativePath": "art/source/n54/lair-props/batch01/native/lair_prop_dragon_statue_ruined.png",
+      "nativeSHA256": "0e3776fb46c3896cd58ed011507199a5dac611d6054daab70e220f49b9982e2d",
+      "nativeSize": [
+        256,
+        320
+      ],
+      "grid": [
+        256,
+        320
+      ],
+      "scale": 3,
+      "integerEnlargement": 3,
+      "candidateSize": [
+        768,
+        960
+      ],
+      "drawScale": 0.5,
+      "worldSize": [
+        128.0,
+        160.0
+      ],
+      "groundOrigin": [
+        128,
+        319
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.996875
+      ],
+      "bodyBasePixelRow": 318,
+      "bodyBounds": [
+        15,
+        11,
+        241,
+        319
+      ],
+      "shadowBounds": [
+        163,
+        312,
+        239,
+        318
+      ],
+      "shadowNullReason": null,
+      "blackBodyPixels": 0,
+      "blackShadowPixels": 43,
+      "shadowFlattenRecipe": {
+        "sourceBounds": [
+          683,
+          1195,
+          1015,
+          1292
+        ],
+        "sourceSelectedOpaquePixels": 4199,
+        "bodyUniformScaleForX": 0.25666666666666665,
+        "flattenedNativeSize": [
+          85,
+          6
+        ],
+        "nativeTopLeft": [
+          156,
+          312
+        ],
+        "reason": "Contained down-right flattened floor-projection convention; resampled actual generated shadow mask, no new painted shadow."
+      },
+      "bodyMask": {
+        "path": "art/source/n54/lair-props/batch01/masks/lair_prop_dragon_statue_ruined-body.png",
+        "sha256": "4c2996eed299430ff0bdca7cf02b7171042c8e5569eb08958024887f225a61e9"
+      },
+      "shadowMask": {
+        "path": "art/source/n54/lair-props/batch01/masks/lair_prop_dragon_statue_ruined-shadow.png",
+        "sha256": "4f27994468165cd2c3bd21779a6bed6a760d9138850c0e0d173aa4ebdd119369"
+      },
+      "blockingFootprint": [
+        [
+          15,
+          307
+        ],
+        [
+          16,
+          305
+        ],
+        [
+          21,
+          296
+        ],
+        [
+          31,
+          286
+        ],
+        [
+          225,
+          286
+        ],
+        [
+          240,
+          303
+        ],
+        [
+          240,
+          304
+        ],
+        [
+          239,
+          305
+        ],
+        [
+          236,
+          307
+        ],
+        [
+          228,
+          310
+        ],
+        [
+          225,
+          311
+        ],
+        [
+          220,
+          312
+        ],
+        [
+          186,
+          318
+        ],
+        [
+          59,
+          318
+        ],
+        [
+          40,
+          317
+        ],
+        [
+          31,
+          315
+        ],
+        [
+          20,
+          312
+        ],
+        [
+          16,
+          310
+        ],
+        [
+          15,
+          309
+        ]
+      ],
+      "footprintMethod": "Measured convex hull of opaque lower contact base; excludes all selected black floor shadow. Art geometry proposal, Code validates map placement.",
+      "footprintExcludesShadow": true,
+      "footprintVerticalDepthNative": 32,
+      "interaction": null,
+      "interactionNullReason": "Decorative edge prop only; no invented interaction or loot rule.",
+      "door": null,
+      "fireAttachment": null,
+      "fireAttachmentNullReason": "This component has no fire socket.",
+      "paletteRGBCount": 48,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "rgbaSha256": "562b3cf82c07c0fc8b3005493ea33cea82ca50873f041bbcd77dae428bedd0d2",
+      "raw": {
+        "path": "art/source/n54/lair-props/batch01/raw/lair_prop_dragon_statue_ruined.png",
+        "sha256": "2dea5c30cdb9b73562bf90b724e3a9fdf903139bccd9239878ef231a43677899"
+      },
+      "rawSize": [
+        1122,
+        1402
+      ],
+      "generatedAbsolutePath": "C:\\Users\\Phanu\\.codex\\generated_images\\01a24aae-2d6c-7370-ad42-473fb4747213\\exec-4c7ec372-b0af-45e7-b512-1d41547fb917.png",
+      "originalSHA256": "2dea5c30cdb9b73562bf90b724e3a9fdf903139bccd9239878ef231a43677899",
+      "literalPrompt": "Use case: stylized-concept.\nCreate ONE isolated original UP Class Online scorched ruined-city plaza EDGE PROP, true transparent PNG. Reference1 is the selected scorched-city arena: use ONLY the worn purple-ash masonry/aged bronze/gold material and top-down3/4camera feel, NEVER crop a building from it or recreate its whole composition. Reference2 is the owner-five-heroes poster for clustered pixel-detail finish ONLY. Reference3 is our actual legendary Mage for detail density/scale ONLY. DO NOT draw any actor, hero, monster, face from these references.\nSingle complete object, no variants/contactsheet, centred horizontally, viewed from elevated3/4front in an RPG, top-left illumination, dark material-coloured crisp stepped contours, tightly clustered detailed pixel-art-looking stone/metal/fabric surfaces. Muted ash-purple/grey stone, deep plum shadows, small worn aged-bronze/gold details. No active lava, fire, tealglow or bright pickup-like sparks unless explicitly requested. Calm masses with selective chips, scorch and weathering; highest-tier mysterious dragon-ruined city, not a volcanic hall, not clean palace ornaments.\nTransparent background; no floor tile, terrain patch, sky, rubble landscape, scene backdrop, opaque mat, text, writing, labels, number, UI, watermark, real religious symbol, skull/corpse/blood. Own sun means a small circle with8short rays ONLY if requested. No pure black body outline; darkest material is deep plum/blue. A TINY contained flat ground-contact shadow may project down-right, width~1.2xobjectfootprint and height<1/12width. It must sit BESIDE/BEHIND the contact base and never extend lower than the object's nearest front base edge. Keep shadow tightly inside the margin, no huge floating oval or rectangular floor. Generous transparent edge space of~8percent on every side; do not clip any tip, chip or shadow. Body base clearly defined.\nOriginal IP/all ages; not copied from any game. Rich but readable at small game size. No actor or dragon boss baked in, only the named static object.\n\nTarget proportions for native[256, 320].\nA RUINED carved-stone DRAGON STATUE on a stout city plinth, overall height~1.25timeswidth. ONE nonliving stylized dragon sculpture, stone with agedbronze edge ornaments, NOT the live three-headed boss. Single sculpted head tilted up, folded jagged wings (one wing broken off), visible chips and cracked torso/tail still attached. No glowing eyes, no fire, no loot. Heavy plinth at bottom, damaged asymmetric silhouette, original design.",
+      "promptFile": {
+        "path": "art/source/n54/lair-props/batch01/prompts/lair_prop_dragon_statue_ruined.txt",
+        "sha256": "7254af83b7abeeaca60de7bd6379a356fc05afe2858692d7d4a78d5ce7c11ccf"
+      },
+      "references": [
+        {
+          "path": "art/source/n54/arena/lair-a-city-v2.raw.png",
+          "sha256": "cfe84d467e4723d21fb316177261cc991169941d3e45a40a6e7111d8f7241b23",
+          "role": "selected city material/camera only; never cropped into asset"
+        },
+        {
+          "path": "art/source/hero5/references/owner-five-heroes.png",
+          "sha256": "9086556e59b12dd274605f604c6fb194823f1fe78a839cc6bbacfeb0652c5d14",
+          "role": "owner-selected cluster finish only; no actor copied"
+        },
+        {
+          "path": "art/incoming/hero_mage_legendary_idle_2f.png",
+          "sha256": "aab99c43ea096f1043ba47d26e4abeaf2e2e583d80e458fef7f881c2044a2100",
+          "role": "actual actor detail density only; no actor generated"
+        }
+      ],
+      "normalization": {
+        "sourceAlphaThreshold": 128,
+        "sourceAlphaBelow128Cleared": 51715,
+        "sourceBodyBounds": [
+          134,
+          79,
+          1017,
+          1279
+        ],
+        "sourceBodyBaseCropY": 1278,
+        "rawShadowSelectionPolygons": [
+          [
+            [
+              980,
+              1189
+            ],
+            [
+              1022,
+              1207
+            ],
+            [
+              1000,
+              1226
+            ],
+            [
+              803,
+              1265
+            ],
+            [
+              684,
+              1295
+            ],
+            [
+              683,
+              1279
+            ],
+            [
+              792,
+              1253
+            ],
+            [
+              951,
+              1235
+            ]
+          ]
+        ],
+        "oneUniformBodyScale": 0.25666666666666665,
+        "sourceToNativeTranslation": [
+          -19.583333333333314,
+          -9.019999999999982
+        ],
+        "bodyBlackRemappedPixels": 0,
+        "paletteMaxBodyRGB": 47,
+        "noProcedurallyPaintedBodyOrShadow": true
+      },
+      "sourceOnly": true,
+      "HeadAccepted": false,
+      "CodeAcknowledged": false,
+      "runtimeIntegrated": false,
+      "newCanonical": 0
+    },
+    {
+      "key": "lair_prop_fallen_statue_wing",
+      "file": "lair_prop_fallen_statue_wing.png",
+      "candidateIncomingPath": "art/source/n54/lair-props/batch01/candidates/lair_prop_fallen_statue_wing.png",
+      "candidateIncomingSHA256": "cd38748f76aebb992feee1a0acb4a33be3bbeeeb0268f090575229620b37ed2c",
+      "nativePath": "art/source/n54/lair-props/batch01/native/lair_prop_fallen_statue_wing.png",
+      "nativeSHA256": "ded578f3d44251e83d044afb8d9cad47a61db9fff411f0c6b678218f58c8dd1e",
+      "nativeSize": [
+        256,
+        160
+      ],
+      "grid": [
+        256,
+        160
+      ],
+      "scale": 3,
+      "integerEnlargement": 3,
+      "candidateSize": [
+        768,
+        480
+      ],
+      "drawScale": 0.5,
+      "worldSize": [
+        128.0,
+        80.0
+      ],
+      "groundOrigin": [
+        128,
+        159
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.99375
+      ],
+      "bodyBasePixelRow": 158,
+      "bodyBounds": [
+        8,
+        37,
+        248,
+        159
+      ],
+      "shadowBounds": [
+        102,
+        151,
+        189,
+        158
+      ],
+      "shadowNullReason": null,
+      "blackBodyPixels": 0,
+      "blackShadowPixels": 37,
+      "shadowFlattenRecipe": {
+        "sourceBounds": [
+          499,
+          781,
+          1172,
+          868
+        ],
+        "sourceSelectedOpaquePixels": 4125,
+        "bodyUniformScaleForX": 0.16608996539792387,
+        "flattenedNativeSize": [
+          112,
+          7
+        ],
+        "nativeTopLeft": [
+          78,
+          151
+        ],
+        "reason": "Contained down-right flattened floor-projection convention; resampled actual generated shadow mask, no new painted shadow."
+      },
+      "bodyMask": {
+        "path": "art/source/n54/lair-props/batch01/masks/lair_prop_fallen_statue_wing-body.png",
+        "sha256": "bf08a18886df2f8de702b523e2697c2060da0788b6e056cd104ab25cb9acc5ee"
+      },
+      "shadowMask": {
+        "path": "art/source/n54/lair-props/batch01/masks/lair_prop_fallen_statue_wing-shadow.png",
+        "sha256": "52120c46ca24249fe7c15d78f09fcc57b7339dd802ef3f6912fda820723e55d8"
+      },
+      "blockingFootprint": [
+        [
+          8,
+          150
+        ],
+        [
+          9,
+          148
+        ],
+        [
+          12,
+          143
+        ],
+        [
+          184,
+          143
+        ],
+        [
+          184,
+          148
+        ],
+        [
+          127,
+          158
+        ],
+        [
+          17,
+          158
+        ],
+        [
+          14,
+          157
+        ],
+        [
+          9,
+          153
+        ],
+        [
+          8,
+          151
+        ]
+      ],
+      "footprintMethod": "Measured convex hull of opaque lower contact base; excludes all selected black floor shadow. Art geometry proposal, Code validates map placement.",
+      "footprintExcludesShadow": true,
+      "footprintVerticalDepthNative": 15,
+      "interaction": null,
+      "interactionNullReason": "Decorative edge prop only; no invented interaction or loot rule.",
+      "door": null,
+      "fireAttachment": null,
+      "fireAttachmentNullReason": "This component has no fire socket.",
+      "paletteRGBCount": 48,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "rgbaSha256": "f53b0f7e043826584d4a59e71fc1dec7075bb87b9606e3442e20d2588834e854",
+      "raw": {
+        "path": "art/source/n54/lair-props/batch01/raw/lair_prop_fallen_statue_wing.png",
+        "sha256": "452a9f380596393fdd95341ced4622c38068522f103f7a42fece63684a48cbf7"
+      },
+      "rawSize": [
+        1586,
+        992
+      ],
+      "generatedAbsolutePath": "C:\\Users\\Phanu\\.codex\\generated_images\\01a24aae-2d6c-7370-ad42-473fb4747213\\exec-bd66ee1f-3a0a-473f-a983-3340f10a3c46.png",
+      "originalSHA256": "452a9f380596393fdd95341ced4622c38068522f103f7a42fece63684a48cbf7",
+      "literalPrompt": "Use case: stylized-concept.\nCreate ONE isolated original UP Class Online scorched ruined-city plaza EDGE PROP, true transparent PNG. Reference1 is the selected scorched-city arena: use ONLY the worn purple-ash masonry/aged bronze/gold material and top-down3/4camera feel, NEVER crop a building from it or recreate its whole composition. Reference2 is the owner-five-heroes poster for clustered pixel-detail finish ONLY. Reference3 is our actual legendary Mage for detail density/scale ONLY. DO NOT draw any actor, hero, monster, face from these references.\nSingle complete object, no variants/contactsheet, centred horizontally, viewed from elevated3/4front in an RPG, top-left illumination, dark material-coloured crisp stepped contours, tightly clustered detailed pixel-art-looking stone/metal/fabric surfaces. Muted ash-purple/grey stone, deep plum shadows, small worn aged-bronze/gold details. No active lava, fire, tealglow or bright pickup-like sparks unless explicitly requested. Calm masses with selective chips, scorch and weathering; highest-tier mysterious dragon-ruined city, not a volcanic hall, not clean palace ornaments.\nTransparent background; no floor tile, terrain patch, sky, rubble landscape, scene backdrop, opaque mat, text, writing, labels, number, UI, watermark, real religious symbol, skull/corpse/blood. Own sun means a small circle with8short rays ONLY if requested. No pure black body outline; darkest material is deep plum/blue. A TINY contained flat ground-contact shadow may project down-right, width~1.2xobjectfootprint and height<1/12width. It must sit BESIDE/BEHIND the contact base and never extend lower than the object's nearest front base edge. Keep shadow tightly inside the margin, no huge floating oval or rectangular floor. Generous transparent edge space of~8percent on every side; do not clip any tip, chip or shadow. Body base clearly defined.\nOriginal IP/all ages; not copied from any game. Rich but readable at small game size. No actor or dragon boss baked in, only the named static object.\n\nTarget proportions for native[256, 160].\nA single FALLEN BROKEN STONE DRAGON-STATUE WING FRAGMENT, lying diagonally low on the ground, width~1.6timesheight. Angular carved wing ribs and featherless bat-like stone membrane slabs, jagged snapped shoulder socket on one side and chipped long stone tips. Purple-ash stone with a few worn bronze trim bits. No full dragon or animal, no upright statue, no floor/rubble patch. One coherent fallen architecture fragment with grounded loweredge.",
+      "promptFile": {
+        "path": "art/source/n54/lair-props/batch01/prompts/lair_prop_fallen_statue_wing.txt",
+        "sha256": "e31334c7db48e87a4adebf96ceab3298e27a7099d4422bd7d8e04f6a0732efa5"
+      },
+      "references": [
+        {
+          "path": "art/source/n54/arena/lair-a-city-v2.raw.png",
+          "sha256": "cfe84d467e4723d21fb316177261cc991169941d3e45a40a6e7111d8f7241b23",
+          "role": "selected city material/camera only; never cropped into asset"
+        },
+        {
+          "path": "art/source/hero5/references/owner-five-heroes.png",
+          "sha256": "9086556e59b12dd274605f604c6fb194823f1fe78a839cc6bbacfeb0652c5d14",
+          "role": "owner-selected cluster finish only; no actor copied"
+        },
+        {
+          "path": "art/incoming/hero_mage_legendary_idle_2f.png",
+          "sha256": "aab99c43ea096f1043ba47d26e4abeaf2e2e583d80e458fef7f881c2044a2100",
+          "role": "actual actor detail density only; no actor generated"
+        }
+      ],
+      "normalization": {
+        "sourceAlphaThreshold": 128,
+        "sourceAlphaBelow128Cleared": 67120,
+        "sourceBodyBounds": [
+          81,
+          130,
+          1526,
+          868
+        ],
+        "sourceBodyBaseCropY": 867,
+        "rawShadowSelectionPolygons": [
+          [
+            [
+              499,
+              822
+            ],
+            [
+              543,
+              810
+            ],
+            [
+              575,
+              807
+            ],
+            [
+              627,
+              818
+            ],
+            [
+              684,
+              836
+            ],
+            [
+              780,
+              868
+            ],
+            [
+              866,
+              838
+            ],
+            [
+              829,
+              827
+            ],
+            [
+              810,
+              838
+            ],
+            [
+              780,
+              851
+            ],
+            [
+              683,
+              825
+            ],
+            [
+              628,
+              809
+            ],
+            [
+              576,
+              792
+            ],
+            [
+              543,
+              804
+            ],
+            [
+              499,
+              819
+            ]
+          ],
+          [
+            [
+              1135,
+              798
+            ],
+            [
+              1148,
+              781
+            ],
+            [
+              1202,
+              792
+            ],
+            [
+              1152,
+              805
+            ]
+          ]
+        ],
+        "oneUniformBodyScale": 0.16608996539792387,
+        "sourceToNativeTranslation": [
+          -5.370242214532851,
+          15.0
+        ],
+        "bodyBlackRemappedPixels": 0,
+        "paletteMaxBodyRGB": 47,
+        "noProcedurallyPaintedBodyOrShadow": true
+      },
+      "sourceOnly": true,
+      "HeadAccepted": false,
+      "CodeAcknowledged": false,
+      "runtimeIntegrated": false,
+      "newCanonical": 0
+    },
+    {
+      "key": "lair_prop_treasure_gold_pile",
+      "file": "lair_prop_treasure_gold_pile.png",
+      "candidateIncomingPath": "art/source/n54/lair-props/batch01/candidates/lair_prop_treasure_gold_pile.png",
+      "candidateIncomingSHA256": "437b47b530851c74ef38273a1356810885e8e425d3d8db2c17db6f9712ac81be",
+      "nativePath": "art/source/n54/lair-props/batch01/native/lair_prop_treasure_gold_pile.png",
+      "nativeSHA256": "9c24dcae33321d81a1b2f0d6cf98e045a4fd0feeeac2d5c3cef05c20f04f519e",
+      "nativeSize": [
+        192,
+        128
+      ],
+      "grid": [
+        192,
+        128
+      ],
+      "scale": 3,
+      "integerEnlargement": 3,
+      "candidateSize": [
+        576,
+        384
+      ],
+      "drawScale": 0.5,
+      "worldSize": [
+        96.0,
+        64.0
+      ],
+      "groundOrigin": [
+        95,
+        127
+      ],
+      "normalizedOrigin": [
+        0.4947916666666667,
+        0.9921875
+      ],
+      "bodyBasePixelRow": 126,
+      "bodyBounds": [
+        8,
+        55,
+        183,
+        127
+      ],
+      "shadowBounds": [
+        161,
+        120,
+        182,
+        124
+      ],
+      "shadowNullReason": null,
+      "blackBodyPixels": 0,
+      "blackShadowPixels": 33,
+      "shadowFlattenRecipe": {
+        "sourceBounds": [
+          736,
+          650,
+          1358,
+          764
+        ],
+        "sourceSelectedOpaquePixels": 4892,
+        "bodyUniformScaleForX": 0.14728033472803348,
+        "flattenedNativeSize": [
+          92,
+          6
+        ],
+        "nativeTopLeft": [
+          92,
+          120
+        ],
+        "reason": "Contained down-right flattened floor-projection convention; resampled actual generated shadow mask, no new painted shadow."
+      },
+      "bodyMask": {
+        "path": "art/source/n54/lair-props/batch01/masks/lair_prop_treasure_gold_pile-body.png",
+        "sha256": "6b8da4b45793f072cbc3c9e905af8a33a0609fcbd1dde2342d9c80cf52cfae58"
+      },
+      "shadowMask": {
+        "path": "art/source/n54/lair-props/batch01/masks/lair_prop_treasure_gold_pile-shadow.png",
+        "sha256": "e706e97ce2a88fa42966749b0a9b29709a48931f856911c5e8bf5e922a5f427b"
+      },
+      "blockingFootprint": [
+        [
+          8,
+          117
+        ],
+        [
+          167,
+          117
+        ],
+        [
+          169,
+          120
+        ],
+        [
+          167,
+          121
+        ],
+        [
+          163,
+          122
+        ],
+        [
+          151,
+          124
+        ],
+        [
+          127,
+          126
+        ],
+        [
+          92,
+          126
+        ],
+        [
+          35,
+          125
+        ],
+        [
+          10,
+          121
+        ],
+        [
+          8,
+          119
+        ]
+      ],
+      "footprintMethod": "Measured convex hull of opaque lower contact base; excludes all selected black floor shadow. Art geometry proposal, Code validates map placement.",
+      "footprintExcludesShadow": true,
+      "footprintVerticalDepthNative": 9,
+      "interaction": null,
+      "interactionNullReason": "Decorative edge prop only; no invented interaction or loot rule.",
+      "door": null,
+      "fireAttachment": null,
+      "fireAttachmentNullReason": "This component has no fire socket.",
+      "paletteRGBCount": 48,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "rgbaSha256": "0f7f7a95e2f59c7b116764d3c577f01d9a97719090066f3ee18b771004e66cfa",
+      "raw": {
+        "path": "art/source/n54/lair-props/batch01/raw/lair_prop_treasure_gold_pile.png",
+        "sha256": "f7b40390312e79e81a8a8a987bb67490f275db40ed23335e63e956e47f92a585"
+      },
+      "rawSize": [
+        1536,
+        1024
+      ],
+      "generatedAbsolutePath": "C:\\Users\\Phanu\\.codex\\generated_images\\01a24aae-2d6c-7370-ad42-473fb4747213\\exec-d6795cee-aa15-40a8-99f9-e63daca31c93.png",
+      "originalSHA256": "f7b40390312e79e81a8a8a987bb67490f275db40ed23335e63e956e47f92a585",
+      "literalPrompt": "Use case: stylized-concept.\nCreate ONE isolated original UP Class Online scorched ruined-city plaza EDGE PROP, true transparent PNG. Reference1 is the selected scorched-city arena: use ONLY the worn purple-ash masonry/aged bronze/gold material and top-down3/4camera feel, NEVER crop a building from it or recreate its whole composition. Reference2 is the owner-five-heroes poster for clustered pixel-detail finish ONLY. Reference3 is our actual legendary Mage for detail density/scale ONLY. DO NOT draw any actor, hero, monster, face from these references.\nSingle complete object, no variants/contactsheet, centred horizontally, viewed from elevated3/4front in an RPG, top-left illumination, dark material-coloured crisp stepped contours, tightly clustered detailed pixel-art-looking stone/metal/fabric surfaces. Muted ash-purple/grey stone, deep plum shadows, small worn aged-bronze/gold details. No active lava, fire, tealglow or bright pickup-like sparks unless explicitly requested. Calm masses with selective chips, scorch and weathering; highest-tier mysterious dragon-ruined city, not a volcanic hall, not clean palace ornaments.\nTransparent background; no floor tile, terrain patch, sky, rubble landscape, scene backdrop, opaque mat, text, writing, labels, number, UI, watermark, real religious symbol, skull/corpse/blood. Own sun means a small circle with8short rays ONLY if requested. No pure black body outline; darkest material is deep plum/blue. A TINY contained flat ground-contact shadow may project down-right, width~1.2xobjectfootprint and height<1/12width. It must sit BESIDE/BEHIND the contact base and never extend lower than the object's nearest front base edge. Keep shadow tightly inside the margin, no huge floating oval or rectangular floor. Generous transparent edge space of~8percent on every side; do not clip any tip, chip or shadow. Body base clearly defined.\nOriginal IP/all ages; not copied from any game. Rich but readable at small game size. No actor or dragon boss baked in, only the named static object.\n\nTarget proportions for native[192, 128].\nONE compact low TREASURE GOLD PILE, width~1.5timesheight. Warm agedgold coins clustered into two uneven connected mounds, several simple faceted amethyst pieces and one plain bronze goblet lying sideways. No chest, no weapons, no magic sparkle, no letters, no pickupicon grid. Dim highlights and purple ambient shade make treasure sit naturally near the ruined-city edge; no neon yellow glitter. Contained clear base silhouette.",
+      "promptFile": {
+        "path": "art/source/n54/lair-props/batch01/prompts/lair_prop_treasure_gold_pile.txt",
+        "sha256": "1cb415e0eaa84d53d76e582aa74b1486186cc92b60a161b18dac6352515b80c3"
+      },
+      "references": [
+        {
+          "path": "art/source/n54/arena/lair-a-city-v2.raw.png",
+          "sha256": "cfe84d467e4723d21fb316177261cc991169941d3e45a40a6e7111d8f7241b23",
+          "role": "selected city material/camera only; never cropped into asset"
+        },
+        {
+          "path": "art/source/hero5/references/owner-five-heroes.png",
+          "sha256": "9086556e59b12dd274605f604c6fb194823f1fe78a839cc6bbacfeb0652c5d14",
+          "role": "owner-selected cluster finish only; no actor copied"
+        },
+        {
+          "path": "art/incoming/hero_mage_legendary_idle_2f.png",
+          "sha256": "aab99c43ea096f1043ba47d26e4abeaf2e2e583d80e458fef7f881c2044a2100",
+          "role": "actual actor detail density only; no actor generated"
+        }
+      ],
+      "normalization": {
+        "sourceAlphaThreshold": 128,
+        "sourceAlphaBelow128Cleared": 23761,
+        "sourceBodyBounds": [
+          163,
+          265,
+          1358,
+          757
+        ],
+        "sourceBodyBaseCropY": 758,
+        "rawShadowSelectionPolygons": [
+          [
+            [
+              1320,
+              650
+            ],
+            [
+              1361,
+              667
+            ],
+            [
+              1328,
+              693
+            ],
+            [
+              1245,
+              711
+            ],
+            [
+              1215,
+              726
+            ],
+            [
+              1201,
+              714
+            ],
+            [
+              1244,
+              694
+            ],
+            [
+              1260,
+              678
+            ]
+          ],
+          [
+            [
+              1037,
+              746
+            ],
+            [
+              1013,
+              762
+            ],
+            [
+              916,
+              767
+            ],
+            [
+              858,
+              762
+            ],
+            [
+              830,
+              766
+            ],
+            [
+              730,
+              766
+            ],
+            [
+              730,
+              757
+            ],
+            [
+              830,
+              756
+            ],
+            [
+              916,
+              758
+            ],
+            [
+              1012,
+              752
+            ]
+          ]
+        ],
+        "oneUniformBodyScale": 0.14728033472803348,
+        "sourceToNativeTranslation": [
+          -15.93305439330544,
+          15.656066945606696
+        ],
+        "bodyBlackRemappedPixels": 0,
+        "paletteMaxBodyRGB": 47,
+        "noProcedurallyPaintedBodyOrShadow": true
+      },
+      "sourceOnly": true,
+      "HeadAccepted": false,
+      "CodeAcknowledged": false,
+      "runtimeIntegrated": false,
+      "newCanonical": 0
+    }
+  ]
+}
