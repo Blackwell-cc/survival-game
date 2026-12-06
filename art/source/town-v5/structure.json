@@ -1,0 +1,1371 @@
+{
+  "schemaVersion": 1,
+  "task": "TOWN-V5",
+  "note": "Town v4 layout (owner-approved structure, 2026-12-06) converted to WORLD units = v4 reference px x2. Art for v5 is drawn at 2 image px per world unit. Walk/block shapes are the current hand-traced v4 game data; v5 may move things a little but keep this structure.",
+  "units": "world",
+  "world": {
+    "width": 3072,
+    "height": 2048
+  },
+  "artDensity": {
+    "imagePxPerWorldUnit": 2
+  },
+  "camera": {
+    "rule": "same as stages: the camera always shows 640 world units of height (wider screens show more width, at least 440 wide)",
+    "examples": {
+      "1920x1080": {
+        "zoom": 1.6875,
+        "visibleWorld": [
+          1138,
+          640
+        ]
+      },
+      "1536x1024": {
+        "zoom": 1.6,
+        "visibleWorld": [
+          960,
+          640
+        ]
+      },
+      "390x844": {
+        "zoom": 0.886,
+        "visibleWorld": [
+          440,
+          952
+        ]
+      }
+    }
+  },
+  "hero": {
+    "cell": 192,
+    "footInCell": [
+      96,
+      169
+    ],
+    "bodyHeightImagePx": 150,
+    "drawScale": 0.5,
+    "bodyHeightWorld": 75,
+    "onScreenAt1080p": "~127 px tall",
+    "scaleRule": "A normal door is about 1.3 hero heights tall (~100 world = ~200 image px). A one-storey shop wall is ~1.6-2 hero heights; roofs on top."
+  },
+  "landmarks": [
+    {
+      "id": "guild",
+      "what": "Guild hall (blue civic roofs, sun emblem, banners, wide stairs down to the plaza) — the class hall / job change",
+      "v4VisibleRectWorld": [
+        1150,
+        0,
+        1922,
+        516
+      ],
+      "v4GroundFrontWorld": [
+        1540,
+        496
+      ],
+      "v4SizeWorld": [
+        772,
+        516
+      ],
+      "suggestedImagePx": [
+        1544,
+        1032
+      ]
+    },
+    {
+      "id": "training",
+      "what": "Training school (blue roofs, timber, steps) with its fenced dirt training yard and target dummies to the west",
+      "v4VisibleRectWorld": [
+        520,
+        126,
+        1104,
+        628
+      ],
+      "v4GroundFrontWorld": [
+        832,
+        582
+      ],
+      "v4SizeWorld": [
+        584,
+        502
+      ],
+      "suggestedImagePx": [
+        1168,
+        1004
+      ]
+    },
+    {
+      "id": "smith",
+      "what": "Blacksmith (forge with fire, chimney smoke, anvil, work bench, small shed east)",
+      "v4VisibleRectWorld": [
+        2054,
+        206,
+        2778,
+        702
+      ],
+      "v4GroundFrontWorld": [
+        2408,
+        650
+      ],
+      "v4SizeWorld": [
+        724,
+        496
+      ],
+      "suggestedImagePx": [
+        1448,
+        992
+      ]
+    },
+    {
+      "id": "potion",
+      "what": "Potion shop (purple roof, striped awning, shelves of bottles)",
+      "v4VisibleRectWorld": [
+        460,
+        608,
+        1028,
+        1066
+      ],
+      "v4GroundFrontWorld": [
+        756,
+        1014
+      ],
+      "v4SizeWorld": [
+        568,
+        458
+      ],
+      "suggestedImagePx": [
+        1136,
+        916
+      ]
+    },
+    {
+      "id": "quest",
+      "what": "Quest board stall (timber roof over a notice board with papers)",
+      "v4VisibleRectWorld": [
+        2140,
+        744,
+        2530,
+        1004
+      ],
+      "v4GroundFrontWorld": [
+        2348,
+        980
+      ],
+      "v4SizeWorld": [
+        390,
+        260
+      ],
+      "suggestedImagePx": [
+        780,
+        520
+      ]
+    },
+    {
+      "id": "fountain",
+      "what": "Central fountain (winged guardian statue holding our sun-star, round basin, flower beds, benches, steps)",
+      "v4VisibleRectWorld": [
+        1300,
+        596,
+        1798,
+        1074
+      ],
+      "v4GroundFrontWorld": [
+        1556,
+        1006
+      ],
+      "v4SizeWorld": [
+        498,
+        478
+      ],
+      "suggestedImagePx": [
+        996,
+        956
+      ]
+    },
+    {
+      "id": "social",
+      "what": "Social corner (purple striped tent stage, sunshade tables, round tables) — the inn / rest area",
+      "v4VisibleRectWorld": [
+        110,
+        920,
+        668,
+        1400
+      ],
+      "v4GroundFrontWorld": [
+        386,
+        1270
+      ],
+      "v4SizeWorld": [
+        558,
+        480
+      ],
+      "suggestedImagePx": [
+        1116,
+        960
+      ]
+    },
+    {
+      "id": "market-west",
+      "what": "West market stalls (striped awnings, crates, goods)",
+      "v4VisibleRectWorld": [
+        1050,
+        1214,
+        1418,
+        1492
+      ],
+      "v4GroundFrontWorld": [
+        1242,
+        1428
+      ],
+      "v4SizeWorld": [
+        368,
+        278
+      ],
+      "suggestedImagePx": [
+        736,
+        556
+      ]
+    },
+    {
+      "id": "market-east",
+      "what": "East market stalls (striped awnings, crates, goods)",
+      "v4VisibleRectWorld": [
+        1708,
+        1188,
+        2124,
+        1490
+      ],
+      "v4GroundFrontWorld": [
+        1936,
+        1432
+      ],
+      "v4SizeWorld": [
+        416,
+        302
+      ],
+      "suggestedImagePx": [
+        832,
+        604
+      ]
+    },
+    {
+      "id": "crystal",
+      "what": "Crystal plaza (glowing blue crystal on a round plinth, cherry blossom tree nearby, bench, fence)",
+      "v4VisibleRectWorld": [
+        2546,
+        1024,
+        2822,
+        1290
+      ],
+      "v4GroundFrontWorld": [
+        2682,
+        1250
+      ],
+      "v4SizeWorld": [
+        276,
+        266
+      ],
+      "suggestedImagePx": [
+        552,
+        532
+      ]
+    },
+    {
+      "id": "south-gate",
+      "what": "South gate (stone arch with sun-star, two towers, banners) over the road to the bridge",
+      "v4VisibleRectWorld": [
+        1198,
+        1432,
+        1898,
+        1796
+      ],
+      "v4GroundFrontWorld": [
+        1554,
+        1744
+      ],
+      "v4SizeWorld": [
+        700,
+        364
+      ],
+      "suggestedImagePx": [
+        1400,
+        728
+      ]
+    }
+  ],
+  "walk": [
+    {
+      "ellipse": [
+        1546,
+        924,
+        540,
+        240
+      ]
+    },
+    {
+      "poly": [
+        [
+          1484,
+          408
+        ],
+        [
+          1636,
+          408
+        ],
+        [
+          1692,
+          568
+        ],
+        [
+          1724,
+          600
+        ],
+        [
+          1724,
+          712
+        ],
+        [
+          1376,
+          712
+        ],
+        [
+          1376,
+          600
+        ],
+        [
+          1404,
+          568
+        ]
+      ]
+    },
+    {
+      "poly": [
+        [
+          804,
+          524
+        ],
+        [
+          940,
+          516
+        ],
+        [
+          1060,
+          524
+        ],
+        [
+          1204,
+          554
+        ],
+        [
+          1404,
+          560
+        ],
+        [
+          1404,
+          612
+        ],
+        [
+          1200,
+          612
+        ],
+        [
+          1064,
+          600
+        ],
+        [
+          1060,
+          704
+        ],
+        [
+          1000,
+          720
+        ],
+        [
+          948,
+          616
+        ],
+        [
+          804,
+          596
+        ]
+      ]
+    },
+    {
+      "poly": [
+        [
+          972,
+          660
+        ],
+        [
+          1056,
+          660
+        ],
+        [
+          1068,
+          704
+        ],
+        [
+          1120,
+          748
+        ],
+        [
+          1208,
+          760
+        ],
+        [
+          1212,
+          800
+        ],
+        [
+          1120,
+          832
+        ],
+        [
+          1056,
+          848
+        ],
+        [
+          1020,
+          800
+        ],
+        [
+          1000,
+          744
+        ]
+      ]
+    },
+    {
+      "poly": [
+        [
+          1692,
+          568
+        ],
+        [
+          1936,
+          564
+        ],
+        [
+          1970,
+          472
+        ],
+        [
+          2064,
+          452
+        ],
+        [
+          2080,
+          600
+        ],
+        [
+          2060,
+          612
+        ],
+        [
+          1724,
+          612
+        ]
+      ]
+    },
+    {
+      "poly": [
+        [
+          2036,
+          500
+        ],
+        [
+          2136,
+          572
+        ],
+        [
+          2380,
+          608
+        ],
+        [
+          2600,
+          632
+        ],
+        [
+          2636,
+          680
+        ],
+        [
+          2820,
+          688
+        ],
+        [
+          2824,
+          712
+        ],
+        [
+          2580,
+          720
+        ],
+        [
+          2360,
+          704
+        ],
+        [
+          2120,
+          688
+        ],
+        [
+          2060,
+          640
+        ]
+      ]
+    },
+    {
+      "poly": [
+        [
+          2060,
+          640
+        ],
+        [
+          2124,
+          688
+        ],
+        [
+          2096,
+          800
+        ],
+        [
+          2060,
+          800
+        ]
+      ]
+    },
+    {
+      "poly": [
+        [
+          2060,
+          940
+        ],
+        [
+          2240,
+          968
+        ],
+        [
+          2600,
+          964
+        ],
+        [
+          2644,
+          1012
+        ],
+        [
+          2392,
+          1028
+        ],
+        [
+          2120,
+          1040
+        ],
+        [
+          2060,
+          1020
+        ]
+      ]
+    },
+    {
+      "poly": [
+        [
+          2300,
+          1012
+        ],
+        [
+          2392,
+          1020
+        ],
+        [
+          2400,
+          1112
+        ],
+        [
+          2300,
+          1120
+        ]
+      ]
+    },
+    {
+      "poly": [
+        [
+          2000,
+          1040
+        ],
+        [
+          2124,
+          1016
+        ],
+        [
+          2300,
+          1096
+        ],
+        [
+          2240,
+          1300
+        ],
+        [
+          2132,
+          1280
+        ],
+        [
+          2080,
+          1200
+        ],
+        [
+          2008,
+          1160
+        ]
+      ]
+    },
+    {
+      "ellipse": [
+        2600,
+        1248,
+        404,
+        164
+      ]
+    },
+    {
+      "poly": [
+        [
+          504,
+          980
+        ],
+        [
+          860,
+          976
+        ],
+        [
+          1016,
+          940
+        ],
+        [
+          1044,
+          1040
+        ],
+        [
+          940,
+          1076
+        ],
+        [
+          744,
+          1080
+        ],
+        [
+          600,
+          1072
+        ],
+        [
+          504,
+          1044
+        ]
+      ]
+    },
+    {
+      "poly": [
+        [
+          744,
+          1040
+        ],
+        [
+          940,
+          1040
+        ],
+        [
+          964,
+          1200
+        ],
+        [
+          940,
+          1300
+        ],
+        [
+          840,
+          1400
+        ],
+        [
+          720,
+          1400
+        ],
+        [
+          700,
+          1120
+        ]
+      ]
+    },
+    {
+      "ellipse": [
+        480,
+        1280,
+        356,
+        144
+      ]
+    },
+    {
+      "poly": [
+        [
+          996,
+          1280
+        ],
+        [
+          1224,
+          1200
+        ],
+        [
+          1424,
+          1180
+        ],
+        [
+          1424,
+          1468
+        ],
+        [
+          1000,
+          1468
+        ]
+      ]
+    },
+    {
+      "poly": [
+        [
+          1664,
+          1180
+        ],
+        [
+          1920,
+          1192
+        ],
+        [
+          2192,
+          1260
+        ],
+        [
+          2192,
+          1456
+        ],
+        [
+          1664,
+          1456
+        ]
+      ]
+    },
+    {
+      "poly": [
+        [
+          1400,
+          1120
+        ],
+        [
+          1692,
+          1120
+        ],
+        [
+          1672,
+          1472
+        ],
+        [
+          1620,
+          1580
+        ],
+        [
+          1620,
+          1716
+        ],
+        [
+          1648,
+          1716
+        ],
+        [
+          1648,
+          2048
+        ],
+        [
+          1432,
+          2048
+        ],
+        [
+          1432,
+          1716
+        ],
+        [
+          1448,
+          1716
+        ],
+        [
+          1448,
+          1580
+        ],
+        [
+          1404,
+          1472
+        ]
+      ]
+    }
+  ],
+  "block": [
+    {
+      "ellipse": [
+        1550,
+        924,
+        284,
+        140
+      ]
+    },
+    {
+      "poly": [
+        [
+          1064,
+          608
+        ],
+        [
+          1200,
+          600
+        ],
+        [
+          1376,
+          608
+        ],
+        [
+          1376,
+          704
+        ],
+        [
+          1200,
+          740
+        ],
+        [
+          1120,
+          732
+        ],
+        [
+          1060,
+          684
+        ]
+      ]
+    },
+    {
+      "poly": [
+        [
+          1724,
+          600
+        ],
+        [
+          1920,
+          588
+        ],
+        [
+          2052,
+          580
+        ],
+        [
+          2060,
+          700
+        ],
+        [
+          1740,
+          708
+        ]
+      ]
+    },
+    {
+      "rect": [
+        1200,
+        456,
+        1400,
+        552
+      ]
+    },
+    {
+      "rect": [
+        1692,
+        488,
+        1796,
+        572
+      ]
+    },
+    {
+      "ellipse": [
+        1040,
+        956,
+        14,
+        8
+      ]
+    },
+    {
+      "ellipse": [
+        1194,
+        1040,
+        16,
+        10
+      ]
+    },
+    {
+      "ellipse": [
+        1860,
+        1040,
+        16,
+        10
+      ]
+    },
+    {
+      "ellipse": [
+        2014,
+        956,
+        14,
+        8
+      ]
+    },
+    {
+      "ellipse": [
+        1040,
+        1320,
+        14,
+        8
+      ]
+    },
+    {
+      "ellipse": [
+        1310,
+        1304,
+        16,
+        10
+      ]
+    },
+    {
+      "ellipse": [
+        1360,
+        1352,
+        14,
+        8
+      ]
+    },
+    {
+      "ellipse": [
+        1690,
+        1352,
+        14,
+        8
+      ]
+    },
+    {
+      "ellipse": [
+        1740,
+        1292,
+        16,
+        10
+      ]
+    },
+    {
+      "ellipse": [
+        2070,
+        1260,
+        14,
+        8
+      ]
+    },
+    {
+      "ellipse": [
+        2150,
+        1400,
+        14,
+        8
+      ]
+    },
+    {
+      "ellipse": [
+        2394,
+        1152,
+        14,
+        8
+      ]
+    },
+    {
+      "ellipse": [
+        2574,
+        940,
+        16,
+        10
+      ]
+    },
+    {
+      "ellipse": [
+        730,
+        1220,
+        14,
+        8
+      ]
+    },
+    {
+      "ellipse": [
+        570,
+        1156,
+        16,
+        10
+      ]
+    },
+    {
+      "ellipse": [
+        170,
+        1328,
+        14,
+        8
+      ]
+    },
+    {
+      "ellipse": [
+        124,
+        1336,
+        16,
+        10
+      ]
+    },
+    {
+      "rect": [
+        1048,
+        1336,
+        1226,
+        1408
+      ]
+    },
+    {
+      "rect": [
+        1216,
+        1376,
+        1346,
+        1420
+      ]
+    },
+    {
+      "rect": [
+        1714,
+        1376,
+        1906,
+        1436
+      ]
+    },
+    {
+      "rect": [
+        1834,
+        1296,
+        2018,
+        1348
+      ]
+    },
+    {
+      "rect": [
+        2006,
+        1304,
+        2134,
+        1372
+      ]
+    },
+    {
+      "rect": [
+        2412,
+        576,
+        2528,
+        624
+      ]
+    },
+    {
+      "rect": [
+        2508,
+        632,
+        2604,
+        688
+      ]
+    },
+    {
+      "rect": [
+        2636,
+        600,
+        2820,
+        676
+      ]
+    },
+    {
+      "rect": [
+        2064,
+        472,
+        2152,
+        568
+      ]
+    },
+    {
+      "rect": [
+        2072,
+        896,
+        2212,
+        968
+      ]
+    },
+    {
+      "rect": [
+        2440,
+        900,
+        2524,
+        968
+      ]
+    },
+    {
+      "ellipse": [
+        2676,
+        1200,
+        104,
+        54
+      ]
+    },
+    {
+      "rect": [
+        2436,
+        1068,
+        2540,
+        1116
+      ]
+    },
+    {
+      "rect": [
+        2424,
+        1368,
+        2664,
+        1432
+      ]
+    },
+    {
+      "ellipse": [
+        340,
+        1188,
+        184,
+        64
+      ]
+    },
+    {
+      "ellipse": [
+        274,
+        1304,
+        80,
+        30
+      ]
+    },
+    {
+      "ellipse": [
+        636,
+        1184,
+        60,
+        24
+      ]
+    },
+    {
+      "ellipse": [
+        444,
+        1320,
+        60,
+        26
+      ]
+    },
+    {
+      "ellipse": [
+        652,
+        1276,
+        52,
+        22
+      ]
+    },
+    {
+      "rect": [
+        1380,
+        1680,
+        1444,
+        1736
+      ]
+    },
+    {
+      "rect": [
+        1624,
+        1680,
+        1692,
+        1736
+      ]
+    }
+  ],
+  "talkSpots": [
+    {
+      "id": "guard",
+      "at": [
+        1500,
+        1336
+      ],
+      "npc": "guard"
+    },
+    {
+      "id": "guild",
+      "at": [
+        1490,
+        544
+      ],
+      "npc": "guard"
+    },
+    {
+      "id": "trainer",
+      "at": [
+        964,
+        610
+      ],
+      "npc": "trainer"
+    },
+    {
+      "id": "smith",
+      "at": [
+        2158,
+        622
+      ],
+      "npc": "blacksmith"
+    },
+    {
+      "id": "potion",
+      "at": [
+        766,
+        1058
+      ],
+      "npc": "apothecary"
+    },
+    {
+      "id": "quest",
+      "at": [
+        2348,
+        1034
+      ],
+      "npc": "elder"
+    },
+    {
+      "id": "elder",
+      "at": [
+        1328,
+        782
+      ],
+      "npc": "elder"
+    },
+    {
+      "id": "inn",
+      "at": [
+        392,
+        1260
+      ],
+      "npc": "innkeeper"
+    },
+    {
+      "id": "wardrobe",
+      "at": [
+        562,
+        1280
+      ],
+      "npc": "stylist"
+    },
+    {
+      "id": "merchant",
+      "at": [
+        1252,
+        1434
+      ],
+      "npc": "merchant"
+    },
+    {
+      "id": "market",
+      "at": [
+        1936,
+        1444
+      ],
+      "npc": null
+    }
+  ],
+  "spawn": {
+    "forest": [
+      1540,
+      1950
+    ],
+    "square": [
+      1556,
+      1120
+    ],
+    "gate": [
+      1540,
+      1860
+    ]
+  },
+  "exit": {
+    "x1": 1424,
+    "x2": 1656,
+    "y1": 2008,
+    "y2": 2060,
+    "what": "walking off the south end of the bridge opens the world map"
+  },
+  "signs": [
+    {
+      "id": "guild",
+      "rectWorld": [
+        1388,
+        160,
+        1722,
+        256
+      ]
+    },
+    {
+      "id": "training",
+      "rectWorld": [
+        664,
+        324,
+        1058,
+        424
+      ]
+    },
+    {
+      "id": "blacksmith",
+      "rectWorld": [
+        2228,
+        368,
+        2568,
+        460
+      ]
+    },
+    {
+      "id": "potion",
+      "rectWorld": [
+        656,
+        702,
+        968,
+        802
+      ]
+    },
+    {
+      "id": "quest",
+      "rectWorld": [
+        2142,
+        718,
+        2530,
+        826
+      ]
+    }
+  ],
+  "fountain": {
+    "poolWorld": [
+      1550,
+      880,
+      124,
+      36
+    ],
+    "jetsWorld": [
+      [
+        1484,
+        836
+      ],
+      [
+        1550,
+        808
+      ],
+      [
+        1616,
+        836
+      ]
+    ]
+  }
+}
