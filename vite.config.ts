@@ -68,7 +68,10 @@ export default defineConfig({
   // Relative asset paths so the build works from any static host or sub-folder.
   base: './',
   // Side sessions work in git worktrees under .claude/; their edits must not reload this dev server.
-  server: { port: 5173, watch: { ignored: ['**/.claude/**'] } },
+  // Free Cloudflare quick tunnels (docs/05-tech.md "เล่นกับเพื่อนผ่านอินเทอร์เน็ต") reach the page under a random
+  // *.trycloudflare.com name, which Vite blocks unless it is allowed here.
+  server: { port: 5173, watch: { ignored: ['**/.claude/**'] }, allowedHosts: ['.trycloudflare.com'] },
+  preview: { port: 4173, allowedHosts: ['.trycloudflare.com'] },
   define: {
     __PUBLIC_ASSETS__: JSON.stringify(publicAssetNames()),
     __HERO_HD_POINTS__: JSON.stringify(heroHdPoints()),
