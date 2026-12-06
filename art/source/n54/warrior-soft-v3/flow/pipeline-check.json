@@ -1,0 +1,47 @@
+{
+  "command": [
+    "npm.cmd",
+    "run",
+    "art",
+    "--",
+    "--out=D:\\UPCLASS-N54-ART\\art\\source\\n54\\warrior-soft-v3\\flow\\scratch\\pipeline",
+    "D:\\UPCLASS-N54-ART\\art\\source\\n54\\warrior-soft-v3\\flow\\candidates\\fx_legend_warrior_crescent_sweep_smooth.png",
+    "D:\\UPCLASS-N54-ART\\art\\source\\n54\\warrior-soft-v3\\flow\\candidates\\fx_legend_warrior_sword_wave_smooth.png",
+    "D:\\UPCLASS-N54-ART\\art\\source\\n54\\warrior-soft-v3\\flow\\candidates\\fx_legend_warrior_charge_trail_smooth.png"
+  ],
+  "returnCode": 0,
+  "stdout": "\n> game-online@0.0.1 art\n> node tools/pixelate.mjs --out=D:\\UPCLASS-N54-ART\\art\\source\\n54\\warrior-soft-v3\\flow\\scratch\\pipeline D:\\UPCLASS-N54-ART\\art\\source\\n54\\warrior-soft-v3\\flow\\candidates\\fx_legend_warrior_crescent_sweep_smooth.png D:\\UPCLASS-N54-ART\\art\\source\\n54\\warrior-soft-v3\\flow\\candidates\\fx_legend_warrior_sword_wave_smooth.png D:\\UPCLASS-N54-ART\\art\\source\\n54\\warrior-soft-v3\\flow\\candidates\\fx_legend_warrior_charge_trail_smooth.png\n\nOK   fx_legend_warrior_crescent_sweep_smooth.png: 1024x1024 is an exact x2 pixel grid -> 512x512, unchanged otherwise\nOK   fx_legend_warrior_sword_wave_smooth.png: 1024x1024 is an exact x2 pixel grid -> 512x512, unchanged otherwise\nOK   fx_legend_warrior_charge_trail_smooth.png: 1024x1024 is an exact x2 pixel grid -> 512x512, unchanged otherwise\n\n3 converted, 0 failed -> D:\\UPCLASS-N54-ART\\art\\source\\n54\\warrior-soft-v3\\flow\\scratch\\pipeline\n",
+  "stderr": "",
+  "checks": [
+    {
+      "key": "crescent_sweep",
+      "pipelineFile": {
+        "path": "art/source/n54/warrior-soft-v3/flow/scratch/pipeline/fx_legend_warrior_crescent_sweep_smooth.png",
+        "sha256": "31a3c72d9b74eda86b755c3a98c10edac9b82d9d31a83bf8cdc7ac1a8838782b"
+      },
+      "RGBAexactIncludingAllAlpha": true,
+      "nativePixels": 262144,
+      "RGBAbytes": 1048576
+    },
+    {
+      "key": "sword_wave",
+      "pipelineFile": {
+        "path": "art/source/n54/warrior-soft-v3/flow/scratch/pipeline/fx_legend_warrior_sword_wave_smooth.png",
+        "sha256": "428c1630f080f2baaf7e2f94e694abe3697bf80e58844261aa4c9b743b7ca0ac"
+      },
+      "RGBAexactIncludingAllAlpha": true,
+      "nativePixels": 262144,
+      "RGBAbytes": 1048576
+    },
+    {
+      "key": "charge_trail",
+      "pipelineFile": {
+        "path": "art/source/n54/warrior-soft-v3/flow/scratch/pipeline/fx_legend_warrior_charge_trail_smooth.png",
+        "sha256": "dd935f210d44b1386c11f31cf0c8657047b878de1b589fb96142510e7c24a9b2"
+      },
+      "RGBAexactIncludingAllAlpha": true,
+      "nativePixels": 262144,
+      "RGBAbytes": 1048576
+    }
+  ]
+}

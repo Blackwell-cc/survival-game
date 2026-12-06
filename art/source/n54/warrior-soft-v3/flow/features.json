@@ -1,0 +1,233 @@
+{
+  "crescent_sweep": {
+    "nativeOrigin": [
+      240,
+      256
+    ],
+    "originNormalized": [
+      0.46875,
+      0.5
+    ],
+    "rotationGripPivot": {
+      "point": [
+        240,
+        256
+      ],
+      "RGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pointRole": "actual native pixel sample of selected energy feature; alpha reported, not assumed opaque"
+    },
+    "rotationGripPivotIsLogical": true,
+    "leadingCoreContact": {
+      "point": [
+        428,
+        268
+      ],
+      "RGBA": [
+        251,
+        206,
+        250,
+        253
+      ],
+      "pointRole": "actual native pixel sample of selected energy feature; alpha reported, not assumed opaque"
+    },
+    "referenceForwardAngleCW0Up": 93.65222278030635,
+    "gripToCoreContactDistanceNative": 188.38258942906586,
+    "actualHeroBinding": {
+      "file": "art/incoming/hero_warrior_legendary_attack_6f.png",
+      "sourceSHA256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+      "state": "attack",
+      "frame": 2,
+      "grip": [
+        153,
+        138
+      ],
+      "weaponTip": [
+        240,
+        192
+      ],
+      "weaponAngleCW0Up": 121.83
+    },
+    "mapping": "Align logical rotationGripPivot with the actual moving hero grip. Rotate FX only to actual weapon axis; actor texture/scale/angle remain unchanged. Leading core contact is separate from halo bounds.",
+    "measuredOn": {
+      "path": "art/source/n54/warrior-soft-v3/flow/native/fx_legend_warrior_crescent_sweep_smooth.png",
+      "sha256": "57dff84a2e18c2059d8523684760177d2fc53b8f13b0192ac2733525a492e01b"
+    },
+    "nativeCell": 512,
+    "pointConvention": "feature RGBA witnesses use integer pixel indices; nativeOrigin is the separate continuous texture anchor; bounds max-exclusive",
+    "nativeOriginIsContinuousAnchor": true,
+    "mirrorPixelPoint": "[511-x,y]",
+    "mirrorContinuousAnchor": "[512-x,y]",
+    "mirrorAngle": "(360-angle)%360",
+    "damageShapeOrRadiusAssigned": false,
+    "actualEmitterNotGlowBounds": true,
+    "leadingCoreSelection": "Rightmost actual foreground white-pink core samples (A>=200,R>=220,G>=145,B>=200), meanY at that core boundary; excludes the wider low-alpha purple glow."
+  },
+  "sword_wave": {
+    "nativeOrigin": [
+      418,
+      264
+    ],
+    "originNormalized": [
+      0.81640625,
+      0.515625
+    ],
+    "leadingCorePoint": {
+      "point": [
+        418,
+        264
+      ],
+      "RGBA": [
+        251,
+        182,
+        249,
+        252
+      ],
+      "pointRole": "actual native pixel sample of selected energy feature; alpha reported, not assumed opaque"
+    },
+    "headCoreCentre": {
+      "point": [
+        397,
+        256
+      ],
+      "RGBA": [
+        252,
+        235,
+        251,
+        253
+      ],
+      "pointRole": "actual native pixel sample of selected energy feature; alpha reported, not assumed opaque"
+    },
+    "rearEnergySocket": {
+      "point": [
+        104,
+        256
+      ],
+      "RGBA": [
+        251,
+        85,
+        248,
+        253
+      ],
+      "pointRole": "actual native pixel sample of selected energy feature; alpha reported, not assumed opaque"
+    },
+    "sourceForwardAngleCW0Up": 90,
+    "releaseEmitter": {
+      "space": "actual hero source native, NOT this texture halo bbox",
+      "file": "art/incoming/hero_warrior_legendary_attack_6f.png",
+      "sourceSHA256": "70efc809a0d091b45730b3f44d38dbba297417c3e568dd3e1d370af2713be328",
+      "state": "attack",
+      "frame": 2,
+      "point": [
+        240,
+        192
+      ],
+      "role": "actual greatsword tip release socket"
+    },
+    "mapping": "Projectile world position should bind the leading/core feature, initially released at actual hero weaponTip. RearEnergySocket describes the authored wake, not a second spawn or an invented extra projectile. +X axis; Code owns movement, collisions and endpoint impacts.",
+    "measuredOn": {
+      "path": "art/source/n54/warrior-soft-v3/flow/native/fx_legend_warrior_sword_wave_smooth.png",
+      "sha256": "6411c1b4c151d1a422f37c5f43db053f9c3a8fd71188f30061d1f2a1f30043c3"
+    },
+    "nativeCell": 512,
+    "pointConvention": "feature RGBA witnesses use integer pixel indices; nativeOrigin is the separate continuous texture anchor; bounds max-exclusive",
+    "nativeOriginIsContinuousAnchor": true,
+    "mirrorPixelPoint": "[511-x,y]",
+    "mirrorContinuousAnchor": "[512-x,y]",
+    "mirrorAngle": "(360-angle)%360",
+    "damageShapeOrRadiusAssigned": false,
+    "actualEmitterNotGlowBounds": true,
+    "leadingCoreSelection": "Rightmost actual foreground white-pink core samples (A>=200,R>=220,G>=145,B>=200), meanY at that core boundary; excludes the wider low-alpha purple glow."
+  },
+  "charge_trail": {
+    "nativeOrigin": [
+      397,
+      256
+    ],
+    "originNormalized": [
+      0.775390625,
+      0.5
+    ],
+    "headAttachment": {
+      "point": [
+        397,
+        256
+      ],
+      "RGBA": [
+        251,
+        246,
+        250,
+        253
+      ],
+      "pointRole": "actual native pixel sample of selected energy feature; alpha reported, not assumed opaque"
+    },
+    "leadingCorePoint": {
+      "point": [
+        408,
+        256
+      ],
+      "RGBA": [
+        251,
+        162,
+        249,
+        253
+      ],
+      "pointRole": "actual native pixel sample of selected energy feature; alpha reported, not assumed opaque"
+    },
+    "trailingEmberCentre": {
+      "point": [
+        83,
+        245
+      ],
+      "RGBA": [
+        240,
+        68,
+        246,
+        251
+      ],
+      "pointRole": "actual native pixel sample of selected energy feature; alpha reported, not assumed opaque"
+    },
+    "trailingRibbonSample": {
+      "point": [
+        99,
+        244
+      ],
+      "RGBA": [
+        139,
+        41,
+        171,
+        159
+      ],
+      "pointRole": "actual native pixel sample of selected energy feature; alpha reported, not assumed opaque"
+    },
+    "sourceForwardAngleCW0Up": 90,
+    "sourceTailToHeadAxis": [
+      [
+        83,
+        245
+      ],
+      [
+        397,
+        256
+      ]
+    ],
+    "mapping": "Head attaches to sampled actual Warrior movement positions with a caller-owned rear offset. Ribbon/particles fade behind the real world path. No fixed Blink link, no rotating/stretching the actor, no separate destination actor. Static master only; Head/Code owns continuous-time sampling.",
+    "measuredOn": {
+      "path": "art/source/n54/warrior-soft-v3/flow/native/fx_legend_warrior_charge_trail_smooth.png",
+      "sha256": "af13942045007fe486e8c67b7ca7bd9da1551a9bbbf84af9c8f6064ce77e9e62"
+    },
+    "nativeCell": 512,
+    "pointConvention": "feature RGBA witnesses use integer pixel indices; nativeOrigin is the separate continuous texture anchor; bounds max-exclusive",
+    "nativeOriginIsContinuousAnchor": true,
+    "mirrorPixelPoint": "[511-x,y]",
+    "mirrorContinuousAnchor": "[512-x,y]",
+    "mirrorAngle": "(360-angle)%360",
+    "damageShapeOrRadiusAssigned": false,
+    "actualEmitterNotGlowBounds": true,
+    "measuredTailToHeadAngleCW0Up": 92.00635650389985
+  }
+}
