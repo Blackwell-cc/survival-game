@@ -1,0 +1,40 @@
+"""Append a reviewed source batch to the legendary skill library, preserving earlier batches."""
+from pathlib import Path
+from PIL import Image
+import argparse,json,hashlib,numpy as np
+R=Path(__file__).resolve().parents[4];O=R/'docs/art-previews'
+ap=argparse.ArgumentParser();ap.add_argument('--batch',required=True);ap.add_argument('--source-commit',required=True);args=ap.parse_args();b=args.batch;prefix=f'n54-legend-skills-batch{b}'
+def read(p):return json.loads(Path(p).read_text(encoding='utf-8-sig'))
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def tsha(p):return hashlib.sha256(Path(p).read_text(encoding='utf-8-sig').replace('\r\n','\n').replace('\r','\n').encode('utf8')).hexdigest()
+def write(p,d):Path(p).write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n')
+part=O/f'n54-legend-skills-canonical-batch{b}.json';assert not part.exists(),'Do not overwrite a published batch with this append command'
+src=read(O/f'{prefix}.json');assets=[];skills={}
+for r in src['records']:
+ p=R/r['inspectionSheet']['path'];assert sha(p)==r['inspectionSheet']['sha256'];im=Image.open(p).convert('RGBA');a=np.asarray(im);c=r['inspectionCell'];assert c==256 and im.size==(c*4,c);assert len({tuple(v) for v in a[a[:,:,3]>0][:,:3]})<=64 and set(np.unique(a[:,:,3])).issubset({0,64,128,192,255})
+ frames=[]
+ for i,f in enumerate(r['frames']):
+  imf=im.crop((i*c,0,(i+1)*c,c));h=hashlib.sha256(imf.tobytes()).hexdigest();assert h==f['rgbaSha256'];bb=imf.getbbox();assert bb and min(bb[0],bb[1],c-bb[2],c-bb[3])>=2;frames.append({'index':i,'phase':f['phase'],'nativeOrigin':f['nativeOrigin'],'bounds':list(bb),'rgbaSHA256':h})
+ assert len({f['rgbaSHA256'] for f in frames})==4 and len({tuple(f['nativeOrigin']) for f in frames})==1
+ key=r['key'];classid=key.split('-')[0];component=key.rsplit('-',1)[-1];name='fx_legend_'+key.replace('-','_')+'_4f.png';dest=R/'art/incoming'/name;assert not dest.exists(),'Do not overwrite existing canonical art accidentally';dest.write_bytes(p.read_bytes())
+ if component in ['flight','projectile']:mode='projectile-world'
+ elif component in ['hit','impact','explosion','contact']:mode='impact-world'
+ elif component=='loop':mode='actor-ground'
+ else:mode='actor-local'
+ socket=('grip' if classid=='warrior' else 'freePalmCentre') if mode=='actor-local' else 'groundOrigin' if mode=='actor-ground' else None
+ asset={'file':name,'path':dest.relative_to(R).as_posix(),'source':p.relative_to(R).as_posix(),'sha256':sha(dest),'skillId':r['skillId'],'classId':classid,'part':component,'cell':c,'size':[c*4,c],'frameCount':4,'frames':frames,'origin':frames[0]['nativeOrigin'],'normalizedOrigin':[v/c for v in frames[0]['nativeOrigin']],'drawScaleProposal':src['preview']['FXDrawScaleProposals'][key],'worldAnchorMode':mode,'actorSocket':socket,'loopWhileEntityAlive':mode in ['projectile-world','actor-ground'],'runtimeTimingConfirmed':False,'inspectionFrameMs':src['preview'].get('fourPhaseInspectionMs',160),'blend':'NORMAL','baselineAxis':'+X/right for directional FX; convert sim0east versus weapon0upCW explicitly','hitboxDefinedByImage':False,'batch':b};assets.append(asset);skills.setdefault(r['skillId'],{'classId':classid,'files':[],'combatFXArtComplete':True,'actualGameVerified':False})['files'].append(asset['path'])
+assert len(assets)==5 and len(skills)==2
+bound=[f'docs/art-previews/{prefix}.json',f'art/source/n54/legend-skills/source-batch{b}/generation.json','docs/art-previews/n54-legend-runtime.json','art/source/n54/legend-skills/accept-batch.py']
+write(part,{'task':'N54 legendary combatFX canonical batch'+b,'sourceCommit':args.source_commit,'assets':assets,'skills':skills,'HeadAcceptanceEvidence':f'docs/art-previews/{prefix}-head-qa.json','sourceBindings':[{'file':p,'sha256':tsha(R/p),'hashPolicy':'sha256-utf8-lf'} for p in bound],'CodeAcknowledged':False,'runtimeIntegrated':False})
+allassets=[];allskills={};bindings=[]
+for p in sorted(O.glob('n54-legend-skills-canonical-batch[0-9][0-9].json')):
+ d=read(p);assert not set(allskills).intersection(d['skills']);allassets.extend(d['assets']);allskills.update(d['skills']);bindings.append({'file':p.relative_to(R).as_posix(),'sha256':tsha(p),'hashPolicy':'sha256-utf8-lf'})
+assert len({x['file'] for x in allassets})==len(allassets)
+for x in allassets:assert sha(R/x['path'])==sha(R/x['source'])==x['sha256']
+planp=Path(__file__).parent/'plan.json';plan=read(planp)
+for r in plan['rows']:
+ if r['skillId'] in allskills:r['legendCombatFXComplete']=True;r['canonicalAssets']=allskills[r['skillId']]['files']
+plan.update({'status':f'Art{len(allskills)}of18combat skills delivered; remaining{18-len(allskills)}notcomplete; actualgameverificationpending','newlyGeneratedAssets':len(allassets),'newCanonicalAssets':len(allassets),'artCompletedSkillIDs':list(allskills)});write(planp,plan)
+m=read(O/'n54-legend-skills-runtime.json');m.update({'availableSkillArt':list(allskills),'missingSkillArt':[x['skillId'] for x in plan['rows'] if x['skillId'] not in allskills],'allSkillsArtComplete':len(allskills)==18,'availableCanonical':len(allassets),'assets':allassets,'skills':allskills,'sourceBindings':bindings,'preview':f'docs/art-previews/{prefix}-game-scale.gif','lastArtBatch':b,'artReadyForAvailableSkills':True,'CodeAcknowledged':False,'runtimeIntegrated':False,'deployed':False});write(O/'n54-legend-skills-runtime.json',m)
+cfgp=R/'art/asset-selection.json';cfg=read(cfgp);g=next(x for x in cfg['groups'] if x['id']=='N54-LEGEND-SKILLS');g.update({'title':f'สกิลตำนาน{len(allskills)}จาก18สกิล — {len(allassets)}แผ่น','files':[x['file'] for x in allassets],'preview':f'docs/art-previews/{prefix}-game-scale.png'});g['defaultUsage']['description']=f'Owner asks spectacular legendary/story skills. Art complete for{len(allskills)}/18 skills; remaining{18-len(allskills)}notcomplete. Code/game verification pending.';write(cfgp,cfg)
+print(json.dumps({'newCanonical':len(assets),'availableCanonical':len(allassets),'availableSkillArt':list(allskills),'remainingSkills':18-len(allskills),'runtimeIntegrated':False}))
