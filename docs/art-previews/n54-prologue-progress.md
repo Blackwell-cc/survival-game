@@ -20,3 +20,5 @@
 การนำเข้า/เล่นผ่านฉาก1กับการเผยแพร่ให้เปิดเล่นเป็นคนละสถานะ ยังไม่อ้างว่าดวลบอส/คัตซีน/Storytellingครบทั้งบทหรือบาลานซ์บอสแล้ว TOWN-V5ภาคB/Cยังพักรอเจ้าของผ่านภาคAตามเดิม ไม่ปลดตามN54
 
 อัปเดตผลิตจริง 2026-12-06: รังAผ่านHeadพร้อมนำเข้า11/19ชิ้นแรก (พื้น4+decals2+props5), ดูn54-lair-production-handoff.md/runtime. Newlairยังไม่CodeACK/runtime/deploy. มังกรfirst8sourceกำลังตรวจรอบแก้torso, 384converterยังรอCodepublish. Ownerเพิ่มไฟแฟนตาซีตามreference3966ccd7(ลายเส้น/แสง) ให้W1หลังgroundเสร็จรับ4sheet20phaseแยกจาก40body ตามboss-fire-brief. ชุดส่งต่อCodeรวมอยู่n54-code-package-20261206.md. ผู้ช่วยรวม3เหมือนเดิม; ไม่ทำTownB/C.
+
+อัปเดตล่าสุด2026-12-06: ต้นฉบับมังกรAครบ40/40ใน10ท่าและHeadตรวจnative/rig/actualGIF80framesครบแล้ว ดูn54-boss-full40-handoff.md+n54-boss-runtime.json+all40native. ยังไม่canonical/pipelinePASSเพราะตัวแปลง384ที่Codeรายงานยังไม่publishบนorigin; Headทดสอบครบ10จริงแล้วrejectจึงคงpending ไม่ย่อ/ไม่9tiles/ไม่แก้tools. รัง19และไฟมังกร4sheet20phaseเลือก/COPY/publishedครบก่อนแล้ว. ทุกผู้ช่วยจบproduction คืนslot; ติดตามCodepublish384แล้วHeadconvert+register จากนั้นCodeนำเข้า/ทดสอบ/deploy/ส่งURL. ACKฉาก1แยกจากboss/lair/fireใหม่เสมอ TownB/CยังHOLD.
