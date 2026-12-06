@@ -6,7 +6,7 @@
     "Ordinary monsters should be easy enough to clear",
     "Dragon boss should feel closely matched"
   ],
-  "status": "Art14of18combat skills delivered; remaining4notcomplete; actualgameverificationpending",
+  "status": "Art16of18combat skills delivered; remaining2notcomplete; actualgameverificationpending",
   "sourceContract": {
     "file": "src/data/skills.ts",
     "sha256": "d0849f258b64e318205cc75af30dadbc85e5c0e53c1c6649a5aa82b02c97d698",
@@ -113,9 +113,14 @@
       "skillId": "skyBlades",
       "class": "warrior",
       "visualDirectionByHead": "Readable falling-sword warning followed by a powerful gold-violet impact column.",
-      "legendCombatFXComplete": false,
+      "legendCombatFXComplete": true,
       "actualGameVerified": false,
-      "gameplayNumbers": "Code-owned; none assigned by art"
+      "gameplayNumbers": "Code-owned; none assigned by art",
+      "canonicalAssets": [
+        "art/incoming/fx_legend_warrior_skyblades_warning_4f.png",
+        "art/incoming/fx_legend_warrior_skyblades_blade_4f.png",
+        "art/incoming/fx_legend_warrior_skyblades_impact_4f.png"
+      ]
     },
     {
       "skillId": "magicBolt",
@@ -220,9 +225,14 @@
       "skillId": "thunderStorm",
       "class": "mage",
       "visualDirectionByHead": "A defined storm field with successive lightning strikes and readable strike warnings.",
-      "legendCombatFXComplete": false,
+      "legendCombatFXComplete": true,
       "actualGameVerified": false,
-      "gameplayNumbers": "Code-owned; none assigned by art"
+      "gameplayNumbers": "Code-owned; none assigned by art",
+      "canonicalAssets": [
+        "art/incoming/fx_legend_mage_thunderstorm_field_4f.png",
+        "art/incoming/fx_legend_mage_thunderstorm_strike_4f.png",
+        "art/incoming/fx_legend_mage_thunderstorm_impact_4f.png"
+      ]
     }
   ],
   "existingDelivery": {
@@ -230,12 +240,12 @@
     "legendaryBodyAndAmbientFX": 20,
     "selectedMinionBodyAndFX": 20
   },
-  "newlyGeneratedAssets": 38,
+  "newlyGeneratedAssets": 44,
   "CodeAcknowledged": false,
   "runtimeIntegrated": false,
   "playURL": null,
-  "generatedOriginalsIncludingRejectedHistory": 39,
-  "newCanonicalAssets": 38,
+  "generatedOriginalsIncludingRejectedHistory": 45,
+  "newCanonicalAssets": 44,
   "artCompletedSkillIDs": [
     "broadSlash",
     "magicBolt",
@@ -250,7 +260,9 @@
     "warCry",
     "charge",
     "manaShield",
-    "blink"
+    "blink",
+    "skyBlades",
+    "thunderStorm"
   ],
   "newCanonicalIsSeparateFromExistingLegendaryOutfit20": true
 }

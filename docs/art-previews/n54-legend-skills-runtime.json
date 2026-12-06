@@ -35,16 +35,16 @@
     "warCry",
     "charge",
     "manaShield",
-    "blink"
+    "blink",
+    "skyBlades",
+    "thunderStorm"
   ],
   "missingSkillArt": [
     "bladeOrbit",
-    "skyBlades",
-    "iceLance",
-    "thunderStorm"
+    "iceLance"
   ],
   "allSkillsArtComplete": false,
-  "availableCanonical": 38,
+  "availableCanonical": 44,
   "artReadyForAvailableSkills": true,
   "assets": [
     {
@@ -2772,7 +2772,7 @@
       "runtimeTimingConfirmed": false,
       "inspectionFrameMs": 160,
       "blend": "NORMAL",
-      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "baselineAxis": "+Y/down for this vertical falling source; use measured leading-tip features, not the horizontal projectile convention.",
       "hitboxDefinedByImage": false,
       "batch": "05",
       "nativeSockets": {},
@@ -4102,6 +4102,740 @@
       "sourceWorldAnchorProposal": "arrival-world",
       "sourceTargetBodyAnchorDescription": null,
       "worldAnchorRule": "Fixed authoritative arrival ground; no extra damage or invulnerability inferred from the graphic."
+    },
+    {
+      "file": "fx_legend_warrior_skyblades_warning_4f.png",
+      "path": "art/incoming/fx_legend_warrior_skyblades_warning_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch08/inspection/warrior-skyblades-warning_4f.png",
+      "sha256": "37565762c682b322385967fca81eea525345e271da0953acd66d8a74210fdbd8",
+      "skillId": "skyBlades",
+      "classId": "warrior",
+      "part": "warning",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "corner hint",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            38,
+            118,
+            218,
+            230
+          ],
+          "rgbaSHA256": "0509da897d5591f021580a2fdd791132db96665847dc8dd8d5a0a0c0c88de938"
+        },
+        {
+          "index": 1,
+          "phase": "connected rails",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            35,
+            122,
+            220,
+            226
+          ],
+          "rgbaSHA256": "3a52e2c60503545693847faa308a2234eda0017a215bc547c9aed2931f2ff174"
+        },
+        {
+          "index": 2,
+          "phase": "urgent diamond",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            35,
+            114,
+            222,
+            231
+          ],
+          "rgbaSHA256": "70f18075c31acf332173016d7f7373aac6835695df98a0aca38ba97c48aef0de"
+        },
+        {
+          "index": 3,
+          "phase": "warning exit",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            37,
+            123,
+            217,
+            223
+          ],
+          "rgbaSHA256": "e130d817f895c82afeaef2829d7b2234ef093983b08187bc28dbd4b66340fda9"
+        }
+      ],
+      "origin": [
+        128,
+        176
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.6875
+      ],
+      "drawScaleProposal": 0.7,
+      "worldAnchorMode": "target-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "08",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": [
+        0,
+        0
+      ],
+      "sourceSocketStatus": "measured generated semantic center; provisional art attachment, not hitshape",
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch08.json",
+      "sourceWorldAnchorProposal": "target-ground",
+      "sourceTargetBodyAnchorDescription": "actual target ground; not the hero hand"
+    },
+    {
+      "file": "fx_legend_warrior_skyblades_blade_4f.png",
+      "path": "art/incoming/fx_legend_warrior_skyblades_blade_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch08/inspection/warrior-skyblades-blade_4f.png",
+      "sha256": "9384a59257fdcf2648817d6b98fc55ef109b11e5120f6d8450beb76220deb216",
+      "skillId": "skyBlades",
+      "classId": "warrior",
+      "part": "blade",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "thin core",
+          "nativeOrigin": [
+            128,
+            160
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            102,
+            68,
+            154,
+            244
+          ],
+          "rgbaSHA256": "1141a2e62ab78f7857d4b2f63447588a038cf71efc0fbb835a391169e2224411",
+          "nativeFeatures": {
+            "leadingTipNative": [
+              128,
+              242
+            ],
+            "leadingTipLowerEdge": [
+              128.5,
+              243
+            ],
+            "singleSourceBlade": true,
+            "CodeOwnsLiveBladeCount": true
+          }
+        },
+        {
+          "index": 1,
+          "phase": "split ribbon",
+          "nativeOrigin": [
+            128,
+            160
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            88,
+            51,
+            166,
+            244
+          ],
+          "rgbaSHA256": "702bd4480efdd2070b12dd20a9b6c2aaadf673bb65e9434a6f20b715afad509d",
+          "nativeFeatures": {
+            "leadingTipNative": [
+              128,
+              243
+            ],
+            "leadingTipLowerEdge": [
+              128.5,
+              244
+            ],
+            "singleSourceBlade": true,
+            "CodeOwnsLiveBladeCount": true
+          }
+        },
+        {
+          "index": 2,
+          "phase": "bright tip",
+          "nativeOrigin": [
+            128,
+            160
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            91,
+            47,
+            171,
+            245
+          ],
+          "rgbaSHA256": "f59c3d77110ce779c8de778e676251cda6d722bc973b5d25ce0c24bfde49d335",
+          "nativeFeatures": {
+            "leadingTipNative": [
+              128,
+              243
+            ],
+            "leadingTipLowerEdge": [
+              128.5,
+              244
+            ],
+            "singleSourceBlade": true,
+            "CodeOwnsLiveBladeCount": true
+          }
+        },
+        {
+          "index": 3,
+          "phase": "tail reconnect",
+          "nativeOrigin": [
+            128,
+            160
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            99,
+            42,
+            157,
+            244
+          ],
+          "rgbaSHA256": "c9090114096e4c7355e039369485c5d48834569816dfa79514e3f6bfbd3a01d5",
+          "nativeFeatures": {
+            "leadingTipNative": [
+              127,
+              242
+            ],
+            "leadingTipLowerEdge": [
+              127.5,
+              243
+            ],
+            "singleSourceBlade": true,
+            "CodeOwnsLiveBladeCount": true
+          }
+        }
+      ],
+      "origin": [
+        128,
+        160
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.625
+      ],
+      "drawScaleProposal": 0.75,
+      "worldAnchorMode": "fall-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+Y/down for this vertical falling source; use measured leading-tip features, not the horizontal projectile convention.",
+      "hitboxDefinedByImage": false,
+      "batch": "08",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": [
+        0,
+        0
+      ],
+      "sourceSocketStatus": "measured generated semantic center; provisional art attachment, not hitshape",
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch08.json",
+      "sourceWorldAnchorProposal": "world-travel",
+      "sourceTargetBodyAnchorDescription": "ONE source blade; measured leading tip falls to warning target",
+      "worldAnchorRule": "ONE source blade; authoritative simulation owns live blade count. Each phase leadingTipLowerEdge reaches the same warning/impact ground."
+    },
+    {
+      "file": "fx_legend_warrior_skyblades_impact_4f.png",
+      "path": "art/incoming/fx_legend_warrior_skyblades_impact_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch08/inspection/warrior-skyblades-impact_4f.png",
+      "sha256": "286949ccd4a85ae1d78f743d70ed6572b196666fd0daa54c4b78c216564084d9",
+      "skillId": "skyBlades",
+      "classId": "warrior",
+      "part": "impact",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "tip contact",
+          "nativeOrigin": [
+            128,
+            224
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            94,
+            184,
+            161,
+            227
+          ],
+          "rgbaSHA256": "0f0b1643ec9d8cad935bc292ad71bfd5a5ec67a44731e74891fd3a608218bee7"
+        },
+        {
+          "index": 1,
+          "phase": "cutting pillar",
+          "nativeOrigin": [
+            128,
+            224
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            60,
+            32,
+            194,
+            228
+          ],
+          "rgbaSHA256": "5623f94c657f6ee35245f42d579f27453b488dc4134e4b87b6cd3a2c67450184"
+        },
+        {
+          "index": 2,
+          "phase": "broken slivers",
+          "nativeOrigin": [
+            128,
+            224
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            56,
+            51,
+            184,
+            227
+          ],
+          "rgbaSHA256": "e2e85551e27409319a682ac5317f624b52696a42a39b04c353132a681f5c22c0"
+        },
+        {
+          "index": 3,
+          "phase": "glints",
+          "nativeOrigin": [
+            128,
+            224
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            81,
+            147,
+            173,
+            227
+          ],
+          "rgbaSHA256": "04f46f97d46c27821446bc80aa550373f315960d50a1401f87375efa6e73a174"
+        }
+      ],
+      "origin": [
+        128,
+        224
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.875
+      ],
+      "drawScaleProposal": 0.8,
+      "worldAnchorMode": "target-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "08",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": [
+        0,
+        0
+      ],
+      "sourceSocketStatus": "measured generated semantic center; provisional art attachment, not hitshape",
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch08.json",
+      "sourceWorldAnchorProposal": "target-ground",
+      "sourceTargetBodyAnchorDescription": "same warning and blade leading-tip endpoint"
+    },
+    {
+      "file": "fx_legend_mage_thunderstorm_field_4f.png",
+      "path": "art/incoming/fx_legend_mage_thunderstorm_field_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch08/inspection/mage-thunderstorm-field_4f.png",
+      "sha256": "f90aa9c0caab9324f586b04d2e2bddfd274e3155be82762cbeb1967a34442655",
+      "skillId": "thunderStorm",
+      "classId": "mage",
+      "part": "field",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "back-left currents",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            33,
+            110,
+            222,
+            211
+          ],
+          "rgbaSHA256": "1b05347161fcb4ef97e0ad6e6bae52739aa03ca7cf1faa385ed8caa2471d6f93"
+        },
+        {
+          "index": 1,
+          "phase": "right branches",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            38,
+            113,
+            227,
+            214
+          ],
+          "rgbaSHA256": "f1f6f082028c4894ea8e5ef6974fae87be812a8f3ab3f477d92e9da1ed5402cb"
+        },
+        {
+          "index": 2,
+          "phase": "front forks",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            31,
+            104,
+            220,
+            214
+          ],
+          "rgbaSHA256": "6cc53ec9d7733603b69eb41912426da520f8432834ccf12c3957c63f6cc4fde9"
+        },
+        {
+          "index": 3,
+          "phase": "reconnect",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            38,
+            111,
+            228,
+            211
+          ],
+          "rgbaSHA256": "d815b3b1e71b794cdbce68cfd69608495dba81ad734ba9f284ef17aecb90fbec"
+        }
+      ],
+      "origin": [
+        128,
+        176
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.6875
+      ],
+      "drawScaleProposal": 0.65,
+      "worldAnchorMode": "target-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": true,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "08",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": [
+        0,
+        0
+      ],
+      "sourceSocketStatus": "measured generated semantic center; provisional art attachment, not hitshape",
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch08.json",
+      "sourceWorldAnchorProposal": "target-ground-field",
+      "sourceTargetBodyAnchorDescription": "selected target ground; charged field, not staff/palm aura"
+    },
+    {
+      "file": "fx_legend_mage_thunderstorm_strike_4f.png",
+      "path": "art/incoming/fx_legend_mage_thunderstorm_strike_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch08/inspection/mage-thunderstorm-strike_4f.png",
+      "sha256": "f4fd33cdcc6338199ea602a2b8dcfd30afb62d8c78fcf93926e09b0860547a50",
+      "skillId": "thunderStorm",
+      "classId": "mage",
+      "part": "strike",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "thin trunk",
+          "nativeOrigin": [
+            128,
+            224
+          ],
+          "nativeSockets": {
+            "from": [
+              128,
+              72
+            ],
+            "to": [
+              128,
+              224
+            ]
+          },
+          "bounds": [
+            90,
+            50,
+            163,
+            235
+          ],
+          "rgbaSHA256": "d746dd08404820291ebfa47df93b852162a0f29e69d79fbd913b236114226036"
+        },
+        {
+          "index": 1,
+          "phase": "strong branches",
+          "nativeOrigin": [
+            128,
+            224
+          ],
+          "nativeSockets": {
+            "from": [
+              128,
+              72
+            ],
+            "to": [
+              128,
+              224
+            ]
+          },
+          "bounds": [
+            62,
+            50,
+            194,
+            236
+          ],
+          "rgbaSHA256": "9dc02522868815abbc214ef7bb267c99275555d68dcdd1c0755e245b81688a07"
+        },
+        {
+          "index": 2,
+          "phase": "split path",
+          "nativeOrigin": [
+            128,
+            224
+          ],
+          "nativeSockets": {
+            "from": [
+              128,
+              73
+            ],
+            "to": [
+              128,
+              224
+            ]
+          },
+          "bounds": [
+            65,
+            49,
+            178,
+            235
+          ],
+          "rgbaSHA256": "43c3894212e1e91a81128b6d71bc4ac56c6225e78eefe06f1369262c98e45151"
+        },
+        {
+          "index": 3,
+          "phase": "residual trunk",
+          "nativeOrigin": [
+            128,
+            224
+          ],
+          "nativeSockets": {
+            "from": [
+              128,
+              72
+            ],
+            "to": [
+              128,
+              224
+            ]
+          },
+          "bounds": [
+            94,
+            50,
+            159,
+            235
+          ],
+          "rgbaSHA256": "cf94ac13a784fced5e48469e731ea66ff32efba8d72457fcb6e7150e9ef97c1a"
+        }
+      ],
+      "origin": [
+        128,
+        224
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.875
+      ],
+      "drawScaleProposal": 0.9,
+      "worldAnchorMode": "beam-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+Y/down from measured upper electrical socket to lower socket, not the decorative image bounds.",
+      "hitboxDefinedByImage": false,
+      "batch": "08",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": [
+        0,
+        0
+      ],
+      "sourceSocketStatus": "measured generated semantic center; provisional art attachment, not hitshape",
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch08.json",
+      "sourceWorldAnchorProposal": "world-endpoints",
+      "sourceTargetBodyAnchorDescription": "measured top/bottom electrical nodes; bottom at field target",
+      "worldAnchorRule": "Lower per-phase electrical socket reaches authoritative field/impact ground; upper socket controls the other beam endpoint. Do not infer height/radius/damage from decorative bounds."
+    },
+    {
+      "file": "fx_legend_mage_thunderstorm_impact_4f.png",
+      "path": "art/incoming/fx_legend_mage_thunderstorm_impact_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch08/inspection/mage-thunderstorm-impact_4f.png",
+      "sha256": "00fec3e559a461be8fa3f35949a75bc5c35617d6f5d35a27661be3b0d5f75324",
+      "skillId": "thunderStorm",
+      "classId": "mage",
+      "part": "impact",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "electric kink",
+          "nativeOrigin": [
+            128,
+            224
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            96,
+            172,
+            160,
+            231
+          ],
+          "rgbaSHA256": "f70fa023e6f63b59915ea78580c8eba5641189e831a63d24b8d50c1a143109d2"
+        },
+        {
+          "index": 1,
+          "phase": "branching hit",
+          "nativeOrigin": [
+            128,
+            224
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            40,
+            89,
+            209,
+            238
+          ],
+          "rgbaSHA256": "9ab419cc259ec705be50bd5ffee7e70931e0dc5b05fa316a47a58690c49c8f80"
+        },
+        {
+          "index": 2,
+          "phase": "broken zigzags",
+          "nativeOrigin": [
+            128,
+            224
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            41,
+            120,
+            225,
+            233
+          ],
+          "rgbaSHA256": "ef6793f8a56a7cf499d7b5681b90541ac0ebf92efbaabba79562e4a886e18fba"
+        },
+        {
+          "index": 3,
+          "phase": "sparks",
+          "nativeOrigin": [
+            128,
+            224
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            55,
+            173,
+            192,
+            226
+          ],
+          "rgbaSHA256": "2188910e8529fe279d60d39a7dd172721619b274776b9455578c47a901bd03f6"
+        }
+      ],
+      "origin": [
+        128,
+        224
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.875
+      ],
+      "drawScaleProposal": 0.65,
+      "worldAnchorMode": "target-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "08",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": [
+        0,
+        0
+      ],
+      "sourceSocketStatus": "measured generated semantic center; provisional art attachment, not hitshape",
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch08.json",
+      "sourceWorldAnchorProposal": "target-ground",
+      "sourceTargetBodyAnchorDescription": "same strike bottom socket and field target"
     }
   ],
   "skills": {
@@ -4240,6 +4974,26 @@
       ],
       "combatFXArtComplete": true,
       "actualGameVerified": false
+    },
+    "skyBlades": {
+      "classId": "warrior",
+      "files": [
+        "art/incoming/fx_legend_warrior_skyblades_warning_4f.png",
+        "art/incoming/fx_legend_warrior_skyblades_blade_4f.png",
+        "art/incoming/fx_legend_warrior_skyblades_impact_4f.png"
+      ],
+      "combatFXArtComplete": true,
+      "actualGameVerified": false
+    },
+    "thunderStorm": {
+      "classId": "mage",
+      "files": [
+        "art/incoming/fx_legend_mage_thunderstorm_field_4f.png",
+        "art/incoming/fx_legend_mage_thunderstorm_strike_4f.png",
+        "art/incoming/fx_legend_mage_thunderstorm_impact_4f.png"
+      ],
+      "combatFXArtComplete": true,
+      "actualGameVerified": false
     }
   },
   "bodyManifest": "docs/art-previews/n54-legend-runtime.json",
@@ -4249,7 +5003,7 @@
   ],
   "bodyDrawScale": 0.5,
   "presentationMode": "Selected legendary/prologue context only; not ordinaryskillLv5 alone",
-  "preview": "docs/art-previews/n54-legend-skills-batch07-game-scale.gif",
+  "preview": "docs/art-previews/n54-legend-skills-batch08-game-scale.gif",
   "sourceBindings": [
     {
       "file": "docs/art-previews/n54-legend-skills-canonical-batch01.json",
@@ -4273,7 +5027,7 @@
     },
     {
       "file": "docs/art-previews/n54-legend-skills-canonical-batch05.json",
-      "sha256": "112b1786095cc5686b919366adf8ed71facc04c038417aff1bb0ca15e1fb911f",
+      "sha256": "644a5f8c0efb8e97b789cd276a5c92dbe6f5b313ce4edbc59920c4fa53a0654c",
       "hashPolicy": "sha256-utf8-lf"
     },
     {
@@ -4284,6 +5038,11 @@
     {
       "file": "docs/art-previews/n54-legend-skills-canonical-batch07.json",
       "sha256": "ae5222eed5d58d1e90e32e568f1cf6601bec5c8fbc6792127f1bcd33bb3ef7f1",
+      "hashPolicy": "sha256-utf8-lf"
+    },
+    {
+      "file": "docs/art-previews/n54-legend-skills-canonical-batch08.json",
+      "sha256": "b7f06a1987b5a46eb3bb28cc4fd941b227b59e294737cbd7c091c39d6a4e264e",
       "hashPolicy": "sha256-utf8-lf"
     }
   ],
@@ -4298,5 +5057,5 @@
   "CodeAcknowledged": false,
   "runtimeIntegrated": false,
   "deployed": false,
-  "lastArtBatch": "07"
+  "lastArtBatch": "08"
 }

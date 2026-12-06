@@ -581,7 +581,7 @@
       "runtimeTimingConfirmed": false,
       "inspectionFrameMs": 160,
       "blend": "NORMAL",
-      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "baselineAxis": "+Y/down for this vertical falling source; use measured leading-tip features, not the horizontal projectile convention.",
       "hitboxDefinedByImage": false,
       "batch": "05",
       "nativeSockets": {},
@@ -750,5 +750,13 @@
     }
   ],
   "CodeAcknowledged": false,
-  "runtimeIntegrated": false
+  "runtimeIntegrated": false,
+  "metadataRevisions": [
+    {
+      "date": "2026-12-06",
+      "by": "Head",
+      "scope": "Meteor falling axis clarified as vertical +Y/down; all PNG bytes, phases, origins and measured leading features unchanged.",
+      "priorArtSnapshot": "8fb7b2764b45e6b10d0a1da9213dde234a7690ad"
+    }
+  ]
 }
