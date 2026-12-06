@@ -4,9 +4,11 @@ import { getLang, onLangChange, setLang, t, type Lang } from '../i18n';
 import { h, iconEl } from './dom';
 import { ICON } from './icons';
 import { createScreen, type CreateState } from './createScreen';
+import { bagPanel } from './gearPanels';
 import { lobbyScreen } from './lobbyScreen';
 import { loginScreen } from './loginScreen';
-import { settingsDialog } from './settingsDialog';
+import { settingsDialog, VERSION, type SettingsTab } from './settingsDialog';
+import { kitArt } from './kit';
 import './menu.css';
 
 export type Screen = 'login' | 'lobby' | 'create';
@@ -27,7 +29,9 @@ export interface MenuApi {
   play(character: Character): void;
   toast(text: string): void;
   confirm(options: { title: string; body: string; ok: string; danger?: boolean }): Promise<boolean>;
-  openSettings(): void;
+  openSettings(tab?: SettingsTab): void;
+  /** The bag and worn gear of one character, over the menu. */
+  openGear(characterId: string): void;
   signOut(): void;
   click(): void;
   /** Called with the new viewport after each resize until the screen changes. */
@@ -38,7 +42,7 @@ export interface MenuApi {
   langSwitch(): HTMLElement;
 }
 
-export const VERSION = 'v0.2.0-dev';
+export { VERSION };
 
 /**
  * The menus that come before a run: sign-in, character select (the lobby, with settings) and character
@@ -105,6 +109,9 @@ export class Menu implements MenuApi {
   }
 
   logo(big = false): HTMLElement {
+    // The X7 pixel logo when delivered; the text logo otherwise.
+    const art = kitArt('ui_logo');
+    if (art) return h('img', { class: `m-logo-art pixel${big ? ' big' : ''}`, src: art, alt: t('title.name'), draggable: 'false' });
     return h('div', { class: `m-logo${big ? ' big' : ''}`, role: 'img', 'aria-label': t('title.name') }, h('span', { class: 'm-logo-main' }, 'UP CLASS'), h('span', { class: 'm-logo-sub' }, 'ONLINE'));
   }
 
@@ -154,8 +161,31 @@ export class Menu implements MenuApi {
     });
   }
 
-  openSettings(): void {
-    const dim = settingsDialog(this, () => dim.remove());
+  openSettings(tab?: SettingsTab): void {
+    const dim = settingsDialog({
+      account: this.account,
+      tab,
+      click: () => this.click(),
+      close: () => dim.remove(),
+      // A language change rebuilds the screen behind; the window comes back on top of the new one.
+      reopen: (again) => this.openSettings(again),
+      signOut: () => this.signOut(),
+    });
+    this.root.append(dim);
+  }
+
+  openGear(characterId: string): void {
+    // The menu behind is redrawn when the bag closes, so the worn gear and stats it shows are current.
+    const close = () => {
+      dim.remove();
+      document.removeEventListener('keydown', onKey);
+      this.render();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+    };
+    const dim: HTMLDivElement = h('div', { class: 'gp-dim', onclick: (e: Event) => e.target === dim && close() }, bagPanel({ account: this.account, characterId, close, changed: () => undefined }));
+    document.addEventListener('keydown', onKey);
     this.root.append(dim);
   }
 }

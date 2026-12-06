@@ -1,0 +1,10 @@
+{
+  "batch":"06",
+  "assets":[
+    {"key":"warrior-warcry-burst","skillId":"warCry","phases":["sun-gather","roar-pulse","broken-ring","ray-afterglow"],"anchors":[[390,247],[371,257],[385,248],[373,253]],"origin":[128,128],"drawScale":0.9,"mode":"actor-ground","socket":"groundOrigin","referenceState":"idle"},
+    {"key":"warrior-warcry-aura","skillId":"warCry","phases":["upper-gold-rays","split-violet-wisps","lower-gold-rays","hooked-close-loop"],"anchors":[[388,304],[362,306],[391,288],[382,283]],"origin":[128,128],"drawScale":0.65,"mode":"actor-ground","socket":"groundOrigin","referenceState":"idle"},
+    {"key":"warrior-charge-start","skillId":"charge","phases":["launch-chevron","accelerate","stretched-surge","launch-residue"],"anchors":[[270,303],[262,300],[281,266],[289,275]],"origin":[80,160],"drawScale":0.5,"mode":"start-world","socket":"groundOrigin at dash start","referenceState":"run"},
+    {"key":"warrior-charge-trail","skillId":"charge","phases":["split-ribbons","upper-gold-curl","lower-gold-shred","thin-hooked-close"],"anchors":[[615,324],[621,322],[618,291],[620,296]],"origin":[210,160],"drawScale":0.65,"mode":"trail-world","socket":"actual dash ground position","referenceState":"run"},
+    {"key":"warrior-charge-arrival","skillId":"charge","phases":["endpoint-pinch","forward-shock","fragment-wings","endpoint-motes"],"anchors":[[550,348],[571,360],[574,337],[580,338]],"origin":[200,180],"drawScale":0.65,"mode":"impact-world","socket":null,"referenceState":"run"}
+  ]
+}

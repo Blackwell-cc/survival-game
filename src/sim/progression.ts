@@ -3,16 +3,25 @@ import { MAX_SKILL_LEVEL } from '../data/skills';
 import type { Rng } from './rng';
 import type { Choice, Player } from './types';
 
-/** In-run levels that open skill slots 1–4 (docs/02-classes.md). */
-export const SLOT_LEVELS: readonly number[] = [2, 5, 10, 15];
-export const MAX_PASSIVES = 4;
+/**
+ * In-run levels that open skill slots 1–5 (docs/02-classes.md). Owner 2026-12-05: a run holds at most
+ * 5 class skills and 5 passives; the basic attack is always on and does not count.
+ */
+export const SLOT_LEVELS: readonly number[] = [2, 5, 10, 15, 20];
+export const MAX_PASSIVES = 5;
 const CHOICES_PER_LEVEL = 3;
 /** While a slot is free, at least this many cards offer a new skill (if the skill set has that many left). */
 const MIN_NEW_SKILL_CARDS = 2;
 
-/** EXP needed to go from `level` to the next one. */
+/**
+ * EXP needed to go from `level` to the next one. Owner 2026-12-05: levels came too fast (Lv 30 and every skill maxed in a few
+ * minutes). The first levels cost about what they did (a new hero still grows fast), the cubic term makes the later ones slow: Lv 30
+ * takes about 3.2 times the EXP it did before round 2. Round 3 made the hordes several times bigger but only some kills drop a gem
+ * (GEM in src/sim/constants.ts), and the cubic term went from 0.03 to 0.05 so that a stage of 10 minutes still ends around
+ * Lv 22–30 and not past it (check with tools/sim-zones.ts, which prints the in-run level each stage ends at).
+ */
 export function xpToNext(level: number): number {
-  return Math.floor(5 + level * 4 + level * level * 0.3);
+  return Math.floor(5 + level * 4 + level * level * 0.3 + level * level * level * 0.05);
 }
 
 /** Skill slots open at this in-run level. */

@@ -7,6 +7,7 @@ import type { OwnedSkill } from '../sim/types';
 import type { World } from '../sim/world';
 import { itemIconKey, skillIconKey } from './assets';
 import { COLOR, textStyle } from './ui';
+import { SLOT_BORDER, kitFrame, kitScale } from './uikit';
 
 export interface SkillBarActions {
   cast(slot: number): void;
@@ -16,7 +17,7 @@ export interface SkillBarActions {
   drink(): void;
 }
 
-const SLOTS = 4;
+const SLOTS = SLOT_LEVELS.length;
 /** Seconds of white flash when a skill becomes ready. */
 const FLASH_TIME = 0.35;
 const EDGE = { idle: 0x5a4a8a, ready: 0xffd166, locked: 0x3a3152, potion: 0x5ad16a };
@@ -28,6 +29,9 @@ interface PotionSlot {
   x: number;
   y: number;
   size: number;
+  /** Width of the gold frame's border in screen pixels. */
+  border: number;
+  frame: Phaser.GameObjects.NineSlice;
   icon: Phaser.GameObjects.Image;
   count: Phaser.GameObjects.Text;
   seconds: Phaser.GameObjects.Text;
@@ -40,6 +44,10 @@ interface Slot {
   x: number;
   y: number;
   size: number;
+  border: number;
+  /** The kit's gold slot frame, and the brighter one shown once the skill reaches its max form. */
+  frame: Phaser.GameObjects.NineSlice;
+  maxFrame: Phaser.GameObjects.NineSlice;
   icon: Phaser.GameObjects.Image;
   seconds: Phaser.GameObjects.Text;
   key: Phaser.GameObjects.Text | null;
@@ -52,18 +60,21 @@ interface Slot {
 
 /**
  * The skill bar at the bottom of the screen (docs/02-classes.md, "แถบสกิล"): the basic attack (small),
- * four skill slots that open with the in-run level, the potion slot (Q) and the auto/manual switch. Each slot shows the
- * skill icon, a dark sweep for the cooldown with the seconds left, a flash when ready, the key 1–4 and
- * five level dots. On a phone held upright the slots become a bigger 2×2 block at the bottom right,
- * next to the thumb (the potion left of its top row), while the left side stays free for the joystick.
+ * five skill slots that open with the in-run level, the potion slot (Q) and the auto/manual switch. Each slot shows the
+ * skill icon, a dark sweep for the cooldown with the seconds left, a flash when ready, the key 1–5 and
+ * five level dots. On a phone held upright the slots become bigger buttons in two rows at the bottom
+ * right (two on top, three below), next to the thumb (the potion left of the top row), while the left
+ * side stays free for the joystick.
  */
 export class SkillBar {
   private back: Phaser.GameObjects.Graphics;
   private front: Phaser.GameObjects.Graphics;
+  /** Above the slot frames: the "press me" glows and the max-form spark. */
+  private glow: Phaser.GameObjects.Graphics;
   private basic: Slot | null = null;
   private slots: Slot[] = [];
   private potion: PotionSlot | null = null;
-  private toggle: Phaser.GameObjects.Rectangle | null = null;
+  private toggle: Phaser.GameObjects.NineSlice | null = null;
   private toggleText: Phaser.GameObjects.Text | null = null;
   private objects: Phaser.GameObjects.GameObject[] = [];
   private shownAuto: boolean | null = null;
@@ -77,7 +88,9 @@ export class SkillBar {
     private readonly depth: number,
   ) {
     this.back = add(scene.add.graphics()).setDepth(depth);
-    this.front = add(scene.add.graphics()).setDepth(depth + 2);
+    // Between the icons (depth + 1) and the frames (depth + 2): cooldown sweeps, flashes, level dots.
+    this.front = add(scene.add.graphics()).setDepth(depth + 1.5);
+    this.glow = add(scene.add.graphics()).setDepth(depth + 3);
   }
 
   layout(width: number, height: number): void {
@@ -97,18 +110,20 @@ export class SkillBar {
     let toggleAt: [number, number];
     let toggleW: number;
     if (cluster) {
-      // Phone upright: a 2×2 block of big buttons at the bottom right.
-      size = Math.round(Math.max(56, Math.min(84, unit * 0.18)));
-      const gap = Math.round(size * 0.18);
-      const right = width - pad - size / 2;
+      // Phone upright: big buttons at the bottom right in three columns, two on top and three below.
+      size = Math.round(Math.max(52, Math.min(80, unit * 0.16)));
+      const gap = Math.round(size * 0.16);
+      /** Column centre: 0 = left, 2 = right. */
+      const col = (c: number) => width - pad - size / 2 - (2 - c) * (size + gap);
       const bottom = height - pad - size / 2;
-      centers.push([right - size - gap, bottom - size - gap], [right, bottom - size - gap], [right - size - gap, bottom], [right, bottom]);
-      basicAt = [right - size * 2 - gap * 2 + size * 0.14, bottom + size * 0.14];
-      // The potion sits left of the top row, above the basic attack.
+      const upper = bottom - size - gap;
+      centers.push([col(1), upper], [col(2), upper], [col(0), bottom], [col(1), bottom], [col(2), bottom]);
+      basicAt = [col(-1) + size * 0.14, bottom + size * 0.14];
+      // The potion takes the free spot at the left of the top row, above the basic attack.
       potionSize = Math.round(size * 0.8);
-      potionAt = [right - size * 1.9 - gap * 2, bottom - size - gap];
+      potionAt = [col(0), upper];
       toggleW = size * 2 + gap;
-      toggleAt = [right - (size + gap) / 2, bottom - size * 2 - gap * 2 + size * 0.1];
+      toggleAt = [(col(1) + col(2)) / 2, upper - size * 0.9 - gap];
       this.top = toggleAt[1] - size * 0.3;
     } else {
       size = Math.round(Math.max(44, Math.min(72, unit * 0.085)));
@@ -138,9 +153,7 @@ export class SkillBar {
 
     const toggleH = cluster ? Math.round(size * 0.5) : Math.round(size * 0.8);
     const toggleSize = Math.max(12, Math.round(toggleH * (cluster ? 0.42 : 0.3)));
-    this.toggle = this.keep(this.scene.add.rectangle(toggleAt[0], toggleAt[1], toggleW, toggleH, COLOR.button, 0.9))
-      .setStrokeStyle(2, COLOR.panelEdge)
-      .setDepth(this.depth);
+    this.toggle = this.keep(kitFrame(this.scene, 'ui_icon_frame', toggleAt[0], toggleAt[1], toggleW, toggleH, kitScale(unit))).setDepth(this.depth);
     this.toggle
       .setInteractive({ useHandCursor: true })
       .on('pointerdown', () => this.scene.time.delayedCall(0, () => this.actions.toggleAuto()));
@@ -161,22 +174,26 @@ export class SkillBar {
     if (auto !== this.shownAuto && this.toggleText && this.toggle) {
       this.shownAuto = auto;
       this.toggleText.setText(t(auto ? 'skillbar.auto' : 'skillbar.manual')).setColor(auto ? COLOR.text : COLOR.accent);
-      this.toggle.setStrokeStyle(2, auto ? COLOR.panelEdge : COLOR.buttonEdge);
     }
 
     const back = this.back.clear();
     const front = this.front.clear();
+    this.glow.clear();
     const pulse = 0.55 + 0.45 * Math.sin(this.scene.time.now / 160);
     const draw = (slot: Slot, skill: OwnedSkill | null, locked: boolean, unlockAt: number, manualSlot: boolean, timing = true) => {
-      const { x, y, size } = slot;
+      const { x, y, size, border } = slot;
       const half = size / 2;
-      back.fillStyle(locked ? 0x16121f : COLOR.barBack, locked ? 0.75 : 0.85).fillRoundedRect(x - half, y - half, size, size, size * 0.16);
+      const inner = half - border;
+      back.fillStyle(locked ? 0x16121f : COLOR.barBack, locked ? 0.75 : 0.85).fillRect(x - inner, y - inner, inner * 2, inner * 2);
+      const maxed = !!skill && skill.level >= MAX_SKILL_LEVEL;
+      slot.frame.setVisible(!maxed).setAlpha(locked ? 0.45 : 1);
+      slot.maxFrame.setVisible(maxed);
 
       const id = skill ? skill.id : '';
       if (id !== slot.shownSkill) {
         slot.shownSkill = id;
         slot.icon.setVisible(!!skill);
-        if (skill) slot.icon.setTexture(skillIconKey(skill.id)).setDisplaySize(size - 4, size - 4);
+        if (skill) slot.icon.setTexture(skillIconKey(skill.id)).setDisplaySize(size - border * 2, size - border * 2);
         slot.wasReady = false;
       }
       slot.lock?.setVisible(locked).setText(locked ? t('skillbar.unlockAt', { n: unlockAt }) : '');
@@ -184,7 +201,6 @@ export class SkillBar {
       if (slot.hit) slot.hit.input!.cursor = manualSlot && skill ? 'pointer' : 'default';
 
       if (!skill) {
-        front.lineStyle(2, locked ? EDGE.locked : EDGE.idle, 0.9).strokeRoundedRect(x - half, y - half, size, size, size * 0.16);
         if (locked) drawLock(front, x, y - size * 0.1, size * 0.22);
         slot.seconds.setVisible(false);
         return;
@@ -196,27 +212,25 @@ export class SkillBar {
       slot.wasReady = ready;
       if (!ready) {
         const share = Math.min(1, skill.timer / skill.cooldown);
-        front.fillStyle(0x0c0a12, 0.62).fillPoints(squareSweep(x, y, half - 2, share) as Phaser.Math.Vector2[], true);
+        front.fillStyle(0x0c0a12, 0.62).fillPoints(squareSweep(x, y, inner, share) as Phaser.Math.Vector2[], true);
       }
       slot.seconds.setVisible(!ready && skill.timer >= 1).setText(String(Math.ceil(skill.timer)));
       if (slot.flash > 0) {
-        front.fillStyle(0xffffff, (slot.flash / FLASH_TIME) * 0.55).fillRoundedRect(x - half + 2, y - half + 2, size - 4, size - 4, size * 0.14);
+        front.fillStyle(0xffffff, (slot.flash / FLASH_TIME) * 0.55).fillRect(x - inner, y - inner, inner * 2, inner * 2);
         slot.flash = Math.max(0, slot.flash - dt);
       }
       // Manual mode: a ready skill glows gold, asking to be pressed.
-      if (manualSlot && ready) front.lineStyle(3, EDGE.ready, pulse).strokeRoundedRect(x - half - 1, y - half - 1, size + 2, size + 2, size * 0.18);
-      // Max form: a gold frame with a spark running around it.
-      const maxed = skill.level >= MAX_SKILL_LEVEL;
+      if (manualSlot && ready) this.glow.lineStyle(3, EDGE.ready, pulse).strokeRect(x - half - 2, y - half - 2, size + 4, size + 4);
+      // Max form: the bright frame, with a spark running around it.
       if (maxed) {
-        front.lineStyle(2, 0xffb347, 0.75 + 0.25 * pulse).strokeRoundedRect(x - half + 1, y - half + 1, size - 2, size - 2, size * 0.15);
-        const [sx, sy] = squareEdgePoint(x, y, half - 1, (this.scene.time.now / 1400) % 1);
-        front.fillStyle(0xffffff, 0.95).fillCircle(sx, sy, Math.max(1.5, size * 0.035));
+        const [sx, sy] = squareEdgePoint(x, y, half - border / 2, (this.scene.time.now / 1400) % 1);
+        this.glow.fillStyle(0xffffff, 0.95).fillCircle(sx, sy, Math.max(1.5, size * 0.035));
       }
-      // Five level dots along the bottom edge (all orange once maxed).
+      // Five level dots along the bottom, inside the frame (all orange once maxed).
       const dot = Math.max(2, size * 0.045);
       for (let k = 0; k < 5; k++) {
         const dx = x + (k - 2) * dot * 3;
-        const dy = y + half - dot * 2.2;
+        const dy = y + inner - dot * 1.8;
         front.fillStyle(0x0c0a12, 0.85).fillCircle(dx, dy, dot + 1);
         front.fillStyle(maxed ? 0xff9a3d : k < skill.level ? 0xffd166 : 0x4a4060, 1).fillCircle(dx, dy, dot);
       }
@@ -235,12 +249,14 @@ export class SkillBar {
 
   private drawPotion(slot: PotionSlot, world: World, pulse: number, dt: number): void {
     const p = world.player;
-    const { x, y, size } = slot;
+    const { x, y, size, border } = slot;
     const half = size / 2;
+    const inner = half - border;
     const back = this.back;
     const front = this.front;
     const empty = p.potions <= 0;
-    back.fillStyle(empty ? 0x16121f : COLOR.barBack, empty ? 0.75 : 0.85).fillRoundedRect(x - half, y - half, size, size, size * 0.16);
+    back.fillStyle(empty ? 0x16121f : COLOR.barBack, empty ? 0.75 : 0.85).fillRect(x - inner, y - inner, inner * 2, inner * 2);
+    slot.frame.setAlpha(empty ? 0.45 : 1);
     slot.icon.setAlpha(empty ? 0.35 : 1);
     slot.count.setText(`×${p.potions}`).setColor(empty ? COLOR.muted : COLOR.text);
 
@@ -250,23 +266,24 @@ export class SkillBar {
     slot.wasReady = ready;
     if (cooling) {
       const share = Math.min(1, p.potionTimer / POTION.cooldown);
-      front.fillStyle(0x0c0a12, 0.62).fillPoints(squareSweep(x, y, half - 2, share) as Phaser.Math.Vector2[], true);
+      front.fillStyle(0x0c0a12, 0.62).fillPoints(squareSweep(x, y, inner, share) as Phaser.Math.Vector2[], true);
     }
     slot.seconds.setVisible(cooling && p.potionTimer >= 1).setText(String(Math.ceil(p.potionTimer)));
     if (slot.flash > 0) {
-      front.fillStyle(0xffffff, (slot.flash / FLASH_TIME) * 0.55).fillRoundedRect(x - half + 2, y - half + 2, size - 4, size - 4, size * 0.14);
+      front.fillStyle(0xffffff, (slot.flash / FLASH_TIME) * 0.55).fillRect(x - inner, y - inner, inner * 2, inner * 2);
       slot.flash = Math.max(0, slot.flash - dt);
     }
-    front.lineStyle(2, empty ? EDGE.locked : EDGE.potion, 0.9).strokeRoundedRect(x - half, y - half, size, size, size * 0.16);
     // Low on HP with a bottle ready: the slot glows green, asking to be pressed.
     if (ready && p.hp < p.maxHp * POTION_HINT_HP) {
-      front.lineStyle(3, EDGE.potion, pulse).strokeRoundedRect(x - half - 2, y - half - 2, size + 4, size + 4, size * 0.18);
+      this.glow.lineStyle(3, EDGE.potion, pulse).strokeRect(x - half - 2, y - half - 2, size + 4, size + 4);
     }
   }
 
   private makePotion(x: number, y: number, size: number, showKey: boolean): PotionSlot {
     const icon = this.keep(this.scene.add.image(x, y - size * 0.04, itemIconKey('potion'))).setDepth(this.depth + 1);
-    icon.setDisplaySize(size * 0.72, size * 0.72);
+    icon.setDisplaySize(size * 0.68, size * 0.68);
+    const { px, border } = slotScale(size);
+    const frame = this.keep(kitFrame(this.scene, 'ui_slot_skill', x, y, size, size, px)).setDepth(this.depth + 2);
     const small = Math.max(10, Math.round(size * 0.22));
     const count = this.keep(
       this.scene.add.text(x + size / 2 - 3, y + size / 2 - 1, '', textStyle(Math.max(11, Math.round(size * 0.26)), COLOR.text, '600', { stroke: '#0c0a12', strokeThickness: 3 })),
@@ -287,11 +304,14 @@ export class SkillBar {
     }
     const hit = this.keep(this.scene.add.rectangle(x, y, size, size, 0x000000, 0.001)).setDepth(this.depth + 4);
     hit.setInteractive({ useHandCursor: true }).on('pointerdown', () => this.actions.drink());
-    return { x, y, size, icon, count, seconds, wasReady: false, flash: 0 };
+    return { x, y, size, border, frame, icon, count, seconds, wasReady: false, flash: 0 };
   }
 
   private makeSlot(x: number, y: number, size: number, index: number): Slot {
     const icon = this.keep(this.scene.add.image(x, y, '__DEFAULT')).setDepth(this.depth + 1).setVisible(false);
+    const { px, border } = slotScale(size);
+    const frame = this.keep(kitFrame(this.scene, 'ui_slot_skill', x, y, size, size, px)).setDepth(this.depth + 2);
+    const maxFrame = this.keep(kitFrame(this.scene, 'ui_slot_skill_max', x, y, size, size, px)).setDepth(this.depth + 2).setVisible(false);
     const secondsSize = Math.max(13, Math.round(size * 0.36));
     const seconds = this.keep(
       this.scene.add.text(x, y, '', textStyle(secondsSize, COLOR.text, '600', { stroke: '#0c0a12', strokeThickness: 4 })),
@@ -315,13 +335,19 @@ export class SkillBar {
       hit = this.keep(this.scene.add.rectangle(x, y, size, size, 0x000000, 0.001)).setDepth(this.depth + 4);
       hit.setInteractive().on('pointerdown', () => this.actions.cast(index));
     }
-    return { x, y, size, icon, seconds, key, lock, hit, shownSkill: '', wasReady: false, flash: 0 };
+    return { x, y, size, border, frame, maxFrame, icon, seconds, key, lock, hit, shownSkill: '', wasReady: false, flash: 0 };
   }
 
   private keep<T extends Phaser.GameObjects.GameObject>(object: T): T {
     this.objects.push(object);
     return this.add(object);
   }
+}
+
+/** Big slots show the frame at 2 screen pixels per art pixel; small ones at 1, so the icon keeps its room. */
+function slotScale(size: number): { px: number; border: number } {
+  const px = size >= 60 ? 2 : 1;
+  return { px, border: SLOT_BORDER * px };
 }
 
 /**

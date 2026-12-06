@@ -1,4 +1,5 @@
 import { creditRun } from './characters';
+import type { AppliedRewards } from './sim/bag';
 import type { RunSummary } from './sim/world';
 
 /** Local save for the prototype: best results on this device, across characters. Characters live in src/characters.ts. */
@@ -20,12 +21,18 @@ export function loadSave(): SaveData {
     const raw = localStorage.getItem(KEY);
     if (!raw) return { ...EMPTY };
     const data = JSON.parse(raw) as Partial<SaveData>;
+    // Finite, non-negative whole numbers only (review X5a #8).
+    const count = (value: unknown) => {
+      const n = Number(value);
+      return Number.isFinite(n) ? Math.min(1e7, Math.max(0, Math.floor(n))) : 0;
+    };
+    const fastest = data.fastestWin;
     return {
-      runs: Number(data.runs) || 0,
-      wins: Number(data.wins) || 0,
-      bestKills: Number(data.bestKills) || 0,
-      bestLevel: Number(data.bestLevel) || 0,
-      fastestWin: typeof data.fastestWin === 'number' ? data.fastestWin : null,
+      runs: count(data.runs),
+      wins: count(data.wins),
+      bestKills: count(data.bestKills),
+      bestLevel: count(data.bestLevel),
+      fastestWin: typeof fastest === 'number' && Number.isFinite(fastest) && fastest > 0 ? fastest : null,
     };
   } catch {
     // Blocked or broken storage: play on without saved records.
@@ -33,10 +40,10 @@ export function loadSave(): SaveData {
   }
 }
 
-/** Adds a finished run to the records. `newBest` is true when it beat the kill record or the fastest win. */
-export function recordRun(run: RunSummary): { save: SaveData; newBest: boolean } {
-  // The character who played gets the EXP and its own records (src/characters.ts).
-  creditRun(run);
+/** Adds a finished run to the records. `newBest` is true when it beat the kill record or the fastest win. `loot` is what the run paid out (null without a character). */
+export function recordRun(run: RunSummary): { save: SaveData; newBest: boolean; loot: AppliedRewards | null } {
+  // The character who played gets the EXP, the loot and its own records (src/characters.ts).
+  const loot = creditRun(run);
   const save = loadSave();
   const hadRuns = save.runs > 0;
   let newBest = false;
@@ -58,5 +65,5 @@ export function recordRun(run: RunSummary): { save: SaveData; newBest: boolean }
   } catch {
     // Not saving is acceptable.
   }
-  return { save, newBest };
+  return { save, newBest, loot };
 }

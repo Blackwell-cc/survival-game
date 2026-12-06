@@ -1,0 +1,2629 @@
+{
+  "task": "N33",
+  "date": "2026-12-05",
+  "status": "complete; awaiting Claude import",
+  "sourcePrompt": "art/prompts/43-gear-icons-mushroom-archer.md",
+  "commonRules": "art/prompts/33-gear-icons-style.md",
+  "ownerStyleApproval": "N19 approved2026-12-05: ผ่าน ผลิตเลย; style only",
+  "method": "Built-in image_gen original new image per item, actual N21 hat identity reference where available, discrete native32px finishing/material palette/shared outline and exactx32 export.",
+  "totalRequired": 11,
+  "delivered": 11,
+  "selected": false,
+  "integrated": false,
+  "refs": [
+    {
+      "file": "art/incoming/hat_hood_moss.png",
+      "present": false,
+      "reviewed": false,
+      "sha256": null,
+      "planned": true,
+      "reason": "Root rechecked latest remote 2ad3a91/2dd5ad3: file not present; catalogue sets future exact-item design, no unrelated hat/hood alias."
+    },
+    {
+      "file": "art/incoming/hat_moon.png",
+      "present": false,
+      "reviewed": false,
+      "sha256": null,
+      "planned": true,
+      "reason": "Root rechecked latest remote 2ad3a91/2dd5ad3: file not present; catalogue sets future exact-item design, no unrelated hat/hood alias."
+    }
+  ],
+  "referenceLimit": "Own approved N19 style used. Exact N21 Moss Hood and Moonlit Hat unavailable after root remote recheck; catalogue sets future matching-item design. No unrelated N21 alias, stock or third-party design copied.",
+  "preview": {
+    "file": "docs/art-previews/n33-gear-icons-mushroom-archer.png",
+    "background": "#24202c",
+    "setRowsScale": 4,
+    "realSizeScales": [
+      1,
+      2
+    ],
+    "redraw": false,
+    "pendingShown": false
+  },
+  "assets": [
+    {
+      "key": "bow_moss",
+      "id": 1,
+      "set": "mossTracker",
+      "rarity": "common",
+      "subject": "COMMON Moss Tracker set: plain muted grey-green leather, natural moss-green patches, brown/dark wood and dark leather laces. No gems, gold finery, glow, halo, sparkles, magic or particles. Moss is solid matte living plant patches, not luminous. Full professional material shading but practical gear. MOSS SHORTBOW: short curved WOODEN BOW with natural GREEN MOSS wrapped in a few distinct patches along wooden limbs and dark bound grip; plain BROWN taut string. Complete bow rotated45degrees with endpoints lower-left and upper-right, arc curves toward upper-left, string runs along lower-right. Readable thick carved wooden limbs and moss textures in small clusters. No arrow on string, no attached gemstones.",
+      "file": "icon_gear_bow_moss.png",
+      "path": "art/incoming/icon_gear_bow_moss.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 13,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#d4bf8c",
+        "#a08a5c",
+        "#74613d",
+        "#bf9565",
+        "#758c5f",
+        "#946846",
+        "#3e2d28",
+        "#4c6646",
+        "#684735",
+        "#44392a",
+        "#293c2e"
+      ],
+      "bounds": [
+        2,
+        2,
+        28,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "sha256": "121fff66310ff9d36c377aabc31a3106a4ba01bc3d6c5bcfccfd18338cc5a968",
+      "sourceGuide": {
+        "sha256": "d17f97341f508738cece224994b1b9e57c7957a1db93e874546ad94d3402a1d3",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 92,
+          "y": 86,
+          "w": 1070,
+          "h": 1106
+        },
+        "removedRawComponents": [],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink"
+      },
+      "prompt": "Original UP Class Online polished commercial pixel-art RPG inventory item, owner-approved N19 rendering style. Reference is ONLY pixel rendering style, not an object design to copy. Native32x32 grid, every pixel an opaque hard square; later exact32x upscale to1024. Center complete item filling26-28pixels, all visible pixels including effects inside logical x/y2..29 with2px transparent margin. Uniform1px nearblack cool outline#1c1725 and#33283f inner shadow lower-right. Upper-left lighting,3-4 solid tones per material, clear highlights, saturated small accents on muted materials. At most20visible colours. No AA, blur, soft gradients, dithering, ground shadow, panel/frame, background disc, text, letters or watermark. Transparent outside item. All ages cute-but-cool original fantasy equipment only, no wearer/body/face.\nSUBJECT AND RARITY: COMMON Moss Tracker set: plain muted grey-green leather, natural moss-green patches, brown/dark wood and dark leather laces. No gems, gold finery, glow, halo, sparkles, magic or particles. Moss is solid matte living plant patches, not luminous. Full professional material shading but practical gear. MOSS SHORTBOW: short curved WOODEN BOW with natural GREEN MOSS wrapped in a few distinct patches along wooden limbs and dark bound grip; plain BROWN taut string. Complete bow rotated45degrees with endpoints lower-left and upper-right, arc curves toward upper-left, string runs along lower-right. Readable thick carved wooden limbs and moss textures in small clusters. No arrow on string, no attached gemstones.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "futureOnHero": {
+        "planned": true,
+        "designDefinedByThisIcon": true,
+        "fileStem": "wpn_bow_moss",
+        "reason": "Prompt43 deliberately schedules bow/quiver layers later; not a missing-reference blocker."
+      },
+      "selected": false,
+      "integrated": false
+    },
+    {
+      "key": "quiver_moss",
+      "id": 2,
+      "set": "mossTracker",
+      "rarity": "common",
+      "subject": "COMMON Moss Tracker set: plain muted grey-green leather, natural moss-green patches, brown/dark wood and dark leather laces. No gems, gold finery, glow, halo, sparkles, magic or particles. Moss is solid matte living plant patches, not luminous. Full professional material shading but practical gear. MOSS QUIVER: brown leather tube with moss patches, simple dark lacing, shoulder strap, THREE GREY-FEATHERED ARROWS projecting out. Diagonal45degrees tube base lower-left and fletchings upper-right. The three GREY fletchings have separate staggered peaks and a visible dark gap between heads so THREE can be COUNTED at32pixels; complete feathers and shafts, no cropped ends. Simple matte iron buckle, leather roll lip, not a bow.",
+      "file": "icon_gear_quiver_moss.png",
+      "path": "art/incoming/icon_gear_quiver_moss.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 19,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#e2e4df",
+        "#90959d",
+        "#684735",
+        "#946846",
+        "#33283f",
+        "#d4bf8c",
+        "#74613d",
+        "#4c6646",
+        "#a08a5c",
+        "#5c7364",
+        "#44392a",
+        "#879b88",
+        "#bfccb2",
+        "#35473f",
+        "#758c5f",
+        "#bf9565",
+        "#293c2e",
+        "#3e2d28"
+      ],
+      "bounds": [
+        3,
+        2,
+        29,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "sha256": "cb7c783ad0df35d0430b792ec21f52ba580e7297b42e968b8c79a36a1e584673",
+      "sourceGuide": {
+        "sha256": "5a515f875c158ef6945181ea5ebff23bd6a0cadb946b37283745fdbfa7c68eb6",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 113,
+          "y": 61,
+          "w": 1076,
+          "h": 1144
+        },
+        "removedRawComponents": [],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink"
+      },
+      "prompt": "Original UP Class Online polished commercial pixel-art RPG inventory item, owner-approved N19 rendering style. Reference is ONLY pixel rendering style, not an object design to copy. Native32x32 grid, every pixel an opaque hard square; later exact32x upscale to1024. Center complete item filling26-28pixels, all visible pixels including effects inside logical x/y2..29 with2px transparent margin. Uniform1px nearblack cool outline#1c1725 and#33283f inner shadow lower-right. Upper-left lighting,3-4 solid tones per material, clear highlights, saturated small accents on muted materials. At most20visible colours. No AA, blur, soft gradients, dithering, ground shadow, panel/frame, background disc, text, letters or watermark. Transparent outside item. All ages cute-but-cool original fantasy equipment only, no wearer/body/face.\nSUBJECT AND RARITY: COMMON Moss Tracker set: plain muted grey-green leather, natural moss-green patches, brown/dark wood and dark leather laces. No gems, gold finery, glow, halo, sparkles, magic or particles. Moss is solid matte living plant patches, not luminous. Full professional material shading but practical gear. MOSS QUIVER: brown leather tube with moss patches, simple dark lacing, shoulder strap, THREE GREY-FEATHERED ARROWS projecting out. Diagonal45degrees tube base lower-left and fletchings upper-right. The three GREY fletchings have separate staggered peaks and a visible dark gap between heads so THREE can be COUNTED at32pixels; complete feathers and shafts, no cropped ends. Simple matte iron buckle, leather roll lip, not a bow.\nNATIVE FOLLOWUP: make three separate GREY fletchings at staggered positions [18,6],[23,4],[27,7], ink separators and brown shafts; retain body and palette.",
+      "nativeFollowup": {
+        "reason": "Root review: three arrow fletchings merged visually at x1/x4; stagger and separate three tails on approved native icon only.",
+        "previousSha256": "fd8f94eb8b62500607c3c318257186760a753fc4d53504e1a4f052d3eaebb6de",
+        "changedNativePixels": 100,
+        "arrowTailCenters": [
+          [
+            18,
+            6
+          ],
+          [
+            23,
+            4
+          ],
+          [
+            27,
+            7
+          ]
+        ],
+        "arrowTailCount": 3,
+        "colorsAdded": 0,
+        "method": "Constrained native feature edit; three stepped GREY feather heads, ink separators and existing brown arrow shafts; original quiver body/strap unchanged outside small arrow region."
+      },
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "futureOnHero": {
+        "planned": true,
+        "designDefinedByThisIcon": true,
+        "fileStem": "off_quiver_moss",
+        "reason": "Prompt43 deliberately schedules bow/quiver layers later; not a missing-reference blocker."
+      },
+      "selected": false,
+      "integrated": false
+    },
+    {
+      "key": "hood_moss",
+      "id": 3,
+      "set": "mossTracker",
+      "rarity": "common",
+      "onHero": "hat_hood_moss.png",
+      "subject": "COMMON Moss Tracker set: plain muted grey-green leather, natural moss-green patches, brown/dark wood and dark leather laces. No gems, gold finery, glow, halo, sparkles, magic or particles. Moss is solid matte living plant patches, not luminous. Full professional material shading but practical gear. MOSS HOOD: soft OLIVE-GREEN leather/cloth hood with moss growing along its edge, modest brown neck tie and dark stitched seam. Empty opening facing slightly RIGHT at3/4angle, round folded dome with one small fold peak, no face or head inside. A complete standalone hood, not a full cloak and not a wizard hat. This establishes the future on-head Moss Hood design; do not borrow an unrelated hood identity.",
+      "file": "icon_gear_hood_moss.png",
+      "path": "art/incoming/icon_gear_hood_moss.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 14,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#a2b281",
+        "#758c5f",
+        "#35473f",
+        "#4c6646",
+        "#946846",
+        "#74613d",
+        "#d4bf8c",
+        "#684735",
+        "#44392a",
+        "#a08a5c",
+        "#3e2d28",
+        "#293c2e"
+      ],
+      "bounds": [
+        4,
+        2,
+        26,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "sha256": "eedd8d1587469bd123310fd3c1b30ec22b6b65be1e48ae3472d349c78330473e",
+      "sourceGuide": {
+        "sha256": "5e38ce8aeb82807d43007a27f0ae22ad8b6d33b9d871ea0710c586e602d747f5",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 185,
+          "y": 126,
+          "w": 880,
+          "h": 1068
+        },
+        "removedRawComponents": [],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink"
+      },
+      "prompt": "Original UP Class Online polished commercial pixel-art RPG inventory item, owner-approved N19 rendering style. Reference is ONLY pixel rendering style, not an object design to copy. Native32x32 grid, every pixel an opaque hard square; later exact32x upscale to1024. Center complete item filling26-28pixels, all visible pixels including effects inside logical x/y2..29 with2px transparent margin. Uniform1px nearblack cool outline#1c1725 and#33283f inner shadow lower-right. Upper-left lighting,3-4 solid tones per material, clear highlights, saturated small accents on muted materials. At most20visible colours. No AA, blur, soft gradients, dithering, ground shadow, panel/frame, background disc, text, letters or watermark. Transparent outside item. All ages cute-but-cool original fantasy equipment only, no wearer/body/face.\nSUBJECT AND RARITY: COMMON Moss Tracker set: plain muted grey-green leather, natural moss-green patches, brown/dark wood and dark leather laces. No gems, gold finery, glow, halo, sparkles, magic or particles. Moss is solid matte living plant patches, not luminous. Full professional material shading but practical gear. MOSS HOOD: soft OLIVE-GREEN leather/cloth hood with moss growing along its edge, modest brown neck tie and dark stitched seam. Empty opening facing slightly RIGHT at3/4angle, round folded dome with one small fold peak, no face or head inside. A complete standalone hood, not a full cloak and not a wizard hat. This establishes the future on-head Moss Hood design; do not borrow an unrelated hood identity.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "n21Reference": {
+        "file": "art/incoming/hat_hood_moss.png",
+        "present": false,
+        "reviewed": false,
+        "sha256": null,
+        "planned": true,
+        "precedence": "Actual exact-item hat not available; catalogue defines future design, no unrelated alias used"
+      },
+      "selected": false,
+      "integrated": false
+    },
+    {
+      "key": "cloak_forest",
+      "id": 4,
+      "set": "mossTracker",
+      "rarity": "common",
+      "subject": "COMMON Moss Tracker set: plain muted grey-green leather, natural moss-green patches, brown/dark wood and dark leather laces. No gems, gold finery, glow, halo, sparkles, magic or particles. Moss is solid matte living plant patches, not luminous. Full professional material shading but practical gear. FOREST CLOAK: complete GREEN HOODED CLOAK floating front-on at slight3/4turn, dark empty hood opening at top, broad draped shoulders, closed neck with SMALL LEAF-SHAPED plain clasp, two flowing fabric panels and TATTERED HEM. No wearer, human arms, hands, legs or feet. Rich muted grey-green cloth folds in3-4tones with moss patches and brown cord. Distinct full-body garment unlike a standalone hood.",
+      "file": "icon_gear_cloak_forest.png",
+      "path": "art/incoming/icon_gear_cloak_forest.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 13,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#879b88",
+        "#758c5f",
+        "#4c6646",
+        "#a08a5c",
+        "#bfccb2",
+        "#5c7364",
+        "#74613d",
+        "#35473f",
+        "#293c2e",
+        "#684735",
+        "#a2b281"
+      ],
+      "bounds": [
+        5,
+        2,
+        26,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "sha256": "173ad5122dcb374e279403f1e52dbdad04b0740d3857ba2e074922ba2b7e0617",
+      "sourceGuide": {
+        "sha256": "0c6056f45a312d0a4dbc6cb0291b1ab44f3382dcbfc9923fb4e153f81a179427",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 184,
+          "y": 78,
+          "w": 885,
+          "h": 1137
+        },
+        "removedRawComponents": [],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink"
+      },
+      "prompt": "Original UP Class Online polished commercial pixel-art RPG inventory item, owner-approved N19 rendering style. Reference is ONLY pixel rendering style, not an object design to copy. Native32x32 grid, every pixel an opaque hard square; later exact32x upscale to1024. Center complete item filling26-28pixels, all visible pixels including effects inside logical x/y2..29 with2px transparent margin. Uniform1px nearblack cool outline#1c1725 and#33283f inner shadow lower-right. Upper-left lighting,3-4 solid tones per material, clear highlights, saturated small accents on muted materials. At most20visible colours. No AA, blur, soft gradients, dithering, ground shadow, panel/frame, background disc, text, letters or watermark. Transparent outside item. All ages cute-but-cool original fantasy equipment only, no wearer/body/face.\nSUBJECT AND RARITY: COMMON Moss Tracker set: plain muted grey-green leather, natural moss-green patches, brown/dark wood and dark leather laces. No gems, gold finery, glow, halo, sparkles, magic or particles. Moss is solid matte living plant patches, not luminous. Full professional material shading but practical gear. FOREST CLOAK: complete GREEN HOODED CLOAK floating front-on at slight3/4turn, dark empty hood opening at top, broad draped shoulders, closed neck with SMALL LEAF-SHAPED plain clasp, two flowing fabric panels and TATTERED HEM. No wearer, human arms, hands, legs or feet. Rich muted grey-green cloth folds in3-4tones with moss patches and brown cord. Distinct full-body garment unlike a standalone hood.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "selected": false,
+      "integrated": false
+    },
+    {
+      "key": "boots_tracker",
+      "id": 5,
+      "set": "mossTracker",
+      "rarity": "common",
+      "subject": "COMMON Moss Tracker set: plain muted grey-green leather, natural moss-green patches, brown/dark wood and dark leather laces. No gems, gold finery, glow, halo, sparkles, magic or particles. Moss is solid matte living plant patches, not luminous. Full professional material shading but practical gear. TRACKER BOOTS: complete PAIR of soft GREY-GREEN leather boots with DARK LACES and small dry BROWN MUD SPLASHES near soles, side3/4view toes pointing RIGHT, one boot slightly behind other. Natural subdued moss accent at cuffs, flexible practical calf boots with dark brown soles, no iron armor or wings, no human legs/feet inside.",
+      "file": "icon_gear_boots_tracker.png",
+      "path": "art/incoming/icon_gear_boots_tracker.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 14,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#758c5f",
+        "#3e2d28",
+        "#bfccb2",
+        "#a08a5c",
+        "#74613d",
+        "#4c6646",
+        "#5c7364",
+        "#e2e4df",
+        "#44392a",
+        "#684735",
+        "#879b88",
+        "#35473f"
+      ],
+      "bounds": [
+        3,
+        2,
+        27,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "sha256": "1ab176ff3613837a415d42d53684a3f6a0b86c9541663855dadc736f905e043c",
+      "sourceGuide": {
+        "sha256": "2e779f26463da427364bfb7724a1e04b64b3d94e228c3866b89a02f8c807fa18",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 176,
+          "y": 114,
+          "w": 934,
+          "h": 1066
+        },
+        "removedRawComponents": [],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink"
+      },
+      "prompt": "Original UP Class Online polished commercial pixel-art RPG inventory item, owner-approved N19 rendering style. Reference is ONLY pixel rendering style, not an object design to copy. Native32x32 grid, every pixel an opaque hard square; later exact32x upscale to1024. Center complete item filling26-28pixels, all visible pixels including effects inside logical x/y2..29 with2px transparent margin. Uniform1px nearblack cool outline#1c1725 and#33283f inner shadow lower-right. Upper-left lighting,3-4 solid tones per material, clear highlights, saturated small accents on muted materials. At most20visible colours. No AA, blur, soft gradients, dithering, ground shadow, panel/frame, background disc, text, letters or watermark. Transparent outside item. All ages cute-but-cool original fantasy equipment only, no wearer/body/face.\nSUBJECT AND RARITY: COMMON Moss Tracker set: plain muted grey-green leather, natural moss-green patches, brown/dark wood and dark leather laces. No gems, gold finery, glow, halo, sparkles, magic or particles. Moss is solid matte living plant patches, not luminous. Full professional material shading but practical gear. TRACKER BOOTS: complete PAIR of soft GREY-GREEN leather boots with DARK LACES and small dry BROWN MUD SPLASHES near soles, side3/4view toes pointing RIGHT, one boot slightly behind other. Natural subdued moss accent at cuffs, flexible practical calf boots with dark brown soles, no iron armor or wings, no human legs/feet inside.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "selected": false,
+      "integrated": false
+    },
+    {
+      "key": "bow_moon",
+      "id": 6,
+      "set": "moonbow",
+      "rarity": "rare",
+      "subject": "RARE MOONLIT BOW: SILVER-WHITE bow with a flowing CRESCENT-MOON CURVE, thin GOLD trim, dark-blue leather grip and ONE crisp pale-blue/cyan gem with a white shine pixel in a silver crescent fitting. Complete bow at45degrees lower-left/upper-right, arc curves toward upper-left and pale taut string along lower-right. Pale BLUE HIGHLIGHTS are IN THE SOLID LIMB MATERIAL ONLY, no floating particles/spores, no glow halo, aura, mist or external effect. Rare clean silver/gold fittings, not epic effects. Restrained dark-blue/silver/pale-blue Moonbow family.",
+      "file": "icon_gear_bow_moon.png",
+      "path": "art/incoming/icon_gear_bow_moon.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 15,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#f8f9ff",
+        "#33283f",
+        "#85879b",
+        "#ffffff",
+        "#a3c9e8",
+        "#9fe8ed",
+        "#bfc5d7",
+        "#805717",
+        "#535264",
+        "#efd65d",
+        "#bd922a",
+        "#644938",
+        "#4ab6d6",
+        "#2f4580"
+      ],
+      "bounds": [
+        2,
+        2,
+        28,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "sha256": "c6f3068732b0f23e639b91a6af15419894bccaeb227cc8c2c6413bb606d137be",
+      "sourceGuide": {
+        "sha256": "3420a3d42338c9f64549d01978e2b57de6b7da39755b3e236032903371ee2703",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 106,
+          "y": 93,
+          "w": 1063,
+          "h": 1109
+        },
+        "removedRawComponents": [],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink"
+      },
+      "prompt": "Original UP Class Online polished commercial pixel-art RPG inventory item, owner-approved N19 rendering style. Reference is ONLY pixel rendering style, not an object design to copy. Native32x32 grid, every pixel an opaque hard square; later exact32x upscale to1024. Center complete item filling26-28pixels, all visible pixels including effects inside logical x/y2..29 with2px transparent margin. Uniform1px nearblack cool outline#1c1725 and#33283f inner shadow lower-right. Upper-left lighting,3-4 solid tones per material, clear highlights, saturated small accents on muted materials. At most20visible colours. No AA, blur, soft gradients, dithering, ground shadow, panel/frame, background disc, text, letters or watermark. Transparent outside item. All ages cute-but-cool original fantasy equipment only, no wearer/body/face.\nSUBJECT AND RARITY: RARE MOONLIT BOW: SILVER-WHITE bow with a flowing CRESCENT-MOON CURVE, thin GOLD trim, dark-blue leather grip and ONE crisp pale-blue/cyan gem with a white shine pixel in a silver crescent fitting. Complete bow at45degrees lower-left/upper-right, arc curves toward upper-left and pale taut string along lower-right. Pale BLUE HIGHLIGHTS are IN THE SOLID LIMB MATERIAL ONLY, no floating particles/spores, no glow halo, aura, mist or external effect. Rare clean silver/gold fittings, not epic effects. Restrained dark-blue/silver/pale-blue Moonbow family.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "futureOnHero": {
+        "planned": true,
+        "designDefinedByThisIcon": true,
+        "fileStem": "wpn_bow_moon",
+        "reason": "Prompt43 deliberately schedules bow/quiver layers later; not a missing-reference blocker."
+      },
+      "selected": false,
+      "integrated": false
+    },
+    {
+      "key": "quiver_moon",
+      "id": 7,
+      "set": "moonbow",
+      "rarity": "rare",
+      "subject": "RARE Moonbow family: dark-blue leather/felt, refined SILVER crescent trim, ONE clean pale-cyan gem with a white shine pixel,3-4solid material tones. Pale-blue accents are ATTACHED SOLID MATERIAL highlights only. No floating spores, particles, sparkles, exterior halo, soft glow, aura or fog. MOONLIT QUIVER: deep DARK BLUE leather tube, silver crescent decoration on front and plain dark brown shoulder strap. THREE pale icy-BLUE ARROW ENDS protrude from lip, three separate long tapered/fletched ends with staggered peaks and1px dark gaps so exactly3 can be counted at native32px. No cropped shaft/feather tips. Diagonal45degrees tube base bottom-left, arrow ends upper-right. Silver rim and buckle, one small cyan gem clasp, no gold giant ornaments. Icy-blue ends have luminous-looking painted highlights INSIDE their own outline only.",
+      "file": "icon_gear_quiver_moon.png",
+      "path": "art/incoming/icon_gear_quiver_moon.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 16,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#ffffff",
+        "#9ae1ec",
+        "#304570",
+        "#865735",
+        "#33283f",
+        "#8e94a8",
+        "#f3f6fc",
+        "#7a9bc5",
+        "#e1b77a",
+        "#c5d0e2",
+        "#4a65a0",
+        "#44a7c7",
+        "#54586b",
+        "#2b3656",
+        "#523529"
+      ],
+      "bounds": [
+        3,
+        2,
+        29,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "sha256": "aae8eb055ac22b525c740e6a74c8ec87549b1d78f6e2c0014ba1678463f41fd6",
+      "sourceGuide": {
+        "sha256": "903e71e50a251f3deddd7062629beb01e2770d44c44d0951fc3dc38b0e136dd7",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 154,
+          "y": 72,
+          "w": 990,
+          "h": 1140
+        },
+        "removedRawComponents": [],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink; resumed five preserve navy/cyan with fixed material ramps and low-luma20 ink threshold"
+      },
+      "prompt": "Original UP Class Online polished commercial pixel-art RPG inventory item, owner-approved N19 rendering style. Reference is ONLY pixel rendering style, not an object design to copy. Native32x32 grid, every pixel an opaque hard square; later exact32x upscale to1024. Center complete item filling26-28pixels, all visible pixels including effects inside logical x/y2..29 with2px transparent margin. Uniform1px nearblack cool outline#1c1725 and#33283f inner shadow lower-right. Upper-left lighting,3-4 solid tones per material, clear highlights, saturated small accents on muted materials. At most20visible colours. No AA, blur, soft gradients, dithering, ground shadow, panel/frame, background disc, text, letters or watermark. Transparent outside item. All ages cute-but-cool original fantasy equipment only, no wearer/body/face.\nSUBJECT AND RARITY: RARE Moonbow family: dark-blue leather/felt, refined SILVER crescent trim, ONE clean pale-cyan gem with a white shine pixel,3-4solid material tones. Pale-blue accents are ATTACHED SOLID MATERIAL highlights only. No floating spores, particles, sparkles, exterior halo, soft glow, aura or fog. MOONLIT QUIVER: deep DARK BLUE leather tube, silver crescent decoration on front and plain dark brown shoulder strap. THREE pale icy-BLUE ARROW ENDS protrude from lip, three separate long tapered/fletched ends with staggered peaks and1px dark gaps so exactly3 can be counted at native32px. No cropped shaft/feather tips. Diagonal45degrees tube base bottom-left, arrow ends upper-right. Silver rim and buckle, one small cyan gem clasp, no gold giant ornaments. Icy-blue ends have luminous-looking painted highlights INSIDE their own outline only.\nROOT QA NATIVE FOLLOWUP: three separately countable pale-blue FLETCHINGS, staggered18,6 /23,4 /27,7 with dark feather spine/ink separators; same original quiver body/crescent/strap, no halo/particles.",
+      "resumedFromInterruptedWork": true,
+      "resumeSource": {
+        "reusedPriorGuide": true,
+        "generatedNewAfterResume": false,
+        "basis": "Guide recovered from same original generation group as published first6; exact subject confirmed visually against saved remaining-prompts.json; no new guide requested",
+        "originalGenerationGroup": "01a24555-fd1e-7db2-9fb3-0481c26c7847",
+        "batchEvidence": {
+          "matchingExistingPublishedGuide": "guide-hood_moss.png",
+          "existingGuideSha256": "5e38ce8aeb82807d43007a27f0ae22ad8b6d33b9d871ea0710c586e602d747f5",
+          "cachedExistingGuideSha256": "5e38ce8aeb82807d43007a27f0ae22ad8b6d33b9d871ea0710c586e602d747f5",
+          "subjectConfirmedVisually": true
+        }
+      },
+      "fletchingProof": {
+        "count": 3,
+        "centres": [
+          [
+            18,
+            6
+          ],
+          [
+            23,
+            4
+          ],
+          [
+            27,
+            7
+          ]
+        ],
+        "inkSeparators": true,
+        "onePixelDarkGaps": true
+      },
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "futureOnHero": {
+        "planned": true,
+        "designDefinedByThisIcon": true,
+        "fileStem": "off_quiver_moon",
+        "reason": "Prompt43 deliberately schedules bow/quiver layers later; not a missing-reference blocker."
+      },
+      "selected": false,
+      "integrated": false,
+      "nativeFollowup": {
+        "reason": "Root visual QA: blue ends read as one large crystal. Reshape into three staggered fletched arrow silhouettes with one-pixel ink separators.",
+        "previousSha256": "6fd3537979db42a1280282e89c6bf37dc87c4b832373b346b0b11492086c9db9",
+        "changedNativePixels": 84,
+        "changed": [
+          {
+            "x": 24,
+            "y": 2,
+            "before": [
+              28,
+              23,
+              37,
+              255
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "x": 21,
+            "y": 3,
+            "before": [
+              28,
+              23,
+              37,
+              255
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "x": 23,
+            "y": 3,
+            "before": [
+              51,
+              40,
+              63,
+              255
+            ],
+            "after": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "x": 24,
+            "y": 3,
+            "before": [
+              51,
+              40,
+              63,
+              255
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 25,
+            "y": 3,
+            "before": [
+              28,
+              23,
+              37,
+              255
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "x": 18,
+            "y": 4,
+            "before": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 19,
+            "y": 4,
+            "before": [
+              28,
+              23,
+              37,
+              255
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "x": 20,
+            "y": 4,
+            "before": [
+              28,
+              23,
+              37,
+              255
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "x": 21,
+            "y": 4,
+            "before": [
+              51,
+              40,
+              63,
+              255
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 23,
+            "y": 4,
+            "before": [
+              154,
+              225,
+              236,
+              255
+            ],
+            "after": [
+              48,
+              69,
+              112,
+              255
+            ]
+          },
+          {
+            "x": 24,
+            "y": 4,
+            "before": [
+              51,
+              40,
+              63,
+              255
+            ],
+            "after": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "x": 17,
+            "y": 5,
+            "before": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 18,
+            "y": 5,
+            "before": [
+              28,
+              23,
+              37,
+              255
+            ],
+            "after": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "x": 19,
+            "y": 5,
+            "before": [
+              51,
+              40,
+              63,
+              255
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 20,
+            "y": 5,
+            "before": [
+              51,
+              40,
+              63,
+              255
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "x": 21,
+            "y": 5,
+            "before": [
+              243,
+              246,
+              252,
+              255
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 22,
+            "y": 5,
+            "before": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "after": [
+              154,
+              225,
+              236,
+              255
+            ]
+          },
+          {
+            "x": 23,
+            "y": 5,
+            "before": [
+              154,
+              225,
+              236,
+              255
+            ],
+            "after": [
+              48,
+              69,
+              112,
+              255
+            ]
+          },
+          {
+            "x": 24,
+            "y": 5,
+            "before": [
+              28,
+              23,
+              37,
+              255
+            ],
+            "after": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "x": 25,
+            "y": 5,
+            "before": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 26,
+            "y": 5,
+            "before": [
+              28,
+              23,
+              37,
+              255
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "x": 27,
+            "y": 5,
+            "before": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 16,
+            "y": 6,
+            "before": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 17,
+            "y": 6,
+            "before": [
+              28,
+              23,
+              37,
+              255
+            ],
+            "after": [
+              154,
+              225,
+              236,
+              255
+            ]
+          },
+          {
+            "x": 18,
+            "y": 6,
+            "before": [
+              51,
+              40,
+              63,
+              255
+            ],
+            "after": [
+              48,
+              69,
+              112,
+              255
+            ]
+          },
+          {
+            "x": 19,
+            "y": 6,
+            "before": [
+              243,
+              246,
+              252,
+              255
+            ],
+            "after": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "x": 21,
+            "y": 6,
+            "before": [
+              154,
+              225,
+              236,
+              255
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "x": 22,
+            "y": 6,
+            "before": [
+              122,
+              155,
+              197,
+              255
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 23,
+            "y": 6,
+            "before": [
+              122,
+              155,
+              197,
+              255
+            ],
+            "after": [
+              48,
+              69,
+              112,
+              255
+            ]
+          },
+          {
+            "x": 24,
+            "y": 6,
+            "before": [
+              28,
+              23,
+              37,
+              255
+            ],
+            "after": [
+              154,
+              225,
+              236,
+              255
+            ]
+          },
+          {
+            "x": 26,
+            "y": 6,
+            "before": [
+              51,
+              40,
+              63,
+              255
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 27,
+            "y": 6,
+            "before": [
+              28,
+              23,
+              37,
+              255
+            ],
+            "after": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "x": 28,
+            "y": 6,
+            "before": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 17,
+            "y": 7,
+            "before": [
+              51,
+              40,
+              63,
+              255
+            ],
+            "after": [
+              154,
+              225,
+              236,
+              255
+            ]
+          },
+          {
+            "x": 18,
+            "y": 7,
+            "before": [
+              243,
+              246,
+              252,
+              255
+            ],
+            "after": [
+              48,
+              69,
+              112,
+              255
+            ]
+          },
+          {
+            "x": 19,
+            "y": 7,
+            "before": [
+              122,
+              155,
+              197,
+              255
+            ],
+            "after": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "x": 21,
+            "y": 7,
+            "before": [
+              243,
+              246,
+              252,
+              255
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "x": 22,
+            "y": 7,
+            "before": [
+              197,
+              208,
+              226,
+              255
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 23,
+            "y": 7,
+            "before": [
+              154,
+              225,
+              236,
+              255
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 24,
+            "y": 7,
+            "before": [
+              51,
+              40,
+              63,
+              255
+            ],
+            "after": [
+              48,
+              69,
+              112,
+              255
+            ]
+          },
+          {
+            "x": 25,
+            "y": 7,
+            "before": [
+              243,
+              246,
+              252,
+              255
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 26,
+            "y": 7,
+            "before": [
+              51,
+              40,
+              63,
+              255
+            ],
+            "after": [
+              154,
+              225,
+              236,
+              255
+            ]
+          },
+          {
+            "x": 27,
+            "y": 7,
+            "before": [
+              28,
+              23,
+              37,
+              255
+            ],
+            "after": [
+              48,
+              69,
+              112,
+              255
+            ]
+          },
+          {
+            "x": 28,
+            "y": 7,
+            "before": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "x": 29,
+            "y": 7,
+            "before": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 16,
+            "y": 8,
+            "before": [
+              28,
+              23,
+              37,
+              255
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "x": 17,
+            "y": 8,
+            "before": [
+              154,
+              225,
+              236,
+              255
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 18,
+            "y": 8,
+            "before": [
+              243,
+              246,
+              252,
+              255
+            ],
+            "after": [
+              48,
+              69,
+              112,
+              255
+            ]
+          },
+          {
+            "x": 21,
+            "y": 8,
+            "before": [
+              122,
+              155,
+              197,
+              255
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "x": 22,
+            "y": 8,
+            "before": [
+              122,
+              155,
+              197,
+              255
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 23,
+            "y": 8,
+            "before": [
+              243,
+              246,
+              252,
+              255
+            ],
+            "after": [
+              134,
+              87,
+              53,
+              255
+            ]
+          },
+          {
+            "x": 24,
+            "y": 8,
+            "before": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 25,
+            "y": 8,
+            "before": [
+              122,
+              155,
+              197,
+              255
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 26,
+            "y": 8,
+            "before": [
+              51,
+              40,
+              63,
+              255
+            ],
+            "after": [
+              154,
+              225,
+              236,
+              255
+            ]
+          },
+          {
+            "x": 27,
+            "y": 8,
+            "before": [
+              28,
+              23,
+              37,
+              255
+            ],
+            "after": [
+              48,
+              69,
+              112,
+              255
+            ]
+          },
+          {
+            "x": 28,
+            "y": 8,
+            "before": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "x": 29,
+            "y": 8,
+            "before": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 15,
+            "y": 9,
+            "before": [
+              28,
+              23,
+              37,
+              255
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "x": 16,
+            "y": 9,
+            "before": [
+              51,
+              40,
+              63,
+              255
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "x": 17,
+            "y": 9,
+            "before": [
+              154,
+              225,
+              236,
+              255
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 18,
+            "y": 9,
+            "before": [
+              122,
+              155,
+              197,
+              255
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 19,
+            "y": 9,
+            "before": [
+              122,
+              155,
+              197,
+              255
+            ],
+            "after": [
+              48,
+              69,
+              112,
+              255
+            ]
+          },
+          {
+            "x": 21,
+            "y": 9,
+            "before": [
+              122,
+              155,
+              197,
+              255
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 22,
+            "y": 9,
+            "before": [
+              28,
+              23,
+              37,
+              255
+            ],
+            "after": [
+              134,
+              87,
+              53,
+              255
+            ]
+          },
+          {
+            "x": 23,
+            "y": 9,
+            "before": [
+              154,
+              225,
+              236,
+              255
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 24,
+            "y": 9,
+            "before": [
+              154,
+              225,
+              236,
+              255
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "x": 25,
+            "y": 9,
+            "before": [
+              154,
+              225,
+              236,
+              255
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 27,
+            "y": 9,
+            "before": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              48,
+              69,
+              112,
+              255
+            ]
+          },
+          {
+            "x": 28,
+            "y": 9,
+            "before": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              154,
+              225,
+              236,
+              255
+            ]
+          },
+          {
+            "x": 29,
+            "y": 9,
+            "before": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 15,
+            "y": 10,
+            "before": [
+              84,
+              88,
+              107,
+              255
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "x": 16,
+            "y": 10,
+            "before": [
+              28,
+              23,
+              37,
+              255
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "x": 17,
+            "y": 10,
+            "before": [
+              154,
+              225,
+              236,
+              255
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 18,
+            "y": 10,
+            "before": [
+              122,
+              155,
+              197,
+              255
+            ],
+            "after": [
+              134,
+              87,
+              53,
+              255
+            ]
+          },
+          {
+            "x": 20,
+            "y": 10,
+            "before": [
+              122,
+              155,
+              197,
+              255
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 21,
+            "y": 10,
+            "before": [
+              28,
+              23,
+              37,
+              255
+            ],
+            "after": [
+              134,
+              87,
+              53,
+              255
+            ]
+          },
+          {
+            "x": 22,
+            "y": 10,
+            "before": [
+              154,
+              225,
+              236,
+              255
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 23,
+            "y": 10,
+            "before": [
+              197,
+              208,
+              226,
+              255
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 24,
+            "y": 10,
+            "before": [
+              122,
+              155,
+              197,
+              255
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 25,
+            "y": 10,
+            "before": [
+              51,
+              40,
+              63,
+              255
+            ],
+            "after": [
+              134,
+              87,
+              53,
+              255
+            ]
+          },
+          {
+            "x": 26,
+            "y": 10,
+            "before": [
+              28,
+              23,
+              37,
+              255
+            ],
+            "after": [
+              134,
+              87,
+              53,
+              255
+            ]
+          },
+          {
+            "x": 27,
+            "y": 10,
+            "before": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          },
+          {
+            "x": 28,
+            "y": 10,
+            "before": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              48,
+              69,
+              112,
+              255
+            ]
+          },
+          {
+            "x": 29,
+            "y": 10,
+            "before": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              28,
+              23,
+              37,
+              255
+            ]
+          }
+        ],
+        "arrowTailCenters": [
+          [
+            18,
+            6
+          ],
+          [
+            23,
+            4
+          ],
+          [
+            27,
+            7
+          ]
+        ],
+        "arrowTailCount": 3,
+        "colorsAdded": 0,
+        "method": "Constrained native finishing in upper arrow region x15..29 y2..10 only. Entire original navy quiver/crescent/strap and every pixel y>=11 and x<15 preserved; existing pale cyan/white/blue ramp and brown shaft palette only.",
+        "preservedBodyRows": [
+          11,
+          31
+        ],
+        "noHaloOrParticles": true
+      }
+    },
+    {
+      "key": "hat_moon",
+      "id": 8,
+      "set": "moonbow",
+      "rarity": "rare",
+      "onHero": "hat_moon.png",
+      "subject": "RARE Moonbow family: dark-blue leather/felt, refined SILVER crescent trim, ONE clean pale-cyan gem with a white shine pixel,3-4solid material tones. Pale-blue accents are ATTACHED SOLID MATERIAL highlights only. No floating spores, particles, sparkles, exterior halo, soft glow, aura or fog. MOONLIT HAT: soft NIGHT DARK-BLUE FELT CAP with a gently bent rounded crown and short RIGHT-facing brim, one long WHITE feather with subtle pale-blue shadow at left/back, SILVER CRESCENT BROOCH on band and tiny cyan inset stone. Empty hat in slight3/4view, no head/person. This is the future exact-item Moonlit Cap identity, not a wizard's pointed wide-brim hat, and not a copy of another existing character hat. Strong dark-blue main body, white feather, silver crescent reads at32px.",
+      "file": "icon_gear_hat_moon.png",
+      "path": "art/incoming/icon_gear_hat_moon.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 11,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#ffffff",
+        "#c5d0e2",
+        "#f3f6fc",
+        "#4a65a0",
+        "#44a7c7",
+        "#2b3656",
+        "#304570",
+        "#7a9bc5",
+        "#8e94a8"
+      ],
+      "bounds": [
+        2,
+        3,
+        29,
+        27
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "sha256": "d9fff560e6ef30cc1009ba42bc0a4d9234a54410ada0820484750145efa194df",
+      "sourceGuide": {
+        "sha256": "780b2aaef58f794d6d1c056c38616972863bc6c31353d4d26bd001db4da7862e",
+        "size": [
+          1261,
+          1247
+        ],
+        "crop": {
+          "x": 37,
+          "y": 163,
+          "w": 1116,
+          "h": 997
+        },
+        "removedRawComponents": [],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink; resumed five preserve navy/cyan with fixed material ramps and low-luma20 ink threshold"
+      },
+      "prompt": "Original UP Class Online polished commercial pixel-art RPG inventory item, owner-approved N19 rendering style. Reference is ONLY pixel rendering style, not an object design to copy. Native32x32 grid, every pixel an opaque hard square; later exact32x upscale to1024. Center complete item filling26-28pixels, all visible pixels including effects inside logical x/y2..29 with2px transparent margin. Uniform1px nearblack cool outline#1c1725 and#33283f inner shadow lower-right. Upper-left lighting,3-4 solid tones per material, clear highlights, saturated small accents on muted materials. At most20visible colours. No AA, blur, soft gradients, dithering, ground shadow, panel/frame, background disc, text, letters or watermark. Transparent outside item. All ages cute-but-cool original fantasy equipment only, no wearer/body/face.\nSUBJECT AND RARITY: RARE Moonbow family: dark-blue leather/felt, refined SILVER crescent trim, ONE clean pale-cyan gem with a white shine pixel,3-4solid material tones. Pale-blue accents are ATTACHED SOLID MATERIAL highlights only. No floating spores, particles, sparkles, exterior halo, soft glow, aura or fog. MOONLIT HAT: soft NIGHT DARK-BLUE FELT CAP with a gently bent rounded crown and short RIGHT-facing brim, one long WHITE feather with subtle pale-blue shadow at left/back, SILVER CRESCENT BROOCH on band and tiny cyan inset stone. Empty hat in slight3/4view, no head/person. This is the future exact-item Moonlit Cap identity, not a wizard's pointed wide-brim hat, and not a copy of another existing character hat. Strong dark-blue main body, white feather, silver crescent reads at32px.",
+      "resumedFromInterruptedWork": true,
+      "resumeSource": {
+        "reusedPriorGuide": false,
+        "generatedNewAfterResume": true,
+        "basis": "Built-in original per-item image_gen using saved remaining-prompts.json",
+        "originalGenerationGroup": "01a245df-1d2c-7bd2-8649-d75444b3f71f"
+      },
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "n21Reference": {
+        "file": "art/incoming/hat_moon.png",
+        "present": false,
+        "reviewed": false,
+        "sha256": null,
+        "planned": true,
+        "precedence": "Actual exact-item hat not available; catalogue defines future design, no unrelated alias used"
+      },
+      "selected": false,
+      "integrated": false
+    },
+    {
+      "key": "vest_moon",
+      "id": 9,
+      "set": "moonbow",
+      "rarity": "epic",
+      "subject": "EPIC MOONLIT VEST: dark NIGHT-BLUE leather sleeveless torso vest floating front-on at slight3/4angle, SILVER trim and CRESCENT clasp, modest closed neckline, subtle navy belt. One pale-cyan gem in crescent clasp GLOWS with a controlled crisp1px mint/pale-blue halo attached to clasp. THREE separate tiny TEAL spore dots around vest (single native pixels), allinside2px margin. No soft fog, no fullbackground glow, no stars outside frame. Rich navy leather four-tone highlights/folds, silver3-4tones. No wearer, arms, legs or face. Original astronomical crescent decoration, no religious mark.",
+      "file": "icon_gear_vest_moon.png",
+      "path": "art/incoming/icon_gear_vest_moon.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 14,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#8e94a8",
+        "#f3f6fc",
+        "#c5d0e2",
+        "#6fe3d6",
+        "#ffffff",
+        "#2b3656",
+        "#44a7c7",
+        "#304570",
+        "#1e667c",
+        "#4a65a0",
+        "#54586b",
+        "#9ae1ec"
+      ],
+      "bounds": [
+        3,
+        2,
+        28,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [
+        {
+          "x": 3,
+          "y": 6,
+          "radius": 0,
+          "core": "#6fe3d6",
+          "arms": null
+        },
+        {
+          "x": 28,
+          "y": 15,
+          "radius": 0,
+          "core": "#6fe3d6",
+          "arms": null
+        },
+        {
+          "x": 5,
+          "y": 27,
+          "radius": 0,
+          "core": "#6fe3d6",
+          "arms": null
+        }
+      ],
+      "sha256": "9c1286600106bfd4e5cf0d3bc08442e1ee2554e8f256faf2243a407d33520e82",
+      "sourceGuide": {
+        "sha256": "1857540e21dc10e74f28597feada7cc1be7f8a0a17695cd8f1a4a26bc86d3eeb",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 245,
+          "y": 87,
+          "w": 751,
+          "h": 1108
+        },
+        "removedRawComponents": [
+          255,
+          253,
+          250
+        ],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink; resumed five preserve navy/cyan with fixed material ramps and low-luma20 ink threshold"
+      },
+      "prompt": "Original UP Class Online polished commercial pixel-art RPG inventory item, owner-approved N19 rendering style. Reference is ONLY pixel rendering style, not an object design to copy. Native32x32 grid, every pixel an opaque hard square; later exact32x upscale to1024. Center complete item filling26-28pixels, all visible pixels including effects inside logical x/y2..29 with2px transparent margin. Uniform1px nearblack cool outline#1c1725 and#33283f inner shadow lower-right. Upper-left lighting,3-4 solid tones per material, clear highlights, saturated small accents on muted materials. At most20visible colours. No AA, blur, soft gradients, dithering, ground shadow, panel/frame, background disc, text, letters or watermark. Transparent outside item. All ages cute-but-cool original fantasy equipment only, no wearer/body/face.\nSUBJECT AND RARITY: EPIC MOONLIT VEST: dark NIGHT-BLUE leather sleeveless torso vest floating front-on at slight3/4angle, SILVER trim and CRESCENT clasp, modest closed neckline, subtle navy belt. One pale-cyan gem in crescent clasp GLOWS with a controlled crisp1px mint/pale-blue halo attached to clasp. THREE separate tiny TEAL spore dots around vest (single native pixels), allinside2px margin. No soft fog, no fullbackground glow, no stars outside frame. Rich navy leather four-tone highlights/folds, silver3-4tones. No wearer, arms, legs or face. Original astronomical crescent decoration, no religious mark.",
+      "nativeGemFinish": {
+        "reason": "Restore clean cyan facet and controlled one-pixel attached halo around the existing grip/clasp gem after native grid sampling; exterior3spores unchanged",
+        "beforeSha256": "71feafebe94be94f47a64da4c6aefdb80e2949cf2ad7bf103a6c438b4e9311c8",
+        "changedNativePixels": 7,
+        "changed": [
+          {
+            "x": 13,
+            "y": 10,
+            "before": [
+              142,
+              148,
+              168,
+              255
+            ],
+            "after": [
+              111,
+              227,
+              214,
+              255
+            ]
+          },
+          {
+            "x": 14,
+            "y": 10,
+            "before": [
+              243,
+              246,
+              252,
+              255
+            ],
+            "after": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "x": 15,
+            "y": 10,
+            "before": [
+              43,
+              54,
+              86,
+              255
+            ],
+            "after": [
+              111,
+              227,
+              214,
+              255
+            ]
+          },
+          {
+            "x": 14,
+            "y": 11,
+            "before": [
+              154,
+              225,
+              236,
+              255
+            ],
+            "after": [
+              68,
+              167,
+              199,
+              255
+            ]
+          },
+          {
+            "x": 15,
+            "y": 11,
+            "before": [
+              43,
+              54,
+              86,
+              255
+            ],
+            "after": [
+              30,
+              102,
+              124,
+              255
+            ]
+          },
+          {
+            "x": 13,
+            "y": 12,
+            "before": [
+              197,
+              208,
+              226,
+              255
+            ],
+            "after": [
+              111,
+              227,
+              214,
+              255
+            ]
+          },
+          {
+            "x": 14,
+            "y": 12,
+            "before": [
+              74,
+              101,
+              160,
+              255
+            ],
+            "after": [
+              154,
+              225,
+              236,
+              255
+            ]
+          }
+        ]
+      },
+      "resumedFromInterruptedWork": true,
+      "resumeSource": {
+        "reusedPriorGuide": false,
+        "generatedNewAfterResume": true,
+        "basis": "Built-in original per-item image_gen using saved remaining-prompts.json",
+        "originalGenerationGroup": "01a245df-1d2c-7bd2-8649-d75444b3f71f"
+      },
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "selected": false,
+      "integrated": false,
+      "effectComponentProof": {
+        "connectedBodyPixels": 417,
+        "isolatedTealSporeComponents": [
+          1,
+          1,
+          1
+        ],
+        "count": 3,
+        "halo": "attached one native pixel around existing clasp/grip gem only"
+      }
+    },
+    {
+      "key": "boots_swift",
+      "id": 10,
+      "set": "moonbow",
+      "rarity": "rare",
+      "subject": "RARE Moonbow family: dark-blue leather/felt, refined SILVER crescent trim, ONE clean pale-cyan gem with a white shine pixel,3-4solid material tones. Pale-blue accents are ATTACHED SOLID MATERIAL highlights only. No floating spores, particles, sparkles, exterior halo, soft glow, aura or fog. SWIFT BOOTS: complete PAIR of LIGHT-BROWN LEATHER BOOTS, each with ONE SMALL WHITE FEATHERED WING attached at outer ANKLE (two wings total), side3/4view toes pointing RIGHT and one boot slightly behind. LIGHT BROWN is the MAIN MATERIAL; DO NOT recolour the whole boots blue. Small dark-blue cuff strap with silver buckle/crescent detail is the only set accent and one tiny cyan button on front boot. Plain dark brown soles, short supple leather boots, three readable white wing-feather segments each. No human legs or feet inside, no detached wings/particles.",
+      "file": "icon_gear_boots_swift.png",
+      "path": "art/incoming/icon_gear_boots_swift.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 15,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#ffffff",
+        "#c5d0e2",
+        "#bb8650",
+        "#e1b77a",
+        "#523529",
+        "#865735",
+        "#f3f6fc",
+        "#2b3656",
+        "#4a65a0",
+        "#54586b",
+        "#8e94a8",
+        "#7a9bc5",
+        "#9ae1ec"
+      ],
+      "bounds": [
+        2,
+        2,
+        29,
+        28
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "sha256": "f19fee54cf39c72e23993165ad88445fc58f4566f1fef3082d933dbcb4d8ec58",
+      "sourceGuide": {
+        "sha256": "06fc1c37f1a9e765f421b74eda9a9b5962b37d8744299939aabfd9994492727c",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 124,
+          "y": 156,
+          "w": 1020,
+          "h": 993
+        },
+        "removedRawComponents": [],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink; resumed five preserve navy/cyan with fixed material ramps and low-luma20 ink threshold"
+      },
+      "prompt": "Original UP Class Online polished commercial pixel-art RPG inventory item, owner-approved N19 rendering style. Reference is ONLY pixel rendering style, not an object design to copy. Native32x32 grid, every pixel an opaque hard square; later exact32x upscale to1024. Center complete item filling26-28pixels, all visible pixels including effects inside logical x/y2..29 with2px transparent margin. Uniform1px nearblack cool outline#1c1725 and#33283f inner shadow lower-right. Upper-left lighting,3-4 solid tones per material, clear highlights, saturated small accents on muted materials. At most20visible colours. No AA, blur, soft gradients, dithering, ground shadow, panel/frame, background disc, text, letters or watermark. Transparent outside item. All ages cute-but-cool original fantasy equipment only, no wearer/body/face.\nSUBJECT AND RARITY: RARE Moonbow family: dark-blue leather/felt, refined SILVER crescent trim, ONE clean pale-cyan gem with a white shine pixel,3-4solid material tones. Pale-blue accents are ATTACHED SOLID MATERIAL highlights only. No floating spores, particles, sparkles, exterior halo, soft glow, aura or fog. SWIFT BOOTS: complete PAIR of LIGHT-BROWN LEATHER BOOTS, each with ONE SMALL WHITE FEATHERED WING attached at outer ANKLE (two wings total), side3/4view toes pointing RIGHT and one boot slightly behind. LIGHT BROWN is the MAIN MATERIAL; DO NOT recolour the whole boots blue. Small dark-blue cuff strap with silver buckle/crescent detail is the only set accent and one tiny cyan button on front boot. Plain dark brown soles, short supple leather boots, three readable white wing-feather segments each. No human legs or feet inside, no detached wings/particles.",
+      "resumedFromInterruptedWork": true,
+      "resumeSource": {
+        "reusedPriorGuide": true,
+        "generatedNewAfterResume": false,
+        "basis": "Guide recovered from same original generation group as published first6; exact subject confirmed visually against saved remaining-prompts.json; no new guide requested",
+        "originalGenerationGroup": "01a24555-fd1e-7db2-9fb3-0481c26c7847",
+        "batchEvidence": {
+          "matchingExistingPublishedGuide": "guide-hood_moss.png",
+          "existingGuideSha256": "5e38ce8aeb82807d43007a27f0ae22ad8b6d33b9d871ea0710c586e602d747f5",
+          "cachedExistingGuideSha256": "5e38ce8aeb82807d43007a27f0ae22ad8b6d33b9d871ea0710c586e602d747f5",
+          "subjectConfirmedVisually": true
+        }
+      },
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "selected": false,
+      "integrated": false
+    },
+    {
+      "key": "bow_long",
+      "id": 11,
+      "set": "moonbow",
+      "rarity": "epic",
+      "subject": "EPIC LONG BOW: a TALL DARK-WOOD longbow with slim but chunky carved brown limbs, DARK LEATHER GRIP and PALE IVORY TAUT STRING. The main material is DARK NATURAL BROWN WOOD, NOT GOLD or silver-white. Full two-handed bow diagonal45degrees, ends lower-left/upper-right, curved wooden arc toward upper-left and string along lower-right. Tiny navy grip wrap and one restrained SILVER CRESCENT fitting with a PALE CYAN GEM. Glow limited to controlled crisp1px attached cyan halo around grip gem or a short grip rune, and THREE isolated tiny TEAL spore dots around bow. No full-body golden glow, no golden feathers, no legendary wrapped ribbon, no fog. Show wood grain in3-4brown tones, leather3tones, pale string; whole bow/ends/string inside2px margin. Original all-ages fantasy inventory object only.",
+      "file": "icon_gear_bow_long.png",
+      "path": "art/incoming/icon_gear_bow_long.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 16,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#c18b55",
+        "#33283f",
+        "#6fe3d6",
+        "#442a25",
+        "#67402d",
+        "#f3e7cc",
+        "#98623c",
+        "#514653",
+        "#54586b",
+        "#ffffff",
+        "#b5bfce",
+        "#44a7c7",
+        "#1e667c",
+        "#9ae1ec",
+        "#304570"
+      ],
+      "bounds": [
+        2,
+        2,
+        28,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [
+        {
+          "x": 3,
+          "y": 6,
+          "radius": 0,
+          "core": "#6fe3d6",
+          "arms": null
+        },
+        {
+          "x": 28,
+          "y": 15,
+          "radius": 0,
+          "core": "#6fe3d6",
+          "arms": null
+        },
+        {
+          "x": 8,
+          "y": 29,
+          "radius": 0,
+          "core": "#6fe3d6",
+          "arms": null
+        }
+      ],
+      "sha256": "ae44610336deade11d1c1b4842e93e72adfaba5a18fa8a7698b55c5f530fee3e",
+      "sourceGuide": {
+        "sha256": "92104c1889cc4a281e4304c807f81dcff11ad2a7658da3ea572d3f3b5c51175d",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 56,
+          "y": 40,
+          "w": 1145,
+          "h": 1187
+        },
+        "removedRawComponents": [
+          553,
+          521,
+          481
+        ],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink; resumed five preserve navy/cyan with fixed material ramps and low-luma20 ink threshold"
+      },
+      "prompt": "Original UP Class Online polished commercial pixel-art RPG inventory item, owner-approved N19 rendering style. Reference is ONLY pixel rendering style, not an object design to copy. Native32x32 grid, every pixel an opaque hard square; later exact32x upscale to1024. Center complete item filling26-28pixels, all visible pixels including effects inside logical x/y2..29 with2px transparent margin. Uniform1px nearblack cool outline#1c1725 and#33283f inner shadow lower-right. Upper-left lighting,3-4 solid tones per material, clear highlights, saturated small accents on muted materials. At most20visible colours. No AA, blur, soft gradients, dithering, ground shadow, panel/frame, background disc, text, letters or watermark. Transparent outside item. All ages cute-but-cool original fantasy equipment only, no wearer/body/face.\nSUBJECT AND RARITY: EPIC LONG BOW: a TALL DARK-WOOD longbow with slim but chunky carved brown limbs, DARK LEATHER GRIP and PALE IVORY TAUT STRING. The main material is DARK NATURAL BROWN WOOD, NOT GOLD or silver-white. Full two-handed bow diagonal45degrees, ends lower-left/upper-right, curved wooden arc toward upper-left and string along lower-right. Tiny navy grip wrap and one restrained SILVER CRESCENT fitting with a PALE CYAN GEM. Glow limited to controlled crisp1px attached cyan halo around grip gem or a short grip rune, and THREE isolated tiny TEAL spore dots around bow. No full-body golden glow, no golden feathers, no legendary wrapped ribbon, no fog. Show wood grain in3-4brown tones, leather3tones, pale string; whole bow/ends/string inside2px margin. Original all-ages fantasy inventory object only.",
+      "nativeGemFinish": {
+        "reason": "Restore clean cyan facet and controlled one-pixel attached halo around the existing grip/clasp gem after native grid sampling; exterior3spores unchanged",
+        "beforeSha256": "62b857d08c2a5226ff9d1d5254c76c9d76440330e47d9ed9d57f9cfce226d5b4",
+        "changedNativePixels": 7,
+        "changed": [
+          {
+            "x": 11,
+            "y": 14,
+            "before": [
+              51,
+              40,
+              63,
+              255
+            ],
+            "after": [
+              111,
+              227,
+              214,
+              255
+            ]
+          },
+          {
+            "x": 12,
+            "y": 14,
+            "before": [
+              51,
+              40,
+              63,
+              255
+            ],
+            "after": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "x": 13,
+            "y": 14,
+            "before": [
+              51,
+              40,
+              63,
+              255
+            ],
+            "after": [
+              111,
+              227,
+              214,
+              255
+            ]
+          },
+          {
+            "x": 12,
+            "y": 15,
+            "before": [
+              154,
+              225,
+              236,
+              255
+            ],
+            "after": [
+              68,
+              167,
+              199,
+              255
+            ]
+          },
+          {
+            "x": 13,
+            "y": 15,
+            "before": [
+              51,
+              40,
+              63,
+              255
+            ],
+            "after": [
+              30,
+              102,
+              124,
+              255
+            ]
+          },
+          {
+            "x": 12,
+            "y": 16,
+            "before": [
+              181,
+              191,
+              206,
+              255
+            ],
+            "after": [
+              154,
+              225,
+              236,
+              255
+            ]
+          },
+          {
+            "x": 13,
+            "y": 16,
+            "before": [
+              28,
+              23,
+              37,
+              255
+            ],
+            "after": [
+              111,
+              227,
+              214,
+              255
+            ]
+          }
+        ]
+      },
+      "resumedFromInterruptedWork": true,
+      "resumeSource": {
+        "reusedPriorGuide": false,
+        "generatedNewAfterResume": true,
+        "basis": "Built-in original per-item image_gen using saved remaining-prompts.json",
+        "originalGenerationGroup": "01a245df-1d2c-7bd2-8649-d75444b3f71f"
+      },
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "futureOnHero": {
+        "planned": true,
+        "designDefinedByThisIcon": true,
+        "fileStem": "wpn_bow_long",
+        "reason": "Prompt43 deliberately schedules bow/quiver layers later; not a missing-reference blocker."
+      },
+      "selected": false,
+      "integrated": false,
+      "effectComponentProof": {
+        "connectedBodyPixels": 211,
+        "isolatedTealSporeComponents": [
+          1,
+          1,
+          1
+        ],
+        "count": 3,
+        "halo": "attached one native pixel around existing clasp/grip gem only"
+      }
+    }
+  ]
+}

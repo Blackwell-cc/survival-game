@@ -1,0 +1,1191 @@
+{
+  "task": "N54-M2 caster batch",
+  "status": "2 body sheets /8 authored poses ready for Head independent review; FX animation and mounted states in progress",
+  "canonical": false,
+  "runtimeTimingPending": true,
+  "assets": [
+    {
+      "path": "art/source/n54/selected-monsters/caster/checkpoint/caster_move_4f.png",
+      "sha256": "f5a228ec3d9b49acebf1043462ac512014ab2df1041981f08e372e846310742a",
+      "state": "move",
+      "size": [
+        512,
+        128
+      ],
+      "grid": [
+        512,
+        128
+      ],
+      "cell": 128,
+      "scale": 1,
+      "drawScale": 0.5,
+      "bodyReferenceNative": 104,
+      "bodyReferenceWorld": 52,
+      "groundOrigin": [
+        64,
+        120
+      ],
+      "canonical": false,
+      "runtimeTimingPending": true,
+      "inspectionFrameMs": 140,
+      "releaseFrameArtOnly": null,
+      "source": {
+        "path": "art/source/n54/selected-monsters/caster/raw/move-selected-source.png",
+        "sha256": "1834e161ebf0ec3e68458166493fb1c1d669a86449980f27358aa8a6a32df2f6",
+        "layout": [
+          [
+            0,
+            0,
+            656,
+            599
+          ],
+          [
+            656,
+            0,
+            656,
+            599
+          ],
+          [
+            0,
+            599,
+            656,
+            600
+          ],
+          [
+            656,
+            599,
+            656,
+            600
+          ]
+        ]
+      },
+      "uniformScale": 0.19622641509433963,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "contact A - image-right boot forward",
+          "sourceCrop": [
+            0,
+            0,
+            656,
+            599
+          ],
+          "sourceSelection": "move-original pose0",
+          "rawLandmarks": {
+            "ground": [
+              394,
+              550
+            ],
+            "freePalm": [
+              528,
+              275
+            ],
+            "brazierAperture": [
+              191,
+              159
+            ],
+            "staffGrip": [
+              202,
+              256
+            ],
+            "visibleBoot": [
+              453,
+              539
+            ]
+          },
+          "transform": {
+            "uniformScale": 0.19622641509433963,
+            "translation": [
+              -2.31320754716981,
+              12.075471698113205
+            ],
+            "note": "Same scale for all four poses; ONLY translation aligns measured waist x and measured contact ground. No individual bbox fitting."
+          },
+          "anchors": {
+            "ground": [
+              64,
+              120
+            ],
+            "freePalm": [
+              101,
+              66
+            ],
+            "brazierAperture": [
+              35,
+              43
+            ],
+            "staffGrip": [
+              37,
+              62
+            ],
+            "visibleBoot": [
+              87,
+              118
+            ]
+          },
+          "occlusion": {
+            "otherBoot": "hidden by robe; no invented hidden pixel anchor"
+          },
+          "emitterMeaning": "Brazier aperture may be transparent open bowl centre; free palm is measured palm surface. External fire never baked in body.",
+          "bounds": {
+            "x": 21,
+            "y": 14,
+            "right": 109,
+            "bottom": 119,
+            "w": 89,
+            "h": 106,
+            "pixels": 4857
+          },
+          "sha256RGBA": "fd4ef20687758d2b93f284965df1b9052335b56487b1478ff0719578d34e0dd1",
+          "anchorPixelRGBA": {
+            "ground": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "freePalm": [
+              26,
+              6,
+              24,
+              255
+            ],
+            "brazierAperture": [
+              249,
+              235,
+              210,
+              255
+            ],
+            "staffGrip": [
+              198,
+              149,
+              166,
+              255
+            ],
+            "visibleBoot": [
+              54,
+              26,
+              45,
+              255
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "phase": "passing A - boot beneath body",
+          "sourceCrop": [
+            656,
+            0,
+            656,
+            599
+          ],
+          "sourceSelection": "move-original pose1",
+          "rawLandmarks": {
+            "ground": [
+              1011,
+              547
+            ],
+            "freePalm": [
+              1138,
+              286
+            ],
+            "brazierAperture": [
+              807,
+              159
+            ],
+            "staffGrip": [
+              820,
+              253
+            ],
+            "visibleBoot": [
+              980,
+              538
+            ]
+          },
+          "transform": {
+            "uniformScale": 0.19622641509433963,
+            "translation": [
+              -123.38490566037737,
+              12.664150943396223
+            ],
+            "note": "Same scale for all four poses; ONLY translation aligns measured waist x and measured contact ground. No individual bbox fitting."
+          },
+          "anchors": {
+            "ground": [
+              64,
+              120
+            ],
+            "freePalm": [
+              100,
+              69
+            ],
+            "brazierAperture": [
+              35,
+              44
+            ],
+            "staffGrip": [
+              38,
+              62
+            ],
+            "visibleBoot": [
+              69,
+              118
+            ]
+          },
+          "occlusion": {
+            "otherBoot": "hidden by robe; no invented hidden pixel anchor"
+          },
+          "emitterMeaning": "Brazier aperture may be transparent open bowl centre; free palm is measured palm surface. External fire never baked in body.",
+          "bounds": {
+            "x": 21,
+            "y": 16,
+            "right": 109,
+            "bottom": 119,
+            "w": 89,
+            "h": 104,
+            "pixels": 4672
+          },
+          "sha256RGBA": "c769ee764583991ae1347328732c5dfd670af53ed0416db4f4e5a11ef7753a70",
+          "anchorPixelRGBA": {
+            "ground": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "freePalm": [
+              235,
+              192,
+              212,
+              255
+            ],
+            "brazierAperture": [
+              249,
+              235,
+              210,
+              255
+            ],
+            "staffGrip": [
+              160,
+              86,
+              104,
+              255
+            ],
+            "visibleBoot": [
+              22,
+              4,
+              15,
+              255
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "phase": "opposite contact B - image-left far boot forward",
+          "sourceCrop": [
+            0,
+            599,
+            656,
+            600
+          ],
+          "sourceSelection": "move-opposite-contact-fix-original pose2",
+          "rawLandmarks": {
+            "ground": [
+              392,
+              1145
+            ],
+            "freePalm": [
+              528,
+              873
+            ],
+            "brazierAperture": [
+              190,
+              759
+            ],
+            "staffGrip": [
+              200,
+              854
+            ],
+            "visibleBoot": [
+              306,
+              1117
+            ]
+          },
+          "transform": {
+            "uniformScale": 0.19622641509433963,
+            "translation": [
+              -1.9207547169811363,
+              -104.67924528301887
+            ],
+            "note": "Same scale for all four poses; ONLY translation aligns measured waist x and measured contact ground. No individual bbox fitting."
+          },
+          "anchors": {
+            "ground": [
+              64,
+              120
+            ],
+            "freePalm": [
+              102,
+              67
+            ],
+            "brazierAperture": [
+              35,
+              44
+            ],
+            "staffGrip": [
+              37,
+              63
+            ],
+            "visibleBoot": [
+              58,
+              115
+            ]
+          },
+          "occlusion": {
+            "otherBoot": "hidden by robe; no invented hidden pixel anchor"
+          },
+          "emitterMeaning": "Brazier aperture may be transparent open bowl centre; free palm is measured palm surface. External fire never baked in body.",
+          "bounds": {
+            "x": 21,
+            "y": 15,
+            "right": 109,
+            "bottom": 119,
+            "w": 89,
+            "h": 105,
+            "pixels": 4940
+          },
+          "sha256RGBA": "356568605ccfa3e6c2b5cf1afcca836059f1727d564851cfb770e37272502f2b",
+          "anchorPixelRGBA": {
+            "ground": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "freePalm": [
+              235,
+              192,
+              212,
+              255
+            ],
+            "brazierAperture": [
+              251,
+              242,
+              244,
+              255
+            ],
+            "staffGrip": [
+              189,
+              90,
+              159,
+              255
+            ],
+            "visibleBoot": [
+              81,
+              34,
+              72,
+              255
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "phase": "passing B - return near boot",
+          "sourceCrop": [
+            656,
+            599,
+            656,
+            600
+          ],
+          "sourceSelection": "move-original pose3",
+          "rawLandmarks": {
+            "ground": [
+              1017,
+              1144
+            ],
+            "freePalm": [
+              1154,
+              879
+            ],
+            "brazierAperture": [
+              813,
+              762
+            ],
+            "staffGrip": [
+              823,
+              852
+            ],
+            "visibleBoot": [
+              1006,
+              1121
+            ]
+          },
+          "transform": {
+            "uniformScale": 0.19622641509433963,
+            "translation": [
+              -124.5622641509434,
+              -104.48301886792453
+            ],
+            "note": "Same scale for all four poses; ONLY translation aligns measured waist x and measured contact ground. No individual bbox fitting."
+          },
+          "anchors": {
+            "ground": [
+              64,
+              120
+            ],
+            "freePalm": [
+              102,
+              68
+            ],
+            "brazierAperture": [
+              35,
+              45
+            ],
+            "staffGrip": [
+              37,
+              63
+            ],
+            "visibleBoot": [
+              73,
+              115
+            ]
+          },
+          "occlusion": {
+            "otherBoot": "hidden by robe; no invented hidden pixel anchor"
+          },
+          "emitterMeaning": "Brazier aperture may be transparent open bowl centre; free palm is measured palm surface. External fire never baked in body.",
+          "bounds": {
+            "x": 20,
+            "y": 16,
+            "right": 110,
+            "bottom": 119,
+            "w": 91,
+            "h": 104,
+            "pixels": 4748
+          },
+          "sha256RGBA": "b4b0288e434a64153040275d2b03fa06f08116957a8603a535a319ac0f4dc49a",
+          "anchorPixelRGBA": {
+            "ground": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "freePalm": [
+              54,
+              26,
+              45,
+              255
+            ],
+            "brazierAperture": [
+              249,
+              235,
+              210,
+              255
+            ],
+            "staffGrip": [
+              169,
+              88,
+              145,
+              255
+            ],
+            "visibleBoot": [
+              39,
+              15,
+              38,
+              255
+            ]
+          }
+        }
+      ],
+      "qa": {
+        "colors": 64,
+        "palette": [
+          "#060104",
+          "#09b38c",
+          "#0d030c",
+          "#16040f",
+          "#1a0618",
+          "#1f071b",
+          "#200d18",
+          "#24061c",
+          "#270f26",
+          "#2c0725",
+          "#31122d",
+          "#321122",
+          "#341433",
+          "#361a2d",
+          "#43133b",
+          "#431b33",
+          "#49222f",
+          "#4d1c47",
+          "#502c37",
+          "#504840",
+          "#512248",
+          "#522838",
+          "#543a37",
+          "#553339",
+          "#5b2253",
+          "#5f2657",
+          "#5f2c42",
+          "#67265b",
+          "#712764",
+          "#733066",
+          "#753739",
+          "#79384a",
+          "#7b3559",
+          "#7c2f6c",
+          "#85556c",
+          "#86306f",
+          "#88543d",
+          "#8a3478",
+          "#9a3882",
+          "#a05668",
+          "#a35d42",
+          "#a95891",
+          "#ae3b8e",
+          "#bd5a9f",
+          "#c13c99",
+          "#c37141",
+          "#c56f62",
+          "#c695a6",
+          "#cf42a3",
+          "#d18f5d",
+          "#d354a6",
+          "#d68a4b",
+          "#e35db8",
+          "#e59cc7",
+          "#e9964c",
+          "#ea9b5c",
+          "#ebc0d4",
+          "#edae6b",
+          "#f1ab58",
+          "#f2c18f",
+          "#f7c570",
+          "#f9ebd2",
+          "#fadf9a",
+          "#fbf2f4"
+        ],
+        "alpha": [
+          0,
+          255
+        ],
+        "blackPixels": 0,
+        "bounds": {
+          "x": 21,
+          "y": 14,
+          "right": 494,
+          "bottom": 119,
+          "w": 474,
+          "h": 106,
+          "pixels": 19217
+        }
+      },
+      "motionReview": "Authored visual candidates checked by W2; Head independent motion review pending. Boot alternation may be judged from actual lower hem; hidden legs not fabricated."
+    },
+    {
+      "path": "art/source/n54/selected-monsters/caster/checkpoint/caster_attack_4f.png",
+      "sha256": "be7f9aada5a2d0b8db40071a3fce9b4b0ca16ece7d4f7141e5c779f90a7ce455",
+      "state": "attack",
+      "size": [
+        768,
+        192
+      ],
+      "grid": [
+        768,
+        192
+      ],
+      "cell": 192,
+      "scale": 1,
+      "drawScale": 0.5,
+      "bodyReferenceNative": 104,
+      "bodyReferenceWorld": 52,
+      "groundOrigin": [
+        96,
+        168
+      ],
+      "canonical": false,
+      "runtimeTimingPending": true,
+      "inspectionFrameMs": 140,
+      "releaseFrameArtOnly": 2,
+      "source": {
+        "path": "art/source/n54/selected-monsters/caster/raw/attack-original.png",
+        "sha256": "23efa87e26eb25f1f54f33e58d27a898735f30004d0ba8cc28d0866a06f26a21",
+        "layout": [
+          [
+            0,
+            0,
+            656,
+            599
+          ],
+          [
+            656,
+            0,
+            656,
+            599
+          ],
+          [
+            0,
+            599,
+            656,
+            600
+          ],
+          [
+            656,
+            599,
+            656,
+            600
+          ]
+        ]
+      },
+      "uniformScale": 0.2003853564547206,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "windup - free palm drawn to chest",
+          "sourceCrop": [
+            0,
+            0,
+            656,
+            599
+          ],
+          "sourceSelection": "attack-original authored quadrant",
+          "rawLandmarks": {
+            "ground": [
+              363,
+              550
+            ],
+            "freePalm": [
+              398,
+              294
+            ],
+            "brazierAperture": [
+              199,
+              176
+            ],
+            "staffGrip": [
+              204,
+              263
+            ],
+            "visibleBoot": null
+          },
+          "transform": {
+            "uniformScale": 0.2003853564547206,
+            "translation": [
+              34.260115606936424,
+              57.78805394990367
+            ],
+            "note": "Same scale for all four poses; ONLY translation aligns measured waist x and measured contact ground. No individual bbox fitting."
+          },
+          "anchors": {
+            "ground": [
+              96,
+              168
+            ],
+            "freePalm": [
+              114,
+              117
+            ],
+            "brazierAperture": [
+              74,
+              93
+            ],
+            "staffGrip": [
+              75,
+              110
+            ],
+            "visibleBoot": null
+          },
+          "occlusion": {
+            "otherBoot": "hidden by robe; no invented hidden pixel anchor"
+          },
+          "emitterMeaning": "Brazier aperture may be transparent open bowl centre; free palm is measured palm surface. External fire never baked in body.",
+          "bounds": {
+            "x": 61,
+            "y": 64,
+            "right": 136,
+            "bottom": 167,
+            "w": 76,
+            "h": 104,
+            "pixels": 4514
+          },
+          "sha256RGBA": "5d5cc67e51bb97897c6ba01b7c243b7121cf1d8a4af33bad963356ff963b8cab",
+          "anchorPixelRGBA": {
+            "ground": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "freePalm": [
+              241,
+              176,
+              212,
+              255
+            ],
+            "brazierAperture": [
+              249,
+              218,
+              150,
+              255
+            ],
+            "staffGrip": [
+              217,
+              166,
+              181,
+              255
+            ],
+            "visibleBoot": null
+          }
+        },
+        {
+          "index": 1,
+          "phase": "charge - palm turns outward",
+          "sourceCrop": [
+            656,
+            0,
+            656,
+            599
+          ],
+          "sourceSelection": "attack-original authored quadrant",
+          "rawLandmarks": {
+            "ground": [
+              1000,
+              549
+            ],
+            "freePalm": [
+              1128,
+              251
+            ],
+            "brazierAperture": [
+              834,
+              175
+            ],
+            "staffGrip": [
+              838,
+              263
+            ],
+            "visibleBoot": null
+          },
+          "transform": {
+            "uniformScale": 0.2003853564547206,
+            "translation": [
+              -93.38535645472061,
+              57.98843930635839
+            ],
+            "note": "Same scale for all four poses; ONLY translation aligns measured waist x and measured contact ground. No individual bbox fitting."
+          },
+          "anchors": {
+            "ground": [
+              96,
+              168
+            ],
+            "freePalm": [
+              133,
+              108
+            ],
+            "brazierAperture": [
+              74,
+              93
+            ],
+            "staffGrip": [
+              75,
+              111
+            ],
+            "visibleBoot": null
+          },
+          "occlusion": {
+            "otherBoot": "hidden by robe; no invented hidden pixel anchor"
+          },
+          "emitterMeaning": "Brazier aperture may be transparent open bowl centre; free palm is measured palm surface. External fire never baked in body.",
+          "bounds": {
+            "x": 58,
+            "y": 64,
+            "right": 139,
+            "bottom": 167,
+            "w": 82,
+            "h": 104,
+            "pixels": 4809
+          },
+          "sha256RGBA": "154c50bf7f349a8832b08510e86a5777b429691d5dabeeb81d97e79a629a5380",
+          "anchorPixelRGBA": {
+            "ground": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "freePalm": [
+              11,
+              4,
+              13,
+              255
+            ],
+            "brazierAperture": [
+              248,
+              232,
+              188,
+              255
+            ],
+            "staffGrip": [
+              93,
+              43,
+              90,
+              255
+            ],
+            "visibleBoot": null
+          }
+        },
+        {
+          "index": 2,
+          "phase": "release - arm thrust right, palm open",
+          "sourceCrop": [
+            0,
+            599,
+            656,
+            600
+          ],
+          "sourceSelection": "attack-original authored quadrant",
+          "rawLandmarks": {
+            "ground": [
+              359,
+              1134
+            ],
+            "freePalm": [
+              552,
+              809
+            ],
+            "brazierAperture": [
+              176,
+              772
+            ],
+            "staffGrip": [
+              184,
+              850
+            ],
+            "visibleBoot": null
+          },
+          "transform": {
+            "uniformScale": 0.2003853564547206,
+            "translation": [
+              35.061657032755306,
+              -59.236994219653184
+            ],
+            "note": "Same scale for all four poses; ONLY translation aligns measured waist x and measured contact ground. No individual bbox fitting."
+          },
+          "anchors": {
+            "ground": [
+              96,
+              168
+            ],
+            "freePalm": [
+              146,
+              103
+            ],
+            "brazierAperture": [
+              70,
+              95
+            ],
+            "staffGrip": [
+              72,
+              111
+            ],
+            "visibleBoot": null
+          },
+          "occlusion": {
+            "otherBoot": "hidden by robe; no invented hidden pixel anchor"
+          },
+          "emitterMeaning": "Brazier aperture may be transparent open bowl centre; free palm is measured palm surface. External fire never baked in body.",
+          "bounds": {
+            "x": 56,
+            "y": 64,
+            "right": 155,
+            "bottom": 167,
+            "w": 100,
+            "h": 104,
+            "pixels": 5147
+          },
+          "sha256RGBA": "48838d4ec710e844d6ab1523926d1a37f55c4227f5c4a89513946604c089613f",
+          "anchorPixelRGBA": {
+            "ground": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "freePalm": [
+              139,
+              85,
+              102,
+              255
+            ],
+            "brazierAperture": [
+              229,
+              168,
+              101,
+              255
+            ],
+            "staffGrip": [
+              195,
+              149,
+              171,
+              255
+            ],
+            "visibleBoot": null
+          }
+        },
+        {
+          "index": 3,
+          "phase": "recovery - return toward neutral",
+          "sourceCrop": [
+            656,
+            599,
+            656,
+            600
+          ],
+          "sourceSelection": "attack-original authored quadrant",
+          "rawLandmarks": {
+            "ground": [
+              1008,
+              1135
+            ],
+            "freePalm": [
+              1134,
+              876
+            ],
+            "brazierAperture": [
+              809,
+              769
+            ],
+            "staffGrip": [
+              822,
+              850
+            ],
+            "visibleBoot": null
+          },
+          "transform": {
+            "uniformScale": 0.2003853564547206,
+            "translation": [
+              -94.98843930635837,
+              -59.4373795761079
+            ],
+            "note": "Same scale for all four poses; ONLY translation aligns measured waist x and measured contact ground. No individual bbox fitting."
+          },
+          "anchors": {
+            "ground": [
+              96,
+              168
+            ],
+            "freePalm": [
+              132,
+              116
+            ],
+            "brazierAperture": [
+              67,
+              95
+            ],
+            "staffGrip": [
+              70,
+              111
+            ],
+            "visibleBoot": null
+          },
+          "occlusion": {
+            "otherBoot": "hidden by robe; no invented hidden pixel anchor"
+          },
+          "emitterMeaning": "Brazier aperture may be transparent open bowl centre; free palm is measured palm surface. External fire never baked in body.",
+          "bounds": {
+            "x": 54,
+            "y": 63,
+            "right": 139,
+            "bottom": 167,
+            "w": 86,
+            "h": 105,
+            "pixels": 4831
+          },
+          "sha256RGBA": "d205fceae2b1c5bcb755c444112039d2fe1050b085f0c420dadb1b9ab7e59ca6",
+          "anchorPixelRGBA": {
+            "ground": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "freePalm": [
+              139,
+              85,
+              102,
+              255
+            ],
+            "brazierAperture": [
+              216,
+              147,
+              82,
+              255
+            ],
+            "staffGrip": [
+              41,
+              19,
+              44,
+              255
+            ],
+            "visibleBoot": null
+          }
+        }
+      ],
+      "qa": {
+        "colors": 64,
+        "palette": [
+          "#050204",
+          "#0b040d",
+          "#11060f",
+          "#130716",
+          "#1a0917",
+          "#1d0b21",
+          "#22121e",
+          "#270b27",
+          "#279d7f",
+          "#29132c",
+          "#32162a",
+          "#321634",
+          "#371839",
+          "#39202b",
+          "#411f41",
+          "#441841",
+          "#49213f",
+          "#4a2838",
+          "#4c224b",
+          "#4e2c39",
+          "#522751",
+          "#53443a",
+          "#552352",
+          "#563042",
+          "#56353d",
+          "#583d3d",
+          "#5a2857",
+          "#5d2b5a",
+          "#652c5f",
+          "#6e2f62",
+          "#6f3b3e",
+          "#702e69",
+          "#75366d",
+          "#773e4f",
+          "#7c2d6f",
+          "#7f5242",
+          "#803872",
+          "#8b5566",
+          "#8c347c",
+          "#8d3f7f",
+          "#955847",
+          "#a0568e",
+          "#a3378c",
+          "#a5418f",
+          "#b43f99",
+          "#b55a9c",
+          "#b57149",
+          "#b86e64",
+          "#c28c65",
+          "#c395ab",
+          "#c443a4",
+          "#c952a9",
+          "#c98850",
+          "#d85eb8",
+          "#d89352",
+          "#d9a6b5",
+          "#da9564",
+          "#e5a865",
+          "#f0b3a2",
+          "#f1b0d4",
+          "#f2bf73",
+          "#f8e8bc",
+          "#f8ebeb",
+          "#f9da96"
+        ],
+        "alpha": [
+          0,
+          255
+        ],
+        "blackPixels": 0,
+        "bounds": {
+          "x": 61,
+          "y": 63,
+          "right": 715,
+          "bottom": 167,
+          "w": 655,
+          "h": 105,
+          "pixels": 19301
+        }
+      },
+      "motionReview": "Authored visual candidates checked by W2; Head independent motion review pending. Boot alternation may be judged from actual lower hem; hidden legs not fabricated."
+    }
+  ],
+  "preview": {
+    "contact": {
+      "path": "docs/art-previews/n54-selected-monsters-m2-caster-frames.png",
+      "sha256": "04b3d3759c2ca7950a3c96d581ee992d03f3117909902224976f3f054d070ce4"
+    },
+    "anchors": {
+      "path": "docs/art-previews/n54-selected-monsters-m2-caster-anchors.png",
+      "sha256": "ba0a1d1c4bd6cb0f09bf9d3a0542567844621e4a129955725005b373f0aa2331"
+    },
+    "inspectionGif": {
+      "path": "docs/art-previews/n54-selected-monsters-m2-caster-motion.gif",
+      "sha256": "2f667c3b22145dfd191d21501322e3d5731b395a3998418717f7eb411ec146ca",
+      "frames": 4,
+      "delayMs": 140,
+      "size": [
+        1152,
+        650
+      ],
+      "bytes": 178872,
+      "encoder": "ffmpeg global palette/dither none",
+      "actualDecodedFrames": [
+        {
+          "index": 0,
+          "path": "art/source/n54/selected-monsters/caster/checkpoint/decoded/ffmpeg-1.png",
+          "sha256": "a53e623bc3cdb540e7794d64715abf2981bee2533214520a721b5c9159606483",
+          "exactRGBAEqualsInspectionInput": false,
+          "changedChannels": 2052,
+          "maxDifference": 1
+        },
+        {
+          "index": 1,
+          "path": "art/source/n54/selected-monsters/caster/checkpoint/decoded/ffmpeg-2.png",
+          "sha256": "91fbe135ac763f9ee91c045c242050ce6ae0891de8e92dd06dcb9ade8674e22e",
+          "exactRGBAEqualsInspectionInput": false,
+          "changedChannels": 2340,
+          "maxDifference": 1
+        },
+        {
+          "index": 2,
+          "path": "art/source/n54/selected-monsters/caster/checkpoint/decoded/ffmpeg-3.png",
+          "sha256": "5074b83fc0f291d907b9574ed6fc343f322021214a2a4e149a11f0b3c8f1a3e9",
+          "exactRGBAEqualsInspectionInput": false,
+          "changedChannels": 2079,
+          "maxDifference": 1
+        },
+        {
+          "index": 3,
+          "path": "art/source/n54/selected-monsters/caster/checkpoint/decoded/ffmpeg-4.png",
+          "sha256": "a46c44d16996fc191ed0f1e047d901554504c235aca9a20bb5f751510ea681b5",
+          "exactRGBAEqualsInspectionInput": false,
+          "changedChannels": 2115,
+          "maxDifference": 1
+        }
+      ],
+      "decodedFullRGBAComparisons": 2995200,
+      "note": "Inspection only, not assigned runtime timing"
+    }
+  },
+  "sourceAssembly": {
+    "path": "art/source/n54/selected-monsters/caster/raw/move-selected-source.png",
+    "sha256": "1834e161ebf0ec3e68458166493fb1c1d669a86449980f27358aa8a6a32df2f6",
+    "protectedOriginalQuadrants": [
+      0,
+      1,
+      3
+    ],
+    "comparison": "all protected original RGBA unchanged; only authored edit pose2 crop selected"
+  },
+  "technicalCleanup": "Only alpha128 threshold, uniform nearest resampling, palette cap64 and sheet/crop assembly. No body painted or procedural limb swap."
+}

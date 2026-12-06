@@ -1,6 +1,9 @@
 import type { ItemId } from '../data/items';
+import { FOREST_DECOR_LOOK } from './forestAssets';
+import type { DecorKind } from '../data/maps';
 import { PASSIVE_IDS, type PassiveId } from '../data/passives';
 import { SKILLS, type SkillId } from '../data/skills';
+import { PENDING_SKILL_ICONS } from './pendingSkillIcons';
 
 /**
  * Every sprite the game loads, by texture key. The files are made by `npm run art`
@@ -17,6 +20,21 @@ export const SPRITES = {
   chestGoldOpen: 'assets/prop_chest_gold_open.png',
   crate: 'assets/prop_crate.png',
   barrel: 'assets/prop_barrel.png',
+  pineA: 'assets/prop_tree_pine_a.png',
+  pineB: 'assets/prop_tree_pine_b.png',
+  treeRound: 'assets/prop_tree_round.png',
+  bush: 'assets/prop_bush.png',
+  rockBig: 'assets/prop_rock_big.png',
+  rockSmall: 'assets/prop_rock_small.png',
+  fence: 'assets/prop_fence.png',
+  pond: 'assets/prop_pond.png',
+  windmill: 'assets/prop_windmill.png',
+  windmillSails: 'assets/prop_windmill_sails.png',
+  flowers: 'assets/prop_flowers.png',
+  standingStone: 'assets/prop_standing_stone.png',
+  tent: 'assets/prop_camp_tent.png',
+  campfire: 'assets/prop_campfire.png',
+  grassTuft: 'assets/prop_grass_tuft.png',
 } as const;
 
 /**
@@ -35,23 +53,71 @@ export const PROP_ORIGIN_Y: Partial<Record<SpriteKey, number>> = {
 export type SpriteKey = keyof typeof SPRITES;
 
 /**
- * Animated sprite sheets: one row of SHEET_FRAME-px square frames, facing right (flip for left).
- * Each sheet is one looping animation, registered under the same key. Copied unchanged by `npm run art`.
+ * Map scenery (src/data/maps.ts): the sprite for each piece and the origin Y that stands its lowest pixel
+ * on the piece's foot point (measured from the files). Flat pieces (pond, flowers, grass) are centred.
  */
-export const SHEETS = {
+export const DECOR_LOOK: Record<DecorKind, { key: string; originY: number }> = {
+  pineA: { key: 'pineA', originY: 120 / 128 },
+  pineB: { key: 'pineB', originY: 112 / 128 },
+  treeRound: { key: 'treeRound', originY: 114 / 128 },
+  bush: { key: 'bush', originY: 50 / 64 },
+  rockBig: { key: 'rockBig', originY: 81 / 96 },
+  rockSmall: { key: 'rockSmall', originY: 35 / 48 },
+  fence: { key: 'fence', originY: 50 / 64 },
+  pond: { key: 'pond', originY: 0.5 },
+  windmill: { key: 'windmill', originY: 171 / 192 },
+  flowers: { key: 'flowers', originY: 0.5 },
+  standingStone: { key: 'standingStone', originY: 60 / 64 },
+  tent: { key: 'tent', originY: 82 / 96 },
+  campfire: { key: 'campfire', originY: 37 / 48 },
+  grassTuft: { key: 'grassTuft', originY: 0.5 },
+  // Map 2 (texture keys are file names: see forestAssets.ts)
+  ...FOREST_DECOR_LOOK,
+};
+
+/** The windmill's sail hub sits this many px above its foot point (measured from prop_windmill.png). */
+export const WINDMILL_HUB = 85;
+
+/**
+ * Animated sprite sheets: one row of SHEET_FRAME-px square frames, facing right (flip for left).
+ * Each sheet is one animation, registered under the same key; it loops unless `once` is set (the attack
+ * and hurt poses from Codex's N6 play once). Copied unchanged by `npm run art`.
+ */
+export const SHEETS: Record<string, { url: string; frames: number; fps: number; once?: boolean }> & Record<
+  'heroWarriorIdle' | 'heroWarriorRun' | 'heroWarriorAttack' | 'heroWarriorHurt' | 'heroMageIdle' | 'heroMageRun' | 'heroMageAttack' | 'heroMageHurt',
+  { url: string; frames: number; fps: number; once?: boolean }
+> = {
   heroWarriorIdle: { url: 'assets/hero_warrior_default_idle_2f.png', frames: 2, fps: 2 },
   heroWarriorRun: { url: 'assets/hero_warrior_default_run_4f.png', frames: 4, fps: 10 },
+  heroWarriorAttack: { url: 'assets/hero_warrior_default_attack_3f.png', frames: 3, fps: 16, once: true },
+  heroWarriorHurt: { url: 'assets/hero_warrior_default_hurt_1f.png', frames: 1, fps: 1, once: true },
   heroMageIdle: { url: 'assets/hero_mage_default_idle_2f.png', frames: 2, fps: 2 },
   heroMageRun: { url: 'assets/hero_mage_default_run_4f.png', frames: 4, fps: 10 },
+  heroMageAttack: { url: 'assets/hero_mage_default_attack_3f.png', frames: 3, fps: 16, once: true },
+  heroMageHurt: { url: 'assets/hero_mage_default_hurt_1f.png', frames: 1, fps: 1, once: true },
+};
+
+export type SheetKey = 'heroWarriorIdle' | 'heroWarriorRun' | 'heroWarriorAttack' | 'heroWarriorHurt' | 'heroMageIdle' | 'heroMageRun' | 'heroMageAttack' | 'heroMageHurt';
+
+/**
+ * Monster and boss sheets (art task X6 and later maps): one row of square frames of `frame` px. The run
+ * scene picks the frame from the clock (no Phaser animation), so each monster can be out of step.
+ */
+export const MONSTER_SHEETS = {
+  slimeGreenMove: { url: 'assets/mon_slime_green_move_2f.png', frame: 48 },
+  slimePoisonMove: { url: 'assets/mon_slime_poison_move_2f.png', frame: 48 },
+  bossSlimeKingMove: { url: 'assets/boss_slime_king_move_2f.png', frame: 160 },
+  bossSlimeKingJump: { url: 'assets/boss_slime_king_jump_2f.png', frame: 160 },
 } as const;
 
-export type SheetKey = keyof typeof SHEETS;
+export type MonsterSheetKey = keyof typeof MONSTER_SHEETS;
 
 /**
  * Painted skill icons (frame included), shrunk smoothly by `npm run art`. Unlike the pixel sprites they
  * are drawn with smooth filtering, so they look clean at any HUD size. Texture key = 'icon-' + skill id.
  */
-export const SKILL_ICON_IDS = Object.keys(SKILLS) as SkillId[];
+/** Skills with a painted icon file; the others get a code-drawn stand-in (src/render/pendingSkillIcons.ts). */
+export const SKILL_ICON_IDS = (Object.keys(SKILLS) as SkillId[]).filter((id) => !PENDING_SKILL_ICONS.includes(id));
 
 export function skillIconKey(id: SkillId): string {
   return `icon-${id}`;
@@ -100,7 +166,12 @@ export const PIXEL_ICONS: Record<string, string> = Object.fromEntries(
 );
 
 export const SHEET_FRAME = 64;
-/** The lowest foot pixel sits on this row of every frame (docs/01-art-bible.md). */
+/** The lowest foot pixel sits on this row of every frame (docs/01-art-bible.md); row 108 on the 128 px HD frames. */
 const SHEET_FEET_ROW = 54;
 /** Origin Y that puts the bottom of the feet on the sprite's position, on a whole pixel. */
 export const SHEET_ORIGIN_Y = (SHEET_FEET_ROW + 1) / SHEET_FRAME;
+
+/** The same for hero sheets with `cell` px frames (the HD sheets are drawn at half size, docs/01 "ภาพคมขึ้น 2 เท่า"). */
+export function sheetOriginY(cell: number): number {
+  return ((SHEET_FEET_ROW * cell) / SHEET_FRAME + 1) / cell;
+}

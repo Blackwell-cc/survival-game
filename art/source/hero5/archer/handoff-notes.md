@@ -1,0 +1,11 @@
+
+## Delivery and reproduction
+
+- Canonical files: `art/incoming/hero_archer_default_{idle_4f,run_8f,attack_6f,cast_6f,hurt_2f,death_6f,showcase}.png` (archer = this class).
+- Source: `art/source/hero5/archer/` includes image_gen RGBA sources, complete prompts, full-resolution individual pose crops, source hashes/edit chains and deterministic packing scripts. No stock or external fonts.
+- Run `py -3.11 art/source/hero5/archer/normalize.py`, then `check.py`. `annotate.py` where present holds manually located features; run it after an initial pack when revising artwork, then repack. It is not inferred from old N51 rigs.
+- All animation cells192x192; idle768x192, run1536x192, attack/cast/death1152x192, hurt384x192. Showcase960x960 is exact nearest-neighbour5x of192x192; native feet185. Animation ground pivot[96,168], frame-local coordinates.
+- Angle convention0=up,90=right, clockwise. Bounds[x0,y0,x1,y1] exclude right/bottom. Primary fist is the actual weapon-hand box containing grip; second hand is separate. Head box includes hat/hood, not a face paint mask. Brim is a measured row above face.
+- Anchor overlay legend: blue head box; yellow brim row; red primary fist/grip; green second hand; cyan weapon tips/gem. Inspect art and anchors independently.
+- Game-scale GIFs are presentation previews (~126.56px neutral body on FHD from draw0.5 x camera1.6875). Their backgrounds are separate presentation panels. One-shot GIFs replay for review; JSON specifies once/hold-last. No runtime capture, playtest or integration is claimed.
+- Publishing and registry are owned by the deputy/code lead. This producer commits locally only as instructed.

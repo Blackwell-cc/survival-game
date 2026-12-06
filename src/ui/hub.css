@@ -1,0 +1,1526 @@
+/* The hub village's HTML layer (src/ui/hubUi.ts): the town HUD in the dark indigo kit, NPC dialogs in parchment and wood. */
+#hub-ui {
+  --ink: #3b2414;
+  --ink-soft: #7a5a3e;
+  --parch: #fbf3e2;
+  --parch-2: #f3e3c3;
+  --edge: #6b4426;
+  --edge-dark: #4a2c16;
+  --red: #a8262b;
+  --red-dark: #6e1418;
+  --gold: #f4c653;
+  --green: #3f8a3a;
+  --shadow: rgba(40, 20, 5, 0.38);
+
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  font-family: Prompt, sans-serif;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+#hub-ui *,
+#hub-ui *::before,
+#hub-ui *::after {
+  box-sizing: border-box;
+}
+/* :where() keeps this reset weaker than any class rule (kit buttons set their own colour). */
+:where(#hub-ui) button {
+  font: inherit;
+  color: inherit;
+}
+#hub-ui button {
+  cursor: pointer;
+  pointer-events: auto;
+}
+#hub-ui button:disabled {
+  cursor: not-allowed;
+}
+#hub-ui svg {
+  display: block;
+}
+#hub-ui .hidden {
+  display: none !important;
+}
+
+
+/* =====================================================================================================
+ * Town HUD (docs/07-ui.md "หน้าจอในเมือง"). Pieces use the X9 kit (kit.css) now and switch to Codex's N37/N38
+ * files by themselves when they land (html.k-<file> classes from src/ui/kit.ts).
+ * ===================================================================================================== */
+.hud {
+  position: absolute;
+  inset: 0;
+  color: var(--k-cream);
+  --hud-gap: 12px;
+}
+.hud > * {
+  pointer-events: auto;
+}
+.hud button {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.hud :focus-visible {
+  outline: 3px solid var(--k-brass);
+  outline-offset: 2px;
+}
+.hud-outline {
+  text-shadow: 0 1px 0 #120d1c, 1px 0 0 #120d1c, -1px 0 0 #120d1c, 0 -1px 0 #120d1c;
+}
+
+/* ---------- player frame (top left) ---------- */
+.hud-player {
+  position: absolute;
+  top: var(--hud-gap);
+  left: var(--hud-gap);
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  pointer-events: none;
+}
+.hud-player > * {
+  pointer-events: auto;
+}
+.hud-portrait {
+  position: relative;
+  z-index: 2;
+  grid-row: 1;
+  grid-column: 1;
+  width: 84px;
+  height: 84px;
+  cursor: pointer;
+}
+.hud-face {
+  position: absolute;
+  inset: 8px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 45% 38%, #5a7fc0, #2e3f72 70%);
+  /* CSS ring until N37 ui_hud_portrait arrives: brass, dark inner line, a ruby at the top. */
+  box-shadow: 0 0 0 2px #1a1526, 0 0 0 5px var(--k-brass), 0 0 0 6px var(--k-brass-3), 0 0 0 8px #1a1526, 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+.hud-face canvas {
+  width: 68px;
+  height: 68px;
+  image-rendering: pixelated;
+}
+.hud-portrait::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 1px;
+  width: 10px;
+  height: 10px;
+  transform: translateX(-50%) rotate(45deg);
+  background: linear-gradient(135deg, #ff8a8a, #c0263a);
+  border: 2px solid var(--k-brass);
+  box-shadow: 0 0 0 1px #1a1526;
+}
+.hud-ring {
+  position: absolute;
+  inset: 2px;
+  width: 80px;
+  height: 80px;
+  pointer-events: none;
+}
+/* The N37 ring (40×40 at 2×) has its see-through hole at art x 7–34, y 5–32: the face fills exactly that. */
+html.k-ui_hud_portrait .hud-face {
+  inset: auto;
+  left: 15px;
+  top: 11px;
+  width: 56px;
+  height: 56px;
+  box-shadow: none;
+}
+html.k-ui_hud_portrait .hud-face canvas {
+  width: 60px;
+  height: 60px;
+}
+html.k-ui_hud_portrait .hud-portrait::after {
+  display: none;
+}
+.hud-level {
+  position: absolute;
+  left: -4px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding-top: 2px;
+  line-height: 0.95;
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff6e6;
+  text-shadow: 0 2px 0 #6e1418;
+  background: var(--k-brass);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.hud-level::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  z-index: -1;
+  background: linear-gradient(#e0574d, #a8262b 60%, #7d1a20);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.hud-level {
+  isolation: isolate;
+}
+.hud-level small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+html.k-ui_hud_level .hud-level {
+  clip-path: none;
+  background: var(--k-ui_hud_level) center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+html.k-ui_hud_level .hud-level::before {
+  display: none;
+}
+.hud-plate {
+  grid-row: 1;
+  grid-column: 2;
+  margin-left: -22px;
+  min-width: 228px;
+  padding: 7px 14px 9px 30px;
+}
+html.k-ui_hud_plate .hud-plate {
+  border-image: var(--k-ui_hud_plate) 8 fill / 16px stretch;
+}
+.hud-name {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+  margin-bottom: 4px;
+}
+.hud-name b {
+  font-weight: 600;
+  font-size: 16px;
+  color: #fff3d6;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hud-name span {
+  font-size: 12px;
+  color: var(--k-brass);
+}
+.hud-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+}
+.hud-bar-ico {
+  display: grid;
+  place-items: center;
+  width: 18px;
+}
+.hud-bar.hp .hud-bar-ico {
+  color: #ff6a6a;
+}
+.hud-bar.exp .hud-bar-ico {
+  color: var(--k-exp);
+}
+.hud-track {
+  position: relative;
+  flex: 1;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--k-inset);
+  box-shadow: inset 0 0 0 2px #0f0c18;
+  overflow: hidden;
+}
+/* X9 bar frame over the fill (transparent centre); N37 ui_bar_track replaces track and frame. */
+.hud-track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-style: solid;
+  border-width: 0 8px;
+  border-color: transparent;
+  border-image: var(--k-ui_bar_frame) 0 4 fill / 0 8px stretch;
+  image-rendering: pixelated;
+}
+.hud-track i {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  bottom: 3px;
+  max-width: calc(100% - 6px);
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+.hud-bar.hp i {
+  background: linear-gradient(#ff8a7a 0 2px, var(--k-hp) 2px calc(100% - 2px), #a82a2a calc(100% - 2px));
+}
+.hud-bar.exp i {
+  background: linear-gradient(#ffe8a0 0 2px, var(--k-exp) 2px calc(100% - 2px), #c48a1a calc(100% - 2px));
+}
+html.k-ui_bar_fill_hp .hud-bar.hp i {
+  background: var(--k-ui_bar_fill_hp) 0 0 / 100% 100%;
+  image-rendering: pixelated;
+  border-radius: 0;
+}
+html.k-ui_bar_fill_exp .hud-bar.exp i {
+  background: var(--k-ui_bar_fill_exp) 0 0 / 100% 100%;
+  image-rendering: pixelated;
+  border-radius: 0;
+}
+html.k-ui_bar_track .hud-track {
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  border-style: solid;
+  border-width: 0 8px;
+  border-color: transparent;
+  border-image: var(--k-ui_bar_track) 0 4 fill / 0 8px stretch;
+  image-rendering: pixelated;
+  overflow: visible;
+}
+html.k-ui_bar_track .hud-track::after {
+  display: none;
+}
+html.k-ui_bar_track .hud-track i {
+  left: -4px;
+  max-width: calc(100% + 8px);
+}
+.hud-track em {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 1px 0 #120d1c, 1px 0 0 #120d1c, -1px 0 0 #120d1c, 0 -1px 0 #120d1c;
+}
+.hud-power {
+  grid-row: 2;
+  grid-column: 1 / span 2;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0 6px;
+  padding: 3px 12px 3px 8px;
+  border-radius: 999px;
+  background: rgba(26, 21, 38, 0.82);
+  border: 2px solid var(--k-brass-2);
+  font-size: 13px;
+  color: #e8dcc4;
+}
+.hud-power .k-icon.svg {
+  color: #d6dbe8;
+}
+.hud-power b {
+  color: var(--k-brass);
+  font-size: 15px;
+}
+
+/* ---------- coin pill and minimap (top right) ---------- */
+.hud-top-right {
+  position: absolute;
+  top: var(--hud-gap);
+  right: var(--hud-gap);
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-items: end;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.hud-top-right > * {
+  pointer-events: auto;
+}
+.hud-pill {
+  grid-column: 1 / span 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 120px;
+  height: 32px;
+  padding: 0 14px 0 6px;
+  border-radius: 999px;
+  background: var(--k-inset);
+  border: 2px solid var(--k-brass-2);
+  box-shadow: inset 0 0 0 1px #0f0c18, 0 3px 6px rgba(0, 0, 0, 0.35);
+}
+.hud-pill b {
+  flex: 1;
+  text-align: right;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff3d6;
+}
+html.k-ui_pill .hud-pill {
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  border-style: solid;
+  border-width: 0 12px;
+  border-color: transparent;
+  border-image: var(--k-ui_pill) 0 6 fill / 0 12px stretch;
+  image-rendering: pixelated;
+  height: 24px;
+  padding: 0 2px 0 0;
+  margin: 4px 0;
+}
+.hud-round {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 40% 35%, #3a2f58, var(--k-indigo)) !important;
+  box-shadow: 0 0 0 2px #1a1526, 0 0 0 4px var(--k-brass-2), 0 3px 8px rgba(0, 0, 0, 0.4);
+  color: var(--k-brass);
+  cursor: pointer;
+}
+html.k-ui_round_btn .hud-round {
+  background: var(--k-ui_round_btn) center / 100% 100% no-repeat !important;
+  image-rendering: pixelated;
+  box-shadow: none;
+  width: 48px;
+  height: 48px;
+}
+.hud-mini-toggle {
+  display: none;
+}
+.hud-mini {
+  grid-column: 1 / span 2;
+  position: relative;
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  cursor: pointer;
+  /* CSS ring until N37 ui_minimap_frame. */
+  box-shadow: 0 0 0 3px #1a1526, 0 0 0 7px var(--k-brass), 0 0 0 8px var(--k-brass-3), 0 0 0 10px #1a1526, 0 6px 12px rgba(0, 0, 0, 0.45);
+}
+.hud-mini::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -13px;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--k-brass);
+  box-shadow: 0 0 0 2px #1a1526;
+}
+.hud-mini-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #2f5a2a;
+}
+.hud-mini-map {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  image-rendering: pixelated;
+}
+.hud-mini-hero {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #ff4d4d;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 0 8px #ff4d4d;
+}
+.hud-mini-frame {
+  position: absolute;
+  inset: -12px;
+  width: 160px;
+  height: 160px;
+  pointer-events: none;
+}
+html.k-ui_minimap_frame .hud-mini {
+  box-shadow: none;
+}
+html.k-ui_minimap_frame .hud-mini::after {
+  display: none;
+}
+.hud-mini:hover .hud-mini-clip {
+  filter: brightness(1.1);
+}
+
+/* ---------- skill bar (bottom centre) ---------- */
+.hud-skillbar {
+  position: absolute;
+  left: 50%;
+  bottom: max(var(--hud-gap), env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  padding: 6px 10px;
+}
+html.k-ui_skillbar .hud-skillbar {
+  border-image: var(--k-ui_skillbar) 10 fill / 20px stretch;
+  padding: 10px 16px;
+}
+.hud-skill {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  border-radius: 6px;
+  background: #0f0c18 !important;
+}
+.hud-skill img {
+  position: absolute;
+  inset: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  image-rendering: pixelated;
+  border-radius: 3px;
+}
+/* X9 skill slot frame (transparent centre) over the icon. */
+.hud-skill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--k-ui_slot_skill) center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px var(--k-brass-2);
+}
+html.k-ui_slot_skill .hud-skill::after {
+  box-shadow: none;
+}
+.hud-skill.basic::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  right: -3px;
+  top: -3px;
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  background: var(--k-brass);
+  box-shadow: 0 0 0 2px #1a1526;
+}
+.hud-skill:hover:not(.locked) img {
+  filter: brightness(1.15);
+}
+.hud-skill.locked img {
+  filter: grayscale(1) brightness(0.45);
+}
+.hud-skill-lock {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1px;
+  color: #e8dcc4;
+}
+.hud-skill .hud-skill-lock img {
+  position: static;
+  width: 16px;
+  height: 16px;
+  border-radius: 0;
+}
+.hud-skill-lock .k-icon.svg {
+  color: var(--k-brass);
+}
+.hud-skill-lock small {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  text-shadow: 0 1px 0 #000, 1px 0 0 #000, -1px 0 0 #000;
+}
+.hud-skilltip {
+  position: fixed;
+  z-index: 5;
+  width: min(300px, calc(100vw - 16px));
+  padding: 10px 14px 12px;
+  animation: hub-fade 0.15s ease-out;
+}
+.hud-skilltip-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: #fff3d6;
+}
+.hud-skilltip-head img {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+  border-radius: 4px;
+}
+.hud-skilltip p {
+  margin: 6px 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #d9cfe8;
+}
+.hud-skilltip-foot {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--k-ok);
+}
+.hud-skilltip-foot.locked {
+  color: var(--k-brass);
+}
+.hud-tag {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(255, 209, 102, 0.18);
+  color: var(--k-brass);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ---------- menu dock (bottom right) ---------- */
+.hud-dock {
+  position: absolute;
+  right: var(--hud-gap);
+  bottom: max(var(--hud-gap), env(safe-area-inset-bottom));
+}
+.hud-dock-toggle {
+  display: none !important;
+}
+.hud-dock-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 68px);
+  gap: 6px;
+}
+.hud-dock-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 68px;
+  cursor: pointer;
+  /* Stand-in: the X9 icon frame stretched (corners 4). */
+  border: 3px solid transparent !important;
+  border-radius: 8px;
+  background: linear-gradient(#2e2547, #1d172d) !important;
+  box-shadow: inset 0 0 0 2px var(--k-brass-2), inset 0 0 0 3px #120d1c, 0 3px 6px rgba(0, 0, 0, 0.35);
+}
+.hud-dock-btn:hover {
+  filter: brightness(1.15);
+}
+.hud-dock-btn:active {
+  transform: translateY(2px);
+}
+html.k-ui_menu_btn .hud-dock-btn {
+  border: 4px solid transparent !important;
+  border-radius: 0;
+  background: none !important;
+  box-shadow: none;
+  /* !important: the stand-in's `border: … !important` shorthand would otherwise reset border-image. */
+  border-image: var(--k-ui_menu_btn) 8 fill / 16px stretch !important;
+  image-rendering: pixelated;
+}
+html.k-ui_menu_btn_hover .hud-dock-btn:hover {
+  filter: none;
+  border-image-source: var(--k-ui_menu_btn_hover) !important;
+}
+html.k-ui_menu_btn_pressed .hud-dock-btn:active {
+  border-image-source: var(--k-ui_menu_btn_pressed) !important;
+}
+.hud-dock-ico {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+}
+.hud-dock-ico img {
+  width: 32px;
+  height: 32px;
+}
+/* Coloured stand-in icons until N38 arrives. */
+.hud-dock-ico .k-icon.svg {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.35), transparent 60%), var(--dock-c, #6a5aa8);
+  box-shadow: 0 0 0 2px #120d1c;
+}
+.hud-dock-ico .k-icon.svg svg {
+  width: 20px;
+  height: 20px;
+}
+.d-bag {
+  --dock-c: #a8682e;
+}
+.d-worldmap {
+  --dock-c: #3f8a3a;
+}
+.d-quests {
+  --dock-c: #c2902a;
+}
+.d-friends {
+  --dock-c: #d0607e;
+}
+.d-guild {
+  --dock-c: #3f66a6;
+}
+.d-settings {
+  --dock-c: #6e7488;
+}
+.hud-dock-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #f3e6cc;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 #120d1c, 1px 0 0 #120d1c, -1px 0 0 #120d1c, 0 -1px 0 #120d1c;
+}
+.hud-dock-btn.soon .hud-dock-ico {
+  filter: grayscale(0.6) brightness(0.8);
+}
+.hud-soon {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: #4a3d6e;
+  border: 1px solid var(--k-brass-2);
+  color: var(--k-brass);
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 15px;
+  white-space: nowrap;
+}
+
+/* ---------- system message box (bottom left) ---------- */
+.hud-chat {
+  position: absolute;
+  left: var(--hud-gap);
+  bottom: max(var(--hud-gap), env(safe-area-inset-bottom));
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 6px 6px;
+  opacity: 0.94;
+}
+html.k-ui_chat_panel .hud-chat {
+  border-image: var(--k-ui_chat_panel) 8 fill / 16px stretch;
+}
+.hud-chat-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px;
+  color: var(--k-brass);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.hud-chat-head > span:first-of-type {
+  flex: 1;
+  text-align: left;
+}
+.hud-chat-head .k-icon.svg {
+  color: var(--k-brass);
+}
+.hud-chat-chev {
+  transition: transform 0.2s;
+  transform: rotate(180deg);
+}
+.hud-chat.closed .hud-chat-chev {
+  transform: none;
+}
+.hud-dot {
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: #e04a4a;
+  color: #fff;
+  font-style: normal;
+  font-size: 11px;
+}
+.hud-chat-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 6px 2px;
+  height: 128px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--k-brass-2) transparent;
+  border-top: 1px solid rgba(255, 209, 102, 0.25);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #e3dbef;
+}
+.hud-chat-list li {
+  margin: 2px 0;
+}
+.hud-chat-list b {
+  margin-right: 6px;
+  font-weight: 600;
+  color: #a99cd0;
+}
+.hud-chat-list .k-loot b {
+  color: var(--k-exp);
+}
+.hud-chat-list .k-level b {
+  color: var(--k-ok);
+}
+.hud-chat-list .k-tip b {
+  color: #7fc8ff;
+}
+.hud-chat.closed {
+  width: auto;
+}
+.hud-chat.closed .hud-chat-list {
+  display: none;
+}
+
+/* ---------- toast ---------- */
+.hud-toast {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  transform: translateX(-50%);
+  padding: 8px 18px;
+  border-radius: 10px;
+  background: rgba(26, 21, 38, 0.92);
+  border: 2px solid var(--k-brass-2);
+  color: #fff3d6;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hud-toast.in {
+  animation: hub-pop-c 0.2s ease-out;
+}
+@keyframes hub-pop-c {
+  from {
+    transform: translateX(-50%) scale(0.85);
+    opacity: 0;
+  }
+}
+
+/* ---------- character and skill windows from the dock ---------- */
+.hud-sheet-title {
+  margin: -4px 0 12px;
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--red);
+}
+.hud-sheet-top {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.hud-sheet-bust {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 12px;
+  border: 3px solid var(--edge);
+  background: radial-gradient(circle at 45% 38%, #fff6dc, #e9d3a6);
+}
+.hud-sheet-bust canvas {
+  width: 72px;
+  height: 72px;
+  image-rendering: pixelated;
+}
+.hud-sheet-exp {
+  height: 10px;
+  margin-top: 8px;
+  border-radius: 5px;
+  background: #e2cda2;
+  overflow: hidden;
+}
+.hud-sheet-exp i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(#ffe08a, #e5a92e);
+}
+.hud-sheet-small {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.hud-sheet-power {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-weight: 600;
+}
+.hud-sheet-power b {
+  color: var(--red);
+  font-size: 18px;
+}
+.hud-sheet-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 14px 0 6px;
+}
+.hud-sheet-stats div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 2px solid #e2cda2;
+}
+.hud-sheet-stats span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.hud-sheet-stats b {
+  margin-left: auto;
+  font-size: 16px;
+}
+.hud-sheet-stats i {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--green);
+}
+.hud-skill-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.hud-skill-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 2px solid #e2cda2;
+}
+.hud-skill-list img {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  image-rendering: pixelated;
+  border-radius: 6px;
+}
+.hud-skill-list li.locked img {
+  filter: grayscale(1) brightness(0.7);
+}
+.hud-skill-list li > div {
+  flex: 1;
+  min-width: 0;
+}
+.hud-skill-list b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hud-skill-list .hud-tag {
+  background: #e9d3a8;
+  color: var(--ink-soft);
+}
+.hud-skill-list p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.hud-skill-list li.done .hub-tag,
+.hud-skill-list li:not(.locked) .hub-tag {
+  color: var(--green);
+}
+
+/* ---------- short screens (phones held sideways) ---------- */
+@media (max-height: 520px) and (min-width: 720px) {
+  .hud {
+    --hud-gap: 8px;
+  }
+  .hud-chat-list {
+    height: 76px;
+  }
+  .hud-dock-grid {
+    grid-template-columns: repeat(4, 56px);
+    gap: 4px;
+  }
+  .hud-dock-btn {
+    height: 54px;
+  }
+  .hud-dock-label {
+    font-size: 10px;
+  }
+  .hud-mini {
+    width: 104px;
+    height: 104px;
+  }
+  .hud-mini-frame {
+    inset: -10px;
+    width: 124px;
+    height: 124px;
+  }
+  .hud-skill {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* ---------- phones held upright: compact frame, one menu button, minimap on request ---------- */
+@media (max-width: 719px) {
+  .hud {
+    --hud-gap: 8px;
+  }
+  .hud-portrait {
+    width: 64px;
+    height: 64px;
+  }
+  .hud-face {
+    inset: 6px;
+  }
+  .hud-face canvas {
+    width: 52px;
+    height: 52px;
+  }
+  .hud-ring {
+    width: 60px;
+    height: 60px;
+  }
+  html.k-ui_hud_portrait .hud-face {
+    left: 11px;
+    top: 9px;
+    width: 42px;
+    height: 42px;
+  }
+  html.k-ui_hud_portrait .hud-face canvas {
+    width: 46px;
+    height: 46px;
+  }
+  .hud-level {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+  .hud-plate {
+    min-width: 0;
+    width: min(190px, calc(100vw - 210px));
+    margin-left: -18px;
+    padding: 5px 10px 6px 24px;
+  }
+  .hud-name b {
+    font-size: 14px;
+    max-width: 100px;
+  }
+  .hud-name span {
+    display: none;
+  }
+  .hud-track {
+    height: 14px;
+  }
+  .hud-track em {
+    font-size: 10px;
+  }
+  .hud-power {
+    font-size: 12px;
+    margin-top: 4px;
+  }
+  .hud-power span {
+    display: none;
+  }
+  .hud-pill {
+    min-width: 0;
+    height: 30px;
+  }
+  .hud-mini-toggle {
+    display: grid;
+  }
+  /* Phones fold the minimap behind its round button; wider screens always show it. */
+  .hud-mini.folded {
+    display: none;
+  }
+  .hud-mini {
+    position: absolute;
+    top: 92px;
+    right: 6px;
+    width: 120px;
+    height: 120px;
+  }
+  .hud-mini-frame {
+    inset: -10px;
+    width: 140px;
+    height: 140px;
+  }
+  .hud-skillbar {
+    gap: 3px;
+    padding: 4px 6px;
+  }
+  .hud-skill {
+    width: min(36px, calc((100vw - 60px) / 9));
+    height: min(36px, calc((100vw - 60px) / 9));
+  }
+  .hud-skill img {
+    inset: 3px;
+    width: calc(100% - 6px);
+    height: calc(100% - 6px);
+  }
+  .hud-skill-lock small {
+    font-size: 8px;
+  }
+  .hud-skill-lock .k-icon {
+    transform: scale(0.75);
+  }
+  .hud-dock {
+    bottom: calc(max(var(--hud-gap), env(safe-area-inset-bottom)) + 56px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .hud-dock-toggle {
+    display: grid !important;
+    order: 2;
+    width: 52px;
+    height: 52px;
+  }
+  .hud-dock-grid {
+    display: none;
+    order: 1;
+    grid-template-columns: repeat(4, 64px);
+    padding: 8px;
+    border-radius: 12px;
+    background: rgba(26, 21, 38, 0.94);
+    border: 2px solid var(--k-brass-2);
+    animation: hub-rise 0.18s ease-out;
+  }
+  .hud.dock-open .hud-dock-grid {
+    display: grid;
+  }
+  .hud-dock-btn {
+    height: 64px;
+  }
+  .hud-chat {
+    bottom: calc(max(var(--hud-gap), env(safe-area-inset-bottom)) + 56px);
+    width: min(280px, calc(100vw - 90px));
+  }
+  .hud-chat.closed {
+    width: auto;
+  }
+  .hud-chat-list {
+    height: 92px;
+  }
+  .hud.dock-open .hud-chat {
+    visibility: hidden;
+  }
+}
+
+/* ---------- buttons ---------- */
+.hub-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 18px;
+  border-radius: 12px;
+  border: 3px solid var(--edge);
+  background: linear-gradient(#fffaf0, var(--parch-2));
+  box-shadow: inset 0 2px 0 #fff, 0 3px 0 var(--edge-dark), 0 5px 8px var(--shadow);
+  font-weight: 600;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.hub-btn:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+.hub-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 0 #fff, 0 1px 0 var(--edge-dark);
+}
+.hub-btn:disabled {
+  opacity: 0.7;
+  filter: grayscale(0.5);
+}
+.hub-btn.primary {
+  border-color: var(--gold);
+  background: linear-gradient(#d9473e, var(--red) 55%, #8f1d22);
+  color: #fff6e6;
+  text-shadow: 0 2px 0 var(--red-dark);
+  box-shadow: inset 0 2px 0 rgba(255, 200, 170, 0.6), 0 0 0 2px var(--red-dark), 0 4px 0 2px var(--red-dark), 0 7px 12px var(--shadow);
+}
+.hub-btn.small {
+  min-height: 44px;
+  padding: 4px 14px;
+  font-size: 15px;
+}
+.hub-soon {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #e9d3a8;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+  text-shadow: none;
+}
+
+/* ---------- talk prompt ---------- */
+.hub-prompt {
+  position: absolute;
+  left: 50%;
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 84px);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px 22px 6px 8px;
+  border-radius: 14px;
+  border: 3px solid var(--gold);
+  background: linear-gradient(#d9473e, var(--red) 55%, #8f1d22);
+  color: #fff6e6 !important;
+  font-weight: 600;
+  font-size: 17px;
+  text-shadow: 0 2px 0 var(--red-dark);
+  box-shadow: inset 0 2px 0 rgba(255, 200, 170, 0.6), 0 0 0 2px var(--red-dark), 0 4px 0 2px var(--red-dark), 0 8px 14px var(--shadow);
+  animation: hub-pop 0.18s ease-out;
+}
+.hub-key {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--parch);
+  color: var(--ink);
+  text-shadow: none;
+  box-shadow: inset 0 -3px 0 #d8c39a;
+}
+@media (pointer: coarse) {
+  .hub-key {
+    display: none;
+  }
+  .hub-prompt {
+    padding-left: 22px;
+  }
+}
+@keyframes hub-pop {
+  from {
+    transform: translateX(-50%) scale(0.85);
+    opacity: 0;
+  }
+}
+
+/* ---------- banner ---------- */
+.hub-banner {
+  position: absolute;
+  left: 50%;
+  top: 16%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: #fff6dc;
+  text-shadow: 0 2px 0 #3a1e0c, 2px 0 0 #3a1e0c, -2px 0 0 #3a1e0c, 0 -2px 0 #3a1e0c, 0 4px 8px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+}
+.hub-banner.in {
+  animation: hub-banner-in 0.5s ease-out;
+}
+.hub-banner.out {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.hub-banner-title {
+  font-weight: 600;
+  font-size: clamp(24px, 4.2vw, 40px);
+  color: #ffe08a;
+}
+.hub-banner-sub {
+  margin-top: 2px;
+  font-size: clamp(14px, 2vw, 18px);
+}
+@keyframes hub-banner-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+}
+
+/* ---------- joystick ---------- */
+.hub-joy {
+  position: absolute;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 246, 220, 0.5);
+  background: rgba(20, 12, 4, 0.18);
+}
+.hub-joy-knob {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 246, 220, 0.75);
+  border: 3px solid rgba(107, 68, 38, 0.8);
+}
+
+/* ---------- panels ---------- */
+.hub-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, rgba(20, 12, 4, 0), rgba(20, 12, 4, 0.35));
+  pointer-events: auto;
+  animation: hub-fade 0.18s ease-out;
+}
+@keyframes hub-fade {
+  from {
+    opacity: 0;
+  }
+}
+.hub-dialog,
+.hub-worldmap {
+  position: relative;
+  width: min(620px, 100%);
+  max-height: calc(100% - 70px);
+  overflow: auto;
+  padding: 16px 20px 18px;
+  border: 4px solid var(--edge);
+  border-radius: 18px;
+  background: linear-gradient(var(--parch), var(--parch-2));
+  box-shadow: inset 0 3px 0 #fff, 0 5px 0 var(--edge-dark), 0 12px 24px var(--shadow);
+  animation: hub-rise 0.22s ease-out;
+}
+@keyframes hub-rise {
+  from {
+    transform: translateY(16px);
+  }
+}
+.hub-dialog-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.hub-dialog-name {
+  font-weight: 600;
+  font-size: 21px;
+  color: var(--red);
+}
+.hub-dialog-place {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.hub-dialog-text {
+  margin: 8px 0 12px;
+  font-size: 17px;
+  line-height: 1.55;
+}
+/* NPC portrait (N14): a pixel bust in a framed square on the left; the text flows beside it. */
+.hub-dialog-portrait {
+  float: left;
+  width: clamp(88px, 18vw, 132px);
+  height: clamp(88px, 18vw, 132px);
+  margin: 2px 16px 8px 0;
+  padding: 4px;
+  border: 3px solid var(--edge);
+  border-radius: 12px;
+  background: radial-gradient(circle at 40% 35%, #fff6dc, #e9d3a6);
+  image-rendering: pixelated;
+}
+.hub-dialog.has-portrait .hub-dialog-actions {
+  clear: both;
+}
+.hub-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+.hub-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.hub-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 2px solid #e2cda2;
+  font-size: 15px;
+}
+.hub-list li.locked {
+  color: var(--ink-soft);
+  background: rgba(233, 211, 168, 0.4);
+}
+.hub-tag {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.hub-list li.done .hub-tag {
+  color: var(--green);
+}
+
+/* ---------- world map ---------- */
+.hub-worldmap {
+  width: min(880px, 100%);
+  align-self: center;
+}
+.hub-worldmap-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: var(--red);
+}
+.hub-worldmap-title {
+  font-weight: 600;
+  font-size: 23px;
+}
+.hub-worldmap-sub {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.hub-map-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.hub-map-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 3px solid #d6bf92;
+  background: rgba(233, 211, 168, 0.45);
+  color: var(--ink-soft);
+}
+.hub-map-card.open {
+  border-color: var(--gold);
+  background: linear-gradient(#fffdf6, #f7e9c9);
+  color: var(--ink);
+  box-shadow: 0 0 0 2px #e5b648, 0 6px 12px var(--shadow);
+}
+.hub-map-num {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--edge);
+  color: var(--parch);
+  font-weight: 600;
+}
+.hub-map-card.open .hub-map-num {
+  background: var(--red);
+}
+.hub-map-name {
+  font-weight: 600;
+  font-size: 18px;
+}
+.hub-map-info {
+  font-size: 13px;
+}
+.hub-map-card .hub-btn {
+  margin-top: 6px;
+}
+.hub-map-card .hub-btn.admin-go {
+  width: 100%;
+  min-height: 36px;
+  padding: 2px 6px;
+  font-size: 13px;
+}
+.hub-map-lock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+@media (max-width: 719px) {
+  .hub-prompt {
+    bottom: calc(max(8px, env(safe-area-inset-bottom)) + 116px);
+  }
+}
+
+/* The online tag (src/ui/onlineBadge.ts, online.css) sits beside the power chip, dressed like the HUD. */
+html #hub-online {
+  top: 108px;
+  left: 158px;
+  border: 2px solid var(--k-brass-2);
+  background: var(--k-indigo);
+  box-shadow: inset 0 0 0 1px #120d1c, 0 2px 4px rgba(0, 0, 0, 0.4);
+  color: var(--k-cream);
+}
+html #hub-online.off,
+html #hub-online.offline {
+  color: #a99cc4;
+}
+@media (max-width: 719px) {
+  html #hub-online {
+    top: 94px;
+    left: 96px;
+    padding: 2px 9px 2px 7px;
+    font-size: 11px;
+  }
+}
+
+/* Mail / gift side buttons (only drawn while something waits behind them, src/ui/hubUi.ts sideButtons). */
+.hud-side {
+  grid-column: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: auto;
+}
+.hud-side .hud-round {
+  position: relative;
+}
+.hud-side-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #d8343a;
+  box-shadow: 0 0 0 2px #241d38;
+  color: #fff;
+  font: 600 11px/18px Prompt, sans-serif;
+  text-align: center;
+}

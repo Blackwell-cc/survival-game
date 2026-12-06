@@ -1,0 +1,1503 @@
+/* Gear screens (src/ui/gearPanels.ts): bag, blacksmith, merchant, potion shop, loot report.
+   Parchment and wood like the menus and the village; items sit in dark frames colored by rarity. */
+.gp {
+  --ink: #3b2414;
+  --ink-soft: #7a5a3e;
+  --parch: #fbf3e2;
+  --parch-2: #f3e3c3;
+  --parch-3: #e9d3a8;
+  --edge: #6b4426;
+  --edge-dark: #4a2c16;
+  --edge-light: #dcc095;
+  --red: #a8262b;
+  --red-dark: #6e1418;
+  --gold: #f4c653;
+  --green: #2f8a3a;
+  --shadow: rgba(40, 20, 5, 0.38);
+  --card: #2f1d10;
+  --card-ink: #f7ecd4;
+  --card-soft: #c9b48e;
+
+  position: relative;
+  box-sizing: border-box;
+  width: min(1060px, 100%);
+  max-height: calc(100% - 20px);
+  overflow: hidden auto;
+  align-self: center;
+  padding: 14px 16px 16px;
+  border: 4px solid var(--edge);
+  border-radius: 18px;
+  background: linear-gradient(var(--parch), var(--parch-2));
+  box-shadow: inset 0 3px 0 #fff, 0 5px 0 var(--edge-dark), 0 12px 24px var(--shadow);
+  font-family: Prompt, sans-serif;
+  color: var(--ink);
+  text-align: left;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+  animation: gp-rise 0.2s ease-out;
+}
+.gp *,
+.gp *::before,
+.gp *::after {
+  box-sizing: border-box;
+}
+.gp button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.gp button:disabled {
+  cursor: not-allowed;
+}
+.gp svg {
+  display: block;
+}
+.gp .hidden {
+  display: none !important;
+}
+.gp-ico {
+  display: block;
+  image-rendering: pixelated;
+}
+@keyframes gp-rise {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+
+/* Lobby: the same panel over a dimmed screen. */
+.gp-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(20, 12, 4, 0.6);
+  animation: gp-fade 0.18s ease-out;
+}
+.gp-dim .gp {
+  max-height: calc(100vh - 32px);
+}
+@keyframes gp-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The pieces that also appear outside a .gp window (the popup, the drop list) need the same colors. */
+.gp-popup,
+.gp-drops {
+  --ink: #3b2414;
+  --ink-soft: #7a5a3e;
+  --parch: #fbf3e2;
+  --parch-2: #f3e3c3;
+  --edge: #6b4426;
+  --edge-dark: #4a2c16;
+  --edge-light: #dcc095;
+  --red: #a8262b;
+  --gold: #f4c653;
+  --green: #2f8a3a;
+  --shadow: rgba(40, 20, 5, 0.38);
+  --card: #2f1d10;
+  --card-ink: #f7ecd4;
+  --card-soft: #c9b48e;
+}
+
+/* ---------- head ---------- */
+.gp-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.gp-title {
+  padding: 4px 22px;
+  border-radius: 12px;
+  border: 2px solid #b8862a;
+  background: linear-gradient(#8a5530, #5e3519);
+  box-shadow: inset 0 1px 0 rgba(255, 220, 160, 0.4), 0 3px 0 var(--edge-dark);
+  color: #fff3d6;
+  font-weight: 600;
+  font-size: 21px;
+  text-shadow: 0 2px 0 #3a1d0a;
+}
+.gp-who {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  color: var(--ink-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gp-x {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  border: 3px solid var(--edge);
+  background: linear-gradient(#fffaf0, var(--parch-2));
+  box-shadow: inset 0 2px 0 #fff, 0 3px 0 var(--edge-dark);
+}
+.gp-x:active {
+  transform: translateY(2px);
+}
+
+/* ---------- layout ---------- */
+.gp-body {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 280px;
+  grid-template-areas:
+    'doll mid right'
+    'stats mid right';
+  grid-template-rows: auto 1fr;
+  gap: 0 14px;
+  margin-top: 10px;
+}
+.gp-body.two {
+  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-areas: 'mid right';
+  grid-template-rows: auto;
+}
+.gp-body.one {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'mid';
+  grid-template-rows: auto;
+}
+.gp-dollsec {
+  grid-area: doll;
+}
+.gp-statsec {
+  grid-area: stats;
+}
+.gp-mid {
+  grid-area: mid;
+  min-width: 0;
+}
+.gp-right {
+  grid-area: right;
+  min-width: 0;
+}
+.gp-mid.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.gp-sec {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 8px;
+  font-weight: 600;
+  font-size: 16px;
+}
+.gp-sec::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: var(--edge-light);
+}
+.gp-sec small {
+  order: 2;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.gp-hint {
+  padding: 18px 12px;
+  border: 2px dashed var(--edge-light);
+  border-radius: 12px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ---------- item cells ---------- */
+/* The slot background and frame carry the rarity (grey, green, blue, purple, gold; gold glows). The colors come
+   from src/data/rarityLook.ts as --rar-<rarity>-* variables (gearUi.ts applyRarityTheme); the values after the
+   commas are the same ones, so the cells look right even before that runs. */
+.gp-cell {
+  --bg: var(--rar-common-bg, #5a5866);
+  --bgl: var(--rar-common-bgl, #6e6c7c);
+  --rc: var(--rar-common-rim, #cfc9b8);
+  --glow: transparent;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  padding: 0;
+  border-radius: 11px;
+  border: 3px solid var(--rc);
+  background: linear-gradient(150deg, var(--bgl) 0%, var(--bg) 58%);
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.35), inset 2px 2px 0 rgba(255, 255, 255, 0.16), 0 0 9px 1px var(--glow), 0 2px 0 var(--edge-dark);
+  color: var(--card-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+.gp-cell.r-good {
+  --bg: var(--rar-good-bg, #2f7a43);
+  --bgl: var(--rar-good-bgl, #3f9457);
+  --rc: var(--rar-good-rim, #a4e6b0);
+}
+.gp-cell.r-rare {
+  --bg: var(--rar-rare-bg, #2d5fa8);
+  --bgl: var(--rar-rare-bgl, #4078c6);
+  --rc: var(--rar-rare-rim, #b3d8ff);
+  --glow: var(--rar-rare-glow, #5ab4ff);
+}
+.gp-cell.r-epic {
+  --bg: var(--rar-epic-bg, #6b3aa0);
+  --bgl: var(--rar-epic-bgl, #8450bd);
+  --rc: var(--rar-epic-rim, #dcb8ff);
+  --glow: var(--rar-epic-glow, #c98aff);
+}
+.gp-cell.r-legendary {
+  --bg: var(--rar-legendary-bg, #c7861f);
+  --bgl: var(--rar-legendary-bgl, #e8a93a);
+  --rc: var(--rar-legendary-rim, #ffe08a);
+  --glow: var(--rar-legendary-glow, #ffcf4a);
+  animation: gp-gold 2.2s ease-in-out infinite;
+}
+@keyframes gp-gold {
+  50% {
+    box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.3), inset 2px 2px 0 rgba(255, 255, 255, 0.3), 0 0 16px 4px var(--glow), 0 2px 0 var(--edge-dark);
+  }
+}
+/* Once Codex's pixel frames (ui_item_slot_*.png, 32×32, 4 px border) exist, the game sets .slot-art on <html> and
+   they replace the code-drawn frames: 4 art px of border drawn at 2× = 8 px. */
+.slot-art .gp-cell[class*='r-'] {
+  border: 8px solid transparent;
+  border-radius: 0;
+  background: none;
+  image-rendering: pixelated;
+  box-shadow: 0 0 9px 1px var(--glow);
+}
+.slot-art .gp-cell.r-common {
+  border-image: var(--rar-common-img) 4 fill / 8px stretch;
+}
+.slot-art .gp-cell.r-good {
+  border-image: var(--rar-good-img) 4 fill / 8px stretch;
+}
+.slot-art .gp-cell.r-rare {
+  border-image: var(--rar-rare-img) 4 fill / 8px stretch;
+}
+.slot-art .gp-cell.r-epic {
+  border-image: var(--rar-epic-img) 4 fill / 8px stretch;
+}
+.slot-art .gp-cell.r-legendary {
+  border-image: var(--rar-legendary-img) 4 fill / 8px stretch;
+}
+button.gp-cell:hover {
+  filter: brightness(1.12);
+}
+.gp-cell.sel {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.gp-cell.dim .gp-ico {
+  filter: grayscale(0.85) brightness(0.65);
+}
+.gp-cell.empty {
+  --rc: #8f7552;
+  border-style: dashed;
+  background: rgba(60, 38, 20, 0.28);
+  box-shadow: none;
+  cursor: default;
+  align-content: center;
+  font-size: 11px;
+  color: #cdb88f;
+}
+.gp-cell.empty.held .gp-ico {
+  opacity: 0.35;
+}
+.gp-slot-name {
+  padding: 0 4px;
+  text-align: center;
+  line-height: 1.15;
+}
+.gp-slot-note {
+  position: absolute;
+  inset: auto 0 4px 0;
+  text-align: center;
+  font-weight: 600;
+  font-size: 12px;
+}
+.gp-plus {
+  position: absolute;
+  right: 3px;
+  bottom: 1px;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.1;
+  color: #ffe08a;
+  text-shadow: 0 1px 0 #000, 1px 0 0 #000, -1px 0 0 #000, 0 -1px 0 #000;
+}
+.gp-worn {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #2f8a3a;
+  color: #fff;
+}
+.gp-twohand {
+  position: absolute;
+  left: 4px;
+  bottom: 2px;
+  font-weight: 600;
+  font-size: 10px;
+  color: #d8c9a8;
+  text-shadow: 0 1px 0 #000;
+}
+.gp-better {
+  position: absolute;
+  right: 4px;
+  top: 1px;
+  font-size: 12px;
+  color: #62e06c;
+  text-shadow: 0 1px 0 #000, 1px 0 0 #000, -1px 0 0 #000;
+}
+.gp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 70px);
+  gap: 7px;
+  justify-content: start;
+}
+.gp-grid.loot {
+  justify-content: center;
+  gap: 10px;
+}
+.gp-grid.loot .gp-cell {
+  width: 76px;
+  height: 76px;
+}
+
+/* ---------- the doll ---------- */
+.gp-doll {
+  display: grid;
+  grid-template-columns: 70px 140px 70px;
+  grid-template-areas:
+    'head hero rightHand'
+    'body hero leftHand'
+    'legs hero ring'
+    'feet hero .';
+  gap: 6px 8px;
+  justify-content: center;
+}
+.gp-hero {
+  grid-area: hero;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 2px;
+  border-radius: 14px;
+  border: 3px solid var(--edge);
+  background: radial-gradient(circle at 50% 38%, #6e4c31, #2f1d10 78%);
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.3), 0 2px 0 var(--edge-dark);
+  color: var(--card-ink);
+  text-align: center;
+}
+.gp-hero-sprite {
+  width: 128px;
+  height: 128px;
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+  image-rendering: pixelated;
+  animation: gp-idle 1s steps(1) infinite;
+}
+@keyframes gp-idle {
+  0% {
+    background-position: 0 0;
+  }
+  50% {
+    background-position: 100% 0;
+  }
+}
+.gp-hero-name {
+  max-width: 100%;
+  padding: 0 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 15px;
+}
+.gp-hero-lv {
+  font-size: 12px;
+  color: var(--card-soft);
+}
+.gp-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.gp-slot.s-head {
+  grid-area: head;
+}
+.gp-slot.s-ring {
+  grid-area: ring;
+}
+.gp-slot.s-rightHand {
+  grid-area: rightHand;
+}
+.gp-slot.s-body {
+  grid-area: body;
+}
+.gp-slot.s-leftHand {
+  grid-area: leftHand;
+}
+.gp-slot.s-legs {
+  grid-area: legs;
+}
+.gp-slot.s-feet {
+  grid-area: feet;
+}
+.gp-slot-label {
+  font-size: 11px;
+  color: var(--ink-soft);
+  text-align: center;
+  white-space: nowrap;
+}
+.gp-cell.empty .gp-slot-name {
+  display: none;
+}
+.gp-shadow {
+  width: 72%;
+  height: auto;
+  image-rendering: pixelated;
+  justify-self: center;
+  pointer-events: none;
+}
+
+/* ---------- stats and materials ---------- */
+.gp-stats {
+  display: grid;
+  gap: 3px;
+}
+.gp-stat {
+  display: grid;
+  grid-template-columns: 1fr auto 58px;
+  gap: 8px;
+  align-items: baseline;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+}
+.gp-stat i {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+  color: var(--green);
+}
+.gp-mats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.gp-mat,
+.gp-coins {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 14px;
+}
+.gp-mat {
+  padding: 0 10px 0 2px;
+  border-radius: 999px;
+  border: 2px solid #e2cda2;
+  background: rgba(255, 255, 255, 0.55);
+}
+.gp-mat.zero {
+  opacity: 0.55;
+}
+.gp-coins b {
+  font-weight: 600;
+}
+.gp-coins.big {
+  padding: 0 14px 0 4px;
+  border-radius: 999px;
+  border: 2px solid #d9b85a;
+  background: linear-gradient(#fff6d0, #f4dd8e);
+  font-size: 18px;
+}
+
+/* ---------- tabs ---------- */
+.gp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+.gp-tab {
+  min-height: 36px;
+  padding: 3px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--edge-light);
+  background: rgba(255, 255, 255, 0.5);
+  font-weight: 600;
+  font-size: 14px;
+}
+.gp-tab.on {
+  border-color: var(--edge);
+  background: linear-gradient(#8a5530, #5e3519);
+  color: #fff3d6;
+}
+
+/* ---------- item card (detail and tooltip) ---------- */
+.gp-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gp-card {
+  --rc: var(--rar-common-rim, #cfc9b8);
+  padding: 10px 12px 12px;
+  border-radius: 12px;
+  border: 3px solid var(--rc);
+  background: var(--card);
+  color: var(--card-ink);
+  box-shadow: 0 4px 10px var(--shadow);
+}
+.gp-card.r-good {
+  --rc: var(--rar-good-rim, #a4e6b0);
+}
+.gp-card.r-rare {
+  --rc: var(--rar-rare-rim, #b3d8ff);
+}
+.gp-card.r-epic {
+  --rc: var(--rar-epic-rim, #dcb8ff);
+}
+.gp-card.r-legendary {
+  --rc: var(--rar-legendary-rim, #ffe08a);
+}
+.gp-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.gp-name {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.gp-sub {
+  font-size: 12px;
+  color: var(--card-soft);
+}
+.gp-rows {
+  display: grid;
+  gap: 2px;
+  padding: 6px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+.gp-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+  font-size: 14px;
+}
+.gp-row b {
+  font-weight: 600;
+}
+.gp-row.extra b {
+  color: #9bd4ff;
+}
+.gp-row.lost {
+  opacity: 0.7;
+}
+.gp-row i {
+  min-width: 44px;
+  font-style: normal;
+  font-size: 13px;
+  text-align: right;
+  color: var(--card-soft);
+}
+.gp-row i.up,
+.gp-need b.up {
+  color: #62e06c;
+}
+.gp-row i.down {
+  color: #ff8a7a;
+}
+.gp-req {
+  font-size: 12px;
+  color: var(--card-soft);
+}
+.gp-req.bad {
+  color: #ff8a7a;
+  font-weight: 600;
+}
+.gp-price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--card-soft);
+}
+.gp-price .gp-coins {
+  color: var(--card-ink);
+}
+.gp-mid.center .gp-price {
+  color: var(--ink-soft);
+  justify-content: center;
+}
+.gp-mid.center .gp-price .gp-coins {
+  color: var(--ink);
+}
+.gp-note {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.gp-card .gp-note {
+  color: var(--card-soft);
+  margin-bottom: 4px;
+}
+.gp-note.ok {
+  color: var(--green);
+  font-weight: 600;
+}
+.gp-warn {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--red);
+}
+
+/* floating tooltip (mouse only) */
+.gp-tip {
+  position: fixed;
+  z-index: 60;
+  width: 250px;
+  pointer-events: none;
+}
+.gp-tip .gp-card {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- buttons ---------- */
+.gp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 18px;
+  border-radius: 12px;
+  border: 3px solid var(--edge);
+  background: linear-gradient(#fffaf0, var(--parch-2));
+  box-shadow: inset 0 2px 0 #fff, 0 3px 0 var(--edge-dark), 0 5px 8px var(--shadow);
+  font-weight: 600;
+  font-size: 16px;
+  text-align: center;
+}
+.gp-btn:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+.gp-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 0 #fff, 0 1px 0 var(--edge-dark);
+}
+.gp-btn:disabled {
+  opacity: 0.6;
+  filter: grayscale(0.5);
+}
+.gp-btn.primary {
+  border-color: var(--gold);
+  background: linear-gradient(#d9473e, var(--red) 55%, #8f1d22);
+  color: #fff6e6;
+  text-shadow: 0 2px 0 var(--red-dark);
+  box-shadow: inset 0 2px 0 rgba(255, 200, 170, 0.6), 0 0 0 2px var(--red-dark), 0 4px 0 2px var(--red-dark), 0 7px 12px var(--shadow);
+}
+.gp-btn.danger {
+  border-color: var(--red-dark);
+  background: linear-gradient(#fff0ec, #f1b9ae);
+  color: var(--red-dark);
+}
+.gp-btn.small {
+  min-height: 36px;
+  padding: 2px 12px;
+  font-size: 14px;
+}
+.gp-btn.big {
+  min-height: 52px;
+  font-size: 19px;
+}
+.gp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* ---------- blacksmith ---------- */
+.gp-forge {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gp-anvil {
+  --rc: #f2efe6;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 3px solid var(--rc);
+  background: radial-gradient(circle at 20% 30%, #5b3a22, var(--card));
+  color: var(--card-ink);
+}
+.gp-anvil.r-good {
+  --rc: #62e06c;
+}
+.gp-anvil.r-rare {
+  --rc: #5ab4ff;
+}
+.gp-anvil.r-epic {
+  --rc: #c98aff;
+}
+.gp-anvil.r-legendary {
+  --rc: #ffcf4a;
+}
+.gp-plusbig {
+  margin-left: auto;
+  font-weight: 600;
+  font-size: 30px;
+  color: #ffe08a;
+  text-shadow: 0 2px 0 #000;
+}
+.gp-anvil.flash-ok {
+  animation: gp-glow 0.9s ease-out;
+}
+.gp-anvil.flash-fail,
+.gp-anvil.flash-drop {
+  animation: gp-shake 0.45s ease-out;
+}
+@keyframes gp-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 224, 138, 0.95);
+    filter: brightness(1.7);
+  }
+  100% {
+    box-shadow: 0 0 0 26px rgba(255, 224, 138, 0);
+    filter: brightness(1);
+  }
+}
+@keyframes gp-shake {
+  20% {
+    transform: translateX(-7px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+.gp-forge .gp-rows {
+  border-top: 0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: var(--card);
+  color: var(--card-ink);
+}
+.gp-needs {
+  display: grid;
+  gap: 4px;
+}
+.gp-need {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px 0 4px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 14px;
+}
+.gp-need b {
+  font-weight: 600;
+}
+.gp-need.lack {
+  background: rgba(255, 190, 170, 0.5);
+}
+.gp-need.lack b {
+  color: var(--red);
+}
+.gp-chance {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 15px;
+}
+.gp-chance b {
+  font-size: 22px;
+}
+.gp-chance b.sure {
+  color: var(--green);
+}
+.gp-result {
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 17px;
+  animation: gp-pop 0.35s ease-out;
+}
+.gp-result.ok {
+  background: #dff5d4;
+  border: 2px solid #8fcf7e;
+  color: #23691f;
+}
+.gp-result.fail,
+.gp-result.drop {
+  background: #fde3dc;
+  border: 2px solid #e0a090;
+  color: var(--red-dark);
+}
+@keyframes gp-pop {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* ---------- merchant ---------- */
+.gp-matlist {
+  display: grid;
+  gap: 8px;
+}
+.gp-matrow {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: 2px solid #e2cda2;
+  background: rgba(255, 255, 255, 0.55);
+}
+.gp-matname {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.gp-matname small {
+  color: var(--ink-soft);
+}
+.gp-matcount {
+  font-size: 18px;
+}
+.gp-matbtns {
+  display: flex;
+  gap: 6px;
+}
+
+/* ---------- potion shop ---------- */
+.gp-lead {
+  max-width: 520px;
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.gp-bottles {
+  display: flex;
+  gap: 14px;
+  padding: 10px 18px;
+  border-radius: 14px;
+  background: var(--card);
+}
+.gp-bottle .gp-ico {
+  filter: grayscale(1) brightness(0.45);
+}
+.gp-bottle.on .gp-ico {
+  filter: none;
+}
+.gp-carry {
+  font-weight: 600;
+  font-size: 17px;
+}
+
+/* ---------- loot report ---------- */
+.gp-lootline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 0 14px;
+}
+.gp-pop {
+  animation: gp-pop 0.4s ease-out both;
+}
+.gp-bestline {
+  margin-top: 12px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 17px;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
+}
+.gp-loot .gp-actions {
+  margin-top: 14px;
+}
+.gp-loot .gp-grid {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(60, 38, 20, 0.12);
+}
+
+/* ---------- character select: the worn-gear strip ---------- */
+.gp-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+.gp-strip .gp-cell {
+  width: 46px;
+  height: 46px;
+  border-width: 2px;
+  border-radius: 9px;
+}
+.gp-strip .gp-cell .gp-ico {
+  width: 32px;
+  height: 32px;
+}
+.gp-strip .gp-plus {
+  font-size: 11px;
+}
+
+/* ---------- narrower screens ---------- */
+@media (max-width: 960px) {
+  .gp-bag .gp-body {
+    grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-areas:
+      'doll right'
+      'stats right'
+      'mid mid';
+    grid-template-rows: auto 1fr auto;
+  }
+}
+@media (max-width: 700px) {
+  .gp {
+    padding: 10px 10px 12px;
+    border-radius: 14px;
+    max-height: 100%;
+  }
+  .gp-dim {
+    padding: 8px;
+  }
+  .gp-dim .gp {
+    max-height: calc(100vh - 16px);
+  }
+  .gp-title {
+    font-size: 18px;
+    padding: 3px 14px;
+  }
+  .gp-who {
+    flex-basis: 100%;
+    order: 5;
+  }
+  .gp-head .gp-coins.big {
+    margin-left: auto;
+  }
+  .gp-body,
+  .gp-bag .gp-body,
+  .gp-body.two {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'doll' 'mid' 'right' 'stats';
+    grid-template-rows: auto;
+  }
+  .gp-body.two {
+    grid-template-areas: 'mid' 'right';
+  }
+  .gp-body.one {
+    grid-template-areas: 'mid';
+  }
+  .gp-body > section + section {
+    margin-top: 8px;
+  }
+  .gp-cell,
+  .gp-grid.loot .gp-cell {
+    width: 48px;
+    height: 48px;
+    border-radius: 9px;
+  }
+  .gp-cell .gp-ico {
+    width: 32px;
+    height: 32px;
+  }
+  .gp-grid {
+    grid-template-columns: repeat(auto-fill, 48px);
+    gap: 6px;
+  }
+  .gp-doll {
+    grid-template-columns: repeat(3, 48px);
+    gap: 4px 14px;
+  }
+  .gp-plus {
+    font-size: 11px;
+  }
+  .gp-tip {
+    display: none;
+  }
+  .gp-matrow {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+  }
+  .gp-matbtns {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+}
+@media (hover: none) {
+  .gp-tip {
+    display: none;
+  }
+}
+
+/* ---------- village top bar: the bag button with the coin count under it ---------- */
+.hub-bag-btn {
+  position: relative;
+}
+.hub-bag-coins {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 9px 0 3px;
+  border-radius: 999px;
+  border: 2px solid #d9b85a;
+  background: linear-gradient(#fff6d0, #f4dd8e);
+  box-shadow: 0 2px 0 var(--edge-dark, #4a2c16);
+  color: #3b2414;
+  font: 600 13px/1.5 Prompt, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.hub-bag-coins .gp-ico {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- character select: coin count and bag button under the worn strip ---------- */
+.gp-strip-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.gp-strip .gp-cell {
+  font-family: Prompt, sans-serif;
+  cursor: pointer;
+}
+.gp-strip .gp-cell.empty {
+  cursor: default;
+  font-size: 9px;
+}
+
+/* ---------- the village and menu reset every button with an id selector (#hub-ui button, :where(#menu) button), which would beat
+   the plain class rules above: these repeat the properties that matter with one id's worth of weight. ---------- */
+:is(#hub-ui, #menu, body) .gp-btn {
+  color: #3b2414;
+  font-size: 16px;
+  font-weight: 600;
+}
+:is(#hub-ui, #menu, body) .gp-btn.primary {
+  color: #fff6e6;
+}
+:is(#hub-ui, #menu, body) .gp-btn.danger {
+  color: #6e1418;
+}
+:is(#hub-ui, #menu, body) .gp-btn.small {
+  font-size: 14px;
+}
+:is(#hub-ui, #menu, body) .gp-btn.big {
+  font-size: 19px;
+}
+:is(#hub-ui, #menu, body) .gp-tab {
+  color: #3b2414;
+  font-size: 14px;
+  font-weight: 600;
+}
+:is(#hub-ui, #menu, body) .gp-tab.on {
+  color: #fff3d6;
+}
+:is(#hub-ui, #menu, body) .gp-x {
+  color: #3b2414;
+}
+:is(#hub-ui, #menu, body) .gp-cell {
+  color: #f7ecd4;
+}
+
+/* Narrow phones: the bag button makes the village top bar one button too long, so "Characters" shows only its icon. */
+@media (max-width: 520px) {
+  #hub-ui .hub-top-right .hub-btn.small {
+    width: 44px;
+    padding: 4px;
+    font-size: 0;
+    gap: 0;
+  }
+}
+
+/* ---------- the bag: 40 slots, sort, money and materials ---------- */
+.gp-grid.bag {
+  grid-template-columns: repeat(auto-fill, 62px);
+  gap: 6px;
+}
+.gp-grid.bag .gp-cell {
+  width: 62px;
+  height: 62px;
+}
+.gp-cell.blank {
+  border: 2px solid rgba(110, 76, 44, 0.3);
+  background: rgba(60, 38, 20, 0.2);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+.gp-sort-label {
+  align-self: center;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.gp-wallet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 2px solid var(--edge-light);
+}
+.gp-wallet .gp-mats {
+  margin-top: 0;
+}
+.gp-hint.small {
+  padding: 8px;
+  font-size: 13px;
+}
+
+/* ---------- item sets ---------- */
+.gp-set {
+  margin: 0 0 8px;
+  padding: 6px 10px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.gp-set-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: #2b7a3a;
+}
+.gp-set-meta {
+  margin-bottom: 2px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.gp-set-tag {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.08);
+}
+.gp-set-tag.special {
+  background: #ffe9a8;
+  color: #7a5200;
+}
+.gp-set.special {
+  background: rgba(255, 244, 205, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(232, 176, 40, 0.6);
+}
+.gp-set-pieces small {
+  margin-left: 2px;
+  opacity: 0.7;
+}
+.gp-set-pieces {
+  display: grid;
+  gap: 1px;
+  margin: 2px 0 4px;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+}
+.gp-set-pieces li::before {
+  content: '◇ ';
+}
+.gp-set-pieces li.on {
+  color: #2b7a3a;
+  font-weight: 600;
+}
+.gp-set-pieces li.on::before {
+  content: '◆ ';
+}
+.gp-set-bonus {
+  color: var(--ink-soft);
+  opacity: 0.75;
+}
+.gp-set-bonus.on {
+  opacity: 1;
+  color: #2b7a3a;
+  font-weight: 600;
+}
+.gp-card .gp-set {
+  margin: 8px 0 6px;
+  background: rgba(255, 255, 255, 0.07);
+}
+.gp-card .gp-set-name,
+.gp-card .gp-set-pieces li.on,
+.gp-card .gp-set-bonus.on {
+  color: #8fe3a0;
+}
+.gp-card .gp-set-pieces,
+.gp-card .gp-set-bonus,
+.gp-card .gp-set-meta {
+  color: var(--card-soft);
+}
+.gp-card .gp-set.special {
+  background: rgba(255, 214, 90, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255, 214, 90, 0.4);
+}
+.gp-card .gp-set-tag.special {
+  background: #5a4300;
+  color: #ffe9a8;
+}
+.gp-sets {
+  margin-top: 6px;
+}
+
+/* ---------- the reusable item popup ---------- */
+.gp-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(15, 8, 2, 0.62);
+  font-family: Prompt, sans-serif;
+  animation: gp-fade 0.15s ease-out;
+}
+.gp-popup * {
+  box-sizing: border-box;
+}
+.gp-popup-box {
+  position: relative;
+  width: min(330px, 100%);
+  max-height: 100%;
+  overflow: hidden auto;
+  padding: 4px;
+}
+.gp-popup button {
+  font: inherit;
+  cursor: pointer;
+}
+.gp-x.small {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: #3b2414;
+}
+.gp-popup-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 30px 8px 0;
+}
+.gp-popup-chance {
+  margin: 0 30px 8px 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+.gp-chip {
+  padding: 2px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--rar-common-rim, #cfc9b8);
+  background: var(--rar-common-bg, #5a5866);
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+}
+.gp-chip.r-good {
+  border-color: var(--rar-good-rim, #a4e6b0);
+  background: var(--rar-good-bg, #2f7a43);
+}
+.gp-chip.r-rare {
+  border-color: var(--rar-rare-rim, #b3d8ff);
+  background: var(--rar-rare-bg, #2d5fa8);
+}
+.gp-chip.r-epic {
+  border-color: var(--rar-epic-rim, #dcb8ff);
+  background: var(--rar-epic-bg, #6b3aa0);
+}
+.gp-chip.r-legendary {
+  border-color: var(--rar-legendary-rim, #ffe08a);
+  background: var(--rar-legendary-bg, #c7861f);
+}
+.gp-chip.on {
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+}
+
+/* ---------- what a stage drops ---------- */
+.gp-drops {
+  display: block;
+  min-width: 0;
+  font-family: Prompt, sans-serif;
+  color: var(--ink);
+  text-align: left;
+}
+.gp-drops * {
+  box-sizing: border-box;
+}
+.gp-drops button {
+  font: inherit;
+  cursor: pointer;
+}
+.gp-drop {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+}
+.gp-drop .gp-cell {
+  width: 52px;
+  height: 52px;
+}
+.gp-drop-text {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+.gp-drop-text small {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.gp-drop-rate {
+  min-width: 48px;
+  font-weight: 600;
+  font-size: 15px;
+  text-align: right;
+}
+.gp-drop.excl {
+  margin: 4px 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 2px solid #e2b64a;
+  background: linear-gradient(90deg, rgba(255, 207, 74, 0.3), rgba(255, 207, 74, 0.06));
+}
+.gp-drop.excl .gp-drop-rate {
+  color: #8a5000;
+}
+.gp-sec.gold {
+  color: #8a5000;
+}
+.gp-sec.green {
+  color: #2b7a3a;
+}
+.gp-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border: 1.5px solid rgba(59, 36, 20, 0.55);
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+.gp-excl-tag {
+  font-weight: 600;
+  color: #8a5000;
+}
+.gp-sec.rr-rare {
+  color: #2468a8;
+}
+.gp-sec.rr-epic {
+  color: #7a3fb8;
+}
+.gp-sec.rr-legendary {
+  color: #8a5000;
+}
+.gp-drop-note.raresnote {
+  margin-top: 10px;
+}
+.gp-drop-note {
+  margin: 0 0 4px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.gp-drop-note.chest {
+  margin-top: 8px;
+  font-weight: 600;
+  color: #8a5000;
+}
+.gp-droppanel {
+  width: min(560px, 100%);
+}
+
+/* ---------- phones: the character window ---------- */
+@media (max-width: 960px) {
+  .gp-bag .gp-body {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .gp-doll {
+    grid-template-columns: 48px 100px 48px;
+    gap: 4px 10px;
+  }
+  .gp-hero-sprite {
+    width: 96px;
+    height: 96px;
+  }
+  .gp-hero-name {
+    font-size: 13px;
+  }
+  .gp-grid.bag {
+    grid-template-columns: repeat(auto-fill, 48px);
+    gap: 5px;
+  }
+  .gp-grid.bag .gp-cell {
+    width: 48px;
+    height: 48px;
+  }
+  .gp-drop .gp-cell {
+    width: 46px;
+    height: 46px;
+  }
+}

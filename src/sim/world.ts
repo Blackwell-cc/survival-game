@@ -1,17 +1,23 @@
 import { ATK_PER_CHAR_LEVEL, CLASSES, CRIT_MULTIPLIER, HP_PER_CHAR_LEVEL, unlockedSkills, type ClassId } from '../data/classes';
+import type { FullStats } from '../data/gear';
 import { BIG_GEM_LEVELS, BOMB, BREAD_HEAL, CHEST, CHEST_LOOT, CRATE, CRATE_LOOT, POTION, type ChestKind, type ItemId } from '../data/items';
 import { ELITE, MONSTERS, type MonsterId } from '../data/monsters';
 import { PASSIVES, type PassiveId } from '../data/passives';
 import { MAX_SKILL_LEVEL, SKILLS, skillStats, type SkillId } from '../data/skills';
-import { monsterArrivals, swarmAt, type StageDef, type StageEvent } from '../data/stages';
+import { monsterArrivals, RED_WARN_SECONDS, swarmRateMul, type StageDef, type StageEvent } from '../data/stages';
+import { updateArrows, type Arrow } from './archer';
+import { updateGlobs, type Glob } from './slime';
 import { createBossBrain, updateBoss, type BossBrain } from './boss';
-import { DT } from './constants';
+import { personalPhase, steerEnemy } from './behaviour';
+import { DT, GEM } from './constants';
 import { SpatialGrid } from './grid';
+import { ObstacleIndex, buildMap, objectiveClearZones } from './mapgen';
+import { Objective } from './objectives';
 import { MAX_CHAR_LEVEL } from './charLevel';
 import { SLOT_LEVELS, rollChoices, slotsAt, xpToNext } from './progression';
 import { Rng } from './rng';
 import { RETRY, fireSkill, updateStrikes } from './skills';
-import type { Choice, Effect, Enemy, Hazard, OwnedSkill, Phase, Pickup, PickupKind, Player, Projectile, Prop, SimEvent, Strike } from './types';
+import type { Choice, Effect, Enemy, Hazard, MapLayout, OwnedSkill, Phase, Pickup, PickupKind, Player, Projectile, Prop, SimEvent, Strike } from './types';
 
 const PLAYER_RADIUS = 13;
 const BASE_PICKUP_RADIUS = 44;
@@ -30,8 +36,16 @@ const WIN_DELAY = 2;
 const CHEST_RADIUS = 18;
 /** New crates keep at least this far from other props. */
 const PROP_SPACING = 48;
+/** Monsters bump into obstacles with this share of their body, so crowds flow round trees instead of piling up. */
+const ENEMY_BODY = 0.8;
+/** How hard a monster stuck against an obstacle slides sideways round it (share of its speed). */
+const SLIDE = 0.6;
+/** Spawn points are kept this clear of obstacles. */
+const SPAWN_CLEARANCE = 16;
 /** Highest in-run level the admin panel can set. */
 const ADMIN_MAX_LEVEL = 99;
+/** Rings may go this far over the stage's monster cap (see roomForMonsters; boss.ts has its own for minions). */
+const RING_HEADROOM = 40;
 
 export interface WorldOptions {
   stage: StageDef;
@@ -41,6 +55,10 @@ export interface WorldOptions {
   classId: ClassId;
   /** Permanent character level from the save. */
   charLevel: number;
+  /** Stats from the worn gear (src/sim/bag.ts gearStats); left out = none. */
+  gear?: FullStats;
+  /** Potions carried in from the village; left out = POTION.start. */
+  potions?: number;
 }
 
 export interface RunSummary {
@@ -51,6 +69,21 @@ export interface RunSummary {
   classId: ClassId;
   /** Every point of EXP picked up this run (goes to the character level after the run). */
   xpCollected: number;
+  /** A lost run: the wagon or farm fell, or too many crates were stolen, instead of the hero's HP running out. */
+  failedBy: 'objective' | null;
+  /** Hero HP left, 0–1 (stars on the zone map). */
+  hpRatio: number;
+  /** Wagon or farm HP left, or crates kept, 0–1; null without an objective. */
+  objectiveRatio: number | null;
+  /** What the run left behind, for the drops rolled afterwards (src/sim/loot.ts). */
+  mapId: string;
+  /** The drop table this run pays from: a zone stage's own table, else the map's. */
+  dropId: string;
+  killsBy: Record<string, number>;
+  elites: number;
+  chests: number;
+  /** Potions still carried at the end; they stay with the character. */
+  potions: number;
 }
 
 /**
@@ -63,22 +96,40 @@ export class World {
   readonly player: Player;
   readonly enemies: Enemy[] = [];
   readonly projectiles: Projectile[] = [];
+  /** Arrows shot by bandit archers (src/sim/archer.ts). */
+  readonly arrows: Arrow[] = [];
+  /** Goo spat by poison slimes and rained by King Slime (src/sim/slime.ts). */
+  readonly globs: Glob[] = [];
   readonly pickups: Pickup[] = [];
   readonly hazards: Hazard[] = [];
   readonly strikes: Strike[] = [];
   /** Chests and breakable crates/barrels on the field. */
   readonly props: Prop[] = [];
+  /** This run's map: edge, obstacles, scenery and landmarks (src/sim/mapgen.ts). */
+  readonly map: MapLayout;
+  private readonly blockers: ObstacleIndex;
+  private readonly pushed = { x: 0, y: 0, nx: 0, ny: 0 };
   effects: Effect[] = [];
   time = 0;
   phase: Phase = 'playing';
   kills = 0;
+  /** Run tallies for the drops rolled at the end (summary()). */
+  killsBy: Record<string, number> = {};
+  elitesKilled = 0;
+  chestsOpened = 0;
+  /** Stats from worn gear, added in recomputeStats. */
+  private readonly gear: FullStats = { hp: 0, atk: 0, def: 0, speed: 0, crit: 0, cdr: 0, magnet: 0 };
   choices: Choice[] = [];
   xpCollected = 0;
   boss: BossBrain | null = null;
+  /** The stage's side goal (wagon, farm or raid), or null on plain survival and boss stages. */
+  readonly objective: Objective | null;
+  /** true once the run was lost to the objective (src/sim/objectives.ts). */
+  private failedByObjective = false;
   spawnRadius: number;
   /** Movement wish from keyboard or joystick, length 0..1. */
   readonly input = { x: 0, y: 0 };
-  /** true: slot skills fire on their own. false: they wait for requestCast (keys 1–4 / skill buttons). */
+  /** true: slot skills fire on their own. false: they wait for requestCast (keys 1–5 / skill buttons). */
   autoCast = true;
   /** Admin panel (testing only): no damage reaches the hero. */
   godMode = false;
@@ -93,6 +144,9 @@ export class World {
   private spawnCarry = 0;
   private nextStageEvent = 0;
   private nextSwarm = 0;
+  /** The next Red Zone that has not been warned about yet, and the second the one going on ends (-1: none). */
+  private nextWarn = 0;
+  private redUntil = -1;
   private nextArrival = 0;
   private readonly arrivals: { at: number; monster: MonsterId }[];
   private nextEnemyId = 1;
@@ -111,6 +165,9 @@ export class World {
     this.rng = new Rng(options.seed);
     this.spawnRadius = options.spawnRadius;
     this.arrivals = monsterArrivals(options.stage);
+    this.map = buildMap(options.stage.map, options.seed, objectiveClearZones(options.stage.objective));
+    this.objective = options.stage.objective ? new Objective(options.stage.objective) : null;
+    this.blockers = new ObstacleIndex(this.map.obstacles, this.map.half);
     const charLevel = Math.max(1, Math.floor(options.charLevel));
     this.player = {
       x: 0, y: 0, prevX: 0, prevY: 0,
@@ -118,15 +175,16 @@ export class World {
       hp: 0, maxHp: 0, speed: 0, atk: 0, def: 0, crit: 0, cooldownMul: 1, areaMul: 1, knockbackMul: 1,
       pickupRadius: BASE_PICKUP_RADIUS, regen: 0, radius: PLAYER_RADIUS,
       faceX: 1, faceY: 0, moving: false, invulnerable: 0,
-      buffTime: 0, buffDamage: 0, buffSpeed: 0,
+      buffTime: 0, buffDamage: 0, buffSpeed: 0, slow: 0, slowTime: 0,
       shield: 0, shieldMax: 0, shieldTime: 0, dash: null,
       basic: { id: CLASSES[options.classId].basic, level: 1, timer: 0.5, cooldown: 0 },
       skills: [],
       slots: slotsAt(1),
       skillSet: unlockedSkills(options.classId, charLevel),
       passives: [],
-      potions: POTION.start, potionTimer: 0,
+      potions: Math.max(0, Math.min(POTION.max, Math.floor(options.potions ?? POTION.start))), potionTimer: 0,
     };
+    if (options.gear) Object.assign(this.gear, options.gear);
     this.recomputeStats();
   }
 
@@ -142,9 +200,12 @@ export class World {
     this.spawnMonsters();
     if (this.boss) updateBoss(this, this.boss);
     this.moveEnemies();
+    this.updateObjective();
     this.useSkills();
     this.moveProjectiles();
     updateStrikes(this);
+    updateArrows(this);
+    updateGlobs(this);
     this.updateHazards();
     this.touchPlayer();
     this.updatePickups();
@@ -173,7 +234,13 @@ export class World {
 
   summary(): RunSummary {
     const p = this.player;
-    return { won: this.phase === 'won', time: this.time, kills: this.kills, level: p.level, classId: p.classId, xpCollected: this.xpCollected };
+    return {
+      won: this.phase === 'won', time: this.time, kills: this.kills, level: p.level, classId: p.classId, xpCollected: this.xpCollected,
+      failedBy: this.failedByObjective ? 'objective' : null,
+      hpRatio: p.maxHp > 0 ? Math.max(0, Math.min(1, p.hp / p.maxHp)) : 0,
+      objectiveRatio: this.objective ? this.objective.ratio() : null,
+      mapId: this.stage.id, dropId: this.stage.drops ?? this.stage.id, killsBy: { ...this.killsBy }, elites: this.elitesKilled, chests: this.chestsOpened, potions: p.potions,
+    };
   }
 
   /** Radius of the frost aura around the hero, or 0 without it (the renderer draws it). */
@@ -189,13 +256,24 @@ export class World {
       this.nextStageEvent++;
     }
     while (this.nextSwarm < this.stage.swarms.length && this.stage.swarms[this.nextSwarm].from < seconds) this.nextSwarm++;
+    while (this.nextWarn < this.stage.swarms.length && this.stage.swarms[this.nextWarn].from < seconds) this.nextWarn++;
     while (this.nextArrival < this.arrivals.length && this.arrivals[this.nextArrival].at < seconds) this.nextArrival++;
-    while (this.nextWoodChest < seconds) this.nextWoodChest += CHEST.woodEvery;
+    // Jump the chest timer in one step (a loop here never ended for ?t=Infinity, review X5a #1).
+    if (this.nextWoodChest < seconds) this.nextWoodChest += Math.ceil((seconds - this.nextWoodChest) / CHEST.woodEvery) * CHEST.woodEvery;
     this.nextCrate = Math.max(this.nextCrate, seconds + CRATE.every);
+  }
+
+  /**
+   * How many more monsters the stage allows right now. Rings, elites and boss minions get a little
+   * headroom over the normal cap so set pieces still happen, but never grow without limit (review X5a #7).
+   */
+  roomForMonsters(extra = 0): number {
+    return Math.max(0, this.stage.maxMonsters + extra - this.enemyCount);
   }
 
   /** Testing shortcut: level up at once, taking random choices. */
   levelUpTo(level: number): void {
+    level = Math.min(Math.floor(level), ADMIN_MAX_LEVEL);
     while (this.player.level < level) {
       this.gainXp(this.player.xpNext - this.player.xp);
       if (this.phase === 'playing') this.openChoice();
@@ -224,7 +302,7 @@ export class World {
 
   /**
    * Gives, levels or removes (level 0) a class skill; the basic attack stays at level 1 or more.
-   * Returns false when the skill is new and all four slots are taken.
+   * Returns false when the skill is new and all slots are taken.
    */
   adminSetSkill(id: SkillId, level: number): boolean {
     const p = this.player;
@@ -274,7 +352,9 @@ export class World {
   /** Puts a chest just ahead of the hero. */
   adminSpawnChest(kind: ChestKind): void {
     const p = this.player;
-    const chest = this.addChest(kind, p.x + p.faceX * 90, p.y + p.faceY * 90);
+    const at = { x: p.x + p.faceX * 90, y: p.y + p.faceY * 90 };
+    this.settle(at, CHEST_RADIUS);
+    const chest = this.addChest(kind, at.x, at.y);
     if (kind === 'wood') this.emit({ type: 'chestSpawn', x: chest.x, y: chest.y });
   }
 
@@ -411,25 +491,40 @@ export class World {
     return amount;
   }
 
+  /** The nearest point to x,y that is inside the map and clear of obstacles (for things that appear: sprouts, packs). */
+  clearSpot(x: number, y: number): { x: number; y: number } {
+    const point = { x, y };
+    this.settle(point, SPAWN_CLEARANCE);
+    return point;
+  }
+
   spawnEnemy(id: MonsterId, x: number, y: number, elite = false): Enemy {
     const def = MONSTERS[id];
-    const growth = def.boss ? 1 : 1 + this.stage.hpPerMinute * (this.time / 60);
-    const hp = Math.round(def.hp * growth * (elite ? ELITE.hp : 1));
-    const scale = elite ? ELITE.scale : 1;
+    const stage = this.stage;
+    const growth = def.boss ? 1 : 1 + stage.hpPerMinute * (this.time / 60);
+    // Zone stages (src/data/zones.ts) scale monsters up or down along a zone's ten stages.
+    const hpMul = (stage.monsterHpMul ?? 1) * (stage.hpMulBy?.[id] ?? 1) * (def.boss ? stage.bossHpMul ?? 1 : 1);
+    const dmgMul = ((def.boss ? stage.bossDmgMul : undefined) ?? stage.monsterDmgMul ?? 1) * (stage.dmgMulBy?.[id] ?? 1);
+    const hp = Math.round(def.hp * growth * hpMul * (elite ? ELITE.hp : 1));
+    const scale = (elite ? ELITE.scale : 1) * (def.boss ? stage.bossScale ?? 1 : 1);
+    const enemyId = this.nextEnemyId++;
+    const phase = personalPhase(enemyId);
     const enemy: Enemy = {
       alive: true,
-      id: this.nextEnemyId++,
+      id: enemyId,
       def,
       elite,
       x, y, prevX: x, prevY: y,
       hp, maxHp: hp,
       radius: def.radius * scale,
       speed: def.speed * (elite ? ELITE.speed : 1) * this.rng.range(0.9, 1.1),
-      damage: def.damage * (elite ? ELITE.damage : 1),
+      damage: def.damage * dmgMul * (elite ? ELITE.damage : 1),
       xp: def.xp * (elite ? ELITE.xp : 1),
       knockResist: elite ? Math.max(def.knockResist, ELITE.knockResist) : def.knockResist,
       scale,
       vx: 0, vy: 0, z: 0, flash: 0, slow: 0, slowTime: 0, stunTime: 0,
+      // Special moves (src/sim/behaviour.ts): a wolf waits a moment before its first lunge, so a pack doesn't lunge as one.
+      act: 0, actTime: 0, cool: def.ai?.kind === 'wolf' ? 0.6 + phase * 2.4 : 0, dirX: 0, dirY: 0, phase, goal: -1,
     };
     this.enemies.push(enemy);
     this.enemyCount++;
@@ -463,6 +558,7 @@ export class World {
       p.moving = true;
       p.x += p.dash.vx * DT;
       p.y += p.dash.vy * DT;
+      this.settle(p, p.radius);
       return;
     }
     let ix = this.input.x;
@@ -478,9 +574,38 @@ export class World {
       p.faceX = ix / l;
       p.faceY = iy / l;
     }
-    const speed = p.speed * (p.buffTime > 0 ? 1 + p.buffSpeed : 1);
+    const speed = p.speed * (p.buffTime > 0 ? 1 + p.buffSpeed : 1) * (p.slowTime > 0 ? 1 - p.slow : 1);
     p.x += ix * speed * DT;
     p.y += iy * speed * DT;
+    // Also catches a Blink that landed in a tree or past the edge last tick.
+    this.settle(p, p.radius);
+  }
+
+  /** Keeps a body inside the map's edge and out of every obstacle. */
+  private settle(body: { x: number; y: number }, radius: number): void {
+    const w = this.map.walk;
+    this.blockers.pushOut(clamp(body.x, -w, w), clamp(body.y, -w, w), radius, this.pushed);
+    body.x = clamp(this.pushed.x, -w, w);
+    body.y = clamp(this.pushed.y, -w, w);
+  }
+
+  /**
+   * A spawn point `dist` from the hero, inside the map and clear of obstacles: in a random direction, or
+   * within `spread` of `base`. Near a corner, where no direction fits, the nearest point inside the map.
+   */
+  private pointAround(dist: number, base?: number, spread = Math.PI): { x: number; y: number } {
+    const p = this.player;
+    const w = this.map.walk - 10;
+    let angle = 0;
+    for (let tries = 0; tries < 10; tries++) {
+      angle = base === undefined ? this.rng.range(0, Math.PI * 2) : base + this.rng.range(-spread, spread);
+      const x = p.x + Math.cos(angle) * dist;
+      const y = p.y + Math.sin(angle) * dist;
+      if (Math.abs(x) <= w && Math.abs(y) <= w && !this.blockers.blocked(x, y, SPAWN_CLEARANCE)) return { x, y };
+    }
+    const point = { x: p.x + Math.cos(angle) * dist, y: p.y + Math.sin(angle) * dist };
+    this.settle(point, SPAWN_CLEARANCE);
+    return point;
   }
 
   /** Charge: hits each monster on the way once, then counts the dash down. */
@@ -512,27 +637,58 @@ export class World {
       this.runStageEvent(stage.events[this.nextStageEvent++]);
     }
     if (this.winTimer >= 0) return;
+    while (this.nextWarn < stage.swarms.length && stage.swarms[this.nextWarn].from - RED_WARN_SECONDS <= this.time) {
+      const warned = stage.swarms[this.nextWarn++];
+      if (warned.red && warned.from > this.time) this.emit({ type: 'redZone', phase: 'warn', secs: Math.max(1, Math.ceil(warned.from - this.time)) });
+    }
     while (this.nextSwarm < stage.swarms.length && stage.swarms[this.nextSwarm].from <= this.time) {
-      this.nextSwarm++;
-      this.emit({ type: 'swarm' });
+      const swarm = stage.swarms[this.nextSwarm++];
+      if (swarm.red) {
+        this.redUntil = swarm.to;
+        this.emit({ type: 'redZone', phase: 'start', secs: Math.round(swarm.to - swarm.from) });
+      } else {
+        this.emit({ type: 'swarm' });
+      }
+    }
+    if (this.redUntil >= 0 && this.time >= this.redUntil) {
+      this.redUntil = -1;
+      this.emit({ type: 'redZone', phase: 'end', secs: 0 });
     }
     while (this.nextArrival < this.arrivals.length && this.arrivals[this.nextArrival].at <= this.time) {
       this.emit({ type: 'monsterArrive', monster: this.arrivals[this.nextArrival++].monster });
     }
-    if (!this.bossSpawned && this.time >= stage.bossAt) this.spawnBoss();
+    if (!this.bossSpawned && !stage.noBoss && !stage.bossOnObjective && this.time >= stage.bossAt) this.spawnBoss();
 
     this.spawnCarry += this.spawnRate() * DT;
     while (this.spawnCarry >= 1) {
       this.spawnCarry -= 1;
       if (this.enemyCount >= stage.maxMonsters) continue;
-      const angle = this.rng.range(0, Math.PI * 2);
-      const dist = this.spawnRadius + this.rng.range(0, 60);
-      this.spawnEnemy(this.pickMonster(), this.player.x + Math.cos(angle) * dist, this.player.y + Math.sin(angle) * dist);
+      const at = this.pointAround(this.spawnRadius + this.rng.range(0, 60));
+      // A pack uses up several spawns' worth of budget at once, so wolves don't make the field denser than other monsters.
+      this.spawnCarry -= this.spawnGroup(this.pickMonster(), at.x, at.y) - 1;
     }
   }
 
+  /** Spawns one monster, or a whole pack of them round x,y for monsters that come in packs. Returns how many. */
+  private spawnGroup(id: MonsterId, x: number, y: number): number {
+    const pack = MONSTERS[id].pack;
+    if (!pack) {
+      this.spawnEnemy(id, x, y);
+      return 1;
+    }
+    const count = pack.min + this.rng.int(pack.max - pack.min + 1);
+    for (let k = 0; k < count; k++) {
+      const angle = this.rng.range(0, Math.PI * 2);
+      const dist = k === 0 ? 0 : this.rng.range(pack.spread * 0.35, pack.spread);
+      const at = this.clearSpot(x + Math.cos(angle) * dist, y + Math.sin(angle) * dist);
+      this.spawnEnemy(id, at.x, at.y);
+    }
+    return count;
+  }
+
   private spawnRate(): number {
-    return this.baseSpawnRate() * (swarmAt(this.stage, this.time)?.rateMul ?? 1);
+    const field = this.bossSpawned ? this.stage.bossFieldMul ?? 1 : 1;
+    return this.baseSpawnRate() * swarmRateMul(this.stage, this.time) * field;
   }
 
   private baseSpawnRate(): number {
@@ -553,32 +709,56 @@ export class World {
     for (const entry of this.stage.mix) if (entry.from <= this.time) weights = entry.weights;
     const entries = Object.entries(weights) as [MonsterId, number][];
     const total = entries.reduce((sum, [, w]) => sum + w, 0);
-    let roll = this.rng.next() * total;
-    for (const [id, w] of entries) {
-      roll -= w;
-      if (roll < 0) return id;
+    // A monster with a `maxAlive` (the archers) that is already at its limit is swapped for another pick, up to a few tries.
+    for (let attempt = 0; attempt < 4; attempt++) {
+      let roll = this.rng.next() * total;
+      let picked = entries[0][0];
+      for (const [id, w] of entries) {
+        roll -= w;
+        if (roll < 0) {
+          picked = id;
+          break;
+        }
+      }
+      const cap = MONSTERS[picked].maxAlive;
+      if (cap === undefined || this.countAlive(picked) < cap) return picked;
     }
-    return entries[0][0];
+    return entries.find(([id]) => MONSTERS[id].maxAlive === undefined)?.[0] ?? entries[0][0];
+  }
+
+  private countAlive(id: MonsterId): number {
+    let n = 0;
+    for (const e of this.enemies) if (e.alive && e.def.id === id) n++;
+    return n;
   }
 
   private runStageEvent(event: StageEvent): void {
     const p = this.player;
     if (event.kind === 'ring') {
-      for (let i = 0; i < event.count; i++) {
+      // Near the edge, the part of the ring outside the map steps out of the forest instead.
+      const count = Math.min(event.count, this.roomForMonsters(RING_HEADROOM));
+      for (let i = 0; i < count; i++) {
         const angle = (i / event.count) * Math.PI * 2;
-        this.spawnEnemy(event.monster, p.x + Math.cos(angle) * this.spawnRadius, p.y + Math.sin(angle) * this.spawnRadius);
+        const at = { x: p.x + Math.cos(angle) * this.spawnRadius, y: p.y + Math.sin(angle) * this.spawnRadius };
+        this.settle(at, SPAWN_CLEARANCE);
+        this.spawnEnemy(event.monster, at.x, at.y);
       }
     } else {
-      const angle = this.rng.range(0, Math.PI * 2);
-      this.spawnEnemy(event.monster, p.x + Math.cos(angle) * this.spawnRadius, p.y + Math.sin(angle) * this.spawnRadius, true);
+      // An elite pack arrives together, spread round the hero.
+      const count = Math.min(event.count ?? 1, Math.max(1, this.roomForMonsters(RING_HEADROOM)));
+      const first = this.rng.range(0, Math.PI * 2);
+      for (let i = 0; i < count; i++) {
+        const at = this.pointAround(this.spawnRadius, first + (i / count) * Math.PI * 2, count > 1 ? 0.5 : undefined);
+        this.spawnEnemy(event.monster, at.x, at.y, true);
+      }
     }
   }
 
   private spawnBoss(): void {
     this.bossSpawned = true;
     const p = this.player;
-    const angle = Math.atan2(p.faceY, p.faceX);
-    const boss = this.spawnEnemy(this.stage.boss, p.x + Math.cos(angle) * this.spawnRadius, p.y + Math.sin(angle) * this.spawnRadius);
+    const at = this.pointAround(this.spawnRadius, Math.atan2(p.faceY, p.faceX), 1.2);
+    const boss = this.spawnEnemy(this.stage.boss, at.x, at.y);
     this.boss = createBossBrain(boss);
     this.emit({ type: 'bossSpawn' });
   }
@@ -599,23 +779,33 @@ export class World {
       if (e.stunTime > 0) {
         // Dazed: no chasing, but knockback still slides it.
         e.stunTime -= DT;
+        e.act = 0;
         e.x += e.vx * DT;
         e.y += e.vy * DT;
         e.vx *= 0.82;
         e.vy *= 0.82;
+        this.settle(e, e.radius * ENEMY_BODY);
         continue;
       }
 
-      const dx = p.x - e.x;
-      const dy = p.y - e.y;
+      // Escort and defend stages: raiders (about 60% of the monsters on an escort stage, all of them on a defend stage)
+      // go for the wagon or farm instead of the hero, stop beside it and hit it (src/sim/objectives.ts).
+      const aim = this.objective?.aimFor(e) ?? null;
+      const dx = (aim ? aim.x : p.x) - e.x;
+      const dy = (aim ? aim.y : p.y) - e.y;
       const dist = Math.hypot(dx, dy) || 1;
-      if (!e.def.boss && dist > this.spawnRadius * 1.8) {
+      const raider = e.def.ai?.kind === 'raider' && this.objective?.def.kind === 'raid';
+      if (!e.def.boss && !aim && !raider && dist > this.spawnRadius * 1.8) {
         this.bringBack(e);
         continue;
       }
-      const speed = e.speed * (1 - e.slow);
-      let mx = (dx / dist) * speed * DT + e.vx * DT;
-      let my = (dy / dist) * speed * DT + e.vy * DT;
+      // Bats, wolves, raiders: their own heading and speed (src/sim/behaviour.ts); everyone else walks straight at the hero.
+      const steer = e.def.ai ? steerEnemy(this, e, dx, dy, dist) : null;
+      // Beside the wagon or farm: stand still and hit it (the blows are timed in objectives.ts).
+      const holding = aim !== null && dist < aim.radius + e.radius * 0.5;
+      const speed = e.speed * (1 - e.slow) * (steer ? steer.speedMul : 1) * (holding ? 0 : 1);
+      let mx = (steer ? steer.dirX : dx / dist) * speed * DT + e.vx * DT;
+      let my = (steer ? steer.dirY : dy / dist) * speed * DT + e.vy * DT;
       e.vx *= 0.82;
       e.vy *= 0.82;
 
@@ -655,26 +845,62 @@ export class World {
           }
         }
       }
-      e.x += mx;
-      e.y += my;
+      if (e.z > 10) {
+        // In the air (the boss's jump): over everything.
+        e.x += mx;
+        e.y += my;
+        continue;
+      }
+      if (steer?.fly) {
+        // Bats fly over trees and rocks; only the map's edge stops them.
+        const w = this.map.walk;
+        e.x = clamp(e.x + mx, -w, w);
+        e.y = clamp(e.y + my, -w, w);
+        continue;
+      }
+      this.moveRound(e, mx, my, dx, dy, speed);
     }
+  }
+
+  /**
+   * Moves a monster and keeps it out of obstacles. One that bumps into a tree or rock also slides
+   * sideways round it, towards the side the hero is on, so it never stalls behind it (no path finding).
+   */
+  private moveRound(e: Enemy, mx: number, my: number, toX: number, toY: number, speed: number): void {
+    const radius = e.radius * ENEMY_BODY;
+    const w = this.map.walk;
+    const hit = this.pushed;
+    this.blockers.pushOut(clamp(e.x + mx, -w, w), clamp(e.y + my, -w, w), radius, hit);
+    let x = hit.x;
+    let y = hit.y;
+    if (hit.nx !== 0 || hit.ny !== 0) {
+      const tx = -hit.ny;
+      const ty = hit.nx;
+      const along = tx * toX + ty * toY;
+      // Straight on, both ways round are as good: each monster keeps its own side, so they don't jitter.
+      const side = along > 4 ? 1 : along < -4 ? -1 : e.id % 2 === 0 ? 1 : -1;
+      this.blockers.pushOut(x + tx * side * speed * SLIDE * DT, y + ty * side * speed * SLIDE * DT, radius, hit);
+      x = hit.x;
+      y = hit.y;
+    }
+    e.x = clamp(x, -w, w);
+    e.y = clamp(y, -w, w);
   }
 
   /** Monsters left far behind reappear ahead of the hero, so the pressure stays on. */
   private bringBack(e: Enemy): void {
     const p = this.player;
-    const angle = Math.atan2(p.faceY, p.faceX) + this.rng.range(-1.2, 1.2);
-    const dist = this.spawnRadius + this.rng.range(0, 40);
-    e.x = e.prevX = p.x + Math.cos(angle) * dist;
-    e.y = e.prevY = p.y + Math.sin(angle) * dist;
+    const at = this.pointAround(this.spawnRadius + this.rng.range(0, 40), Math.atan2(p.faceY, p.faceX), 1.2);
+    e.x = e.prevX = at.x;
+    e.y = e.prevY = at.y;
     e.vx = e.vy = 0;
   }
 
   private useSkills(): void {
     const p = this.player;
     this.tickSkill(p.basic, true);
-    // Auras (Frost Ring) work all the time, so they stay automatic in manual mode too.
-    for (const skill of p.skills) this.tickSkill(skill, this.autoCast || SKILLS[skill.id].kind === 'aura');
+    // Auras (Frost Ring) and orbits (Spinning Blades) work all the time, so they stay automatic in manual mode too.
+    for (const skill of p.skills) this.tickSkill(skill, this.autoCast || SKILLS[skill.id].kind === 'aura' || SKILLS[skill.id].kind === 'orbit');
     if (this.autoCast) {
       this.castQueue.length = 0;
       return;
@@ -763,6 +989,10 @@ export class World {
         }
         b.hitIds.push(e.id);
         this.damageEnemy(e, b.damage, b.x - b.vx, b.y - b.vy, b.knockback);
+        if (b.slow > 0) {
+          e.slow = Math.max(e.slow, b.slow);
+          e.slowTime = Math.max(e.slowTime, 1.5);
+        }
         b.pierce--;
         if (b.pierce < 0) b.alive = false;
       });
@@ -779,6 +1009,11 @@ export class World {
         continue;
       }
       if (this.winTimer >= 0 || p.dash || Math.hypot(p.x - h.x, p.y - h.y) > h.radius + p.radius * 0.5) continue;
+      if (h.slow) {
+        // A spore cloud drags at the hero's feet for a moment after they step out.
+        p.slow = Math.max(p.slow, h.slow);
+        p.slowTime = 0.35;
+      }
       this.puddleCarry += this.takeDamage(h.dps * DT * this.defenseFactor());
     }
     if (this.puddleCarry >= 3) {
@@ -827,6 +1062,10 @@ export class World {
     if (p.invulnerable > 0) p.invulnerable -= DT;
     if (p.potionTimer > 0) p.potionTimer = Math.max(0, p.potionTimer - DT);
     if (p.buffTime > 0) p.buffTime -= DT;
+    if (p.slowTime > 0) {
+      p.slowTime -= DT;
+      if (p.slowTime <= 0) p.slow = 0;
+    }
     if (p.shieldTime > 0) {
       p.shieldTime -= DT;
       if (p.shieldTime <= 0) p.shield = 0;
@@ -854,6 +1093,7 @@ export class World {
       this.phase = 'lost';
       return;
     }
+    if (this.winTimer < 0 && this.stage.winAt !== undefined && this.time >= this.stage.winAt) this.stageCleared();
     if (this.winTimer >= 0) {
       this.winTimer -= DT;
       if (this.winTimer <= 0) this.phase = 'won';
@@ -865,16 +1105,71 @@ export class World {
   private killEnemy(e: Enemy): void {
     e.alive = false;
     this.kills++;
+    this.killsBy[e.def.id] = (this.killsBy[e.def.id] ?? 0) + 1;
+    if (e.elite && !e.def.boss) this.elitesKilled++;
     this.enemyCount--;
     this.emit({ type: 'kill', x: e.x, y: e.y, scale: e.scale * (e.def.boss ? 3 : 1), monster: e.def.id });
-    this.dropPickup('gem', e.x, e.y, e.xp);
+    this.dropGem(e);
     if (e.elite && !e.def.boss) this.addChest('gold', e.x, e.y);
     else if (this.rng.chance(HEART_CHANCE)) this.dropPickup('heart', e.x + 12, e.y, HEART_HEAL);
     const puddle = e.def.puddle;
     if (puddle) {
-      this.hazards.push({ alive: true, x: e.x, y: e.y, radius: puddle.radius * e.scale, dps: puddle.dps, life: puddle.life, maxLife: puddle.life });
+      this.hazards.push({
+        alive: true, x: e.x, y: e.y, radius: puddle.radius * e.scale, dps: puddle.dps, life: puddle.life, maxLife: puddle.life,
+        kind: puddle.kind, slow: puddle.slow,
+      });
     }
     if (this.boss && e === this.boss.enemy) this.bossDown();
+  }
+
+  /**
+   * The objective's verdict: a lost wagon, farm or raid ends the run. A delivered wagon brings out the stage boss; a farm that
+   * outlasted the clock is safe from then on while the boss (which comes out on the same clock) is fought; only a stage without a
+   * boss is won on the spot.
+   */
+  private updateObjective(): void {
+    const objective = this.objective;
+    if (!objective || this.winTimer >= 0) return;
+    objective.update(this);
+    if (objective.result === 'lost') {
+      this.failedByObjective = true;
+      this.phase = 'lost';
+    } else if (objective.result === 'won') {
+      if (this.stage.noBoss) this.stageCleared();
+      else if (this.stage.bossOnObjective && !this.bossSpawned) this.spawnBoss();
+    }
+  }
+
+  /** A stage with no boss is won: monsters pop, gems fly to the hero, then the win screen (like bossDown). */
+  private stageCleared(): void {
+    if (this.winTimer >= 0) return;
+    this.winTimer = WIN_DELAY;
+    this.emit({ type: 'stageClear' });
+    this.emit({ type: 'shake', strength: 0.01, duration: 400 });
+    for (const e of this.enemies) {
+      if (!e.alive) continue;
+      e.alive = false;
+      this.enemyCount--;
+      this.emit({ type: 'kill', x: e.x, y: e.y, scale: e.scale, monster: e.def.id });
+    }
+    for (const g of this.pickups) g.pulled = true;
+  }
+
+  /** Takes a monster off the field without a kill (a bandit that got away). */
+  removeEnemy(e: Enemy): void {
+    if (!e.alive) return;
+    e.alive = false;
+    this.enemyCount--;
+  }
+
+  /** A few of the stage's normal monsters appear `dist` px round x, y (objectives keep pressure on the wagon or farm). */
+  spawnMixAround(x: number, y: number, dist: number, count: number): void {
+    for (let i = 0; i < count; i++) {
+      if (this.enemyCount >= this.stage.maxMonsters) return;
+      const angle = this.rng.range(0, Math.PI * 2);
+      const at = this.clearSpot(x + Math.cos(angle) * dist, y + Math.sin(angle) * dist);
+      this.spawnGroup(this.pickMonster(), at.x, at.y);
+    }
   }
 
   private bossDown(): void {
@@ -890,7 +1185,26 @@ export class World {
     for (const g of this.pickups) g.pulled = true;
   }
 
-  private dropPickup(kind: PickupKind, x: number, y: number, value: number): void {
+  /**
+   * The EXP a kill leaves: elites and bosses always a big gem worth their EXP; a normal monster only sometimes (`GEM.dropChance`),
+   * and then mostly the small gem, now and then a mid one, very rarely a big one.
+   */
+  private dropGem(e: Enemy): void {
+    if (e.elite || e.def.boss) {
+      this.dropPickup('gem', e.x, e.y, e.xp, 2);
+      return;
+    }
+    if (!this.rng.chance(GEM.dropChance)) return;
+    const roll = this.rng.next();
+    if (roll < GEM.bigChance) this.dropPickup('gem', e.x, e.y, e.xp * GEM.bigValue, 2);
+    else if (roll < GEM.bigChance + GEM.midChance) this.dropPickup('gem', e.x, e.y, e.xp * GEM.midValue, 1);
+    else this.dropPickup('gem', e.x, e.y, e.xp, 0);
+  }
+
+  private dropPickup(kind: PickupKind, x: number, y: number, value: number, tier?: 0 | 1 | 2): void {
+    this.blockers.pushOut(x, y, 6, this.pushed);
+    x = this.pushed.x;
+    y = this.pushed.y;
     if (kind === 'gem' && this.pickups.length >= MAX_PICKUPS) {
       // Too many gems: move the gem farthest from the hero to this spot and add the new EXP to it,
       // so EXP keeps appearing where the fighting is instead of piling onto gems the hero left behind.
@@ -909,7 +1223,7 @@ export class World {
         return;
       }
     }
-    this.pickups.push({ alive: true, kind, value, x, y, prevX: x, prevY: y, pulled: this.winTimer >= 0, pullSpeed: 0 });
+    this.pickups.push({ alive: true, kind, value, tier, x, y, prevX: x, prevY: y, pulled: this.winTimer >= 0, pullSpeed: 0 });
   }
 
   private collect(g: Pickup): void {
@@ -1015,32 +1329,61 @@ export class World {
   /** Opens a chest the hero touched: its items pop out and fly to the hero. */
   private openChest(chest: Prop & { type: 'chest' }): void {
     chest.alive = false;
+    this.chestsOpened++;
     const count = CHEST.items[chest.kind];
     for (let k = 0; k < count; k++) {
-      const item = pickWeighted(CHEST_LOOT, this.rng.next());
+      const item = pickWeighted(CHEST_LOOT[chest.kind], this.rng.next());
       const angle = -Math.PI / 2 + (k - (count - 1) / 2) * 0.9;
-      this.dropItem(item, chest.x + Math.cos(angle) * 10, chest.y - 8 + Math.sin(angle) * 10, true);
+      const x = chest.x + Math.cos(angle) * 10;
+      const y = chest.y - 8 + Math.sin(angle) * 10;
+      if (item === 'gems') this.dropGemPile(x, y);
+      else this.dropItem(item, x, y, true);
     }
     this.emit({ type: 'chestOpen', x: chest.x, y: chest.y, kind: chest.kind });
   }
 
-  /** A spot `range` (times the spawn radius) away from the hero in a random direction, clear of other props. */
-  private propSpot(range: readonly [number, number]): { x: number; y: number } {
-    const p = this.player;
-    let spot = { x: p.x, y: p.y };
-    for (let tries = 0; tries < 6; tries++) {
-      const angle = this.rng.range(0, Math.PI * 2);
-      const dist = this.spawnRadius * this.rng.range(range[0], range[1]);
-      spot = { x: p.x + Math.cos(angle) * dist, y: p.y + Math.sin(angle) * dist };
-      if (!this.props.some((o) => o.alive && (o.x - spot.x) ** 2 + (o.y - spot.y) ** 2 < PROP_SPACING * PROP_SPACING)) break;
+  /** The chest's common result: a few EXP gems that pop out and fly to the hero. */
+  private dropGemPile(x: number, y: number): void {
+    const { count, share } = CHEST.gemPile;
+    const value = Math.max(1, Math.round(this.player.xpNext * share));
+    for (let k = 0; k < count; k++) {
+      const angle = (k / count) * Math.PI * 2;
+      const gx = x + Math.cos(angle) * 12;
+      const gy = y + Math.sin(angle) * 8;
+      this.pickups.push({ alive: true, kind: 'gem', value, x: gx, y: gy, prevX: gx, prevY: gy, pulled: true, pullSpeed: -170 - k * 15 });
     }
-    return spot;
   }
 
-  private placeCrate(range: readonly [number, number]): void {
-    const { x, y } = this.propSpot(range);
+  /** A random spot on the map at least `away` from the hero, clear of obstacles and other props; null when none is found. */
+  private mapSpot(away: number): { x: number; y: number } | null {
+    const p = this.player;
+    const w = this.map.walk - 40;
+    for (let tries = 0; tries < 20; tries++) {
+      const x = this.rng.range(-w, w);
+      const y = this.rng.range(-w, w);
+      if ((x - p.x) ** 2 + (y - p.y) ** 2 < away * away || this.blockers.blocked(x, y, CRATE.radius + 6)) continue;
+      if (this.props.some((o) => o.alive && (o.x - x) ** 2 + (o.y - y) ** 2 < PROP_SPACING * PROP_SPACING)) continue;
+      return { x: Math.round(x), y: Math.round(y) };
+    }
+    return null;
+  }
+
+  private placeCrate(x: number, y: number): void {
     const kind = this.rng.chance(0.5) ? 'crate' : 'barrel';
     this.props.push({ alive: true, id: this.nextPropId++, type: 'crate', kind, x, y, radius: CRATE.radius });
+  }
+
+  /** A new wooden chest at a landmark that has none waiting, preferably one out of sight. */
+  private spawnWoodChest(): void {
+    const p = this.player;
+    const waiting = (x: number, y: number) => this.props.some((o) => o.alive && o.type === 'chest' && o.x === x && o.y === y);
+    const free = this.map.landmarks.filter((l) => !waiting(l.chestX, l.chestY));
+    const away = free.filter((l) => Math.hypot(l.chestX - p.x, l.chestY - p.y) > this.spawnRadius * 0.8);
+    const pool = away.length > 0 ? away : free;
+    if (pool.length === 0) return;
+    const spot = this.rng.pick(pool);
+    this.addChest('wood', spot.chestX, spot.chestY);
+    this.emit({ type: 'chestSpawn', x: spot.chestX, y: spot.chestY });
   }
 
   /** Places the starting crates, brings new chests and crates over time, opens chests and breaks crates the hero touches. */
@@ -1048,31 +1391,33 @@ export class World {
     const p = this.player;
     if (!this.propsPlaced) {
       this.propsPlaced = true;
-      for (let i = 0; i < CRATE.start; i++) this.placeCrate(CRATE.startDistance);
+      for (const spot of this.map.crateSpots) this.placeCrate(spot.x, spot.y);
+      for (let i = 0; i < CRATE.start; i++) {
+        const spot = this.mapSpot(CRATE.startAway);
+        if (spot) this.placeCrate(spot.x, spot.y);
+      }
     }
     if (this.winTimer < 0) {
       if (this.time >= this.nextWoodChest) {
         this.nextWoodChest += CHEST.woodEvery;
         const waiting = this.props.filter((o) => o.alive && o.type === 'chest' && o.kind === 'wood').length;
-        if (waiting < CHEST.maxWood) {
-          const { x, y } = this.propSpot(CHEST.woodDistance);
-          this.addChest('wood', x, y);
-          this.emit({ type: 'chestSpawn', x, y });
-        }
+        if (waiting < CHEST.maxWood) this.spawnWoodChest();
       }
       if (this.time >= this.nextCrate) {
         this.nextCrate = this.time + CRATE.every;
-        if (this.props.filter((o) => o.alive && o.type === 'crate').length < CRATE.max) this.placeCrate(CRATE.newDistance);
+        if (this.props.filter((o) => o.alive && o.type === 'crate').length < CRATE.max) {
+          // Out of sight, so crates never pop up in front of the player.
+          const spot = this.mapSpot(this.spawnRadius);
+          if (spot) this.placeCrate(spot.x, spot.y);
+        }
       }
     }
-    const forget = this.spawnRadius * CRATE.forgetDistance;
     for (const prop of this.props) {
       if (!prop.alive) continue;
       const dist = Math.hypot(prop.x - p.x, prop.y - p.y);
       if (prop.type === 'crate') {
         // Any skill breaks crates; walking into one does too, so every class can open them (the mage's bolts only aim at monsters).
-        if (dist > forget) prop.alive = false;
-        else if (dist <= p.radius + prop.radius) this.breakCrate(prop);
+        if (dist <= p.radius + prop.radius) this.breakCrate(prop);
       } else if (dist <= p.radius + CHEST.reach) {
         this.openChest(prop);
       }
@@ -1127,15 +1472,16 @@ export class World {
     const bonus = (id: PassiveId) => (p.passives.find((s) => s.id === id)?.level ?? 0) * PASSIVES[id].perLevel;
     const grow = p.charLevel - 1;
     const oldMax = p.maxHp;
-    p.maxHp = Math.round(c.maxHp * (1 + HP_PER_CHAR_LEVEL * grow)) + bonus('vitality');
-    p.speed = c.speed * (1 + bonus('swift'));
-    p.atk = c.atk * (1 + ATK_PER_CHAR_LEVEL * grow) * (1 + bonus('power'));
-    p.def = c.def;
-    p.crit = c.crit;
-    p.cooldownMul = (1 - c.cdr) * (1 - bonus('haste'));
+    const g = this.gear; // worn gear (docs/06-items-economy.md): flat HP, ATK, DEF and speed; shares for crit, cooldown and magnet
+    p.maxHp = Math.round(c.maxHp * (1 + HP_PER_CHAR_LEVEL * grow)) + bonus('vitality') + g.hp;
+    p.speed = (c.speed + g.speed) * (1 + bonus('swift'));
+    p.atk = (c.atk * (1 + ATK_PER_CHAR_LEVEL * grow) + g.atk) * (1 + bonus('power'));
+    p.def = c.def + g.def;
+    p.crit = c.crit + g.crit;
+    p.cooldownMul = (1 - Math.min(0.75, c.cdr + g.cdr)) * (1 - bonus('haste'));
     p.areaMul = c.areaMul * (1 + bonus('reach'));
     p.knockbackMul = c.knockbackMul;
-    p.pickupRadius = BASE_PICKUP_RADIUS * (1 + bonus('magnet'));
+    p.pickupRadius = BASE_PICKUP_RADIUS * (1 + bonus('magnet') + g.magnet);
     p.regen = bonus('regen');
     if (p.maxHp > oldMax) p.hp += p.maxHp - oldMax;
     p.hp = Math.min(p.hp, p.maxHp);

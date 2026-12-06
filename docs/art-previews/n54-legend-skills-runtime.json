@@ -1,0 +1,3599 @@
+{
+  "task": "N54-LEGEND-SKILLS",
+  "schemaVersion": 1,
+  "expectedSkillIDs": [
+    "broadSlash",
+    "whirlSlash",
+    "shieldBash",
+    "swordWave",
+    "warCry",
+    "charge",
+    "groundSlam",
+    "bladeOrbit",
+    "skyBlades",
+    "magicBolt",
+    "fireball",
+    "frostRing",
+    "chainLightning",
+    "meteor",
+    "manaShield",
+    "blink",
+    "iceLance",
+    "thunderStorm"
+  ],
+  "availableSkillArt": [
+    "broadSlash",
+    "magicBolt",
+    "whirlSlash",
+    "fireball",
+    "shieldBash",
+    "swordWave",
+    "frostRing",
+    "chainLightning",
+    "groundSlam",
+    "meteor",
+    "warCry",
+    "charge"
+  ],
+  "missingSkillArt": [
+    "bladeOrbit",
+    "skyBlades",
+    "manaShield",
+    "blink",
+    "iceLance",
+    "thunderStorm"
+  ],
+  "allSkillsArtComplete": false,
+  "availableCanonical": 32,
+  "artReadyForAvailableSkills": true,
+  "assets": [
+    {
+      "file": "fx_legend_warrior_broadslash_sweep_4f.png",
+      "path": "art/incoming/fx_legend_warrior_broadslash_sweep_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch01/inspection/warrior-broadslash-sweep_4f.png",
+      "sha256": "e1f08c23690e124e689d3ad291e6f49b329793ee67700c50620d52f361d4d203",
+      "skillId": "broadSlash",
+      "classId": "warrior",
+      "part": "sweep",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "windup",
+          "nativeOrigin": [
+            77,
+            133
+          ],
+          "bounds": [
+            97,
+            34,
+            204,
+            129
+          ],
+          "rgbaSHA256": "4c9fd88b3c0a883d57e7071ae3740b4ec9da18c54a2999ed294aaf69cb0cc875"
+        },
+        {
+          "index": 1,
+          "phase": "opening",
+          "nativeOrigin": [
+            77,
+            133
+          ],
+          "bounds": [
+            38,
+            30,
+            213,
+            216
+          ],
+          "rgbaSHA256": "20ed3e688e6e263d47d5248b9ec55c8785ed7ebd52bfc9ef5c3ab7b2b43c33ff"
+        },
+        {
+          "index": 2,
+          "phase": "full-strike",
+          "nativeOrigin": [
+            77,
+            133
+          ],
+          "bounds": [
+            17,
+            22,
+            245,
+            225
+          ],
+          "rgbaSHA256": "ac50f81f099d2fcb7a234907b31302386b803535ef36f46c6030ec5ce63a8be7"
+        },
+        {
+          "index": 3,
+          "phase": "torn-recovery",
+          "nativeOrigin": [
+            77,
+            133
+          ],
+          "bounds": [
+            38,
+            33,
+            236,
+            219
+          ],
+          "rgbaSHA256": "ddcc28b53a3847f60b7d7a22c9d083260a9785c12970f06047b708c562209738"
+        }
+      ],
+      "origin": [
+        77,
+        133
+      ],
+      "normalizedOrigin": [
+        0.30078125,
+        0.51953125
+      ],
+      "drawScaleProposal": 0.5,
+      "worldAnchorMode": "actor-local",
+      "actorSocket": "grip",
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right; sim heading0east; convert0upCW weapon angle explicitly",
+      "hitboxDefinedByImage": false
+    },
+    {
+      "file": "fx_legend_warrior_broadslash_impact_4f.png",
+      "path": "art/incoming/fx_legend_warrior_broadslash_impact_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch01/inspection/warrior-broadslash-impact_4f.png",
+      "sha256": "0dffd1a023f7c83a2435c694042b815f1e8e706e984751d7031fdf4dfc7b4db9",
+      "skillId": "broadSlash",
+      "classId": "warrior",
+      "part": "impact",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "contact",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            93,
+            87,
+            170,
+            162
+          ],
+          "rgbaSHA256": "579e8668b4be22e51f7e421ae0442585d1b85827816765479a074815e477426d"
+        },
+        {
+          "index": 1,
+          "phase": "burst",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            29,
+            31,
+            227,
+            213
+          ],
+          "rgbaSHA256": "8988f9a4cebd9317db92d8f8aa3ca04c61142137503df2e608fa82a918498e70"
+        },
+        {
+          "index": 2,
+          "phase": "fragment-petals",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            32,
+            31,
+            232,
+            222
+          ],
+          "rgbaSHA256": "13635e9cbf51be9ff624447da5b12b8612a53cb821c3c817367cd531948eb8a6"
+        },
+        {
+          "index": 3,
+          "phase": "dying-sparks",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            56,
+            51,
+            203,
+            204
+          ],
+          "rgbaSHA256": "cf1bb170b61fd5a9d1e9d1637071e33979a18e0dc508f6c1923ebbb2decfc448"
+        }
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.5
+      ],
+      "drawScaleProposal": 0.4,
+      "worldAnchorMode": "impact-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right; sim heading0east; convert0upCW weapon angle explicitly",
+      "hitboxDefinedByImage": false
+    },
+    {
+      "file": "fx_legend_mage_magicbolt_charge_4f.png",
+      "path": "art/incoming/fx_legend_mage_magicbolt_charge_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch01/inspection/mage-magicbolt-charge_4f.png",
+      "sha256": "86fc3eee1012a6be708bbb61b1819d4bde1c2d3c1369fdd51426f3fbf0eba466",
+      "skillId": "magicBolt",
+      "classId": "mage",
+      "part": "charge",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "gather",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            44,
+            44,
+            215,
+            203
+          ],
+          "rgbaSHA256": "18df9373fd8caab59295a0ffd09e6a9b52246c4a3f9ccd282b0251b5096c8e93"
+        },
+        {
+          "index": 1,
+          "phase": "condense",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            46,
+            49,
+            198,
+            196
+          ],
+          "rgbaSHA256": "1ebb3fb41019df4d8eebda1ef2064816e16b71d7272d5d048f9a2ea3e755d07a"
+        },
+        {
+          "index": 2,
+          "phase": "release-seed",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            45,
+            37,
+            239,
+            205
+          ],
+          "rgbaSHA256": "10c7b0fe850bfd06b116d736047ec26664aefd7b4c809d6580abffbaef49e3ea"
+        },
+        {
+          "index": 3,
+          "phase": "residual",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            47,
+            45,
+            210,
+            200
+          ],
+          "rgbaSHA256": "de4c16464a42e1077425347cc8b58ee1105fa2816fb53711735cf7451bae8a9c"
+        }
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.5
+      ],
+      "drawScaleProposal": 0.25,
+      "worldAnchorMode": "actor-local",
+      "actorSocket": "freePalmCentre",
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right; sim heading0east; convert0upCW weapon angle explicitly",
+      "hitboxDefinedByImage": false
+    },
+    {
+      "file": "fx_legend_mage_magicbolt_projectile_4f.png",
+      "path": "art/incoming/fx_legend_mage_magicbolt_projectile_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch01/inspection/mage-magicbolt-projectile_4f.png",
+      "sha256": "ec117f0740377bd4f560852207cf7d36ab44629fbb163d23fcd35236221a2e84",
+      "skillId": "magicBolt",
+      "classId": "mage",
+      "part": "projectile",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "upper-filament",
+          "nativeOrigin": [
+            174,
+            128
+          ],
+          "bounds": [
+            19,
+            95,
+            212,
+            163
+          ],
+          "rgbaSHA256": "40634899c375b4e9d1a87b6c14631ebbb137539223d969463d7a5d6ef4462510"
+        },
+        {
+          "index": 1,
+          "phase": "forked-tail",
+          "nativeOrigin": [
+            174,
+            128
+          ],
+          "bounds": [
+            19,
+            71,
+            212,
+            195
+          ],
+          "rgbaSHA256": "d86fe8405d3ae150a81b5cd95f7991a7e55235abcabf7c936e01d013f8bb6ef3"
+        },
+        {
+          "index": 2,
+          "phase": "lower-fan",
+          "nativeOrigin": [
+            174,
+            128
+          ],
+          "bounds": [
+            21,
+            81,
+            215,
+            202
+          ],
+          "rgbaSHA256": "94a712970c885bd5af69bb6ae263e3f12b3cdb5739cf6f4cf0e9175d8ba1ca9c"
+        },
+        {
+          "index": 3,
+          "phase": "hooked-ribbon",
+          "nativeOrigin": [
+            174,
+            128
+          ],
+          "bounds": [
+            22,
+            89,
+            212,
+            169
+          ],
+          "rgbaSHA256": "86abe74340cb1ea78e59c39f6719bd3096dc7b53ce719b2704478f7ac6b78f85"
+        }
+      ],
+      "origin": [
+        174,
+        128
+      ],
+      "normalizedOrigin": [
+        0.6796875,
+        0.5
+      ],
+      "drawScaleProposal": 0.4,
+      "worldAnchorMode": "projectile-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": true,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right; sim heading0east; convert0upCW weapon angle explicitly",
+      "hitboxDefinedByImage": false
+    },
+    {
+      "file": "fx_legend_mage_magicbolt_impact_4f.png",
+      "path": "art/incoming/fx_legend_mage_magicbolt_impact_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch01/inspection/mage-magicbolt-impact_4f.png",
+      "sha256": "75c2c0a222362b175a32b13ef5b9f29d5c1a3b9757f4186627bda4941a9d5200",
+      "skillId": "magicBolt",
+      "classId": "mage",
+      "part": "impact",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "crystal-contact",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            79,
+            73,
+            179,
+            178
+          ],
+          "rgbaSHA256": "95788226a28c6be2e620305b6ee28c596ce254c1f7f4d65867518ec7c1cddd8c"
+        },
+        {
+          "index": 1,
+          "phase": "crystal-expansion",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            28,
+            28,
+            231,
+            223
+          ],
+          "rgbaSHA256": "39b804fd2ab2b09d6cf1071c52ff70a233807f1f9c3ad86959abc4fc96ef2099"
+        },
+        {
+          "index": 2,
+          "phase": "fracture",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            27,
+            24,
+            228,
+            222
+          ],
+          "rgbaSHA256": "710fa937cf72c8ab6f1423db95ad5efa0ae847f6a3cacbfbab732d3742a4e7db"
+        },
+        {
+          "index": 3,
+          "phase": "dissipate",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            66,
+            58,
+            195,
+            187
+          ],
+          "rgbaSHA256": "31a6171f4292dc3aea75d74b07121232b1df468162dd9665675ada3780a1ee32"
+        }
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.5
+      ],
+      "drawScaleProposal": 0.4,
+      "worldAnchorMode": "impact-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right; sim heading0east; convert0upCW weapon angle explicitly",
+      "hitboxDefinedByImage": false
+    },
+    {
+      "file": "fx_legend_warrior_whirlslash_loop_4f.png",
+      "path": "art/incoming/fx_legend_warrior_whirlslash_loop_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch02/inspection/warrior-whirlslash-loop_4f.png",
+      "sha256": "25dcd1d9b3f7d906b5a947ce230f5173df69cd9abe3e92891e21a0becfe171b7",
+      "skillId": "whirlSlash",
+      "classId": "warrior",
+      "part": "loop",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "upper-right crest",
+          "nativeOrigin": [
+            128,
+            140
+          ],
+          "bounds": [
+            14,
+            49,
+            239,
+            230
+          ],
+          "rgbaSHA256": "8fb71d57a26637245098617503c02e582b441ab731b77d843031745918aab8fc"
+        },
+        {
+          "index": 1,
+          "phase": "opposed cutters",
+          "nativeOrigin": [
+            128,
+            140
+          ],
+          "bounds": [
+            13,
+            53,
+            243,
+            234
+          ],
+          "rgbaSHA256": "c851d08f2d3d0d8927666b00ac969130b7bfbedb9e3191eeead7182681932688"
+        },
+        {
+          "index": 2,
+          "phase": "near-rim strike",
+          "nativeOrigin": [
+            128,
+            140
+          ],
+          "bounds": [
+            12,
+            53,
+            244,
+            226
+          ],
+          "rgbaSHA256": "f7c3bca9897e2487c64538713740a6afbaff1c58443b8f8ba3ff2e0def3d0635"
+        },
+        {
+          "index": 3,
+          "phase": "reconnecting curl",
+          "nativeOrigin": [
+            128,
+            140
+          ],
+          "bounds": [
+            12,
+            48,
+            245,
+            223
+          ],
+          "rgbaSHA256": "b3821e99ab5f9f4b013b4cfb25019b03b67fdceae2fdf2818f88eaca1e3d45b2"
+        }
+      ],
+      "origin": [
+        128,
+        140
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.546875
+      ],
+      "drawScaleProposal": 0.6,
+      "worldAnchorMode": "actor-ground",
+      "actorSocket": "groundOrigin",
+      "loopWhileEntityAlive": true,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "02",
+      "attachmentOffsetNativeProposal": [
+        0,
+        -42
+      ],
+      "proofLocalTargetNative": [
+        128,
+        150
+      ],
+      "depthSplitAtNativeRow": 140,
+      "depthOrder": "rows<140 behind actor; rows>=140 in front; same source recombines exactly",
+      "lifetimeNote": "Temporary whirl cast effect; repeat phases only during actual live effect, not a permanent outfit aura."
+    },
+    {
+      "file": "fx_legend_warrior_whirlslash_hit_4f.png",
+      "path": "art/incoming/fx_legend_warrior_whirlslash_hit_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch02/inspection/warrior-whirlslash-hit_4f.png",
+      "sha256": "979aa7011a3cabc7db516a7663315c59dfd4b6e009d853ccf10542e719b0dce3",
+      "skillId": "whirlSlash",
+      "classId": "warrior",
+      "part": "hit",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "curved contact",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            79,
+            86,
+            148,
+            170
+          ],
+          "rgbaSHA256": "2ce0004a8f21e6f72e02d307ec50ec8185afce33e6e994e52a1767b72b68939a"
+        },
+        {
+          "index": 1,
+          "phase": "tangential fan",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            29,
+            28,
+            223,
+            211
+          ],
+          "rgbaSHA256": "48b1115a14092f6924f0c38d80701107d44b34e0ecbdb54c96f3ca7ae06fe8e3"
+        },
+        {
+          "index": 2,
+          "phase": "broken hooks",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            26,
+            28,
+            235,
+            224
+          ],
+          "rgbaSHA256": "b3a5cf907466513054192a0fdadc1c0ad5cbe2f10368fd0e470799ee482e60f0"
+        },
+        {
+          "index": 3,
+          "phase": "curled sparks",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            45,
+            46,
+            213,
+            205
+          ],
+          "rgbaSHA256": "77c0a9b99c8aa9607d315d9ccb9f3ac1f0ab406ad82476a367934fc5689105be"
+        }
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.5
+      ],
+      "drawScaleProposal": 0.33,
+      "worldAnchorMode": "impact-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "02"
+    },
+    {
+      "file": "fx_legend_mage_fireball_charge_4f.png",
+      "path": "art/incoming/fx_legend_mage_fireball_charge_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch02/inspection/mage-fireball-charge_4f.png",
+      "sha256": "72ac4033e4ff26c14279c77d377ee12faef7b23444e91dd8c9e4c973a346362c",
+      "skillId": "fireball",
+      "classId": "mage",
+      "part": "charge",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "gathering flames",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            54,
+            43,
+            193,
+            191
+          ],
+          "rgbaSHA256": "df0755c0f7e97eab6c06dc519ceb85953013254e2b6db7f140f9b1d5ab04d8e3"
+        },
+        {
+          "index": 1,
+          "phase": "condensed seed",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            60,
+            64,
+            185,
+            180
+          ],
+          "rgbaSHA256": "2e92429cbf96cbb5c811ded8f8a47c738ce82b5e52ca8f05f1c603a7e723e6aa"
+        },
+        {
+          "index": 2,
+          "phase": "release bloom",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            29,
+            45,
+            224,
+            191
+          ],
+          "rgbaSHA256": "78c7e753a75d19e7c4c9b417bf1c6e130e7c1bd612dcfe9b09beb2a09899d7d2"
+        },
+        {
+          "index": 3,
+          "phase": "ember residue",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            57,
+            62,
+            189,
+            179
+          ],
+          "rgbaSHA256": "b540f90308f730f9525852736c8dcc9c52e8d91844254e0a0bbdf88fe74e702a"
+        }
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.5
+      ],
+      "drawScaleProposal": 0.28,
+      "worldAnchorMode": "actor-local",
+      "actorSocket": "freePalmCentre",
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "02"
+    },
+    {
+      "file": "fx_legend_mage_fireball_flight_4f.png",
+      "path": "art/incoming/fx_legend_mage_fireball_flight_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch02/inspection/mage-fireball-flight_4f.png",
+      "sha256": "63e82fd429e73087410a2141a38b0d985b6f8d8695c0eb17c5be179193bfd03f",
+      "skillId": "fireball",
+      "classId": "mage",
+      "part": "flight",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "upper tongue",
+          "nativeOrigin": [
+            192,
+            128
+          ],
+          "bounds": [
+            10,
+            53,
+            225,
+            169
+          ],
+          "rgbaSHA256": "946d433979523a49972664008365b85f6c6b812e18eed3fd8b6b350906c7e48d"
+        },
+        {
+          "index": 1,
+          "phase": "lower roll",
+          "nativeOrigin": [
+            192,
+            128
+          ],
+          "bounds": [
+            15,
+            55,
+            229,
+            188
+          ],
+          "rgbaSHA256": "490a02085b9d9824ea881cd84115738a9537dfc41894a645c0f5de0f49eda74f"
+        },
+        {
+          "index": 2,
+          "phase": "ember breakup",
+          "nativeOrigin": [
+            192,
+            128
+          ],
+          "bounds": [
+            7,
+            62,
+            225,
+            170
+          ],
+          "rgbaSHA256": "37f829f08de9288bdeee649ea52e0dd301955a11a55bcc37c8c193fa9d4879a6"
+        },
+        {
+          "index": 3,
+          "phase": "tail reconnect",
+          "nativeOrigin": [
+            192,
+            128
+          ],
+          "bounds": [
+            12,
+            48,
+            226,
+            164
+          ],
+          "rgbaSHA256": "ccefdf39c83154ec69c901a9b5ed218213b0955ece544af82b9af19b2b266a13"
+        }
+      ],
+      "origin": [
+        192,
+        128
+      ],
+      "normalizedOrigin": [
+        0.75,
+        0.5
+      ],
+      "drawScaleProposal": 0.42,
+      "worldAnchorMode": "projectile-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": true,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "02"
+    },
+    {
+      "file": "fx_legend_mage_fireball_explosion_4f.png",
+      "path": "art/incoming/fx_legend_mage_fireball_explosion_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch02/inspection/mage-fireball-explosion_4f.png",
+      "sha256": "fcc3829b968354f2ecd67816cd5eac19983f807dc415345e98834cf0eb726f00",
+      "skillId": "fireball",
+      "classId": "mage",
+      "part": "explosion",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "ignition",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            79,
+            73,
+            180,
+            167
+          ],
+          "rgbaSHA256": "84b38ac80f0712e30c3d4d102e07b915db337e0a308950c5b3f254a4678d5c55"
+        },
+        {
+          "index": 1,
+          "phase": "radial fire",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            19,
+            26,
+            236,
+            208
+          ],
+          "rgbaSHA256": "e657c68840859fd702bce86a2fe3d82617a7132189a18a28ace3effa793742f4"
+        },
+        {
+          "index": 2,
+          "phase": "broken lobes",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            25,
+            29,
+            237,
+            223
+          ],
+          "rgbaSHA256": "eb7bd0fb97bc292f00577d794866e1444078bddfc40395f96f52103ae91b2fd5"
+        },
+        {
+          "index": 3,
+          "phase": "drifting embers",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            39,
+            49,
+            201,
+            206
+          ],
+          "rgbaSHA256": "fa8707358eff187db20d451ca94bcf61856d698d00a5bddcc1d32f3180a7c1f2"
+        }
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.5
+      ],
+      "drawScaleProposal": 0.5,
+      "worldAnchorMode": "impact-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "02"
+    },
+    {
+      "file": "fx_legend_warrior_shieldbash_brace_4f.png",
+      "path": "art/incoming/fx_legend_warrior_shieldbash_brace_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch03/inspection/warrior-shieldbash-brace_4f.png",
+      "sha256": "328cd81af7b57030934e1422d1b88ade21aa33b2171da727df07de046245f181",
+      "skillId": "shieldBash",
+      "classId": "warrior",
+      "part": "brace",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "gather",
+          "nativeOrigin": [
+            80,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            61,
+            83,
+            134,
+            167
+          ],
+          "rgbaSHA256": "a34b584da86bc1788c6c4e80e56d3ab4d305032e68cf0e63b27a06885351b230"
+        },
+        {
+          "index": 1,
+          "phase": "brace-open",
+          "nativeOrigin": [
+            80,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            55,
+            65,
+            194,
+            178
+          ],
+          "rgbaSHA256": "1e6e89a5fb346166c4c17755b829bda35912b51eded49644c470f5c45e4c3362"
+        },
+        {
+          "index": 2,
+          "phase": "forward-release",
+          "nativeOrigin": [
+            80,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            52,
+            55,
+            237,
+            189
+          ],
+          "rgbaSHA256": "13ed1311f1b5b040904087f24df5a8fdf6868ef804179044006526938d85c0e0"
+        },
+        {
+          "index": 3,
+          "phase": "residue",
+          "nativeOrigin": [
+            80,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            28,
+            65,
+            151,
+            168
+          ],
+          "rgbaSHA256": "6e63e7941fb179dde1ed2060f7dc3df082ec289445534dc795c6d0df93b6f7bb"
+        }
+      ],
+      "origin": [
+        80,
+        128
+      ],
+      "normalizedOrigin": [
+        0.3125,
+        0.5
+      ],
+      "drawScaleProposal": 0.55,
+      "worldAnchorMode": "actor-local",
+      "actorSocket": "grip",
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "03",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": [
+        0,
+        0
+      ],
+      "sourceSocketStatus": null,
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch03.json"
+    },
+    {
+      "file": "fx_legend_warrior_shieldbash_hit_4f.png",
+      "path": "art/incoming/fx_legend_warrior_shieldbash_hit_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch03/inspection/warrior-shieldbash-hit_4f.png",
+      "sha256": "15f8b75b1e89e1c9da654a224917604a88d14a736321a0c6d38defd6069f5956",
+      "skillId": "shieldBash",
+      "classId": "warrior",
+      "part": "hit",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "contact",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            92,
+            96,
+            162,
+            160
+          ],
+          "rgbaSHA256": "b3d642cdb79382e727d0e818e06a7a0739b93b006e9321b02b3e67ea17cff549"
+        },
+        {
+          "index": 1,
+          "phase": "pressure-rays",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            33,
+            49,
+            217,
+            201
+          ],
+          "rgbaSHA256": "d0b404b5a15bb0df4f40b7069a220af5e204a38ca732b693d008c05b24e5ac6f"
+        },
+        {
+          "index": 2,
+          "phase": "broken-wave",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            38,
+            51,
+            219,
+            198
+          ],
+          "rgbaSHA256": "a9ebf67b3a91bbd6670e9849576b4301a2e2d8981eeb8d1c8f3d060f933c1f63"
+        },
+        {
+          "index": 3,
+          "phase": "dissipate",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            45,
+            63,
+            197,
+            190
+          ],
+          "rgbaSHA256": "4a5740b4617e939fedb9668f1d5f35d0d47517e56930da2f143d088aca42c65e"
+        }
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.5
+      ],
+      "drawScaleProposal": 0.4,
+      "worldAnchorMode": "impact-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "03",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": null,
+      "sourceSocketStatus": null,
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch03.json"
+    },
+    {
+      "file": "fx_legend_warrior_swordwave_charge_4f.png",
+      "path": "art/incoming/fx_legend_warrior_swordwave_charge_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch03/inspection/warrior-swordwave-charge_4f.png",
+      "sha256": "a32e9964b38014a8e9f80655f9492936c90abf98c53c0ec5c1dec1c59df113ef",
+      "skillId": "swordWave",
+      "classId": "warrior",
+      "part": "charge",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "edge-gather",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            60,
+            86,
+            181,
+            160
+          ],
+          "rgbaSHA256": "02a77b291bd951b68bc61a86e58424471a28001051b34f14472158ae65e86fc4"
+        },
+        {
+          "index": 1,
+          "phase": "condense",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            20,
+            71,
+            188,
+            177
+          ],
+          "rgbaSHA256": "89282d46b3fa6b02b27b6faba18d55c42e2c7906fc412c9b3aab8c1c370fcbaa"
+        },
+        {
+          "index": 2,
+          "phase": "release-wave",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            36,
+            53,
+            226,
+            177
+          ],
+          "rgbaSHA256": "d9f97adbe39fc8710b50c86c0babf225758001190aefd5f6a16ba0222254de46"
+        },
+        {
+          "index": 3,
+          "phase": "residue",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            35,
+            74,
+            208,
+            175
+          ],
+          "rgbaSHA256": "635d007c2e4df6694cc739747017e809265b6056cfcdeca5ceb4f0129aaa9fa8"
+        }
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.5
+      ],
+      "drawScaleProposal": 0.3,
+      "worldAnchorMode": "actor-local",
+      "actorSocket": "grip",
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "03",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": [
+        0,
+        0
+      ],
+      "sourceSocketStatus": null,
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch03.json"
+    },
+    {
+      "file": "fx_legend_warrior_swordwave_flight_4f.png",
+      "path": "art/incoming/fx_legend_warrior_swordwave_flight_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch03/inspection/warrior-swordwave-flight_4f.png",
+      "sha256": "eefa001c234cbb2b95071a531825079e3df7a2984a5565bd777660e5fe28e0a9",
+      "skillId": "swordWave",
+      "classId": "warrior",
+      "part": "flight",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "split-tail",
+          "nativeOrigin": [
+            190,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            26,
+            75,
+            205,
+            181
+          ],
+          "rgbaSHA256": "43f2110dfa55a65a25259170dfcff4dbc294654722669a3b93d417f9c777aaf2"
+        },
+        {
+          "index": 1,
+          "phase": "upper-curl",
+          "nativeOrigin": [
+            190,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            37,
+            70,
+            209,
+            184
+          ],
+          "rgbaSHA256": "c90a8f013b9457ac891bce92fe11d32f979aa4710a6d9548322983e0fc4c0ef4"
+        },
+        {
+          "index": 2,
+          "phase": "lower-fan",
+          "nativeOrigin": [
+            190,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            33,
+            70,
+            206,
+            186
+          ],
+          "rgbaSHA256": "8396695a94100ecefc36c139d42724dfccc941e5344f572c91180daa85732302"
+        },
+        {
+          "index": 3,
+          "phase": "hooked-ribbon",
+          "nativeOrigin": [
+            190,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            39,
+            71,
+            207,
+            184
+          ],
+          "rgbaSHA256": "5430f50465d072514e3615577875c2e1b176f3afebb01f8004f6c298efadcd3a"
+        }
+      ],
+      "origin": [
+        190,
+        128
+      ],
+      "normalizedOrigin": [
+        0.7421875,
+        0.5
+      ],
+      "drawScaleProposal": 0.5,
+      "worldAnchorMode": "projectile-world",
+      "actorSocket": "weaponTip",
+      "loopWhileEntityAlive": true,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "03",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": null,
+      "sourceSocketStatus": null,
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch03.json"
+    },
+    {
+      "file": "fx_legend_warrior_swordwave_hit_4f.png",
+      "path": "art/incoming/fx_legend_warrior_swordwave_hit_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch03/inspection/warrior-swordwave-hit_4f.png",
+      "sha256": "36726cf29904478f0be43ab8255707163449f8e61880a8026edafb11e179cdeb",
+      "skillId": "swordWave",
+      "classId": "warrior",
+      "part": "hit",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "cut-contact",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            86,
+            81,
+            169,
+            171
+          ],
+          "rgbaSHA256": "6cfe555265768969b31827cf4233ed7855305b9e117ff5837092db745fea65bf"
+        },
+        {
+          "index": 1,
+          "phase": "split-burst",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            18,
+            54,
+            230,
+            201
+          ],
+          "rgbaSHA256": "19f6f69b286d7850146e6ec4c9e1e3bef0972729e1a01f8c68ace4ff1f45502a"
+        },
+        {
+          "index": 2,
+          "phase": "wing-fragments",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            15,
+            52,
+            244,
+            182
+          ],
+          "rgbaSHA256": "03bb46bdc5bfca9a8f3804b89f6d4b2f394ad7f1ea86bf2c66314ecc715c796a"
+        },
+        {
+          "index": 3,
+          "phase": "residual-sparks",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            40,
+            73,
+            208,
+            170
+          ],
+          "rgbaSHA256": "97252891ca0857e1d40853cadc3758d9fd0d51b16290e3f4f35fba23702a7040"
+        }
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.5
+      ],
+      "drawScaleProposal": 0.45,
+      "worldAnchorMode": "impact-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "03",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": null,
+      "sourceSocketStatus": null,
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch03.json"
+    },
+    {
+      "file": "fx_legend_mage_frostring_loop_4f.png",
+      "path": "art/incoming/fx_legend_mage_frostring_loop_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch04/inspection/mage-frostring-loop_4f.png",
+      "sha256": "7fb4c497b00ffb4a29db25684852a876f57dfad826aa7538f7dd806455e738e9",
+      "skillId": "frostRing",
+      "classId": "mage",
+      "part": "loop",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "condense-rim",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            19,
+            121,
+            238,
+            227
+          ],
+          "rgbaSHA256": "be0cbc4363d56ed259f272c5393e8e2c96d53a90773cf697627ab518127aabb0"
+        },
+        {
+          "index": 1,
+          "phase": "cold-pulse",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            18,
+            119,
+            237,
+            228
+          ],
+          "rgbaSHA256": "e819a36d4b93c25a5dbac7380372481a213622bd7b93c932b8c95bb5720e1510"
+        },
+        {
+          "index": 2,
+          "phase": "charged-facets",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            17,
+            99,
+            242,
+            234
+          ],
+          "rgbaSHA256": "b9bd3e8a16775630e932108f61dbc6fe94b37de2c25cf88aeb272f4179bdfd7c"
+        },
+        {
+          "index": 3,
+          "phase": "settling-glints",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            16,
+            115,
+            237,
+            228
+          ],
+          "rgbaSHA256": "3e7006d683dfd0ec1107d3d2cdeb8bdca250aa61430b9f5990c56bfdf7e9ff15"
+        }
+      ],
+      "origin": [
+        128,
+        176
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.6875
+      ],
+      "drawScaleProposal": 0.65,
+      "worldAnchorMode": "actor-ground",
+      "actorSocket": "groundOrigin",
+      "loopWhileEntityAlive": true,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "04",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": [
+        0,
+        0
+      ],
+      "sourceSocketStatus": null,
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch04.json"
+    },
+    {
+      "file": "fx_legend_mage_frostring_spikes_4f.png",
+      "path": "art/incoming/fx_legend_mage_frostring_spikes_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch04/inspection/mage-frostring-spikes_4f.png",
+      "sha256": "532e55d47c0120e17cdc661ea3837f9fca514c98d71711a6fef37cad29701c1e",
+      "skillId": "frostRing",
+      "classId": "mage",
+      "part": "spikes",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "low-teeth",
+          "nativeOrigin": [
+            128,
+            200
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            28,
+            130,
+            220,
+            215
+          ],
+          "rgbaSHA256": "d06bcae981d68092d33e8806f809029a80d422d1effb7acb9810915f2912cc2d"
+        },
+        {
+          "index": 1,
+          "phase": "rising-spears",
+          "nativeOrigin": [
+            128,
+            200
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            20,
+            89,
+            237,
+            215
+          ],
+          "rgbaSHA256": "55e32e73f3d0cd2470ad24fb0a4652e18382455c59ee0b1b9cac0ee4dee86957"
+        },
+        {
+          "index": 2,
+          "phase": "full-ice-crown",
+          "nativeOrigin": [
+            128,
+            200
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            16,
+            35,
+            239,
+            214
+          ],
+          "rgbaSHA256": "32d47f24a6ee2ecf90aaf277b6f1590e4f5f39e7708e6466763841d5b034db40"
+        },
+        {
+          "index": 3,
+          "phase": "fracture-remnants",
+          "nativeOrigin": [
+            128,
+            200
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            19,
+            35,
+            235,
+            215
+          ],
+          "rgbaSHA256": "76a6954698dd7ca6e1587fb5b332c14fc88c5a4ba39f272a4e007ab97e3df53b"
+        }
+      ],
+      "origin": [
+        128,
+        200
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.78125
+      ],
+      "drawScaleProposal": 0.55,
+      "worldAnchorMode": "actor-ground",
+      "actorSocket": "groundOrigin",
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "04",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": [
+        0,
+        0
+      ],
+      "sourceSocketStatus": null,
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch04.json"
+    },
+    {
+      "file": "fx_legend_mage_frostring_hit_4f.png",
+      "path": "art/incoming/fx_legend_mage_frostring_hit_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch04/inspection/mage-frostring-hit_4f.png",
+      "sha256": "c3cb26864997a7b852abdd5197f276a0b54b7a49e288c8d76c7d1dd4748c8517",
+      "skillId": "frostRing",
+      "classId": "mage",
+      "part": "hit",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "cold-contact",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            89,
+            88,
+            171,
+            158
+          ],
+          "rgbaSHA256": "cba6f686ee6516062ddcfdedd169da24ba6312d6a01d0af8134db866f38dbd33"
+        },
+        {
+          "index": 1,
+          "phase": "ice-crown-burst",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            50,
+            18,
+            217,
+            149
+          ],
+          "rgbaSHA256": "7fcade63b3b12dd122f69f7d2403422df1f3912dfb45867b2105e2c22fef168b"
+        },
+        {
+          "index": 2,
+          "phase": "shattered-crystals",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            41,
+            45,
+            216,
+            198
+          ],
+          "rgbaSHA256": "ae76b3cc4cd4aa9a83bf95ac8f72d29ba3d6901e07925e4ffa16da773564a7b8"
+        },
+        {
+          "index": 3,
+          "phase": "fading-chips",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            58,
+            73,
+            189,
+            181
+          ],
+          "rgbaSHA256": "ab8463554746b4a41f51f821ea5a90ba58e059024e4dc3b5196e498a92f8a221"
+        }
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.5
+      ],
+      "drawScaleProposal": 0.38,
+      "worldAnchorMode": "impact-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "04",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": null,
+      "sourceSocketStatus": null,
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch04.json"
+    },
+    {
+      "file": "fx_legend_mage_chainlightning_segment_4f.png",
+      "path": "art/incoming/fx_legend_mage_chainlightning_segment_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch04/inspection/mage-chainlightning-segment_4f.png",
+      "sha256": "c9988fd5f95613bd25e289a260a939ec67ebda78253a4305f589b2dcf81a6367",
+      "skillId": "chainLightning",
+      "classId": "mage",
+      "part": "segment",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "upper-fork",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {
+            "from": [
+              42.8,
+              128.4
+            ],
+            "to": [
+              213.2,
+              127.6
+            ]
+          },
+          "bounds": [
+            29,
+            77,
+            226,
+            162
+          ],
+          "rgbaSHA256": "09eaff3bb590ceff2827ee7548f66acc312657635e62db911703c6a06a170959"
+        },
+        {
+          "index": 1,
+          "phase": "lower-forks",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {
+            "from": [
+              42.0,
+              128.0
+            ],
+            "to": [
+              214.0,
+              128.0
+            ]
+          },
+          "bounds": [
+            29,
+            89,
+            227,
+            182
+          ],
+          "rgbaSHA256": "8f27b100207c6dd349830c73d8bf449f78e4fba23a08867f8aea7c6c849c37dc"
+        },
+        {
+          "index": 2,
+          "phase": "charged-branch",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {
+            "from": [
+              42.4,
+              128.4
+            ],
+            "to": [
+              214.0,
+              127.6
+            ]
+          },
+          "bounds": [
+            29,
+            68,
+            226,
+            180
+          ],
+          "rgbaSHA256": "d0ca8e457a402131861c0403c5d286cb4c1d1fd875e805f551ba0e3552adfc52"
+        },
+        {
+          "index": 3,
+          "phase": "rejoining-link",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {
+            "from": [
+              42.8,
+              128.0
+            ],
+            "to": [
+              213.6,
+              128.0
+            ]
+          },
+          "bounds": [
+            29,
+            93,
+            226,
+            162
+          ],
+          "rgbaSHA256": "853b233a4e8cde1c94674f2b9ea09bc4046bfdb0589d4c71711c22b723145a0f"
+        }
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.5
+      ],
+      "drawScaleProposal": 0.4,
+      "worldAnchorMode": "link-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "04",
+      "nativeSockets": {
+        "from": [
+          42.5,
+          128.2
+        ],
+        "to": [
+          213.7,
+          127.8
+        ]
+      },
+      "attachmentOffsetNativeProposal": null,
+      "sourceSocketStatus": null,
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch04.json"
+    },
+    {
+      "file": "fx_legend_mage_chainlightning_node_4f.png",
+      "path": "art/incoming/fx_legend_mage_chainlightning_node_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch04/inspection/mage-chainlightning-node_4f.png",
+      "sha256": "63ae384513b4eb3d7cbd5ba726d786a5a959a42e11799a1c098667c313032d44",
+      "skillId": "chainLightning",
+      "classId": "mage",
+      "part": "node",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "charge-seed",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            71,
+            60,
+            183,
+            178
+          ],
+          "rgbaSHA256": "2cd3f846bf7950588d7d453653e9b24a5da40e05c35dc307f9a78b4037165f35"
+        },
+        {
+          "index": 1,
+          "phase": "angular-corona",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            40,
+            40,
+            203,
+            201
+          ],
+          "rgbaSHA256": "3f461c5f8e4c04d2f0dd5a471cdee6abc5cbc43aafd9f037cbed1d1dca1f209d"
+        },
+        {
+          "index": 2,
+          "phase": "split-forks",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            23,
+            23,
+            233,
+            213
+          ],
+          "rgbaSHA256": "7e4fd69b44a14a16c5a8fd0da6a436a97a0aada3bdfb840cc2eb348caaee047f"
+        },
+        {
+          "index": 3,
+          "phase": "rejoin-knot",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            54,
+            51,
+            197,
+            188
+          ],
+          "rgbaSHA256": "5832e74a7e830d6c722683c4f4c5ac760aabfba982bb7da6dd58656fc4ba2943"
+        }
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.5
+      ],
+      "drawScaleProposal": 0.22,
+      "worldAnchorMode": "impact-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "04",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": null,
+      "sourceSocketStatus": null,
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch04.json"
+    },
+    {
+      "file": "fx_legend_mage_chainlightning_hit_4f.png",
+      "path": "art/incoming/fx_legend_mage_chainlightning_hit_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch04/inspection/mage-chainlightning-hit_4f.png",
+      "sha256": "e4dd8d17c67307e7a5c15cebbd53c2e4ab58b0366b4a671680905026900821f5",
+      "skillId": "chainLightning",
+      "classId": "mage",
+      "part": "hit",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "electrical-contact",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            94,
+            98,
+            170,
+            160
+          ],
+          "rgbaSHA256": "ecba10a27aa7ee56b6e002caa4934031e5bf5c12fe8c048a83b6b3d0d2975fb5"
+        },
+        {
+          "index": 1,
+          "phase": "branching-flash",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            18,
+            43,
+            238,
+            216
+          ],
+          "rgbaSHA256": "5a6739bba9b4790d37aa7ec95302d7b035e58addbf06cd444568feef8c6a3fe8"
+        },
+        {
+          "index": 2,
+          "phase": "fragment-zigzags",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            52,
+            53,
+            209,
+            180
+          ],
+          "rgbaSHA256": "c4c5808fb1f9531b32d417809fe6e19068e67ec8ae4244a6fbeefe4cbec2ab5b"
+        },
+        {
+          "index": 3,
+          "phase": "fading-ticks",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            58,
+            74,
+            182,
+            173
+          ],
+          "rgbaSHA256": "98f593792d593d57eac67819948a852312d22122c78ad7784e172c24634139d0"
+        }
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.5
+      ],
+      "drawScaleProposal": 0.35,
+      "worldAnchorMode": "impact-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "04",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": null,
+      "sourceSocketStatus": null,
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch04.json"
+    },
+    {
+      "file": "fx_legend_warrior_groundslam_charge_4f.png",
+      "path": "art/incoming/fx_legend_warrior_groundslam_charge_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch05/inspection/warrior-groundslam-charge_4f.png",
+      "sha256": "e43efa665c60e6c7bfe11ebbfd6dd7b3f232ddb127ac5a03c41515cb0ae7e3bd",
+      "skillId": "groundSlam",
+      "classId": "warrior",
+      "part": "charge",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "gather",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            54,
+            47,
+            197,
+            199
+          ],
+          "rgbaSHA256": "e9c361df906fb05d1bfa664bab3552e5106a325b61875d6da104cf4b3a55718d"
+        },
+        {
+          "index": 1,
+          "phase": "condense",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            59,
+            36,
+            214,
+            223
+          ],
+          "rgbaSHA256": "6b38a5b9650a686ba66ddc09511af24c3e5555d2d63fc838983196af8efe1b11"
+        },
+        {
+          "index": 2,
+          "phase": "downward release",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            33,
+            37,
+            222,
+            207
+          ],
+          "rgbaSHA256": "534c9274564fa73f155ac64fad4c319449013b126fbff2632a03a6844d0479e5"
+        },
+        {
+          "index": 3,
+          "phase": "residual",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            74,
+            55,
+            205,
+            201
+          ],
+          "rgbaSHA256": "984b7877636aca6856167277716bc691facec4432c686caf86189a61f25e20f1"
+        }
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.5
+      ],
+      "drawScaleProposal": 0.35,
+      "worldAnchorMode": "actor-local",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "05",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": [
+        0,
+        0
+      ],
+      "sourceSocketStatus": "measured generated semantic center; provisional art attachment, not hitshape",
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch05.json",
+      "sourceWorldAnchorProposal": "weapon-local",
+      "sourceTargetBodyAnchorDescription": "actual attack grip/weaponTip midpoint",
+      "actorSocketRule": {
+        "kind": "midpoint",
+        "from": "grip",
+        "to": "weaponTip",
+        "useActualFrameRig": true
+      }
+    },
+    {
+      "file": "fx_legend_warrior_groundslam_impact_4f.png",
+      "path": "art/incoming/fx_legend_warrior_groundslam_impact_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch05/inspection/warrior-groundslam-impact_4f.png",
+      "sha256": "547f5b6994ecdb6a6b102700fdb9fcbf6f2772bcbdc23bd567808ef0ced3522c",
+      "skillId": "groundSlam",
+      "classId": "warrior",
+      "part": "impact",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "ground contact",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            81,
+            121,
+            171,
+            197
+          ],
+          "rgbaSHA256": "a40718f13b8c4db356e26fca89498e9fd604a073f0769d3413de7023121af2c5"
+        },
+        {
+          "index": 1,
+          "phase": "fractured shock",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            16,
+            96,
+            235,
+            232
+          ],
+          "rgbaSHA256": "248ff0e632d2ee715230344ee71976504a539207d814128ae7909bade5581f6e"
+        },
+        {
+          "index": 2,
+          "phase": "broken arcs",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            29,
+            85,
+            227,
+            212
+          ],
+          "rgbaSHA256": "31c65edbd6eb062c20fc09fe71327d8ad37040ecf9edc5fe3c21a735dbe85c47"
+        },
+        {
+          "index": 3,
+          "phase": "fading fissures",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            53,
+            127,
+            210,
+            199
+          ],
+          "rgbaSHA256": "0397ea37efaa9fe533eb9b34e49f56f472abe22a386cb3e2d0ab94cd73d95674"
+        }
+      ],
+      "origin": [
+        128,
+        176
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.6875
+      ],
+      "drawScaleProposal": 0.65,
+      "worldAnchorMode": "impact-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "05",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": [
+        0,
+        0
+      ],
+      "sourceSocketStatus": "measured generated semantic center; provisional art attachment, not hitshape",
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch05.json",
+      "sourceWorldAnchorProposal": "world-ground",
+      "sourceTargetBodyAnchorDescription": "actual Warrior attack2 weaponTip on ground",
+      "worldAnchorRule": "Authoritative ground strike reached by actual attack weaponTip; do not keep following the hand after release."
+    },
+    {
+      "file": "fx_legend_warrior_groundslam_debris_4f.png",
+      "path": "art/incoming/fx_legend_warrior_groundslam_debris_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch05/inspection/warrior-groundslam-debris_4f.png",
+      "sha256": "3d7191f40c36011cf1b9eb44f01c6e7bf747f4696ff2ff8db65a6bcb9c829d70",
+      "skillId": "groundSlam",
+      "classId": "warrior",
+      "part": "debris",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "lift",
+          "nativeOrigin": [
+            128,
+            224
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            102,
+            167,
+            158,
+            220
+          ],
+          "rgbaSHA256": "af661a33fd705ee8b5930ac75ea613aa8f8e0d51f97425cbdfea425245db8f50"
+        },
+        {
+          "index": 1,
+          "phase": "higher chunks",
+          "nativeOrigin": [
+            128,
+            224
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            57,
+            129,
+            188,
+            224
+          ],
+          "rgbaSHA256": "babc07cf9ba205451e1fabaf86980620e2f5d5b9d7085aadcd4f39b8af24a61b"
+        },
+        {
+          "index": 2,
+          "phase": "outward breakup",
+          "nativeOrigin": [
+            128,
+            224
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            42,
+            72,
+            214,
+            213
+          ],
+          "rgbaSHA256": "00b9f1323b69b89cbadd0d3d632efda1edb12dbe27b0fc6163df97f0b5b39349"
+        },
+        {
+          "index": 3,
+          "phase": "falling grit",
+          "nativeOrigin": [
+            128,
+            224
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            80,
+            153,
+            164,
+            213
+          ],
+          "rgbaSHA256": "f9f401b443658395528a44059119413448ce1e3295692d0875e0f37fd5d917d6"
+        }
+      ],
+      "origin": [
+        128,
+        224
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.875
+      ],
+      "drawScaleProposal": 0.45,
+      "worldAnchorMode": "impact-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "05",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": [
+        0,
+        0
+      ],
+      "sourceSocketStatus": "measured generated semantic center; provisional art attachment, not hitshape",
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch05.json",
+      "sourceWorldAnchorProposal": "world-ground",
+      "sourceTargetBodyAnchorDescription": "same groundSlam strike point",
+      "worldAnchorRule": "Same authoritative fixed ground strike as groundSlam impact."
+    },
+    {
+      "file": "fx_legend_mage_meteor_warning_4f.png",
+      "path": "art/incoming/fx_legend_mage_meteor_warning_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch05/inspection/mage-meteor-warning_4f.png",
+      "sha256": "6a61b45d01decda75b5e5727c3156f6f5e77f9c4e4329a2add2401f73f467740",
+      "skillId": "meteor",
+      "classId": "mage",
+      "part": "warning",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "hint",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            48,
+            132,
+            207,
+            222
+          ],
+          "rgbaSHA256": "ac02a234698ea0b1039fee9516fd4516584b315461af64b0fa76615e4aefe9af"
+        },
+        {
+          "index": 1,
+          "phase": "sun-ray pulse",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            31,
+            113,
+            214,
+            228
+          ],
+          "rgbaSHA256": "0c9d09d660368135e2004ab9ddc2647400f12be4d86a7a752fa4351798596d22"
+        },
+        {
+          "index": 2,
+          "phase": "urgent rim",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            31,
+            123,
+            223,
+            233
+          ],
+          "rgbaSHA256": "f94642b1271eb3ed8f2a53af9a3c29847c0cb87aec17fdf0f5a7486f19880a17"
+        },
+        {
+          "index": 3,
+          "phase": "warning exit",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            40,
+            119,
+            211,
+            236
+          ],
+          "rgbaSHA256": "36b7bd464215b843b7d9e362301436869dcf81b532b81369cce17da85ca222de"
+        }
+      ],
+      "origin": [
+        128,
+        176
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.6875
+      ],
+      "drawScaleProposal": 0.8,
+      "worldAnchorMode": "target-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "05",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": [
+        0,
+        0
+      ],
+      "sourceSocketStatus": "measured generated semantic center; provisional art attachment, not hitshape",
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch05.json",
+      "sourceWorldAnchorProposal": "target-ground",
+      "sourceTargetBodyAnchorDescription": "actual selected target ground origin"
+    },
+    {
+      "file": "fx_legend_mage_meteor_fall_4f.png",
+      "path": "art/incoming/fx_legend_mage_meteor_fall_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch05/inspection/mage-meteor-fall_4f.png",
+      "sha256": "272146e1b5c0777be0f5f456872788e677d5c0fae58ae170b9cbd71ad5117dd1",
+      "skillId": "meteor",
+      "classId": "mage",
+      "part": "fall",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "narrow tail",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            90,
+            31,
+            173,
+            220
+          ],
+          "rgbaSHA256": "b7e0dcc683d78e791035280e9382d7c38bb0ceb0abbc75c3d97ab19f22d18952",
+          "nativeFeatures": {
+            "leadingTipNative": [
+              128,
+              219
+            ],
+            "leadingTipLowerEdge": [
+              128.5,
+              220
+            ],
+            "leadingTipStatus": "measured actual opaque lower contour, not inferred old geometry"
+          }
+        },
+        {
+          "index": 1,
+          "phase": "forked fire",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            62,
+            28,
+            190,
+            219
+          ],
+          "rgbaSHA256": "72c1da86eeca9ea26eaeb62462acdb2a93a82223c67047fdc3d68dbd35639d04",
+          "nativeFeatures": {
+            "leadingTipNative": [
+              128,
+              218
+            ],
+            "leadingTipLowerEdge": [
+              128.5,
+              219
+            ],
+            "leadingTipStatus": "measured actual opaque lower contour, not inferred old geometry"
+          }
+        },
+        {
+          "index": 2,
+          "phase": "side lobes",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            51,
+            32,
+            206,
+            212
+          ],
+          "rgbaSHA256": "4d0591498b71ec0179aed0d8c4fd7dee5f8e5d29df6344dd321638cb0e90cffe",
+          "nativeFeatures": {
+            "leadingTipNative": [
+              128,
+              211
+            ],
+            "leadingTipLowerEdge": [
+              128.5,
+              212
+            ],
+            "leadingTipStatus": "measured actual opaque lower contour, not inferred old geometry"
+          }
+        },
+        {
+          "index": 3,
+          "phase": "tail reconnect",
+          "nativeOrigin": [
+            128,
+            176
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            79,
+            32,
+            172,
+            214
+          ],
+          "rgbaSHA256": "8bcbe13daa863cc1e3b95aeba81eb0bbe09cafde873d12472d3747b20c36200e",
+          "nativeFeatures": {
+            "leadingTipNative": [
+              127,
+              213
+            ],
+            "leadingTipLowerEdge": [
+              127.5,
+              214
+            ],
+            "leadingTipStatus": "measured actual opaque lower contour, not inferred old geometry"
+          }
+        }
+      ],
+      "origin": [
+        128,
+        176
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.6875
+      ],
+      "drawScaleProposal": 0.8,
+      "worldAnchorMode": "fall-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "05",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": [
+        0,
+        0
+      ],
+      "sourceSocketStatus": "measured generated semantic center; provisional art attachment, not hitshape",
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch05.json",
+      "sourceWorldAnchorProposal": "world-travel",
+      "sourceTargetBodyAnchorDescription": "measured leading tip finishes at same warning ground point",
+      "worldAnchorRule": "Per-frame actual leadingTipLowerEdge reaches the same authoritative target ground as warning and impact; origin is the core, not the leading edge."
+    },
+    {
+      "file": "fx_legend_mage_meteor_impact_4f.png",
+      "path": "art/incoming/fx_legend_mage_meteor_impact_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch05/inspection/mage-meteor-impact_4f.png",
+      "sha256": "5b849153297fc6519ee9c9fd163d42f1ec7f53c507609a8f56a576e659807810",
+      "skillId": "meteor",
+      "classId": "mage",
+      "part": "impact",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "ground ignition",
+          "nativeOrigin": [
+            128,
+            224
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            59,
+            130,
+            201,
+            238
+          ],
+          "rgbaSHA256": "e2ff6bb48a338ac224ee9614ad0d25ebd45528a7c26f9123d051fc0463787484"
+        },
+        {
+          "index": 1,
+          "phase": "heavy shock",
+          "nativeOrigin": [
+            128,
+            224
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            26,
+            68,
+            232,
+            244
+          ],
+          "rgbaSHA256": "cb828ade15bb86f7557094342f42dbc56bcfa7c94c06795c228640c014350ad2"
+        },
+        {
+          "index": 2,
+          "phase": "fragmented plume",
+          "nativeOrigin": [
+            128,
+            224
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            23,
+            72,
+            236,
+            237
+          ],
+          "rgbaSHA256": "1017ad26623e27b71dd01bedb3c03132f1453f7d1810eca392bad3ac6b683011"
+        },
+        {
+          "index": 3,
+          "phase": "embers",
+          "nativeOrigin": [
+            128,
+            224
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            49,
+            131,
+            212,
+            234
+          ],
+          "rgbaSHA256": "26632ea9b452ec4ffdd2249766ae05e03c68d10d1e4684af2b6962967a8bdf7c"
+        }
+      ],
+      "origin": [
+        128,
+        224
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.875
+      ],
+      "drawScaleProposal": 0.75,
+      "worldAnchorMode": "target-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "05",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": [
+        0,
+        0
+      ],
+      "sourceSocketStatus": "measured generated semantic center; provisional art attachment, not hitshape",
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch05.json",
+      "sourceWorldAnchorProposal": "target-ground",
+      "sourceTargetBodyAnchorDescription": "same meteor warning/leading-tip endpoint"
+    },
+    {
+      "file": "fx_legend_warrior_warcry_burst_4f.png",
+      "path": "art/incoming/fx_legend_warrior_warcry_burst_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch06/inspection/warrior-warcry-burst_4f.png",
+      "sha256": "8f704d2aac5a8bf6424b47a744b561a33fc11f972eb5a8c0e9294be8d9bc053f",
+      "skillId": "warCry",
+      "classId": "warrior",
+      "part": "burst",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "sun-gather",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            95,
+            92,
+            160,
+            160
+          ],
+          "rgbaSHA256": "5bfa97f569a53158fd9ca4256926bc5cdd8bbc273b55e68a222915127e4dcf1e"
+        },
+        {
+          "index": 1,
+          "phase": "roar-pulse",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            51,
+            50,
+            205,
+            193
+          ],
+          "rgbaSHA256": "c259f1ed761fbb916e3e404c3a78275bf506cb106bfa43880c7e638c98bba2bf"
+        },
+        {
+          "index": 2,
+          "phase": "broken-ring",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            42,
+            55,
+            209,
+            202
+          ],
+          "rgbaSHA256": "ee4b2e86d77d099fe10be8023f86eaf087b521fc99108fa5f02bd425e30c251c"
+        },
+        {
+          "index": 3,
+          "phase": "ray-afterglow",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            57,
+            61,
+            191,
+            192
+          ],
+          "rgbaSHA256": "c84f20829a24dfab35b3adb84580464eb0ee9d696733e381f516f86901c04e00"
+        }
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.5
+      ],
+      "drawScaleProposal": 0.9,
+      "worldAnchorMode": "actor-ground",
+      "actorSocket": "groundOrigin",
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "06",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": [
+        0,
+        0
+      ],
+      "sourceSocketStatus": null,
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch06.json"
+    },
+    {
+      "file": "fx_legend_warrior_warcry_aura_4f.png",
+      "path": "art/incoming/fx_legend_warrior_warcry_aura_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch06/inspection/warrior-warcry-aura_4f.png",
+      "sha256": "784091df147562067b4f84e206a4e71d01672fa2ba895d05051250aa521025ff",
+      "skillId": "warCry",
+      "classId": "warrior",
+      "part": "aura",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "upper-gold-rays",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            22,
+            48,
+            225,
+            176
+          ],
+          "rgbaSHA256": "45df260d01be2c20385ad2c6e5da0d3bd183d51838b0154f2eb27ddea22e0496"
+        },
+        {
+          "index": 1,
+          "phase": "split-violet-wisps",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            28,
+            42,
+            239,
+            176
+          ],
+          "rgbaSHA256": "4414fbb8792a5050f03fd9240c7f6cacdd7b8e3a4c26307259a92b662b7900e4"
+        },
+        {
+          "index": 2,
+          "phase": "lower-gold-rays",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            19,
+            56,
+            216,
+            174
+          ],
+          "rgbaSHA256": "bbccac6b4482a374a0f67c63e7b43e7767e1e2e0859fa60597fac6c7fa4bdcf6"
+        },
+        {
+          "index": 3,
+          "phase": "hooked-close-loop",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            25,
+            58,
+            228,
+            175
+          ],
+          "rgbaSHA256": "65de958e9cbf35ebe86bb3ab404a13b0e4d80937e0992a202a0bc377b90b3673"
+        }
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.5
+      ],
+      "drawScaleProposal": 0.65,
+      "worldAnchorMode": "actor-ground",
+      "actorSocket": "groundOrigin",
+      "loopWhileEntityAlive": true,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "06",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": [
+        0,
+        0
+      ],
+      "sourceSocketStatus": null,
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch06.json"
+    },
+    {
+      "file": "fx_legend_warrior_charge_start_4f.png",
+      "path": "art/incoming/fx_legend_warrior_charge_start_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch06/inspection/warrior-charge-start_4f.png",
+      "sha256": "a4984a376f856667f5d0709c113cc66348fd1f979f2f1ee1166e0effcfcf24f1",
+      "skillId": "charge",
+      "classId": "warrior",
+      "part": "start",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "launch-chevron",
+          "nativeOrigin": [
+            80,
+            160
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            46,
+            130,
+            120,
+            179
+          ],
+          "rgbaSHA256": "7f68bc5240cec8eedf17304d4102c40f10a729145a45a56287115e0abcc9a566"
+        },
+        {
+          "index": 1,
+          "phase": "accelerate",
+          "nativeOrigin": [
+            80,
+            160
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            23,
+            115,
+            187,
+            199
+          ],
+          "rgbaSHA256": "56c76d32845ba96a235b306544b350ff126ce917a211fdbcae6d07a572252a7c"
+        },
+        {
+          "index": 2,
+          "phase": "stretched-surge",
+          "nativeOrigin": [
+            80,
+            160
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            12,
+            114,
+            234,
+            195
+          ],
+          "rgbaSHA256": "3d0842c03aae3faf22b6d091353421e0e05b62fef7be3ac179236da33c1ac242"
+        },
+        {
+          "index": 3,
+          "phase": "launch-residue",
+          "nativeOrigin": [
+            80,
+            160
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            16,
+            132,
+            148,
+            184
+          ],
+          "rgbaSHA256": "548c516c96d79f02e405f84ec54fc422cc7c257aca26be8dc67729cfd14650c8"
+        }
+      ],
+      "origin": [
+        80,
+        160
+      ],
+      "normalizedOrigin": [
+        0.3125,
+        0.625
+      ],
+      "drawScaleProposal": 0.5,
+      "worldAnchorMode": "cast-origin-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "06",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": [
+        0,
+        0
+      ],
+      "sourceSocketStatus": null,
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch06.json",
+      "sourceWorldAnchorProposal": "start-world",
+      "sourceTargetBodyAnchorDescription": "groundOrigin at dash start"
+    },
+    {
+      "file": "fx_legend_warrior_charge_trail_4f.png",
+      "path": "art/incoming/fx_legend_warrior_charge_trail_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch06/inspection/warrior-charge-trail_4f.png",
+      "sha256": "01980b152e990521afa3d20dcce172c55cb61863320872de570215dfe8357e9a",
+      "skillId": "charge",
+      "classId": "warrior",
+      "part": "trail",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "split-ribbons",
+          "nativeOrigin": [
+            210,
+            160
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            19,
+            113,
+            211,
+            180
+          ],
+          "rgbaSHA256": "5eb32a263db5dee1514c93fb427a664f041384c4a9314b2933676c827dfc3652"
+        },
+        {
+          "index": 1,
+          "phase": "upper-gold-curl",
+          "nativeOrigin": [
+            210,
+            160
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            15,
+            94,
+            213,
+            187
+          ],
+          "rgbaSHA256": "0439db6495563c5535a9caf824f155c961e0b4cc77fab5d570b5d97ae0d96a54"
+        },
+        {
+          "index": 2,
+          "phase": "lower-gold-shred",
+          "nativeOrigin": [
+            210,
+            160
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            15,
+            98,
+            213,
+            195
+          ],
+          "rgbaSHA256": "cba5b9e7cc3da697cbbedd481eefe0bd550412576ddac00a9c40714e24747b76"
+        },
+        {
+          "index": 3,
+          "phase": "thin-hooked-close",
+          "nativeOrigin": [
+            210,
+            160
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            35,
+            112,
+            212,
+            187
+          ],
+          "rgbaSHA256": "88ac04ec7d069ff1026ba2d88f0be175ff40dc94532b0ccf40f490d201fd4bb2"
+        }
+      ],
+      "origin": [
+        210,
+        160
+      ],
+      "normalizedOrigin": [
+        0.8203125,
+        0.625
+      ],
+      "drawScaleProposal": 0.65,
+      "worldAnchorMode": "motion-trail-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": true,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "06",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": [
+        0,
+        0
+      ],
+      "sourceSocketStatus": null,
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch06.json",
+      "sourceWorldAnchorProposal": "trail-world",
+      "sourceTargetBodyAnchorDescription": "actual dash ground position"
+    },
+    {
+      "file": "fx_legend_warrior_charge_arrival_4f.png",
+      "path": "art/incoming/fx_legend_warrior_charge_arrival_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch06/inspection/warrior-charge-arrival_4f.png",
+      "sha256": "7cfb1502248d19c8c18891fe45159f3204472bb3058995695e7b2b1358613ed7",
+      "skillId": "charge",
+      "classId": "warrior",
+      "part": "arrival",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "endpoint-pinch",
+          "nativeOrigin": [
+            200,
+            180
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            57,
+            139,
+            215,
+            189
+          ],
+          "rgbaSHA256": "7c062ad81d7c4b33ae64bce91a2b7064aaa99e07063964ee99fb1f5f44999a1f"
+        },
+        {
+          "index": 1,
+          "phase": "forward-shock",
+          "nativeOrigin": [
+            200,
+            180
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            21,
+            83,
+            246,
+            200
+          ],
+          "rgbaSHA256": "8bf49b563d158e1a3b71abb0a4f519bef20923b5987b20519d1b45ebef5dca2d"
+        },
+        {
+          "index": 2,
+          "phase": "fragment-wings",
+          "nativeOrigin": [
+            200,
+            180
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            38,
+            93,
+            237,
+            193
+          ],
+          "rgbaSHA256": "1b27c00a68ef326922811bb9b617e6a0a5ba5508f6dab58a31ad1dfb78e73b99"
+        },
+        {
+          "index": 3,
+          "phase": "endpoint-motes",
+          "nativeOrigin": [
+            200,
+            180
+          ],
+          "nativeSockets": {},
+          "bounds": [
+            37,
+            134,
+            225,
+            184
+          ],
+          "rgbaSHA256": "7f68b7546cddb1f82283701b805e7172b8ca9a7f6c512580f4acb6e093dfb5fa"
+        }
+      ],
+      "origin": [
+        200,
+        180
+      ],
+      "normalizedOrigin": [
+        0.78125,
+        0.703125
+      ],
+      "drawScaleProposal": 0.65,
+      "worldAnchorMode": "impact-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "06",
+      "nativeSockets": {},
+      "attachmentOffsetNativeProposal": null,
+      "sourceSocketStatus": null,
+      "sourceRecordPath": "docs/art-previews/n54-legend-skills-batch06.json"
+    }
+  ],
+  "skills": {
+    "broadSlash": {
+      "classId": "warrior",
+      "files": [
+        "art/incoming/fx_legend_warrior_broadslash_sweep_4f.png",
+        "art/incoming/fx_legend_warrior_broadslash_impact_4f.png"
+      ],
+      "combatFXArtComplete": true,
+      "actualGameVerified": false
+    },
+    "magicBolt": {
+      "classId": "mage",
+      "files": [
+        "art/incoming/fx_legend_mage_magicbolt_charge_4f.png",
+        "art/incoming/fx_legend_mage_magicbolt_projectile_4f.png",
+        "art/incoming/fx_legend_mage_magicbolt_impact_4f.png"
+      ],
+      "combatFXArtComplete": true,
+      "actualGameVerified": false
+    },
+    "whirlSlash": {
+      "classId": "warrior",
+      "files": [
+        "art/incoming/fx_legend_warrior_whirlslash_loop_4f.png",
+        "art/incoming/fx_legend_warrior_whirlslash_hit_4f.png"
+      ],
+      "combatFXArtComplete": true,
+      "actualGameVerified": false
+    },
+    "fireball": {
+      "classId": "mage",
+      "files": [
+        "art/incoming/fx_legend_mage_fireball_charge_4f.png",
+        "art/incoming/fx_legend_mage_fireball_flight_4f.png",
+        "art/incoming/fx_legend_mage_fireball_explosion_4f.png"
+      ],
+      "combatFXArtComplete": true,
+      "actualGameVerified": false
+    },
+    "shieldBash": {
+      "classId": "warrior",
+      "files": [
+        "art/incoming/fx_legend_warrior_shieldbash_brace_4f.png",
+        "art/incoming/fx_legend_warrior_shieldbash_hit_4f.png"
+      ],
+      "combatFXArtComplete": true,
+      "actualGameVerified": false
+    },
+    "swordWave": {
+      "classId": "warrior",
+      "files": [
+        "art/incoming/fx_legend_warrior_swordwave_charge_4f.png",
+        "art/incoming/fx_legend_warrior_swordwave_flight_4f.png",
+        "art/incoming/fx_legend_warrior_swordwave_hit_4f.png"
+      ],
+      "combatFXArtComplete": true,
+      "actualGameVerified": false
+    },
+    "frostRing": {
+      "classId": "mage",
+      "files": [
+        "art/incoming/fx_legend_mage_frostring_loop_4f.png",
+        "art/incoming/fx_legend_mage_frostring_spikes_4f.png",
+        "art/incoming/fx_legend_mage_frostring_hit_4f.png"
+      ],
+      "combatFXArtComplete": true,
+      "actualGameVerified": false
+    },
+    "chainLightning": {
+      "classId": "mage",
+      "files": [
+        "art/incoming/fx_legend_mage_chainlightning_segment_4f.png",
+        "art/incoming/fx_legend_mage_chainlightning_node_4f.png",
+        "art/incoming/fx_legend_mage_chainlightning_hit_4f.png"
+      ],
+      "combatFXArtComplete": true,
+      "actualGameVerified": false
+    },
+    "groundSlam": {
+      "classId": "warrior",
+      "files": [
+        "art/incoming/fx_legend_warrior_groundslam_charge_4f.png",
+        "art/incoming/fx_legend_warrior_groundslam_impact_4f.png",
+        "art/incoming/fx_legend_warrior_groundslam_debris_4f.png"
+      ],
+      "combatFXArtComplete": true,
+      "actualGameVerified": false
+    },
+    "meteor": {
+      "classId": "mage",
+      "files": [
+        "art/incoming/fx_legend_mage_meteor_warning_4f.png",
+        "art/incoming/fx_legend_mage_meteor_fall_4f.png",
+        "art/incoming/fx_legend_mage_meteor_impact_4f.png"
+      ],
+      "combatFXArtComplete": true,
+      "actualGameVerified": false
+    },
+    "warCry": {
+      "classId": "warrior",
+      "files": [
+        "art/incoming/fx_legend_warrior_warcry_burst_4f.png",
+        "art/incoming/fx_legend_warrior_warcry_aura_4f.png"
+      ],
+      "combatFXArtComplete": true,
+      "actualGameVerified": false
+    },
+    "charge": {
+      "classId": "warrior",
+      "files": [
+        "art/incoming/fx_legend_warrior_charge_start_4f.png",
+        "art/incoming/fx_legend_warrior_charge_trail_4f.png",
+        "art/incoming/fx_legend_warrior_charge_arrival_4f.png"
+      ],
+      "combatFXArtComplete": true,
+      "actualGameVerified": false
+    }
+  },
+  "bodyManifest": "docs/art-previews/n54-legend-runtime.json",
+  "bodyGround": [
+    128,
+    192
+  ],
+  "bodyDrawScale": 0.5,
+  "presentationMode": "Selected legendary/prologue context only; not ordinaryskillLv5 alone",
+  "preview": "docs/art-previews/n54-legend-skills-batch06-game-scale.gif",
+  "sourceBindings": [
+    {
+      "file": "docs/art-previews/n54-legend-skills-canonical-batch01.json",
+      "sha256": "766c239d47d058b35a89bd59c4a6992f408b4d2db69ea76760b86df59be9c2a6",
+      "hashPolicy": "sha256-utf8-lf"
+    },
+    {
+      "file": "docs/art-previews/n54-legend-skills-canonical-batch02.json",
+      "sha256": "54490b12fc5cc077c0ca2c8ee7c4872e369c0ac9f8be17cc26a80a5539e7734e",
+      "hashPolicy": "sha256-utf8-lf"
+    },
+    {
+      "file": "docs/art-previews/n54-legend-skills-canonical-batch03.json",
+      "sha256": "4fa0826a8314f81b8189c593cfb73b18eb5a9ebd4e36931b0fbf39b2492ca2e7",
+      "hashPolicy": "sha256-utf8-lf"
+    },
+    {
+      "file": "docs/art-previews/n54-legend-skills-canonical-batch04.json",
+      "sha256": "27bfc4b9dff9f5436e42fbbb1bbe359e455b7d07c275231127215ec5564665a6",
+      "hashPolicy": "sha256-utf8-lf"
+    },
+    {
+      "file": "docs/art-previews/n54-legend-skills-canonical-batch05.json",
+      "sha256": "112b1786095cc5686b919366adf8ed71facc04c038417aff1bb0ca15e1fb911f",
+      "hashPolicy": "sha256-utf8-lf"
+    },
+    {
+      "file": "docs/art-previews/n54-legend-skills-canonical-batch06.json",
+      "sha256": "f99452a27b715c9a6d60309d5c571336767c60e6ab43d47994adbba2d9d5185c",
+      "hashPolicy": "sha256-utf8-lf"
+    }
+  ],
+  "handoff": "docs/art-previews/n54-legend-skill-event-handoff.md",
+  "eventRules": [
+    "Use actual authoritative cast/release/travel/hit. Do not apply delayed-looking windup after existing instantdamage and call it synchronized.",
+    "Sweep follows selected actual greatsword grip/direction. Charge follows realMagefreePalm. Impact appears at actualtargethit point.",
+    "Projectile core origin174,128 is not cellcentre128,128. Detach at release, follow simulation worldposition/heading and animate internal phases.",
+    "DrawScale values are art preview proposals. Code binds real visual extent to skill radius/area and validates actualcamera/readability; decorative effect bounds are not a hitbox.",
+    "Mirror actor-local offsets with the actor; worldprojectiles rotate by actualheading. Lifetime/pause/dispose/qualitybudget remain Code-owned."
+  ],
+  "CodeAcknowledged": false,
+  "runtimeIntegrated": false,
+  "deployed": false,
+  "lastArtBatch": "06"
+}

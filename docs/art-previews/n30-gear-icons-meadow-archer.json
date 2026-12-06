@@ -1,0 +1,1074 @@
+{
+  "task": "N30",
+  "date": "2026-12-05",
+  "status": "complete; awaiting Claude import",
+  "sourcePrompt": "art/prompts/40-gear-icons-meadow-archer.md",
+  "commonRules": "art/prompts/33-gear-icons-style.md",
+  "ownerStyleApproval": "N19 approved2026-12-05: ผ่าน ผลิตเลย; style only",
+  "method": "Built-in image_gen original new image per item, actual N21 hat identity reference where available, discrete native32px finishing/material palette/shared outline and exactx32 export.",
+  "totalRequired": 11,
+  "delivered": 11,
+  "selected": false,
+  "integrated": false,
+  "refs": [
+    {
+      "file": "art/incoming/hat_hood_leather.png",
+      "sha256": "d8e2800568ff6a8e603624c86d815fda098cd298bb80cb55adb3d1dcbb753a30",
+      "present": true,
+      "reviewed": true
+    },
+    {
+      "file": "art/incoming/hat_feather.png",
+      "sha256": "0ee959b591efbda23d23197f72f94def90eb652ca88a24fea308fe8cf8d732cd",
+      "present": true,
+      "reviewed": true
+    }
+  ],
+  "referenceLimit": "Only own N19 style and actual N21 project hats used; no stock, third-party images or copied designs.",
+  "preview": {
+    "file": "docs/art-previews/n30-gear-icons-meadow-archer.png",
+    "background": "#24202c",
+    "setRowsScale": 4,
+    "realSizeScales": [
+      1,
+      2
+    ],
+    "redraw": false,
+    "pendingShown": false
+  },
+  "assets": [
+    {
+      "key": "bow_short",
+      "id": 1,
+      "set": "meadowScout",
+      "rarity": "common",
+      "subject": "COMMON quality: natural muted light-brown wood, brown leather, olive and small green laces. Fully shaded but plain practical equipment. NO gems, NO gold ornament, NO aura, glow, sparkles or floating particles. Small curved light-brown WOODEN SHORT BOW with a plain brown taut bowstring and modest olive/green leather grip lacing. Complete bow rotated diagonally45degrees, endpoints lower-left and upper-right, curved wooden arc bends toward upper-left, straight STRING along the lower-right side. Thick readable 2-3px limbs with simple carved wood bevel and bound grip. No arrow on the string. Keep whole bow and string within margin.",
+      "file": "icon_gear_bow_short.png",
+      "path": "art/incoming/icon_gear_bow_short.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 15,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#f7efdd",
+        "#bc8060",
+        "#925641",
+        "#cf965b",
+        "#a26a40",
+        "#efd0a1",
+        "#ded7c7",
+        "#6f472d",
+        "#634035",
+        "#3b2829",
+        "#adb56e",
+        "#7d8550",
+        "#525937"
+      ],
+      "bounds": [
+        2,
+        2,
+        28,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "sha256": "d4a23a016f3c7b7c8cd4bfd7004b25d644620a4db6c8e8b6fba4e4502c7fe6f9",
+      "sourceGuide": {
+        "sha256": "886aba9b1833fe75e725248dbb0b1568ab6360c0cc808c2e2d7672fb75b92511",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 125,
+          "y": 117,
+          "w": 1013,
+          "h": 1044
+        },
+        "removedRawComponents": [],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink"
+      },
+      "prompt": "Original UP Class Online pixel-art RPG inventory item in the owner-approved N19 polished commercial style. Reference image is ONLY the pixel rendering style, not an object shape to copy. Native32x32 grid with chunky hand-placed hard square pixels; eventual exact32x upscale to1024. One instantly readable complete object, opaque pixels contained within logical x/y2..29 (2px transparent margin), fill roughly26pixels. Uniform1px cool near-black outline#1c1725 and#33283f just inside bottom/right edge. 3-4 discrete material tones per material, upper-left light, crisp highlight clusters, no AA/blur/soft gradients/dithering. Transparent outside object, no frame, tile, circle behind, floor, cast shadow, text or watermark. Cute but cool all-ages original design. At most20visible colours. Show only the requested equipment, never a wearer or face.\nSUBJECT AND RARITY: COMMON quality: natural muted light-brown wood, brown leather, olive and small green laces. Fully shaded but plain practical equipment. NO gems, NO gold ornament, NO aura, glow, sparkles or floating particles. Small curved light-brown WOODEN SHORT BOW with a plain brown taut bowstring and modest olive/green leather grip lacing. Complete bow rotated diagonally45degrees, endpoints lower-left and upper-right, curved wooden arc bends toward upper-left, straight STRING along the lower-right side. Thick readable 2-3px limbs with simple carved wood bevel and bound grip. No arrow on the string. Keep whole bow and string within margin.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "futureOnHero": {
+        "planned": true,
+        "designDefinedByThisIcon": true,
+        "fileStem": "wpn_bow_short",
+        "reason": "Prompt40 deliberately schedules bow/quiver layers later; not a missing-reference blocker."
+      },
+      "selected": false,
+      "integrated": false
+    },
+    {
+      "key": "quiver_leather",
+      "id": 2,
+      "set": "meadowScout",
+      "rarity": "common",
+      "subject": "COMMON quality: natural muted light-brown wood, brown leather, olive and small green laces. Fully shaded but plain practical equipment. NO gems, NO gold ornament, NO aura, glow, sparkles or floating particles. BROWN LEATHER TUBE QUIVER, with THREE distinct feathered arrow tails sticking out and a brown shoulder strap loop. Diagonal45degrees tube base bottom-left, arrow fletchings top-right. All THREE cream/grey fletchings entirely inside frame, not cut off. Small olive/green stitch band on quiver lip, practical strap and buckle in plain iron. Three-quarter view with shaded cylinder.",
+      "file": "icon_gear_quiver_leather.png",
+      "path": "art/incoming/icon_gear_quiver_leather.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 16,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#f7efdd",
+        "#ded7c7",
+        "#6f472d",
+        "#cf965b",
+        "#33283f",
+        "#a26a40",
+        "#925641",
+        "#efd0a1",
+        "#634035",
+        "#adb56e",
+        "#3b2829",
+        "#525937",
+        "#bc8060",
+        "#7d8550",
+        "#6a6e7a"
+      ],
+      "bounds": [
+        3,
+        2,
+        29,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "sha256": "c1cca8df145924f7176ba6c34341d0149da19e2291f63aee306b8e1cffd44fa6",
+      "sourceGuide": {
+        "sha256": "de24876d636a59669cd5fd1f9c2b8b532e522884d52b1445af2164e8bc12bc12",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 138,
+          "y": 85,
+          "w": 1005,
+          "h": 1115
+        },
+        "removedRawComponents": [],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink"
+      },
+      "prompt": "Original UP Class Online pixel-art RPG inventory item in the owner-approved N19 polished commercial style. Reference image is ONLY the pixel rendering style, not an object shape to copy. Native32x32 grid with chunky hand-placed hard square pixels; eventual exact32x upscale to1024. One instantly readable complete object, opaque pixels contained within logical x/y2..29 (2px transparent margin), fill roughly26pixels. Uniform1px cool near-black outline#1c1725 and#33283f just inside bottom/right edge. 3-4 discrete material tones per material, upper-left light, crisp highlight clusters, no AA/blur/soft gradients/dithering. Transparent outside object, no frame, tile, circle behind, floor, cast shadow, text or watermark. Cute but cool all-ages original design. At most20visible colours. Show only the requested equipment, never a wearer or face.\nSUBJECT AND RARITY: COMMON quality: natural muted light-brown wood, brown leather, olive and small green laces. Fully shaded but plain practical equipment. NO gems, NO gold ornament, NO aura, glow, sparkles or floating particles. BROWN LEATHER TUBE QUIVER, with THREE distinct feathered arrow tails sticking out and a brown shoulder strap loop. Diagonal45degrees tube base bottom-left, arrow fletchings top-right. All THREE cream/grey fletchings entirely inside frame, not cut off. Small olive/green stitch band on quiver lip, practical strap and buckle in plain iron. Three-quarter view with shaded cylinder.\nNATIVE FOLLOWUP: make three separate cream fletchings at staggered positions [18,6],[23,4],[27,7], ink separators and brown shafts; retain body and palette.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "futureOnHero": {
+        "planned": true,
+        "designDefinedByThisIcon": true,
+        "fileStem": "off_quiver_leather",
+        "reason": "Prompt40 deliberately schedules bow/quiver layers later; not a missing-reference blocker."
+      },
+      "selected": false,
+      "integrated": false,
+      "nativeFollowup": {
+        "reason": "Root review: three arrow fletchings merged visually at x1/x4; stagger and separate three tails on approved native icon only.",
+        "previousSha256": "9d701340267d9cc339441e9741383130608a692f36782d6ee34afae0989f1c09",
+        "changedNativePixels": 102,
+        "arrowTailCenters": [
+          [
+            18,
+            6
+          ],
+          [
+            23,
+            4
+          ],
+          [
+            27,
+            7
+          ]
+        ],
+        "arrowTailCount": 3,
+        "colorsAdded": 0,
+        "method": "Constrained native feature edit; three stepped cream/grey feather heads, ink separators and existing brown arrow shafts; original quiver body/strap unchanged outside small arrow region."
+      }
+    },
+    {
+      "key": "hood_leather",
+      "id": 3,
+      "set": "meadowScout",
+      "rarity": "common",
+      "onHero": "hat_hood_leather.png",
+      "subject": "COMMON quality: natural muted light-brown wood, brown leather, olive and small green laces. Fully shaded but plain practical equipment. NO gems, NO gold ornament, NO aura, glow, sparkles or floating particles. SOFT BROWN LEATHER HOOD at slight3/4 turn facing right, no head/person inside, dark empty opening. Second image is the ACTUAL N21 object identity, use its SAME rounded peaked brown hood silhouette and main brown colours (not green hood, not an exaggerated wizard point). Small stitched seam and tiny green lace at neck are allowed where the small reference has no detail. Rich leather folds in3-4tones, not a full cloak.",
+      "file": "icon_gear_hood_leather.png",
+      "path": "art/incoming/icon_gear_hood_leather.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 12,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#cf965b",
+        "#a26a40",
+        "#925641",
+        "#efd0a1",
+        "#6f472d",
+        "#bc8060",
+        "#634035",
+        "#3b2829",
+        "#7d8550",
+        "#343b25"
+      ],
+      "bounds": [
+        2,
+        2,
+        29,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "sha256": "1934bd8671108c398fa84156111594196b0dd94460df097611b8be3f67f545a0",
+      "sourceGuide": {
+        "sha256": "258afd3176b99361fb967630d0a4d9221125b5384e6a62a55078464ec4028cce",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 192,
+          "y": 275,
+          "w": 850,
+          "h": 835
+        },
+        "removedRawComponents": [],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink"
+      },
+      "prompt": "Original UP Class Online pixel-art RPG inventory item in the owner-approved N19 polished commercial style. Reference image is ONLY the pixel rendering style, not an object shape to copy. Native32x32 grid with chunky hand-placed hard square pixels; eventual exact32x upscale to1024. One instantly readable complete object, opaque pixels contained within logical x/y2..29 (2px transparent margin), fill roughly26pixels. Uniform1px cool near-black outline#1c1725 and#33283f just inside bottom/right edge. 3-4 discrete material tones per material, upper-left light, crisp highlight clusters, no AA/blur/soft gradients/dithering. Transparent outside object, no frame, tile, circle behind, floor, cast shadow, text or watermark. Cute but cool all-ages original design. At most20visible colours. Show only the requested equipment, never a wearer or face.\nSUBJECT AND RARITY: COMMON quality: natural muted light-brown wood, brown leather, olive and small green laces. Fully shaded but plain practical equipment. NO gems, NO gold ornament, NO aura, glow, sparkles or floating particles. SOFT BROWN LEATHER HOOD at slight3/4 turn facing right, no head/person inside, dark empty opening. Second image is the ACTUAL N21 object identity, use its SAME rounded peaked brown hood silhouette and main brown colours (not green hood, not an exaggerated wizard point). Small stitched seam and tiny green lace at neck are allowed where the small reference has no detail. Rich leather folds in3-4tones, not a full cloak.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "n21Reference": {
+        "file": "art/incoming/hat_hood_leather.png",
+        "present": true,
+        "reviewed": true,
+        "sha256": "d8e2800568ff6a8e603624c86d815fda098cd298bb80cb55adb3d1dcbb753a30",
+        "precedence": "actual N21 shape/main colours/gem colour override catalogue"
+      },
+      "selected": false,
+      "integrated": false
+    },
+    {
+      "key": "vest_scout",
+      "id": 4,
+      "set": "meadowScout",
+      "rarity": "common",
+      "subject": "COMMON quality: natural muted light-brown wood, brown leather, olive and small green laces. Fully shaded but plain practical equipment. NO gems, NO gold ornament, NO aura, glow, sparkles or floating particles. OLIVE-GREEN LEATHER SCOUT VEST floating front-facing at slight3/4angle, modest closed neckline, no wearer, no arms or legs. BROWN CROSS STRAP for a quiver across chest and a SMALL BELT POUCH fixed to waist. Subtle GREEN LACES and functional stitched seams. Compact complete torso garment with crisp folds/panel shading, no giant accessories.",
+      "file": "icon_gear_vest_scout.png",
+      "path": "art/incoming/icon_gear_vest_scout.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 15,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#925641",
+        "#bc8060",
+        "#3b2829",
+        "#efd0a1",
+        "#6f472d",
+        "#343b25",
+        "#634035",
+        "#a26a40",
+        "#7d8550",
+        "#525937",
+        "#cf965b",
+        "#adb56e",
+        "#82a247"
+      ],
+      "bounds": [
+        5,
+        2,
+        25,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "sha256": "5e30f1ed33c9d6235724acf5f5a60e96c9f89bcb74fccf1d1dad277172af8fd5",
+      "sourceGuide": {
+        "sha256": "ac4b45af56dab9bc03bfe8feeff7c6b3d0920942f7694bf78ba17c21f22ceb4d",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 255,
+          "y": 96,
+          "w": 769,
+          "h": 1071
+        },
+        "removedRawComponents": [],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink"
+      },
+      "prompt": "Original UP Class Online pixel-art RPG inventory item in the owner-approved N19 polished commercial style. Reference image is ONLY the pixel rendering style, not an object shape to copy. Native32x32 grid with chunky hand-placed hard square pixels; eventual exact32x upscale to1024. One instantly readable complete object, opaque pixels contained within logical x/y2..29 (2px transparent margin), fill roughly26pixels. Uniform1px cool near-black outline#1c1725 and#33283f just inside bottom/right edge. 3-4 discrete material tones per material, upper-left light, crisp highlight clusters, no AA/blur/soft gradients/dithering. Transparent outside object, no frame, tile, circle behind, floor, cast shadow, text or watermark. Cute but cool all-ages original design. At most20visible colours. Show only the requested equipment, never a wearer or face.\nSUBJECT AND RARITY: COMMON quality: natural muted light-brown wood, brown leather, olive and small green laces. Fully shaded but plain practical equipment. NO gems, NO gold ornament, NO aura, glow, sparkles or floating particles. OLIVE-GREEN LEATHER SCOUT VEST floating front-facing at slight3/4angle, modest closed neckline, no wearer, no arms or legs. BROWN CROSS STRAP for a quiver across chest and a SMALL BELT POUCH fixed to waist. Subtle GREEN LACES and functional stitched seams. Compact complete torso garment with crisp folds/panel shading, no giant accessories.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "selected": false,
+      "integrated": false
+    },
+    {
+      "key": "boots_scout",
+      "id": 5,
+      "set": "meadowScout",
+      "rarity": "common",
+      "subject": "COMMON quality: natural muted light-brown wood, brown leather, olive and small green laces. Fully shaded but plain practical equipment. NO gems, NO gold ornament, NO aura, glow, sparkles or floating particles. PAIR of short LIGHT-BROWN LEATHER SCOUT BOOTS at side3/4view, one slightly behind other, toes facing right. GREEN LACES clearly visible on both, olive cuffs and plain dark brown soles. Short practical ankle/calf boots, not tall steel greaves. Fully visible pair with gentle top-left leather highlight,3-4tone leather, no wearer.",
+      "file": "icon_gear_boots_scout.png",
+      "path": "art/incoming/icon_gear_boots_scout.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 16,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#525937",
+        "#efd0a1",
+        "#7d8550",
+        "#343b25",
+        "#82a247",
+        "#3b2829",
+        "#634035",
+        "#adb56e",
+        "#a26a40",
+        "#925641",
+        "#6f472d",
+        "#bc8060",
+        "#cf965b",
+        "#46682f"
+      ],
+      "bounds": [
+        2,
+        2,
+        29,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "sha256": "598723ccf3d0852d301a291298c32af1055670615f59d5f1bdc5d891fc7db104",
+      "sourceGuide": {
+        "sha256": "a140bdd29dd7cc4ba8ee5733bea39a9fbbfd77441ff1483d89b867774c4e6d53",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 140,
+          "y": 163,
+          "w": 974,
+          "h": 973
+        },
+        "removedRawComponents": [],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink"
+      },
+      "prompt": "Original UP Class Online pixel-art RPG inventory item in the owner-approved N19 polished commercial style. Reference image is ONLY the pixel rendering style, not an object shape to copy. Native32x32 grid with chunky hand-placed hard square pixels; eventual exact32x upscale to1024. One instantly readable complete object, opaque pixels contained within logical x/y2..29 (2px transparent margin), fill roughly26pixels. Uniform1px cool near-black outline#1c1725 and#33283f just inside bottom/right edge. 3-4 discrete material tones per material, upper-left light, crisp highlight clusters, no AA/blur/soft gradients/dithering. Transparent outside object, no frame, tile, circle behind, floor, cast shadow, text or watermark. Cute but cool all-ages original design. At most20visible colours. Show only the requested equipment, never a wearer or face.\nSUBJECT AND RARITY: COMMON quality: natural muted light-brown wood, brown leather, olive and small green laces. Fully shaded but plain practical equipment. NO gems, NO gold ornament, NO aura, glow, sparkles or floating particles. PAIR of short LIGHT-BROWN LEATHER SCOUT BOOTS at side3/4view, one slightly behind other, toes facing right. GREEN LACES clearly visible on both, olive cuffs and plain dark brown soles. Short practical ankle/calf boots, not tall steel greaves. Fully visible pair with gentle top-left leather highlight,3-4tone leather, no wearer.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "selected": false,
+      "integrated": false
+    },
+    {
+      "key": "bow_hunter",
+      "id": 6,
+      "set": "sunfeather",
+      "rarity": "rare",
+      "subject": "RARE Sunfeather Hunter BOW: recurved PALE IVORY WOOD limbs, deep GREEN leather wraps and carved recurved tips, refined GOLD fittings, ONE small round yellow/amber SUN GEM with crisp white glint, one attached long yellow feather decoration at grip. NO particles, no detached sparkles, no exterior aura, glow or ribbon effect. Complete bow diagonal45degrees endpoints lower-left/upper-right, arc curves toward upper-left, taut string along lower-right. Thick readable recurved limbs and complete string within margin. Green/gold/yellow Sunfeather set, polished3-4tone material.",
+      "file": "icon_gear_bow_hunter.png",
+      "path": "art/incoming/icon_gear_bow_hunter.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 18,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#ffe165",
+        "#edb928",
+        "#c2851b",
+        "#33283f",
+        "#a26b12",
+        "#ffffff",
+        "#fff0d6",
+        "#d9cbb4",
+        "#fff4b0",
+        "#aaa394",
+        "#e7ab19",
+        "#633d29",
+        "#4f8f42",
+        "#79736e",
+        "#173c24",
+        "#2c5f31",
+        "#ad7950"
+      ],
+      "bounds": [
+        2,
+        2,
+        29,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "sha256": "43dcb0b180e44e8e06c3182b0250f8a73349d79e4075270b5844940d981aa783",
+      "sourceGuide": {
+        "sha256": "6f928010364387db5823a00445da844e01262325aeadecbb83625898298d1554",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 71,
+          "y": 89,
+          "w": 1111,
+          "h": 1094
+        },
+        "removedRawComponents": [],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink"
+      },
+      "prompt": "Original UP Class Online pixel-art RPG inventory item in the owner-approved N19 polished commercial style. Reference image is ONLY the pixel rendering style, not an object shape to copy. Native32x32 grid with chunky hand-placed hard square pixels; eventual exact32x upscale to1024. One instantly readable complete object, opaque pixels contained within logical x/y2..29 (2px transparent margin), fill roughly26pixels. Uniform1px cool near-black outline#1c1725 and#33283f just inside bottom/right edge. 3-4 discrete material tones per material, upper-left light, crisp highlight clusters, no AA/blur/soft gradients/dithering. Transparent outside object, no frame, tile, circle behind, floor, cast shadow, text or watermark. Cute but cool all-ages original design. At most20visible colours. Show only the requested equipment, never a wearer or face.\nSUBJECT AND RARITY: RARE Sunfeather Hunter BOW: recurved PALE IVORY WOOD limbs, deep GREEN leather wraps and carved recurved tips, refined GOLD fittings, ONE small round yellow/amber SUN GEM with crisp white glint, one attached long yellow feather decoration at grip. NO particles, no detached sparkles, no exterior aura, glow or ribbon effect. Complete bow diagonal45degrees endpoints lower-left/upper-right, arc curves toward upper-left, taut string along lower-right. Thick readable recurved limbs and complete string within margin. Green/gold/yellow Sunfeather set, polished3-4tone material.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "futureOnHero": {
+        "planned": true,
+        "designDefinedByThisIcon": true,
+        "fileStem": "wpn_bow_hunter",
+        "reason": "Prompt40 deliberately schedules bow/quiver layers later; not a missing-reference blocker."
+      },
+      "selected": false,
+      "integrated": false
+    },
+    {
+      "key": "quiver_hunter",
+      "id": 7,
+      "set": "sunfeather",
+      "rarity": "rare",
+      "subject": "RARE Sunfeather set: deep GREEN leather, refined GOLD fittings, ONE small round warm-yellow SUN GEM with white glint, attached yellow feather accents only. NO floating particles, sparkles, exterior glow, aura or magical ribbons. 3-4tones per material, chunky32px clarity. HUNTER QUIVER: green leather tube, GOLD BUCKLE and small amber sun-gem clasp, three RED-FLETCHED ARROWS sticking out, brown shoulder strap. Diagonal45degrees base lower-left, all THREE red fletchings fully visible at upper-right, none cut off by frame. Gold rim on lip, embossed simple feather seam, no wearer or hand.",
+      "file": "icon_gear_quiver_hunter.png",
+      "path": "art/incoming/icon_gear_quiver_hunter.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 20,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#ff6674",
+        "#ed253f",
+        "#9f2d2b",
+        "#c67340",
+        "#33283f",
+        "#fcf7d3",
+        "#f3ae14",
+        "#894914",
+        "#2b652e",
+        "#67a853",
+        "#c5790a",
+        "#2d6530",
+        "#184127",
+        "#bb4e0b",
+        "#ede283",
+        "#fcd030",
+        "#f9cd42",
+        "#5c382c",
+        "#94782f"
+      ],
+      "bounds": [
+        2,
+        2,
+        29,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "sha256": "cadaad532ddb9140e4430ce206ab69b17ca1d092e15ce94c07b77799850f63d3",
+      "sourceGuide": {
+        "sha256": "3ba32071cc2cff1d106e1136b3c0786b8121549228549dd5ee935b124ddf3f76",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 117,
+          "y": 58,
+          "w": 1076,
+          "h": 1141
+        },
+        "removedRawComponents": [],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink"
+      },
+      "prompt": "Original UP Class Online pixel-art RPG inventory item in the owner-approved N19 polished commercial style. Reference image is ONLY the pixel rendering style, not an object shape to copy. Native32x32 grid with chunky hand-placed hard square pixels; eventual exact32x upscale to1024. One instantly readable complete object, opaque pixels contained within logical x/y2..29 (2px transparent margin), fill roughly26pixels. Uniform1px cool near-black outline#1c1725 and#33283f just inside bottom/right edge. 3-4 discrete material tones per material, upper-left light, crisp highlight clusters, no AA/blur/soft gradients/dithering. Transparent outside object, no frame, tile, circle behind, floor, cast shadow, text or watermark. Cute but cool all-ages original design. At most20visible colours. Show only the requested equipment, never a wearer or face.\nSUBJECT AND RARITY: RARE Sunfeather set: deep GREEN leather, refined GOLD fittings, ONE small round warm-yellow SUN GEM with white glint, attached yellow feather accents only. NO floating particles, sparkles, exterior glow, aura or magical ribbons. 3-4tones per material, chunky32px clarity. HUNTER QUIVER: green leather tube, GOLD BUCKLE and small amber sun-gem clasp, three RED-FLETCHED ARROWS sticking out, brown shoulder strap. Diagonal45degrees base lower-left, all THREE red fletchings fully visible at upper-right, none cut off by frame. Gold rim on lip, embossed simple feather seam, no wearer or hand.\nNATIVE FOLLOWUP: make three separate red fletchings at staggered positions [18,6],[23,4],[27,7], ink separators and brown shafts; retain body and palette.",
+      "nativeFollowup": {
+        "reason": "Root review: three arrow fletchings merged visually at x1/x4; stagger and separate three tails on approved native icon only.",
+        "previousSha256": "d2b988b9bfd6ffc0ce9d479caae6b37d0afd9f5ceaccbf97bdd5aef80b80fc1a",
+        "changedNativePixels": 108,
+        "arrowTailCenters": [
+          [
+            18,
+            6
+          ],
+          [
+            23,
+            4
+          ],
+          [
+            27,
+            7
+          ]
+        ],
+        "arrowTailCount": 3,
+        "colorsAdded": 1,
+        "method": "Constrained native feature edit; three stepped red feather heads, ink separators and existing brown arrow shafts; original quiver body/strap unchanged outside small arrow region."
+      },
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "futureOnHero": {
+        "planned": true,
+        "designDefinedByThisIcon": true,
+        "fileStem": "off_quiver_hunter",
+        "reason": "Prompt40 deliberately schedules bow/quiver layers later; not a missing-reference blocker."
+      },
+      "selected": false,
+      "integrated": false
+    },
+    {
+      "key": "hat_feather",
+      "id": 8,
+      "set": "sunfeather",
+      "rarity": "rare",
+      "onHero": "hat_feather.png",
+      "subject": "RARE Sunfeather set: deep GREEN leather, refined GOLD fittings, ONE small round warm-yellow SUN GEM with white glint, attached yellow feather accents only. NO floating particles, sparkles, exterior glow, aura or magical ribbons. 3-4tones per material, chunky32px clarity. GREEN FELT CAP with ONE long RED-ORANGE AND CREAM feather, not yellow feather. Second image is actual N21 identity and OVERRIDES set text: same green cap silhouette with gently bent crown, short right-facing brim, brown band and red-orange plume at left/back with pale cream highlight. Show empty hat no head at slight3/4turn right. Keep N21 main colours and shape, add only refined thin gold buckle and one tiny sun-gem fastening on band, no other feather.",
+      "file": "icon_gear_hat_feather.png",
+      "path": "art/incoming/icon_gear_hat_feather.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 18,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#fd6734",
+        "#e5e289",
+        "#558438",
+        "#a6d154",
+        "#85b348",
+        "#568838",
+        "#dee461",
+        "#a32129",
+        "#cc4530",
+        "#264a25",
+        "#5a8e3a",
+        "#578a3a",
+        "#514934",
+        "#e1482c",
+        "#8e4732",
+        "#e89f13"
+      ],
+      "bounds": [
+        2,
+        7,
+        29,
+        24
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "sha256": "4490e3336dbf1dc2268ae5ff5a2ab91fd3afcd4f683ace0a8cdff60dac86bafa",
+      "sourceGuide": {
+        "sha256": "f5c808ae8449d438fd671f52d4bd4f12433c21c36aea4a91490724bcee77b23c",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 97,
+          "y": 394,
+          "w": 1005,
+          "h": 608
+        },
+        "removedRawComponents": [],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink"
+      },
+      "prompt": "Original UP Class Online pixel-art RPG inventory item in the owner-approved N19 polished commercial style. Reference image is ONLY the pixel rendering style, not an object shape to copy. Native32x32 grid with chunky hand-placed hard square pixels; eventual exact32x upscale to1024. One instantly readable complete object, opaque pixels contained within logical x/y2..29 (2px transparent margin), fill roughly26pixels. Uniform1px cool near-black outline#1c1725 and#33283f just inside bottom/right edge. 3-4 discrete material tones per material, upper-left light, crisp highlight clusters, no AA/blur/soft gradients/dithering. Transparent outside object, no frame, tile, circle behind, floor, cast shadow, text or watermark. Cute but cool all-ages original design. At most20visible colours. Show only the requested equipment, never a wearer or face.\nSUBJECT AND RARITY: RARE Sunfeather set: deep GREEN leather, refined GOLD fittings, ONE small round warm-yellow SUN GEM with white glint, attached yellow feather accents only. NO floating particles, sparkles, exterior glow, aura or magical ribbons. 3-4tones per material, chunky32px clarity. GREEN FELT CAP with ONE long RED-ORANGE AND CREAM feather, not yellow feather. Second image is actual N21 identity and OVERRIDES set text: same green cap silhouette with gently bent crown, short right-facing brim, brown band and red-orange plume at left/back with pale cream highlight. Show empty hat no head at slight3/4turn right. Keep N21 main colours and shape, add only refined thin gold buckle and one tiny sun-gem fastening on band, no other feather.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "n21Reference": {
+        "file": "art/incoming/hat_feather.png",
+        "present": true,
+        "reviewed": true,
+        "sha256": "0ee959b591efbda23d23197f72f94def90eb652ca88a24fea308fe8cf8d732cd",
+        "precedence": "actual N21 shape/main colours/gem colour override catalogue"
+      },
+      "selected": false,
+      "integrated": false
+    },
+    {
+      "key": "vest_ranger",
+      "id": 9,
+      "set": "sunfeather",
+      "rarity": "epic",
+      "subject": "EPIC Sunfeather RANGER VEST: forest-green leather sleeveless torso garment, brown cross chest strap, refined gold trim, one SMALL LEAF PIN on chest inset with a bright warm-yellow SUN GEM. Attached yellow feather decoration at clasp. Front-facing slight3/4angle, no wearer/body. Glow concentrated in leaf pin/gem with crisp1px warm halo, not a large fog. THREE tiny isolated warm-yellow sparkles around item, all inside2px margin. Brighter accent slightly flashier than N19 epic, yet item silhouette dominant and complete.",
+      "file": "icon_gear_vest_ranger.png",
+      "path": "art/incoming/icon_gear_vest_ranger.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 19,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#fccb44",
+        "#eca531",
+        "#e49016",
+        "#fbfbd8",
+        "#2c3e2d",
+        "#4b2d1c",
+        "#fcc436",
+        "#ba6b14",
+        "#fff6ce",
+        "#6f6d36",
+        "#3e5b36",
+        "#7f3a2e",
+        "#98a042",
+        "#73580e",
+        "#fab511",
+        "#f7ec71",
+        "#83605f"
+      ],
+      "bounds": [
+        2,
+        2,
+        28,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [
+        {
+          "x": 3,
+          "y": 6,
+          "radius": 1,
+          "core": "#fff6ce",
+          "arms": "#fccb44"
+        },
+        {
+          "x": 28,
+          "y": 15,
+          "radius": 0,
+          "core": "#fff6ce",
+          "arms": null
+        },
+        {
+          "x": 5,
+          "y": 27,
+          "radius": 0,
+          "core": "#fff6ce",
+          "arms": null
+        }
+      ],
+      "sha256": "6b7cbbb929e0601b33ff1e97b9ce690eb27fe5246600c164f7d9f2017540cbe9",
+      "sourceGuide": {
+        "sha256": "860a773a35c4588934215f69c144dcc16bdf905fd7ebd1e9c08c496410bf3c19",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 227,
+          "y": 79,
+          "w": 764,
+          "h": 1119
+        },
+        "removedRawComponents": [
+          2353,
+          1665,
+          1597
+        ],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink"
+      },
+      "prompt": "Original UP Class Online pixel-art RPG inventory item in the owner-approved N19 polished commercial style. Reference image is ONLY the pixel rendering style, not an object shape to copy. Native32x32 grid with chunky hand-placed hard square pixels; eventual exact32x upscale to1024. One instantly readable complete object, opaque pixels contained within logical x/y2..29 (2px transparent margin), fill roughly26pixels. Uniform1px cool near-black outline#1c1725 and#33283f just inside bottom/right edge. 3-4 discrete material tones per material, upper-left light, crisp highlight clusters, no AA/blur/soft gradients/dithering. Transparent outside object, no frame, tile, circle behind, floor, cast shadow, text or watermark. Cute but cool all-ages original design. At most20visible colours. Show only the requested equipment, never a wearer or face.\nSUBJECT AND RARITY: EPIC Sunfeather RANGER VEST: forest-green leather sleeveless torso garment, brown cross chest strap, refined gold trim, one SMALL LEAF PIN on chest inset with a bright warm-yellow SUN GEM. Attached yellow feather decoration at clasp. Front-facing slight3/4angle, no wearer/body. Glow concentrated in leaf pin/gem with crisp1px warm halo, not a large fog. THREE tiny isolated warm-yellow sparkles around item, all inside2px margin. Brighter accent slightly flashier than N19 epic, yet item silhouette dominant and complete.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "selected": false,
+      "integrated": false,
+      "effectConstruction": {
+        "source": "original built-in generated guide, not a cleanup edit output",
+        "alphaThreshold": 192,
+        "softTransparentGlowDiscarded": true,
+        "nativeSparklesPlaced": 3,
+        "components": [
+          442,
+          5,
+          1,
+          1
+        ],
+        "halo": "opaque discrete highlight/ribbon clusters; no diffuse semi-transparent glow",
+        "sparkleReplacement": "Generated isolated particles removed by component clean; exact count authored at native grid after normalization."
+      }
+    },
+    {
+      "key": "boots_ranger",
+      "id": 10,
+      "set": "sunfeather",
+      "rarity": "rare",
+      "subject": "RARE Sunfeather set: deep GREEN leather, refined GOLD fittings, ONE small round warm-yellow SUN GEM with white glint, attached yellow feather accents only. NO floating particles, sparkles, exterior glow, aura or magical ribbons. 3-4tones per material, chunky32px clarity. SUNFEATHER BOOTS: complete PAIR of deep green leather boots with refined GOLD trim, ONE YELLOW FEATHER tucked in EACH cuff, modest small amber sun-gem button on front boot. Side3/4view toes pointing right, one boot a little behind the other. Dark brown soles, crisp leather panels and seams, no wearer. Exactly two attached feathers and no floating decorations.",
+      "file": "icon_gear_boots_ranger.png",
+      "path": "art/incoming/icon_gear_boots_ranger.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 19,
+      "colorLimit": 20,
+      "palette": [
+        "#1c1725",
+        "#33283f",
+        "#f8f3c2",
+        "#f8c037",
+        "#f6b40c",
+        "#fde159",
+        "#c97d1a",
+        "#1b3f27",
+        "#673b13",
+        "#e5a12d",
+        "#ae691a",
+        "#c0882d",
+        "#e9be50",
+        "#fddc72",
+        "#442e21",
+        "#2c5435",
+        "#407548",
+        "#333c2d",
+        "#92c27b"
+      ],
+      "bounds": [
+        3,
+        2,
+        28,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [],
+      "sha256": "a425f6eee14ddd0e4157c5a3dfe6d7bcb73ade3fee6ebf05c249af7ea8acb2db",
+      "sourceGuide": {
+        "sha256": "55b4af484d459513ca3feb63cfa36f63bbc0eda1ba2a9ee9a1a46db67584c223",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 150,
+          "y": 101,
+          "w": 969,
+          "h": 1053
+        },
+        "removedRawComponents": [],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink"
+      },
+      "prompt": "Original UP Class Online pixel-art RPG inventory item in the owner-approved N19 polished commercial style. Reference image is ONLY the pixel rendering style, not an object shape to copy. Native32x32 grid with chunky hand-placed hard square pixels; eventual exact32x upscale to1024. One instantly readable complete object, opaque pixels contained within logical x/y2..29 (2px transparent margin), fill roughly26pixels. Uniform1px cool near-black outline#1c1725 and#33283f just inside bottom/right edge. 3-4 discrete material tones per material, upper-left light, crisp highlight clusters, no AA/blur/soft gradients/dithering. Transparent outside object, no frame, tile, circle behind, floor, cast shadow, text or watermark. Cute but cool all-ages original design. At most20visible colours. Show only the requested equipment, never a wearer or face.\nSUBJECT AND RARITY: RARE Sunfeather set: deep GREEN leather, refined GOLD fittings, ONE small round warm-yellow SUN GEM with white glint, attached yellow feather accents only. NO floating particles, sparkles, exterior glow, aura or magical ribbons. 3-4tones per material, chunky32px clarity. SUNFEATHER BOOTS: complete PAIR of deep green leather boots with refined GOLD trim, ONE YELLOW FEATHER tucked in EACH cuff, modest small amber sun-gem button on front boot. Side3/4view toes pointing right, one boot a little behind the other. Dark brown soles, crisp leather panels and seams, no wearer. Exactly two attached feathers and no floating decorations.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "selected": false,
+      "integrated": false
+    },
+    {
+      "key": "bow_feather",
+      "id": 11,
+      "set": "sunfeather",
+      "rarity": "legendary",
+      "subject": "LEGENDARY GOLDFEATHER BOW, gold-and-white recurved limbs with golden FEATHERS along both limbs, deep-green wrapped central grip and one radiant SUN GEM, GLOWING GOLD STRING. Original beautiful ornate bow rotated45degrees endpoints bottom-left/top-right, arc bends toward upper-left and STRING runs lower-right. Full body warm golden glow in discrete1px pixel halo; a clearly readable thin GOLDEN FEATHER ENERGY ribbon wraps around bow, not fog. SIX isolated warm yellow sparkles (single pixels or small3x3plus shapes) placed around it, total all withinlogicalx/y2..29. At most24 colours. Stronger/brighter than N19 legendary staff but clean readable32pixel silhouette, no giant fireball, no extra weapons. Every limb, feather and string complete within margin.",
+      "file": "icon_gear_bow_feather.png",
+      "path": "art/incoming/icon_gear_bow_feather.png",
+      "grid": [
+        32,
+        32
+      ],
+      "scale": 32,
+      "output": [
+        1024,
+        1024
+      ],
+      "colors": 23,
+      "colorLimit": 24,
+      "palette": [
+        "#1c1725",
+        "#ffd24a",
+        "#33283f",
+        "#f9dc71",
+        "#fff6ce",
+        "#edb657",
+        "#fac34f",
+        "#ae610f",
+        "#fdfdfa",
+        "#fdf271",
+        "#fddf27",
+        "#e99505",
+        "#f8c312",
+        "#fdf88c",
+        "#ab8978",
+        "#fccd4c",
+        "#dcceba",
+        "#bca1a0",
+        "#723d1a",
+        "#f8f4dd",
+        "#736853",
+        "#fcfbbe",
+        "#373328"
+      ],
+      "bounds": [
+        2,
+        2,
+        28,
+        29
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sparkles": [
+        {
+          "x": 5,
+          "y": 4,
+          "radius": 1,
+          "core": "#fff6ce",
+          "arms": "#ffd24a"
+        },
+        {
+          "x": 27,
+          "y": 25,
+          "radius": 1,
+          "core": "#fff6ce",
+          "arms": "#ffd24a"
+        },
+        {
+          "x": 3,
+          "y": 13,
+          "radius": 0,
+          "core": "#fff6ce",
+          "arms": null
+        },
+        {
+          "x": 28,
+          "y": 9,
+          "radius": 0,
+          "core": "#fff6ce",
+          "arms": null
+        },
+        {
+          "x": 11,
+          "y": 28,
+          "radius": 0,
+          "core": "#fff6ce",
+          "arms": null
+        },
+        {
+          "x": 28,
+          "y": 16,
+          "radius": 0,
+          "core": "#fff6ce",
+          "arms": null
+        }
+      ],
+      "sha256": "d19cc6f26c4555b11378ef446ea475207fa881e415fe2e431743f5fd910b5951",
+      "sourceGuide": {
+        "sha256": "d596848f0a59ec1739d0207d8289f609dea197e940045de8d5a0abc41fe16e79",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "x": 78,
+          "y": 70,
+          "w": 1104,
+          "h": 1145
+        },
+        "removedRawComponents": [
+          4347,
+          3630,
+          3383,
+          3274,
+          3095,
+          2132
+        ],
+        "removedNativeComponents": [],
+        "method": "built-in image_gen new original image per asset; binary alpha192/native32 sampling/limited palette/shared ink"
+      },
+      "prompt": "Original UP Class Online pixel-art RPG inventory item in the owner-approved N19 polished commercial style. Reference image is ONLY the pixel rendering style, not an object shape to copy. Native32x32 grid with chunky hand-placed hard square pixels; eventual exact32x upscale to1024. One instantly readable complete object, opaque pixels contained within logical x/y2..29 (2px transparent margin), fill roughly26pixels. Uniform1px cool near-black outline#1c1725 and#33283f just inside bottom/right edge. 3-4 discrete material tones per material, upper-left light, crisp highlight clusters, no AA/blur/soft gradients/dithering. Transparent outside object, no frame, tile, circle behind, floor, cast shadow, text or watermark. Cute but cool all-ages original design. At most20visible colours. Show only the requested equipment, never a wearer or face.\nSUBJECT AND RARITY: LEGENDARY GOLDFEATHER BOW, gold-and-white recurved limbs with golden FEATHERS along both limbs, deep-green wrapped central grip and one radiant SUN GEM, GLOWING GOLD STRING. Original beautiful ornate bow rotated45degrees endpoints bottom-left/top-right, arc bends toward upper-left and STRING runs lower-right. Full body warm golden glow in discrete1px pixel halo; a clearly readable thin GOLDEN FEATHER ENERGY ribbon wraps around bow, not fog. SIX isolated warm yellow sparkles (single pixels or small3x3plus shapes) placed around it, total all withinlogicalx/y2..29. At most24 colours. Stronger/brighter than N19 legendary staff but clean readable32pixel silhouette, no giant fireball, no extra weapons. Every limb, feather and string complete within margin.",
+      "exactPixelsChecked": 1048576,
+      "pipelineRGBAIdentical": true,
+      "futureOnHero": {
+        "planned": true,
+        "designDefinedByThisIcon": true,
+        "fileStem": "wpn_bow_feather",
+        "reason": "Prompt40 deliberately schedules bow/quiver layers later; not a missing-reference blocker."
+      },
+      "selected": false,
+      "integrated": false,
+      "effectConstruction": {
+        "source": "original built-in generated guide, not a cleanup edit output",
+        "alphaThreshold": 192,
+        "softTransparentGlowDiscarded": true,
+        "nativeSparklesPlaced": 6,
+        "components": [
+          326,
+          5,
+          5,
+          1,
+          1,
+          1,
+          1
+        ],
+        "halo": "opaque discrete highlight/ribbon clusters; no diffuse semi-transparent glow",
+        "sparkleReplacement": "Generated isolated particles removed by component clean; exact count authored at native grid after normalization.",
+        "cleanupAttempt": {
+          "mode": "built-in image_gen edit",
+          "outcome": "tool rejected; no cleanup artifact exists or was used; original successfully generated guide normalized instead"
+        }
+      }
+    }
+  ],
+  "finalProof": {
+    "firstBatchPublishedCommit": "9e24808",
+    "first6Unchanged": [
+      {
+        "file": "art/incoming/icon_gear_bow_short.png",
+        "sha256": "d4a23a016f3c7b7c8cd4bfd7004b25d644620a4db6c8e8b6fba4e4502c7fe6f9"
+      },
+      {
+        "file": "art/incoming/icon_gear_quiver_leather.png",
+        "sha256": "c1cca8df145924f7176ba6c34341d0149da19e2291f63aee306b8e1cffd44fa6"
+      },
+      {
+        "file": "art/incoming/icon_gear_hood_leather.png",
+        "sha256": "1934bd8671108c398fa84156111594196b0dd94460df097611b8be3f67f545a0"
+      },
+      {
+        "file": "art/incoming/icon_gear_vest_scout.png",
+        "sha256": "5e30f1ed33c9d6235724acf5f5a60e96c9f89bcb74fccf1d1dad277172af8fd5"
+      },
+      {
+        "file": "art/incoming/icon_gear_boots_scout.png",
+        "sha256": "598723ccf3d0852d301a291298c32af1055670615f59d5f1bdc5d891fc7db104"
+      },
+      {
+        "file": "art/incoming/icon_gear_bow_hunter.png",
+        "sha256": "43dcb0b180e44e8e06c3182b0250f8a73349d79e4075270b5844940d981aa783"
+      }
+    ],
+    "all11CurrentHashesVerified": true,
+    "totalExpandedRGBAPixelsChecked": 11534336,
+    "pipelineRGBAIdentical": true,
+    "binaryAlpha": true,
+    "transparentMargin": 2,
+    "epicSparkles": 3,
+    "legendarySparkles": 6
+  }
+}

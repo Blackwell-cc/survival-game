@@ -1,0 +1,4113 @@
+{
+  "schemaVersion": 1,
+  "task": "TOWN-REFERENCE-v4",
+  "reference": {
+    "path": "art/source/town-reference-v4/reference.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "5481443b63b8116b861dc280ae9860132cfaa3c8e430abd9e3e2451a60b38e15"
+  },
+  "ownerCorrection": {
+    "date": "2026-12-06",
+    "rejectedVersion": "town-layout-v3 / c024604",
+    "direction": "Match reference exactly: frame art, icons, crops, positions, city composition and NPC scale; do not reinterpret as an approximate old-asset plan",
+    "onlyFlattenedReferenceAvailable": true
+  },
+  "units": "referenceScreenPixels; NOT world coordinates",
+  "uiCrops": [
+    {
+      "id": "player-hud",
+      "path": "art/source/town-reference-v4/ui-crops/player-hud.png",
+      "rect": [
+        0,
+        0,
+        279,
+        92
+      ],
+      "size": [
+        279,
+        92
+      ],
+      "sourcePixelSha256": "1be592c1b1f44ec748ac029b12aeca8689722803ceb9f3a9ea211c6bde8532ee",
+      "pngSha256": "17e5a1787ef179949124bde09f2932f54ed61220dd15343e19f639e0a4f1377e",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": {
+        "areas": [
+          [
+            94,
+            15,
+            261,
+            35
+          ],
+          [
+            121,
+            40,
+            260,
+            55
+          ],
+          [
+            121,
+            62,
+            260,
+            76
+          ]
+        ],
+        "content": "portrait/name/level/class/HP/secondary values must bind to live player; no new mana mechanic implied"
+      }
+    },
+    {
+      "id": "portrait",
+      "path": "art/source/town-reference-v4/ui-crops/portrait.png",
+      "rect": [
+        1,
+        1,
+        92,
+        90
+      ],
+      "size": [
+        91,
+        89
+      ],
+      "sourcePixelSha256": "0dce867cb0527b849bb9847f91fe7b79a4823bdde2666016d2a1fed524deb327",
+      "pngSha256": "f030100d60cf28201a45c15a74f81baaa853fe88f0391e8c10a2c10bc589cb68",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "player-name-level",
+      "path": "art/source/town-reference-v4/ui-crops/player-name-level.png",
+      "rect": [
+        92,
+        12,
+        264,
+        36
+      ],
+      "size": [
+        172,
+        24
+      ],
+      "sourcePixelSha256": "dddf49e5d6e8b7714ba790cd69ee308fd579a4e7c3caa9a7823c5e3cd6fc3924",
+      "pngSha256": "29fc0ebaabfcf3f073fcd541a85e3ffeb5d970f8133aff0d0a6c28bb5aa7fbdf",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "hp-heart",
+      "path": "art/source/town-reference-v4/ui-crops/hp-heart.png",
+      "rect": [
+        94,
+        38,
+        115,
+        59
+      ],
+      "size": [
+        21,
+        21
+      ],
+      "sourcePixelSha256": "f89fa43a3840ed4aa76965c8ed7cb7cb19115595197cffd886ced9a7ec1858f9",
+      "pngSha256": "152bd951d5ec1f9c838dafb4565587ad70e0ad2b6f91d9d05669baab617d3926",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "secondary-star",
+      "path": "art/source/town-reference-v4/ui-crops/secondary-star.png",
+      "rect": [
+        94,
+        58,
+        114,
+        79
+      ],
+      "size": [
+        20,
+        21
+      ],
+      "sourcePixelSha256": "3b867dbebfd88078827dfe5a1823ebed2e36cecc31a1807ca78b1aca333fa0a4",
+      "pngSha256": "871d14f372a2b9778af07a9c98468728e83e4e6237b42a3ff7ddb9eccbacdb9d",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "hp-bar",
+      "path": "art/source/town-reference-v4/ui-crops/hp-bar.png",
+      "rect": [
+        117,
+        37,
+        265,
+        58
+      ],
+      "size": [
+        148,
+        21
+      ],
+      "sourcePixelSha256": "c3347cb48d0c3d97f60a6109313d6ca6edb87ba9dafd62c2ed6868b6cc35f89f",
+      "pngSha256": "cba9fb8eb022c867c1b177cf606d37297e29a8102efe71c0da39a73721153bdc",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "secondary-bar",
+      "path": "art/source/town-reference-v4/ui-crops/secondary-bar.png",
+      "rect": [
+        117,
+        58,
+        265,
+        79
+      ],
+      "size": [
+        148,
+        21
+      ],
+      "sourcePixelSha256": "c85223a8b5567755214e38dc3459ecd570492baf3ea44b547a0f734112fb3971",
+      "pngSha256": "31e43ca40b361ebf1938ee406905c55f98351dc52db4b19cf59424193961baa9",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "top-notification",
+      "path": "art/source/town-reference-v4/ui-crops/top-notification.png",
+      "rect": [
+        1181,
+        4,
+        1227,
+        51
+      ],
+      "size": [
+        46,
+        47
+      ],
+      "sourcePixelSha256": "e6e27998061d93743fcfa7b81c93486e665760c6c5d01d79082605d7918fb145",
+      "pngSha256": "398bdc2a9b72efc4e4711659defb9a0ab0b3211ea5e8801356251261b3443f79",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "top-mail",
+      "path": "art/source/town-reference-v4/ui-crops/top-mail.png",
+      "rect": [
+        1227,
+        4,
+        1273,
+        51
+      ],
+      "size": [
+        46,
+        47
+      ],
+      "sourcePixelSha256": "887ea042f0aa1ffc8936be496140b06a96b3771025881462eb138ec8d6ca9217",
+      "pngSha256": "f3f694793f6e300ceec585b0127bff0d7db475cca341df5dbc767994e75c674d",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": {
+        "areas": [
+          [
+            1253,
+            5,
+            1270,
+            25
+          ]
+        ],
+        "content": "notification badge is real unread count only; no fake message"
+      }
+    },
+    {
+      "id": "top-social",
+      "path": "art/source/town-reference-v4/ui-crops/top-social.png",
+      "rect": [
+        1273,
+        4,
+        1318,
+        51
+      ],
+      "size": [
+        45,
+        47
+      ],
+      "sourcePixelSha256": "ee06ecfb990d0013a10146b89925254c7454b5a1bfbed7c2839e525ee698e86b",
+      "pngSha256": "e2a7cda3dfd6b43f2f9e347df94da5eff0ad14846b513a4003cc3361e8925f91",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "top-menu",
+      "path": "art/source/town-reference-v4/ui-crops/top-menu.png",
+      "rect": [
+        1317,
+        3,
+        1362,
+        51
+      ],
+      "size": [
+        45,
+        48
+      ],
+      "sourcePixelSha256": "880b334b4319ffa3ac24ec4dd6626c7a1627930106048c2407fe4276f5969fc8",
+      "pngSha256": "54a4b11dc000b13088a1e34755a4685374aff76516ac4a65ec750cdbf000f1e4",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "town-name",
+      "path": "art/source/town-reference-v4/ui-crops/town-name.png",
+      "rect": [
+        1372,
+        4,
+        1535,
+        45
+      ],
+      "size": [
+        163,
+        41
+      ],
+      "sourcePixelSha256": "5fb25d3c2e4e4bfb7f8905b77b23cce7e3ef4bd78293fe221d23cec26492653d",
+      "pngSha256": "d9c0612e972723675683fafad1ecc1b4ccf4b903accfb3c469408976422c91a7",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": {
+        "areas": [
+          [
+            1390,
+            13,
+            1521,
+            34
+          ]
+        ],
+        "content": "actual translated town name; reference name is sample"
+      }
+    },
+    {
+      "id": "channel",
+      "path": "art/source/town-reference-v4/ui-crops/channel.png",
+      "rect": [
+        1467,
+        31,
+        1536,
+        62
+      ],
+      "size": [
+        69,
+        31
+      ],
+      "sourcePixelSha256": "d72b8452a84bae258a5b671a5db1562ce078556a7e30d0bea98eae6e1e730ef8",
+      "pngSha256": "2e2554836653c7af0d643519c971c3784151f50836140047120897549da7d7f5",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": {
+        "areas": [
+          [
+            1478,
+            36,
+            1514,
+            55
+          ]
+        ],
+        "content": "actual channel only if available; visually retain slot with unavailable state rather than omitting layout"
+      }
+    },
+    {
+      "id": "minimap",
+      "path": "art/source/town-reference-v4/ui-crops/minimap.png",
+      "rect": [
+        1365,
+        52,
+        1536,
+        227
+      ],
+      "size": [
+        171,
+        175
+      ],
+      "sourcePixelSha256": "f74d7ed0b16472c65f126c23d0de0807a110289640a35f8220e11e40e1232edb",
+      "pngSha256": "f10348949e2562d7ccc8d49be0cdacb5f39d86895a6003bfecd73e8c831eb59f",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": {
+        "areas": [
+          [
+            1375,
+            63,
+            1528,
+            215
+          ]
+        ],
+        "content": "render current real world and marker inside circular frame; baked map is a reference sample"
+      }
+    },
+    {
+      "id": "chat-full",
+      "path": "art/source/town-reference-v4/ui-crops/chat-full.png",
+      "rect": [
+        6,
+        860,
+        375,
+        1018
+      ],
+      "size": [
+        369,
+        158
+      ],
+      "sourcePixelSha256": "7274adc6d3cee77e5d2bd6835cd435fa24511733c1e4dcb279b843ed6e9620cb",
+      "pngSha256": "fb502cd213f6e890836f1137189026b04f77dd7eb8ef2e39621218a6556ac80a",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": {
+        "areas": [
+          [
+            21,
+            901,
+            363,
+            976
+          ],
+          [
+            48,
+            981,
+            353,
+            1005
+          ]
+        ],
+        "content": "actual log/chat data, not baked Aster/Celica/Rin dialogue"
+      }
+    },
+    {
+      "id": "chat-tab-general",
+      "path": "art/source/town-reference-v4/ui-crops/chat-tab-general.png",
+      "rect": [
+        7,
+        861,
+        104,
+        899
+      ],
+      "size": [
+        97,
+        38
+      ],
+      "sourcePixelSha256": "69ba221414fa148e63deb610022f14c8a5c9f14af2d9d4462ab972d4bd095de8",
+      "pngSha256": "bd35f2748f37f2aafd06cc9f0426ff9d86c8a408bedd37133da44a2426f65cfc",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "chat-tab-guild",
+      "path": "art/source/town-reference-v4/ui-crops/chat-tab-guild.png",
+      "rect": [
+        103,
+        861,
+        187,
+        895
+      ],
+      "size": [
+        84,
+        34
+      ],
+      "sourcePixelSha256": "9466362e4256f33babcb99d379aed8507813526c1ddf4bbaebaf0816f35797f4",
+      "pngSha256": "dbf2f47895adefe5d2fce1e2a918e3b549ca019089880ffef863b62a0e4d3f7e",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "chat-tab-party",
+      "path": "art/source/town-reference-v4/ui-crops/chat-tab-party.png",
+      "rect": [
+        186,
+        861,
+        271,
+        895
+      ],
+      "size": [
+        85,
+        34
+      ],
+      "sourcePixelSha256": "d98775ce6d51d02a106fa44013e2b8daee658a43fb70c795941159febec5559e",
+      "pngSha256": "fe1e615c25af7ee3051884f3321222c64e35f73f00241202e8166e721950772b",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "chat-messages",
+      "path": "art/source/town-reference-v4/ui-crops/chat-messages.png",
+      "rect": [
+        8,
+        891,
+        373,
+        1016
+      ],
+      "size": [
+        365,
+        125
+      ],
+      "sourcePixelSha256": "6de951defffcf99d3054e1162a3c083fa1c0f7153196a99a9e19bd10b6f307e2",
+      "pngSha256": "5557faafc39ed29e0796636e31f7a7a19dd0c7d3c76733859975fcb737fe6117",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "chat-input",
+      "path": "art/source/town-reference-v4/ui-crops/chat-input.png",
+      "rect": [
+        14,
+        976,
+        368,
+        1011
+      ],
+      "size": [
+        354,
+        35
+      ],
+      "sourcePixelSha256": "ad72aa91bf24e731b7c55445d49105a2a7f360adf40b438a1e4a24bc7b07327f",
+      "pngSha256": "f2f793093e532e51684366c1305e1a8d0a98f263c09b1be9dea8783a35f48106",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "chat-emote",
+      "path": "art/source/town-reference-v4/ui-crops/chat-emote.png",
+      "rect": [
+        17,
+        980,
+        42,
+        1006
+      ],
+      "size": [
+        25,
+        26
+      ],
+      "sourcePixelSha256": "aa79ff17c66bbe8b0f4ed0d2aedacc03fe7f018d38af186893081b00bba55703",
+      "pngSha256": "d1182ee9b9e4ee0fb1691606ebf8e1ec1166fca012f74b74f1becc0533b5158f",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "skill-dock",
+      "path": "art/source/town-reference-v4/ui-crops/skill-dock.png",
+      "rect": [
+        515,
+        933,
+        1045,
+        1018
+      ],
+      "size": [
+        530,
+        85
+      ],
+      "sourcePixelSha256": "24280900dd1eb808aa3a6090bd21964f1b3cd238a5a352506314d75b0cf3c40f",
+      "pngSha256": "e90c7c53865da69295834b1278f01e42dafddeb9a14681df3ded529494b29155",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": {
+        "areas": [
+          [
+            543,
+            990,
+            940,
+            1009
+          ],
+          [
+            997,
+            987,
+            1041,
+            1007
+          ]
+        ],
+        "content": "actual skill bindings/locks/cooldowns/inventory; reference eight slots remain visible"
+      }
+    },
+    {
+      "id": "potion-panel",
+      "path": "art/source/town-reference-v4/ui-crops/potion-panel.png",
+      "rect": [
+        958,
+        936,
+        1045,
+        1018
+      ],
+      "size": [
+        87,
+        82
+      ],
+      "sourcePixelSha256": "619b75f640c35372761b77d56657b60f887fe4839bbf85c2d0a634b887971fd9",
+      "pngSha256": "83ba7dd8a9269ea5cdc4d5f1d0ac8bef491fc405b1b4bdf44177b99fef9207fd",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "menu-dock",
+      "path": "art/source/town-reference-v4/ui-crops/menu-dock.png",
+      "rect": [
+        1133,
+        937,
+        1536,
+        1020
+      ],
+      "size": [
+        403,
+        83
+      ],
+      "sourcePixelSha256": "acbea739d0dbe593a37065be936f1f8fed0dbb86367cca09886bc5a206852b51",
+      "pngSha256": "9b6e3b0c6f3b3d8c9eb092dfed70d24dcda68d437473710e52f9c9c4903de340",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "label-guild",
+      "path": "art/source/town-reference-v4/ui-crops/label-guild.png",
+      "rect": [
+        694,
+        80,
+        861,
+        128
+      ],
+      "size": [
+        167,
+        48
+      ],
+      "sourcePixelSha256": "c1dd2f757999155d48c9dca1443b0397fd359db86db5445482ae4494d51f650e",
+      "pngSha256": "f3996f83630d7775bab385059e17a91968a26a086a72ce8ca2082186173dbf39",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "label-training",
+      "path": "art/source/town-reference-v4/ui-crops/label-training.png",
+      "rect": [
+        332,
+        162,
+        529,
+        212
+      ],
+      "size": [
+        197,
+        50
+      ],
+      "sourcePixelSha256": "c4838316379a08c605c82b3e4e8ec40231c011ca57a91bf22657f006396f7f98",
+      "pngSha256": "f0935f427dc6f380f2144b6c07655d17c24bf5e66175d4578153371cd2dcf539",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "label-blacksmith",
+      "path": "art/source/town-reference-v4/ui-crops/label-blacksmith.png",
+      "rect": [
+        1114,
+        184,
+        1284,
+        230
+      ],
+      "size": [
+        170,
+        46
+      ],
+      "sourcePixelSha256": "bde77534d10d5673e9b5b696aec8be3110488a69c037b0a50db61ccaa32c002d",
+      "pngSha256": "433fd176c931b0263c05a928282d937464d1259fb715080af5de24be363998a3",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "label-potion",
+      "path": "art/source/town-reference-v4/ui-crops/label-potion.png",
+      "rect": [
+        328,
+        351,
+        484,
+        401
+      ],
+      "size": [
+        156,
+        50
+      ],
+      "sourcePixelSha256": "11dfef9db9ceaae154ce6fb045c2701dbc871238b63e72d17cc354ca4c80b412",
+      "pngSha256": "e18e437987e791ae7afb811718036a09ddef6dc1a62e8e2476ae201bdbe8ac28",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "label-quest",
+      "path": "art/source/town-reference-v4/ui-crops/label-quest.png",
+      "rect": [
+        1071,
+        359,
+        1265,
+        413
+      ],
+      "size": [
+        194,
+        54
+      ],
+      "sourcePixelSha256": "ef3be0d3229dcf7d3deae39228c07ff605e486d8550a5fe53b57ebc47c1036d2",
+      "pngSha256": "8b6f66f6c68d56b70860911cfe1a67218060ec67327e4b962401d9bd77c8457b",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "skill-slot-1",
+      "path": "art/source/town-reference-v4/ui-crops/skill-slot-1.png",
+      "rect": [
+        534,
+        949,
+        580,
+        1010
+      ],
+      "size": [
+        46,
+        61
+      ],
+      "sourcePixelSha256": "df708398befa386e6e5c2cc13e412a67fce456320b65d283825d981cdc83edd4",
+      "pngSha256": "4c0361367ffec8a799754341808d83d17f85d6f4cdc14d89ec861422368d9e05",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "skill-icon-1",
+      "path": "art/source/town-reference-v4/ui-crops/skill-icon-1.png",
+      "rect": [
+        539,
+        955,
+        574,
+        991
+      ],
+      "size": [
+        35,
+        36
+      ],
+      "sourcePixelSha256": "6db97c8b60ca608629bf36ffb3782fa443997aeb28fab73a867f2591d9876fba",
+      "pngSha256": "ec443b764d4d98db4360bec1dee122463d9ea951163e1acc12de902d666a36a7",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "skill-slot-2",
+      "path": "art/source/town-reference-v4/ui-crops/skill-slot-2.png",
+      "rect": [
+        586,
+        949,
+        632,
+        1010
+      ],
+      "size": [
+        46,
+        61
+      ],
+      "sourcePixelSha256": "a4a9c24cf0c92129d1bd5b89adeec308cd9cdd56b7aacd407916b866ca321874",
+      "pngSha256": "0d3736189e085afe60cb39367e4be27034c9b90504adb922216df5f30acb3bf7",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "skill-icon-2",
+      "path": "art/source/town-reference-v4/ui-crops/skill-icon-2.png",
+      "rect": [
+        591,
+        955,
+        626,
+        991
+      ],
+      "size": [
+        35,
+        36
+      ],
+      "sourcePixelSha256": "cea4bf53a9f7171a7bd13e495f5ce3465f64faaa97f59e01d99c5a471232c5d7",
+      "pngSha256": "03b656d737e26419b612db63e15d08fbe3cdab9f1911dbd95f49dc701a8a6153",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "skill-slot-3",
+      "path": "art/source/town-reference-v4/ui-crops/skill-slot-3.png",
+      "rect": [
+        638,
+        949,
+        684,
+        1010
+      ],
+      "size": [
+        46,
+        61
+      ],
+      "sourcePixelSha256": "574e39c45517a01512f879a1a252b8d83fe58ec2ab1961222466e2d9cede7853",
+      "pngSha256": "7b5bac9957db4fcc09ae07917d307dc9b46225cdd595e813c06740f06134c859",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "skill-icon-3",
+      "path": "art/source/town-reference-v4/ui-crops/skill-icon-3.png",
+      "rect": [
+        643,
+        955,
+        678,
+        991
+      ],
+      "size": [
+        35,
+        36
+      ],
+      "sourcePixelSha256": "4b566150c149646bf6a9856e3261004279b1d97904288091cec2e55cbdaa2f7e",
+      "pngSha256": "b476dfd635b49b01e9952712140acad38fc3991dbe5e1afe52cedeecfa69c015",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "skill-slot-4",
+      "path": "art/source/town-reference-v4/ui-crops/skill-slot-4.png",
+      "rect": [
+        690,
+        949,
+        736,
+        1010
+      ],
+      "size": [
+        46,
+        61
+      ],
+      "sourcePixelSha256": "a68ad06760aac3a67afcb73854936e7ff505a2e323e3064e3f74efa5097bddd9",
+      "pngSha256": "899b843678e2018b1ecec495f090bcd771dbfae3a60728349da91cb3f9027e9f",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "skill-icon-4",
+      "path": "art/source/town-reference-v4/ui-crops/skill-icon-4.png",
+      "rect": [
+        695,
+        955,
+        730,
+        991
+      ],
+      "size": [
+        35,
+        36
+      ],
+      "sourcePixelSha256": "fcc91c2e31952bfdc2ae576cc6c5fa4cbdd654ba4354c8a542d5d9a2d831ab6c",
+      "pngSha256": "e75511c821cd4a6e9f59900f8a79009eda312c85980c89f84738e68dcb5379ab",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "skill-slot-5",
+      "path": "art/source/town-reference-v4/ui-crops/skill-slot-5.png",
+      "rect": [
+        742,
+        949,
+        788,
+        1010
+      ],
+      "size": [
+        46,
+        61
+      ],
+      "sourcePixelSha256": "73fdaaffe375500822ab377731c79311c36399dc28283face97b5c95cc0167a7",
+      "pngSha256": "69f1e1f10d9dfb2cf38db9e749522e1150da314c835a7a35f641e3f234cac1d6",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "skill-icon-5",
+      "path": "art/source/town-reference-v4/ui-crops/skill-icon-5.png",
+      "rect": [
+        747,
+        955,
+        782,
+        991
+      ],
+      "size": [
+        35,
+        36
+      ],
+      "sourcePixelSha256": "e70f13e04a5d506c588f6f408a9077586c33b8546f529def45fe205fe7ef013c",
+      "pngSha256": "d272e2b0209b65d7bfbbf77df9d3a440e7b3b7accf3ec23d3115033c3c801961",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "skill-slot-6",
+      "path": "art/source/town-reference-v4/ui-crops/skill-slot-6.png",
+      "rect": [
+        794,
+        949,
+        840,
+        1010
+      ],
+      "size": [
+        46,
+        61
+      ],
+      "sourcePixelSha256": "8079a1472a3b136674c851634440791915b46e056c734e20b44ec4b970a88854",
+      "pngSha256": "1737144606d6caf39f860cae7e7129a07eaddc36979b7c79617b106afc526038",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "skill-icon-6",
+      "path": "art/source/town-reference-v4/ui-crops/skill-icon-6.png",
+      "rect": [
+        799,
+        955,
+        834,
+        991
+      ],
+      "size": [
+        35,
+        36
+      ],
+      "sourcePixelSha256": "f303f5584fd5118023533ee6027c4c366353c8c2e77929f19d39a6296b6cdeb2",
+      "pngSha256": "9a919486295f96bd082cdde715333563cbed02fc04ec83d9922513a709a44fd8",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "skill-slot-7",
+      "path": "art/source/town-reference-v4/ui-crops/skill-slot-7.png",
+      "rect": [
+        846,
+        949,
+        892,
+        1010
+      ],
+      "size": [
+        46,
+        61
+      ],
+      "sourcePixelSha256": "3e06b536de842cf3556fdca0e68aafaf1ee760fc4818e40f19514857462322a1",
+      "pngSha256": "9193b5db66585e32d93cc2a84425f6836ff92f6f8f634b3720a8948059bf9eab",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "skill-icon-7",
+      "path": "art/source/town-reference-v4/ui-crops/skill-icon-7.png",
+      "rect": [
+        851,
+        955,
+        886,
+        991
+      ],
+      "size": [
+        35,
+        36
+      ],
+      "sourcePixelSha256": "051a185835dfc2aad1d1c60dfd82354cb76c848950dd82df2d61a9be273478b4",
+      "pngSha256": "3c3bb711a9dc1ac0b992c6e6f8027cc431120842eb8a28ccaae673d58f0f25f4",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "skill-slot-8",
+      "path": "art/source/town-reference-v4/ui-crops/skill-slot-8.png",
+      "rect": [
+        898,
+        949,
+        944,
+        1010
+      ],
+      "size": [
+        46,
+        61
+      ],
+      "sourcePixelSha256": "e4d6cd1319d7da3f57dd4554e1db0fa5d1a714e89d34bbc1ede251441aad588e",
+      "pngSha256": "5ba9e4543a66d1fbbdbead0d1d2a88d90960bf90aaa9285e485a2d80e6195b0f",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "skill-icon-8",
+      "path": "art/source/town-reference-v4/ui-crops/skill-icon-8.png",
+      "rect": [
+        903,
+        955,
+        938,
+        991
+      ],
+      "size": [
+        35,
+        36
+      ],
+      "sourcePixelSha256": "765f89262819448f07ba5838ce10e74542a9cc2e3368706f85fe396035d00f75",
+      "pngSha256": "7dec48e5fb0eab3a82536f84b1366f6a5634033d1978ecf7627943626b503720",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "potion-icon",
+      "path": "art/source/town-reference-v4/ui-crops/potion-icon.png",
+      "rect": [
+        980,
+        955,
+        1012,
+        994
+      ],
+      "size": [
+        32,
+        39
+      ],
+      "sourcePixelSha256": "e56ce5eed086e16bff2e7a886adbfcf801136a37c6268d3b76272b34d252c42d",
+      "pngSha256": "a6d33e857da2c4aea3bd020f7885e2fb9ee94988bf680c8323cfaf2c9ab3d46f",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "menu-character",
+      "path": "art/source/town-reference-v4/ui-crops/menu-character.png",
+      "rect": [
+        1134,
+        938,
+        1194,
+        1016
+      ],
+      "size": [
+        60,
+        78
+      ],
+      "sourcePixelSha256": "d842952907edafc0301f79010d9ae327e07e9c7a6850542519cab25d6513713d",
+      "pngSha256": "683c7ebd2a773d591d5a3e9a2b58d97d4118595e6edfbf9275c23839880d362f",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "menu-icon-character",
+      "path": "art/source/town-reference-v4/ui-crops/menu-icon-character.png",
+      "rect": [
+        1148,
+        947,
+        1183,
+        985
+      ],
+      "size": [
+        35,
+        38
+      ],
+      "sourcePixelSha256": "c42b1bf872ad8d80473661276f9e02d29473a8c02792a0ec2f0baad8dad68665",
+      "pngSha256": "1ba6b41e45dd76a6f97e66a7b5c7c03230325f6b31c4a460f78683f3699cf5bd",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "menu-bag",
+      "path": "art/source/town-reference-v4/ui-crops/menu-bag.png",
+      "rect": [
+        1191,
+        938,
+        1251,
+        1016
+      ],
+      "size": [
+        60,
+        78
+      ],
+      "sourcePixelSha256": "19dab102f89025e55150e8c9554a50f61dba04cf9034b0fd1c2a44dd067d0817",
+      "pngSha256": "90ad20aee50517d8896c150defc514b0e33c3aa2a251166aed69e81263c5e79d",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "menu-icon-bag",
+      "path": "art/source/town-reference-v4/ui-crops/menu-icon-bag.png",
+      "rect": [
+        1205,
+        947,
+        1240,
+        985
+      ],
+      "size": [
+        35,
+        38
+      ],
+      "sourcePixelSha256": "74e380bdee162cf2ca50d0edf5e05f7a4532753bfa69efa81ad58aadb52d76e6",
+      "pngSha256": "dd9b0dc57384a1dfd7741a8b10f694bc862e5d6d6418ff1b3fa33f9a82dbe3bc",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "menu-skills",
+      "path": "art/source/town-reference-v4/ui-crops/menu-skills.png",
+      "rect": [
+        1248,
+        938,
+        1308,
+        1016
+      ],
+      "size": [
+        60,
+        78
+      ],
+      "sourcePixelSha256": "14de12c0d36ffdf490426bd4768e5797a964c8c43402f1e91e253d6b27b03d55",
+      "pngSha256": "88003cbe48e02f8a1c2c12b0131db07cc22c889c8495de221d169325d243bd5f",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "menu-icon-skills",
+      "path": "art/source/town-reference-v4/ui-crops/menu-icon-skills.png",
+      "rect": [
+        1262,
+        947,
+        1297,
+        985
+      ],
+      "size": [
+        35,
+        38
+      ],
+      "sourcePixelSha256": "25fd975cff304d6789d5aeb4fc243a28db9fc7689b9af68cf30ae37adf94775b",
+      "pngSha256": "ca4304d59428629b9e6060b05ba68c8ab2f6e1968325bdacd88b7bf622b3e69f",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "menu-quests",
+      "path": "art/source/town-reference-v4/ui-crops/menu-quests.png",
+      "rect": [
+        1305,
+        938,
+        1365,
+        1016
+      ],
+      "size": [
+        60,
+        78
+      ],
+      "sourcePixelSha256": "cdfbcb1a267e0684c44a34c12696d9f9635204308d2dcdfd540d8b780da839df",
+      "pngSha256": "c1d0e401afb93a27a14f41c310817c69fc3c5fa7e6ccb71bc375c136bccf8bfd",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "menu-icon-quests",
+      "path": "art/source/town-reference-v4/ui-crops/menu-icon-quests.png",
+      "rect": [
+        1319,
+        947,
+        1354,
+        985
+      ],
+      "size": [
+        35,
+        38
+      ],
+      "sourcePixelSha256": "6a41147564864c701ff90a3a9d13104abbcfd80a6d123baf5697b2f37aad52ca",
+      "pngSha256": "7222e616c45bb3ed5f97d6d0f9daf7acdd157e61753c43b8a9cf769c93dc4e8d",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "menu-guild",
+      "path": "art/source/town-reference-v4/ui-crops/menu-guild.png",
+      "rect": [
+        1362,
+        938,
+        1422,
+        1016
+      ],
+      "size": [
+        60,
+        78
+      ],
+      "sourcePixelSha256": "ce775305032787d58e1985d1d2b7b760e52c7bbbe09d432299f10a7a6a8c9582",
+      "pngSha256": "859b5265c5739c9f5bb0af4cd188a0def37ad00c638437e43faae5b15912d3c7",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "menu-icon-guild",
+      "path": "art/source/town-reference-v4/ui-crops/menu-icon-guild.png",
+      "rect": [
+        1376,
+        947,
+        1411,
+        985
+      ],
+      "size": [
+        35,
+        38
+      ],
+      "sourcePixelSha256": "81349020516195b7b437901efbc76f83c8d4f21382c3842bc8ef436a17932e02",
+      "pngSha256": "c70e714ac295afc02cb519b9085dd156701f6bba0c63922eae3cbb071079c867",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "menu-friends",
+      "path": "art/source/town-reference-v4/ui-crops/menu-friends.png",
+      "rect": [
+        1419,
+        938,
+        1479,
+        1016
+      ],
+      "size": [
+        60,
+        78
+      ],
+      "sourcePixelSha256": "a362bf92d4a8644ba0be776c13d1d49d61c4d05217e4acbb9da9c72f76f626ad",
+      "pngSha256": "0af4a91ef5dab61314cd9ce5d491ad030535bc3b4f3b52383f531614b82f29d7",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "menu-icon-friends",
+      "path": "art/source/town-reference-v4/ui-crops/menu-icon-friends.png",
+      "rect": [
+        1433,
+        947,
+        1468,
+        985
+      ],
+      "size": [
+        35,
+        38
+      ],
+      "sourcePixelSha256": "e328c300869e9c90e897e3245edac1284296de8a4818f0771a26200b8470c562",
+      "pngSha256": "1926157dd9c88ce07620c638358949d74381da46823fe9ddff15a8e7ca48d15f",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "menu-settings",
+      "path": "art/source/town-reference-v4/ui-crops/menu-settings.png",
+      "rect": [
+        1476,
+        938,
+        1536,
+        1016
+      ],
+      "size": [
+        60,
+        78
+      ],
+      "sourcePixelSha256": "b6fae36e227c824b8fd5f5c0b9d76e1e0bb60dda9c266e96983b2d895ec7eaac",
+      "pngSha256": "886b57ffb4a146637840b00a3f81ff6e063d667a06c77bd89f7ed6da07d08ce3",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "menu-icon-settings",
+      "path": "art/source/town-reference-v4/ui-crops/menu-icon-settings.png",
+      "rect": [
+        1490,
+        947,
+        1525,
+        985
+      ],
+      "size": [
+        35,
+        38
+      ],
+      "sourcePixelSha256": "07d47fa1359887ebe81e316f5ad5244508705134ac93ea9fcd40343cce737ddf",
+      "pngSha256": "20c269794ea0a0c0cc7b4b82659f32a5121b109ccbab08e727f17ce47c332116",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "label-icon-guild",
+      "path": "art/source/town-reference-v4/ui-crops/label-icon-guild.png",
+      "rect": [
+        704,
+        92,
+        735,
+        121
+      ],
+      "size": [
+        31,
+        29
+      ],
+      "sourcePixelSha256": "e11ddb90c40026b9a183bce379d17314986516654ddd43cc870f5dd04e458df9",
+      "pngSha256": "cbe756d94625a73d51f1054f238f67781e85dfe54d30a9a948f6ff8b2a82e31d",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "label-icon-training",
+      "path": "art/source/town-reference-v4/ui-crops/label-icon-training.png",
+      "rect": [
+        345,
+        172,
+        377,
+        202
+      ],
+      "size": [
+        32,
+        30
+      ],
+      "sourcePixelSha256": "63fdd5e0ab436a356fdc8f8d1144bd13f2ec620063757bfecb86e4cc6ffd8837",
+      "pngSha256": "7c03f25438f0ed6272b7658b7b199218511926952d0b1637e088997259b05c4d",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "label-icon-blacksmith",
+      "path": "art/source/town-reference-v4/ui-crops/label-icon-blacksmith.png",
+      "rect": [
+        1128,
+        192,
+        1161,
+        221
+      ],
+      "size": [
+        33,
+        29
+      ],
+      "sourcePixelSha256": "00f6b30a4368907fadc4544078de3f28d311d4e290229f5d44b0b8c1cc5193fb",
+      "pngSha256": "acda94af8afe2727803716a3727840ea0192463d2c468fe7c664c46e1988dc45",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "label-icon-potion",
+      "path": "art/source/town-reference-v4/ui-crops/label-icon-potion.png",
+      "rect": [
+        341,
+        362,
+        371,
+        392
+      ],
+      "size": [
+        30,
+        30
+      ],
+      "sourcePixelSha256": "baf36a7352529c9a863ed7ea166c6ebc55df323f96e221624a090a51da0e4ee5",
+      "pngSha256": "11a7ea6460fe5a3dda1bef0f506baf20111e5805c632d10ae9ce09deff30f8f8",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    },
+    {
+      "id": "label-icon-quest",
+      "path": "art/source/town-reference-v4/ui-crops/label-icon-quest.png",
+      "rect": [
+        1084,
+        370,
+        1115,
+        400
+      ],
+      "size": [
+        31,
+        30
+      ],
+      "sourcePixelSha256": "77560725a271b0f3fff0524e92b2969814cce518d6cd3d415216ea4a45b28f74",
+      "pngSha256": "cba15f58790551aacdec96efa7a8c579a472c0cfbcc24725561f3cdc775eedfd",
+      "exactSourcePixels": true,
+      "hasScenePixelsAtOuterRectangleEdges": true,
+      "readyForRuntime": false,
+      "usage": "source extraction; needs alpha edge separation and dynamic-content layering before runtime",
+      "dynamic": null
+    }
+  ],
+  "majorPanels": [
+    "player-hud",
+    "top-notification",
+    "top-mail",
+    "top-social",
+    "top-menu",
+    "town-name",
+    "channel",
+    "minimap",
+    "chat-full",
+    "skill-dock",
+    "menu-dock"
+  ],
+  "referenceViewport": {
+    "width": 1536,
+    "height": 1024,
+    "aspect": 1.5,
+    "baselineTolerancePx": 0,
+    "otherAspect": "uniform fit to reference canvas; no nonuniform stretch. 1920x1080 content1620x1080 atx150. Exact claim applies to reference-space fixed chrome only, never dynamic data or generated background"
+  },
+  "npcMeasurements": {
+    "method": "manual body rectangles, integer extrema exclusive, approximately +/-2 reference px; exclude speech/name/shadow",
+    "bodies": [
+      {
+        "id": "training-left",
+        "rect": [
+          132,
+          269,
+          153,
+          310
+        ],
+        "height": 41
+      },
+      {
+        "id": "training-centre",
+        "rect": [
+          202,
+          260,
+          222,
+          301
+        ],
+        "height": 41
+      },
+      {
+        "id": "guild-step",
+        "rect": [
+          734,
+          237,
+          755,
+          275
+        ],
+        "height": 38
+      },
+      {
+        "id": "guild-right",
+        "rect": [
+          795,
+          198,
+          817,
+          235
+        ],
+        "height": 37
+      },
+      {
+        "id": "smith-left",
+        "rect": [
+          1045,
+          274,
+          1068,
+          312
+        ],
+        "height": 38
+      },
+      {
+        "id": "smith-right",
+        "rect": [
+          1072,
+          279,
+          1092,
+          315
+        ],
+        "height": 36
+      },
+      {
+        "id": "potion-front",
+        "rect": [
+          372,
+          494,
+          395,
+          531
+        ],
+        "height": 37
+      },
+      {
+        "id": "quest-front",
+        "rect": [
+          1162,
+          480,
+          1184,
+          517
+        ],
+        "height": 37
+      },
+      {
+        "id": "plaza-west",
+        "rect": [
+          539,
+          505,
+          564,
+          541
+        ],
+        "height": 36
+      },
+      {
+        "id": "plaza-centre",
+        "rect": [
+          605,
+          539,
+          633,
+          578
+        ],
+        "height": 39
+      },
+      {
+        "id": "plaza-east",
+        "rect": [
+          969,
+          487,
+          991,
+          525
+        ],
+        "height": 38
+      },
+      {
+        "id": "market-front",
+        "rect": [
+          788,
+          674,
+          809,
+          713
+        ],
+        "height": 39
+      },
+      {
+        "id": "portal-west",
+        "rect": [
+          1224,
+          602,
+          1248,
+          642
+        ],
+        "height": 40
+      },
+      {
+        "id": "portal-east",
+        "rect": [
+          1398,
+          615,
+          1421,
+          652
+        ],
+        "height": 37
+      },
+      {
+        "id": "south-market",
+        "rect": [
+          968,
+          673,
+          990,
+          711
+        ],
+        "height": 38
+      }
+    ],
+    "medianBodyHeight": 38,
+    "target": "body height approx38 reference px (observed range36..41); no global NPC scale shared with HERO5 battle sprites",
+    "scaleFormula": "npcDrawScale = targetReferenceHeight * referenceCanvasFit / (sourceOpaqueBodyHeight * townCameraZoom)",
+    "existingBody46Example": {
+      "referenceHeight": 38,
+      "referenceViewportScale": 0.8260869565217391,
+      "fullHdUniformFit": 1.0546875,
+      "fullHdHeight": 40.078125,
+      "ifCamera1_6875ThenDrawScale": 0.5163043478260869
+    }
+  },
+  "landmarks": [
+    {
+      "id": "guild",
+      "visibleRect": [
+        575,
+        0,
+        961,
+        258
+      ],
+      "groundFront": [
+        770,
+        248
+      ]
+    },
+    {
+      "id": "training",
+      "visibleRect": [
+        260,
+        63,
+        552,
+        314
+      ],
+      "groundFront": [
+        416,
+        291
+      ]
+    },
+    {
+      "id": "smith",
+      "visibleRect": [
+        1027,
+        103,
+        1389,
+        351
+      ],
+      "groundFront": [
+        1204,
+        325
+      ]
+    },
+    {
+      "id": "potion",
+      "visibleRect": [
+        230,
+        304,
+        514,
+        533
+      ],
+      "groundFront": [
+        378,
+        507
+      ]
+    },
+    {
+      "id": "quest",
+      "visibleRect": [
+        1070,
+        372,
+        1265,
+        502
+      ],
+      "groundFront": [
+        1174,
+        490
+      ]
+    },
+    {
+      "id": "fountain",
+      "visibleRect": [
+        650,
+        298,
+        899,
+        537
+      ],
+      "groundFront": [
+        778,
+        503
+      ]
+    },
+    {
+      "id": "social",
+      "visibleRect": [
+        55,
+        460,
+        334,
+        700
+      ],
+      "groundFront": [
+        193,
+        635
+      ]
+    },
+    {
+      "id": "market-west",
+      "visibleRect": [
+        525,
+        607,
+        709,
+        746
+      ],
+      "groundFront": [
+        621,
+        714
+      ]
+    },
+    {
+      "id": "market-east",
+      "visibleRect": [
+        854,
+        594,
+        1062,
+        745
+      ],
+      "groundFront": [
+        968,
+        716
+      ]
+    },
+    {
+      "id": "crystal",
+      "visibleRect": [
+        1273,
+        512,
+        1411,
+        645
+      ],
+      "groundFront": [
+        1341,
+        625
+      ]
+    },
+    {
+      "id": "south-gate",
+      "visibleRect": [
+        599,
+        716,
+        949,
+        898
+      ],
+      "groundFront": [
+        777,
+        872
+      ]
+    }
+  ],
+  "cityProjection": {
+    "plazaOuterEllipse": [
+      477,
+      256,
+      1051,
+      660
+    ],
+    "fountainGroundCentre": [
+      778,
+      467
+    ],
+    "requirement": "Match reference screen composition, building/actor ratios, blue civic roofs, purple potion/social tent, split markets, river cascades, density and elevation. Old N50 assets retained only if they actually match; no blanket preserve-old-roof-colours rule",
+    "visibleRectIsNotCollider": true,
+    "occludedGeometry": "not supplied in this flattened image; generated restoration cannot be certified pixel-identical"
+  },
+  "status": {
+    "sourcePixelExtraction": "complete65",
+    "dynamicUiLayerSeparation": "16 masked chrome/sample pairs; runtime bindings and portrait-frame occlusion restoration still require Code/art integration",
+    "cleanCityPlate": "built-in edit complete, visually reviewed; not pixel-exact",
+    "runtime": "not implemented or deployed",
+    "pixelExactWholeGame": false
+  },
+  "runtimeUiLayers": [
+    {
+      "id": "player-hud",
+      "referenceRect": [
+        0,
+        0,
+        279,
+        92
+      ],
+      "mask": {
+        "poly": [
+          [
+            71,
+            4
+          ],
+          [
+            272,
+            4
+          ],
+          [
+            278,
+            10
+          ],
+          [
+            278,
+            80
+          ],
+          [
+            272,
+            87
+          ],
+          [
+            71,
+            87
+          ]
+        ],
+        "circles": [
+          [
+            1,
+            1,
+            91,
+            91
+          ]
+        ]
+      },
+      "samplePath": "art/source/town-reference-v4/runtime-ui/player-hud-sample.png",
+      "samplePngSha256": "9ad4dc1663e330f8b04e9efce4c7e13a351eecb71336c29b08308018f0ca19e8",
+      "chromePath": "art/source/town-reference-v4/runtime-ui/player-hud-chrome.png",
+      "chromePngSha256": "337603347b8c9cc8e6074704043021f52996718cdd3d65ec990cfe48a407c78b",
+      "retainedRgbExact": true,
+      "alphaSteps": [
+        0,
+        255
+      ],
+      "sampleHasBakedData": true,
+      "chromeBacking": "Dynamic cutouts must have DOM/Canvas dark backing or live bar/minimap/portrait beneath; never display sample values as live data",
+      "edgeCaveat": "flattened source anti-alias edge is opaque, original scene RGB cannot be unmixed into perfect alpha; mask contour is manual +/-1px"
+    },
+    {
+      "id": "top-notification",
+      "referenceRect": [
+        1181,
+        4,
+        1227,
+        51
+      ],
+      "mask": {
+        "roundRect": [
+          1183,
+          6,
+          1225,
+          49
+        ],
+        "radius": 7
+      },
+      "samplePath": "art/source/town-reference-v4/runtime-ui/top-notification-sample.png",
+      "samplePngSha256": "15fced1bda9ec4eff67f829177fe684699222b34847b5b96dd4d2142991586fa",
+      "chromePath": "art/source/town-reference-v4/runtime-ui/top-notification-chrome.png",
+      "chromePngSha256": "15fced1bda9ec4eff67f829177fe684699222b34847b5b96dd4d2142991586fa",
+      "retainedRgbExact": true,
+      "alphaSteps": [
+        0,
+        255
+      ],
+      "sampleHasBakedData": true,
+      "chromeBacking": "Dynamic cutouts must have DOM/Canvas dark backing or live bar/minimap/portrait beneath; never display sample values as live data",
+      "edgeCaveat": "flattened source anti-alias edge is opaque, original scene RGB cannot be unmixed into perfect alpha; mask contour is manual +/-1px"
+    },
+    {
+      "id": "top-mail",
+      "referenceRect": [
+        1227,
+        4,
+        1273,
+        51
+      ],
+      "mask": {
+        "roundRect": [
+          1229,
+          6,
+          1270,
+          49
+        ],
+        "radius": 7
+      },
+      "samplePath": "art/source/town-reference-v4/runtime-ui/top-mail-sample.png",
+      "samplePngSha256": "cabb64886a5f5f6f1c701fa12c0288767bf1129da649b5f69f1530e2b0753b92",
+      "chromePath": "art/source/town-reference-v4/runtime-ui/top-mail-chrome.png",
+      "chromePngSha256": "431d03dff3374142bd75e2d5bf856461907ae1299f9b99a12c8581287bdd309f",
+      "retainedRgbExact": true,
+      "alphaSteps": [
+        0,
+        255
+      ],
+      "sampleHasBakedData": true,
+      "chromeBacking": "Dynamic cutouts must have DOM/Canvas dark backing or live bar/minimap/portrait beneath; never display sample values as live data",
+      "edgeCaveat": "flattened source anti-alias edge is opaque, original scene RGB cannot be unmixed into perfect alpha; mask contour is manual +/-1px"
+    },
+    {
+      "id": "top-social",
+      "referenceRect": [
+        1273,
+        4,
+        1318,
+        51
+      ],
+      "mask": {
+        "roundRect": [
+          1275,
+          6,
+          1316,
+          49
+        ],
+        "radius": 7
+      },
+      "samplePath": "art/source/town-reference-v4/runtime-ui/top-social-sample.png",
+      "samplePngSha256": "e11b876f46eb2c8a536719380596b6486dab909b6c7a7fb5ba87d32f36947d81",
+      "chromePath": "art/source/town-reference-v4/runtime-ui/top-social-chrome.png",
+      "chromePngSha256": "e11b876f46eb2c8a536719380596b6486dab909b6c7a7fb5ba87d32f36947d81",
+      "retainedRgbExact": true,
+      "alphaSteps": [
+        0,
+        255
+      ],
+      "sampleHasBakedData": true,
+      "chromeBacking": "Dynamic cutouts must have DOM/Canvas dark backing or live bar/minimap/portrait beneath; never display sample values as live data",
+      "edgeCaveat": "flattened source anti-alias edge is opaque, original scene RGB cannot be unmixed into perfect alpha; mask contour is manual +/-1px"
+    },
+    {
+      "id": "top-menu",
+      "referenceRect": [
+        1317,
+        3,
+        1362,
+        51
+      ],
+      "mask": {
+        "roundRect": [
+          1319,
+          5,
+          1359,
+          49
+        ],
+        "radius": 7
+      },
+      "samplePath": "art/source/town-reference-v4/runtime-ui/top-menu-sample.png",
+      "samplePngSha256": "9d2c7add1c246a72ba1cac83dbff1962c1be9c1f69ee3c4e0410602b17dc8d6a",
+      "chromePath": "art/source/town-reference-v4/runtime-ui/top-menu-chrome.png",
+      "chromePngSha256": "9d2c7add1c246a72ba1cac83dbff1962c1be9c1f69ee3c4e0410602b17dc8d6a",
+      "retainedRgbExact": true,
+      "alphaSteps": [
+        0,
+        255
+      ],
+      "sampleHasBakedData": true,
+      "chromeBacking": "Dynamic cutouts must have DOM/Canvas dark backing or live bar/minimap/portrait beneath; never display sample values as live data",
+      "edgeCaveat": "flattened source anti-alias edge is opaque, original scene RGB cannot be unmixed into perfect alpha; mask contour is manual +/-1px"
+    },
+    {
+      "id": "town-name",
+      "referenceRect": [
+        1372,
+        4,
+        1535,
+        45
+      ],
+      "mask": {
+        "poly": [
+          [
+            1380,
+            6
+          ],
+          [
+            1526,
+            6
+          ],
+          [
+            1533,
+            13
+          ],
+          [
+            1533,
+            40
+          ],
+          [
+            1380,
+            44
+          ],
+          [
+            1374,
+            37
+          ],
+          [
+            1374,
+            13
+          ]
+        ]
+      },
+      "samplePath": "art/source/town-reference-v4/runtime-ui/town-name-sample.png",
+      "samplePngSha256": "2d70553f29246aa2072a411722bf0c438b6229895587f62efbafbb37940cdfed",
+      "chromePath": "art/source/town-reference-v4/runtime-ui/town-name-chrome.png",
+      "chromePngSha256": "8d8dd6b30c85cf8da8d13b5a244e203ca1c3d60eb62f387b229ee63c8a0b6672",
+      "retainedRgbExact": true,
+      "alphaSteps": [
+        0,
+        255
+      ],
+      "sampleHasBakedData": true,
+      "chromeBacking": "Dynamic cutouts must have DOM/Canvas dark backing or live bar/minimap/portrait beneath; never display sample values as live data",
+      "edgeCaveat": "flattened source anti-alias edge is opaque, original scene RGB cannot be unmixed into perfect alpha; mask contour is manual +/-1px"
+    },
+    {
+      "id": "channel",
+      "referenceRect": [
+        1467,
+        31,
+        1536,
+        62
+      ],
+      "mask": {
+        "roundRect": [
+          1469,
+          34,
+          1535,
+          59
+        ],
+        "radius": 8
+      },
+      "samplePath": "art/source/town-reference-v4/runtime-ui/channel-sample.png",
+      "samplePngSha256": "b3e7c0d5b89804b091bd3e69ec930108d3f9a19ff0225e658b936c61e5daa0ef",
+      "chromePath": "art/source/town-reference-v4/runtime-ui/channel-chrome.png",
+      "chromePngSha256": "4c70dc906daac6f8d22933f9dc4fc66b4bbe6d5141317ab1cf300cab05a79ed0",
+      "retainedRgbExact": true,
+      "alphaSteps": [
+        0,
+        255
+      ],
+      "sampleHasBakedData": true,
+      "chromeBacking": "Dynamic cutouts must have DOM/Canvas dark backing or live bar/minimap/portrait beneath; never display sample values as live data",
+      "edgeCaveat": "flattened source anti-alias edge is opaque, original scene RGB cannot be unmixed into perfect alpha; mask contour is manual +/-1px"
+    },
+    {
+      "id": "minimap",
+      "referenceRect": [
+        1365,
+        52,
+        1536,
+        227
+      ],
+      "mask": {
+        "circles": [
+          [
+            1367,
+            54,
+            1536,
+            225
+          ]
+        ]
+      },
+      "samplePath": "art/source/town-reference-v4/runtime-ui/minimap-sample.png",
+      "samplePngSha256": "8ba6b6e7495ee020bd54ebe776f424ef6b95d8138b97b2a29ba1506a2d4b7d7c",
+      "chromePath": "art/source/town-reference-v4/runtime-ui/minimap-chrome.png",
+      "chromePngSha256": "7613101b5bb4bd505e7f9faa61e02dfac887c3ceb58e46633f76a324ca98c0c5",
+      "retainedRgbExact": true,
+      "alphaSteps": [
+        0,
+        255
+      ],
+      "sampleHasBakedData": true,
+      "chromeBacking": "Dynamic cutouts must have DOM/Canvas dark backing or live bar/minimap/portrait beneath; never display sample values as live data",
+      "edgeCaveat": "flattened source anti-alias edge is opaque, original scene RGB cannot be unmixed into perfect alpha; mask contour is manual +/-1px"
+    },
+    {
+      "id": "chat-full",
+      "referenceRect": [
+        6,
+        860,
+        375,
+        1018
+      ],
+      "mask": {
+        "poly": [
+          [
+            14,
+            862
+          ],
+          [
+            97,
+            862
+          ],
+          [
+            104,
+            868
+          ],
+          [
+            265,
+            865
+          ],
+          [
+            272,
+            872
+          ],
+          [
+            272,
+            890
+          ],
+          [
+            366,
+            892
+          ],
+          [
+            374,
+            899
+          ],
+          [
+            374,
+            1009
+          ],
+          [
+            368,
+            1016
+          ],
+          [
+            13,
+            1016
+          ],
+          [
+            7,
+            1010
+          ],
+          [
+            7,
+            869
+          ]
+        ]
+      },
+      "samplePath": "art/source/town-reference-v4/runtime-ui/chat-full-sample.png",
+      "samplePngSha256": "e410c504feba5d9485fd1ecffdf2f606bbd3c211fdffc8925b2023403f4d7f89",
+      "chromePath": "art/source/town-reference-v4/runtime-ui/chat-full-chrome.png",
+      "chromePngSha256": "12f3bac65ad6c1b2f39dcfd40452f2b4e2425fb33dad00287775f75badf6d868",
+      "retainedRgbExact": true,
+      "alphaSteps": [
+        0,
+        255
+      ],
+      "sampleHasBakedData": true,
+      "chromeBacking": "Dynamic cutouts must have DOM/Canvas dark backing or live bar/minimap/portrait beneath; never display sample values as live data",
+      "edgeCaveat": "flattened source anti-alias edge is opaque, original scene RGB cannot be unmixed into perfect alpha; mask contour is manual +/-1px"
+    },
+    {
+      "id": "skill-dock",
+      "referenceRect": [
+        515,
+        933,
+        1045,
+        1018
+      ],
+      "mask": {
+        "poly": [
+          [
+            523,
+            936
+          ],
+          [
+            946,
+            936
+          ],
+          [
+            960,
+            944
+          ],
+          [
+            960,
+            1010
+          ],
+          [
+            948,
+            1017
+          ],
+          [
+            523,
+            1017
+          ],
+          [
+            515,
+            1009
+          ],
+          [
+            515,
+            944
+          ]
+        ],
+        "extraPolys": [
+          [
+            [
+              971,
+              939
+            ],
+            [
+              1034,
+              939
+            ],
+            [
+              1043,
+              947
+            ],
+            [
+              1043,
+              1008
+            ],
+            [
+              1035,
+              1017
+            ],
+            [
+              968,
+              1017
+            ],
+            [
+              959,
+              1009
+            ],
+            [
+              959,
+              947
+            ]
+          ]
+        ]
+      },
+      "samplePath": "art/source/town-reference-v4/runtime-ui/skill-dock-sample.png",
+      "samplePngSha256": "d1e8d8bd495a768b56164f4da095967943cfcb5fa8f99626e1c4a7ad01a78a1e",
+      "chromePath": "art/source/town-reference-v4/runtime-ui/skill-dock-chrome.png",
+      "chromePngSha256": "ef424542484197953f7213bd78bafee0ed142a4124b344a8ef3bbcd4514cc215",
+      "retainedRgbExact": true,
+      "alphaSteps": [
+        0,
+        255
+      ],
+      "sampleHasBakedData": true,
+      "chromeBacking": "Dynamic cutouts must have DOM/Canvas dark backing or live bar/minimap/portrait beneath; never display sample values as live data",
+      "edgeCaveat": "flattened source anti-alias edge is opaque, original scene RGB cannot be unmixed into perfect alpha; mask contour is manual +/-1px"
+    },
+    {
+      "id": "menu-dock",
+      "referenceRect": [
+        1133,
+        937,
+        1536,
+        1020
+      ],
+      "mask": {
+        "poly": [
+          [
+            1149,
+            940
+          ],
+          [
+            1177,
+            940
+          ],
+          [
+            1188,
+            947
+          ],
+          [
+            1197,
+            941
+          ],
+          [
+            1234,
+            941
+          ],
+          [
+            1245,
+            949
+          ],
+          [
+            1254,
+            942
+          ],
+          [
+            1289,
+            942
+          ],
+          [
+            1301,
+            949
+          ],
+          [
+            1310,
+            941
+          ],
+          [
+            1346,
+            941
+          ],
+          [
+            1359,
+            948
+          ],
+          [
+            1368,
+            942
+          ],
+          [
+            1404,
+            942
+          ],
+          [
+            1417,
+            948
+          ],
+          [
+            1425,
+            941
+          ],
+          [
+            1462,
+            941
+          ],
+          [
+            1473,
+            949
+          ],
+          [
+            1481,
+            941
+          ],
+          [
+            1518,
+            941
+          ],
+          [
+            1534,
+            949
+          ],
+          [
+            1534,
+            1009
+          ],
+          [
+            1526,
+            1017
+          ],
+          [
+            1145,
+            1017
+          ],
+          [
+            1134,
+            1008
+          ],
+          [
+            1134,
+            952
+          ]
+        ]
+      },
+      "samplePath": "art/source/town-reference-v4/runtime-ui/menu-dock-sample.png",
+      "samplePngSha256": "3714742342a053ac5a661920b2fc5ab3fd6ce493cf0aa7dffe4af7220896f364",
+      "chromePath": "art/source/town-reference-v4/runtime-ui/menu-dock-chrome.png",
+      "chromePngSha256": "3714742342a053ac5a661920b2fc5ab3fd6ce493cf0aa7dffe4af7220896f364",
+      "retainedRgbExact": true,
+      "alphaSteps": [
+        0,
+        255
+      ],
+      "sampleHasBakedData": true,
+      "chromeBacking": "Dynamic cutouts must have DOM/Canvas dark backing or live bar/minimap/portrait beneath; never display sample values as live data",
+      "edgeCaveat": "flattened source anti-alias edge is opaque, original scene RGB cannot be unmixed into perfect alpha; mask contour is manual +/-1px"
+    },
+    {
+      "id": "label-guild",
+      "referenceRect": [
+        694,
+        80,
+        861,
+        128
+      ],
+      "mask": {
+        "roundRect": [
+          697,
+          87,
+          858,
+          126
+        ],
+        "radius": 9
+      },
+      "samplePath": "art/source/town-reference-v4/runtime-ui/label-guild-sample.png",
+      "samplePngSha256": "be136569d0594237748d9cf4988b77f9eb4cacfc25378d774559604dd152b444",
+      "chromePath": "art/source/town-reference-v4/runtime-ui/label-guild-chrome.png",
+      "chromePngSha256": "c4080098781dd283f30e76e29f99c9ece86c786799714ca00d683633c0edd8da",
+      "retainedRgbExact": true,
+      "alphaSteps": [
+        0,
+        255
+      ],
+      "sampleHasBakedData": true,
+      "chromeBacking": "Dynamic cutouts must have DOM/Canvas dark backing or live bar/minimap/portrait beneath; never display sample values as live data",
+      "edgeCaveat": "flattened source anti-alias edge is opaque, original scene RGB cannot be unmixed into perfect alpha; mask contour is manual +/-1px"
+    },
+    {
+      "id": "label-training",
+      "referenceRect": [
+        332,
+        162,
+        529,
+        212
+      ],
+      "mask": {
+        "roundRect": [
+          338,
+          167,
+          526,
+          208
+        ],
+        "radius": 9
+      },
+      "samplePath": "art/source/town-reference-v4/runtime-ui/label-training-sample.png",
+      "samplePngSha256": "42f3fd04c7dbe54fa1a952ac30e6d0aaa26a0006d9d51a60dde62894d737c7c7",
+      "chromePath": "art/source/town-reference-v4/runtime-ui/label-training-chrome.png",
+      "chromePngSha256": "c628af0f1c9cd1b97df00d36487cb7f1d3bd4df6fcdf37030c55797ae908dd94",
+      "retainedRgbExact": true,
+      "alphaSteps": [
+        0,
+        255
+      ],
+      "sampleHasBakedData": true,
+      "chromeBacking": "Dynamic cutouts must have DOM/Canvas dark backing or live bar/minimap/portrait beneath; never display sample values as live data",
+      "edgeCaveat": "flattened source anti-alias edge is opaque, original scene RGB cannot be unmixed into perfect alpha; mask contour is manual +/-1px"
+    },
+    {
+      "id": "label-blacksmith",
+      "referenceRect": [
+        1114,
+        184,
+        1284,
+        230
+      ],
+      "mask": {
+        "roundRect": [
+          1118,
+          188,
+          1281,
+          226
+        ],
+        "radius": 9
+      },
+      "samplePath": "art/source/town-reference-v4/runtime-ui/label-blacksmith-sample.png",
+      "samplePngSha256": "3d88162d1950b8bf5275a27ab3a00bd2e02a3d6e20d4622173a7aef9cfac85ae",
+      "chromePath": "art/source/town-reference-v4/runtime-ui/label-blacksmith-chrome.png",
+      "chromePngSha256": "0b2a7d964a3b3803fa124c356b31c859ca4da9b3ee853e41db772cbfd16e115f",
+      "retainedRgbExact": true,
+      "alphaSteps": [
+        0,
+        255
+      ],
+      "sampleHasBakedData": true,
+      "chromeBacking": "Dynamic cutouts must have DOM/Canvas dark backing or live bar/minimap/portrait beneath; never display sample values as live data",
+      "edgeCaveat": "flattened source anti-alias edge is opaque, original scene RGB cannot be unmixed into perfect alpha; mask contour is manual +/-1px"
+    },
+    {
+      "id": "label-potion",
+      "referenceRect": [
+        328,
+        351,
+        484,
+        401
+      ],
+      "mask": {
+        "roundRect": [
+          332,
+          356,
+          482,
+          397
+        ],
+        "radius": 9
+      },
+      "samplePath": "art/source/town-reference-v4/runtime-ui/label-potion-sample.png",
+      "samplePngSha256": "cb28eec65e68948a439319cfb3fdc3894eb71b04453ae43451128acc50a57329",
+      "chromePath": "art/source/town-reference-v4/runtime-ui/label-potion-chrome.png",
+      "chromePngSha256": "9bb901c47b7eb99b94cb1fe29d785f5de19c053d08798e6da5777090881accf3",
+      "retainedRgbExact": true,
+      "alphaSteps": [
+        0,
+        255
+      ],
+      "sampleHasBakedData": true,
+      "chromeBacking": "Dynamic cutouts must have DOM/Canvas dark backing or live bar/minimap/portrait beneath; never display sample values as live data",
+      "edgeCaveat": "flattened source anti-alias edge is opaque, original scene RGB cannot be unmixed into perfect alpha; mask contour is manual +/-1px"
+    },
+    {
+      "id": "label-quest",
+      "referenceRect": [
+        1071,
+        359,
+        1265,
+        413
+      ],
+      "mask": {
+        "roundRect": [
+          1075,
+          365,
+          1262,
+          409
+        ],
+        "radius": 9
+      },
+      "samplePath": "art/source/town-reference-v4/runtime-ui/label-quest-sample.png",
+      "samplePngSha256": "37e4cec56ecceaad01f474a7286121fe736598bc24297d8dc285135e2689887f",
+      "chromePath": "art/source/town-reference-v4/runtime-ui/label-quest-chrome.png",
+      "chromePngSha256": "de0b1b90ef651903544780a7648cd71e7af585634abf374d1d7f7b04cae2075a",
+      "retainedRgbExact": true,
+      "alphaSteps": [
+        0,
+        255
+      ],
+      "sampleHasBakedData": true,
+      "chromeBacking": "Dynamic cutouts must have DOM/Canvas dark backing or live bar/minimap/portrait beneath; never display sample values as live data",
+      "edgeCaveat": "flattened source anti-alias edge is opaque, original scene RGB cannot be unmixed into perfect alpha; mask contour is manual +/-1px"
+    }
+  ],
+  "cityPlate": {
+    "path": "art/source/town-reference-v4/city-clean.generated.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "8fa631096080b47372d7fc43859541b14e4a6c09f572b5442d0509a48793d93b",
+    "method": "built-in image_gen edit of owner flattened reference; removed HUD/sign text/people and restored occluded scenery",
+    "pixelExact": false,
+    "visuallyReviewed": true,
+    "claim": "scene composition restored close to source; cannot assert pixel equality for newly reconstructed or regenerated content"
+  },
+  "actors": [
+    {
+      "id": "guard",
+      "semanticRole": "guard",
+      "file": "art/incoming/npc_guard_idle_2f.png",
+      "sha256": "6139459c92f70acf8457ab6c6afb0788add561578db45ce2030a76dc697ecb06",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        745,
+        272
+      ],
+      "worldGround": [
+        1490,
+        544
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        721,
+        230
+      ]
+    },
+    {
+      "id": "trainer",
+      "semanticRole": "trainer",
+      "file": "art/incoming/npc_trainer_idle_2f.png",
+      "sha256": "0d0f9195ed69e98a624c6eaa592d0717390a85c55bb0732676abb3fccd1acbac",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        482,
+        305
+      ],
+      "worldGround": [
+        964,
+        610
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        458,
+        263
+      ]
+    },
+    {
+      "id": "smith",
+      "semanticRole": "smith",
+      "file": "art/incoming/npc_blacksmith_idle_2f.png",
+      "sha256": "9d37095cdd1aa09166776bbdc6de08ced9e85a41f69a0885b70ea5a5406edb3a",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        1079,
+        311
+      ],
+      "worldGround": [
+        2158,
+        622
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        1055,
+        269
+      ]
+    },
+    {
+      "id": "potion",
+      "semanticRole": "potion",
+      "file": "art/incoming/npc_apothecary_idle_2f.png",
+      "sha256": "305395ef1685a8931100badd29d4942e73663ca485560dd4f83fbfd6a5149426",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        383,
+        529
+      ],
+      "worldGround": [
+        766,
+        1058
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        359,
+        487
+      ]
+    },
+    {
+      "id": "quest-keeper",
+      "semanticRole": "elder",
+      "file": "art/incoming/npc_elder_idle_2f.png",
+      "sha256": "4a287dab55b2241df1a4ca24e0997b5e10307b417832f4d60badafeeb1de5567",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        1174,
+        517
+      ],
+      "worldGround": [
+        2348,
+        1034
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        1150,
+        475
+      ]
+    },
+    {
+      "id": "elder",
+      "semanticRole": "elder",
+      "file": "art/incoming/npc_elder_idle_2f.png",
+      "sha256": "4a287dab55b2241df1a4ca24e0997b5e10307b417832f4d60badafeeb1de5567",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        664,
+        391
+      ],
+      "worldGround": [
+        1328,
+        782
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        640,
+        349
+      ]
+    },
+    {
+      "id": "inn",
+      "semanticRole": "inn",
+      "file": "art/incoming/npc_innkeeper_idle_2f.png",
+      "sha256": "2c42718aac66b3e461e0190ada84d4e6d90398aa1f698e4ff1aca444d5a03b0d",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        176,
+        589
+      ],
+      "worldGround": [
+        352,
+        1178
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        152,
+        547
+      ]
+    },
+    {
+      "id": "stylist",
+      "semanticRole": "stylist",
+      "file": "art/incoming/npc_stylist_idle_2f.png",
+      "sha256": "0af5ae68091237d4d1e1504d8ff57e35f0a78d808f34814bcaae4becba8fe96c",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        281,
+        640
+      ],
+      "worldGround": [
+        562,
+        1280
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        257,
+        598
+      ]
+    },
+    {
+      "id": "merchant",
+      "semanticRole": "merchant",
+      "file": "art/incoming/npc_merchant_idle_2f.png",
+      "sha256": "0b09bcb716ae755bb86166fde6d8c1de28503f10dc6ffb54a9ed50bc3bdf1cc4",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        626,
+        717
+      ],
+      "worldGround": [
+        1252,
+        1434
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        602,
+        675
+      ]
+    },
+    {
+      "id": "townfolk-0",
+      "semanticRole": "guard",
+      "file": "art/incoming/npc_guard_idle_2f.png",
+      "sha256": "6139459c92f70acf8457ab6c6afb0788add561578db45ce2030a76dc697ecb06",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        143,
+        309
+      ],
+      "worldGround": [
+        286,
+        618
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        119,
+        267
+      ]
+    },
+    {
+      "id": "townfolk-1",
+      "semanticRole": "merchant",
+      "file": "art/incoming/npc_merchant_idle_2f.png",
+      "sha256": "0b09bcb716ae755bb86166fde6d8c1de28503f10dc6ffb54a9ed50bc3bdf1cc4",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        212,
+        300
+      ],
+      "worldGround": [
+        424,
+        600
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        188,
+        258
+      ]
+    },
+    {
+      "id": "townfolk-2",
+      "semanticRole": "stylist",
+      "file": "art/incoming/npc_stylist_idle_2f.png",
+      "sha256": "0af5ae68091237d4d1e1504d8ff57e35f0a78d808f34814bcaae4becba8fe96c",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        549,
+        222
+      ],
+      "worldGround": [
+        1098,
+        444
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        525,
+        180
+      ]
+    },
+    {
+      "id": "townfolk-3",
+      "semanticRole": "trainer",
+      "file": "art/incoming/npc_trainer_idle_2f.png",
+      "sha256": "0d0f9195ed69e98a624c6eaa592d0717390a85c55bb0732676abb3fccd1acbac",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        808,
+        235
+      ],
+      "worldGround": [
+        1616,
+        470
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        784,
+        193
+      ]
+    },
+    {
+      "id": "townfolk-4",
+      "semanticRole": "inn",
+      "file": "art/incoming/npc_innkeeper_idle_2f.png",
+      "sha256": "2c42718aac66b3e461e0190ada84d4e6d90398aa1f698e4ff1aca444d5a03b0d",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        1055,
+        312
+      ],
+      "worldGround": [
+        2110,
+        624
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        1031,
+        270
+      ]
+    },
+    {
+      "id": "townfolk-5",
+      "semanticRole": "guard",
+      "file": "art/incoming/npc_guard_idle_2f.png",
+      "sha256": "6139459c92f70acf8457ab6c6afb0788add561578db45ce2030a76dc697ecb06",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        525,
+        403
+      ],
+      "worldGround": [
+        1050,
+        806
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        501,
+        361
+      ]
+    },
+    {
+      "id": "townfolk-6",
+      "semanticRole": "merchant",
+      "file": "art/incoming/npc_merchant_idle_2f.png",
+      "sha256": "0b09bcb716ae755bb86166fde6d8c1de28503f10dc6ffb54a9ed50bc3bdf1cc4",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        515,
+        348
+      ],
+      "worldGround": [
+        1030,
+        696
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        491,
+        306
+      ]
+    },
+    {
+      "id": "townfolk-7",
+      "semanticRole": "stylist",
+      "file": "art/incoming/npc_stylist_idle_2f.png",
+      "sha256": "0af5ae68091237d4d1e1504d8ff57e35f0a78d808f34814bcaae4becba8fe96c",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        889,
+        407
+      ],
+      "worldGround": [
+        1778,
+        814
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        865,
+        365
+      ]
+    },
+    {
+      "id": "townfolk-8",
+      "semanticRole": "trainer",
+      "file": "art/incoming/npc_trainer_idle_2f.png",
+      "sha256": "0d0f9195ed69e98a624c6eaa592d0717390a85c55bb0732676abb3fccd1acbac",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        552,
+        540
+      ],
+      "worldGround": [
+        1104,
+        1080
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        528,
+        498
+      ]
+    },
+    {
+      "id": "townfolk-9",
+      "semanticRole": "inn",
+      "file": "art/incoming/npc_innkeeper_idle_2f.png",
+      "sha256": "2c42718aac66b3e461e0190ada84d4e6d90398aa1f698e4ff1aca444d5a03b0d",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        619,
+        577
+      ],
+      "worldGround": [
+        1238,
+        1154
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        595,
+        535
+      ]
+    },
+    {
+      "id": "townfolk-10",
+      "semanticRole": "guard",
+      "file": "art/incoming/npc_guard_idle_2f.png",
+      "sha256": "6139459c92f70acf8457ab6c6afb0788add561578db45ce2030a76dc697ecb06",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        977,
+        525
+      ],
+      "worldGround": [
+        1954,
+        1050
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        953,
+        483
+      ]
+    },
+    {
+      "id": "townfolk-11",
+      "semanticRole": "merchant",
+      "file": "art/incoming/npc_merchant_idle_2f.png",
+      "sha256": "0b09bcb716ae755bb86166fde6d8c1de28503f10dc6ffb54a9ed50bc3bdf1cc4",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        433,
+        609
+      ],
+      "worldGround": [
+        866,
+        1218
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        409,
+        567
+      ]
+    },
+    {
+      "id": "townfolk-12",
+      "semanticRole": "stylist",
+      "file": "art/incoming/npc_stylist_idle_2f.png",
+      "sha256": "0af5ae68091237d4d1e1504d8ff57e35f0a78d808f34814bcaae4becba8fe96c",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        431,
+        537
+      ],
+      "worldGround": [
+        862,
+        1074
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        407,
+        495
+      ]
+    },
+    {
+      "id": "townfolk-13",
+      "semanticRole": "trainer",
+      "file": "art/incoming/npc_trainer_idle_2f.png",
+      "sha256": "0d0f9195ed69e98a624c6eaa592d0717390a85c55bb0732676abb3fccd1acbac",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        207,
+        666
+      ],
+      "worldGround": [
+        414,
+        1332
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        183,
+        624
+      ]
+    },
+    {
+      "id": "townfolk-14",
+      "semanticRole": "inn",
+      "file": "art/incoming/npc_innkeeper_idle_2f.png",
+      "sha256": "2c42718aac66b3e461e0190ada84d4e6d90398aa1f698e4ff1aca444d5a03b0d",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        306,
+        672
+      ],
+      "worldGround": [
+        612,
+        1344
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        282,
+        630
+      ]
+    },
+    {
+      "id": "townfolk-15",
+      "semanticRole": "guard",
+      "file": "art/incoming/npc_guard_idle_2f.png",
+      "sha256": "6139459c92f70acf8457ab6c6afb0788add561578db45ce2030a76dc697ecb06",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        750,
+        668
+      ],
+      "worldGround": [
+        1500,
+        1336
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        726,
+        626
+      ]
+    },
+    {
+      "id": "townfolk-16",
+      "semanticRole": "merchant",
+      "file": "art/incoming/npc_merchant_idle_2f.png",
+      "sha256": "0b09bcb716ae755bb86166fde6d8c1de28503f10dc6ffb54a9ed50bc3bdf1cc4",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        799,
+        715
+      ],
+      "worldGround": [
+        1598,
+        1430
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        775,
+        673
+      ]
+    },
+    {
+      "id": "townfolk-17",
+      "semanticRole": "stylist",
+      "file": "art/incoming/npc_stylist_idle_2f.png",
+      "sha256": "0af5ae68091237d4d1e1504d8ff57e35f0a78d808f34814bcaae4becba8fe96c",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        979,
+        715
+      ],
+      "worldGround": [
+        1958,
+        1430
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        955,
+        673
+      ]
+    },
+    {
+      "id": "townfolk-18",
+      "semanticRole": "trainer",
+      "file": "art/incoming/npc_trainer_idle_2f.png",
+      "sha256": "0d0f9195ed69e98a624c6eaa592d0717390a85c55bb0732676abb3fccd1acbac",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        1155,
+        600
+      ],
+      "worldGround": [
+        2310,
+        1200
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        1131,
+        558
+      ]
+    },
+    {
+      "id": "townfolk-19",
+      "semanticRole": "inn",
+      "file": "art/incoming/npc_innkeeper_idle_2f.png",
+      "sha256": "2c42718aac66b3e461e0190ada84d4e6d90398aa1f698e4ff1aca444d5a03b0d",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        1200,
+        558
+      ],
+      "worldGround": [
+        2400,
+        1116
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        1176,
+        516
+      ]
+    },
+    {
+      "id": "townfolk-20",
+      "semanticRole": "guard",
+      "file": "art/incoming/npc_guard_idle_2f.png",
+      "sha256": "6139459c92f70acf8457ab6c6afb0788add561578db45ce2030a76dc697ecb06",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        1260,
+        586
+      ],
+      "worldGround": [
+        2520,
+        1172
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        1236,
+        544
+      ]
+    },
+    {
+      "id": "townfolk-21",
+      "semanticRole": "merchant",
+      "file": "art/incoming/npc_merchant_idle_2f.png",
+      "sha256": "0b09bcb716ae755bb86166fde6d8c1de28503f10dc6ffb54a9ed50bc3bdf1cc4",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        1236,
+        640
+      ],
+      "worldGround": [
+        2472,
+        1280
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        1212,
+        598
+      ]
+    },
+    {
+      "id": "townfolk-22",
+      "semanticRole": "stylist",
+      "file": "art/incoming/npc_stylist_idle_2f.png",
+      "sha256": "0af5ae68091237d4d1e1504d8ff57e35f0a78d808f34814bcaae4becba8fe96c",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        1261,
+        681
+      ],
+      "worldGround": [
+        2522,
+        1362
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        1237,
+        639
+      ]
+    },
+    {
+      "id": "townfolk-23",
+      "semanticRole": "trainer",
+      "file": "art/incoming/npc_trainer_idle_2f.png",
+      "sha256": "0d0f9195ed69e98a624c6eaa592d0717390a85c55bb0732676abb3fccd1acbac",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        1294,
+        689
+      ],
+      "worldGround": [
+        2588,
+        1378
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        1270,
+        647
+      ]
+    },
+    {
+      "id": "townfolk-24",
+      "semanticRole": "inn",
+      "file": "art/incoming/npc_innkeeper_idle_2f.png",
+      "sha256": "2c42718aac66b3e461e0190ada84d4e6d90398aa1f698e4ff1aca444d5a03b0d",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        1370,
+        690
+      ],
+      "worldGround": [
+        2740,
+        1380
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        1346,
+        648
+      ]
+    },
+    {
+      "id": "townfolk-25",
+      "semanticRole": "guard",
+      "file": "art/incoming/npc_guard_idle_2f.png",
+      "sha256": "6139459c92f70acf8457ab6c6afb0788add561578db45ce2030a76dc697ecb06",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        1410,
+        653
+      ],
+      "worldGround": [
+        2820,
+        1306
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        1386,
+        611
+      ]
+    },
+    {
+      "id": "townfolk-26",
+      "semanticRole": "merchant",
+      "file": "art/incoming/npc_merchant_idle_2f.png",
+      "sha256": "0b09bcb716ae755bb86166fde6d8c1de28503f10dc6ffb54a9ed50bc3bdf1cc4",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        1456,
+        656
+      ],
+      "worldGround": [
+        2912,
+        1312
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        1432,
+        614
+      ]
+    },
+    {
+      "id": "townfolk-27",
+      "semanticRole": "stylist",
+      "file": "art/incoming/npc_stylist_idle_2f.png",
+      "sha256": "0af5ae68091237d4d1e1504d8ff57e35f0a78d808f34814bcaae4becba8fe96c",
+      "cell": 192,
+      "frames": 2,
+      "originNative": [
+        96,
+        169
+      ],
+      "referenceGround": [
+        1175,
+        703
+      ],
+      "worldGround": [
+        2350,
+        1406
+      ],
+      "sourceBodyHeight": 150,
+      "targetReferenceBodyHeight": 37.5,
+      "worldDrawScale": 0.5,
+      "drawScaleAtReference": 0.25,
+      "previewBodyHeight": 39,
+      "topLeft": [
+        1151,
+        661
+      ]
+    }
+  ],
+  "townHero": {
+    "file": "art/incoming/hero_mage_default_idle_2f.png",
+    "sha256": "0ff7862cac754a5d27b5013e7f91cd4b7fc2d8dba9d9bebb58d94ca370efa7f3",
+    "cell": 192,
+    "originNative": [
+      96,
+      169
+    ],
+    "bodyNative": 150,
+    "targetReferenceHeight": 37.5,
+    "drawScaleAtReference": 0.25,
+    "worldDrawScale": 0.5,
+    "referenceGround": [
+      844,
+      387
+    ],
+    "worldGround": [
+      1688,
+      774
+    ],
+    "scope": "Town reference-scale proof only; existing approved battle rig/locomotion source unchanged"
+  },
+  "navigation": {
+    "units": "reference-projected ground pixels",
+    "walkablePolygons": [
+      [
+        [
+          701,
+          1009
+        ],
+        [
+          848,
+          1009
+        ],
+        [
+          848,
+          901
+        ],
+        [
+          856,
+          842
+        ],
+        [
+          844,
+          751
+        ],
+        [
+          808,
+          707
+        ],
+        [
+          705,
+          707
+        ],
+        [
+          695,
+          751
+        ],
+        [
+          701,
+          841
+        ]
+      ],
+      [
+        [
+          478,
+          334
+        ],
+        [
+          618,
+          251
+        ],
+        [
+          903,
+          251
+        ],
+        [
+          1034,
+          336
+        ],
+        [
+          1057,
+          512
+        ],
+        [
+          991,
+          618
+        ],
+        [
+          877,
+          665
+        ],
+        [
+          651,
+          667
+        ],
+        [
+          518,
+          610
+        ],
+        [
+          462,
+          492
+        ]
+      ],
+      [
+        [
+          489,
+          335
+        ],
+        [
+          509,
+          309
+        ],
+        [
+          505,
+          295
+        ],
+        [
+          472,
+          295
+        ],
+        [
+          440,
+          300
+        ],
+        [
+          405,
+          308
+        ],
+        [
+          391,
+          327
+        ],
+        [
+          422,
+          358
+        ]
+      ],
+      [
+        [
+          462,
+          491
+        ],
+        [
+          390,
+          504
+        ],
+        [
+          321,
+          528
+        ],
+        [
+          342,
+          572
+        ],
+        [
+          409,
+          553
+        ],
+        [
+          506,
+          515
+        ]
+      ],
+      [
+        [
+          518,
+          610
+        ],
+        [
+          433,
+          645
+        ],
+        [
+          377,
+          699
+        ],
+        [
+          315,
+          731
+        ],
+        [
+          103,
+          728
+        ],
+        [
+          63,
+          685
+        ],
+        [
+          57,
+          591
+        ],
+        [
+          97,
+          562
+        ],
+        [
+          207,
+          592
+        ],
+        [
+          342,
+          589
+        ],
+        [
+          392,
+          563
+        ]
+      ],
+      [
+        [
+          1034,
+          336
+        ],
+        [
+          1111,
+          355
+        ],
+        [
+          1270,
+          355
+        ],
+        [
+          1300,
+          338
+        ],
+        [
+          1278,
+          325
+        ],
+        [
+          1120,
+          323
+        ],
+        [
+          1095,
+          296
+        ],
+        [
+          1046,
+          289
+        ]
+      ],
+      [
+        [
+          1050,
+          438
+        ],
+        [
+          1136,
+          493
+        ],
+        [
+          1251,
+          494
+        ],
+        [
+          1305,
+          518
+        ],
+        [
+          1275,
+          555
+        ],
+        [
+          1178,
+          564
+        ],
+        [
+          1088,
+          526
+        ],
+        [
+          1038,
+          501
+        ]
+      ],
+      [
+        [
+          1042,
+          548
+        ],
+        [
+          1114,
+          555
+        ],
+        [
+          1200,
+          566
+        ],
+        [
+          1309,
+          545
+        ],
+        [
+          1413,
+          552
+        ],
+        [
+          1475,
+          594
+        ],
+        [
+          1485,
+          675
+        ],
+        [
+          1411,
+          721
+        ],
+        [
+          1236,
+          726
+        ],
+        [
+          1168,
+          697
+        ],
+        [
+          1083,
+          629
+        ],
+        [
+          1011,
+          614
+        ]
+      ],
+      [
+        [
+          652,
+          667
+        ],
+        [
+          705,
+          699
+        ],
+        [
+          698,
+          738
+        ],
+        [
+          623,
+          741
+        ],
+        [
+          544,
+          718
+        ],
+        [
+          530,
+          684
+        ]
+      ],
+      [
+        [
+          880,
+          662
+        ],
+        [
+          854,
+          706
+        ],
+        [
+          879,
+          739
+        ],
+        [
+          1026,
+          733
+        ],
+        [
+          1056,
+          692
+        ],
+        [
+          1005,
+          642
+        ]
+      ]
+    ],
+    "blockers": [
+      {
+        "id": "fountain",
+        "shape": "ellipse",
+        "bounds": [
+          664,
+          411,
+          890,
+          513
+        ]
+      },
+      {
+        "id": "guild-stepback",
+        "shape": "rect",
+        "bounds": [
+          645,
+          0,
+          920,
+          235
+        ]
+      }
+    ],
+    "mask": "art/source/town-reference-v4/walkable-mask.png",
+    "maskSha256": "e59e1e6c5d91693ea677aaff7940f9b22f16d296fadff0b87777a9a5760c266e",
+    "diagnosticOnly": true,
+    "requiredBeforeRuntime": "Add foreground occlusion/water/rail/steps collision audit against restored scene; do not substitute roof rectangles for foot-space; no runtime pathfinding claim"
+  },
+  "previews": {
+    "town-reference-v4-composite.png": "36c11c4c2dc8be275a2c9d2745e856344800142d9a7891a615b06ccccb072eb1",
+    "town-reference-v4-navigation.png": "21f57a834befdbdf3464708f1932c12820cdceb72c90cc75c90e0e8d53675d89",
+    "town-reference-v4-npc-hero-native.png": "76ba7d76f7be689e4b1c539cfa2159d8cf1a4c9a513366e1000db5e3aa440b88",
+    "town-reference-v4-npc-measurements.png": "a3eecf40caed866b160c5ca3df8b84a7a85bce60e8da7254012261d780c20a84",
+    "town-reference-v4-npc-scale.png": "9b902a9ba72ee4816920b02e429dd15972347f814bc6951b53ff0d18d0bfd037",
+    "town-reference-v4-ui-contact.png": "ad1cfab15293e9ca29555ca9db4dac866e9db428111a65b5ae199c1cda1a274f",
+    "town-reference-v4-ui-extracted.png": "21d6fcbfd53623e0542b7a1e9ffe0e2e3b93590e37b24e7e4f8710150fb8ed4a",
+    "town-reference-v4-ui-layer-sample.png": "a904a604999c3d296264cd55f96a15a753f34b0ecc202d20299ad80c66cefad4"
+  },
+  "uiFixedPixelAudit": {
+    "retainedUiPixelsExact": true,
+    "proofIsStaticSampleData": true,
+    "notWholeGamePixelExact": true
+  },
+  "sharedActorContract": {
+    "ownerConfirmed": "NPCs/PCs use same scale and style as main heroes",
+    "cell": 192,
+    "bodyNative": 150,
+    "origin": [
+      96,
+      169
+    ],
+    "footPixelRow": 168,
+    "worldDrawScale": 0.5,
+    "worldUnitsPerReferencePixel": 2,
+    "worldSize": [
+      3072,
+      2048
+    ],
+    "townCameraAtReference": 0.5,
+    "bodyReferencePixels": 37.5,
+    "rule": "NPC and player use exactly the same native/world/camera scale. Do not use old NPC64 sizing or adjust NPC separately to fit the scene.",
+    "npcManifest": "docs/art-previews/town-reference-v4-npc.json",
+    "townPreviewSampling": "same bilinear downsample for PC and NPC at small whole-city framing; native192 PNG alpha remains0/255 and pixels unchanged",
+    "referenceBodyRasterCoverage": {
+      "npc": [
+        39,
+        39
+      ],
+      "player": 39
+    }
+  }
+}

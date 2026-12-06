@@ -1,0 +1,12 @@
+import fs from 'node:fs';import cp from 'node:child_process';import crypto from 'node:crypto';import assert from 'node:assert/strict';
+import{read,crop,hash}from'../../map-poi/lib.mjs';
+const root='art/source/n54/guardians/references/',commit=cp.execFileSync('git',['rev-parse','e449650'],{encoding:'utf8'}).trim();fs.mkdirSync(root,{recursive:true});
+const source='art/incoming/hero_warrior_default_idle_2f.png',manifestFile='docs/art-previews/hero5-runtime-v2.json',raw=cp.execFileSync('git',['show',commit+':'+manifestFile]),manifest=JSON.parse(raw),idle=manifest.classes.warrior.states.idle;
+assert.equal(idle.file,source);const snapshot=root+'hero-warrior-idle-v2.png';fs.writeFileSync(snapshot,cp.execFileSync('git',['show',commit+':'+source]));fs.writeFileSync(root+'hero5-runtime-v2.json',raw);assert.equal(hash(snapshot),idle.sha256);
+export const hero=crop(read(snapshot),0,0,idle.cell,idle.cell),heroContract=manifest.display;
+export const heroBinding={file:source,sha256:idle.sha256,sourceSnapshot:snapshot,sourceCommit:commit,manifest:manifestFile,manifestSnapshot:root+'hero5-runtime-v2.json',manifestSha256:hash(root+'hero5-runtime-v2.json'),frame:0,frameRgbaSha256:crypto.createHash('sha256').update(hero.rgba).digest('hex'),state:'approved v2 quiet idle2 neutral0',bodyNative:manifest.display.bodyHeight,origin:manifest.display.groundOrigin,drawScale:manifest.display.drawScale,cameraScale:manifest.display.cameraScale,bodyScreen:manifest.display.screenBodyHeight};
+// Premultiplied bilinear sampling only for noninteger game-view proofs.
+// Native/detail sources remain untouched; native 2x proof uses nearest sampling.
+export function drawBilinear(dst,src,dx,dy,sx,sy=sx){for(let y=Math.max(0,Math.floor(dy));y<Math.min(dst.height,Math.ceil(dy+src.height*sy));y++)for(let x=Math.max(0,Math.floor(dx));x<Math.min(dst.width,Math.ceil(dx+src.width*sx));x++){
+ const px=(x+.5-dx)/sx-.5,py=(y+.5-dy)/sy-.5,x0=Math.floor(px),y0=Math.floor(py),tx=px-x0,ty=py-y0,weights=[(1-tx)*(1-ty),tx*(1-ty),(1-tx)*ty,tx*ty],coords=[[x0,y0],[x0+1,y0],[x0,y0+1],[x0+1,y0+1]];let alpha=0,r=0,g=0,b=0;for(let i=0;i<4;i++){const c=src.get(...coords[i]),a=c[3]/255*weights[i];alpha+=a;r+=c[0]*a;g+=c[1]*a;b+=c[2]*a;}if(!alpha)continue;const d=dst.get(x,y),da=d[3]/255,outa=alpha+da*(1-alpha);dst.put(x,y,[Math.round((r+d[0]*da*(1-alpha))/outa),Math.round((g+d[1]*da*(1-alpha))/outa),Math.round((b+d[2]*da*(1-alpha))/outa),Math.round(outa*255)]);
+}}

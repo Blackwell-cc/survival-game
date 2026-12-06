@@ -1,0 +1,96 @@
+{
+  "task": "N53",
+  "skill": "blink",
+  "reviewer": "Codex head",
+  "technicalPass": true,
+  "files": 3,
+  "nativePixels": 589824,
+  "assets": [
+    {
+      "file": "fx_blink_out_12f.png",
+      "sha256": "12e4e4d4b13c1fa7511969fba985a5915d312d64ec90161508d0b9356ced7d67",
+      "colors": 64,
+      "alpha": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "frames": 12
+    },
+    {
+      "file": "fx_blink_in_12f.png",
+      "sha256": "68f5b8ce2d1b8c63bce86a7875f30dad0e5577ff2a8daf13f476ce0947805935",
+      "colors": 64,
+      "alpha": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "frames": 12
+    },
+    {
+      "file": "fx_blink_ghost_max_12f.png",
+      "sha256": "3e454e523a6c5a16750811fc1579cae8e11172083317bb7cf5215a02c17e6936",
+      "colors": 64,
+      "alpha": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "frames": 12
+    }
+  ],
+  "gif": {
+    "file": "docs/art-previews/n53-blink.gif",
+    "sha256": "bddc20b934df810c54b2aff20c9475377fdab03b41c263e099b2635ba928ea4d",
+    "frames": 128,
+    "durationMs": 6400,
+    "decodedFramesOpened": [
+      18,
+      28,
+      44,
+      58,
+      74,
+      96,
+      110,
+      124
+    ]
+  },
+  "visualPass": true,
+  "runtimeIntegrationClaimed": false,
+  "assetVisualPass": true,
+  "previewRevisionPending": false,
+  "previousPreviewIssue": {
+    "gifSha256": "c5f75212ed6c93b18aaf06623bf93c1eb136fe15bed5ac5f2c084e26ed2d1a75",
+    "issue": "Arcane out/in are ADD on grass and lose violet colour. Claude latest blend direction calls for NORMAL grass, ADD dark. Texture art itself passes; X3 will rebind proofs after urgent N53e without regenerating these three PNGs.",
+    "resolvedBy": "0a70eae"
+  },
+  "visualInspection": [
+    "Opened all36 native frames: arcane swirl vanishes/reveals then clears; original ice Mage copy cracks and shatters into disappearing shards.",
+    "Actual GIF18/28/44/58/74/96/110/124 opened. Neutral Mage0 with actual cast6, source-to-destination fade, ice copy stays at source before cracking and second burst. GhostScale1.45 makes ice copy approximately actual Mage display height, so128cell itself is not a size failure.",
+    "Opened updated native36 grassNORMAL/darkADD and actual128frame GIF18/28/44/58/74/96/110/124. Arcane violet retains colour on meadow; clear departure/arrival fade and ice ghost crack/shatter. Texture3 PNGs exact previous accepted SHA, conversion output cache byte/RGBA verified; no re-generation."
+  ],
+  "ownerMotionApproval": false,
+  "nativePreview": {
+    "file": "docs/art-previews/n53-blink-native.png",
+    "sha256": "aab6786451f14775256a98ca66269e45fbb339ccc0b291eda47947b2afbe843a"
+  },
+  "reviewScope": "Current canonical source art; skill preview is composition, not runtime or gameplay acceptance.",
+  "currentProofRebind": {
+    "heroRig": "docs/art-previews/hero5-runtime-v2.json",
+    "runtimeManifestSha256": "fde572b71daffbd2709c8b15d9f12a8d7a398f98e9e098b3a46eb6fd39902fd8",
+    "groundOrigin": [
+      96,
+      169
+    ],
+    "baseArtifact": "e449650b97f074054edd8bc33ee315d51faedf5c",
+    "visualPass": true,
+    "canonicalImagesUnchanged": true
+  }
+}

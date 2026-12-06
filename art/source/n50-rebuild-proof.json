@@ -1,0 +1,115 @@
+{
+  "commands": [
+    "node art/source/n50-restore-preview-native.mjs",
+    "node art/source/n50-check-kit.mjs",
+    "node art/source/n50-preview.mjs",
+    "node art/source/n50-audit.mjs"
+  ],
+  "commandRuns": 2,
+  "manifestCount": 55,
+  "result": "PASS all4commands exit0 twice;55converteroutputs/fullRGBA audit; all12previewSHA byte-identical between repeated builds",
+  "sourceCounts": {
+    "builtinRasterGuides": 54,
+    "originalScriptAssets": 1
+  },
+  "fullExpandedPixels": 19663376,
+  "all55CanonicalSHA": "unchanged from published01e8da8",
+  "previousPreviewEntries": 10,
+  "previousNonmainPreviewSHA": "all9 unchanged including native55atlas",
+  "originalKitPrefixRGBA": "everyRGBA identical to original1920x4066",
+  "assembledFooterRGBA": "two complete1920x1080 images copied byte-identical asRGBA at y4106 and5226; no rescaling",
+  "assembledImagePublishedCommit": "e827f14",
+  "assembledReportPath": "docs/art-previews/n50-assembled-view.json",
+  "assembledReportHash": "intentionally omitted to avoid circular binding with kit JSON",
+  "kitDimensions": [
+    1920,
+    6306
+  ],
+  "footerViews": [
+    {
+      "path": "docs/art-previews/n50-village-assembled-gameview.png",
+      "sha256": "93439f3600fdbc2ba50471d964b881d362efada3185924b4e7a394300bef41e1",
+      "footerRect": [
+        0,
+        4106,
+        1920,
+        1080
+      ]
+    },
+    {
+      "path": "docs/art-previews/n50-village-assembled-market.png",
+      "sha256": "a15a477cd5230f50e31063780580e9493fd134e703308abda07408e30f362c76",
+      "footerRect": [
+        0,
+        5226,
+        1920,
+        1080
+      ]
+    }
+  ],
+  "camera": {
+    "screen": [
+      1920,
+      1080
+    ],
+    "worldHeight": 640,
+    "worldScale": 1.6875,
+    "hdArtScale": 0.84375,
+    "native": [
+      2276,
+      1280
+    ],
+    "originQuantizationWorldPx": 0.5,
+    "finalSampling": "bilinear after opaque ground/body and alpha-shadow compositing; no source image rescaling"
+  },
+  "previewSHA": [
+    {
+      "file": "n50-village-kit.png",
+      "sha256": "1fa8b30bafee6beef892f0801a1647bd166c2daa897019ef1b46443d9bdca35d"
+    },
+    {
+      "file": "n50-native-atlas.png",
+      "sha256": "1cb6fbd2189c01933370f08a810f5d8e3b6c84e545ffa2907b6e0ed1f63a9804"
+    },
+    {
+      "file": "n50-wall-wrap.png",
+      "sha256": "7aac198109487588391f610d07057d9f91c85dc7be0810c86150c983a81e8405"
+    },
+    {
+      "file": "n50-gate-passage-gameview.png",
+      "sha256": "00734bdcfa6cb079e5b6a9b4c0ee500db6dfcc7ac2a15a831e7de5d88c539322"
+    },
+    {
+      "file": "n50-house-red-scale.png",
+      "sha256": "10647380dbbb9e1c7468fdf0df788f35078d1144dd46f7d96649c3f72aa38988"
+    },
+    {
+      "file": "n50-house-red-gameview.png",
+      "sha256": "f0cbfc7e6196751682d90114ec00d585fc209e081b5f73a60645729d332a4d75"
+    },
+    {
+      "file": "n50-fountain-overlay-3poses.png",
+      "sha256": "673c83f6175b528c3417b66076f3e166a09055d7108925f0d02bf74c8063b98c"
+    },
+    {
+      "file": "n50-fountain-overlay.gif",
+      "sha256": "e8b310eec046c06ffd1d037e6676173cc27ec62f73b43400da5a1ef506056266"
+    },
+    {
+      "file": "n50-wall-water-wrap.png",
+      "sha256": "46fefde39dda8cf97ebf6355410a4146b1353473b9187f46a680bee765f6bc4a"
+    },
+    {
+      "file": "n50-fence-wrap.png",
+      "sha256": "ab82b025f61043a08baabcce424b3909c36e55346ce534677eec332e135a2d19"
+    },
+    {
+      "file": "n50-village-assembled-gameview.png",
+      "sha256": "93439f3600fdbc2ba50471d964b881d362efada3185924b4e7a394300bef41e1"
+    },
+    {
+      "file": "n50-village-assembled-market.png",
+      "sha256": "a15a477cd5230f50e31063780580e9493fd134e703308abda07408e30f362c76"
+    }
+  ]
+}

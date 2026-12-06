@@ -1,0 +1,193 @@
+{
+  "task": "N54-LSKILL-01 source audit",
+  "pass": true,
+  "activeSheets": 5,
+  "activeAuthoredPhases": 20,
+  "builtInCalls": 6,
+  "historyRawOriginalsUnchanged": true,
+  "wholeClassPaletteRGBCounts": {
+    "warrior": 64,
+    "mage": 64
+  },
+  "alphaLevels": [
+    0,
+    64,
+    128,
+    192,
+    255
+  ],
+  "sourceChecks": [
+    {
+      "key": "warrior-broadslash-sweep",
+      "rawExact": true,
+      "fourDistinctPhaseHashes": [
+        "4c9fd88b3c0a883d57e7071ae3740b4ec9da18c54a2999ed294aaf69cb0cc875",
+        "20ed3e688e6e263d47d5248b9ec55c8785ed7ebd52bfc9ef5c3ab7b2b43c33ff",
+        "ac50f81f099d2fcb7a234907b31302386b803535ef36f46c6030ec5ce63a8be7",
+        "ddcc28b53a3847f60b7d7a22c9d083260a9785c12970f06047b708c562209738"
+      ],
+      "paletteRGB": 64,
+      "size": [
+        1024,
+        256
+      ],
+      "sourceOnly": true
+    },
+    {
+      "key": "warrior-broadslash-impact",
+      "rawExact": true,
+      "fourDistinctPhaseHashes": [
+        "579e8668b4be22e51f7e421ae0442585d1b85827816765479a074815e477426d",
+        "8988f9a4cebd9317db92d8f8aa3ca04c61142137503df2e608fa82a918498e70",
+        "13635e9cbf51be9ff624447da5b12b8612a53cb821c3c817367cd531948eb8a6",
+        "cf1bb170b61fd5a9d1e9d1637071e33979a18e0dc508f6c1923ebbb2decfc448"
+      ],
+      "paletteRGB": 64,
+      "size": [
+        1024,
+        256
+      ],
+      "sourceOnly": true
+    },
+    {
+      "key": "mage-magicbolt-charge",
+      "rawExact": true,
+      "fourDistinctPhaseHashes": [
+        "18df9373fd8caab59295a0ffd09e6a9b52246c4a3f9ccd282b0251b5096c8e93",
+        "1ebb3fb41019df4d8eebda1ef2064816e16b71d7272d5d048f9a2ea3e755d07a",
+        "10c7b0fe850bfd06b116d736047ec26664aefd7b4c809d6580abffbaef49e3ea",
+        "de4c16464a42e1077425347cc8b58ee1105fa2816fb53711735cf7451bae8a9c"
+      ],
+      "paletteRGB": 64,
+      "size": [
+        1024,
+        256
+      ],
+      "sourceOnly": true
+    },
+    {
+      "key": "mage-magicbolt-projectile",
+      "rawExact": true,
+      "fourDistinctPhaseHashes": [
+        "40634899c375b4e9d1a87b6c14631ebbb137539223d969463d7a5d6ef4462510",
+        "d86fe8405d3ae150a81b5cd95f7991a7e55235abcabf7c936e01d013f8bb6ef3",
+        "94a712970c885bd5af69bb6ae263e3f12b3cdb5739cf6f4cf0e9175d8ba1ca9c",
+        "86abe74340cb1ea78e59c39f6719bd3096dc7b53ce719b2704478f7ac6b78f85"
+      ],
+      "paletteRGB": 64,
+      "size": [
+        1024,
+        256
+      ],
+      "sourceOnly": true
+    },
+    {
+      "key": "mage-magicbolt-impact",
+      "rawExact": true,
+      "fourDistinctPhaseHashes": [
+        "95788226a28c6be2e620305b6ee28c596ce254c1f7f4d65867518ec7c1cddd8c",
+        "39b804fd2ab2b09d6cf1071c52ff70a233807f1f9c3ad86959abc4fc96ef2099",
+        "710fa937cf72c8ab6f1423db95ad5efa0ae847f6a3cacbfbab732d3742a4e7db",
+        "31a6171f4292dc3aea75d74b07121232b1df468162dd9665675ada3780a1ee32"
+      ],
+      "paletteRGB": 63,
+      "size": [
+        1024,
+        256
+      ],
+      "sourceOnly": true
+    }
+  ],
+  "npm": {
+    "command": [
+      "npm.cmd",
+      "run",
+      "art",
+      "--",
+      "--out=D:/UPCLASS-N54-ART/art/source/n54/legend-skills/source-batch01/scratch",
+      "D:\\UPCLASS-N54-ART\\art\\source\\n54\\legend-skills\\source-batch01\\inspection\\warrior-broadslash-sweep_4f.png",
+      "D:\\UPCLASS-N54-ART\\art\\source\\n54\\legend-skills\\source-batch01\\inspection\\warrior-broadslash-impact_4f.png",
+      "D:\\UPCLASS-N54-ART\\art\\source\\n54\\legend-skills\\source-batch01\\inspection\\mage-magicbolt-charge_4f.png",
+      "D:\\UPCLASS-N54-ART\\art\\source\\n54\\legend-skills\\source-batch01\\inspection\\mage-magicbolt-projectile_4f.png",
+      "D:\\UPCLASS-N54-ART\\art\\source\\n54\\legend-skills\\source-batch01\\inspection\\mage-magicbolt-impact_4f.png"
+    ],
+    "returnCode": 0,
+    "stdout": "\n> game-online@0.0.1 art\n> node tools/pixelate.mjs --out=D:/UPCLASS-N54-ART/art/source/n54/legend-skills/source-batch01/scratch D:\\UPCLASS-N54-ART\\art\\source\\n54\\legend-skills\\source-batch01\\inspection\\warrior-broadslash-sweep_4f.png D:\\UPCLASS-N54-ART\\art\\source\\n54\\legend-skills\\source-batch01\\inspection\\warrior-broadslash-impact_4f.png D:\\UPCLASS-N54-ART\\art\\source\\n54\\legend-skills\\source-batch01\\inspection\\mage-magicbolt-charge_4f.png D:\\UPCLASS-N54-ART\\art\\source\\n54\\legend-skills\\source-batch01\\inspection\\mage-magicbolt-projectile_4f.png D:\\UPCLASS-N54-ART\\art\\source\\n54\\legend-skills\\source-batch01\\inspection\\mage-magicbolt-impact_4f.png\n\nCOPY warrior-broadslash-sweep_4f.png: 4 frames of 256x256, copied unchanged\nCOPY warrior-broadslash-impact_4f.png: 4 frames of 256x256, copied unchanged\nCOPY mage-magicbolt-charge_4f.png: 4 frames of 256x256, copied unchanged\nCOPY mage-magicbolt-projectile_4f.png: 4 frames of 256x256, copied unchanged\nCOPY mage-magicbolt-impact_4f.png: 4 frames of 256x256, copied unchanged\n\n5 converted, 0 failed -> D:/UPCLASS-N54-ART/art/source/n54/legend-skills/source-batch01/scratch\n",
+    "stderr": "",
+    "copies": [
+      {
+        "source": "art/source/n54/legend-skills/source-batch01/inspection/warrior-broadslash-sweep_4f.png",
+        "pngByteExact": true,
+        "rgbaByteExact": true,
+        "sha256": "e1f08c23690e124e689d3ad291e6f49b329793ee67700c50620d52f361d4d203"
+      },
+      {
+        "source": "art/source/n54/legend-skills/source-batch01/inspection/warrior-broadslash-impact_4f.png",
+        "pngByteExact": true,
+        "rgbaByteExact": true,
+        "sha256": "0dffd1a023f7c83a2435c694042b815f1e8e706e984751d7031fdf4dfc7b4db9"
+      },
+      {
+        "source": "art/source/n54/legend-skills/source-batch01/inspection/mage-magicbolt-charge_4f.png",
+        "pngByteExact": true,
+        "rgbaByteExact": true,
+        "sha256": "86fc3eee1012a6be708bbb61b1819d4bde1c2d3c1369fdd51426f3fbf0eba466"
+      },
+      {
+        "source": "art/source/n54/legend-skills/source-batch01/inspection/mage-magicbolt-projectile_4f.png",
+        "pngByteExact": true,
+        "rgbaByteExact": true,
+        "sha256": "ec117f0740377bd4f560852207cf7d36ab44629fbb163d23fcd35236221a2e84"
+      },
+      {
+        "source": "art/source/n54/legend-skills/source-batch01/inspection/mage-magicbolt-impact_4f.png",
+        "pngByteExact": true,
+        "rgbaByteExact": true,
+        "sha256": "75c2c0a222362b175a32b13ef5b9f29d5c1a3b9757f4186627bda4941a9d5200"
+      }
+    ],
+    "scope": "scratch COPY of inspection256 only, not canonical approval"
+  },
+  "actualGIFs": [
+    {
+      "path": "docs/art-previews/n54-legend-skills-batch01-effects.gif",
+      "sha256": "e1838810511b70545f7e35413004e64632a291c79731f4f4fff7b6c1c9cfaf70",
+      "actualFrames": 4,
+      "opaqueEveryDecodedFrame": true
+    },
+    {
+      "path": "docs/art-previews/n54-legend-skills-batch01-game-scale.gif",
+      "sha256": "47fb839149117ac843e52e701f94747e7c039f906d19a71065d288b27be990fc",
+      "actualFrames": 12,
+      "opaqueEveryDecodedFrame": true
+    }
+  ],
+  "artCompositorContact": {
+    "screenPoint": [
+      525,
+      545
+    ],
+    "intersectionBounds": [
+      509,
+      487,
+      542,
+      585
+    ],
+    "sharedOpaquePixels": 1095,
+    "alphaThreshold": 128,
+    "calibratedAtWarriorAttackFrame": 2,
+    "sweepPhase": 2,
+    "targetGround": [
+      570,
+      600
+    ],
+    "layoutOnlyNotGameplayCollision": true
+  },
+  "bindingInputsUnchanged": true,
+  "reportBinding": {
+    "path": "docs/art-previews/n54-legend-skills-batch01.json",
+    "sha256": "4606cca5a32ba01127779c119d4425b7811666184eab1d066007f4ffcdd30071"
+  },
+  "auditorSHA256": "ac325c76c70a7f659be58153b60341eff03b119d533ab3bfe44c5d6bf7903c98",
+  "runtimeClaim": false
+}

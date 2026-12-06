@@ -1,0 +1,4935 @@
+{
+  "task": "MAP-POI",
+  "date": "2026-12-06",
+  "complete": true,
+  "delivered": 8,
+  "total": 8,
+  "prompt": "art/prompts/59-map-texture-and-landmarks.md",
+  "sources": "art/source/map-poi/",
+  "production": "8/8 created; Codex head technical and visual checks passed; selected/published separately from integration",
+  "ownerApproval": "new composition/layout pending owner review",
+  "integration": "not claimed",
+  "heroContract": {
+    "nativeCell": 192,
+    "neutralBodyHeight": 150,
+    "drawScale": 0.5,
+    "origin": [
+      0.5,
+      0.8802083333333334
+    ],
+    "fullHdBodyPixels": 126.5625
+  },
+  "assets": [
+    {
+      "file": "prop_town_quest_board.png",
+      "path": "art/incoming/prop_town_quest_board.png",
+      "key": "board",
+      "grid": [
+        140,
+        160
+      ],
+      "size": [
+        420,
+        480
+      ],
+      "scale": 3,
+      "worldSize": [
+        70,
+        80
+      ],
+      "origin": [
+        70,
+        158
+      ],
+      "baseRow": 158,
+      "bodyBounds": {
+        "x": 4,
+        "y": 8,
+        "right": 135,
+        "bottom": 158,
+        "w": 132,
+        "h": 151,
+        "pixels": 11594
+      },
+      "shadowBounds": {
+        "x": 34,
+        "y": 151,
+        "right": 123,
+        "bottom": 157,
+        "w": 90,
+        "h": 7,
+        "pixels": 50
+      },
+      "shadowMethod": "Contained binary pure-black lower-silhouette projection down-right, composited beneath generated body",
+      "source": "art/source/map-poi/raw/board.png",
+      "sourceSha256": "2bfa29fc9e6051dd9fcb291b718accb565ee418086cdf9157a4321799492f4da",
+      "sourceSize": [
+        1173,
+        1341
+      ],
+      "sourceCrop": [
+        102,
+        107,
+        970,
+        1113
+      ],
+      "fit": {
+        "uniform": true,
+        "factor": 0.1360824742268041,
+        "placement": [
+          4,
+          8,
+          132,
+          151
+        ]
+      },
+      "replaces": {
+        "path": "art/incoming/prop_town_quest_board.png",
+        "source": "incoming baseline",
+        "previousSha256": "7d887164edff5529362a8c66e730872a4e61b6c45f1a01d88ccab572ba563508"
+      },
+      "colors": 47,
+      "palette": [
+        "#000000",
+        "#2a120c",
+        "#3c140d",
+        "#3e251d",
+        "#411b0d",
+        "#542210",
+        "#572317",
+        "#5b3021",
+        "#6c2914",
+        "#702d1f",
+        "#753415",
+        "#754335",
+        "#7b391e",
+        "#8f3919",
+        "#967b65",
+        "#9b491a",
+        "#9f4627",
+        "#a95728",
+        "#aa714c",
+        "#b55823",
+        "#bd5b2b",
+        "#c25c24",
+        "#c3824d",
+        "#c7956d",
+        "#c86a28",
+        "#d16f29",
+        "#d7772b",
+        "#d9995f",
+        "#de572f",
+        "#de7e2c",
+        "#e0af7b",
+        "#e28434",
+        "#e3842b",
+        "#eac299",
+        "#f2a412",
+        "#f5c686",
+        "#f5cd9d",
+        "#f6be77",
+        "#f77d3b",
+        "#f7a048",
+        "#f8cf96",
+        "#fad49c",
+        "#fbbf5b",
+        "#fbd9a4",
+        "#fbdeb1",
+        "#fbe8c1",
+        "#fcdcab"
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "blackPixels": 50,
+      "bounds": {
+        "x": 4,
+        "y": 8,
+        "right": 135,
+        "bottom": 158,
+        "w": 132,
+        "h": 151,
+        "pixels": 11644
+      },
+      "anchors": {
+        "interactionApproach": {
+          "point": [
+            70,
+            158
+          ],
+          "approach": "from below the board; leave clear front apron"
+        },
+        "noticeCentre": [
+          70,
+          98
+        ],
+        "colliders": [
+          {
+            "x": 24,
+            "y": 144,
+            "width": 92,
+            "height": 15
+          }
+        ],
+        "lightEmitters": []
+      },
+      "sha256": "c79befb2d00d784cb9d260dcdc4e1a751245d9e1066a908db1deb3c5ca4fcd3d",
+      "validation": {
+        "pipeline": "exact x3 pixel grid",
+        "nativeRgbaIdentical": true,
+        "fullUpscaledRgbaIdentical": true,
+        "bodyBlackPixels": 0,
+        "shadowBlackOnly": true,
+        "baseRow": 158
+      }
+    },
+    {
+      "file": "prop_town_fountain.png",
+      "path": "art/incoming/prop_town_fountain.png",
+      "key": "fountain",
+      "grid": [
+        400,
+        300
+      ],
+      "size": [
+        1200,
+        900
+      ],
+      "scale": 3,
+      "worldSize": [
+        200,
+        150
+      ],
+      "origin": [
+        200,
+        298
+      ],
+      "baseRow": 298,
+      "bodyBounds": {
+        "x": 21,
+        "y": 5,
+        "right": 377,
+        "bottom": 298,
+        "w": 357,
+        "h": 294,
+        "pixels": 60620
+      },
+      "shadowBounds": {
+        "x": 31,
+        "y": 284,
+        "right": 387,
+        "bottom": 297,
+        "w": 357,
+        "h": 14,
+        "pixels": 850
+      },
+      "shadowMethod": "Contained binary pure-black lower-silhouette projection down-right, composited beneath generated body",
+      "source": "art/source/map-poi/raw/fountain.png",
+      "sourceSha256": "13d185257a2a9457e589a737b93453ffc65e425e7e8e023c0534a6aa3bc5b70b",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "sourceCrop": [
+        157,
+        64,
+        1132,
+        931
+      ],
+      "fit": {
+        "uniform": true,
+        "factor": 0.3157894736842105,
+        "placement": [
+          21,
+          5,
+          357,
+          294
+        ]
+      },
+      "replaces": {
+        "path": "art/incoming/prop_town_fountain.png",
+        "source": "incoming baseline",
+        "previousSha256": "5368debbf6162b06124690e33e17507e984edc65e51130c30d1a38b487cf76a9"
+      },
+      "colors": 47,
+      "palette": [
+        "#000000",
+        "#1e8190",
+        "#1f545d",
+        "#217887",
+        "#29909a",
+        "#2d8990",
+        "#356161",
+        "#35797a",
+        "#381f09",
+        "#443a0f",
+        "#447467",
+        "#47a29d",
+        "#4f260a",
+        "#593c15",
+        "#693512",
+        "#6f4f18",
+        "#774f2f",
+        "#8f917b",
+        "#935120",
+        "#947141",
+        "#948623",
+        "#956543",
+        "#9f612a",
+        "#a47857",
+        "#a97248",
+        "#b28641",
+        "#b48058",
+        "#b78864",
+        "#c58e65",
+        "#cb762b",
+        "#d08d46",
+        "#d09969",
+        "#d09b71",
+        "#da9951",
+        "#dca372",
+        "#dfa879",
+        "#e6ac69",
+        "#e7b485",
+        "#e8ae73",
+        "#ecb47b",
+        "#f0b73b",
+        "#f3bc87",
+        "#f8cc98",
+        "#fbd5ab",
+        "#fbe8c7",
+        "#fcddb2",
+        "#fdfaf0"
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "blackPixels": 850,
+      "bounds": {
+        "x": 21,
+        "y": 5,
+        "right": 387,
+        "bottom": 298,
+        "w": 367,
+        "h": 294,
+        "pixels": 61470
+      },
+      "anchors": {
+        "groundBasinCenter": [
+          200,
+          252
+        ],
+        "basinWaterCenter": [
+          200,
+          201
+        ],
+        "upperBowlWaterCenter": [
+          200,
+          99
+        ],
+        "waterOverlayOrigin": [
+          136,
+          64
+        ],
+        "waterOverlay": {
+          "file": "prop_town_fountain_water_3f.png",
+          "frameSize": [
+            128,
+            128
+          ],
+          "origin": [
+            136,
+            64
+          ],
+          "rimSpouts": [
+            [
+              148,
+              116
+            ],
+            [
+              252,
+              116
+            ]
+          ],
+          "upperRippleGeometry": {
+            "centre": [
+              200,
+              99
+            ],
+            "occludedCentre": true
+          },
+          "lowerPoolImpacts": [
+            [
+              142,
+              180
+            ],
+            [
+              258,
+              180
+            ]
+          ],
+          "occlusion": "Rim spills and upper pool ripples only; no central emitter or forced pixel on stone"
+        },
+        "colliders": [
+          {
+            "kind": "ellipse",
+            "cx": 200,
+            "cy": 252,
+            "rx": 169,
+            "ry": 46
+          }
+        ],
+        "interactionApproach": {
+          "point": [
+            200,
+            298
+          ],
+          "approach": "front and both sides outside basin ellipse"
+        },
+        "lightEmitters": [],
+        "centralWaterEmitter": null
+      },
+      "sha256": "f53f150a55974064e0a65acb2ca3fd201b3e0a2651e8652f632dd7064f249dd7",
+      "validation": {
+        "pipeline": "exact x3 pixel grid",
+        "nativeRgbaIdentical": true,
+        "fullUpscaledRgbaIdentical": true,
+        "bodyBlackPixels": 0,
+        "shadowBlackOnly": true,
+        "baseRow": 298
+      }
+    },
+    {
+      "file": "prop_town_fountain_water_3f.png",
+      "path": "art/incoming/prop_town_fountain_water_3f.png",
+      "key": "water",
+      "grid": [
+        384,
+        128
+      ],
+      "size": [
+        384,
+        128
+      ],
+      "scale": 1,
+      "cell": 128,
+      "frameCount": 3,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "continuous flow / small ripple",
+          "authoredSourceCell": [
+            0,
+            0,
+            724,
+            724
+          ],
+          "alignment": [
+            {
+              "name": "upper-pool-ripples",
+              "sourceReference": [
+                360,
+                48
+              ],
+              "sourceRippleCentre": [
+                360,
+                220
+              ],
+              "targetRippleCentre": [
+                64,
+                35
+              ],
+              "centralFlowOccluded": true,
+              "scale": [
+                0.32,
+                0.1569767441860465
+              ]
+            },
+            {
+              "name": "left",
+              "sourceEmitter": [
+                42,
+                278
+              ],
+              "sourceImpact": [
+                150,
+                650
+              ],
+              "targetEmitter": [
+                12,
+                52
+              ],
+              "targetImpact": [
+                6,
+                116
+              ],
+              "scale": [
+                -0.05555555555555555,
+                0.17204301075268819
+              ]
+            },
+            {
+              "name": "right",
+              "sourceEmitter": [
+                675,
+                280
+              ],
+              "sourceImpact": [
+                570,
+                650
+              ],
+              "targetEmitter": [
+                116,
+                52
+              ],
+              "targetImpact": [
+                122,
+                116
+              ],
+              "scale": [
+                -0.05714285714285714,
+                0.17297297297297298
+              ]
+            }
+          ],
+          "colors": 46,
+          "palette": [
+            "#05676e",
+            "#06737d",
+            "#087a83",
+            "#097f88",
+            "#09848d",
+            "#128188",
+            "#138c94",
+            "#1a898f",
+            "#1a9397",
+            "#1d9ba2",
+            "#219399",
+            "#299ea3",
+            "#31a1a4",
+            "#32a8ad",
+            "#339699",
+            "#3aa6aa",
+            "#3bafb2",
+            "#47abaa",
+            "#48b2b3",
+            "#49b1af",
+            "#4bb9b9",
+            "#54adaa",
+            "#54b7b4",
+            "#54baba",
+            "#5bb8b7",
+            "#5bbfbc",
+            "#66c2bf",
+            "#67bbb9",
+            "#6bb5af",
+            "#72c4c2",
+            "#75c2b8",
+            "#77cac4",
+            "#86c7b9",
+            "#86ccc5",
+            "#96cbbe",
+            "#9fd2bf",
+            "#b3d8bc",
+            "#c4e1ca",
+            "#c5ddbb",
+            "#d7e4c0",
+            "#d8ead0",
+            "#e5e9c4",
+            "#e9f0d4",
+            "#f1efc4",
+            "#f3f1d0",
+            "#f7f7df"
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 2,
+            "y": 22,
+            "right": 125,
+            "bottom": 118,
+            "w": 124,
+            "h": 97,
+            "pixels": 312
+          },
+          "sha256": "5da1ec8567f8f47251831e7a2ba220f337ce71395b2711859e711ee84132ea22"
+        },
+        {
+          "index": 1,
+          "phase": "beaded drops / expanded splashes",
+          "authoredSourceCell": [
+            724,
+            0,
+            724,
+            724
+          ],
+          "alignment": [
+            {
+              "name": "upper-pool-ripples",
+              "sourceReference": [
+                360,
+                48
+              ],
+              "sourceRippleCentre": [
+                360,
+                220
+              ],
+              "targetRippleCentre": [
+                64,
+                35
+              ],
+              "centralFlowOccluded": true,
+              "scale": [
+                0.32,
+                0.1569767441860465
+              ]
+            },
+            {
+              "name": "left",
+              "sourceEmitter": [
+                47,
+                280
+              ],
+              "sourceImpact": [
+                150,
+                650
+              ],
+              "targetEmitter": [
+                12,
+                52
+              ],
+              "targetImpact": [
+                6,
+                116
+              ],
+              "scale": [
+                -0.05825242718446602,
+                0.17297297297297298
+              ]
+            },
+            {
+              "name": "right",
+              "sourceEmitter": [
+                673,
+                280
+              ],
+              "sourceImpact": [
+                570,
+                650
+              ],
+              "targetEmitter": [
+                116,
+                52
+              ],
+              "targetImpact": [
+                122,
+                116
+              ],
+              "scale": [
+                -0.05825242718446602,
+                0.17297297297297298
+              ]
+            }
+          ],
+          "colors": 48,
+          "palette": [
+            "#05676e",
+            "#06737d",
+            "#087a83",
+            "#097f88",
+            "#09848d",
+            "#128188",
+            "#138c94",
+            "#1a898f",
+            "#1a9397",
+            "#1d9ba2",
+            "#219399",
+            "#289198",
+            "#299ea3",
+            "#31a1a4",
+            "#32a8ad",
+            "#339699",
+            "#3aa6aa",
+            "#3bafb2",
+            "#47abaa",
+            "#48b2b3",
+            "#49b1af",
+            "#4bb9b9",
+            "#54adaa",
+            "#54b7b4",
+            "#54baba",
+            "#5bb8b7",
+            "#5bbfbc",
+            "#66c2bf",
+            "#67bbb9",
+            "#6bb5af",
+            "#72c4c2",
+            "#75c2b8",
+            "#77cac4",
+            "#86c7b9",
+            "#86ccc5",
+            "#96cbbe",
+            "#9fd2bf",
+            "#b3d8bc",
+            "#b5dcc7",
+            "#c4e1ca",
+            "#c5ddbb",
+            "#d7e4c0",
+            "#d8ead0",
+            "#e5e9c4",
+            "#e9f0d4",
+            "#f1efc4",
+            "#f3f1d0",
+            "#f7f7df"
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 2,
+            "y": 23,
+            "right": 125,
+            "bottom": 117,
+            "w": 124,
+            "h": 95,
+            "pixels": 345
+          },
+          "sha256": "1e01ea9013d16ce74cea99c5d61492490d5cd0a3700e20d83a7860f98fc1560b"
+        },
+        {
+          "index": 2,
+          "phase": "reconnect / thinner spreading ripples",
+          "authoredSourceCell": [
+            1448,
+            0,
+            724,
+            724
+          ],
+          "alignment": [
+            {
+              "name": "upper-pool-ripples",
+              "sourceReference": [
+                360,
+                48
+              ],
+              "sourceRippleCentre": [
+                360,
+                220
+              ],
+              "targetRippleCentre": [
+                64,
+                35
+              ],
+              "centralFlowOccluded": true,
+              "scale": [
+                0.32,
+                0.1569767441860465
+              ]
+            },
+            {
+              "name": "left",
+              "sourceEmitter": [
+                49,
+                280
+              ],
+              "sourceImpact": [
+                150,
+                650
+              ],
+              "targetEmitter": [
+                12,
+                52
+              ],
+              "targetImpact": [
+                6,
+                116
+              ],
+              "scale": [
+                -0.0594059405940594,
+                0.17297297297297298
+              ]
+            },
+            {
+              "name": "right",
+              "sourceEmitter": [
+                673,
+                280
+              ],
+              "sourceImpact": [
+                570,
+                650
+              ],
+              "targetEmitter": [
+                116,
+                52
+              ],
+              "targetImpact": [
+                122,
+                116
+              ],
+              "scale": [
+                -0.05825242718446602,
+                0.17297297297297298
+              ]
+            }
+          ],
+          "colors": 47,
+          "palette": [
+            "#05676e",
+            "#06737d",
+            "#087a83",
+            "#097f88",
+            "#09848d",
+            "#128188",
+            "#138c94",
+            "#1a898f",
+            "#1a9397",
+            "#1d9ba2",
+            "#219399",
+            "#289198",
+            "#299ea3",
+            "#32a8ad",
+            "#339699",
+            "#3aa6aa",
+            "#3bafb2",
+            "#47abaa",
+            "#48b2b3",
+            "#49b1af",
+            "#4bb9b9",
+            "#54adaa",
+            "#54b7b4",
+            "#54baba",
+            "#5bb8b7",
+            "#5bbfbc",
+            "#66c2bf",
+            "#67bbb9",
+            "#6bb5af",
+            "#72c4c2",
+            "#75c2b8",
+            "#77cac4",
+            "#86c7b9",
+            "#86ccc5",
+            "#96cbbe",
+            "#9fd2bf",
+            "#b3d8bc",
+            "#b5dcc7",
+            "#c4e1ca",
+            "#c5ddbb",
+            "#d7e4c0",
+            "#d8ead0",
+            "#e5e9c4",
+            "#e9f0d4",
+            "#f1efc4",
+            "#f3f1d0",
+            "#f7f7df"
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 3,
+            "y": 25,
+            "right": 125,
+            "bottom": 117,
+            "w": 123,
+            "h": 93,
+            "pixels": 275
+          },
+          "sha256": "d717bba0c877b3a278fc699decbe98d84dfaeb2ef5debd4d5dc380f4ff6915ac"
+        }
+      ],
+      "colors": 48,
+      "palette": [
+        "#05676e",
+        "#06737d",
+        "#087a83",
+        "#097f88",
+        "#09848d",
+        "#128188",
+        "#138c94",
+        "#1a898f",
+        "#1a9397",
+        "#1d9ba2",
+        "#219399",
+        "#289198",
+        "#299ea3",
+        "#31a1a4",
+        "#32a8ad",
+        "#339699",
+        "#3aa6aa",
+        "#3bafb2",
+        "#47abaa",
+        "#48b2b3",
+        "#49b1af",
+        "#4bb9b9",
+        "#54adaa",
+        "#54b7b4",
+        "#54baba",
+        "#5bb8b7",
+        "#5bbfbc",
+        "#66c2bf",
+        "#67bbb9",
+        "#6bb5af",
+        "#72c4c2",
+        "#75c2b8",
+        "#77cac4",
+        "#86c7b9",
+        "#86ccc5",
+        "#96cbbe",
+        "#9fd2bf",
+        "#b3d8bc",
+        "#b5dcc7",
+        "#c4e1ca",
+        "#c5ddbb",
+        "#d7e4c0",
+        "#d8ead0",
+        "#e5e9c4",
+        "#e9f0d4",
+        "#f1efc4",
+        "#f3f1d0",
+        "#f7f7df"
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "blackPixels": 0,
+      "bounds": {
+        "x": 2,
+        "y": 22,
+        "right": 381,
+        "bottom": 118,
+        "w": 380,
+        "h": 97,
+        "pixels": 932
+      },
+      "source": "art/source/map-poi/raw/water.png",
+      "sourceSha256": "d1fa42a7a8326c08711d0d94d1432f142cc01fb0422ab216255cd66550375f8d",
+      "sha256": "cd5c781d11ccacd9f193a8ee86d13c111950718edce55c300e148c9875ee0f28",
+      "replaces": {
+        "path": "art/incoming/prop_town_fountain_water_3f.png",
+        "source": "incoming baseline",
+        "previousSha256": "5094e9cf1fe3a394fefc53642b2e22b1a3281bc52666778dd78cab864b5110c1"
+      },
+      "origin": [
+        0,
+        0
+      ],
+      "noGroundFoot": true,
+      "colliders": [],
+      "lightEmitters": [],
+      "timingsMs": [
+        120,
+        120,
+        120
+      ],
+      "occlusion": "Rim spills only. All central stone/finial material occludes upper spray. No central water emitter, no exception pixels. Side impacts land on actual lower pool surface.",
+      "anchors": {
+        "rimSpouts": [
+          [
+            12,
+            52
+          ],
+          [
+            116,
+            52
+          ]
+        ],
+        "upperRippleGeometry": {
+          "centre": [
+            64,
+            35
+          ],
+          "occludedCentre": true
+        },
+        "impacts": [
+          [
+            6,
+            116
+          ],
+          [
+            122,
+            116
+          ]
+        ],
+        "fountainOverlayOrigin": [
+          136,
+          64
+        ],
+        "globalRimSpouts": [
+          [
+            148,
+            116
+          ],
+          [
+            252,
+            116
+          ]
+        ],
+        "globalUpperRippleGeometry": {
+          "centre": [
+            200,
+            99
+          ],
+          "occludedCentre": true
+        },
+        "globalImpacts": [
+          [
+            142,
+            180
+          ],
+          [
+            258,
+            180
+          ]
+        ],
+        "centralWaterEmitter": null
+      },
+      "validation": {
+        "pipeline": "copied unchanged",
+        "nativeRgbaIdentical": true,
+        "pngByteIdentical": true,
+        "frameUnique": true,
+        "rimSpoutsAligned": true,
+        "noFalseCentralEmitter": true
+      },
+      "worldSize": [
+        64,
+        64
+      ],
+      "sheetWorldExtent": [
+        192,
+        64
+      ],
+      "worldSizeMeaning": "one native animation cell × drawScale0.5; sheetWorldExtent is storage extent only"
+    },
+    {
+      "file": "prop_env_wave_gate.png",
+      "path": "art/incoming/prop_env_wave_gate.png",
+      "key": "gate",
+      "grid": [
+        384,
+        320
+      ],
+      "size": [
+        1152,
+        960
+      ],
+      "scale": 3,
+      "worldSize": [
+        192,
+        160
+      ],
+      "origin": [
+        192,
+        318
+      ],
+      "baseRow": 318,
+      "bodyBounds": {
+        "x": 8,
+        "y": 7,
+        "right": 375,
+        "bottom": 318,
+        "w": 368,
+        "h": 312,
+        "pixels": 48004
+      },
+      "shadowBounds": {
+        "x": 79,
+        "y": 304,
+        "right": 381,
+        "bottom": 317,
+        "w": 303,
+        "h": 14,
+        "pixels": 156
+      },
+      "shadowMethod": "Contained binary pure-black lower-silhouette projection down-right, composited beneath generated body",
+      "source": "art/source/map-poi/raw/gatePadded.png",
+      "sourceSha256": "066f7fac049a492588d5555c437e1d6c80377ca506fd421df509692676c0f148",
+      "sourceSize": [
+        1374,
+        1145
+      ],
+      "sourceCrop": [
+        70,
+        35,
+        1234,
+        1045
+      ],
+      "fit": {
+        "uniform": true,
+        "factor": 0.2985645933014354,
+        "placement": [
+          8,
+          7,
+          368,
+          312
+        ]
+      },
+      "replaces": null,
+      "colors": 47,
+      "palette": [
+        "#000000",
+        "#2a4987",
+        "#301406",
+        "#422819",
+        "#481b07",
+        "#4b70ab",
+        "#4d2809",
+        "#5f341e",
+        "#635c08",
+        "#644536",
+        "#6a370a",
+        "#6b2d08",
+        "#6b4924",
+        "#6d524a",
+        "#7a5238",
+        "#7e97b6",
+        "#906243",
+        "#924013",
+        "#926f5f",
+        "#946029",
+        "#a67654",
+        "#b29c25",
+        "#b57f55",
+        "#c05e1e",
+        "#c5915e",
+        "#c8966a",
+        "#cd9e76",
+        "#ce741e",
+        "#dcb288",
+        "#dea977",
+        "#e57b48",
+        "#e5b688",
+        "#e79b60",
+        "#e8b37a",
+        "#ebb368",
+        "#ec9619",
+        "#ecb984",
+        "#ecbf8f",
+        "#f3bd7b",
+        "#f4c085",
+        "#f4c38d",
+        "#f5d0a1",
+        "#f8ba22",
+        "#f9c68a",
+        "#fbd297",
+        "#fce2af",
+        "#fdf1cc"
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "blackPixels": 156,
+      "bounds": {
+        "x": 8,
+        "y": 7,
+        "right": 381,
+        "bottom": 318,
+        "w": 374,
+        "h": 312,
+        "pixels": 48160
+      },
+      "anchors": {
+        "origin": [
+          192,
+          318
+        ],
+        "gatePassage": {
+          "minimumWidth": 208,
+          "rect": {
+            "x": 88,
+            "y": 136,
+            "width": 208,
+            "height": 183
+          },
+          "transparent": true,
+          "headroomNative": 183
+        },
+        "colliders": [
+          {
+            "x": 22,
+            "y": 294,
+            "width": 60,
+            "height": 25
+          },
+          {
+            "x": 302,
+            "y": 294,
+            "width": 60,
+            "height": 25
+          }
+        ],
+        "foregroundOcclusion": "Two piers and top arch only; walkable centre never collider",
+        "interactionApproach": {
+          "point": [
+            192,
+            318
+          ],
+          "approach": "clear centre from above/below; art only, no interaction mechanics added"
+        },
+        "lightEmitters": [],
+        "fxOverlay": {
+          "idle": "fx_env_wave_gate_idle_8f.png",
+          "open": "fx_env_wave_gate_open_12f.png",
+          "cell": 256,
+          "origin": [
+            64,
+            94
+          ],
+          "groundAnchorLocal": [
+            128,
+            224
+          ],
+          "groundAnchorProp": [
+            192,
+            318
+          ],
+          "layer": "below actors",
+          "recommendedBlend": "NORMAL for faint ramps; optional ADD core"
+        },
+        "materialHighlights": {
+          "blueGlass": [
+            [
+              46,
+              195
+            ],
+            [
+              338,
+              195
+            ]
+          ],
+          "note": "solid glass material, not a light emitter"
+        },
+        "fxEmissionAnchors": {
+          "threshold": [
+            192,
+            318
+          ],
+          "innerRims": [
+            [
+              88,
+              150
+            ],
+            [
+              296,
+              150
+            ]
+          ]
+        }
+      },
+      "sha256": "330a56052114c3a7b7b782353e545f7c2d7d9ef9ba38d1960716a27e4c717048",
+      "validation": {
+        "pipeline": "exact x3 pixel grid",
+        "nativeRgbaIdentical": true,
+        "fullUpscaledRgbaIdentical": true,
+        "bodyBlackPixels": 0,
+        "shadowBlackOnly": true,
+        "baseRow": 318
+      }
+    },
+    {
+      "file": "prop_env_waystone.png",
+      "path": "art/incoming/prop_env_waystone.png",
+      "key": "waystone",
+      "grid": [
+        128,
+        192
+      ],
+      "size": [
+        384,
+        576
+      ],
+      "scale": 3,
+      "worldSize": [
+        64,
+        96
+      ],
+      "origin": [
+        64,
+        190
+      ],
+      "baseRow": 190,
+      "bodyBounds": {
+        "x": 13,
+        "y": 5,
+        "right": 113,
+        "bottom": 190,
+        "w": 101,
+        "h": 186,
+        "pixels": 12944
+      },
+      "shadowBounds": {
+        "x": 16,
+        "y": 182,
+        "right": 116,
+        "bottom": 189,
+        "w": 101,
+        "h": 8,
+        "pixels": 48
+      },
+      "shadowMethod": "Contained binary pure-black lower-silhouette projection down-right, composited beneath generated body",
+      "source": "art/source/map-poi/raw/waystone.png",
+      "sourceSha256": "f63b5880da9862c0f6edbda0a6ec4d572bf41bd163f453c8e4f3f4044e349371",
+      "sourceSize": [
+        1024,
+        1536
+      ],
+      "sourceCrop": [
+        112,
+        80,
+        750,
+        1384
+      ],
+      "fit": {
+        "uniform": true,
+        "factor": 0.13439306358381503,
+        "placement": [
+          13,
+          5,
+          101,
+          186
+        ]
+      },
+      "replaces": null,
+      "colors": 47,
+      "palette": [
+        "#000000",
+        "#4f2b23",
+        "#5a3f45",
+        "#673727",
+        "#705051",
+        "#734a2e",
+        "#797d9c",
+        "#7e554c",
+        "#7e5e66",
+        "#947073",
+        "#95664e",
+        "#96512e",
+        "#986f2f",
+        "#996e61",
+        "#9f7981",
+        "#ab7b62",
+        "#af6031",
+        "#af847b",
+        "#b68060",
+        "#be8b6c",
+        "#bf8a67",
+        "#bf9078",
+        "#c46f34",
+        "#c48a60",
+        "#cb9774",
+        "#cb9a7a",
+        "#cb9c89",
+        "#cc9b7d",
+        "#cc9c80",
+        "#d0986d",
+        "#d18b40",
+        "#d7a178",
+        "#daa882",
+        "#dc9953",
+        "#e5af7f",
+        "#ebac6a",
+        "#ebb583",
+        "#ebb98d",
+        "#f1ba84",
+        "#f4af3e",
+        "#f6c696",
+        "#f7c78f",
+        "#f9c783",
+        "#fcd498",
+        "#fcdba0",
+        "#fde3ab",
+        "#fdf0c0"
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "blackPixels": 48,
+      "bounds": {
+        "x": 13,
+        "y": 5,
+        "right": 116,
+        "bottom": 190,
+        "w": 104,
+        "h": 186,
+        "pixels": 12992
+      },
+      "anchors": {
+        "origin": [
+          64,
+          190
+        ],
+        "colliders": [
+          {
+            "x": 28,
+            "y": 170,
+            "width": 73,
+            "height": 21
+          }
+        ],
+        "interactionApproach": null,
+        "role": "visual guidance only; no mechanic/interaction implied",
+        "lightEmitters": [
+          [
+            67,
+            59
+          ]
+        ],
+        "fxOverlay": {
+          "file": "fx_env_waystone_8f.png",
+          "cell": 128,
+          "origin": [
+            3,
+            -5
+          ],
+          "glintLocal": [
+            64,
+            64
+          ],
+          "glintProp": [
+            67,
+            59
+          ],
+          "recommendedBlend": "light core ADD or faint NORMAL, solid stone always NORMAL"
+        }
+      },
+      "sha256": "781313aa728db1c5f23b42f28466266591a467900dd85bfa470bd17c19287a78",
+      "validation": {
+        "pipeline": "exact x3 pixel grid",
+        "nativeRgbaIdentical": true,
+        "fullUpscaledRgbaIdentical": true,
+        "bodyBlackPixels": 0,
+        "shadowBlackOnly": true,
+        "baseRow": 190
+      }
+    },
+    {
+      "file": "fx_env_wave_gate_idle_8f.png",
+      "path": "art/incoming/fx_env_wave_gate_idle_8f.png",
+      "key": "idle",
+      "grid": [
+        2048,
+        256
+      ],
+      "size": [
+        2048,
+        256
+      ],
+      "scale": 1,
+      "cell": 256,
+      "frameCount": 8,
+      "frames": [
+        {
+          "index": 0,
+          "beat": "quiet",
+          "timingMs": 120,
+          "sourceCell": [
+            0,
+            0,
+            444,
+            444
+          ],
+          "sourceAnchor": [
+            222,
+            395.7984574382169
+          ],
+          "anchor": [
+            128,
+            224
+          ],
+          "colors": 46,
+          "palette": [
+            "#7395b4",
+            "#7fa8cc",
+            "#859db2",
+            "#8695a0",
+            "#8fb0cd",
+            "#989ea0",
+            "#99bbd9",
+            "#9ab2c7",
+            "#a09889",
+            "#a0b5c6",
+            "#a4977f",
+            "#a49e90",
+            "#a9c0d5",
+            "#aa9e88",
+            "#aaa291",
+            "#aacae4",
+            "#ae8c5b",
+            "#afa99b",
+            "#b0976f",
+            "#b2baba",
+            "#b3afa5",
+            "#b4a892",
+            "#b6d3ea",
+            "#b7cfe3",
+            "#bab7a9",
+            "#bbb09b",
+            "#c2b59b",
+            "#c5baa4",
+            "#c7b79a",
+            "#c7dbea",
+            "#c8c1b4",
+            "#caad81",
+            "#cbbfa7",
+            "#cce1f2",
+            "#cdcfc9",
+            "#cec1a7",
+            "#d4a35d",
+            "#d5ac70",
+            "#d7c7a8",
+            "#d8ceb7",
+            "#d9bf96",
+            "#dcb780",
+            "#dcd6c7",
+            "#e0d4bb",
+            "#e4dbc8",
+            "#ead9ba"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 24,
+            "y": 117,
+            "right": 234,
+            "bottom": 227,
+            "w": 211,
+            "h": 111,
+            "pixels": 457
+          },
+          "energy": 178.0941125208256,
+          "protectedMiddleAlpha128Fraction": 0,
+          "sha256": "ecb060163fde1a6b319e3c0cc2e920e1c59a615f03ad386ebd76b2b7e7a3cd6e"
+        },
+        {
+          "index": 1,
+          "beat": "blue edge glint",
+          "timingMs": 120,
+          "sourceCell": [
+            444,
+            0,
+            443,
+            444
+          ],
+          "sourceAnchor": [
+            221.5,
+            383.5835095733581
+          ],
+          "anchor": [
+            128,
+            224
+          ],
+          "colors": 62,
+          "palette": [
+            "#7395b4",
+            "#7fa8cc",
+            "#859db2",
+            "#8695a0",
+            "#8f9fac",
+            "#8fb0cd",
+            "#989ea0",
+            "#99a5b0",
+            "#99bbd9",
+            "#9ab2c7",
+            "#9daeba",
+            "#a09889",
+            "#a0b5c6",
+            "#a0bdd6",
+            "#a4977f",
+            "#a49e90",
+            "#a6b0b8",
+            "#a9bac8",
+            "#a9c0d5",
+            "#aa9e88",
+            "#aaa291",
+            "#aacae4",
+            "#ae8c5b",
+            "#afa99b",
+            "#b0976f",
+            "#b2baba",
+            "#b3afa5",
+            "#b3c2cf",
+            "#b4a892",
+            "#b6d3ea",
+            "#b7cbda",
+            "#b7cfe3",
+            "#bab7a9",
+            "#bbb09b",
+            "#c0d2df",
+            "#c2b59b",
+            "#c5baa4",
+            "#c7b79a",
+            "#c7dbea",
+            "#c8c1b4",
+            "#caad81",
+            "#cbbfa7",
+            "#cce1f2",
+            "#cdcfc9",
+            "#cec1a7",
+            "#cfc8b6",
+            "#d4a35d",
+            "#d5ac70",
+            "#d7c7a8",
+            "#d8ceb7",
+            "#d9bf96",
+            "#dcb780",
+            "#dcd6c7",
+            "#deecf6",
+            "#e0d4bb",
+            "#e0e0db",
+            "#e4dbc8",
+            "#ead9ba",
+            "#ece0ca",
+            "#f0e6d2",
+            "#f8f4ec",
+            "#fafbfc"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 26,
+            "y": 122,
+            "right": 234,
+            "bottom": 234,
+            "w": 209,
+            "h": 113,
+            "pixels": 1347
+          },
+          "energy": 424.08041009868145,
+          "protectedMiddleAlpha128Fraction": 0,
+          "sha256": "e1a4955327cca248dee7dd175f48efdfb96aaaf57a3f11b502f41410a00ee25f"
+        },
+        {
+          "index": 2,
+          "beat": "left mote rises",
+          "timingMs": 120,
+          "sourceCell": [
+            887,
+            0,
+            444,
+            444
+          ],
+          "sourceAnchor": [
+            222,
+            384.08699646162216
+          ],
+          "anchor": [
+            128,
+            224
+          ],
+          "colors": 61,
+          "palette": [
+            "#7395b4",
+            "#7fa8cc",
+            "#859db2",
+            "#8695a0",
+            "#8f9fac",
+            "#8fb0cd",
+            "#989ea0",
+            "#99a5b0",
+            "#99bbd9",
+            "#9ab2c7",
+            "#9daeba",
+            "#a09889",
+            "#a0a09e",
+            "#a0b5c6",
+            "#a0bdd6",
+            "#a4977f",
+            "#a49e90",
+            "#a6b0b8",
+            "#a9bac8",
+            "#a9c0d5",
+            "#aa9e88",
+            "#aaa291",
+            "#aacae4",
+            "#ae8c5b",
+            "#afa99b",
+            "#b0976f",
+            "#b2baba",
+            "#b3afa5",
+            "#b3c2cf",
+            "#b4a892",
+            "#b6d3ea",
+            "#b7cfe3",
+            "#bab7a9",
+            "#bbb09b",
+            "#c0d2df",
+            "#c2b59b",
+            "#c5baa4",
+            "#c7b79a",
+            "#c7dbea",
+            "#c8c1b4",
+            "#caad81",
+            "#cad4db",
+            "#cbbfa7",
+            "#cce1f2",
+            "#cdcfc9",
+            "#cec1a7",
+            "#cfc8b6",
+            "#d4a35d",
+            "#d5ac70",
+            "#d7c7a8",
+            "#d8ceb7",
+            "#d9bf96",
+            "#dcb780",
+            "#dcd6c7",
+            "#deecf6",
+            "#e0e0db",
+            "#ead9ba",
+            "#ece0ca",
+            "#f0e6d2",
+            "#f8f4ec",
+            "#fafbfc"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 23,
+            "y": 95,
+            "right": 234,
+            "bottom": 234,
+            "w": 212,
+            "h": 140,
+            "pixels": 1242
+          },
+          "energy": 403.94336024606093,
+          "protectedMiddleAlpha128Fraction": 0,
+          "sha256": "e1731a2604e7a5225308b1ff668ad1a171e03df76ed9c3bc5e8997d44863b7cf"
+        },
+        {
+          "index": 3,
+          "beat": "brighter edge",
+          "timingMs": 120,
+          "sourceCell": [
+            1331,
+            0,
+            443,
+            444
+          ],
+          "sourceAnchor": [
+            221.5,
+            389.5666854146633
+          ],
+          "anchor": [
+            128,
+            224
+          ],
+          "colors": 60,
+          "palette": [
+            "#7395b4",
+            "#7fa8cc",
+            "#859db2",
+            "#8695a0",
+            "#8fb0cd",
+            "#99a5b0",
+            "#99bbd9",
+            "#9ab2c7",
+            "#9daeba",
+            "#a09889",
+            "#a0b5c6",
+            "#a0bdd6",
+            "#a4977f",
+            "#a49e90",
+            "#a6b0b8",
+            "#a9bac8",
+            "#a9c0d5",
+            "#aa9e88",
+            "#aaa291",
+            "#aacae4",
+            "#ae8c5b",
+            "#afa99b",
+            "#b0976f",
+            "#b2baba",
+            "#b3c2cf",
+            "#b4a892",
+            "#b6d3ea",
+            "#b7cbda",
+            "#b7cfe3",
+            "#bab7a9",
+            "#bbb09b",
+            "#c0d2df",
+            "#c2b59b",
+            "#c5baa4",
+            "#c7b79a",
+            "#c7dbea",
+            "#c8c1b4",
+            "#caad81",
+            "#cad4db",
+            "#cbbfa7",
+            "#cce1f2",
+            "#cdcfc9",
+            "#cec1a7",
+            "#cfc8b6",
+            "#d4a35d",
+            "#d5ac70",
+            "#d7c7a8",
+            "#d8ceb7",
+            "#d9bf96",
+            "#dcb780",
+            "#dcd6c7",
+            "#deecf6",
+            "#e0d4bb",
+            "#e0e0db",
+            "#e4dbc8",
+            "#ead9ba",
+            "#ece0ca",
+            "#f0e6d2",
+            "#f8f4ec",
+            "#fafbfc"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 23,
+            "y": 90,
+            "right": 233,
+            "bottom": 232,
+            "w": 211,
+            "h": 143,
+            "pixels": 2444
+          },
+          "energy": 931.3415301806838,
+          "protectedMiddleAlpha128Fraction": 0,
+          "sha256": "699039d104edbf98241a4b0bf432b9045b01c79c14dbffbd319a8babcee1ca96"
+        },
+        {
+          "index": 4,
+          "beat": "breathing peak",
+          "timingMs": 120,
+          "sourceCell": [
+            0,
+            444,
+            444,
+            443
+          ],
+          "sourceAnchor": [
+            222,
+            388.6169177540456
+          ],
+          "anchor": [
+            128,
+            224
+          ],
+          "colors": 57,
+          "palette": [
+            "#7395b4",
+            "#7fa8cc",
+            "#859db2",
+            "#8695a0",
+            "#8f9fac",
+            "#8fb0cd",
+            "#989ea0",
+            "#99a5b0",
+            "#99bbd9",
+            "#9ab2c7",
+            "#9daeba",
+            "#a09889",
+            "#a0a09e",
+            "#a0b5c6",
+            "#a49e90",
+            "#a9bac8",
+            "#a9c0d5",
+            "#aa9e88",
+            "#aaa291",
+            "#aacae4",
+            "#afa99b",
+            "#b3afa5",
+            "#b3c2cf",
+            "#b4a892",
+            "#b6d3ea",
+            "#b7cbda",
+            "#b7cfe3",
+            "#bab7a9",
+            "#bbb09b",
+            "#c0d2df",
+            "#c2b59b",
+            "#c5baa4",
+            "#c7b79a",
+            "#c7dbea",
+            "#caad81",
+            "#cad4db",
+            "#cbbfa7",
+            "#cce1f2",
+            "#cdcfc9",
+            "#cec1a7",
+            "#cfc8b6",
+            "#d4a35d",
+            "#d5ac70",
+            "#d7c7a8",
+            "#d8ceb7",
+            "#d9bf96",
+            "#dcb780",
+            "#dcd6c7",
+            "#deecf6",
+            "#e0d4bb",
+            "#e0e0db",
+            "#e4dbc8",
+            "#ead9ba",
+            "#ece0ca",
+            "#f0e6d2",
+            "#f8f4ec",
+            "#fafbfc"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 24,
+            "y": 74,
+            "right": 235,
+            "bottom": 234,
+            "w": 212,
+            "h": 161,
+            "pixels": 2883
+          },
+          "energy": 1085.0342893758584,
+          "protectedMiddleAlpha128Fraction": 0,
+          "sha256": "5921c188543c959f94ace943a0da4c723add086dac58ffb1368476a6bf05a481"
+        },
+        {
+          "index": 5,
+          "beat": "motes fall right",
+          "timingMs": 120,
+          "sourceCell": [
+            444,
+            444,
+            443,
+            443
+          ],
+          "sourceAnchor": [
+            221.5,
+            393.53661377660245
+          ],
+          "anchor": [
+            128,
+            224
+          ],
+          "colors": 63,
+          "palette": [
+            "#7395b4",
+            "#7fa8cc",
+            "#859db2",
+            "#8695a0",
+            "#8f9fac",
+            "#8fb0cd",
+            "#989ea0",
+            "#99a5b0",
+            "#99bbd9",
+            "#9ab2c7",
+            "#9daeba",
+            "#a09889",
+            "#a0a09e",
+            "#a0b5c6",
+            "#a0bdd6",
+            "#a4977f",
+            "#a49e90",
+            "#a6b0b8",
+            "#a9bac8",
+            "#a9c0d5",
+            "#aaa291",
+            "#aacae4",
+            "#ae8c5b",
+            "#afa99b",
+            "#b0976f",
+            "#b2baba",
+            "#b3afa5",
+            "#b3c2cf",
+            "#b4a892",
+            "#b6d3ea",
+            "#b7cbda",
+            "#b7cfe3",
+            "#bab7a9",
+            "#bbb09b",
+            "#c0d2df",
+            "#c2b59b",
+            "#c5baa4",
+            "#c7b79a",
+            "#c7dbea",
+            "#c8c1b4",
+            "#caad81",
+            "#cad4db",
+            "#cbbfa7",
+            "#cce1f2",
+            "#cdcfc9",
+            "#cec1a7",
+            "#cfc8b6",
+            "#d4a35d",
+            "#d5ac70",
+            "#d7c7a8",
+            "#d8ceb7",
+            "#d9bf96",
+            "#dcb780",
+            "#dcd6c7",
+            "#deecf6",
+            "#e0d4bb",
+            "#e0e0db",
+            "#e4dbc8",
+            "#ead9ba",
+            "#ece0ca",
+            "#f0e6d2",
+            "#f8f4ec",
+            "#fafbfc"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 26,
+            "y": 79,
+            "right": 232,
+            "bottom": 229,
+            "w": 207,
+            "h": 151,
+            "pixels": 1286
+          },
+          "energy": 394.95788799179763,
+          "protectedMiddleAlpha128Fraction": 0,
+          "sha256": "7b3e31f0bfaecaebb491467d68ee108977f2020a604a427fad110e582c930724"
+        },
+        {
+          "index": 6,
+          "beat": "quiet arc",
+          "timingMs": 120,
+          "sourceCell": [
+            887,
+            444,
+            444,
+            443
+          ],
+          "sourceAnchor": [
+            222,
+            395.17055024620714
+          ],
+          "anchor": [
+            128,
+            224
+          ],
+          "colors": 56,
+          "palette": [
+            "#7395b4",
+            "#7fa8cc",
+            "#859db2",
+            "#8695a0",
+            "#8f9fac",
+            "#8fb0cd",
+            "#989ea0",
+            "#99a5b0",
+            "#99bbd9",
+            "#9ab2c7",
+            "#9daeba",
+            "#a09889",
+            "#a0a09e",
+            "#a0b5c6",
+            "#a0bdd6",
+            "#a4977f",
+            "#a49e90",
+            "#a6b0b8",
+            "#a9bac8",
+            "#a9c0d5",
+            "#aa9e88",
+            "#aaa291",
+            "#aacae4",
+            "#ae8c5b",
+            "#afa99b",
+            "#b0976f",
+            "#b2baba",
+            "#b3afa5",
+            "#b3c2cf",
+            "#b4a892",
+            "#b6d3ea",
+            "#b7cbda",
+            "#bab7a9",
+            "#bbb09b",
+            "#c0d2df",
+            "#c2b59b",
+            "#c5baa4",
+            "#c7b79a",
+            "#c8c1b4",
+            "#caad81",
+            "#cbbfa7",
+            "#cdcfc9",
+            "#cec1a7",
+            "#cfc8b6",
+            "#d4a35d",
+            "#d5ac70",
+            "#d7c7a8",
+            "#d8ceb7",
+            "#d9bf96",
+            "#dcb780",
+            "#dcd6c7",
+            "#e0e0db",
+            "#ead9ba",
+            "#f0e6d2",
+            "#f8f4ec",
+            "#fafbfc"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 24,
+            "y": 109,
+            "right": 234,
+            "bottom": 228,
+            "w": 211,
+            "h": 120,
+            "pixels": 753
+          },
+          "energy": 243.99005510701085,
+          "protectedMiddleAlpha128Fraction": 0,
+          "sha256": "d68e1b18ebbbda41700177b8b75719071857612ac046b2c774b93f3b5029cd4e"
+        },
+        {
+          "index": 7,
+          "beat": "return different dust",
+          "timingMs": 120,
+          "sourceCell": [
+            1331,
+            444,
+            443,
+            443
+          ],
+          "sourceAnchor": [
+            221.5,
+            394.0457471621831
+          ],
+          "anchor": [
+            128,
+            224
+          ],
+          "colors": 47,
+          "palette": [
+            "#7395b4",
+            "#7fa8cc",
+            "#859db2",
+            "#8695a0",
+            "#8f9fac",
+            "#8fb0cd",
+            "#989ea0",
+            "#99a5b0",
+            "#99bbd9",
+            "#9ab2c7",
+            "#a09889",
+            "#a0a09e",
+            "#a0bdd6",
+            "#a4977f",
+            "#a49e90",
+            "#aa9e88",
+            "#aaa291",
+            "#aacae4",
+            "#ae8c5b",
+            "#afa99b",
+            "#b0976f",
+            "#b3afa5",
+            "#b4a892",
+            "#b6d3ea",
+            "#b7cbda",
+            "#bab7a9",
+            "#bbb09b",
+            "#c0d2df",
+            "#c2b59b",
+            "#c5baa4",
+            "#c7b79a",
+            "#c7dbea",
+            "#c8c1b4",
+            "#caad81",
+            "#cad4db",
+            "#cbbfa7",
+            "#cce1f2",
+            "#cdcfc9",
+            "#cec1a7",
+            "#cfc8b6",
+            "#d4a35d",
+            "#d5ac70",
+            "#d7c7a8",
+            "#d9bf96",
+            "#dcb780",
+            "#deecf6",
+            "#fafbfc"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 24,
+            "y": 110,
+            "right": 232,
+            "bottom": 228,
+            "w": 209,
+            "h": 119,
+            "pixels": 529
+          },
+          "energy": 206.2272459310526,
+          "protectedMiddleAlpha128Fraction": 0,
+          "sha256": "bb8e9a9ed0fd8a27277d5fa890d7d9d2a35710507330964ec73c7df1cf7e8627"
+        }
+      ],
+      "colors": 64,
+      "palette": [
+        "#7395b4",
+        "#7fa8cc",
+        "#859db2",
+        "#8695a0",
+        "#8f9fac",
+        "#8fb0cd",
+        "#989ea0",
+        "#99a5b0",
+        "#99bbd9",
+        "#9ab2c7",
+        "#9daeba",
+        "#a09889",
+        "#a0a09e",
+        "#a0b5c6",
+        "#a0bdd6",
+        "#a4977f",
+        "#a49e90",
+        "#a6b0b8",
+        "#a9bac8",
+        "#a9c0d5",
+        "#aa9e88",
+        "#aaa291",
+        "#aacae4",
+        "#ae8c5b",
+        "#afa99b",
+        "#b0976f",
+        "#b2baba",
+        "#b3afa5",
+        "#b3c2cf",
+        "#b4a892",
+        "#b6d3ea",
+        "#b7cbda",
+        "#b7cfe3",
+        "#bab7a9",
+        "#bbb09b",
+        "#c0d2df",
+        "#c2b59b",
+        "#c5baa4",
+        "#c7b79a",
+        "#c7dbea",
+        "#c8c1b4",
+        "#caad81",
+        "#cad4db",
+        "#cbbfa7",
+        "#cce1f2",
+        "#cdcfc9",
+        "#cec1a7",
+        "#cfc8b6",
+        "#d4a35d",
+        "#d5ac70",
+        "#d7c7a8",
+        "#d8ceb7",
+        "#d9bf96",
+        "#dcb780",
+        "#dcd6c7",
+        "#deecf6",
+        "#e0d4bb",
+        "#e0e0db",
+        "#e4dbc8",
+        "#ead9ba",
+        "#ece0ca",
+        "#f0e6d2",
+        "#f8f4ec",
+        "#fafbfc"
+      ],
+      "alpha": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "blackPixels": 0,
+      "bounds": {
+        "x": 24,
+        "y": 74,
+        "right": 2024,
+        "bottom": 234,
+        "w": 2001,
+        "h": 161,
+        "pixels": 10941
+      },
+      "source": "art/source/map-poi/raw/idle.png",
+      "sourceSha256": "65ccbca62ae36a32a3005b949ee8486969b65c2a4e6b19cf22e005b7810b91e8",
+      "sha256": "b053fa89972e8accf2c390c59cecbdbab6dd5ffc61b67d65bd9b865af02e64f2",
+      "replaces": null,
+      "anchor": [
+        128,
+        224
+      ],
+      "timingsMs": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "totalDurationMs": 960,
+      "peakFrame": 4,
+      "peakEnergy": 1085.0342893758584,
+      "lightEmitters": [
+        [
+          192,
+          318
+        ],
+        [
+          88,
+          150
+        ],
+        [
+          296,
+          150
+        ]
+      ],
+      "placement": {
+        "prop": "prop_env_wave_gate.png",
+        "topLeft": [
+          64,
+          94
+        ],
+        "groundAnchorProp": [
+          192,
+          318
+        ]
+      },
+      "recommendedLayer": "beneath actors; stone/timber body NORMAL",
+      "blendProof": [
+        "selected grass NORMAL",
+        "selected grass ADD",
+        "dark #1a1526 ADD"
+      ],
+      "sourceNormalization": "Original authored light pixels; nearest-grid alignment; discard very faint/dark matte pixels; alpha quantization 0/64/128/192/255; per-sheet64RGB. No scripted decorative bodies.",
+      "validation": {
+        "pipeline": "copied unchanged",
+        "nativeRgbaIdentical": true,
+        "pngByteIdentical": true,
+        "frameUnique": true,
+        "clearMargins": 4,
+        "noDarkOutline": true
+      },
+      "worldSize": [
+        128,
+        128
+      ],
+      "sheetWorldExtent": [
+        1024,
+        128
+      ],
+      "worldSizeMeaning": "one native animation cell × drawScale0.5; sheetWorldExtent is storage extent only"
+    },
+    {
+      "file": "fx_env_wave_gate_open_12f.png",
+      "path": "art/incoming/fx_env_wave_gate_open_12f.png",
+      "key": "open",
+      "grid": [
+        3072,
+        256
+      ],
+      "size": [
+        3072,
+        256
+      ],
+      "scale": 1,
+      "cell": 256,
+      "frameCount": 12,
+      "frames": [
+        {
+          "index": 0,
+          "beat": "quiet idle",
+          "timingMs": 80,
+          "sourceCell": [
+            0,
+            0,
+            314,
+            418
+          ],
+          "sourceAnchor": [
+            157,
+            336.4680779569892
+          ],
+          "anchor": [
+            128,
+            224
+          ],
+          "colors": 51,
+          "palette": [
+            "#537da0",
+            "#5688b3",
+            "#5692c8",
+            "#6184a0",
+            "#628eb4",
+            "#6298c8",
+            "#6b8fb0",
+            "#6e9bc3",
+            "#6ea4d2",
+            "#6f98b6",
+            "#728da0",
+            "#7a9ab6",
+            "#7aabd4",
+            "#84a8c1",
+            "#869eb1",
+            "#89b1d3",
+            "#91c0e5",
+            "#92bad8",
+            "#a09266",
+            "#a09f89",
+            "#a18a54",
+            "#a19671",
+            "#a5a085",
+            "#accee8",
+            "#b4af97",
+            "#b79f65",
+            "#b7ac8b",
+            "#b89855",
+            "#b8a570",
+            "#b8a97e",
+            "#bbb99f",
+            "#beb692",
+            "#cabd9b",
+            "#ccb57b",
+            "#ceb16f",
+            "#ceba89",
+            "#cee2f0",
+            "#d0c8ac",
+            "#d2c69f",
+            "#d3a651",
+            "#d4b063",
+            "#dec389",
+            "#e2c37b",
+            "#e2cd9b",
+            "#e3be6f",
+            "#e5dabb",
+            "#eacd8a",
+            "#ead59f",
+            "#f3d99e",
+            "#f4e5be",
+            "#fbf6e8"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 23,
+            "y": 85,
+            "right": 226,
+            "bottom": 225,
+            "w": 204,
+            "h": 141,
+            "pixels": 431
+          },
+          "energy": 133.51937972574652,
+          "protectedMiddleAlpha128Fraction": 0,
+          "sha256": "663b62ccf4c4c275dfb523cfac90d855596159eff698cfc846e31d0caa02cac7"
+        },
+        {
+          "index": 1,
+          "beat": "gather left",
+          "timingMs": 80,
+          "sourceCell": [
+            314,
+            0,
+            313,
+            418
+          ],
+          "sourceAnchor": [
+            156.5,
+            336.02279747021623
+          ],
+          "anchor": [
+            128,
+            224
+          ],
+          "colors": 63,
+          "palette": [
+            "#537da0",
+            "#5688b3",
+            "#5692c8",
+            "#6184a0",
+            "#628eb4",
+            "#6298c8",
+            "#6b8fb0",
+            "#6e9bc3",
+            "#6ea4d2",
+            "#6f98b6",
+            "#728da0",
+            "#7a9ab6",
+            "#7aabd4",
+            "#84a8c1",
+            "#8698a0",
+            "#869eb1",
+            "#89b1d3",
+            "#91c0e5",
+            "#92bad8",
+            "#96afb9",
+            "#9ca08d",
+            "#9fa69e",
+            "#a09266",
+            "#a09f89",
+            "#a18a54",
+            "#a19671",
+            "#a5a085",
+            "#a7bfcd",
+            "#accee8",
+            "#b4af97",
+            "#b79f65",
+            "#b7ac8b",
+            "#b89855",
+            "#b8a570",
+            "#b8a97e",
+            "#b8bcac",
+            "#bbb99f",
+            "#beb692",
+            "#cabd9b",
+            "#cad9e1",
+            "#ccb57b",
+            "#ceb16f",
+            "#ceba89",
+            "#cee2f0",
+            "#d0c8ac",
+            "#d2c69f",
+            "#d3a651",
+            "#d4b063",
+            "#dbd4ba",
+            "#dec389",
+            "#ded2ae",
+            "#e2c37b",
+            "#e2cd9b",
+            "#e3be6f",
+            "#e5dabb",
+            "#eacd8a",
+            "#ead59f",
+            "#f2dfaf",
+            "#f3d99e",
+            "#f4e5be",
+            "#f7edd3",
+            "#fbf6e8",
+            "#fcfaf4"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 23,
+            "y": 86,
+            "right": 226,
+            "bottom": 226,
+            "w": 204,
+            "h": 141,
+            "pixels": 1252
+          },
+          "energy": 424.4459002947565,
+          "protectedMiddleAlpha128Fraction": 0,
+          "sha256": "1ec3f49ff03e546049a2d745cf52e1e2b8e7dfbb2ad809f01ed91fc7e7f72e84"
+        },
+        {
+          "index": 2,
+          "beat": "gather right",
+          "timingMs": 80,
+          "sourceCell": [
+            627,
+            0,
+            314,
+            418
+          ],
+          "sourceAnchor": [
+            157,
+            336.0015986814998
+          ],
+          "anchor": [
+            128,
+            224
+          ],
+          "colors": 63,
+          "palette": [
+            "#537da0",
+            "#5688b3",
+            "#5692c8",
+            "#6184a0",
+            "#628eb4",
+            "#6298c8",
+            "#6b8fb0",
+            "#6e9bc3",
+            "#6ea4d2",
+            "#6f98b6",
+            "#728da0",
+            "#7a9ab6",
+            "#7aabd4",
+            "#84a8c1",
+            "#8698a0",
+            "#869eb1",
+            "#89b1d3",
+            "#91c0e5",
+            "#92bad8",
+            "#96afb9",
+            "#9ca08d",
+            "#9fa69e",
+            "#a09266",
+            "#a09f89",
+            "#a18a54",
+            "#a19671",
+            "#a5a085",
+            "#a7bfcd",
+            "#accee8",
+            "#b4af97",
+            "#b79f65",
+            "#b7ac8b",
+            "#b89855",
+            "#b8a570",
+            "#b8a97e",
+            "#b8bcac",
+            "#bbb99f",
+            "#beb692",
+            "#cabd9b",
+            "#cad9e1",
+            "#ccb57b",
+            "#ceb16f",
+            "#ceba89",
+            "#cee2f0",
+            "#d0c8ac",
+            "#d2c69f",
+            "#d3a651",
+            "#d4b063",
+            "#dbd4ba",
+            "#dec389",
+            "#ded2ae",
+            "#e2c37b",
+            "#e2cd9b",
+            "#e3be6f",
+            "#e5dabb",
+            "#eacd8a",
+            "#ead59f",
+            "#f2dfaf",
+            "#f3d99e",
+            "#f4e5be",
+            "#f7edd3",
+            "#fbf6e8",
+            "#fcfaf4"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 24,
+            "y": 86,
+            "right": 226,
+            "bottom": 225,
+            "w": 203,
+            "h": 140,
+            "pixels": 1223
+          },
+          "energy": 449.6068435217211,
+          "protectedMiddleAlpha128Fraction": 0.0014005602240896359,
+          "sha256": "dd17df46dd66611a32feeb90ab56577ee63098a73ade5f9836b983e330e6c99e"
+        },
+        {
+          "index": 3,
+          "beat": "side trails rise",
+          "timingMs": 90,
+          "sourceCell": [
+            941,
+            0,
+            313,
+            418
+          ],
+          "sourceAnchor": [
+            156.5,
+            336.4735186980791
+          ],
+          "anchor": [
+            128,
+            224
+          ],
+          "colors": 59,
+          "palette": [
+            "#537da0",
+            "#5688b3",
+            "#5692c8",
+            "#6184a0",
+            "#628eb4",
+            "#6298c8",
+            "#6b8fb0",
+            "#6e9bc3",
+            "#6ea4d2",
+            "#6f98b6",
+            "#728da0",
+            "#7a9ab6",
+            "#7aabd4",
+            "#84a8c1",
+            "#8698a0",
+            "#869eb1",
+            "#89b1d3",
+            "#8ca09e",
+            "#91c0e5",
+            "#92bad8",
+            "#96afb9",
+            "#9ca08d",
+            "#a09266",
+            "#a09f89",
+            "#a18a54",
+            "#a19671",
+            "#a5a085",
+            "#a7bfcd",
+            "#accee8",
+            "#b79f65",
+            "#b7ac8b",
+            "#b89855",
+            "#b8a570",
+            "#b8a97e",
+            "#beb692",
+            "#cabd9b",
+            "#cad9e1",
+            "#ccb57b",
+            "#ceb16f",
+            "#ceba89",
+            "#cee2f0",
+            "#d2c69f",
+            "#d3a651",
+            "#d4b063",
+            "#dbd4ba",
+            "#dec389",
+            "#ded2ae",
+            "#e2c37b",
+            "#e2cd9b",
+            "#e3be6f",
+            "#e5dabb",
+            "#eacd8a",
+            "#ead59f",
+            "#f2dfaf",
+            "#f3d99e",
+            "#f4e5be",
+            "#f7edd3",
+            "#fbf6e8",
+            "#fcfaf4"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 25,
+            "y": 85,
+            "right": 228,
+            "bottom": 225,
+            "w": 204,
+            "h": 141,
+            "pixels": 898
+          },
+          "energy": 279.01133922850147,
+          "protectedMiddleAlpha128Fraction": 0,
+          "sha256": "3f01ae00c61ce04ed1f8fa5b316a2f18c9e8851df43ec0cd24ddc555f30ab259"
+        },
+        {
+          "index": 4,
+          "beat": "rim brightens",
+          "timingMs": 70,
+          "sourceCell": [
+            0,
+            418,
+            314,
+            418
+          ],
+          "sourceAnchor": [
+            157,
+            330.5130207591089
+          ],
+          "anchor": [
+            128,
+            224
+          ],
+          "colors": 64,
+          "palette": [
+            "#537da0",
+            "#5688b3",
+            "#5692c8",
+            "#6184a0",
+            "#628eb4",
+            "#6298c8",
+            "#6b8fb0",
+            "#6e9bc3",
+            "#6ea4d2",
+            "#6f98b6",
+            "#728da0",
+            "#7a9ab6",
+            "#7aabd4",
+            "#84a8c1",
+            "#8698a0",
+            "#869eb1",
+            "#89b1d3",
+            "#8ca09e",
+            "#91c0e5",
+            "#92bad8",
+            "#96afb9",
+            "#9ca08d",
+            "#9fa69e",
+            "#a09266",
+            "#a09f89",
+            "#a18a54",
+            "#a19671",
+            "#a5a085",
+            "#a7bfcd",
+            "#accee8",
+            "#b4af97",
+            "#b79f65",
+            "#b7ac8b",
+            "#b89855",
+            "#b8a570",
+            "#b8a97e",
+            "#b8bcac",
+            "#bbb99f",
+            "#beb692",
+            "#cabd9b",
+            "#cad9e1",
+            "#ccb57b",
+            "#ceb16f",
+            "#ceba89",
+            "#cee2f0",
+            "#d0c8ac",
+            "#d2c69f",
+            "#d3a651",
+            "#d4b063",
+            "#dbd4ba",
+            "#dec389",
+            "#ded2ae",
+            "#e2c37b",
+            "#e2cd9b",
+            "#e3be6f",
+            "#e5dabb",
+            "#eacd8a",
+            "#ead59f",
+            "#f2dfaf",
+            "#f3d99e",
+            "#f4e5be",
+            "#f7edd3",
+            "#fbf6e8",
+            "#fcfaf4"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 22,
+            "y": 78,
+            "right": 232,
+            "bottom": 227,
+            "w": 211,
+            "h": 150,
+            "pixels": 1673
+          },
+          "energy": 557.2915442778417,
+          "protectedMiddleAlpha128Fraction": 0,
+          "sha256": "ce3add92375678f2e921b0536277bfb7ed48db2d8bb3d9722158586e1c09e36d"
+        },
+        {
+          "index": 5,
+          "beat": "opening peak",
+          "timingMs": 60,
+          "sourceCell": [
+            314,
+            418,
+            313,
+            418
+          ],
+          "sourceAnchor": [
+            156.5,
+            331.01161354180033
+          ],
+          "anchor": [
+            128,
+            224
+          ],
+          "colors": 59,
+          "palette": [
+            "#5688b3",
+            "#5692c8",
+            "#628eb4",
+            "#6298c8",
+            "#6b8fb0",
+            "#6e9bc3",
+            "#6ea4d2",
+            "#6f98b6",
+            "#728da0",
+            "#7a9ab6",
+            "#7aabd4",
+            "#84a8c1",
+            "#8698a0",
+            "#869eb1",
+            "#89b1d3",
+            "#91c0e5",
+            "#92bad8",
+            "#96afb9",
+            "#9ca08d",
+            "#9fa69e",
+            "#a09f89",
+            "#a19671",
+            "#a5a085",
+            "#a7bfcd",
+            "#accee8",
+            "#b4af97",
+            "#b79f65",
+            "#b7ac8b",
+            "#b89855",
+            "#b8a570",
+            "#b8a97e",
+            "#b8bcac",
+            "#bbb99f",
+            "#beb692",
+            "#cabd9b",
+            "#cad9e1",
+            "#ccb57b",
+            "#ceb16f",
+            "#ceba89",
+            "#cee2f0",
+            "#d0c8ac",
+            "#d2c69f",
+            "#d3a651",
+            "#d4b063",
+            "#dbd4ba",
+            "#dec389",
+            "#ded2ae",
+            "#e2c37b",
+            "#e2cd9b",
+            "#e3be6f",
+            "#e5dabb",
+            "#eacd8a",
+            "#ead59f",
+            "#f2dfaf",
+            "#f3d99e",
+            "#f4e5be",
+            "#f7edd3",
+            "#fbf6e8",
+            "#fcfaf4"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 22,
+            "y": 69,
+            "right": 233,
+            "bottom": 227,
+            "w": 212,
+            "h": 159,
+            "pixels": 3385
+          },
+          "energy": 1464.4290811226472,
+          "protectedMiddleAlpha128Fraction": 0.004201680672268907,
+          "sha256": "6c75f5c1ddf78df9d8c762f7bbcf0af41f7c680cc69489f64a919a66db531f01"
+        },
+        {
+          "index": 6,
+          "beat": "break into pips",
+          "timingMs": 80,
+          "sourceCell": [
+            627,
+            418,
+            314,
+            418
+          ],
+          "sourceAnchor": [
+            157,
+            330.99859586418177
+          ],
+          "anchor": [
+            128,
+            224
+          ],
+          "colors": 62,
+          "palette": [
+            "#5688b3",
+            "#5692c8",
+            "#628eb4",
+            "#6298c8",
+            "#6b8fb0",
+            "#6e9bc3",
+            "#6ea4d2",
+            "#6f98b6",
+            "#728da0",
+            "#7a9ab6",
+            "#7aabd4",
+            "#84a8c1",
+            "#8698a0",
+            "#869eb1",
+            "#89b1d3",
+            "#8ca09e",
+            "#91c0e5",
+            "#92bad8",
+            "#96afb9",
+            "#9ca08d",
+            "#9fa69e",
+            "#a09266",
+            "#a09f89",
+            "#a18a54",
+            "#a19671",
+            "#a5a085",
+            "#a7bfcd",
+            "#accee8",
+            "#b4af97",
+            "#b79f65",
+            "#b7ac8b",
+            "#b89855",
+            "#b8a570",
+            "#b8a97e",
+            "#b8bcac",
+            "#bbb99f",
+            "#beb692",
+            "#cabd9b",
+            "#cad9e1",
+            "#ccb57b",
+            "#ceb16f",
+            "#ceba89",
+            "#cee2f0",
+            "#d0c8ac",
+            "#d2c69f",
+            "#d3a651",
+            "#d4b063",
+            "#dbd4ba",
+            "#dec389",
+            "#ded2ae",
+            "#e2c37b",
+            "#e2cd9b",
+            "#e3be6f",
+            "#e5dabb",
+            "#eacd8a",
+            "#ead59f",
+            "#f2dfaf",
+            "#f3d99e",
+            "#f4e5be",
+            "#f7edd3",
+            "#fbf6e8",
+            "#fcfaf4"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 23,
+            "y": 50,
+            "right": 233,
+            "bottom": 227,
+            "w": 211,
+            "h": 178,
+            "pixels": 2728
+          },
+          "energy": 1153.4429732154356,
+          "protectedMiddleAlpha128Fraction": 0.0035889355742296917,
+          "sha256": "0918708833e9eb8caec63be773202d4b6a964729e5230ae7ac0193a143eeba4a"
+        },
+        {
+          "index": 7,
+          "beat": "middle revealed",
+          "timingMs": 90,
+          "sourceCell": [
+            941,
+            418,
+            313,
+            418
+          ],
+          "sourceAnchor": [
+            156.5,
+            331.43173025219994
+          ],
+          "anchor": [
+            128,
+            224
+          ],
+          "colors": 64,
+          "palette": [
+            "#537da0",
+            "#5688b3",
+            "#5692c8",
+            "#6184a0",
+            "#628eb4",
+            "#6298c8",
+            "#6b8fb0",
+            "#6e9bc3",
+            "#6ea4d2",
+            "#6f98b6",
+            "#728da0",
+            "#7a9ab6",
+            "#7aabd4",
+            "#84a8c1",
+            "#8698a0",
+            "#869eb1",
+            "#89b1d3",
+            "#8ca09e",
+            "#91c0e5",
+            "#92bad8",
+            "#96afb9",
+            "#9ca08d",
+            "#9fa69e",
+            "#a09266",
+            "#a09f89",
+            "#a18a54",
+            "#a19671",
+            "#a5a085",
+            "#a7bfcd",
+            "#accee8",
+            "#b4af97",
+            "#b79f65",
+            "#b7ac8b",
+            "#b89855",
+            "#b8a570",
+            "#b8a97e",
+            "#b8bcac",
+            "#bbb99f",
+            "#beb692",
+            "#cabd9b",
+            "#cad9e1",
+            "#ccb57b",
+            "#ceb16f",
+            "#ceba89",
+            "#cee2f0",
+            "#d0c8ac",
+            "#d2c69f",
+            "#d3a651",
+            "#d4b063",
+            "#dbd4ba",
+            "#dec389",
+            "#ded2ae",
+            "#e2c37b",
+            "#e2cd9b",
+            "#e3be6f",
+            "#e5dabb",
+            "#eacd8a",
+            "#ead59f",
+            "#f2dfaf",
+            "#f3d99e",
+            "#f4e5be",
+            "#f7edd3",
+            "#fbf6e8",
+            "#fcfaf4"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 22,
+            "y": 51,
+            "right": 233,
+            "bottom": 227,
+            "w": 212,
+            "h": 177,
+            "pixels": 2207
+          },
+          "energy": 932.801742919392,
+          "protectedMiddleAlpha128Fraction": 0.0010504201680672268,
+          "sha256": "ceb14b378e207775fdc754ffcb1bb4b681636a6bf5986c62050aa0369dbcde46"
+        },
+        {
+          "index": 8,
+          "beat": "motes drift down",
+          "timingMs": 100,
+          "sourceCell": [
+            0,
+            836,
+            314,
+            418
+          ],
+          "sourceAnchor": [
+            157,
+            321.5076714479412
+          ],
+          "anchor": [
+            128,
+            224
+          ],
+          "colors": 64,
+          "palette": [
+            "#537da0",
+            "#5688b3",
+            "#5692c8",
+            "#6184a0",
+            "#628eb4",
+            "#6298c8",
+            "#6b8fb0",
+            "#6e9bc3",
+            "#6ea4d2",
+            "#6f98b6",
+            "#728da0",
+            "#7a9ab6",
+            "#7aabd4",
+            "#84a8c1",
+            "#8698a0",
+            "#869eb1",
+            "#89b1d3",
+            "#8ca09e",
+            "#91c0e5",
+            "#92bad8",
+            "#96afb9",
+            "#9ca08d",
+            "#9fa69e",
+            "#a09266",
+            "#a09f89",
+            "#a18a54",
+            "#a19671",
+            "#a5a085",
+            "#a7bfcd",
+            "#accee8",
+            "#b4af97",
+            "#b79f65",
+            "#b7ac8b",
+            "#b89855",
+            "#b8a570",
+            "#b8a97e",
+            "#b8bcac",
+            "#bbb99f",
+            "#beb692",
+            "#cabd9b",
+            "#cad9e1",
+            "#ccb57b",
+            "#ceb16f",
+            "#ceba89",
+            "#cee2f0",
+            "#d0c8ac",
+            "#d2c69f",
+            "#d3a651",
+            "#d4b063",
+            "#dbd4ba",
+            "#dec389",
+            "#ded2ae",
+            "#e2c37b",
+            "#e2cd9b",
+            "#e3be6f",
+            "#e5dabb",
+            "#eacd8a",
+            "#ead59f",
+            "#f2dfaf",
+            "#f3d99e",
+            "#f4e5be",
+            "#f7edd3",
+            "#fbf6e8",
+            "#fcfaf4"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 22,
+            "y": 70,
+            "right": 232,
+            "bottom": 227,
+            "w": 211,
+            "h": 158,
+            "pixels": 1185
+          },
+          "energy": 378.52369601435174,
+          "protectedMiddleAlpha128Fraction": 0.0010066526610644257,
+          "sha256": "90b8dfeabef1e3e5cedd7da2531f2612481f3b80092275ff24d234153904b3ad"
+        },
+        {
+          "index": 9,
+          "beat": "settle arc",
+          "timingMs": 120,
+          "sourceCell": [
+            314,
+            836,
+            313,
+            418
+          ],
+          "sourceAnchor": [
+            156.5,
+            321.50574712643675
+          ],
+          "anchor": [
+            128,
+            224
+          ],
+          "colors": 59,
+          "palette": [
+            "#537da0",
+            "#5688b3",
+            "#5692c8",
+            "#6184a0",
+            "#628eb4",
+            "#6298c8",
+            "#6b8fb0",
+            "#6e9bc3",
+            "#6ea4d2",
+            "#6f98b6",
+            "#728da0",
+            "#7a9ab6",
+            "#7aabd4",
+            "#84a8c1",
+            "#8698a0",
+            "#869eb1",
+            "#89b1d3",
+            "#91c0e5",
+            "#92bad8",
+            "#96afb9",
+            "#9fa69e",
+            "#a09266",
+            "#a09f89",
+            "#a18a54",
+            "#a19671",
+            "#a5a085",
+            "#a7bfcd",
+            "#accee8",
+            "#b79f65",
+            "#b7ac8b",
+            "#b89855",
+            "#b8a570",
+            "#b8a97e",
+            "#b8bcac",
+            "#bbb99f",
+            "#beb692",
+            "#cabd9b",
+            "#cad9e1",
+            "#ccb57b",
+            "#ceb16f",
+            "#ceba89",
+            "#cee2f0",
+            "#d2c69f",
+            "#d3a651",
+            "#d4b063",
+            "#dec389",
+            "#ded2ae",
+            "#e2c37b",
+            "#e2cd9b",
+            "#e3be6f",
+            "#e5dabb",
+            "#eacd8a",
+            "#ead59f",
+            "#f2dfaf",
+            "#f3d99e",
+            "#f4e5be",
+            "#f7edd3",
+            "#fbf6e8",
+            "#fcfaf4"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 22,
+            "y": 96,
+            "right": 232,
+            "bottom": 227,
+            "w": 211,
+            "h": 132,
+            "pixels": 744
+          },
+          "energy": 240.6973215429972,
+          "protectedMiddleAlpha128Fraction": 0,
+          "sha256": "9b8a503abd6bd48f1c48fbece566d310839bf1de0f094ea72ff275df702f83ac"
+        },
+        {
+          "index": 10,
+          "beat": "steady exit",
+          "timingMs": 140,
+          "sourceCell": [
+            627,
+            836,
+            314,
+            418
+          ],
+          "sourceAnchor": [
+            157,
+            321.5145202020202
+          ],
+          "anchor": [
+            128,
+            224
+          ],
+          "colors": 57,
+          "palette": [
+            "#537da0",
+            "#5688b3",
+            "#5692c8",
+            "#6184a0",
+            "#628eb4",
+            "#6298c8",
+            "#6b8fb0",
+            "#6e9bc3",
+            "#6ea4d2",
+            "#6f98b6",
+            "#728da0",
+            "#7a9ab6",
+            "#7aabd4",
+            "#84a8c1",
+            "#8698a0",
+            "#869eb1",
+            "#89b1d3",
+            "#91c0e5",
+            "#92bad8",
+            "#9ca08d",
+            "#a09266",
+            "#a09f89",
+            "#a18a54",
+            "#a19671",
+            "#a5a085",
+            "#a7bfcd",
+            "#accee8",
+            "#b79f65",
+            "#b7ac8b",
+            "#b89855",
+            "#b8a570",
+            "#b8a97e",
+            "#beb692",
+            "#cabd9b",
+            "#cad9e1",
+            "#ccb57b",
+            "#ceb16f",
+            "#ceba89",
+            "#cee2f0",
+            "#d0c8ac",
+            "#d2c69f",
+            "#d3a651",
+            "#d4b063",
+            "#dec389",
+            "#ded2ae",
+            "#e2c37b",
+            "#e2cd9b",
+            "#e3be6f",
+            "#e5dabb",
+            "#eacd8a",
+            "#ead59f",
+            "#f2dfaf",
+            "#f3d99e",
+            "#f4e5be",
+            "#f7edd3",
+            "#fbf6e8",
+            "#fcfaf4"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 24,
+            "y": 93,
+            "right": 232,
+            "bottom": 227,
+            "w": 209,
+            "h": 135,
+            "pixels": 597
+          },
+          "energy": 185.82715878508296,
+          "protectedMiddleAlpha128Fraction": 0,
+          "sha256": "077e4af2a4105aec7e1906f6c91d26f9cd51fe136e54a71464f3ca75d21cd1e8"
+        },
+        {
+          "index": 11,
+          "beat": "quiet return",
+          "timingMs": 180,
+          "sourceCell": [
+            941,
+            836,
+            313,
+            418
+          ],
+          "sourceAnchor": [
+            156.5,
+            321.5071677149516
+          ],
+          "anchor": [
+            128,
+            224
+          ],
+          "colors": 55,
+          "palette": [
+            "#537da0",
+            "#5688b3",
+            "#5692c8",
+            "#6184a0",
+            "#628eb4",
+            "#6298c8",
+            "#6b8fb0",
+            "#6e9bc3",
+            "#6ea4d2",
+            "#6f98b6",
+            "#728da0",
+            "#7a9ab6",
+            "#7aabd4",
+            "#84a8c1",
+            "#869eb1",
+            "#89b1d3",
+            "#91c0e5",
+            "#92bad8",
+            "#96afb9",
+            "#9ca08d",
+            "#9fa69e",
+            "#a09266",
+            "#a18a54",
+            "#a19671",
+            "#a5a085",
+            "#a7bfcd",
+            "#accee8",
+            "#b4af97",
+            "#b79f65",
+            "#b7ac8b",
+            "#b89855",
+            "#b8a570",
+            "#b8a97e",
+            "#b8bcac",
+            "#bbb99f",
+            "#beb692",
+            "#ccb57b",
+            "#ceb16f",
+            "#ceba89",
+            "#d0c8ac",
+            "#d2c69f",
+            "#d4b063",
+            "#dec389",
+            "#ded2ae",
+            "#e2c37b",
+            "#e2cd9b",
+            "#e3be6f",
+            "#e5dabb",
+            "#eacd8a",
+            "#ead59f",
+            "#f2dfaf",
+            "#f3d99e",
+            "#f4e5be",
+            "#f7edd3",
+            "#fbf6e8"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 25,
+            "y": 96,
+            "right": 228,
+            "bottom": 225,
+            "w": 204,
+            "h": 130,
+            "pixels": 472
+          },
+          "energy": 145.8361296937075,
+          "protectedMiddleAlpha128Fraction": 0,
+          "sha256": "426c125b2f8cfbcb591645613be48f9441db1b0d00533727a23da19ddaae5c14"
+        }
+      ],
+      "colors": 64,
+      "palette": [
+        "#537da0",
+        "#5688b3",
+        "#5692c8",
+        "#6184a0",
+        "#628eb4",
+        "#6298c8",
+        "#6b8fb0",
+        "#6e9bc3",
+        "#6ea4d2",
+        "#6f98b6",
+        "#728da0",
+        "#7a9ab6",
+        "#7aabd4",
+        "#84a8c1",
+        "#8698a0",
+        "#869eb1",
+        "#89b1d3",
+        "#8ca09e",
+        "#91c0e5",
+        "#92bad8",
+        "#96afb9",
+        "#9ca08d",
+        "#9fa69e",
+        "#a09266",
+        "#a09f89",
+        "#a18a54",
+        "#a19671",
+        "#a5a085",
+        "#a7bfcd",
+        "#accee8",
+        "#b4af97",
+        "#b79f65",
+        "#b7ac8b",
+        "#b89855",
+        "#b8a570",
+        "#b8a97e",
+        "#b8bcac",
+        "#bbb99f",
+        "#beb692",
+        "#cabd9b",
+        "#cad9e1",
+        "#ccb57b",
+        "#ceb16f",
+        "#ceba89",
+        "#cee2f0",
+        "#d0c8ac",
+        "#d2c69f",
+        "#d3a651",
+        "#d4b063",
+        "#dbd4ba",
+        "#dec389",
+        "#ded2ae",
+        "#e2c37b",
+        "#e2cd9b",
+        "#e3be6f",
+        "#e5dabb",
+        "#eacd8a",
+        "#ead59f",
+        "#f2dfaf",
+        "#f3d99e",
+        "#f4e5be",
+        "#f7edd3",
+        "#fbf6e8",
+        "#fcfaf4"
+      ],
+      "alpha": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "blackPixels": 0,
+      "bounds": {
+        "x": 23,
+        "y": 50,
+        "right": 3044,
+        "bottom": 227,
+        "w": 3022,
+        "h": 178,
+        "pixels": 16795
+      },
+      "source": "art/source/map-poi/raw/open.png",
+      "sourceSha256": "89fd23f78af51a1ad1fc1dcd0b2b61cfc5d20e968e59ca8547eee7c8f5d0e899",
+      "sha256": "6e9ae37c679aa79224b1e37649e6399a6c9464722d799147e72e8248d5d6e93c",
+      "replaces": null,
+      "anchor": [
+        128,
+        224
+      ],
+      "timingsMs": [
+        80,
+        80,
+        80,
+        90,
+        70,
+        60,
+        80,
+        90,
+        100,
+        120,
+        140,
+        180
+      ],
+      "totalDurationMs": 1170,
+      "peakFrame": 5,
+      "peakEnergy": 1464.4290811226472,
+      "lightEmitters": [
+        [
+          192,
+          318
+        ],
+        [
+          88,
+          150
+        ],
+        [
+          296,
+          150
+        ]
+      ],
+      "placement": {
+        "prop": "prop_env_wave_gate.png",
+        "topLeft": [
+          64,
+          94
+        ],
+        "groundAnchorProp": [
+          192,
+          318
+        ]
+      },
+      "recommendedLayer": "beneath actors; stone/timber body NORMAL",
+      "blendProof": [
+        "selected grass NORMAL",
+        "selected grass ADD",
+        "dark #1a1526 ADD"
+      ],
+      "sourceNormalization": "Original authored light pixels; nearest-grid alignment; discard very faint/dark matte pixels; alpha quantization 0/64/128/192/255; per-sheet64RGB. No scripted decorative bodies.",
+      "validation": {
+        "pipeline": "copied unchanged",
+        "nativeRgbaIdentical": true,
+        "pngByteIdentical": true,
+        "frameUnique": true,
+        "clearMargins": 4,
+        "noDarkOutline": true
+      },
+      "worldSize": [
+        128,
+        128
+      ],
+      "sheetWorldExtent": [
+        1536,
+        128
+      ],
+      "worldSizeMeaning": "one native animation cell × drawScale0.5; sheetWorldExtent is storage extent only"
+    },
+    {
+      "file": "fx_env_waystone_8f.png",
+      "path": "art/incoming/fx_env_waystone_8f.png",
+      "key": "wayfx",
+      "grid": [
+        1024,
+        128
+      ],
+      "size": [
+        1024,
+        128
+      ],
+      "scale": 1,
+      "cell": 128,
+      "frameCount": 8,
+      "frames": [
+        {
+          "index": 0,
+          "beat": "dim reflection",
+          "timingMs": 150,
+          "sourceCell": [
+            0,
+            0,
+            444,
+            444
+          ],
+          "sourceAnchor": [
+            222,
+            222
+          ],
+          "anchor": [
+            64,
+            64
+          ],
+          "colors": 5,
+          "palette": [
+            "#d38b28",
+            "#eeb44d",
+            "#ffda90",
+            "#fff5ce",
+            "#ffffee"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 58,
+            "y": 58,
+            "right": 78,
+            "bottom": 76,
+            "w": 21,
+            "h": 19,
+            "pixels": 112
+          },
+          "energy": 29.33724977572731,
+          "protectedMiddleAlpha128Fraction": 0,
+          "sha256": "02d4d6354178ab4a0eb946e61085bbe796d21f1df0253d6ef9581c4ddb0085ed"
+        },
+        {
+          "index": 1,
+          "beat": "left glint",
+          "timingMs": 150,
+          "sourceCell": [
+            444,
+            0,
+            443,
+            444
+          ],
+          "sourceAnchor": [
+            221.5,
+            222
+          ],
+          "anchor": [
+            64,
+            64
+          ],
+          "colors": 5,
+          "palette": [
+            "#d38b28",
+            "#eeb44d",
+            "#ffda90",
+            "#fff5ce",
+            "#ffffee"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 54,
+            "y": 49,
+            "right": 78,
+            "bottom": 75,
+            "w": 25,
+            "h": 27,
+            "pixels": 225
+          },
+          "energy": 59.52992438805591,
+          "protectedMiddleAlpha128Fraction": 0,
+          "sha256": "fb8a8ff0358ee64f00f157eb19e08aaa5327d2070f1e28ed957666505f0fe65d"
+        },
+        {
+          "index": 2,
+          "beat": "warm mote rises",
+          "timingMs": 150,
+          "sourceCell": [
+            887,
+            0,
+            444,
+            444
+          ],
+          "sourceAnchor": [
+            222,
+            222
+          ],
+          "anchor": [
+            64,
+            64
+          ],
+          "colors": 5,
+          "palette": [
+            "#d38b28",
+            "#eeb44d",
+            "#ffda90",
+            "#fff5ce",
+            "#ffffee"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 54,
+            "y": 41,
+            "right": 79,
+            "bottom": 75,
+            "w": 26,
+            "h": 35,
+            "pixels": 302
+          },
+          "energy": 75.9427297193384,
+          "protectedMiddleAlpha128Fraction": 0,
+          "sha256": "72d41b24999711b060aff4779232b88c8215f1d09abacf8ebe50333f18da9a34"
+        },
+        {
+          "index": 3,
+          "beat": "core brightens",
+          "timingMs": 150,
+          "sourceCell": [
+            1331,
+            0,
+            443,
+            444
+          ],
+          "sourceAnchor": [
+            221.5,
+            222
+          ],
+          "anchor": [
+            64,
+            64
+          ],
+          "colors": 5,
+          "palette": [
+            "#d38b28",
+            "#eeb44d",
+            "#ffda90",
+            "#fff5ce",
+            "#ffffee"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 51,
+            "y": 42,
+            "right": 80,
+            "bottom": 76,
+            "w": 30,
+            "h": 35,
+            "pixels": 512
+          },
+          "energy": 143.63363321799253,
+          "protectedMiddleAlpha128Fraction": 0,
+          "sha256": "581e51fb523f9f569d861710dea4024620069dc9ed1507045d3faeb00e350806"
+        },
+        {
+          "index": 4,
+          "beat": "ivory peak",
+          "timingMs": 150,
+          "sourceCell": [
+            0,
+            444,
+            444,
+            443
+          ],
+          "sourceAnchor": [
+            222,
+            221.5
+          ],
+          "anchor": [
+            64,
+            64
+          ],
+          "colors": 5,
+          "palette": [
+            "#d38b28",
+            "#eeb44d",
+            "#ffda90",
+            "#fff5ce",
+            "#ffffee"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 50,
+            "y": 40,
+            "right": 83,
+            "bottom": 76,
+            "w": 34,
+            "h": 37,
+            "pixels": 560
+          },
+          "energy": 172.8490221709593,
+          "protectedMiddleAlpha128Fraction": 0,
+          "sha256": "b7ff7bc952f10433303c0dd2ce75e7c040be150dd3cc83871a16764ba46c3a9b"
+        },
+        {
+          "index": 5,
+          "beat": "soften right mote",
+          "timingMs": 150,
+          "sourceCell": [
+            444,
+            444,
+            443,
+            443
+          ],
+          "sourceAnchor": [
+            221.5,
+            221.5
+          ],
+          "anchor": [
+            64,
+            64
+          ],
+          "colors": 5,
+          "palette": [
+            "#d38b28",
+            "#eeb44d",
+            "#ffda90",
+            "#fff5ce",
+            "#ffffee"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 54,
+            "y": 45,
+            "right": 86,
+            "bottom": 74,
+            "w": 33,
+            "h": 30,
+            "pixels": 450
+          },
+          "energy": 116.69140586953678,
+          "protectedMiddleAlpha128Fraction": 0,
+          "sha256": "883cfce11badb4cfbd48a44ee8f8daa883fa5a349f77f7a17810509d45868dd7"
+        },
+        {
+          "index": 6,
+          "beat": "two glints",
+          "timingMs": 150,
+          "sourceCell": [
+            887,
+            444,
+            444,
+            443
+          ],
+          "sourceAnchor": [
+            222,
+            221.5
+          ],
+          "anchor": [
+            64,
+            64
+          ],
+          "colors": 5,
+          "palette": [
+            "#d38b28",
+            "#eeb44d",
+            "#ffda90",
+            "#fff5ce",
+            "#ffffee"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 57,
+            "y": 51,
+            "right": 83,
+            "bottom": 71,
+            "w": 27,
+            "h": 21,
+            "pixels": 210
+          },
+          "energy": 46.50617454825072,
+          "protectedMiddleAlpha128Fraction": 0,
+          "sha256": "a46554e7e6d2afaa4ce1f0000be0309b5460b6ec9006cd5fa078ea8db624babb"
+        },
+        {
+          "index": 7,
+          "beat": "dim return",
+          "timingMs": 150,
+          "sourceCell": [
+            1331,
+            444,
+            443,
+            443
+          ],
+          "sourceAnchor": [
+            221.5,
+            221.5
+          ],
+          "anchor": [
+            64,
+            64
+          ],
+          "colors": 5,
+          "palette": [
+            "#d38b28",
+            "#eeb44d",
+            "#ffda90",
+            "#fff5ce",
+            "#ffffee"
+          ],
+          "alpha": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "blackPixels": 0,
+          "bounds": {
+            "x": 59,
+            "y": 58,
+            "right": 80,
+            "bottom": 75,
+            "w": 22,
+            "h": 18,
+            "pixels": 105
+          },
+          "energy": 25.03613481994108,
+          "protectedMiddleAlpha128Fraction": 0,
+          "sha256": "20e17ff45ec2aac6f92f9f9868a9eab0504bae15f152f41f5bfcc0aee17376ff"
+        }
+      ],
+      "colors": 5,
+      "palette": [
+        "#d38b28",
+        "#eeb44d",
+        "#ffda90",
+        "#fff5ce",
+        "#ffffee"
+      ],
+      "alpha": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "blackPixels": 0,
+      "bounds": {
+        "x": 58,
+        "y": 40,
+        "right": 976,
+        "bottom": 76,
+        "w": 919,
+        "h": 37,
+        "pixels": 2476
+      },
+      "source": "art/source/map-poi/raw/wayfx.png",
+      "sourceSha256": "84681b9a2722bedc3a7ace49bda8ae05ad1ec6223b6823096543d7c7adfe7b69",
+      "sha256": "63707d6dc18cd51d9772bc09e3985cc033c52e59a776521ce55263f9f988d06b",
+      "replaces": null,
+      "anchor": [
+        64,
+        64
+      ],
+      "timingsMs": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ],
+      "totalDurationMs": 1200,
+      "peakFrame": 4,
+      "peakEnergy": 172.8490221709593,
+      "lightEmitters": [
+        [
+          67,
+          59
+        ]
+      ],
+      "placement": {
+        "prop": "prop_env_waystone.png",
+        "topLeft": [
+          3,
+          -5
+        ],
+        "lightPointProp": [
+          67,
+          59
+        ]
+      },
+      "recommendedLayer": "beneath actors; stone/timber body NORMAL",
+      "blendProof": [
+        "selected grass NORMAL",
+        "selected grass ADD",
+        "dark #1a1526 ADD"
+      ],
+      "sourceNormalization": "Original authored light pixels; nearest-grid alignment; discard very faint/dark matte pixels; alpha quantization 0/64/128/192/255; per-sheet64RGB. No scripted decorative bodies.",
+      "validation": {
+        "pipeline": "copied unchanged",
+        "nativeRgbaIdentical": true,
+        "pngByteIdentical": true,
+        "frameUnique": true,
+        "clearMargins": 4,
+        "noDarkOutline": true
+      },
+      "worldSize": [
+        64,
+        64
+      ],
+      "sheetWorldExtent": [
+        512,
+        64
+      ],
+      "worldSizeMeaning": "one native animation cell × drawScale0.5; sheetWorldExtent is storage extent only"
+    }
+  ],
+  "preview": {
+    "nativeAtlas": "docs/art-previews/map-poi-native-atlas.png",
+    "hero5Scale": "docs/art-previews/map-poi-hero5-scale.png",
+    "fountainPhases": "docs/art-previews/map-poi-fountain-phases.png",
+    "waterAnchors": "docs/art-previews/map-poi-water-anchors.png",
+    "plaza": "docs/art-previews/map-poi-plaza-fullhd.png",
+    "animation": "docs/art-previews/map-poi-plaza.gif",
+    "gif": {
+      "frames": 3,
+      "delayMs": 120,
+      "size": [
+        1920,
+        1080
+      ],
+      "colors": 256,
+      "bytes": 4048436
+    },
+    "frameTimingsMs": [
+      120,
+      120,
+      120
+    ],
+    "status": "art production complete; new placement/layout still awaits owner review; not runtime capture",
+    "inputs": [
+      {
+        "file": "art/incoming/hero_warrior_default_idle_4f.png",
+        "sha256": "519ec701b46bca71cdc525bab0a798120316b5cd585ba2038578aa463001b705",
+        "role": "actual HERO5 final native192 idle4f; read only"
+      },
+      {
+        "file": "art/incoming/hero_archer_default_idle_4f.png",
+        "sha256": "e720a19a7acc3836294e7089e27674b8e6ef3d4323a5c01f55d307037d1dcbff",
+        "role": "actual HERO5 final native192 idle4f; read only"
+      },
+      {
+        "file": "art/incoming/hero_assassin_default_idle_4f.png",
+        "sha256": "8e71f6cf04c577a4156edd7142a752b817d8e3508a49528ea5a68b70394a36c0",
+        "role": "actual HERO5 final native192 idle4f; read only"
+      },
+      {
+        "file": "art/incoming/hero_cleric_default_idle_4f.png",
+        "sha256": "c8f3b8c41565815a2a0910d4c3ecbdd30802b1d34cf2dd52c21d4fc55c05d65a",
+        "role": "actual HERO5 final native192 idle4f; read only"
+      },
+      {
+        "file": "art/incoming/hero_mage_default_idle_4f.png",
+        "sha256": "c468927602a9eeb93fcadd7aaf1c66ebd8c75a950c962149e92a10a6e91487a0",
+        "role": "actual HERO5 final native192 idle4f; read only"
+      },
+      {
+        "file": "art/incoming/tile_town_grass_a.png",
+        "sha256": "4f091fe8dcceacbc38db0415e2e9cc7ac7c25b56e4f565b287dc934028b08e5b",
+        "role": "MAP-TEX W1 draft read-only floor for composition; no layout approval",
+        "sourceSnapshot": {
+          "originalFile": "D:/UPCLASS-W1/art/incoming/tile_town_grass_a.png",
+          "originalSha256": "4f091fe8dcceacbc38db0415e2e9cc7ac7c25b56e4f565b287dc934028b08e5b",
+          "publishedCommit": "a15755ae3c2c62056230efe881cb52c4b422af36",
+          "publishedFile": "art/incoming/tile_town_grass_a.png",
+          "publishedSha256": "4f091fe8dcceacbc38db0415e2e9cc7ac7c25b56e4f565b287dc934028b08e5b",
+          "byteIdenticalVerified": true
+        }
+      },
+      {
+        "file": "art/incoming/tile_town_cobble_a.png",
+        "sha256": "0af595661a8821604ffb2097edd2deffd219927bc839a33bce07008d08d25000",
+        "role": "MAP-TEX W1 draft read-only floor for composition; no layout approval",
+        "sourceSnapshot": {
+          "originalFile": "D:/UPCLASS-W1/art/incoming/tile_town_cobble_a.png",
+          "originalSha256": "0af595661a8821604ffb2097edd2deffd219927bc839a33bce07008d08d25000",
+          "publishedCommit": "a15755ae3c2c62056230efe881cb52c4b422af36",
+          "publishedFile": "art/incoming/tile_town_cobble_a.png",
+          "publishedSha256": "0af595661a8821604ffb2097edd2deffd219927bc839a33bce07008d08d25000",
+          "byteIdenticalVerified": true
+        }
+      },
+      {
+        "file": "art/source/map-tex/native/tile_town_patch_moss_edge.png",
+        "sha256": "79865666f5f3748f6b20bab12d8ada8950ed717cdb43a2f0e12119a401a98934",
+        "role": "MAP-TEX new authored draft fringe/litter read only",
+        "sourceSnapshot": {
+          "originalFile": "D:/UPCLASS-LEAD/art/source/map-tex/native/tile_town_patch_moss_edge.png",
+          "originalSha256": "79865666f5f3748f6b20bab12d8ada8950ed717cdb43a2f0e12119a401a98934",
+          "publishedCommit": "a15755ae3c2c62056230efe881cb52c4b422af36",
+          "publishedFile": "art/source/map-tex/native/tile_town_patch_moss_edge.png",
+          "publishedSha256": "79865666f5f3748f6b20bab12d8ada8950ed717cdb43a2f0e12119a401a98934",
+          "byteIdenticalVerified": true
+        }
+      },
+      {
+        "file": "art/source/map-tex/native/tile_town_patch_leaf_litter.png",
+        "sha256": "623385a3759d0469f54bdc5aeb76a82f68b95cc89e3af61d3d8abeaac794a88b",
+        "role": "MAP-TEX new authored draft fringe/litter read only",
+        "sourceSnapshot": {
+          "originalFile": "D:/UPCLASS-LEAD/art/source/map-tex/native/tile_town_patch_leaf_litter.png",
+          "originalSha256": "623385a3759d0469f54bdc5aeb76a82f68b95cc89e3af61d3d8abeaac794a88b",
+          "publishedCommit": "a15755ae3c2c62056230efe881cb52c4b422af36",
+          "publishedFile": "art/source/map-tex/native/tile_town_patch_leaf_litter.png",
+          "publishedSha256": "623385a3759d0469f54bdc5aeb76a82f68b95cc89e3af61d3d8abeaac794a88b",
+          "byteIdenticalVerified": true
+        }
+      },
+      {
+        "file": "art/incoming/prop_town_house_green.png",
+        "sha256": "75ed633b13cb80eec538b4a56e0fbfeaf869ec79d952e98e5575e5f1b959d6ed",
+        "role": "read-only N50 placement asset"
+      },
+      {
+        "file": "art/incoming/prop_town_house_red.png",
+        "sha256": "73aca3a3899fd96c999c45c636b8c2af3686eacabdd9de5794db1f490cd0c6e5",
+        "role": "read-only N50 placement asset"
+      },
+      {
+        "file": "art/incoming/prop_town_tree_pine.png",
+        "sha256": "0be846bff93ce20082774a46baa54aeef071de43c7dda41f0848acf307ba4eb7",
+        "role": "read-only N50 placement asset"
+      },
+      {
+        "file": "art/incoming/prop_town_flower_bed.png",
+        "sha256": "182a6193c43d3092bb33f7fd74ed53d8f7907781af4dc9696146ef0e7d87ab2c",
+        "role": "read-only N50 placement asset"
+      },
+      {
+        "file": "art/incoming/prop_town_tree_oak.png",
+        "sha256": "e39f50c85a19dc48f37077018bba92d8ef22dadd0d484d86f70ba31f1162f158",
+        "role": "read-only N50 placement asset"
+      },
+      {
+        "file": "art/incoming/prop_town_bench.png",
+        "sha256": "c26b7e703a0202301d21c9084924635db6e5fbf2170e5431349316cc86a31927",
+        "role": "read-only N50 placement asset"
+      }
+    ],
+    "actualGifDecoded": {
+      "decoder": "Windows System.Drawing actual encoded GIF",
+      "frames": 3,
+      "size": [
+        1920,
+        1080
+      ],
+      "delaysMs": [
+        120,
+        120,
+        120
+      ],
+      "differentPixelsFromPhase0": [
+        451,
+        351
+      ],
+      "sha256": "5b0e69c986f044b6c93cd3be226066f9bc56c87e1b402aea2188666691c30cdf"
+    },
+    "gateNativeAtlas": "docs/art-previews/map-poi-gate-native-atlas.png",
+    "gateHero5Scale": "docs/art-previews/map-poi-gate-hero5-scale.png",
+    "fxBlends": "docs/art-previews/map-poi-fx-blends.png",
+    "fxBlendGif": "docs/art-previews/map-poi-fx-blends.gif",
+    "fxBlendGifInfo": {
+      "frames": 12,
+      "delayMs": 100,
+      "size": [
+        1000,
+        980
+      ],
+      "colors": 254,
+      "bytes": 4448698,
+      "file": "docs/art-previews/map-poi-fx-blends.gif",
+      "sha256": "3404d4dc386c536659e791ed6746af308b56403d97575c49f4ee353aecffbb8d",
+      "frameTimingsMs": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "purpose": "diagnostic-blend-contexts"
+    },
+    "gateFullHd": "docs/art-previews/map-poi-gate-fullhd.png",
+    "gateIdleFullHd": "docs/art-previews/map-poi-gate-idle-fullhd.png",
+    "gateStagedGif": "docs/art-previews/map-poi-gate-staged.gif",
+    "gateStagedGifInfo": {
+      "frames": 24,
+      "delayMs": 100,
+      "size": [
+        1920,
+        1080
+      ],
+      "colors": 256,
+      "bytes": 32597393,
+      "file": "docs/art-previews/map-poi-gate-staged.gif",
+      "sha256": "790800963bd927bab46e3ae1a4ef009d351ccfb5063fc326810ebdd189ff633b",
+      "frameTimingsMs": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "purpose": "diagnostic-fullhd"
+    },
+    "gateRenderPlan": {
+      "gate": {
+        "ground": [
+          1440,
+          670
+        ],
+        "origin": [
+          192,
+          318
+        ]
+      },
+      "waystone": {
+        "ground": [
+          1110,
+          800
+        ],
+        "origin": [
+          64,
+          190
+        ]
+      },
+      "fountain": {
+        "ground": [
+          680,
+          670
+        ],
+        "origin": [
+          200,
+          298
+        ]
+      },
+      "heroAtGate": [
+        1440,
+        670
+      ],
+      "fxBelowActors": true,
+      "closedIdleThenOpenStaging": true,
+      "noRuntimeOrActorCrossingLogic": true
+    },
+    "gateInputs": [
+      {
+        "file": "art/incoming/tile_town_grass_a.png",
+        "sha256": "4f091fe8dcceacbc38db0415e2e9cc7ac7c25b56e4f565b287dc934028b08e5b",
+        "role": "actual selected canonical MAP-TEX grass; head registry ready-to-integrate",
+        "registry": "art/selected-assets.json",
+        "sourceSnapshot": {
+          "originalFile": "D:/UPCLASS-LEAD/art/incoming/tile_town_grass_a.png",
+          "originalSha256": "4f091fe8dcceacbc38db0415e2e9cc7ac7c25b56e4f565b287dc934028b08e5b",
+          "publishedCommit": "a15755ae3c2c62056230efe881cb52c4b422af36",
+          "publishedFile": "art/incoming/tile_town_grass_a.png",
+          "publishedSha256": "4f091fe8dcceacbc38db0415e2e9cc7ac7c25b56e4f565b287dc934028b08e5b",
+          "byteIdenticalVerified": true,
+          "originalRegistry": "D:/UPCLASS-LEAD/art/selected-assets.json"
+        }
+      },
+      {
+        "file": "art/incoming/hero_warrior_default_idle_4f.png",
+        "sha256": "519ec701b46bca71cdc525bab0a798120316b5cd585ba2038578aa463001b705",
+        "role": "actual final HERO5 native192/body150, drawScale0.5, origin169/192"
+      },
+      {
+        "file": "art/incoming/hero_archer_default_idle_4f.png",
+        "sha256": "e720a19a7acc3836294e7089e27674b8e6ef3d4323a5c01f55d307037d1dcbff",
+        "role": "actual final HERO5 native192/body150, drawScale0.5, origin169/192"
+      },
+      {
+        "file": "art/incoming/hero_assassin_default_idle_4f.png",
+        "sha256": "8e71f6cf04c577a4156edd7142a752b817d8e3508a49528ea5a68b70394a36c0",
+        "role": "actual final HERO5 native192/body150, drawScale0.5, origin169/192"
+      },
+      {
+        "file": "art/incoming/hero_cleric_default_idle_4f.png",
+        "sha256": "c8f3b8c41565815a2a0910d4c3ecbdd30802b1d34cf2dd52c21d4fc55c05d65a",
+        "role": "actual final HERO5 native192/body150, drawScale0.5, origin169/192"
+      },
+      {
+        "file": "art/incoming/hero_mage_default_idle_4f.png",
+        "sha256": "c468927602a9eeb93fcadd7aaf1c66ebd8c75a950c962149e92a10a6e91487a0",
+        "role": "actual final HERO5 native192/body150, drawScale0.5, origin169/192"
+      },
+      {
+        "file": "art/source/map-tex/native/tile_town_road_stamp_a.png",
+        "sha256": "47bdf6e7d01f1c50bec4571e9121a9031aa0458dd4aa66c3a979817ac4737c62",
+        "role": "MAP-TEX matching route/ruin art read only; head QA/published separately",
+        "sourceCommit": "abeb76f",
+        "sourceSnapshot": {
+          "originalFile": "art/.scratch/map-poi/map-tex-snapshot/tile_town_road_stamp_a.png",
+          "originalSha256": "47bdf6e7d01f1c50bec4571e9121a9031aa0458dd4aa66c3a979817ac4737c62",
+          "originalCommit": "abeb76f",
+          "publishedCommit": "a15755ae3c2c62056230efe881cb52c4b422af36",
+          "publishedFile": "art/source/map-tex/native/tile_town_road_stamp_a.png",
+          "publishedSha256": "47bdf6e7d01f1c50bec4571e9121a9031aa0458dd4aa66c3a979817ac4737c62",
+          "byteIdenticalVerified": true
+        }
+      },
+      {
+        "file": "art/source/map-tex/native/tile_town_road_stamp_b.png",
+        "sha256": "c67a5184b5afc7d36cdb6579d0baac64d22ea435eacaed59bcb80be0245d958b",
+        "role": "MAP-TEX matching route/ruin art read only; head QA/published separately",
+        "sourceCommit": "abeb76f",
+        "sourceSnapshot": {
+          "originalFile": "art/.scratch/map-poi/map-tex-snapshot/tile_town_road_stamp_b.png",
+          "originalSha256": "c67a5184b5afc7d36cdb6579d0baac64d22ea435eacaed59bcb80be0245d958b",
+          "originalCommit": "abeb76f",
+          "publishedCommit": "a15755ae3c2c62056230efe881cb52c4b422af36",
+          "publishedFile": "art/source/map-tex/native/tile_town_road_stamp_b.png",
+          "publishedSha256": "c67a5184b5afc7d36cdb6579d0baac64d22ea435eacaed59bcb80be0245d958b",
+          "byteIdenticalVerified": true
+        }
+      },
+      {
+        "file": "art/source/map-tex/native/tile_town_road_stamp_c.png",
+        "sha256": "e391fb855e0b07f96f628c66cbeafddeb99ceb18741bab0396749af9de53c56b",
+        "role": "MAP-TEX matching route/ruin art read only; head QA/published separately",
+        "sourceCommit": "abeb76f",
+        "sourceSnapshot": {
+          "originalFile": "art/.scratch/map-poi/map-tex-snapshot/tile_town_road_stamp_c.png",
+          "originalSha256": "e391fb855e0b07f96f628c66cbeafddeb99ceb18741bab0396749af9de53c56b",
+          "originalCommit": "abeb76f",
+          "publishedCommit": "a15755ae3c2c62056230efe881cb52c4b422af36",
+          "publishedFile": "art/source/map-tex/native/tile_town_road_stamp_c.png",
+          "publishedSha256": "e391fb855e0b07f96f628c66cbeafddeb99ceb18741bab0396749af9de53c56b",
+          "byteIdenticalVerified": true
+        }
+      },
+      {
+        "file": "art/source/map-tex/native/tile_town_patch_grass_over_a.png",
+        "sha256": "056c3552a95d2056c3e298549da18c66c564fcad83308a0d13eb704cc1107e0d",
+        "role": "MAP-TEX matching route/ruin art read only; head QA/published separately",
+        "sourceCommit": "abeb76f",
+        "sourceSnapshot": {
+          "originalFile": "art/.scratch/map-poi/map-tex-snapshot/tile_town_patch_grass_over_a.png",
+          "originalSha256": "056c3552a95d2056c3e298549da18c66c564fcad83308a0d13eb704cc1107e0d",
+          "originalCommit": "abeb76f",
+          "publishedCommit": "a15755ae3c2c62056230efe881cb52c4b422af36",
+          "publishedFile": "art/source/map-tex/native/tile_town_patch_grass_over_a.png",
+          "publishedSha256": "056c3552a95d2056c3e298549da18c66c564fcad83308a0d13eb704cc1107e0d",
+          "byteIdenticalVerified": true
+        }
+      },
+      {
+        "file": "art/source/map-tex/native/tile_town_patch_grass_over_b.png",
+        "sha256": "3ce73b34974e7bdb1770449b93c1ecdad448cf6520606db20396a262aa9af7d7",
+        "role": "MAP-TEX matching route/ruin art read only; head QA/published separately",
+        "sourceCommit": "abeb76f",
+        "sourceSnapshot": {
+          "originalFile": "art/.scratch/map-poi/map-tex-snapshot/tile_town_patch_grass_over_b.png",
+          "originalSha256": "3ce73b34974e7bdb1770449b93c1ecdad448cf6520606db20396a262aa9af7d7",
+          "originalCommit": "abeb76f",
+          "publishedCommit": "a15755ae3c2c62056230efe881cb52c4b422af36",
+          "publishedFile": "art/source/map-tex/native/tile_town_patch_grass_over_b.png",
+          "publishedSha256": "3ce73b34974e7bdb1770449b93c1ecdad448cf6520606db20396a262aa9af7d7",
+          "byteIdenticalVerified": true
+        }
+      },
+      {
+        "file": "art/source/map-tex/native/tile_town_patch_moss_edge.png",
+        "sha256": "79865666f5f3748f6b20bab12d8ada8950ed717cdb43a2f0e12119a401a98934",
+        "role": "MAP-TEX matching route/ruin art read only; head QA/published separately",
+        "sourceCommit": "abeb76f",
+        "sourceSnapshot": {
+          "originalFile": "art/.scratch/map-poi/map-tex-snapshot/tile_town_patch_moss_edge.png",
+          "originalSha256": "79865666f5f3748f6b20bab12d8ada8950ed717cdb43a2f0e12119a401a98934",
+          "originalCommit": "abeb76f",
+          "publishedCommit": "a15755ae3c2c62056230efe881cb52c4b422af36",
+          "publishedFile": "art/source/map-tex/native/tile_town_patch_moss_edge.png",
+          "publishedSha256": "79865666f5f3748f6b20bab12d8ada8950ed717cdb43a2f0e12119a401a98934",
+          "byteIdenticalVerified": true
+        }
+      },
+      {
+        "file": "art/source/map-tex/native/tile_town_patch_leaf_litter.png",
+        "sha256": "623385a3759d0469f54bdc5aeb76a82f68b95cc89e3af61d3d8abeaac794a88b",
+        "role": "MAP-TEX matching route/ruin art read only; head QA/published separately",
+        "sourceCommit": "abeb76f",
+        "sourceSnapshot": {
+          "originalFile": "art/.scratch/map-poi/map-tex-snapshot/tile_town_patch_leaf_litter.png",
+          "originalSha256": "623385a3759d0469f54bdc5aeb76a82f68b95cc89e3af61d3d8abeaac794a88b",
+          "originalCommit": "abeb76f",
+          "publishedCommit": "a15755ae3c2c62056230efe881cb52c4b422af36",
+          "publishedFile": "art/source/map-tex/native/tile_town_patch_leaf_litter.png",
+          "publishedSha256": "623385a3759d0469f54bdc5aeb76a82f68b95cc89e3af61d3d8abeaac794a88b",
+          "byteIdenticalVerified": true
+        }
+      },
+      {
+        "file": "art/source/map-tex/native/prop_env_ruined_wall_moss.png",
+        "sha256": "d142cc18e1d1349422be65a5e6c409e7950c396af2319c9edd594dc7b9b028e3",
+        "role": "MAP-TEX matching route/ruin art read only; head QA/published separately",
+        "sourceCommit": "abeb76f",
+        "sourceSnapshot": {
+          "originalFile": "art/.scratch/map-poi/map-tex-snapshot/prop_env_ruined_wall_moss.png",
+          "originalSha256": "d142cc18e1d1349422be65a5e6c409e7950c396af2319c9edd594dc7b9b028e3",
+          "originalCommit": "abeb76f",
+          "publishedCommit": "a15755ae3c2c62056230efe881cb52c4b422af36",
+          "publishedFile": "art/source/map-tex/native/prop_env_ruined_wall_moss.png",
+          "publishedSha256": "d142cc18e1d1349422be65a5e6c409e7950c396af2319c9edd594dc7b9b028e3",
+          "byteIdenticalVerified": true
+        }
+      },
+      {
+        "file": "art/source/map-tex/native/prop_env_broken_pillar_moss.png",
+        "sha256": "fc5e4d717bfc06ec9df8e68e7992c633e63043c454100aebc555f42f282d14bc",
+        "role": "MAP-TEX matching route/ruin art read only; head QA/published separately",
+        "sourceCommit": "abeb76f",
+        "sourceSnapshot": {
+          "originalFile": "art/.scratch/map-poi/map-tex-snapshot/prop_env_broken_pillar_moss.png",
+          "originalSha256": "fc5e4d717bfc06ec9df8e68e7992c633e63043c454100aebc555f42f282d14bc",
+          "originalCommit": "abeb76f",
+          "publishedCommit": "a15755ae3c2c62056230efe881cb52c4b422af36",
+          "publishedFile": "art/source/map-tex/native/prop_env_broken_pillar_moss.png",
+          "publishedSha256": "fc5e4d717bfc06ec9df8e68e7992c633e63043c454100aebc555f42f282d14bc",
+          "byteIdenticalVerified": true
+        }
+      },
+      {
+        "file": "art/incoming/prop_town_house_red.png",
+        "sha256": "73aca3a3899fd96c999c45c636b8c2af3686eacabdd9de5794db1f490cd0c6e5",
+        "role": "read-only N50 original town prop"
+      },
+      {
+        "file": "art/incoming/prop_town_house_green.png",
+        "sha256": "75ed633b13cb80eec538b4a56e0fbfeaf869ec79d952e98e5575e5f1b959d6ed",
+        "role": "read-only N50 original town prop"
+      },
+      {
+        "file": "art/incoming/prop_town_tree_oak.png",
+        "sha256": "e39f50c85a19dc48f37077018bba92d8ef22dadd0d484d86f70ba31f1162f158",
+        "role": "read-only N50 original town prop"
+      },
+      {
+        "file": "art/incoming/prop_town_tree_pine.png",
+        "sha256": "0be846bff93ce20082774a46baa54aeef071de43c7dda41f0848acf307ba4eb7",
+        "role": "read-only N50 original town prop"
+      },
+      {
+        "file": "art/incoming/prop_town_bench.png",
+        "sha256": "c26b7e703a0202301d21c9084924635db6e5fbf2170e5431349316cc86a31927",
+        "role": "read-only N50 original town prop"
+      },
+      {
+        "file": "art/incoming/prop_town_flower_bed.png",
+        "sha256": "182a6193c43d3092bb33f7fd74ed53d8f7907781af4dc9696146ef0e7d87ab2c",
+        "role": "read-only N50 original town prop"
+      }
+    ],
+    "gateCompactGif": "docs/art-previews/map-poi-gate-staged-compact.gif",
+    "gateCompactGifInfo": {
+      "frames": 24,
+      "delayMs": 100,
+      "size": [
+        640,
+        360
+      ],
+      "colors": 256,
+      "bytes": 3301401,
+      "derivedFrom": "actual decoded FullHD GIF frames with nearest sampling",
+      "file": "docs/art-previews/map-poi-gate-staged-compact.gif",
+      "sha256": "2bc5722ffc8af740ebbbeec6c32a34bb09dedf8aa3baef1ed4c73fb6008c8797",
+      "frameTimingsMs": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "purpose": "owner-primary"
+    },
+    "heroFramePolicy": "actual HERO5 neutral idle frame0 held throughout; no run/idle cycle",
+    "textureSnapshotCommit": "abeb76f",
+    "actualGifVerification": {
+      "decoder": "Windows System.Drawing",
+      "gate": {
+        "frames": 24,
+        "delayMs": 100,
+        "size": [
+          1920,
+          1080
+        ],
+        "allFramesDecoded": true
+      },
+      "blend": {
+        "frames": 12,
+        "delayMs": 100,
+        "size": [
+          1000,
+          980
+        ],
+        "allFramesDecoded": true
+      },
+      "opened": "compact actual GIF, actual blend GIF and decoded FullHD idle/peak/settled frames viewed by W2"
+    },
+    "primaryForOwner": "docs/art-previews/map-poi-gate-staged-compact.gif",
+    "diagnosticFullHd": {
+      "file": "docs/art-previews/map-poi-gate-staged.gif",
+      "bytes": 32597393,
+      "sha256": "790800963bd927bab46e3ae1a4ef009d351ccfb5063fc326810ebdd189ff633b",
+      "note": "32.6 MB diagnostic FullHD GIF; compact 3.3 MB GIF is primary for owner review"
+    },
+    "inputBinding": {
+      "publishedCommit": "a15755ae3c2c62056230efe881cb52c4b422af36",
+      "policy": "Inputs point to tracked repository files with byte-identical SHA verified against published git blobs; original absolute/scratch snapshot provenance retained per input."
+    }
+  },
+  "g1Revision": {
+    "g1Base": "dbca972",
+    "body2PngsUnchanged": true,
+    "water": "rim spills and upper pool ripples only; no false central water emitter or forced pixel",
+    "proof": "new MAP-TEX moss/leaf read only; removed old N49 grass-over patches"
+  },
+  "validation": {
+    "g1CanonicalPreserved": 3,
+    "gatePassageTransparentPixels": 38064,
+    "gatePassageRect": {
+      "x": 88,
+      "y": 136,
+      "width": 208,
+      "height": 183
+    },
+    "separatePierColliders": 2
+  },
+  "finalQa": {
+    "allCanonical": 8,
+    "incomingPixels": 4099648,
+    "nativePixels": 1780800,
+    "uniqueAnimationFrames": 31,
+    "g1CanonicalBytePreserved": 3,
+    "gateClearPixels": 38064,
+    "sourceCallsVerified": 11,
+    "report": [
+      {
+        "file": "prop_town_quest_board.png",
+        "colors": 47,
+        "alpha": [
+          0,
+          255
+        ],
+        "sha256": "c79befb2d00d784cb9d260dcdc4e1a751245d9e1066a908db1deb3c5ca4fcd3d",
+        "nativePixels": 22400,
+        "incomingPixels": 201600
+      },
+      {
+        "file": "prop_town_fountain.png",
+        "colors": 47,
+        "alpha": [
+          0,
+          255
+        ],
+        "sha256": "f53f150a55974064e0a65acb2ca3fd201b3e0a2651e8652f632dd7064f249dd7",
+        "nativePixels": 120000,
+        "incomingPixels": 1080000
+      },
+      {
+        "file": "prop_town_fountain_water_3f.png",
+        "colors": 48,
+        "alpha": [
+          0,
+          255
+        ],
+        "sha256": "cd5c781d11ccacd9f193a8ee86d13c111950718edce55c300e148c9875ee0f28",
+        "nativePixels": 49152,
+        "incomingPixels": 49152
+      },
+      {
+        "file": "prop_env_wave_gate.png",
+        "colors": 47,
+        "alpha": [
+          0,
+          255
+        ],
+        "sha256": "330a56052114c3a7b7b782353e545f7c2d7d9ef9ba38d1960716a27e4c717048",
+        "nativePixels": 122880,
+        "incomingPixels": 1105920
+      },
+      {
+        "file": "prop_env_waystone.png",
+        "colors": 47,
+        "alpha": [
+          0,
+          255
+        ],
+        "sha256": "781313aa728db1c5f23b42f28466266591a467900dd85bfa470bd17c19287a78",
+        "nativePixels": 24576,
+        "incomingPixels": 221184
+      },
+      {
+        "file": "fx_env_wave_gate_idle_8f.png",
+        "colors": 64,
+        "alpha": [
+          0,
+          64,
+          128,
+          192,
+          255
+        ],
+        "sha256": "b053fa89972e8accf2c390c59cecbdbab6dd5ffc61b67d65bd9b865af02e64f2",
+        "nativePixels": 524288,
+        "incomingPixels": 524288
+      },
+      {
+        "file": "fx_env_wave_gate_open_12f.png",
+        "colors": 64,
+        "alpha": [
+          0,
+          64,
+          128,
+          192,
+          255
+        ],
+        "sha256": "6e9ae37c679aa79224b1e37649e6399a6c9464722d799147e72e8248d5d6e93c",
+        "nativePixels": 786432,
+        "incomingPixels": 786432
+      },
+      {
+        "file": "fx_env_waystone_8f.png",
+        "colors": 5,
+        "alpha": [
+          0,
+          64,
+          128,
+          192,
+          255
+        ],
+        "sha256": "63707d6dc18cd51d9772bc09e3985cc033c52e59a776521ce55263f9f988d06b",
+        "nativePixels": 131072,
+        "incomingPixels": 131072
+      }
+    ]
+  },
+  "headReview": {
+    "g1": "docs/art-previews/map-poi-head-g1-qa.json",
+    "g2": "docs/art-previews/map-poi-head-g2-qa.json",
+    "artPass": true,
+    "ownerLayoutApproval": false,
+    "runtimeIntegrated": false
+  }
+}

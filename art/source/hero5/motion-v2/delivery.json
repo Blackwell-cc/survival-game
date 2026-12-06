@@ -1,0 +1,1038 @@
+{
+  "ownerApproval": {
+    "statement": "Mage v2 walk passed; apply to other characters and send code team to integrate/upload/play in game",
+    "approvedMageCommit": "67d129b",
+    "approvedMageSha256": "81445d51d1c00ead85cf88dcd5902cde86636b7d88b7c791dda5d6a05ff84521",
+    "rolloutAuthorized": true
+  },
+  "nativeCell": 192,
+  "bodyHeight": 150,
+  "groundPivot": [
+    96,
+    168
+  ],
+  "origin": [
+    0.5,
+    0.8802083333333334
+  ],
+  "drawScale": 0.5,
+  "screenScale": 0.84375,
+  "walking": {
+    "order": [
+      0,
+      1,
+      2,
+      1
+    ],
+    "drawnKeys": 3,
+    "timelineFrames": 4,
+    "durationMs": 160,
+    "fps": 6.25
+  },
+  "idle": "Exact prior HERO5 neutral pose held without sway; 2 identical compatibility frames",
+  "classes": {
+    "warrior": {
+      "walk": {
+        "file": "art/incoming/hero_warrior_default_run_4f.png",
+        "sha256": "3627d9a25b84910d9eb4bf06f1aad6d7431e68cbc23c09d859b0feeae077208f",
+        "cell": 192,
+        "frames": 4,
+        "keys": [
+          {
+            "key": 0,
+            "sourceCrop": [
+              0,
+              0,
+              724,
+              724
+            ],
+            "sourceBounds": [
+              126,
+              31,
+              612,
+              679
+            ],
+            "uniformScale": 0.23148148148148148,
+            "placement": [
+              27,
+              19
+            ],
+            "bounds": [
+              27,
+              19,
+              139,
+              169
+            ],
+            "groundPivot": [
+              96,
+              168
+            ]
+          },
+          {
+            "key": 1,
+            "sourceCrop": [
+              724,
+              0,
+              1448,
+              724
+            ],
+            "sourceBounds": [
+              93,
+              31,
+              567,
+              677
+            ],
+            "uniformScale": 0.23148148148148148,
+            "placement": [
+              27,
+              19
+            ],
+            "bounds": [
+              27,
+              19,
+              137,
+              169
+            ],
+            "groundPivot": [
+              96,
+              168
+            ]
+          },
+          {
+            "key": 2,
+            "sourceCrop": [
+              1448,
+              0,
+              2172,
+              724
+            ],
+            "sourceBounds": [
+              90,
+              31,
+              568,
+              679
+            ],
+            "uniformScale": 0.23148148148148148,
+            "placement": [
+              27,
+              19
+            ],
+            "bounds": [
+              27,
+              19,
+              138,
+              169
+            ],
+            "groundPivot": [
+              96,
+              168
+            ]
+          }
+        ],
+        "raw": "art/source/hero5/motion-v2/warrior/walk.raw.png",
+        "rawSha256": "49b82ea33452ce98eb2b5e12b1862c425abd781651934f1df5be3c3fde7c6cf0",
+        "fps": 6.25,
+        "durationsMs": [
+          160,
+          160,
+          160,
+          160
+        ]
+      },
+      "idle": {
+        "file": "art/incoming/hero_warrior_default_idle_2f.png",
+        "sha256": "28e67d8ecd748a4c0d44b42326e4c9939da8c738aa961c200806f383413c9849",
+        "frames": 2,
+        "cell": 192,
+        "fps": 1,
+        "durationMs": 1000,
+        "sourceNeutral": "art/incoming/hero_warrior_default_idle_4f.png",
+        "sourceNeutralSha256": "519ec701b46bca71cdc525bab0a798120316b5cd585ba2038578aa463001b705",
+        "pixelIdenticalToNeutralFrame0": true,
+        "rigFrame": {
+          "index": 0,
+          "durationMs": 167,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            11,
+            19,
+            146,
+            169
+          ],
+          "headBoundsIncludingHat": [
+            48,
+            19,
+            123,
+            77
+          ],
+          "brim": 44,
+          "grip": [
+            49,
+            104
+          ],
+          "fist": [
+            44,
+            98,
+            55,
+            110
+          ],
+          "offhand": null,
+          "weaponTip": [
+            14,
+            38
+          ],
+          "weaponAxisPoint": [
+            14,
+            38
+          ],
+          "emitter": [
+            14,
+            38
+          ],
+          "weaponAngleDegrees": 332.06,
+          "release": false,
+          "offhandFist": null,
+          "emitterOnOpaquePixel": true
+        }
+      },
+      "paletteUnion": 64,
+      "alpha": [
+        0,
+        255
+      ],
+      "headTop": [
+        19,
+        19,
+        19
+      ]
+    },
+    "archer": {
+      "walk": {
+        "file": "art/incoming/hero_archer_default_run_4f.png",
+        "sha256": "679b28fc33324add6f949f887e1f9c3a266df3098c8e61a2ad24209de893ff1f",
+        "cell": 192,
+        "frames": 4,
+        "keys": [
+          {
+            "key": 0,
+            "sourceCrop": [
+              0,
+              0,
+              724,
+              724
+            ],
+            "sourceBounds": [
+              111,
+              29,
+              599,
+              692
+            ],
+            "uniformScale": 0.22624434389140272,
+            "placement": [
+              36,
+              19
+            ],
+            "bounds": [
+              36,
+              19,
+              146,
+              169
+            ],
+            "groundPivot": [
+              96,
+              168
+            ]
+          },
+          {
+            "key": 1,
+            "sourceCrop": [
+              724,
+              0,
+              1448,
+              724
+            ],
+            "sourceBounds": [
+              113,
+              29,
+              575,
+              692
+            ],
+            "uniformScale": 0.22624434389140272,
+            "placement": [
+              42,
+              19
+            ],
+            "bounds": [
+              42,
+              19,
+              147,
+              169
+            ],
+            "groundPivot": [
+              96,
+              168
+            ]
+          },
+          {
+            "key": 2,
+            "sourceCrop": [
+              1448,
+              0,
+              2172,
+              724
+            ],
+            "sourceBounds": [
+              95,
+              32,
+              554,
+              692
+            ],
+            "uniformScale": 0.22624434389140272,
+            "placement": [
+              41,
+              20
+            ],
+            "bounds": [
+              41,
+              20,
+              145,
+              169
+            ],
+            "groundPivot": [
+              96,
+              168
+            ]
+          }
+        ],
+        "raw": "art/source/hero5/motion-v2/archer/walk.raw.png",
+        "rawSha256": "5b02c790c8d65bf39c6cd5da347edae33a5ba85ac9658bd50c2e53043e996c6f",
+        "fps": 6.25,
+        "durationsMs": [
+          160,
+          160,
+          160,
+          160
+        ]
+      },
+      "idle": {
+        "file": "art/incoming/hero_archer_default_idle_2f.png",
+        "sha256": "6c602e02b5f311e13bb43e7f0b90f6bb7cf63379816598f96d41e796be6e7911",
+        "frames": 2,
+        "cell": 192,
+        "fps": 1,
+        "durationMs": 1000,
+        "sourceNeutral": "art/incoming/hero_archer_default_idle_4f.png",
+        "sourceNeutralSha256": "e720a19a7acc3836294e7089e27674b8e6ef3d4323a5c01f55d307037d1dcbff",
+        "pixelIdenticalToNeutralFrame0": true,
+        "rigFrame": {
+          "index": 0,
+          "durationMs": 167,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            35,
+            19,
+            157,
+            169
+          ],
+          "headBoundsIncludingHat": [
+            42,
+            19,
+            129,
+            78
+          ],
+          "brim": 51,
+          "grip": [
+            141,
+            110
+          ],
+          "fist": [
+            137,
+            106,
+            146,
+            115
+          ],
+          "offhand": [
+            94,
+            111
+          ],
+          "weaponTip": [
+            143,
+            53
+          ],
+          "weaponAxisPoint": [
+            143,
+            53
+          ],
+          "emitter": null,
+          "weaponAngleDegrees": 2.01,
+          "release": false,
+          "bowGrip": [
+            141,
+            110
+          ],
+          "offhandFist": [
+            90,
+            107,
+            99,
+            116
+          ],
+          "weaponTipRole": "upper bow limb, not arrow launch point",
+          "landmarksStatus": "visually measured on final 192-cell art; opaque point snap <=6px"
+        }
+      },
+      "paletteUnion": 64,
+      "alpha": [
+        0,
+        255
+      ],
+      "headTop": [
+        19,
+        19,
+        20
+      ]
+    },
+    "assassin": {
+      "walk": {
+        "file": "art/incoming/hero_assassin_default_run_4f.png",
+        "sha256": "2ac59e44e6f8854b73dc85b7289c701415ea3b271cbf43e69815c5d0577323a4",
+        "cell": 192,
+        "frames": 4,
+        "keys": [
+          {
+            "key": 0,
+            "sourceCrop": [
+              0,
+              0,
+              724,
+              724
+            ],
+            "sourceBounds": [
+              136,
+              37,
+              586,
+              673
+            ],
+            "uniformScale": 0.234375,
+            "placement": [
+              43,
+              20
+            ],
+            "bounds": [
+              43,
+              20,
+              148,
+              169
+            ],
+            "groundPivot": [
+              96,
+              168
+            ]
+          },
+          {
+            "key": 1,
+            "sourceCrop": [
+              724,
+              0,
+              1448,
+              724
+            ],
+            "sourceBounds": [
+              136,
+              37,
+              551,
+              677
+            ],
+            "uniformScale": 0.234375,
+            "placement": [
+              43,
+              19
+            ],
+            "bounds": [
+              43,
+              19,
+              140,
+              169
+            ],
+            "groundPivot": [
+              96,
+              168
+            ]
+          },
+          {
+            "key": 2,
+            "sourceCrop": [
+              1448,
+              0,
+              2172,
+              724
+            ],
+            "sourceBounds": [
+              134,
+              37,
+              550,
+              677
+            ],
+            "uniformScale": 0.234375,
+            "placement": [
+              42,
+              19
+            ],
+            "bounds": [
+              42,
+              19,
+              140,
+              169
+            ],
+            "groundPivot": [
+              96,
+              168
+            ]
+          }
+        ],
+        "raw": "art/source/hero5/motion-v2/assassin/walk.raw.png",
+        "rawSha256": "c58060e1f60bcbd504e01d983d78b70d1a5e4f35d85ac9944d1eefcb6ae43c79",
+        "fps": 6.25,
+        "durationsMs": [
+          160,
+          160,
+          160,
+          160
+        ]
+      },
+      "idle": {
+        "file": "art/incoming/hero_assassin_default_idle_2f.png",
+        "sha256": "30e82891b9ed92608b343d1a412feed524852c8fed654dafd523ac269c24205b",
+        "frames": 2,
+        "cell": 192,
+        "fps": 1,
+        "durationMs": 1000,
+        "sourceNeutral": "art/incoming/hero_assassin_default_idle_4f.png",
+        "sourceNeutralSha256": "8e71f6cf04c577a4156edd7142a752b817d8e3508a49528ea5a68b70394a36c0",
+        "pixelIdenticalToNeutralFrame0": true,
+        "rigFrame": {
+          "index": 0,
+          "durationMs": 167,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            32,
+            19,
+            162,
+            169
+          ],
+          "headBoundsIncludingHat": [
+            60,
+            19,
+            136,
+            78
+          ],
+          "brim": 50,
+          "grip": [
+            65,
+            111
+          ],
+          "fist": [
+            61,
+            107,
+            70,
+            116
+          ],
+          "offhand": [
+            138,
+            110
+          ],
+          "weaponTip": [
+            48,
+            150
+          ],
+          "weaponAxisPoint": [
+            48,
+            150
+          ],
+          "emitter": null,
+          "weaponAngleDegrees": 203.55,
+          "release": false,
+          "secondaryGrip": [
+            138,
+            110
+          ],
+          "secondaryFist": [
+            134,
+            106,
+            143,
+            115
+          ],
+          "secondaryWeaponTip": [
+            160,
+            145
+          ],
+          "activeBlade": null,
+          "emitterRole": null,
+          "landmarksStatus": "visually located on delivered class art; nearest opaque snap"
+        }
+      },
+      "paletteUnion": 64,
+      "alpha": [
+        0,
+        255
+      ],
+      "headTop": [
+        20,
+        19,
+        19
+      ]
+    },
+    "cleric": {
+      "walk": {
+        "file": "art/incoming/hero_cleric_default_run_4f.png",
+        "sha256": "16ce3edd0e4d4ba182688664e3f340b78dc7bb2dd1dc32d40e2cbad4cf0269a5",
+        "cell": 192,
+        "frames": 4,
+        "keys": [
+          {
+            "key": 0,
+            "sourceCrop": [
+              0,
+              0,
+              724,
+              724
+            ],
+            "sourceBounds": [
+              129,
+              37,
+              607,
+              671
+            ],
+            "uniformScale": 0.23622047244094488,
+            "placement": [
+              29,
+              19
+            ],
+            "bounds": [
+              29,
+              19,
+              142,
+              169
+            ],
+            "groundPivot": [
+              96,
+              168
+            ]
+          },
+          {
+            "key": 1,
+            "sourceCrop": [
+              724,
+              0,
+              1448,
+              724
+            ],
+            "sourceBounds": [
+              131,
+              36,
+              602,
+              671
+            ],
+            "uniformScale": 0.23622047244094488,
+            "placement": [
+              29,
+              19
+            ],
+            "bounds": [
+              29,
+              19,
+              140,
+              169
+            ],
+            "groundPivot": [
+              96,
+              168
+            ]
+          },
+          {
+            "key": 2,
+            "sourceCrop": [
+              1448,
+              0,
+              2172,
+              724
+            ],
+            "sourceBounds": [
+              134,
+              37,
+              603,
+              671
+            ],
+            "uniformScale": 0.23622047244094488,
+            "placement": [
+              29,
+              19
+            ],
+            "bounds": [
+              29,
+              19,
+              140,
+              169
+            ],
+            "groundPivot": [
+              96,
+              168
+            ]
+          }
+        ],
+        "raw": "art/source/hero5/motion-v2/cleric/walk.raw.png",
+        "rawSha256": "a0ca0bbb2ec10685f42b59143236f93aa75b852d756d513956ce50525809877f",
+        "fps": 6.25,
+        "durationsMs": [
+          160,
+          160,
+          160,
+          160
+        ]
+      },
+      "idle": {
+        "file": "art/incoming/hero_cleric_default_idle_2f.png",
+        "sha256": "e6f69533ab8f8d15f6cd6d783e69bf68709447a98851535a77764815e4d85ab9",
+        "frames": 2,
+        "cell": 192,
+        "fps": 1,
+        "durationMs": 1000,
+        "sourceNeutral": "art/incoming/hero_cleric_default_idle_4f.png",
+        "sourceNeutralSha256": "c8f3b8c41565815a2a0910d4c3ecbdd30802b1d34cf2dd52c21d4fc55c05d65a",
+        "pixelIdenticalToNeutralFrame0": true,
+        "rigFrame": {
+          "index": 0,
+          "durationMs": 167,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            29,
+            19,
+            164,
+            169
+          ],
+          "headBoundsIncludingHat": [
+            69,
+            19,
+            138,
+            80
+          ],
+          "brim": 47,
+          "grip": [
+            61,
+            95
+          ],
+          "fist": [
+            57,
+            91,
+            66,
+            100
+          ],
+          "offhand": [
+            142,
+            107
+          ],
+          "weaponTip": [
+            51,
+            21
+          ],
+          "weaponAxisPoint": [
+            51,
+            43
+          ],
+          "emitter": null,
+          "weaponAngleDegrees": 349.11,
+          "release": false,
+          "secondaryGrip": [
+            142,
+            107
+          ],
+          "secondaryFist": [
+            138,
+            103,
+            147,
+            112
+          ],
+          "gemLightCenter": [
+            51,
+            43
+          ],
+          "bookPoint": [
+            155,
+            81
+          ],
+          "emitterRole": null,
+          "landmarksStatus": "visually located on final class pixels, nearest opaque snap"
+        }
+      },
+      "paletteUnion": 64,
+      "alpha": [
+        0,
+        255
+      ],
+      "headTop": [
+        19,
+        19,
+        19
+      ]
+    },
+    "mage": {
+      "walk": {
+        "file": "art/incoming/hero_mage_default_run_4f.png",
+        "sha256": "81445d51d1c00ead85cf88dcd5902cde86636b7d88b7c791dda5d6a05ff84521",
+        "cell": 192,
+        "frames": 4,
+        "keys": [
+          {
+            "key": 0,
+            "phase": "contact-A",
+            "sourceCrop": [
+              0,
+              0,
+              724,
+              724
+            ],
+            "sourceBounds": [
+              145,
+              20,
+              650,
+              676
+            ],
+            "uniformScale": 0.22865853658536586,
+            "placement": [
+              35,
+              19
+            ],
+            "bounds": [
+              35,
+              19,
+              150,
+              169
+            ],
+            "groundPivot": [
+              96,
+              168
+            ]
+          },
+          {
+            "key": 1,
+            "phase": "passing",
+            "sourceCrop": [
+              724,
+              0,
+              1448,
+              724
+            ],
+            "sourceBounds": [
+              139,
+              20,
+              643,
+              676
+            ],
+            "uniformScale": 0.22865853658536586,
+            "placement": [
+              35,
+              19
+            ],
+            "bounds": [
+              35,
+              19,
+              150,
+              169
+            ],
+            "groundPivot": [
+              96,
+              168
+            ]
+          },
+          {
+            "key": 2,
+            "phase": "contact-B",
+            "sourceCrop": [
+              1448,
+              0,
+              2172,
+              724
+            ],
+            "sourceBounds": [
+              142,
+              20,
+              638,
+              676
+            ],
+            "uniformScale": 0.22865853658536586,
+            "placement": [
+              35,
+              19
+            ],
+            "bounds": [
+              35,
+              19,
+              148,
+              169
+            ],
+            "groundPivot": [
+              96,
+              168
+            ]
+          }
+        ],
+        "raw": "art/source/hero5/motion-test/mage-v2/final-keys.raw.png",
+        "rawSha256": "409fc3586129e1f8eb7f39dfa2094e4bbf51937b62282a62bd803776dfacc706",
+        "fps": 6.25,
+        "durationsMs": [
+          160,
+          160,
+          160,
+          160
+        ]
+      },
+      "idle": {
+        "file": "art/incoming/hero_mage_default_idle_2f.png",
+        "sha256": "0ff7862cac754a5d27b5013e7f91cd4b7fc2d8dba9d9bebb58d94ca370efa7f3",
+        "frames": 2,
+        "cell": 192,
+        "fps": 1,
+        "durationMs": 1000,
+        "sourceNeutral": "art/incoming/hero_mage_default_idle_4f.png",
+        "sourceNeutralSha256": "c468927602a9eeb93fcadd7aaf1c66ebd8c75a950c962149e92a10a6e91487a0",
+        "pixelIdenticalToNeutralFrame0": true,
+        "rigFrame": {
+          "index": 0,
+          "durationMs": 167,
+          "groundPivot": [
+            96,
+            168
+          ],
+          "bodyBounds": [
+            35,
+            19,
+            158,
+            169
+          ],
+          "headBoundsIncludingHat": [
+            35,
+            19,
+            130,
+            78
+          ],
+          "brim": 48,
+          "grip": [
+            132,
+            91
+          ],
+          "fist": [
+            127,
+            85,
+            138,
+            97
+          ],
+          "offhand": [
+            57,
+            115
+          ],
+          "weaponTip": [
+            147,
+            27
+          ],
+          "weaponAxisPoint": [
+            147,
+            27
+          ],
+          "emitter": [
+            142,
+            47
+          ],
+          "weaponAngleDegrees": 13.19,
+          "release": false,
+          "offhandFist": [
+            53,
+            110,
+            62,
+            120
+          ],
+          "gemCentre": [
+            142,
+            47
+          ],
+          "emitters": [
+            {
+              "kind": "staffGem",
+              "point": [
+                142,
+                47
+              ],
+              "onOpaquePixel": true
+            }
+          ],
+          "emitterOnOpaquePixel": true
+        }
+      },
+      "paletteUnion": 64,
+      "alpha": [
+        0,
+        255
+      ],
+      "headTop": [
+        19,
+        19,
+        19
+      ]
+    }
+  },
+  "runtimeIntegrationClaimed": false,
+  "outputs": [
+    {
+      "file": "docs/art-previews/hero5-walk-v2-party.gif",
+      "sha256": "e293461a91ad4f9ccdb0676959d20c2be4823fd212ae0e44f6cc697118e0d06c",
+      "frames": 4,
+      "durationMs": 640
+    },
+    {
+      "file": "docs/art-previews/hero5-walk-v2-game-scale.gif",
+      "sha256": "3912e69bb95e865ea3f7ab39507fcf0bbf86bade7c0eff6722c2440db4cef50c",
+      "frames": 64,
+      "durationMs": 2560
+    }
+  ],
+  "builderSha256": "81d793e91873fcecb10ea3e522fa19f1c64c6ac8b3cfe87f6d7780edd81329f3",
+  "pipeline": {
+    "passed": true,
+    "freshPngCount": 10,
+    "mode": "COPY192",
+    "pngBytesExact": true,
+    "rgbaPixelsExact": 1105920,
+    "unchangedEvidencePng": 25,
+    "unchangedShaVerified": true
+  },
+  "runtimeManifest": {
+    "file": "docs/art-previews/hero5-runtime-v2.json",
+    "sha256": "fde572b71daffbd2709c8b15d9f12a8d7a398f98e9e098b3a46eb6fd39902fd8"
+  },
+  "measuredAnchorKeys": 15,
+  "measuredPointAdjustments": [
+    {
+      "point": "mage.2.weaponTip",
+      "seed": [
+        139,
+        28
+      ],
+      "actualOpaquePoint": [
+        137,
+        30
+      ],
+      "distance": 2.828
+    }
+  ],
+  "manifestBuilderSha256": "3e61c8bf36d4658b4dd3d4d7e3c3e14cd3c7748afc318aa252200daa303bdb09"
+}

@@ -1,0 +1,168 @@
+{
+  "task": "MAP-POI-G1",
+  "reviewer": "Codex head",
+  "technicalPass": true,
+  "assets": [
+    {
+      "file": "prop_town_quest_board.png",
+      "sha256": "c79befb2d00d784cb9d260dcdc4e1a751245d9e1066a908db1deb3c5ca4fcd3d",
+      "grid": [
+        140,
+        160
+      ],
+      "scale": 3,
+      "visibleColors": 47,
+      "alpha": [
+        0,
+        255
+      ],
+      "bodyBounds": [
+        4,
+        8,
+        136,
+        159
+      ],
+      "shadowBounds": [
+        34,
+        151,
+        124,
+        158
+      ],
+      "nativeRgbaExact": true,
+      "incomingFullRgbaExact": true,
+      "rawSourceShaVerified": true
+    },
+    {
+      "file": "prop_town_fountain.png",
+      "sha256": "f53f150a55974064e0a65acb2ca3fd201b3e0a2651e8652f632dd7064f249dd7",
+      "grid": [
+        400,
+        300
+      ],
+      "scale": 3,
+      "visibleColors": 47,
+      "alpha": [
+        0,
+        255
+      ],
+      "bodyBounds": [
+        21,
+        5,
+        378,
+        299
+      ],
+      "shadowBounds": [
+        31,
+        284,
+        388,
+        298
+      ],
+      "nativeRgbaExact": true,
+      "incomingFullRgbaExact": true,
+      "rawSourceShaVerified": true
+    }
+  ],
+  "incomingPixelsCompared": 1330752,
+  "nativePixelsCompared": 191552,
+  "visualPass": true,
+  "runtimeIntegrated": false,
+  "wholeMapComplete": false,
+  "water": {
+    "file": "prop_town_fountain_water_3f.png",
+    "sha256": "cd5c781d11ccacd9f193a8ee86d13c111950718edce55c300e148c9875ee0f28",
+    "nativePixels": 49152,
+    "framesUnique": 3,
+    "emitterPoints": [
+      [
+        12,
+        52
+      ],
+      [
+        116,
+        52
+      ]
+    ],
+    "falseCentralEmitterRemoved": true,
+    "anchors": {
+      "rimSpouts": [
+        [
+          12,
+          52
+        ],
+        [
+          116,
+          52
+        ]
+      ],
+      "upperRippleGeometry": {
+        "centre": [
+          64,
+          35
+        ],
+        "occludedCentre": true
+      },
+      "impacts": [
+        [
+          6,
+          116
+        ],
+        [
+          122,
+          116
+        ]
+      ],
+      "fountainOverlayOrigin": [
+        136,
+        64
+      ],
+      "globalRimSpouts": [
+        [
+          148,
+          116
+        ],
+        [
+          252,
+          116
+        ]
+      ],
+      "globalUpperRippleGeometry": {
+        "centre": [
+          200,
+          99
+        ],
+        "occludedCentre": true
+      },
+      "globalImpacts": [
+        [
+          142,
+          180
+        ],
+        [
+          258,
+          180
+        ]
+      ],
+      "centralWaterEmitter": null
+    }
+  },
+  "gif": {
+    "file": "docs/art-previews/map-poi-plaza.gif",
+    "sha256": "5b0e69c986f044b6c93cd3be226066f9bc56c87e1b402aea2188666691c30cdf",
+    "frames": 3,
+    "durationsMs": [
+      120,
+      120,
+      120
+    ],
+    "dimensions": [
+      1920,
+      1080
+    ]
+  },
+  "visualReview": {
+    "nativeBoardFountainWaterPhasesOpened": true,
+    "actualGifAllThreeFramesOpened": true,
+    "actualHero5ScaleOpened": true,
+    "revisions": "Removed false central emitter pixel/claim; source actually depicts two rim spill streams and upper pool ripples with the central stone occluding the middle. Updated proof uses new moss/leaf rather than old pale N49 patch. Two props stay byte-identical to first head QA."
+  }
+}
