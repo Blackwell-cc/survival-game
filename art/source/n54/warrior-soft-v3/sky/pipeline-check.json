@@ -1,0 +1,53 @@
+{
+  "command": [
+    "npm.cmd",
+    "run",
+    "art",
+    "--",
+    "--out=D:/UPCLASS-W2-WARRIOR-V3-SKY-CHECK",
+    "D:\\UPCLASS-W2\\art\\source\\n54\\warrior-soft-v3\\sky\\candidates\\fx_legend_warrior_sky_sword_smooth.png",
+    "D:\\UPCLASS-W2\\art\\source\\n54\\warrior-soft-v3\\sky\\candidates\\fx_legend_warrior_sky_warning_smooth.png",
+    "D:\\UPCLASS-W2\\art\\source\\n54\\warrior-soft-v3\\sky\\candidates\\fx_legend_warrior_sky_impact_smooth.png"
+  ],
+  "returnCode": 0,
+  "stdout": "\n> game-online@0.0.1 art\n> node tools/pixelate.mjs --out=D:/UPCLASS-W2-WARRIOR-V3-SKY-CHECK D:\\UPCLASS-W2\\art\\source\\n54\\warrior-soft-v3\\sky\\candidates\\fx_legend_warrior_sky_sword_smooth.png D:\\UPCLASS-W2\\art\\source\\n54\\warrior-soft-v3\\sky\\candidates\\fx_legend_warrior_sky_warning_smooth.png D:\\UPCLASS-W2\\art\\source\\n54\\warrior-soft-v3\\sky\\candidates\\fx_legend_warrior_sky_impact_smooth.png\n\nOK   fx_legend_warrior_sky_sword_smooth.png: 1024x1024 is an exact x2 pixel grid -> 512x512, unchanged otherwise\nOK   fx_legend_warrior_sky_warning_smooth.png: 1024x1024 is an exact x2 pixel grid -> 512x512, unchanged otherwise\nOK   fx_legend_warrior_sky_impact_smooth.png: 1024x1024 is an exact x2 pixel grid -> 512x512, unchanged otherwise\n\n3 converted, 0 failed -> D:/UPCLASS-W2-WARRIOR-V3-SKY-CHECK\n",
+  "stderr": "",
+  "passed": true,
+  "checks": [
+    {
+      "key": "sword",
+      "nativePixels": 262144,
+      "outputSize": [
+        512,
+        512
+      ],
+      "fullRGBAexact": true,
+      "outputSHA256": "e590dc89013d894d98ea1cd4d00c5b824a111ec61d07201030c0182492c921e5",
+      "outputRGBA_SHA256": "39f03c9061e7ea72e660b3b24bb733af86caed245863de895d6d6f4ee3fc4311"
+    },
+    {
+      "key": "warning",
+      "nativePixels": 262144,
+      "outputSize": [
+        512,
+        512
+      ],
+      "fullRGBAexact": true,
+      "outputSHA256": "a6592d377ba59c27f888e753a2651faeeec3d1ad3185555e54302f873a655916",
+      "outputRGBA_SHA256": "793ad87167392e6822c25920d0dc27d2901da537ed7761fe976b3382339104a9"
+    },
+    {
+      "key": "impact",
+      "nativePixels": 262144,
+      "outputSize": [
+        512,
+        512
+      ],
+      "fullRGBAexact": true,
+      "outputSHA256": "4d5b878481c431120f740a86a0945dc7b44fb3e60e2acb3a445ff39b60d75353",
+      "outputRGBA_SHA256": "f38db8bfd9f3e955cab03a4b472722ca671214c5741d5531972be7cb2bbb9e9c"
+    }
+  ],
+  "fullNativePixels": 786432,
+  "fullRGBABytes": 3145728
+}
