@@ -6,7 +6,7 @@
     "Ordinary monsters should be easy enough to clear",
     "Dragon boss should feel closely matched"
   ],
-  "status": "Art16of18combat skills delivered; remaining2notcomplete; actualgameverificationpending",
+  "status": "Art18of18complete; actual Code integration, gameplay balance and deployment unverified",
   "sourceContract": {
     "file": "src/data/skills.ts",
     "sha256": "d0849f258b64e318205cc75af30dadbc85e5c0e53c1c6649a5aa82b02c97d698",
@@ -105,9 +105,13 @@
       "skillId": "bladeOrbit",
       "class": "warrior",
       "visualDirectionByHead": "Distinct orbiting legendary sword silhouettes and short controlled hit bursts.",
-      "legendCombatFXComplete": false,
+      "legendCombatFXComplete": true,
       "actualGameVerified": false,
-      "gameplayNumbers": "Code-owned; none assigned by art"
+      "gameplayNumbers": "Code-owned; none assigned by art",
+      "canonicalAssets": [
+        "art/incoming/fx_legend_warrior_bladeorbit_blade_4f.png",
+        "art/incoming/fx_legend_warrior_bladeorbit_hit_4f.png"
+      ]
     },
     {
       "skillId": "skyBlades",
@@ -217,9 +221,14 @@
       "skillId": "iceLance",
       "class": "mage",
       "visualDirectionByHead": "Long faceted crystalline lance, cold energy wake and sharp shatter impact.",
-      "legendCombatFXComplete": false,
+      "legendCombatFXComplete": true,
       "actualGameVerified": false,
-      "gameplayNumbers": "Code-owned; none assigned by art"
+      "gameplayNumbers": "Code-owned; none assigned by art",
+      "canonicalAssets": [
+        "art/incoming/fx_legend_mage_icelance_flight_4f.png",
+        "art/incoming/fx_legend_mage_icelance_trail_4f.png",
+        "art/incoming/fx_legend_mage_icelance_shatter_4f.png"
+      ]
     },
     {
       "skillId": "thunderStorm",
@@ -240,12 +249,12 @@
     "legendaryBodyAndAmbientFX": 20,
     "selectedMinionBodyAndFX": 20
   },
-  "newlyGeneratedAssets": 44,
+  "newlyGeneratedAssets": 49,
   "CodeAcknowledged": false,
   "runtimeIntegrated": false,
   "playURL": null,
-  "generatedOriginalsIncludingRejectedHistory": 45,
-  "newCanonicalAssets": 44,
+  "generatedOriginalsIncludingRejectedHistory": 51,
+  "newCanonicalAssets": 49,
   "artCompletedSkillIDs": [
     "broadSlash",
     "magicBolt",
@@ -262,7 +271,9 @@
     "manaShield",
     "blink",
     "skyBlades",
-    "thunderStorm"
+    "thunderStorm",
+    "bladeOrbit",
+    "iceLance"
   ],
   "newCanonicalIsSeparateFromExistingLegendaryOutfit20": true
 }
