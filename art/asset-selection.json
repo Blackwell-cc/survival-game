@@ -3850,10 +3850,30 @@
         "fx_legend_embers_4f.png"
       ],
       "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
-        "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
-      }
+        "status": "integrated-user-reported",
+        "description": "Claude Code implemented Scene1 and playtested Warrior/Mage75s with0errors, reported by owner; not Head gameplay verification or deployment.",
+        "integrationScope": "scene1: lair entrance",
+        "CodeACK": true,
+        "runtimeIntegrated": true,
+        "deployed": false,
+        "reportedCodeCommits": [
+          "ee8652b",
+          "fd86f11"
+        ],
+        "evidence": "art/source/n54/integration/scene1-code-ack-20261206.json",
+        "notes": "Full remote Code commits not yet available after fetch at acknowledgement. Preserve the distinction between owner-relayed Claude report, Code-source verification, gameplay scene scope and deploy."
+      },
+      "integrationHistory": [
+        {
+          "stage": "before owner-relayed Scene1 Code ACK on2026-12-06",
+          "defaultUsage": {
+            "status": "ready-to-integrate",
+            "description": "Owner-selected max-level legendary set: checked canonical20/20; all art delivered, Code adapter and actual game verification pending.",
+            "notes": "Actual plan/runtime manifest declares missing states, if any, and Codeadapter/attachment verification pending. Original imagegen sources and Head visual/pipeline QA retained. This does not approve other N54 creature/arena PartB or claim gameplay/deployment."
+          },
+          "usageOverrides": {}
+        }
+      ]
     },
     {
       "id": "N55",
@@ -3916,10 +3936,30 @@
         "fx_lair_mounted_hoof_wake_4f.png"
       ],
       "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
-        "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
-      }
+        "status": "integrated-user-reported",
+        "description": "Claude Code implemented Scene1 and playtested Warrior/Mage75s with0errors, reported by owner; not Head gameplay verification or deployment.",
+        "integrationScope": "scene1: lair entrance",
+        "CodeACK": true,
+        "runtimeIntegrated": true,
+        "deployed": false,
+        "reportedCodeCommits": [
+          "ee8652b",
+          "fd86f11"
+        ],
+        "evidence": "art/source/n54/integration/scene1-code-ack-20261206.json",
+        "notes": "Full remote Code commits not yet available after fetch at acknowledgement. Preserve the distinction between owner-relayed Claude report, Code-source verification, gameplay scene scope and deploy."
+      },
+      "integrationHistory": [
+        {
+          "stage": "before owner-relayed Scene1 Code ACK on2026-12-06",
+          "defaultUsage": {
+            "status": "ready-to-integrate",
+            "description": "Owner-selected lower-row four monsters; checked art20/20. All art delivered; Code adapter/game verification pending.",
+            "notes": "Use canonical body/FX and actual measured rig. Old8guardian/drake options rejected. No code balance, integration or deployment claim."
+          },
+          "usageOverrides": {}
+        }
+      ]
     },
     {
       "id": "N54-LEGEND-SKILLS",
@@ -3983,9 +4023,135 @@
         "fx_legend_mage_icelance_shatter_4f.png"
       ],
       "defaultUsage": {
-        "status": "ready-to-integrate",
-        "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
-        "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+        "status": "integrated-user-reported",
+        "description": "Scene1 uses41of49 sheets according to Claude Code report relayed by owner;8 deferred sheets have no game event yet and must not be redrawn.",
+        "integrationScope": "scene1: lair entrance",
+        "CodeACK": true,
+        "runtimeIntegrated": true,
+        "deployed": false,
+        "reportedCodeCommits": [
+          "ee8652b",
+          "fd86f11"
+        ],
+        "evidence": "art/source/n54/integration/scene1-code-ack-20261206.json",
+        "notes": "Full remote Code commits not yet available after fetch at acknowledgement. Preserve the distinction between owner-relayed Claude report, Code-source verification, gameplay scene scope and deploy."
+      },
+      "integrationHistory": [
+        {
+          "stage": "before owner-relayed Scene1 Code ACK on2026-12-06",
+          "defaultUsage": {
+            "status": "ready-to-integrate",
+            "description": "Owner asks spectacular legendary/story skills. Art complete for18/18 skills; remaining0notcomplete. Code/game verification pending.",
+            "notes": "Use actual legendary256rig and authoritative simulation events. Separate from outfitFX20/normalN53. Artproofnotruntime; no CodeACK/playtest/deployclaim."
+          },
+          "usageOverrides": {}
+        }
+      ],
+      "usageOverrides": {
+        "fx_legend_mage_manashield_break_4f.png": {
+          "status": "ready-to-integrate",
+          "description": "Existing approved art retained; Scene1 has no matching runtime event yet. Do not redraw.",
+          "integrationScope": "scene1 deferred event",
+          "CodeACK": true,
+          "runtimeIntegrated": false,
+          "deployed": false,
+          "reportedCodeCommits": [
+            "ee8652b",
+            "fd86f11"
+          ],
+          "evidence": "art/source/n54/integration/scene1-code-ack-20261206.json"
+        },
+        "fx_legend_warrior_swordwave_charge_4f.png": {
+          "status": "ready-to-integrate",
+          "description": "Existing approved art retained; Scene1 has no matching runtime event yet. Do not redraw.",
+          "integrationScope": "scene1 deferred event",
+          "CodeACK": true,
+          "runtimeIntegrated": false,
+          "deployed": false,
+          "reportedCodeCommits": [
+            "ee8652b",
+            "fd86f11"
+          ],
+          "evidence": "art/source/n54/integration/scene1-code-ack-20261206.json"
+        },
+        "fx_legend_warrior_bladeorbit_hit_4f.png": {
+          "status": "ready-to-integrate",
+          "description": "Existing approved art retained; Scene1 has no matching runtime event yet. Do not redraw.",
+          "integrationScope": "scene1 deferred event",
+          "CodeACK": true,
+          "runtimeIntegrated": false,
+          "deployed": false,
+          "reportedCodeCommits": [
+            "ee8652b",
+            "fd86f11"
+          ],
+          "evidence": "art/source/n54/integration/scene1-code-ack-20261206.json"
+        },
+        "fx_legend_mage_icelance_trail_4f.png": {
+          "status": "ready-to-integrate",
+          "description": "Existing approved art retained; Scene1 has no matching runtime event yet. Do not redraw.",
+          "integrationScope": "scene1 deferred event",
+          "CodeACK": true,
+          "runtimeIntegrated": false,
+          "deployed": false,
+          "reportedCodeCommits": [
+            "ee8652b",
+            "fd86f11"
+          ],
+          "evidence": "art/source/n54/integration/scene1-code-ack-20261206.json"
+        },
+        "fx_legend_warrior_warcry_aura_4f.png": {
+          "status": "ready-to-integrate",
+          "description": "Existing approved art retained; Scene1 has no matching runtime event yet. Do not redraw.",
+          "integrationScope": "scene1 deferred event",
+          "CodeACK": true,
+          "runtimeIntegrated": false,
+          "deployed": false,
+          "reportedCodeCommits": [
+            "ee8652b",
+            "fd86f11"
+          ],
+          "evidence": "art/source/n54/integration/scene1-code-ack-20261206.json"
+        },
+        "fx_legend_mage_magicbolt_charge_4f.png": {
+          "status": "ready-to-integrate",
+          "description": "Existing approved art retained; Scene1 has no matching runtime event yet. Do not redraw.",
+          "integrationScope": "scene1 deferred event",
+          "CodeACK": true,
+          "runtimeIntegrated": false,
+          "deployed": false,
+          "reportedCodeCommits": [
+            "ee8652b",
+            "fd86f11"
+          ],
+          "evidence": "art/source/n54/integration/scene1-code-ack-20261206.json"
+        },
+        "fx_legend_mage_fireball_charge_4f.png": {
+          "status": "ready-to-integrate",
+          "description": "Existing approved art retained; Scene1 has no matching runtime event yet. Do not redraw.",
+          "integrationScope": "scene1 deferred event",
+          "CodeACK": true,
+          "runtimeIntegrated": false,
+          "deployed": false,
+          "reportedCodeCommits": [
+            "ee8652b",
+            "fd86f11"
+          ],
+          "evidence": "art/source/n54/integration/scene1-code-ack-20261206.json"
+        },
+        "fx_legend_mage_manashield_loop_4f.png": {
+          "status": "ready-to-integrate",
+          "description": "Existing approved art retained; Scene1 has no matching runtime event yet. Do not redraw.",
+          "integrationScope": "scene1 deferred event",
+          "CodeACK": true,
+          "runtimeIntegrated": false,
+          "deployed": false,
+          "reportedCodeCommits": [
+            "ee8652b",
+            "fd86f11"
+          ],
+          "evidence": "art/source/n54/integration/scene1-code-ack-20261206.json"
+        }
       }
     }
   ]

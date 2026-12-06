@@ -61,10 +61,10 @@
 | MAP-TEX ของตกแต่งแมพใหม่ — มอส ใบไม้ และซากหิน 4 PNG | 4 | 2 | 4 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-tex-additions-backgrounds.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | MAP-POI ประตูผ่านโซนและหลักนำทาง — 5 PNG (น้ำพุ/บอร์ด3ไฟล์แทนใน N50) | 5 | 2 | 5 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/map-poi-gate-native-atlas.png) · [GIF](art-previews/map-poi-gate-staged-compact.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | HERO5 ตัวละครหลักทั้ง5 HERO5 native192 — เดินก้าวสั้นv2ตามที่เจ้าของผ่าน +ยืนนิ่ง ครบ35PNG | 35 | 1 | 35 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/hero5-walk-v2-party.png) · [GIF](art-previews/hero5-walk-v2-party.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N54-LEGEND ชุดตำนาน Warrior/Mage ที่เจ้าของเลือก — ส่งแล้ว20/20ไฟล์ | 20 | 2 | 20 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-legend-hero-effects.png) · [GIF](art-previews/n54-legend-hero-effects.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N54-LEGEND ชุดตำนาน Warrior/Mage ที่เจ้าของเลือก — ส่งแล้ว20/20ไฟล์ | 20 | 2 | 20 ใช้แล้วตามรายงานจากผู้ใช้ | [ดูภาพ](art-previews/n54-legend-hero-effects.png) · [GIF](art-previews/n54-legend-hero-effects.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N55 ไอคอนพาสซีฟใหม่ 3 อัน (เกราะแกร่ง สายตาคม ใฝ่รู้) — แปลงแล้ว ยังไม่ใส่ในเกม | 3 | 1 | 3 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n55-passive-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N54-MINIONS มอนสเตอร์รังมังกร4ตัวตามภาพที่เจ้าของเลือก — 20/20ไฟล์ | 20 | 2 | 20 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-minions-four-gameproof.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N54-LEGEND-SKILLS สกิลตำนาน18จาก18สกิล — 49แผ่น | 49 | 2 | 49 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-legend-skills-batch10-game-scale.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N54-MINIONS มอนสเตอร์รังมังกร4ตัวตามภาพที่เจ้าของเลือก — 20/20ไฟล์ | 20 | 2 | 20 ใช้แล้วตามรายงานจากผู้ใช้ | [ดูภาพ](art-previews/n54-minions-four-gameproof.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N54-LEGEND-SKILLS สกิลตำนาน18จาก18สกิล — 49แผ่น | 49 | 2 | 41 ใช้แล้วตามรายงานจากผู้ใช้ / 8 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-legend-skills-batch10-game-scale.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -1186,26 +1186,26 @@
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [hero_warrior_legendary_idle_2f.png](../art/incoming/hero_warrior_legendary_idle_2f.png) | 512×256 | `fcdfef8c22b8` | พร้อมให้ Claude นำเข้า |
-| [hero_warrior_legendary_run_4f.png](../art/incoming/hero_warrior_legendary_run_4f.png) | 1024×256 | `965243f4262a` | พร้อมให้ Claude นำเข้า |
-| [hero_warrior_legendary_attack_6f.png](../art/incoming/hero_warrior_legendary_attack_6f.png) | 1536×256 | `70efc809a0d0` | พร้อมให้ Claude นำเข้า |
-| [hero_warrior_legendary_cast_6f.png](../art/incoming/hero_warrior_legendary_cast_6f.png) | 1536×256 | `051fbc8d451d` | พร้อมให้ Claude นำเข้า |
-| [hero_warrior_legendary_hurt_2f.png](../art/incoming/hero_warrior_legendary_hurt_2f.png) | 512×256 | `6f33b8e95998` | พร้อมให้ Claude นำเข้า |
-| [hero_warrior_legendary_death_6f.png](../art/incoming/hero_warrior_legendary_death_6f.png) | 1536×256 | `102769a8369b` | พร้อมให้ Claude นำเข้า |
-| [hero_mage_legendary_idle_2f.png](../art/incoming/hero_mage_legendary_idle_2f.png) | 512×256 | `aab99c43ea09` | พร้อมให้ Claude นำเข้า |
-| [hero_mage_legendary_run_4f.png](../art/incoming/hero_mage_legendary_run_4f.png) | 1024×256 | `c4a5f0ba7c58` | พร้อมให้ Claude นำเข้า |
-| [hero_mage_legendary_attack_6f.png](../art/incoming/hero_mage_legendary_attack_6f.png) | 1536×256 | `b13b6cb4f6f2` | พร้อมให้ Claude นำเข้า |
-| [hero_mage_legendary_cast_6f.png](../art/incoming/hero_mage_legendary_cast_6f.png) | 1536×256 | `eb7530cb7ad1` | พร้อมให้ Claude นำเข้า |
-| [hero_mage_legendary_hurt_2f.png](../art/incoming/hero_mage_legendary_hurt_2f.png) | 512×256 | `0971f9d71799` | พร้อมให้ Claude นำเข้า |
-| [hero_mage_legendary_death_6f.png](../art/incoming/hero_mage_legendary_death_6f.png) | 1536×256 | `a3510cf8b5a0` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_ground_circle_4f.png](../art/incoming/fx_legend_ground_circle_4f.png) | 1024×256 | `168c663e3b6a` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_warrior_dragon_spirit_4f.png](../art/incoming/fx_legend_warrior_dragon_spirit_4f.png) | 1024×256 | `356de2083c21` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_warrior_weapon_flame_4f.png](../art/incoming/fx_legend_warrior_weapon_flame_4f.png) | 512×128 | `30fd4d79b88a` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_halo_ribbons_4f.png](../art/incoming/fx_legend_mage_halo_ribbons_4f.png) | 1024×256 | `412a47f26c6f` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_crystals_4f.png](../art/incoming/fx_legend_mage_crystals_4f.png) | 1024×256 | `86a2939181eb` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_book_4f.png](../art/incoming/fx_legend_mage_book_4f.png) | 512×128 | `729c5787940f` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_staff_flame_4f.png](../art/incoming/fx_legend_mage_staff_flame_4f.png) | 512×128 | `bd78cb439503` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_embers_4f.png](../art/incoming/fx_legend_embers_4f.png) | 1024×256 | `31dd0e3a769c` | พร้อมให้ Claude นำเข้า |
+| [hero_warrior_legendary_idle_2f.png](../art/incoming/hero_warrior_legendary_idle_2f.png) | 512×256 | `fcdfef8c22b8` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [hero_warrior_legendary_run_4f.png](../art/incoming/hero_warrior_legendary_run_4f.png) | 1024×256 | `965243f4262a` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [hero_warrior_legendary_attack_6f.png](../art/incoming/hero_warrior_legendary_attack_6f.png) | 1536×256 | `70efc809a0d0` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [hero_warrior_legendary_cast_6f.png](../art/incoming/hero_warrior_legendary_cast_6f.png) | 1536×256 | `051fbc8d451d` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [hero_warrior_legendary_hurt_2f.png](../art/incoming/hero_warrior_legendary_hurt_2f.png) | 512×256 | `6f33b8e95998` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [hero_warrior_legendary_death_6f.png](../art/incoming/hero_warrior_legendary_death_6f.png) | 1536×256 | `102769a8369b` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [hero_mage_legendary_idle_2f.png](../art/incoming/hero_mage_legendary_idle_2f.png) | 512×256 | `aab99c43ea09` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [hero_mage_legendary_run_4f.png](../art/incoming/hero_mage_legendary_run_4f.png) | 1024×256 | `c4a5f0ba7c58` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [hero_mage_legendary_attack_6f.png](../art/incoming/hero_mage_legendary_attack_6f.png) | 1536×256 | `b13b6cb4f6f2` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [hero_mage_legendary_cast_6f.png](../art/incoming/hero_mage_legendary_cast_6f.png) | 1536×256 | `eb7530cb7ad1` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [hero_mage_legendary_hurt_2f.png](../art/incoming/hero_mage_legendary_hurt_2f.png) | 512×256 | `0971f9d71799` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [hero_mage_legendary_death_6f.png](../art/incoming/hero_mage_legendary_death_6f.png) | 1536×256 | `a3510cf8b5a0` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_ground_circle_4f.png](../art/incoming/fx_legend_ground_circle_4f.png) | 1024×256 | `168c663e3b6a` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_warrior_dragon_spirit_4f.png](../art/incoming/fx_legend_warrior_dragon_spirit_4f.png) | 1024×256 | `356de2083c21` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_warrior_weapon_flame_4f.png](../art/incoming/fx_legend_warrior_weapon_flame_4f.png) | 512×128 | `30fd4d79b88a` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_mage_halo_ribbons_4f.png](../art/incoming/fx_legend_mage_halo_ribbons_4f.png) | 1024×256 | `412a47f26c6f` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_mage_crystals_4f.png](../art/incoming/fx_legend_mage_crystals_4f.png) | 1024×256 | `86a2939181eb` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_mage_book_4f.png](../art/incoming/fx_legend_mage_book_4f.png) | 512×128 | `729c5787940f` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_mage_staff_flame_4f.png](../art/incoming/fx_legend_mage_staff_flame_4f.png) | 512×128 | `bd78cb439503` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_embers_4f.png](../art/incoming/fx_legend_embers_4f.png) | 1024×256 | `31dd0e3a769c` | ใช้แล้วตามรายงานจากผู้ใช้ |
 
 ### N55 — ไอคอนพาสซีฟใหม่ 3 อัน (เกราะแกร่ง สายตาคม ใฝ่รู้) — แปลงแล้ว ยังไม่ใส่ในเกม
 
@@ -1223,26 +1223,26 @@
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [mon_lair_axe_idle_2f.png](../art/incoming/mon_lair_axe_idle_2f.png) | 512×256 | `c0d28b0c4ab8` | พร้อมให้ Claude นำเข้า |
-| [mon_lair_axe_move_4f.png](../art/incoming/mon_lair_axe_move_4f.png) | 1024×256 | `264ffdfe2595` | พร้อมให้ Claude นำเข้า |
-| [mon_lair_axe_attack_4f.png](../art/incoming/mon_lair_axe_attack_4f.png) | 1024×256 | `0b08eea609c4` | พร้อมให้ Claude นำเข้า |
-| [mon_lair_brute_idle_2f.png](../art/incoming/mon_lair_brute_idle_2f.png) | 512×256 | `4a35e6617e63` | พร้อมให้ Claude นำเข้า |
-| [mon_lair_brute_move_4f.png](../art/incoming/mon_lair_brute_move_4f.png) | 1024×256 | `2ba896875399` | พร้อมให้ Claude นำเข้า |
-| [mon_lair_brute_attack_4f.png](../art/incoming/mon_lair_brute_attack_4f.png) | 1024×256 | `8904fb1d68f8` | พร้อมให้ Claude นำเข้า |
-| [fx_lair_axe_plume_4f.png](../art/incoming/fx_lair_axe_plume_4f.png) | 384×96 | `d979880a2811` | พร้อมให้ Claude นำเข้า |
-| [fx_lair_axe_strike_4f.png](../art/incoming/fx_lair_axe_strike_4f.png) | 512×128 | `70f9bb68fe15` | พร้อมให้ Claude นำเข้า |
-| [fx_lair_brute_torch_4f.png](../art/incoming/fx_lair_brute_torch_4f.png) | 256×64 | `3db5c8dcf89e` | พร้อมให้ Claude นำเข้า |
-| [fx_lair_brute_punch_4f.png](../art/incoming/fx_lair_brute_punch_4f.png) | 512×128 | `b7703ce16cf2` | พร้อมให้ Claude นำเข้า |
-| [mon_lair_caster_idle_2f.png](../art/incoming/mon_lair_caster_idle_2f.png) | 512×256 | `c05b275189cd` | พร้อมให้ Claude นำเข้า |
-| [mon_lair_caster_move_4f.png](../art/incoming/mon_lair_caster_move_4f.png) | 1024×256 | `20f2b9c204bd` | พร้อมให้ Claude นำเข้า |
-| [mon_lair_caster_attack_4f.png](../art/incoming/mon_lair_caster_attack_4f.png) | 1024×256 | `c1a6d0facc0d` | พร้อมให้ Claude นำเข้า |
-| [mon_lair_mounted_idle_2f.png](../art/incoming/mon_lair_mounted_idle_2f.png) | 512×256 | `09ee68f7cfc2` | พร้อมให้ Claude นำเข้า |
-| [mon_lair_mounted_move_4f.png](../art/incoming/mon_lair_mounted_move_4f.png) | 1024×256 | `a06d8cd2a494` | พร้อมให้ Claude นำเข้า |
-| [mon_lair_mounted_attack_4f.png](../art/incoming/mon_lair_mounted_attack_4f.png) | 1024×256 | `02f5e72790be` | พร้อมให้ Claude นำเข้า |
-| [fx_lair_caster_brazier_flame_4f.png](../art/incoming/fx_lair_caster_brazier_flame_4f.png) | 256×64 | `00fa021dd5ce` | พร้อมให้ Claude นำเข้า |
-| [fx_lair_caster_palm_flame_4f.png](../art/incoming/fx_lair_caster_palm_flame_4f.png) | 192×48 | `63255005e7c3` | พร้อมให้ Claude นำเข้า |
-| [fx_lair_caster_projectile_4f.png](../art/incoming/fx_lair_caster_projectile_4f.png) | 512×128 | `5439401ea9a2` | พร้อมให้ Claude นำเข้า |
-| [fx_lair_mounted_hoof_wake_4f.png](../art/incoming/fx_lair_mounted_hoof_wake_4f.png) | 384×96 | `b34ce0398d37` | พร้อมให้ Claude นำเข้า |
+| [mon_lair_axe_idle_2f.png](../art/incoming/mon_lair_axe_idle_2f.png) | 512×256 | `c0d28b0c4ab8` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [mon_lair_axe_move_4f.png](../art/incoming/mon_lair_axe_move_4f.png) | 1024×256 | `264ffdfe2595` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [mon_lair_axe_attack_4f.png](../art/incoming/mon_lair_axe_attack_4f.png) | 1024×256 | `0b08eea609c4` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [mon_lair_brute_idle_2f.png](../art/incoming/mon_lair_brute_idle_2f.png) | 512×256 | `4a35e6617e63` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [mon_lair_brute_move_4f.png](../art/incoming/mon_lair_brute_move_4f.png) | 1024×256 | `2ba896875399` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [mon_lair_brute_attack_4f.png](../art/incoming/mon_lair_brute_attack_4f.png) | 1024×256 | `8904fb1d68f8` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_lair_axe_plume_4f.png](../art/incoming/fx_lair_axe_plume_4f.png) | 384×96 | `d979880a2811` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_lair_axe_strike_4f.png](../art/incoming/fx_lair_axe_strike_4f.png) | 512×128 | `70f9bb68fe15` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_lair_brute_torch_4f.png](../art/incoming/fx_lair_brute_torch_4f.png) | 256×64 | `3db5c8dcf89e` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_lair_brute_punch_4f.png](../art/incoming/fx_lair_brute_punch_4f.png) | 512×128 | `b7703ce16cf2` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [mon_lair_caster_idle_2f.png](../art/incoming/mon_lair_caster_idle_2f.png) | 512×256 | `c05b275189cd` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [mon_lair_caster_move_4f.png](../art/incoming/mon_lair_caster_move_4f.png) | 1024×256 | `20f2b9c204bd` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [mon_lair_caster_attack_4f.png](../art/incoming/mon_lair_caster_attack_4f.png) | 1024×256 | `c1a6d0facc0d` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [mon_lair_mounted_idle_2f.png](../art/incoming/mon_lair_mounted_idle_2f.png) | 512×256 | `09ee68f7cfc2` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [mon_lair_mounted_move_4f.png](../art/incoming/mon_lair_mounted_move_4f.png) | 1024×256 | `a06d8cd2a494` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [mon_lair_mounted_attack_4f.png](../art/incoming/mon_lair_mounted_attack_4f.png) | 1024×256 | `02f5e72790be` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_lair_caster_brazier_flame_4f.png](../art/incoming/fx_lair_caster_brazier_flame_4f.png) | 256×64 | `00fa021dd5ce` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_lair_caster_palm_flame_4f.png](../art/incoming/fx_lair_caster_palm_flame_4f.png) | 192×48 | `63255005e7c3` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_lair_caster_projectile_4f.png](../art/incoming/fx_lair_caster_projectile_4f.png) | 512×128 | `5439401ea9a2` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_lair_mounted_hoof_wake_4f.png](../art/incoming/fx_lair_mounted_hoof_wake_4f.png) | 384×96 | `b34ce0398d37` | ใช้แล้วตามรายงานจากผู้ใช้ |
 
 ### N54-LEGEND-SKILLS — สกิลตำนาน18จาก18สกิล — 49แผ่น
 
@@ -1250,55 +1250,55 @@
 
 | ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
 |---|---|---|---|
-| [fx_legend_warrior_broadslash_sweep_4f.png](../art/incoming/fx_legend_warrior_broadslash_sweep_4f.png) | 1024×256 | `e1f08c23690e` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_warrior_broadslash_impact_4f.png](../art/incoming/fx_legend_warrior_broadslash_impact_4f.png) | 1024×256 | `0dffd1a023f7` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_warrior_broadslash_sweep_4f.png](../art/incoming/fx_legend_warrior_broadslash_sweep_4f.png) | 1024×256 | `e1f08c23690e` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_warrior_broadslash_impact_4f.png](../art/incoming/fx_legend_warrior_broadslash_impact_4f.png) | 1024×256 | `0dffd1a023f7` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_magicbolt_charge_4f.png](../art/incoming/fx_legend_mage_magicbolt_charge_4f.png) | 1024×256 | `86fc3eee1012` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_magicbolt_projectile_4f.png](../art/incoming/fx_legend_mage_magicbolt_projectile_4f.png) | 1024×256 | `ec117f074037` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_magicbolt_impact_4f.png](../art/incoming/fx_legend_mage_magicbolt_impact_4f.png) | 1024×256 | `75c2c0a22236` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_warrior_whirlslash_loop_4f.png](../art/incoming/fx_legend_warrior_whirlslash_loop_4f.png) | 1024×256 | `25dcd1d9b3f7` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_warrior_whirlslash_hit_4f.png](../art/incoming/fx_legend_warrior_whirlslash_hit_4f.png) | 1024×256 | `979aa7011a3c` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_mage_magicbolt_projectile_4f.png](../art/incoming/fx_legend_mage_magicbolt_projectile_4f.png) | 1024×256 | `ec117f074037` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_mage_magicbolt_impact_4f.png](../art/incoming/fx_legend_mage_magicbolt_impact_4f.png) | 1024×256 | `75c2c0a22236` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_warrior_whirlslash_loop_4f.png](../art/incoming/fx_legend_warrior_whirlslash_loop_4f.png) | 1024×256 | `25dcd1d9b3f7` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_warrior_whirlslash_hit_4f.png](../art/incoming/fx_legend_warrior_whirlslash_hit_4f.png) | 1024×256 | `979aa7011a3c` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_fireball_charge_4f.png](../art/incoming/fx_legend_mage_fireball_charge_4f.png) | 1024×256 | `72ac4033e4ff` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_fireball_flight_4f.png](../art/incoming/fx_legend_mage_fireball_flight_4f.png) | 1024×256 | `63e82fd429e7` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_fireball_explosion_4f.png](../art/incoming/fx_legend_mage_fireball_explosion_4f.png) | 1024×256 | `fcc3829b9683` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_warrior_shieldbash_brace_4f.png](../art/incoming/fx_legend_warrior_shieldbash_brace_4f.png) | 1024×256 | `328cd81af7b5` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_warrior_shieldbash_hit_4f.png](../art/incoming/fx_legend_warrior_shieldbash_hit_4f.png) | 1024×256 | `15f8b75b1e89` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_mage_fireball_flight_4f.png](../art/incoming/fx_legend_mage_fireball_flight_4f.png) | 1024×256 | `63e82fd429e7` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_mage_fireball_explosion_4f.png](../art/incoming/fx_legend_mage_fireball_explosion_4f.png) | 1024×256 | `fcc3829b9683` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_warrior_shieldbash_brace_4f.png](../art/incoming/fx_legend_warrior_shieldbash_brace_4f.png) | 1024×256 | `328cd81af7b5` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_warrior_shieldbash_hit_4f.png](../art/incoming/fx_legend_warrior_shieldbash_hit_4f.png) | 1024×256 | `15f8b75b1e89` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_warrior_swordwave_charge_4f.png](../art/incoming/fx_legend_warrior_swordwave_charge_4f.png) | 1024×256 | `a32e9964b380` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_warrior_swordwave_flight_4f.png](../art/incoming/fx_legend_warrior_swordwave_flight_4f.png) | 1024×256 | `eefa001c234c` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_warrior_swordwave_hit_4f.png](../art/incoming/fx_legend_warrior_swordwave_hit_4f.png) | 1024×256 | `36726cf29904` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_frostring_loop_4f.png](../art/incoming/fx_legend_mage_frostring_loop_4f.png) | 1024×256 | `7fb4c497b00f` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_frostring_spikes_4f.png](../art/incoming/fx_legend_mage_frostring_spikes_4f.png) | 1024×256 | `532e55d47c01` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_frostring_hit_4f.png](../art/incoming/fx_legend_mage_frostring_hit_4f.png) | 1024×256 | `c3cb26864997` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_chainlightning_segment_4f.png](../art/incoming/fx_legend_mage_chainlightning_segment_4f.png) | 1024×256 | `c9988fd5f956` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_chainlightning_node_4f.png](../art/incoming/fx_legend_mage_chainlightning_node_4f.png) | 1024×256 | `63ae384513b4` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_chainlightning_hit_4f.png](../art/incoming/fx_legend_mage_chainlightning_hit_4f.png) | 1024×256 | `e4dd8d17c673` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_warrior_groundslam_charge_4f.png](../art/incoming/fx_legend_warrior_groundslam_charge_4f.png) | 1024×256 | `e43efa665c60` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_warrior_groundslam_impact_4f.png](../art/incoming/fx_legend_warrior_groundslam_impact_4f.png) | 1024×256 | `547f5b6994ec` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_warrior_groundslam_debris_4f.png](../art/incoming/fx_legend_warrior_groundslam_debris_4f.png) | 1024×256 | `3d7191f40c36` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_meteor_warning_4f.png](../art/incoming/fx_legend_mage_meteor_warning_4f.png) | 1024×256 | `6a61b45d01de` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_meteor_fall_4f.png](../art/incoming/fx_legend_mage_meteor_fall_4f.png) | 1024×256 | `272146e1b5c0` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_meteor_impact_4f.png](../art/incoming/fx_legend_mage_meteor_impact_4f.png) | 1024×256 | `5b849153297f` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_warrior_warcry_burst_4f.png](../art/incoming/fx_legend_warrior_warcry_burst_4f.png) | 1024×256 | `8f704d2aac5a` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_warrior_swordwave_flight_4f.png](../art/incoming/fx_legend_warrior_swordwave_flight_4f.png) | 1024×256 | `eefa001c234c` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_warrior_swordwave_hit_4f.png](../art/incoming/fx_legend_warrior_swordwave_hit_4f.png) | 1024×256 | `36726cf29904` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_mage_frostring_loop_4f.png](../art/incoming/fx_legend_mage_frostring_loop_4f.png) | 1024×256 | `7fb4c497b00f` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_mage_frostring_spikes_4f.png](../art/incoming/fx_legend_mage_frostring_spikes_4f.png) | 1024×256 | `532e55d47c01` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_mage_frostring_hit_4f.png](../art/incoming/fx_legend_mage_frostring_hit_4f.png) | 1024×256 | `c3cb26864997` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_mage_chainlightning_segment_4f.png](../art/incoming/fx_legend_mage_chainlightning_segment_4f.png) | 1024×256 | `c9988fd5f956` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_mage_chainlightning_node_4f.png](../art/incoming/fx_legend_mage_chainlightning_node_4f.png) | 1024×256 | `63ae384513b4` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_mage_chainlightning_hit_4f.png](../art/incoming/fx_legend_mage_chainlightning_hit_4f.png) | 1024×256 | `e4dd8d17c673` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_warrior_groundslam_charge_4f.png](../art/incoming/fx_legend_warrior_groundslam_charge_4f.png) | 1024×256 | `e43efa665c60` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_warrior_groundslam_impact_4f.png](../art/incoming/fx_legend_warrior_groundslam_impact_4f.png) | 1024×256 | `547f5b6994ec` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_warrior_groundslam_debris_4f.png](../art/incoming/fx_legend_warrior_groundslam_debris_4f.png) | 1024×256 | `3d7191f40c36` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_mage_meteor_warning_4f.png](../art/incoming/fx_legend_mage_meteor_warning_4f.png) | 1024×256 | `6a61b45d01de` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_mage_meteor_fall_4f.png](../art/incoming/fx_legend_mage_meteor_fall_4f.png) | 1024×256 | `272146e1b5c0` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_mage_meteor_impact_4f.png](../art/incoming/fx_legend_mage_meteor_impact_4f.png) | 1024×256 | `5b849153297f` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_warrior_warcry_burst_4f.png](../art/incoming/fx_legend_warrior_warcry_burst_4f.png) | 1024×256 | `8f704d2aac5a` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_warrior_warcry_aura_4f.png](../art/incoming/fx_legend_warrior_warcry_aura_4f.png) | 1024×256 | `784091df1475` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_warrior_charge_start_4f.png](../art/incoming/fx_legend_warrior_charge_start_4f.png) | 1024×256 | `a4984a376f85` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_warrior_charge_trail_4f.png](../art/incoming/fx_legend_warrior_charge_trail_4f.png) | 1024×256 | `01980b152e99` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_warrior_charge_arrival_4f.png](../art/incoming/fx_legend_warrior_charge_arrival_4f.png) | 1024×256 | `7cfb1502248d` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_warrior_charge_start_4f.png](../art/incoming/fx_legend_warrior_charge_start_4f.png) | 1024×256 | `a4984a376f85` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_warrior_charge_trail_4f.png](../art/incoming/fx_legend_warrior_charge_trail_4f.png) | 1024×256 | `01980b152e99` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_warrior_charge_arrival_4f.png](../art/incoming/fx_legend_warrior_charge_arrival_4f.png) | 1024×256 | `7cfb1502248d` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_manashield_loop_4f.png](../art/incoming/fx_legend_mage_manashield_loop_4f.png) | 1024×256 | `bb440e6755de` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_manashield_hit_4f.png](../art/incoming/fx_legend_mage_manashield_hit_4f.png) | 1024×256 | `89f709bb46f1` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_mage_manashield_hit_4f.png](../art/incoming/fx_legend_mage_manashield_hit_4f.png) | 1024×256 | `89f709bb46f1` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_manashield_break_4f.png](../art/incoming/fx_legend_mage_manashield_break_4f.png) | 1024×256 | `47c9212a591e` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_blink_depart_4f.png](../art/incoming/fx_legend_mage_blink_depart_4f.png) | 1024×256 | `4381d6ea3037` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_blink_trail_4f.png](../art/incoming/fx_legend_mage_blink_trail_4f.png) | 1024×256 | `3c96d54c7480` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_blink_arrive_4f.png](../art/incoming/fx_legend_mage_blink_arrive_4f.png) | 1024×256 | `583ffdf535cf` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_warrior_skyblades_warning_4f.png](../art/incoming/fx_legend_warrior_skyblades_warning_4f.png) | 1024×256 | `37565762c682` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_warrior_skyblades_blade_4f.png](../art/incoming/fx_legend_warrior_skyblades_blade_4f.png) | 1024×256 | `9384a59257fd` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_warrior_skyblades_impact_4f.png](../art/incoming/fx_legend_warrior_skyblades_impact_4f.png) | 1024×256 | `286949ccd4a8` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_thunderstorm_field_4f.png](../art/incoming/fx_legend_mage_thunderstorm_field_4f.png) | 1024×256 | `f90aa9c0caab` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_thunderstorm_strike_4f.png](../art/incoming/fx_legend_mage_thunderstorm_strike_4f.png) | 1024×256 | `f4fd33cdcc63` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_thunderstorm_impact_4f.png](../art/incoming/fx_legend_mage_thunderstorm_impact_4f.png) | 1024×256 | `00fec3e559a4` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_warrior_bladeorbit_blade_4f.png](../art/incoming/fx_legend_warrior_bladeorbit_blade_4f.png) | 1024×256 | `4163af1f2dc5` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_mage_blink_depart_4f.png](../art/incoming/fx_legend_mage_blink_depart_4f.png) | 1024×256 | `4381d6ea3037` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_mage_blink_trail_4f.png](../art/incoming/fx_legend_mage_blink_trail_4f.png) | 1024×256 | `3c96d54c7480` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_mage_blink_arrive_4f.png](../art/incoming/fx_legend_mage_blink_arrive_4f.png) | 1024×256 | `583ffdf535cf` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_warrior_skyblades_warning_4f.png](../art/incoming/fx_legend_warrior_skyblades_warning_4f.png) | 1024×256 | `37565762c682` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_warrior_skyblades_blade_4f.png](../art/incoming/fx_legend_warrior_skyblades_blade_4f.png) | 1024×256 | `9384a59257fd` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_warrior_skyblades_impact_4f.png](../art/incoming/fx_legend_warrior_skyblades_impact_4f.png) | 1024×256 | `286949ccd4a8` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_mage_thunderstorm_field_4f.png](../art/incoming/fx_legend_mage_thunderstorm_field_4f.png) | 1024×256 | `f90aa9c0caab` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_mage_thunderstorm_strike_4f.png](../art/incoming/fx_legend_mage_thunderstorm_strike_4f.png) | 1024×256 | `f4fd33cdcc63` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_mage_thunderstorm_impact_4f.png](../art/incoming/fx_legend_mage_thunderstorm_impact_4f.png) | 1024×256 | `00fec3e559a4` | ใช้แล้วตามรายงานจากผู้ใช้ |
+| [fx_legend_warrior_bladeorbit_blade_4f.png](../art/incoming/fx_legend_warrior_bladeorbit_blade_4f.png) | 1024×256 | `4163af1f2dc5` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_warrior_bladeorbit_hit_4f.png](../art/incoming/fx_legend_warrior_bladeorbit_hit_4f.png) | 1024×256 | `755bae1305f3` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_icelance_flight_4f.png](../art/incoming/fx_legend_mage_icelance_flight_4f.png) | 1024×256 | `276095d1416d` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_mage_icelance_flight_4f.png](../art/incoming/fx_legend_mage_icelance_flight_4f.png) | 1024×256 | `276095d1416d` | ใช้แล้วตามรายงานจากผู้ใช้ |
 | [fx_legend_mage_icelance_trail_4f.png](../art/incoming/fx_legend_mage_icelance_trail_4f.png) | 1024×256 | `52fdb2cb1b65` | พร้อมให้ Claude นำเข้า |
-| [fx_legend_mage_icelance_shatter_4f.png](../art/incoming/fx_legend_mage_icelance_shatter_4f.png) | 1024×256 | `aeba34f7696b` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_mage_icelance_shatter_4f.png](../art/incoming/fx_legend_mage_icelance_shatter_4f.png) | 1024×256 | `aeba34f7696b` | ใช้แล้วตามรายงานจากผู้ใช้ |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 
