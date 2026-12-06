@@ -20,6 +20,7 @@ import { bagPanel, lootPanel, merchantPanel, potionPanel, smithPanel, type GearC
 import { fmtCount, pixelIcon } from './gearUi';
 import { ICON } from './icons';
 import { hasTalk, talkDialog } from './talkDialog';
+import { questPanel, questsReady } from './questPanel';
 import { artIcon } from './kit';
 import { headSquare, heroBust, heroResolution, smoothIfHd } from './preview';
 import { settingsDialog, type SettingsTab } from './settingsDialog';
@@ -70,7 +71,6 @@ const ACTIONS: Record<HubSpotId, Action[]> = {
   inn: [{ key: 'hub.act.rest', soon: true }],
   guild: [{ key: 'hub.act.guild', soon: true }],
 };
-const SAMPLE_QUESTS = ['hub.quest.slimes', 'hub.quest.king', 'hub.quest.gems'];
 
 // ---------------------------------------------------------------- HUD layout (reference pixels)
 
@@ -123,7 +123,7 @@ const MINI_R = 73;
 
 type MenuId = 'character' | 'bag' | 'skills' | 'quests' | 'guild' | 'friends' | 'settings';
 /** The menu dock's seven buttons, in the reference's order; `soon` ones are not built yet and say so. */
-const MENU: { id: MenuId; soon?: true }[] = [{ id: 'character' }, { id: 'bag' }, { id: 'skills' }, { id: 'quests', soon: true }, { id: 'guild', soon: true }, { id: 'friends', soon: true }, { id: 'settings' }];
+const MENU: { id: MenuId; soon?: true }[] = [{ id: 'character' }, { id: 'bag' }, { id: 'skills' }, { id: 'quests' }, { id: 'guild', soon: true }, { id: 'friends', soon: true }, { id: 'settings' }];
 type UtilId = 'notification' | 'mail' | 'social' | 'menu';
 const UTILS: { id: UtilId; rect: Rect; soon?: true }[] = [
   { id: 'notification', rect: [0, 1, 46, 48], soon: true },
@@ -497,6 +497,9 @@ export class HubUi {
   }
 
   private menuPanel(): HTMLElement {
+    // A gold count on the Quests button while rewards wait on the board.
+    const c = this.character();
+    const ready = c ? questsReady(this.who.account, c) : 0;
     return this.piece(
       'menu',
       WIDE.menu.rect,
@@ -514,6 +517,7 @@ export class HubUi {
             onclick: () => this.menuAction(m.id),
           },
           h('span', { class: 'v4-menu-label' }, t(`hud.menu.${m.id}`)),
+          m.id === 'quests' && ready > 0 ? h('span', { class: 'v4-menu-badge', 'aria-label': t('quest.readyBadge', { n: ready }) }, String(ready)) : null,
         );
       }),
     );
@@ -532,6 +536,8 @@ export class HubUi {
         return this.show(this.skillsSheet(c), 'skills');
       case 'worldmap':
         return this.openWorldMap(c);
+      case 'quests':
+        return this.openQuests();
       case 'settings':
         return this.openSettings();
       default:
@@ -724,6 +730,8 @@ export class HubUi {
 
   /** Opens the dialog of a shopkeeper, board or townsperson; `portrait` is the keeper's head (town NPC sheet). */
   openSpot(id: HubSpotId, character: Character, portrait: string | null): void {
+    // The board by the fountain is the quest window itself.
+    if (id === 'quest') return this.openQuests();
     const actions = ACTIONS[id].map((action) => {
       if (action.soon) {
         return h('button', { class: 'hub-btn', disabled: true }, t(action.key), h('span', { class: 'hub-soon' }, t('hub.soon')));
@@ -761,15 +769,6 @@ export class HubUi {
       return;
     }
     const body: (HTMLElement | null)[] = [];
-    if (id === 'quest') {
-      body.push(
-        h(
-          'ul',
-          { class: 'hub-list' },
-          SAMPLE_QUESTS.map((key) => h('li', {}, h('span', {}, t(key)), h('span', { class: 'hub-soon' }, t('hub.soon')))),
-        ),
-      );
-    }
     this.show(
       h(
         'div',
@@ -815,6 +814,22 @@ export class HubUi {
     });
     this.show(map.element);
     map.open(focus);
+  }
+
+  /** The quest board: journey, daily quests and their rewards (src/ui/questPanel.ts). */
+  openQuests(): void {
+    this.show(
+      questPanel({
+        account: this.who.account,
+        characterId: this.who.characterId,
+        close: () => this.close(),
+        changed: () => {
+          this.render();
+          this.hooks.gearChanged();
+        },
+      }),
+      'quests',
+    );
   }
 
   /** The bag: worn gear, stats and everything carried. */

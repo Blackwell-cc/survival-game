@@ -7,7 +7,8 @@ import { charExpForLevel, charLevelFromExp, runCharExp } from './sim/charLevel';
 import { cleanItem, type GearItem } from './sim/gear';
 import { killScale, rollRewards } from './sim/loot';
 import { zoneStageById } from './data/zones';
-import { forgetProgress } from './zoneProgress';
+import { forgetProgress, isCleared, loadProgress } from './zoneProgress';
+import { cleanQuests, countRun, freshQuests, type QuestContext, type QuestState } from './quests';
 import { Rng } from './sim/rng';
 import type { RunSummary } from './sim/world';
 import { POTION } from './data/items';
@@ -57,6 +58,8 @@ export interface Character {
   lastRun: LastRun | null;
   /** Coins, materials, gear, worn gear and potions. Old saves without one get an empty bag. */
   bag: Bag;
+  /** Quest board progress (src/quests.ts). Old saves start the journey from the first quest. */
+  quests: QuestState;
 }
 
 interface Roster {
@@ -125,6 +128,7 @@ function cleanCharacter(value: unknown): Character | null {
           }
         : null,
     bag: cleanBag(c.bag),
+    quests: cleanQuests(c.quests),
   };
 }
 
@@ -236,6 +240,7 @@ export function createCharacter(account: string, name: string, classId: ClassId,
     fastestWin: null,
     lastRun: null,
     bag: emptyBag(),
+    quests: freshQuests(),
   };
   r.characters.push(character);
   r.selected = character.id;
@@ -315,6 +320,8 @@ export function creditRun(run: RunSummary): AppliedRewards | null {
   const scale = killScale(table, zoneStageById(run.zoneStage)?.typical);
   const loot = applyRewards(character.bag, rollRewards(run, table, new Rng(Math.floor(Math.random() * 2 ** 31)), scale));
   character.bag.potions = Math.max(0, Math.min(POTION.max, Math.floor(run.potions)));
+  // The quest board counts the run too (src/quests.ts).
+  countRun(character.quests, character.id, run);
   // Several runs in a row (retry) add up until the lobby shows the report.
   const previous = character.lastRun && !character.lastRun.seen ? character.lastRun : null;
   const before = previous?.loot ?? null;
@@ -344,6 +351,12 @@ export function creditRun(run: RunSummary): AppliedRewards | null {
 /** A character of this account by id (the same object the roster keeps, so changes to its bag are the save). */
 export function characterById(account: string, id: string): Character | null {
   return roster(account).characters.find((c) => c.id === id) ?? null;
+}
+
+/** What the quest board needs to know about a character besides its runs: level, worn gear and won stages. */
+export function questContext(account: string, character: Character): QuestContext {
+  const progress = loadProgress(account, character.id);
+  return { level: charLevel(character), bag: character.bag, cleared: (stage) => isCleared(progress, stage) };
 }
 
 /** Writes the roster after the bag (or anything else on a character) was changed in place. */

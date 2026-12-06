@@ -403,6 +403,36 @@
 .v4-menu-btn.soon .v4-menu-label {
   color: #a7a3b8;
 }
+/* Rewards waiting on the quest board. */
+.v4-menu-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 2px solid #fff3c4;
+  background: linear-gradient(#ff6a4a, #c62828);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 2px 0 #5a0e0e;
+  animation: v4-badge-pulse 1.6s ease-in-out infinite;
+}
+@keyframes v4-badge-pulse {
+  50% {
+    transform: scale(1.12);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v4-menu-badge {
+    animation: none;
+  }
+}
 
 /* ---------- the talk prompt above the skill dock ---------- */
 #hub-ui .hub-prompt {
