@@ -1,0 +1,822 @@
+{
+  "task": "N54-LAIR-PROPS",
+  "batch": "03",
+  "createdCandidates": 3,
+  "expectedProps": 13,
+  "sourceOnly": true,
+  "newCanonical": 0,
+  "HeadAccepted": false,
+  "CodeAcknowledged": false,
+  "runtimeIntegrated": false,
+  "builder": {
+    "path": "art/source/n54/lair-props/batch03/build.py",
+    "sha256": "570eca40afbe2e5df237f89474f9f5b987a8f66ccbaa1100574378e030035a3a"
+  },
+  "config": {
+    "path": "art/source/n54/lair-props/batch03/config.json",
+    "sha256": "461bd814566d6a3fa1b3543b2cd1d1883d1cd364dbf1eb164d178872705c63c8"
+  },
+  "records": [
+    {
+      "key": "lair_prop_rubble_heap",
+      "file": "lair_prop_rubble_heap.png",
+      "candidateIncomingPath": "art/source/n54/lair-props/batch03/candidates/lair_prop_rubble_heap.png",
+      "candidateIncomingSHA256": "42d27802829d71466333783707b335025a51bbd96692e8ac49bb731d9672faa9",
+      "nativePath": "art/source/n54/lair-props/batch03/native/lair_prop_rubble_heap.png",
+      "nativeSHA256": "9f384254d240a3ed763f710325dbfe4a3eaf0e07e7a7a1a001452ee5c0740661",
+      "nativeSize": [
+        256,
+        144
+      ],
+      "grid": [
+        256,
+        144
+      ],
+      "scale": 3,
+      "integerEnlargement": 3,
+      "candidateSize": [
+        768,
+        432
+      ],
+      "drawScale": 0.5,
+      "worldSize": [
+        128.0,
+        72.0
+      ],
+      "groundOrigin": [
+        127,
+        143
+      ],
+      "normalizedOrigin": [
+        0.49609375,
+        0.9930555555555556
+      ],
+      "bodyBasePixelRow": 142,
+      "bodyBounds": [
+        8,
+        33,
+        248,
+        143
+      ],
+      "shadowBounds": [
+        218,
+        139,
+        245,
+        142
+      ],
+      "shadowNullReason": null,
+      "blackBodyPixels": 0,
+      "blackShadowPixels": 13,
+      "shadowFlattenRecipe": {
+        "sourceBounds": [
+          1279,
+          641,
+          1510,
+          738
+        ],
+        "sourceSelectedOpaquePixels": 2011,
+        "bodyUniformScaleForX": 0.17804154302670624,
+        "flattenedNativeSize": [
+          41,
+          3
+        ],
+        "nativeTopLeft": [
+          207,
+          139
+        ],
+        "reason": "Contained down-right flattened floor-projection convention; resampled actual generated shadow mask, no new painted shadow."
+      },
+      "bodyMask": {
+        "path": "art/source/n54/lair-props/batch03/masks/lair_prop_rubble_heap-body.png",
+        "sha256": "4a640f14795721cb8e5c9bea87fa94fca3d034e90ea0f3dabe270a3656576aab"
+      },
+      "shadowMask": {
+        "path": "art/source/n54/lair-props/batch03/masks/lair_prop_rubble_heap-shadow.png",
+        "sha256": "bb2aa7088ef0bea95c3a92ae5ff3d9aeced19051027062c3ada524b1f088175e"
+      },
+      "blockingFootprint": [
+        [
+          26,
+          129
+        ],
+        [
+          228,
+          129
+        ],
+        [
+          221,
+          131
+        ],
+        [
+          203,
+          136
+        ],
+        [
+          139,
+          142
+        ],
+        [
+          108,
+          142
+        ],
+        [
+          59,
+          139
+        ],
+        [
+          45,
+          136
+        ],
+        [
+          41,
+          135
+        ]
+      ],
+      "footprintMethod": "Measured convex hull of opaque lower contact base; excludes all selected black floor shadow. Art geometry proposal, Code validates map placement.",
+      "footprintExcludesShadow": true,
+      "footprintVerticalDepthNative": 13,
+      "interaction": null,
+      "interactionNullReason": "Decorative edge prop only; no invented interaction or loot rule.",
+      "door": null,
+      "fireAttachment": null,
+      "fireAttachmentNullReason": "This component has no fire socket.",
+      "paletteRGBCount": 48,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "rgbaSha256": "b7561d5c04fb81320f1469bdd6730021899538c50f27a080cdc049b4ab345a06",
+      "raw": {
+        "path": "art/source/n54/lair-props/batch03/raw/lair_prop_rubble_heap.png",
+        "sha256": "8f81a4cb40ace31e1601726e9f50859ce7db27c3cd2ec840aa528cf061e4f998"
+      },
+      "rawSize": [
+        1672,
+        941
+      ],
+      "generatedAbsolutePath": "C:\\Users\\Phanu\\.codex\\generated_images\\01a24aae-2d6c-7370-ad42-473fb4747213\\exec-8bb4560c-e066-454d-818d-52cabae3db0e.png",
+      "originalSHA256": "8f81a4cb40ace31e1601726e9f50859ce7db27c3cd2ec840aa528cf061e4f998",
+      "literalPrompt": "Use case: stylized-concept.\nCreate ONE isolated original UP Class Online scorched ruined-city plaza EDGE PROP, true transparent PNG. Reference1 is the selected scorched-city arena: use ONLY the worn purple-ash masonry/aged bronze/gold material and top-down3/4camera feel, NEVER crop a building from it or recreate its whole composition. Reference2 is the owner-five-heroes poster for clustered pixel-detail finish ONLY. Reference3 is our actual legendary Mage for detail density/scale ONLY. DO NOT draw any actor, hero, monster, face from these references.\nSingle complete object, no variants/contactsheet, centred horizontally, viewed from elevated3/4front in an RPG, top-left illumination, dark material-coloured crisp stepped contours, tightly clustered detailed pixel-art-looking stone/metal/fabric surfaces. Muted ash-purple/grey stone, deep plum shadows, small worn aged-bronze/gold details. No active lava, fire, tealglow or bright pickup-like sparks unless explicitly requested. Calm masses with selective chips, scorch and weathering; highest-tier mysterious dragon-ruined city, not a volcanic hall, not clean palace ornaments.\nTransparent background; no floor tile, terrain patch, sky, rubble landscape, scene backdrop, opaque mat, text, writing, labels, number, UI, watermark, real religious symbol, skull/corpse/blood. Own sun means a small circle with8short rays ONLY if requested. No pure black body outline; darkest material is deep plum/blue. A TINY contained flat ground-contact shadow may project down-right, width~1.2xobjectfootprint and height<1/12width. It must sit BESIDE/BEHIND the contact base and never extend lower than the object's nearest front base edge. Keep shadow tightly inside the margin, no huge floating oval or rectangular floor. Generous transparent edge space of~8percent on every side; do not clip any tip, chip or shadow. Body base clearly defined.\nOriginal IP/all ages; not copied from any game. Rich but readable at small game size. No actor or dragon boss baked in, only the named static object.\n\nTarget proportions for native[256, 144].\nONE LOW compact RUBBLE HEAP, wide~1.8timesheight. Uneven ash-purple city masonry blocks, a couple of cracked curved bronze cornice fragments, dim scorch and stone dust only within the connected pile. Original readable medium/large chunks, not hundreds of tiny dots, no ground patch, no intact wall, vegetation, flames or glowing lava. Heavy irregular base fits a quiet ruined-city edge.",
+      "promptFile": {
+        "path": "art/source/n54/lair-props/batch03/prompts/lair_prop_rubble_heap.txt",
+        "sha256": "ca0d31206df520e6a63b8660d6454a562364616891c95d832941515a660c0f33"
+      },
+      "references": [
+        {
+          "path": "art/source/n54/arena/lair-a-city-v2.raw.png",
+          "sha256": "cfe84d467e4723d21fb316177261cc991169941d3e45a40a6e7111d8f7241b23",
+          "role": "selected city material/camera only; never cropped into asset"
+        },
+        {
+          "path": "art/source/hero5/references/owner-five-heroes.png",
+          "sha256": "9086556e59b12dd274605f604c6fb194823f1fe78a839cc6bbacfeb0652c5d14",
+          "role": "owner-selected cluster finish only; no actor copied"
+        },
+        {
+          "path": "art/incoming/hero_mage_legendary_idle_2f.png",
+          "sha256": "aab99c43ea096f1043ba47d26e4abeaf2e2e583d80e458fef7f881c2044a2100",
+          "role": "actual actor detail density only; no actor generated"
+        }
+      ],
+      "normalization": {
+        "sourceAlphaThreshold": 128,
+        "sourceAlphaBelow128Cleared": 23343,
+        "sourceBodyBounds": [
+          162,
+          159,
+          1510,
+          781
+        ],
+        "sourceBodyBaseCropY": 780,
+        "rawShadowSelectionPolygons": [
+          [
+            [
+              1450,
+              641
+            ],
+            [
+              1516,
+              667
+            ],
+            [
+              1470,
+              697
+            ],
+            [
+              1340,
+              733
+            ],
+            [
+              1281,
+              743
+            ],
+            [
+              1279,
+              736
+            ],
+            [
+              1448,
+              694
+            ]
+          ]
+        ],
+        "oneUniformBodyScale": 0.17804154302670624,
+        "sourceToNativeTranslation": [
+          -20.753709198813056,
+          4.127596439169139
+        ],
+        "bodyBlackRemappedPixels": 0,
+        "paletteMaxBodyRGB": 47,
+        "noProcedurallyPaintedBodyOrShadow": true
+      },
+      "sourceOnly": true,
+      "HeadAccepted": false,
+      "CodeAcknowledged": false,
+      "runtimeIntegrated": false,
+      "newCanonical": 0
+    },
+    {
+      "key": "lair_prop_burnt_tree_stump",
+      "file": "lair_prop_burnt_tree_stump.png",
+      "candidateIncomingPath": "art/source/n54/lair-props/batch03/candidates/lair_prop_burnt_tree_stump.png",
+      "candidateIncomingSHA256": "d413cfa1f6dda67301e3dc0113cdb262edb99f8076e0e24ad0698b20ef30af8c",
+      "nativePath": "art/source/n54/lair-props/batch03/native/lair_prop_burnt_tree_stump.png",
+      "nativeSHA256": "b9c9f03fa21f4c797fe81918a64aeaa95bca81cf1a2077896021416b14042419",
+      "nativeSize": [
+        160,
+        192
+      ],
+      "grid": [
+        160,
+        192
+      ],
+      "scale": 3,
+      "integerEnlargement": 3,
+      "candidateSize": [
+        480,
+        576
+      ],
+      "drawScale": 0.5,
+      "worldSize": [
+        80.0,
+        96.0
+      ],
+      "groundOrigin": [
+        69,
+        191
+      ],
+      "normalizedOrigin": [
+        0.43125,
+        0.9947916666666666
+      ],
+      "bodyBasePixelRow": 190,
+      "bodyBounds": [
+        8,
+        17,
+        152,
+        191
+      ],
+      "shadowBounds": [
+        41,
+        182,
+        152,
+        190
+      ],
+      "shadowNullReason": null,
+      "blackBodyPixels": 0,
+      "blackShadowPixels": 20,
+      "shadowFlattenRecipe": {
+        "sourceBounds": [
+          305,
+          1028,
+          1019,
+          1194
+        ],
+        "sourceSelectedOpaquePixels": 2114,
+        "bodyUniformScaleForX": 0.15946843853820597,
+        "flattenedNativeSize": [
+          114,
+          8
+        ],
+        "nativeTopLeft": [
+          38,
+          182
+        ],
+        "reason": "Contained down-right flattened floor-projection convention; resampled actual generated shadow mask, no new painted shadow."
+      },
+      "bodyMask": {
+        "path": "art/source/n54/lair-props/batch03/masks/lair_prop_burnt_tree_stump-body.png",
+        "sha256": "a4cc92904a6ba137453e145bf289837774f61d329e94296b665b04dbdf1f4e1f"
+      },
+      "shadowMask": {
+        "path": "art/source/n54/lair-props/batch03/masks/lair_prop_burnt_tree_stump-shadow.png",
+        "sha256": "05aacfc2045067f1d24af4cd581001d0d53227c349ac1f9f08d8c05dbedd246c"
+      },
+      "blockingFootprint": [
+        [
+          8,
+          172
+        ],
+        [
+          9,
+          171
+        ],
+        [
+          12,
+          169
+        ],
+        [
+          122,
+          169
+        ],
+        [
+          130,
+          181
+        ],
+        [
+          129,
+          182
+        ],
+        [
+          126,
+          183
+        ],
+        [
+          119,
+          184
+        ],
+        [
+          96,
+          187
+        ],
+        [
+          37,
+          190
+        ],
+        [
+          33,
+          190
+        ],
+        [
+          30,
+          189
+        ],
+        [
+          28,
+          188
+        ],
+        [
+          9,
+          176
+        ],
+        [
+          8,
+          175
+        ]
+      ],
+      "footprintMethod": "Measured convex hull of opaque lower contact base; excludes all selected black floor shadow. Art geometry proposal, Code validates map placement.",
+      "footprintExcludesShadow": true,
+      "footprintVerticalDepthNative": 21,
+      "interaction": null,
+      "interactionNullReason": "Decorative edge prop only; no invented interaction or loot rule.",
+      "door": null,
+      "fireAttachment": null,
+      "fireAttachmentNullReason": "This component has no fire socket.",
+      "paletteRGBCount": 48,
+      "alphaValues": [
+        0,
+        255
+      ],
+      "rgbaSha256": "6a8b33797d8e42640482f9737c1b8ccb0d482d18db3a92ca30f0b6d285c35cce",
+      "raw": {
+        "path": "art/source/n54/lair-props/batch03/raw/lair_prop_burnt_tree_stump.png",
+        "sha256": "6592b3a708c1f80917f52a970d9758518beaa7b8d7f46c745493ecebe6ebfddd"
+      },
+      "rawSize": [
+        1145,
+        1374
+      ],
+      "generatedAbsolutePath": "C:\\Users\\Phanu\\.codex\\generated_images\\01a24aae-2d6c-7370-ad42-473fb4747213\\exec-527a2681-3127-4268-a27f-d6cbce72e316.png",
+      "originalSHA256": "6592b3a708c1f80917f52a970d9758518beaa7b8d7f46c745493ecebe6ebfddd",
+      "literalPrompt": "Use case: stylized-concept. TARGETED EDIT of the supplied single burnt stump prop. Preserve its whole twisted stump/root silhouette, stepped pixel detail and true transparent background. REMOVE ALL non-wood decoration: remove hanging purple cloth/banner, sun emblem, metal bronze/gold rings/clamps and ornaments entirely. Fill those now-uncovered areas with coherent original burnt WOOD bark and roots, not stone/metal. Make the stump read as natural charcoal-brown/blackened plum scorched timber with subtle pale grey/tan ash on the broken cut top, twisted split trunk and knotted roots. No orange ember or flame; no face/monster features. No pureblack outline; use deep brown/plum material-coloured edge. Keep top-left light, no floor tile or haze, small contained down-right ground-contact shadow only. No text, symbols, gems, metal, cloth or backdrop. Keep the same tall-to-wide proportions and full shape with transparent margins, no clipped roots. Single static original all-ages RPG prop, not a scene.",
+      "promptFile": {
+        "path": "art/source/n54/lair-props/batch03/prompts/lair_prop_burnt_tree_stump-clean.txt",
+        "sha256": "b6afa54d34221ad4fc4425f4bbb10b52c5030f1c37dc780bb69a7a0807d49254"
+      },
+      "references": [
+        {
+          "path": "art/source/n54/lair-props/batch03/history/lair_prop_burnt_tree_stump-first-rejected.png",
+          "sha256": "2ce1aa2388cf127243d9dbed0d28220016fa5fc88d1bdaa6af685040286cec0b",
+          "role": "actual targeted edit input; remove unwanted cloth/metal, keep original stump/root silhouette"
+        }
+      ],
+      "normalization": {
+        "sourceAlphaThreshold": 128,
+        "sourceAlphaBelow128Cleared": 22613,
+        "sourceBodyBounds": [
+          117,
+          104,
+          1020,
+          1193
+        ],
+        "sourceBodyBaseCropY": 1192,
+        "rawShadowSelectionPolygons": [
+          [
+            [
+              997,
+              1028
+            ],
+            [
+              1023,
+              1039
+            ],
+            [
+              1005,
+              1051
+            ],
+            [
+              974,
+              1053
+            ],
+            [
+              971,
+              1042
+            ]
+          ],
+          [
+            [
+              305,
+              1194
+            ],
+            [
+              372,
+              1180
+            ],
+            [
+              436,
+              1157
+            ],
+            [
+              500,
+              1144
+            ],
+            [
+              548,
+              1124
+            ],
+            [
+              550,
+              1115
+            ],
+            [
+              439,
+              1145
+            ],
+            [
+              371,
+              1170
+            ],
+            [
+              305,
+              1186
+            ]
+          ]
+        ],
+        "oneUniformBodyScale": 0.15946843853820597,
+        "sourceToNativeTranslation": [
+          -10.578073089700993,
+          0.9136212624584914
+        ],
+        "bodyBlackRemappedPixels": 0,
+        "paletteMaxBodyRGB": 47,
+        "noProcedurallyPaintedBodyOrShadow": true
+      },
+      "sourceOnly": true,
+      "HeadAccepted": false,
+      "CodeAcknowledged": false,
+      "runtimeIntegrated": false,
+      "newCanonical": 0
+    },
+    {
+      "key": "lair_fx_brazier_fire_4f",
+      "file": "lair_fx_brazier_fire_4f.png",
+      "candidateIncomingPath": "art/source/n54/lair-props/batch03/candidates/lair_fx_brazier_fire_4f.png",
+      "candidateIncomingSHA256": "70d0fd053eafab2e1509d89f776192b01f89ec77378a2af6e6a2a23c4ff78420",
+      "nativePath": "art/source/n54/lair-props/batch03/native/lair_fx_brazier_fire_4f.png",
+      "nativeSHA256": "70d0fd053eafab2e1509d89f776192b01f89ec77378a2af6e6a2a23c4ff78420",
+      "nativeSize": [
+        512,
+        128
+      ],
+      "grid": [
+        128,
+        128
+      ],
+      "frameCell": 128,
+      "frameCount": 4,
+      "scale": 1,
+      "integerEnlargement": 1,
+      "candidateSize": [
+        512,
+        128
+      ],
+      "drawScale": 0.5,
+      "frameWorldSize": [
+        64,
+        64
+      ],
+      "nativeOrigin": [
+        64,
+        112
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.875
+      ],
+      "groundOrigin": null,
+      "groundOriginNullReason": "FX attaches to a prop bowl socket, not directly to world ground.",
+      "worldAnchorMode": "prop-socket-world",
+      "targetProp": "lair_prop_brazier_base.png",
+      "targetAnchor": "fireAttachment.native",
+      "targetNativeSocket": [
+        64,
+        41
+      ],
+      "attachmentOffsetNative": [
+        0,
+        0
+      ],
+      "unchangedBase": {
+        "path": "art/source/n54/lair-props/batch02/native/lair_prop_brazier_base.png",
+        "sha256": "8bdf9492fdd7d3a0a1885ac2edb4670adcae2c108c02fc7f50ec201df8d17ca4"
+      },
+      "sourceFireSocketStatus": "Measured bright flame-base core aligned to same native origin in all4 phases.",
+      "foregroundOcclusionProposal": {
+        "fromUnchangedBase": true,
+        "rimFromNativeY": 44,
+        "centralProngNativePolygon": [
+          [
+            61,
+            38
+          ],
+          [
+            66,
+            38
+          ],
+          [
+            69,
+            57
+          ],
+          [
+            59,
+            57
+          ]
+        ],
+        "sourcePixelsOnly": true
+      },
+      "blockingFootprint": null,
+      "footprintNullReason": "Animated light/flame only; no collision or new damage rule.",
+      "shadowBounds": null,
+      "shadowNullReason": "No ground shadow baked in animated fire.",
+      "paletteRGBCount": 60,
+      "alphaValues": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "rgbaSha256": "dca6219b4a98ab1b92b3f7c54baf10642b08b14c3632ebd5baac18b0859bdee5",
+      "frames": [
+        {
+          "index": 0,
+          "phase": "three-curling-licks",
+          "rawCrop": [
+            0,
+            0,
+            656,
+            599
+          ],
+          "rawMeasuredCoreBase": [
+            348,
+            483
+          ],
+          "nativeOrigin": [
+            64,
+            112
+          ],
+          "commonUniformScale": 0.23,
+          "sourceToNativeTranslation": [
+            -16.040000000000006,
+            0.9099999999999966
+          ],
+          "bounds": [
+            33,
+            31,
+            98,
+            113
+          ],
+          "rgbaSha256": "f2c81f6f5a2f502a39b20f36c05557af2a23db65d6c5959269a04973e5e8eca3",
+          "png": {
+            "path": "art/source/n54/lair-props/batch03/phases/lair_fx_brazier_fire-phase0.png",
+            "sha256": "b19af27ba49cfa86f621fc08f893f4ed7512f5daae30a1648db3789ce32af214"
+          },
+          "cleanup": {
+            "lowAlphaOrNeutralMatteCleared": 14571
+          },
+          "durationMsProposal": 160
+        },
+        {
+          "index": 1,
+          "phase": "split-left-taller-right",
+          "rawCrop": [
+            656,
+            0,
+            1312,
+            599
+          ],
+          "rawMeasuredCoreBase": [
+            311,
+            483
+          ],
+          "nativeOrigin": [
+            64,
+            112
+          ],
+          "commonUniformScale": 0.23,
+          "sourceToNativeTranslation": [
+            -7.530000000000001,
+            0.9099999999999966
+          ],
+          "bounds": [
+            29,
+            27,
+            97,
+            113
+          ],
+          "rgbaSha256": "65667460a4681a7e8dc8f4f592c0a68039a5dc2769a20a2d74e7ece0b776d539",
+          "png": {
+            "path": "art/source/n54/lair-props/batch03/phases/lair_fx_brazier_fire-phase1.png",
+            "sha256": "51733c71de6cbf2ee4430a93706023362f69d1a0d07358faef6e11e4c2c7a9fc"
+          },
+          "cleanup": {
+            "lowAlphaOrNeutralMatteCleared": 13914
+          },
+          "durationMsProposal": 160
+        },
+        {
+          "index": 2,
+          "phase": "bending-peak-embers",
+          "rawCrop": [
+            0,
+            599,
+            656,
+            1199
+          ],
+          "rawMeasuredCoreBase": [
+            345,
+            475
+          ],
+          "nativeOrigin": [
+            64,
+            112
+          ],
+          "commonUniformScale": 0.23,
+          "sourceToNativeTranslation": [
+            -15.350000000000009,
+            2.75
+          ],
+          "bounds": [
+            34,
+            16,
+            103,
+            113
+          ],
+          "rgbaSha256": "c3c97a4f92ae52346d93ce75c83cec90d776b31cd2a3b226450465fb63992b9d",
+          "png": {
+            "path": "art/source/n54/lair-props/batch03/phases/lair_fx_brazier_fire-phase2.png",
+            "sha256": "c4733068eb7024a527efc84c8f3c3aff4ffe3ef2bafee8a1be7b68c9c1c7a997"
+          },
+          "cleanup": {
+            "lowAlphaOrNeutralMatteCleared": 16213
+          },
+          "durationMsProposal": 160
+        },
+        {
+          "index": 3,
+          "phase": "rejoining-short-tongues",
+          "rawCrop": [
+            656,
+            599,
+            1312,
+            1199
+          ],
+          "rawMeasuredCoreBase": [
+            296,
+            475
+          ],
+          "nativeOrigin": [
+            64,
+            112
+          ],
+          "commonUniformScale": 0.23,
+          "sourceToNativeTranslation": [
+            -4.079999999999998,
+            2.75
+          ],
+          "bounds": [
+            35,
+            54,
+            96,
+            113
+          ],
+          "rgbaSha256": "2570bdf1fa4bf0f57d6a4c3333ba54cd77813565c7001b459de3cee7d3778d54",
+          "png": {
+            "path": "art/source/n54/lair-props/batch03/phases/lair_fx_brazier_fire-phase3.png",
+            "sha256": "c9505c5596d8a7d50d3f9c25e6add72c880642f2bf79d9ef8d6edf238a9f812c"
+          },
+          "cleanup": {
+            "lowAlphaOrNeutralMatteCleared": 11938
+          },
+          "durationMsProposal": 160
+        }
+      ],
+      "durationMsProposal": 160,
+      "loop": true,
+      "raw": {
+        "path": "art/source/n54/lair-props/batch03/raw/lair_fx_brazier_fire_4f.png",
+        "sha256": "6bb625b2e18d9bf8678a1128c56d09b9838a1692cc6f8155b9e5d36df7d590b2"
+      },
+      "rawSize": [
+        1312,
+        1199
+      ],
+      "generatedAbsolutePath": "C:\\Users\\Phanu\\.codex\\generated_images\\01a24aae-2d6c-7370-ad42-473fb4747213\\exec-b2a558c5-437c-4dd2-a8d9-dc18eccb4e80.png",
+      "originalSHA256": "6bb625b2e18d9bf8678a1128c56d09b9838a1692cc6f8155b9e5d36df7d590b2",
+      "literalPrompt": "Use case: stylized-concept. Create ONE original separate dragon-lair BRAZIER TEAL FIRE animation SOURCE, true transparent PNG. Reference1 selected ruined-city arena is for teal-flame colour only; reference2 actual UNLIT brazier base is attachment/scale ONLY. DO NOT draw bowl, pedestal, prop, actor or floor into flame.\nExactly4 complete genuinely authored flame phases in2x2grid, order top-left/top-right/bottom-left/bottom-right, clear10percent margin around every phase and wide gutters. Common flame base socket at50percentquadrantwidth/80percentheight, same size/axis across phases. Tall restrained cyan/teal spectral fire: darkteal outer tongues, saturated turquoise midtones and tiny pale mint hot core, coloured gaps, no opaque greyfog. Phase0 three upward curling licks;1 lefttongue splits with a distinct taller rightlick;2 peak one central bendingteal tongue and several small separated embers;3 two shorter rejoininglicks with different innernegative spaces returningto0. No translated/static duplicate, orangeflame, letters, grid/checker/backdrop or glowrectangle. Premium tightly clustered stepped RPGpixelart, matchedselectedarena, original/allages. Complete base and tips contained; stable base, actual evolving tongues, no body outlines.",
+      "promptFile": {
+        "path": "art/source/n54/lair-props/batch03/prompts/lair_fx_brazier_fire_4f.txt",
+        "sha256": "2567f1f7e8c4a3148364824e08b4c3c9e1b32d66e96ff8d24566bb1886f37382"
+      },
+      "references": [
+        {
+          "path": "art/source/n54/arena/lair-a-city-v2.raw.png",
+          "sha256": "cfe84d467e4723d21fb316177261cc991169941d3e45a40a6e7111d8f7241b23",
+          "role": "actual reference1 teal flame colour only"
+        },
+        {
+          "path": "art/source/n54/lair-props/batch02/native/lair_prop_brazier_base.png",
+          "sha256": "8bdf9492fdd7d3a0a1885ac2edb4670adcae2c108c02fc7f50ec201df8d17ca4",
+          "role": "actual reference2 unchanged empty bowl attachment/scale only; not painted into fire"
+        }
+      ],
+      "sourceOnly": true,
+      "HeadAccepted": false,
+      "CodeAcknowledged": false,
+      "runtimeIntegrated": false,
+      "newCanonical": 0
+    }
+  ],
+  "history": [
+    {
+      "key": "tree-first",
+      "status": "rejected",
+      "reason": "Unwanted cloth/sun/metal decoration on natural burnt tree; targeted built-in edit removed it.",
+      "raw": {
+        "path": "art/source/n54/lair-props/batch03/history/lair_prop_burnt_tree_stump-first-rejected.png",
+        "sha256": "2ce1aa2388cf127243d9dbed0d28220016fa5fc88d1bdaa6af685040286cec0b"
+      },
+      "generatedAbsolutePath": "C:\\Users\\Phanu\\.codex\\generated_images\\01a24aae-2d6c-7370-ad42-473fb4747213\\exec-f8e104f6-0165-4fee-94f2-0e314a3a7416.png",
+      "originalSHA256": "2ce1aa2388cf127243d9dbed0d28220016fa5fc88d1bdaa6af685040286cec0b",
+      "literalPrompt": "Use case: stylized-concept.\nCreate ONE isolated original UP Class Online scorched ruined-city plaza EDGE PROP, true transparent PNG. Reference1 is the selected scorched-city arena: use ONLY the worn purple-ash masonry/aged bronze/gold material and top-down3/4camera feel, NEVER crop a building from it or recreate its whole composition. Reference2 is the owner-five-heroes poster for clustered pixel-detail finish ONLY. Reference3 is our actual legendary Mage for detail density/scale ONLY. DO NOT draw any actor, hero, monster, face from these references.\nSingle complete object, no variants/contactsheet, centred horizontally, viewed from elevated3/4front in an RPG, top-left illumination, dark material-coloured crisp stepped contours, tightly clustered detailed pixel-art-looking stone/metal/fabric surfaces. Muted ash-purple/grey stone, deep plum shadows, small worn aged-bronze/gold details. No active lava, fire, tealglow or bright pickup-like sparks unless explicitly requested. Calm masses with selective chips, scorch and weathering; highest-tier mysterious dragon-ruined city, not a volcanic hall, not clean palace ornaments.\nTransparent background; no floor tile, terrain patch, sky, rubble landscape, scene backdrop, opaque mat, text, writing, labels, number, UI, watermark, real religious symbol, skull/corpse/blood. Own sun means a small circle with8short rays ONLY if requested. No pure black body outline; darkest material is deep plum/blue. A TINY contained flat ground-contact shadow may project down-right, width~1.2xobjectfootprint and height<1/12width. It must sit BESIDE/BEHIND the contact base and never extend lower than the object's nearest front base edge. Keep shadow tightly inside the margin, no huge floating oval or rectangular floor. Generous transparent edge space of~8percent on every side; do not clip any tip, chip or shadow. Body base clearly defined.\nOriginal IP/all ages; not copied from any game. Rich but readable at small game size. No actor or dragon boss baked in, only the named static object.\n\nTarget proportions for native[160, 192].\nONE BURNT TREE STUMP with a short twisted split trunk, height~1.2timeswidth. Charcoal-brown/blackenedplum bark (not pureblack silhouette), fractured pale ash top, a few thick knotted roots contained within its own footprint. No green leaves/flowers, no embers/fire, no surroundingsoil/groundtile. Original rugged natural silhouette that fits beside purple-ash city stone; no face or monster features.",
+      "promptFile": {
+        "path": "art/source/n54/lair-props/batch03/prompts/lair_prop_burnt_tree_stump.txt",
+        "sha256": "835998b231d9835730e2f020694e5610c26fa2ed2ae20c80f8f71641aae40081"
+      },
+      "references": [
+        {
+          "path": "art/source/n54/arena/lair-a-city-v2.raw.png",
+          "sha256": "cfe84d467e4723d21fb316177261cc991169941d3e45a40a6e7111d8f7241b23",
+          "role": "selected city material only"
+        },
+        {
+          "path": "art/source/hero5/references/owner-five-heroes.png",
+          "sha256": "9086556e59b12dd274605f604c6fb194823f1fe78a839cc6bbacfeb0652c5d14",
+          "role": "cluster finish only"
+        },
+        {
+          "path": "art/incoming/hero_mage_legendary_idle_2f.png",
+          "sha256": "aab99c43ea096f1043ba47d26e4abeaf2e2e583d80e458fef7f881c2044a2100",
+          "role": "actual actor scale/detail only"
+        }
+      ]
+    }
+  ],
+  "cumulativeCandidates": 13,
+  "builtInCallsThisBatch": 4,
+  "fireNormalizer": {
+    "path": "art/source/n54/lair-props/batch03/fire.py",
+    "sha256": "8dae7a257c3d300cce1bb6e12f46f66143d23e5f98dcdc595e3af8368205f0e0"
+  },
+  "noGenerationOrSourceLeft": true
+}

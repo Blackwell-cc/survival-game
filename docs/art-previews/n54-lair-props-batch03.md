@@ -1,0 +1,15 @@
+# N54 lair props — final3, complete13 of13
+
+Last source candidates are rubble256×144, natural burnt stump160×192 (both exact native×3) and separate teal brazier fire, four authored128-square phases in a native512×128 sheet. With earlier10 frozen props, this completes12static +one fire component. Together with W1's two ground decals the edge-piece count is15, as planned. Repeated preview placements do not add assets.
+
+The first stump source had unwanted metal/cloth ornament; a targeted built-in edit removed it and retained the twisted timber/root silhouette. The rejected original, exact first prompt and references remain labelled history. This batch has four generator originals (three active +one rejected), all byte exact with absolute paths, literal prompts, roles and hashes. No actor, boss or town art regenerated; no arena pixels cropped into assets.
+
+The two static props use binary alpha,48RGB, body baseH−2 and contained black floor-shadow masks (13/20 pixels); body/outline has no pure black. Lower-base footprint hulls exclude shadow. Ground origins/body-shadow bounds/grid/candidateIncomingPath/nativePath/SHA pairs are supplied. Technical shadow recipes flatten only selected existing generated projection pixels; no procedural visual body/shadow is painted.
+
+The fire retains cold teal/turquoise with60RGB and alpha0/64/128/192/255. All four raw phases use the same uniform0.23 scale and measured core-base translations to nativeorigin`[64,112]`, with at least2px clear margins. Tongues split/curl/rejoin and embers change shape; this is not a static flame slid around. It follows the unchanged base's measured opaque bowl socket`[64,41]`, drawScale0.5, zero attachment offset. Actual original base RGBA provides the optional front-rim/prong occlusion; base PNG/hash stays identical. Fire has no collider or new damage rule.
+
+Opened all13 native assets, last static anchors/footprints, every fire phase, complete1920 composition and actual encoded/decoded GIFs (native dark+grass4 ×160ms and FHD4 ×160ms). Fire stays rooted to the bowl; no grey plate/fringe, face hiding or scene-wide fog. The FHD source proof uses real Mage127px, minion and selected dragon neutral study558px on W1's exact read-only floor snapshot. All24 static placements stay peripheral and the centre remains quiet. This is art composition, not an implemented map or boss animation/playtest.
+
+Last conversion: exact×3 for both props and COPY4f128 for fire. All133,120 native pixels /532,480 RGBA bytes match. Audit checks four originals including history, static palette/alpha/baseline/shadow separation, flame sockets/margins/unique frames, unchanged bowl/actors, all13 source/candidate hashes and actual GIF frame hashes/durations. Across the three source batches:13/13 converter checks and568,832 native pixels /2,275,328 RGBA bytes matched.
+
+HeadAccepted=false; CodeAcknowledged=false; runtimeIntegrated=false; newCanonical=0. Head owns selection, incoming, registry and publication. No generation/source production remains unless Head requests a specific correction.
