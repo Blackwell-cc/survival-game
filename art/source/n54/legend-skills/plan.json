@@ -6,7 +6,7 @@
     "Ordinary monsters should be easy enough to clear",
     "Dragon boss should feel closely matched"
   ],
-  "status": "Art10of18combat skills delivered; remaining8notcomplete; actualgameverificationpending",
+  "status": "Art12of18combat skills delivered; remaining6notcomplete; actualgameverificationpending",
   "sourceContract": {
     "file": "src/data/skills.ts",
     "sha256": "d0849f258b64e318205cc75af30dadbc85e5c0e53c1c6649a5aa82b02c97d698",
@@ -67,17 +67,26 @@
       "skillId": "warCry",
       "class": "warrior",
       "visualDirectionByHead": "Expanding sun/dragon roar pulse and distinct sustained power state.",
-      "legendCombatFXComplete": false,
+      "legendCombatFXComplete": true,
       "actualGameVerified": false,
-      "gameplayNumbers": "Code-owned; none assigned by art"
+      "gameplayNumbers": "Code-owned; none assigned by art",
+      "canonicalAssets": [
+        "art/incoming/fx_legend_warrior_warcry_burst_4f.png",
+        "art/incoming/fx_legend_warrior_warcry_aura_4f.png"
+      ]
     },
     {
       "skillId": "charge",
       "class": "warrior",
       "visualDirectionByHead": "Forward dragon-flame surge, grounded trail and a strong arrival impact.",
-      "legendCombatFXComplete": false,
+      "legendCombatFXComplete": true,
       "actualGameVerified": false,
-      "gameplayNumbers": "Code-owned; none assigned by art"
+      "gameplayNumbers": "Code-owned; none assigned by art",
+      "canonicalAssets": [
+        "art/incoming/fx_legend_warrior_charge_start_4f.png",
+        "art/incoming/fx_legend_warrior_charge_trail_4f.png",
+        "art/incoming/fx_legend_warrior_charge_arrival_4f.png"
+      ]
     },
     {
       "skillId": "groundSlam",
@@ -211,12 +220,12 @@
     "legendaryBodyAndAmbientFX": 20,
     "selectedMinionBodyAndFX": 20
   },
-  "newlyGeneratedAssets": 27,
+  "newlyGeneratedAssets": 32,
   "CodeAcknowledged": false,
   "runtimeIntegrated": false,
   "playURL": null,
-  "generatedOriginalsIncludingRejectedHistory": 28,
-  "newCanonicalAssets": 27,
+  "generatedOriginalsIncludingRejectedHistory": 33,
+  "newCanonicalAssets": 32,
   "artCompletedSkillIDs": [
     "broadSlash",
     "magicBolt",
@@ -227,7 +236,9 @@
     "frostRing",
     "chainLightning",
     "groundSlam",
-    "meteor"
+    "meteor",
+    "warCry",
+    "charge"
   ],
   "newCanonicalIsSeparateFromExistingLegendaryOutfit20": true
 }

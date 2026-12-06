@@ -29,7 +29,7 @@ for r in src['records']:
  elif component in ['depart','start']:mode='cast-origin-world'
  else:mode='actor-local'
  sourceMode=r.get('proposedWorldAnchorMode',mode)
- mode={'weapon-local':'actor-local','world-ground':'impact-world','target-ground':'target-world','world-travel':'fall-world'}.get(sourceMode,sourceMode)
+ mode={'weapon-local':'actor-local','world-ground':'impact-world','target-ground':'target-world','world-travel':'fall-world','start-world':'cast-origin-world','trail-world':'motion-trail-world'}.get(sourceMode,sourceMode)
  assert mode in ['actor-local','actor-ground','projectile-world','impact-world','target-world','orbit-world','fall-world','link-world','beam-world','motion-trail-world','cast-origin-world']
  socket=r.get('targetBodyAnchor') or (('grip' if classid=='warrior' else 'freePalmCentre') if mode=='actor-local' else 'groundOrigin' if mode=='actor-ground' else None)
  asset={'file':name,'path':dest.relative_to(R).as_posix(),'source':p.relative_to(R).as_posix(),'sha256':sha(p),'skillId':r['skillId'],'classId':classid,'part':component,'cell':c,'size':[c*4,c],'frameCount':4,'frames':frames,'origin':frames[0]['nativeOrigin'],'normalizedOrigin':[v/c for v in frames[0]['nativeOrigin']],'drawScaleProposal':view['FXDrawScaleProposals'][key],'worldAnchorMode':mode,'actorSocket':socket,'loopWhileEntityAlive':component in ['loop','aura','field'] or mode in ['projectile-world','orbit-world','motion-trail-world'],'runtimeTimingConfirmed':False,'inspectionFrameMs':view.get('fourPhaseInspectionMs',160),'blend':'NORMAL','baselineAxis':'+X/right for directional FX; convert sim0east versus weapon0upCW explicitly','hitboxDefinedByImage':False,'batch':b}
