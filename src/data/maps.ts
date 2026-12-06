@@ -37,7 +37,52 @@ export type DecorKind =
   | 'mfFairyRing'
   | 'mfGlowPond'
   | 'mfRuinedHut'
-  | 'mfLanternShroom';
+  | 'mfLanternShroom'
+  // Meadow stage kit (Codex N42): texture keys in src/render/stageKitArt.ts
+  | 'mdOak'
+  | 'mdBirch'
+  | 'mdBerryBush'
+  | 'mdFlowerBush'
+  | 'mdTallGrass'
+  | 'mdReeds'
+  | 'mdLog'
+  | 'mdStump'
+  | 'mdBoulders'
+  | 'mdCairn'
+  | 'mdSignpost'
+  | 'mdFenceBroken'
+  | 'mdHayBale'
+  | 'mdPatchSun'
+  | 'mdPatchSunB'
+  | 'mdPatchLush'
+  | 'mdPatchClover'
+  | 'mdPatchFlowers'
+  | 'mdPatchDirt'
+  | 'mdPatchDirtB'
+  | 'mdDaisies'
+  | 'mdTwigs'
+  | 'mdPebbles'
+  | 'mdShrooms'
+  // Mushroom Forest stage kit (Codex N43)
+  | 'mfRootArch'
+  | 'mfShelfStump'
+  | 'mfBushDark'
+  | 'mfGlowReeds'
+  | 'mfRocks'
+  | 'mfRuinPillar'
+  | 'mfRuinWall'
+  | 'mfSignpost'
+  | 'mfPatchMoss'
+  | 'mfPatchMossB'
+  | 'mfPatchLeaves'
+  | 'mfPatchRoots'
+  | 'mfPatchGlowMoss'
+  | 'mfPuddle'
+  | 'mfTinyShrooms'
+  | 'mfSpores'
+  | 'mfTwigs'
+  | 'mfMossPebbles'
+  | 'mfLightShaft';
 
 export interface DecorDef {
   /**
@@ -45,8 +90,15 @@ export interface DecorDef {
    * above the piece's foot point. Left out = walk over it.
    */
   block?: { rx: number; ry: number; lift: number };
-  /** Lies flat on the ground: drawn under everyone instead of sorted by depth. */
-  flat?: boolean;
+  /** For a piece that stands on separate feet (an arch you walk under): one oval per foot, `dx` px from the foot point. */
+  feet?: readonly { dx: number; rx: number; ry: number; lift: number }[];
+  /**
+   * Lies flat on the ground: drawn under everyone instead of sorted by depth. 'patch' lies under the other flat pieces
+   * too (a big patch of sunlit grass, dirt or moss that the flowers and pebbles sit on).
+   */
+  flat?: boolean | 'patch';
+  /** Drawn over everyone as light (a sunbeam through the canopy): never blocks and never hides the hero. */
+  light?: boolean;
 }
 
 export const DECOR: Record<DecorKind, DecorDef> = {
@@ -81,6 +133,51 @@ export const DECOR: Record<DecorKind, DecorDef> = {
   mfGlowPond: { block: { rx: 82, ry: 38, lift: 0 }, flat: true },
   mfRuinedHut: { block: { rx: 54, ry: 22, lift: 18 } },
   mfLanternShroom: { block: { rx: 8, ry: 6, lift: 4 } },
+  // ---- Meadow stage kit (N42): footprints from each picture's trunk or base, not its leaves
+  mdOak: { block: { rx: 20, ry: 12, lift: 8 } },
+  mdBirch: { block: { rx: 13, ry: 8, lift: 6 } },
+  mdBerryBush: { block: { rx: 17, ry: 10, lift: 7 } },
+  mdFlowerBush: { block: { rx: 17, ry: 10, lift: 7 } },
+  mdTallGrass: {},
+  mdReeds: {},
+  mdLog: { block: { rx: 38, ry: 9, lift: 8 } },
+  mdStump: { block: { rx: 13, ry: 8, lift: 5 } },
+  mdBoulders: { block: { rx: 34, ry: 17, lift: 14 } },
+  mdCairn: { block: { rx: 10, ry: 7, lift: 5 } },
+  mdSignpost: { block: { rx: 7, ry: 5, lift: 3 } },
+  mdFenceBroken: { block: { rx: 26, ry: 6, lift: 6 } },
+  mdHayBale: { block: { rx: 15, ry: 9, lift: 6 } },
+  mdPatchSun: { flat: 'patch' },
+  mdPatchSunB: { flat: 'patch' },
+  mdPatchLush: { flat: 'patch' },
+  mdPatchClover: { flat: 'patch' },
+  mdPatchFlowers: { flat: 'patch' },
+  mdPatchDirt: { flat: 'patch' },
+  mdPatchDirtB: { flat: 'patch' },
+  mdDaisies: { flat: true },
+  mdTwigs: { flat: true },
+  mdPebbles: { flat: true },
+  mdShrooms: { flat: true },
+  // ---- Mushroom Forest stage kit (N43). The root arch can be walked under: only its two feet block.
+  mfRootArch: { feet: [{ dx: -42, rx: 13, ry: 8, lift: 6 }, { dx: 42, rx: 13, ry: 8, lift: 6 }] },
+  mfShelfStump: { block: { rx: 15, ry: 9, lift: 6 } },
+  mfBushDark: { block: { rx: 17, ry: 10, lift: 7 } },
+  mfGlowReeds: {},
+  mfRocks: { block: { rx: 34, ry: 17, lift: 14 } },
+  mfRuinPillar: { block: { rx: 13, ry: 8, lift: 5 } },
+  mfRuinWall: { block: { rx: 40, ry: 9, lift: 8 } },
+  mfSignpost: { block: { rx: 7, ry: 5, lift: 3 } },
+  mfPatchMoss: { flat: 'patch' },
+  mfPatchMossB: { flat: 'patch' },
+  mfPatchLeaves: { flat: 'patch' },
+  mfPatchRoots: { flat: 'patch' },
+  mfPatchGlowMoss: { flat: 'patch' },
+  mfPuddle: { flat: 'patch' },
+  mfTinyShrooms: { flat: true },
+  mfSpores: { flat: true },
+  mfTwigs: { flat: true },
+  mfMossPebbles: { flat: true },
+  mfLightShaft: { light: true },
 };
 
 export type LandmarkId =
@@ -114,6 +211,32 @@ export interface ScatterDef {
   count: number;
 }
 
+/**
+ * A little group of scenery (Codex's stage kit rule, docs/art-previews/n42-stage-kit.md): one big piece (a tree, a boulder,
+ * a ruined pillar) with 2–5 small ones round its foot within 80 px, and often a patch of shady grass or moss under it.
+ * Groups keep `space` px of open ground between each other so the field reads as clumps and clearings, not even noise.
+ */
+export interface ClusterDef {
+  count: number;
+  anchors: readonly DecorKind[];
+  /** Picked at random for the small pieces; repeat a kind to make it more likely. */
+  small: readonly DecorKind[];
+  /** How many small pieces (inclusive). */
+  smallCount: readonly [number, number];
+  /** Ground patches that may lie under the big piece (one of them, or none when the roll misses). */
+  under?: readonly DecorKind[];
+  /** Chance of a patch under the group. */
+  underChance?: number;
+  /** Open ground kept between groups (edge to edge, each group counted 80 px round). */
+  space: number;
+}
+
+/** Big flat patches spread over the whole field (sunlit grass, clover, dirt): kinds with their weights, and how many per 512 × 512 px. */
+export interface PatchDef {
+  kinds: readonly (readonly [DecorKind, number])[];
+  per512: number;
+}
+
 /** How a map's ground and air look (the renderer reads this; nothing in the rules does). */
 export interface MapLook {
   /** Which ground tile repeats over the field. */
@@ -138,6 +261,10 @@ export interface MapDef {
   /** Smallest gap between two obstacles, so there is always a way through (no walls, no dead ends). */
   gap: number;
   landmarks: readonly LandmarkDef[];
+  /** Groups of scenery, placed before the single scattered pieces. */
+  clusters?: readonly ClusterDef[];
+  /** Flat ground patches, placed last (they never block). */
+  patches?: PatchDef;
   scatter: readonly ScatterDef[];
   /** The trees that make the thick forest round the edge (drawn only; the edge itself stops movement). */
   edgeTrees: readonly DecorKind[];
@@ -164,10 +291,14 @@ export const SLIME_FIELD_MAP: MapDef = {
     {
       id: 'pond', x: -1700, y: -1250, clear: 260, chest: [0, 76],
       pieces: [
+        { kind: 'mdPatchLush', dx: -40, dy: 40 },
         { kind: 'pond', dx: 0, dy: 0 },
         { kind: 'rockSmall', dx: -100, dy: 34 },
         { kind: 'rockSmall', dx: 96, dy: -30, flip: true },
         { kind: 'bush', dx: 112, dy: 44 },
+        { kind: 'mdReeds', dx: -90, dy: -4 },
+        { kind: 'mdReeds', dx: 86, dy: 18, flip: true },
+        { kind: 'mdReeds', dx: -40, dy: -30, flip: true },
         { kind: 'grassTuft', dx: -60, dy: 60 },
         { kind: 'grassTuft', dx: 54, dy: 66 },
       ],
@@ -175,9 +306,13 @@ export const SLIME_FIELD_MAP: MapDef = {
     {
       id: 'windmill', x: 1800, y: -1500, clear: 260, chest: [0, 64],
       pieces: [
+        { kind: 'mdPatchDirt', dx: 0, dy: 40 },
         { kind: 'windmill', dx: 0, dy: 0 },
         { kind: 'fence', dx: -112, dy: 34 },
         { kind: 'fence', dx: 112, dy: 34, flip: true },
+        { kind: 'mdHayBale', dx: -150, dy: -10 },
+        { kind: 'mdHayBale', dx: -128, dy: -34, flip: true },
+        { kind: 'mdHayBale', dx: 150, dy: -18 },
         { kind: 'flowers', dx: -62, dy: 84 },
         { kind: 'flowers', dx: 70, dy: 92 },
       ],
@@ -195,28 +330,68 @@ export const SLIME_FIELD_MAP: MapDef = {
     {
       id: 'camp', x: 1900, y: 1400, clear: 260, chest: [0, 76],
       pieces: [
+        { kind: 'mdPatchDirtB', dx: 0, dy: 10 },
         { kind: 'tent', dx: -46, dy: -22 },
         { kind: 'campfire', dx: 44, dy: 26 },
+        { kind: 'mdLog', dx: 70, dy: 70, flip: true },
+        { kind: 'mdSignpost', dx: -160, dy: 96 },
+        { kind: 'mdTwigs', dx: 10, dy: 40 },
         { kind: 'grassTuft', dx: -110, dy: 70 },
       ],
       crates: [[-120, 34], [-98, 66], [112, -34], [134, 6], [106, 70], [-22, 104], [62, -72], [-138, -42], [150, 52]],
     },
     {
       id: 'stoneCircle', x: 100, y: -2500, clear: 260, chest: [0, 8],
-      pieces: STONE_RING,
+      pieces: [{ kind: 'mdPatchClover', dx: 0, dy: 0 }, ...STONE_RING, { kind: 'mdCairn', dx: 0, dy: -14 }],
     },
   ],
-  // About a third as dense as the first draft: roughly one tree, rock or bush per 300 × 300 px.
+  // Groups first (Codex N42 stage kit): about 110 clumps of trees or boulders with grass, stumps and bushes round them.
+  // Together with the single pieces below there are about as many things to bump into as before (~340 vs 316), so the
+  // stage balance the bots measured still holds; only the look changed.
+  clusters: [
+    {
+      count: 70,
+      anchors: ['mdOak', 'mdOak', 'mdBirch', 'treeRound'],
+      small: ['mdTallGrass', 'mdTallGrass', 'mdTallGrass', 'mdStump', 'mdBerryBush', 'mdFlowerBush', 'mdShrooms', 'rockSmall'],
+      smallCount: [3, 5],
+      under: ['mdPatchLush'],
+      underChance: 0.8,
+      space: 140,
+    },
+    {
+      count: 40,
+      anchors: ['mdBoulders', 'rockBig'],
+      small: ['mdTallGrass', 'mdTallGrass', 'rockSmall', 'rockSmall', 'mdPebbles', 'mdCairn', 'mdDaisies'],
+      smallCount: [3, 5],
+      under: ['mdPatchDirt', 'mdPatchDirtB', 'mdPatchClover'],
+      underChance: 0.5,
+      space: 140,
+    },
+  ],
+  // Sunlit grass, clover, flowers and bare dirt break up the field (about 3.5 per 512 × 512 px).
+  patches: {
+    kinds: [['mdPatchSun', 30], ['mdPatchSunB', 25], ['mdPatchClover', 18], ['mdPatchFlowers', 10], ['mdPatchDirt', 9], ['mdPatchDirtB', 8]],
+    per512: 3.5,
+  },
   scatter: [
-    { kind: 'treeRound', count: 90 },
-    { kind: 'pineA', count: 45 },
-    { kind: 'pineB', count: 45 },
-    { kind: 'rockBig', count: 40 },
-    { kind: 'bush', count: 80 },
-    { kind: 'fence', count: 16 },
-    { kind: 'rockSmall', count: 110 },
-    { kind: 'flowers', count: 160 },
-    { kind: 'grassTuft', count: 1300 },
+    { kind: 'treeRound', count: 10 },
+    { kind: 'pineA', count: 20 },
+    { kind: 'pineB', count: 20 },
+    { kind: 'rockBig', count: 10 },
+    { kind: 'bush', count: 15 },
+    { kind: 'fence', count: 6 },
+    { kind: 'mdFenceBroken', count: 8 },
+    { kind: 'mdHayBale', count: 12 },
+    { kind: 'mdLog', count: 14 },
+    { kind: 'mdCairn', count: 8 },
+    { kind: 'mdSignpost', count: 5 },
+    { kind: 'rockSmall', count: 90 },
+    { kind: 'flowers', count: 120 },
+    { kind: 'mdTallGrass', count: 140 },
+    { kind: 'mdDaisies', count: 260 },
+    { kind: 'mdTwigs', count: 140 },
+    { kind: 'mdPebbles', count: 180 },
+    { kind: 'grassTuft', count: 1000 },
   ],
   edgeTrees: ['pineA', 'pineB'],
   look: { ground: 'meadow', floor: { edge: 0x3a7135, deep: 0x2c5a2e }, dim: 0, motes: 0 },
@@ -298,19 +473,52 @@ export const MUSHROOM_FOREST_MAP: MapDef = {
       crates: [[-112, 44], [-88, 74], [104, 46], [128, 76], [-34, 112], [58, 114]],
     },
   ],
-  // About 2.4× as dense as map 1: roughly one obstacle per 350 × 350 px of ground (map 1: one per 540 × 540).
+  // Groups first (Codex N43 stage kit): trees and giant mushrooms with bushes, reeds and ferns round them and moss, leaves or
+  // roots underneath; and old ruins (pillars, walls, a root arch). About 2.4× as dense as map 1 overall (~770 obstacles,
+  // as before the kit), roughly one per 350 × 350 px of ground (map 1: one per 540 × 540).
+  clusters: [
+    {
+      count: 70,
+      anchors: ['mfTreeDark', 'mfTreeDarkB', 'mfMushroomRed', 'mfMushroomBlue'],
+      small: ['mfBushDark', 'mfShelfStump', 'mfGlowReeds', 'mfGlowReeds', 'mfFern', 'mfFern', 'mfMushroomCluster', 'mfGlowFlowers'],
+      smallCount: [3, 5],
+      under: ['mfPatchMoss', 'mfPatchMossB', 'mfPatchLeaves', 'mfPatchRoots', 'mfPatchGlowMoss'],
+      underChance: 0.85,
+      space: 140,
+    },
+    {
+      count: 26,
+      anchors: ['mfRocks', 'mfRuinPillar', 'mfRuinWall', 'mfRootArch'],
+      small: ['mfFern', 'mfMossPebbles', 'mfGlowReeds', 'mfTinyShrooms', 'mfRuinPillar', 'mfLanternShroom'],
+      smallCount: [2, 4],
+      under: ['mfPatchMoss', 'mfPatchRoots', 'mfPatchGlowMoss'],
+      underChance: 0.7,
+      space: 140,
+    },
+  ],
+  // Fallen leaves, puddles and moss between the groups, sparser than on the meadow (moss mostly belongs to the groups).
+  patches: {
+    kinds: [['mfPatchLeaves', 35], ['mfPatchMossB', 25], ['mfPuddle', 20], ['mfPatchMoss', 20]],
+    per512: 1.6,
+  },
   scatter: [
-    { kind: 'mfTreeDark', count: 280 },
-    { kind: 'mfTreeDarkB', count: 210 },
-    { kind: 'mfMushroomRed', count: 45 },
-    { kind: 'mfMushroomBlue', count: 45 },
-    { kind: 'mfLog', count: 40 },
-    { kind: 'mfStump', count: 70 },
-    { kind: 'mfRockMossy', count: 55 },
-    { kind: 'mfLanternShroom', count: 30 },
-    { kind: 'mfMushroomCluster', count: 150 },
-    { kind: 'mfGlowFlowers', count: 180 },
-    { kind: 'mfFern', count: 1100 },
+    { kind: 'mfTreeDark', count: 220 },
+    { kind: 'mfTreeDarkB', count: 160 },
+    { kind: 'mfMushroomRed', count: 30 },
+    { kind: 'mfMushroomBlue', count: 30 },
+    { kind: 'mfLog', count: 32 },
+    { kind: 'mfStump', count: 50 },
+    { kind: 'mfRockMossy', count: 40 },
+    { kind: 'mfLanternShroom', count: 24 },
+    { kind: 'mfSignpost', count: 5 },
+    { kind: 'mfMushroomCluster', count: 120 },
+    { kind: 'mfGlowFlowers', count: 150 },
+    { kind: 'mfTinyShrooms', count: 260 },
+    { kind: 'mfSpores', count: 200 },
+    { kind: 'mfTwigs', count: 200 },
+    { kind: 'mfMossPebbles', count: 180 },
+    { kind: 'mfLightShaft', count: 190 },
+    { kind: 'mfFern', count: 900 },
   ],
   edgeTrees: ['mfTreeDark', 'mfTreeDarkB'],
   look: { ground: 'forestFloor', floor: { edge: 0x25402f, deep: 0x1a2e24 }, dim: 0.4, motes: 26 },

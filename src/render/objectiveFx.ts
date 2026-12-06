@@ -3,6 +3,7 @@ import { t } from '../i18n';
 import type { Objective } from '../sim/objectives';
 import { PROP_ORIGIN_Y } from './assets';
 import { DEFEND_CORE, DEFEND_ORIGIN_Y, ESCORT_GOAL, GOAL_ORIGIN_Y, coreFrame, type ObjectiveTheme } from './objectiveArt';
+import { ROAD_STAMPS } from './stageKitArt';
 import { TEX } from './textures';
 import { COLOR, textStyle } from './ui';
 import { BAR_INSET, kitFrame } from './uikit';
@@ -67,6 +68,46 @@ interface Spark {
   y: number;
   age: number;
   angle: number;
+}
+
+/**
+ * A road stamp split in two textures, made once: `fringe` holds only its grass (or moss) edge pixels, `body` everything
+ * else. Null when the stamp is not loaded.
+ */
+function roadStampParts(scene: Phaser.Scene, key: string, fringe: readonly string[]): { fringe: string; body: string } | null {
+  const names = { fringe: `${key}-fringe`, body: `${key}-body` };
+  if (scene.textures.exists(names.fringe) && scene.textures.exists(names.body)) return names;
+  if (!scene.textures.exists(key)) return null;
+  const src = scene.textures.get(key).getSourceImage() as HTMLImageElement;
+  const read = document.createElement('canvas');
+  read.width = src.width;
+  read.height = src.height;
+  const rctx = read.getContext('2d');
+  if (!rctx) return null;
+  rctx.drawImage(src, 0, 0);
+  const all = rctx.getImageData(0, 0, src.width, src.height);
+  const grass = new Set(fringe.map((c) => parseInt(c.slice(1), 16)));
+  const split = (keepGrass: boolean): HTMLCanvasElement => {
+    const canvas = document.createElement('canvas');
+    canvas.width = src.width;
+    canvas.height = src.height;
+    const ctx = canvas.getContext('2d')!;
+    const out = ctx.createImageData(src.width, src.height);
+    const d = all.data;
+    for (let i = 0; i < d.length; i += 4) {
+      if (d[i + 3] === 0) continue;
+      if (grass.has((d[i] << 16) | (d[i + 1] << 8) | d[i + 2]) !== keepGrass) continue;
+      out.data[i] = d[i];
+      out.data[i + 1] = d[i + 1];
+      out.data[i + 2] = d[i + 2];
+      out.data[i + 3] = d[i + 3];
+    }
+    ctx.putImageData(out, 0, 0);
+    return canvas;
+  };
+  scene.textures.addCanvas(names.fringe, split(true));
+  scene.textures.addCanvas(names.body, split(false));
+  return names;
 }
 
 /** A number between 0 and 1 from a whole number (the same every time, so the road's stones never move). */
@@ -145,11 +186,12 @@ export class ObjectiveFx {
    * ruts and stones (in the forest, glowing spores) along the sides. All opaque, so joins never show.
    */
   private road(path: readonly (readonly [number, number])[], end: readonly [number, number]): void {
-    const g = this.ground;
-    const pal = ROADS[this.theme];
     const points: [number, number][] = path.map(([x, y]) => [x, y]);
     // The last stretch runs on to the gate's door.
     points.push([end[0], end[1] - GOAL_LIFT]);
+    if (this.stampRoad(points)) return;
+    const g = this.ground;
+    const pal = ROADS[this.theme];
     const trace = (width: number, color: number) => {
       g.lineStyle(width, color, 1).beginPath().moveTo(points[0][0], points[0][1]);
       for (let i = 1; i < points.length; i++) g.lineTo(points[i][0], points[i][1]);
@@ -189,6 +231,52 @@ export class ObjectiveFx {
         else g.fillStyle(pal.stone, 1).fillRect(px - 2, py - 1, 4 + Math.floor(hash(counter++) * 3), 3);
       }
     }
+  }
+
+  /**
+   * The road from Codex's stamps (N42 meadow, N43 forest: src/render/stageKitArt.ts ROAD_STAMPS), the way the kit asks:
+   * a stamp every 36 px along the path (32 near a bend), nudged up to 2 px sideways and flipped at random, never scaled or
+   * turned, and drawn in two passes, first the grass edges of every stamp and then all their dirt on top, so the dirt
+   * runs on unbroken and no grass edge cuts into the stamp before it. False when the stamps are not loaded.
+   */
+  private stampRoad(points: readonly (readonly [number, number])[]): boolean {
+    const kit = ROAD_STAMPS[this.theme];
+    const parts = kit.keys.map((key) => roadStampParts(this.scene, key, kit.fringe));
+    if (parts.some((p) => p === null)) return false;
+    const corners = points.slice(1, -1);
+    let counter = 9000;
+    const spots: { x: number; y: number; part: number; flipX: boolean; flipY: boolean }[] = [];
+    let carry = 0;
+    for (let i = 1; i < points.length; i++) {
+      const [x0, y0] = points[i - 1];
+      const [x1, y1] = points[i];
+      const len = Math.hypot(x1 - x0, y1 - y0);
+      if (len < 1) continue;
+      const ux = (x1 - x0) / len;
+      const uy = (y1 - y0) / len;
+      let d = carry;
+      while (d <= len) {
+        const x = x0 + ux * d;
+        const y = y0 + uy * d;
+        const jitter = (hash(counter++) * 2 - 1) * 2;
+        let roll = hash(counter++);
+        let part = 0;
+        while (part < kit.weights.length - 1 && roll >= kit.weights[part]) roll -= kit.weights[part++];
+        spots.push({ x: Math.round(x - uy * jitter), y: Math.round(y + ux * jitter), part, flipX: hash(counter++) < 0.5, flipY: hash(counter++) < 0.5 });
+        const nearBend = corners.some(([cx, cy]) => (cx - x) ** 2 + (cy - y) ** 2 < 40 * 40);
+        d += nearBend ? 32 : 36;
+      }
+      carry = d - len;
+    }
+    for (const pass of ['fringe', 'body'] as const) {
+      for (const s of spots) {
+        const key = parts[s.part]![pass];
+        this.inWorld(this.scene.add.image(s.x, s.y, key))
+          .setFlip(s.flipX, s.flipY)
+          .setDepth(GROUND_DEPTH - (pass === 'fringe' ? 2 : 1));
+      }
+    }
+    return true;
   }
 
   /** Paving in front of the gate: where the wagon's journey ends. */

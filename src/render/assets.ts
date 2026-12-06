@@ -1,5 +1,6 @@
 import type { ItemId } from '../data/items';
 import { FOREST_DECOR_LOOK } from './forestAssets';
+import { STAGE_KIT_DECOR_LOOK } from './stageKitArt';
 import type { DecorKind } from '../data/maps';
 import { PASSIVES, PASSIVE_IDS, type PassiveId } from '../data/passives';
 import { SKILLS, type SkillId } from '../data/skills';
@@ -73,6 +74,8 @@ export const DECOR_LOOK: Record<DecorKind, { key: string; originY: number }> = {
   grassTuft: { key: 'grassTuft', originY: 0.5 },
   // Map 2 (texture keys are file names: see forestAssets.ts)
   ...FOREST_DECOR_LOOK,
+  // The stage kits N42 and N43 (texture keys are file names: see stageKitArt.ts)
+  ...STAGE_KIT_DECOR_LOOK,
 };
 
 /** The windmill's sail hub sits this many px above its foot point (measured from prop_windmill.png). */

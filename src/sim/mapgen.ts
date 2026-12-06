@@ -1,4 +1,4 @@
-import { DECOR, type DecorKind, type MapDef } from '../data/maps';
+import { DECOR, type ClusterDef, type DecorKind, type MapDef } from '../data/maps';
 import type { ObjectiveDef } from '../data/stages';
 import { SpatialGrid } from './grid';
 import { Rng } from './rng';
@@ -34,6 +34,20 @@ const GOAL_CLEAR = { rx: 200, ry: 125, dy: -22 };
 const CORE_CLEAR = { rx: 160, ry: 110, dy: 14 };
 /** Scenery with no obstacle of its own (flowers, tufts) still counts as this wide when it is kept off a clear zone. */
 const FLAT_PAD = 16;
+/** Small pieces of a group stand this far from the big one's foot (Codex stage kit: within 80 px). */
+const CLUSTER_MIN = 30;
+const CLUSTER_MAX = 80;
+/** A group's small obstacles may stand this close to the big one (they lean on it), closer than `def.gap`. */
+const CLUSTER_GAP = 6;
+/** Two ground patches of the same picture are kept at least this far apart (centre to centre), so none repeats side by side. */
+const PATCH_SAME_GAP = 150;
+
+/** The ovals a piece blocks, relative to its foot point: its one `block`, or one per foot. */
+function blocksOf(kind: DecorKind): readonly { dx: number; rx: number; ry: number; lift: number }[] {
+  const def = DECOR[kind];
+  if (def.feet) return def.feet;
+  return def.block ? [{ dx: 0, ...def.block }] : [];
+}
 
 /** The ground that has to stay empty for a stage's objective (none for stages without an escort road or a farm). */
 export function objectiveClearZones(objective: ObjectiveDef | undefined): ClearZone[] {
@@ -89,17 +103,20 @@ export function buildMap(def: MapDef, seed: number, clear: readonly ClearZone[] 
   /** True when a piece of this kind at x, y would stand on a clear zone. */
   const inClearZone = (kind: DecorKind, x: number, y: number): boolean => {
     if (clear.length === 0) return false;
-    const block = DECOR[kind].block;
-    // An obstacle is judged by its own oval (its middle sits `lift` above the foot), scenery with no obstacle by its foot.
-    const cy = block ? y - block.lift : y;
-    const pad = block ? Math.max(block.rx, block.ry) : FLAT_PAD;
-    return clear.some((z) => touchesZone(z, x, cy, pad));
+    const blocks = blocksOf(kind);
+    // An obstacle is judged by its own ovals (each middle sits `lift` above the foot), scenery with no obstacle by its foot.
+    if (blocks.length === 0) return clear.some((z) => touchesZone(z, x, y, FLAT_PAD));
+    return blocks.some((b) => clear.some((z) => touchesZone(z, x + b.dx, y - b.lift, Math.max(b.rx, b.ry))));
   };
+
+  /** True when a piece of this kind at x, y would come closer than `gap` to an obstacle already placed. */
+  const crowded = (kind: DecorKind, x: number, y: number, gap: number): boolean =>
+    blocksOf(kind).some((b) => obstacles.some((o) => gapBetween(o, x + b.dx, y - b.lift, Math.max(b.rx, b.ry)) < gap));
 
   const place = (kind: DecorKind, x: number, y: number, flip: boolean): void => {
     decor.push({ kind, x, y, flip });
-    const block = DECOR[kind].block;
-    if (block) obstacles.push({ x, y: y - block.lift, rx: block.rx, ry: block.ry });
+    // A flipped piece stands on mirrored feet.
+    for (const b of blocksOf(kind)) obstacles.push({ x: x + (flip ? -b.dx : b.dx), y: y - b.lift, rx: b.rx, ry: b.ry });
   };
 
   // Landmarks first: they are fixed.
@@ -117,15 +134,86 @@ export function buildMap(def: MapDef, seed: number, clear: readonly ClearZone[] 
   const keepClear = (x: number, y: number): boolean =>
     x * x + y * y < def.startClear * def.startClear || def.landmarks.some((l) => (x - l.x) ** 2 + (y - l.y) ** 2 < l.clear * l.clear);
   const limit = walk - SCATTER_INSET;
+
+  // Groups: a big piece with small ones round its foot, open ground between groups.
+  const groups: { x: number; y: number; space: number }[] = [];
+  const placeGroup = (c: ClusterDef): void => {
+    for (let tries = 0; tries < 30; tries++) {
+      const x = Math.round(rng.range(-limit, limit));
+      const y = Math.round(rng.range(-limit, limit));
+      const anchor = rng.pick(c.anchors);
+      if (keepClear(x, y) || inClearZone(anchor, x, y) || crowded(anchor, x, y, def.gap)) continue;
+      if (groups.some((g) => (g.x - x) ** 2 + (g.y - y) ** 2 < (CLUSTER_MAX * 2 + Math.max(c.space, g.space)) ** 2)) continue;
+      groups.push({ x, y, space: c.space });
+      if (c.under && c.under.length > 0 && rng.chance(c.underChance ?? 1)) {
+        // The patch lies a little in front of the foot, where the shade falls.
+        const under = rng.pick(c.under);
+        const ux = x + Math.round(rng.range(-16, 16));
+        const uy = y + Math.round(rng.range(4, 20));
+        if (!inClearZone(under, ux, uy)) place(under, ux, uy, rng.chance(0.5));
+      }
+      place(anchor, x, y, rng.chance(0.5));
+      const smalls = c.smallCount[0] + rng.int(c.smallCount[1] - c.smallCount[0] + 1);
+      for (let k = 0; k < smalls; k++) {
+        const kind = rng.pick(c.small);
+        for (let t = 0; t < 6; t++) {
+          // Mostly beside and in front of the big piece's foot, where they read best (and never hidden behind its leaves).
+          const angle = rng.range(-Math.PI * 0.25, Math.PI * 1.25);
+          const dist = rng.range(CLUSTER_MIN, CLUSTER_MAX);
+          // Flatter below and above than to the sides, like the ground seen at an angle.
+          const sx = Math.round(x + Math.cos(angle) * dist);
+          const sy = Math.round(y + Math.sin(angle) * dist * 0.6);
+          if (Math.abs(sx) > limit || Math.abs(sy) > limit) continue;
+          if (inClearZone(kind, sx, sy) || crowded(kind, sx, sy, CLUSTER_GAP)) continue;
+          place(kind, sx, sy, rng.chance(0.5));
+          break;
+        }
+      }
+      return;
+    }
+  };
+  for (const c of def.clusters ?? []) for (let n = 0; n < c.count; n++) placeGroup(c);
+
+  // Single pieces: away from the start, the landmarks, the groups' obstacles and each other.
   for (const { kind, count } of def.scatter) {
-    const block = DECOR[kind].block;
     for (let n = 0; n < count; n++) {
       for (let tries = 0; tries < 30; tries++) {
         const x = rng.range(-limit, limit);
         const y = rng.range(-limit, limit);
         if (keepClear(x, y) || inClearZone(kind, x, y)) continue;
-        if (block && obstacles.some((o) => gapBetween(o, x, y - block.lift, Math.max(block.rx, block.ry)) < def.gap)) continue;
+        if (crowded(kind, x, y, def.gap)) continue;
         place(kind, Math.round(x), Math.round(y), rng.chance(0.5));
+        break;
+      }
+    }
+  }
+
+  // Ground patches all over the field (flat: they block nothing and may lie under anything), never the same picture
+  // side by side. Placed last so they never change where the obstacles above stand.
+  if (def.patches) {
+    const kinds = def.patches.kinds;
+    const total = kinds.reduce((sum, [, w]) => sum + w, 0);
+    const pickKind = (): DecorKind => {
+      let roll = rng.next() * total;
+      for (const [kind, w] of kinds) {
+        roll -= w;
+        if (roll < 0) return kind;
+      }
+      return kinds[kinds.length - 1][0];
+    };
+    const laid = new Map<DecorKind, [number, number][]>();
+    const count = Math.round(((limit * 2) ** 2 / (512 * 512)) * def.patches.per512);
+    for (let n = 0; n < count; n++) {
+      const x = Math.round(rng.range(-limit, limit));
+      const y = Math.round(rng.range(-limit, limit));
+      if (inClearZone(kinds[0][0], x, y)) continue;
+      for (let t = 0; t < 3; t++) {
+        const kind = pickKind();
+        const same = laid.get(kind) ?? [];
+        if (same.some(([px, py]) => (px - x) ** 2 + (py - y) ** 2 < PATCH_SAME_GAP * PATCH_SAME_GAP)) continue;
+        same.push([x, y]);
+        laid.set(kind, same);
+        place(kind, x, y, rng.chance(0.5));
         break;
       }
     }

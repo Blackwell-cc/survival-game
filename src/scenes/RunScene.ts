@@ -41,11 +41,13 @@ import { DT } from '../sim/constants';
 import type { Phase, Prop, SimEvent } from '../sim/types';
 import { World } from '../sim/world';
 import { GROUND, makeGround } from '../render/groundTiles';
+import { LIGHT_SHAFT } from '../render/stageKitArt';
+import { CloudShadows } from '../render/cloudShadows';
 import { AdminPanel, adminAllowed } from '../ui/adminPanel';
 import { activeCharacter, activeLoadout, activeSession, adminSaveCharLevel, charLevel } from '../characters';
 import { recordStage, starsFor, type StageResult } from '../zoneProgress';
 
-const DEPTH = { ground: -3e6, decal: -2.5e6, groundFx: -2e6, shadow: -1e6, pickup: -9e5, item: -8e5, topFx: 1e7, bars: 1e7 + 1, numbers: 1e7 + 2 };
+const DEPTH = { ground: -3e6, patch: -2.5e6 - 10, decal: -2.5e6, groundFx: -2e6, shadow: -1e6, pickup: -9e5, item: -8e5, topFx: 1e7, bars: 1e7 + 1, numbers: 1e7 + 2, light: 9e6 };
 /** Scenery is indexed in square cells this big, so each frame only looks at what is near the camera. */
 const DECOR_CELL = 256;
 /**
@@ -210,9 +212,13 @@ export class RunScene extends Phaser.Scene {
   private decorCells: number[][] = [];
   private decorCols = 0;
   private decorOrigin = 0;
+  /** Which scenery pictures are loaded (the stage kits are optional art), asked once per key. */
+  private decorArt = new Map<string, boolean>();
   private sails: Phaser.GameObjects.Image[] = [];
   /** Dim edges and drifting spores of the darker maps; null on the bright ones. */
   private ambience: ForestAmbience | null = null;
+  /** Cloud shadows drifting over the meadow; null elsewhere or without the picture. */
+  private clouds: CloudShadows | null = null;
   private redZoneFx: RedZoneFx | null = null;
   private redWarnings = 0;
   /** Item words that pop up together stack instead of covering each other. */
@@ -272,8 +278,10 @@ export class RunScene extends Phaser.Scene {
     this.propSprites = [];
     this.propShadows = [];
     this.decorSprites = [];
+    this.decorArt = new Map();
     this.sails = [];
     this.ambience = null;
+    this.clouds = null;
     this.redZoneFx?.destroy();
     this.redZoneFx = null;
     this.redWarnings = 0;
@@ -396,6 +404,7 @@ export class RunScene extends Phaser.Scene {
     this.tips = new RunTips(this, (object) => this.inHud(object), () => kitScale(Math.min(this.scale.width, this.scale.height)), settings.tips);
     const mapLook = stage.map.look;
     if (mapLook.dim > 0 || mapLook.motes > 0) this.ambience = new ForestAmbience(this, mapLook, (object) => this.cameras.main.ignore(object));
+    if (mapLook.ground === 'meadow') this.clouds = CloudShadows.create(this, (object) => this.inWorld(object), DEPTH.light - 1);
     this.redZoneFx = stage.swarms.some((s) => s.red) ? new RedZoneFx(this, (object) => this.inHud(object)) : null;
     this.admin = adminAllowed() ? this.makeAdmin() : null;
     this.setupInput();
@@ -408,6 +417,8 @@ export class RunScene extends Phaser.Scene {
       this.admin?.destroy();
       this.admin = null;
       this.ambience = null;
+      this.clouds?.destroy();
+      this.clouds = null;
       this.redZoneFx?.destroy();
       this.redZoneFx = null;
     });
@@ -1057,6 +1068,7 @@ export class RunScene extends Phaser.Scene {
     this.frostFx.draw({ alpha, dt, clock: this.clock, hx, hy, face: this.hero.flipX ? -1 : 1 });
     this.drawTopFx();
     this.ambience?.update(this.clock, dt, cx, cy, this.zoom);
+    this.clouds?.update(dt, cx, cy, this.scale.width / 2 / this.zoom, this.scale.height / 2 / this.zoom);
     for (const sail of this.sails) sail.setRotation(this.clock * 0.7);
     this.painted.draw({ dt, clock: this.clock, hx, hy, face: this.hero.flipX ? -1 : 1 });
     this.vfx.update({ alpha, dt, clock: this.clock, hx, hy });
@@ -1405,23 +1417,31 @@ export class RunScene extends Phaser.Scene {
         for (const i of this.decorCells[row * cols + col]) {
           const d = decor[i];
           if (d.x < left || d.x > right || d.y < top || d.y > bottom) continue;
+          const look = DECOR_LOOK[d.kind];
+          // Optional art (the stage kits): a piece whose picture never arrived is left out.
+          let has = this.decorArt.get(look.key);
+          if (has === undefined) this.decorArt.set(look.key, (has = this.textures.exists(look.key)));
+          if (!has) continue;
           let sprite = this.decorSprites[n];
           if (!sprite) sprite = this.decorSprites[n] = this.inWorld(this.add.image(0, 0, 'bush'));
           n++;
-          const look = DECOR_LOOK[d.kind];
           if (sprite.texture.key !== look.key) sprite.setTexture(look.key);
           if (sprite.originY !== look.originY) sprite.setOrigin(0.5, look.originY);
-          const flat = DECOR[d.kind].flat === true;
+          const def = DECOR[d.kind];
+          const flat = def.flat === true || def.flat === 'patch';
+          const light = def.light === true;
           // See-through when it stands in front of the hero and covers them.
           const height = sprite.height * look.originY;
-          const covers = !flat && d.y > hy && d.y - height * 0.8 < hy && Math.abs(d.x - hx) < sprite.width * 0.32;
+          const covers = !flat && !light && d.y > hy && d.y - height * 0.8 < hy && Math.abs(d.x - hx) < sprite.width * 0.32;
           if (covers) covered = true;
           sprite
             .setVisible(true)
             .setPosition(d.x, d.y)
             .setFlipX(d.flip)
-            .setDepth(flat ? DEPTH.decal : d.y)
-            .setAlpha(covers ? SEE_THROUGH : 1);
+            // Patches lie under the other flat pieces; light falls over everyone.
+            .setDepth(light ? DEPTH.light : def.flat === 'patch' ? DEPTH.patch : flat ? DEPTH.decal : d.y)
+            .setBlendMode(light ? Phaser.BlendModes.ADD : Phaser.BlendModes.NORMAL)
+            .setAlpha(light ? LIGHT_SHAFT.alpha : covers ? SEE_THROUGH : 1);
         }
       }
     }

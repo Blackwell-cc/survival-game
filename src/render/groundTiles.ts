@@ -52,7 +52,8 @@ export type GroundKind = keyof typeof GROUND;
 const RECIPES: Record<GroundKind, GroundRecipe> = {
   meadow: {
     tiles: ['tile_grass_a', 'tile_grass_b', 'tile_grass_c'],
-    weights: [0.45, 0.35, 0.2],
+    // Codex's N42 stage kit rule 11: grass C has bright flowers of its own; the kit's patches and daisies bring the flowers now.
+    weights: [0.6, 0.4, 0],
     decals: [
       ['tile_decal_grass_tuft', 7],
       ['tile_decal_pebbles', 2],

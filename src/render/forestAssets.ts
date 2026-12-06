@@ -39,7 +39,14 @@ export interface ForestProp {
   feet: number;
 }
 
-export const FOREST_PROPS: Record<Extract<DecorKind, `mf${string}`>, ForestProp> = {
+/** Map 2's first props (Codex N4); the stage kit's later forest pieces (N43) are in src/render/stageKitArt.ts. */
+export type ForestPropKind = Extract<
+  DecorKind,
+  | 'mfTreeDark' | 'mfTreeDarkB' | 'mfMushroomRed' | 'mfMushroomBlue' | 'mfMushroomCluster' | 'mfLog' | 'mfStump' | 'mfRockMossy'
+  | 'mfFern' | 'mfGlowFlowers' | 'mfHollowTree' | 'mfFairyRing' | 'mfGlowPond' | 'mfRuinedHut' | 'mfLanternShroom'
+>;
+
+export const FOREST_PROPS: Record<ForestPropKind, ForestProp> = {
   mfTreeDark: { key: 'prop_mf_tree_dark', w: 128, h: 128, feet: 127 },
   mfTreeDarkB: { key: 'prop_mf_tree_dark_b', w: 128, h: 128, feet: 127 },
   mfMushroomRed: { key: 'prop_mf_mushroom_giant_red', w: 96, h: 96, feet: 95 },

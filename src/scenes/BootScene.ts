@@ -6,6 +6,7 @@ import { addSheetFrames, heroGearArtFiles } from '../render/heroTextures';
 import { RARITY_CHEST, gearIconFiles, hasArt } from '../render/optionalArt';
 import { UI_KIT_KEYS, kitUrl } from '../render/uikit';
 import { FOREST_PROPS, FOREST_SHEETS } from '../render/forestAssets';
+import { STAGE_KIT_KEYS } from '../render/stageKitArt';
 import { loadZoneArt } from '../render/zoneArt';
 import { loadSlimeArt } from '../render/slimeArt';
 import { loadMageFx } from '../render/mageFxArt';
@@ -39,6 +40,8 @@ export class BootScene extends Phaser.Scene {
     for (const prop of Object.values(FOREST_PROPS)) {
       if (present.has(`${prop.key}.png`)) this.load.image(prop.key, `assets/${prop.key}.png`);
     }
+    // The stage kits (Codex N42 meadow, N43 forest: src/render/stageKitArt.ts): patches, decals, props, road stamps, light.
+    for (const key of STAGE_KIT_KEYS) if (present.has(`${key}.png`)) this.load.image(key, `assets/${key}.png`);
     // Zone stage art (bandits, the escort wagon, the Bandit Chief) is optional too (src/render/zoneArt.ts).
     loadZoneArt(this, present);
     // The slime family's painted animation and effect sheets (src/render/slimeArt.ts): only the files Codex has delivered.
