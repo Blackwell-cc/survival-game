@@ -1,0 +1,4656 @@
+{
+  "task": "N54-LSKILL-09",
+  "scope": "source bladeOrbit ONE blade and separate target hit",
+  "createdSourceSheets": 2,
+  "authoredFXPhases": 8,
+  "newCanonicalAssets": 0,
+  "HeadAccepted": false,
+  "CodeAcknowledged": false,
+  "runtimeIntegrated": false,
+  "gameplayCapture": false,
+  "pipeline": "Common1/3 source scale per sheet; measured core translation; alpha<32/neutral-haze cleanup; shared64RGB palette and5alpha levels. No scripted painted effect energy.",
+  "generation": {
+    "path": "art/source/n54/legend-skills/source-batch09/generation.json",
+    "sha256": "4d26bef6404209b95ed3444d9d74f03c6272147fb6cb7ecb1c702a1ff292b5c2"
+  },
+  "builder": {
+    "path": "art/source/n54/legend-skills/source-batch09/build.py",
+    "sha256": "ed568588e5f4fa5dce8d593919777aa483fb635b941584c331962a0e677870bc"
+  },
+  "compositor": {
+    "path": "art/source/n54/legend-skills/source-batch09/compose.py",
+    "sha256": "f1c83f0bbda688faa43a4cc23c985c10574ae9a502d2787065bf2ffe80f35a5b"
+  },
+  "sourceReadOnlyBindings": [
+    {
+      "path": "docs/art-previews/n54-legend-runtime.json",
+      "sha256": "f464e402800d5999537347f83547e03af865a8188c6f1eecf598cc85cd94a759"
+    },
+    {
+      "path": "docs/art-previews/n54-minions-runtime.json",
+      "sha256": "dc9e07c50b5de7843ce47b9f439d75ef320412885d32f0147c83445c7e3e452f"
+    },
+    {
+      "path": "art/source/n54/owner-selected-legendary.png",
+      "sha256": "659adf1e0bc67a1312e075813dd8d87e186c6693d1305d59d1d9535b21a3d990"
+    },
+    {
+      "path": "art/incoming/tile_town_grass_a.png",
+      "sha256": "4f091fe8dcceacbc38db0415e2e9cc7ac7c25b56e4f565b287dc934028b08e5b"
+    },
+    {
+      "path": "art/incoming/mon_lair_axe_idle_2f.png",
+      "sha256": "c0d28b0c4ab8e0d99997a32fbeffd874189ed65fe8db45a75730b4f2a095aafc"
+    }
+  ],
+  "bodyBindings": [
+    {
+      "path": "art/incoming/hero_warrior_legendary_idle_2f.png",
+      "sha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+      "classId": "warrior",
+      "state": "idle",
+      "frameRGBA": [
+        "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+        "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc"
+      ],
+      "rigFrames": [
+        {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 1,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        }
+      ]
+    }
+  ],
+  "preview": {
+    "camera": 1.6875,
+    "heroDrawScale": 0.5,
+    "heroBodyNative": 150,
+    "heroBodyScreen": 126.5625,
+    "bodyCell": 256,
+    "groundOrigin": [
+      128,
+      192
+    ],
+    "filter": "BILINEAR at game scale, native unchanged",
+    "sourceFXInspectionCell": 256,
+    "sourceFXDimensionsFinal": false,
+    "FXDrawScaleProposals": {
+      "warrior-bladeorbit-blade": 0.45,
+      "warrior-bladeorbit-hit": 0.45
+    },
+    "blend": "NORMAL; optional ADD hot light separate",
+    "fourPhaseInspectionMs": 160,
+    "compositeTimeline": [
+      {
+        "index": 0,
+        "inspectionDurationMs": 80,
+        "timeMs": 0,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 0,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              250.0,
+              655.0
+            ],
+            "nativeOriginAfterTransform": [
+              128.0,
+              128.0
+            ],
+            "topLeft": [
+              153,
+              558
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": -180.0
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 0,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              1670.0,
+              655.0
+            ],
+            "nativeOriginAfterTransform": [
+              128.0,
+              128.0
+            ],
+            "topLeft": [
+              1573,
+              558
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": 180.0
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "inspectionDurationMs": 80,
+        "timeMs": 80,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 0,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              255.7926095308584,
+              634.2944763917983
+            ],
+            "nativeOriginAfterTransform": [
+              157.0,
+              157.0
+            ],
+            "topLeft": [
+              137,
+              515
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": -165.0
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 0,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              1664.2073904691415,
+              634.2944763917983
+            ],
+            "nativeOriginAfterTransform": [
+              157.0,
+              157.0
+            ],
+            "topLeft": [
+              1545,
+              515
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": 165.0
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "inspectionDurationMs": 80,
+        "timeMs": 160,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 1,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                128
+              ]
+            },
+            "point": [
+              272.7756813566454,
+              615.0
+            ],
+            "nativeOriginAfterTransform": [
+              175.0,
+              175.0
+            ],
+            "topLeft": [
+              140,
+              482
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": -150.0
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 1,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                128
+              ]
+            },
+            "point": [
+              1647.2243186433545,
+              615.0
+            ],
+            "nativeOriginAfterTransform": [
+              175.0,
+              175.0
+            ],
+            "topLeft": [
+              1514,
+              482
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": 150.0
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "inspectionDurationMs": 80,
+        "timeMs": 240,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 1,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                128
+              ]
+            },
+            "point": [
+              299.7918471982869,
+              598.4314575050762
+            ],
+            "nativeOriginAfterTransform": [
+              182.0,
+              182.0
+            ],
+            "topLeft": [
+              162,
+              460
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": -135.0
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 1,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                128
+              ]
+            },
+            "point": [
+              1620.2081528017131,
+              598.4314575050762
+            ],
+            "nativeOriginAfterTransform": [
+              182.0,
+              182.0
+            ],
+            "topLeft": [
+              1482,
+              460
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": 135.0
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "inspectionDurationMs": 80,
+        "timeMs": 320,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 2,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                127
+              ]
+            },
+            "point": [
+              334.99999999999994,
+              585.717967697245
+            ],
+            "nativeOriginAfterTransform": [
+              175.0,
+              175.0
+            ],
+            "topLeft": [
+              202,
+              453
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": -120.00000000000001
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 2,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                127
+              ]
+            },
+            "point": [
+              1585.0,
+              585.717967697245
+            ],
+            "nativeOriginAfterTransform": [
+              175.0,
+              175.0
+            ],
+            "topLeft": [
+              1452,
+              453
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": 120.00000000000001
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "inspectionDurationMs": 80,
+        "timeMs": 400,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 2,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                127
+              ]
+            },
+            "point": [
+              376.00076233257147,
+              577.7259338968745
+            ],
+            "nativeOriginAfterTransform": [
+              157.0,
+              157.0
+            ],
+            "topLeft": [
+              257,
+              459
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": -105.0
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 2,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                127
+              ]
+            },
+            "point": [
+              1543.9992376674286,
+              577.7259338968745
+            ],
+            "nativeOriginAfterTransform": [
+              157.0,
+              157.0
+            ],
+            "topLeft": [
+              1425,
+              459
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": 105.0
+          }
+        ]
+      },
+      {
+        "index": 6,
+        "inspectionDurationMs": 80,
+        "timeMs": 480,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 3,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              420.0,
+              575.0
+            ],
+            "nativeOriginAfterTransform": [
+              128.0,
+              128.0
+            ],
+            "topLeft": [
+              323,
+              478
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": -90.0
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 3,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              1500.0,
+              575.0
+            ],
+            "nativeOriginAfterTransform": [
+              128.0,
+              128.0
+            ],
+            "topLeft": [
+              1403,
+              478
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": 90.0
+          }
+        ]
+      },
+      {
+        "index": 7,
+        "inspectionDurationMs": 80,
+        "timeMs": 560,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 3,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              463.9992376674286,
+              577.7259338968745
+            ],
+            "nativeOriginAfterTransform": [
+              157.0,
+              157.0
+            ],
+            "topLeft": [
+              345,
+              459
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": -74.99999999999999
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 3,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              1456.0007623325714,
+              577.7259338968745
+            ],
+            "nativeOriginAfterTransform": [
+              157.0,
+              157.0
+            ],
+            "topLeft": [
+              1337,
+              459
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": 74.99999999999999
+          }
+        ]
+      },
+      {
+        "index": 8,
+        "inspectionDurationMs": 80,
+        "timeMs": 640,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 0,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              505.0,
+              585.717967697245
+            ],
+            "nativeOriginAfterTransform": [
+              175.0,
+              175.0
+            ],
+            "topLeft": [
+              372,
+              453
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": -60.00000000000001
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 0,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              1415.0,
+              585.717967697245
+            ],
+            "nativeOriginAfterTransform": [
+              175.0,
+              175.0
+            ],
+            "topLeft": [
+              1282,
+              453
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": 60.00000000000001
+          }
+        ]
+      },
+      {
+        "index": 9,
+        "inspectionDurationMs": 80,
+        "timeMs": 720,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 0,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              540.2081528017131,
+              598.4314575050762
+            ],
+            "nativeOriginAfterTransform": [
+              182.0,
+              182.0
+            ],
+            "topLeft": [
+              402,
+              460
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": -45.0
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 0,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              1379.7918471982869,
+              598.4314575050762
+            ],
+            "nativeOriginAfterTransform": [
+              182.0,
+              182.0
+            ],
+            "topLeft": [
+              1242,
+              460
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": 45.0
+          }
+        ]
+      },
+      {
+        "index": 10,
+        "inspectionDurationMs": 80,
+        "timeMs": 800,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 1,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                128
+              ]
+            },
+            "point": [
+              567.2243186433545,
+              615.0
+            ],
+            "nativeOriginAfterTransform": [
+              175.0,
+              175.0
+            ],
+            "topLeft": [
+              434,
+              482
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": -29.999999999999993
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 1,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                128
+              ]
+            },
+            "point": [
+              1352.7756813566455,
+              615.0
+            ],
+            "nativeOriginAfterTransform": [
+              175.0,
+              175.0
+            ],
+            "topLeft": [
+              1220,
+              482
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": 29.999999999999993
+          }
+        ]
+      },
+      {
+        "index": 11,
+        "inspectionDurationMs": 80,
+        "timeMs": 880,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 1,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                128
+              ]
+            },
+            "point": [
+              584.2073904691416,
+              634.2944763917983
+            ],
+            "nativeOriginAfterTransform": [
+              157.0,
+              157.0
+            ],
+            "topLeft": [
+              465,
+              515
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": -15.000000000000009
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 1,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                128
+              ]
+            },
+            "point": [
+              1335.7926095308585,
+              634.2944763917983
+            ],
+            "nativeOriginAfterTransform": [
+              157.0,
+              157.0
+            ],
+            "topLeft": [
+              1217,
+              515
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": 15.000000000000009
+          }
+        ]
+      },
+      {
+        "index": 12,
+        "inspectionDurationMs": 80,
+        "timeMs": 960,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 2,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                127
+              ]
+            },
+            "point": [
+              590.0,
+              655.0
+            ],
+            "nativeOriginAfterTransform": [
+              128,
+              128
+            ],
+            "topLeft": [
+              493,
+              558
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": 0.0
+          },
+          {
+            "key": "warrior-bladeorbit-hit",
+            "phase": 0,
+            "event": "impact-world one-shot at actual visible tip/target contact",
+            "point": [
+              676,
+              654
+            ],
+            "nativeOriginAfterTransform": [
+              128,
+              128
+            ],
+            "topLeft": [
+              579,
+              557
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": 0
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 2,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                127
+              ]
+            },
+            "point": [
+              1330.0,
+              655.0
+            ],
+            "nativeOriginAfterTransform": [
+              128,
+              128
+            ],
+            "topLeft": [
+              1233,
+              558
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": -0.0
+          },
+          {
+            "key": "warrior-bladeorbit-hit",
+            "phase": 0,
+            "event": "impact-world one-shot at actual visible tip/target contact",
+            "point": [
+              1243,
+              654
+            ],
+            "nativeOriginAfterTransform": [
+              128,
+              128
+            ],
+            "topLeft": [
+              1146,
+              557
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": 0
+          }
+        ]
+      },
+      {
+        "index": 13,
+        "inspectionDurationMs": 80,
+        "timeMs": 1040,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 2,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                127
+              ]
+            },
+            "point": [
+              584.2073904691416,
+              675.7055236082016
+            ],
+            "nativeOriginAfterTransform": [
+              157.0,
+              157.0
+            ],
+            "topLeft": [
+              465,
+              556
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": 14.999999999999982
+          },
+          {
+            "key": "warrior-bladeorbit-hit",
+            "phase": 0,
+            "event": "impact-world one-shot at actual visible tip/target contact",
+            "point": [
+              676,
+              654
+            ],
+            "nativeOriginAfterTransform": [
+              128,
+              128
+            ],
+            "topLeft": [
+              579,
+              557
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": 0
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 2,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                127
+              ]
+            },
+            "point": [
+              1335.7926095308585,
+              675.7055236082016
+            ],
+            "nativeOriginAfterTransform": [
+              157.0,
+              157.0
+            ],
+            "topLeft": [
+              1217,
+              556
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": -14.999999999999982
+          },
+          {
+            "key": "warrior-bladeorbit-hit",
+            "phase": 0,
+            "event": "impact-world one-shot at actual visible tip/target contact",
+            "point": [
+              1243,
+              654
+            ],
+            "nativeOriginAfterTransform": [
+              128,
+              128
+            ],
+            "topLeft": [
+              1146,
+              557
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": 0
+          }
+        ]
+      },
+      {
+        "index": 14,
+        "inspectionDurationMs": 80,
+        "timeMs": 1120,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 3,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              567.2243186433545,
+              695.0
+            ],
+            "nativeOriginAfterTransform": [
+              175.0,
+              175.0
+            ],
+            "topLeft": [
+              434,
+              562
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": 30.000000000000018
+          },
+          {
+            "key": "warrior-bladeorbit-hit",
+            "phase": 1,
+            "event": "impact-world one-shot at actual visible tip/target contact",
+            "point": [
+              676,
+              654
+            ],
+            "nativeOriginAfterTransform": [
+              128,
+              128
+            ],
+            "topLeft": [
+              579,
+              557
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": 0
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 3,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              1352.7756813566455,
+              695.0
+            ],
+            "nativeOriginAfterTransform": [
+              175.0,
+              175.0
+            ],
+            "topLeft": [
+              1220,
+              562
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": -30.000000000000018
+          },
+          {
+            "key": "warrior-bladeorbit-hit",
+            "phase": 1,
+            "event": "impact-world one-shot at actual visible tip/target contact",
+            "point": [
+              1243,
+              654
+            ],
+            "nativeOriginAfterTransform": [
+              128,
+              128
+            ],
+            "topLeft": [
+              1146,
+              557
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": 0
+          }
+        ]
+      },
+      {
+        "index": 15,
+        "inspectionDurationMs": 80,
+        "timeMs": 1200,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 3,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              540.2081528017131,
+              711.5685424949238
+            ],
+            "nativeOriginAfterTransform": [
+              182.0,
+              182.0
+            ],
+            "topLeft": [
+              402,
+              573
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": 45.0
+          },
+          {
+            "key": "warrior-bladeorbit-hit",
+            "phase": 2,
+            "event": "impact-world one-shot at actual visible tip/target contact",
+            "point": [
+              676,
+              654
+            ],
+            "nativeOriginAfterTransform": [
+              128,
+              128
+            ],
+            "topLeft": [
+              579,
+              557
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": 0
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 3,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              1379.7918471982869,
+              711.5685424949238
+            ],
+            "nativeOriginAfterTransform": [
+              182.0,
+              182.0
+            ],
+            "topLeft": [
+              1242,
+              573
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": -45.0
+          },
+          {
+            "key": "warrior-bladeorbit-hit",
+            "phase": 2,
+            "event": "impact-world one-shot at actual visible tip/target contact",
+            "point": [
+              1243,
+              654
+            ],
+            "nativeOriginAfterTransform": [
+              128,
+              128
+            ],
+            "topLeft": [
+              1146,
+              557
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": 0
+          }
+        ]
+      },
+      {
+        "index": 16,
+        "inspectionDurationMs": 80,
+        "timeMs": 1280,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 0,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              505.00000000000006,
+              724.282032302755
+            ],
+            "nativeOriginAfterTransform": [
+              175.0,
+              175.0
+            ],
+            "topLeft": [
+              372,
+              591
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": 59.999999999999986
+          },
+          {
+            "key": "warrior-bladeorbit-hit",
+            "phase": 2,
+            "event": "impact-world one-shot at actual visible tip/target contact",
+            "point": [
+              676,
+              654
+            ],
+            "nativeOriginAfterTransform": [
+              128,
+              128
+            ],
+            "topLeft": [
+              579,
+              557
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": 0
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 0,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              1415.0,
+              724.282032302755
+            ],
+            "nativeOriginAfterTransform": [
+              175.0,
+              175.0
+            ],
+            "topLeft": [
+              1282,
+              591
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": -59.999999999999986
+          },
+          {
+            "key": "warrior-bladeorbit-hit",
+            "phase": 2,
+            "event": "impact-world one-shot at actual visible tip/target contact",
+            "point": [
+              1243,
+              654
+            ],
+            "nativeOriginAfterTransform": [
+              128,
+              128
+            ],
+            "topLeft": [
+              1146,
+              557
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": 0
+          }
+        ]
+      },
+      {
+        "index": 17,
+        "inspectionDurationMs": 80,
+        "timeMs": 1360,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 0,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              463.9992376674285,
+              732.2740661031255
+            ],
+            "nativeOriginAfterTransform": [
+              157.0,
+              157.0
+            ],
+            "topLeft": [
+              345,
+              613
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": 75.00000000000001
+          },
+          {
+            "key": "warrior-bladeorbit-hit",
+            "phase": 3,
+            "event": "impact-world one-shot at actual visible tip/target contact",
+            "point": [
+              676,
+              654
+            ],
+            "nativeOriginAfterTransform": [
+              128,
+              128
+            ],
+            "topLeft": [
+              579,
+              557
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": 0
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 0,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              1456.0007623325714,
+              732.2740661031255
+            ],
+            "nativeOriginAfterTransform": [
+              157.0,
+              157.0
+            ],
+            "topLeft": [
+              1337,
+              613
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": -75.00000000000001
+          },
+          {
+            "key": "warrior-bladeorbit-hit",
+            "phase": 3,
+            "event": "impact-world one-shot at actual visible tip/target contact",
+            "point": [
+              1243,
+              654
+            ],
+            "nativeOriginAfterTransform": [
+              128,
+              128
+            ],
+            "topLeft": [
+              1146,
+              557
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": 0
+          }
+        ]
+      },
+      {
+        "index": 18,
+        "inspectionDurationMs": 80,
+        "timeMs": 1440,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 1,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                128
+              ]
+            },
+            "point": [
+              420.0,
+              735.0
+            ],
+            "nativeOriginAfterTransform": [
+              128.0,
+              128.0
+            ],
+            "topLeft": [
+              323,
+              638
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": 90.0
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 1,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                128
+              ]
+            },
+            "point": [
+              1500.0,
+              735.0
+            ],
+            "nativeOriginAfterTransform": [
+              128.0,
+              128.0
+            ],
+            "topLeft": [
+              1403,
+              638
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": -90.0
+          }
+        ]
+      },
+      {
+        "index": 19,
+        "inspectionDurationMs": 80,
+        "timeMs": 1520,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 1,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                128
+              ]
+            },
+            "point": [
+              376.0007623325715,
+              732.2740661031255
+            ],
+            "nativeOriginAfterTransform": [
+              157.0,
+              157.0
+            ],
+            "topLeft": [
+              257,
+              613
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": 104.99999999999999
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 1,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                128
+              ]
+            },
+            "point": [
+              1543.9992376674284,
+              732.2740661031255
+            ],
+            "nativeOriginAfterTransform": [
+              157.0,
+              157.0
+            ],
+            "topLeft": [
+              1425,
+              613
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": -104.99999999999999
+          }
+        ]
+      },
+      {
+        "index": 20,
+        "inspectionDurationMs": 80,
+        "timeMs": 1600,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 2,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                127
+              ]
+            },
+            "point": [
+              334.99999999999994,
+              724.282032302755
+            ],
+            "nativeOriginAfterTransform": [
+              175.0,
+              175.0
+            ],
+            "topLeft": [
+              202,
+              591
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": 120.00000000000001
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 2,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                127
+              ]
+            },
+            "point": [
+              1585.0,
+              724.282032302755
+            ],
+            "nativeOriginAfterTransform": [
+              175.0,
+              175.0
+            ],
+            "topLeft": [
+              1452,
+              591
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": -120.00000000000001
+          }
+        ]
+      },
+      {
+        "index": 21,
+        "inspectionDurationMs": 80,
+        "timeMs": 1680,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 2,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                127
+              ]
+            },
+            "point": [
+              299.7918471982869,
+              711.5685424949238
+            ],
+            "nativeOriginAfterTransform": [
+              182.0,
+              182.0
+            ],
+            "topLeft": [
+              162,
+              573
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": 135.0
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 2,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                242,
+                127
+              ]
+            },
+            "point": [
+              1620.2081528017131,
+              711.5685424949238
+            ],
+            "nativeOriginAfterTransform": [
+              182.0,
+              182.0
+            ],
+            "topLeft": [
+              1482,
+              573
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": -135.0
+          }
+        ]
+      },
+      {
+        "index": 22,
+        "inspectionDurationMs": 80,
+        "timeMs": 1760,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 3,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              272.77568135664546,
+              695.0
+            ],
+            "nativeOriginAfterTransform": [
+              175.0,
+              175.0
+            ],
+            "topLeft": [
+              140,
+              562
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": 149.99999999999997
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 3,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              1647.2243186433545,
+              695.0
+            ],
+            "nativeOriginAfterTransform": [
+              175.0,
+              175.0
+            ],
+            "topLeft": [
+              1514,
+              562
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": -149.99999999999997
+          }
+        ]
+      },
+      {
+        "index": 23,
+        "inspectionDurationMs": 80,
+        "timeMs": 1840,
+        "actualBodyState": "idle",
+        "actualBodyFrame": 0,
+        "actualBodyRig": {
+          "headIncludesHat": true,
+          "brim": 72,
+          "brimPoint": [
+            141,
+            72
+          ],
+          "grip": [
+            89,
+            134
+          ],
+          "fist": [
+            82,
+            126,
+            98,
+            140
+          ],
+          "offhandFist": [
+            150,
+            126,
+            162,
+            140
+          ],
+          "weaponTip": [
+            19,
+            189
+          ],
+          "weaponAxisPoint": [
+            19,
+            189
+          ],
+          "weaponRole": "greatsword; no shield",
+          "effectAnchor": [
+            57,
+            163
+          ],
+          "weaponAngleDegrees": 231.84,
+          "cell": [
+            256,
+            256
+          ],
+          "groundOrigin": [
+            128,
+            192
+          ],
+          "footPixelRow": 191,
+          "angleConvention": "0 up,90 right,clockwise",
+          "boxConvention": "maxima exclusive",
+          "state": "neutral static only",
+          "bodyAnimationRig": true,
+          "sourceSha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9",
+          "headBoundsIncludingHat": [
+            92,
+            43,
+            159,
+            101
+          ],
+          "index": 0,
+          "bodyBounds": [
+            17,
+            43,
+            175,
+            192
+          ],
+          "frameSha256": "0721f3ae8dba2cfab8514eca742d89deeb0c4af1afc2b912aa4154fed693e9cc",
+          "sourceState": "idle",
+          "release": false,
+          "emitter": [
+            19,
+            189
+          ],
+          "emitterRole": "sword tip",
+          "measuredPointAdjustments": [],
+          "durationMs": 1000
+        },
+        "placements": [
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 3,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              255.79260953085839,
+              675.7055236082017
+            ],
+            "nativeOriginAfterTransform": [
+              157.0,
+              157.0
+            ],
+            "topLeft": [
+              137,
+              556
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": false,
+            "FXEntityHeadingDegreesProposal": 165.00000000000003
+          },
+          {
+            "key": "warrior-bladeorbit-blade",
+            "phase": 3,
+            "event": "orbit-world ONE entity position and heading art proposal",
+            "nativeSockets": {
+              "core": [
+                128,
+                128
+              ],
+              "tip": [
+                238,
+                128
+              ]
+            },
+            "point": [
+              1664.2073904691415,
+              675.7055236082017
+            ],
+            "nativeOriginAfterTransform": [
+              157.0,
+              157.0
+            ],
+            "topLeft": [
+              1545,
+              556
+            ],
+            "drawScreenScale": 0.759375,
+            "flipped": true,
+            "FXEntityHeadingDegreesProposal": -165.00000000000003
+          }
+        ]
+      }
+    ],
+    "actualDecodedGIFs": {
+      "effects.gif": {
+        "frames": 4,
+        "durationsMs": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "size": [
+          640,
+          365
+        ],
+        "sha256": "48089aa20646128a33ec02b2ba44ad373f153a9cfaf0a89f501c2254eacca444",
+        "decodedRGBA": [
+          {
+            "index": 0,
+            "durationMs": 160,
+            "rgbaSHA256": "e7f6374563dcc8663d4acca4c9bcf30e5f4a05e9ca8f40675fcbf921e55187f7"
+          },
+          {
+            "index": 1,
+            "durationMs": 160,
+            "rgbaSHA256": "3977c8a288a6b5bc5489939d6a27f35b9fcf33ede75a1859ad9ffb67100997fb"
+          },
+          {
+            "index": 2,
+            "durationMs": 160,
+            "rgbaSHA256": "66ebb891f3771fa551ae926babf0a52c0fe7e8bdeac433fac887887d7ecda7bb"
+          },
+          {
+            "index": 3,
+            "durationMs": 160,
+            "rgbaSHA256": "07653a506390f9c8c4d2497e317138b65760ecdcd3cfd2d94889be5af88590f4"
+          }
+        ]
+      },
+      "game-scale.gif": {
+        "frames": 24,
+        "durationsMs": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "sha256": "7ffa5ca991d9545487d336cb93444ad52c0a8648b28ead63c04a85b91c39b17e",
+        "decodedRGBA": [
+          {
+            "index": 0,
+            "durationMs": 80,
+            "rgbaSHA256": "034465765c59643a6256e9f0e2f667f8ca9dc59e430ef4dcfe80e8659625131b"
+          },
+          {
+            "index": 1,
+            "durationMs": 80,
+            "rgbaSHA256": "3da1016980a2f8a2e3fdc3b7b2d21bf3ef922d278954e382bf694ec625a1cc7e"
+          },
+          {
+            "index": 2,
+            "durationMs": 80,
+            "rgbaSHA256": "191659887ad036477e208f505ff9bd38e081712808cd07fe192ed8d52c0a445f"
+          },
+          {
+            "index": 3,
+            "durationMs": 80,
+            "rgbaSHA256": "31bc2db1e549fb177e5df8bdd7eda80c7ce721122239b3e9bb0f97543b5dcaeb"
+          },
+          {
+            "index": 4,
+            "durationMs": 80,
+            "rgbaSHA256": "7adfe65428df40282d98ff1143772b80ef107e72ca6db4ade2541ea66d488f0f"
+          },
+          {
+            "index": 5,
+            "durationMs": 80,
+            "rgbaSHA256": "23e1ad2587fbb83a63b8c447ad7e15e005a5af8d3348d302035d29fdc1b0e02c"
+          },
+          {
+            "index": 6,
+            "durationMs": 80,
+            "rgbaSHA256": "eca54b67601d4e89a6ce82bfa38975ebefb14ef2943424e7e66113aaf8f39f33"
+          },
+          {
+            "index": 7,
+            "durationMs": 80,
+            "rgbaSHA256": "f903c67423bc016cbbf6897ddc243187bdae85d5c20c41aed3f151dab4056357"
+          },
+          {
+            "index": 8,
+            "durationMs": 80,
+            "rgbaSHA256": "4f4bea9b79a94ef8a5da9ff40ce5efb3a32ac08c1032b743a649dcb0acde6260"
+          },
+          {
+            "index": 9,
+            "durationMs": 80,
+            "rgbaSHA256": "c52518da94993b1705bd0b5262fa5f1c3b3c3d7f28858100ffd7f443c3162c2b"
+          },
+          {
+            "index": 10,
+            "durationMs": 80,
+            "rgbaSHA256": "496612a7a0fa7087638390c0e25a95cfe06018c32567893a16e1ff6c0616d6ba"
+          },
+          {
+            "index": 11,
+            "durationMs": 80,
+            "rgbaSHA256": "dd6f34373f8bef078e27e6a19d08a8685c2f4a83eb7b74a53d9e8ce2d0ae538e"
+          },
+          {
+            "index": 12,
+            "durationMs": 80,
+            "rgbaSHA256": "0382fde70005ae04cd236ad54541001178858c41a715507de4ac7671271f7a62"
+          },
+          {
+            "index": 13,
+            "durationMs": 80,
+            "rgbaSHA256": "0289358ae41c7f582a4762d5e17037030ad9187c17d44f640ee64cbb328c9007"
+          },
+          {
+            "index": 14,
+            "durationMs": 80,
+            "rgbaSHA256": "6d4f4145b56590953a6bf71838fbeef6d3e647cad2ac3bc53791c78edc5db007"
+          },
+          {
+            "index": 15,
+            "durationMs": 80,
+            "rgbaSHA256": "564e96778e831ae3a3ae54814c56b789e2c4709597f4992bc4891a4f13a8e011"
+          },
+          {
+            "index": 16,
+            "durationMs": 80,
+            "rgbaSHA256": "c0880664b1572a5aca0da40d5256c0d5d6081d3af17e930ff0e8d995c5658ed7"
+          },
+          {
+            "index": 17,
+            "durationMs": 80,
+            "rgbaSHA256": "8d845184ba7384259f6795628ad7c811f0e4bbd1f457151b88345a6e2c64749a"
+          },
+          {
+            "index": 18,
+            "durationMs": 80,
+            "rgbaSHA256": "8901af47dca654657e02d5ac065f394ec134d044b633eff5dd267773fe2c7638"
+          },
+          {
+            "index": 19,
+            "durationMs": 80,
+            "rgbaSHA256": "71e6ff4862f98671214075313382a0d9b81907ac4fe8d8f2882314e8f820af64"
+          },
+          {
+            "index": 20,
+            "durationMs": 80,
+            "rgbaSHA256": "585d39630dedd8a4b719d2249d01cf4387065ec03916c5c9b1ae915f51aa2141"
+          },
+          {
+            "index": 21,
+            "durationMs": 80,
+            "rgbaSHA256": "ef3d259ed7213c51cc1b0e3e54d6aea3dfef15363f54e452fc7fc19612f61ed7"
+          },
+          {
+            "index": 22,
+            "durationMs": 80,
+            "rgbaSHA256": "4dd9c47c9b18ee0c90fda0c3e5013d043881e20745ab35f0437aeac3436b64ab"
+          },
+          {
+            "index": 23,
+            "durationMs": 80,
+            "rgbaSHA256": "a48543211650c6641220c2b34ab3c9b7f255d6bd219b969e51319b1fd34ed274"
+          }
+        ]
+      }
+    },
+    "visualContactLayoutCheck": {
+      "False": {
+        "point": [
+          676,
+          654
+        ],
+        "targetGround": [
+          690,
+          700
+        ],
+        "bladeCoreAtContact": [
+          590,
+          655
+        ],
+        "bladeTipScreenAtContact": [
+          676.56875,
+          654.240625
+        ],
+        "tipDistanceToOpaqueContact": 0.6175572468403531,
+        "sharedOpaquePixels": 629,
+        "intersectionBounds": [
+          632,
+          640,
+          677,
+          671
+        ],
+        "bladePhase": 2,
+        "contactTimeMsProposal": 960,
+        "artLayoutOnlyNotGameplayCollision": true
+      },
+      "True": {
+        "point": [
+          1243,
+          654
+        ],
+        "targetGround": [
+          1230,
+          700
+        ],
+        "bladeCoreAtContact": [
+          1330,
+          655
+        ],
+        "bladeTipScreenAtContact": [
+          1243.43125,
+          654.240625
+        ],
+        "tipDistanceToOpaqueContact": 0.4938389951442569,
+        "sharedOpaquePixels": 629,
+        "intersectionBounds": [
+          1243,
+          640,
+          1288,
+          671
+        ],
+        "bladePhase": 2,
+        "contactTimeMsProposal": 960,
+        "artLayoutOnlyNotGameplayCollision": true
+      }
+    },
+    "facingCount": 2,
+    "independentClocks": true,
+    "sourceEntityCount": 1,
+    "actualRuntimeEntityCount": null,
+    "orbitPathAndHeading": "Artwork inspection layout only; Code supplies actual simulation."
+  },
+  "proposedEvents": {
+    "bladeOrbit": "ONE blade core at orbit-world entity origin. Tip measured separately each phase. Code chooses count/heading/orbit; separate impact-world hit at real collision event."
+  },
+  "knownLimits": [
+    "Source-only; no incoming/registry or runtime claim.",
+    "Timing, path, contact/scale and one visible demo entity are art proposals, not production count/range/damage/balance.",
+    "Body bytes and rig unchanged; only FX entity is technically rotated according to art-layout heading.",
+    "Head combines these2 with batch10 into the planned5-file canonical delivery."
+  ],
+  "records": [
+    {
+      "key": "warrior-bladeorbit-blade",
+      "skillId": "bladeOrbit",
+      "raw": {
+        "path": "art/source/n54/legend-skills/source-batch09/raw/warrior-bladeorbit-blade.png",
+        "sha256": "a79e6c1d59fbf101286c1243e062401d8f0574ff2b6cf60a81767ebb92db3bbe"
+      },
+      "inspectionSheet": {
+        "path": "art/source/n54/legend-skills/source-batch09/inspection/warrior-bladeorbit-blade_4f.png",
+        "sha256": "4163af1f2dc5caf23640e6c42308cf2e98f2b932f90598c6cdc51420a1a669bc"
+      },
+      "inspectionCell": 256,
+      "paletteRGBCount": 63,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "tight-seam",
+          "rawCrop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "rawLocalSemanticAnchor": [
+            350,
+            272
+          ],
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "commonRawToInspectionScale": 0.3333333333333333,
+          "translationOnlyToAlignMeasuredSocket": [
+            11.333333333333343,
+            37.33333333333334
+          ],
+          "bounds": [
+            33,
+            104,
+            241,
+            150
+          ],
+          "rgbaSha256": "57459c0bbd6e5b96d5c0bf64e772fbd6e84431b9a6cc7d5697f340571662cb82",
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 70551,
+            "alphaBelow32Cleared": 33065,
+            "lowAlphaNeutralHazeCleared": 14187,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 7,
+            "nativeRGBMappedPixels": 4149,
+            "saturatedRedBlueNativeRemaining": 0
+          },
+          "nativeSockets": {
+            "core": [
+              128,
+              128
+            ],
+            "tip": [
+              238,
+              128
+            ]
+          },
+          "rawLocalTipMeasured": [
+            681,
+            272
+          ],
+          "tipPointAlpha": 192
+        },
+        {
+          "index": 1,
+          "phase": "branched-channels",
+          "rawCrop": [
+            768,
+            0,
+            1536,
+            512
+          ],
+          "rawLocalSemanticAnchor": [
+            340,
+            270
+          ],
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "commonRawToInspectionScale": 0.3333333333333333,
+          "translationOnlyToAlignMeasuredSocket": [
+            14.666666666666671,
+            38.0
+          ],
+          "bounds": [
+            28,
+            89,
+            244,
+            153
+          ],
+          "rgbaSha256": "fe5aff8c8c1d06cda477230c2d77ead7b3a4302126c571afcb7dea243e5c7496",
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 93266,
+            "alphaBelow32Cleared": 37696,
+            "lowAlphaNeutralHazeCleared": 6960,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 3,
+            "nativeRGBMappedPixels": 6180,
+            "saturatedRedBlueNativeRemaining": 0
+          },
+          "nativeSockets": {
+            "core": [
+              128,
+              128
+            ],
+            "tip": [
+              242,
+              128
+            ]
+          },
+          "rawLocalTipMeasured": [
+            681,
+            272
+          ],
+          "tipPointAlpha": 255
+        },
+        {
+          "index": 2,
+          "phase": "lower-teeth",
+          "rawCrop": [
+            0,
+            512,
+            768,
+            1024
+          ],
+          "rawLocalSemanticAnchor": [
+            350,
+            259
+          ],
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "commonRawToInspectionScale": 0.3333333333333333,
+          "translationOnlyToAlignMeasuredSocket": [
+            11.333333333333343,
+            41.66666666666667
+          ],
+          "bounds": [
+            33,
+            82,
+            244,
+            160
+          ],
+          "rgbaSha256": "402e17f7055e974ac9248916df71038eddc8b0976caa549f1093cabfe36bcd5b",
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 100655,
+            "alphaBelow32Cleared": 42900,
+            "lowAlphaNeutralHazeCleared": 6331,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 27,
+            "nativeRGBMappedPixels": 6409,
+            "saturatedRedBlueNativeRemaining": 0
+          },
+          "nativeSockets": {
+            "core": [
+              128,
+              128
+            ],
+            "tip": [
+              242,
+              127
+            ]
+          },
+          "rawLocalTipMeasured": [
+            692,
+            258
+          ],
+          "tipPointAlpha": 255
+        },
+        {
+          "index": 3,
+          "phase": "returning-tip",
+          "rawCrop": [
+            768,
+            512,
+            1536,
+            1024
+          ],
+          "rawLocalSemanticAnchor": [
+            352,
+            259
+          ],
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "commonRawToInspectionScale": 0.3333333333333333,
+          "translationOnlyToAlignMeasuredSocket": [
+            10.666666666666671,
+            41.66666666666667
+          ],
+          "bounds": [
+            31,
+            90,
+            240,
+            154
+          ],
+          "rgbaSha256": "bfeac9944a155b5bad9350e8a63ba4e1636b26a35280dd52a55b1833c5440f18",
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 83966,
+            "alphaBelow32Cleared": 41544,
+            "lowAlphaNeutralHazeCleared": 10393,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 2,
+            "nativeRGBMappedPixels": 4708,
+            "saturatedRedBlueNativeRemaining": 0
+          },
+          "nativeSockets": {
+            "core": [
+              128,
+              128
+            ],
+            "tip": [
+              238,
+              128
+            ]
+          },
+          "rawLocalTipMeasured": [
+            683,
+            258
+          ],
+          "tipPointAlpha": 128
+        }
+      ],
+      "proposedWorldAnchorMode": "orbit-world",
+      "targetBodyAnchor": null,
+      "attachmentOffsetNativeProposal": null
+    },
+    {
+      "key": "warrior-bladeorbit-hit",
+      "skillId": "bladeOrbit",
+      "raw": {
+        "path": "art/source/n54/legend-skills/source-batch09/raw/warrior-bladeorbit-hit.png",
+        "sha256": "b2cedb70f1643562ff4ae1e5bc3794ac0d4329a61c35f487822e4a864306afa7"
+      },
+      "inspectionSheet": {
+        "path": "art/source/n54/legend-skills/source-batch09/inspection/warrior-bladeorbit-hit_4f.png",
+        "sha256": "755bae1305f3c68963c6576ee7dc7091bfd33df413b61fac2a79de238eef3f3f"
+      },
+      "inspectionCell": 256,
+      "paletteRGBCount": 59,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "puncture-contact",
+          "rawCrop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "rawLocalSemanticAnchor": [
+            384,
+            248
+          ],
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "commonRawToInspectionScale": 0.3333333333333333,
+          "translationOnlyToAlignMeasuredSocket": [
+            0.0,
+            45.33333333333334
+          ],
+          "bounds": [
+            97,
+            99,
+            157,
+            157
+          ],
+          "rgbaSha256": "f0c97de223e88653c816f903b19b746c6094a75ec290b1dd37a38c4bb9fe721f",
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 14635,
+            "alphaBelow32Cleared": 7565,
+            "lowAlphaNeutralHazeCleared": 741,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 0,
+            "nativeRGBMappedPixels": 782,
+            "saturatedRedBlueNativeRemaining": 0
+          }
+        },
+        {
+          "index": 1,
+          "phase": "sharp-cut-burst",
+          "rawCrop": [
+            768,
+            0,
+            1536,
+            512
+          ],
+          "rawLocalSemanticAnchor": [
+            331,
+            245
+          ],
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "commonRawToInspectionScale": 0.3333333333333333,
+          "translationOnlyToAlignMeasuredSocket": [
+            17.66666666666667,
+            46.33333333333334
+          ],
+          "bounds": [
+            65,
+            68,
+            207,
+            186
+          ],
+          "rgbaSha256": "ae928d911cde451faff01fb028a8b6274d5510aee4d276c4148cab4c99fd385b",
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 55623,
+            "alphaBelow32Cleared": 27262,
+            "lowAlphaNeutralHazeCleared": 1003,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 0,
+            "nativeRGBMappedPixels": 3146,
+            "saturatedRedBlueNativeRemaining": 0
+          }
+        },
+        {
+          "index": 2,
+          "phase": "faceted-fragments",
+          "rawCrop": [
+            0,
+            512,
+            768,
+            1024
+          ],
+          "rawLocalSemanticAnchor": [
+            381,
+            251
+          ],
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "commonRawToInspectionScale": 0.3333333333333333,
+          "translationOnlyToAlignMeasuredSocket": [
+            1.0,
+            44.33333333333334
+          ],
+          "bounds": [
+            63,
+            62,
+            197,
+            189
+          ],
+          "rgbaSha256": "b8f63d7916487ec27b4817c7cf9543a579177659485d71fbac23cd97281295f7",
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 65174,
+            "alphaBelow32Cleared": 37883,
+            "lowAlphaNeutralHazeCleared": 1561,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 0,
+            "nativeRGBMappedPixels": 3030,
+            "saturatedRedBlueNativeRemaining": 0
+          }
+        },
+        {
+          "index": 3,
+          "phase": "shard-afterglow",
+          "rawCrop": [
+            768,
+            512,
+            1536,
+            1024
+          ],
+          "rawLocalSemanticAnchor": [
+            365,
+            249
+          ],
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "commonRawToInspectionScale": 0.3333333333333333,
+          "translationOnlyToAlignMeasuredSocket": [
+            6.333333333333343,
+            45.0
+          ],
+          "bounds": [
+            79,
+            83,
+            175,
+            176
+          ],
+          "rgbaSha256": "8f09f11a8763ea7c91c88cc90446c470ef7c25c0498c0f977afcc1cc6e5c9214",
+          "alphaValues": [
+            0,
+            64,
+            128,
+            192,
+            255
+          ],
+          "technicalCleanupCounts": {
+            "rawNonzeroAlpha": 15589,
+            "alphaBelow32Cleared": 10533,
+            "lowAlphaNeutralHazeCleared": 4253,
+            "saturatedRedBlueRawPixelsAlpha32Plus": 0,
+            "nativeRGBMappedPixels": 569,
+            "saturatedRedBlueNativeRemaining": 0
+          }
+        }
+      ],
+      "proposedWorldAnchorMode": "impact-world",
+      "targetBodyAnchor": null,
+      "attachmentOffsetNativeProposal": null
+    }
+  ]
+}
