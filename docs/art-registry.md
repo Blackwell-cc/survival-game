@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-06 (Asia/Bangkok) · 790 ไฟล์ใน 57 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-06 (Asia/Bangkok) · 796 ไฟล์ใน 57 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -64,7 +64,7 @@
 | N54-LEGEND ชุดตำนาน Warrior/Mage ที่เจ้าของเลือก — ส่งแล้ว20/20ไฟล์ | 20 | 2 | 20 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-legend-hero-effects.png) · [GIF](art-previews/n54-legend-hero-effects.gif) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N55 ไอคอนพาสซีฟใหม่ 3 อัน (เกราะแกร่ง สายตาคม ใฝ่รู้) — แปลงแล้ว ยังไม่ใส่ในเกม | 3 | 1 | 3 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n55-passive-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N54-MINIONS มอนสเตอร์รังมังกร4ตัวตามภาพที่เจ้าของเลือก — 20/20ไฟล์ | 20 | 2 | 20 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-minions-four-gameproof.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
-| N54-LEGEND-SKILLS สกิลตำนาน8จาก18สกิล — 21แผ่น | 21 | 2 | 21 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-legend-skills-batch04-game-scale.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| N54-LEGEND-SKILLS สกิลตำนาน10จาก18สกิล — 27แผ่น | 27 | 2 | 27 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-legend-skills-batch05-game-scale.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -76,7 +76,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 790 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 796 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -1244,7 +1244,7 @@
 | [fx_lair_caster_projectile_4f.png](../art/incoming/fx_lair_caster_projectile_4f.png) | 512×128 | `5439401ea9a2` | พร้อมให้ Claude นำเข้า |
 | [fx_lair_mounted_hoof_wake_4f.png](../art/incoming/fx_lair_mounted_hoof_wake_4f.png) | 384×96 | `b34ce0398d37` | พร้อมให้ Claude นำเข้า |
 
-### N54-LEGEND-SKILLS — สกิลตำนาน8จาก18สกิล — 21แผ่น
+### N54-LEGEND-SKILLS — สกิลตำนาน10จาก18สกิล — 27แผ่น
 
 [ผลตรวจ/วิธีนำเข้า](art-previews/n54-legend-skill-event-handoff.md)
 
@@ -1271,6 +1271,12 @@
 | [fx_legend_mage_chainlightning_segment_4f.png](../art/incoming/fx_legend_mage_chainlightning_segment_4f.png) | 1024×256 | `c9988fd5f956` | พร้อมให้ Claude นำเข้า |
 | [fx_legend_mage_chainlightning_node_4f.png](../art/incoming/fx_legend_mage_chainlightning_node_4f.png) | 1024×256 | `63ae384513b4` | พร้อมให้ Claude นำเข้า |
 | [fx_legend_mage_chainlightning_hit_4f.png](../art/incoming/fx_legend_mage_chainlightning_hit_4f.png) | 1024×256 | `e4dd8d17c673` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_warrior_groundslam_charge_4f.png](../art/incoming/fx_legend_warrior_groundslam_charge_4f.png) | 1024×256 | `e43efa665c60` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_warrior_groundslam_impact_4f.png](../art/incoming/fx_legend_warrior_groundslam_impact_4f.png) | 1024×256 | `547f5b6994ec` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_warrior_groundslam_debris_4f.png](../art/incoming/fx_legend_warrior_groundslam_debris_4f.png) | 1024×256 | `3d7191f40c36` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_mage_meteor_warning_4f.png](../art/incoming/fx_legend_mage_meteor_warning_4f.png) | 1024×256 | `6a61b45d01de` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_mage_meteor_fall_4f.png](../art/incoming/fx_legend_mage_meteor_fall_4f.png) | 1024×256 | `272146e1b5c0` | พร้อมให้ Claude นำเข้า |
+| [fx_legend_mage_meteor_impact_4f.png](../art/incoming/fx_legend_mage_meteor_impact_4f.png) | 1024×256 | `5b849153297f` | พร้อมให้ Claude นำเข้า |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 
