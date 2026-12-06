@@ -1,0 +1,218 @@
+{
+  "task": "TOWN-MODULAR-v5",
+  "ownerDate": "2026-12-06",
+  "ownerExplicit": [
+    "Replace full-town picture plus blocked areas with separate genuine modular game pieces",
+    "Keep reference village structure but show close-up during play",
+    "Town camera/player scale must equal dungeon/stage camera scale",
+    "Characters are already beautiful; keep current HERO5 and NPC8 unchanged",
+    "Coordinate available helpers and begin map creation",
+    "After map completion audit the overall game and fix issues, then test online with friends"
+  ],
+  "reference": {
+    "path": "art/source/town-reference-v4/reference.png",
+    "sha256": "5481443b63b8116b861dc280ae9860132cfaa3c8e430abd9e3e2451a60b38e15"
+  },
+  "supersedes": [
+    "v4 flattened city background as runtime",
+    "v4 fit-to-city camera0.5",
+    "v4 picture-based nav mask as final collision"
+  ],
+  "preserves": [
+    "HERO5 current35/motion-v2",
+    "NPC8 native192/body150/origin96,169/draw0.5",
+    "source-derived UI direction; real data bindings still Code-owned"
+  ],
+  "contract": {
+    "nativePixelsPerWorldUnit": 2,
+    "actorCell": 192,
+    "actorBody": 150,
+    "actorOrigin": [
+      96,
+      169
+    ],
+    "actorDrawScale": 0.5,
+    "gameCameraAtFullHD": 1.6875,
+    "actorScreenBodyAtFullHD": 126.5625,
+    "overviewCamera": 0.5,
+    "overviewIsGameplay": false,
+    "buildingSource": "newly generated isolated full objects with visible and hidden extents; never crop the flattened reference",
+    "alpha": [
+      0,
+      255
+    ],
+    "buildingPaletteMax": 48,
+    "smallPropPaletteMax": 24,
+    "canonicalInputIntegerEnlargement": 2,
+    "groundTileNative": [
+      128,
+      128
+    ],
+    "foreground": "separate optional foreground/roof/body layer using authored pixels with shared ground pivot; no screen-sized city overlay",
+    "normalizerOwner": "root",
+    "workers": "raw-generation only, four distinct assets each, no incoming/registry/code edits"
+  },
+  "batch1": [
+    {
+      "id": "guild",
+      "file": "prop_town_guild_house.png",
+      "nativeGrid": [
+        1152,
+        1024
+      ],
+      "sourceOwner": "civic",
+      "originNative": [
+        576,
+        1008
+      ]
+    },
+    {
+      "id": "training",
+      "file": "prop_town_class_hall.png",
+      "nativeGrid": [
+        1024,
+        896
+      ],
+      "sourceOwner": "civic",
+      "originNative": [
+        512,
+        880
+      ]
+    },
+    {
+      "id": "gate-south",
+      "file": "prop_town_gate_south.png",
+      "nativeGrid": [
+        1024,
+        896
+      ],
+      "sourceOwner": "civic",
+      "originNative": [
+        512,
+        880
+      ]
+    },
+    {
+      "id": "watchtower",
+      "file": "prop_town_watchtower.png",
+      "nativeGrid": [
+        384,
+        768
+      ],
+      "sourceOwner": "civic",
+      "originNative": [
+        192,
+        752
+      ]
+    },
+    {
+      "id": "potion",
+      "file": "prop_town_potion_shop.png",
+      "nativeGrid": [
+        896,
+        896
+      ],
+      "sourceOwner": "shops",
+      "originNative": [
+        448,
+        880
+      ]
+    },
+    {
+      "id": "smith",
+      "file": "prop_town_smithy.png",
+      "nativeGrid": [
+        1152,
+        768
+      ],
+      "sourceOwner": "shops",
+      "originNative": [
+        576,
+        752
+      ]
+    },
+    {
+      "id": "social",
+      "file": "prop_town_social_pavilion.png",
+      "nativeGrid": [
+        1024,
+        768
+      ],
+      "sourceOwner": "shops",
+      "originNative": [
+        512,
+        752
+      ]
+    },
+    {
+      "id": "house-blue",
+      "file": "prop_town_house_blue.png",
+      "nativeGrid": [
+        768,
+        768
+      ],
+      "sourceOwner": "shops",
+      "originNative": [
+        384,
+        752
+      ]
+    },
+    {
+      "id": "fountain",
+      "file": "prop_town_fountain.png",
+      "nativeGrid": [
+        1024,
+        1024
+      ],
+      "sourceOwner": "root",
+      "originNative": [
+        512,
+        1008
+      ]
+    },
+    {
+      "id": "quest-board",
+      "file": "prop_town_quest_board.png",
+      "nativeGrid": [
+        512,
+        512
+      ],
+      "sourceOwner": "root",
+      "originNative": [
+        256,
+        496
+      ]
+    },
+    {
+      "id": "portal",
+      "file": "prop_town_portal_base.png",
+      "nativeGrid": [
+        640,
+        640
+      ],
+      "sourceOwner": "root",
+      "originNative": [
+        320,
+        624
+      ]
+    }
+  ],
+  "laterModules": [
+    "matching walls H/V/corners and gate connections",
+    "plaza pavement/cobble/grass/dirt/curbs and ring edges",
+    "market stalls red/blue/yellow and rugs",
+    "fountain water separate frames and statue occlusion",
+    "bannerposts/lamps/benches/planters/trees/fences",
+    "riverbanks/water/waterfalls/bridge/dock"
+  ],
+  "validation": [
+    "native-grid conversion through existing npm art to scratch folder",
+    "authored body and foreground pixels SHA-bound",
+    "actual body-ground origin, footprint, door base/approach, gate opening, light/water anchors per object",
+    "PC/NPC pass front and behind objects at dungeon camera scale",
+    "collider cores exclude roofs/leaves/shadows; doors and gate stay approachable",
+    "assembled overview from actual individual assets plus FullHD cropped gameplay-size view",
+    "no runtime/deploy claim from publication"
+  ],
+  "status": "production-started-not-runtime"
+}
