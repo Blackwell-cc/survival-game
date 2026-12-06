@@ -13,18 +13,19 @@ for x in part['assets']:
  for i,f in enumerate(x['frames']):
   imf=im.crop((i*256,0,(i+1)*256,256));h=hashlib.sha256(imf.tobytes()).hexdigest();assert h==f['rgbaSHA256'];bb=imf.getbbox();assert bb and min(bb[0],bb[1],256-bb[2],256-bb[3])>=2;hs.append(h)
  assert len(set(hs))==4;rows.append({'file':x['path'],'sha256':sha(inp),'nativePixels':im.width*im.height,'RGBColors':len(colors),'alpha':list(map(int,np.unique(a[:,:,3]))),'frameRGBA':hs})
-assert pixels==1310720 and all(len(v)<=64 for v in pal.values());originals=[]
+assert pixels==len(part['assets'])*4*256*256 and all(len(v)<=64 for v in pal.values());originals=[]
 for x in gen['records']+gen.get('history',[]):
  p=R/x['raw']['path'];assert sha(p)==sha(x['generatedAbsolutePath'])==x['originalSHA256']==x['raw']['sha256'];prompt=R/x['promptFile']['path'] if 'promptFile' in x else R/f"art/source/n54/legend-skills/source-batch{b}/prompts/{x['key']}.txt"
  if 'promptFile' in x:assert sha(prompt)==x['promptFile']['sha256']
  assert prompt.read_text('utf-8-sig').rstrip()==x['literalPrompt'].rstrip();originals.append({'file':x['raw']['path'],'sha256':sha(p),'originalByteExact':True,'prompt':prompt.relative_to(R).as_posix(),'promptSHA256':sha(prompt),'historyOnly':x in gen.get('history',[])})
-for x in source['sourceReadOnlyBindings']:assert sha(R/x['path'])==x['sha256'],x['path']
+for x in source.get('sourceReadOnlyBindings',source.get('readOnlyBindings',[])):assert sha(R/x['path'])==x['sha256'],x['path']
 for x in source['bodyBindings']:
  assert sha(R/x['path'])==x['sha256'];im=Image.open(R/x['path']).convert('RGBA')
  for i,h in enumerate(x['frameRGBA']):assert hashlib.sha256(im.crop((i*256,0,(i+1)*256,256)).tobytes()).hexdigest()==h
 gifs=[]
-for key,e in source['preview']['actualDecodedGIFs'].items():
- suffix='effects' if key=='effects.gif' else 'game-scale';p=O/f'{prefix}-{suffix}.gif';assert sha(p)==e['sha256'];g=Image.open(p);assert g.n_frames==e['frames'];frames=[]
+view=source.get('preview',source.get('inspection'));assert view
+for key,e in view['actualDecodedGIFs'].items():
+ suffix='effects' if key in ['effects','effects.gif'] else 'game-scale';p=O/f'{prefix}-{suffix}.gif';assert sha(p)==e['sha256'];g=Image.open(p);assert g.n_frames==e.get('frames',e.get('actualFrames'));frames=[]
  for i,f in enumerate(ImageSequence.Iterator(g)):
   im=f.convert('RGBA');assert f.info['duration']==e['durationsMs'][i];frames.append({'index':i,'durationMs':f.info['duration'],'rgbaSHA256':hashlib.sha256(im.tobytes()).hexdigest()})
   if suffix=='game-scale':
@@ -41,5 +42,5 @@ for x in library['assets']:
  assert sha(R/x['path'])==sha(R/x['source'])==x['sha256'];assert next(r for r in selected if r['file']==x['path'])['sha256']==x['sha256']
  if x['path'] not in {r['file'] for r in rows}:previous.append({'file':x['path'],'sha256':x['sha256'],'earlierCanonicalUnchanged':True})
 bound=[f'docs/art-previews/n54-legend-skills-canonical-batch{b}.json',f'docs/art-previews/{prefix}.json',f'art/source/n54/legend-skills/source-batch{b}/generation.json','docs/art-previews/n54-legend-skills-runtime.json','art/selected-assets.json','art/source/n54/legend-skills/audit-batch.py']
-report={'task':'N54-LSKILL-'+b+' HeadQA','technicalPass':True,'humanVisualPass':False,'artPass':False,'canonicalCount':len(rows),'newArtCompletedSkillIDs':list(part['skills']),'availableSkillArt':library['availableSkillArt'],'remainingSkillArt':len(library['missingSkillArt']),'authoredFXPhases':20,'nativePixelsCompared':pixels,'nativeRGBABytesCompared':pixels*4,'sharedClassRGBThisBatchOnly':{k:len(v) for k,v in pal.items()},'paletteScope':'RGB64 per sheet/class within this batch; fire retains its own warm material, earlier violet arcane skill palette is unchanged.','originalGeneratedBytesVerified':originals,'files':rows,'earlierCanonicalCachedHashesVerified':previous,'actualGIFs':gifs,'sourceBindings':[{'file':p,'sha256':tsha(R/p),'hashPolicy':'sha256-utf8-lf'} for p in bound],'historicalQA':'Earlier batch QA remains the immutable report for its published snapshot; its old global library/registry hash is not claimed to equal this expanded snapshot. Earlier actual PNG pixels/source proofs are unchanged and checked above.','runtimeIntegrated':False,'CodeAcknowledged':False,'deployed':False}
+report={'task':'N54-LSKILL-'+b+' HeadQA','technicalPass':True,'humanVisualPass':False,'artPass':False,'canonicalCount':len(rows),'newArtCompletedSkillIDs':list(part['skills']),'availableSkillArt':library['availableSkillArt'],'remainingSkillArt':len(library['missingSkillArt']),'authoredFXPhases':len(rows)*4,'nativePixelsCompared':pixels,'nativeRGBABytesCompared':pixels*4,'sharedClassRGBThisBatchOnly':{k:len(v) for k,v in pal.items()},'paletteScope':'RGB64 per sheet/class within this batch; each element retains its own material; earlier palette/PNG pixels are unchanged.','originalGeneratedBytesVerified':originals,'files':rows,'earlierCanonicalCachedHashesVerified':previous,'actualGIFs':gifs,'sourceBindings':[{'file':p,'sha256':tsha(R/p),'hashPolicy':'sha256-utf8-lf'} for p in bound],'historicalQA':'Earlier batch QA remains the immutable report for its published snapshot; its old global library/registry hash is not claimed to equal this expanded snapshot. Earlier actual PNG pixels/source proofs are unchanged and checked above.','runtimeIntegrated':False,'CodeAcknowledged':False,'deployed':False}
 (O/f'{prefix}-head-qa.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n');print(json.dumps({k:report[k] for k in ['technicalPass','canonicalCount','nativePixelsCompared','sharedClassRGBThisBatchOnly','remainingSkillArt','humanVisualPass']}))

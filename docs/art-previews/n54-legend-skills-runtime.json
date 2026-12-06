@@ -23,10 +23,11 @@
   ],
   "availableSkillArt": [
     "broadSlash",
-    "magicBolt"
+    "magicBolt",
+    "whirlSlash",
+    "fireball"
   ],
   "missingSkillArt": [
-    "whirlSlash",
     "shieldBash",
     "swordWave",
     "warCry",
@@ -34,7 +35,6 @@
     "groundSlam",
     "bladeOrbit",
     "skyBlades",
-    "fireball",
     "frostRing",
     "chainLightning",
     "meteor",
@@ -44,7 +44,7 @@
     "thunderStorm"
   ],
   "allSkillsArtComplete": false,
-  "availableCanonical": 5,
+  "availableCanonical": 10,
   "artReadyForAvailableSkills": true,
   "assets": [
     {
@@ -516,6 +516,492 @@
       "blend": "NORMAL",
       "baselineAxis": "+X/right; sim heading0east; convert0upCW weapon angle explicitly",
       "hitboxDefinedByImage": false
+    },
+    {
+      "file": "fx_legend_warrior_whirlslash_loop_4f.png",
+      "path": "art/incoming/fx_legend_warrior_whirlslash_loop_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch02/inspection/warrior-whirlslash-loop_4f.png",
+      "sha256": "25dcd1d9b3f7d906b5a947ce230f5173df69cd9abe3e92891e21a0becfe171b7",
+      "skillId": "whirlSlash",
+      "classId": "warrior",
+      "part": "loop",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "upper-right crest",
+          "nativeOrigin": [
+            128,
+            140
+          ],
+          "bounds": [
+            14,
+            49,
+            239,
+            230
+          ],
+          "rgbaSHA256": "8fb71d57a26637245098617503c02e582b441ab731b77d843031745918aab8fc"
+        },
+        {
+          "index": 1,
+          "phase": "opposed cutters",
+          "nativeOrigin": [
+            128,
+            140
+          ],
+          "bounds": [
+            13,
+            53,
+            243,
+            234
+          ],
+          "rgbaSHA256": "c851d08f2d3d0d8927666b00ac969130b7bfbedb9e3191eeead7182681932688"
+        },
+        {
+          "index": 2,
+          "phase": "near-rim strike",
+          "nativeOrigin": [
+            128,
+            140
+          ],
+          "bounds": [
+            12,
+            53,
+            244,
+            226
+          ],
+          "rgbaSHA256": "f7c3bca9897e2487c64538713740a6afbaff1c58443b8f8ba3ff2e0def3d0635"
+        },
+        {
+          "index": 3,
+          "phase": "reconnecting curl",
+          "nativeOrigin": [
+            128,
+            140
+          ],
+          "bounds": [
+            12,
+            48,
+            245,
+            223
+          ],
+          "rgbaSHA256": "b3821e99ab5f9f4b013b4cfb25019b03b67fdceae2fdf2818f88eaca1e3d45b2"
+        }
+      ],
+      "origin": [
+        128,
+        140
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.546875
+      ],
+      "drawScaleProposal": 0.6,
+      "worldAnchorMode": "actor-ground",
+      "actorSocket": "groundOrigin",
+      "loopWhileEntityAlive": true,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "02",
+      "attachmentOffsetNativeProposal": [
+        0,
+        -42
+      ],
+      "proofLocalTargetNative": [
+        128,
+        150
+      ],
+      "depthSplitAtNativeRow": 140,
+      "depthOrder": "rows<140 behind actor; rows>=140 in front; same source recombines exactly",
+      "lifetimeNote": "Temporary whirl cast effect; repeat phases only during actual live effect, not a permanent outfit aura."
+    },
+    {
+      "file": "fx_legend_warrior_whirlslash_hit_4f.png",
+      "path": "art/incoming/fx_legend_warrior_whirlslash_hit_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch02/inspection/warrior-whirlslash-hit_4f.png",
+      "sha256": "979aa7011a3cabc7db516a7663315c59dfd4b6e009d853ccf10542e719b0dce3",
+      "skillId": "whirlSlash",
+      "classId": "warrior",
+      "part": "hit",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "curved contact",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            79,
+            86,
+            148,
+            170
+          ],
+          "rgbaSHA256": "2ce0004a8f21e6f72e02d307ec50ec8185afce33e6e994e52a1767b72b68939a"
+        },
+        {
+          "index": 1,
+          "phase": "tangential fan",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            29,
+            28,
+            223,
+            211
+          ],
+          "rgbaSHA256": "48b1115a14092f6924f0c38d80701107d44b34e0ecbdb54c96f3ca7ae06fe8e3"
+        },
+        {
+          "index": 2,
+          "phase": "broken hooks",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            26,
+            28,
+            235,
+            224
+          ],
+          "rgbaSHA256": "b3a5cf907466513054192a0fdadc1c0ad5cbe2f10368fd0e470799ee482e60f0"
+        },
+        {
+          "index": 3,
+          "phase": "curled sparks",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            45,
+            46,
+            213,
+            205
+          ],
+          "rgbaSHA256": "77c0a9b99c8aa9607d315d9ccb9f3ac1f0ab406ad82476a367934fc5689105be"
+        }
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.5
+      ],
+      "drawScaleProposal": 0.33,
+      "worldAnchorMode": "impact-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "02"
+    },
+    {
+      "file": "fx_legend_mage_fireball_charge_4f.png",
+      "path": "art/incoming/fx_legend_mage_fireball_charge_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch02/inspection/mage-fireball-charge_4f.png",
+      "sha256": "72ac4033e4ff26c14279c77d377ee12faef7b23444e91dd8c9e4c973a346362c",
+      "skillId": "fireball",
+      "classId": "mage",
+      "part": "charge",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "gathering flames",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            54,
+            43,
+            193,
+            191
+          ],
+          "rgbaSHA256": "df0755c0f7e97eab6c06dc519ceb85953013254e2b6db7f140f9b1d5ab04d8e3"
+        },
+        {
+          "index": 1,
+          "phase": "condensed seed",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            60,
+            64,
+            185,
+            180
+          ],
+          "rgbaSHA256": "2e92429cbf96cbb5c811ded8f8a47c738ce82b5e52ca8f05f1c603a7e723e6aa"
+        },
+        {
+          "index": 2,
+          "phase": "release bloom",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            29,
+            45,
+            224,
+            191
+          ],
+          "rgbaSHA256": "78c7e753a75d19e7c4c9b417bf1c6e130e7c1bd612dcfe9b09beb2a09899d7d2"
+        },
+        {
+          "index": 3,
+          "phase": "ember residue",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            57,
+            62,
+            189,
+            179
+          ],
+          "rgbaSHA256": "b540f90308f730f9525852736c8dcc9c52e8d91844254e0a0bbdf88fe74e702a"
+        }
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.5
+      ],
+      "drawScaleProposal": 0.28,
+      "worldAnchorMode": "actor-local",
+      "actorSocket": "freePalmCentre",
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "02"
+    },
+    {
+      "file": "fx_legend_mage_fireball_flight_4f.png",
+      "path": "art/incoming/fx_legend_mage_fireball_flight_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch02/inspection/mage-fireball-flight_4f.png",
+      "sha256": "63e82fd429e73087410a2141a38b0d985b6f8d8695c0eb17c5be179193bfd03f",
+      "skillId": "fireball",
+      "classId": "mage",
+      "part": "flight",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "upper tongue",
+          "nativeOrigin": [
+            192,
+            128
+          ],
+          "bounds": [
+            10,
+            53,
+            225,
+            169
+          ],
+          "rgbaSHA256": "946d433979523a49972664008365b85f6c6b812e18eed3fd8b6b350906c7e48d"
+        },
+        {
+          "index": 1,
+          "phase": "lower roll",
+          "nativeOrigin": [
+            192,
+            128
+          ],
+          "bounds": [
+            15,
+            55,
+            229,
+            188
+          ],
+          "rgbaSHA256": "490a02085b9d9824ea881cd84115738a9537dfc41894a645c0f5de0f49eda74f"
+        },
+        {
+          "index": 2,
+          "phase": "ember breakup",
+          "nativeOrigin": [
+            192,
+            128
+          ],
+          "bounds": [
+            7,
+            62,
+            225,
+            170
+          ],
+          "rgbaSHA256": "37f829f08de9288bdeee649ea52e0dd301955a11a55bcc37c8c193fa9d4879a6"
+        },
+        {
+          "index": 3,
+          "phase": "tail reconnect",
+          "nativeOrigin": [
+            192,
+            128
+          ],
+          "bounds": [
+            12,
+            48,
+            226,
+            164
+          ],
+          "rgbaSHA256": "ccefdf39c83154ec69c901a9b5ed218213b0955ece544af82b9af19b2b266a13"
+        }
+      ],
+      "origin": [
+        192,
+        128
+      ],
+      "normalizedOrigin": [
+        0.75,
+        0.5
+      ],
+      "drawScaleProposal": 0.42,
+      "worldAnchorMode": "projectile-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": true,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "02"
+    },
+    {
+      "file": "fx_legend_mage_fireball_explosion_4f.png",
+      "path": "art/incoming/fx_legend_mage_fireball_explosion_4f.png",
+      "source": "art/source/n54/legend-skills/source-batch02/inspection/mage-fireball-explosion_4f.png",
+      "sha256": "fcc3829b968354f2ecd67816cd5eac19983f807dc415345e98834cf0eb726f00",
+      "skillId": "fireball",
+      "classId": "mage",
+      "part": "explosion",
+      "cell": 256,
+      "size": [
+        1024,
+        256
+      ],
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "phase": "ignition",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            79,
+            73,
+            180,
+            167
+          ],
+          "rgbaSHA256": "84b38ac80f0712e30c3d4d102e07b915db337e0a308950c5b3f254a4678d5c55"
+        },
+        {
+          "index": 1,
+          "phase": "radial fire",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            19,
+            26,
+            236,
+            208
+          ],
+          "rgbaSHA256": "e657c68840859fd702bce86a2fe3d82617a7132189a18a28ace3effa793742f4"
+        },
+        {
+          "index": 2,
+          "phase": "broken lobes",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            25,
+            29,
+            237,
+            223
+          ],
+          "rgbaSHA256": "eb7bd0fb97bc292f00577d794866e1444078bddfc40395f96f52103ae91b2fd5"
+        },
+        {
+          "index": 3,
+          "phase": "drifting embers",
+          "nativeOrigin": [
+            128,
+            128
+          ],
+          "bounds": [
+            39,
+            49,
+            201,
+            206
+          ],
+          "rgbaSHA256": "fa8707358eff187db20d451ca94bcf61856d698d00a5bddcc1d32f3180a7c1f2"
+        }
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "normalizedOrigin": [
+        0.5,
+        0.5
+      ],
+      "drawScaleProposal": 0.5,
+      "worldAnchorMode": "impact-world",
+      "actorSocket": null,
+      "loopWhileEntityAlive": false,
+      "runtimeTimingConfirmed": false,
+      "inspectionFrameMs": 160,
+      "blend": "NORMAL",
+      "baselineAxis": "+X/right for directional FX; convert sim0east versus weapon0upCW explicitly",
+      "hitboxDefinedByImage": false,
+      "batch": "02"
     }
   ],
   "skills": {
@@ -537,6 +1023,25 @@
       ],
       "combatFXArtComplete": true,
       "actualGameVerified": false
+    },
+    "whirlSlash": {
+      "classId": "warrior",
+      "files": [
+        "art/incoming/fx_legend_warrior_whirlslash_loop_4f.png",
+        "art/incoming/fx_legend_warrior_whirlslash_hit_4f.png"
+      ],
+      "combatFXArtComplete": true,
+      "actualGameVerified": false
+    },
+    "fireball": {
+      "classId": "mage",
+      "files": [
+        "art/incoming/fx_legend_mage_fireball_charge_4f.png",
+        "art/incoming/fx_legend_mage_fireball_flight_4f.png",
+        "art/incoming/fx_legend_mage_fireball_explosion_4f.png"
+      ],
+      "combatFXArtComplete": true,
+      "actualGameVerified": false
     }
   },
   "bodyManifest": "docs/art-previews/n54-legend-runtime.json",
@@ -546,11 +1051,16 @@
   ],
   "bodyDrawScale": 0.5,
   "presentationMode": "Selected legendary/prologue context only; not ordinaryskillLv5 alone",
-  "preview": "docs/art-previews/n54-legend-skills-batch01-game-scale.gif",
+  "preview": "docs/art-previews/n54-legend-skills-batch02-game-scale.gif",
   "sourceBindings": [
     {
       "file": "docs/art-previews/n54-legend-skills-canonical-batch01.json",
       "sha256": "766c239d47d058b35a89bd59c4a6992f408b4d2db69ea76760b86df59be9c2a6",
+      "hashPolicy": "sha256-utf8-lf"
+    },
+    {
+      "file": "docs/art-previews/n54-legend-skills-canonical-batch02.json",
+      "sha256": "54490b12fc5cc077c0ca2c8ee7c4872e369c0ac9f8be17cc26a80a5539e7734e",
       "hashPolicy": "sha256-utf8-lf"
     }
   ],
@@ -564,5 +1074,6 @@
   ],
   "CodeAcknowledged": false,
   "runtimeIntegrated": false,
-  "deployed": false
+  "deployed": false,
+  "lastArtBatch": "02"
 }

@@ -9,21 +9,34 @@ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def tsha(p):return hashlib.sha256(Path(p).read_text(encoding='utf-8-sig').replace('\r\n','\n').replace('\r','\n').encode('utf8')).hexdigest()
 def write(p,d):Path(p).write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n')
 part=O/f'n54-legend-skills-canonical-batch{b}.json';assert not part.exists(),'Do not overwrite a published batch with this append command'
-src=read(O/f'{prefix}.json');assets=[];skills={}
+src=read(O/f'{prefix}.json');view=src.get('preview',src.get('inspection'));assert view;assets=[];skills={}
 for r in src['records']:
  p=R/r['inspectionSheet']['path'];assert sha(p)==r['inspectionSheet']['sha256'];im=Image.open(p).convert('RGBA');a=np.asarray(im);c=r['inspectionCell'];assert c==256 and im.size==(c*4,c);assert len({tuple(v) for v in a[a[:,:,3]>0][:,:3]})<=64 and set(np.unique(a[:,:,3])).issubset({0,64,128,192,255})
  frames=[]
  for i,f in enumerate(r['frames']):
-  imf=im.crop((i*c,0,(i+1)*c,c));h=hashlib.sha256(imf.tobytes()).hexdigest();assert h==f['rgbaSha256'];bb=imf.getbbox();assert bb and min(bb[0],bb[1],c-bb[2],c-bb[3])>=2;frames.append({'index':i,'phase':f['phase'],'nativeOrigin':f['nativeOrigin'],'bounds':list(bb),'rgbaSHA256':h})
+  imf=im.crop((i*c,0,(i+1)*c,c));h=hashlib.sha256(imf.tobytes()).hexdigest();assert h==f['rgbaSha256'];bb=imf.getbbox();assert bb and min(bb[0],bb[1],c-bb[2],c-bb[3])>=2;frames.append({'index':i,'phase':f['phase'],'nativeOrigin':f.get('nativeOrigin',f.get('inspectionOrigin')),'bounds':list(bb),'rgbaSHA256':h})
  assert len({f['rgbaSHA256'] for f in frames})==4 and len({tuple(f['nativeOrigin']) for f in frames})==1
- key=r['key'];classid=key.split('-')[0];component=key.rsplit('-',1)[-1];name='fx_legend_'+key.replace('-','_')+'_4f.png';dest=R/'art/incoming'/name;assert not dest.exists(),'Do not overwrite existing canonical art accidentally';dest.write_bytes(p.read_bytes())
+ key=r['key'];classid=key.split('-')[0];component=key.rsplit('-',1)[-1];name='fx_legend_'+key.replace('-','_')+'_4f.png';dest=R/'art/incoming'/name;assert not dest.exists(),'Do not overwrite existing canonical art accidentally'
  if component in ['flight','projectile']:mode='projectile-world'
- elif component in ['hit','impact','explosion','contact']:mode='impact-world'
- elif component=='loop':mode='actor-ground'
+ elif component in ['hit','impact','explosion','contact','shatter','break','arrival','arrive','debris']:mode='impact-world'
+ elif component in ['loop','aura','burst','spikes']:mode='actor-ground'
+ elif component in ['warning','field']:mode='target-world'
+ elif component in ['fall','blade']:mode='orbit-world' if r['skillId']=='bladeOrbit' else 'fall-world'
+ elif component=='segment':mode='link-world'
+ elif component=='node':mode='impact-world'
+ elif component=='strike':mode='beam-world'
+ elif component=='trail':mode='motion-trail-world'
+ elif component in ['depart','start']:mode='cast-origin-world'
  else:mode='actor-local'
- socket=('grip' if classid=='warrior' else 'freePalmCentre') if mode=='actor-local' else 'groundOrigin' if mode=='actor-ground' else None
- asset={'file':name,'path':dest.relative_to(R).as_posix(),'source':p.relative_to(R).as_posix(),'sha256':sha(dest),'skillId':r['skillId'],'classId':classid,'part':component,'cell':c,'size':[c*4,c],'frameCount':4,'frames':frames,'origin':frames[0]['nativeOrigin'],'normalizedOrigin':[v/c for v in frames[0]['nativeOrigin']],'drawScaleProposal':src['preview']['FXDrawScaleProposals'][key],'worldAnchorMode':mode,'actorSocket':socket,'loopWhileEntityAlive':mode in ['projectile-world','actor-ground'],'runtimeTimingConfirmed':False,'inspectionFrameMs':src['preview'].get('fourPhaseInspectionMs',160),'blend':'NORMAL','baselineAxis':'+X/right for directional FX; convert sim0east versus weapon0upCW explicitly','hitboxDefinedByImage':False,'batch':b};assets.append(asset);skills.setdefault(r['skillId'],{'classId':classid,'files':[],'combatFXArtComplete':True,'actualGameVerified':False})['files'].append(asset['path'])
-assert len(assets)==5 and len(skills)==2
+ mode=r.get('proposedWorldAnchorMode',mode)
+ assert mode in ['actor-local','actor-ground','projectile-world','impact-world','target-world','orbit-world','fall-world','link-world','beam-world','motion-trail-world','cast-origin-world']
+ socket=r.get('targetBodyAnchor',('grip' if classid=='warrior' else 'freePalmCentre') if mode=='actor-local' else 'groundOrigin' if mode=='actor-ground' else None)
+ asset={'file':name,'path':dest.relative_to(R).as_posix(),'source':p.relative_to(R).as_posix(),'sha256':sha(p),'skillId':r['skillId'],'classId':classid,'part':component,'cell':c,'size':[c*4,c],'frameCount':4,'frames':frames,'origin':frames[0]['nativeOrigin'],'normalizedOrigin':[v/c for v in frames[0]['nativeOrigin']],'drawScaleProposal':view['FXDrawScaleProposals'][key],'worldAnchorMode':mode,'actorSocket':socket,'loopWhileEntityAlive':component in ['loop','aura','field'] or mode in ['projectile-world','orbit-world','motion-trail-world'],'runtimeTimingConfirmed':False,'inspectionFrameMs':view.get('fourPhaseInspectionMs',160),'blend':'NORMAL','baselineAxis':'+X/right for directional FX; convert sim0east versus weapon0upCW explicitly','hitboxDefinedByImage':False,'batch':b}
+ if r['skillId']=='whirlSlash' and component=='loop':asset.update({'attachmentOffsetNativeProposal':[0,-42],'proofLocalTargetNative':[128,150],'depthSplitAtNativeRow':140,'depthOrder':'rows<140 behind actor; rows>=140 in front; same source recombines exactly','lifetimeNote':'Temporary whirl cast effect; repeat phases only during actual live effect, not a permanent outfit aura.'})
+ assets.append(asset);skills.setdefault(r['skillId'],{'classId':classid,'files':[],'combatFXArtComplete':True,'actualGameVerified':False})['files'].append(asset['path'])
+assert 1<=len(assets)<=10 and 1<=len(skills)<=2
+existing=read(O/'n54-legend-skills-runtime.json');assert not set(skills).intersection(existing['skills'])
+for a in assets:(R/a['path']).write_bytes((R/a['source']).read_bytes())
 bound=[f'docs/art-previews/{prefix}.json',f'art/source/n54/legend-skills/source-batch{b}/generation.json','docs/art-previews/n54-legend-runtime.json','art/source/n54/legend-skills/accept-batch.py']
 write(part,{'task':'N54 legendary combatFX canonical batch'+b,'sourceCommit':args.source_commit,'assets':assets,'skills':skills,'HeadAcceptanceEvidence':f'docs/art-previews/{prefix}-head-qa.json','sourceBindings':[{'file':p,'sha256':tsha(R/p),'hashPolicy':'sha256-utf8-lf'} for p in bound],'CodeAcknowledged':False,'runtimeIntegrated':False})
 allassets=[];allskills={};bindings=[]

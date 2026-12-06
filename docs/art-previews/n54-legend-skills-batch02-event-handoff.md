@@ -1,0 +1,13 @@
+# WhirlSlash / Fireball — accepted art, gameplay verification pending
+
+First source commit89d2cd4 has5four-phase sheets. Canonical aliases in n54-legend-skills-runtime.json copy those exact inspection bytes: whirl loop/hit, fireball charge/flight/explosion. Earlier broadSlash/magicBolt5 are unchanged; library art coverage is now4of18skills,10sheets/40authoredphases. Outfit aura20 remains a separate set.
+
+The whirl source origin is[128,140] in its256cell, not cell centre. The checked source proof places this around selected Warrior native point[128,150], so its actor-ground offset is[0,-42]native from body ground[128,192]. The preview scale.6 is an art proposal, not gameplay range. For depth, source rows<140 draw behind the body and rows>=140 draw in front. These exclusive halves reassemble exactly, including when mirrored; do not ship a second recoloured source or rotate the body to fake a spin. All four centres have alpha0.
+
+The whirl is a temporary skill effect, not another permanently active outfit aura. Repeat its internal phases only while the actual skill effect lives. Source inspection uses loop160ms and independent contact100ms, with illustrative hit events320/1120. Code must connect actual simulation hit events and tune visual durations to its current cast/range rules. Source alpha overlaps prove contact placement in an art composition, not a gameplay hitbox or balance result.
+
+Fireball charge origin[128,128] follows actual Mage freePalm. Flight core origin[192,128] is off-centre: do not use[128,128] or reuse magicBolt's[174,128]. Detach the core at release and follow the actual world trajectory/heading. Orange/gold fire and violet edge tongues remain distinct from the earlier violet crystalline bolt. Explosion origin[128,128] belongs at the real hit/splash target position. Code owns splash radius, damage, lifetime and death; no fake damage events are inferred from a preview.
+
+Actual source proof GIFs are4×160ms for the effect phases and24×80ms for the FHD both-facing composition. Their clocks, draw scales and held source poses are art inspection choices. Head decoded/opened every actual frame and ran independent COPY5/PNG+1,310,720native-pixel comparisons. Both-facing emitter/contact/flight/impact placement is readable, with calm warning space and unchanged hero bodies. This is not a game recording, frame-rate benchmark or proof of real combat balance.
+
+Read the generic n54-legend-skill-event-handoff.md for authoritative cast/release/hit, actual256legendaryrig, pause/disposal/quality budgets and the requested real-game acceptance. Return Codecommit, gameplay checks and a verified playURL before integration/deployment flags change.

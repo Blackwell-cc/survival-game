@@ -6,7 +6,7 @@
     "Ordinary monsters should be easy enough to clear",
     "Dragon boss should feel closely matched"
   ],
-  "status": "First2of18combat skill art delivered; remaining16notcomplete; actualgameverificationpending",
+  "status": "Art4of18combat skills delivered; remaining14notcomplete; actualgameverificationpending",
   "sourceContract": {
     "file": "src/data/skills.ts",
     "sha256": "d0849f258b64e318205cc75af30dadbc85e5c0e53c1c6649a5aa82b02c97d698",
@@ -30,9 +30,13 @@
       "skillId": "whirlSlash",
       "class": "warrior",
       "visualDirectionByHead": "Full circular blade sweep with a rotating dragon-flame rim and readable centre.",
-      "legendCombatFXComplete": false,
+      "legendCombatFXComplete": true,
       "actualGameVerified": false,
-      "gameplayNumbers": "Code-owned; none assigned by art"
+      "gameplayNumbers": "Code-owned; none assigned by art",
+      "canonicalAssets": [
+        "art/incoming/fx_legend_warrior_whirlslash_loop_4f.png",
+        "art/incoming/fx_legend_warrior_whirlslash_hit_4f.png"
+      ]
     },
     {
       "skillId": "shieldBash",
@@ -107,9 +111,14 @@
       "skillId": "fireball",
       "class": "mage",
       "visualDirectionByHead": "Dragon-flame fire projectile with animated heat body and a separate expanding explosion.",
-      "legendCombatFXComplete": false,
+      "legendCombatFXComplete": true,
       "actualGameVerified": false,
-      "gameplayNumbers": "Code-owned; none assigned by art"
+      "gameplayNumbers": "Code-owned; none assigned by art",
+      "canonicalAssets": [
+        "art/incoming/fx_legend_mage_fireball_charge_4f.png",
+        "art/incoming/fx_legend_mage_fireball_flight_4f.png",
+        "art/incoming/fx_legend_mage_fireball_explosion_4f.png"
+      ]
     },
     {
       "skillId": "frostRing",
@@ -173,15 +182,17 @@
     "legendaryBodyAndAmbientFX": 20,
     "selectedMinionBodyAndFX": 20
   },
-  "newlyGeneratedAssets": 5,
+  "newlyGeneratedAssets": 10,
   "CodeAcknowledged": false,
   "runtimeIntegrated": false,
   "playURL": null,
-  "generatedOriginalsIncludingRejectedHistory": 6,
-  "newCanonicalAssets": 5,
+  "generatedOriginalsIncludingRejectedHistory": 11,
+  "newCanonicalAssets": 10,
   "artCompletedSkillIDs": [
     "broadSlash",
-    "magicBolt"
+    "magicBolt",
+    "whirlSlash",
+    "fireball"
   ],
   "newCanonicalIsSeparateFromExistingLegendaryOutfit20": true
 }
