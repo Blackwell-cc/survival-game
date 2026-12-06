@@ -1,0 +1,15 @@
+{
+  "command": [
+    "npm.cmd",
+    "run",
+    "art",
+    "--",
+    "--out=D:\\UPCLASS-N54-ART\\art\\source\\n54\\boss-production\\scratch\\pipeline",
+    "D:\\UPCLASS-N54-ART\\art\\source\\n54\\boss-production\\inspection\\boss_lair_dragon_hover_4f.png",
+    "D:\\UPCLASS-N54-ART\\art\\source\\n54\\boss-production\\inspection\\boss_lair_dragon_move_4f.png"
+  ],
+  "returnCode": 1,
+  "stdout": "\n> game-online@0.0.1 art\n> node tools/pixelate.mjs --out=D:\\UPCLASS-N54-ART\\art\\source\\n54\\boss-production\\scratch\\pipeline D:\\UPCLASS-N54-ART\\art\\source\\n54\\boss-production\\inspection\\boss_lair_dragon_hover_4f.png D:\\UPCLASS-N54-ART\\art\\source\\n54\\boss-production\\inspection\\boss_lair_dragon_move_4f.png\n\n\n0 converted, 2 failed -> D:\\UPCLASS-N54-ART\\art\\source\\n54\\boss-production\\scratch\\pipeline\n",
+  "stderr": "FAIL boss_lair_dragon_hover_4f.png: sheet must be 4 square frames in one row (192x48, 256x64, 384x96, 512x128, 640x160, 768x192, 1024x256), got 1536x384\nFAIL boss_lair_dragon_move_4f.png: sheet must be 4 square frames in one row (192x48, 256x64, 384x96, 512x128, 640x160, 768x192, 1024x256), got 1536x384\n",
+  "status": "PENDING upstream converter384; correct source size preserved, tools unchanged"
+}

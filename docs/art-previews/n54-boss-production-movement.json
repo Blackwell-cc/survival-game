@@ -1,0 +1,4859 @@
+{
+  "task": "N54-BOSS-PROD",
+  "status": "first8 source candidate; Head review pending",
+  "expectedFrames": 40,
+  "availableAuthoredFrames": 8,
+  "expectedSheets": 10,
+  "availableSheets": 2,
+  "cell": 384,
+  "drawScale": 1,
+  "groundOrigin": [
+    192,
+    352
+  ],
+  "sharedPalette": {
+    "path": "art/source/n54/boss-production/shared-palette.json",
+    "sha256": "c4050bc398360dc69b0841b273f6d52a3f9d815c08163e0ccda31743bb47962c"
+  },
+  "visibleRGBUnion": 64,
+  "alpha": [
+    0,
+    255
+  ],
+  "rawProvenance": {
+    "path": "art/source/n54/boss-production/generation.json",
+    "sha256": "608bb7e898a8cee1094cd76f8a90894666529b4a5d57ccfa5aea8ad9ef78740d"
+  },
+  "builder": {
+    "path": "art/source/n54/boss-production/build.py",
+    "sha256": "df636c2eb3e2d61b17176c62119520d9296235d58181f362405d69b5263a805a"
+  },
+  "rigSource": {
+    "path": "art/source/n54/boss-production/rig.py",
+    "sha256": "50e7701bd369f51601fee2e52f2a5a9d28eac4a688b3e6cb44be62aa1f188338"
+  },
+  "records": [
+    {
+      "state": "hover",
+      "file": {
+        "path": "art/source/n54/boss-production/inspection/boss_lair_dragon_hover_4f.png",
+        "sha256": "724be604f9274ace5f9eabc542ee7586e633d8b04e5cd1d5cc8a76efe2c68291"
+      },
+      "cell": 384,
+      "frameCount": 4,
+      "drawScale": 1,
+      "groundOrigin": [
+        192,
+        352
+      ],
+      "origin": [
+        0.5,
+        0.9166666666666666
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "authoredSourceKey": "hover",
+          "raw": {
+            "path": "art/source/n54/boss-production/raw/hover.raw.png",
+            "sha256": "4d5a90dc5ca311986e6492d8680ea12374886541cd7c78140cebea6eadd5f992"
+          },
+          "rawCrop": [
+            0,
+            0,
+            627,
+            627
+          ],
+          "rawBoundsAfterCleanup": [
+            22,
+            28,
+            589,
+            556
+          ],
+          "rawToNativeScale": 0.6,
+          "translation": [
+            4,
+            4
+          ],
+          "inverseAffine": [
+            1.6666666666666667,
+            0,
+            -6.666666666666667,
+            0,
+            1.6666666666666667,
+            -6.666666666666667
+          ],
+          "projectedRawBounds": [
+            17.2,
+            20.8,
+            357.4,
+            337.59999999999997
+          ],
+          "cleanupCounts": {
+            "rawAlphaBelow128Cleared": 31134,
+            "saturatedRedBlueArtifactAlpha128PlusCleared": 0,
+            "pureBlackMaterialRemapped": 1
+          },
+          "groundOrigin": [
+            192,
+            352
+          ],
+          "normalization": "Fixed sampling scale keyed by original anatomy density, not changing silhouette size. Move translation aligns actual claw contact. No geometry painting/stretching.",
+          "bounds": [
+            17,
+            21,
+            357,
+            338
+          ],
+          "rgbaSHA256": "1728322937955d0a99a0106ab5a5e190cd521f558b2e5dd65ca5a69edfaf8188",
+          "opaquePixels": 61384,
+          "visibleRGB": 64,
+          "rig": {
+            "groundOrigin": [
+              192,
+              352
+            ],
+            "logicalGroundRemainsStableWhenAirborne": true,
+            "mouths": [
+              {
+                "id": "upper",
+                "logicalAperture": {
+                  "point": [
+                    254,
+                    76
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 0
+                },
+                "opaqueLip": {
+                  "point": [
+                    251,
+                    78
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    251,
+                    78
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    259,
+                    67
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    259,
+                    67
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  210,
+                  52,
+                  271,
+                  94
+                ],
+                "mouthForwardPoint": [
+                  270,
+                  79
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 100.61965527615514,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              },
+              {
+                "id": "nearLower",
+                "logicalAperture": {
+                  "point": [
+                    158,
+                    174
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 255
+                },
+                "opaqueLip": {
+                  "point": [
+                    155,
+                    176
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    155,
+                    176
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    163,
+                    165
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    163,
+                    165
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  131,
+                  150,
+                  178,
+                  186
+                ],
+                "mouthForwardPoint": [
+                  173,
+                  179
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 108.43494882292202,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              },
+              {
+                "id": "farLower",
+                "logicalAperture": {
+                  "point": [
+                    330,
+                    198
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 0
+                },
+                "opaqueLip": {
+                  "point": [
+                    327,
+                    200
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    327,
+                    200
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    335,
+                    189
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    335,
+                    189
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  300,
+                  177,
+                  345,
+                  210
+                ],
+                "mouthForwardPoint": [
+                  346,
+                  202
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 104.03624346792648,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              }
+            ],
+            "chestPlateBox": [
+              198,
+              178,
+              257,
+              248
+            ],
+            "wings": {
+              "near": {
+                "root": {
+                  "point": [
+                    174,
+                    194
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    174,
+                    194
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "tip": {
+                  "point": [
+                    145,
+                    41
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    145,
+                    41
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                }
+              },
+              "far": {
+                "root": {
+                  "point": [
+                    260,
+                    183
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    260,
+                    183
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "tip": {
+                  "point": [
+                    284,
+                    60
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    284,
+                    60
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                }
+              }
+            },
+            "tail": {
+              "base": {
+                "point": [
+                  244,
+                  261
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  244,
+                  261
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              "tip": {
+                "point": [
+                  288,
+                  337
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  288,
+                  337
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "feet": [
+              {
+                "id": "nearFore",
+                "point": [
+                  158,
+                  305
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  158,
+                  305
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "farFore",
+                "point": [
+                  258,
+                  308
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  258,
+                  308
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "nearHind",
+                "point": [
+                  75,
+                  309
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  75,
+                  309
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "farHind",
+                "point": [
+                  196,
+                  294
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  196,
+                  294
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "actualAlphaBounds": [
+              17,
+              21,
+              357,
+              338
+            ],
+            "alphaBoundsAreNotCollider": true,
+            "mirror": {
+              "pixelPoint": [
+                "383-x",
+                "y"
+              ],
+              "continuousAnchor": [
+                "384-x",
+                "y"
+              ],
+              "box": [
+                "384-x1",
+                "y0",
+                "384-x0",
+                "y1"
+              ],
+              "angle": "(360-angle)%360",
+              "stableAnatomicalIDsUnchanged": true
+            },
+            "measurementStatus": "manually located on actual candidate PNG; narrow opaque snap documented, Head review pending; no inherited hero/minion coordinates"
+          }
+        },
+        {
+          "index": 1,
+          "authoredSourceKey": "hover",
+          "raw": {
+            "path": "art/source/n54/boss-production/raw/hover.raw.png",
+            "sha256": "4d5a90dc5ca311986e6492d8680ea12374886541cd7c78140cebea6eadd5f992"
+          },
+          "rawCrop": [
+            627,
+            0,
+            1254,
+            627
+          ],
+          "rawBoundsAfterCleanup": [
+            4,
+            52,
+            615,
+            572
+          ],
+          "rawToNativeScale": 0.6,
+          "translation": [
+            4,
+            4
+          ],
+          "inverseAffine": [
+            1.6666666666666667,
+            0,
+            -6.666666666666667,
+            0,
+            1.6666666666666667,
+            -6.666666666666667
+          ],
+          "projectedRawBounds": [
+            6.4,
+            35.2,
+            373.0,
+            347.2
+          ],
+          "cleanupCounts": {
+            "rawAlphaBelow128Cleared": 27396,
+            "saturatedRedBlueArtifactAlpha128PlusCleared": 0,
+            "pureBlackMaterialRemapped": 0
+          },
+          "groundOrigin": [
+            192,
+            352
+          ],
+          "normalization": "Fixed sampling scale keyed by original anatomy density, not changing silhouette size. Move translation aligns actual claw contact. No geometry painting/stretching.",
+          "bounds": [
+            6,
+            35,
+            373,
+            347
+          ],
+          "rgbaSHA256": "7b6e02446b99cdde9ab7f4d292136f69ba74155427fe840512ecb91c4c7e7bae",
+          "opaquePixels": 59698,
+          "visibleRGB": 64,
+          "rig": {
+            "groundOrigin": [
+              192,
+              352
+            ],
+            "logicalGroundRemainsStableWhenAirborne": true,
+            "mouths": [
+              {
+                "id": "upper",
+                "logicalAperture": {
+                  "point": [
+                    251,
+                    89
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 255
+                },
+                "opaqueLip": {
+                  "point": [
+                    248,
+                    91
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    248,
+                    91
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    256,
+                    80
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    256,
+                    80
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  210,
+                  64,
+                  267,
+                  108
+                ],
+                "mouthForwardPoint": [
+                  267,
+                  92
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 100.61965527615514,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              },
+              {
+                "id": "nearLower",
+                "logicalAperture": {
+                  "point": [
+                    152,
+                    176
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 255
+                },
+                "opaqueLip": {
+                  "point": [
+                    149,
+                    178
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    149,
+                    178
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    157,
+                    167
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    157,
+                    167
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  125,
+                  150,
+                  173,
+                  186
+                ],
+                "mouthForwardPoint": [
+                  166,
+                  182
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 113.19859051364818,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              },
+              {
+                "id": "farLower",
+                "logicalAperture": {
+                  "point": [
+                    322,
+                    201
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 255
+                },
+                "opaqueLip": {
+                  "point": [
+                    319,
+                    203
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    319,
+                    203
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    327,
+                    192
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    327,
+                    192
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  293,
+                  179,
+                  340,
+                  214
+                ],
+                "mouthForwardPoint": [
+                  339,
+                  206
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 106.38954033403479,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              }
+            ],
+            "chestPlateBox": [
+              192,
+              185,
+              251,
+              255
+            ],
+            "wings": {
+              "near": {
+                "root": {
+                  "point": [
+                    175,
+                    199
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    175,
+                    199
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "tip": {
+                  "point": [
+                    132,
+                    102
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    132,
+                    102
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                }
+              },
+              "far": {
+                "root": {
+                  "point": [
+                    263,
+                    191
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    263,
+                    191
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "tip": {
+                  "point": [
+                    275,
+                    114
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    275,
+                    114
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                }
+              }
+            },
+            "tail": {
+              "base": {
+                "point": [
+                  241,
+                  267
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  241,
+                  267
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              "tip": {
+                "point": [
+                  275,
+                  346
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  275,
+                  346
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "feet": [
+              {
+                "id": "nearFore",
+                "point": [
+                  158,
+                  305
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  158,
+                  305
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "farFore",
+                "point": [
+                  248,
+                  308
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  248,
+                  308
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "nearHind",
+                "point": [
+                  83,
+                  309
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  83,
+                  309
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "farHind",
+                "point": [
+                  188,
+                  294
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  188,
+                  294
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "actualAlphaBounds": [
+              6,
+              35,
+              373,
+              347
+            ],
+            "alphaBoundsAreNotCollider": true,
+            "mirror": {
+              "pixelPoint": [
+                "383-x",
+                "y"
+              ],
+              "continuousAnchor": [
+                "384-x",
+                "y"
+              ],
+              "box": [
+                "384-x1",
+                "y0",
+                "384-x0",
+                "y1"
+              ],
+              "angle": "(360-angle)%360",
+              "stableAnatomicalIDsUnchanged": true
+            },
+            "measurementStatus": "manually located on actual candidate PNG; narrow opaque snap documented, Head review pending; no inherited hero/minion coordinates"
+          }
+        },
+        {
+          "index": 2,
+          "authoredSourceKey": "hover",
+          "raw": {
+            "path": "art/source/n54/boss-production/raw/hover.raw.png",
+            "sha256": "4d5a90dc5ca311986e6492d8680ea12374886541cd7c78140cebea6eadd5f992"
+          },
+          "rawCrop": [
+            0,
+            627,
+            627,
+            1254
+          ],
+          "rawBoundsAfterCleanup": [
+            16,
+            25,
+            621,
+            586
+          ],
+          "rawToNativeScale": 0.6,
+          "translation": [
+            4,
+            4
+          ],
+          "inverseAffine": [
+            1.6666666666666667,
+            0,
+            -6.666666666666667,
+            0,
+            1.6666666666666667,
+            -6.666666666666667
+          ],
+          "projectedRawBounds": [
+            13.6,
+            19.0,
+            376.59999999999997,
+            355.59999999999997
+          ],
+          "cleanupCounts": {
+            "rawAlphaBelow128Cleared": 25806,
+            "saturatedRedBlueArtifactAlpha128PlusCleared": 0,
+            "pureBlackMaterialRemapped": 3
+          },
+          "groundOrigin": [
+            192,
+            352
+          ],
+          "normalization": "Fixed sampling scale keyed by original anatomy density, not changing silhouette size. Move translation aligns actual claw contact. No geometry painting/stretching.",
+          "bounds": [
+            14,
+            19,
+            377,
+            356
+          ],
+          "rgbaSHA256": "addc37ae2b269895c595786a121ad997cb2948861e7b42a06b99a2c8fb2ae3f4",
+          "opaquePixels": 59948,
+          "visibleRGB": 64,
+          "rig": {
+            "groundOrigin": [
+              192,
+              352
+            ],
+            "logicalGroundRemainsStableWhenAirborne": true,
+            "mouths": [
+              {
+                "id": "upper",
+                "logicalAperture": {
+                  "point": [
+                    258,
+                    62
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 255
+                },
+                "opaqueLip": {
+                  "point": [
+                    255,
+                    64
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    255,
+                    64
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    263,
+                    53
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    263,
+                    53
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  215,
+                  42,
+                  274,
+                  83
+                ],
+                "mouthForwardPoint": [
+                  275,
+                  64
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 96.70983680775694,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              },
+              {
+                "id": "nearLower",
+                "logicalAperture": {
+                  "point": [
+                    158,
+                    151
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 255
+                },
+                "opaqueLip": {
+                  "point": [
+                    155,
+                    153
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    155,
+                    153
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    163,
+                    142
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    163,
+                    142
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  128,
+                  126,
+                  176,
+                  165
+                ],
+                "mouthForwardPoint": [
+                  173,
+                  156
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 108.43494882292202,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              },
+              {
+                "id": "farLower",
+                "logicalAperture": {
+                  "point": [
+                    334,
+                    171
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 255
+                },
+                "opaqueLip": {
+                  "point": [
+                    331,
+                    173
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    331,
+                    173
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    339,
+                    162
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    339,
+                    162
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  303,
+                  150,
+                  350,
+                  184
+                ],
+                "mouthForwardPoint": [
+                  351,
+                  176
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 106.38954033403479,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              }
+            ],
+            "chestPlateBox": [
+              202,
+              162,
+              260,
+              233
+            ],
+            "wings": {
+              "near": {
+                "root": {
+                  "point": [
+                    178,
+                    184
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    178,
+                    184
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "tip": {
+                  "point": [
+                    144,
+                    132
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    144,
+                    132
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                }
+              },
+              "far": {
+                "root": {
+                  "point": [
+                    266,
+                    177
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    266,
+                    177
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "tip": {
+                  "point": [
+                    292,
+                    146
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    292,
+                    146
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                }
+              }
+            },
+            "tail": {
+              "base": {
+                "point": [
+                  244,
+                  244
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  244,
+                  244
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              "tip": {
+                "point": [
+                  278,
+                  355
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  278,
+                  355
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "feet": [
+              {
+                "id": "nearFore",
+                "point": [
+                  165,
+                  266
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  165,
+                  266
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "farFore",
+                "point": [
+                  252,
+                  285
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  252,
+                  285
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "nearHind",
+                "point": [
+                  106,
+                  293
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  106,
+                  293
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "farHind",
+                "point": [
+                  199,
+                  279
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  199,
+                  279
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "actualAlphaBounds": [
+              14,
+              19,
+              377,
+              356
+            ],
+            "alphaBoundsAreNotCollider": true,
+            "mirror": {
+              "pixelPoint": [
+                "383-x",
+                "y"
+              ],
+              "continuousAnchor": [
+                "384-x",
+                "y"
+              ],
+              "box": [
+                "384-x1",
+                "y0",
+                "384-x0",
+                "y1"
+              ],
+              "angle": "(360-angle)%360",
+              "stableAnatomicalIDsUnchanged": true
+            },
+            "measurementStatus": "manually located on actual candidate PNG; narrow opaque snap documented, Head review pending; no inherited hero/minion coordinates"
+          }
+        },
+        {
+          "index": 3,
+          "authoredSourceKey": "hover",
+          "raw": {
+            "path": "art/source/n54/boss-production/raw/hover.raw.png",
+            "sha256": "4d5a90dc5ca311986e6492d8680ea12374886541cd7c78140cebea6eadd5f992"
+          },
+          "rawCrop": [
+            627,
+            627,
+            1254,
+            1254
+          ],
+          "rawBoundsAfterCleanup": [
+            36,
+            36,
+            610,
+            560
+          ],
+          "rawToNativeScale": 0.6,
+          "translation": [
+            4,
+            4
+          ],
+          "inverseAffine": [
+            1.6666666666666667,
+            0,
+            -6.666666666666667,
+            0,
+            1.6666666666666667,
+            -6.666666666666667
+          ],
+          "projectedRawBounds": [
+            25.599999999999998,
+            25.599999999999998,
+            370.0,
+            340.0
+          ],
+          "cleanupCounts": {
+            "rawAlphaBelow128Cleared": 32766,
+            "saturatedRedBlueArtifactAlpha128PlusCleared": 0,
+            "pureBlackMaterialRemapped": 2
+          },
+          "groundOrigin": [
+            192,
+            352
+          ],
+          "normalization": "Fixed sampling scale keyed by original anatomy density, not changing silhouette size. Move translation aligns actual claw contact. No geometry painting/stretching.",
+          "bounds": [
+            26,
+            26,
+            370,
+            340
+          ],
+          "rgbaSHA256": "1844af9d6a75c64a8f8532e871321f4782f61876c58486029a14233df2894b64",
+          "opaquePixels": 59796,
+          "visibleRGB": 64,
+          "rig": {
+            "groundOrigin": [
+              192,
+              352
+            ],
+            "logicalGroundRemainsStableWhenAirborne": true,
+            "mouths": [
+              {
+                "id": "upper",
+                "logicalAperture": {
+                  "point": [
+                    255,
+                    74
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 0
+                },
+                "opaqueLip": {
+                  "point": [
+                    252,
+                    76
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    252,
+                    76
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    260,
+                    65
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    260,
+                    65
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  211,
+                  51,
+                  271,
+                  95
+                ],
+                "mouthForwardPoint": [
+                  272,
+                  77
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 100.00797980144135,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              },
+              {
+                "id": "nearLower",
+                "logicalAperture": {
+                  "point": [
+                    159,
+                    164
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 255
+                },
+                "opaqueLip": {
+                  "point": [
+                    156,
+                    166
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    156,
+                    166
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    164,
+                    155
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    164,
+                    155
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  131,
+                  140,
+                  177,
+                  176
+                ],
+                "mouthForwardPoint": [
+                  174,
+                  169
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 108.43494882292202,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              },
+              {
+                "id": "farLower",
+                "logicalAperture": {
+                  "point": [
+                    334,
+                    186
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 255
+                },
+                "opaqueLip": {
+                  "point": [
+                    331,
+                    187
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    331,
+                    188
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    -1
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    339,
+                    177
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    339,
+                    177
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  304,
+                  165,
+                  351,
+                  199
+                ],
+                "mouthForwardPoint": [
+                  350,
+                  191
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 107.35402463626133,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              }
+            ],
+            "chestPlateBox": [
+              202,
+              175,
+              259,
+              244
+            ],
+            "wings": {
+              "near": {
+                "root": {
+                  "point": [
+                    175,
+                    189
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    175,
+                    189
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "tip": {
+                  "point": [
+                    147,
+                    58
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    147,
+                    58
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                }
+              },
+              "far": {
+                "root": {
+                  "point": [
+                    262,
+                    181
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    262,
+                    181
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "tip": {
+                  "point": [
+                    283,
+                    75
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    283,
+                    75
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                }
+              }
+            },
+            "tail": {
+              "base": {
+                "point": [
+                  245,
+                  253
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  245,
+                  253
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              "tip": {
+                "point": [
+                  292,
+                  339
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  292,
+                  339
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "feet": [
+              {
+                "id": "nearFore",
+                "point": [
+                  162,
+                  291
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  162,
+                  291
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "farFore",
+                "point": [
+                  259,
+                  300
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  259,
+                  300
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "nearHind",
+                "point": [
+                  82,
+                  302
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  82,
+                  302
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "farHind",
+                "point": [
+                  199,
+                  286
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  199,
+                  286
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "actualAlphaBounds": [
+              26,
+              26,
+              370,
+              340
+            ],
+            "alphaBoundsAreNotCollider": true,
+            "mirror": {
+              "pixelPoint": [
+                "383-x",
+                "y"
+              ],
+              "continuousAnchor": [
+                "384-x",
+                "y"
+              ],
+              "box": [
+                "384-x1",
+                "y0",
+                "384-x0",
+                "y1"
+              ],
+              "angle": "(360-angle)%360",
+              "stableAnatomicalIDsUnchanged": true
+            },
+            "measurementStatus": "manually located on actual candidate PNG; narrow opaque snap documented, Head review pending; no inherited hero/minion coordinates"
+          }
+        }
+      ],
+      "artEventProposals": {
+        "externalFXIncluded": false,
+        "actualDamageVerified": false,
+        "contactFrames": [],
+        "releaseFrames": [],
+        "activeDamageFrames": [],
+        "intendedFeature": "wingbeat with stable world ground; no attack"
+      }
+    },
+    {
+      "state": "move",
+      "file": {
+        "path": "art/source/n54/boss-production/inspection/boss_lair_dragon_move_4f.png",
+        "sha256": "e9597872df365c68e96f36699a8262ad34e3aa6a4f16a671c1ede33788077436"
+      },
+      "cell": 384,
+      "frameCount": 4,
+      "drawScale": 1,
+      "groundOrigin": [
+        192,
+        352
+      ],
+      "origin": [
+        0.5,
+        0.9166666666666666
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "authoredSourceKey": "move-contact-a",
+          "raw": {
+            "path": "art/source/n54/boss-production/raw/move-contact-a.raw.png",
+            "sha256": "64e8589544499444d295f9a8f672d26091e0cd76bd645613b6138b0218b02073"
+          },
+          "rawCrop": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "rawBoundsAfterCleanup": [
+            47,
+            47,
+            1203,
+            1123
+          ],
+          "rawToNativeScale": 0.3,
+          "translation": [
+            4.5,
+            15.1
+          ],
+          "inverseAffine": [
+            3.3333333333333335,
+            0,
+            -15.0,
+            0,
+            3.3333333333333335,
+            -50.333333333333336
+          ],
+          "projectedRawBounds": [
+            18.6,
+            29.2,
+            365.4,
+            352.0
+          ],
+          "cleanupCounts": {
+            "rawAlphaBelow128Cleared": 87277,
+            "saturatedRedBlueArtifactAlpha128PlusCleared": 0,
+            "pureBlackMaterialRemapped": 1
+          },
+          "groundOrigin": [
+            192,
+            352
+          ],
+          "normalization": "Fixed sampling scale keyed by original anatomy density, not changing silhouette size. Move translation aligns actual claw contact. No geometry painting/stretching.",
+          "bounds": [
+            19,
+            29,
+            365,
+            352
+          ],
+          "rgbaSHA256": "1d1040e5c76933e7725772c565ac8c2055a8f7f29a3c6e44fb314e2e0d5a323b",
+          "opaquePixels": 68193,
+          "visibleRGB": 64,
+          "rig": {
+            "groundOrigin": [
+              192,
+              352
+            ],
+            "logicalGroundRemainsStableWhenAirborne": false,
+            "mouths": [
+              {
+                "id": "upper",
+                "logicalAperture": {
+                  "point": [
+                    259,
+                    83
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 255
+                },
+                "opaqueLip": {
+                  "point": [
+                    256,
+                    85
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    256,
+                    85
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    264,
+                    74
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    264,
+                    74
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  215,
+                  58,
+                  275,
+                  101
+                ],
+                "mouthForwardPoint": [
+                  276,
+                  86
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 100.00797980144135,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              },
+              {
+                "id": "nearLower",
+                "logicalAperture": {
+                  "point": [
+                    158,
+                    177
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 255
+                },
+                "opaqueLip": {
+                  "point": [
+                    155,
+                    179
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    155,
+                    179
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    163,
+                    168
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    163,
+                    168
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  130,
+                  151,
+                  177,
+                  190
+                ],
+                "mouthForwardPoint": [
+                  173,
+                  182
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 108.43494882292202,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              },
+              {
+                "id": "farLower",
+                "logicalAperture": {
+                  "point": [
+                    338,
+                    204
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 255
+                },
+                "opaqueLip": {
+                  "point": [
+                    335,
+                    206
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    335,
+                    206
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    343,
+                    195
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    343,
+                    195
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  306,
+                  179,
+                  353,
+                  216
+                ],
+                "mouthForwardPoint": [
+                  355,
+                  208
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 103.2405199151872,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              }
+            ],
+            "chestPlateBox": [
+              212,
+              187,
+              270,
+              259
+            ],
+            "wings": {
+              "near": {
+                "root": {
+                  "point": [
+                    187,
+                    216
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    187,
+                    216
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "tip": {
+                  "point": [
+                    144,
+                    46
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    146,
+                    44
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    -2,
+                    2
+                  ]
+                }
+              },
+              "far": {
+                "root": {
+                  "point": [
+                    263,
+                    205
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    263,
+                    205
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "tip": {
+                  "point": [
+                    280,
+                    65
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    280,
+                    65
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                }
+              }
+            },
+            "tail": {
+              "base": {
+                "point": [
+                  262,
+                  267
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  262,
+                  267
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              "tip": {
+                "point": [
+                  308,
+                  330
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  308,
+                  330
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "feet": [
+              {
+                "id": "nearFore",
+                "point": [
+                  145,
+                  300
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  145,
+                  300
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "farFore",
+                "point": [
+                  290,
+                  344
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  290,
+                  344
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "nearHind",
+                "point": [
+                  65,
+                  344
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  65,
+                  344
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "farHind",
+                "point": [
+                  215,
+                  311
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  215,
+                  311
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "actualAlphaBounds": [
+              19,
+              29,
+              365,
+              352
+            ],
+            "alphaBoundsAreNotCollider": true,
+            "mirror": {
+              "pixelPoint": [
+                "383-x",
+                "y"
+              ],
+              "continuousAnchor": [
+                "384-x",
+                "y"
+              ],
+              "box": [
+                "384-x1",
+                "y0",
+                "384-x0",
+                "y1"
+              ],
+              "angle": "(360-angle)%360",
+              "stableAnatomicalIDsUnchanged": true
+            },
+            "measurementStatus": "manually located on actual candidate PNG; narrow opaque snap documented, Head review pending; no inherited hero/minion coordinates"
+          }
+        },
+        {
+          "index": 1,
+          "authoredSourceKey": "move-passing-a",
+          "raw": {
+            "path": "art/source/n54/boss-production/raw/move-passing-a.raw.png",
+            "sha256": "6ac63c2d7ba998856626515811f1e6c116b6bcd3ba3983e97cdc83f35d802e81"
+          },
+          "rawCrop": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "rawBoundsAfterCleanup": [
+            46,
+            45,
+            1205,
+            1115
+          ],
+          "rawToNativeScale": 0.3,
+          "translation": [
+            4.5,
+            17.5
+          ],
+          "inverseAffine": [
+            3.3333333333333335,
+            0,
+            -15.0,
+            0,
+            3.3333333333333335,
+            -58.333333333333336
+          ],
+          "projectedRawBounds": [
+            18.299999999999997,
+            31.0,
+            366.0,
+            352.0
+          ],
+          "cleanupCounts": {
+            "rawAlphaBelow128Cleared": 51956,
+            "saturatedRedBlueArtifactAlpha128PlusCleared": 0,
+            "pureBlackMaterialRemapped": 2
+          },
+          "groundOrigin": [
+            192,
+            352
+          ],
+          "normalization": "Fixed sampling scale keyed by original anatomy density, not changing silhouette size. Move translation aligns actual claw contact. No geometry painting/stretching.",
+          "bounds": [
+            18,
+            31,
+            366,
+            352
+          ],
+          "rgbaSHA256": "913f1ea83c993bc48b79dc815e549a0bb8ffaa53c2549120b1690f42df0f69ce",
+          "opaquePixels": 67785,
+          "visibleRGB": 64,
+          "rig": {
+            "groundOrigin": [
+              192,
+              352
+            ],
+            "logicalGroundRemainsStableWhenAirborne": false,
+            "mouths": [
+              {
+                "id": "upper",
+                "logicalAperture": {
+                  "point": [
+                    259,
+                    85
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 255
+                },
+                "opaqueLip": {
+                  "point": [
+                    256,
+                    87
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    256,
+                    87
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    264,
+                    76
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    264,
+                    76
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  215,
+                  60,
+                  275,
+                  103
+                ],
+                "mouthForwardPoint": [
+                  276,
+                  88
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 100.00797980144135,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              },
+              {
+                "id": "nearLower",
+                "logicalAperture": {
+                  "point": [
+                    158,
+                    180
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 255
+                },
+                "opaqueLip": {
+                  "point": [
+                    155,
+                    182
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    155,
+                    182
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    163,
+                    171
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    163,
+                    171
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  130,
+                  154,
+                  177,
+                  193
+                ],
+                "mouthForwardPoint": [
+                  173,
+                  185
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 108.43494882292202,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              },
+              {
+                "id": "farLower",
+                "logicalAperture": {
+                  "point": [
+                    338,
+                    206
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 255
+                },
+                "opaqueLip": {
+                  "point": [
+                    335,
+                    208
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    335,
+                    208
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    343,
+                    197
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    343,
+                    197
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  306,
+                  181,
+                  353,
+                  218
+                ],
+                "mouthForwardPoint": [
+                  355,
+                  210
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 103.2405199151872,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              }
+            ],
+            "chestPlateBox": [
+              212,
+              189,
+              270,
+              261
+            ],
+            "wings": {
+              "near": {
+                "root": {
+                  "point": [
+                    187,
+                    218
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    187,
+                    218
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "tip": {
+                  "point": [
+                    145,
+                    48
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    146,
+                    46
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    -1,
+                    2
+                  ]
+                }
+              },
+              "far": {
+                "root": {
+                  "point": [
+                    263,
+                    207
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    263,
+                    207
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "tip": {
+                  "point": [
+                    280,
+                    67
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    280,
+                    67
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                }
+              }
+            },
+            "tail": {
+              "base": {
+                "point": [
+                  262,
+                  270
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  262,
+                  269
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  1
+                ]
+              },
+              "tip": {
+                "point": [
+                  304,
+                  338
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  304,
+                  338
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "feet": [
+              {
+                "id": "nearFore",
+                "point": [
+                  192,
+                  285
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  192,
+                  285
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "farFore",
+                "point": [
+                  245,
+                  342
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  245,
+                  342
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "nearHind",
+                "point": [
+                  64,
+                  345
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  64,
+                  345
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "farHind",
+                "point": [
+                  150,
+                  300
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  150,
+                  300
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "actualAlphaBounds": [
+              18,
+              31,
+              366,
+              352
+            ],
+            "alphaBoundsAreNotCollider": true,
+            "mirror": {
+              "pixelPoint": [
+                "383-x",
+                "y"
+              ],
+              "continuousAnchor": [
+                "384-x",
+                "y"
+              ],
+              "box": [
+                "384-x1",
+                "y0",
+                "384-x0",
+                "y1"
+              ],
+              "angle": "(360-angle)%360",
+              "stableAnatomicalIDsUnchanged": true
+            },
+            "measurementStatus": "manually located on actual candidate PNG; narrow opaque snap documented, Head review pending; no inherited hero/minion coordinates"
+          }
+        },
+        {
+          "index": 2,
+          "authoredSourceKey": "move-opposite-contact",
+          "raw": {
+            "path": "art/source/n54/boss-production/raw/move-opposite-contact.raw.png",
+            "sha256": "a2c95693cfc5bd3f5d7616e423e879cbb010d8807e4f08d2fcd1f1e9d8f48dfa"
+          },
+          "rawCrop": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "rawBoundsAfterCleanup": [
+            51,
+            49,
+            1203,
+            1128
+          ],
+          "rawToNativeScale": 0.3,
+          "translation": [
+            4.5,
+            13.6
+          ],
+          "inverseAffine": [
+            3.3333333333333335,
+            0,
+            -15.0,
+            0,
+            3.3333333333333335,
+            -45.333333333333336
+          ],
+          "projectedRawBounds": [
+            19.799999999999997,
+            28.299999999999997,
+            365.4,
+            352.0
+          ],
+          "cleanupCounts": {
+            "rawAlphaBelow128Cleared": 73985,
+            "saturatedRedBlueArtifactAlpha128PlusCleared": 0,
+            "pureBlackMaterialRemapped": 0
+          },
+          "groundOrigin": [
+            192,
+            352
+          ],
+          "normalization": "Fixed sampling scale keyed by original anatomy density, not changing silhouette size. Move translation aligns actual claw contact. No geometry painting/stretching.",
+          "bounds": [
+            20,
+            28,
+            365,
+            352
+          ],
+          "rgbaSHA256": "02434404c1c7a8e4ad9826948ce4634fc4190ba2912716723d27d047270a7dbb",
+          "opaquePixels": 68486,
+          "visibleRGB": 64,
+          "rig": {
+            "groundOrigin": [
+              192,
+              352
+            ],
+            "logicalGroundRemainsStableWhenAirborne": false,
+            "mouths": [
+              {
+                "id": "upper",
+                "logicalAperture": {
+                  "point": [
+                    259,
+                    82
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 255
+                },
+                "opaqueLip": {
+                  "point": [
+                    256,
+                    84
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    256,
+                    84
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    264,
+                    73
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    264,
+                    73
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  215,
+                  57,
+                  275,
+                  100
+                ],
+                "mouthForwardPoint": [
+                  276,
+                  85
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 100.00797980144135,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              },
+              {
+                "id": "nearLower",
+                "logicalAperture": {
+                  "point": [
+                    158,
+                    177
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 255
+                },
+                "opaqueLip": {
+                  "point": [
+                    155,
+                    179
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    155,
+                    179
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    163,
+                    168
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    163,
+                    168
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  130,
+                  151,
+                  177,
+                  190
+                ],
+                "mouthForwardPoint": [
+                  173,
+                  182
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 108.43494882292202,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              },
+              {
+                "id": "farLower",
+                "logicalAperture": {
+                  "point": [
+                    338,
+                    203
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 0
+                },
+                "opaqueLip": {
+                  "point": [
+                    335,
+                    205
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    335,
+                    205
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    343,
+                    194
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    343,
+                    194
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  306,
+                  178,
+                  353,
+                  215
+                ],
+                "mouthForwardPoint": [
+                  355,
+                  207
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 103.2405199151872,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              }
+            ],
+            "chestPlateBox": [
+              212,
+              186,
+              270,
+              258
+            ],
+            "wings": {
+              "near": {
+                "root": {
+                  "point": [
+                    187,
+                    215
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    187,
+                    215
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "tip": {
+                  "point": [
+                    146,
+                    46
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    146,
+                    42
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    4
+                  ]
+                }
+              },
+              "far": {
+                "root": {
+                  "point": [
+                    263,
+                    204
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    263,
+                    204
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "tip": {
+                  "point": [
+                    280,
+                    64
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    280,
+                    64
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                }
+              }
+            },
+            "tail": {
+              "base": {
+                "point": [
+                  262,
+                  266
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  262,
+                  266
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              "tip": {
+                "point": [
+                  307,
+                  329
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  307,
+                  329
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "feet": [
+              {
+                "id": "nearFore",
+                "point": [
+                  276,
+                  344
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  276,
+                  344
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "farFore",
+                "point": [
+                  170,
+                  308
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  170,
+                  308
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "nearHind",
+                "point": [
+                  60,
+                  342
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  60,
+                  342
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "farHind",
+                "point": null,
+                "visibility": "occluded",
+                "reason": "far hind claw hidden behind the nearer foreleg/belly in this authored contact pose; not guessed from old rig"
+              }
+            ],
+            "actualAlphaBounds": [
+              20,
+              28,
+              365,
+              352
+            ],
+            "alphaBoundsAreNotCollider": true,
+            "mirror": {
+              "pixelPoint": [
+                "383-x",
+                "y"
+              ],
+              "continuousAnchor": [
+                "384-x",
+                "y"
+              ],
+              "box": [
+                "384-x1",
+                "y0",
+                "384-x0",
+                "y1"
+              ],
+              "angle": "(360-angle)%360",
+              "stableAnatomicalIDsUnchanged": true
+            },
+            "measurementStatus": "manually located on actual candidate PNG; narrow opaque snap documented, Head review pending; no inherited hero/minion coordinates"
+          }
+        },
+        {
+          "index": 3,
+          "authoredSourceKey": "move-passing-b",
+          "raw": {
+            "path": "art/source/n54/boss-production/raw/move-passing-b.raw.png",
+            "sha256": "a48c1dba4e7ed2f22f6971398bc614ab780766978d3ab0e7b4b7b211286e3cac"
+          },
+          "rawCrop": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "rawBoundsAfterCleanup": [
+            23,
+            43,
+            1204,
+            1130
+          ],
+          "rawToNativeScale": 0.3,
+          "translation": [
+            4.5,
+            13.0
+          ],
+          "inverseAffine": [
+            3.3333333333333335,
+            0,
+            -15.0,
+            0,
+            3.3333333333333335,
+            -43.333333333333336
+          ],
+          "projectedRawBounds": [
+            11.399999999999999,
+            25.9,
+            365.7,
+            352.0
+          ],
+          "cleanupCounts": {
+            "rawAlphaBelow128Cleared": 51666,
+            "saturatedRedBlueArtifactAlpha128PlusCleared": 0,
+            "pureBlackMaterialRemapped": 1
+          },
+          "groundOrigin": [
+            192,
+            352
+          ],
+          "normalization": "Fixed sampling scale keyed by original anatomy density, not changing silhouette size. Move translation aligns actual claw contact. No geometry painting/stretching.",
+          "bounds": [
+            11,
+            26,
+            366,
+            352
+          ],
+          "rgbaSHA256": "93b6440a59e7220452141c4c10b12e51710078d6d8bc7e3f8e37dacfee510bdc",
+          "opaquePixels": 66522,
+          "visibleRGB": 64,
+          "rig": {
+            "groundOrigin": [
+              192,
+              352
+            ],
+            "logicalGroundRemainsStableWhenAirborne": false,
+            "mouths": [
+              {
+                "id": "upper",
+                "logicalAperture": {
+                  "point": [
+                    259,
+                    81
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 255
+                },
+                "opaqueLip": {
+                  "point": [
+                    256,
+                    83
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    256,
+                    83
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    264,
+                    72
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    264,
+                    72
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  215,
+                  56,
+                  275,
+                  99
+                ],
+                "mouthForwardPoint": [
+                  276,
+                  84
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 100.00797980144135,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              },
+              {
+                "id": "nearLower",
+                "logicalAperture": {
+                  "point": [
+                    158,
+                    176
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 255
+                },
+                "opaqueLip": {
+                  "point": [
+                    155,
+                    178
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    155,
+                    178
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    163,
+                    167
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    163,
+                    167
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  130,
+                  150,
+                  177,
+                  189
+                ],
+                "mouthForwardPoint": [
+                  173,
+                  181
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 108.43494882292202,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              },
+              {
+                "id": "farLower",
+                "logicalAperture": {
+                  "point": [
+                    338,
+                    203
+                  ],
+                  "role": "logical mouth aperture / emission proposal, not a guaranteed opaque point",
+                  "alphaAtPoint": 255
+                },
+                "opaqueLip": {
+                  "point": [
+                    335,
+                    205
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    335,
+                    205
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "opaqueNose": {
+                  "point": [
+                    343,
+                    194
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    343,
+                    194
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "faceBoxExcludingLongHorns": [
+                  306,
+                  178,
+                  353,
+                  215
+                ],
+                "mouthForwardPoint": [
+                  355,
+                  207
+                ],
+                "forwardPointRole": "manual jaw-facing direction in air, not asserted opaque and not a damage endpoint",
+                "emissionAngleDegreesCW0Up": 103.2405199151872,
+                "angleConvention": "0 up,90 right,180 down,270 left; screenY down"
+              }
+            ],
+            "chestPlateBox": [
+              212,
+              185,
+              270,
+              257
+            ],
+            "wings": {
+              "near": {
+                "root": {
+                  "point": [
+                    187,
+                    214
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    187,
+                    214
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "tip": {
+                  "point": [
+                    146,
+                    44
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    146,
+                    42
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    2
+                  ]
+                }
+              },
+              "far": {
+                "root": {
+                  "point": [
+                    263,
+                    203
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    263,
+                    203
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                },
+                "tip": {
+                  "point": [
+                    280,
+                    64
+                  ],
+                  "visibility": "visible",
+                  "alpha": 255,
+                  "manualProposal": [
+                    280,
+                    64
+                  ],
+                  "opaqueSnapRadius": 4,
+                  "snapDelta": [
+                    0,
+                    0
+                  ]
+                }
+              }
+            },
+            "tail": {
+              "base": {
+                "point": [
+                  262,
+                  265
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  262,
+                  265
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              "tip": {
+                "point": [
+                  306,
+                  335
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  306,
+                  335
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "feet": [
+              {
+                "id": "nearFore",
+                "point": [
+                  212,
+                  345
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  212,
+                  345
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "farFore",
+                "point": [
+                  246,
+                  285
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  246,
+                  285
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "nearHind",
+                "point": [
+                  38,
+                  329
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  38,
+                  330
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  -1
+                ]
+              },
+              {
+                "id": "farHind",
+                "point": [
+                  155,
+                  293
+                ],
+                "visibility": "visible",
+                "alpha": 255,
+                "manualProposal": [
+                  155,
+                  293
+                ],
+                "opaqueSnapRadius": 4,
+                "snapDelta": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "actualAlphaBounds": [
+              11,
+              26,
+              366,
+              352
+            ],
+            "alphaBoundsAreNotCollider": true,
+            "mirror": {
+              "pixelPoint": [
+                "383-x",
+                "y"
+              ],
+              "continuousAnchor": [
+                "384-x",
+                "y"
+              ],
+              "box": [
+                "384-x1",
+                "y0",
+                "384-x0",
+                "y1"
+              ],
+              "angle": "(360-angle)%360",
+              "stableAnatomicalIDsUnchanged": true
+            },
+            "measurementStatus": "manually located on actual candidate PNG; narrow opaque snap documented, Head review pending; no inherited hero/minion coordinates"
+          }
+        }
+      ],
+      "artEventProposals": {
+        "externalFXIncluded": false,
+        "actualDamageVerified": false,
+        "contactFrames": [
+          0,
+          2
+        ],
+        "releaseFrames": [],
+        "activeDamageFrames": [],
+        "intendedFeature": "alternating planted foreclaws for locomotion only"
+      }
+    }
+  ],
+  "rigFeatureChecks": [
+    {
+      "state": "hover",
+      "frame": 0,
+      "mouthCount": 3,
+      "unresolvedVisibleFeatures": 0,
+      "faceSizes": [
+        [
+          61,
+          42
+        ],
+        [
+          47,
+          36
+        ],
+        [
+          45,
+          33
+        ]
+      ]
+    },
+    {
+      "state": "hover",
+      "frame": 1,
+      "mouthCount": 3,
+      "unresolvedVisibleFeatures": 0,
+      "faceSizes": [
+        [
+          57,
+          44
+        ],
+        [
+          48,
+          36
+        ],
+        [
+          47,
+          35
+        ]
+      ]
+    },
+    {
+      "state": "hover",
+      "frame": 2,
+      "mouthCount": 3,
+      "unresolvedVisibleFeatures": 0,
+      "faceSizes": [
+        [
+          59,
+          41
+        ],
+        [
+          48,
+          39
+        ],
+        [
+          47,
+          34
+        ]
+      ]
+    },
+    {
+      "state": "hover",
+      "frame": 3,
+      "mouthCount": 3,
+      "unresolvedVisibleFeatures": 0,
+      "faceSizes": [
+        [
+          60,
+          44
+        ],
+        [
+          46,
+          36
+        ],
+        [
+          47,
+          34
+        ]
+      ]
+    },
+    {
+      "state": "move",
+      "frame": 0,
+      "mouthCount": 3,
+      "unresolvedVisibleFeatures": 0,
+      "faceSizes": [
+        [
+          60,
+          43
+        ],
+        [
+          47,
+          39
+        ],
+        [
+          47,
+          37
+        ]
+      ]
+    },
+    {
+      "state": "move",
+      "frame": 1,
+      "mouthCount": 3,
+      "unresolvedVisibleFeatures": 0,
+      "faceSizes": [
+        [
+          60,
+          43
+        ],
+        [
+          47,
+          39
+        ],
+        [
+          47,
+          37
+        ]
+      ]
+    },
+    {
+      "state": "move",
+      "frame": 2,
+      "mouthCount": 3,
+      "unresolvedVisibleFeatures": 0,
+      "faceSizes": [
+        [
+          60,
+          43
+        ],
+        [
+          47,
+          39
+        ],
+        [
+          47,
+          37
+        ]
+      ]
+    },
+    {
+      "state": "move",
+      "frame": 3,
+      "mouthCount": 3,
+      "unresolvedVisibleFeatures": 0,
+      "faceSizes": [
+        [
+          60,
+          43
+        ],
+        [
+          47,
+          39
+        ],
+        [
+          47,
+          37
+        ]
+      ]
+    }
+  ],
+  "proofBodyBindings": [
+    {
+      "path": "art/incoming/hero_warrior_legendary_idle_2f.png",
+      "sha256": "fcdfef8c22b8c8133eaca8d579ce631fdcc54c7f899014d1b8797f26838048d9"
+    },
+    {
+      "path": "art/incoming/mon_lair_axe_move_4f.png",
+      "sha256": "264ffdfe2595d1673802ce5f9ede88ad40ec5560000674b1aedbf158d7974577"
+    },
+    {
+      "path": "art/incoming/mon_lair_caster_move_4f.png",
+      "sha256": "20f2b9c204bd9b3543e4ad3c2ee9d480f9bf89222d89175279e1315b59b2f191"
+    },
+    {
+      "path": "art/incoming/mon_lair_mounted_move_4f.png",
+      "sha256": "a06d8cd2a4948940ffdebce4a7f3c2decf14e6fd43119b642c48abf06fc6abbd"
+    },
+    {
+      "path": "art/incoming/mon_lair_brute_move_4f.png",
+      "sha256": "2ba89687539986383336ef59d79bb38309b59c81e28c0135bdac6e4bfcaea6ba"
+    }
+  ],
+  "grass": {
+    "path": "art/incoming/tile_town_grass_a.png",
+    "sha256": "4f091fe8dcceacbc38db0415e2e9cc7ac7c25b56e4f565b287dc934028b08e5b"
+  },
+  "timeline": [
+    {
+      "state": "hover",
+      "frame": 0,
+      "durationMs": 160,
+      "bossPlacement": {
+        "ground": [
+          920,
+          850
+        ],
+        "pivot": [
+          192,
+          352
+        ],
+        "screenScale": 1.6875,
+        "topLeft": [
+          596,
+          256
+        ]
+      },
+      "heroPlacement": {
+        "ground": [
+          370,
+          845
+        ],
+        "pivot": [
+          128,
+          192
+        ],
+        "screenScale": 0.84375,
+        "topLeft": [
+          262,
+          683
+        ]
+      },
+      "minions": [
+        {
+          "id": "axe",
+          "ground": [
+            1280,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1172,
+            661
+          ]
+        },
+        {
+          "id": "caster",
+          "ground": [
+            1420,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1312,
+            661
+          ]
+        },
+        {
+          "id": "mounted",
+          "ground": [
+            1560,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1452,
+            661
+          ]
+        },
+        {
+          "id": "brute",
+          "ground": [
+            1700,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1592,
+            661
+          ]
+        }
+      ]
+    },
+    {
+      "state": "hover",
+      "frame": 1,
+      "durationMs": 160,
+      "bossPlacement": {
+        "ground": [
+          920,
+          850
+        ],
+        "pivot": [
+          192,
+          352
+        ],
+        "screenScale": 1.6875,
+        "topLeft": [
+          596,
+          256
+        ]
+      },
+      "heroPlacement": {
+        "ground": [
+          370,
+          845
+        ],
+        "pivot": [
+          128,
+          192
+        ],
+        "screenScale": 0.84375,
+        "topLeft": [
+          262,
+          683
+        ]
+      },
+      "minions": [
+        {
+          "id": "axe",
+          "ground": [
+            1280,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1172,
+            661
+          ]
+        },
+        {
+          "id": "caster",
+          "ground": [
+            1420,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1312,
+            661
+          ]
+        },
+        {
+          "id": "mounted",
+          "ground": [
+            1560,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1452,
+            661
+          ]
+        },
+        {
+          "id": "brute",
+          "ground": [
+            1700,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1592,
+            661
+          ]
+        }
+      ]
+    },
+    {
+      "state": "hover",
+      "frame": 2,
+      "durationMs": 160,
+      "bossPlacement": {
+        "ground": [
+          920,
+          850
+        ],
+        "pivot": [
+          192,
+          352
+        ],
+        "screenScale": 1.6875,
+        "topLeft": [
+          596,
+          256
+        ]
+      },
+      "heroPlacement": {
+        "ground": [
+          370,
+          845
+        ],
+        "pivot": [
+          128,
+          192
+        ],
+        "screenScale": 0.84375,
+        "topLeft": [
+          262,
+          683
+        ]
+      },
+      "minions": [
+        {
+          "id": "axe",
+          "ground": [
+            1280,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1172,
+            661
+          ]
+        },
+        {
+          "id": "caster",
+          "ground": [
+            1420,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1312,
+            661
+          ]
+        },
+        {
+          "id": "mounted",
+          "ground": [
+            1560,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1452,
+            661
+          ]
+        },
+        {
+          "id": "brute",
+          "ground": [
+            1700,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1592,
+            661
+          ]
+        }
+      ]
+    },
+    {
+      "state": "hover",
+      "frame": 3,
+      "durationMs": 160,
+      "bossPlacement": {
+        "ground": [
+          920,
+          850
+        ],
+        "pivot": [
+          192,
+          352
+        ],
+        "screenScale": 1.6875,
+        "topLeft": [
+          596,
+          256
+        ]
+      },
+      "heroPlacement": {
+        "ground": [
+          370,
+          845
+        ],
+        "pivot": [
+          128,
+          192
+        ],
+        "screenScale": 0.84375,
+        "topLeft": [
+          262,
+          683
+        ]
+      },
+      "minions": [
+        {
+          "id": "axe",
+          "ground": [
+            1280,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1172,
+            661
+          ]
+        },
+        {
+          "id": "caster",
+          "ground": [
+            1420,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1312,
+            661
+          ]
+        },
+        {
+          "id": "mounted",
+          "ground": [
+            1560,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1452,
+            661
+          ]
+        },
+        {
+          "id": "brute",
+          "ground": [
+            1700,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1592,
+            661
+          ]
+        }
+      ]
+    },
+    {
+      "state": "move",
+      "frame": 0,
+      "durationMs": 160,
+      "bossPlacement": {
+        "ground": [
+          920,
+          850
+        ],
+        "pivot": [
+          192,
+          352
+        ],
+        "screenScale": 1.6875,
+        "topLeft": [
+          596,
+          256
+        ]
+      },
+      "heroPlacement": {
+        "ground": [
+          370,
+          845
+        ],
+        "pivot": [
+          128,
+          192
+        ],
+        "screenScale": 0.84375,
+        "topLeft": [
+          262,
+          683
+        ]
+      },
+      "minions": [
+        {
+          "id": "axe",
+          "ground": [
+            1280,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1172,
+            661
+          ]
+        },
+        {
+          "id": "caster",
+          "ground": [
+            1420,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1312,
+            661
+          ]
+        },
+        {
+          "id": "mounted",
+          "ground": [
+            1560,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1452,
+            661
+          ]
+        },
+        {
+          "id": "brute",
+          "ground": [
+            1700,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1592,
+            661
+          ]
+        }
+      ]
+    },
+    {
+      "state": "move",
+      "frame": 1,
+      "durationMs": 160,
+      "bossPlacement": {
+        "ground": [
+          920,
+          850
+        ],
+        "pivot": [
+          192,
+          352
+        ],
+        "screenScale": 1.6875,
+        "topLeft": [
+          596,
+          256
+        ]
+      },
+      "heroPlacement": {
+        "ground": [
+          370,
+          845
+        ],
+        "pivot": [
+          128,
+          192
+        ],
+        "screenScale": 0.84375,
+        "topLeft": [
+          262,
+          683
+        ]
+      },
+      "minions": [
+        {
+          "id": "axe",
+          "ground": [
+            1280,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1172,
+            661
+          ]
+        },
+        {
+          "id": "caster",
+          "ground": [
+            1420,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1312,
+            661
+          ]
+        },
+        {
+          "id": "mounted",
+          "ground": [
+            1560,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1452,
+            661
+          ]
+        },
+        {
+          "id": "brute",
+          "ground": [
+            1700,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1592,
+            661
+          ]
+        }
+      ]
+    },
+    {
+      "state": "move",
+      "frame": 2,
+      "durationMs": 160,
+      "bossPlacement": {
+        "ground": [
+          920,
+          850
+        ],
+        "pivot": [
+          192,
+          352
+        ],
+        "screenScale": 1.6875,
+        "topLeft": [
+          596,
+          256
+        ]
+      },
+      "heroPlacement": {
+        "ground": [
+          370,
+          845
+        ],
+        "pivot": [
+          128,
+          192
+        ],
+        "screenScale": 0.84375,
+        "topLeft": [
+          262,
+          683
+        ]
+      },
+      "minions": [
+        {
+          "id": "axe",
+          "ground": [
+            1280,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1172,
+            661
+          ]
+        },
+        {
+          "id": "caster",
+          "ground": [
+            1420,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1312,
+            661
+          ]
+        },
+        {
+          "id": "mounted",
+          "ground": [
+            1560,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1452,
+            661
+          ]
+        },
+        {
+          "id": "brute",
+          "ground": [
+            1700,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1592,
+            661
+          ]
+        }
+      ]
+    },
+    {
+      "state": "move",
+      "frame": 3,
+      "durationMs": 160,
+      "bossPlacement": {
+        "ground": [
+          920,
+          850
+        ],
+        "pivot": [
+          192,
+          352
+        ],
+        "screenScale": 1.6875,
+        "topLeft": [
+          596,
+          256
+        ]
+      },
+      "heroPlacement": {
+        "ground": [
+          370,
+          845
+        ],
+        "pivot": [
+          128,
+          192
+        ],
+        "screenScale": 0.84375,
+        "topLeft": [
+          262,
+          683
+        ]
+      },
+      "minions": [
+        {
+          "id": "axe",
+          "ground": [
+            1280,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1172,
+            661
+          ]
+        },
+        {
+          "id": "caster",
+          "ground": [
+            1420,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1312,
+            661
+          ]
+        },
+        {
+          "id": "mounted",
+          "ground": [
+            1560,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1452,
+            661
+          ]
+        },
+        {
+          "id": "brute",
+          "ground": [
+            1700,
+            850
+          ],
+          "pivot": [
+            128,
+            224
+          ],
+          "screenScale": 0.84375,
+          "topLeft": [
+            1592,
+            661
+          ]
+        }
+      ]
+    }
+  ],
+  "actualEncodedGIFs": [
+    {
+      "path": "docs/art-previews/n54-boss-production-movement-game-scale.gif",
+      "sha256": "05c274495043f77062569de85a5370eace63c7666918b3fc226070a713b5c769",
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "durationMs": 160,
+          "decodedRGBA_SHA256": "c44ed6fff95a85618384063544e9df9ddef24a7b04622b310b7c5bd87e2c38ac"
+        },
+        {
+          "index": 1,
+          "durationMs": 160,
+          "decodedRGBA_SHA256": "f434d5e67e4800e18690ed2df93230fc74fb6cd61c345020f75e7ea8f4d70533"
+        },
+        {
+          "index": 2,
+          "durationMs": 160,
+          "decodedRGBA_SHA256": "4157ed6cded275f36f4e62378df7812786b80ceb3678df445fb3f119bf11cc07"
+        },
+        {
+          "index": 3,
+          "durationMs": 160,
+          "decodedRGBA_SHA256": "31bf563a24a92ea096f55125e7582d4406aaed2ba8c01622dbe2d01718f36565"
+        },
+        {
+          "index": 4,
+          "durationMs": 160,
+          "decodedRGBA_SHA256": "ae03a5efaadd3aee85763491021d2767364821c070990cfe906284f481d5eb6a"
+        },
+        {
+          "index": 5,
+          "durationMs": 160,
+          "decodedRGBA_SHA256": "a9acda1680d1f1c549cb68bb7568d0ae351117c11bfc86143100843a115da3b2"
+        },
+        {
+          "index": 6,
+          "durationMs": 160,
+          "decodedRGBA_SHA256": "7048319703983b8464ee8b90d9e6cfa0529882a9e69caa9bf7957b62fa783cd6"
+        },
+        {
+          "index": 7,
+          "durationMs": 160,
+          "decodedRGBA_SHA256": "1563d4f5df6daf9cf9b4ac56bf8fb4864e094445ec56666d4bdd7398b9322623"
+        }
+      ]
+    },
+    {
+      "path": "docs/art-previews/n54-boss-production-movement-native.gif",
+      "sha256": "92dc2537a8c6b617dcbdcc3436e1bf47fcc3ca7fc22e6a788f7510c2da7efa46",
+      "size": [
+        384,
+        384
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "durationMs": 160,
+          "decodedRGBA_SHA256": "20a06fada654b0afac82011833ad80d4022718807e9d5f9652cd53ba1835abf0"
+        },
+        {
+          "index": 1,
+          "durationMs": 160,
+          "decodedRGBA_SHA256": "d08395b7812e84d2c28b163566f17bacf43a046d3cfaf404e7bf68cc5bc4945a"
+        },
+        {
+          "index": 2,
+          "durationMs": 160,
+          "decodedRGBA_SHA256": "3dd52b26f0c526b17217934b93d27efd1fbd22185b857b8ebaf6246367c0997b"
+        },
+        {
+          "index": 3,
+          "durationMs": 160,
+          "decodedRGBA_SHA256": "949916e1cee8e54731a5f57741115af4fec30fc68fd53aa3d6d1b7a825ab57e9"
+        },
+        {
+          "index": 4,
+          "durationMs": 160,
+          "decodedRGBA_SHA256": "7f53c7d682ed7acd23229eb2a79891b7445a84a0cba5437ed70983110fde5b3c"
+        },
+        {
+          "index": 5,
+          "durationMs": 160,
+          "decodedRGBA_SHA256": "b6b7a0e5baf1f91e13942aa1e6eb432396f7d75e50295d9490984466078fd2c6"
+        },
+        {
+          "index": 6,
+          "durationMs": 160,
+          "decodedRGBA_SHA256": "4e2bcef7f0022546259da623d267f7522fe5ce2c13d38051974d89be28433fa0"
+        },
+        {
+          "index": 7,
+          "durationMs": 160,
+          "decodedRGBA_SHA256": "2b539b2255a70e39c60ee39b5ab087cdc2678c4e463d83c80e6632eff3f6c0fe"
+        }
+      ]
+    }
+  ],
+  "runtimeCapture": false,
+  "codeIntegrated": false,
+  "HeadAccepted": false,
+  "rigStatus": "manual candidate measurements on actual384frames, logical apertures distinct from opaque lips; no old rig fallback",
+  "npm384": {
+    "command": [
+      "npm.cmd",
+      "run",
+      "art",
+      "--",
+      "--out=D:\\UPCLASS-N54-ART\\art\\source\\n54\\boss-production\\scratch\\pipeline",
+      "D:\\UPCLASS-N54-ART\\art\\source\\n54\\boss-production\\inspection\\boss_lair_dragon_hover_4f.png",
+      "D:\\UPCLASS-N54-ART\\art\\source\\n54\\boss-production\\inspection\\boss_lair_dragon_move_4f.png"
+    ],
+    "returnCode": 1,
+    "stdout": "\n> game-online@0.0.1 art\n> node tools/pixelate.mjs --out=D:\\UPCLASS-N54-ART\\art\\source\\n54\\boss-production\\scratch\\pipeline D:\\UPCLASS-N54-ART\\art\\source\\n54\\boss-production\\inspection\\boss_lair_dragon_hover_4f.png D:\\UPCLASS-N54-ART\\art\\source\\n54\\boss-production\\inspection\\boss_lair_dragon_move_4f.png\n\n\n0 converted, 2 failed -> D:\\UPCLASS-N54-ART\\art\\source\\n54\\boss-production\\scratch\\pipeline\n",
+    "stderr": "FAIL boss_lair_dragon_hover_4f.png: sheet must be 4 square frames in one row (192x48, 256x64, 384x96, 512x128, 640x160, 768x192, 1024x256), got 1536x384\nFAIL boss_lair_dragon_move_4f.png: sheet must be 4 square frames in one row (192x48, 256x64, 384x96, 512x128, 640x160, 768x192, 1024x256), got 1536x384\n",
+    "status": "PENDING upstream converter384; correct source size preserved, tools unchanged"
+  }
+}
