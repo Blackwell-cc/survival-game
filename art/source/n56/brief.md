@@ -4,6 +4,8 @@ Full authoritative request: owner-request-20261206.txt. Only PartA. Two options 
 
 Keep N54 shapes/timing/4phase structure/rocks/debris/cracks/grounddetail. Edit/colour/light existing images, not redesign/repaint new silhouette or procedural aura. Continuous8bitalpha/NORMAL blend, noADD/no128cutoff/no5alphalevels/no grey/brown haze or flattranslucent disc. Dark solid rocks/ink#3b0f70 with neonrim. Thick rounded light shapes, thin darkviolet outline, hotwhite core/softfade toalpha0. Preserve currentMagebody/ambienthalo/crystals/book/staff_flame allbytes.
 
+Geometry QA implementation: built-in colour-edit outputs can drift in opacity/shape. Compare against original N54 raw RGBA and retain direct outputs as evidence/history. Original true8bit alpha may be locked technically when both inputs already have real transparency; this is not cutting a fake opaque plate. If edited RGB shifts rocks/cracks/internal form, transfer its neon palette/light onto original RGB/luminance/detail instead of adopting shifted geometry. Record this hybrid method and alpha/source hashes explicitly; never claim raw generated edits were geometry-exact. Do not copy the old incoming five-level alpha: the pre-quantization original raw is the geometry authority. No new effect shapes are painted by the technical transfer.
+
 OptionA elemental: fire/meteor white-yellow-orange-hotpink, magentarim; icewhite-aqua-cyan-electricblue/indigoedge; lightningwhite-electricblue-violet/indigoedge; magicwhite-pink-magenta-purple/darkvioletedge.
 OptionB unified: all9magenta#cc3ff3/pink#ff86f1/core#fff4ff/rim#7c27d8/ink#3b0f70, only small elementaccents (fireorangecore/icecyansparks/lightningwhitecyan).
 
