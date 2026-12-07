@@ -42,6 +42,127 @@ Goal: prove the look at the real camera before drawing the whole town.
 
 Upload Part A, then tell the owner in the lead chat with the GitHub links to A5 and A6, and wait for "ผ่าน" or their changes. Keep working on other rows meanwhile.
 
+## Part A round 2 — owner fixes (2026-12-06, do now)
+
+The owner looked at `docs/art-previews/town-v5-pilot-gameview-north-1920.png` and said (translated):
+
+> "See the stairs? They don't join the castle. They aren't one piece with it. Redo them better. Also fix the map ground. I don't want such obvious cut lines. Look how the paving cuts against the grass in blocks. I want it like the example: cover it with grass, or make the texture look smooth."
+
+The owner did not criticise the rest of Part A. Keep the fountain, the props, the plaza ring, the scale and the sharpness. Fix the two things below, then redo the proofs.
+
+### Fix 1 — the guild hall, its terrace and its stairs are one building
+
+**What is wrong now**
+- The stairs are a separate block about 35 world units below the hall's base.
+- A strip of plain cobble lies between the stairs and the hall.
+- The top step leads to nothing.
+- The pale sand stone of the stairs does not match the hall's base.
+
+**Target.** v4 says "the guild hall on its terrace with wide stairs down to the plaza".
+- **Terrace**
+  - The hall stands on a raised stone terrace (a podium) about 40–60 world units high.
+  - The terrace is as wide as the hall's front, plus about 40 world units on each side.
+- **Terrace front face**
+  - The front face is a retaining wall.
+  - It uses the same stone, colour and trim as the hall's plinth: the pale sandstone blocks and gold-trimmed caps at the foot of the hall's pillars.
+  - Coping (cap stones) runs along its top edge.
+- **Stairs**
+  - The stairs come forward out of that face in the middle, centred on the doors.
+  - The top step is flush with the terrace top.
+- **Landing**
+  - The terrace top forms a paved landing in front of the doors.
+  - The landing uses the same paving as the hall's base.
+  - It is at least about 60 world units deep between the top step and the door sill.
+- **No gap.** A hero walks out of the doors, across the landing and down the steps, with no gap of other ground anywhere.
+- **Stair cheeks**
+  - The cheeks (side walls or balustrades) are built into the terrace face.
+  - Their coping continues the terrace's coping.
+  - Two short pedestals at the foot of the cheeks are optional; the banner planters can stand there.
+- **Light.** One light for everything: from the top-left, with a soft shadow down and to the right. The stairs throw a little shadow onto the plaza only at their foot.
+
+**Delivery**
+- **One file.** Deliver it as **one ground-layer piece**, redoing `art/incoming/prop_town5_guild_stairs.png` **in place**.
+  - Keep the same file name.
+  - It now holds the landing, the stairs, the cheeks and the terrace front face across the hall's width.
+- **Size.** About 860 × 200 world units (grid 1720 × 400), delivered ×2.
+- **Overlap.** The top rows of the piece go **under** the hall's base by 16–24 world units, so no seam can show. Record that overlap band as `hallSeatY` in the JSON.
+- **Hall base.** If the hall's bottom rows must change to sit on the terrace (for example a base band or shadow that now clashes), redo `prop_town5_guild_hall.png` in place too, and say what changed. Keep the rest of the hall as it is.
+- **JSON entries.** In `town-v5-pilot-assets.json`, give:
+  - the piece's foot point (origin);
+  - `walkableTopPolygon` (landing and steps);
+  - `block` polygons for the terrace face to the left and right of the stairs (heroes walk up the stairs, never up the wall);
+  - the hall's new foot point on the landing.
+- **No separate pieces.** Do not make a separate landing or terrace piece that the code has to line up: a seam between pieces is exactly what the owner disliked.
+
+### Fix 2 — the ground blends; no block-cut edges
+
+**What is wrong now**
+- The grass and cobble zones are rectangles.
+- Where they meet there is one hard straight line.
+- The corners step like a staircase.
+- The grass is a flat dark green and the cobble a flat grey, which makes the cut stand out even more.
+
+**Target.** Match the feel of the v4 reference the owner approved, `art/source/town-reference-v4/city-clean.generated.png`. Lawns there have soft, uneven edges, grass spills over the stones, and flower and bush clumps sit at the corners.
+
+1. **Edge pieces that hide the seam.** These are new files, `art/incoming/tile_town5_*.png`: 2 grid px per world unit, delivered ×2, transparent RGBA, pixel art like the rest.
+   - Alpha 0 or 255 is fine: the ragged outline of the grass blades is what hides the seam.
+   - `tile_town5_grass_fringe_a/_b/_c.png`: a strip of grass blades and small tufts spilling over a stone edge.
+     - Size: 128 world units long, about 24–40 deep.
+     - The strip tiles end to end: its left end matches its right end, and the three variants join in any order.
+     - The stone side has a ragged outline. The lawn side is solid grass, so it covers the hard tile line.
+   - Corners and curves:
+     - `tile_town5_grass_fringe_corner_out.png` and `tile_town5_grass_fringe_corner_in.png`: outer and inner corners.
+     - `tile_town5_grass_fringe_curve.png`: a gentle arc, about a quarter circle of radius about 128 world units, for round lawn corners and the plaza edge.
+   - `tile_town5_grass_tuft_a` to `_d.png` (16–48 world units): loose tufts, a clover patch, a tuft with tiny flowers, and a few pebbles with grass. These scatter over the stone near the edges and over joins.
+   - The code rotates and flips the fringe to follow any edge. Draw it as seen from above so it still reads after a 90° turn.
+2. **Better base tiles.** Each is 128 × 128 grid, seamless, named `tile_town5_<name>.png`.
+   - `tile_town5_grass_a.png` and `tile_town5_grass_b.png`: a textured lawn.
+     - Many blade strokes in 3–4 greens, lighter patches, and a few tiny flowers in `_b`.
+     - Mid-value, so the heroes stay the brightest things.
+     - No visible repeat grid at the game camera.
+   - `tile_town5_cobble_a.png` and `tile_town5_cobble_b.png`: the plaza paving, warmer and more varied than the N49 grey.
+     - Mixed warm grey, beige and soft lavender stones in different sizes.
+     - Darker grout, and a little moss in some joints.
+     - Still calm and mid-value.
+     - The paving should look like the same town as the guild's stone.
+3. **Organic zone shapes.** In the pilot views, and later in Part C `layout.json`, lawns are never rectangles.
+   - Round their corners (radius at least 64 world units).
+   - Make their edges gently wavy.
+   - Let them curve to follow the plaza ring and the paths. Polygons may have many points; the code fills them.
+   - Put trees, bushes and flower clumps on lawn edges and at corners, like v4.
+4. **How to lay them.** In the `.md`, tell Claude how the pieces should be laid:
+   - which side of each zone border the fringe goes on;
+   - the spacing;
+   - how many tufts per 100 world units of edge.
+
+   Claude builds the same thing in code (C22): fill the zones, line every grass/stone border with the fringe strip, then scatter the tufts.
+
+### Redo the proofs
+
+Rebuild these three views with Fix 1 and Fix 2, keeping the same camera and positions:
+- `docs/art-previews/town-v5-pilot-gameview-north-1920.png`
+- `docs/art-previews/town-v5-pilot-gameview-1920.png`
+- `docs/art-previews/town-v5-pilot-gameview-phone.png`
+
+Also add `docs/art-previews/town-v5-pilot-r2-compare.png`, showing:
+- the old north view and the new one side by side;
+- a 2× crop of one grass/stone corner;
+- a 2× crop of the join between the stairs and the door.
+
+Check before pushing:
+- Look at the join between hall, landing and stairs at 100% and at 200%. There must be no line of plain ground and no break in light or colour.
+- Look along every grass/stone border. There must be no hard straight line longer than about 64 world units and no step-shaped corner.
+- The hero and NPCs are still the brightest, clearest things on screen.
+- Run `npm run art -- --out=<scratch folder outside the repo>` on every new or changed file. Each must come back valid.
+- Update `town-v5-pilot.md`, `town-v5-pilot-assets.json` and `town-v5-pilot-qa.json`.
+
+Then:
+1. Push.
+2. Tell the owner in Thai, with links to the new north view and the compare image.
+3. Wait for "ผ่าน" or more changes.
+
+Part B and Part C still wait for the owner to pass Part A.
+
 ## Part B — the whole town kit (only after the owner passes Part A)
 Same rules as the pilot. Target sizes are world units (grid = 2×). Make each building a separate piece; split big things where depth needs it (e.g. a tower the hero can walk behind). One file per piece, `art/incoming/prop_town5_<name>.png`, delivered as an exact ×2 blow-up of its grid (the converter needs a whole-number blow-up of at least ×2, so a 1560 px grid becomes a 3120 px file).
 
