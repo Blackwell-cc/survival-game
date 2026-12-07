@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-07",
+  "project": "UP Class Online",
+  "step": "Warrior realignment 01",
+  "status": "visual-target-for-review",
+  "ownerStyleApproved": false,
+  "scope": "One Warrior design first; gradual character-by-character realignment",
+  "explicitOwnerRequirements": [
+    "2D illustrated character with clear outlined linework like current attachments",
+    "Begin with Warrior, not all classes",
+    "Left and right facing only",
+    "Brisk walking animation after the design is settled",
+    "Replaceable headgear and masks",
+    "Replaceable right/left hand weapons",
+    "Replaceable torso armor, trousers and footwear",
+    "Small facial/eye/head variants",
+    "Items, skills, maps and characters must follow one coherent visual direction"
+  ],
+  "provisionalAssistantChoices": [
+    "Chestnut hair and simple face",
+    "Steel armor, desaturated blue cloth, leather brown and small brass accents",
+    "Sword right hand and shield left hand as starter demonstration"
+  ],
+  "style": {
+    "notAUniversalPreference": "Applies only to UP Class current realignment",
+    "shape": "Chibi with compact body and large readable head",
+    "referencePriority": "4 for linework/face, 1 for armor modules; all four inspected",
+    "shading": "Broad cel-shaded shapes and restrained highlights",
+    "edge": "Tapered dark warm outline; antialiased source",
+    "medium": "Clean outlined 2D colored illustration"
+  },
+  "plannedRenderLayers": [
+    "back equipment/cape",
+    "far upper arm/forearm",
+    "far hand and held-item socket",
+    "back hair",
+    "skin/head",
+    "torso base",
+    "trousers/near-far legs",
+    "near-far boots",
+    "torso and shoulder armor",
+    "face/eyes/mouth",
+    "front hair",
+    "helmet with hair visibility masks",
+    "mask/face accessory",
+    "near upper arm/forearm",
+    "near hand and held-item socket",
+    "foreground equipment and independent VFX"
+  ],
+  "equipmentContract": {
+    "leftRight": "Preserve logical hand ownership; facing-specific sockets and draw order; do not swap inventory slots",
+    "animation": "Shared body rig and per-frame sockets; equipment follows the corresponding body parts",
+    "technicalScale": "Working design source only; final source cell/export size and renderer scale not locked",
+    "asymmetricEquipment": "Only two views; use a facing-specific image when mirroring breaks the silhouette or emblem",
+    "feet": "Shared measured ground baseline for all boot variants",
+    "logicalSlots": [
+      "rightHand",
+      "leftHand",
+      "helmet",
+      "torso",
+      "trousers",
+      "footwear",
+      "faceAccessory"
+    ],
+    "head": "Hair occlusion per helmet; preserve head scale and face anchors",
+    "sourceTransparency": "Preserve native alpha; never quantize to old binary-alpha art rules automatically",
+    "faceAccessory": "Visual layer requirement only; separate gameplay slot/balance has not been changed"
+  },
+  "progress": {
+    "canonicalReplacements": 0,
+    "animationFramesProduced": 0,
+    "runtimeIntegrated": false,
+    "layerPNGsProduced": 0,
+    "assembledDesignTargets": 1
+  },
+  "nextStep": "Review silhouette and linework, then make actual separated base/equipment and a short brisk-walk test before expanding states or classes",
+  "references": [
+    {
+      "usedInGeneration": true,
+      "index": 1,
+      "ownerAttachment": "C:/Users/Phanu/AppData/Local/Temp/codex-clipboard-67805450-f30a-4a6a-8501-13ae0a17da01.png",
+      "role": "Style/proportion reference only, not a production source",
+      "sha256": "6af1376b742a6432e2dba7556f36edff92d6b949d7603b70b9403055dba9be8d"
+    },
+    {
+      "usedInGeneration": false,
+      "index": 2,
+      "ownerAttachment": "C:/Users/Phanu/AppData/Local/Temp/codex-clipboard-6040fabb-a78d-463d-a9c3-901e847a59d4.png",
+      "role": "Style/proportion reference only, not a production source",
+      "sha256": "054f77c84faf5bc69c22495f5250522cf04b871908326ac91094009b0a2338a3"
+    },
+    {
+      "usedInGeneration": false,
+      "index": 3,
+      "ownerAttachment": "C:/Users/Phanu/AppData/Local/Temp/codex-clipboard-26973ca3-9983-4c4e-929b-faa6705233a5.png",
+      "role": "Style/proportion reference only, not a production source",
+      "sha256": "354ade58d9b26c1cdc01c86526d952850a310a063ec5ad129755e29771220b5c"
+    },
+    {
+      "usedInGeneration": true,
+      "index": 4,
+      "ownerAttachment": "C:/Users/Phanu/AppData/Local/Temp/codex-clipboard-6b723c2d-6747-47c7-bc26-d3c0bef7d233.png",
+      "role": "Style/proportion reference only, not a production source",
+      "sha256": "34d2764e933e9fa4edfbca078dde5cceec4117820dfdd788678d02d50eed8555"
+    }
+  ],
+  "generation": {
+    "prompt": "prompt.txt",
+    "originalSHA256": "f0ea2ab31f75bca54487063ef80999cfc33e2a55d1faa09c8b2e53940e372abd",
+    "originalAbsolutePath": "C:/Users/Phanu/.codex/generated_images/01a245dd-462d-7f72-8b13-f6e1e5bb9fd3/exec-f981f664-2627-43ab-91d8-918face0aeec.png",
+    "tool": "built-in image_gen",
+    "savedFile": "warrior-style-target.png",
+    "transparentBackgroundRequested": true
+  }
+}
