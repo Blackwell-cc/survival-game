@@ -2,20 +2,22 @@
   "task": "TOWN-V5-PART-A-R2-GRASS-EDGES",
   "technicalPass": true,
   "sourceOnly": true,
-  "availableAssets": 3,
-  "expectedAssets": 10,
+  "availableAssets": 6,
+  "expectedAssets": 6,
+  "projectGrassKitExpectedAssets": 10,
+  "tuftsTransferredToW2": true,
   "newCanonical": 0,
   "HeadAccepted": false,
   "ownerApproved": false,
   "PartBAndCAllowed": false,
   "runtimeIntegrated": false,
   "deployed": false,
-  "nativePixels": 61440,
-  "nativeRGBABytes": 245760,
-  "candidatePixels": 245760,
-  "candidateRGBABytes": 983040,
+  "nativePixels": 168960,
+  "nativeRGBABytes": 675840,
+  "candidatePixels": 675840,
+  "candidateRGBABytes": 2703360,
   "pipelineOutOutsideRepo": "D:\\UPCLASS-QA\\town-v5-r2-grass-w1",
-  "pipeline": "\n> game-online@0.0.1 art\n> node tools/pixelate.mjs --out=D:\\UPCLASS-QA\\town-v5-r2-grass-w1 art/source/town-v5/round2/grass-edges/candidates/tile_town5_grass_fringe_a.png art/source/town-v5/round2/grass-edges/candidates/tile_town5_grass_fringe_b.png art/source/town-v5/round2/grass-edges/candidates/tile_town5_grass_fringe_c.png\n\nOK   tile_town5_grass_fringe_a.png: 512x160 is an exact x2 pixel grid -> 256x80, unchanged otherwise\nOK   tile_town5_grass_fringe_b.png: 512x160 is an exact x2 pixel grid -> 256x80, unchanged otherwise\nOK   tile_town5_grass_fringe_c.png: 512x160 is an exact x2 pixel grid -> 256x80, unchanged otherwise\n\n3 converted, 0 failed -> D:\\UPCLASS-QA\\town-v5-r2-grass-w1\n",
+  "pipeline": "\n> game-online@0.0.1 art\n> node tools/pixelate.mjs --out=D:\\UPCLASS-QA\\town-v5-r2-grass-w1 art/source/town-v5/round2/grass-edges/candidates/tile_town5_grass_fringe_a.png art/source/town-v5/round2/grass-edges/candidates/tile_town5_grass_fringe_b.png art/source/town-v5/round2/grass-edges/candidates/tile_town5_grass_fringe_c.png art/source/town-v5/round2/grass-edges/candidates/tile_town5_grass_fringe_corner_out.png art/source/town-v5/round2/grass-edges/candidates/tile_town5_grass_fringe_corner_in.png art/source/town-v5/round2/grass-edges/candidates/tile_town5_grass_fringe_curve.png\n\nOK   tile_town5_grass_fringe_a.png: 512x160 is an exact x2 pixel grid -> 256x80, unchanged otherwise\nOK   tile_town5_grass_fringe_b.png: 512x160 is an exact x2 pixel grid -> 256x80, unchanged otherwise\nOK   tile_town5_grass_fringe_c.png: 512x160 is an exact x2 pixel grid -> 256x80, unchanged otherwise\nOK   tile_town5_grass_fringe_corner_out.png: 256x256 is an exact x2 pixel grid -> 128x128, unchanged otherwise\nOK   tile_town5_grass_fringe_corner_in.png: 320x320 is an exact x2 pixel grid -> 160x160, unchanged otherwise\nOK   tile_town5_grass_fringe_curve.png: 512x512 is an exact x2 pixel grid -> 256x256, unchanged otherwise\n\n6 converted, 0 failed -> D:\\UPCLASS-QA\\town-v5-r2-grass-w1\n",
   "files": [
     {
       "id": "fringe_a",
@@ -46,6 +48,39 @@
       "allCandidateInteger2RGBAExact": true,
       "allPipelineRGBAExact": true,
       "nativePixels": 20480,
+      "opaqueRGBBlackPixels": 0,
+      "RGBCount": 4,
+      "binaryAlpha": true
+    },
+    {
+      "id": "corner_out",
+      "nativeSHA256": "ad9612a05d9a8b993ee8477460f50668064f7d4a5ec0e7c11f68ae336f2f41b1",
+      "candidateSHA256": "9886a882e5df284a5d4023e09d97f4163fe0e83f7c644e1e0c26040ac379ab65",
+      "allCandidateInteger2RGBAExact": true,
+      "allPipelineRGBAExact": true,
+      "nativePixels": 16384,
+      "opaqueRGBBlackPixels": 0,
+      "RGBCount": 4,
+      "binaryAlpha": true
+    },
+    {
+      "id": "corner_in",
+      "nativeSHA256": "800b303074802432578ac42d976b09a18262bab1c346c8ba2ea7be71021ea675",
+      "candidateSHA256": "08cedeef098c0ae1f6035c88cdee1703198df9dfda1af22dbd388d645695fd8e",
+      "allCandidateInteger2RGBAExact": true,
+      "allPipelineRGBAExact": true,
+      "nativePixels": 25600,
+      "opaqueRGBBlackPixels": 0,
+      "RGBCount": 4,
+      "binaryAlpha": true
+    },
+    {
+      "id": "curve",
+      "nativeSHA256": "6240d60e989e24ed996de70d86056b7f7ed188dbf2da39c29159f76ef90eace2",
+      "candidateSHA256": "cf09b77adb8712d657a1a45001ea7a3b9892a0381b82d9d0e4b7a9abfad3bcb5",
+      "allCandidateInteger2RGBAExact": true,
+      "allPipelineRGBAExact": true,
+      "nativePixels": 65536,
       "opaqueRGBBlackPixels": 0,
       "RGBCount": 4,
       "binaryAlpha": true
@@ -111,5 +146,58 @@
   "noV4PixelsCropped": true,
   "noProceduralLeaves": true,
   "sharedGroundOnlyInsideBlendBand": true,
-  "producerVisualInspectionComplete": true
+  "producerVisualInspectionComplete": true,
+  "frozenFirst3GitByteChecks": [
+    {
+      "id": "fringe_a",
+      "nativeAndCandidateGitBytesUnchanged": true
+    },
+    {
+      "id": "fringe_b",
+      "nativeAndCandidateGitBytesUnchanged": true
+    },
+    {
+      "id": "fringe_c",
+      "nativeAndCandidateGitBytesUnchanged": true
+    }
+  ],
+  "worldMaterialSourceMaskChecks": [
+    {
+      "id": "fringe_a",
+      "leafAndMaskSHAExact": true,
+      "leafAlphaEqualsStaticNative": true
+    },
+    {
+      "id": "fringe_b",
+      "leafAndMaskSHAExact": true,
+      "leafAlphaEqualsStaticNative": true
+    },
+    {
+      "id": "fringe_c",
+      "leafAndMaskSHAExact": true,
+      "leafAlphaEqualsStaticNative": true
+    },
+    {
+      "id": "corner_out",
+      "leafAndMaskSHAExact": true,
+      "leafAlphaEqualsStaticNative": true
+    },
+    {
+      "id": "corner_in",
+      "leafAndMaskSHAExact": true,
+      "leafAlphaEqualsStaticNative": true
+    },
+    {
+      "id": "curve",
+      "leafAndMaskSHAExact": true,
+      "leafAlphaEqualsStaticNative": true
+    }
+  ],
+  "optionalMappingScope": "Reference material bake only; actual production callback required. No runtime/gameplay claim.",
+  "actualPreviewAssertionsExecuted": 40,
+  "curveEndpointContinuationPassed": true,
+  "curveEndpointCopiedRowsAndColumns": 6,
+  "sourceLeafAlphaUnchangedByWorldMaterialMapping": true,
+  "allSourceFrontRGBOutsideMaskUnchanged": true,
+  "sourceManifestSHA256": "fa08d593d9cf893daa22d98839f3d969dc2e61b2ac7b95c8e472dd632190a9c0"
 }

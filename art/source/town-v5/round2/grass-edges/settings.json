@@ -1,5 +1,113 @@
 {
-  "fringe_a": {"file":"tile_town5_grass_fringe_a.png","grid":[256,80],"crop":[320,164,1600,564],"raw":"fringe_a.png","generated":"exec-8b0ab3cc-9044-4235-adf6-234df683b665.png"},
-  "fringe_b": {"file":"tile_town5_grass_fringe_b.png","grid":[256,80],"crop":[520,161,1800,561],"raw":"fringe_b.png","generated":"exec-75a5bf45-f753-4d0a-a223-454d1558f98a.png"},
-  "fringe_c": {"file":"tile_town5_grass_fringe_c.png","grid":[256,80],"crop":[120,161,1400,561],"raw":"fringe_c.png","generated":"exec-17d43922-4e87-4f29-bcf8-5228767316fa.png"}
+  "fringe_a": {
+    "file": "tile_town5_grass_fringe_a.png",
+    "grid": [
+      256,
+      80
+    ],
+    "crop": [
+      320,
+      164,
+      1600,
+      564
+    ],
+    "raw": "fringe_a.png",
+    "generated": "exec-8b0ab3cc-9044-4235-adf6-234df683b665.png",
+    "approvedNativeSHA256": "10f7b86536805d9e53be732e9fcae21e58623230ecc9a9b665ee8c2f06f942cc"
+  },
+  "fringe_b": {
+    "file": "tile_town5_grass_fringe_b.png",
+    "grid": [
+      256,
+      80
+    ],
+    "crop": [
+      520,
+      161,
+      1800,
+      561
+    ],
+    "raw": "fringe_b.png",
+    "generated": "exec-75a5bf45-f753-4d0a-a223-454d1558f98a.png",
+    "approvedNativeSHA256": "1c7a9718847185edcee429d2da4d2cb2d40f47787abc5ab9e183e5a117368a59"
+  },
+  "fringe_c": {
+    "file": "tile_town5_grass_fringe_c.png",
+    "grid": [
+      256,
+      80
+    ],
+    "crop": [
+      120,
+      161,
+      1400,
+      561
+    ],
+    "raw": "fringe_c.png",
+    "generated": "exec-17d43922-4e87-4f29-bcf8-5228767316fa.png",
+    "approvedNativeSHA256": "6c352bff8df1663fc8a62de09be5ef4fb6a50bde26755a3079b4231d0eb0f4f1"
+  },
+  "corner_out": {
+    "file": "tile_town5_grass_fringe_corner_out.png",
+    "grid": [
+      128,
+      128
+    ],
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "raw": "corner_out.png",
+    "generated": "exec-970122da-f0b8-459d-a2ee-6385e97ebb5d.png",
+    "prompt": "corner_out-round-edit.txt",
+    "kind": "corner_out",
+    "editTarget": "corner_out-initial.png"
+  },
+  "corner_in": {
+    "file": "tile_town5_grass_fringe_corner_in.png",
+    "grid": [
+      160,
+      160
+    ],
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "raw": "corner_in.png",
+    "generated": "exec-3f2a4d57-3e01-49e1-814c-3a3712a207b9.png",
+    "kind": "corner_in",
+    "prompt": "corner_in-remove-grey-edit.txt",
+    "editTarget": "corner_in-radius-grey.png",
+    "references": [
+      {
+        "path": "art/source/town-v5/round2/grass-edges/raw/corner_in-radius-grey.png",
+        "role": "edit target: remove generated grey rim, retain corrected concave arc"
+      },
+      {
+        "path": "art/source/town-v5/round2/grass-edges/raw/corner_in-initial.png",
+        "role": "own-generated grass material only; do not restore its smaller opening"
+      }
+    ],
+    "headImplementationNote": "Head directs full uniform1254->160 normalization/world80 so actual measured concave radius exceeds64world; not canvas padding or Y stretch. Root updates globalplan."
+  },
+  "curve": {
+    "file": "tile_town5_grass_fringe_curve.png",
+    "grid": [
+      256,
+      256
+    ],
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "raw": "curve.png",
+    "generated": "exec-429ae117-decd-4aa9-988c-f36cdf51e584.png",
+    "kind": "curve"
+  }
 }

@@ -1,0 +1,73 @@
+{
+  "task": "TOWN-V5 Part A round 2",
+  "date": "2026-12-07",
+  "priority": "urgent",
+  "scope": "PartA only; no B/C layout",
+  "density": 2,
+  "inputScale": 2,
+  "runtimeIntegrated": false,
+  "owners": {
+    "deputy": "Guild unified terrace+stairs generation and canonical, optional hall base edit, compositor/manifest/report/views; art/source/town-v5/round2/assembly/** +existingpilot scripts and all town-v5 preview docs",
+    "W1": "10 grass edge/tuft sources only art/source/town-v5/round2/grass-edges/**",
+    "W2": "4 seamless tile sources only art/source/town-v5/round2/ground-tiles/**",
+    "Head": "claim/publish and independent visual/pipeline review"
+  },
+  "sourceContract": {
+    "manifest": "Each artist own manifest.json: records array id/file/nativePath/grid/worldSize/inputScale=2/paletteMax/alpha/source+prompt SHA/anchors/placement orientation and seamless tests. Native PNG+exactnearest2x candidate PNG in ownsource, no incoming mutation by W1/W2. Deputy imports15 canonical from these sources after review.",
+    "stripGrid": [
+      256,
+      80
+    ],
+    "stripWorld": [
+      128,
+      40
+    ],
+    "stripOrientation": "landscape; grass interior at top, jagged grass fingers projecting toward stone at bottom; common identical endpoint 8nativepx to allow every a/b/c order",
+    "corners": "out/in top-down native128x128(world64x64), round; clear orientation diagram/metadata",
+    "curve": "native256x256 quartercircle radius128world; actual grass band depth24-40world",
+    "tufts": "4variants native64x64,80x64,64x64,96x96 corresponding grass/clover/tinyflower/grasswithgravel",
+    "tiles": "grass_a/b+cobble_a/b native128x128 world64x64 opaque; each128grid exact×2 incoming256. ≤32RGB, no pureblack, matched a/b luminance, seamless random3x3.",
+    "palette": "edges≤32RGB,tufts≤24RGB,tiles≤32RGB; binaryalpha0/255 except opaque ground255. Topdown edges not cast directional shadow; standing stairsblackflooronly."
+  },
+  "guild": {
+    "file": "art/incoming/prop_town5_guild_stairs.png",
+    "targetNative": [
+      1720,
+      400
+    ],
+    "targetWorld": [
+      860,
+      200
+    ],
+    "heightWorld": [
+      40,
+      60
+    ],
+    "landingDepthWorldMinimum": 60,
+    "hallSeatOverlapWorld": [
+      16,
+      24
+    ],
+    "singlePiece": "landing/stairs/cheekwalls/retainingfrontalloneRGBA,no separate terrace parts",
+    "requiredAnchors": [
+      "origin",
+      "hallSeatY",
+      "walkableTopPolygon",
+      "blockLeftPolygon",
+      "blockRightPolygon",
+      "newHallFootOnTerrace"
+    ],
+    "materials": "matchcurrentguildsandstone/goldcapstone,oneupperleftlight/shadowdownrightfootonly"
+  },
+  "floors": {
+    "noRectangularGrass": true,
+    "minimumCurveRadiusWorld": 64,
+    "maxHardStraightEdgeWorld": 64,
+    "fringeEveryGrassStoneEdge": true,
+    "tuftDensityPer100World": "record actual suggested count per100world and spacing inpilot.md",
+    "decorAtCorners": "reuse existingtree/flower/planter only, no unrequested redesign"
+  },
+  "views": "samecamera/center/actors asbefore3; north/main1920x1080+phone390x844; addcompareoldnewnorth+2xgrasscorner+2xguildjoin",
+  "partBGate": "Owner must pass PartA and queue permit; noB/Cnow",
+  "N56": "PartAcompletewaitingA/Bchoice; no active producer/no PartB"
+}

@@ -18,11 +18,44 @@ for left in ['fringe_a','fringe_b','fringe_c']:
     assert np.all(data[left][0,:,3]==255)
     for right in ['fringe_a','fringe_b','fringe_c']:
         assert np.array_equal(data[left][:,-8:],data[right][:,:8]) and np.array_equal(data[left][:,-1],data[right][:,0]);joins.append(dict(left=left,right=right,endpoint8RGBAExact=True,boundaryColumnRGBAExact=True))
-for r in g['records']:
+for r in g['records']+g['history']:
     assert sha(ROOT/r['savedOriginal'])==r['originalSHA256']==sha(r['generatedAbsolutePath']);assert sha(ROOT/r['promptPath'])==r['promptSHA256'];assert (ROOT/r['promptPath']).read_text(encoding='utf-8-sig').strip()==r['literalPrompt']
     for ref in r['references']:assert sha(ROOT/ref['path'])==ref['sha256']
 for r in m['readOnlyBindings']:assert sha(ROOT/r['path'])==r['sha256']
 for r in m.get('previews',[]):assert sha(ROOT/r['path'])==r['sha256']
 for r in m.get('producerVisualReviewEvidence',[]):assert sha(ROOT/r['path'])==r['sha256'] and r['openedActualSavedImage']
-q=dict(task=m['task'],technicalPass=True,sourceOnly=True,availableAssets=len(rows),expectedAssets=10,newCanonical=0,HeadAccepted=False,ownerApproved=False,PartBAndCAllowed=False,runtimeIntegrated=False,deployed=False,nativePixels=total,nativeRGBABytes=total*4,candidatePixels=total*4,candidateRGBABytes=total*16,pipelineOutOutsideRepo=str(OUT),pipeline=run.stdout,files=rows,allNineOrderedEndpointJoins=joins,originalBytesAndPromptsVerified=True,noV4PixelsCropped=True,noProceduralLeaves=True,sharedGroundOnlyInsideBlendBand=True,producerVisualInspectionComplete=m.get('producerVisualInspectionComplete',False))
+frozen=[]
+for r in m['records'][:3]:
+    for field in ['nativePath','candidatePath']:
+        expected=subprocess.check_output(['git','show','18a753943bcc1343dd57cc7c8eec3ec4b70d230f:'+r[field]],cwd=ROOT)
+        assert expected==(ROOT/r[field]).read_bytes(),('Frozen first3 PNG changed',r[field])
+    frozen.append(dict(id=r['id'],nativeAndCandidateGitBytesUnchanged=True))
+
+# Separate numeric contract checks for the optional RGB-only world-material bake.
+# This is a demonstration field selector; production supplies its own actual a/b,
+# seed and phase callback. It is not a gameplay/runtime integration test.
+ga=np.array(Image.open(OWN/'references/shared-grass-a.png').convert('RGBA'))
+gb=np.array(Image.open(OWN/'references/shared-grass-b.png').convert('RGBA'))
+pal=np.array(json.loads((OWN/'references/shared-grass-palette.json').read_text('utf8'))['RGB'],dtype=int)
+maskChecks=[]
+for r in m['records']:
+    pm=r['placementMaterial'];leaf=np.array(Image.open(ROOT/pm['plainGeneratedLeafSource']).convert('RGBA'))
+    weight=np.array(Image.open(ROOT/pm['innerBandWeightMask']).convert('L'))
+    assert sha(ROOT/pm['plainGeneratedLeafSource'])==pm['plainGeneratedLeafSHA256']
+    assert sha(ROOT/pm['innerBandWeightMask'])==pm['innerBandMaskSHA256']
+    assert np.array_equal(leaf[:,:,3],data[r['id']][:,:,3])
+    assert weight.shape==leaf.shape[:2] and weight.min()==0 and weight.max()==255
+    maskChecks.append(dict(id=r['id'],leafAndMaskSHAExact=True,leafAlphaEqualsStaticNative=True))
+for r in m['records']:
+    if r['id'] in ['corner_out','corner_in']:
+        assert r['shape']['measuredLeafFrontierCircleFit']['radiusWorld']>=64
+curveRecord=next(r for r in m['records'] if r['id']=='curve');curveLeaf=np.array(Image.open(ROOT/curveRecord['placementMaterial']['plainGeneratedLeafSource']).convert('RGBA'));assert np.all(curveLeaf[:6]==curveLeaf[6:7]) and np.all(curveLeaf[:,:6]==curveLeaf[:,6:7]);assert np.array_equal(curveLeaf[:,:,3],data['curve'][:,:,3])
+placements=m.get('conditionalWorldTilePhaseProofPlacements',[])
+assert len(placements)==40 and all(p['alphaDifferingPixels']==0 and p['frontRGBDifferingPixelsWhereMaskZero']==0 for p in placements)
+q=dict(task=m['task'],technicalPass=True,sourceOnly=True,availableAssets=len(rows),expectedAssets=m['expectedAssets'],projectGrassKitExpectedAssets=10,tuftsTransferredToW2=True,newCanonical=0,HeadAccepted=False,ownerApproved=False,PartBAndCAllowed=False,runtimeIntegrated=False,deployed=False,nativePixels=total,nativeRGBABytes=total*4,candidatePixels=total*4,candidateRGBABytes=total*16,pipelineOutOutsideRepo=str(OUT),pipeline=run.stdout,files=rows,allNineOrderedEndpointJoins=joins,originalBytesAndPromptsVerified=True,noV4PixelsCropped=True,noProceduralLeaves=True,sharedGroundOnlyInsideBlendBand=True,producerVisualInspectionComplete=m.get('producerVisualInspectionComplete',False))
+q.update(frozenFirst3GitByteChecks=frozen,worldMaterialSourceMaskChecks=maskChecks,
+    optionalMappingScope='Reference material bake only; actual production callback required. No runtime/gameplay claim.',
+    actualPreviewAssertionsExecuted=40,curveEndpointContinuationPassed=True,
+    curveEndpointCopiedRowsAndColumns=6,sourceLeafAlphaUnchangedByWorldMaterialMapping=True,
+    allSourceFrontRGBOutsideMaskUnchanged=True,sourceManifestSHA256=sha(OWN/'manifest.json'))
 (DOC/'town-v5-r2-grass-qa.json').write_text(json.dumps(q,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n');print(json.dumps(dict(pass_=True,assets=len(rows),nativePixels=total,RGBABytes=total*4,orderedJoins=len(joins))))

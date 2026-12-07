@@ -65,7 +65,8 @@
           ],
           "sourcePixelMixOnly": true,
           "newLeavesPainted": false
-        }
+        },
+        "cutEndpointContinuation": null
       }
     },
     {
@@ -137,7 +138,8 @@
           ],
           "sourcePixelMixOnly": true,
           "newLeavesPainted": false
-        }
+        },
+        "cutEndpointContinuation": null
       }
     },
     {
@@ -209,12 +211,274 @@
           ],
           "sourcePixelMixOnly": true,
           "newLeavesPainted": false
+        },
+        "cutEndpointContinuation": null
+      }
+    },
+    {
+      "id": "corner_out",
+      "mode": "built-in-image_gen",
+      "intent": "targeted geometry correction of own new asset",
+      "generatedAbsolutePath": "C:\\Users\\Phanu\\.codex\\generated_images\\01a24aad-c8c8-72b1-a0c0-d185bb7edbd5\\exec-970122da-f0b8-459d-a2ee-6385e97ebb5d.png",
+      "originalSHA256": "c73dc49a3e9cda366b6fe1c813025bb507f21c44708ac9ed99909eec790cc2fe",
+      "savedOriginal": "art/source/town-v5/round2/grass-edges/raw/corner_out.png",
+      "originalBytesPreserved": true,
+      "rawSize": [
+        1254,
+        1254
+      ],
+      "literalPrompt": "Use case: precise-object-edit.\nEdit target: the supplied first image is our newly generated overhead pixel-art lawn corner. Keep its grass material, tiny leaves, calm medium greens and transparent outside. Second image is the same game's town mood only, no copied pixels.\nFix the GEOMETRY: this must be a ROUND CONVEX QUARTER-DISC corner, NOT the current diagonal triangular half-square.\nImagine a full circle whose CENTER is exactly the TOP-LEFT canvas corner and whose RADIUS equals the entire canvas width. Only its lower-right quadrant is visible. Grass fills the quarter-disc and covers about78%of the square. The TOP edge and LEFT edge remain fully grass. The smooth outer round boundary runs from TOP-RIGHT to BOTTOM-LEFT and bows strongly OUTWARD toward BOTTOM-RIGHT; it passes near70%width,70%height, not50%,50%.\nImportant geometry checks: the centre of the canvas(50%,50%) MUST be grass. Points(75%,50%) and(50%,75%) MUST be grass. Point(85%,85%) is OUTSIDE and transparent. Do not draw a diagonal line.\nKeep small irregular grass fingers/low clover leaves along the rounded frontier, breaking it organically, but the overall bend is a true round outer corner. No outline, soil face/slab, directional shadow, flowers, stones, black pixels, text or scenery. Exact top-down ground plane; transparent RGBA outside. Do not add new objects. Approximate native128square sprite.",
+      "promptPath": "art/source/town-v5/round2/grass-edges/prompts/corner_out-round-edit.txt",
+      "promptSHA256": "72ac9143dc84444b9322f375daa80ac60aac827e2fdef49682d7ab873b60f926",
+      "references": [
+        {
+          "path": "art/source/town-v5/round2/grass-edges/raw/corner_out-initial.png",
+          "sha256": "630d981f185b3a3677207a70060564a265cfcc7480a1dc4d64bd89fe02e2a708",
+          "role": "own-generated edit target; correct diagonal prototype into a true convex curved lawn corner"
+        },
+        {
+          "path": "art/source/town-reference-v4/city-clean.generated.png",
+          "sha256": "8fa631096080b47372d7fc43859541b14e4a6c09f572b5442d0509a48793d93b",
+          "role": "mood/material only; no crop/trace/reused pixels"
+        }
+      ],
+      "ownGeneratedCrop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "normalization": {
+        "rawSize": [
+          1254,
+          1254
+        ],
+        "rawCrop": [
+          0,
+          0,
+          1254,
+          1254
+        ],
+        "uniformRawScale": 0.10207336523125997,
+        "binaryAlphaCutoff": 128,
+        "interiorGrassBlend": {
+          "allowedByHead": true,
+          "source": "art/source/town-v5/round2/grass-edges/references/shared-grass-a.png",
+          "sourceSHA256": "3ca63134dbccfde6f91393ce97db3ac01351fd03fa73c5da72bc5e049deb1d86",
+          "method": "RGB-only W2 material blend deeper inside generated grass; outer leaf alpha unchanged",
+          "sourcePixelMixOnly": true,
+          "newLeavesPainted": false,
+          "generatedAlphaPreserved": true
+        },
+        "cutEndpointContinuation": null
+      }
+    },
+    {
+      "id": "corner_in",
+      "mode": "built-in-image_gen",
+      "intent": "targeted geometry correction of own new asset",
+      "generatedAbsolutePath": "C:\\Users\\Phanu\\.codex\\generated_images\\01a24aad-c8c8-72b1-a0c0-d185bb7edbd5\\exec-3f2a4d57-3e01-49e1-814c-3a3712a207b9.png",
+      "originalSHA256": "6e705b5775d2e8f1dcaa5e9adcc077e07fbd34619aad5cd4f7ac1184896a62af",
+      "savedOriginal": "art/source/town-v5/round2/grass-edges/raw/corner_in.png",
+      "originalBytesPreserved": true,
+      "rawSize": [
+        1254,
+        1254
+      ],
+      "literalPrompt": "Use case: background-extraction / precise-object-edit.\nEdit the first supplied overhead grass-inner-corner image. It has an UNWANTED GREY/BEIGE RIM BAND following the curved grass edge. Remove that entire grey/beige/stone/matte band and its grey specks, making those pixels genuine transparent alpha0. No painted stone/soil edge is allowed in this vegetation overlay.\nPreserve the GREEN grass area and small GREEN leaf fingers, the newly enlarged smooth concave opening, the exact top-down view and its calm olive grass material. Keep the TOP and LEFT grass sides, with the large transparent cutout opening to BOTTOM-RIGHT. The second image is our earlier original green material reference only; do not shrink the new opening back to its older radius.\nThe final boundary is irregular small GREEN grass leaves directly against pure transparency, with absolutely no intermediate grey, brown, white or neon-green rim/outline/matte. Do not replace the rim with a different coloured slab. Do not add any ground, shadow, soil sidewall, stroke, text or objects. Full RGBA true transparency outside green vegetation, original pixel-art ground overlay.",
+      "promptPath": "art/source/town-v5/round2/grass-edges/prompts/corner_in-remove-grey-edit.txt",
+      "promptSHA256": "7bbd3dae9bbf7a7f533e44aa1807f00224c22393b4ae6bd68e4372fae2e2e14c",
+      "references": [
+        {
+          "path": "art/source/town-v5/round2/grass-edges/raw/corner_in-radius-grey.png",
+          "sha256": "86e49e20096f49f5ed5de89951a0e5e0183ce8766b992e4582776c7142d21643",
+          "role": "edit target: remove generated grey rim, retain corrected concave arc"
+        },
+        {
+          "path": "art/source/town-v5/round2/grass-edges/raw/corner_in-initial.png",
+          "sha256": "bb43a251b05576e02bae425862387d52707be8bd3c32ad67a0d5b67bd08ae734",
+          "role": "own-generated grass material only; do not restore its smaller opening"
+        }
+      ],
+      "ownGeneratedCrop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "normalization": {
+        "rawSize": [
+          1254,
+          1254
+        ],
+        "rawCrop": [
+          0,
+          0,
+          1254,
+          1254
+        ],
+        "uniformRawScale": 0.12759170653907495,
+        "binaryAlphaCutoff": 128,
+        "interiorGrassBlend": {
+          "allowedByHead": true,
+          "source": "art/source/town-v5/round2/grass-edges/references/shared-grass-a.png",
+          "sourceSHA256": "3ca63134dbccfde6f91393ce97db3ac01351fd03fa73c5da72bc5e049deb1d86",
+          "method": "RGB-only W2 material blend deeper inside generated grass; outer leaf alpha unchanged",
+          "sourcePixelMixOnly": true,
+          "newLeavesPainted": false,
+          "generatedAlphaPreserved": true
+        },
+        "cutEndpointContinuation": null
+      }
+    },
+    {
+      "id": "curve",
+      "mode": "built-in-image_gen",
+      "intent": "new original asset",
+      "generatedAbsolutePath": "C:\\Users\\Phanu\\.codex\\generated_images\\01a24aad-c8c8-72b1-a0c0-d185bb7edbd5\\exec-429ae117-decd-4aa9-988c-f36cdf51e584.png",
+      "originalSHA256": "f9ccc978b54e24c507d1bd0e9e7ccc49c587fb08caef83f50ad967502050856f",
+      "savedOriginal": "art/source/town-v5/round2/grass-edges/raw/curve.png",
+      "originalBytesPreserved": true,
+      "rawSize": [
+        1254,
+        1254
+      ],
+      "literalPrompt": "Use case: stylized-concept.\nAsset type: ONE original top-down pixel-art ground vegetation sprite, no scene and no sprite sheet.\nInput image1 is our freshly generated grass-fringe material reference: small leaf/grass scale and calm medium olive/yellow-green material only, not copying its actual silhouette. Image2 is village mood only, never crop/trace/copy any pixels or building/scene/UI/character.\nStyle: exact overhead ground-plane view, crisp small pixel clusters,3–4 main calm mid-value olive/yellow-green shades around#355b36/#547c3e/#789b4b/#a0b55b. Small blades/oval clover-like leaves in varied directions, rotation90degrees and flipping must still look natural. No standing side-view grass wall, no soil face/slab or bevel. Broad ambient light, no directional cast shadow and no pure black#000000. Heroes must remain brightest. Actual transparent RGBA outside the vegetation; no grey matte, background, ground disc, haze, text, numbers, grid, symbol or watermark. Original/all-ages. Native target256x256pixels. One NINETY-DEGREE QUARTER-CIRCLE CURVED GRASS FRINGE BAND, radius256nativepixels (128world units), about60–80nativepixels thick. Quarter-annular band centred on the TOP-LEFT canvas corner, sweeping from TOP-RIGHT down to BOTTOM-LEFT, never a whole circle or C-shape. Only this broad curved grassy band is painted; the inner area toward TOP-LEFT is transparent and can reveal a lawn tile under it, the outer BOTTOM-RIGHT is also transparent to reveal pavement. INNER arc is the cropped grass-interior edge; OUTER arc has irregular small leaf/grass fingers spilling toward stone. Keep band depth roughly24–40world units, material continuous and low. No soil slab, flowers, stones, shadows or outlined curve. A flat curved lawn-edge overlay, not an upright hedge.",
+      "promptPath": "art/source/town-v5/round2/grass-edges/prompts/curve.txt",
+      "promptSHA256": "366dba0dec9d16b56b386917d671a4183774f28b8e4882169ec18058b5debc64",
+      "references": [
+        {
+          "path": "art/source/town-v5/round2/grass-edges/raw/fringe_a.png",
+          "sha256": "ee3df1c1ab159eb4911044126defb830e1016d9615d135d58fb5e4ce1dfc47aa",
+          "role": "own-generated vegetation density/material only, new silhouette"
+        },
+        {
+          "path": "art/source/town-reference-v4/city-clean.generated.png",
+          "sha256": "8fa631096080b47372d7fc43859541b14e4a6c09f572b5442d0509a48793d93b",
+          "role": "mood/material only; no crop/trace/reused pixels"
+        }
+      ],
+      "ownGeneratedCrop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "normalization": {
+        "rawSize": [
+          1254,
+          1254
+        ],
+        "rawCrop": [
+          0,
+          0,
+          1254,
+          1254
+        ],
+        "uniformRawScale": 0.20414673046251994,
+        "binaryAlphaCutoff": 128,
+        "interiorGrassBlend": {
+          "allowedByHead": true,
+          "source": "art/source/town-v5/round2/grass-edges/references/shared-grass-a.png",
+          "sourceSHA256": "3ca63134dbccfde6f91393ce97db3ac01351fd03fa73c5da72bc5e049deb1d86",
+          "method": "RGB-only W2 material blend deeper inside generated grass; outer leaf alpha unchanged",
+          "sourcePixelMixOnly": true,
+          "newLeavesPainted": false,
+          "generatedAlphaPreserved": true
+        },
+        "cutEndpointContinuation": {
+          "sourceNativeRow": 6,
+          "sourceNativeColumn": 6,
+          "targetTopRows": [
+            0,
+            6
+          ],
+          "targetLeftColumns": [
+            0,
+            6
+          ],
+          "method": "copy own adjacent native RGBA at cropped continuation endpoints",
+          "changedAlphaPixels": 334,
+          "newLeavesPainted": false
         }
       }
     }
   ],
-  "history": [],
-  "builtInOriginalCount": 3,
+  "history": [
+    {
+      "id": "corner_out-initial",
+      "savedOriginal": "art/source/town-v5/round2/grass-edges/raw/corner_out-initial.png",
+      "generatedAbsolutePath": "C:\\Users\\Phanu\\.codex\\generated_images\\01a24aad-c8c8-72b1-a0c0-d185bb7edbd5\\exec-3309b12f-fa75-4de6-9c1b-af3c63bed012.png",
+      "originalSHA256": "630d981f185b3a3677207a70060564a265cfcc7480a1dc4d64bd89fe02e2a708",
+      "originalBytesPreserved": true,
+      "promptPath": "art/source/town-v5/round2/grass-edges/prompts/corner_out.txt",
+      "promptSHA256": "836851c439a555838e4f7d18a45cb1fffa4cf4898abd0d6bd33c977c694f8bbc",
+      "literalPrompt": "Use case: stylized-concept.\nAsset type: ONE original top-down pixel-art ground vegetation sprite, no scene and no sprite sheet.\nInput image1 is our freshly generated grass-fringe material reference: small leaf/grass scale and calm medium olive/yellow-green material only, not copying its actual silhouette. Image2 is village mood only, never crop/trace/copy any pixels or building/scene/UI/character.\nStyle: exact overhead ground-plane view, crisp small pixel clusters,3–4 main calm mid-value olive/yellow-green shades around#355b36/#547c3e/#789b4b/#a0b55b. Small blades/oval clover-like leaves in varied directions, rotation90degrees and flipping must still look natural. No standing side-view grass wall, no soil face/slab or bevel. Broad ambient light, no directional cast shadow and no pure black#000000. Heroes must remain brightest. Actual transparent RGBA outside the vegetation; no grey matte, background, ground disc, haze, text, numbers, grid, symbol or watermark. Original/all-ages. Native target128x128pixels. CONVEX OUTER LAWN CORNER: the grass occupies a quarter-disc centred on the TOP-LEFT corner of a square. The TOP edge and LEFT edge are completely filled grass and continue beyond the canvas; the outer grass frontier is a rounded CONVEX curve from the TOP-RIGHT corner down toward the BOTTOM-LEFT corner. Exterior BOTTOM-RIGHT beyond that curved frontier is transparent so stone can show through. Make the curve softly irregular with small grassy fingers/low leaf clumps, not a hard geometric outline. This is one flat lawn corner, not a circular island. No flowers or stones.",
+      "references": [
+        {
+          "path": "art/source/town-v5/round2/grass-edges/raw/fringe_a.png",
+          "sha256": "ee3df1c1ab159eb4911044126defb830e1016d9615d135d58fb5e4ce1dfc47aa",
+          "role": "own-generated grass material only"
+        },
+        {
+          "path": "art/source/town-reference-v4/city-clean.generated.png",
+          "sha256": "8fa631096080b47372d7fc43859541b14e4a6c09f572b5442d0509a48793d93b",
+          "role": "mood only/no pixel reuse"
+        }
+      ],
+      "status": "rejected diagonal triangular shape; superseded by actual rounded built-in correction",
+      "active": false
+    },
+    {
+      "id": "corner_in-initial",
+      "savedOriginal": "art/source/town-v5/round2/grass-edges/raw/corner_in-initial.png",
+      "generatedAbsolutePath": "C:\\Users\\Phanu\\.codex\\generated_images\\01a24aad-c8c8-72b1-a0c0-d185bb7edbd5\\exec-a966a131-7225-4951-8cfd-6d9fcf5b5865.png",
+      "originalSHA256": "bb43a251b05576e02bae425862387d52707be8bd3c32ad67a0d5b67bd08ae734",
+      "originalBytesPreserved": true,
+      "promptPath": "art/source/town-v5/round2/grass-edges/prompts/corner_in.txt",
+      "promptSHA256": "7390eb8e60a5d1ffdc8182ca99f1016ac5ba04f5a6f61a8911ccb665a059a2c6",
+      "literalPrompt": "Use case: stylized-concept.\nAsset type: ONE original top-down pixel-art ground vegetation sprite, no scene and no sprite sheet.\nInput image1 is our freshly generated grass-fringe material reference: small leaf/grass scale and calm medium olive/yellow-green material only, not copying its actual silhouette. Image2 is village mood only, never crop/trace/copy any pixels or building/scene/UI/character.\nStyle: exact overhead ground-plane view, crisp small pixel clusters,3–4 main calm mid-value olive/yellow-green shades around#355b36/#547c3e/#789b4b/#a0b55b. Small blades/oval clover-like leaves in varied directions, rotation90degrees and flipping must still look natural. No standing side-view grass wall, no soil face/slab or bevel. Broad ambient light, no directional cast shadow and no pure black#000000. Heroes must remain brightest. Actual transparent RGBA outside the vegetation; no grey matte, background, ground disc, haze, text, numbers, grid, symbol or watermark. Original/all-ages. Native target128x128pixels. CONCAVE INNER LAWN CORNER: a curved path/stone cutout enters from the BOTTOM-RIGHT corner. The grass continues across the full TOP and full LEFT edges and beyond those canvas boundaries. Its frontier curves INWARD toward the TOP-LEFT, leaving a large EMPTY TRANSPARENT concave quarter-circle cutout opening toward BOTTOM-RIGHT. Grass is OUTSIDE a quarter-disc centred on bottom-right; the central/right/lower region is transparent stone-side, not green. Connect the curved frontier from TOP-RIGHT to BOTTOM-LEFT with low irregular grass fingers and little clover leaves. No hard geometric stroke, no soil edge, no flowers or stones. Distinct concave shape, not a convex lawn wedge.",
+      "references": [
+        {
+          "path": "art/source/town-v5/round2/grass-edges/raw/fringe_a.png",
+          "sha256": "ee3df1c1ab159eb4911044126defb830e1016d9615d135d58fb5e4ce1dfc47aa",
+          "role": "own-generated grass material"
+        },
+        {
+          "path": "art/source/town-reference-v4/city-clean.generated.png",
+          "sha256": "8fa631096080b47372d7fc43859541b14e4a6c09f572b5442d0509a48793d93b",
+          "role": "mood only/no pixel reuse"
+        }
+      ],
+      "status": "concave direction correct but cutout radius too small",
+      "active": false
+    },
+    {
+      "id": "corner_in-radius-grey",
+      "savedOriginal": "art/source/town-v5/round2/grass-edges/raw/corner_in-radius-grey.png",
+      "generatedAbsolutePath": "C:\\Users\\Phanu\\.codex\\generated_images\\01a24aad-c8c8-72b1-a0c0-d185bb7edbd5\\exec-ca70e167-46cc-4c0c-b7a2-44660f5a0716.png",
+      "originalSHA256": "86e49e20096f49f5ed5de89951a0e5e0183ce8766b992e4582776c7142d21643",
+      "originalBytesPreserved": true,
+      "promptPath": "art/source/town-v5/round2/grass-edges/prompts/corner_in-round-edit.txt",
+      "promptSHA256": "30d5248fba6143a5ec59468de557f791d8fc8b257a0e1fde15f5219a0fbd1a85",
+      "literalPrompt": "Use case: precise-object-edit.\nEdit our FIRST supplied top-down grass INNER CORNER image, keeping its exact calm grass/leaf material. Second image is town mood only, never copy scene pixels.\nCorrect the concave geometry: ENLARGE the transparent BOTTOM-RIGHT cutout radius by about10–12%, with its circular centre exactly at the BOTTOM-RIGHT corner. The intended cutout is a true quarter-circle of radius equal to the full canvas width. Grass occupies ONLY the area OUTSIDE that quarter-disc, toward the TOP-LEFT, about20–25% of the canvas. It must be a broad smooth concave bend, not a small curved notch.\nKeep full grass along the TOP and LEFT canvas edges, naturally continuing beyond them, except the endpoints of the rounded cutout. Shape tests: (10%width,10%height) and(20%,20%) remain GRASS. The point(30%,30%) should be TRANSPARENT (the old image's hole was too small). Canvas centre(50%,50%) and(85%,85%) are TRANSPARENT. The curve connects TOP-RIGHT toBOTTOM-LEFT and bows strongly towardTOP-LEFT.\nKeep small irregular low grass fingers along this true concave arc; don't replace it with a straight diagonal or jagged staircase. No outlines, soil wall/slab, shadow, stones, flowers, black pixels, text, scenery or new objects. True RGBA alpha outside grass, exact overhead pixel-art ground-plane material. Approximate native128x128.",
+      "references": [
+        {
+          "path": "art/source/town-v5/round2/grass-edges/raw/corner_in-initial.png",
+          "sha256": "bb43a251b05576e02bae425862387d52707be8bd3c32ad67a0d5b67bd08ae734",
+          "role": "preserved edit-target snapshot; original call path was raw/corner_in.png before final source replaced that own filename"
+        },
+        {
+          "path": "art/source/town-reference-v4/city-clean.generated.png",
+          "sha256": "8fa631096080b47372d7fc43859541b14e4a6c09f572b5442d0509a48793d93b",
+          "role": "mood only/no pixel reuse"
+        }
+      ],
+      "status": "larger concave opening but unwanted grey rim; removed by built-in targeted correction, never keyed by script",
+      "active": false
+    }
+  ],
+  "builtInOriginalCount": 9,
   "noV4PixelsReused": true,
   "noProceduralLeaves": true,
   "sharedGroundPixelMixOnlyInInterior": true
