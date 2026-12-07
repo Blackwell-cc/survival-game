@@ -13,6 +13,8 @@ export const TEX = {
   gemSmall: 'tex-gem-small',
   gemMid: 'tex-gem-mid',
   gemBig: 'tex-gem-big',
+  /** The legend gem (tier 3): the prologue's rare top-tier EXP gem. */
+  gemLegend: 'tex-gem-legend',
   healLeaf: 'tex-heal-leaf',
   /** A small four-point twinkle that flashes on EXP gems now and then. */
   glint: 'tex-glint',
@@ -70,6 +72,24 @@ const GEM_ROWS = [
 ];
 
 /**
+ * The legend gem (owner 2026-12-06: "the last tier of gem, another colour, a bit rare"): a bigger brilliant-cut ruby with a
+ * gold girdle, so it reads apart from the blue, gold and violet gems at a glance.
+ */
+const LEGEND_GEM_ROWS = [
+  '....ooooo....',
+  '...oawabbo...',
+  '..oawabbbco..',
+  '.oaawbbbbcco.',
+  'ogggggggggggo',
+  '.oabbbbbbbco.',
+  '..oabbbbbco..',
+  '...oabbbco...',
+  '....oabco....',
+  '.....oco.....',
+  '......o......',
+];
+
+/**
  * Healing drop (owner 2026-12-06: a leaf that heals instead of a heart): a fresh leaf with a light vein, a short stem and a
  * small pink heart on it, so it reads as healing and doesn't vanish into the grass.
  */
@@ -96,6 +116,7 @@ export function makeRunTextures(scene: Phaser.Scene): void {
   // The middle gem is gold, not green, so it doesn't vanish into the grass.
   makePixelTexture(scene, TEX.gemMid, GEM_ROWS, { o: '#4a2a08', a: '#fff4c0', b: '#ffcf3a', c: '#d98a1c', w: '#ffffff' });
   makePixelTexture(scene, TEX.gemBig, GEM_ROWS, { o: '#3a1446', a: '#ffe0ff', b: '#e07cff', c: '#9a3ec4', w: '#ffffff' });
+  makePixelTexture(scene, TEX.gemLegend, LEGEND_GEM_ROWS, { o: '#3a0612', a: '#ffd0da', b: '#ff2d55', c: '#a3002e', g: '#ffd35a', w: '#ffffff' });
   makePixelTexture(scene, TEX.healLeaf, LEAF_ROWS, { o: '#14401c', a: '#e2ffb0', b: '#7ee05a', c: '#2f9a44', v: '#f2ffe0', h: '#ff4f86', k: '#ffc4d8' });
   makePixelTexture(scene, TEX.glint, GLINT_ROWS, { w: '#ffffff', s: '#ffffff' });
   makeRadial(scene, TEX.bolt, 9, [

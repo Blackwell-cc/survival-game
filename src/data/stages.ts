@@ -84,6 +84,10 @@ export interface StageDef {
   noBoss?: boolean;
   /** true: no wood chests or crates on the field (the prologue: the legend is not there for loot). */
   noProps?: boolean;
+  /** true: every EXP gem that drops is the top-tier legend gem (tier 3, the prologue). */
+  legendGems?: boolean;
+  /** true: EXP fills the bar but never levels the hero up mid-run (no level-up cards; the prologue's legend). */
+  noLevelUps?: boolean;
   /** true: the boss does not come at `bossAt` but when the objective is done (the wagon arrives); then the fight decides the run. */
   bossOnObjective?: boolean;
   /** Spawn rate multiplier once the boss is on the field (the wave dies down so the fight is the main thing). */

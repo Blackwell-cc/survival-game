@@ -220,23 +220,23 @@ export const MONSTERS: Record<MonsterId, MonsterDef> = {
   // one hits like it means it. Numbers are a first pass, measured with the bot (docs/03 "บทนำ").
   // Axe berserker: the bulk of the horde, lunges along a telegraphed lane like a wolf.
   lairAxe: {
-    id: 'lairAxe', hp: 60, speed: 74, damage: 14, radius: 19, xp: 0, knockResist: 0.2,
+    id: 'lairAxe', hp: 60, speed: 74, damage: 14, radius: 19, xp: 6, knockResist: 0.2,
     ai: { kind: 'wolf', range: 210, windup: 0.5, lungeSpeed: 380, lungeTime: 0.34, recover: 0.6, cooldown: 3 },
     pack: { min: 2, max: 4, spread: 80 },
   },
   // Heavy brute: slow, soaks up hits, a long windup before a short heavy rush.
   lairBrute: {
-    id: 'lairBrute', hp: 260, speed: 48, damage: 26, radius: 31, xp: 0, knockResist: 0.75,
+    id: 'lairBrute', hp: 260, speed: 48, damage: 26, radius: 31, xp: 24, knockResist: 0.75,
     ai: { kind: 'wolf', range: 150, windup: 0.85, lungeSpeed: 300, lungeTime: 0.32, recover: 0.9, cooldown: 3.6 },
   },
   // Hooded caster: keeps back and throws a slow fire bolt the hero can sidestep (the archer's rules, src/sim/archer.ts).
   lairCaster: {
-    id: 'lairCaster', hp: 45, speed: 60, damage: 16, radius: 17, xp: 0, knockResist: 0.1, maxAlive: 8,
+    id: 'lairCaster', hp: 45, speed: 60, damage: 16, radius: 17, xp: 6, knockResist: 0.1, maxAlive: 8,
     ai: { kind: 'archer', hold: 260, near: 160, range: 360, windup: 0.8, recover: 0.5, cooldown: 2.6, arrowSpeed: 190, arrowLife: 2.4 },
   },
   // Mounted knight: rides in from far off and charges a long lane.
   lairMounted: {
-    id: 'lairMounted', hp: 180, speed: 92, damage: 22, radius: 30, xp: 0, knockResist: 0.6, maxAlive: 10,
+    id: 'lairMounted', hp: 180, speed: 92, damage: 22, radius: 30, xp: 16, knockResist: 0.6, maxAlive: 10,
     ai: { kind: 'wolf', range: 330, windup: 0.7, lungeSpeed: 520, lungeTime: 0.5, recover: 0.8, cooldown: 3.4 },
   },
   mushroomQueen: { id: 'mushroomQueen', hp: 6000, speed: 34, damage: 22, radius: 52, xp: 220, knockResist: 1, boss: true },

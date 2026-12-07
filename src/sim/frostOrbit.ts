@@ -15,6 +15,10 @@ import type { World } from './world';
  * Lv1 3 shards · Lv2 4 · Lv3 6 bigger crystals · Lv4 7 · Lv5 (top) an inner ring of 8 lances that also freeze what they
  * hit, plus an outer ring of 10 crystals turning the other way. Pure sim: src/render/frostOrbitFx.ts draws it from
  * `world.frost` and the frost effects.
+ *
+ * The prologue's Hero of Legend (world.legend, owner 2026-12-06: "much wider, spinning much faster, like a spinning
+ * saw"): both rings are `frostReach` times wider and turn `frostSpin` times faster, and the shards never break: each one
+ * cuts every monster it passes, and the same monster again after `frostRehit` seconds.
  */
 
 /** Inner ring turn speed in radians per second, and the outer ring's (the other way round). */
@@ -51,6 +55,10 @@ export interface FrostShard {
 export interface FrostOrbit {
   /** The skill level the shards were laid out for. */
   level: number;
+  /** The legend's saw: when each monster was last cut (world seconds). */
+  cutAt?: WeakMap<Enemy, number>;
+  /** The legend's saw: cuts so far, so only every third shows a burst. */
+  cuts?: number;
   angle: number;
   outerAngle: number;
   shards: FrostShard[];
@@ -68,6 +76,10 @@ export interface FrostLayout {
   count: number;
   outerRadius: number;
   outerCount: number;
+  /** How many times the normal speed the rings turn (the legend's saw; 1 otherwise). */
+  spin: number;
+  /** The legend's saw: shards never break; a monster can be cut again after this many seconds (0 = shards break). */
+  rehit: number;
 }
 
 /** The hero's Frost Orbit, if they have it. */
@@ -79,7 +91,8 @@ export function frostLayout(world: World, owned: OwnedSkill): FrostLayout {
   const def = SKILLS[owned.id];
   const stats = skillStats(def, owned.level);
   const maxed = owned.level >= MAX_SKILL_LEVEL;
-  const radius = stats.radius * world.player.areaMul;
+  const legend = world.legend;
+  const radius = stats.radius * world.player.areaMul * (legend?.frostReach ?? 1);
   return {
     level: owned.level,
     maxed,
@@ -87,6 +100,8 @@ export function frostLayout(world: World, owned: OwnedSkill): FrostLayout {
     count: stats.count,
     outerRadius: radius * FROST_OUTER_RADIUS,
     outerCount: maxed ? (def.outerCount ?? 0) : 0,
+    spin: legend?.frostSpin ?? 1,
+    rehit: legend?.frostRehit ?? 0,
   };
 }
 
@@ -123,7 +138,7 @@ export function shardPoint(
 ): { x: number; y: number; angle: number } {
   const outer = shard.ring === 1;
   const count = outer ? layout.outerCount : layout.count;
-  const base = outer ? orbit.outerAngle + FROST_OUTER_SPEED * ahead : orbit.angle + FROST_SPEED * ahead;
+  const base = outer ? orbit.outerAngle + FROST_OUTER_SPEED * layout.spin * ahead : orbit.angle + FROST_SPEED * layout.spin * ahead;
   const angle = base + (shard.slot / Math.max(1, count)) * Math.PI * 2;
   const r = outer ? layout.outerRadius : layout.radius;
   return { x: hx + Math.cos(angle) * r, y: hy + Math.sin(angle) * r, angle };
@@ -171,8 +186,8 @@ export function updateFrostOrbit(world: World): void {
   const orbit = orbitFor(world, owned);
   const layout = frostLayout(world, owned);
   const def = SKILLS[owned.id];
-  orbit.angle += FROST_SPEED * DT;
-  orbit.outerAngle += FROST_OUTER_SPEED * DT;
+  orbit.angle += FROST_SPEED * layout.spin * DT;
+  orbit.outerAngle += FROST_OUTER_SPEED * layout.spin * DT;
   orbit.ticks++;
   if (!layout.maxed && orbit.active > 0) {
     orbit.active -= DT;
@@ -189,6 +204,10 @@ export function updateFrostOrbit(world: World): void {
   const damage = skillStats(def, owned.level).power * p.atk * (p.buffTime > 0 ? 1 + p.buffDamage : 1);
   const props = orbit.ticks % PROP_EVERY === 0;
   const splash = (def.splash ?? 0) * p.areaMul * (layout.level >= 3 ? 1.2 : 1);
+  if (layout.rehit > 0) {
+    sawCuts(world, orbit, layout, damage, def);
+    return;
+  }
   for (const shard of orbit.shards) {
     if (!shard.alive) continue;
     const at = shardPoint(orbit, layout, shard, p.x, p.y);
@@ -218,6 +237,32 @@ export function updateFrostOrbit(world: World): void {
       world.addEffect({ kind: 'frostFreeze', x: target.x, y: target.y, scale: target.scale, life: time, maxLife: time });
     }
     world.addEffect({ kind: 'frostShatter', x: at.x, y: at.y, big: layout.level >= 3, life: SHATTER_LIFE, maxLife: SHATTER_LIFE });
+  }
+}
+
+/** The legend's saw: every whole shard cuts each monster it passes (each monster at most every `rehit` seconds); none break. */
+function sawCuts(world: World, orbit: FrostOrbit, layout: FrostLayout, damage: number, def: SkillDef): void {
+  const p = world.player;
+  const cutAt = (orbit.cutAt ??= new WeakMap<Enemy, number>());
+  for (const shard of orbit.shards) {
+    if (!shard.alive) continue;
+    const at = shardPoint(orbit, layout, shard, p.x, p.y);
+    const lance = layout.maxed && shard.ring === 0;
+    const reach = (lance ? REACH.lance : REACH.big) * 1.5;
+    world.forEachEnemyNear(at.x, at.y, reach, (e) => {
+      if (e.z > 10 || !e.alive) return;
+      const last = cutAt.get(e);
+      if (last !== undefined && world.time - last < layout.rehit) return;
+      cutAt.set(e, world.time);
+      world.damageEnemy(e, lance ? damage * LANCE_POWER : damage, p.x, p.y, KNOCKBACK);
+      chill(e, def.slow ?? 0);
+      if (lance && def.freeze && e.alive) {
+        const time = def.freeze * (e.def.boss ? BOSS_FREEZE_SHARE : 1);
+        e.stunTime = Math.max(e.stunTime, time);
+      }
+      orbit.cuts = (orbit.cuts ?? 0) + 1;
+      if (orbit.cuts % 3 === 0) world.addEffect({ kind: 'frostShatter', x: e.x, y: e.y, big: true, life: SHATTER_LIFE, maxLife: SHATTER_LIFE });
+    });
   }
 }
 

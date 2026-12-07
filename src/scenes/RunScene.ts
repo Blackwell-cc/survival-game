@@ -6,7 +6,7 @@ import { DECOR } from '../data/maps';
 import { MONSTER_SIZE, monsterNameKey } from '../data/monsters';
 import { MAX_SKILL_LEVEL, SKILLS, skillNameKey, type SkillId, type SkillKind } from '../data/skills';
 import { stageById, stageTitleKey } from '../data/stages';
-import { PROLOGUE_CHAR_LEVEL, PROLOGUE_GEAR, PROLOGUE_LINES, PROLOGUE_POTIONS, PROLOGUE_SKILLS, PROLOGUE_STAGE } from '../data/prologue';
+import { LEGEND_BOOST, PROLOGUE_CHAR_LEVEL, PROLOGUE_GEAR, PROLOGUE_LINES, PROLOGUE_POTIONS, PROLOGUE_SKILLS, PROLOGUE_STAGE } from '../data/prologue';
 import { nextZoneStage, zoneStageById, type ZoneStage } from '../data/zones';
 import { t } from '../i18n';
 import { DECOR_LOOK, PROP_ORIGIN_Y, WINDMILL_HUB, itemTexture, walkTimeScale, type SpriteKey } from '../render/assets';
@@ -40,7 +40,7 @@ import { recordRun } from '../save';
 import { loadSettings, saveSettings } from '../settings';
 import { charLevelFromExp, runCharExp } from '../sim/charLevel';
 import { DT } from '../sim/constants';
-import type { Phase, Prop, SimEvent } from '../sim/types';
+import type { GemTier, Phase, Prop, SimEvent } from '../sim/types';
 import { World } from '../sim/world';
 import { GROUND, makeGround } from '../render/groundTiles';
 import { LIGHT_SHAFT } from '../render/stageKitArt';
@@ -154,6 +154,18 @@ const HP_BAR = {
 /** Bread on the ground is drawn this much of its icon size (owner 2026-12-06: 30% smaller). */
 const BREAD_SCALE = 0.7;
 
+/** A damage number as shown: whole, with thousands grouped once it is big (the prologue's legend hits for 700,000). */
+function formatDamage(amount: number): string {
+  const n = Math.max(1, Math.round(amount));
+  return n >= 10000 ? n.toLocaleString('en-US') : String(n);
+}
+
+/** Two colours mixed: 0 the first, 1 the second. */
+function mixColor(a: number, b: number, k: number): number {
+  const ch = (shift: number) => Math.round(((a >> shift) & 255) * (1 - k) + ((b >> shift) & 255) * k);
+  return (ch(16) << 16) | (ch(8) << 8) | ch(0);
+}
+
 /** Share of max HP a healing pickup gives back, in whole percent, for the green text when the hero picks it up. */
 function healPct(kind: 'heart' | 'bread' | string): number {
   return Math.round((kind === 'heart' ? LEAF_HEAL : BREAD_HEAL) * 100);
@@ -164,12 +176,14 @@ const PICKUP_LOOK = {
     { scale: 1, halo: 30, color: 0x7fd8ff },
     { scale: 1.15, halo: 34, color: 0xffd86a },
     { scale: 1.5, halo: 46, color: 0xf0a0ff },
+    // The legend gem (tier 3): bigger, with a wide halo that turns between ruby and gold.
+    { scale: 1.6, halo: 64, color: 0xff3d64 },
   ],
   // Pink, not green: a green halo vanishes on the grass.
   leaf: { scale: 1.5, halo: 40, color: 0xff8fbf },
 } as const;
 
-function gemTier(g: { value: number; tier?: 0 | 1 | 2 }): 0 | 1 | 2 {
+function gemTier(g: { value: number; tier?: GemTier }): GemTier {
   return g.tier ?? (g.value >= 10 ? 2 : g.value >= 2 ? 1 : 0);
 }
 
@@ -356,7 +370,7 @@ export class RunScene extends Phaser.Scene {
     };
     // The character's worn gear and potions come along (docs/06-items-economy.md); runs without a character have none.
     // The legend of the prologue brings nothing of the character's: it wears its own legendary kit.
-    this.world = new World({ stage, seed, spawnRadius: 600, ...this.runData, ...(prologue ? { gear: PROLOGUE_GEAR, potions: PROLOGUE_POTIONS } : activeLoadout()) });
+    this.world = new World({ stage, seed, spawnRadius: 600, ...this.runData, ...(prologue ? { gear: PROLOGUE_GEAR, potions: PROLOGUE_POTIONS, legend: LEGEND_BOOST } : activeLoadout()) });
     if (prologue) {
       for (const id of PROLOGUE_SKILLS[legendClass(this.runData.classId)] ?? []) this.world.adminSetSkill(id, MAX_SKILL_LEVEL);
     }
@@ -1375,7 +1389,7 @@ export class RunScene extends Phaser.Scene {
       const leaf = g.kind === 'heart';
       const item = !gem && !leaf;
       const tier = gem ? gemTier(g) : 0;
-      const key = g.kind === 'gem' ? (tier === 2 ? TEX.gemBig : tier === 1 ? TEX.gemMid : TEX.gemSmall) : g.kind === 'heart' ? TEX.healLeaf : itemTexture(g.kind);
+      const key = g.kind === 'gem' ? (tier === 3 ? TEX.gemLegend : tier === 2 ? TEX.gemBig : tier === 1 ? TEX.gemMid : TEX.gemSmall) : g.kind === 'heart' ? TEX.healLeaf : itemTexture(g.kind);
       if (sprite.texture.key !== key) sprite.setTexture(key);
       // Items bob higher and slower than gems, so they stand out on the grass.
       const bob = g.pulled ? 0 : item ? Math.sin(this.clock * 3 + i) * 2.5 - 3 : Math.sin(this.clock * 4 + i) * 1.5;
@@ -1401,10 +1415,10 @@ export class RunScene extends Phaser.Scene {
         .setPosition(x, lerp(g.prevY, g.y, alpha) - 3)
         .setDepth(DEPTH.pickup - 1)
         .setScale((look.halo * (1 + 0.08 * breathe)) / 64)
-        .setTint(look.color)
-        .setAlpha(0.5 + 0.12 * breathe);
-      // A gem twinkles for a moment about once every 1.6 s, each at its own time.
-      const phase = (this.clock / 1.6 + i * 0.381) % 1;
+        .setTint(tier === 3 ? mixColor(0xff2d55, 0xffd35a, 0.5 + 0.5 * Math.sin(this.clock * 2.2 + i)) : look.color)
+        .setAlpha(tier === 3 ? 0.7 + 0.15 * breathe : 0.5 + 0.12 * breathe);
+      // A gem twinkles for a moment about once every 1.6 s, each at its own time (the legend gem twice as often).
+      const phase = (this.clock / (tier === 3 ? 0.8 : 1.6) + i * 0.381) % 1;
       if (!gem || g.pulled || phase > 0.16) {
         glint.setVisible(false);
         continue;
@@ -1634,6 +1648,8 @@ export class RunScene extends Phaser.Scene {
     // A meteor's painted warning ring (src/render/paintedFx.ts) replaces the outline; the filling circle still counts down.
     const paintedRing = this.textures.exists(MAGE_FX.meteorTarget.key);
     for (const strike of this.world.strikes) {
+      // The legend Warrior's neon art marks its own strikes (glyph rings for the falling swords; the whirl needs none).
+      if (this.legend?.neon) continue;
       const progress = 1 - strike.timer / strike.delay;
       if (paintedRing && strike.skill === 'meteor') {
         g.fillStyle(0xff9a3d, 0.1).fillEllipse(strike.x, strike.y, strike.radius * 2, strike.radius * 1.2);
@@ -1731,7 +1747,7 @@ export class RunScene extends Phaser.Scene {
     entry.vx = jitter(40);
     entry.vy = crit ? -110 : -85;
     entry.text
-      .setText(String(Math.max(1, Math.round(amount))) + (crit ? '!' : ''))
+      .setText(formatDamage(amount) + (crit ? '!' : ''))
       .setColor(isPlayer ? COLOR.danger : crit ? CRIT_COLOR : big ? BIG_COLOR : '#ffffff')
       .setStroke(crit ? '#7a1f00' : '#1a1424', crit ? 4 : 3)
       .setScale(entry.scale * 1.5)

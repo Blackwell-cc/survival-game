@@ -5,6 +5,7 @@ import type { Effect } from '../sim/types';
 import type { World } from '../sim/world';
 import { MAX_SKILL_LEVEL } from '../data/skills';
 import { loadSettings } from '../settings';
+import { COMET_R, LEGEND_TEX, RING_EDGE } from './legendGlow';
 import { FX_ART_SCALE, MAGE_FX, type MageFxName } from './mageFxArt';
 import { VFX_QUALITY, VFX_TEX } from './vfx';
 
@@ -35,6 +36,8 @@ const RING_EVERY = 2.5;
 const HALO_TURN = 0.35;
 const ICE = 0x8fdcff;
 const LANCE_GLOW = 0xfff0c0;
+/** The legend saw's outer ring, a cooler violet-blue. */
+const SAW_OUTER = 0xa9b4ff;
 /** The staff tip relative to the hero's ground point (the hero faces right; mirrored when facing left). */
 const STAFF_X = 13;
 const STAFF_Y = -34;
@@ -75,6 +78,11 @@ export class FrostOrbitFx {
   private readonly shardImages: Phaser.GameObjects.Image[] = [];
   private readonly trailImages: Phaser.GameObjects.Image[] = [];
   private readonly glowImages: Phaser.GameObjects.Image[] = [];
+  /** The legend's saw (world.legend): a comet trail behind every shard, and a faint spinning rim per ring. */
+  private readonly cometImages: Phaser.GameObjects.Image[] = [];
+  private readonly rimImages: Phaser.GameObjects.Image[] = [];
+  /** Shards and their glows are drawn this much bigger as the legend's saw. */
+  private sawScale = 1;
   private aura: Phaser.GameObjects.Image | null = null;
   private halo: Phaser.GameObjects.Image | null = null;
   private circle: Phaser.GameObjects.Image | null = null;
@@ -117,6 +125,11 @@ export class FrostOrbitFx {
         this.wasAlive = orbit.shards.map((s) => s.alive);
       }
       const ahead = (frame.alpha - 1) * DT;
+      // The legend's saw (owner 2026-12-06: "much wider and much faster, like a spinning chakra"): bigger blades with
+      // long comet trails, so the fast rings read as two whirling wheels of ice.
+      const saw = layout.spin > 1 && this.scene.textures.exists(LEGEND_TEX.comet);
+      this.sawScale = saw ? 1.45 : 1;
+      let comets = 0;
       for (let i = 0; i < orbit.shards.length; i++) {
         const shard = orbit.shards[i];
         if (shard.alive && !this.wasAlive[i]) this.appear[i] = 0;
@@ -131,15 +144,20 @@ export class FrostOrbitFx {
         const lance = layout.maxed && shard.ring === 0;
         const big = lance || layout.level >= 3 || shard.ring === 1;
         this.drawShard(used++, i, at.x, at.y, heading, grow, lance ? 'frostLance' : big ? 'frostShardBig' : 'frostShard', lance, frame);
+        if (saw) this.drawComet(comets++, frame.hx, frame.hy - LIFT, shard.ring === 1 ? layout.outerRadius : layout.radius, at.angle, turn < 0, shard.ring === 1, grow, at.y);
         if (layout.level >= 3) this.drawTrail(used - 1, i, at.x, at.y, heading, grow, frame.clock);
         else this.trailImages[used - 1]?.setVisible(false);
         if (frame.dt > 0 && layout.level >= 2 && Math.random() < frame.dt * (0.8 + 0.5 * layout.level) * this.share) {
           this.sparkle(at.x, at.y - LIFT, 8, 0.5);
         }
       }
+      for (let k = comets; k < this.cometImages.length; k++) this.cometImages[k].setVisible(false);
+      this.drawRims(frame, saw && anyWhole, layout.radius, layout.outerCount > 0 ? layout.outerRadius : 0);
       this.drawCastLight(frame, owned.timer, orbit.shards.some((s) => !s.alive), layout.maxed);
       this.drawAura(frame, anyWhole, layout.level, layout.maxed);
     } else {
+      for (const image of this.cometImages) image.setVisible(false);
+      this.drawRims(frame, false, 0, 0);
       this.drawCastLight(frame, 1, false, false);
       this.drawAura(frame, false, 1, false);
     }
@@ -159,7 +177,7 @@ export class FrostOrbitFx {
     if (this.glowsOn) {
       // A soft cold haze under each shard, drawn normally so it stays blue over the grass.
       const glow = (this.glowImages[k] ??= this.add(this.scene.add.image(0, 0, VFX_TEX.glow)));
-      const size = lance ? 34 : name === 'frostShardBig' ? 26 : 20;
+      const size = (lance ? 34 : name === 'frostShardBig' ? 26 : 20) * this.sawScale;
       glow
         .setPosition(x, sy)
         .setTint(lance ? LANCE_GLOW : ICE)
@@ -179,10 +197,40 @@ export class FrostOrbitFx {
       .setFrame((Math.floor(frame.clock * SHARD_FPS) + index * 3) % fx.frames)
       .setPosition(x, sy)
       .setRotation(heading)
-      .setScale(FX_ART_SCALE * grow)
+      .setScale(FX_ART_SCALE * grow * this.sawScale)
       .setAlpha(grow)
       .setDepth(y)
       .setVisible(true);
+  }
+
+  /** The legend's saw: a comet of cold light along the ring behind a shard (its head on the shard). */
+  private drawComet(k: number, cx: number, cy: number, radius: number, angle: number, backwards: boolean, outer: boolean, grow: number, depth: number): void {
+    const image = (this.cometImages[k] ??= this.add(this.scene.add.image(0, 0, LEGEND_TEX.comet)).setBlendMode(Phaser.BlendModes.ADD));
+    image
+      .setPosition(cx, cy)
+      .setRotation(angle)
+      .setFlipY(backwards)
+      .setScale(radius / COMET_R)
+      .setTint(outer ? SAW_OUTER : ICE)
+      .setAlpha((outer ? 0.7 : 0.85) * grow)
+      .setDepth(depth - 0.03)
+      .setVisible(true);
+  }
+
+  /** The legend's saw: a faint rim of light where each ring spins, flickering a little. */
+  private drawRims(frame: FrostFrame, on: boolean, inner: number, outer: number): void {
+    const radii = on ? [inner, outer].filter((r) => r > 0) : [];
+    for (let k = 0; k < radii.length; k++) {
+      const image = (this.rimImages[k] ??= this.add(this.scene.add.image(0, 0, LEGEND_TEX.ring)).setBlendMode(Phaser.BlendModes.ADD));
+      image
+        .setPosition(frame.hx, frame.hy - LIFT)
+        .setScale(radii[k] / (128 * RING_EDGE))
+        .setTint(k === 0 ? ICE : SAW_OUTER)
+        .setAlpha(0.13 + 0.05 * Math.sin(frame.clock * 9 + k * 2))
+        .setDepth(frame.hy - 0.6)
+        .setVisible(true);
+    }
+    for (let k = radii.length; k < this.rimImages.length; k++) this.rimImages[k].setVisible(false);
   }
 
   private drawTrail(k: number, index: number, x: number, y: number, heading: number, grow: number, clock: number): void {

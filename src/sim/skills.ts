@@ -1,3 +1,4 @@
+import type { LegendSkillBoost } from '../data/prologue';
 import { MAX_FORM, MAX_SKILL_LEVEL, SKILLS, skillStats, type SkillDef, type SkillId } from '../data/skills';
 import { DT } from './constants';
 import type { Enemy, OwnedSkill, ProjectileKind, Strike } from './types';
@@ -48,20 +49,31 @@ export function fireSkill(world: World, owned: OwnedSkill, manual = false): numb
   const p = world.player;
   const def = SKILLS[owned.id];
   const stats = skillStats(def, owned.level);
+  const extra = legendExtra(world, def.id);
   const cast: Cast = {
     def,
     level: owned.level,
     maxed: owned.level >= MAX_SKILL_LEVEL,
-    damage: stats.power * p.atk * (p.buffTime > 0 ? 1 + p.buffDamage : 1),
-    radius: stats.radius * p.areaMul,
-    count: stats.count,
+    damage: stats.power * p.atk * (p.buffTime > 0 ? 1 + p.buffDamage : 1) * (extra?.power ?? 1),
+    radius: stats.radius * p.areaMul * (extra?.radius ?? 1),
+    count: stats.count + (extra?.count ?? 0),
   };
   if (def.mobility && (p.dash || (!manual && !isSurrounded(world)))) return null;
   const fired = useSkill(world, cast, manual);
   if (!fired) return null;
   world.emit({ type: 'cast', skill: def.id });
   // Frost Orbit: the wait between windows, or at its top level between two calls of its broken shards.
-  return (def.kind === 'shards' ? frostCooldown(owned) : stats.cooldown) * p.cooldownMul;
+  return (def.kind === 'shards' ? frostCooldown(owned) : stats.cooldown) * p.cooldownMul * (extra?.cooldown ?? 1);
+}
+
+/** The prologue legend's extras for one skill (src/data/prologue.ts LEGEND_BOOST.skills), or none. */
+function legendExtra(world: World, id: SkillId): LegendSkillBoost | undefined {
+  return world.legend?.skills[id];
+}
+
+/** How fast the Spinning Blades circle (the legend's turn faster). */
+function orbitSpeed(world: World): number {
+  return ORBIT_SPEED * (world.legend?.orbitSpin ?? 1);
 }
 
 /** Returns false when there was nothing to aim at, so the skill tries again soon. */
@@ -130,10 +142,12 @@ function fireArc(world: World, cast: Cast): void {
     // Broad Slash's max form: each swing also throws a short sword wave through the monsters ahead.
     if (cast.maxed && cast.def.id === 'broadSlash') {
       const wave = MAX_FORM.broadSlash;
+      const extra = legendExtra(world, 'broadSlash');
+      const speed = wave.speed * (extra?.speed ?? 1);
       world.projectiles.push({
         alive: true, kind: 'wave', x: p.x, y: p.y, prevX: p.x, prevY: p.y,
-        vx: Math.cos(angle) * wave.speed, vy: Math.sin(angle) * wave.speed, radius: wave.radius, damage: cast.damage * wave.power,
-        pierce: 99, life: wave.life, splash: 0, knockback: 40, slow: 0, hitIds: [],
+        vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, radius: wave.radius * (extra?.radius ?? 1), damage: cast.damage * wave.power,
+        pierce: 99, life: wave.life * (extra?.life ?? 1), splash: 0, knockback: 40, slow: 0, hitIds: [],
       });
     }
   }
@@ -148,12 +162,17 @@ function fireNova(world: World, cast: Cast): void {
     if (stun > 0) world.stunEnemy(e, stun);
   });
   // Max forms of Whirl Slash and Ground Slam: a second, wider spin or slam a moment later, wherever the hero is by then.
+  // The legend's whirl keeps spinning: more echoes, each wider, close together (a whirlwind).
   const echo = !cast.maxed ? null : cast.def.id === 'whirlSlash' ? MAX_FORM.whirlSlash : cast.def.id === 'groundSlam' ? MAX_FORM.groundSlam : null;
   if (echo) {
-    world.strikes.push({
-      x: p.x, y: p.y, radius: cast.radius * echo.radius, damage: cast.damage * echo.power, knockback: cast.def.knockback ?? 0,
-      timer: echo.delay, delay: echo.delay, skill: cast.def.id, follow: true, ring: true, stun,
-    });
+    const spins = cast.def.id === 'whirlSlash' ? 1 + (world.legend?.whirlSpins ?? 0) : 1;
+    for (let k = 1; k <= spins; k++) {
+      const delay = spins > 1 ? echo.delay * 0.75 * k : echo.delay;
+      world.strikes.push({
+        x: p.x, y: p.y, radius: cast.radius * (1 + (echo.radius - 1) * (k / spins)), damage: cast.damage * echo.power,
+        knockback: cast.def.knockback ?? 0, timer: delay, delay, skill: cast.def.id, follow: true, ring: true, stun,
+      });
+    }
   }
   world.hitPropsCircle(p.x, p.y, cast.radius);
   world.addEffect({ kind: 'ring', skill: cast.def.id, x: p.x, y: p.y, radius: cast.radius, life: 0.25, maxLife: 0.25 });
@@ -173,10 +192,11 @@ function fireProjectiles(world: World, cast: Cast, manual: boolean): boolean {
     if (cast.def.aim !== 'facing' && !manual) return false;
     angle = Math.atan2(p.faceY, p.faceX);
   }
-  const speed = cast.def.speed ?? 250;
   const id = cast.def.id;
+  const extra = legendExtra(world, id);
+  const speed = (cast.def.speed ?? 250) * (extra?.speed ?? 1);
   const maxed = cast.maxed;
-  const life = (cast.def.life ?? 1.5) + (maxed && id === 'magicBolt' ? MAX_FORM.magicBolt.life : 0);
+  const life = ((cast.def.life ?? 1.5) + (maxed && id === 'magicBolt' ? MAX_FORM.magicBolt.life : 0)) * (extra?.life ?? 1);
   const splash = (cast.def.splash ?? 0) * world.player.areaMul;
   for (let k = 0; k < cast.count; k++) {
     const a = angle + (k - (cast.count - 1) / 2) * MULTI_SHOT_GAP;
@@ -213,7 +233,12 @@ export function orbitBlades(world: World): { radius: number; count: number; angl
   const owned = p.skills.find((s) => SKILLS[s.id].kind === 'orbit');
   if (!owned) return null;
   const stats = skillStats(SKILLS[owned.id], owned.level);
-  return { radius: orbitRadius(world, stats.radius * p.areaMul, owned.level), count: stats.count, angle: world.time * ORBIT_SPEED };
+  const extra = legendExtra(world, owned.id);
+  return {
+    radius: orbitRadius(world, stats.radius * p.areaMul * (extra?.radius ?? 1), owned.level),
+    count: stats.count + (extra?.count ?? 0),
+    angle: world.time * orbitSpeed(world),
+  };
 }
 
 /** Spinning Blades' max form: the ring swings out wide and back in, once every MAX_FORM.bladeOrbit.period seconds. */
@@ -226,19 +251,21 @@ function orbitRadius(world: World, radius: number, level: number): number {
 /** Spinning Blades: each sword hits the monsters it is passing over (each monster once per tick). */
 function fireOrbit(world: World, cast: Cast): void {
   const p = world.player;
-  const base = world.time * ORBIT_SPEED;
+  const base = world.time * orbitSpeed(world);
   const hit = new Set<Enemy>();
   const radius = orbitRadius(world, cast.radius, cast.level);
+  // The legend's bigger swords cut a wider path.
+  const reach = ORBIT_HIT * (legendExtra(world, cast.def.id)?.radius ?? 1) * (world.legend ? 1.6 : 1);
   for (let k = 0; k < cast.count; k++) {
     const a = base + (k / cast.count) * Math.PI * 2;
     const bx = p.x + Math.cos(a) * radius;
     const by = p.y + Math.sin(a) * radius;
-    world.forEachEnemyNear(bx, by, ORBIT_HIT, (e) => {
+    world.forEachEnemyNear(bx, by, reach, (e) => {
       if (e.z > 10 || hit.has(e)) return;
       hit.add(e);
       world.damageEnemy(e, cast.damage, p.x, p.y, cast.def.knockback ?? 0);
     });
-    world.hitPropsCircle(bx, by, ORBIT_HIT);
+    world.hitPropsCircle(bx, by, reach);
   }
 }
 

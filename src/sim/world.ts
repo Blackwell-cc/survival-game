@@ -18,7 +18,8 @@ import { SLOT_LEVELS, rollChoices, slotsAt, xpToNext } from './progression';
 import { Rng } from './rng';
 import { RETRY, fireSkill, updateStrikes } from './skills';
 import { updateFrostOrbit, type FrostOrbit } from './frostOrbit';
-import type { Choice, Effect, Enemy, Hazard, MapLayout, OwnedSkill, Phase, Pickup, PickupKind, Player, Projectile, Prop, SimEvent, Strike } from './types';
+import type { Choice, Effect, Enemy, GemTier, Hazard, MapLayout, OwnedSkill, Phase, Pickup, PickupKind, Player, Projectile, Prop, SimEvent, Strike } from './types';
+import type { LegendBoost } from '../data/prologue';
 
 const PLAYER_RADIUS = 13;
 const BASE_PICKUP_RADIUS = 44;
@@ -59,6 +60,8 @@ export interface WorldOptions {
   gear?: FullStats;
   /** Potions carried in from the village; left out = POTION.start. */
   potions?: number;
+  /** The prologue's Hero of Legend (src/data/prologue.ts LEGEND_BOOST); left out = an ordinary hero. */
+  legend?: LegendBoost;
 }
 
 export interface RunSummary {
@@ -143,6 +146,8 @@ export class World {
   autoCast = true;
   /** Admin panel (testing only): no damage reaches the hero. */
   godMode = false;
+  /** The prologue's Hero of Legend: its number scale, harder and wider skills, the frost saw (src/data/prologue.ts). */
+  readonly legend: LegendBoost | null;
   /** Manual presses waiting for their skill: a press just before the cooldown ends still counts. */
   private castQueue: { slot: number; wait: number }[] = [];
 
@@ -172,6 +177,7 @@ export class World {
 
   constructor(options: WorldOptions) {
     this.stage = options.stage;
+    this.legend = options.legend ?? null;
     this.rng = new Rng(options.seed);
     this.spawnRadius = options.spawnRadius;
     this.arrivals = monsterArrivals(options.stage);
@@ -1277,7 +1283,12 @@ export class World {
    */
   private dropGem(e: Enemy): void {
     if (e.elite || e.def.boss) {
-      this.dropPickup('gem', e.x, e.y, e.xp, 2);
+      this.dropPickup('gem', e.x, e.y, e.xp, this.stage.legendGems ? 3 : 2);
+      return;
+    }
+    if (this.stage.legendGems) {
+      // The prologue: only the rare top-tier legend gem, a whole kill's EXP.
+      if (this.rng.chance(this.stage.gemChance ?? GEM.dropChance)) this.dropPickup('gem', e.x, e.y, e.xp * GEM.bigValue, 3);
       return;
     }
     if (!this.rng.chance(this.stage.gemChance ?? GEM.dropChance)) return;
@@ -1287,7 +1298,7 @@ export class World {
     else this.dropPickup('gem', e.x, e.y, e.xp, 0);
   }
 
-  private dropPickup(kind: PickupKind, x: number, y: number, value: number, tier?: 0 | 1 | 2): void {
+  private dropPickup(kind: PickupKind, x: number, y: number, value: number, tier?: GemTier): void {
     this.blockers.pushOut(x, y, 6, this.pushed);
     x = this.pushed.x;
     y = this.pushed.y;
@@ -1515,6 +1526,11 @@ export class World {
 
   private gainXp(amount: number): void {
     const p = this.player;
+    if (this.stage.noLevelUps) {
+      // The legend has nothing left to learn: the bar fills and stays full.
+      p.xp = Math.min(p.xpNext, p.xp + amount);
+      return;
+    }
     p.xp += amount;
     while (p.xp >= p.xpNext) {
       p.xp -= p.xpNext;
@@ -1573,6 +1589,13 @@ export class World {
     p.pickupRadius = BASE_PICKUP_RADIUS * (1 + bonus('magnet') + g.magnet);
     p.regen = bonus('regen');
     p.xpMul = 1 + bonus('wisdom');
+    const legend = this.legend;
+    if (legend) {
+      // The legend's number scale (both sides of the fight are scaled, src/data/prologue.ts), then its harder, wider skills.
+      p.maxHp = Math.round(p.maxHp * legend.numbers);
+      p.atk *= legend.numbers * legend.damage;
+      p.areaMul *= legend.area;
+    }
     if (p.maxHp > oldMax) p.hp += p.maxHp - oldMax;
     p.hp = Math.min(p.hp, p.maxHp);
   }

@@ -36,6 +36,65 @@ export const PROLOGUE_SKILLS: Record<ClassId, readonly SkillId[]> = {
 export const PROLOGUE_GEAR: FullStats = { hp: 250, atk: 0, def: 140, speed: 0, crit: 0.1, cdr: 0, magnet: 0 };
 export const PROLOGUE_POTIONS = 3;
 
+/** What being the Hero of Legend changes in the sim (src/sim/world.ts `legend`, src/sim/frostOrbit.ts). */
+export interface LegendBoost {
+  /**
+   * The legend's number scale: the hero's ATK and HP and the guards' HP and damage are all multiplied by it, so the fight
+   * plays exactly as at scale 1 but every number is a level-99 number (owner 2026-12-06: "at the top level damage is
+   * not in the tens any more, it is hundreds of thousands or millions"). At ×3000 a top-level bolt hits for about
+   * 220,000, a meteor for about 700,000 and a meteor crit for over a million.
+   */
+  numbers: number;
+  /** On top of that, every hit is this much harder and every skill this much wider (owner: "more damage, wider"). */
+  damage: number;
+  area: number;
+  /** Frost Orbit as a spinning saw ("กงจักร"): this many times faster and wider, its shards never break, and each
+   * monster can be cut again after `frostRehit` seconds. */
+  frostSpin: number;
+  frostReach: number;
+  frostRehit: number;
+  /**
+   * Extras for single skills on top of `damage` and `area` (owner 2026-12-06, round 3: the Warrior "still loses HP; his
+   * skills need more power and must be much wider"): power and radius multiplied, cooldown multiplied, more of them.
+   */
+  skills: Partial<Record<SkillId, LegendSkillBoost>>;
+  /** Whirl Slash's max form spins this many more times after its echo, each wider: a whirlwind, not one turn. */
+  whirlSpins: number;
+  /** Spinning Blades circle this many times faster. */
+  orbitSpin: number;
+}
+
+export interface LegendSkillBoost {
+  power?: number;
+  radius?: number;
+  cooldown?: number;
+  count?: number;
+  /** Shots fly this much faster and live this much longer (Sword Wave: right out to the screen edge and back). */
+  speed?: number;
+  life?: number;
+}
+
+export const LEGEND_BOOST: LegendBoost = {
+  numbers: 3000,
+  damage: 1.5,
+  area: 1.45,
+  frostSpin: 4,
+  frostReach: 1.5,
+  frostRehit: 0.25,
+  skills: {
+    // Broad Slash's thrown wave and Sword Wave fly out to the edge of the screen and (Sword Wave) back (owner
+    // 2026-12-06: "they go a short way; I want one throw to fly to the edge of the screen, over the top").
+    broadSlash: { power: 1.6, radius: 1.3, speed: 2.2, life: 1.8 },
+    whirlSlash: { power: 1.5, radius: 1.3, cooldown: 0.6 },
+    swordWave: { power: 1.6, radius: 2.2, count: 2, speed: 2.4, life: 2 },
+    groundSlam: { power: 1.6, radius: 1.35, cooldown: 0.7 },
+    bladeOrbit: { power: 1.8, radius: 1.15, count: 2 },
+    skyBlades: { power: 1.6, radius: 1.35, cooldown: 0.6, count: 4 },
+  },
+  whirlSpins: 3,
+  orbitSpin: 1.8,
+};
+
 /** Lines that float up during the fight (docs/08 scene 1), by second. */
 export const PROLOGUE_LINES: readonly { at: number; key: string }[] = [
   { at: 1.5, key: 'story.prologue.kla1' },
@@ -53,10 +112,16 @@ export const PROLOGUE_STAGE: StageDef = {
   winAt: PROLOGUE_SECONDS,
   bossAt: PROLOGUE_SECONDS,
   boss: 'lairBrute',
-  // No EXP gems: a level-up card would stop the show, and the legend has nothing left to learn.
-  gemChance: 0,
-  // No chests or crates either: their reward cards would stop the show too (the legend chest is scene 2).
+  // Only the rare top-tier legend gem drops (owner 2026-12-06: "a gem of the last tier, another colour, a bit rare"),
+  // and picking it up fills the bar without a level-up card: the legend has nothing left to learn.
+  gemChance: 0.025,
+  legendGems: true,
+  noLevelUps: true,
+  // No chests or crates: their reward cards would stop the show (the legend chest is scene 2).
   noProps: true,
+  // The legend's number scale (LEGEND_BOOST.numbers) on the guards' side too.
+  monsterHpMul: LEGEND_BOOST.numbers,
+  monsterDmgMul: LEGEND_BOOST.numbers,
   spawnRate: [
     [0, 5],
     [15, 7],

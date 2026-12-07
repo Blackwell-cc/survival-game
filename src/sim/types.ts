@@ -167,13 +167,15 @@ export interface Projectile extends Moving {
 }
 
 export type PickupKind = 'gem' | 'heart' | ItemId;
+/** EXP gem tiers: 0 small (blue), 1 mid (gold), 2 big (violet), 3 the legend gem (the prologue's rare top tier). */
+export type GemTier = 0 | 1 | 2 | 3;
 
 export interface Pickup extends Moving {
   alive: boolean;
   kind: PickupKind;
   value: number;
-  /** An EXP gem's picture: 0 small, 1 mid, 2 big (older code without it: by value). */
-  tier?: 0 | 1 | 2;
+  /** An EXP gem's picture: 0 small, 1 mid, 2 big, 3 the legend gem (older code without it: by value). */
+  tier?: GemTier;
   /** Flying toward the hero. */
   pulled: boolean;
   pullSpeed: number;
