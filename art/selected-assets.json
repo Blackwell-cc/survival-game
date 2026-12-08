@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "project": "UP Class Online",
-  "updatedOn": "2026-12-06",
+  "updatedOn": "2026-12-08",
   "timezone": "Asia/Bangkok",
   "canonicalRoot": "art/incoming",
   "selectionBasis": "เจ้าของสั่งรวมข้อมูลและชุดภาพส่งล่าสุดจากแชทนี้ไว้ส่วนกลางบน GitHub และให้การสั่งทำใหม่แทนที่ canonical file เดิม",
   "replacementPolicy": "Use only the latest requested version at the same canonical path; previous versions remain in Git history; guides and previews are not runtime selections.",
-  "totalSelectedFiles": 818,
+  "totalSelectedFiles": 843,
   "tasks": [
     {
       "id": "X3",
@@ -781,6 +781,20 @@
       "usageCounts": {
         "integrated-code-referenced": 41,
         "ready-to-integrate": 8
+      }
+    },
+    {
+      "id": "TOWN-V5-A",
+      "title": "กลางเมือง v5 ภาค A ในเกม — หอกิลด์ บันได น้ำพุ ลาน ของเล็ก + พื้น/ขอบหญ้า/กอหญ้ารอบ 2",
+      "phase": 2,
+      "count": 25,
+      "sourcePR": "https://github.com/Blackwell-cc/survival-game/pull/16",
+      "initialDeliveryCommit": "4f66818",
+      "preview": "docs/art-previews/town-v5-ingame-whole.jpg",
+      "notes": "docs/art-previews/town-v5-pilot.md",
+      "usageCounts": {
+        "integrated-code-referenced": 22,
+        "ready-to-integrate": 3
       }
     }
   ],
@@ -27129,6 +27143,622 @@
         "evidence": "src/render/prologueArt.ts (LegendFx.spawn/drawStrikes/drawOrbit/drawFrostRing/drawShotHits, shotArt), src/render/vfx.ts coveredByLegend, src/render/paintedFx.ts · ลองในเบราว์เซอร์ 2026-12-06 (Claude): บทนำฉาก 1 ทั้ง Warrior และ Mage ชนะครบ 75 วินาที ปุ่มในหน้าเลือกตัวละครเข้าได้ ไม่มี error · typecheck/build ผ่าน",
         "notes": "Shield bash, war cry, charge, mana shield, blink and ice lance have mappings but are not in the prologue loadout yet (they wait for the scene-2 legend chest).",
         "integrationRevision": "ee8652b8036133c2cbabc7409a8be861ab9b1680"
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/prop_town5_fountain.png",
+      "sha256": "d36f2c833a0783300c0564392640c243dd207c3759bbf08b768493e8c9266b22",
+      "sourceSize": [
+        1184,
+        1320
+      ],
+      "nativeGrid": [
+        592,
+        660
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/prop_town5_fountain.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กลางเมือง v5 ในเกม (C22): ตั้งตามจุดเท้า เรียงลึกกับคน เดินอ้อมด้วยรอยเท้าจาก manifest นำร่อง สีดำล้วนเป็นเงาโปร่ง 22% Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-08 (1600×900 กล้องด่านและซูมทั้งเมือง, มือถือ 375×812) เดินดูหอกิลด์ ลานน้ำพุ ขอบหญ้า และขอบที่จางเข้าเมือง v4; npm run check:town ผ่าน",
+        "evidence": "src/data/townCentre.ts:42, src/data/townCentre.ts:68, src/render/townCentre.ts:21, src/render/townCentre.ts:32, src/render/townCentre.ts:144, src/render/townCentre.ts:177, src/scenes/HubScene.ts:130, src/scenes/HubScene.ts:164",
+        "integrationRevision": "f92a9306b02446423e6524762e698738ef2ca1aa",
+        "referenceKind": "dynamic",
+        "notes": "Code integration and Claude's own browser check; not an owner playtest. The owner chose 'the latest version Codex made'; the rest of the town is still the v4 plate until Part B."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/prop_town5_guild_hall.png",
+      "sha256": "3c43958b8680a6ba699ed31b2cdc8f74b16e77acf07907b6d1eeda5a0bf42f5f",
+      "sourceSize": [
+        3120,
+        1952
+      ],
+      "nativeGrid": [
+        1560,
+        976
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/prop_town5_guild_hall.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กลางเมือง v5 ในเกม (C22): ตั้งตามจุดเท้า เรียงลึกกับคน เดินอ้อมด้วยรอยเท้าจาก manifest นำร่อง สีดำล้วนเป็นเงาโปร่ง 22% Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-08 (1600×900 กล้องด่านและซูมทั้งเมือง, มือถือ 375×812) เดินดูหอกิลด์ ลานน้ำพุ ขอบหญ้า และขอบที่จางเข้าเมือง v4; npm run check:town ผ่าน",
+        "evidence": "src/data/townCentre.ts:42, src/data/townCentre.ts:68, src/render/townCentre.ts:21, src/render/townCentre.ts:32, src/render/townCentre.ts:144, src/render/townCentre.ts:177, src/scenes/HubScene.ts:130, src/scenes/HubScene.ts:164",
+        "integrationRevision": "f92a9306b02446423e6524762e698738ef2ca1aa",
+        "referenceKind": "dynamic",
+        "notes": "Code integration and Claude's own browser check; not an owner playtest. The owner chose 'the latest version Codex made'; the rest of the town is still the v4 plate until Part B."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/prop_town5_guild_stairs.png",
+      "sha256": "36bd214c60c1a59e8bd104608dbbd28ef5dfcd84d890a926bde60c19f306fb44",
+      "sourceSize": [
+        1280,
+        600
+      ],
+      "nativeGrid": [
+        640,
+        300
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/prop_town5_guild_stairs.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กลางเมือง v5 ในเกม (C22): วาดลงพื้น (ลายวงลาน ดาวใต้ บันไดกิลด์ที่เลื่อนขึ้นให้ชนฐานหอ) สีดำล้วนเป็นเงาโปร่ง 22% Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-08 (1600×900 กล้องด่านและซูมทั้งเมือง, มือถือ 375×812) เดินดูหอกิลด์ ลานน้ำพุ ขอบหญ้า และขอบที่จางเข้าเมือง v4; npm run check:town ผ่าน",
+        "evidence": "src/data/townCentre.ts:42, src/data/townCentre.ts:68, src/render/townCentre.ts:21, src/render/townCentre.ts:32, src/render/townCentre.ts:144, src/render/townCentre.ts:177, src/scenes/HubScene.ts:130, src/scenes/HubScene.ts:164",
+        "integrationRevision": "f92a9306b02446423e6524762e698738ef2ca1aa",
+        "referenceKind": "dynamic",
+        "notes": "Code integration and Claude's own browser check; not an owner playtest. The owner chose 'the latest version Codex made'; the rest of the town is still the v4 plate until Part B."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/prop_town5_banner_pole.png",
+      "sha256": "aca285ee6604d164a9fd2c9fb13f2e523fc033a780dd3768b287c6e863c30559",
+      "sourceSize": [
+        384,
+        800
+      ],
+      "nativeGrid": [
+        192,
+        400
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/prop_town5_banner_pole.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กลางเมือง v5 ในเกม (C22): ตั้งตามจุดเท้า เรียงลึกกับคน เดินอ้อมด้วยรอยเท้าจาก manifest นำร่อง สีดำล้วนเป็นเงาโปร่ง 22% Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-08 (1600×900 กล้องด่านและซูมทั้งเมือง, มือถือ 375×812) เดินดูหอกิลด์ ลานน้ำพุ ขอบหญ้า และขอบที่จางเข้าเมือง v4; npm run check:town ผ่าน",
+        "evidence": "src/data/townCentre.ts:42, src/data/townCentre.ts:68, src/render/townCentre.ts:21, src/render/townCentre.ts:32, src/render/townCentre.ts:144, src/render/townCentre.ts:177, src/scenes/HubScene.ts:130, src/scenes/HubScene.ts:164",
+        "integrationRevision": "f92a9306b02446423e6524762e698738ef2ca1aa",
+        "referenceKind": "dynamic",
+        "notes": "Code integration and Claude's own browser check; not an owner playtest. The owner chose 'the latest version Codex made'; the rest of the town is still the v4 plate until Part B."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/prop_town5_flower_bed_curved.png",
+      "sha256": "abcc7d02e92a98ff1bd3e980e127ab5bb6d50c0fa76bf42390bbe136067143d4",
+      "sourceSize": [
+        768,
+        384
+      ],
+      "nativeGrid": [
+        384,
+        192
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/prop_town5_flower_bed_curved.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กลางเมือง v5 ในเกม (C22): ตั้งตามจุดเท้า เรียงลึกกับคน เดินอ้อมด้วยรอยเท้าจาก manifest นำร่อง สีดำล้วนเป็นเงาโปร่ง 22% Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-08 (1600×900 กล้องด่านและซูมทั้งเมือง, มือถือ 375×812) เดินดูหอกิลด์ ลานน้ำพุ ขอบหญ้า และขอบที่จางเข้าเมือง v4; npm run check:town ผ่าน",
+        "evidence": "src/data/townCentre.ts:42, src/data/townCentre.ts:68, src/render/townCentre.ts:21, src/render/townCentre.ts:32, src/render/townCentre.ts:144, src/render/townCentre.ts:177, src/scenes/HubScene.ts:130, src/scenes/HubScene.ts:164",
+        "integrationRevision": "f92a9306b02446423e6524762e698738ef2ca1aa",
+        "referenceKind": "dynamic",
+        "notes": "Code integration and Claude's own browser check; not an owner playtest. The owner chose 'the latest version Codex made'; the rest of the town is still the v4 plate until Part B."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/prop_town5_lamp_post.png",
+      "sha256": "8f507cbd9fef4228372ee458f73fb894aead1441708e4dab02ea1e685b58d7ee",
+      "sourceSize": [
+        320,
+        768
+      ],
+      "nativeGrid": [
+        160,
+        384
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/prop_town5_lamp_post.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กลางเมือง v5 ในเกม (C22): ตั้งตามจุดเท้า เรียงลึกกับคน เดินอ้อมด้วยรอยเท้าจาก manifest นำร่อง สีดำล้วนเป็นเงาโปร่ง 22% Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-08 (1600×900 กล้องด่านและซูมทั้งเมือง, มือถือ 375×812) เดินดูหอกิลด์ ลานน้ำพุ ขอบหญ้า และขอบที่จางเข้าเมือง v4; npm run check:town ผ่าน",
+        "evidence": "src/data/townCentre.ts:42, src/data/townCentre.ts:68, src/render/townCentre.ts:21, src/render/townCentre.ts:32, src/render/townCentre.ts:144, src/render/townCentre.ts:177, src/scenes/HubScene.ts:130, src/scenes/HubScene.ts:164",
+        "integrationRevision": "f92a9306b02446423e6524762e698738ef2ca1aa",
+        "referenceKind": "dynamic",
+        "notes": "Code integration and Claude's own browser check; not an owner playtest. The owner chose 'the latest version Codex made'; the rest of the town is still the v4 plate until Part B."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/prop_town5_bench.png",
+      "sha256": "d1a357197985bcee4b58b6464cc1748692d37696f7fd8ce5dbc0a828d89c54f2",
+      "sourceSize": [
+        512,
+        320
+      ],
+      "nativeGrid": [
+        256,
+        160
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/prop_town5_bench.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กลางเมือง v5 ในเกม (C22): ตั้งตามจุดเท้า เรียงลึกกับคน เดินอ้อมด้วยรอยเท้าจาก manifest นำร่อง สีดำล้วนเป็นเงาโปร่ง 22% Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-08 (1600×900 กล้องด่านและซูมทั้งเมือง, มือถือ 375×812) เดินดูหอกิลด์ ลานน้ำพุ ขอบหญ้า และขอบที่จางเข้าเมือง v4; npm run check:town ผ่าน",
+        "evidence": "src/data/townCentre.ts:42, src/data/townCentre.ts:68, src/render/townCentre.ts:21, src/render/townCentre.ts:32, src/render/townCentre.ts:144, src/render/townCentre.ts:177, src/scenes/HubScene.ts:130, src/scenes/HubScene.ts:164",
+        "integrationRevision": "f92a9306b02446423e6524762e698738ef2ca1aa",
+        "referenceKind": "dynamic",
+        "notes": "Code integration and Claude's own browser check; not an owner playtest. The owner chose 'the latest version Codex made'; the rest of the town is still the v4 plate until Part B."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/prop_town5_round_tree.png",
+      "sha256": "4f2dd2051400904710a65cb5c14c7ef3a8ffe0826c68aee57e4978940526a556",
+      "sourceSize": [
+        896,
+        896
+      ],
+      "nativeGrid": [
+        448,
+        448
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/prop_town5_round_tree.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กลางเมือง v5 ในเกม (C22): ตั้งตามจุดเท้า เรียงลึกกับคน เดินอ้อมด้วยรอยเท้าจาก manifest นำร่อง สีดำล้วนเป็นเงาโปร่ง 22% Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-08 (1600×900 กล้องด่านและซูมทั้งเมือง, มือถือ 375×812) เดินดูหอกิลด์ ลานน้ำพุ ขอบหญ้า และขอบที่จางเข้าเมือง v4; npm run check:town ผ่าน",
+        "evidence": "src/data/townCentre.ts:42, src/data/townCentre.ts:68, src/render/townCentre.ts:21, src/render/townCentre.ts:32, src/render/townCentre.ts:144, src/render/townCentre.ts:177, src/scenes/HubScene.ts:130, src/scenes/HubScene.ts:164",
+        "integrationRevision": "f92a9306b02446423e6524762e698738ef2ca1aa",
+        "referenceKind": "dynamic",
+        "notes": "Code integration and Claude's own browser check; not an owner playtest. The owner chose 'the latest version Codex made'; the rest of the town is still the v4 plate until Part B."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/prop_town5_planter.png",
+      "sha256": "5bd6859ca94a608181e1b7dac4fcd59803210f2a6e6840a2dda8cd33cf02244a",
+      "sourceSize": [
+        768,
+        512
+      ],
+      "nativeGrid": [
+        384,
+        256
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/prop_town5_planter.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กลางเมือง v5 ในเกม (C22): ตั้งตามจุดเท้า เรียงลึกกับคน เดินอ้อมด้วยรอยเท้าจาก manifest นำร่อง สีดำล้วนเป็นเงาโปร่ง 22% Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-08 (1600×900 กล้องด่านและซูมทั้งเมือง, มือถือ 375×812) เดินดูหอกิลด์ ลานน้ำพุ ขอบหญ้า และขอบที่จางเข้าเมือง v4; npm run check:town ผ่าน",
+        "evidence": "src/data/townCentre.ts:42, src/data/townCentre.ts:68, src/render/townCentre.ts:21, src/render/townCentre.ts:32, src/render/townCentre.ts:144, src/render/townCentre.ts:177, src/scenes/HubScene.ts:130, src/scenes/HubScene.ts:164",
+        "integrationRevision": "f92a9306b02446423e6524762e698738ef2ca1aa",
+        "referenceKind": "dynamic",
+        "notes": "Code integration and Claude's own browser check; not an owner playtest. The owner chose 'the latest version Codex made'; the rest of the town is still the v4 plate until Part B."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/town5_plaza_ring.png",
+      "sha256": "a5eb2cb8ad93fd5726086813e6cea66b8ef0b1bd3388f5cb1ba4b81056af8b1f",
+      "sourceSize": [
+        4320,
+        1920
+      ],
+      "nativeGrid": [
+        2160,
+        960
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/town5_plaza_ring.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กลางเมือง v5 ในเกม (C22): วาดลงพื้น (ลายวงลาน ดาวใต้ บันไดกิลด์ที่เลื่อนขึ้นให้ชนฐานหอ) สีดำล้วนเป็นเงาโปร่ง 22% Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-08 (1600×900 กล้องด่านและซูมทั้งเมือง, มือถือ 375×812) เดินดูหอกิลด์ ลานน้ำพุ ขอบหญ้า และขอบที่จางเข้าเมือง v4; npm run check:town ผ่าน",
+        "evidence": "src/data/townCentre.ts:42, src/data/townCentre.ts:68, src/render/townCentre.ts:21, src/render/townCentre.ts:32, src/render/townCentre.ts:144, src/render/townCentre.ts:177, src/scenes/HubScene.ts:130, src/scenes/HubScene.ts:164",
+        "integrationRevision": "f92a9306b02446423e6524762e698738ef2ca1aa",
+        "referenceKind": "dynamic",
+        "notes": "Code integration and Claude's own browser check; not an owner playtest. The owner chose 'the latest version Codex made'; the rest of the town is still the v4 plate until Part B."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/town5_plaza_star.png",
+      "sha256": "029959e68073b21b8b51b019b06436dff72bf25c73ebc46e9a7c1d76fa68f449",
+      "sourceSize": [
+        768,
+        512
+      ],
+      "nativeGrid": [
+        384,
+        256
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/town5_plaza_star.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กลางเมือง v5 ในเกม (C22): วาดลงพื้น (ลายวงลาน ดาวใต้ บันไดกิลด์ที่เลื่อนขึ้นให้ชนฐานหอ) สีดำล้วนเป็นเงาโปร่ง 22% Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-08 (1600×900 กล้องด่านและซูมทั้งเมือง, มือถือ 375×812) เดินดูหอกิลด์ ลานน้ำพุ ขอบหญ้า และขอบที่จางเข้าเมือง v4; npm run check:town ผ่าน",
+        "evidence": "src/data/townCentre.ts:42, src/data/townCentre.ts:68, src/render/townCentre.ts:21, src/render/townCentre.ts:32, src/render/townCentre.ts:144, src/render/townCentre.ts:177, src/scenes/HubScene.ts:130, src/scenes/HubScene.ts:164",
+        "integrationRevision": "f92a9306b02446423e6524762e698738ef2ca1aa",
+        "referenceKind": "dynamic",
+        "notes": "Code integration and Claude's own browser check; not an owner playtest. The owner chose 'the latest version Codex made'; the rest of the town is still the v4 plate until Part B."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/tile_town5_cobble_a.png",
+      "sha256": "6398e5ce8a6006e02348daa491692b383b01dec23e3544b6a0598635478d591d",
+      "sourceSize": [
+        256,
+        256
+      ],
+      "nativeGrid": [
+        128,
+        128
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/tile_town5_cobble_a.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กลางเมือง v5 ในเกม (C22): ปูพื้นหิน/หญ้าทีละช่อง 64 หน่วย สุ่ม a/b ตามตำแหน่ง Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-08 (1600×900 กล้องด่านและซูมทั้งเมือง, มือถือ 375×812) เดินดูหอกิลด์ ลานน้ำพุ ขอบหญ้า และขอบที่จางเข้าเมือง v4; npm run check:town ผ่าน",
+        "evidence": "src/data/townCentre.ts:42, src/data/townCentre.ts:68, src/render/townCentre.ts:21, src/render/townCentre.ts:32, src/render/townCentre.ts:144, src/render/townCentre.ts:177, src/scenes/HubScene.ts:130, src/scenes/HubScene.ts:164",
+        "integrationRevision": "f92a9306b02446423e6524762e698738ef2ca1aa",
+        "referenceKind": "dynamic",
+        "notes": "Code integration and Claude's own browser check; not an owner playtest. The owner chose 'the latest version Codex made'; the rest of the town is still the v4 plate until Part B."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/tile_town5_cobble_b.png",
+      "sha256": "484b099aae7478e4f04f655fc060cba5fa742267dff74aa107ce5566c3f3ea65",
+      "sourceSize": [
+        256,
+        256
+      ],
+      "nativeGrid": [
+        128,
+        128
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/tile_town5_cobble_b.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กลางเมือง v5 ในเกม (C22): ปูพื้นหิน/หญ้าทีละช่อง 64 หน่วย สุ่ม a/b ตามตำแหน่ง Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-08 (1600×900 กล้องด่านและซูมทั้งเมือง, มือถือ 375×812) เดินดูหอกิลด์ ลานน้ำพุ ขอบหญ้า และขอบที่จางเข้าเมือง v4; npm run check:town ผ่าน",
+        "evidence": "src/data/townCentre.ts:42, src/data/townCentre.ts:68, src/render/townCentre.ts:21, src/render/townCentre.ts:32, src/render/townCentre.ts:144, src/render/townCentre.ts:177, src/scenes/HubScene.ts:130, src/scenes/HubScene.ts:164",
+        "integrationRevision": "f92a9306b02446423e6524762e698738ef2ca1aa",
+        "referenceKind": "dynamic",
+        "notes": "Code integration and Claude's own browser check; not an owner playtest. The owner chose 'the latest version Codex made'; the rest of the town is still the v4 plate until Part B."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/tile_town5_grass_a.png",
+      "sha256": "193e028982e8c0994991a6b8ddad3f85f9ab1f523e0f82bf6be53220797466e3",
+      "sourceSize": [
+        256,
+        256
+      ],
+      "nativeGrid": [
+        128,
+        128
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/tile_town5_grass_a.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กลางเมือง v5 ในเกม (C22): ปูพื้นหิน/หญ้าทีละช่อง 64 หน่วย สุ่ม a/b ตามตำแหน่ง Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-08 (1600×900 กล้องด่านและซูมทั้งเมือง, มือถือ 375×812) เดินดูหอกิลด์ ลานน้ำพุ ขอบหญ้า และขอบที่จางเข้าเมือง v4; npm run check:town ผ่าน",
+        "evidence": "src/data/townCentre.ts:42, src/data/townCentre.ts:68, src/render/townCentre.ts:21, src/render/townCentre.ts:32, src/render/townCentre.ts:144, src/render/townCentre.ts:177, src/scenes/HubScene.ts:130, src/scenes/HubScene.ts:164",
+        "integrationRevision": "f92a9306b02446423e6524762e698738ef2ca1aa",
+        "referenceKind": "dynamic",
+        "notes": "Code integration and Claude's own browser check; not an owner playtest. The owner chose 'the latest version Codex made'; the rest of the town is still the v4 plate until Part B."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/tile_town5_grass_b.png",
+      "sha256": "ef6b2aba0fa4f1d2e76d19d1042ab25efee3ed2f65498b7593516f9c3513e619",
+      "sourceSize": [
+        256,
+        256
+      ],
+      "nativeGrid": [
+        128,
+        128
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/tile_town5_grass_b.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กลางเมือง v5 ในเกม (C22): ปูพื้นหิน/หญ้าทีละช่อง 64 หน่วย สุ่ม a/b ตามตำแหน่ง Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-08 (1600×900 กล้องด่านและซูมทั้งเมือง, มือถือ 375×812) เดินดูหอกิลด์ ลานน้ำพุ ขอบหญ้า และขอบที่จางเข้าเมือง v4; npm run check:town ผ่าน",
+        "evidence": "src/data/townCentre.ts:42, src/data/townCentre.ts:68, src/render/townCentre.ts:21, src/render/townCentre.ts:32, src/render/townCentre.ts:144, src/render/townCentre.ts:177, src/scenes/HubScene.ts:130, src/scenes/HubScene.ts:164",
+        "integrationRevision": "f92a9306b02446423e6524762e698738ef2ca1aa",
+        "referenceKind": "dynamic",
+        "notes": "Code integration and Claude's own browser check; not an owner playtest. The owner chose 'the latest version Codex made'; the rest of the town is still the v4 plate until Part B."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/tile_town5_grass_fringe_a.png",
+      "sha256": "c827649df87672b355e6c43167f0a831fe4b752e51b8b9638a64705fa6ec56ae",
+      "sourceSize": [
+        512,
+        160
+      ],
+      "nativeGrid": [
+        256,
+        80
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/tile_town5_grass_fringe_a.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กลางเมือง v5 ในเกม (C22): แถบขอบหญ้าวางหมุนตามขอบสนามหญ้าโค้ง ใบชี้ออกบนพื้นหิน แล้วปูหญ้าทับด้านใน Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-08 (1600×900 กล้องด่านและซูมทั้งเมือง, มือถือ 375×812) เดินดูหอกิลด์ ลานน้ำพุ ขอบหญ้า และขอบที่จางเข้าเมือง v4; npm run check:town ผ่าน",
+        "evidence": "src/data/townCentre.ts:42, src/data/townCentre.ts:68, src/render/townCentre.ts:21, src/render/townCentre.ts:32, src/render/townCentre.ts:144, src/render/townCentre.ts:177, src/scenes/HubScene.ts:130, src/scenes/HubScene.ts:164",
+        "integrationRevision": "f92a9306b02446423e6524762e698738ef2ca1aa",
+        "referenceKind": "dynamic",
+        "notes": "Code integration and Claude's own browser check; not an owner playtest. The owner chose 'the latest version Codex made'; the rest of the town is still the v4 plate until Part B."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/tile_town5_grass_fringe_b.png",
+      "sha256": "c275d80d5711c067003c4b10c4084f5e99086e4fb0f336ab654480c4cda70cb4",
+      "sourceSize": [
+        512,
+        160
+      ],
+      "nativeGrid": [
+        256,
+        80
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/tile_town5_grass_fringe_b.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กลางเมือง v5 ในเกม (C22): แถบขอบหญ้าวางหมุนตามขอบสนามหญ้าโค้ง ใบชี้ออกบนพื้นหิน แล้วปูหญ้าทับด้านใน Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-08 (1600×900 กล้องด่านและซูมทั้งเมือง, มือถือ 375×812) เดินดูหอกิลด์ ลานน้ำพุ ขอบหญ้า และขอบที่จางเข้าเมือง v4; npm run check:town ผ่าน",
+        "evidence": "src/data/townCentre.ts:42, src/data/townCentre.ts:68, src/render/townCentre.ts:21, src/render/townCentre.ts:32, src/render/townCentre.ts:144, src/render/townCentre.ts:177, src/scenes/HubScene.ts:130, src/scenes/HubScene.ts:164",
+        "integrationRevision": "f92a9306b02446423e6524762e698738ef2ca1aa",
+        "referenceKind": "dynamic",
+        "notes": "Code integration and Claude's own browser check; not an owner playtest. The owner chose 'the latest version Codex made'; the rest of the town is still the v4 plate until Part B."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/tile_town5_grass_fringe_c.png",
+      "sha256": "1bc8ecdae1371026c88e01d542deb22856d1b0388c8ac8f5d5b0b70fb581aaa6",
+      "sourceSize": [
+        512,
+        160
+      ],
+      "nativeGrid": [
+        256,
+        80
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/tile_town5_grass_fringe_c.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กลางเมือง v5 ในเกม (C22): แถบขอบหญ้าวางหมุนตามขอบสนามหญ้าโค้ง ใบชี้ออกบนพื้นหิน แล้วปูหญ้าทับด้านใน Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-08 (1600×900 กล้องด่านและซูมทั้งเมือง, มือถือ 375×812) เดินดูหอกิลด์ ลานน้ำพุ ขอบหญ้า และขอบที่จางเข้าเมือง v4; npm run check:town ผ่าน",
+        "evidence": "src/data/townCentre.ts:42, src/data/townCentre.ts:68, src/render/townCentre.ts:21, src/render/townCentre.ts:32, src/render/townCentre.ts:144, src/render/townCentre.ts:177, src/scenes/HubScene.ts:130, src/scenes/HubScene.ts:164",
+        "integrationRevision": "f92a9306b02446423e6524762e698738ef2ca1aa",
+        "referenceKind": "dynamic",
+        "notes": "Code integration and Claude's own browser check; not an owner playtest. The owner chose 'the latest version Codex made'; the rest of the town is still the v4 plate until Part B."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/tile_town5_grass_fringe_corner_out.png",
+      "sha256": "9886a882e5df284a5d4023e09d97f4163fe0e83f7c644e1e0c26040ac379ab65",
+      "sourceSize": [
+        256,
+        256
+      ],
+      "nativeGrid": [
+        128,
+        128
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/tile_town5_grass_fringe_corner_out.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "ชิ้นมุม/โค้งขอบหญ้ารอบ 2: นำเข้าเป็นไฟล์หลักแล้ว แต่ยังไม่ได้วาง (สนามหญ้าโค้งใช้แถบขอบหมุนตามเส้นแทน)",
+        "notes": "Imported canonical, converted to public/assets/town5/, loaded by nothing yet."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/tile_town5_grass_fringe_corner_in.png",
+      "sha256": "08cedeef098c0ae1f6035c88cdee1703198df9dfda1af22dbd388d645695fd8e",
+      "sourceSize": [
+        320,
+        320
+      ],
+      "nativeGrid": [
+        160,
+        160
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/tile_town5_grass_fringe_corner_in.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "ชิ้นมุม/โค้งขอบหญ้ารอบ 2: นำเข้าเป็นไฟล์หลักแล้ว แต่ยังไม่ได้วาง (สนามหญ้าโค้งใช้แถบขอบหมุนตามเส้นแทน)",
+        "notes": "Imported canonical, converted to public/assets/town5/, loaded by nothing yet."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/tile_town5_grass_fringe_curve.png",
+      "sha256": "cf09b77adb8712d657a1a45001ea7a3b9892a0381b82d9d0e4b7a9abfad3bcb5",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "nativeGrid": [
+        256,
+        256
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/tile_town5_grass_fringe_curve.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "ready-to-integrate",
+        "description": "ชิ้นมุม/โค้งขอบหญ้ารอบ 2: นำเข้าเป็นไฟล์หลักแล้ว แต่ยังไม่ได้วาง (สนามหญ้าโค้งใช้แถบขอบหมุนตามเส้นแทน)",
+        "notes": "Imported canonical, converted to public/assets/town5/, loaded by nothing yet."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/tile_town5_grass_tuft_a.png",
+      "sha256": "c8973af6ed8d5665b8e5de5ab1e264124516d99809b1318b0725621fbd0833cc",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeGrid": [
+        64,
+        64
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/tile_town5_grass_tuft_a.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กลางเมือง v5 ในเกม (C22): กอหญ้าโปรยตามขอบสนามหญ้าและบนสนาม Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-08 (1600×900 กล้องด่านและซูมทั้งเมือง, มือถือ 375×812) เดินดูหอกิลด์ ลานน้ำพุ ขอบหญ้า และขอบที่จางเข้าเมือง v4; npm run check:town ผ่าน",
+        "evidence": "src/data/townCentre.ts:42, src/data/townCentre.ts:68, src/render/townCentre.ts:21, src/render/townCentre.ts:32, src/render/townCentre.ts:144, src/render/townCentre.ts:177, src/scenes/HubScene.ts:130, src/scenes/HubScene.ts:164",
+        "integrationRevision": "f92a9306b02446423e6524762e698738ef2ca1aa",
+        "referenceKind": "dynamic",
+        "notes": "Code integration and Claude's own browser check; not an owner playtest. The owner chose 'the latest version Codex made'; the rest of the town is still the v4 plate until Part B."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/tile_town5_grass_tuft_b.png",
+      "sha256": "2ebb75034f73add969b83de5723c15d70da58ec86a8d985457c8c0c89ecef418",
+      "sourceSize": [
+        160,
+        128
+      ],
+      "nativeGrid": [
+        80,
+        64
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/tile_town5_grass_tuft_b.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กลางเมือง v5 ในเกม (C22): กอหญ้าโปรยตามขอบสนามหญ้าและบนสนาม Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-08 (1600×900 กล้องด่านและซูมทั้งเมือง, มือถือ 375×812) เดินดูหอกิลด์ ลานน้ำพุ ขอบหญ้า และขอบที่จางเข้าเมือง v4; npm run check:town ผ่าน",
+        "evidence": "src/data/townCentre.ts:42, src/data/townCentre.ts:68, src/render/townCentre.ts:21, src/render/townCentre.ts:32, src/render/townCentre.ts:144, src/render/townCentre.ts:177, src/scenes/HubScene.ts:130, src/scenes/HubScene.ts:164",
+        "integrationRevision": "f92a9306b02446423e6524762e698738ef2ca1aa",
+        "referenceKind": "dynamic",
+        "notes": "Code integration and Claude's own browser check; not an owner playtest. The owner chose 'the latest version Codex made'; the rest of the town is still the v4 plate until Part B."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/tile_town5_grass_tuft_c.png",
+      "sha256": "e4981a039e13c62bfd8070ec2b636c6035dc46507186eecaf6f5d4db5646aaa5",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeGrid": [
+        64,
+        64
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/tile_town5_grass_tuft_c.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กลางเมือง v5 ในเกม (C22): กอหญ้าโปรยตามขอบสนามหญ้าและบนสนาม Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-08 (1600×900 กล้องด่านและซูมทั้งเมือง, มือถือ 375×812) เดินดูหอกิลด์ ลานน้ำพุ ขอบหญ้า และขอบที่จางเข้าเมือง v4; npm run check:town ผ่าน",
+        "evidence": "src/data/townCentre.ts:42, src/data/townCentre.ts:68, src/render/townCentre.ts:21, src/render/townCentre.ts:32, src/render/townCentre.ts:144, src/render/townCentre.ts:177, src/scenes/HubScene.ts:130, src/scenes/HubScene.ts:164",
+        "integrationRevision": "f92a9306b02446423e6524762e698738ef2ca1aa",
+        "referenceKind": "dynamic",
+        "notes": "Code integration and Claude's own browser check; not an owner playtest. The owner chose 'the latest version Codex made'; the rest of the town is still the v4 plate until Part B."
+      }
+    },
+    {
+      "task": "TOWN-V5-A",
+      "file": "art/incoming/tile_town5_grass_tuft_d.png",
+      "sha256": "5486a770bdeb4c44a1435f19839550d699b319eb7734da85e8c88f69c8e880ce",
+      "sourceSize": [
+        192,
+        192
+      ],
+      "nativeGrid": [
+        96,
+        96
+      ],
+      "mode": "exact-grid",
+      "upscaleFactor": 2,
+      "runtimeTarget": "public/assets/tile_town5_grass_tuft_d.png",
+      "selection": "current-canonical",
+      "usage": {
+        "status": "integrated-code-referenced",
+        "description": "กลางเมือง v5 ในเกม (C22): กอหญ้าโปรยตามขอบสนามหญ้าและบนสนาม Claude เปิดเกมจริงในเบราว์เซอร์ 2026-12-08 (1600×900 กล้องด่านและซูมทั้งเมือง, มือถือ 375×812) เดินดูหอกิลด์ ลานน้ำพุ ขอบหญ้า และขอบที่จางเข้าเมือง v4; npm run check:town ผ่าน",
+        "evidence": "src/data/townCentre.ts:42, src/data/townCentre.ts:68, src/render/townCentre.ts:21, src/render/townCentre.ts:32, src/render/townCentre.ts:144, src/render/townCentre.ts:177, src/scenes/HubScene.ts:130, src/scenes/HubScene.ts:164",
+        "integrationRevision": "f92a9306b02446423e6524762e698738ef2ca1aa",
+        "referenceKind": "dynamic",
+        "notes": "Code integration and Claude's own browser check; not an owner playtest. The owner chose 'the latest version Codex made'; the rest of the town is still the v4 plate until Part B."
       }
     }
   ]

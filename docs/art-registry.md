@@ -1,6 +1,6 @@
 # ทะเบียนภาพปัจจุบัน — UP Class Online
 
-อัปเดต 2026-12-06 (Asia/Bangkok) · 818 ไฟล์ใน 58 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
+อัปเดต 2026-12-08 (Asia/Bangkok) · 843 ไฟล์ใน 59 ชุดจากแชทนี้ · ไฟล์ที่เลือกใช้ส่งต่ออยู่ใน `art/incoming/` ตามชื่อเดิม
 
 ทะเบียนนี้อ่านร่วมกับ [tasks.md](tasks.md) และ [Art Bible](01-art-bible.md) ข้อมูลรายไฟล์สำหรับสคริปต์อยู่ใน [art/selected-assets.json](../art/selected-assets.json) ซึ่งมี SHA-256 ของไฟล์ปัจจุบันทุกภาพ
 
@@ -66,6 +66,7 @@
 | N55 ไอคอนพาสซีฟใหม่ 3 อัน (เกราะแกร่ง สายตาคม ใฝ่รู้) — ใช้ในเกมแล้ว | 3 | 1 | 3 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n55-passive-icons.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N54-MINIONS มอนสเตอร์รังมังกร4ตัวตามภาพที่เจ้าของเลือก — 20/20ไฟล์ | 20 | 2 | 20 โค้ดโหลด/อ้างอิงแล้ว | [ดูภาพ](art-previews/n54-minions-four-gameproof.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 | N54-LEGEND-SKILLS สกิลตำนาน18จาก18สกิล — 49แผ่น | 49 | 2 | 41 โค้ดโหลด/อ้างอิงแล้ว / 8 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/n54-legend-skills-batch10-game-scale.png) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
+| TOWN-V5-A กลางเมือง v5 ภาค A ในเกม — หอกิลด์ บันได น้ำพุ ลาน ของเล็ก + พื้น/ขอบหญ้า/กอหญ้ารอบ 2 | 25 | 2 | 22 โค้ดโหลด/อ้างอิงแล้ว / 3 พร้อมให้ Claude นำเข้า | [ดูภาพ](art-previews/town-v5-ingame-whole.jpg) | [#16](https://github.com/Blackwell-cc/survival-game/pull/16) |
 
 ## การเลือกเวอร์ชันและการใช้งาน
 
@@ -77,7 +78,7 @@
 - หลักฐานนำเข้า X3: commit 78e7c1a ของ Claude มี C3/C4 ที่โหลดและอ้างอิงภาพครบ 11 ไฟล์ผ่าน BootScene, assets, HUD, ช่องยา และ RunScene; ผลเล่นบนคอม/มือถือเป็นรายงานของ Claude/ผู้ใช้ ไม่ใช่การทดสอบเบราว์เซอร์ซ้ำในงานทะเบียนนี้
 - งานกลางคืน 2026-12-05: ชุด N* ส่งเฉพาะ codex/night-art ประสาน auto/v0.2.0 ไม่ push main; PR16 เป็น draft อ้างอิงตรวจตอนเช้าเท่านั้น เจ้าของอนุญาตเลือกเวอร์ชันดีที่สุดเองคืนนี้
 - ตรวจทะเบียนเช้า 2026-12-05: หลักฐานโค้ดและ runtime รายไฟล์อ้าง revision 16d22ab9992caaf2ea5c5a42947c32f06f862334 ใน art/source/night/integration-evidence.json และ docs/art-previews/night-integration-audit.md; แยก preload-only ออกจากภาพที่มีเส้นทางวาดจริง การตรวจนี้ไม่ใช่การทดลองเล่นโดย Codex
-- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 818 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
+- ภาพแบบท่า image_gen, source วาดภาพ และภาพรวมใช้ตรวจงาน ไม่อยู่ในรายการภาพที่นำเข้าเกม 843 ไฟล์ รุ่นก่อนแก้เก็บในประวัติ Git ไม่ใช่ไฟล์คู่ขนานให้เกมเลือกเอง
 - ไฟล์ runtime ที่มีอยู่จะบันทึกขนาดและ hash แยกจากภาพดิบ การมีไฟล์ใน public/assets อย่างเดียวไม่ยืนยันการใช้งาน ให้ดูหลักฐานโค้ด/การทดสอบใน usage ของทะเบียน JSON และอัปเดตสถานะเมื่อมีหลักฐานใหม่
 
 ## รายการภาพปัจจุบัน
@@ -1307,6 +1308,38 @@
 | [fx_legend_mage_icelance_flight_4f.png](../art/incoming/fx_legend_mage_icelance_flight_4f.png) | 1024×256 | `276095d1416d` | โค้ดโหลด/อ้างอิงแล้ว |
 | [fx_legend_mage_icelance_trail_4f.png](../art/incoming/fx_legend_mage_icelance_trail_4f.png) | 1024×256 | `52fdb2cb1b65` | พร้อมให้ Claude นำเข้า |
 | [fx_legend_mage_icelance_shatter_4f.png](../art/incoming/fx_legend_mage_icelance_shatter_4f.png) | 1024×256 | `aeba34f7696b` | โค้ดโหลด/อ้างอิงแล้ว |
+
+### TOWN-V5-A — กลางเมือง v5 ภาค A ในเกม — หอกิลด์ บันได น้ำพุ ลาน ของเล็ก + พื้น/ขอบหญ้า/กอหญ้ารอบ 2
+
+[ผลตรวจ/วิธีนำเข้า](art-previews/town-v5-pilot.md)
+
+| ไฟล์ที่เลือก | กริด | SHA-256 ย่อ | สถานะ |
+|---|---|---|---|
+| [prop_town5_fountain.png](../art/incoming/prop_town5_fountain.png) | 592×660 | `d36f2c833a07` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_town5_guild_hall.png](../art/incoming/prop_town5_guild_hall.png) | 1560×976 | `3c43958b8680` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_town5_guild_stairs.png](../art/incoming/prop_town5_guild_stairs.png) | 640×300 | `36bd214c60c1` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_town5_banner_pole.png](../art/incoming/prop_town5_banner_pole.png) | 192×400 | `aca285ee6604` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_town5_flower_bed_curved.png](../art/incoming/prop_town5_flower_bed_curved.png) | 384×192 | `abcc7d02e92a` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_town5_lamp_post.png](../art/incoming/prop_town5_lamp_post.png) | 160×384 | `8f507cbd9fef` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_town5_bench.png](../art/incoming/prop_town5_bench.png) | 256×160 | `d1a357197985` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_town5_round_tree.png](../art/incoming/prop_town5_round_tree.png) | 448×448 | `4f2dd2051400` | โค้ดโหลด/อ้างอิงแล้ว |
+| [prop_town5_planter.png](../art/incoming/prop_town5_planter.png) | 384×256 | `5bd6859ca94a` | โค้ดโหลด/อ้างอิงแล้ว |
+| [town5_plaza_ring.png](../art/incoming/town5_plaza_ring.png) | 2160×960 | `a5eb2cb8ad93` | โค้ดโหลด/อ้างอิงแล้ว |
+| [town5_plaza_star.png](../art/incoming/town5_plaza_star.png) | 384×256 | `029959e68073` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_town5_cobble_a.png](../art/incoming/tile_town5_cobble_a.png) | 128×128 | `6398e5ce8a60` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_town5_cobble_b.png](../art/incoming/tile_town5_cobble_b.png) | 128×128 | `484b099aae74` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_town5_grass_a.png](../art/incoming/tile_town5_grass_a.png) | 128×128 | `193e028982e8` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_town5_grass_b.png](../art/incoming/tile_town5_grass_b.png) | 128×128 | `ef6b2aba0fa4` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_town5_grass_fringe_a.png](../art/incoming/tile_town5_grass_fringe_a.png) | 256×80 | `c827649df876` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_town5_grass_fringe_b.png](../art/incoming/tile_town5_grass_fringe_b.png) | 256×80 | `c275d80d5711` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_town5_grass_fringe_c.png](../art/incoming/tile_town5_grass_fringe_c.png) | 256×80 | `1bc8ecdae137` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_town5_grass_fringe_corner_out.png](../art/incoming/tile_town5_grass_fringe_corner_out.png) | 128×128 | `9886a882e5df` | พร้อมให้ Claude นำเข้า |
+| [tile_town5_grass_fringe_corner_in.png](../art/incoming/tile_town5_grass_fringe_corner_in.png) | 160×160 | `08cedeef098c` | พร้อมให้ Claude นำเข้า |
+| [tile_town5_grass_fringe_curve.png](../art/incoming/tile_town5_grass_fringe_curve.png) | 256×256 | `cf09b77adb87` | พร้อมให้ Claude นำเข้า |
+| [tile_town5_grass_tuft_a.png](../art/incoming/tile_town5_grass_tuft_a.png) | 64×64 | `c8973af6ed8d` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_town5_grass_tuft_b.png](../art/incoming/tile_town5_grass_tuft_b.png) | 80×64 | `2ebb75034f73` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_town5_grass_tuft_c.png](../art/incoming/tile_town5_grass_tuft_c.png) | 64×64 | `e4981a039e13` | โค้ดโหลด/อ้างอิงแล้ว |
+| [tile_town5_grass_tuft_d.png](../art/incoming/tile_town5_grass_tuft_d.png) | 96×96 | `5486a770bdeb` | โค้ดโหลด/อ้างอิงแล้ว |
 
 ## อัปเดตครั้งถัดไปโดยอัตโนมัติในงานภาพ
 
