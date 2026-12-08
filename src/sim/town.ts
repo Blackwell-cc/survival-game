@@ -1,10 +1,12 @@
 import { TOWN_BLOCK, TOWN_EXIT, TOWN_FOLK, TOWN_SCALE, TOWN_SPOTS, TOWN_WALK, type Pt, type Shape, type TownSpot } from '../data/town';
+import { CENTRE_AREA, CENTRE_ART, CENTRE_LAWNS, CENTRE_PIECES, FEATHER, type Footprint } from '../data/townCentre';
 import { DT } from './constants';
 
 /**
  * Walking about the town (src/data/town.ts, reference v4). Pure TypeScript (no Phaser) like the rest of src/sim, so a
  * server could run the shared town later. World units are reference pixels × TOWN_SCALE; the shapes are tested in
- * reference pixels.
+ * reference pixels. The rebuilt centre (src/data/townCentre.ts, world units) has its own ground: inside its outline the
+ * hero walks anywhere but the lawns and the pieces; in the band where it fades into the v4 plate, the v4 ground counts too.
  */
 
 /** World units a second: about three body heights, so crossing the whole town takes some 13 seconds. */
@@ -38,9 +40,72 @@ export function inPoly(poly: readonly Pt[], x: number, y: number): boolean {
 
 const PEOPLE: Shape[] = [...TOWN_SPOTS.filter((s) => s.sheet).map((s) => s.at), ...TOWN_FOLK.map((f) => f.at)].map(([x, y]) => ({ ellipse: [x, y - 1, PERSON[0], PERSON[1]] as const }));
 
+/** Chaikin corner cutting: a closed outline with its corners rounded off (each round doubles the points). */
+export function smoothLoop(points: readonly Pt[], rounds = 3): Pt[] {
+  let pts: Pt[] = [...points];
+  for (let r = 0; r < rounds; r++) {
+    const next: Pt[] = [];
+    for (let i = 0; i < pts.length; i++) {
+      const [ax, ay] = pts[i];
+      const [bx, by] = pts[(i + 1) % pts.length];
+      next.push([ax * 0.75 + bx * 0.25, ay * 0.75 + by * 0.25], [ax * 0.25 + bx * 0.75, ay * 0.25 + by * 0.75]);
+    }
+    pts = next;
+  }
+  return pts;
+}
+
+/** The rebuilt centre's outline and lawns, smoothed (world units). */
+export const CENTRE_OUTLINE: readonly Pt[] = smoothLoop(CENTRE_AREA);
+export const LAWN_OUTLINES: readonly (readonly Pt[])[] = CENTRE_LAWNS.map((lawn) => smoothLoop(lawn));
+
+/** How far (world units) a point lies inside the centre's outline; 0 or less outside it. */
+export function centreDepth(wx: number, wy: number): number {
+  if (!inPoly(CENTRE_OUTLINE, wx, wy)) return 0;
+  let best = Infinity;
+  for (let i = 0, j = CENTRE_OUTLINE.length - 1; i < CENTRE_OUTLINE.length; j = i++) {
+    const [ax, ay] = CENTRE_OUTLINE[j];
+    const [bx, by] = CENTRE_OUTLINE[i];
+    const dx = bx - ax;
+    const dy = by - ay;
+    const t = Math.max(0, Math.min(1, ((wx - ax) * dx + (wy - ay) * dy) / (dx * dx + dy * dy || 1)));
+    best = Math.min(best, Math.hypot(wx - ax - t * dx, wy - ay - t * dy));
+  }
+  return best;
+}
+
+/** A piece's footprint placed in the world (world units); `flip` mirrors it left-right round the feet. */
+function placed(f: Footprint, [x, y]: Pt, flip: boolean): Shape {
+  const s = flip ? -1 : 1;
+  if ('ellipse' in f) return { ellipse: [x + f.ellipse[0] * s, y + f.ellipse[1], f.ellipse[2], f.ellipse[3]] };
+  if ('rect' in f) {
+    const [x1, y1, x2, y2] = f.rect;
+    return { rect: [x + Math.min(x1 * s, x2 * s), y + y1, x + Math.max(x1 * s, x2 * s), y + y2] };
+  }
+  return { poly: f.poly.map(([px, py]) => [x + px * s, y + py] as const) };
+}
+
+/** What the hero walks round in the centre (world units): its pieces and lawns. */
+const CENTRE_BLOCK: readonly Shape[] = [
+  ...CENTRE_PIECES.flatMap((p) => (CENTRE_ART[p.id].block ?? []).map((f) => placed(f, p.at, p.flip ?? false))),
+  ...LAWN_OUTLINES.map((poly) => ({ poly })),
+];
+
+/** Is this reference point walkable ground, people aside? (The centre's rules inside its outline, else the v4 shapes.) */
+export function walkGround(x: number, y: number): boolean {
+  const v4 = () => TOWN_WALK.some((s) => inShape(s, x, y)) && !TOWN_BLOCK.some((s) => inShape(s, x, y));
+  const wx = x * TOWN_SCALE;
+  const wy = y * TOWN_SCALE;
+  const depth = centreDepth(wx, wy);
+  if (depth <= 0) return v4();
+  if (CENTRE_BLOCK.some((s) => inShape(s, wx, wy))) return false;
+  // Deep inside, the new cobble; in the fade band, only where the v4 plate showing through is ground too.
+  return depth >= FEATHER * 0.6 || v4();
+}
+
 /** Is this reference point free ground? */
 export function townGround(x: number, y: number): boolean {
-  return TOWN_WALK.some((s) => inShape(s, x, y)) && !TOWN_BLOCK.some((s) => inShape(s, x, y)) && !PEOPLE.some((s) => inShape(s, x, y));
+  return walkGround(x, y) && !PEOPLE.some((s) => inShape(s, x, y));
 }
 
 /** The feet fit here: the foot point and four points round it are all free ground (reference px). Exported for tools/check-town.ts. */

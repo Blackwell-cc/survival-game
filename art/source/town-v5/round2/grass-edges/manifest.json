@@ -1,0 +1,2634 @@
+{
+  "task": "TOWN-V5-PART-A-R2-GRASS-EDGES",
+  "expectedAssets": 6,
+  "projectGrassKitExpectedAssets": 10,
+  "tuftsTransferredToW2": true,
+  "transferClaim": "70c31a92",
+  "availableAssets": 6,
+  "records": [
+    {
+      "id": "fringe_a",
+      "file": "tile_town5_grass_fringe_a.png",
+      "nativePath": "art/source/town-v5/round2/grass-edges/native/tile_town5_grass_fringe_a.png",
+      "candidatePath": "art/source/town-v5/round2/grass-edges/candidates/tile_town5_grass_fringe_a.png",
+      "grid": [
+        256,
+        80
+      ],
+      "worldSize": [
+        128.0,
+        40.0
+      ],
+      "inputScale": 2,
+      "nativeSHA256": "10f7b86536805d9e53be732e9fcae21e58623230ecc9a9b665ee8c2f06f942cc",
+      "candidateSHA256": "c827649df87672b355e6c43167f0a831fe4b752e51b8b9638a64705fa6ec56ae",
+      "nativeRGBASHA256": "465c3de15ed98ebb6ed755651c71531aebb9ab01fdaa2b184d6dfe71bec4a834",
+      "candidateRGBASHA256": "2bfab552f965f766c9a47cb5c7b1f5a6bd1cb68961679b8dd180992f3f3cf3c6",
+      "paletteMax": 32,
+      "actualRGBCount": 4,
+      "alpha": [
+        0,
+        255
+      ],
+      "normalization": {
+        "rawSize": [
+          2172,
+          724
+        ],
+        "rawCrop": [
+          320,
+          164,
+          1600,
+          564
+        ],
+        "uniformRawScale": 0.2,
+        "binaryAlphaCutoff": 128,
+        "interiorGrassBlend": {
+          "allowedByHead": true,
+          "source": "art/source/town-v5/round2/grass-edges/references/shared-grass-a.png",
+          "sourceSHA256": "3ca63134dbccfde6f91393ce97db3ac01351fd03fa73c5da72bc5e049deb1d86",
+          "sourceExpectedRepoPath": "art/source/town-v5/round2/ground-tiles/native/tile_town5_grass_a.png",
+          "nativeBand": [
+            0,
+            0,
+            256,
+            56
+          ],
+          "fullGroundPixelBand": [
+            0,
+            0,
+            256,
+            32
+          ],
+          "transitionRows": [
+            32,
+            56
+          ],
+          "sourcePixelMixOnly": true,
+          "newLeavesPainted": false
+        },
+        "cutEndpointContinuation": null
+      },
+      "anchors": {
+        "originNative": [
+          128.0,
+          0
+        ],
+        "originWorld": [
+          64.0,
+          0
+        ],
+        "grassInteriorDirection": [
+          0,
+          -1
+        ],
+        "stoneDirection": [
+          0,
+          1
+        ]
+      },
+      "orientation": "overhead; grass interior TOP, irregular grass fingers BOTTOM",
+      "allowedRotationsDegrees": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "allowFlipX": true,
+      "allowFlipY": true,
+      "directionalShadow": false,
+      "collision": null,
+      "sourceOnly": true,
+      "newCanonical": 0,
+      "placementMaterial": {
+        "conditionalWorldTilePhaseMappingRequired": true,
+        "plainGeneratedLeafSource": "art/source/town-v5/round2/grass-edges/leaf-sources/tile_town5_grass_fringe_a.png",
+        "plainGeneratedLeafSHA256": "80871daccf9a65cb6e1557da8f3d50d976330cb0c17cb81d923705e2d15069b8",
+        "innerBandWeightMask": "art/source/town-v5/round2/grass-edges/inside-band-masks/fringe_a.png",
+        "innerBandMaskSHA256": "6b253bb9a321b3e3776e62008d325664166963de816d6b66900075edf2486d83",
+        "maskMode": "L8 RGB blend weight only; not new leaf alpha. Front contour first4native unchanged; blend to world material by12native inside grass. Curve inner cut is grass-interior, ignored only during distance measurement.",
+        "sourceLeafAlphaIdenticalToStaticNative": true,
+        "worldTileSource": "art/source/town-v5/round2/grass-edges/references/shared-grass-a.png",
+        "worldTileSHA256": "3ca63134dbccfde6f91393ce97db3ac01351fd03fa73c5da72bc5e049deb1d86",
+        "worldMaterialProvider": "sampleGrassMaterialWorld(wx,wy) using ACTUAL field a/b selection + seed + native phase, including virtual grass on stone-side positions. Never current floor/cobble RGB, never hardcoded A for all placements.",
+        "rule": "Transform leaf/static/mask together for rotation/flip, local to world. Sample callback per world pixel; RGB=leaf*(1-weight)+callbackGrass*weight, nearest approved sharedpalette. Preserve static transformed alpha and all source-front RGB where mask0. Static PNG alone is not guaranteed seamless for arbitrary world phases.",
+        "defaultStaticPhase": [
+          0,
+          0
+        ]
+      },
+      "edgejoin": {
+        "commonEndpointNativeColumns": 8,
+        "commonEndpointPath": "art/source/town-v5/round2/grass-edges/native/common_endpoint8.png",
+        "commonEndpointSHA256": "fda4ec604fc7b6fb77cb23b352bcd42d8a0b835c5cf793993da291f2989abeb6",
+        "leftRight8ByteEqual": true,
+        "lastFirstColumnByteEqual": true,
+        "allVariantOrdersCompatible": true,
+        "capSource": {
+          "asset": "fringe_a",
+          "nativeColumns": [
+            112,
+            116
+          ],
+          "reflect": true
+        },
+        "fullTopRow": true,
+        "generatedFrontDepthWorld": {
+          "min": 26.0,
+          "max": 37.0,
+          "mean": 31.732421875
+        }
+      },
+      "source": {
+        "raw": "art/source/town-v5/round2/grass-edges/raw/fringe_a.png",
+        "sha256": "ee3df1c1ab159eb4911044126defb830e1016d9615d135d58fb5e4ce1dfc47aa",
+        "generatedAbsolutePath": "C:\\Users\\Phanu\\.codex\\generated_images\\01a24aad-c8c8-72b1-a0c0-d185bb7edbd5\\exec-8b0ab3cc-9044-4235-adf6-234df683b665.png"
+      },
+      "promptSHA256": "e9b3de776ce349afc21133b9d16b1f14f1a35b9262e68a08850658809f4be88e"
+    },
+    {
+      "id": "fringe_b",
+      "file": "tile_town5_grass_fringe_b.png",
+      "nativePath": "art/source/town-v5/round2/grass-edges/native/tile_town5_grass_fringe_b.png",
+      "candidatePath": "art/source/town-v5/round2/grass-edges/candidates/tile_town5_grass_fringe_b.png",
+      "grid": [
+        256,
+        80
+      ],
+      "worldSize": [
+        128.0,
+        40.0
+      ],
+      "inputScale": 2,
+      "nativeSHA256": "1c7a9718847185edcee429d2da4d2cb2d40f47787abc5ab9e183e5a117368a59",
+      "candidateSHA256": "c275d80d5711c067003c4b10c4084f5e99086e4fb0f336ab654480c4cda70cb4",
+      "nativeRGBASHA256": "63e299dc78adfcd7ca4a0fcf85e59add042598c451d42568e0800bf15b45f777",
+      "candidateRGBASHA256": "0ebaea8869b92573c17962577350af97ab155b03daa8baaa79e1bdcbde3d9bd1",
+      "paletteMax": 32,
+      "actualRGBCount": 4,
+      "alpha": [
+        0,
+        255
+      ],
+      "normalization": {
+        "rawSize": [
+          2172,
+          724
+        ],
+        "rawCrop": [
+          520,
+          161,
+          1800,
+          561
+        ],
+        "uniformRawScale": 0.2,
+        "binaryAlphaCutoff": 128,
+        "interiorGrassBlend": {
+          "allowedByHead": true,
+          "source": "art/source/town-v5/round2/grass-edges/references/shared-grass-a.png",
+          "sourceSHA256": "3ca63134dbccfde6f91393ce97db3ac01351fd03fa73c5da72bc5e049deb1d86",
+          "sourceExpectedRepoPath": "art/source/town-v5/round2/ground-tiles/native/tile_town5_grass_a.png",
+          "nativeBand": [
+            0,
+            0,
+            256,
+            56
+          ],
+          "fullGroundPixelBand": [
+            0,
+            0,
+            256,
+            32
+          ],
+          "transitionRows": [
+            32,
+            56
+          ],
+          "sourcePixelMixOnly": true,
+          "newLeavesPainted": false
+        },
+        "cutEndpointContinuation": null
+      },
+      "anchors": {
+        "originNative": [
+          128.0,
+          0
+        ],
+        "originWorld": [
+          64.0,
+          0
+        ],
+        "grassInteriorDirection": [
+          0,
+          -1
+        ],
+        "stoneDirection": [
+          0,
+          1
+        ]
+      },
+      "orientation": "overhead; grass interior TOP, irregular grass fingers BOTTOM",
+      "allowedRotationsDegrees": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "allowFlipX": true,
+      "allowFlipY": true,
+      "directionalShadow": false,
+      "collision": null,
+      "sourceOnly": true,
+      "newCanonical": 0,
+      "placementMaterial": {
+        "conditionalWorldTilePhaseMappingRequired": true,
+        "plainGeneratedLeafSource": "art/source/town-v5/round2/grass-edges/leaf-sources/tile_town5_grass_fringe_b.png",
+        "plainGeneratedLeafSHA256": "8e88875292b957b581c0aa20a08de22dc6a8c91dfc153fbfed726459397237ed",
+        "innerBandWeightMask": "art/source/town-v5/round2/grass-edges/inside-band-masks/fringe_b.png",
+        "innerBandMaskSHA256": "ff051d577013a1525dc7a58841c9d058cdb88462bbf3a827f361e90b6ae8248f",
+        "maskMode": "L8 RGB blend weight only; not new leaf alpha. Front contour first4native unchanged; blend to world material by12native inside grass. Curve inner cut is grass-interior, ignored only during distance measurement.",
+        "sourceLeafAlphaIdenticalToStaticNative": true,
+        "worldTileSource": "art/source/town-v5/round2/grass-edges/references/shared-grass-a.png",
+        "worldTileSHA256": "3ca63134dbccfde6f91393ce97db3ac01351fd03fa73c5da72bc5e049deb1d86",
+        "worldMaterialProvider": "sampleGrassMaterialWorld(wx,wy) using ACTUAL field a/b selection + seed + native phase, including virtual grass on stone-side positions. Never current floor/cobble RGB, never hardcoded A for all placements.",
+        "rule": "Transform leaf/static/mask together for rotation/flip, local to world. Sample callback per world pixel; RGB=leaf*(1-weight)+callbackGrass*weight, nearest approved sharedpalette. Preserve static transformed alpha and all source-front RGB where mask0. Static PNG alone is not guaranteed seamless for arbitrary world phases.",
+        "defaultStaticPhase": [
+          0,
+          0
+        ]
+      },
+      "edgejoin": {
+        "commonEndpointNativeColumns": 8,
+        "commonEndpointPath": "art/source/town-v5/round2/grass-edges/native/common_endpoint8.png",
+        "commonEndpointSHA256": "fda4ec604fc7b6fb77cb23b352bcd42d8a0b835c5cf793993da291f2989abeb6",
+        "leftRight8ByteEqual": true,
+        "lastFirstColumnByteEqual": true,
+        "allVariantOrdersCompatible": true,
+        "capSource": {
+          "asset": "fringe_a",
+          "nativeColumns": [
+            112,
+            116
+          ],
+          "reflect": true
+        },
+        "fullTopRow": true,
+        "generatedFrontDepthWorld": {
+          "min": 26.0,
+          "max": 36.5,
+          "mean": 31.51953125
+        }
+      },
+      "source": {
+        "raw": "art/source/town-v5/round2/grass-edges/raw/fringe_b.png",
+        "sha256": "ed857f42c2adc58fef3993234047896a39e62fc0a63ee22fe8f284e0c11a6dc5",
+        "generatedAbsolutePath": "C:\\Users\\Phanu\\.codex\\generated_images\\01a24aad-c8c8-72b1-a0c0-d185bb7edbd5\\exec-75a5bf45-f753-4d0a-a223-454d1558f98a.png"
+      },
+      "promptSHA256": "bbb1e8d0e0a35f83be707cdb24e749b8dffab76b5a7241c5e94079523bd92b7e"
+    },
+    {
+      "id": "fringe_c",
+      "file": "tile_town5_grass_fringe_c.png",
+      "nativePath": "art/source/town-v5/round2/grass-edges/native/tile_town5_grass_fringe_c.png",
+      "candidatePath": "art/source/town-v5/round2/grass-edges/candidates/tile_town5_grass_fringe_c.png",
+      "grid": [
+        256,
+        80
+      ],
+      "worldSize": [
+        128.0,
+        40.0
+      ],
+      "inputScale": 2,
+      "nativeSHA256": "6c352bff8df1663fc8a62de09be5ef4fb6a50bde26755a3079b4231d0eb0f4f1",
+      "candidateSHA256": "1bc8ecdae1371026c88e01d542deb22856d1b0388c8ac8f5d5b0b70fb581aaa6",
+      "nativeRGBASHA256": "33fc1030c6cb6632e95eaf64440e5b16d480d52a1421ab3853609f6a812b5906",
+      "candidateRGBASHA256": "50793cb12fa96b802180860bac75f820e07c03c7ef5e71cf91ed5fba91d4dd6c",
+      "paletteMax": 32,
+      "actualRGBCount": 4,
+      "alpha": [
+        0,
+        255
+      ],
+      "normalization": {
+        "rawSize": [
+          2172,
+          724
+        ],
+        "rawCrop": [
+          120,
+          161,
+          1400,
+          561
+        ],
+        "uniformRawScale": 0.2,
+        "binaryAlphaCutoff": 128,
+        "interiorGrassBlend": {
+          "allowedByHead": true,
+          "source": "art/source/town-v5/round2/grass-edges/references/shared-grass-a.png",
+          "sourceSHA256": "3ca63134dbccfde6f91393ce97db3ac01351fd03fa73c5da72bc5e049deb1d86",
+          "sourceExpectedRepoPath": "art/source/town-v5/round2/ground-tiles/native/tile_town5_grass_a.png",
+          "nativeBand": [
+            0,
+            0,
+            256,
+            56
+          ],
+          "fullGroundPixelBand": [
+            0,
+            0,
+            256,
+            32
+          ],
+          "transitionRows": [
+            32,
+            56
+          ],
+          "sourcePixelMixOnly": true,
+          "newLeavesPainted": false
+        },
+        "cutEndpointContinuation": null
+      },
+      "anchors": {
+        "originNative": [
+          128.0,
+          0
+        ],
+        "originWorld": [
+          64.0,
+          0
+        ],
+        "grassInteriorDirection": [
+          0,
+          -1
+        ],
+        "stoneDirection": [
+          0,
+          1
+        ]
+      },
+      "orientation": "overhead; grass interior TOP, irregular grass fingers BOTTOM",
+      "allowedRotationsDegrees": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "allowFlipX": true,
+      "allowFlipY": true,
+      "directionalShadow": false,
+      "collision": null,
+      "sourceOnly": true,
+      "newCanonical": 0,
+      "placementMaterial": {
+        "conditionalWorldTilePhaseMappingRequired": true,
+        "plainGeneratedLeafSource": "art/source/town-v5/round2/grass-edges/leaf-sources/tile_town5_grass_fringe_c.png",
+        "plainGeneratedLeafSHA256": "efc5a27cf229c21fedfde7afecb6a44158456d6f16c6f93d3171656e11de22d1",
+        "innerBandWeightMask": "art/source/town-v5/round2/grass-edges/inside-band-masks/fringe_c.png",
+        "innerBandMaskSHA256": "5a6b80896c85134eb75204186ed5d6f0f59fab7cde55e508b5a0aea2a24d410b",
+        "maskMode": "L8 RGB blend weight only; not new leaf alpha. Front contour first4native unchanged; blend to world material by12native inside grass. Curve inner cut is grass-interior, ignored only during distance measurement.",
+        "sourceLeafAlphaIdenticalToStaticNative": true,
+        "worldTileSource": "art/source/town-v5/round2/grass-edges/references/shared-grass-a.png",
+        "worldTileSHA256": "3ca63134dbccfde6f91393ce97db3ac01351fd03fa73c5da72bc5e049deb1d86",
+        "worldMaterialProvider": "sampleGrassMaterialWorld(wx,wy) using ACTUAL field a/b selection + seed + native phase, including virtual grass on stone-side positions. Never current floor/cobble RGB, never hardcoded A for all placements.",
+        "rule": "Transform leaf/static/mask together for rotation/flip, local to world. Sample callback per world pixel; RGB=leaf*(1-weight)+callbackGrass*weight, nearest approved sharedpalette. Preserve static transformed alpha and all source-front RGB where mask0. Static PNG alone is not guaranteed seamless for arbitrary world phases.",
+        "defaultStaticPhase": [
+          0,
+          0
+        ]
+      },
+      "edgejoin": {
+        "commonEndpointNativeColumns": 8,
+        "commonEndpointPath": "art/source/town-v5/round2/grass-edges/native/common_endpoint8.png",
+        "commonEndpointSHA256": "fda4ec604fc7b6fb77cb23b352bcd42d8a0b835c5cf793993da291f2989abeb6",
+        "leftRight8ByteEqual": true,
+        "lastFirstColumnByteEqual": true,
+        "allVariantOrdersCompatible": true,
+        "capSource": {
+          "asset": "fringe_a",
+          "nativeColumns": [
+            112,
+            116
+          ],
+          "reflect": true
+        },
+        "fullTopRow": true,
+        "generatedFrontDepthWorld": {
+          "min": 23.5,
+          "max": 37.5,
+          "mean": 30.390625
+        }
+      },
+      "source": {
+        "raw": "art/source/town-v5/round2/grass-edges/raw/fringe_c.png",
+        "sha256": "5695d9977a36ae89142a13b5f2e75fa0f88e99fb282467f7a5f38a64da6c7efa",
+        "generatedAbsolutePath": "C:\\Users\\Phanu\\.codex\\generated_images\\01a24aad-c8c8-72b1-a0c0-d185bb7edbd5\\exec-17d43922-4e87-4f29-bcf8-5228767316fa.png"
+      },
+      "promptSHA256": "6e55986afef0eec165b36eca903776751bd185923425ff0b644d41afd19c701b"
+    },
+    {
+      "id": "corner_out",
+      "file": "tile_town5_grass_fringe_corner_out.png",
+      "nativePath": "art/source/town-v5/round2/grass-edges/native/tile_town5_grass_fringe_corner_out.png",
+      "candidatePath": "art/source/town-v5/round2/grass-edges/candidates/tile_town5_grass_fringe_corner_out.png",
+      "grid": [
+        128,
+        128
+      ],
+      "worldSize": [
+        64.0,
+        64.0
+      ],
+      "inputScale": 2,
+      "nativeSHA256": "ad9612a05d9a8b993ee8477460f50668064f7d4a5ec0e7c11f68ae336f2f41b1",
+      "candidateSHA256": "9886a882e5df284a5d4023e09d97f4163fe0e83f7c644e1e0c26040ac379ab65",
+      "nativeRGBASHA256": "b60594e729ec51201f6b1192bef2e9bb4a8c50b59f401eaa71426a22d5847e47",
+      "candidateRGBASHA256": "8ae47f6e69fd64ce9dcdead172006c2ac0ccfe4453f4d63b913c4248b5a6ea81",
+      "paletteMax": 32,
+      "actualRGBCount": 4,
+      "alpha": [
+        0,
+        255
+      ],
+      "normalization": {
+        "rawSize": [
+          1254,
+          1254
+        ],
+        "rawCrop": [
+          0,
+          0,
+          1254,
+          1254
+        ],
+        "uniformRawScale": 0.10207336523125997,
+        "binaryAlphaCutoff": 128,
+        "interiorGrassBlend": {
+          "allowedByHead": true,
+          "source": "art/source/town-v5/round2/grass-edges/references/shared-grass-a.png",
+          "sourceSHA256": "3ca63134dbccfde6f91393ce97db3ac01351fd03fa73c5da72bc5e049deb1d86",
+          "method": "RGB-only W2 material blend deeper inside generated grass; outer leaf alpha unchanged",
+          "sourcePixelMixOnly": true,
+          "newLeavesPainted": false,
+          "generatedAlphaPreserved": true
+        },
+        "cutEndpointContinuation": null
+      },
+      "anchors": {
+        "originNative": [
+          0,
+          0
+        ],
+        "originWorld": [
+          0,
+          0
+        ],
+        "grassTestPointNative": [
+          16,
+          16
+        ],
+        "nominalArcCentreNative": [
+          0,
+          0
+        ],
+        "nominalArcRadiusNative": 128,
+        "idealArcEndpointsNative": [
+          [
+            128,
+            0
+          ],
+          [
+            0,
+            128
+          ]
+        ]
+      },
+      "orientation": "convex outer lawn corner: grass TOP/LEFT, rounded frontier toward transparent BOTTOM/RIGHT",
+      "allowedRotationsDegrees": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "allowFlipX": true,
+      "allowFlipY": true,
+      "directionalShadow": false,
+      "collision": null,
+      "sourceOnly": true,
+      "newCanonical": 0,
+      "placementMaterial": {
+        "conditionalWorldTilePhaseMappingRequired": true,
+        "plainGeneratedLeafSource": "art/source/town-v5/round2/grass-edges/leaf-sources/tile_town5_grass_fringe_corner_out.png",
+        "plainGeneratedLeafSHA256": "488812545c83195360cd445b66b15af94cd0a632ea12539e23e0b8db05aab6b3",
+        "innerBandWeightMask": "art/source/town-v5/round2/grass-edges/inside-band-masks/corner_out.png",
+        "innerBandMaskSHA256": "ce44295fe4f117b9d54ed4751c64e5c1fa3dfbe8949aad0b9e2b6302243e99ce",
+        "maskMode": "L8 RGB blend weight only; not new leaf alpha. Front contour first4native unchanged; blend to world material by12native inside grass. Curve inner cut is grass-interior, ignored only during distance measurement.",
+        "sourceLeafAlphaIdenticalToStaticNative": true,
+        "worldTileSource": "art/source/town-v5/round2/grass-edges/references/shared-grass-a.png",
+        "worldTileSHA256": "3ca63134dbccfde6f91393ce97db3ac01351fd03fa73c5da72bc5e049deb1d86",
+        "worldMaterialProvider": "sampleGrassMaterialWorld(wx,wy) using ACTUAL field a/b selection + seed + native phase, including virtual grass on stone-side positions. Never current floor/cobble RGB, never hardcoded A for all placements.",
+        "rule": "Transform leaf/static/mask together for rotation/flip, local to world. Sample callback per world pixel; RGB=leaf*(1-weight)+callbackGrass*weight, nearest approved sharedpalette. Preserve static transformed alpha and all source-front RGB where mask0. Static PNG alone is not guaranteed seamless for arbitrary world phases.",
+        "defaultStaticPhase": [
+          0,
+          0
+        ]
+      },
+      "shape": {
+        "kind": "corner_out",
+        "opaqueCoverage": 0.6883544921875,
+        "centreAlpha": 255,
+        "nominalRadiusWorld": 64.0,
+        "physicalLeafAlphaFromNewGeneratedSource": true,
+        "endpointOverlapNativeProposal": 8,
+        "exactStraightCapJoinNotClaimed": true,
+        "measuredLeafFrontierCircleFit": {
+          "centreNative": [
+            -10.436423178655764,
+            -6.883107635483853
+          ],
+          "radiusNative": 131.86044270221763,
+          "radiusWorld": 65.93022135110881,
+          "scope": "fit of17 sampled irregular leaf rays, not a perfect mathematical boundary or collision"
+        },
+        "actualRadialSamples": [
+          {
+            "degrees": 5,
+            "innerNative": 11.5,
+            "outerNative": 121.25,
+            "widthWorld": 54.875
+          },
+          {
+            "degrees": 10,
+            "innerNative": 6.0,
+            "outerNative": 119.75,
+            "widthWorld": 56.875
+          },
+          {
+            "degrees": 15,
+            "innerNative": 4.0,
+            "outerNative": 120.0,
+            "widthWorld": 58.0
+          },
+          {
+            "degrees": 20,
+            "innerNative": 3.0,
+            "outerNative": 120.25,
+            "widthWorld": 58.625
+          },
+          {
+            "degrees": 25,
+            "innerNative": 2.5,
+            "outerNative": 119.0,
+            "widthWorld": 58.25
+          },
+          {
+            "degrees": 30,
+            "innerNative": 2.25,
+            "outerNative": 118.75,
+            "widthWorld": 58.25
+          },
+          {
+            "degrees": 35,
+            "innerNative": 1.75,
+            "outerNative": 119.5,
+            "widthWorld": 58.875
+          },
+          {
+            "degrees": 40,
+            "innerNative": 1.75,
+            "outerNative": 118.75,
+            "widthWorld": 58.5
+          },
+          {
+            "degrees": 45,
+            "innerNative": 1.5,
+            "outerNative": 120.0,
+            "widthWorld": 59.25
+          },
+          {
+            "degrees": 50,
+            "innerNative": 1.75,
+            "outerNative": 121.25,
+            "widthWorld": 59.75
+          },
+          {
+            "degrees": 55,
+            "innerNative": 1.75,
+            "outerNative": 120.25,
+            "widthWorld": 59.25
+          },
+          {
+            "degrees": 60,
+            "innerNative": 2.0,
+            "outerNative": 119.75,
+            "widthWorld": 58.875
+          },
+          {
+            "degrees": 65,
+            "innerNative": 2.5,
+            "outerNative": 121.25,
+            "widthWorld": 59.375
+          },
+          {
+            "degrees": 70,
+            "innerNative": 3.0,
+            "outerNative": 121.25,
+            "widthWorld": 59.125
+          },
+          {
+            "degrees": 75,
+            "innerNative": 4.0,
+            "outerNative": 122.0,
+            "widthWorld": 59.0
+          },
+          {
+            "degrees": 80,
+            "innerNative": 6.0,
+            "outerNative": 122.75,
+            "widthWorld": 58.375
+          },
+          {
+            "degrees": 85,
+            "innerNative": 11.5,
+            "outerNative": 124.25,
+            "widthWorld": 56.375
+          }
+        ]
+      },
+      "source": {
+        "raw": "art/source/town-v5/round2/grass-edges/raw/corner_out.png",
+        "sha256": "c73dc49a3e9cda366b6fe1c813025bb507f21c44708ac9ed99909eec790cc2fe",
+        "generatedAbsolutePath": "C:\\Users\\Phanu\\.codex\\generated_images\\01a24aad-c8c8-72b1-a0c0-d185bb7edbd5\\exec-970122da-f0b8-459d-a2ee-6385e97ebb5d.png"
+      },
+      "promptSHA256": "72ac9143dc84444b9322f375daa80ac60aac827e2fdef49682d7ab873b60f926"
+    },
+    {
+      "id": "corner_in",
+      "file": "tile_town5_grass_fringe_corner_in.png",
+      "nativePath": "art/source/town-v5/round2/grass-edges/native/tile_town5_grass_fringe_corner_in.png",
+      "candidatePath": "art/source/town-v5/round2/grass-edges/candidates/tile_town5_grass_fringe_corner_in.png",
+      "grid": [
+        160,
+        160
+      ],
+      "worldSize": [
+        80.0,
+        80.0
+      ],
+      "inputScale": 2,
+      "nativeSHA256": "800b303074802432578ac42d976b09a18262bab1c346c8ba2ea7be71021ea675",
+      "candidateSHA256": "08cedeef098c0ae1f6035c88cdee1703198df9dfda1af22dbd388d645695fd8e",
+      "nativeRGBASHA256": "849ea3fcf1b7df76ddf147408b9f1fec991ae385a9589d44b90ea0730cf1d967",
+      "candidateRGBASHA256": "55f1e6356bd099b4b719d20e48b2ad4cb5d8d9621bd532d477aae28a1d609158",
+      "paletteMax": 32,
+      "actualRGBCount": 4,
+      "alpha": [
+        0,
+        255
+      ],
+      "normalization": {
+        "rawSize": [
+          1254,
+          1254
+        ],
+        "rawCrop": [
+          0,
+          0,
+          1254,
+          1254
+        ],
+        "uniformRawScale": 0.12759170653907495,
+        "binaryAlphaCutoff": 128,
+        "interiorGrassBlend": {
+          "allowedByHead": true,
+          "source": "art/source/town-v5/round2/grass-edges/references/shared-grass-a.png",
+          "sourceSHA256": "3ca63134dbccfde6f91393ce97db3ac01351fd03fa73c5da72bc5e049deb1d86",
+          "method": "RGB-only W2 material blend deeper inside generated grass; outer leaf alpha unchanged",
+          "sourcePixelMixOnly": true,
+          "newLeavesPainted": false,
+          "generatedAlphaPreserved": true
+        },
+        "cutEndpointContinuation": null
+      },
+      "anchors": {
+        "originNative": [
+          0,
+          0
+        ],
+        "originWorld": [
+          0,
+          0
+        ],
+        "grassTestPointNative": [
+          16,
+          16
+        ],
+        "nominalArcCentreNative": [
+          160,
+          160
+        ],
+        "nominalArcRadiusNative": 160,
+        "idealArcEndpointsNative": [
+          [
+            160,
+            0
+          ],
+          [
+            0,
+            160
+          ]
+        ]
+      },
+      "orientation": "concave inner corner: grass TOP/LEFT, transparent stone cutout opens BOTTOM/RIGHT",
+      "allowedRotationsDegrees": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "allowFlipX": true,
+      "allowFlipY": true,
+      "directionalShadow": false,
+      "collision": null,
+      "sourceOnly": true,
+      "newCanonical": 0,
+      "placementMaterial": {
+        "conditionalWorldTilePhaseMappingRequired": true,
+        "plainGeneratedLeafSource": "art/source/town-v5/round2/grass-edges/leaf-sources/tile_town5_grass_fringe_corner_in.png",
+        "plainGeneratedLeafSHA256": "e9751cc044b128c341c683a0c327d1e332629e70e5f5847446d5374552158b60",
+        "innerBandWeightMask": "art/source/town-v5/round2/grass-edges/inside-band-masks/corner_in.png",
+        "innerBandMaskSHA256": "a038d02f7bc6a71f15d7d518f2fb475f3a736956f125905599241fd81db4a777",
+        "maskMode": "L8 RGB blend weight only; not new leaf alpha. Front contour first4native unchanged; blend to world material by12native inside grass. Curve inner cut is grass-interior, ignored only during distance measurement.",
+        "sourceLeafAlphaIdenticalToStaticNative": true,
+        "worldTileSource": "art/source/town-v5/round2/grass-edges/references/shared-grass-a.png",
+        "worldTileSHA256": "3ca63134dbccfde6f91393ce97db3ac01351fd03fa73c5da72bc5e049deb1d86",
+        "worldMaterialProvider": "sampleGrassMaterialWorld(wx,wy) using ACTUAL field a/b selection + seed + native phase, including virtual grass on stone-side positions. Never current floor/cobble RGB, never hardcoded A for all placements.",
+        "rule": "Transform leaf/static/mask together for rotation/flip, local to world. Sample callback per world pixel; RGB=leaf*(1-weight)+callbackGrass*weight, nearest approved sharedpalette. Preserve static transformed alpha and all source-front RGB where mask0. Static PNG alone is not guaranteed seamless for arbitrary world phases.",
+        "defaultStaticPhase": [
+          0,
+          0
+        ]
+      },
+      "shape": {
+        "kind": "corner_in",
+        "opaqueCoverage": 0.2577734375,
+        "centreAlpha": 0,
+        "nominalRadiusWorld": 80.0,
+        "physicalLeafAlphaFromNewGeneratedSource": true,
+        "endpointOverlapNativeProposal": 8,
+        "exactStraightCapJoinNotClaimed": true,
+        "measuredLeafFrontierCircleFit": {
+          "centreNative": [
+            146.27737887659524,
+            151.37106777866023
+          ],
+          "radiusNative": 141.24582575505653,
+          "radiusWorld": 70.62291287752826,
+          "scope": "fit of17 sampled irregular leaf rays, not a perfect mathematical boundary or collision"
+        },
+        "actualRadialSamples": [
+          {
+            "degrees": 5,
+            "innerNative": 0.5,
+            "outerNative": 154.5,
+            "widthWorld": 77.0
+          },
+          {
+            "degrees": 10,
+            "innerNative": 0.5,
+            "outerNative": 155.25,
+            "widthWorld": 77.375
+          },
+          {
+            "degrees": 15,
+            "innerNative": 0.5,
+            "outerNative": 156.25,
+            "widthWorld": 77.875
+          },
+          {
+            "degrees": 20,
+            "innerNative": 0.5,
+            "outerNative": 158.5,
+            "widthWorld": 79.0
+          },
+          {
+            "degrees": 25,
+            "innerNative": 0.5,
+            "outerNative": 158.75,
+            "widthWorld": 79.125
+          },
+          {
+            "degrees": 30,
+            "innerNative": 0.5,
+            "outerNative": 159.25,
+            "widthWorld": 79.375
+          },
+          {
+            "degrees": 35,
+            "innerNative": 0.5,
+            "outerNative": 157.25,
+            "widthWorld": 78.375
+          },
+          {
+            "degrees": 40,
+            "innerNative": 0.5,
+            "outerNative": 157.75,
+            "widthWorld": 78.625
+          },
+          {
+            "degrees": 45,
+            "innerNative": 0.5,
+            "outerNative": 155.5,
+            "widthWorld": 77.5
+          },
+          {
+            "degrees": 50,
+            "innerNative": 0.5,
+            "outerNative": 157.0,
+            "widthWorld": 78.25
+          },
+          {
+            "degrees": 55,
+            "innerNative": 0.5,
+            "outerNative": 155.0,
+            "widthWorld": 77.25
+          },
+          {
+            "degrees": 60,
+            "innerNative": 0.5,
+            "outerNative": 155.75,
+            "widthWorld": 77.625
+          },
+          {
+            "degrees": 65,
+            "innerNative": 0.5,
+            "outerNative": 151.25,
+            "widthWorld": 75.375
+          },
+          {
+            "degrees": 70,
+            "innerNative": 0.5,
+            "outerNative": 153.0,
+            "widthWorld": 76.25
+          },
+          {
+            "degrees": 75,
+            "innerNative": 0.5,
+            "outerNative": 153.0,
+            "widthWorld": 76.25
+          },
+          {
+            "degrees": 80,
+            "innerNative": 0.5,
+            "outerNative": 153.25,
+            "widthWorld": 76.375
+          },
+          {
+            "degrees": 85,
+            "innerNative": 0.5,
+            "outerNative": 151.5,
+            "widthWorld": 75.5
+          }
+        ]
+      },
+      "source": {
+        "raw": "art/source/town-v5/round2/grass-edges/raw/corner_in.png",
+        "sha256": "6e705b5775d2e8f1dcaa5e9adcc077e07fbd34619aad5cd4f7ac1184896a62af",
+        "generatedAbsolutePath": "C:\\Users\\Phanu\\.codex\\generated_images\\01a24aad-c8c8-72b1-a0c0-d185bb7edbd5\\exec-3f2a4d57-3e01-49e1-814c-3a3712a207b9.png"
+      },
+      "promptSHA256": "7bbd3dae9bbf7a7f533e44aa1807f00224c22393b4ae6bd68e4372fae2e2e14c"
+    },
+    {
+      "id": "curve",
+      "file": "tile_town5_grass_fringe_curve.png",
+      "nativePath": "art/source/town-v5/round2/grass-edges/native/tile_town5_grass_fringe_curve.png",
+      "candidatePath": "art/source/town-v5/round2/grass-edges/candidates/tile_town5_grass_fringe_curve.png",
+      "grid": [
+        256,
+        256
+      ],
+      "worldSize": [
+        128.0,
+        128.0
+      ],
+      "inputScale": 2,
+      "nativeSHA256": "6240d60e989e24ed996de70d86056b7f7ed188dbf2da39c29159f76ef90eace2",
+      "candidateSHA256": "cf09b77adb8712d657a1a45001ea7a3b9892a0381b82d9d0e4b7a9abfad3bcb5",
+      "nativeRGBASHA256": "59a4082096b85e6fe1ba1db1ff31643b06a049c410fdf355fd407f9f6277c433",
+      "candidateRGBASHA256": "d5cf2a6c8fee9c022299d8bd11e09e267458410138531c3f278e190b40759a4a",
+      "paletteMax": 32,
+      "actualRGBCount": 4,
+      "alpha": [
+        0,
+        255
+      ],
+      "normalization": {
+        "rawSize": [
+          1254,
+          1254
+        ],
+        "rawCrop": [
+          0,
+          0,
+          1254,
+          1254
+        ],
+        "uniformRawScale": 0.20414673046251994,
+        "binaryAlphaCutoff": 128,
+        "interiorGrassBlend": {
+          "allowedByHead": true,
+          "source": "art/source/town-v5/round2/grass-edges/references/shared-grass-a.png",
+          "sourceSHA256": "3ca63134dbccfde6f91393ce97db3ac01351fd03fa73c5da72bc5e049deb1d86",
+          "method": "RGB-only W2 material blend deeper inside generated grass; outer leaf alpha unchanged",
+          "sourcePixelMixOnly": true,
+          "newLeavesPainted": false,
+          "generatedAlphaPreserved": true
+        },
+        "cutEndpointContinuation": {
+          "sourceNativeRow": 6,
+          "sourceNativeColumn": 6,
+          "targetTopRows": [
+            0,
+            6
+          ],
+          "targetLeftColumns": [
+            0,
+            6
+          ],
+          "method": "copy own adjacent native RGBA at cropped continuation endpoints",
+          "changedAlphaPixels": 334,
+          "newLeavesPainted": false
+        }
+      },
+      "anchors": {
+        "originNative": [
+          0,
+          0
+        ],
+        "originWorld": [
+          0,
+          0
+        ],
+        "grassTestPointNative": [
+          180,
+          100
+        ],
+        "nominalArcCentreNative": [
+          0,
+          0
+        ],
+        "nominalArcRadiusNative": 256,
+        "idealArcEndpointsNative": [
+          [
+            256,
+            0
+          ],
+          [
+            0,
+            256
+          ]
+        ],
+        "innerGrassFillRadiusNativeProposal": 176,
+        "stripBaselineAttachmentNative": [
+          [
+            176,
+            0
+          ],
+          [
+            0,
+            176
+          ]
+        ]
+      },
+      "orientation": "quarter-annular band centred TOP/LEFT; grass interior radially inward, stone radially outward",
+      "allowedRotationsDegrees": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "allowFlipX": true,
+      "allowFlipY": true,
+      "directionalShadow": false,
+      "collision": null,
+      "sourceOnly": true,
+      "newCanonical": 0,
+      "placementMaterial": {
+        "conditionalWorldTilePhaseMappingRequired": true,
+        "plainGeneratedLeafSource": "art/source/town-v5/round2/grass-edges/leaf-sources/tile_town5_grass_fringe_curve.png",
+        "plainGeneratedLeafSHA256": "adf08218a60f0f060d43a517206f82165948981e258f728927a2acc59277b1b4",
+        "innerBandWeightMask": "art/source/town-v5/round2/grass-edges/inside-band-masks/curve.png",
+        "innerBandMaskSHA256": "c7bf249b558e80e1a19e8d29f5a80a157cf99c12cf4a0a288d228c7824f1b790",
+        "maskMode": "L8 RGB blend weight only; not new leaf alpha. Front contour first4native unchanged; blend to world material by12native inside grass. Curve inner cut is grass-interior, ignored only during distance measurement.",
+        "sourceLeafAlphaIdenticalToStaticNative": true,
+        "worldTileSource": "art/source/town-v5/round2/grass-edges/references/shared-grass-a.png",
+        "worldTileSHA256": "3ca63134dbccfde6f91393ce97db3ac01351fd03fa73c5da72bc5e049deb1d86",
+        "worldMaterialProvider": "sampleGrassMaterialWorld(wx,wy) using ACTUAL field a/b selection + seed + native phase, including virtual grass on stone-side positions. Never current floor/cobble RGB, never hardcoded A for all placements.",
+        "rule": "Transform leaf/static/mask together for rotation/flip, local to world. Sample callback per world pixel; RGB=leaf*(1-weight)+callbackGrass*weight, nearest approved sharedpalette. Preserve static transformed alpha and all source-front RGB where mask0. Static PNG alone is not guaranteed seamless for arbitrary world phases.",
+        "defaultStaticPhase": [
+          0,
+          0
+        ]
+      },
+      "shape": {
+        "kind": "curve",
+        "opaqueCoverage": 0.353546142578125,
+        "centreAlpha": 255,
+        "nominalRadiusWorld": 128.0,
+        "physicalLeafAlphaFromNewGeneratedSource": true,
+        "endpointOverlapNativeProposal": 8,
+        "exactStraightCapJoinNotClaimed": true,
+        "measuredLeafFrontierCircleFit": {
+          "centreNative": [
+            -5.720572297288218,
+            -8.763913879122782
+          ],
+          "radiusNative": 255.0872654517111,
+          "radiusWorld": 127.54363272585555,
+          "scope": "fit of17 sampled irregular leaf rays, not a perfect mathematical boundary or collision"
+        },
+        "actualRadialSamples": [
+          {
+            "degrees": 5,
+            "innerNative": 172.75,
+            "outerNative": 245.75,
+            "widthWorld": 36.5
+          },
+          {
+            "degrees": 10,
+            "innerNative": 172.75,
+            "outerNative": 246.5,
+            "widthWorld": 36.875
+          },
+          {
+            "degrees": 15,
+            "innerNative": 173.0,
+            "outerNative": 251.0,
+            "widthWorld": 39.0
+          },
+          {
+            "degrees": 20,
+            "innerNative": 172.5,
+            "outerNative": 251.0,
+            "widthWorld": 39.25
+          },
+          {
+            "degrees": 25,
+            "innerNative": 174.5,
+            "outerNative": 247.0,
+            "widthWorld": 36.25
+          },
+          {
+            "degrees": 30,
+            "innerNative": 174.25,
+            "outerNative": 248.0,
+            "widthWorld": 36.875
+          },
+          {
+            "degrees": 35,
+            "innerNative": 174.5,
+            "outerNative": 245.25,
+            "widthWorld": 35.375
+          },
+          {
+            "degrees": 40,
+            "innerNative": 172.75,
+            "outerNative": 244.0,
+            "widthWorld": 35.625
+          },
+          {
+            "degrees": 45,
+            "innerNative": 174.0,
+            "outerNative": 240.25,
+            "widthWorld": 33.125
+          },
+          {
+            "degrees": 50,
+            "innerNative": 175.0,
+            "outerNative": 239.5,
+            "widthWorld": 32.25
+          },
+          {
+            "degrees": 55,
+            "innerNative": 173.5,
+            "outerNative": 242.75,
+            "widthWorld": 34.625
+          },
+          {
+            "degrees": 60,
+            "innerNative": 174.5,
+            "outerNative": 245.75,
+            "widthWorld": 35.625
+          },
+          {
+            "degrees": 65,
+            "innerNative": 175.25,
+            "outerNative": 238.75,
+            "widthWorld": 31.75
+          },
+          {
+            "degrees": 70,
+            "innerNative": 176.75,
+            "outerNative": 250.0,
+            "widthWorld": 36.625
+          },
+          {
+            "degrees": 75,
+            "innerNative": 177.75,
+            "outerNative": 251.0,
+            "widthWorld": 36.625
+          },
+          {
+            "degrees": 80,
+            "innerNative": 178.75,
+            "outerNative": 246.5,
+            "widthWorld": 33.875
+          },
+          {
+            "degrees": 85,
+            "innerNative": 176.75,
+            "outerNative": 243.75,
+            "widthWorld": 33.5
+          }
+        ],
+        "measuredGrassBandDepthWorld": {
+          "min": 31.75,
+          "max": 39.25
+        }
+      },
+      "source": {
+        "raw": "art/source/town-v5/round2/grass-edges/raw/curve.png",
+        "sha256": "f9ccc978b54e24c507d1bd0e9e7ccc49c587fb08caef83f50ad967502050856f",
+        "generatedAbsolutePath": "C:\\Users\\Phanu\\.codex\\generated_images\\01a24aad-c8c8-72b1-a0c0-d185bb7edbd5\\exec-429ae117-decd-4aa9-988c-f36cdf51e584.png"
+      },
+      "promptSHA256": "366dba0dec9d16b56b386917d671a4183774f28b8e4882169ec18058b5debc64"
+    }
+  ],
+  "paletteRole": "W2 ground producer exact shared grass palette",
+  "paletteRGB": [
+    [
+      53,
+      91,
+      54
+    ],
+    [
+      84,
+      124,
+      62
+    ],
+    [
+      120,
+      155,
+      75
+    ],
+    [
+      160,
+      181,
+      91
+    ]
+  ],
+  "planInputSnapshot": {
+    "path": "art/source/town-v5/round2/grass-edges/references/plan-input-snapshot.json",
+    "sha256": "babc08b7b3e0208c0fdc7c31ccf68bce1696c454dcfa5d60f9a16b73f4d14324",
+    "originalRepoPath": "art/source/town-v5/round2/plan.json",
+    "claimCommit": "37ae3080538b93c9e41d59289858641e68b96a74",
+    "mutableGlobalPlanNotBoundAsCurrent": true,
+    "latestHeadOverrides": "tufts moved to W2; corner_in uniform160/world80; phase-aware actual field callback required"
+  },
+  "sharedGroundReference": {
+    "path": "art/source/town-v5/round2/grass-edges/references/shared-grass-a.png",
+    "sha256": "3ca63134dbccfde6f91393ce97db3ac01351fd03fa73c5da72bc5e049deb1d86",
+    "originalWorkingPath": "D:/UPCLASS-W2/art/source/town-v5/round2/ground-tiles/native/tile_town5_grass_a.png",
+    "producerCommit": "5292ab430dbbe8dc266271551e194d4fe117f5b7"
+  },
+  "sourceOnly": true,
+  "PartAOnly": true,
+  "PartBAndCAllowed": false,
+  "HeadAccepted": false,
+  "ownerApproved": false,
+  "runtimeIntegrated": false,
+  "deployed": false,
+  "newCanonical": 0,
+  "readOnlyBindings": [
+    {
+      "path": "art/source/town-v5/round2/owner-request.txt",
+      "sha256": "7f75f0cf3bf75514771fc7ba492a3429c40c32075e5bdd5e6f9d38ea838aa6e6"
+    },
+    {
+      "path": "art/source/town-v5/round2/grass-edges/references/plan-input-snapshot.json",
+      "sha256": "babc08b7b3e0208c0fdc7c31ccf68bce1696c454dcfa5d60f9a16b73f4d14324"
+    },
+    {
+      "path": "art/source/town-v5/round2/read-only-baseline.json",
+      "sha256": "f8203ec25650066b01ea30f28b9ce6b577bcb3fe56e0722e91d830af595b8bcb"
+    },
+    {
+      "path": "art/source/town-v5/structure.json",
+      "sha256": "e57f99132e5fcfe0175d39b8e0ff0c031bc73b8eb2892ce9c19ce61b9f5147af"
+    },
+    {
+      "path": "art/incoming/hero_mage_default_idle_2f.png",
+      "sha256": "0ff7862cac754a5d27b5013e7f91cd4b7fc2d8dba9d9bebb58d94ca370efa7f3"
+    }
+  ],
+  "producerVisualInspectionComplete": true,
+  "proofFloorBindings": [
+    {
+      "path": "art/source/town-v5/round2/grass-edges/references/shared-grass-a.png",
+      "sha256": "3ca63134dbccfde6f91393ce97db3ac01351fd03fa73c5da72bc5e049deb1d86"
+    },
+    {
+      "path": "art/source/town-v5/round2/grass-edges/references/shared-grass-b.png",
+      "sha256": "edae291ecca3a373cc7f77c4710f3ff48623914f32e72bacb2ba6b8e5a8b5853"
+    },
+    {
+      "path": "art/source/town-v5/round2/grass-edges/references/shared-cobble-a.png",
+      "sha256": "5f78b40d3bc4a2bcd0bf208a224933d95967d7dc134ef09f13f9594bcdb97dd6"
+    }
+  ],
+  "conditionalWorldTilePhaseProofPlacements": [
+    {
+      "id": "corner_out",
+      "nativePosition": [
+        40,
+        12
+      ],
+      "rotationCCWDegrees": 0,
+      "staticNativeSHA256": "ad9612a05d9a8b993ee8477460f50668064f7d4a5ec0e7c11f68ae336f2f41b1",
+      "leafSourceSHA256": "488812545c83195360cd445b66b15af94cd0a632ea12539e23e0b8db05aab6b3",
+      "innerBandMaskSHA256": "ce44295fe4f117b9d54ed4751c64e5c1fa3dfbe8949aad0b9e2b6302243e99ce",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 4385,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "corner_in",
+      "nativePosition": [
+        40,
+        12
+      ],
+      "rotationCCWDegrees": 0,
+      "staticNativeSHA256": "800b303074802432578ac42d976b09a18262bab1c346c8ba2ea7be71021ea675",
+      "leafSourceSHA256": "e9751cc044b128c341c683a0c327d1e332629e70e5f5847446d5374552158b60",
+      "innerBandMaskSHA256": "a038d02f7bc6a71f15d7d518f2fb475f3a736956f125905599241fd81db4a777",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 2530,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "curve",
+      "nativePosition": [
+        40,
+        12
+      ],
+      "rotationCCWDegrees": 0,
+      "staticNativeSHA256": "6240d60e989e24ed996de70d86056b7f7ed188dbf2da39c29159f76ef90eace2",
+      "leafSourceSHA256": "adf08218a60f0f060d43a517206f82165948981e258f728927a2acc59277b1b4",
+      "innerBandMaskSHA256": "c7bf249b558e80e1a19e8d29f5a80a157cf99c12cf4a0a288d228c7824f1b790",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 10464,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "corner_out",
+      "nativePosition": [
+        76,
+        76
+      ],
+      "rotationCCWDegrees": 0,
+      "staticNativeSHA256": "ad9612a05d9a8b993ee8477460f50668064f7d4a5ec0e7c11f68ae336f2f41b1",
+      "leafSourceSHA256": "488812545c83195360cd445b66b15af94cd0a632ea12539e23e0b8db05aab6b3",
+      "innerBandMaskSHA256": "ce44295fe4f117b9d54ed4751c64e5c1fa3dfbe8949aad0b9e2b6302243e99ce",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 4457,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "corner_out",
+      "nativePosition": [
+        76,
+        76
+      ],
+      "rotationCCWDegrees": 90,
+      "staticNativeSHA256": "ad9612a05d9a8b993ee8477460f50668064f7d4a5ec0e7c11f68ae336f2f41b1",
+      "leafSourceSHA256": "488812545c83195360cd445b66b15af94cd0a632ea12539e23e0b8db05aab6b3",
+      "innerBandMaskSHA256": "ce44295fe4f117b9d54ed4751c64e5c1fa3dfbe8949aad0b9e2b6302243e99ce",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 4480,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "corner_out",
+      "nativePosition": [
+        76,
+        76
+      ],
+      "rotationCCWDegrees": 180,
+      "staticNativeSHA256": "ad9612a05d9a8b993ee8477460f50668064f7d4a5ec0e7c11f68ae336f2f41b1",
+      "leafSourceSHA256": "488812545c83195360cd445b66b15af94cd0a632ea12539e23e0b8db05aab6b3",
+      "innerBandMaskSHA256": "ce44295fe4f117b9d54ed4751c64e5c1fa3dfbe8949aad0b9e2b6302243e99ce",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 4409,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "corner_out",
+      "nativePosition": [
+        76,
+        76
+      ],
+      "rotationCCWDegrees": 270,
+      "staticNativeSHA256": "ad9612a05d9a8b993ee8477460f50668064f7d4a5ec0e7c11f68ae336f2f41b1",
+      "leafSourceSHA256": "488812545c83195360cd445b66b15af94cd0a632ea12539e23e0b8db05aab6b3",
+      "innerBandMaskSHA256": "ce44295fe4f117b9d54ed4751c64e5c1fa3dfbe8949aad0b9e2b6302243e99ce",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 4342,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "corner_in",
+      "nativePosition": [
+        60,
+        60
+      ],
+      "rotationCCWDegrees": 0,
+      "staticNativeSHA256": "800b303074802432578ac42d976b09a18262bab1c346c8ba2ea7be71021ea675",
+      "leafSourceSHA256": "e9751cc044b128c341c683a0c327d1e332629e70e5f5847446d5374552158b60",
+      "innerBandMaskSHA256": "a038d02f7bc6a71f15d7d518f2fb475f3a736956f125905599241fd81db4a777",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 2477,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "corner_in",
+      "nativePosition": [
+        60,
+        60
+      ],
+      "rotationCCWDegrees": 90,
+      "staticNativeSHA256": "800b303074802432578ac42d976b09a18262bab1c346c8ba2ea7be71021ea675",
+      "leafSourceSHA256": "e9751cc044b128c341c683a0c327d1e332629e70e5f5847446d5374552158b60",
+      "innerBandMaskSHA256": "a038d02f7bc6a71f15d7d518f2fb475f3a736956f125905599241fd81db4a777",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 2497,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "corner_in",
+      "nativePosition": [
+        60,
+        60
+      ],
+      "rotationCCWDegrees": 180,
+      "staticNativeSHA256": "800b303074802432578ac42d976b09a18262bab1c346c8ba2ea7be71021ea675",
+      "leafSourceSHA256": "e9751cc044b128c341c683a0c327d1e332629e70e5f5847446d5374552158b60",
+      "innerBandMaskSHA256": "a038d02f7bc6a71f15d7d518f2fb475f3a736956f125905599241fd81db4a777",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 2490,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "corner_in",
+      "nativePosition": [
+        60,
+        60
+      ],
+      "rotationCCWDegrees": 270,
+      "staticNativeSHA256": "800b303074802432578ac42d976b09a18262bab1c346c8ba2ea7be71021ea675",
+      "leafSourceSHA256": "e9751cc044b128c341c683a0c327d1e332629e70e5f5847446d5374552158b60",
+      "innerBandMaskSHA256": "a038d02f7bc6a71f15d7d518f2fb475f3a736956f125905599241fd81db4a777",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 2501,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "curve",
+      "nativePosition": [
+        12,
+        12
+      ],
+      "rotationCCWDegrees": 0,
+      "staticNativeSHA256": "6240d60e989e24ed996de70d86056b7f7ed188dbf2da39c29159f76ef90eace2",
+      "leafSourceSHA256": "adf08218a60f0f060d43a517206f82165948981e258f728927a2acc59277b1b4",
+      "innerBandMaskSHA256": "c7bf249b558e80e1a19e8d29f5a80a157cf99c12cf4a0a288d228c7824f1b790",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 10824,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "curve",
+      "nativePosition": [
+        12,
+        12
+      ],
+      "rotationCCWDegrees": 90,
+      "staticNativeSHA256": "6240d60e989e24ed996de70d86056b7f7ed188dbf2da39c29159f76ef90eace2",
+      "leafSourceSHA256": "adf08218a60f0f060d43a517206f82165948981e258f728927a2acc59277b1b4",
+      "innerBandMaskSHA256": "c7bf249b558e80e1a19e8d29f5a80a157cf99c12cf4a0a288d228c7824f1b790",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 10684,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "curve",
+      "nativePosition": [
+        12,
+        12
+      ],
+      "rotationCCWDegrees": 180,
+      "staticNativeSHA256": "6240d60e989e24ed996de70d86056b7f7ed188dbf2da39c29159f76ef90eace2",
+      "leafSourceSHA256": "adf08218a60f0f060d43a517206f82165948981e258f728927a2acc59277b1b4",
+      "innerBandMaskSHA256": "c7bf249b558e80e1a19e8d29f5a80a157cf99c12cf4a0a288d228c7824f1b790",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 10665,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "curve",
+      "nativePosition": [
+        12,
+        12
+      ],
+      "rotationCCWDegrees": 270,
+      "staticNativeSHA256": "6240d60e989e24ed996de70d86056b7f7ed188dbf2da39c29159f76ef90eace2",
+      "leafSourceSHA256": "adf08218a60f0f060d43a517206f82165948981e258f728927a2acc59277b1b4",
+      "innerBandMaskSHA256": "c7bf249b558e80e1a19e8d29f5a80a157cf99c12cf4a0a288d228c7824f1b790",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 10668,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "fringe_a",
+      "nativePosition": [
+        -256,
+        432
+      ],
+      "rotationCCWDegrees": 0,
+      "staticNativeSHA256": "10f7b86536805d9e53be732e9fcae21e58623230ecc9a9b665ee8c2f06f942cc",
+      "leafSourceSHA256": "80871daccf9a65cb6e1557da8f3d50d976330cb0c17cb81d923705e2d15069b8",
+      "innerBandMaskSHA256": "6b253bb9a321b3e3776e62008d325664166963de816d6b66900075edf2486d83",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 7244,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "fringe_a",
+      "nativePosition": [
+        0,
+        432
+      ],
+      "rotationCCWDegrees": 0,
+      "staticNativeSHA256": "10f7b86536805d9e53be732e9fcae21e58623230ecc9a9b665ee8c2f06f942cc",
+      "leafSourceSHA256": "80871daccf9a65cb6e1557da8f3d50d976330cb0c17cb81d923705e2d15069b8",
+      "innerBandMaskSHA256": "6b253bb9a321b3e3776e62008d325664166963de816d6b66900075edf2486d83",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 7244,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "fringe_b",
+      "nativePosition": [
+        432,
+        -256
+      ],
+      "rotationCCWDegrees": 90,
+      "staticNativeSHA256": "1c7a9718847185edcee429d2da4d2cb2d40f47787abc5ab9e183e5a117368a59",
+      "leafSourceSHA256": "8e88875292b957b581c0aa20a08de22dc6a8c91dfc153fbfed726459397237ed",
+      "innerBandMaskSHA256": "ff051d577013a1525dc7a58841c9d058cdb88462bbf3a827f361e90b6ae8248f",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 7456,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "fringe_b",
+      "nativePosition": [
+        432,
+        0
+      ],
+      "rotationCCWDegrees": 90,
+      "staticNativeSHA256": "1c7a9718847185edcee429d2da4d2cb2d40f47787abc5ab9e183e5a117368a59",
+      "leafSourceSHA256": "8e88875292b957b581c0aa20a08de22dc6a8c91dfc153fbfed726459397237ed",
+      "innerBandMaskSHA256": "ff051d577013a1525dc7a58841c9d058cdb88462bbf3a827f361e90b6ae8248f",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 7456,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "curve",
+      "nativePosition": [
+        256,
+        256
+      ],
+      "rotationCCWDegrees": 0,
+      "staticNativeSHA256": "6240d60e989e24ed996de70d86056b7f7ed188dbf2da39c29159f76ef90eace2",
+      "leafSourceSHA256": "adf08218a60f0f060d43a517206f82165948981e258f728927a2acc59277b1b4",
+      "innerBandMaskSHA256": "c7bf249b558e80e1a19e8d29f5a80a157cf99c12cf4a0a288d228c7824f1b790",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 1459,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "fringe_a",
+      "nativePosition": [
+        -256,
+        432
+      ],
+      "rotationCCWDegrees": 0,
+      "staticNativeSHA256": "10f7b86536805d9e53be732e9fcae21e58623230ecc9a9b665ee8c2f06f942cc",
+      "leafSourceSHA256": "80871daccf9a65cb6e1557da8f3d50d976330cb0c17cb81d923705e2d15069b8",
+      "innerBandMaskSHA256": "6b253bb9a321b3e3776e62008d325664166963de816d6b66900075edf2486d83",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 7244,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "fringe_a",
+      "nativePosition": [
+        0,
+        432
+      ],
+      "rotationCCWDegrees": 0,
+      "staticNativeSHA256": "10f7b86536805d9e53be732e9fcae21e58623230ecc9a9b665ee8c2f06f942cc",
+      "leafSourceSHA256": "80871daccf9a65cb6e1557da8f3d50d976330cb0c17cb81d923705e2d15069b8",
+      "innerBandMaskSHA256": "6b253bb9a321b3e3776e62008d325664166963de816d6b66900075edf2486d83",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 7244,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "fringe_b",
+      "nativePosition": [
+        432,
+        -256
+      ],
+      "rotationCCWDegrees": 90,
+      "staticNativeSHA256": "1c7a9718847185edcee429d2da4d2cb2d40f47787abc5ab9e183e5a117368a59",
+      "leafSourceSHA256": "8e88875292b957b581c0aa20a08de22dc6a8c91dfc153fbfed726459397237ed",
+      "innerBandMaskSHA256": "ff051d577013a1525dc7a58841c9d058cdb88462bbf3a827f361e90b6ae8248f",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 7456,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "fringe_b",
+      "nativePosition": [
+        432,
+        0
+      ],
+      "rotationCCWDegrees": 90,
+      "staticNativeSHA256": "1c7a9718847185edcee429d2da4d2cb2d40f47787abc5ab9e183e5a117368a59",
+      "leafSourceSHA256": "8e88875292b957b581c0aa20a08de22dc6a8c91dfc153fbfed726459397237ed",
+      "innerBandMaskSHA256": "ff051d577013a1525dc7a58841c9d058cdb88462bbf3a827f361e90b6ae8248f",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 7456,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "curve",
+      "nativePosition": [
+        256,
+        256
+      ],
+      "rotationCCWDegrees": 0,
+      "staticNativeSHA256": "6240d60e989e24ed996de70d86056b7f7ed188dbf2da39c29159f76ef90eace2",
+      "leafSourceSHA256": "adf08218a60f0f060d43a517206f82165948981e258f728927a2acc59277b1b4",
+      "innerBandMaskSHA256": "c7bf249b558e80e1a19e8d29f5a80a157cf99c12cf4a0a288d228c7824f1b790",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 0,
+        "phaseNative": [
+          0,
+          0
+        ],
+        "usesBothGrassAB": false,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 1459,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "fringe_a",
+      "nativePosition": [
+        432,
+        768
+      ],
+      "rotationCCWDegrees": 90,
+      "staticNativeSHA256": "10f7b86536805d9e53be732e9fcae21e58623230ecc9a9b665ee8c2f06f942cc",
+      "leafSourceSHA256": "80871daccf9a65cb6e1557da8f3d50d976330cb0c17cb81d923705e2d15069b8",
+      "innerBandMaskSHA256": "6b253bb9a321b3e3776e62008d325664166963de816d6b66900075edf2486d83",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 901,
+        "phaseNative": [
+          37,
+          55
+        ],
+        "usesBothGrassAB": true,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 7391,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "fringe_a",
+      "nativePosition": [
+        432,
+        512
+      ],
+      "rotationCCWDegrees": 90,
+      "staticNativeSHA256": "10f7b86536805d9e53be732e9fcae21e58623230ecc9a9b665ee8c2f06f942cc",
+      "leafSourceSHA256": "80871daccf9a65cb6e1557da8f3d50d976330cb0c17cb81d923705e2d15069b8",
+      "innerBandMaskSHA256": "6b253bb9a321b3e3776e62008d325664166963de816d6b66900075edf2486d83",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 901,
+        "phaseNative": [
+          37,
+          55
+        ],
+        "usesBothGrassAB": true,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 7391,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "fringe_b",
+      "nativePosition": [
+        -256,
+        256
+      ],
+      "rotationCCWDegrees": 180,
+      "staticNativeSHA256": "1c7a9718847185edcee429d2da4d2cb2d40f47787abc5ab9e183e5a117368a59",
+      "leafSourceSHA256": "8e88875292b957b581c0aa20a08de22dc6a8c91dfc153fbfed726459397237ed",
+      "innerBandMaskSHA256": "ff051d577013a1525dc7a58841c9d058cdb88462bbf3a827f361e90b6ae8248f",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 901,
+        "phaseNative": [
+          37,
+          55
+        ],
+        "usesBothGrassAB": true,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 7365,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "fringe_b",
+      "nativePosition": [
+        0,
+        256
+      ],
+      "rotationCCWDegrees": 180,
+      "staticNativeSHA256": "1c7a9718847185edcee429d2da4d2cb2d40f47787abc5ab9e183e5a117368a59",
+      "leafSourceSHA256": "8e88875292b957b581c0aa20a08de22dc6a8c91dfc153fbfed726459397237ed",
+      "innerBandMaskSHA256": "ff051d577013a1525dc7a58841c9d058cdb88462bbf3a827f361e90b6ae8248f",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 901,
+        "phaseNative": [
+          37,
+          55
+        ],
+        "usesBothGrassAB": true,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 7365,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "curve",
+      "nativePosition": [
+        256,
+        256
+      ],
+      "rotationCCWDegrees": 90,
+      "staticNativeSHA256": "6240d60e989e24ed996de70d86056b7f7ed188dbf2da39c29159f76ef90eace2",
+      "leafSourceSHA256": "adf08218a60f0f060d43a517206f82165948981e258f728927a2acc59277b1b4",
+      "innerBandMaskSHA256": "c7bf249b558e80e1a19e8d29f5a80a157cf99c12cf4a0a288d228c7824f1b790",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 901,
+        "phaseNative": [
+          37,
+          55
+        ],
+        "usesBothGrassAB": true,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 10832,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "fringe_a",
+      "nativePosition": [
+        768,
+        256
+      ],
+      "rotationCCWDegrees": 180,
+      "staticNativeSHA256": "10f7b86536805d9e53be732e9fcae21e58623230ecc9a9b665ee8c2f06f942cc",
+      "leafSourceSHA256": "80871daccf9a65cb6e1557da8f3d50d976330cb0c17cb81d923705e2d15069b8",
+      "innerBandMaskSHA256": "6b253bb9a321b3e3776e62008d325664166963de816d6b66900075edf2486d83",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 655,
+        "phaseNative": [
+          91,
+          13
+        ],
+        "usesBothGrassAB": true,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 7508,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "fringe_a",
+      "nativePosition": [
+        512,
+        256
+      ],
+      "rotationCCWDegrees": 180,
+      "staticNativeSHA256": "10f7b86536805d9e53be732e9fcae21e58623230ecc9a9b665ee8c2f06f942cc",
+      "leafSourceSHA256": "80871daccf9a65cb6e1557da8f3d50d976330cb0c17cb81d923705e2d15069b8",
+      "innerBandMaskSHA256": "6b253bb9a321b3e3776e62008d325664166963de816d6b66900075edf2486d83",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 655,
+        "phaseNative": [
+          91,
+          13
+        ],
+        "usesBothGrassAB": true,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 7508,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "fringe_b",
+      "nativePosition": [
+        256,
+        768
+      ],
+      "rotationCCWDegrees": 270,
+      "staticNativeSHA256": "1c7a9718847185edcee429d2da4d2cb2d40f47787abc5ab9e183e5a117368a59",
+      "leafSourceSHA256": "8e88875292b957b581c0aa20a08de22dc6a8c91dfc153fbfed726459397237ed",
+      "innerBandMaskSHA256": "ff051d577013a1525dc7a58841c9d058cdb88462bbf3a827f361e90b6ae8248f",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 655,
+        "phaseNative": [
+          91,
+          13
+        ],
+        "usesBothGrassAB": true,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 7332,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "fringe_b",
+      "nativePosition": [
+        256,
+        512
+      ],
+      "rotationCCWDegrees": 270,
+      "staticNativeSHA256": "1c7a9718847185edcee429d2da4d2cb2d40f47787abc5ab9e183e5a117368a59",
+      "leafSourceSHA256": "8e88875292b957b581c0aa20a08de22dc6a8c91dfc153fbfed726459397237ed",
+      "innerBandMaskSHA256": "ff051d577013a1525dc7a58841c9d058cdb88462bbf3a827f361e90b6ae8248f",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 655,
+        "phaseNative": [
+          91,
+          13
+        ],
+        "usesBothGrassAB": true,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 7332,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "curve",
+      "nativePosition": [
+        256,
+        256
+      ],
+      "rotationCCWDegrees": 180,
+      "staticNativeSHA256": "6240d60e989e24ed996de70d86056b7f7ed188dbf2da39c29159f76ef90eace2",
+      "leafSourceSHA256": "adf08218a60f0f060d43a517206f82165948981e258f728927a2acc59277b1b4",
+      "innerBandMaskSHA256": "c7bf249b558e80e1a19e8d29f5a80a157cf99c12cf4a0a288d228c7824f1b790",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 655,
+        "phaseNative": [
+          91,
+          13
+        ],
+        "usesBothGrassAB": true,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 10905,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "fringe_a",
+      "nativePosition": [
+        256,
+        -256
+      ],
+      "rotationCCWDegrees": 270,
+      "staticNativeSHA256": "10f7b86536805d9e53be732e9fcae21e58623230ecc9a9b665ee8c2f06f942cc",
+      "leafSourceSHA256": "80871daccf9a65cb6e1557da8f3d50d976330cb0c17cb81d923705e2d15069b8",
+      "innerBandMaskSHA256": "6b253bb9a321b3e3776e62008d325664166963de816d6b66900075edf2486d83",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 1321,
+        "phaseNative": [
+          9,
+          103
+        ],
+        "usesBothGrassAB": true,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 7513,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "fringe_a",
+      "nativePosition": [
+        256,
+        0
+      ],
+      "rotationCCWDegrees": 270,
+      "staticNativeSHA256": "10f7b86536805d9e53be732e9fcae21e58623230ecc9a9b665ee8c2f06f942cc",
+      "leafSourceSHA256": "80871daccf9a65cb6e1557da8f3d50d976330cb0c17cb81d923705e2d15069b8",
+      "innerBandMaskSHA256": "6b253bb9a321b3e3776e62008d325664166963de816d6b66900075edf2486d83",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 1321,
+        "phaseNative": [
+          9,
+          103
+        ],
+        "usesBothGrassAB": true,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 7513,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "fringe_b",
+      "nativePosition": [
+        768,
+        432
+      ],
+      "rotationCCWDegrees": 0,
+      "staticNativeSHA256": "1c7a9718847185edcee429d2da4d2cb2d40f47787abc5ab9e183e5a117368a59",
+      "leafSourceSHA256": "8e88875292b957b581c0aa20a08de22dc6a8c91dfc153fbfed726459397237ed",
+      "innerBandMaskSHA256": "ff051d577013a1525dc7a58841c9d058cdb88462bbf3a827f361e90b6ae8248f",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 1321,
+        "phaseNative": [
+          9,
+          103
+        ],
+        "usesBothGrassAB": true,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 7403,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "fringe_b",
+      "nativePosition": [
+        512,
+        432
+      ],
+      "rotationCCWDegrees": 0,
+      "staticNativeSHA256": "1c7a9718847185edcee429d2da4d2cb2d40f47787abc5ab9e183e5a117368a59",
+      "leafSourceSHA256": "8e88875292b957b581c0aa20a08de22dc6a8c91dfc153fbfed726459397237ed",
+      "innerBandMaskSHA256": "ff051d577013a1525dc7a58841c9d058cdb88462bbf3a827f361e90b6ae8248f",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 1321,
+        "phaseNative": [
+          9,
+          103
+        ],
+        "usesBothGrassAB": true,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 7403,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    },
+    {
+      "id": "curve",
+      "nativePosition": [
+        256,
+        256
+      ],
+      "rotationCCWDegrees": 270,
+      "staticNativeSHA256": "6240d60e989e24ed996de70d86056b7f7ed188dbf2da39c29159f76ef90eace2",
+      "leafSourceSHA256": "adf08218a60f0f060d43a517206f82165948981e258f728927a2acc59277b1b4",
+      "innerBandMaskSHA256": "c7bf249b558e80e1a19e8d29f5a80a157cf99c12cf4a0a288d228c7824f1b790",
+      "actualWorldMaterial": {
+        "callback": "sampleGrassMaterialWorld(wx,wy)",
+        "seed": 1321,
+        "phaseNative": [
+          9,
+          103
+        ],
+        "usesBothGrassAB": true,
+        "virtualGrassEvenOnStone": true,
+        "currentFloorRGBNeverSampled": true
+      },
+      "changedRGBPixelsInsideBand": 10580,
+      "alphaDifferingPixels": 0,
+      "frontRGBDifferingPixelsWhereMaskZero": 0,
+      "conditionalMaterialMappingApplied": true
+    }
+  ],
+  "previews": [
+    {
+      "path": "docs/art-previews/town-v5-r2-grass-fringes-native.png",
+      "sha256": "b118a289ef553cd7fc9f565552b83052cc577b47ead3e2fed270c8337bc40e10",
+      "size": [
+        1024,
+        590
+      ],
+      "native1x": true
+    },
+    {
+      "path": "docs/art-previews/town-v5-r2-grass-all-nine-joins.png",
+      "sha256": "1e7cb3bb014f0225b3d491cde6854cd5baa2e01c476f5af936a82e6162dc7f3d",
+      "size": [
+        1536,
+        510
+      ],
+      "native1x": true,
+      "orderedPairs": 9
+    },
+    {
+      "path": "docs/art-previews/town-v5-r2-grass-random-three-seeds.png",
+      "sha256": "b78057242c95215619d4d8a714610a32401a92f22e6ee8a67f716a68a1823d86",
+      "size": [
+        2304,
+        510
+      ],
+      "native1x": true,
+      "arrangements": [
+        {
+          "seed": 2701,
+          "rows": [
+            [
+              "fringe_b",
+              "fringe_c",
+              "fringe_a"
+            ],
+            [
+              "fringe_b",
+              "fringe_c",
+              "fringe_c"
+            ],
+            [
+              "fringe_b",
+              "fringe_c",
+              "fringe_c"
+            ]
+          ]
+        },
+        {
+          "seed": 5707,
+          "rows": [
+            [
+              "fringe_c",
+              "fringe_a",
+              "fringe_c"
+            ],
+            [
+              "fringe_b",
+              "fringe_b",
+              "fringe_c"
+            ],
+            [
+              "fringe_a",
+              "fringe_c",
+              "fringe_b"
+            ]
+          ]
+        },
+        {
+          "seed": 9109,
+          "rows": [
+            [
+              "fringe_a",
+              "fringe_b",
+              "fringe_c"
+            ],
+            [
+              "fringe_a",
+              "fringe_b",
+              "fringe_b"
+            ],
+            [
+              "fringe_a",
+              "fringe_b",
+              "fringe_b"
+            ]
+          ]
+        }
+      ],
+      "verticalFringeTilingNotClaimed": true
+    },
+    {
+      "path": "docs/art-previews/town-v5-r2-grass-rotate90.png",
+      "sha256": "25e2e2dc6f7e8170e93fd37b51b80cfd3d3fbb1db69b7848e6fe8aad76ba6f70",
+      "size": [
+        1280,
+        1020
+      ],
+      "native1x": true,
+      "angles": [
+        0,
+        90,
+        180,
+        270
+      ]
+    },
+    {
+      "path": "docs/art-previews/town-v5-r2-grass-game-scale.png",
+      "sha256": "a13b61c8aecd5bc950233044a27dc2c4d61ff9578b0a129452b80b752893a769",
+      "size": [
+        1920,
+        1080
+      ],
+      "placements": [
+        {
+          "id": "fringe_a",
+          "screen": [
+            0,
+            540
+          ],
+          "drawScaleWorld": 0.5,
+          "camera": 1.6875
+        },
+        {
+          "id": "fringe_a",
+          "screen": [
+            216,
+            540
+          ],
+          "drawScaleWorld": 0.5,
+          "camera": 1.6875
+        },
+        {
+          "id": "fringe_b",
+          "screen": [
+            432,
+            540
+          ],
+          "drawScaleWorld": 0.5,
+          "camera": 1.6875
+        },
+        {
+          "id": "fringe_c",
+          "screen": [
+            648,
+            540
+          ],
+          "drawScaleWorld": 0.5,
+          "camera": 1.6875
+        },
+        {
+          "id": "fringe_b",
+          "screen": [
+            864,
+            540
+          ],
+          "drawScaleWorld": 0.5,
+          "camera": 1.6875
+        },
+        {
+          "id": "fringe_c",
+          "screen": [
+            1080,
+            540
+          ],
+          "drawScaleWorld": 0.5,
+          "camera": 1.6875
+        },
+        {
+          "id": "fringe_b",
+          "screen": [
+            1296,
+            540
+          ],
+          "drawScaleWorld": 0.5,
+          "camera": 1.6875
+        },
+        {
+          "id": "fringe_b",
+          "screen": [
+            1512,
+            540
+          ],
+          "drawScaleWorld": 0.5,
+          "camera": 1.6875
+        },
+        {
+          "id": "fringe_c",
+          "screen": [
+            1728,
+            540
+          ],
+          "drawScaleWorld": 0.5,
+          "camera": 1.6875
+        }
+      ],
+      "actor": {
+        "path": "art/incoming/hero_mage_default_idle_2f.png",
+        "sha256": "0ff7862cac754a5d27b5013e7f91cd4b7fc2d8dba9d9bebb58d94ca370efa7f3",
+        "camera": 1.6875,
+        "bodyDrawScale": 0.5,
+        "nominalBodyScreen": 126.5625
+      },
+      "layoutOrRuntimeClaim": false
+    },
+    {
+      "path": "docs/art-previews/town-v5-r2-grass-corners-curve-native.png",
+      "sha256": "a344cfff9f0657ccd56fed8924b0e8bc276aac702a89ff3f25e6df25c87b854c",
+      "size": [
+        1440,
+        700
+      ],
+      "native1x": true,
+      "componentOnly": true
+    },
+    {
+      "path": "docs/art-previews/town-v5-r2-grass-corners-rotate90.png",
+      "sha256": "114821a96fde73144042c8288a39e3626603f063ccd6e680152caf39c2971c99",
+      "size": [
+        1280,
+        1020
+      ],
+      "native1x": true,
+      "angles": [
+        0,
+        90,
+        180,
+        270
+      ]
+    },
+    {
+      "path": "docs/art-previews/town-v5-r2-grass-curve-with-strip-joins.png",
+      "sha256": "1da106b70a0ceafc991abde4a074246f11cd71a7b518cc31422d7cc006555492",
+      "size": [
+        768,
+        768
+      ],
+      "native1x": true,
+      "backgroundZoneRadiusWorld": 88,
+      "decorativeOverlayNominalOuterRadiusWorld": 128,
+      "exactCornerCapRGBAJoinNotClaimed": true,
+      "grassShapeBackgroundOnly": true,
+      "conditionalInnerBandWorldTileMapping": true
+    },
+    {
+      "path": "docs/art-previews/town-v5-r2-grass-phase-rotation-counterproof.png",
+      "sha256": "4ca1d4b58f601c7219a715c6ac05c49d471601ce58b33dfb71c2ccc4b14146b2",
+      "size": [
+        1536,
+        1600
+      ],
+      "native1x": true,
+      "cases": [
+        {
+          "rotation": 0,
+          "phaseNative": [
+            0,
+            0
+          ],
+          "seed": 0,
+          "useBoth": false
+        },
+        {
+          "rotation": 90,
+          "phaseNative": [
+            37,
+            55
+          ],
+          "seed": 901,
+          "useBoth": true
+        },
+        {
+          "rotation": 180,
+          "phaseNative": [
+            91,
+            13
+          ],
+          "seed": 655,
+          "useBoth": true
+        },
+        {
+          "rotation": 270,
+          "phaseNative": [
+            9,
+            103
+          ],
+          "seed": 1321,
+          "useBoth": true
+        }
+      ],
+      "productionSelectorNotInvented": true,
+      "geometryAndBackgroundFieldRotatedTogether": true
+    }
+  ],
+  "producerVisualReviewEvidence": [
+    {
+      "path": "docs/art-previews/town-v5-r2-grass-fringes-native.png",
+      "sha256": "b118a289ef553cd7fc9f565552b83052cc577b47ead3e2fed270c8337bc40e10",
+      "openedActualSavedImage": true
+    },
+    {
+      "path": "docs/art-previews/town-v5-r2-grass-all-nine-joins.png",
+      "sha256": "1e7cb3bb014f0225b3d491cde6854cd5baa2e01c476f5af936a82e6162dc7f3d",
+      "openedActualSavedImage": true
+    },
+    {
+      "path": "docs/art-previews/town-v5-r2-grass-random-three-seeds.png",
+      "sha256": "b78057242c95215619d4d8a714610a32401a92f22e6ee8a67f716a68a1823d86",
+      "openedActualSavedImage": true
+    },
+    {
+      "path": "docs/art-previews/town-v5-r2-grass-rotate90.png",
+      "sha256": "25e2e2dc6f7e8170e93fd37b51b80cfd3d3fbb1db69b7848e6fe8aad76ba6f70",
+      "openedActualSavedImage": true
+    },
+    {
+      "path": "docs/art-previews/town-v5-r2-grass-game-scale.png",
+      "sha256": "a13b61c8aecd5bc950233044a27dc2c4d61ff9578b0a129452b80b752893a769",
+      "openedActualSavedImage": true
+    },
+    {
+      "path": "docs/art-previews/town-v5-r2-grass-corners-curve-native.png",
+      "sha256": "a344cfff9f0657ccd56fed8924b0e8bc276aac702a89ff3f25e6df25c87b854c",
+      "openedActualSavedImage": true
+    },
+    {
+      "path": "docs/art-previews/town-v5-r2-grass-corners-rotate90.png",
+      "sha256": "114821a96fde73144042c8288a39e3626603f063ccd6e680152caf39c2971c99",
+      "openedActualSavedImage": true
+    },
+    {
+      "path": "docs/art-previews/town-v5-r2-grass-curve-with-strip-joins.png",
+      "sha256": "1da106b70a0ceafc991abde4a074246f11cd71a7b518cc31422d7cc006555492",
+      "openedActualSavedImage": true
+    },
+    {
+      "path": "docs/art-previews/town-v5-r2-grass-phase-rotation-counterproof.png",
+      "sha256": "4ca1d4b58f601c7219a715c6ac05c49d471601ce58b33dfb71c2ccc4b14146b2",
+      "openedActualSavedImage": true
+    }
+  ],
+  "producerVisualReviewScope": "Final saved source/joins/material/rotation/corner/phase proof images inspected by resumed finisher; source-only, no owner or runtime approval."
+}

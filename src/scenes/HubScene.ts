@@ -12,6 +12,7 @@ import { duckMusic, playMusic } from '../render/music';
 import * as sfx from '../render/sfx';
 import { TEX, makeRunTextures } from '../render/textures';
 import { TOWN_CITY, addOccluders, addSigns, addTownActor, fitSign, npcHeadUrl, preloadTownArt, setupTownArt } from '../render/townArt';
+import { addTownCentre, preloadTownCentre } from '../render/townCentre';
 import { textStyle } from '../render/ui';
 import { DT } from '../sim/constants';
 import { wornGearLook } from '../sim/gearLook';
@@ -28,12 +29,20 @@ import type { RunData } from './RunScene';
  * keepers, and leaves over the south bridge for the world map. The HUD is the reference's own frame art (src/ui/hubUi.ts).
  *
  * Scale (town-reference-v4.json sharedActorContract): the world is the 1536×1024 reference at ×2; heroes and NPCs are the
- * same 192 px sheets drawn at half size, 75 world units tall. On a 1536×1024 screen the camera's zoom is 0.5, so the whole
- * town shows exactly like the reference with everyone 37.5 px tall. Other screens fill the window (no letterbox) and
- * follow the hero; the zoom never drops below MIN_ZOOM, so people stay at least 30 px tall on small screens.
+ * same 192 px sheets drawn at half size, 75 world units tall. The centre (guild hall, fountain plaza) is rebuilt from
+ * Codex's TOWN-V5 pieces at 2 px per world unit (src/render/townCentre.ts); the rest is still the v4 plate until Part B.
+ *
+ * The camera is the stage camera (task C22, owner 2026-12-06): VIEW_HEIGHT world units tall like src/scenes/RunScene.ts,
+ * following the hero. The mouse wheel zooms out as far as the whole town filling the window, and back in.
  */
 
+/** The stage camera (src/scenes/RunScene.ts): this many world units tall, at least VIEW_MIN_WIDTH wide. */
+const VIEW_HEIGHT = 640;
+const VIEW_MIN_WIDTH = 440;
+/** Zoomed out with the wheel, people stay at least 30 px tall. */
 const MIN_ZOOM = 0.4;
+/** One wheel notch zooms by this factor. */
+const WHEEL_STEP = 0.88;
 const DEPTH = { plate: -1e7, shadow: -1e6, signs: 1e7, labels: 1e7 + 10, marks: 1e7 + 11 };
 /** How close (world units) the hero must be for a keeper's name to show. */
 const NAME_RANGE = 150;
@@ -101,6 +110,8 @@ export class HubScene extends Phaser.Scene {
   private joy = { id: -1, ox: 0, oy: 0, x: 0, y: 0, radius: 56 };
   private accumulator = 0;
   private zoom = 0.5;
+  /** Wheel zoom: 1 is the stage camera; smaller shows more of the town. */
+  private zoomOut = 1;
   private clock = 0;
   /** The bridge opens the world map once per visit to its end, not every frame the hero stands there. */
   private exitArmed = true;
@@ -116,6 +127,7 @@ export class HubScene extends Phaser.Scene {
 
   preload(): void {
     preloadTownArt(this);
+    preloadTownCentre(this);
   }
 
   create(data: HubData = {}): void {
@@ -149,6 +161,7 @@ export class HubScene extends Phaser.Scene {
     this.world = new TownWorld(TOWN_SPAWN[arrival]);
 
     this.add.image(0, 0, TOWN_CITY).setOrigin(0, 0).setScale(TOWN_SCALE).setDepth(DEPTH.plate);
+    addTownCentre(this, DEPTH.plate + 1);
     addOccluders(this);
     this.buildPeople();
     for (const sign of addSigns(this, DEPTH.signs, t)) this.labels.push({ text: sign.text, key: sign.key, room: sign.room });
@@ -308,6 +321,14 @@ export class HubScene extends Phaser.Scene {
       this.joy.x = pointer.x;
       this.joy.y = pointer.y;
     });
+    this.input.on('wheel', (_pointer: Phaser.Input.Pointer, _over: unknown, _dx: number, dy: number) => {
+      if (this.ui.isOpen || dy === 0) return;
+      this.zoomOut *= dy > 0 ? WHEEL_STEP : 1 / WHEEL_STEP;
+      this.fitZoom();
+      const resolution = Math.max(1, Math.min(3, this.zoom * 2 * (window.devicePixelRatio || 1)));
+      for (const label of this.labels) label.text.setResolution(resolution);
+      this.online?.setResolution(resolution);
+    });
     const release = (pointer: Phaser.Input.Pointer) => {
       if (pointer.id === this.joy.id) this.joy.id = -1;
     };
@@ -353,11 +374,20 @@ export class HubScene extends Phaser.Scene {
     this.ui.drawJoystick(joy.id !== -1, joy.ox, joy.oy, joy.x, joy.y, joy.radius);
   }
 
-  /** The zoom that fills the window with town (0.5 on the 1536×1024 reference screen), never below MIN_ZOOM. */
+  /** The stage camera's zoom, or less after the wheel, but never less than the whole town filling the window. */
+  private fitZoom(): void {
+    const { width, height } = this.scale;
+    const stage = Math.min(height / VIEW_HEIGHT, width / VIEW_MIN_WIDTH);
+    const whole = Math.max(width / TOWN_W, height / TOWN_H, MIN_ZOOM);
+    this.zoomOut = Phaser.Math.Clamp(this.zoomOut, Math.min(1, whole / stage), 1);
+    this.zoom = Math.max(whole, stage * this.zoomOut);
+    this.cameras.main.setZoom(this.zoom);
+  }
+
   private applySize(): void {
     const { width, height } = this.scale;
-    this.zoom = Math.max(width / TOWN_W, height / TOWN_H, MIN_ZOOM);
-    this.cameras.main.setSize(width, height).setZoom(this.zoom);
+    this.cameras.main.setSize(width, height);
+    this.fitZoom();
     this.joy.radius = Math.max(44, Math.min(72, Math.min(width, height) * 0.1));
     const resolution = Math.max(1, Math.min(3, this.zoom * 2 * (window.devicePixelRatio || 1)));
     for (const label of this.labels) label.text.setResolution(resolution);

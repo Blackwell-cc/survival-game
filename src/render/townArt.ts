@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { NPC_SHEETS, TOWN_OCCLUDERS, TOWN_SCALE, TOWN_SIGNS, TOWN_WALK, type NpcSheetId, type Occluder } from '../data/town';
 import { inPoly, inShape } from '../sim/town';
+import { centreCover } from './townCentre';
 
 /**
  * Town reference v4 drawing helpers (src/scenes/HubScene.ts): the city plate, the pieces of it drawn again over the hero
@@ -100,6 +101,8 @@ function cutOccluder(scene: Phaser.Scene, plate: HTMLImageElement, o: Occluder, 
       const i = (y * w + x) * 4;
       if (!inPoly(o.poly, px, py)) d[i + 3] = 0;
       else if (o.key && paving(d[i], d[i + 1], d[i + 2]) && TOWN_WALK.some((s) => inShape(s, px, py))) d[i + 3] = 0;
+      // Where the rebuilt centre's ground covers the plate, so does it cover this piece of the plate.
+      else d[i + 3] = Math.round(d[i + 3] * (1 - centreCover(px * TOWN_SCALE, py * TOWN_SCALE)));
     }
   }
   ctx.putImageData(image, 0, 0);

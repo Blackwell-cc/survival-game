@@ -132,15 +132,7 @@ export interface Occluder {
 }
 
 export const TOWN_OCCLUDERS: readonly Occluder[] = [
-  { id: 'fountain', poly: [[700, 292], [818, 292], [850, 380], [912, 410], [918, 500], [868, 540], [684, 540], [632, 500], [638, 410], [700, 380]], foot: 467, key: true },
-  { id: 'gardenNW', poly: [[525, 270], [612, 240], [690, 296], [690, 356], [540, 358], [522, 330]], foot: 354, key: true },
-  { id: 'gardenNE', poly: [[860, 290], [945, 248], [970, 248], [1030, 280], [1032, 354], [868, 356]], foot: 354, key: true },
-  { id: 'stairsW', poly: [[598, 180], [700, 180], [700, 288], [598, 288]], foot: 286, key: true },
-  { id: 'stairsE', poly: [[846, 196], [900, 196], [900, 290], [846, 290]], foot: 288, key: true },
-  { id: 'lampW', poly: [[508, 390], [532, 390], [532, 482], [508, 482]], foot: 478, key: true },
-  { id: 'bannerW', poly: [[574, 402], [622, 402], [622, 524], [574, 524]], foot: 520, key: true },
-  { id: 'bannerE', poly: [[906, 402], [954, 402], [954, 524], [906, 524]], foot: 520, key: true },
-  { id: 'lampE', poly: [[994, 390], [1020, 390], [1020, 482], [994, 482]], foot: 478, key: true },
+  // (The fountain, the guild stairs, the gardens, lamps and banners round the plaza are now real pieces: src/data/townCentre.ts.)
   { id: 'marketW', poly: [[486, 590], [700, 590], [700, 720], [486, 720]], foot: 704, key: true },
   { id: 'marketE', poly: [[836, 590], [1090, 590], [1090, 720], [836, 720]], foot: 704, key: true },
   { id: 'crystal', poly: [[1280, 500], [1396, 500], [1396, 630], [1280, 630]], foot: 604, key: true },
@@ -196,17 +188,18 @@ export const TOWN_SPOTS: readonly TownSpot[] = [
   { id: 'market', at: [968, 722], talk: 32 },
 ];
 
-/** Townsfolk standing about, as in the reference (v4 JSON actors townfolk-0..27): no talk, they just fill the town. */
+/** Townsfolk standing about, as in the reference (v4 JSON actors townfolk-0..27): no talk, they just fill the town. Four
+ * moved off the rebuilt centre's hall and gardens (src/data/townCentre.ts). */
 export const TOWN_FOLK: readonly { sheet: NpcSheetId; at: Pt }[] = [
   { sheet: 'guard', at: [143, 309] },
   { sheet: 'merchant', at: [212, 300] },
-  { sheet: 'stylist', at: [549, 222] },
-  { sheet: 'trainer', at: [808, 235] },
+  { sheet: 'stylist', at: [568, 272] },
+  { sheet: 'trainer', at: [884, 338] },
   { sheet: 'innkeeper', at: [1055, 312] },
   { sheet: 'guard', at: [525, 403] },
-  { sheet: 'merchant', at: [515, 348] },
+  { sheet: 'merchant', at: [540, 300] },
   { sheet: 'stylist', at: [889, 407] },
-  { sheet: 'trainer', at: [552, 540] },
+  { sheet: 'trainer', at: [562, 500] },
   { sheet: 'innkeeper', at: [619, 577] },
   { sheet: 'guard', at: [977, 525] },
   { sheet: 'merchant', at: [433, 609] },
@@ -232,7 +225,8 @@ export const TOWN_FOLK: readonly { sheet: NpcSheetId; at: Pt }[] = [
  * pixels, the name in the blank is ours (t()). `rect` is where the sign sits on the reference; `text` is the blank.
  */
 export const TOWN_SIGNS: readonly { id: string; key: string; rect: readonly [number, number, number, number]; text: readonly [number, number, number, number] }[] = [
-  { id: 'guild', key: 'hub.place.guildHall', rect: [694, 80, 861, 128], text: [43, 8, 158, 38] },
+  // On the rebuilt hall's roof ridge, clear of its sun window (src/data/townCentre.ts).
+  { id: 'guild', key: 'hub.place.guildHall', rect: [686, 6, 853, 54], text: [43, 8, 158, 38] },
   { id: 'training', key: 'hub.place.training', rect: [332, 162, 529, 212], text: [47, 8, 188, 40] },
   { id: 'blacksmith', key: 'hub.place.smithy', rect: [1114, 184, 1284, 230], text: [49, 8, 161, 37] },
   { id: 'potion', key: 'hub.place.potion', rect: [328, 351, 484, 401], text: [44, 9, 148, 40] },

@@ -12,9 +12,9 @@
  *    out over the bridge; neither walk may get stuck.
  * Exits with 1 when any check fails.
  */
-import { TOWN_BLOCK, TOWN_EXIT, TOWN_FOLK, TOWN_GUIDE, TOWN_REF_H, TOWN_REF_W, TOWN_SCALE, TOWN_SPAWN, TOWN_SPOTS, TOWN_WALK } from '../src/data/town';
+import { TOWN_EXIT, TOWN_FOLK, TOWN_GUIDE, TOWN_REF_H, TOWN_REF_W, TOWN_SCALE, TOWN_SPAWN, TOWN_SPOTS } from '../src/data/town';
 import fs from 'node:fs';
-import { TownWorld, feetFit, inShape } from '../src/sim/town';
+import { TownWorld, feetFit, walkGround } from '../src/sim/town';
 
 const STEP = 4;
 const cols = Math.ceil(TOWN_REF_W / STEP);
@@ -127,10 +127,10 @@ const people = [...TOWN_SPOTS.filter((s) => s.sheet).map((s) => ({ name: s.id, a
 let standing = 0;
 for (const p of people) {
   const [x, y] = p.at;
-  const onWalk = TOWN_WALK.some((s) => inShape(s, x, y));
-  const blocked = TOWN_BLOCK.some((s) => inShape(s, x, y));
-  const where = blocked ? 'inside a blocker' : 'off the walkable ground';
-  if (onWalk && !blocked) standing++;
+  // The ground rules without people (the v4 shapes, or the rebuilt centre's inside its outline).
+  const free = walkGround(x, y);
+  const where = 'off the walkable ground or inside a blocker';
+  if (free) standing++;
   else if (p.keeper) fail(`${p.name} at (${x}, ${y}) stands ${where}`);
   else console.log(`note ${p.name} at (${x}, ${y}) stands ${where} (scenery, not a failure)`);
 }
